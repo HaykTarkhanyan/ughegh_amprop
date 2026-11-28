@@ -1,0 +1,64 @@
+"""Ask Gemini to transcribe TTS clips verbatim, to catch words the voice mangles (numbers, names, rare words):
+compare HEARD with SCRIPT for each beat. Paid: gemini flash, about $0.001 per clip; each call goes to
+gemini_ledger.csv.
+
+Usage (from 03_shorts/): python tools/non_essential/transcribe_check.py <beats.hy.json> <clip_dir> [--out FILE]
+Clips: <clip_dir>/manifest.json "beats" -> "file" if present, else <clip_dir>/<key>.wav.
+Writes <clip_dir>/transcripts.json unless --out is given. Runtime: a few seconds per clip.
+"""
+import argparse
+import base64
+import csv
+import json
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+SHORTS = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(SHORTS / "tools"))
+from runlog import setup  # noqa: E402
+from tts_gemini import api_key, request  # noqa: E402
+
+API = "https://generativelanguage.googleapis.com/v1beta"
+MODEL = "gemini-3.8-flash"
+P_IN, P_OUT = 0.75, 3.75  # USD per 1M tokens, as in tools/gemini_review.py
+PROMPT = ("Transcribe this Armenian speech exactly as heard, in Armenian script. Write every number as words, exactly "
+          "as pronounced. Do not correct or normalise anything: if a word is mispronounced, write what you hear. "
+          "Output only the transcription.")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("beats", type=Path)
+    ap.add_argument("clips", type=Path)
+    ap.add_argument("--out", type=Path)
+    args = ap.parse_args()
+    log = setup("transcribe_check")
+    beats = {b["key"]: b["text"] for b in json.loads(args.beats.read_text(encoding="utf-8"))}
+    manifest = args.clips / "manifest.json"
+    files = ({k: m["file"] for k, m in json.loads(manifest.read_text(encoding="utf-8"))["beats"].items()}
+             if manifest.exists() else {k: f"{k}.wav" for k in beats})
+    out, total, t0 = {}, 0.0, time.time()
+    for i, (key, text) in enumerate(beats.items(), 1):
+        wav = args.clips / files[key]
+        body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/wav",
+                                                         "data": base64.b64encode(wav.read_bytes()).decode()}},
+                                        {"text": PROMPT}]}], "generationConfig": {"temperature": 0}}
+        resp = request("POST", f"{API}/models/{MODEL}:generateContent", api_key("GEMINI_API_KEY"), body)
+        heard = "".join(p.get("text", "") for p in resp["candidates"][0]["content"]["parts"]).strip()
+        u = resp.get("usageMetadata", {})
+        usd = u.get("promptTokenCount", 0) / 1e6 * P_IN + u.get("candidatesTokenCount", 0) / 1e6 * P_OUT
+        total += usd
+        with open(SHORTS / "gemini_ledger.csv", "a", newline="", encoding="utf-8") as fh:
+            csv.writer(fh).writerow([datetime.now().isoformat(timespec="seconds"), MODEL, f"tts_check_{wav.name}",
+                                     u.get("promptTokenCount", 0), u.get("candidatesTokenCount", 0), round(usd, 4)])
+        out[key] = {"script": text, "heard": heard}
+        log.info(f"{i}/{len(beats)} {key}\nSCRIPT: {text}\nHEARD:  {heard}")
+    dest = args.out or args.clips / "transcripts.json"
+    dest.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+    log.info(f"wrote {dest}; {len(beats)} clips, ${total:.4f}, {time.time() - t0:.0f} s")
+
+
+if __name__ == "__main__":
+    main()

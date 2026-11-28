@@ -1,0 +1,26 @@
+# 03_shorts/tools/non_essential
+
+Maintained and reusable, but not needed to make an episode. Run everything from `03_shorts/`; logs go to
+`<repo>/logs/<tool>.log` through `tools/runlog.setup`.
+
+| file | what it does and when you would use it again |
+|---|---|
+| `check_scripts.py` | Lints every Armenian string of each short (voice + screen lines), runs `validate_episode.py --stage script`, shows the length from `PLAN.md`. Run on new or revised scripts before the owner reviews them. |
+| `script_stats.py` | Side-by-side stats for a batch: sentence lengths, years and numerals, Latin letters, overused phrases (the batch 1 list), how the last beat opens. Run when reviewing a batch for shared tics. |
+| `beats_cli.py` | `show` the beats of shorts; `edit` one beat's text by exact replacement (the old text must occur once). |
+| `labels_page.py` | One HTML page with every composition's on-screen Armenian, split into lines from the script and new lines the animation added (not covered by script approval). Run after compositions change; open with html-review. |
+| `stills.py` | Remotion stills at word-timed moments (from a shots.json) plus contact sheets, to check a composition without a full render (~20 s per still). |
+| `review_draft.py` | Preview, contact sheet and review page for a rendered draft, opened with html-review (~30 s). |
+| `clip_loudness.py` | Loudness and peak of every narration clip per short, to see the spread between beats. |
+| `transcribe_check.py` | Gemini transcribes TTS clips verbatim, to catch words the voice mangles. Paid (~$0.001 per clip, logged in `gemini_ledger.csv`). |
+| `music_mix.py` | Mixes candidate music tracks under a narration (one gain per track) for an audition page. |
+| `music_research.py` | Reads saved Bandcamp album and Google Drive folder pages, prints a page's visible text, profiles track loudness every 10 s. Used in the music search (`_knowledge/short_videos/music_research_2026-11-27.md`). |
+
+## History
+
+- 2026-11-28: written from the throwaway scripts of the batch 1 work (session scratchpad), so they are not lost
+  (owner: anything potentially reusable goes into the repo). Changes: no absolute paths, short names as arguments
+  instead of fixed batch 1 lists, logging through runlog. Tested that day on real data: `check_scripts`,
+  `script_stats`, `beats_cli show`, `labels_page` (11 compositions, 325 labels), `clip_loudness`, `music_research`
+  (all four commands), `music_mix` (one track), `stills` (one still). Not run: `review_draft` (opens a page) and
+  `transcribe_check` (paid); both are thin wrappers of code that ran in the original scripts.
