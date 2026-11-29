@@ -17,6 +17,17 @@ Labels linted (0 errors); the cue words (`S.at(...)`) are not yet checked agains
 | LuggageWheels.tsx | luggage_wheels/ | |
 | Waiting.tsx | waiting/ | |
 | Qwerty.tsx | qwerty/ | |
+| MontyHall.tsx | monty_hall/ | written by Codex 2026-11-29 (brief `codex_briefs/animation.md`); new on screen: «Մնալ՝ 1/3», «փոխել՝ 2/3», «մնալիս՝ 1/2», «փոխելիս՝ 1/2» |
+| LondonBombs.tsx | london_bombs/ | Codex 2026-11-29; new: «0 հարված», «576 քառակուսի», «229 դատարկ», «35-ը՝ 3 հարվածով» |
+| AnchoringWheel.tsx | anchoring_wheel/ | Codex 2026-11-29; new: «պայմանական գործ», «միջինը», «3 → միջինը՝ 5,28 ամիս», «9 → միջինը՝ 7,81 ամիս», «֏» |
+| BlindSpot.tsx | blind_spot/ | Codex 2026-11-29; new: «լույսի ազդանշան չկա» |
+| Microwave.tsx | microwave/ | Codex 2026-11-29; new: wavelength / frequency labels, «մոդելավորում», «նկարազարդում» |
+| GpsEinstein.tsx | gps_einstein/ | Codex 2026-11-29; new: 10 labels (metres per microsecond, «Շարժում՝ դանդաղ», «չուղղված ժամացույց», ...) |
+
+The 2026-11-29 rows passed `python tools/non_essential/check_parked.py <Comp>`: every cue matches exactly one word of
+its beat (as `timeline.ts` will check), every Armenian string lints with 0 errors, and `tsc --noEmit` passes on a
+copy of `render/src` with a stub timeline. The new labels still need Hayk's approval (they are in neither the
+script's screen lines nor the narration).
 
 To finish one: generate its narration (`tools/tts_gemini.py`), `tools/build_timeline.py`, `render/sync_short.py`,
 then move the file into `render/src/series/`, register it in `render/src/Root.tsx`, run tsc/eslint, check each cue
