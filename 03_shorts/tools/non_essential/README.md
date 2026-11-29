@@ -7,6 +7,7 @@ Maintained and reusable, but not needed to make an episode. Run everything from 
 |---|---|
 | `check_scripts.py` | Lints every Armenian string of each short (voice + screen lines), runs `validate_episode.py --stage script`, shows the length from `PLAN.md`. Run on new or revised scripts before the owner reviews them. |
 | `script_stats.py` | Side-by-side stats for a batch: sentence lengths, years and numerals, Latin letters, overused phrases (the batch 1 list), how the last beat opens. Run when reviewing a batch for shared tics. |
+| `check_parked.py` | Checks a parked composition before its short is voiced: every `S.at` cue against the beat's words (as `timeline.ts` will), lint of every Armenian label with the new ones listed, and `tsc` on a copy of `render/src` with a stub timeline (no links, `render/` untouched). Run on every new or edited parked composition. |
 | `beats_cli.py` | `show` the beats of shorts; `edit` one beat's text by exact replacement (the old text must occur once). |
 | `labels_page.py` | One HTML page with every composition's on-screen Armenian, split into lines from the script and new lines the animation added (not covered by script approval). Run after compositions change; open with html-review. |
 | `stills.py` | Remotion stills at word-timed moments (from a shots.json) plus contact sheets, to check a composition without a full render (~20 s per still). |
