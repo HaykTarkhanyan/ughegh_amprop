@@ -3,17 +3,17 @@
     "key": "challenge",
     "text": "Փորձիր «ճնճղուկ» բառը գրել հունական տառերով՝ ամեն հնչյունի համար մեկ տառ։",
     "pause_after": 2,
-    "visual": "Frame 0: the word «ճնճղուկ» with empty slots under it and a Greek letter tray; the viewer tries during the pause; ν and ου fit, the ճ and ղ slots blink red."
+    "visual": "Frame 0: the word «ճնճղուկ» with empty slots under it and a Greek letter tray; the viewer tries during the pause; ν and κ fit single-letter slots, the ճ and ղ slots blink red. Leave the two-letter ου out of this challenge; explain it later in rule."
   },
   {
     "key": "no_letters",
     "text": "Չի ստացվի՝ հունական այբուբենում առանձին տառ չկար, օրինակ, ճնճղուկի «ճ»-ի և «ղ»-ի համար։ Մաշտոցն ուներ հենց այս խնդիրը։",
-    "visual": "The sounds with no single Greek letter pop out in red beside the Greek tray (ճ, ղ, and the others the word needs); the Mashtots statue photo fades in."
+    "visual": "The sounds with no single Greek letter pop out in red beside the Greek tray (ճ, ղ, and the others the word needs); the drawn name label «Մաշտոց» fades in."
   },
   {
     "key": "author",
     "text": "Աշխարհի այբուբենների մեծ մասը հեղինակ չունի։ Մերն ունի հեղինակ, տարեթիվ և նույնիսկ առաջին նախադասություն։ Եվ Մաշտոցը զրոյից չսկսեց՝ մի բան վերցրեց հույներից, մի բան հորինեց ինքը։",
-    "visual": "The Latin, Greek and Arabic alphabets as grey rows with '?' as author (no Cyrillic, F165); the Armenian row lights up orange with 'Մաշտոց, 405'; then a split: 'վերցրեց' / 'հորինեց'."
+    "visual": "The Latin, Greek and Arabic alphabets as grey rows with '?' as author (no Cyrillic, F165); the Armenian row lights up orange with 'Մաշտոց'; show the approximate date later in rule; then a split: 'վերցրեց' / 'հորինեց'."
   },
   {
     "key": "problem",
@@ -22,9 +22,9 @@
   },
   {
     "key": "rule",
-    "text": "405 թվականին Մաշտոցը ստեղծեց 36 տառ։ Գլխավոր սկզբունքը՝ հնարավորինս մեկ հնչյուն, մեկ տառ։ Բայց ոչ ամենուր՝ «ու» հնչյունը, օրինակ, գրվում էր երկու տառով, ինչպես հունարենում։",
+    "text": "Մոտ 405 թվականին Մաշտոցը ստեղծեց 36 տառ։ Գլխավոր սկզբունքը՝ հնարավորինս մեկ հնչյուն, մեկ տառ։ Բայց ոչ ամենուր՝ «ու» հնչյունը, օրինակ, գրվում էր երկու տառով, ինչպես հունարենում։",
     "screen_small": "Եդեսիա և Սամոսատ, գրիչ Հռոփանոսի օգնությամբ (Կորյուն, «Վարք Մաշտոցի»)",
-    "visual": "A counter runs to 36; each new letter appears next to one sound wave; then 'ու' lights up as two letters for one sound, with the Greek 'ου' beside it."
+    "visual": "Show 'մոտ 405'. A counter runs to 36; each new letter appears next to one sound wave; then 'ու' lights up as two letters for one sound, with the Greek 'ου' beside it."
   },
   {
     "key": "greek_order",

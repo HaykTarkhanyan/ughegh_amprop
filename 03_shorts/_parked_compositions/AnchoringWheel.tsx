@@ -222,7 +222,7 @@ const DiceResults: React.FC<{ t: number }> = ({ t }) => <Backdrop><Source text={
     </g>;
   })}</Svg>
   {[0, 1].map((i) => <React.Fragment key={i}>
-    <Tag text="զառերի թիվը" x={200} y={435 + i * 290} size={30} width={230} />
+    <Tag text="զառերի գումարը" x={200} y={435 + i * 290} size={30} width={230} />
     <Tag text="միջինը" x={600} y={395 + i * 290} size={32} opacity={on(t, i === 0 ? Q.lowMean : Q.highMean)} />
   </React.Fragment>)}
   <Tag text="ամիս" x={540} y={1008} size={32} color={C.dim} />

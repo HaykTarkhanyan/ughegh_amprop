@@ -2,16 +2,17 @@
 
 Draft for Hayk's review, 2026-11-25. Script first (Q17), rendered in Remotion (DECISIONS.md #21). Script source:
 `beats.hy.json`. Written after the Fable review, so it follows its batch notes (F131-F134): the tension in the
-first seconds, one spoken year (the one the hook promises), no summary card, no «Այնպես որ,» ending, two marked
-pauses.
+first seconds, one spoken year (the one the hook promises), no summary card, no «Այնպես որ,» ending, five marked
+pauses totalling 9.5 s.
 
 ## The idea in one paragraph
 
-Try writing «ճնճղուկ» in Greek letters: it cannot be done, because Greek has no ծ, ձ, ճ, ջ, ղ, ռ. Mashtots had
+Try writing «ճնճղուկ» with one Greek letter per sound: the challenge fails because Greek lacks single letters
+for some of its Armenian sounds. Mashtots had
 exactly this problem. Most alphabets have no author; ours has an author, a year and a first sentence, and he did
 not start from nothing: he took something from the Greeks and invented the rest. Around 400 Armenia was split
-between Byzantium and Persia and the church read Greek and Syriac; in 405 Mashtots made 36 letters on one rule,
-one sound one letter, kept the Greek order where the sounds matched (այբ, բեն, գիմ, դա like alpha, beta, gamma,
+between Byzantium and Persia and the church read Greek and Syriac; about 405 Mashtots made 36 letters, aiming for
+one sound per letter where possible, with the /u/ digraph as an exception. He kept the Greek order where the sounds matched (այբ, բեն, գիմ, դա like alpha, beta, gamma,
 delta) and slotted new letters into the gaps. The 36 letters were also numbers, four rows of nine: units, tens,
 hundreds, thousands. The first sentence came from Proverbs; within decades the Bible and Greek and Syriac books
 were translated. Most alphabets just formed; ours was a decision. The kingdom was soon lost, but the script
@@ -21,7 +22,7 @@ stayed.
 
 <!-- script:start -->
 
-10 beats, 1,546 characters (1,576 with numbers spelled out): ~108 s of speech, ~1:59 with pauses and the end tail, 9.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+10 beats, 1,550 characters (1,580 with numbers spelled out): ~108 s of speech, ~2:00 with pauses and the end tail, 9.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. challenge.** Փորձիր «ճնճղուկ» բառը գրել հունական տառերով՝ ամեն հնչյունի համար մեկ տառ։ *[pause 2 s]*
 
@@ -31,7 +32,7 @@ stayed.
 
 **4. problem.** Հինգերորդ դարի սկիզբն էր։ Հայաստանը բաժանված էր Բյուզանդիայի և Պարսկաստանի միջև։ Եկեղեցում կարդում էին հունարեն ու ասորերեն գրքեր, և մարդիկ չէին հասկանում։ Մաշտոց վարդապետը քարոզում էր գավառներում և ամեն օր տեսնում էր դա։
 
-**5. rule.** 405 թվականին Մաշտոցը ստեղծեց 36 տառ։ Գլխավոր սկզբունքը՝ հնարավորինս մեկ հնչյուն, մեկ տառ։ Բայց ոչ ամենուր՝ «ու» հնչյունը, օրինակ, գրվում էր երկու տառով, ինչպես հունարենում։
+**5. rule.** Մոտ 405 թվականին Մաշտոցը ստեղծեց 36 տառ։ Գլխավոր սկզբունքը՝ հնարավորինս մեկ հնչյուն, մեկ տառ։ Բայց ոչ ամենուր՝ «ու» հնչյունը, օրինակ, գրվում էր երկու տառով, ինչպես հունարենում։
 
 **6. greek_order.** Որտեղ հունարենն ուներ նույն հնչյունը, նա պահեց հունական հերթականությունը՝ այբ, բեն, գիմ, դա, ինչպես ալֆա, բետա, գամմա, դելտա։ Իսկ նոր հնչյունների համար հորինեց նոր տառեր և տեղավորեց դրանք արանքներում։ *[pause 2.5 s]*
 
@@ -45,12 +46,38 @@ stayed.
 
 <!-- script:end -->
 
-Armenian lint: 0 errors, 0 hints (the Proverbs line is a quotation in classical spelling and is kept as written).
+Armenian lint (2026-11-29): **0 errors, 0 hints** on two final `--style` runs over all `text`, `screen` and `screen_small` strings.
+
+Length: 10 beats, 1,550 characters (1,580 with numbers spelled out): ~108 s of speech, ~2:00 with pauses and the end tail, 9.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+
+Validation: **PASS**, `tools/validate_episode.py mashtots --stage script`.
+Parked composition: **PASS**, `tools/non_essential/check_parked.py Mashtots --temp-root <ughegh2_tmp>`;
+all cues resolve, composition lint has 0 errors, `tsc --noEmit` has 0 diagnostics.
+Checks ran from `03_shorts/` through a temporary Python launcher, preserving the tool entry points
+and checks while redirecting only `runlog.REPO` to the specified temporary root; bytecode was disabled.
+
+## Revision (2026-11-29)
+
+- **U12, verified precision mismatch:** the L4 fact sheet gives about 404-406, not a securely exact 405.
+  Add only «Մոտ» to the spoken date, replace the exact-year fact entry with the sheet's sources, and align
+  the idea and visual notes. `Mashtots.tsx` already shows «մոտ 405» in `rule`; its `405` cue remains unique.
+- **U13, verified:** `ου` is two Greek letters and violates the challenge's one-letter restriction.
+  The challenge note now matches the composition's single ν/κ choices; reserve `ου` for `rule`.
+  Also replace the stale statue-photo direction with the composition's drawn «Մաշտոց» name label and align
+  the visual plan. No photo or new composition string is needed.
+- **U14, verified:** the script has five marked pauses: 2 + 2.5 + 1.5 + 2 + 1.5 = 9.5 s. Correct the
+  opening plan description; retain all actual pauses and the 10-beat structure.
+- Keep open wording/voice questions with their IDs. Remove obsolete U-nn (its extension was already cut)
+  and answered U-a (U1 prescribes singular «դու»); no owner answer is inferred.
 
 ## Facts (checked)
 
-- **Date, people, place:** 405 on all three Wikipedia pages (Mesrop Mashtots, Armenian alphabet, History of the
-  Armenian alphabet); supported by Catholicos Sahak Partev and King Vramshapuh; devised "in the cities of Edessa and
+- **Date (high, approximate; U12):** about 405 CE, following L4 in
+  `../../_knowledge/short_videos/facts_codex_8_language_music_2026-11-28.md`.
+  [Michael Pifer, 2021, Encyclopaedia Iranica](https://www.iranicaonline.org/articles/mesrop-mastoc%CA%BF/)
+  gives around 404-406; [Unicode 17, Armenian](https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/)
+  uses about 406. These support approximate wording, not a claim that 405 is disproved.
+- **People, place:** supported by Catholicos Sahak Partev and King Vramshapuh; devised "in the cities of Edessa and
   Samsat" (Samosata). Primary source: Koriun's *Life of Mashtots*, written by his pupil (oldest manuscript 12th
   century).
 - **Why:** Armenia "lost its independence in 387 and was divided between the Byzantine Empire and Persia"; Greek,
@@ -61,6 +88,11 @@ Armenian lint: 0 errors, 0 hints (the Proverbs line is a quotation in classical 
   Armenian sounds is Koriun's account (the Wikipedia pages read did not give the count, so the script gives none).
 - **Hropanos:** Koriun's Greek calligrapher «Հռոփանոս» (Rufanos, Rufinus "a monk of Samosata" in the English
   article).
+- **One-letter challenge versus digraph (U13):** the challenge's strict single-letter rule excludes `ου`;
+  the two-letter spelling belongs in the later exception. This is a consequence of the challenge rule,
+  not a claim that Greek cannot approximate the word with combinations. Retained linguistic source:
+  [Matasović, A Grammatical Sketch of Classical Armenian, p. 7, "The Alphabet"](https://mudrac.ffzg.hr/~rmatasov/ARMENIAN2.pdf),
+  which identifies the /u/ digraph and Greek orthographic influence. L4 supplies the broader Greek-model context.
 - **36 letters, Greek order, numbers:** 36 originally; Օ and Ֆ added later (the three pages say the 11th, 12th and
   13th century: they disagree, so the script gives no date); the order follows Greek where the sounds match (the
   Armenian alphabet page: "the general consensus is that Armenian is modeled after the Greek alphabet"; the History
@@ -81,12 +113,15 @@ Armenian lint: 0 errors, 0 hints (the Proverbs line is a quotation in classical 
 
 ## Visuals
 
-- **Real photos (Commons):** `File:Mesrop Mashtots statue at Matenadaran Yerevan 2026.jpg` (CC BY-SA 4.0, Furkan
-  Akkurt), `File:Armenian manuscript fragment (5th century).jpg` (public domain), `File:Erkatagir manuscript.jpg`
+- **Real photos (Commons):** `File:Armenian manuscript fragment (5th century).jpg` (public domain), `File:Erkatagir manuscript.jpg`
   (public domain). (The Sequoyah painting went with the cut extension; X57.)
 - **Drawn:** the alphabets-without-author hook; the split map; «ճնճղուկ» failing in Greek letters; the Greek and
   Armenian rows with matching letters linked and the new letters dropping in (the showcase moment); letters flipping
   to numbers; the first sentence written in erkatagir. (The Hangul mouth profile was cut with its beat; X57.)
+- **Challenge / date alignment (U12-U14):** use only single Greek letters ν and κ in fitting slots;
+  leave `ου` for `rule`. Reveal the drawn «Մաշտոց» name in `no_letters`, without a statue photo.
+  Show «մոտ 405» only in `rule`, when the date is spoken. Preserve the five marked pauses (9.5 s total),
+  including the 2 s challenge and 2.5 s Greek-order showcase. The existing composition already follows these choices.
 - **Font for erkatagir:** needs a free font with old-style capitals; otherwise draw the first sentence from the
   manuscript photo.
 
@@ -109,9 +144,7 @@ Armenian lint: 0 errors, 0 hints (the Proverbs line is a quotation in classical 
 - **U-ll, wording:** «զրոյից տառեր հորինում», «Մաշտոց վարդապետ», «Ասորիքի քաղաքներ», «հույն գրիչ Հռոփանոս»: natural?
 - **U-mm, the classical sentence:** the voice reads «Ճանաչել զիմաստութիւն ...» in classical spelling, then the modern
   version. Keep both, or only the modern one (the voice may stumble on the classical forms)?
-- **U-nn, the extension:** Korea and the Cherokee as "others did the same" (my pick), or end on Armenian alone?
 - **U-oo, Georgian alphabet claim:** leave it out (my pick), or mention it as a tradition?
-- U-a («դու» vs «դուք») applies here too.
 
 ## After the Codex review (2026-11-26)
 

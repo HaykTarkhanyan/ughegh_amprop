@@ -33,7 +33,7 @@
     "text": "Հեռախոսի ժամացույցն էլ կատարյալ չէ։ Հիմնական հաշվարկում 4 արբանյակի տվյալներով միաժամանակ գտնում են թե՛ տեղդ, թե՛ այդ ժամացույցի շեղումը։ Այսինքն՝ համակարգը միայն քարտեզի կետը չի հաշվում։",
     "screen": "4 արբանյակ → տեղիդ 3 կոորդինատ + ժամացույցիդ շեղում",
     "screen_small": "Neil Ashby, 2003 · հիմնական հաշվարկ",
-    "visual": "Frame 0 shows four satellite paths feeding two outputs: a fixed Yerevan position marker with three coordinate slots, and a receiver-clock offset. During the 3 s pause the viewer follows the paths to the two outputs. No claim every receiver always uses exactly four satellites.",
+    "visual": "Frame 0 shows four satellite paths feeding two outputs: a fixed Yerevan position marker with three coordinate slots, and a receiver-clock offset. During the 4 s pause the viewer follows the paths to the two outputs. No claim every receiver always uses exactly four satellites.",
     "pause_after": 4
   },
   {

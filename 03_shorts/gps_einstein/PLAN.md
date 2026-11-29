@@ -39,17 +39,22 @@ beat ends on the ongoing timing calculation, then one spoken close returns to th
 
 <!-- script:end -->
 
-Armenian lint: **0 errors, 0 hints** on both final `--style` runs over a temporary UTF-8 `.txt` outside
-the repository containing every `text`, `screen` and `screen_small` string. Applied the earlier house-style
-hint «տարբերությունը ազդանշանի» → «տարբերությունն ազդանշանի» (A1/A80), then reran twice.
-Checked glossary/owner decisions and the polish checklist; U1 singular address and open wording questions remain.
+Armenian lint (2026-11-29): **0 errors, 0 hints** on two final `--style` runs over all `text`, `screen` and `screen_small` strings.
 
-Length: **8 beats, 1,495 characters (1,535 with numbers spelled out): ~104 s of speech, ~1:56 with pauses and the end tail, 9 s of them marked silent pauses.** This is the tool's planning estimate, not measured audio.
+Length: 8 beats, 1,495 characters (1,535 with numbers spelled out): ~104 s of speech, ~1:56 with pauses and the end tail, 9 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-Validation: **PASS**, `python tools/validate_episode.py gps_einstein --stage script`, exit 0.
-`python tools/plan_script.py gps_einstein` ran first from `03_shorts/`; the generated length line is above.
-Both unchanged tool entry points ran through a Python launcher with bytecode disabled and logging sent only
-to the console, so they created no log/cache files in the repository. No check was skipped or changed.
+Validation: **PASS**, `tools/validate_episode.py gps_einstein --stage script`.
+Parked composition: **PASS**, `tools/non_essential/check_parked.py GpsEinstein --temp-root <ughegh2_tmp>`;
+all cues resolve, composition lint has 0 errors, `tsc --noEmit` has 0 diagnostics.
+Checks ran from `03_shorts/` through a temporary Python launcher, preserving the tool entry points
+and checks while redirecting only `runlog.REPO` to the specified temporary root; bytecode was disabled.
+
+## Revision (2026-11-29)
+
+- **U11, verified:** the `receiver` visual note said 3 s, but `pause_after` and the animation plan specify 4 s.
+  Change only that visual-note duration to 4 s. I1 supports the four-satellite/two-output explanation; the
+  pause length is an editorial timing choice, not a measured fact. Keep narration, screen text, both pauses
+  and `GpsEinstein.tsx` unchanged; its timeline-driven scene already follows the script's 4 s pause.
 
 ## Revision (2026-11-28)
 

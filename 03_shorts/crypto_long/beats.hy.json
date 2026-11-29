@@ -1,8 +1,8 @@
 [
   {
     "key": "hook",
-    "text": "Երբ բացեցիր այս տեսանյութը, քո հեռախոսն ու կայքը պայմանավորվեցին գաղտնի բանալու շուրջ, իսկ նրանց զրույցը կարող էր լսել ցանկացած մեկը։ Ինչպե՞ս կարելի է գաղտնիք ստեղծել՝ խոսելով բոլորի աչքի առաջ։",
-    "visual": "16:9. A phone and a server far apart; between them a stream of message cards flying back and forth, all readable, with eyes watching from the edges (an eavesdropper silhouette). A key icon forms on both ends at the same moment. Frame 0 shows the open stream and the question.",
+    "text": "Քո հեռախոսն ու կայքը կարող են պայմանավորվել գաղտնի բանալու շուրջ, իսկ նրանց զրույցը կարող է լսել ցանկացած մեկը։ Ինչպե՞ս կարելի է գաղտնիք ստեղծել՝ խոսելով բոլորի աչքի առաջ։",
+    "visual": "16:9. Conceptual key agreement, not a claim that opening this video triggered a new handshake. A phone and a server far apart; between them a stream of message cards flying back and forth, all readable, with eyes watching from the edges (an eavesdropper silhouette). A key icon forms on both ends at the same moment. Frame 0 shows the open stream and the question.",
     "pause_after": 1.5
   },
   {
@@ -81,8 +81,8 @@
   },
   {
     "key": "backwards",
-    "text": "Եվան տեսնում է 5, 23, 8 և 19։ Գաղտնի 2-ը ստանալու համար նրան պետք է Անիի 6-ը, այսինքն՝ գտնել, թե քանի անգամ է 5-ը բազմապատկվել, որ ստացվի 8։ Փոքր թվերի դեպքում կարելի է փորձել բոլորը։ Բայց իսկական թվերն ունեն հարյուրավոր թվանշաններ, և ճիշտ ընտրված թվերի համար հետ գնալու գործնական արագ եղանակ սովորական համակարգիչներով հայտնի չէ։ Գործնականում դա անհնար է։",
-    "visual": "Eva tries every power on the small dial and finds 6 after a few jumps; then the dial explodes into a number with hundreds of digits scrolling past; a forward arrow 'հեշտ' and a dashed backward arrow 'գործնականում անհնար', with a small 'ճիշտ ընտրված պարամետրեր' tag.",
+    "text": "Եվան տեսնում է 5, 23, 8 և 19։ Գաղտնի 2-ը ստանալու մի ճանապարհն Անիի 6-ը գտնելն է, այսինքն՝ գտնել, թե քանի անգամ է 5-ը բազմապատկվել, որ ստացվի 8։ Փոքր թվերի դեպքում կարելի է փորձել բոլորը։ Բայց իսկական թվերն ունեն հարյուրավոր թվանշաններ, և ճիշտ ընտրված թվերի համար հետ գնալու գործնական արագ եղանակ սովորական համակարգիչներով հայտնի չէ։ Գործնականում դա անհնար է։",
+    "visual": "Show one sufficient attack route, not a necessary one: Eva tries every power on the small dial and finds 6 after a few jumps; then the dial explodes into a number with hundreds of digits scrolling past; a forward arrow 'հեշտ' and a dashed backward arrow 'գործնականում անհնար', with a small 'ճիշտ ընտրված պարամետրեր' tag.",
     "pause_after": 1.5
   },
   {
@@ -99,8 +99,8 @@
   },
   {
     "key": "certificates",
-    "text": "Դրա համար փոխանակումից բացի պետք է համոզվել, թե ում հետ ես խոսում։ Կայքերն ունեն վկայականներ՝ թվային ստորագրություններ, որոնք հաստատում են վստահելի կազմակերպությունները, և քո բրաուզերը ստուգում է դրանք ամեն անգամ։",
-    "visual": "The site's card gets a signed seal from a trusted authority; the browser checks the seal before the exchange; Eva's fake card has no valid seal and is rejected."
+    "text": "Դրա համար փոխանակումից բացի պետք է համոզվել, թե ում հետ ես խոսում։ Կայքերն ունեն վկայականներ՝ փաստաթղթեր, որոնք թվային ստորագրությամբ հաստատում են վստահելի կազմակերպությունները, և քո բրաուզերը ստուգում է դրանք։",
+    "visual": "Certificate-based authentication (not PSK resumption): the site's card is a record with a trusted authority's digital signature; the browser validates it during authentication; Eva's fake card has no valid seal and is rejected."
   },
   {
     "key": "quantum",

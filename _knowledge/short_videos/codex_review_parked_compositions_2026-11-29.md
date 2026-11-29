@@ -137,3 +137,92 @@ Each finished review was appended to the requested [progress file](C:/Users/hayk
 
 ## Final audit — completed
 All ten compositions finished. Final batch:531 cues,0 lint errors,0 tsc diagnostics,10 PASS. Checker regression suite:18 PASS. Full final issue IDs U1-U22, calculations, corrections to earlier font measurement, script/plan findings and limits are in ughegh_tmp/ughegh_review.md. Full label list and check outputs:ughegh_tmp/final_checks.log. Only five compositions and check_parked.py were edited; all original dirty files left alone.
+
+
+## Follow-up: script fixes U9, U11-U17 (second Codex run, 2026-11-29 12:06-12:18)
+
+All eight findings were verified and fixed. Only 10 permitted files changed; baseline hashes confirm that previously modified files were untouched. Beat counts and pauses are unchanged.
+
+**U15 — verified.** Temporary Python computation gives `19⁶ mod 23 = 8¹⁵ mod 23 = 2`: either private exponent suffices. Recovering Ani’s 6 is now presented as one route.
+
+Old: «Գաղտնի 2-ը ստանալու համար նրան պետք է Անիի 6-ը, այսինքն՝ գտնել, թե քանի անգամ է 5-ը բազմապատկվել, որ ստացվի 8։»  
+*“To obtain secret 2, she needs Ani’s 6: find how many times 5 was multiplied to obtain 8.”*
+
+New: «Գաղտնի 2-ը ստանալու մի ճանապարհն Անիի 6-ը գտնելն է, այսինքն՝ գտնել, թե քանի անգամ է 5-ը բազմապատկվել, որ ստացվի 8։»  
+*“One route to secret 2 is finding Ani’s 6: find how many times 5 was multiplied to obtain 8.”*
+
+Updated [script:84](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/crypto_long/beats.hy.json:84), [plan:91](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/crypto_long/PLAN.md:91), and [cue:137](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/_parked_compositions/CryptoLong.tsx:137): `գտնել` → `գտնելն`.
+
+**U16 — verified.** TLS 1.3 permits PSK-only operation; HTTP/2 also permits connection reuse. Opening this video therefore does not establish that a fresh ephemeral exchange occurred. Sources: [RFC 8446 §4.2.9](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.2.9), [RFC 9113 §9.1](https://www.rfc-editor.org/rfc/rfc9113.html#section-9.1).
+
+Old: «Երբ բացեցիր այս տեսանյութը, քո հեռախոսն ու կայքը պայմանավորվեցին գաղտնի բանալու շուրջ, իսկ նրանց զրույցը կարող էր լսել ցանկացած մեկը։»  
+*“When you opened this video, your phone and the site agreed on a secret key, while anyone could overhear their conversation.”*
+
+New: «Քո հեռախոսն ու կայքը կարող են պայմանավորվել գաղտնի բանալու շուրջ, իսկ նրանց զրույցը կարող է լսել ցանկացած մեկը։»  
+*“Your phone and the site can agree on a secret key while anyone can overhear their conversation.”*
+
+Updated [script and visual note:4](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/crypto_long/beats.hy.json:4) and [plan:93](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/crypto_long/PLAN.md:93). Existing hook cues remain valid.
+
+**U17 — verified.** A certificate contains signed information; it is not itself merely a signature. PSK resumption omits Certificate and CertificateVerify. Sources: [RFC 5280 §4.1](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1), [RFC 8446 §2.2](https://www.rfc-editor.org/rfc/rfc8446.html#section-2.2).
+
+Old: «Կայքերն ունեն վկայականներ՝ թվային ստորագրություններ, որոնք հաստատում են վստահելի կազմակերպությունները, և քո բրաուզերը ստուգում է դրանք ամեն անգամ։»  
+*“Sites have certificates: digital signatures approved by trusted organizations, which your browser checks every time.”*
+
+New: «Կայքերն ունեն վկայականներ՝ փաստաթղթեր, որոնք թվային ստորագրությամբ հաստատում են վստահելի կազմակերպությունները, և քո բրաուզերը ստուգում է դրանք։»  
+*“Sites have certificates: documents endorsed through digital signatures by trusted organizations, which your browser checks.”*
+
+Updated [script and visual note:102](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/crypto_long/beats.hy.json:102), [plan:95](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/crypto_long/PLAN.md:95), and [signature cue:167](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/_parked_compositions/CryptoLong.tsx:167). The visual note now specifies certificate-based authentication and removes “before the exchange.”
+
+**U9 — verified as an ambiguity.** Fact sheet C4 identifies sums of 3/9; the composition shows two dice in both conditions.
+
+Old: «Գործի նյութերը նույնն էին, զառերի թիվը՝ տարբեր։»  
+*“The case materials were identical; the dice number differed.”*
+
+New: «Գործի նյութերը նույնն էին, զառերի գումարը՝ տարբեր։»  
+*“The case materials were identical; the dice total differed.”*
+
+Updated [script:47](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/anchoring_wheel/beats.hy.json:47), [plan:54](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/anchoring_wheel/PLAN.md:54), and [matching label:225](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/_parked_compositions/AnchoringWheel.tsx:225). Cue prefixes remain valid.
+
+**U11 — verified.** The GPS visual note said 3 seconds; `pause_after` and the animation plan specify 4. Changed only the note to **4 s**, with narration untouched: [visual note:36](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/gps_einstein/beats.hy.json:36), [revision:54](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/gps_einstein/PLAN.md:54). `GpsEinstein.tsx` already follows the timeline correctly.
+
+**U12 — verified as excess precision.** L4 gives approximately 404–406; this does not disprove 405. [Pifer’s account](https://www.iranicaonline.org/articles/mesrop-mastoc%CA%BF/) supports approximate wording.
+
+Old: «405 թվականին Մաշտոցը ստեղծեց 36 տառ։»  
+*“In 405, Mashtots created 36 letters.”*
+
+New: «Մոտ 405 թվականին Մաշտոցը ստեղծեց 36 տառ։»  
+*“Around 405, Mashtots created 36 letters.”*
+
+Updated [script:25](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/mashtots/beats.hy.json:25), its date-related visual notes, and [plan facts:75](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/mashtots/PLAN.md:75). The composition already displays «մոտ 405»; its `405` cue remains valid.
+
+**U13 — verified.** `ου` has two letters, contradicting the challenge’s single-letter restriction. The retained linguistic source describes the /u/ digraph and Greek influence: [Matasović, p. 7](https://mudrac.ffzg.hr/~rmatasov/ARMENIAN2.pdf).
+
+Changed the [visual notes:6 and 11](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/mashtots/beats.hy.json:6): `ν and ου` → `ν and κ`; reserve `ου` for `rule`. Replaced the stale statue-photo instruction with the existing drawn «Մաշտոց» (“Mashtots”) label. Aligned the [plan:91](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/mashtots/PLAN.md:91). Narration and composition code remain unchanged.
+
+**U14 — verified.** The script has five pauses: `2 + 2.5 + 1.5 + 2 + 1.5 = 9.5 s`. Corrected “two marked pauses” to **five, totalling 9.5 s** in [PLAN:5](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/mashtots/PLAN.md:5); recorded the reason in its dated revision section.
+
+Every changed plan now contains `## Revision (2026-11-29)`, synchronized script text, checks, and sources for the corrected facts.
+
+All requested checks passed:
+
+| Short | `plan_script` length figures | Script lint | `validate_episode` | `check_parked` |
+|---|---|---|---|---|
+| crypto_long | 20 beats; 3,967 characters / 4,149 spelled; ~280 s speech; ~5:02 total; 18.5 s silent | 0 errors, 0 hints | PASS | PASS, 141 cues |
+| anchoring_wheel | 9 beats; 1,490 / 1,619; ~107 s speech; ~1:58 total; 9 s silent | 0 errors, 0 hints | PASS | PASS, 48 cues |
+| gps_einstein | 8 beats; 1,495 / 1,535; ~104 s speech; ~1:56 total; 9 s silent | 0 errors, 0 hints | PASS | PASS, 43 cues |
+| mashtots | 10 beats; 1,550 / 1,580; ~108 s speech; ~2:00 total; 9.5 s silent | 0 errors, 0 hints | PASS | PASS, 73 cues |
+
+These are planning estimates. Each script passed two final lint runs over all requested fields. All four compositions passed Armenian lint and `tsc --noEmit` with zero errors/diagnostics. The long video used the documented `--ceiling 0` option. A temporary launcher redirected tool logs outside the repository without changing checks. The allowed-file whitespace check also passed.
+
+For owner approval, the **only newly changed on-screen wording** is «զառերի գումարը» (“dice total”). Font measurement confirms it fits as two lines in the existing tag.
+
+The checker also reports these **existing, still-unapproved labels** outside the script’s screen fields/narration:
+
+- **CryptoLong:** «հեռախոսը», «Եվայի խառնուրդը», «Անիի և Արամի գույնը», «նկարազարդում»։
+- **AnchoringWheel:** «պայմանական գործ», «միջինը», «3 → միջինը՝ 5,28 ամիս», «9 → միջինը՝ 7,81 ամիս», «֏»։
+- **GpsEinstein:** «մոտ 300 մ», «նկարազարդում», «Շարժում՝ դանդաղ», «ձգողության տարբերություն՝ արագ», «կլորացված թվեր», «չուղղված ժամացույց», «միկրովայրկյան / օր», «տեղիդ 3 կոորդինատ», «ժամացույցիդ շեղում», «ընդհանուր սխալի պարզեցված դեպք»։
+- **Mashtots:** «Ը», «Ժ», «Խ», «Ծ», «Ձ», «Ղ», «Ճ», «Ջ», «Ռ», «ճ», «ն», «ղ», «ու», «կ», «մեկ հնչյուն · մեկ տառ», «լատինական», «արաբական», «Ա Բ Գ Դ», «նկարազարդում», «Ա», «Ո», «Ւ», «հնարավորինս մեկ հնչյուն · մեկ տառ», «Բ», «Գ», «Դ», «Ե», «Զ», «Է», «Թ», «եւ», «հունական գրքեր», «Օ · Ֆ»։
+
+Existing owner questions remain: crypto **LQ4** terminology; anchoring **S1/S3/S4** terminology and legal wording; GPS **S1–S4** pronunciation and wording; Mashtots **U-ll/U-mm/U-oo** and **O12** pronunciation. Already answered or obsolete questions were removed without inferring new approvals.
+
+No renders, TTS, paid APIs, installs, HTML edits, or `render/` edits were made. Actual voice synchronization and rendered-layout inspection remain untested under those limits.
