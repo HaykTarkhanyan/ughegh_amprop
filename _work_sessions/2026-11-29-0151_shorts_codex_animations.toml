@@ -1,0 +1,31 @@
+title = "Shorts: reusable tools into the repo, 10 parked compositions written by Codex and checked"
+date = "2026-11-29"
+time = "01:51"
+areas = ["03_shorts/tools/non_essential", "03_shorts/codex_briefs", "03_shorts/_parked_compositions", "03_shorts/areni_shoe/assets", "03_shorts/map_projection"]
+done = [
+  "Owner rule (2026-11-28): anything potentially reusable goes into the repo. Batch 1's scratchpad helpers became tools/non_essential/ (check_scripts, script_stats, beats_cli, labels_page, stills, review_draft, clip_loudness, transcribe_check, music_mix, music_research), the Codex briefs went to codex_briefs/, the map short's number check to map_projection/geo_check.mjs",
+  "16 review videos (5 YSU narrated + 11 Shorts drafts) sent to Hayk's Telegram Saved Messages for the train (Q59/Q60); feedback comes back as replies to each video",
+  "Four Codex sessions (gpt-6.1-sol, xhigh; brief codex_briefs/animation.md) wrote parked compositions for every script that had none: MontyHall, LondonBombs, AnchoringWheel, BlindSpot, Microwave, GpsEinstein, LeapYears, AreniShoe, Mashtots, and the 16:9 CryptoLong",
+  "New tools/non_essential/check_parked.py checks them the way the render will: 570 cues, each matching exactly one word of its beat; every Armenian label lints with 0 errors; tsc clean on a copy of render/src with a stub timeline",
+  "Codex left directory junctions from %TEMP% to render/node_modules (type-check setups); all 7 removed with cmd /c rmdir (links only), node_modules intact; check_parked.py uses tsconfig paths instead of links",
+  "Codex cost: 0% -> 63% of the 5-hour window and 14% -> 24% of the weekly for the 10 compositions (about 6% of the window each)",
+]
+pending = [
+  "Hayk to approve the new on-screen labels of the 10 compositions (listed per file in _parked_compositions/README.md)",
+  "Wording questions from Codex agent C: leap years (seasonal-year wording, calendar terms, the 1923 sentence), Areni shoe (object, lacing and dating terms, «Էցի»), Mashtots (Classical vs modern letter names, «մոտ 405»)",
+  "The parked compositions need voice (Q53, the Gemini voice quota), build_timeline, sync_short, Root.tsx, stills and renders before Hayk can watch them",
+  "Hayk's train feedback on the 16 videos in Saved Messages: read the replies, transcribe voice notes (armenian-transcribe), turn them into fix lists",
+  "One free Codex reset expires Tue 1 Dec 23:49 (4 banked): use one in the next big Codex batch if the window runs out",
+]
+next = [
+  "When voicing is decided: voice the shorts whose scripts Hayk approves, then finish the parked compositions with the README's 'To finish one' steps, run check_parked.py again on the real timeline (the cue words then meet real word timings)",
+]
+files = [
+  "03_shorts/_parked_compositions/{MontyHall,LondonBombs,AnchoringWheel,BlindSpot,Microwave,GpsEinstein,LeapYears,AreniShoe,Mashtots,CryptoLong}.tsx",
+  "03_shorts/tools/non_essential/*.py", "03_shorts/codex_briefs/*.md", "03_shorts/areni_shoe/assets/",
+]
+commits = ["3efcc54", "cba4e25", "d2a7366", "48a7ea4", "59729c9", "de5d704"]
+notes = [
+  "With tsconfig paths, list @types first: react ships plain JS, so node_modules/react 'resolves' untyped and every JSX element becomes any",
+  "Codex's temp type-check folders are named after components, with or without a -codex- suffix; scan every %TEMP% folder for node_modules links into the repo, not just one naming pattern",
+]
