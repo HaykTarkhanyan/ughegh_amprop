@@ -10,6 +10,7 @@ run Codex on the result.
 | `fact_check.md` | check the facts of 4-6 topics against primary sources; the final message is the fact sheet | "## Your five topics": one block per topic (title, hook, claims to check) | `_knowledge/short_videos/facts_codex_*.md` |
 | `script.md` | write `beats.hy.json` and `PLAN.md` for four topics from their fact sheets, lint and validate them | "## Your four topics": folder, title, the fact sheet path, angle | batch 1 (`SCRIPTS_BATCH1.md`) |
 | `revise.md` | revise four scripts against the editor's notes | "## Your four folders": folder plus the notes for it | the revision of batch 1 |
+| `animation.md` | write the Remotion composition of three shorts whose script exists, parked in `_parked_compositions/` until the voice exists; cues checked against the beats, type-checked against a stub timeline | "## Your shorts": folder and component name per short | the 9 batch-1/Mashtots compositions (2026-11-29) |
 | `review.md` | an independent, critical review of the whole `03_shorts/` pipeline, findings with IDs X1, X2, ... | nothing | `CODEX_REVIEW.md`, `CODEX_FIXES.md` |
 
 How the sessions were run (Git Bash, in the background; a session takes 10-30 min):
