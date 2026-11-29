@@ -226,3 +226,41 @@ The checker also reports these **existing, still-unapproved labels** outside the
 Existing owner questions remain: crypto **LQ4** terminology; anchoring **S1/S3/S4** terminology and legal wording; GPS **S1–S4** pronunciation and wording; Mashtots **U-ll/U-mm/U-oo** and **O12** pronunciation. Already answered or obsolete questions were removed without inferring new approvals.
 
 No renders, TTS, paid APIs, installs, HTML edits, or `render/` edits were made. Actual voice synchronization and rendered-layout inspection remain untested under those limits.
+
+## Follow-up: CryptoLong hook rewritten concrete and true (third Codex run, 2026-11-29 12:25-12:42)
+
+Updated only [beats.hy.json](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/crypto_long/beats.hy.json:4), [PLAN.md](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/crypto_long/PLAN.md:99), and [CryptoLong.tsx](C:/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/_parked_compositions/CryptoLong.tsx:20).
+
+**New hook**
+
+> Քո հեռախոսը գաղտնիք է ստեղծում։ Կայքի հետ նոր անվտանգ կապի համար բանալի են ստանում՝ բաց թվեր փոխանակելով։ Ինչպե՞ս կարելի է գաղտնիք ստեղծել՝ խոսելով բոլորի աչքի առաջ։
+
+*“Your phone creates a secret. For a new secure connection with a website, they derive a key by exchanging public numbers. How can you create a secret while talking in front of everyone?”*
+
+**Previous hook**
+
+> Քո հեռախոսն ու կայքը կարող են պայմանավորվել գաղտնի բանալու շուրջ, իսկ նրանց զրույցը կարող է լսել ցանկացած մեկը։ Ինչպե՞ս կարելի է գաղտնիք ստեղծել՝ խոսելով բոլորի աչքի առաջ։
+
+The hook describes ordinary new browser connections; it claims neither an observed exchange when this video opened nor a daily frequency. It is 165 characters versus 171 previously. The first sentence is approximately **2.1 seconds at the planning rate**. The final question, pause and other 19 beats are unchanged.
+
+The factual basis, recorded under “Facts (checked)”:
+
+- [RFC 8446 §4.2.9](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.2.9): `psk_ke` forbids a server key share; `psk_dhe_ke` requires both shares. Servers must respect the client’s advertised modes.
+- [BoringSSL source](https://boringssl.googlesource.com/boringssl/+/a003590712db258f80de823b660ee788589c98cf/ssl/extensions.cc#2244): the ordinary TLS 1.3 client path offers only `SSL_PSK_DHE_KE`. [Android’s Conscrypt documentation](https://source.android.com/docs/core/ota/modular-system/conscrypt) confirms BoringSSL’s use in Android TLS and Chrome.
+- [NSS source](https://github.com/mozilla/nss/blob/5c4d26723c7e1e81c024ffcb616631c9f0c7ac87/lib/ssl/tls13exthandle.c#L1202-L1229): offers only `tls13_psk_dh_ke` as a working PSK mode, optionally alongside GREASE.
+- [Apple’s ATS documentation](https://developer.apple.com/documentation/security/preventing-insecure-network-connections): requires ECDHE forward secrecy by default, with configurable exceptions. **I could not verify Apple’s exact PSK-mode offer**, so the plan makes no Apple-only-`psk_dhe_ke` claim.
+
+I rejected “when you opened this video” because [connections can be reused](https://www.rfc-editor.org/rfc/rfc9113.html#section-9.1), “every TLS handshake” because PSK-only exists, and “almost every time” or daily counts because no frequency measurements were established.
+
+Composition cues now use `հեռախոսը`, new `գաղտնիք` occurrence 0, `Կայքի`, new `կապի`, `բանալի`, and `բաց`. `Ինչպե՞ս` remains; the final displayed phrase now follows `բոլորի`. Keys begin forming during the first sentence. Phone/site labels were updated, and a connection label and source line were added.
+
+| Check | Result |
+|---|---|
+| Armenian lint, all 26 script strings, twice | **0 errors, 0 hints** |
+| `plan_script.py crypto_long --ceiling 0` | **PASS**; ~5:01 total estimate |
+| `validate_episode.py crypto_long --stage script` | **PASS** |
+| `check_parked.py CryptoLong --temp-root …/ughegh3_tmp` | **PASS**; 143 cues, 51 strings linted, 0 TypeScript diagnostics |
+
+Logs and temporary files stayed in the specified temporary directory. No renders, TTS, installs or paid calls.
+
+Owner questions: **LQ6:** does «բաց թվեր փոխանակելով» sound natural? Existing **LQ4** remains open for «ժամացույցի թվաբանություն», «բրաուզեր», «վկայական» and «քվանտային համակարգիչ»։

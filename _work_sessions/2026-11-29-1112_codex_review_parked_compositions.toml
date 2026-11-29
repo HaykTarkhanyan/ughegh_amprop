@@ -1,0 +1,24 @@
+title = "Codex review and fixes of the 10 parked compositions and their scripts"
+date = "2026-11-29"
+time = "11:12"
+areas = ["03_shorts/_parked_compositions", "03_shorts/tools/non_essential", "03_shorts/crypto_long", "03_shorts/anchoring_wheel", "03_shorts/gps_einstein", "03_shorts/mashtots", "03_shorts/render/public/areni_shoe", "_knowledge/short_videos"]
+done = [
+  "Codex (gpt-6.1-sol, xhigh) reviewed the 10 compositions written by Codex last night against codex_briefs/animation.md; fixed MontyHall cue timing, AreniShoe crop, Mashtots and CryptoLong overlaps, CryptoLong man-in-the-middle (Eva now sends her own mixture), two Armenian articles",
+  "check_parked.py rewritten by Codex (TypeScript cue parsing, real loader, AST string extraction); Claude restored its logs/ output via runlog.setup",
+  "AreniShoe photos copied into render/public/areni_shoe/ (U22)",
+  "Script fixes U9, U11-U17: crypto_long (Ani's 6 is one route; certificates are signed documents; hook no longer claims a fresh exchange when the video opened), anchoring_wheel «զառերի գումարը», mashtots «Մոտ 405» and notes, gps_einstein note",
+  "CryptoLong hook rewritten concrete and true (Q4): new secure connections use a fresh key exchange (RFC 8446 psk_dhe_ke; BoringSSL and NSS offer only that mode); sources in crypto_long/PLAN.md",
+]
+pending = [
+  "Hayk approves the new on-screen labels (lists in _knowledge/short_videos/codex_review_parked_compositions_2026-11-29.md), including «զառերի գումարը»",
+  "LQ6 in crypto_long/PLAN.md: «բաց թվեր փոխանակելով»; also the hook's second sentence has no stated subject for «բանալի են ստանում»",
+  "The CryptoLong hook frame now shows the source line «TLS 1.3 · RFC 8446 §4.2.9 · BoringSSL / NSS»: keep or simplify",
+  "Voice, timelines and renders of the parked compositions (on hold since Q42)",
+]
+next = ["Owner review of the changed scripts and labels, then the voice step when Hayk gives the go"]
+files = [
+  "_knowledge/short_videos/codex_review_parked_compositions_2026-11-29.md",
+  "03_shorts/tools/non_essential/check_parked.py",
+]
+commits = ["c7c592a", "cbcbf1a", "af682ae", "(this commit: hook)"]
+notes = "Run from a 00_notes Claude session while Claude account 2 was at 83% weekly, so Codex did the reviews and fixes and Claude only checked diffs, reran check_parked and committed. Codex prompts lived in that session's scratchpad (not kept); the reports are in the _knowledge file."

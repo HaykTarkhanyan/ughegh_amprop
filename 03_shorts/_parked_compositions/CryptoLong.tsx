@@ -18,12 +18,14 @@ export const CRYPTO_LONG_FRAMES = Math.ceil((S.duration + TAIL_S) * CRYPTO_LONG_
 // Every narrative change has a literal, checkable prefix. Repeated prefixes have zero-based occurrences.
 const Q = {
   hook: {
-    phone: S.at("hook", "հեռախոսն"),
-    site: S.at("hook", "կայքը"),
-    key: S.at("hook", "բանալու"),
-    eyes: S.at("hook", "լսել"),
+    phone: S.at("hook", "հեռախոսը"),
+    secret: S.at("hook", "գաղտնիք", 0),
+    site: S.at("hook", "Կայքի"),
+    connection: S.at("hook", "կապի"),
+    key: S.at("hook", "բանալի"),
+    eyes: S.at("hook", "բաց"),
     ask: S.at("hook", "Ինչպե՞ս"),
-    open: S.at("hook", "խոսելով"),
+    open: S.at("hook", "բոլորի"),
   },
   old: {
     letter: S.at("old_way", "նամակի"),
@@ -437,7 +439,7 @@ const HookProblem: React.FC = () => {
       <Svg>
         {!old ? (
           <>
-            <PhoneSite t={t} keys={net ? on(t, n.key) : on(t, h.key)} />
+            <PhoneSite t={t} keys={net ? on(t, n.key) : 0.45 * on(t, h.secret) + 0.55 * on(t, h.key)} />
             <Messages t={t} opacity={net ? 1 : 1 - 0.35 * on(t, h.key)} />
             <text x={960} y={350} textAnchor="middle" fontFamily={FONT} fontSize={110} fill={C.orange}>
               ?
@@ -530,8 +532,10 @@ const HookProblem: React.FC = () => {
       </Svg>
       {!old && !net ? (
         <>
-          <T text="հեռախոսը" x={330} y={285} width={300} opacity={on(t, h.phone)} />
-          <T text="կայքը" x={1580} y={285} width={300} opacity={on(t, h.site)} />
+          <Source text="TLS 1.3 · RFC 8446 §4.2.9 · BoringSSL / NSS" />
+          <T text="Քո հեռախոսը" x={330} y={285} width={300} opacity={on(t, h.phone)} />
+          <T text="Կայքի հետ" x={1580} y={285} width={300} opacity={on(t, h.site)} />
+          <T text="նոր անվտանգ կապ" y={650} color={C.orange} opacity={on(t, h.connection)} />
           <T text="Ինչպե՞ս կարելի է գաղտնիք ստեղծել" y={840} size={46} width={1500} opacity={on(t, h.ask)} />
           <T text="բոլորի աչքի առաջ" y={900} color={C.orange} opacity={on(t, h.open)} />
         </>

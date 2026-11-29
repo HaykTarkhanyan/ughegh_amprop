@@ -1,8 +1,9 @@
 [
   {
     "key": "hook",
-    "text": "Քո հեռախոսն ու կայքը կարող են պայմանավորվել գաղտնի բանալու շուրջ, իսկ նրանց զրույցը կարող է լսել ցանկացած մեկը։ Ինչպե՞ս կարելի է գաղտնիք ստեղծել՝ խոսելով բոլորի աչքի առաջ։",
-    "visual": "16:9. Conceptual key agreement, not a claim that opening this video triggered a new handshake. A phone and a server far apart; between them a stream of message cards flying back and forth, all readable, with eyes watching from the edges (an eavesdropper silhouette). A key icon forms on both ends at the same moment. Frame 0 shows the open stream and the question.",
+    "text": "Քո հեռախոսը գաղտնիք է ստեղծում։ Կայքի հետ նոր անվտանգ կապի համար բանալի են ստանում՝ բաց թվեր փոխանակելով։ Ինչպե՞ս կարելի է գաղտնիք ստեղծել՝ խոսելով բոլորի աչքի առաջ։",
+    "screen_small": "TLS 1.3 · RFC 8446 §4.2.9 · BoringSSL / NSS",
+    "visual": "16:9. An ordinary new browser TLS 1.3 connection, not an observed handshake caused by opening this video. Frame 0 shows the phone, server, moving public-exchange cards and a question mark. At գաղտնիք, matching key icons begin forming at both ends; Կայքի labels the server, կապի labels the new secure connection, and բանալի completes the keys. At բաց, eyes appear beside the public key-exchange values (not readable application traffic or a claim that every TLS handshake message is plaintext). Preserve the final question, timed to Ինչպե՞ս and բոլորի. Show the TLS/browser source line; no daily count or every-handshake claim.",
     "pause_after": 1.5
   },
   {

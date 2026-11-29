@@ -7,7 +7,8 @@ The Short stays as it is and links to this video, as the zero-knowledge Short do
 
 ## The idea
 
-A phone and a site can agree on a key while anyone can listen. The video explains how,
+A phone creates a secret: an ordinary new browser TLS 1.3 connection establishes a key by exchanging public
+values. This is a familiar operation, not a measurement of this viewer opening the video. The video explains how,
 twice: first with paint (the intuition), then with real numbers on a clock (the actual mechanism, small enough to
 follow). Then three honest limits: the method was found earlier in secret, it does not stop someone pretending to be
 the other side (hence certificates), and a large quantum computer would break it (hence the new exchanges browsers
@@ -15,7 +16,8 @@ already add). The closing line is the one idea: mixing is easy, unmixing is prac
 
 ## Structure
 
-1. **Hook and problem** (beats 1-3): your phone and a site can agree a secret key in public; couriers and code books worked for
+1. **Hook and problem** (beats 1-3): your phone creates a secret for a new secure browser connection, using public values;
+   couriers and code books worked for
    centuries; the internet has no couriers.
 2. **Paint** (beats 4-10): Ani, Aram, Eva; common yellow, secret red and blue, orange and green cross the line, both
    reach the same brown, Eva cannot unmix. Same story as the Short, with room to breathe.
@@ -31,9 +33,9 @@ already add). The closing line is the one idea: mixing is easy, unmixing is prac
 
 <!-- script:start -->
 
-20 beats, 3,967 characters (4,149 with numbers spelled out): ~280 s of speech, ~5:02 with pauses and the end tail, 18.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+20 beats, 3,961 characters (4,143 with numbers spelled out): ~279 s of speech, ~5:01 with pauses and the end tail, 18.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Քո հեռախոսն ու կայքը կարող են պայմանավորվել գաղտնի բանալու շուրջ, իսկ նրանց զրույցը կարող է լսել ցանկացած մեկը։ Ինչպե՞ս կարելի է գաղտնիք ստեղծել՝ խոսելով բոլորի աչքի առաջ։ *[pause 1.5 s]*
+**1. hook.** Քո հեռախոսը գաղտնիք է ստեղծում։ Կայքի հետ նոր անվտանգ կապի համար բանալի են ստանում՝ բաց թվեր փոխանակելով։ Ինչպե՞ս կարելի է գաղտնիք ստեղծել՝ խոսելով բոլորի աչքի առաջ։ *[pause 1.5 s]*
 
 **2. old_way.** Դարեր շարունակ գաղտնի նամակի համար նախ պետք էր գաղտնի փոխանցել բանալին։ Բանակներն ու բանկերը սուրհանդակներ էին ուղարկում՝ ծածկագրերի գրքերով, և եթե գիրքն ընկնում էր թշնամու ձեռքը, ամեն ինչ սկսվում էր նորից։
 
@@ -75,19 +77,31 @@ already add). The closing line is the one idea: mixing is easy, unmixing is prac
 
 <!-- script:end -->
 
-Armenian lint (2026-11-29): **0 errors, 0 hints** on two final `--style` runs over all `text`, `screen` and `screen_small` strings.
+Armenian lint (2026-11-29, hook follow-up): **0 errors, 0 hints** on two final `--style` runs over all
+26 `text`, `screen` and `screen_small` strings. The hook is 165 characters (was 171); its short first sentence
+is 31 characters, ~2.1 s at the planning rate, not a measured voice timing. The final question, 1.5 s pause and
+other 19 beats are unchanged (compared with the temporary pre-edit copy).
 
-Length: 20 beats, 3,967 characters (4,149 with numbers spelled out): ~280 s of speech, ~5:02 with pauses and the end tail, 18.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+Length: 20 beats, 3,961 characters (4,143 with numbers spelled out): ~279 s of speech, ~5:01 with pauses and the end tail, 18.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 Validation: **PASS**, `tools/validate_episode.py crypto_long --stage script`.
-Parked composition: **PASS**, `tools/non_essential/check_parked.py CryptoLong --temp-root <ughegh2_tmp>`;
-all cues resolve, composition lint has 0 errors, `tsc --noEmit` has 0 diagnostics.
+Parked composition: **PASS**, `tools/non_essential/check_parked.py CryptoLong --temp-root <ughegh3_tmp>`;
+143 cues resolve, composition lint has 0 errors on 51 strings, `tsc --noEmit` has 0 diagnostics.
+The checker's three "new on screen" labels are inherited, untouched labels outside the hook:
+«Եվայի խառնուրդը», «Անիի և Արամի գույնը», «նկարազարդում». All added hook strings are in the narration or
+the hook's source field. Hook cue changes: `հեռախոսն` -> `հեռախոսը`; new `գաղտնիք` occurrence 0;
+`կայքը` -> `Կայքի`; new `կապի`; `բանալու` -> `բանալի`; `լսել` -> `բաց`;
+`Ինչպե՞ս` retained; `խոսելով` -> `բոլորի` for the last displayed phrase.
 Checks ran from `03_shorts/` through a temporary Python launcher, preserving the tool entry points
 and checks while redirecting only `runlog.REPO` to the specified temporary root; bytecode was disabled.
 `plan_script.py` used `--ceiling 0`, its documented long-video setting.
 
 ## Revision (2026-11-29)
 
+- **Hook follow-up to U16:** restore the concrete phone and secret in a short first sentence; scope the next
+  sentence to a new secure connection, retaining the final question verbatim. Check RFC 8446 and browser/phone
+  implementations over the network (sources and limits below), add the on-screen source, and retime the phone,
+  secret, site, connection, key, observer and final-phrase cues. No claim about this video opening or daily frequency.
 - **U15, verified:** Python gives `19**6 % 23 == 8**15 % 23 == 2`. Change the claim that Eva needs
   Ani's 6 to one sufficient route; retain the small-dial demonstration and update its `գտնելն` cue.
 - **U16, verified:** RFC 8446 permits PSK-only; RFC 9113 permits connection reuse. Make the hook a possible
@@ -123,12 +137,29 @@ with Python and the primary RFC sources recorded below; no TLS claim is attribut
 - **"Practically impossible":** for properly chosen large parameters there is no known practical fast classical method
   (Codex X44; RFC 9325, https://www.rfc-editor.org/info/rfc9325/, specifies minimum sizes); the voice says "with
   ordinary computers" and the next beat explains the quantum exception. Wording «գործնականում անհնար»: Hayk, U4.
-- **TLS handshake scope (U16):** TLS 1.3 permits (EC)DHE, PSK-only and PSK with (EC)DHE;
-  `psk_ke` has no server key share. The hook describes possible key agreement, not every handshake or a measured
-  event when this video opened. [RFC 8446 §§2.2, 4.2.9](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.2.9).
-  HTTP/2 connections are persistent and reusable, so a new video request need not create a connection; that is a
-  protocol possibility, not an observation of this viewer.
+- **Hook claim and scope (U16 follow-up, checked 2026-11-29):** a phone and site establish a secret key for an
+  ordinary new secure browser connection using public key-exchange values. This describes routine browser
+  behaviour, not all TLS implementations, a measured event on this viewer's phone, or a frequency estimate.
+  [RFC 8446 §§2, 4.2.8, 4.2.9](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.2.9) permits (EC)DHE,
+  PSK-only and PSK with (EC)DHE. `psk_key_exchange_modes` constrains the server to the client's advertised modes:
+  `psk_ke` forbids a server `key_share`; `psk_dhe_ke` requires both shares, including on resumption.
+  [BoringSSL `ssl/extensions.cc`, `ext_psk_key_exchange_modes_add_clienthello`](https://boringssl.googlesource.com/boringssl/+/a003590712db258f80de823b660ee788589c98cf/ssl/extensions.cc#2244)
+  advertises only `SSL_PSK_DHE_KE` in the ordinary TLS 1.3 path; its server parser accepts only that PSK mode.
+  [Android's official Conscrypt documentation](https://source.android.com/docs/core/ota/modular-system/conscrypt)
+  identifies BoringSSL as its TLS library and as used by Chrome. This grounds the phone example in deployed stacks.
+  [NSS `lib/ssl/tls13exthandle.c`, `tls13_ClientSendPskModesXtn`](https://github.com/mozilla/nss/blob/5c4d26723c7e1e81c024ffcb616631c9f0c7ac87/lib/ssl/tls13exthandle.c#L1202-L1229)
+  likewise advertises only `tls13_psk_dh_ke` as a working mode; optional GREASE adds a dummy value, not `psk_ke`.
+  [Apple's ATS requirements](https://developer.apple.com/documentation/security/preventing-insecure-network-connections)
+  require ECDHE forward secrecy by default, but allow exceptions. This does **not** establish Apple's exact TLS 1.3
+  PSK-mode offer; no Apple-only-`psk_dhe_ke` claim is made. These are implementation/default checks, not a census
+  of browser versions or connections. Public values mean the key-establishment exchange, not decrypted site content
+  or an entirely plaintext TLS handshake. The later quantum beat still covers hybrid exchanges.
+  HTTP/2 connections can be reused, so a new video request need not create a connection:
   [RFC 9113 §9.1](https://www.rfc-editor.org/rfc/rfc9113.html#section-9.1).
+  Rejected: "when you opened this video" (connection reuse); "every TLS handshake" (PSK-only is allowed);
+  "almost every time" and daily counts (no measurements). The short present-tense opening states the ordinary
+  operation, not that an exchange is happening at this exact moment. Source snapshots and the original hook are
+  saved outside the repository in the task's `ughegh3_tmp` directory.
 - **Man in the middle and certificates (U17):** an X.509 certificate is a signed record containing subject,
   issuer, public key and validity information; its signature is a field, not the certificate itself.
   [RFC 5280 §§4.1, 4.1.1.3](https://www.rfc-editor.org/rfc/rfc5280.html#section-4.1).
@@ -147,7 +178,7 @@ with Python and the primary RFC sources recorded below; no TLS claim is attribut
 
 | Beat | Claim (as voiced) | Source | Kind | Checked |
 |---|---|---|---|---|
-| hook | a phone and a site can agree a key over a public network | [RFC 8446 §4.2.9](https://www.rfc-editor.org/rfc/rfc8446.html#section-4.2.9); [RFC 9113 §9.1](https://www.rfc-editor.org/rfc/rfc9113.html#section-9.1) | protocol possibility | checked 2026-11-29; PSK-only and connection reuse preclude a universal opening claim |
+| hook | your phone creates a secret for an ordinary new secure browser connection using public exchange values | RFC 8446 §§2, 4.2.8-4.2.9; BoringSSL and NSS functions, Android Conscrypt and Apple ATS links above; RFC 9113 §9.1 | protocol and implementation/default behaviour | checked over the network 2026-11-29; no observed opening event, universal TLS claim or frequency estimate; Apple's PSK-mode offer unverified |
 | old_way | couriers and code books; a captured book meant starting again | general history of cryptography | story | general knowledge, no source recorded |
 | name | mathematicians showed it is possible | Diffie & Hellman 1976, https://doi.org/10.1109/TIT.1976.1055638 | data | DOI checked in OpenAlex |
 | final, eve | same brown on both sides; Eva gets a yellower mix | paint analogy | analogy | labelled as an analogy in beat 11 |
@@ -160,6 +191,10 @@ with Python and the primary RFC sources recorded below; no TLS claim is attribut
 
 ## Visuals (16:9)
 
+- **Hook** (beat 1): public-exchange cards and the phone are visible immediately; matching keys begin forming
+  on the first «գաղտնիք» and complete on «բանալի». The server label follows «Կայքի», the connection label
+  «կապի», and the observer eyes «բաց». Keep the question; reveal its last phrase on «բոլորի». Source line:
+  `TLS 1.3 · RFC 8446 §4.2.9 · BoringSSL / NSS`. No simulated page opening or daily counter.
 - **Paint** (beats 5-10): reuse the Short's paint design at 16:9: two workbenches, Eva on a raised stand in the
   middle, cans crossing an open line; swirling mixes; the showcase is the two browns settling to the same colour.
 - **Clock** (beats 11-13): a clean dial; the 12-hour example, then a 23-hour dial with the jump trail of 5's powers.
@@ -191,6 +226,9 @@ with Python and the primary RFC sources recorded below; no TLS claim is attribut
 
 - **LQ4, terms:** «ժամացույցի թվաբանություն» for modular arithmetic, «բրաուզեր» (or «դիտարկիչ»), «վկայական»,
   «քվանտային համակարգիչ»: natural in your mouth?
+- **LQ6, hook wording:** does «բաց թվեր փոխանակելով» sound natural for exchanging public key-exchange values?
+  The style glossary has no matching cryptographic term; this is new plain-language wording, not a recorded
+  owner-approved term. It preserves the public/secret puzzle without saying the site's content is readable.
 
 ## Source check (2026-11-27, `../../_knowledge/short_videos/fact_sources_2026-11-26.md`)
 
