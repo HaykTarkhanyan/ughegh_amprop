@@ -155,8 +155,10 @@ const Cases: React.FC<{ t: number }> = ({ t }) => {
           </g> : <g opacity={on(t, Q.reveal)}>
             <path d={`M ${prize === 1 ? 585 : 415} ${y + 18} v 92`} stroke={C.blue} strokeWidth={8} opacity={0.65} />
             <Arrow x1={668} y1={y + 55} x2={790} y2={y + 55} p={paths[prize]} />
-            <Prize x={826} y={y + 55} k={0.55} />
-            <path d={`M 870 ${y + 45} l 16 18 l 30 -34`} stroke={C.orange} strokeWidth={6} fill="none" />
+            <g opacity={on(t, Q.win)}>
+              <Prize x={826} y={y + 55} k={0.55} />
+              <path d={`M 870 ${y + 45} l 16 18 l 30 -34`} stroke={C.orange} strokeWidth={6} fill="none" />
+            </g>
           </g>}
           {counting ? <circle cx={141} cy={y + 55} r={10} fill={prize === 0 ? C.red : C.orange} opacity={on(t, Q.wrong)} /> : null}
           {prize === 0 ? <g opacity={on(t, Q.stayOdds)}>

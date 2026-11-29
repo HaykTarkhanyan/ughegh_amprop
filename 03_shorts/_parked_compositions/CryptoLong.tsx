@@ -530,7 +530,7 @@ const HookProblem: React.FC = () => {
       </Svg>
       {!old && !net ? (
         <>
-          <T text="հեռախոսն" x={330} y={285} width={300} opacity={on(t, h.phone)} />
+          <T text="հեռախոսը" x={330} y={285} width={300} opacity={on(t, h.phone)} />
           <T text="կայքը" x={1580} y={285} width={300} opacity={on(t, h.site)} />
           <T text="Ինչպե՞ս կարելի է գաղտնիք ստեղծել" y={840} size={46} width={1500} opacity={on(t, h.ask)} />
           <T text="բոլորի աչքի առաջ" y={900} color={C.orange} opacity={on(t, h.open)} />
@@ -1003,8 +1003,8 @@ const ExchangePart: React.FC = () => {
     <Backdrop>
       <Svg>
         <Benches />
-        <Person x={340} y={315} name="Անի" color={P.red} opacity={backwards ? 0.3 : 1} />
-        <Person x={1580} y={315} name="Արամ" color={P.blue} opacity={backwards ? 0.3 : 1} />
+        <Person x={340} y={250} name="Անի" color={P.red} opacity={backwards ? 0.3 : 1} />
+        <Person x={1580} y={250} name="Արամ" color={P.blue} opacity={backwards ? 0.3 : 1} />
         <Person x={960} y={205} name="Եվա" color={C.dim} eye opacity={backwards ? on(t, b.eva) : 1} />
         {!backwards ? (
           <>
@@ -1261,6 +1261,10 @@ const MiddleAttack: React.FC<{ t: number }> = ({ t }) => {
     reveal = on(t, q.reveal);
   const swapL = on(t, q.fakeAram, 1),
     swapR = on(t, q.fakeAni, 1);
+  // Eva contributes her own private pigment to BOTH replacements. Relaying the original orange/green would
+  // leave Ani and Aram with their original shared secret, which Eva still could not compute.
+  const replacement = blend(P.yellow, C.khaki, 0.6);
+  const leftSecret = blend(P.orange, C.khaki, 0.45), rightSecret = blend(P.green, C.khaki, 0.45);
   return (
     <>
       <Svg>
@@ -1271,13 +1275,13 @@ const MiddleAttack: React.FC<{ t: number }> = ({ t }) => {
         <path d="M 500 620 H 1420" stroke={C.grey} strokeWidth={4} strokeDasharray="12 9" />
         <Can x={lerp(540, 840, swapL)} y={620 - 70 * Math.sin(swapL * Math.PI)} color={P.orange} />
         <Can x={lerp(1380, 1080, swapR)} y={620 + 70 * Math.sin(swapR * Math.PI)} color={P.green} />
-        <Can x={lerp(850, 530, swapL)} y={690} color={P.green} opacity={swapL} />
-        <Can x={lerp(1070, 1390, swapR)} y={690} color={P.orange} opacity={swapR} />
+        <Can x={lerp(850, 530, swapL)} y={690} color={replacement} opacity={swapL} />
+        <Can x={lerp(1070, 1390, swapR)} y={690} color={replacement} opacity={swapR} />
         {[
-          { x: 340, color: P.brown },
-          { x: 820, color: P.brown },
-          { x: 1100, color: P.muddy },
-          { x: 1580, color: P.muddy },
+          { x: 340, color: leftSecret },
+          { x: 820, color: leftSecret },
+          { x: 1100, color: rightSecret },
+          { x: 1580, color: rightSecret },
         ].map(({ x, color }) => (
           <g key={x} opacity={on(t, q.checks)}>
             <Blob x={x} y={800} r={43} color={color} t={t} />
@@ -1285,8 +1289,8 @@ const MiddleAttack: React.FC<{ t: number }> = ({ t }) => {
           </g>
         ))}
         <path d="M 930 745 L 990 855 M 990 745 L 930 855" stroke={C.red} strokeWidth={8} opacity={reveal} />
-        <Arrow x1={440} x2={840} y={820} color={P.brown} opacity={reveal} />
-        <Arrow x1={1480} x2={1080} y={820} color={P.muddy} opacity={reveal} />
+        <Arrow x1={440} x2={840} y={820} color={leftSecret} opacity={reveal} />
+        <Arrow x1={1480} x2={1080} y={820} color={rightSecret} opacity={reveal} />
       </Svg>
       <T text="«Արամ»" x={790} y={490} width={260} color={P.blue} opacity={on(t, q.fakeAram)} />
       <T text="«Անի»" x={1130} y={490} width={260} color={P.red} opacity={on(t, q.fakeAni)} />

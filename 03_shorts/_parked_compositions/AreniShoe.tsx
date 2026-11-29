@@ -43,7 +43,9 @@ const ShoePhoto: React.FC<{ x: number; y: number; w: number; h: number; move?: n
   const crop = { x: 32, y: 710, w: 500, h: 1160 };
   const scale = Math.min(w / crop.w, h / crop.h) * (1 + move * 0.025);
   return <div style={{ position: "absolute", left: x, top: y, width: w, height: h, overflow: "hidden", borderRadius: 24, opacity, background: C.ink }}>
-    <Img src={staticFile("areni_shoe/shoe.jpg")} style={{ position: "absolute", width: 1245 * scale, height: 2400 * scale, maxWidth: "none", left: (w - crop.w * scale) / 2 - crop.x * scale, top: (h - crop.h * scale) / 2 - crop.y * scale }} />
+    <div style={{ position: "absolute", left: (w - crop.w * scale) / 2, top: (h - crop.h * scale) / 2, width: crop.w * scale, height: crop.h * scale, overflow: "hidden" }}>
+      <Img src={staticFile("areni_shoe/shoe.jpg")} style={{ position: "absolute", width: 1245 * scale, height: 2400 * scale, maxWidth: "none", left: -crop.x * scale, top: -crop.y * scale }} />
+    </div>
   </div>;
 };
 

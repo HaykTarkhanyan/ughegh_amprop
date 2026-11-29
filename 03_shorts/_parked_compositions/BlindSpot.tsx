@@ -168,7 +168,7 @@ const Filling: React.FC<{ t: number }> = ({ t }) => {
       <Tag text={closed ? "աջ աչքդ փակ էր" : "2 աչքով"} x={520} y={370} size={40} opacity={two} />
       <div style={{ position: "absolute", left: 250, top: 435, opacity: two }}><EyeIcon size={120} color={C.blue} /></div>
       <div style={{ position: "absolute", left: 250, top: 515, opacity: two * other }}><EyeIcon size={120} closed={closed} color={closed ? C.grey : C.orange} /></div>
-      <Tag text="մյուս աչքն" x={700} y={570} width={330} size={32} color={closed ? C.dim : C.orange} opacity={other} />
+      <Tag text="մյուս աչքը" x={700} y={570} width={330} size={32} color={closed ? C.dim : C.orange} opacity={other} />
       <Tag text="շրջապատի պատկերով" x={520} y={750} size={36} color={C.orange} opacity={ramp(t, Q.fill, 0.4)} />
       <Tag text="1 աչքով" x={520} y={980} size={34} opacity={ramp(t, Q.one, 0.35)} />
     </>

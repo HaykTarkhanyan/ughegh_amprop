@@ -75,10 +75,10 @@ const Challenge: React.FC<{ t: number; answer: boolean }> = ({ t, answer }) => {
       {["ν", "κ", "α", "β", "γ", "δ"].map((l, i) => <Tile key={l} letter={l} x={215 + i * 130} y={850} color={C.dim} opacity={on(t, Q.greek)} size={52} />)}
       <circle cx={lerp(180, 900, progress(t, answer ? "no_letters" : "challenge"))} cy={760} r={9} fill={C.orange} />
     </Svg>
-    <Text text="մեկ հնչյուն · մեկ տառ" y={1035} size={36} opacity={on(t, Q.one) * (answer ? 1 - on(t, Q.mashtots) : 1)} />
+    <Text text="մեկ հնչյուն · մեկ տառ" y={1035} size={36} opacity={on(t, Q.one) * (answer ? 1 - on(t, Q.fail) : 1)} />
     <Text text="ճ" x={400} w={150} y={1035} size={64} color={C.red} opacity={answer ? on(t, Q.ch) : 0} />
     <Text text="ղ" x={680} w={150} y={1035} size={64} color={C.red} opacity={answer ? on(t, Q.gh) : 0} />
-    <Text text="Մաշտոց" y={300} size={40} color={C.orange} opacity={answer ? on(t, Q.mashtots) : 0} />
+    <Text text="Մաշտոց" y={220} size={40} color={C.orange} opacity={answer ? on(t, Q.mashtots) : 0} />
     <Text text="Չի ստացվի" y={700} size={36} color={C.red} opacity={answer ? on(t, Q.fail) : 0} />
   </>;
 };
