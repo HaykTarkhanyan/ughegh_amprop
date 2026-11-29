@@ -23,6 +23,9 @@ Labels linted (0 errors); the cue words (`S.at(...)`) are not yet checked agains
 | BlindSpot.tsx | blind_spot/ | Codex 2026-11-29; new: «լույսի ազդանշան չկա» |
 | Microwave.tsx | microwave/ | Codex 2026-11-29; new: wavelength / frequency labels, «մոդելավորում», «նկարազարդում» |
 | GpsEinstein.tsx | gps_einstein/ | Codex 2026-11-29; new: 10 labels (metres per microsecond, «Շարժում՝ դանդաղ», «չուղղված ժամացույց», ...) |
+| LeapYears.tsx | leap_years/ | Codex 2026-11-29; new: 9 labels («նահանջ տարի», «Մոտ 10 օր · հենակետ՝ Նիկիայի ժողով», computed minutes/seconds per year, ...) |
+| AreniShoe.tsx | areni_shoe/ | Codex 2026-11-29; photos in areni_shoe/assets (shoe CC BY 2.5, cave CC BY 3.0, credits.json); new: 13 labels (eyelet pairs, «վերակազմություն», «Արենի-1 · Վայոց ձոր», ...) |
+| Mashtots.tsx | mashtots/ | Codex 2026-11-29; the plan had only "Visuals", Codex drafted the showcase (Greek and Armenian letter rows, the letters Greek lacks, the numeral rows); new: 34 strings, mostly single letters; the voice says 405, the screen «մոտ 405» (the facts give 404-406) |
 
 The 2026-11-29 rows passed `python tools/non_essential/check_parked.py <Comp>`: every cue matches exactly one word of
 its beat (as `timeline.ts` will check), every Armenian string lints with 0 errors, and `tsc --noEmit` passes on a
