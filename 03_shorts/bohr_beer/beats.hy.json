@@ -1,0 +1,73 @@
+[
+  {
+    "key": "hook",
+    "text": "Գարեջուր՝ գիտության համա՞ր։ Բորի անվճար գարեջուրն իրական էր։ Հայտնի խողովակն է առասպել։",
+    "screen": "Գարեջուր՝ գիտության համա՞ր",
+    "visual": "A beer bottle and an atom-like science emblem are visible from frame one. Reveal a drawn Bohr portrait on his name; only on the word pipe introduce a red dashed pipe stamped myth. Illustration label persists."
+  },
+  {
+    "key": "scientist",
+    "text": "Նիլս Բորը դանիացի ֆիզիկոս էր։ Ատոմի կառուցվածքի մասին նրա աշխատանքը Նոբելյան մրցանակի արժանացավ։ Բայց այս պատմության հետաքրքիր մասը մրցանակը չէ։ Գարեջրի գործարանն էր աջակցում գիտնականին։",
+    "screen_small": "Նոբելյան մրցանակ՝ 1922 · Բորի դասախոսությունը",
+    "visual": "Keep the portrait as a bridge, then draw an atom schematic at atom, a medal at prize, and brewery support at the final sentence. The atom is a historical schematic, not a literal modern atom."
+  },
+  {
+    "key": "residence",
+    "text": "1930-ականներին Բորի ընտանիքը բնակվեց Կարլսբերգի պատվավոր տանը։ Գործարանի հիմնադրի կտակով այդ տունը նախատեսված էր գիտությամբ, գրականությամբ կամ արվեստով աչքի ընկած մարդու համար։ Բորն այնտեղ ցմահ ապրելու իրավունք ստացավ, ոչ թե տան սեփականությունը։",
+    "screen": "Ցմահ ապրելու իրավունք",
+    "screen_small": "Ֆին Օսերուդ · Կարլսբերգ հիմնադրամ, 2016",
+    "visual": "Draw an honorary villa, a bequest scroll and science/book/art symbols as named. A key moves toward the family on lifetime right; a deed is crossed only on ownership. No exact move-in date is shown."
+  },
+  {
+    "key": "benefit",
+    "text": "Իսկ գարեջո՞ւրը։ Բորի արխիվի տնօրեն Քրիստիան Յոասի խոսքով՝ նա անվճար գարեջուր ստանալու իրավունք ուներ։ Այն բերում էին շշերով, արկղերով ու տակառներով։ Այսինքն՝ իսկական արտոնություն, սովորական առաքում։",
+    "screen": "Անվճար գարեջուր",
+    "screen_small": "Քրիստիան Յոաս · ՎայնՓեյր, 2020",
+    "pause_after": 1.5,
+    "visual": "Show an archive document immediately; build the upper delivery route from brewery to villa with bottles, a crate and a keg appearing at their words. A dotted moving delivery arrow is schematic; hold for inspection."
+  },
+  {
+    "key": "legend",
+    "text": "Առասպելը փոխում է առաքման ձևը։ Իբր գործարանից ուղիղ Բորի տուն գարեջրի խողովակ էր անցնում։ Յոասն այդ մանրուքը հստակ հերքում է։ Խողովակ չի եղել, ասում է նա։ Տունն ու գարեջրի արտոնությունը մնում են իրական։",
+    "screen": "Խողովակ՝ առասպել",
+    "screen_small": "Քրիստիան Յոաս · ՎայնՓեյր, 2020",
+    "pause_after": 1,
+    "visual": "Keep the supported upper route. At supposedly, preview a lower dashed route labelled myth; extend the pipe only when pipe is spoken, cross it at denies. Keep the villa and delivered beer lit."
+  },
+  {
+    "key": "compare",
+    "text": "Նայի՛ր՝ ի՞նչը փոխվեց։ Տունը մնաց, անվճար գարեջուրն էլ մնաց։ Բայց արկղերի փոխարեն հայտնվեց խողովակ։ Մի փոքր փոփոխություն, ու արդեն բոլորովին ուրիշ պատկեր ես հիշում՝ ծորակից հոսող գարեջուր։",
+    "screen": "Ի՞նչը փոխվեց",
+    "pause_after": 3,
+    "visual": "Showcase: both delivery routes share the same brewery and home. Highlight the unchanged house and beer on their words; move a magnifier from the real crate to the red myth pipe, then draw the imagined tap at tap. Ask viewers to locate the changed detail during the longest pause."
+  },
+  {
+    "key": "limits",
+    "text": "Արդյո՞ք ամեն ինչի մասին նույն վստահությամբ գիտենք։ Տան պատմությունը հիմնադրամն է նկարագրում։ Գարեջրի առաքման ու խողովակի մասին այստեղ հենվում ենք արխիվի տնօրենի հրապարակված բացատրության վրա։ Առաքման մատյան չենք ստուգել։ Սա տնօրենի բացատրությունն է։",
+    "screen": "Ի՞նչ աղբյուր ունենք",
+    "screen_small": "Հիմնադրամի պատմություն · Յոասի բացատրություն",
+    "visual": "Keep the villa with its bequest document, add a separate attributed archive statement for beer and pipe. Show an uninspected ledger with a question mark only on ledger; do not imply absence of records. End with the two actual source documents."
+  },
+  {
+    "key": "retelling",
+    "text": "Խողովակի տարբերակը հասել է նաև հայտնի լրատվամիջոցներ։ Հանճար, գարեջուր, անսովոր պարգև։ Գուցե հենց այս հիշվող պատկերն է օգնում պատմությանը տարածվել։ Բայց նույն պատմությունը կրկնող հոդվածները դեռ անկախ հաստատումներ չեն։",
+    "screen": "Կրկնելը դեռ հաստատել չէ",
+    "screen_small": "Ֆորբս, 2012 · Գարդիան, 2013",
+    "pause_after": 1.5,
+    "visual": "Draw generic article cards copying the same small myth pipe, not independent evidence checks. Link them with one continuous chain. The appeal explanation is framed as an editorial possibility, not a psychology result."
+  },
+  {
+    "key": "yerevan",
+    "text": "Եթե երևանցի ընկերդ սա ուղարկի քեզ, կարող ես մի պահ կանգ առնել։ Հետաքրքիր պատմության մեջ ո՞ր մասն է փաստաթղթով հաստատված, ո՞ր մասը՝ մեկի պատմածը։ Եվ ո՞ր մասն է այնքան լավը, որ ուզում ես ճիշտ լինի։",
+    "screen": "Մի պահ կանգ առ",
+    "pause_after": 1.5,
+    "visual": "An explicitly hypothetical phone message with a drawn Yerevan skyline, then a magnifier isolates the pipe detail from the whole article. Reuse evidence icons; this is an application, not an Armenian historical claim."
+  },
+  {
+    "key": "close",
+    "text": "Պատմության մի մասի ճշտությունը մյուս մասը չի ապացուցում։ Մինչև հաջորդին ուղարկելը հարցրու՝ որտեղի՞ց գիտենք այս մանրուքը։",
+    "screen": "Որտեղի՞ց գիտենք այս մանրուքը",
+    "pause_after": 1.5,
+    "visual": "Return to the magnifier over the pipe, beside the surviving home and bottle. Reveal the spoken closing question word-timed; settle completely before the last silent hold. No recap card."
+  }
+]

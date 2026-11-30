@@ -1,0 +1,13 @@
+[
+  ["01_hook", "hook", "Բորի", 1.0],
+  ["02_scientist", "scientist", "Նոբելյան", 1.0],
+  ["03_residence", "residence", "սեփականությունը", 0.4],
+  ["04_delivery", "benefit", "առաքում", 0.5],
+  ["05_denial", "legend", "հերքում", 0.7],
+  ["06_showcase", "compare", "ծորակից", 1.0],
+  ["07_evidence", "limits", "մատյան", 0.35],
+  ["08_articles", "retelling", "անկախ", 0.6],
+  ["09_yerevan", "yerevan", "ուզում", 0.6],
+  ["10_close", "close", "մանրուքը", 1.0],
+  ["11_article_bridge", "retelling", "Խողովակի", 0.35]
+]

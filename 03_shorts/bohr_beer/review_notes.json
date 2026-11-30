@@ -1,0 +1,18 @@
+{
+  "title": "Ուղեղ Ամպրոպ · Բորի գարեջուրը",
+  "intro": "Draft for Hayk: 9:16 Armenian, 2:19.60. The home was a lifetime honorary residence. Free beer deliveries are reported by the Bohr Archive director; the direct pipeline is the legend. Voice: 10 calls, $0.02964 estimated from the ledger. All art is original code and labelled as illustration. Please review pronunciation, word sync and B1–B4 below.",
+  "questions": [
+    {"id": "B1", "text": "Is «պատվավոր տուն» / «ցմահ ապրելու իրավունք» clear and natural for the residence arrangement?"},
+    {"id": "B2", "text": "Check «Կարլսբերգ», «Քրիստիան Յոաս», and source-line «Ֆին Օսերուդ», «ՎայնՓեյր». Please also listen for word-caption and animation timing."},
+    {"id": "B3", "text": "Keep the tentative explanation «Գուցե հենց այս հիշվող պատկերն է օգնում պատմությանը տարածվել» and the hypothetical Yerevan friend?"},
+    {"id": "B4", "text": "Approve the new on-screen labels «նկարազարդում», «օրինակ»?"}
+  ],
+  "sources": [
+    {"label": "Carlsberg Foundation — Aaserud's residence history (2016)", "url": "https://www.carlsbergfondet.dk/viden/niels-bohr-og-carlsbergfondet/"},
+    {"label": "Niels Bohr Archive historians — Pors & Aaserud (2009), pp. 69–70", "url": "https://nba-old.nbi.dk/Physical_Tourist_Copenhagen.pdf"},
+    {"label": "Christian Joas's published correction — VinePair (2020)", "url": "https://vinepair.com/articles/carlsberg-niels-bohr-beer-pipeline/"},
+    {"label": "Nobel's original Bohr lecture (1922)", "url": "https://www.nobelprize.org/uploads/2018/06/bohr-lecture.pdf"}
+  ],
+  "limits": "The 1931/1932 institutional disagreement is preserved in the fact sheet; the voice uses the decade. No original beer ledger or plumbing drawing was inspected. The automated timing check tests pause consistency; no independently listened word checkpoints were marked. No paid transcription or AI review was run.",
+  "fixes": "Rerouted the myth pipe around the factory/home labels, restored its dash pattern, separated the closing question from the illustration tag, revealed that question word by word, made the magnifier transparent enough to show the pipe, spaced the Yerevan message border, kept a pipe bridge visible before the article cards, separated the gift icon from the last card, and merged three rapid caption pages into readable groups. The first contact sheet exposed right-edge art entering the Shorts button area: tightened all scenes to the safe width, wrapped source lines at 30 px, kept main labels at least 30.6 px, removed the footer from the description area, and inspected all 11 revised stills again before replacing the draft."
+}
