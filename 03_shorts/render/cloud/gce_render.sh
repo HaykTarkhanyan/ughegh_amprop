@@ -2,7 +2,8 @@
 # GCE startup script: full-quality renders of Remotion compositions on a throwaway VM (gcp-compute skill; DECISIONS #30).
 # First used 2026-12-04 for the zero-knowledge long video and Short. Runs as root at boot; keep the file LF-only.
 #
-# Metadata the launcher sets: bucket=<bucket>, comps=<Composition ids, comma-separated>, out=<folder in the bucket>.
+# Metadata the launcher sets: bucket=<bucket>, comps=<Composition ids joined with +>, out=<folder in the bucket>.
+# (Not commas: gcloud splits --metadata on commas, and its ^:^ delimiter escape breaks under cmd.exe.)
 # The bucket holds code.tar.gz (git archive of 03_shorts/render at the commit to render) and the narration WAVs that
 # git ignores, under public/<short>/ (uploaded next to it, MD5-checked before the launch).
 # Results: gs://<bucket>/<out>/videos/<Comp>.mp4 and <Comp>.log, plus job.log. The VM powers off on any exit;
@@ -72,6 +73,6 @@ render() {
   return $rc
 }
 fails=0
-for c in ${COMPS//,/ }; do render $c || fails=$((fails + 1)); done
+for c in ${COMPS//+/ }; do render $c || fails=$((fails + 1)); done
 echo "==== all done, $fails failed ===="
 exit $fails
