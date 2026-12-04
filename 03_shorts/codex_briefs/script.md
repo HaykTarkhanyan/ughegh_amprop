@@ -1,7 +1,7 @@
 You are the scriptwriter for «Ուղեղ Ամպրոպ», an Armenian educational channel of vertical short videos (YouTube Shorts, Reels, TikTok). Write four new scripts with their plans, ready for the owner's review. Work carefully: these go to a native-speaking owner who checks every word and every fact.
 
 ## Read first (all in this repository, current directory)
-- `03_shorts/README.md`: the brief and the **Script rules** section (hook in 3 seconds, one idea plus one extension, source line, doubt beat, pauses 8-12 s, closing, voice rules: no Latin letters in the spoken text, numbers as digits, honesty tags, one local anchor). Follow every rule.
+- `03_shorts/README.md`: the brief and the **Script rules** section (hook in 3 seconds, one idea plus one extension, source line, doubt beat, pauses only where the viewer has a real task, closing, voice rules: no Latin letters in the spoken text, numbers as digits, honesty tags, one local anchor). Follow every rule.
 - `03_shorts/ARMENIAN_DECISIONS.md`: project wording decisions (they override the style guide; U1: the viewer is addressed in the singular «դու»).
 - Two finished examples, for format, tone and depth: `03_shorts/yawning/PLAN.md` + `03_shorts/yawning/beats.hy.json`, and `03_shorts/petrov/PLAN.md` + `03_shorts/petrov/beats.hy.json`. Match their structure, not their content.
 - `03_shorts/TOPIC_PLAN.md`: the topic entries and the section "Fact-checked: all 46", which lists hooks that must be reworded and the solid local anchors.

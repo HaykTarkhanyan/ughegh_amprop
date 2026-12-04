@@ -28,8 +28,8 @@ best possible strategy needs about 5.2 guesses on average, and Mastermind grew o
 - **The example:** secret 1023 from `tools/non_essential/bulls_cows_example.py` (opening 1234 and 5678, then minimax
   guesses that fit every answer). Chosen because guess 2 gets nothing, which gives the one clean deduction a Short
   has room for. Its full game: 1234 1B2C (216 left), 5678 0B0C (72), 0124 1B2C (12), 0213 1B3C (1), 1023 4B0C.
-- **One pause** (4 s, beat `second`): the viewer scores 5678 against the visible secret. The README asks for 8-12 s
-  of pauses; this script has 4 s plus the beat ends. A second pause ("score 0124") is possible if Hayk wants more.
+- **One pause** (4 s, beat `second`): the viewer scores 5678 against the visible secret. No other pause: the old
+  8-12 s target was struck (Hayk, 2026-12-04, DECISIONS #32).
 - **No local anchor yet** (README rule: one per script). Options: a secret with meaning, or a line on playing it on
   school notebooks here, if Hayk can confirm that from experience.
 - **Icons:** Twemoji cow 1f404 and bull 1f402 (15.1.0, as in the Idiot Brain decks); one Commons photo of a

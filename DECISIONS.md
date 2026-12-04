@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 32. Shorts get a pause only where the viewer has a real task; the 8-12 s target is struck
+
+- **Date / status:** 2026-12-04, active; supersedes the pause rule from FABLE_REVIEW_2 F222 in `03_shorts/README.md`
+- **Decision:** a script gets a `pause_after` only where the viewer does something in it (scores a guess, chooses, counts); there is no target total. README "Script rules" and the Codex briefs `revise.md` and `script.md` say so.
+- **Why:** Hayk, 2026-12-04, asked about the 8-12 s rule while reviewing the Bulls and Cows Short: "What shorts rule? Why would we have such pauses?", then chose to strike it. It came from a model reviewer (F222), not from him, and it pushed scripts to add silence for its own sake (padding to 8 s in decoy_popcorn, 9.5 s in luggage_wheels and mashtots).
+- **Alternatives rejected:** keeping 8-12 s as a soft target (still invites padding); no pauses at all (the viewer's turn in Bulls and Cows, scoring 5678 in 4 s, is the point of that beat).
+- **What would change this:** retention data from real uploads showing that paused moments hold viewers better than the same Short without them.
+
 ## 31. Shorts captions: measured and drawn at 68 px, up to three lines growing down from y 1190
 
 - **Date / status:** 2026-12-04, active

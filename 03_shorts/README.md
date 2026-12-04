@@ -26,8 +26,8 @@ that led here: `../_knowledge/short_videos/lit_review.md`.
 - **Years and researchers' names on the source line** (`screen_small`), in the voice only when the date is the point.
 - **Doubt beat:** only about a claim this video made, after one solid thing, ending on what is known. Never tell a
   story only to take it back (F223).
-- **Pauses:** 8-12 s per script as `pause_after`, the longest on the showcase; let the viewer do something in them
-  (choose, count, read along) (F222).
+- **Pauses:** only where the viewer has a real task (score, choose, count), as `pause_after`; no target length.
+  F222's "8-12 s per script" was struck on 2026-12-04 (Hayk: "Why would we have such pauses?"; DECISIONS #32).
 - **Closing:** one closing beat, no summary card, no «Այնպես որ,»; the voice says the closing screen line (F226);
   vary the frame, "not A, but B" only where it is the idea (F225).
 - **Voice:** no Latin in the voice (English words on screen, voiced in Armenian letters); numbers as digits in the
