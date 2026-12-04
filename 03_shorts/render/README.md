@@ -13,7 +13,7 @@ stays in `../bakeoff/remotion/` as a record.
 | Preview in the browser | `npm run dev` (Remotion Studio) | |
 | One still | `npx remotion still src/index.ts ZkWaldo out/stills/x.png --frame=300` | ~40-60 s (bundles first) |
 | Review draft (until Hayk approves the video) | `npx remotion render src/index.ts ZkLong out/drafts/zero_knowledge/ZkLong_vN_draft.mp4 --scale=0.5 --image-format=jpeg --crf=23 --x264-preset=veryfast --concurrency=4` | half resolution, fast; see the log next to it |
-| Final (approved video) | `npx remotion render src/index.ts ZkLong out/final/ZkLong.mp4` (PNG frames, crf 16, slow preset from `remotion.config.ts`), on a 12-vCPU GCP VM (gcp-compute skill) | laptop: ~3 frames/s with 2 workers, ~50 min for the 5-min long video |
+| Final (approved video) | `npx remotion render src/index.ts ZkLong out/final/ZkLong.mp4` (PNG frames, crf 16, slow preset from `remotion.config.ts`), on a GCP VM: `cloud/gce_render.sh` (see below) | laptop: ~3 frames/s with 2 workers, ~50 min for the 5-min long video |
 
 `out/` is gitignored (renders are regenerated from code).
 
@@ -59,3 +59,19 @@ cross marks, the eye icon, the halving bar); `src/theme.ts` the colours, the Arm
   with HTTP 429 and asks for thumbnails). Credits: `public/cards/credits.json`.
 - Everything else (crowd, people, the hidden character, card back, balls, sheet) is drawn in code. The hidden
   character is our own design, not the Where's Waldo character.
+
+## Final renders on GCP (`cloud/gce_render.sh`, gcp-compute skill)
+
+Trial account (eabaxtimail, credit only), bucket `gs://ughegh-render-313180` (europe-west1), quota 16 vCPUs. Per run:
+
+1. Commit, then `git archive --format=tar.gz -o <scratch>/code.tar.gz HEAD 03_shorts/render`; upload it as
+   `$B/code.tar.gz` and each git-ignored narration as `$B/public/<short>/narration_<build>.wav`; compare MD5s
+   (local vs `storage objects describe ... md5_hash`) before the launch.
+2. `gcloud compute instances create <name> --zone europe-west1-b --machine-type c2d-highcpu-16 --image-family debian-12
+   --image-project debian-cloud --boot-disk-size 30GB --scopes storage-rw,logging-write
+   --metadata bucket=ughegh-render-313180,comps=ZkLong+ZkShort,out=<folder>
+   --metadata-from-file 'startup-script=C:\...\cloud\gce_render.sh' --max-run-duration 2h --instance-termination-action DELETE`
+   (compositions joined with `+`: gcloud splits metadata on commas).
+3. Watch `get-serial-port-output <name> | grep ====` (a progress line a minute); results land in
+   `$B/<folder>/videos/<Comp>.mp4`; download, check MD5, delete the VM if it is TERMINATED.
+

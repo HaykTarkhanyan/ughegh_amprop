@@ -37,8 +37,8 @@ nproc
 free -g | head -2
 apt-get update -qq
 # Chrome Headless Shell libraries (remotion.dev/docs/miscellaneous/linux-dependencies, Debian) and fonts for the
-# glyphs Noto Sans Armenian lacks (≠ → ▶; Windows takes them from its system fonts, a bare Debian has none)
-apt-get install -y -qq xz-utils fonts-dejavu-core fonts-noto-core libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev \
+# glyphs Noto Sans Armenian lacks (≠ → ▶; Windows takes them from its system fonts, a bare Debian has none); libatomic1 for the Node 26 binary (missing on the image: 'libatomic.so.1: cannot open shared object file', 2026-12-04)
+apt-get install -y -qq xz-utils libatomic1 fonts-dejavu-core fonts-noto-core libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev \
   libasound2 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libpango-1.0-0 libcairo2 libcups2 \
   libatk-bridge2.0-0 > /dev/null
 echo "==== apt done $(date -u +%H:%M:%S) ===="
