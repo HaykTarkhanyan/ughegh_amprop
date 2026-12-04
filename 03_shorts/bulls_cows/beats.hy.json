@@ -9,13 +9,13 @@
     "key": "secret",
     "text": "Թիվը քառանիշ է, և բոլոր թվանշանները տարբեր են։ Զրոն էլ կարելի է, նույնիսկ սկզբում։",
     "screen": "4 տարբեր թվանշան",
-    "visual": "The cards flip briefly to show valid examples (0827, 4196) with an orange tick, then 1123 with the repeated 1s marked red and a red cross. Back to face down."
+    "visual": "The cards flip to 4196 with an orange tick («Թիվը»), to 1123 with the repeated 1s marked red and a red cross («բոլոր»), then to 0827 with the leading 0 marked orange and a tick («Զրոն»)."
   },
   {
     "key": "score",
     "text": "Դու ասում ես քո տարբերակը, ընկերդ պատասխանում է։ Ճիշտ թվանշանը ճիշտ տեղում՝ ցուլիկ է։ Ճիշտ թվանշանը սխալ տեղում՝ կովիկ։ Բայց ընկերդ ասում է միայն քանակը, ոչ թե որ թվանշաններն են։",
     "screen": "ճիշտ տեղում՝ ցուլիկ, սխալ տեղում՝ կովիկ",
-    "visual": "Two legend rows: bull icon + a digit in the right slot (arrow straight down), cow icon + a digit that exists but sits in another slot (curved arrow to its true slot). On the last sentence the per-digit arrows vanish and only the counts remain (e.g. 1 bull, 2 cows)."
+    "visual": "Secret 4196 (eye icon) above the guess 4712: the 4 gets the ox badge and «ճիշտ տեղում՝ ցուլիկ», the 1 the cow badge with a curved arrow to its true slot and «սխալ տեղում՝ կովիկ», 7 and 2 go grey. On «Բայց» the board dims and only the answer 1 ox, 1 cow stays, with «միայն քանակը»."
   },
   {
     "key": "win",
