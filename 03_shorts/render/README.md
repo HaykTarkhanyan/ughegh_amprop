@@ -62,6 +62,8 @@ cross marks, the eye icon, the halving bar); `src/theme.ts` the colours, the Arm
 
 ## Final renders on GCP (`cloud/gce_render.sh`, gcp-compute skill)
 
+**Glyphs missing from Noto Sans Armenian render differently on the VM:** the system fallback on Debian drew ≠ thin and slanted into the next word (2026-12-04); the ZK takeaways now use the drawn `NotEqual` (`src/zk/common.tsx`). CryptoPaint, MapProjection and OwnVoice still type ≠: switch them before their finals. ▶ and → matched.
+
 Trial account (eabaxtimail, credit only), bucket `gs://ughegh-render-313180` (europe-west1), quota 16 vCPUs. Per run:
 
 1. Commit, then `git archive --format=tar.gz -o <scratch>/code.tar.gz HEAD 03_shorts/render`; upload it as

@@ -8,7 +8,7 @@ import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import TL from "../data/zero_knowledge_short.json";
 import { C, FONT, easeInOut, lerp, pop, ramp } from "../theme";
-import { Backdrop, CheckMark } from "./common";
+import { Backdrop, CheckMark, NotEqual } from "./common";
 import { Blur, CaseCard, Envelope, Phone, Row } from "./Story";
 import { PortraitCaptions } from "../series/captions";
 import { loadTimeline } from "./timeline";
@@ -141,7 +141,7 @@ const Takeaway9: React.FC<{ dur: number; ptr: number }> = ({ dur, ptr }) => {
         <path d="M 370 400 Q 530 310 690 400" fill="none" stroke={C.ink} strokeWidth="5" strokeDasharray="12 12" opacity={line} />
       </svg>
       <div style={{ position: "absolute", left: 120, width: 768, top: 530, textAlign: "center", fontFamily: FONT, fontSize: 88, fontWeight: 900, color: C.ink, lineHeight: 1.15, opacity: ramp(t, 0.75, 0.5) }}>{/* after the glide, which crosses this area */}
-        Ապացուցել<br /><span style={{ color: C.orange }}>≠</span><br />բացահայտել
+        Ապացուցել<br /><NotEqual size={88} color={C.orange} /><br />բացահայտել
       </div>
       <div style={{ position: "absolute", left: 120, width: 768, top: 880, display: "flex", justifyContent: "center", opacity: ramp(t, ptr, 0.4), transform: `scale(${Math.min(1, pop(t, ptr, 10, 0.5))})` }}>
         <div style={{ padding: "16px 34px", borderRadius: 40, background: C.orange, fontFamily: FONT, fontSize: 38, fontWeight: 800, color: C.bg }}>▶ երկար տեսանյութ</div>

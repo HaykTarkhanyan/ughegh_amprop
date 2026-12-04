@@ -5,7 +5,7 @@
 import React from "react";
 import { random, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT, easeInOut, lerp, pop, ramp } from "../theme";
-import { Backdrop, CheckMark, CrossMark, FaceKind, FunFace } from "./common";
+import { Backdrop, CheckMark, CrossMark, FaceKind, FunFace, NotEqual } from "./common";
 
 export type Marks = Record<string, number>;
 type SceneProps = { dur?: number; m?: Marks };
@@ -396,7 +396,7 @@ export const TakeawayScene: React.FC<SceneProps> = ({ dur = 7, m }) => {
         <path d="M 830 300 Q 980 220 1120 300" fill="none" stroke={C.ink} strokeWidth="5" strokeDasharray="12 12" strokeDashoffset={0} opacity={line} />
       </svg>
       <div style={{ position: "absolute", left: 0, right: 0, top: 520, textAlign: "center", fontFamily: FONT, fontSize: 110, fontWeight: 900, color: C.ink, opacity: ramp(t, 0.3, 0.6) }}>
-        Ապացուցել <span style={{ color: C.orange }}>≠</span> բացահայտել
+        Ապացուցել <NotEqual size={110} color={C.orange} /> բացահայտել
       </div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 740, textAlign: "center", fontFamily: FONT, fontSize: 44, fontWeight: 700, color: C.khaki, opacity: ramp(t, more, 0.5), transform: `translateY(${(1 - ramp(t, more, 0.5)) * 12}px)` }}>
         ↓ հղումները՝ նկարագրության մեջ
