@@ -2,7 +2,7 @@
 // gets the series captions, timeline checks and render settings). Hayk's review of the v2 render (2026-12-04): the
 // reveal shows thousands of broken fridges and only a few survivors; the old-songs beat is a "time sieve"; the
 // dropouts beat shows Jobs and Gates themselves (Commons photos, credits in pilot_survivorship/assets/credits.json).
-// The title (the Armenian name of the bias) is still the old one and waits for Hayk's wording (ARMENIAN_DECISIONS O13).
+// The name of the bias is Hayk's «Փրկվածի մոլորություն» (style guide A85), not the earlier «Վերապրողի սխալ».
 import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Easing, Img, interpolate, random, Sequence, staticFile } from "remotion";
@@ -26,7 +26,7 @@ const L = {
   zoo: "ԶԻԼ սառնարան, Երևանի կենդանաբանական այգի",
   factory: "ԶԻԼ-ի գործարանը, Մոսկվա, 1966",
   modern: "5 տարի",
-  title: "Վերապրողի սխալ", // O13: Hayk will give the correct Armenian name
+  title: "Փրկվածի մոլորություն", // Hayk, 2026-12-04 (style guide A85; O13 closed)
   titleEn: "survivorship bias",
   illustration: "նկարազարդում",
   wald: "Աբրահամ Վալդ",

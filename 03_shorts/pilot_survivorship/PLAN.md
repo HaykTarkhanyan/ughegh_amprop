@@ -4,7 +4,8 @@
 
 - **P1:** the reveal says thousands of fridges broke and only a few survived: «Մի շտապիր։ Հազարավոր սառնարաններ վաղուց
   փչացել ու աղբանոցում են։ Տեսնում ենք միայն մի քանիսը, որոնք ողջ են մնացել։»; ~230 tiny fridges, all but four fall.
-- **P2:** «Վերապրողի սխալ» is the wrong name; waiting for Hayk's term (ARMENIAN_DECISIONS O13). No render until then.
+- **P2:** «Վերապրողի սխալ» was the wrong name; Hayk's term is «փրկվածի մոլորություն» (2026-12-04, style guide A85): the name beat
+  says «Սա կոչվում է փրկվածի մոլորություն։», the title card «Փրկվածի մոլորություն».
 - **P3:** the old-songs beat starts «Նույնն է, երբ ասում ենք, որ հին ժամանակներում երաժշտությունն ավելի լավն էր։» and is
   animated as a time sieve: the 1980 pile shakes, grey records fall through «ժամանակ», gold ones stay; today's pile keeps
   «լավն էլ, վատն էլ».

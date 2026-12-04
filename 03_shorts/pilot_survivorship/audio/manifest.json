@@ -13,20 +13,20 @@
       "seconds": 7.4
     },
     "reveal": {
-      "text": "Մի շտապիր։ Հազարավոր սառնարաններ վաղուց փչացել ու աղբանոցում են։ Տեսնում ենք միայն մի քանիսը, որոնք ողջ են մնացել։",
-      "file": "reveal.wav",
-      "seconds": 7.31,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
-    },
-    "name": {
       "voice": "Sadaltager",
       "model": "gemini-3.8-flash-tts",
       "style": "",
-      "text": "Սա կոչվում է վերապրողի սխալ։",
+      "text": "Մի շտապիր։ Հազարավոր սառնարաններ վաղուց փչացել ու աղբանոցում են։ Տեսնում ենք միայն մի քանիսը, որոնք ողջ են մնացել։",
+      "file": "reveal.wav",
+      "seconds": 7.31
+    },
+    "name": {
+      "text": "Սա կոչվում է փրկվածի մոլորություն։",
       "file": "name.wav",
-      "seconds": 2.6
+      "seconds": 3.17,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
     },
     "wald": {
       "voice": "Sadaltager",
@@ -45,36 +45,36 @@
       "seconds": 8.88
     },
     "more": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Նույնն է, երբ ասում ենք, որ հին ժամանակներում երաժշտությունն ավելի լավն էր։ Վատ երգերը վաղուց մոռացվել են, լավերն են մնացել։ Իսկ «պապս ամբողջ կյանքում ծխել է ու ապրել իննսուն տարի» պատմությունը լսում ենք, որովհետև վաղ մահացածները ոչինչ չեն պատմում։",
       "file": "more.wav",
-      "seconds": 16.23,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 16.23
     },
     "dropouts": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Սթիվ Ջոբսն ու Բիլ Գեյթսը թողել են համալսարանն ու հարստացել։ Բայց համալսարանը թողած ու չհարստացած հազարավոր մարդկանց մասին ոչ ոք գիրք չի գրում։",
       "file": "dropouts.wav",
-      "seconds": 10.22,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 10.22
     },
     "lesson": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Երբ լսում ես հաջողության պատմություն, հարցրու՝ իսկ քանի՞ հոգի փորձեց, ու չստացվեց։",
       "file": "lesson.wav",
-      "seconds": 6.45,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 6.45
     },
     "outro": {
-      "text": "Հա, գուցե սովետական սառնարաններն իսկապես ամուր էին։ Բայց հարցը միշտ նույնն է՝ իսկ ի՞նչ ինֆորմացիա կա, որ մեզ չի հասել։",
-      "file": "outro.wav",
-      "seconds": 8.46,
       "voice": "Sadaltager",
       "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "style": "",
+      "text": "Հա, գուցե սովետական սառնարաններն իսկապես ամուր էին։ Բայց հարցը միշտ նույնն է՝ իսկ ի՞նչ ինֆորմացիա կա, որ մեզ չի հասել։",
+      "file": "outro.wav",
+      "seconds": 8.46
     }
   }
 }

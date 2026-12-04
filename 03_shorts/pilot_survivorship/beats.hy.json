@@ -12,8 +12,8 @@
   },
   {
     "key": "name",
-    "text": "Սա կոչվում է վերապրողի սխալ։",
-    "screen": "Վերապրողի սխալ",
+    "text": "Սա կոչվում է փրկվածի մոլորություն։",
+    "screen": "Փրկվածի մոլորություն",
     "screen_small": "survivorship bias",
     "visual": "Title card, big text."
   },

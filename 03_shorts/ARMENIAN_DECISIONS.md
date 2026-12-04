@@ -29,8 +29,10 @@ Each question keeps its ID (O2, O3, ...) until it is answered; the U-ids in brac
 - **O11:** **«Միայն թե «ոչ»-ն էլ է տեղեկություն»** in the zero-knowledge gossip close: natural?
 - **O12:** **How the voice reads «ճ»-ի / «ղ»-ի** in `mashtots` (letter names or sounds): check in the voice test before paying
     for the full script.
-- **O13:** **The Armenian name of survivorship bias.** «Վերապրողի սխալ» (the `pilot_survivorship` title card and
-   name beat) is wrong (Hayk, 2026-12-04); he will give the correct term. Nothing of that video renders until then.
+
+## Answered elsewhere
+
+- **O13** (survivorship bias): «փրկվածի մոլորություն», Hayk 2026-12-04; a general term, so it is recorded in the style guide as A85, not here.
 
 ## Not errors (from the Codex review, so they do not come back as "fixes")
 
