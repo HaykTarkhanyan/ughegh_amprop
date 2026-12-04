@@ -28,3 +28,19 @@ next = [
 files = ["03_shorts/render/src/zk/Balls.tsx", "03_shorts/render/src/zk/Short.tsx", "03_shorts/render/src/zk/Story.tsx", "03_shorts/render/src/zk/Waldo.tsx", "03_shorts/render/src/zk/common.tsx", "03_shorts/render/src/series/Survivorship.tsx", "03_shorts/render/src/series/captions.tsx", "03_shorts/render/remotion.config.ts", "03_shorts/tools/build_timeline.py", "03_shorts/tools/non_essential/review_draft.py"]
 commits = ["12e03e4 ZK review rounds, render quality and speed, survivorship pilot moved to render/"]
 notes = "CONVENTIONS.md, DECISIONS.md and DEFERRED_TODO.md carried uncommitted Power of Habit edits from 2026-10-27; only this session's blocks were staged (byte-exact, the files are CRLF in the repo), the rest is left as it was."
+
+[[later]]
+when = "2026-12-04 09:30 - 10:00"
+done = [
+  "Full-quality finals of the ZK long video and Short on GCP (Hayk: 'Lets do long vid render on vm rn', Q11: and the Short): bucket gs://ughegh-render-313180, startup script render/cloud/gce_render.sh, c2d-highcpu-16; long 192 s, Short 38 s; files render/out/final/ZkLong.mp4 (77.5 MB) and ZkShort.mp4 (30.2 MB), MD5-checked; review page render/out/final/review_zk_finals.html",
+  "Two VM fixes: libatomic1 for Node 26; ≠ drawn as SVG (NotEqual) because the Debian font fallback drew it thin into the next word (learning 0958)",
+  "Survivorship: Hayk's term «փրկվածի մոլորություն» (style guide A85, O13 closed), name beat re-voiced, review render v3 opened",
+  "Spend: 3 VMs, about 14 VM-minutes of c2d-highcpu-16 (~$0.66/h, from the Nov price of the 32-vCPU size): ~$0.15 of trial credit; TTS $0.0007",
+]
+pending = [
+  "Hayk: check the two finals (page above) and the survivorship v3 draft",
+  "Accounts (PUBLISHING.md steps 1-6) and tools/publish.py: still queued",
+  "CryptoPaint, MapProjection, OwnVoice: switch the typed ≠ to NotEqual before their finals",
+  "Bucket gs://ughegh-render-313180 stays for future finals; empty it before the trial credit ends (19 Feb 2027)",
+]
+
