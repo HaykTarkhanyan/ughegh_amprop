@@ -15,6 +15,7 @@ Maintained and reusable, but not needed to make an episode. Run everything from 
 | `clip_loudness.py` | Loudness and peak of every narration clip per short, to see the spread between beats. |
 | `transcribe_check.py` | Gemini transcribes TTS clips verbatim, to catch words the voice mangles. Paid (~$0.001 per clip, logged in `gemini_ledger.csv`). |
 | `music_mix.py` | Mixes candidate music tracks under a narration (one gain per track) for an audition page. |
+| `bulls_cows_example.py` | The bulls_cows Short's example game (each guess, its bulls and cows, candidates left) and `--search` for other secrets. Rerun if the example or the opening changes; the numbers on screen must match it. Added 2026-12-04. |
 | `music_research.py` | Reads saved Bandcamp album and Google Drive folder pages, prints a page's visible text, profiles track loudness every 10 s. Used in the music search (`_knowledge/short_videos/music_research_2026-11-27.md`). |
 
 ## History

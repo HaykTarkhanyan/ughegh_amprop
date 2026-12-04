@@ -1,0 +1,64 @@
+[
+  {
+    "key": "hook",
+    "text": "Ընկերդ թիվ է մտապահել։ Քո խնդիրը՝ գուշակել այն հնարավորինս քիչ փորձով։ Սա «Կովիկներ ու ցուլիկներ» խաղն է։",
+    "screen": "Կովիկներ ու ցուլիկներ",
+    "visual": "From frame 0, four face-down digit cards with a question mark on each. On the name, a cow icon and a bull icon (Twemoji 1f404 and 1f402) hop in on either side of the title."
+  },
+  {
+    "key": "secret",
+    "text": "Թիվը քառանիշ է, և բոլոր թվանշանները տարբեր են։ Զրոն էլ կարելի է, նույնիսկ սկզբում։",
+    "screen": "4 տարբեր թվանշան",
+    "visual": "The cards flip briefly to show valid examples (0827, 4196) with an orange tick, then 1123 with the repeated 1s marked red and a red cross. Back to face down."
+  },
+  {
+    "key": "score",
+    "text": "Դու ասում ես քո տարբերակը, ընկերդ պատասխանում է։ Ճիշտ թվանշանը ճիշտ տեղում՝ ցուլիկ է։ Ճիշտ թվանշանը սխալ տեղում՝ կովիկ։ Բայց ընկերդ ասում է միայն քանակը, ոչ թե որ թվանշաններն են։",
+    "screen": "ճիշտ տեղում՝ ցուլիկ, սխալ տեղում՝ կովիկ",
+    "visual": "Two legend rows: bull icon + a digit in the right slot (arrow straight down), cow icon + a digit that exists but sits in another slot (curved arrow to its true slot). On the last sentence the per-digit arrows vanish and only the counts remain (e.g. 1 bull, 2 cows)."
+  },
+  {
+    "key": "win",
+    "text": "Խաղը շարունակվում է, մինչև բոլոր 4 թվանշանները ճիշտ տեղերում լինեն՝ 4 ցուլիկ։ Հետո դերերը փոխվում են, և հաղթում է նա, ով ավելի քիչ փորձով գուշակեց։",
+    "screen": "4 ցուլիկ՝ հաղթանակ",
+    "visual": "A row of four bull icons lights up. Then two player avatars swap seats; two small tallies (5 vs 7 guesses) and the lower one gets the orange crown."
+  },
+  {
+    "key": "first",
+    "text": "Ահա մի խաղ։ Գաղտնի թիվը՝ մեկ, զրո, երկու, երեք։ Մենք այն տեսնում ենք, գուշակողը՝ ոչ։ Առաջին փորձը՝ մեկ, երկու, երեք, չորս։ Մեկն իր տեղում է՝ 1 ցուլիկ։ Երկուսն ու երեքը կան, բայց ուրիշ տեղերում՝ 2 կովիկ։",
+    "screen": "1234 → 1 ցուլիկ, 2 կովիկ",
+    "visual": "The secret 1023 sits in a corner card labelled with an eye (only the viewer sees it). The guess row 1234 appears under it; the 1 gets a bull badge, the 2 and the 3 get cow badges with curved arrows to their true slots, the 4 fades. The answer chips (1 bull, 2 cows) slide into the row's right end and stay for the rest of the game."
+  },
+  {
+    "key": "second",
+    "text": "Երկրորդ փորձը՝ հինգ, վեց, յոթ, ութ։ Կանգնեցրու և հաշվիր՝ քանի՞ ցուլիկ, քանի՞ կովիկ։",
+    "screen": "5678 → ?",
+    "visual": "Row 2 shows 5678 with an empty answer slot and a pulsing question mark; the secret card stays visible. Hold for the whole pause with no hint.",
+    "pause_after": 4
+  },
+  {
+    "key": "nothing",
+    "text": "Ո՛չ ցուլիկ կա, ո՛չ կովիկ։ Սա էլ է օգտակար՝ հինգից ութ թվանշանները դուրս են։ Իսկ առաջին փորձում 3 թվանշան կար, ուրեմն չորրորդը կա՛մ ինն է, կա՛մ զրո։",
+    "screen": "5678 → 0, 0",
+    "visual": "Row 2 gets the chips 0 bulls, 0 cows. A digit strip 0-9 below the board: 5, 6, 7, 8 cross out. Then 1, 2, 3, 4 glow as 'three of these'; 9 and 0 get an orange 'one of these' bracket."
+  },
+  {
+    "key": "narrow",
+    "text": "Յուրաքանչյուր պատասխանից հետո հնարավոր թվերը քչանում են։ Սկզբում դրանք 5040 են, երկու փորձից հետո՝ 72, երրորդից հետո՝ 12, չորրորդից հետո՝ ընդամենը մեկը։ Հինգերորդ փորձը՝ 4 ցուլիկ։",
+    "screen": "5040 → 72 → 12 → 1",
+    "visual": "A big counter beside the board: 5040, then 72 (after rows 1-2), then rows 3 and 4 appear (0124 → 1 bull 2 cows, 0213 → 1 bull 3 cows) and the counter drops to 12 and 1. Row 5, 1023, gets four bull badges; the secret card flips to match. All numbers from tools/non_essential/bulls_cows_example.py."
+  },
+  {
+    "key": "fact",
+    "text": "Մեր գուշակողին պետք եղավ 5 փորձ։ Իսկ լավագույն հնարավոր ռազմավարությամբ էլ միջինում պետք է մոտ 5,2 փորձ, և ապացուցված է, որ ավելի լավը չկա։ Այս հին խաղից է ծնվել նաև «Մաստերմայնդը»՝ թվանշանների փոխարեն գույներով։",
+    "screen": "լավագույն ռազմավարություն՝ միջինում 5,2 փորձ",
+    "screen_small": "Tanaka, 1996; Mastermind: Meirowitz, 1970",
+    "visual": "A bar: 'our game' 5 guesses next to 'best possible, average' 5.2 (orange). Then a Mastermind board photo (Wikimedia Commons, credit in assets/credits.json) slides in with coloured pegs replacing digits."
+  },
+  {
+    "key": "close",
+    "text": "Հիմա քո հերթն է՝ մի թիվ մտապահիր և խաղա ընկերոջդ հետ։",
+    "screen": "Քո հերթն է",
+    "visual": "Four fresh face-down cards with question marks, the cow and bull icons on either side; the screen line stays to the end."
+  }
+]
