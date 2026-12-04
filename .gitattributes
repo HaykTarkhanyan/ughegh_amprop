@@ -1,0 +1,2 @@
+# shell scripts run on Linux VMs (03_shorts/render/cloud): keep LF on checkout
+*.sh text eol=lf
