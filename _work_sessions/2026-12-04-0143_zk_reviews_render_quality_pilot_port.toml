@@ -21,6 +21,7 @@ pending = [
 ]
 next = [
   "Tomorrow (Hayk: 'tmrw we do full render'; queued for the 2026-12-05 aziz briefing): set up the GCP render VM, then full-quality renders of ZkShort (captions at y 1190) and ZkLong",
+  "Tomorrow too (Hayk, 03:22): the accounts are not set up (no PUBLISHING.md step recorded, no ughegh/amprop/tiktok/instagram key in key_info, no tools/publish.py); Hayk does steps 1-6, Claude makes the profile picture, banner, Armenian bios, then tools/publish.py (Meta, YouTube)",
   "When Hayk sends the term: update the name beat + L.title, TTS name, build_timeline + sync, stills, review render",
   "When Hayk approves a video: set up the GCP render VM and render the final there",
 ]
