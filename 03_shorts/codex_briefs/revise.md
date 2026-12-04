@@ -2,7 +2,7 @@ You are the scriptwriter for «Ուղեղ Ամպրոպ», an Armenian educationa
 
 ## Read first (current directory = the repository)
 - `03_shorts/SCRIPTS_BATCH1.md`: the editor's notes, one bullet per script, and the terms questions at the end. Address every point for your four folders.
-- `03_shorts/README.md`, section **Script rules**: the hook must carry the claim or the puzzle in the first 3 seconds, first sentence short; one idea plus one extension; years and names on the source line (`screen_small`); one doubt beat, only about a claim this video made, ending on what is known; pauses 8-12 s where the viewer does something; one closing beat that the voice says; no Latin letters in the voice; one local anchor, best inside the idea.
+- `03_shorts/README.md`, section **Script rules**: the hook must carry the claim or the puzzle in the first 3 seconds, first sentence short; one idea plus one extension; years and names on the source line (`screen_small`); one doubt beat, only about a claim this video made, ending on what is known; a pause only where the viewer has a real task; one closing beat that the voice says; no Latin letters in the voice; one local anchor, best inside the idea.
 - `03_shorts/ARMENIAN_DECISIONS.md` (U1: singular «դու») and the style guide `~/.claude/skills/armenian-style-guide/SKILL.md` with its references; lint: `python ~/.claude/skills/armenian-style-guide/scripts/lint_armenian.py --style <file.txt>`.
 - Each folder's current `beats.hy.json` and `PLAN.md`, and its fact sheet in `_knowledge/short_videos/` (named below).
 
