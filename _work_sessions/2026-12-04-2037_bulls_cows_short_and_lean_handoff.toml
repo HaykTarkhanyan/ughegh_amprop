@@ -1,0 +1,27 @@
+title = "Bulls and Cows Short drafted (script, composition, 5 of 10 clips); the Lean / RH video moved to sample_problems_qysu"
+date = "2026-12-04"
+time = "20:37"
+areas = ["03_shorts/bulls_cows", "03_shorts/_parked_compositions", "03_shorts/render/public/bulls_cows", "03_shorts/tools/non_essential"]
+
+done = [
+  "Lean / Riemann hypothesis long video: researched (Alpöge + Claude, 20 Nov 2026, Lean FRO statement), designed, Codex-reviewed; at Hayk's request everything lives in sample_problems_qysu (lean_riemann/, _knowledge/lean_riemann_facts.md, DECISIONS #38, _claude_inbox note); nothing of it stays here",
+  "Bulls and Cows: Hayk's brief (no intro, icons, rules, one example, a fact at the end), Q5 vertical Short, Q6 name «Կովիկներ ու ցուլիկներ» (style guide A86, pushed)",
+  "Script bulls_cows/beats.hy.json: 10 beats, 1,388 characters, ~1:44 estimated, lint 0 errors, validate OK; example secret 1023 from tools/non_essential/bulls_cows_example.py (1234, 5678, 0124, 0213, 1023; 5040 -> 216 -> 72 -> 12 -> 1)",
+  "Closing fact checked on Tanaka's page: 5040 secrets, 26,274 guesses in total, average 5.213, proved minimal (1996); Mastermind (1970, Meirowitz) grew out of the game; a 'never more than 7' claim found unsupported, not used",
+  "Composition _parked_compositions/BullsCows.tsx (Intro, Legend, Win, Board with the counter and digit strip, Fact with the Mastermind photo, Close); check_parked: 32 cues, 0 lint errors, tsc clean",
+  "Assets: Twemoji 15.1.0 ox 1f402 and cow 1f404 in render/public/bulls_cows/, Commons CC0 'Mastermind game pieces' (credits.json, 900 px JPEG for the render)",
+  "TTS: 5 of 10 clips (hook, secret, score, win, first), $0.0127; then GEMINI_API_KEY and GEMINI_API_KEY_VOICE both hit the daily quota (retry delay ~10.9 h); GEMINI_API_KEY_QARAKUSI is invalid (API_KEY_INVALID)",
+]
+pending = [
+  "TTS for the other 5 beats (second, nothing, narrow, fact, close) after the quota resets (~09:00), about $0.012",
+  "Hayk has not read the script yet ('Haven't checked but if it's just 2 cents then create the vid')",
+  "Hayk's call: strike the README 'pauses 8-12 s' rule (F222)? He asked 'What shorts rule? Why would we have such pauses?'",
+  "GEMINI_API_KEY_QARAKUSI in 00_notes/.secrets/api_keys.env is invalid: Hayk to fix or remove",
+]
+next = [
+  "python tools/tts_gemini.py beats bulls_cows/beats.hy.json bulls_cows/audio (default key after the reset), build_timeline.py bulls_cows, check_sync.py, render/sync_short.py bulls_cows",
+  "Move _parked_compositions/BullsCows.tsx to render/src/series/, register BullsCows (BC_FPS, BC_FRAMES, 1080 x 1920) in render/src/Root.tsx, tsc, stills (tools/non_essential/stills.py), review draft at half resolution, review page (review_draft.py)",
+]
+files = ["03_shorts/bulls_cows/beats.hy.json", "03_shorts/bulls_cows/PLAN.md", "03_shorts/_parked_compositions/BullsCows.tsx", "03_shorts/tools/non_essential/bulls_cows_example.py", "03_shorts/render/public/bulls_cows/"]
+commits = ["8873a35 script, plan, example tool", "0e162b5 parked composition, icons, photo, 5 clips"]
+notes = "Codex review of the Lean design: gpt-6.1-sol xhigh with --search, ~236k tokens, 25 findings all verified and applied (in qysu). The first example-game search ran >3 min (minimax recomputed per secret); cached per answer history it took 29 s."
