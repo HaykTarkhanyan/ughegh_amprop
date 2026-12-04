@@ -1,0 +1,61 @@
+[
+  {
+    "key": "water",
+    "text": "Ջրի առաջին բաժակը՝ ի՜նչ հաճույք։ Ծարավ ես, խմում ես, ու թեթևանում ես։ Հաջորդ բաժակն էլ կարող է հաճելի լինել։ Բայց երբ ծարավդ անցնում է, նույնքան ջուրն արդեն կարող է պակաս հաճույք տալ։",
+    "screen": "օրինակ",
+    "screen_small": "Սաքեր և ուրիշներ, 2014",
+    "visual": "Water from frame one: three equal cups beside a thirsty face. Each cup tips only when named; qualitative relief halos become smaller as thirst subsides. Example label, no measured scores or recommended intake."
+  },
+  {
+    "key": "name",
+    "text": "Սա նվազող հատույցի գաղափարն է՝ նույնից ավելացնում ես, բայց ամեն հավելումից ավելի քիչ ես ստանում։ Ջրի դեպքում ավելի ճշգրիտ անունն է նվազող սահմանային օգտակարություն։ Նվազում է հաջորդ բաժակից ստացած հավելյալ հաճույքը։",
+    "screen": "Նվազող հատույց",
+    "screen_small": "Գրինլոու և ուրիշներ, 2022",
+    "visual": "Keep the cups in view. Successive qualitative relief rings gather around the face; highlight only the extra ring from the active cup, then introduce the general and specific names at their spoken words. No graph or numeric utility units."
+  },
+  {
+    "key": "turn",
+    "text": "Իսկ կարո՞ղ է անհաջող փորձն էլ ժամանակի հետ պակաս ցավեցնել։ Նայում ես հանրության առաջ վստահ խոսող մարդուն ու մտածում՝ երևի երբեք չի շփոթվում։ Գուցե նա էլ է բառերը մոռացել, հետո սովորել շարունակել։",
+    "screen": "Կարո՞ղ է պակաս ցավեցնել",
+    "visual": "Showcase transition: the last cup rim becomes a microphone. A hypothetical speaker with a red worry ripple loses a word; a blank speech stroke becomes a continuing stroke on the word continue. Mark the scene as an example. No claim about this person's real biography."
+  },
+  {
+    "key": "distinction",
+    "text": "Բայց այստեղ ջրի օրինակը միայն նմանություն է։ Հոգեբանության մեջ խոսքը վարժվելու ու սովորելու մասին է։ Կարող ես սովորել, որ սխալից հետո էլ կհաղթահարես իրավիճակը։ Դրա համար պարտադիր չէ, որ վախդ ամեն փորձից պակասի։",
+    "screen": "Վարժվել ու սովորել",
+    "screen_small": "Քրասք և ուրիշներ, 2014",
+    "visual": "Cups move aside; keep the same speaker and microphone. Imagined disaster separates from the actual recoverable mistake. The red fear ripple stays visible while an orange route continues past the missing word. Do not draw a falling failure-pain curve."
+  },
+  {
+    "key": "evidence",
+    "text": "Հանրության առաջ խոսելու վախի վերաբերյալ փորձերում հոգեբանական միջամտությունները, այդ թվում՝ վախեցնող իրավիճակներին մոտենալու վարժությունները, օգնել են։ Դա չի ապացուցում, թե վստահ մարդիկ անպայման շատ անհաջող փորձեր են ունեցել։",
+    "screen": "Վարժությունները կարող են օգնել",
+    "screen_small": "Էբրահիմի և ուրիշներ, 2019",
+    "visual": "Keep the speaker rehearsing with a small audience, then expand the audience as an illustrative practice setting. Show a drawn research paper with an unnumbered comparison symbol, not fabricated patient counts or effect-size bars. Return focus to the individual on the limitation."
+  },
+  {
+    "key": "doubt",
+    "text": "Միայն անհաջողությունները կուտակելը միշտ չէ, որ վստահություն է տալիս։ Դրանք կարող են նաև կոտրել վստահությունդ։ Հաջող փորձերն ու դժվարությունը հաղթահարելն էլ են կարևոր։ Հաջորդ սխալը գուցե պակաս ցավեցնի, բայց դա խոստում չէ։",
+    "screen": "Ամեն սխալ պարտադիր չի օգնում",
+    "screen_small": "Բանդուրա, 1977",
+    "visual": "A stack of crossed-out speech strokes tilts and stops; the speaker does not automatically brighten. Replace accumulation with a repaired speech path and a completed modest speaking task. End on learning and mastery, not guaranteed shrinking pain."
+  },
+  {
+    "key": "practice",
+    "text": "Օրինակ՝ ընտանեկան սեղանի շուրջ կենաց ասելն է քեզ վախեցնում։ Սկսի՛ր փոքր փորձից՝ նախ ընկերոջդ պատմի՛ր ասելիքդ։ Նախապես գրի՛ր՝ ի՞նչ ես վախենում, որ կլինի։ Հետո համեմատի՛ր՝ ի՞նչ եղավ։",
+    "screen": "Ի՞նչ կլինի, ի՞նչ եղավ",
+    "visual": "A familiar hypothetical toast at a family table, then rehearsal with one friend. A notebook has prediction and outcome sides; each heading appears on its spoken question. No imposed pause: the task is for after watching."
+  },
+  {
+    "key": "learn",
+    "text": "Եթե շփոթվեցիր, բայց շարունակեցիր, արդեն սովորելու բան ունես։ Նկատի՛ր՝ ի՞նչն օգնեց շարունակել, ու հաջորդ փորձին դա կրկնի՛ր։ Փոքր փորձի նպատակը քեզ անպայման անհաջողության մատնելը չէ։",
+    "screen": "Ի՞նչն օգնեց շարունակել",
+    "visual": "Speaker's speech path breaks, a breath icon opens a gap, then the path resumes. A pencil circles the successful repair in the outcome notebook and carries it to the next rehearsal. Keep worry visible; illustrate coping, not a treatment guarantee."
+  },
+  {
+    "key": "close",
+    "text": "Վախդ լրիվ անցնելուն սպասելու փոխարեն ընտրի՛ր մի փոքր քայլ, որ կարող ես փորձել այսօր։",
+    "screen": "Ընտրի՛ր մի փոքր քայլ",
+    "visual": "The same speaker takes a single modest step toward the microphone with the repair note in hand. The small red worry ripple remains. Closing line spoken verbatim; motion settles completely for the end tail."
+  }
+]
