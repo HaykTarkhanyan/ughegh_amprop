@@ -5,32 +5,50 @@ import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT, easeInOut, lerp, pop, ramp } from "../theme";
 import { Backdrop, Bubble, CheckMark, EyeIcon, HalvingBar, Label } from "./common";
 
-// Checkpoints (Codex review X11, 2026-11-26): the narration says "one ... two ... ten ... twenty" times; the rounds are
-// scheduled piece by piece so the counter shows exactly 1, 2, 10 and 20 rounds at those words (fast, two, ten, twenty).
-export const BALLS_T = { intro: 0.2, r1: 2.8, fast: 8.4, two: 10.4, ten: 13.4, twenty: 15.6, end: 18.5 };
+// Timing (Hayk's review, 2026-12-04): round 1 is told slowly in the "balls" beat; rounds 2-4 play at normal speed with
+// the balls in view while the voice says "you answer right every time"; on "bit" two rows show the friend's code
+// (1 = swapped, 0 = kept) and your answers; rounds 5-20 play while the voice explains the code (from "Փոխեց", slowing
+// from ~1.2 s to ~0.25 s a round, balls in view), so the rows are full before the odds; then the probability bar
+// counts 1, 2, 10 and 20 bits and holds each value while the voice says it (Codex review X11; in the first try the
+// rounds ran inside that sentence and the bar showed 1/8 on "quarter"); "real systems" adds the line about codes of
+// more than a hundred bits; "after twenty rounds" ends it.
+export const BALLS_T = { intro: 0.2, r1: 2.8, vis: 8.4, bits: 15.9, code: 18.5, fast: 27.0, two: 30.0, ten: 32.0, twenty: 34.0, real: 35.0, sure: 40.0, end: 43.0 };
 export type BallsTimes = typeof BALLS_T;
-const MIN_ANIMATED = 0.4; // a round shorter than this keeps the curtain closed and just ticks (fast-forward)
 
 const ROUNDS = 20;
-// swap decisions, fixed so every render tells the same story; round 1 is a swap
-const SWAPS = Array.from({ length: ROUNDS }, (_, i) => (i === 0 ? true : random(`swap-${i}`) < 0.5));
+// swap decisions, fixed so every render tells the same story; rounds 1-4 show both cases (swap, keep, keep, swap)
+const FIRST = [true, false, false, true];
+const SWAPS = Array.from({ length: ROUNDS }, (_, i) => (i < FIRST.length ? FIRST[i] : random(`swap-${i}`) < 0.5));
 
-// start time and length of each round: round 1 told slowly (r1..fast), round 2 until "two", rounds 3-10 until "ten",
-// rounds 11-20 until "twenty"
-const schedule = (T: BallsTimes) => {
-  if (!(T.r1 < T.fast && T.fast < T.two && T.two < T.ten && T.ten < T.twenty)) {
-    throw new Error(`balls checkpoints out of order: ${JSON.stringify(T)}`);
+// how many bits the probability bar counts at time t: 1 on "one", then a short ramp to 2, 10 and 20 on those words
+const counted = (t: number, T: BallsTimes) =>
+  t < T.fast ? 0 : 1 + ramp(t, T.two - 0.15, 0.35, easeInOut) + 8 * ramp(t, T.ten - 0.15, 0.5, easeInOut) + 10 * ramp(t, T.twenty - 0.15, 0.5, easeInOut);
+
+// one round: the curtain (slow and shown rounds only), the swap (or, in fast rounds, a hop for "kept"), the answer
+type Plan = { start: number; next: number; curtain: [number, number, number, number] | null; move: [number, number]; answer: number };
+const plans = (T: BallsTimes): Plan[] => {
+  const order = [T.r1, T.vis, T.bits, T.code, T.fast, T.two, T.ten, T.twenty, T.sure];
+  if (order.some((x, i) => i > 0 && !(order[i - 1] < x))) throw new Error(`balls checkpoints out of order: ${JSON.stringify(T)}`);
+  const L = (T.bits - T.vis) / 3;
+  if (L < 1.8) throw new Error(`rounds 2-4 need 1.8 s each, the voice gives ${L.toFixed(2)} s: ${JSON.stringify(T)}`);
+  const out: Plan[] = [];
+  const s0 = T.r1; // round 1, slow: the coin, the curtain, the swap behind it
+  out.push({ start: s0, next: T.vis, curtain: [s0, s0 + 0.5, s0 + 2.7, s0 + 3.2], move: [s0 + 1.75, s0 + 2.65], answer: s0 + 4.4 });
+  for (let k = 0; k < 3; k++) { // rounds 2-4: close 0.35 s, swap behind the curtain, open, answer, then the result stays
+    const s = T.vis + k * L;
+    out.push({ start: s, next: s + L, curtain: [s, s + 0.35, s + 1.1, s + 1.45], move: [s + 0.45, s + 1.05], answer: s + 1.6 });
   }
-  const starts: number[] = [T.r1];
-  const lens: number[] = [T.fast - T.r1];
-  const pieces: [number, number, number][] = [[T.fast, T.two, 1], [T.two, T.ten, 8], [T.ten, T.twenty, 10]];
-  for (const [a, b, n] of pieces) {
-    for (let k = 0; k < n; k++) {
-      starts.push(a + ((b - a) * k) / n);
-      lens.push((b - a) / n);
-    }
+  // rounds 5-20: no curtain, a slide (swap) or a hop (keep), the answer as it lands; each round shorter than the last
+  const w = Array.from({ length: ROUNDS - 4 }, (_, k) => 1 / (1 + 0.25 * k));
+  const span = T.fast - 0.4 - T.code, sum = w.reduce((x, y) => x + y, 0);
+  if (span < 4) throw new Error(`rounds 5-20 need at least 4 s before "one", the voice gives ${span.toFixed(2)} s: ${JSON.stringify(T)}`);
+  let a = T.code;
+  for (let i = 4; i < ROUNDS; i++) {
+    const d = (span * w[i - 4]) / sum, m = Math.min(0.45, 0.6 * d);
+    out.push({ start: a, next: a + d, curtain: null, move: [a, a + m], answer: a + m });
+    a += d;
   }
-  return { starts, lens, done: T.twenty };
+  return out;
 };
 
 const PANEL = { y: 120, w: 840, h: 520 };
@@ -62,14 +80,14 @@ const Palm: React.FC<{ cx: number; cy: number }> = ({ cx, cy }) => (
 );
 
 const Panel: React.FC<{
-  x: number; title: string; colorblind: boolean; redLeft: boolean; swapK: number; swapping: boolean; cover: number; t: number; intro: number;
-}> = ({ x, title, colorblind, redLeft, swapK, swapping, cover, intro }) => {
+  x: number; title: string; colorblind: boolean; redLeft: boolean; swapK: number; swapping: boolean; hop: number; cover: number; t: number; intro: number;
+}> = ({ x, title, colorblind, redLeft, swapK, swapping, hop, cover, intro }) => {
   const cy = 340;
   const ax = 260, bx = 580; // ball x inside the panel
   // during a swap the balls trade places on two arcs
   const k = swapping ? easeInOut(swapK) : 0;
-  const leftBall = { x: lerp(ax, bx, k), y: cy - Math.sin(k * Math.PI) * 90 };
-  const rightBall = { x: lerp(bx, ax, k), y: cy + Math.sin(k * Math.PI) * 40 };
+  const leftBall = { x: lerp(ax, bx, k), y: cy - Math.sin(k * Math.PI) * 90 - hop * 34 };
+  const rightBall = { x: lerp(bx, ax, k), y: cy + Math.sin(k * Math.PI) * 40 - hop * 34 };
   const redPos = redLeft ? leftBall : rightBall;
   const greenPos = redLeft ? rightBall : leftBall;
   const red = colorblind ? C.khaki : C.red;
@@ -120,80 +138,90 @@ const Coin: React.FC<{ t: number; t0: number; dur: number; swap: boolean }> = ({
   );
 };
 
+// the friend's code and your answers, one cell per round (1 = swapped, 0 = kept); lit = counted by the bar
+const CELL_X = 410, CELL_W = (1100 - 19 * 8) / 20, CELL_H = 42;
+const BitRows: React.FC<{ y: number; answered: number; lit: number; opacity: number }> = ({ y, answered, lit, opacity }) => (
+  <div style={{ position: "absolute", left: 0, top: y, width: 1920, opacity }}>
+    {[{ who: "Ընկերդ", color: C.blue, dy: 0 }, { who: "Դու", color: C.orange, dy: CELL_H + 10 }].map((row) => (
+      <div key={row.who} style={{ position: "absolute", left: 0, top: row.dy, width: 1920, height: CELL_H }}>
+        <div style={{ position: "absolute", left: CELL_X - 220, width: 200, top: 4, textAlign: "right", fontFamily: FONT, fontSize: 28, fontWeight: 700, color: row.color }}>{row.who}</div>
+        {Array.from({ length: ROUNDS }, (_, i) => {
+          const filled = i < answered, on = filled && i < lit;
+          return (
+            <div key={i} style={{ position: "absolute", left: CELL_X + i * (CELL_W + 8), top: 0, width: CELL_W, height: CELL_H, borderRadius: 9, boxSizing: "border-box",
+              border: `2px solid ${on ? row.color : filled ? "rgba(255,255,255,0.28)" : "rgba(255,255,255,0.12)"}`, background: on ? `${row.color}2E` : "transparent",
+              display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontSize: 30, fontWeight: 800, color: on ? row.color : C.dim }}>
+              {filled ? (SWAPS[i] ? "1" : "0") : ""}
+            </div>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+);
+
 export const BallsScene: React.FC<{ T?: BallsTimes }> = ({ T = BALLS_T }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const { starts, lens, done } = schedule(T);
+  const P = plans(T);
 
-  // which round are we in, and where inside it
-  let k = -1;
-  for (let i = 0; i < ROUNDS; i++) if (t >= starts[i]) k = i;
-  const inRound = k >= 0 && t < done;
-  // red is on the left at the start; each finished swap flips it
-  let redLeft = true;
-  for (let i = 0; i < Math.max(0, k); i++) if (SWAPS[i]) redLeft = !redLeft;
-
-  let cover = 0, swapK = 0, swapping = false, answered = false, completed = Math.max(0, k);
-  if (k === 0) {
-    const s = starts[0];
-    cover = ramp(t, s, 0.5, easeInOut) * (1 - ramp(t, s + 2.7, 0.5, easeInOut));
-    swapping = SWAPS[0] && t >= s + 1.75 && t < s + 2.65;
-    swapK = ramp(t, s + 1.75, 0.85, (x) => x);
-    if (SWAPS[0] && t >= s + 2.65) redLeft = !redLeft;
-    answered = t >= s + 4.4;
-    completed = answered ? 1 : 0;
-  } else if (inRound) {
-    const s = starts[k], d = lens[k];
-    const f = (t - s) / d;
-    if (d < MIN_ANIMATED) {
-      cover = 1; // fast-forward: behind the curtain, only the counter and the answers tick
-      if (SWAPS[k] && f >= 0.5) redLeft = !redLeft;
-    } else {
-      cover = f < 0.25 ? easeInOut(f / 0.25) : f < 0.62 ? 1 : f < 0.85 ? 1 - easeInOut((f - 0.62) / 0.23) : 0;
-      swapping = SWAPS[k] && f >= 0.25 && f < 0.62;
-      swapK = Math.min(1, Math.max(0, (f - 0.25) / 0.37));
-      if (SWAPS[k] && f >= 0.62) redLeft = !redLeft;
+  // walk the rounds up to now: red starts on the left, every finished swap flips it
+  let redLeft = true, cover = 0, swapK = 0, swapping = false, hop = 0, answered = 0, current = -1;
+  for (let i = 0; i < ROUNDS; i++) {
+    const p = P[i];
+    if (t < p.start) break;
+    current = i;
+    if (p.curtain) {
+      const [c0, c1, c2, c3] = p.curtain;
+      cover = Math.max(cover, ramp(t, c0, c1 - c0, easeInOut) * (1 - ramp(t, c2, c3 - c2, easeInOut)));
     }
-    answered = f >= 0.85;
-    completed = k + (answered ? 1 : 0);
-  } else if (t >= done) {
-    redLeft = SWAPS.filter(Boolean).length % 2 === 0;
-    completed = ROUNDS;
+    const [m0, m1] = p.move;
+    if (SWAPS[i]) {
+      if (t >= m1) redLeft = !redLeft;
+      else if (t >= m0) { swapping = true; swapK = (t - m0) / (m1 - m0); }
+    } else if (!p.curtain && t >= m0 && t < m1) hop = Math.sin(((t - m0) / (m1 - m0)) * Math.PI);
+    if (t >= p.answer) answered = i + 1;
   }
 
   const intro = t;
+  const lit = t < T.fast ? ROUNDS : Math.floor(counted(t, T) + 1e-6);
+  const rowsIn = ramp(t, T.bits, 0.6);
   const barIn = ramp(t, T.fast - 0.6, 0.6);
-  const endIn = ramp(t, done + 0.4, 0.6);
-  const lastSwap = k >= 0 && k < ROUNDS ? SWAPS[k] : false;
+  const endIn = ramp(t, T.sure + 0.2, 0.6);
+  // your answer for rounds 2-4, under your panel; gone once the rows take over (it overlapped the bar before)
+  const shown = current >= 1 && current <= 3 && answered === current + 1 && t < T.bits - 0.2;
 
   return (
     <Backdrop glow="rgba(111,168,255,0.06)">
-      <Panel x={LEFT_X} title="Դու տեսնում ես" colorblind={false} redLeft={redLeft} swapK={swapK} swapping={swapping} cover={cover} t={t} intro={intro - T.intro} />
-      <Panel x={RIGHT_X} title="Ընկերդ տեսնում է" colorblind redLeft={redLeft} swapK={swapK} swapping={swapping} cover={cover} t={t} intro={intro - T.intro} />
+      <Panel x={LEFT_X} title="Դու տեսնում ես" colorblind={false} redLeft={redLeft} swapK={swapK} swapping={swapping} hop={hop} cover={cover} t={t} intro={intro - T.intro} />
+      <Panel x={RIGHT_X} title="Ընկերդ տեսնում է" colorblind redLeft={redLeft} swapK={swapK} swapping={swapping} hop={hop} cover={cover} t={t} intro={intro - T.intro} />
       <Label text="դալտոնիկ է" x={RIGHT_X + PANEL.w - 40} y={PANEL.y + 32} size={26} color={C.khaki} align="right" width={300} opacity={ramp(t, 1.2, 0.5)} />
 
       {/* round 1, told slowly */}
-      <Coin t={t} t0={starts[0] + 0.6} dur={1.0} swap={SWAPS[0]} />
-      <Label text="ընկերդ է որոշում, դու չես տեսնում" x={960} y={PANEL.y + PANEL.h + 30} size={28} color={C.dim} width={700} opacity={ramp(t, starts[0] + 0.6, 0.3) * (1 - ramp(t, starts[0] + 2.0, 0.4))} />
-      <Bubble text="Փոխեցի՞" x={RIGHT_X + 620} y={PANEL.y + PANEL.h + 10} t={t} t0={starts[0] + 3.2} tail="down" accent={C.blue} out={T.fast - 0.5} />
-      <Bubble text="Այո, փոխեցիր" x={LEFT_X + 260} y={PANEL.y + PANEL.h + 10} t={t} t0={starts[0] + 4.0} tail="down" accent={C.orange} out={T.fast - 0.5} />
+      <Coin t={t} t0={P[0].start + 0.6} dur={1.0} swap={SWAPS[0]} />
+      <Label text="ընկերդ է որոշում, դու չես տեսնում" x={960} y={PANEL.y + PANEL.h + 30} size={28} color={C.dim} width={700} opacity={ramp(t, P[0].start + 0.6, 0.3) * (1 - ramp(t, P[0].start + 2.0, 0.4))} />
+      <Bubble text="Փոխեցի՞" x={RIGHT_X + 620} y={PANEL.y + PANEL.h + 10} t={t} t0={P[0].start + 3.2} tail="down" accent={C.blue} out={T.vis - 0.1} />
+      <Bubble text="Այո, փոխեցիր" x={LEFT_X + 260} y={PANEL.y + PANEL.h + 10} t={t} t0={P[0].start + 4.0} tail="down" accent={C.orange} out={T.vis - 0.1} />
 
-      {/* fast rounds: the answer under your panel */}
-      {inRound && k > 0 && answered ? (
-        <div style={{ position: "absolute", left: LEFT_X, width: PANEL.w, top: PANEL.y + PANEL.h + 18, display: "flex", justifyContent: "center", alignItems: "center", gap: 14, fontFamily: FONT, fontSize: 34, fontWeight: 700, color: C.ink }}>
-          {lastSwap ? "փոխեցիր" : "չփոխեցիր"}
-          <CheckMark size={44} />
+      {shown ? (
+        <div style={{ position: "absolute", left: LEFT_X, width: PANEL.w, top: PANEL.y + PANEL.h + 22, display: "flex", justifyContent: "center", alignItems: "center", gap: 14, fontFamily: FONT, fontSize: 36, fontWeight: 700, color: C.ink, opacity: ramp(t, P[current].answer, 0.25) }}>
+          {SWAPS[current] ? "փոխեցիր" : "չփոխեցիր"}
+          <CheckMark size={46} />
         </div>
       ) : null}
 
-      <HalvingBar x={410} y={694} width={1100} rounds={completed} opacity={barIn} label="Միայն գուշակելով հաջողելու հավանականությունը" roundWord="Փուլ" />
+      <BitRows y={PANEL.y + PANEL.h + 22} answered={answered} lit={lit} opacity={rowsIn} />
+      <HalvingBar x={CELL_X} y={PANEL.y + PANEL.h + 140} width={1100} rounds={counted(t, T)} opacity={barIn} dots={false} label="Միայն գուշակելով հաջողելու հավանականությունը" roundWord="Բիթ" />
+      <div style={{ position: "absolute", left: CELL_X + 500, width: 600, top: PANEL.y + PANEL.h + 140 + 112, textAlign: "right", fontFamily: FONT, fontSize: 32, fontWeight: 700, color: C.khaki, opacity: ramp(t, T.real, 0.5) * (1 - ramp(t, T.sure, 0.4)) }}>
+        իրական համակարգերում՝ 100-ից ավելի բիթ
+      </div>
 
       {/* the end: he is sure, and still does not know which is red */}
       <div style={{ position: "absolute", left: RIGHT_X, width: PANEL.w, top: PANEL.y + 170, display: "flex", justifyContent: "center", opacity: endIn }}>
-        <CheckMark size={120} progress={ramp(t, done + 0.4, 0.6)} />
+        <CheckMark size={120} progress={ramp(t, T.sure + 0.2, 0.6)} />
       </div>
-      <div style={{ position: "absolute", left: RIGHT_X, width: PANEL.w, top: PANEL.y + 96, textAlign: "center", fontFamily: FONT, fontSize: 36, fontWeight: 700, color: C.ink, opacity: ramp(t, done + 1.0, 0.6) }}>
+      <div style={{ position: "absolute", left: RIGHT_X, width: PANEL.w, top: PANEL.y + 96, textAlign: "center", fontFamily: FONT, fontSize: 36, fontWeight: 700, color: C.ink, opacity: ramp(t, T.sure + 0.8, 0.6) }}>
         Համոզված է, բայց <span style={{ color: C.orange }}>որն է կարմիրը՝</span> չգիտի
       </div>
     </Backdrop>

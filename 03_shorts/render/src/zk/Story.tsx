@@ -5,7 +5,7 @@
 import React from "react";
 import { random, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT, easeInOut, lerp, pop, ramp } from "../theme";
-import { Backdrop, CheckMark, CrossMark } from "./common";
+import { Backdrop, CheckMark, CrossMark, FaceKind, FunFace } from "./common";
 
 export type Marks = Record<string, number>;
 type SceneProps = { dur?: number; m?: Marks };
@@ -17,13 +17,9 @@ const useT = () => {
 const mk = (m: Marks | undefined, key: string, fallback: number) => (m && m[key] !== undefined ? m[key] : fallback);
 
 // ---------- small drawings ----------
-const Head: React.FC<{ x: number; y: number; color: string; size?: number; label?: string }> = ({ x, y, color, size = 120, label }) => (
+const Head: React.FC<{ x: number; y: number; color: string; size?: number; label?: string; kind: FaceKind }> = ({ x, y, color, size = 120, label, kind }) => (
   <div style={{ position: "absolute", left: x - size / 2, top: y - size / 2, width: size, textAlign: "center" }}>
-    <svg width={size} height={size} viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="47" fill="rgba(255,255,255,0.04)" stroke={color} strokeWidth="3" />
-      <circle cx="50" cy="38" r="15" fill={color} />
-      <path d="M22 80 Q50 50 78 80 Z" fill={color} />
-    </svg>
+    <FunFace kind={kind} size={size} ring={color} />
     {label ? <div style={{ fontFamily: FONT, fontSize: 28, fontWeight: 600, color: C.dim, marginTop: 4 }}>{label}</div> : null}
   </div>
 );
@@ -83,6 +79,8 @@ export const Phone: React.FC<{ x: number; y: number; t: number; title: string; m
 );
 
 // ---------- beat 1: the gossip ----------
+// Hayk's hook line (2026-12-04, ARMENIAN_DECISIONS U5), also the first message when the chat returns in beat 12
+const GOSSIP_LINE = "Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել";
 export const GossipScene: React.FC<SceneProps> = ({ m }) => {
   const t = useT();
   const secret = mk(m, "secret", 3.2);
@@ -96,12 +94,13 @@ export const GossipScene: React.FC<SceneProps> = ({ m }) => {
   const herFly = ramp(t, mirror + 0.2, 1.2, easeInOut) * (1 - ramp(t, ask - 0.2, 0.4));
   return (
     <Backdrop>
-      <Phone x={170} y={110} t={t} title="Ընկերուհիդ" typingAt={0.1} messages={[{ at: 0.9, text: "Լսե՞լ ես Անիի մասին" }]} />
-      <Head x={youX} y={headsY} color={C.ink} label="Դու" size={170} />
-      <Head x={herX} y={headsY} color={C.blue} label="Ընկերուհիդ" size={170} />
+      {/* the voice opens by reading the message, so it is on screen from frame 0 (popped in before t = 0) */}
+      <Phone x={170} y={110} t={t} title="Ընկերուհի" messages={[{ at: -0.5, text: GOSSIP_LINE }]} />
+      <Head x={youX} y={headsY} color={C.ink} label="Դու" size={170} kind="you" />
+      <Head x={herX} y={headsY} color={C.blue} label="Ընկերուհիդ" size={170} kind="her" />
       <Thought x={youX - 250} y={250} w={400} h={210} tail="right" opacity={ramp(t, secret, 0.5)}>
         <Envelope size={140} open={fly > 0 && back < 1 ? 1 : 0} />
-        <div style={{ fontFamily: FONT, fontSize: 38, fontWeight: 700, color: C.orange }}>Անիի<br />գաղտնիքը</div>
+        <div style={{ fontFamily: FONT, fontSize: 38, fontWeight: 700, color: C.orange }}>Վազգենչիկ</div>
       </Thought>
       <Thought x={herX - 160} y={250} w={340} h={210} tail="left" opacity={ramp(t, doubt, 0.5)}>
         <div style={{ fontFamily: FONT, fontSize: 120, fontWeight: 800, color: C.blue }}>?</div>
@@ -363,7 +362,7 @@ export const GossipCloseScene: React.FC<SceneProps> = ({ dur = 16, m }) => {
   const merge = ramp(t, match - 0.4, 0.9, easeInOut);
   return (
     <Backdrop>
-      <Phone x={200} y={110} t={t} title="Ընկերուհիդ" messages={[{ at: 0.3, text: "Լսե՞լ ես Անիի մասին" }, { at: type, text: "", mine: true, locked: true }, { at: type + 0.8, text: "", locked: true }]} />
+      <Phone x={200} y={110} t={t} title="Ընկերուհի" messages={[{ at: -0.5, text: GOSSIP_LINE }, { at: type, text: "", mine: true, locked: true }, { at: type + 0.8, text: "", locked: true }]} />
       <div style={{ position: "absolute", left: 820, top: 300, width: 900, height: 300 }}>
         {[0, 1].map((k) => (
           <div key={k} style={{ position: "absolute", left: lerp(k === 0 ? 0 : 520, 260, merge), top: 40, width: 380, height: 120, borderRadius: 24, background: k === 0 ? "rgba(242,168,0,0.14)" : "rgba(111,168,255,0.14)", border: `3px solid ${k === 0 ? C.orange : C.blue}`, display: "flex", alignItems: "center", justifyContent: "center", gap: 14, fontFamily: FONT, fontSize: 40, color: C.ink, opacity: ramp(t, type + k * 0.8, 0.4) * (1 - ramp(t, match + 0.6, 0.4)) }}>
@@ -374,7 +373,7 @@ export const GossipCloseScene: React.FC<SceneProps> = ({ dur = 16, m }) => {
           <CheckMark size={90} progress={ramp(t, match + 0.6, 0.5)} /> համընկնում է
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, top: 200, textAlign: "center", fontFamily: FONT, fontSize: 34, fontWeight: 600, color: C.dim, opacity: ramp(t, match + 1.4, 0.5) }}>
-          պատասխանն ինքը ոչ ոք չի տեսնում
+          անունն ինքը ոչ ոք չի տեսնում
         </div>
         <div style={{ position: "absolute", left: 0, right: 0, top: 262, textAlign: "center", fontFamily: FONT, fontSize: 30, fontWeight: 600, color: C.khaki, opacity: ramp(t, guess, 0.5) }}>
           բայց «ոչ»-ն էլ է տեղեկություն՝ պատասխանը պետք է դժվար գուշակվի
@@ -385,8 +384,9 @@ export const GossipCloseScene: React.FC<SceneProps> = ({ dur = 16, m }) => {
 };
 
 // ---------- beat 13: the takeaway ----------
-export const TakeawayScene: React.FC<SceneProps> = ({ dur = 7 }) => {
+export const TakeawayScene: React.FC<SceneProps> = ({ dur = 7, m }) => {
   const t = useT();
+  const more = mk(m, "more", dur * 0.6);
   const line = ramp(t, 1.0, Math.max(1, dur * 0.4), easeInOut);
   return (
     <Backdrop glow="rgba(242,168,0,0.12)">
@@ -397,6 +397,9 @@ export const TakeawayScene: React.FC<SceneProps> = ({ dur = 7 }) => {
       </svg>
       <div style={{ position: "absolute", left: 0, right: 0, top: 520, textAlign: "center", fontFamily: FONT, fontSize: 110, fontWeight: 900, color: C.ink, opacity: ramp(t, 0.3, 0.6) }}>
         Ապացուցել <span style={{ color: C.orange }}>≠</span> բացահայտել
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 740, textAlign: "center", fontFamily: FONT, fontSize: 44, fontWeight: 700, color: C.khaki, opacity: ramp(t, more, 0.5), transform: `translateY(${(1 - ramp(t, more, 0.5)) * 12}px)` }}>
+        ↓ հղումները՝ նկարագրության մեջ
       </div>
     </Backdrop>
   );

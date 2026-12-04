@@ -38,11 +38,12 @@ const Gossip9: React.FC<{ m: Record<string, number> }> = ({ m }) => {
   return (
     <Backdrop>
       <div style={{ position: "absolute", left: 120, top: 300, transform: "scale(0.72)", transformOrigin: "0 0" }}>
-        <Phone x={0} y={0} t={t} title="Ընկերուհիդ" typingAt={0.1} messages={[{ at: 0.9, text: "Լսե՞լ ես Անիի մասին" }]} />
+        {/* the voice opens by reading this message, so it is already on screen at frame 0 (popped in before t = 0) */}
+        <Phone x={0} y={0} t={t} title="Ընկերուհի" messages={[{ at: -0.5, text: "Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել" }]} />
       </div>
       <Bubble9 y={340} label="Դու" color={C.orange} t={t} t0={m.secret}>
         <Envelope size={110} />
-        <span style={{ fontFamily: FONT, fontSize: 34, fontWeight: 700, color: C.ink }}>գաղտնիք</span>
+        <span style={{ fontFamily: FONT, fontSize: 34, fontWeight: 700, color: C.ink }}>Վազգենչիկ</span>
       </Bubble9>
       <Bubble9 y={600} label="Ընկերուհիդ" color={C.blue} t={t} t0={m.doubt}>
         <span style={{ fontFamily: FONT, fontSize: 96, fontWeight: 800, color: C.blue }}>?</span>
@@ -87,52 +88,63 @@ const Waldo9: React.FC<{ T: WaldoTimes }> = ({ T }) => (
   </Backdrop>
 );
 
+// the two outcomes of the gossip answer; their icons sit exactly where the takeaway picks them up (OUT_ICON)
+// (row at left 140 with a 140-wide icon column, rows 140 tall: the icon's top-left corner, centred in its cell)
+const OUT_ICON = { yes: { x: 155, y: 615, size: 110 }, no: { x: 150, y: 825, size: 120 } };
+const Outcome9: React.FC<{ y: number; t: number; t0: number; fade: number; icon: React.ReactNode; head: string; headColor: string; line: string }> = ({ y, t, t0, fade, icon, head, headColor, line }) => (
+  <div style={{ position: "absolute", left: 140, top: y, width: 760, height: 140, display: "flex", alignItems: "center", opacity: ramp(t, t0, 0.4), transform: `translateX(${(1 - easeInOut(ramp(t, t0, 0.5))) * 40}px)` }}>
+    <div style={{ width: 140, display: "flex", justifyContent: "center" }}>{icon}</div>
+    <div style={{ marginLeft: 20, opacity: fade }}>
+      <div style={{ fontFamily: FONT, fontSize: 46, fontWeight: 800, color: headColor, lineHeight: 1.15 }}>{head}</div>
+      <div style={{ fontFamily: FONT, fontSize: 36, fontWeight: 600, color: C.ink, lineHeight: 1.25 }}>{line}</div>
+    </div>
+  </div>
+);
+
+// the gossip answered: both type the name, the app asks only "do they match?", then the two outcomes on the two "if"s
 const Tease9: React.FC<{ m: Record<string, number>; dur: number }> = ({ m, dur }) => {
   const t = useT();
   const merge = ramp(t, m.match - 0.5, 0.8, easeInOut);
-  const teaseIn = ramp(t, m.long, 0.5);
+  const exit = 1 - ramp(t, dur - 0.45, 0.4); // the words fade at the end; the two icons stay for the takeaway
   return (
     <Backdrop>
-      <div style={{ opacity: 1 - teaseIn * 0.85 }}>
+      <div style={{ opacity: exit }}>
         {[0, 1].map((k) => (
-          <div key={k} style={{ position: "absolute", left: lerp(k === 0 ? 130 : 520, 325, merge), top: 380, width: 360, height: 130, borderRadius: 26, background: k === 0 ? "rgba(242,168,0,0.14)" : "rgba(111,168,255,0.14)", border: `3px solid ${k === 0 ? C.orange : C.blue}`, display: "flex", alignItems: "center", justifyContent: "center", gap: 14, fontFamily: FONT, fontSize: 40, color: C.ink, opacity: ramp(t, m.app + k * 0.6, 0.4) * (1 - ramp(t, m.match + 0.4, 0.4)) }}>
+          <div key={k} style={{ position: "absolute", left: lerp(k === 0 ? 130 : 520, 325, merge), top: 330, width: 360, height: 130, borderRadius: 26, background: k === 0 ? "rgba(242,168,0,0.14)" : "rgba(111,168,255,0.14)", border: `3px solid ${k === 0 ? C.orange : C.blue}`, display: "flex", alignItems: "center", justifyContent: "center", gap: 14, fontFamily: FONT, fontSize: 40, color: C.ink, opacity: ramp(t, m.app + k * 0.6, 0.4) * (1 - ramp(t, m.match + 0.4, 0.4)) }}>
             <Envelope size={72} color={k === 0 ? C.orange : C.blue} /> ••••••
           </div>
         ))}
-        <div style={{ position: "absolute", left: 120, width: 768, top: 390, display: "flex", justifyContent: "center", alignItems: "center", gap: 20, opacity: ramp(t, m.match + 0.4, 0.4), fontFamily: FONT, fontSize: 56, fontWeight: 800, color: C.orange }}>
-          <CheckMark size={92} progress={ramp(t, m.match + 0.4, 0.5)} /> համընկնում է
+        <div style={{ position: "absolute", left: 230, width: 548, top: 330, height: 130, borderRadius: 26, border: `3px solid ${C.ink}`, background: "rgba(255,255,255,0.05)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: FONT, fontSize: 52, fontWeight: 800, color: C.ink, opacity: ramp(t, m.match + 0.4, 0.4), transform: `scale(${Math.min(1, pop(t, m.match + 0.4, 10, 0.5))})` }}>
+          համընկնո՞ւմ է
         </div>
-        <div style={{ position: "absolute", left: 120, width: 768, top: 560, textAlign: "center", fontFamily: FONT, fontSize: 34, fontWeight: 600, color: C.dim, opacity: ramp(t, m.match + 1.0, 0.5) }}>
-          պատասխանն ինքը ոչ ոք չի տեսնում
+        <div style={{ position: "absolute", left: 120, width: 768, top: 490, textAlign: "center", fontFamily: FONT, fontSize: 32, fontWeight: 600, color: C.dim, opacity: ramp(t, m.match + 1.0, 0.5) }}>
+          անունն ինքը ոչ ոք չի տեսնում
         </div>
       </div>
-      {/* the teaser: the face-down red card, the two khaki balls, and the pointer to the long video */}
-      <div style={{ position: "absolute", left: 120, width: 768, top: 640, display: "flex", justifyContent: "center", alignItems: "center", gap: 60, opacity: teaseIn }}>
-        <div style={{ width: 120, height: 180, borderRadius: 12, background: "linear-gradient(135deg, #2A2117, #15110D)", border: `4px solid ${C.orange}`, boxShadow: `0 0 ${30 + 10 * Math.sin(t * 4)}px rgba(232,56,61,0.8)`, transform: `rotate(${-6 + 3 * Math.sin(t * 2)}deg)` }} />
-        <svg width="260" height="130" viewBox="0 0 260 130">
-          <circle cx="65" cy="65" r="55" fill={C.khaki} />
-          <circle cx="195" cy="65" r="55" fill={C.khaki} />
-        </svg>
-      </div>
-      <div style={{ position: "absolute", left: 120, width: 768, top: 880, display: "flex", justifyContent: "center", opacity: ramp(t, Math.min(dur - 1.2, m.long + 0.8), 0.4) }}>
-        <div style={{ padding: "16px 34px", borderRadius: 40, background: C.orange, fontFamily: FONT, fontSize: 38, fontWeight: 800, color: C.bg }}>▶ երկար տեսանյութ</div>
-      </div>
+      <Outcome9 y={600} t={t} t0={m.yes} fade={exit} headColor={C.orange} head="համընկնում է" line="ազատ բամբասեք"
+        icon={<CheckMark size={OUT_ICON.yes.size} progress={ramp(t, m.yes + 0.2, 0.5)} />} />
+      <Outcome9 y={800} t={t} t0={m.no} fade={exit} headColor={C.blue} head="չի համընկնում" line="գաղտնիքը քեզ մոտ է" icon={<Envelope size={OUT_ICON.no.size} />} />
     </Backdrop>
   );
 };
 
-const Takeaway9: React.FC<{ dur: number }> = ({ dur }) => {
+// the takeaway: the check and the envelope glide up from the two outcomes and join; then the pointer to the long video
+const Takeaway9: React.FC<{ dur: number; ptr: number }> = ({ dur, ptr }) => {
   const t = useT();
-  const line = ramp(t, 0.8, Math.max(1, dur * 0.4), easeInOut);
+  const g = ramp(t, 0, 0.8, easeInOut);
+  const line = ramp(t, 0.9, Math.max(1, dur * 0.3), easeInOut);
   return (
     <Backdrop glow="rgba(242,168,0,0.12)">
-      <div style={{ position: "absolute", left: 170, top: 380 }}><Envelope size={190} /></div>
-      <div style={{ position: "absolute", left: 690, top: 372 }}><CheckMark size={170} progress={ramp(t, 0.5, 0.6)} /></div>
+      <div style={{ position: "absolute", left: lerp(OUT_ICON.no.x, 170, g), top: lerp(OUT_ICON.no.y, 330, g) }}><Envelope size={lerp(OUT_ICON.no.size, 190, g)} /></div>
+      <div style={{ position: "absolute", left: lerp(OUT_ICON.yes.x, 690, g), top: lerp(OUT_ICON.yes.y, 322, g) }}><CheckMark size={lerp(OUT_ICON.yes.size, 170, g)} /></div>
       <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0 }}>
-        <path d="M 370 450 Q 530 360 690 450" fill="none" stroke={C.ink} strokeWidth="5" strokeDasharray="12 12" opacity={line} />
+        <path d="M 370 400 Q 530 310 690 400" fill="none" stroke={C.ink} strokeWidth="5" strokeDasharray="12 12" opacity={line} />
       </svg>
-      <div style={{ position: "absolute", left: 120, width: 768, top: 640, textAlign: "center", fontFamily: FONT, fontSize: 88, fontWeight: 900, color: C.ink, lineHeight: 1.15, opacity: ramp(t, 0.2, 0.6) }}>
+      <div style={{ position: "absolute", left: 120, width: 768, top: 530, textAlign: "center", fontFamily: FONT, fontSize: 88, fontWeight: 900, color: C.ink, lineHeight: 1.15, opacity: ramp(t, 0.75, 0.5) }}>{/* after the glide, which crosses this area */}
         Ապացուցել<br /><span style={{ color: C.orange }}>≠</span><br />բացահայտել
+      </div>
+      <div style={{ position: "absolute", left: 120, width: 768, top: 880, display: "flex", justifyContent: "center", opacity: ramp(t, ptr, 0.4), transform: `scale(${Math.min(1, pop(t, ptr, 10, 0.5))})` }}>
+        <div style={{ padding: "16px 34px", borderRadius: 40, background: C.orange, fontFamily: FONT, fontSize: 38, fontWeight: 800, color: C.bg }}>▶ երկար տեսանյութ</div>
       </div>
     </Backdrop>
   );
@@ -161,9 +173,9 @@ const GROUPS: G[] = [
   } },
   { key: "tease", render: (dur) => {
     const g0 = S.beat("tease").start;
-    return <Tease9 dur={dur} m={{ app: rel(g0, S.at("tease", "երկուսդ")), match: rel(g0, S.at("tease", "համընկնում")), long: rel(g0, S.at("tease", "Ինչպե")) }} />;
+    return <Tease9 dur={dur} m={{ app: rel(g0, S.at("tease", "երկուսդ")), match: rel(g0, S.at("tease", "համընկնում", 0)), yes: rel(g0, S.at("tease", "Եթե", 0)), no: rel(g0, S.at("tease", "Եթե", 1)) }} />;
   } },
-  { key: "takeaway", render: (dur) => <Takeaway9 dur={dur} /> },
+  { key: "takeaway", render: (dur) => <Takeaway9 dur={dur} ptr={rel(S.beat("takeaway").start, S.at("takeaway", "Թե"))} /> },
 ];
 
 export const ZkShort: React.FC = () => (

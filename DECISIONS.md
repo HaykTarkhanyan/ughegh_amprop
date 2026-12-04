@@ -2,6 +2,22 @@
 
 Newest at the top.
 
+## 31. Shorts captions: measured and drawn at 68 px, up to three lines growing down from y 1190
+
+- **Date / status:** 2026-12-04, active
+- **Decision:** the portrait caption profile in `tools/build_timeline.py` measures at exactly what `render/src/series/captions.tsx` draws (68 px, weight 650, 680 px box, 24 px between words) and allows 3 lines; the renderer anchors the caption top at y 1190 (first set to 1120; Hayk the same day, reviewing the survivorship Short: "the texts for subtitles can be placed a bit lower") instead of the bottom at y 1245, so extra lines grow into the empty lower third. Applies to every Short once its timeline is rebuilt and it is re-rendered.
+- **Why:** Hayk, 2026-12-04: "the subtitle texts are becoming too small sometimes but there is a ton of unused space in the bottom". The old profile measured 68 px at weight 800 in a 640 px box, allowed 2 lines, and the renderer drew everything at x0.82: most pages showed at 56 px, and in the zero-knowledge Short two pages fell to 43 px («պաղպաղակ ուտելու հրավիրելու»։) and 51 px. Rebuilt with the new profile: 50 of 50 pages at 68 px. A third line ends near y 1425, still above where TikTok and YouTube Shorts put the description and title (about y 1450 and lower).
+- **Alternatives rejected:** a bigger x0.82 factor alone (long pages would still shrink, and the profile would still not measure what is drawn); moving the 2-line band lower (uses the space but keeps the shrinking); more pages with fewer words (pages already hold about 3 words; shorter ones flash).
+- **What would change this:** a platform's overlay covering the third line on a real upload; art in some Short that needs the band y 1190-1425 (the map window ends at 1090, other art above 1100).
+
+## 30. Remotion renders capture PNG frames and encode at crf 16 with the x264 slow preset
+
+- **Date / status:** 2026-12-04, active; revisited 2026-12-04: these settings are for finals only. Measured on the laptop (i7-1165G7, 4 cores / 8 threads, 2 workers): the Short took 644 s instead of 226 s with the old settings (2.8x), the long video ran at 3.7 frames/s (~40 min). Hayk: "too long ... until i approve final vid we can do low quality for reviews" (Q9, Q10): review drafts render at half resolution, JPEG frames, crf 23, veryfast preset, 4 workers; finals use this config on a 12-vCPU GCP VM from the trial credit (quota CPUS_ALL_REGIONS = 12). Colab rejected (2 CPU cores on the standard runtime; Remotion renders on the CPU); per-scene frame caching rejected for now (nearly every review round changes shared code, which would invalidate it).
+- **Decision:** `03_shorts/render/remotion.config.ts` sets `setVideoImageFormat("png")`, `setCrf(16)`, `setX264Preset("slow")` for every render of the series; render commands no longer pass `--crf=20`.
+- **Why:** Hayk, 2026-12-04: "the yellow gradient has that jpeg-ish broken pattern". Same 2 s slice of ZkLong (the takeaway glow), background brightness stretched x12: A, the old settings (JPEG frames at Remotion's default quality 80, crf 20), shows a blocky staircase, the longest flat run on one line 168 px, 157 kB; B, PNG frames + crf 16 + slow, keeps Chrome's own fine dither, longest flat run 11 px, 308 kB (about 1.2 Mbit/s at 1080p). Remotion 4.0.547's shared-memory capture was evidently not active here, since the JPEG setting changed the result. The dark glows span only a few 8-bit levels, so JPEG blocks and a high crf turn them into visible steps.
+- **Alternatives rejected:** C, B plus a static SVG grain layer over every Backdrop (longest flat run 5 px): no visible steps even stretched, but the grain shows at 2x zoom, roughens white text edges, and triples the file (933 kB per 2 s); kept as the next step if YouTube's re-encode bands B. JPEG quality 100 instead of PNG (not tested; PNG is lossless and the extra render time is acceptable). 10-bit output (`yuv420p10le`): browsers do not play 10-bit H.264, so the review pages would break.
+- **What would change this:** banding visible again in the YouTube or TikTok version of a published video (then try the grain layer, or uploading at 1440p so YouTube uses its better codec); render times that become a bottleneck (PNG capture is slower than JPEG).
+
 ## 29. Every narration clip is levelled to -17 LUFS (gain plus a look-ahead limiter at -1 dBFS) before the clips are joined
 
 - **Date / status:** 2026-11-27, active

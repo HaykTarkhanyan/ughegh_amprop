@@ -80,10 +80,12 @@ const GROUPS: Group[] = [
   {
     keys: ["balls", "balls_logic"], render: (dur) => {
       const g0 = beat("balls").start;
-      // the round counter reaches 1, 2, 10 and 20 exactly when the narration says so
+      // the bar counts 1, 2, 10 and 20 bits exactly when the narration says so; rounds 2-4 fill the first sentence
       const T: BallsTimes = {
-        ...BALLS_T, intro: 0.2, r1: rel(g0, at("balls", "Նա")), fast: rel(g0, at("balls_logic", "Մեկ")),
-        two: rel(g0, at("balls_logic", "Երկու")), ten: rel(g0, at("balls_logic", "տասը")), twenty: rel(g0, at("balls_logic", "քսան")), end: dur,
+        ...BALLS_T, intro: 0.2, r1: rel(g0, at("balls", "Նա")), vis: rel(g0, beat("balls_logic").start) + 0.2,
+        bits: rel(g0, at("balls_logic", "Համակարգչի")), code: rel(g0, at("balls_logic", "Փոխեց")), fast: rel(g0, at("balls_logic", "Մեկ")),
+        two: rel(g0, at("balls_logic", "Երկու")), ten: rel(g0, at("balls_logic", "տասը")), twenty: rel(g0, at("balls_logic", "քսան")),
+        real: rel(g0, at("balls_logic", "Իրական")), sure: rel(g0, at("balls_logic", "Քսան")), end: dur,
       };
       return <BallsScene T={T} />;
     },
@@ -107,7 +109,7 @@ const GROUPS: Group[] = [
       return <GossipCloseScene dur={dur} m={{ type: rel(g0, at("gossip_close", "Որոշ")), match: rel(g0, at("gossip_close", "ծրագիրն")), guess: rel(g0, at("gossip_close", "Միայն")) }} />;
     },
   },
-  { keys: ["takeaway"], render: (dur) => <TakeawayScene dur={dur} /> },
+  { keys: ["takeaway"], render: (dur) => <TakeawayScene dur={dur} m={{ more: rel(beat("takeaway").start, at("takeaway", "Ավելին")) }} /> },
 ];
 
 // word-by-word captions, centred at the bottom of the 16:9 frame; page grouping and size come from the landscape

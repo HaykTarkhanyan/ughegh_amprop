@@ -48,11 +48,13 @@ PAUSE_WEIGHT = {"։": 4, ".": 4, "՝": 2, ",": 2, "»": 0, "«": 0}  # extra "ch
 MIN_PAGE_S = 0.6                            # a caption page on screen shorter than this cannot be read
 HOLD_S = 0.5                                # renderers keep a page up to this long after its last word
 CAPTION_FONT = Path(__file__).resolve().parents[1] / "assets" / "fonts" / "NotoSansArmenian-Variable.ttf"
-# Caption layouts, matching the renderers: portrait = the Shorts (pilot Composition.tsx, box x 140-780, 68 px weight
-# 800, two lines end at y ~1040); landscape = render/src/zk/Long.tsx Captions16 (box 1500 px, 46 px weight 650,
+# Caption layouts, matching the renderers: portrait = the Shorts (render/src/series/captions.tsx: box x 200-880, drawn
+# at exactly this size and weight, top fixed at y 1190, up to three lines growing down into the empty bottom; until
+# 2026-12-04 two lines measured at 68 px weight 800 and drawn at x0.82, so long pages shrank to ~43 px: DECISIONS #31);
+# landscape = render/src/zk/Long.tsx Captions16 (box 1500 px, 46 px weight 650,
 # 9 px margins). Landscape pages hold a phrase, not three words: the wide box was showing portrait-sized pages.
 PROFILES = {
-    "portrait": {"width": 1080, "height": 1920, "box": 640, "px": 68, "weight": 800, "gap": 32, "max_lines": 2,
+    "portrait": {"width": 1080, "height": 1920, "box": 680, "px": 68, "weight": 650, "gap": 24, "max_lines": 3,
                  "page_words": 3, "max_merged": 5, "min_px": 44},  # 44: one long word (X2)
     "landscape": {"width": 1920, "height": 1080, "box": 1500, "px": 46, "weight": 650, "gap": 18, "max_lines": 2,
                   "page_words": 7, "max_merged": 10, "min_px": 38},

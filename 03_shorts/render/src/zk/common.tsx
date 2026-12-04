@@ -14,6 +14,47 @@ export const Backdrop: React.FC<{ glow?: string; plain?: boolean; children?: Rea
   </AbsoluteFill>
 );
 
+// A cartoon face in a ring, for the people in the scenes (Hayk, 2026-12-04: "use some fun avatars instead of boring
+// profile pic"). you: spiky dark hair, orange shirt; friend: curly hair and glasses, blue shirt; her: a bun and long
+// hair, blue shirt. None wears the orange cap of the person to find. glance (0-1) turns the eyes to the side.
+export type FaceKind = "you" | "friend" | "her";
+export const FunFace: React.FC<{ kind: FaceKind; size: number; ring: string; glance?: number }> = ({ kind, size, ring, glance = 0 }) => {
+  const skin = kind === "you" ? "#F1C27D" : kind === "friend" ? "#C68642" : "#E0AC69";
+  const hair = kind === "you" ? "#2A2117" : kind === "friend" ? "#5A3A1E" : "#8B3A1A";
+  const shirt = kind === "you" ? C.orange : C.blue;
+  const px = glance * 3.4;
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100">
+      <defs><clipPath id={`face-${kind}`}><circle cx="50" cy="50" r="46" /></clipPath></defs>
+      <circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.06)" />
+      <g clipPath={`url(#face-${kind})`}>
+        {kind === "her" ? <path d="M 26 46 Q 22 84 32 98 L 68 98 Q 78 84 74 46 Z" fill={hair} /> : null}
+        <path d="M 14 102 Q 16 75 50 73 Q 84 75 86 102 Z" fill={shirt} />
+        <rect x="43" y="60" width="14" height="15" rx="5" fill={skin} />
+        <circle cx="29" cy="49" r="4.5" fill={skin} />
+        <circle cx="71" cy="49" r="4.5" fill={skin} />
+        <ellipse cx="50" cy="47" rx="21" ry="23" fill={skin} />
+        {kind === "you" ? <path d="M 28 44 Q 25 23 41 21 L 45 12 L 51 19 L 58 11 L 61 20 Q 77 22 72 44 Q 66 31 50 32 Q 35 31 28 44 Z" fill={hair} /> : null}
+        {kind === "friend" ? [[31, 35, 8], [37, 27, 8], [45, 23, 8.5], [55, 23, 8.5], [63, 27, 8], [69, 35, 8]].map(([cx, cy, r], i) => <circle key={i} cx={cx} cy={cy} r={r} fill={hair} />) : null}
+        {kind === "her" ? <g><circle cx="50" cy="16" r="8.5" fill={hair} /><path d="M 29 46 Q 27 22 50 22 Q 73 22 71 46 Q 63 33 50 34 Q 37 33 29 46 Z" fill={hair} /></g> : null}
+        <path d="M 37 40 Q 42 37 46 40" fill="none" stroke="#2A2117" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M 54 40 Q 58 37 63 40" fill="none" stroke="#2A2117" strokeWidth="1.8" strokeLinecap="round" />
+        <ellipse cx={42 + px} cy="47" rx="2.7" ry="3.3" fill="#1A1A1A" />
+        <ellipse cx={58 + px} cy="47" rx="2.7" ry="3.3" fill="#1A1A1A" />
+        <circle cx={43 + px} cy="46" r="0.9" fill="#fff" />
+        <circle cx={59 + px} cy="46" r="0.9" fill="#fff" />
+        {kind === "friend" ? <g fill="none" stroke="#1A1A1A" strokeWidth="1.8"><circle cx="42" cy="47" r="6.5" /><circle cx="58" cy="47" r="6.5" /><path d="M 48.5 47 L 51.5 47" /></g> : null}
+        <circle cx="36" cy="55" r="3.2" fill="#FF8A80" opacity="0.4" />
+        <circle cx="64" cy="55" r="3.2" fill="#FF8A80" opacity="0.4" />
+        {kind === "her"
+          ? <path d="M 43 56 Q 50 64 57 56 Z" fill="#7A2E1E" />
+          : <path d={kind === "you" ? "M 43 56 Q 50 62 57 56" : "M 44 58 Q 51 61 57 55"} fill="none" stroke="#7A2E1E" strokeWidth="2.2" strokeLinecap="round" />}
+      </g>
+      <circle cx="50" cy="50" r="46" fill="none" stroke={ring} strokeWidth="3" />
+    </svg>
+  );
+};
+
 export const Label: React.FC<{
   text: string; x: number; y: number; size?: number; color?: string; weight?: number; opacity?: number;
   align?: "left" | "center" | "right"; width?: number;
@@ -85,8 +126,8 @@ export const EyeIcon: React.FC<{ size: number; color?: string; closed?: boolean 
 
 // Rounds strip + the "just luck" bar that halves every round, with the odds written out.
 export const HalvingBar: React.FC<{
-  x: number; y: number; width: number; rounds: number; total?: number; opacity?: number; label: string; roundWord: string;
-}> = ({ x, y, width, rounds, total = 20, opacity = 1, label, roundWord }) => {
+  x: number; y: number; width: number; rounds: number; total?: number; opacity?: number; label: string; roundWord: string; dots?: boolean;
+}> = ({ x, y, width, rounds, total = 20, opacity = 1, label, roundWord, dots = true }) => {
   const k = Math.floor(rounds);
   const frac = rounds - k;
   const shown = Math.pow(2, -(k + Math.min(1, frac * 1.6)));
@@ -94,7 +135,7 @@ export const HalvingBar: React.FC<{
   const dot = (width - (total - 1) * 8) / total;
   return (
     <div style={{ position: "absolute", left: x, top: y, width, opacity, fontFamily: FONT, color: C.ink }}>
-      <div style={{ display: "flex", gap: 8, marginBottom: 26 }}>
+      <div style={{ display: dots ? "flex" : "none", gap: 8, marginBottom: 26 }}>
         {Array.from({ length: total }, (_, i) => {
           const on = i < k;
           const p = on ? 1 : i === k ? frac : 0;

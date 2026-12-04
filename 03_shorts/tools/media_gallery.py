@@ -9,8 +9,9 @@ Usage (from 03_shorts/):
     python tools/media_gallery.py FILE [FILE ...] --out PAGE.html [--title "..."] [--intro "..."]
            [--note FILE_STEM="text"]...
     python -I ~/.claude/skills/html-review/scripts/review.py open PAGE.html
-Types by extension: .wav .mp3 .m4a -> <audio>, .mp4 .webm -> <video>. Keep the total under ~10 MB (base64 adds a
-third).
+Types by extension: .wav .mp3 .m4a -> <audio>, .mp4 .webm -> <video>. Base64 adds a third. Pages meant to be
+sent stay under ~10 MB; draft review pages for Hayk embed the full-quality render whatever its size (Hayk,
+2026-12-04).
 
 Runtime: under 1 s for a few MB.
 """

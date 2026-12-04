@@ -35,9 +35,9 @@ recording. Script source: `beats.hy.json`. The earlier TTS version of this short
 
 <!-- script:start -->
 
-13 beats, 3,825 characters (3,840 with numbers spelled out): ~264 s of speech, ~4:45 with pauses and the end tail, 18.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+13 beats, 4,116 characters (4,131 with numbers spelled out): ~284 s of speech, ~5:02 with pauses and the end tail, 15.1 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length). **Over the 2:45 speech ceiling: cut a beat.**
 
-**1. gossip.** Ընկերուհիդ գրում է՝ «Լսե՞լ ես Անիի մասին»։ Դու մի գաղտնիք գիտես Անիի մասին։ Բայց չգիտես՝ ընկերուհիդ էլ գիտի՞ նույնը, թե ուզում է քեզնից իմանալ։ Եթե առաջինը դու պատմես, իսկ նա չգիտեր, գաղտնիքը դու ես տարածել։ Նա էլ նույն վախն ունի։ Ուրեմն ինչպե՞ս պարզել, որ երկուսդ էլ գիտեք, առանց որևէ մեկի բարձրաձայնելու։ *[pause 1.5 s]*
+**1. gossip.** «Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել»։ Դու գիտես, որ դա Վազգենչիկն էր։ Բայց չգիտես՝ ընկերուհիդ էլ գիտի՞ նույնը, թե ուզում է քեզնից իմանալ։ Եթե առաջինը դու պատմես, իսկ նա չգիտեր, գաղտնիքը դու ես տարածել։ Նա էլ նույն վախն ունի։ Ուրեմն ինչպե՞ս պարզել, որ երկուսդ էլ գիտեք, առանց որևէ մեկի բարձրաձայնելու։ *[pause 1.5 s]*
 
 **2. same_problem.** Թվում է՝ բամբասանքի խնդիր է։ Բայց նույն խնդիրն ունեն կայքերն ու բանկերը։ Կայքը պետք է համոզվի, որ գիտես գաղտնաբառդ, բայց ավելի ապահով է, եթե գաղտնաբառն ինքը երբեք չուղարկես։ Բանկը պետք է իմանա, որ եկամուտդ բավական է վարկի համար, բայց պարտադիր չէ, որ իմանա ճշգրիտ թիվը։ Իսկ կայքը պետք է իմանա, որ 18 տարեկանից մեծ ես, բայց ոչ քո ծննդյան ամսաթիվը։
 
@@ -45,23 +45,23 @@ recording. Script source: `beats.hy.json`. The earlier TTS version of this short
 
 **4. waldo_setup.** Ամենապարզ օրինակը մանկական գրքերից է՝ «Որտե՞ղ է Վալոդը»։ Հսկայական նկար՝ հարյուրավոր մարդկանցով, և պետք է գտնել մեկին։ Դու գտել ես նրան։ Ընկերդ չի հավատում, բայց դու չես ուզում ցույց տալ՝ որտեղ է, որ նրա խաղը չփչացնես։ *[pause 1 s]*
 
-**5. waldo_trick.** Ընկերդ շրջվում է, իսկ դու վերցնում ես մի մեծ ստվարաթուղթ՝ նկարից շատ ավելի մեծ, և մեջտեղում փոքրիկ անցք ես բացում։ Ստվարաթուղթը դնում ես նկարի վրա այնպես, որ անցքից երևա հենց նա։ Հիմա ընկերդ կարող է նայել։ *[pause 2 s]*
+**5. waldo_trick.** Ընկերդ շրջվում է, իսկ դու վերցնում ես մի մեծ ստվարաթուղթ՝ նկարից շատ ավելի մեծ, և մեջտեղում փոքրիկ անցք ես բացում։ Ստվարաթուղթը դնում ես նկարի վրա այնպես, որ անցքից երևա հենց նա։ Հիմա ընկերդ կարող է նայել։ *[pause 0.6 s]*
 
 **6. waldo_zero.** Ընկերդ անցքից տեսնում է նրան և համոզվում, որ գտել ես։ Երևում է միայն նա ու մի փոքր կտոր շուրջը, իսկ ստվարաթուղթը ծածկում է ամբողջ էջը՝ մինչև եզրերը։ Էջը դրա տակ կարող էր լինել ցանկացած տեղ, ուստի ընկերդ չգիտի՝ էջի որ մասում է նա։ *[pause 2 s]*
 
 **7. card.** Նույն սկզբունքը գործում է քարտերով։ Լրիվ, խառը կապոցից մի քարտ ես քաշում և առանց ցույց տալու ասում՝ «Կարմիր է»։ Ինչպե՞ս ապացուցել՝ առանց քարտը բացելու։ Մնացած կապոցից հանում ես բոլոր սև քարտերը և ցույց տալիս՝ 26-ն էլ այնտեղ են։ Կարմիրները ցույց չես տալիս։ Եթե ոչ մի սև քարտ պակաս չէ, ուրեմն ձեռքիդ քարտը կարմիր է։ Ընկերդ դա գիտի, բայց չգիտի՝ որ կարմիր քարտն է՝ յոթնո՞ց, թե՞ թագուհի։ *[pause 1.5 s]*
 
-**8. balls.** Իսկ երբեմն պետք է ապացուցել ոչ թե գաղտնիք, այլ տարբերություն։ Ընկերդ դալտոնիկ է, և ձեռքին երկու գնդակ ունի՝ կարմիր ու կանաչ։ Նրա համար դրանք նույնն են։ Նա գնդակները թաքցնում է մեջքի ետևում, փոխում է ձեռքերը կամ չի փոխում, հետո ցույց է տալիս և հարցնում՝ փոխեցի՞։ *[pause 3 s]*
+**8. balls.** Իսկ երբեմն պետք է ապացուցել ոչ թե գաղտնիք, այլ տարբերություն։ Ընկերդ դալտոնիկ է, և ձեռքին երկու գնդակ ունի՝ կարմիր ու կանաչ։ Նրա համար դրանք նույնն են։ Նա գնդակները թաքցնում է մեջքի ետևում, փոխում է ձեռքերը կամ չի փոխում, հետո ցույց է տալիս և հարցնում՝ փոխեցի՞։ *[pause 1 s]*
 
-**9. balls_logic.** Դու ամեն անգամ ճիշտ ես պատասխանում։ Եթե գնդակներն իսկապես նույն գույնի լինեին, չէիր կարող իմանալ, միայն կգուշակեիր։ Մեկ անգամ գուշակելը կարող է հաջողվել՝ հիսուն տոկոս։ Երկու անգամ անընդմեջ՝ քառորդ, տասը անգամ՝ մոտ հազարից մեկ, քսան անգամ՝ մոտ միլիոնից մեկ։ Քսան փուլից հետո նա համոզված է։ Իսկ թե որն է կարմիրը, մինչև հիմա չգիտի։ *[pause 2 s]*
+**9. balls_logic.** Դու ամեն անգամ ճիշտ ես պատասխանում։ Եթե գնդակներն իսկապես նույն գույնի լինեին, չէիր կարող իմանալ, միայն կգուշակեիր։ Համակարգչի լեզվով ամեն փուլը մեկ բիթ է։ Փոխեց՝ մեկ, չփոխեց՝ զրո։ Ընկերդ այդպես պատահական կոդ է կազմում, իսկ դու պետք է այն բիթ առ բիթ կրկնես։ Մեկ բիթը պատահաբար գուշակելը կարող է հաջողվել՝ հիսուն տոկոս։ Երկու բիթը՝ քառորդ, տասը՝ մոտ հազարից մեկ, քսանը՝ մոտ միլիոնից մեկ։ Իրական համակարգերում այդ կոդը հարյուրից ավելի բիթ է, և այն պատահաբար գուշակելը գործնականում անհնար է։ Քսան փուլից հետո ընկերդ համոզված է։ Իսկ թե որն է կարմիրը, մինչև հիմա չգիտի։ *[pause 2 s]*
 
 **10. why_zero.** Բայց ինչո՞ւ «զրոյական գիտելիք»։ Ամեն փուլում դու ասում ես միայն այն, ինչ ընկերդ արդեն գիտի՝ փոխե՞լ է, թե ոչ։ Ուրեմն զրույցից նա իմանում է միայն մի բան՝ դու գույները տարբերում ես։ Թե որ գնդակն է կարմիրը, զրույցում ոչ մի տեղ չկա։ Դրա համար էլ, եթե նա ամբողջը նկարի, տեսանյութն ուրիշին չի համոզի։ Այն կարելի է սարքել նախապես՝ պայմանավորվելով, թե երբ է փոխելու։ *[pause 2 s]*
 
 **11. real.** Իրական համակարգերում ստվարաթղթի ու գնդակների փոխարեն մաթեմատիկական խնդիրներ են, որոնց պատասխանը կարող է անընդհատ ճիշտ տալ միայն գաղտնիքն իմացողը։ Փուլերն էլ անում է համակարգիչը՝ վայրկյանի մի մասում։ Հոլանդական մի խոշոր բանկ, օրինակ, հրապարակեց անվճար կոդ, որով կարելի է ապացուցել, որ աշխատավարձդ որոշակի միջակայքում է՝ առանց ճշգրիտ թիվը ցույց տալու։ Եվրոպական միությունն այսպես տարիքի ստուգում է փորձարկում։ Այստեղ ապացույցը վերաբերում է ոչ թե քո գրած ամսաթվին, այլ «18-ից մեծ է» նշմանը, որը վստահելի կազմակերպությունն է ստորագրում՝ ստուգելով անձնագիրդ։ Իսկ որոշ կրիպտոարժույթներ թաքցնում են, թե ով ում որքան է փոխանցել։
 
-**12. gossip_close.** Իսկ ի՞նչ անի ընկերուհիդ։ Գաղտնիքներ համեմատելու համար էլ կա մեթոդ, և այն կա իրական ծրագրերում։ Որոշ գաղտնի չատերում երկուսդ էլ գրում եք նույն հարցի պատասխանը, և ծրագիրն ասում է միայն՝ համընկնում է, թե ոչ։ Պատասխանն ինքը ոչ ոք չի տեսնում։ Միայն թե «ոչ»-ն էլ է տեղեկություն, ուստի պատասխանը պետք է դժվար լինի գուշակել։ *[pause 1 s]*
+**12. gossip_close.** Իսկ ի՞նչ անի ընկերուհիդ։ Գաղտնիքներ համեմատելու համար էլ կա մեթոդ, և այն կա իրական ծրագրերում։ Որոշ գաղտնի չատերում երկուսդ էլ գրում եք անունը, և ծրագիրն ասում է միայն՝ համընկնում է, թե ոչ։ Անունն ինքը ոչ ոք չի տեսնում։ Միայն թե «ոչ»-ն էլ է տեղեկություն, ուստի պատասխանը պետք է դժվար լինի գուշակել։ *[pause 1 s]*
 
-**13. takeaway.** Ապացուցելն ու բացահայտելը նույն բանը չեն։ Կարելի է համոզել՝ ոչինչ ավել չտալով։ *[pause 1.5 s]*
+**13. takeaway.** Ապացուցելն ու բացահայտելը նույն բանը չեն։ Կարելի է համոզել՝ ոչինչ ավել չտալով։ Ավելին իմանալու համար նայիր նկարագրության հղումները։ *[pause 1.5 s]*
 
 <!-- script:end -->
 
@@ -222,3 +222,39 @@ interpretation. *Checked*: what was actually read; "secondary" means a summary o
   the OTR spec mirror at otr.cypherpunks.ca (the uwaterloo URL fails its certificate check).
 - **Waldo (supported, checked directly 2026-11-27):** https://www.wisdom.weizmann.ac.il/~naor/PUZZLES/waldo_sol.html:
   "Both solutions are imperfect in that they reveal information about his immediate surrounding."
+
+## After Hayk's review of the v2 render (2026-12-04)
+
+Timestamps refer to the v2 render (4:39.5). New length 4:54.6.
+
+- **Hook:** the ice-cream line from the Short, «Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել»,
+  then «Դու գիտես, որ դա Վազգենչիկն էր» in place of the Ani secret. The phone contact is «Ընկերուհի» (Hayk's wording
+  for the Short, used in both videos); the message is on screen from frame 0. The close says «գրում եք անունը» and
+  «Անունն ինքը ոչ ոք չի տեսնում».
+- **01:27-01:29, friend looks back:** the 2 s pause after waldo_trick is now 0.6 s.
+- **01:36, the leak label** «միայն նա ու մի փոքր կտոր շուրջը» overlapped the hole's ring; it now sits centred under
+  the hole (top 770, the zoomed ring ends near y 736).
+- **02:34-02:37:** the 3 s pause after the first ball round is now 1 s.
+- **02:52, the fast rounds:** the curtain stayed closed so the balls were never seen, and the «չփոխեցիր ✓» label
+  overlapped the round dots. Now rounds 2-4 play at normal speed with the balls in view (rounds 1-4: swap, keep,
+  keep, swap, so both cases show) and the answer label shows only before the bar exists. Hayk's idea, "treat the
+  colours as 1 0 bits and do code matching", became the new middle of balls_logic: each round is one bit (swapped =
+  1, kept = 0), the friend's swaps make a random code, you must repeat it bit by bit; two rows of 20 cells show both
+  codes, the bar counts 1, 2, 10, 20 bits on the spoken numbers, rounds 5-20 play fast with the balls in view (a
+  slide on a swap, a hop on a keep). Link to reality: «Իրական համակարգերում այդ կոդը հարյուրից ավելի բիթ է» (on screen:
+  «իրական համակարգերում՝ 100-ից ավելի բիթ»).
+- **End:** the takeaway adds «Ավելին իմանալու համար նայիր նկարագրության հղումները» with «↓ հղումները՝ նկարագրության
+  մեջ» on screen. The YouTube description must then carry the source links (Facts section above).
+- **Faces:** the plain profile icons are cartoon faces (FunFace in common.tsx): you, the friend (glasses; his eyes
+  turn away while «չի նայում» shows) and «Ընկերուհիդ» in the hook.
+- **Quality:** renders now capture PNG frames at crf 16, slow preset (DECISIONS #30); the old JPEG frames made the
+  glow gradients blocky.
+
+Evidence for the new claim, «իրական համակարգերում այդ կոդը հարյուրից ավելի բիթ է»: in Schnorr-type proofs the
+verifier's challenge plays the role of the code. A Sigma protocol with a t-bit challenge has knowledge error 2^-t
+(Damgard, "On Sigma-protocols", https://users-cs.au.dk/~ivan/Sigma.pdf, Theorem 1); with the challenge drawn from the
+group order the soundness error is about 1/q, about 2^-256 for the groups used in practice (UC Berkeley security
+notes, https://securitybook.eecs.berkeley.edu/chapters/lec24.html); RFC 8235 (Schnorr NIZK) makes the challenge bit
+length a parameter t (https://datatracker.ietf.org/doc/html/rfc8235). "More than a hundred bits" is the safe
+reading of "about 256 bits".
+

@@ -5,6 +5,16 @@ body { margin: 0 auto; max-width: 980px; padding: 24px 16px 64px; color: var(--t
        font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
 a { color: var(--link); }
 nav { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; margin: 16px 0 24px; }
+nav ul { margin: 6px 0; padding-left: 18px; }
+nav ul ul { font-size: .93em; }
+nav a { text-decoration: none; }
+nav a.here { font-weight: 700; text-decoration: underline; }
+@media (min-width: 1280px) {
+  nav { position: fixed; top: 16px; left: 16px; width: 248px; max-height: calc(100vh - 32px); overflow-y: auto;
+        margin: 0; box-sizing: border-box; font-size: .9em; line-height: 1.4; }
+  nav li { margin: 4px 0; }
+  body { margin-left: max(288px, calc((100vw - 980px) / 2)); margin-right: auto; }
+}
 details { border-top: 1px solid var(--line); padding: 8px 0; }
 summary { cursor: pointer; font-size: 1.3em; font-weight: 650; padding: 4px 0; }
 .table { overflow-x: auto; }
@@ -46,6 +56,11 @@ img { max-width: 100%; }
 <td>«գործնականում անհնար» for reversing the crypto maths (Hayk, Q27)</td>
 <td>Arrow and closing of <code>crypto_paint</code>; the voice keeps «սովորական համակարգիչներով հայտնի չէ» as the qualifier</td>
 </tr>
+<tr>
+<td>U5</td>
+<td>The zero-knowledge Short opens with Hayk's own colloquial chat line «Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել» and «Դու գիտես, որ դա Վազգենչիկն էր» (Hayk, 2026-12-04)</td>
+<td>A friend's chat message in spoken Armenian: «ով ա» and the word order stay as written; not a slip to correct to «ով է»</td>
+</tr>
 </tbody>
 </table></div>
 <nav><strong>Contents</strong><ul><li><a href="#open-questions-waiting-for-hayk">Open questions (waiting for Hayk)</a></li><li><a href="#not-errors-from-the-codex-review-so-they-do-not-come-back-as-fixes">Not errors (from the Codex review, so they do not come back as "fixes")</a></li></ul></nav><details open id="open-questions-waiting-for-hayk"><summary>Open questions (waiting for Hayk)</summary>
@@ -59,6 +74,7 @@ img { max-width: 100%; }
 <li><strong>O10:</strong> <strong>«սկրինինգ»</strong> (<code>bayes_test</code>, U-b): now only on the source line, not in the voice; still OK on screen?</li>
 <li><strong>O11:</strong> <strong>«Միայն թե «ոչ»-ն էլ է տեղեկություն»</strong> in the zero-knowledge gossip close: natural?</li>
 <li><strong>O12:</strong> <strong>How the voice reads «ճ»-ի / «ղ»-ի</strong> in <code>mashtots</code> (letter names or sounds): check in the voice test before paying for the full script.</li>
+<li><strong>O13:</strong> <strong>The Armenian name of survivorship bias.</strong> «Վերապրողի սխալ» (the <code>pilot_survivorship</code> title card and name beat) is wrong (Hayk, 2026-12-04); he will give the correct term. Nothing of that video renders until then.</li>
 </ul>
 </details><details open id="not-errors-from-the-codex-review-so-they-do-not-come-back-as-fixes"><summary>Not errors (from the Codex review, so they do not come back as "fixes")</summary>
 <ul>
@@ -66,4 +82,21 @@ img { max-width: 100%; }
 <li>«բաց Գուգլ քարտեզները» was a valid imperative («բա՛ց»); the map script now says «միացրու գլոբուսի տեսքը» anyway.</li>
 <li>Singular address is the project's choice (U1), not an error to correct.</li>
 </ul>
-</details></body></html>
+</details><script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function () {
+      for (var d = targets[i] && targets[i].closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    });
+  });
+  function mark() {
+    var here = -1;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) here = i; });
+    links.forEach(function (a, i) { a.classList.toggle('here', i === here); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
+</script></body></html>

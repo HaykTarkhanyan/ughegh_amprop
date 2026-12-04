@@ -12,7 +12,8 @@ stays in `../bakeoff/remotion/` as a record.
 | Type-check | `npx tsc --noEmit` | ~10 s |
 | Preview in the browser | `npm run dev` (Remotion Studio) | |
 | One still | `npx remotion still src/index.ts ZkWaldo out/stills/x.png --frame=300` | ~40-60 s (bundles first) |
-| One video | `npx remotion render src/index.ts ZkDeck out/v1/ZkDeck.mp4 --concurrency=2 --crf=20` | see `out/v1/*.log` |
+| Review draft (until Hayk approves the video) | `npx remotion render src/index.ts ZkLong out/drafts/zero_knowledge/ZkLong_vN_draft.mp4 --scale=0.5 --image-format=jpeg --crf=23 --x264-preset=veryfast --concurrency=4` | half resolution, fast; see the log next to it |
+| Final (approved video) | `npx remotion render src/index.ts ZkLong out/final/ZkLong.mp4` (PNG frames, crf 16, slow preset from `remotion.config.ts`), on a 12-vCPU GCP VM (gcp-compute skill) | laptop: ~3 frames/s with 2 workers, ~50 min for the 5-min long video |
 
 `out/` is gitignored (renders are regenerated from code).
 
@@ -24,7 +25,8 @@ stays in `../bakeoff/remotion/` as a record.
 | `ZkDeck` | `src/zk/Deck.tsx` | 1920 x 1080 | The red card: only the 26 black cards are taken out and shown; the reds stay face down |
 | `ZkBalls` | `src/zk/Balls.tsx` | 1920 x 1080 | The colour-blind friend: two balls, swap or not, 20 rounds, the halving bar |
 | `ZkLong` | `src/zk/Long.tsx` | 1920 x 1080 | The whole long video: all 13 beats on the narration's timeline (scenes from `Story.tsx`, `Waldo.tsx`, `Deck.tsx`, `Balls.tsx`), key moments tied to spoken words, centred captions, the narration |
-| `ZkShort` | `src/zk/Short.tsx` | 1080 x 1920 | The 5-beat Short, laid out for 9:16 (chat, two cards, Waldo at 0.7 with its overlays moved inward, the gossip answer and the pointer to the long video, the takeaway), portrait captions |
+| `ZkShort` | `src/zk/Short.tsx` | 1080 x 1920 | The 5-beat Short, laid out for 9:16 (chat, two cards, Waldo at 0.7 with its overlays moved inward, the gossip answer with its two outcomes, the takeaway with the pointer to the long video under it), portrait captions |
+| `Survivorship` | `src/series/Survivorship.tsx` | 1080 x 1920 | The survivorship-bias pilot, moved from the frozen bake-off on 2026-12-04 (fridges, Wald's bombers, the time sieve, Jobs and Gates, the karaoke lesson); its title waits for ARMENIAN_DECISIONS O13 |
 
 **Rebuilding after the narration changes** (from `03_shorts/`; `<short>` is `zero_knowledge` or
 `zero_knowledge_short`):

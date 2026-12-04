@@ -10,6 +10,7 @@ collected here once. Answers become rows in the table; the open list shrinks.
 | U2 | Where's Waldo is «Վալոդ» (Hayk, Q25) | «Որտե՞ղ է Վալոդը» in the voice; our own character design on screen, the real book's art never shown |
 | U3 | «փուլ», not «ռաունդ», for the rounds of a proof (Hayk, Q26) | «Քսան փուլից հետո», «Ամեն փուլում», the counter reads «Փուլ 10 / 20» |
 | U4 | «գործնականում անհնար» for reversing the crypto maths (Hayk, Q27) | Arrow and closing of `crypto_paint`; the voice keeps «սովորական համակարգիչներով հայտնի չէ» as the qualifier |
+| U5 | The zero-knowledge Short opens with Hayk's own colloquial chat line «Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել» and «Դու գիտես, որ դա Վազգենչիկն էր» (Hayk, 2026-12-04) | A friend's chat message in spoken Armenian: «ով ա» and the word order stay as written; not a slip to correct to «ով է» |
 
 ## Open questions (waiting for Hayk)
 
@@ -28,6 +29,8 @@ Each question keeps its ID (O2, O3, ...) until it is answered; the U-ids in brac
 - **O11:** **«Միայն թե «ոչ»-ն էլ է տեղեկություն»** in the zero-knowledge gossip close: natural?
 - **O12:** **How the voice reads «ճ»-ի / «ղ»-ի** in `mashtots` (letter names or sounds): check in the voice test before paying
     for the full script.
+- **O13:** **The Armenian name of survivorship bias.** «Վերապրողի սխալ» (the `pilot_survivorship` title card and
+   name beat) is wrong (Hayk, 2026-12-04); he will give the correct term. Nothing of that video renders until then.
 
 ## Not errors (from the Codex review, so they do not come back as "fixes")
 

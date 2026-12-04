@@ -31,3 +31,9 @@ Recurring choices, written down once they have been made twice.
 - A line right after `\begin{frame}{Title}` must not start with `{` (Beamer swallows it as a hidden subtitle): write `\relax{\small ...}`.
 - `visible on=<n->` hides emoji and mascots (since 2026-10-21) but not a plain `\includegraphics`; for photos and memes use `\onslide` outside TikZ.
 - Check a frame for cut-off content on its last overlay: `Overfull \vbox` in the log catches text, but not TikZ overlays drawn past the edge.
+
+## Shorts review pages (03_shorts)
+
+- A draft's review page (`tools/non_essential/review_draft.py`) embeds the full-quality render itself, not a shrunk
+  preview. The global "standalone HTML under ~10 MB" rule does not apply to these pages (Hayk, 2026-12-04: "that 10 mb
+  rule is not applicable here"); a 1-min Short gives a ~40 MB page, the 5-min long video ~170 MB.

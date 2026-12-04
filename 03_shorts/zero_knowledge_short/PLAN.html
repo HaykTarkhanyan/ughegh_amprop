@@ -5,6 +5,16 @@ body { margin: 0 auto; max-width: 980px; padding: 24px 16px 64px; color: var(--t
        font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
 a { color: var(--link); }
 nav { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; margin: 16px 0 24px; }
+nav ul { margin: 6px 0; padding-left: 18px; }
+nav ul ul { font-size: .93em; }
+nav a { text-decoration: none; }
+nav a.here { font-weight: 700; text-decoration: underline; }
+@media (min-width: 1280px) {
+  nav { position: fixed; top: 16px; left: 16px; width: 248px; max-height: calc(100vh - 32px); overflow-y: auto;
+        margin: 0; box-sizing: border-box; font-size: .9em; line-height: 1.4; }
+  nav li { margin: 4px 0; }
+  body { margin-left: max(288px, calc((100vw - 980px) / 2)); margin-right: auto; }
+}
 details { border-top: 1px solid var(--line); padding: 8px 0; }
 summary { cursor: pointer; font-size: 1.3em; font-weight: 650; padding: 4px 0; }
 .table { overflow-x: auto; }
@@ -17,17 +27,17 @@ pre code { padding: 0; }
 img { max-width: 100%; }
 </style></head><body><h1 id="short-zero-knowledge-proofs-the-intro-vertical-916-narrated-by-hayk---script-and-plan">Short: Zero-knowledge proofs, the intro (vertical 9:16, narrated by Hayk) - script and plan</h1>
 <p>The short intro to the long explainer <code>../zero_knowledge/</code> (Q18; DECISIONS.md #23): the channel's first video. Narrated by Hayk, recorded separately from the long one (one take, free reading). Facts, sources and the recording guide are in <code>../zero_knowledge/PLAN.md</code>. Script source: <code>beats.hy.json</code>.</p>
-<nav><strong>Contents</strong><ul><li><a href="#the-idea">The idea</a></li><li><a href="#the-script-armenian">The script (Armenian)</a></li><li><a href="#visuals-916">Visuals (9:16)</a></li><li><a href="#questions-for-hayk">Questions for Hayk</a></li><li><a href="#after-the-codex-review-2026-11-26">After the Codex review (2026-11-26)</a></li></ul></nav><details open id="the-idea"><summary>The idea</summary>
-<p>The gossip hook (does your friend really know Ani's secret?), the same problem for websites and banks, then Where's Waldo in one beat (placed while your friend looks away, a big sheet with a small hole shows him, not where he is), the answer to the gossip question in one sentence (a chat that only says "match or not"), and a pointer: how that is possible, the cards, the balls and why it is called "zero knowledge" are in the long video. On YouTube, link the long video from the Short (the "related video" field).</p>
+<nav><strong>Contents</strong><ul><li><a href="#the-idea">The idea</a></li><li><a href="#the-script-armenian">The script (Armenian)</a></li><li><a href="#visuals-916">Visuals (9:16)</a></li><li><a href="#questions-for-hayk">Questions for Hayk</a></li><li><a href="#after-the-codex-review-2026-11-26">After the Codex review (2026-11-26)</a></li><li><a href="#after-hayks-review-of-the-draft-2026-12-04">After Hayk's review of the draft (2026-12-04)</a></li></ul></nav><details open id="the-idea"><summary>The idea</summary>
+<p>The gossip hook (the voice opens with the friend's chat line about who is taking Vardushik for ice cream; you know it was Vazgenchik, but does she?), the same problem for websites and banks, then Where's Waldo in one beat (placed while your friend looks away, a big sheet with a small hole shows him, not where he is), the answer to the gossip question (an app where both type the name and it only says whether they match, with both outcomes: gossip freely, or the secret stays with you), the takeaway, and last a one-line pointer: how that is possible is in the long video. On YouTube, link the long video from the Short (the "related video" field).</p>
 </details><details open id="the-script-armenian"><summary>The script (Armenian)</summary>
 <!-- script:start -->
 
-<p>5 beats, 803 characters (808 with numbers spelled out): ~56 s of speech, ~1:01 with pauses and the end tail, 4 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).</p>
-<p><strong>1. gossip.</strong> Ընկերուհիդ գրում է՝ «Լսե՞լ ես Անիի մասին»։ Դու գաղտնիքը գիտես, բայց չգիտես՝ նա էլ գիտի՞, թե ուզում է քեզնից իմանալ։ Ինչպե՞ս ստուգել՝ առանց գաղտնիքը բարձրաձայնելու։ <em>[pause 1 s]</em></p>
+<p>5 beats, 880 characters (885 with numbers spelled out): ~61 s of speech, ~1:07 with pauses and the end tail, 4.6 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).</p>
+<p><strong>1. gossip.</strong> «Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել»։ Դու գիտես, որ դա Վազգենչիկն էր, բայց չգիտես՝ ընկերուհիդ էլ գիտի՞, թե ուզում է քեզնից իմանալ։ Ինչպե՞ս ստուգել՝ առանց գաղտնիքը բարձրաձայնելու։ <em>[pause 1 s]</em></p>
 <p><strong>2. same_problem.</strong> Նույն խնդիրն ունեն կայքերն ու բանկերը՝ համոզվել, որ գիտես գաղտնաբառդ, կամ որ 18 տարեկանից մեծ ես, առանց ավելորդ բան իմանալու։ Լուծումը կոչվում է զրոյական գիտելիքով ապացույց։</p>
 <p><strong>3. waldo.</strong> Ինչպես «Որտե՞ղ է Վալոդը» գրքում՝ գտել ես նրան, բայց չես ուզում ցույց տալ՝ որտեղ։ Ընկերդ շրջվում է, իսկ դու էջը ծածկում ես մեծ ստվարաթղթով, որի փոքրիկ անցքից երևում է միայն նա։ Ընկերդ համոզված է, որ գտել ես, բայց չգիտի՝ էջի որ մասում է։ <em>[pause 2 s]</em></p>
-<p><strong>4. tease.</strong> Իսկ բամբասանքի համար կա ծրագիր՝ երկուսդ էլ գրում եք պատասխանը, և այն ասում է միայն՝ համընկնում է, թե ոչ։ Ինչպե՞ս է դա հնարավոր, և ի՞նչ կապ ունեն քարտերն ու գնդակները, տե՛ս երկար տեսանյութում։</p>
-<p><strong>5. takeaway.</strong> Ապացուցելն ու բացահայտելը նույն բանը չեն։ <em>[pause 1 s]</em></p>
+<p><strong>4. tease.</strong> Իսկ բամբասանքի համար կա ծրագիր՝ երկուսդ էլ գրում եք անունը, և այն ասում է միայն՝ համընկնում է, թե ոչ։ Եթե համընկնում է՝ կարող եք ազատ բամբասել։ Եթե ոչ՝ գաղտնիքը քեզ մոտ է մնում։ <em>[pause 0.6 s]</em></p>
+<p><strong>5. takeaway.</strong> Ապացուցելն ու բացահայտելը նույն բանը չեն։ Թե ինչպես է դա հնարավոր, տե՛ս երկար տեսանյութում։ <em>[pause 1 s]</em></p>
 <!-- script:end -->
 
 <p>Armenian lint: 0 errors, 0 hints.</p>
@@ -35,7 +45,7 @@ img { max-width: 100%; }
 <p>The same components as the long video (<code>../render/src/zk/</code>), laid out vertically: the chat and the locked envelope (frame 0), two quick cards (password, age gate), the Waldo page with the sheet and the hole, a flash of the face-down red card and the two khaki balls as the tease.</p>
 </details><details open id="questions-for-hayk"><summary>Questions for Hayk</summary>
 <ul>
-<li><strong>U-rrr, the tease line</strong> «... տե՛ս երկար տեսանյութում»: fine, or end the Short on the takeaway alone and let the related-video link do the work?</li>
+<li><strong>U-rrr</strong> (the tease line «... տե՛ս երկար տեսանյութում»): answered 2026-12-04, see below.</li>
 </ul>
 </details><details open id="after-the-codex-review-2026-11-26"><summary>After the Codex review (2026-11-26)</summary>
 <p>Fixes by finding ID (CODEX_REVIEW.md):</p>
@@ -44,4 +54,28 @@ img { max-width: 100%; }
 <li><strong>X22:</strong> the Waldo beat says the friend turns away while you cover the page.</li>
 <li><strong>X59:</strong> the portrait composition <code>ZkShort</code> (1080 x 1920) is registered in <code>render/src/Root.tsx</code>, laid out for 9:16 rather than scaled from 16:9; see the render README for building it from a recording or the guide voice.</li>
 </ul>
-</details></body></html>
+</details><details open id="after-hayks-review-of-the-draft-2026-12-04"><summary>After Hayk's review of the draft (2026-12-04)</summary>
+<ul>
+<li><strong>Hook:</strong> the voice opens with Hayk's line «Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել» (his wording; only the vocative comma and the question mark added), then «Դու գիտես, որ դա Վազգենչիկն էր». «Ընկերուհիդ գրում է» is gone, so «նա էլ գիտի՞» became «ընկերուհիդ էլ գիտի՞». The chat shows the message from frame 0; your bubble holds the locked envelope «Վազգենչիկ».</li>
+<li><strong>Waldo:</strong> in portrait the «Գտի՛ր նրան» card covered the friend and the blue «Ապացուցի՛ր» bubble; it now sits top centre, between the bubbles and above the magnifier's path (Waldo.tsx).</li>
+<li><strong>Ending:</strong> no more «ի՞նչ կապ ունեն քարտերն ու գնդակները» and no card/balls teaser. The gossip answer now plays out both outcomes (match: gossip freely; no match: the secret stays with you). The takeaway follows, and the pointer to the long video comes after it as one line under the same picture, so the video no longer jumps from the pointer to the takeaway. The check and the envelope of the two outcomes glide into the takeaway picture.</li>
+<li><strong>Second round of notes (same day):</strong> «հրավիրել», not «հրավիրելու» (both videos); the phone contact is «Ընկերուհի»; the Waldo faces sit above the page (they covered its corners around 0:33-0:38) with the bubbles beside them, and all faces are cartoon faces (FunFace); captions are measured and drawn at 68 px in up to three lines from y 1120 (DECISIONS #31), so no page shrinks; before, two pages fell to 43 and 51 px while the bottom of the frame stood empty.</li>
+</ul>
+</details><script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function () {
+      for (var d = targets[i] && targets[i].closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    });
+  });
+  function mark() {
+    var here = -1;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) here = i; });
+    links.forEach(function (a, i) { a.classList.toggle('here', i === here); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
+</script></body></html>

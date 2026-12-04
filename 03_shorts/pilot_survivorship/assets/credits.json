@@ -64,5 +64,33 @@
       "bomber.svg"
     ],
     "changes": "red dots removed from the drawing and animated separately; recoloured for the video"
+  },
+  {
+    "title": "File:Steve Jobs Headshot 2010-CROP.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010-CROP.jpg",
+    "author": "Matthew Yohe (talk)",
+    "credit": "I (Matt Yohe (talk)) created this work entirely by myself. (Transferred from en.wikipedia to Commons by fetchcomms.)",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "Steve Jobs shows off the iPhone 4 at the 2010 Worldwide Developers Conference.",
+    "date": "7 June 2010 (according to Exif data)",
+    "changes": "cropped to a circle",
+    "files": [
+      "jobs.jpg"
+    ]
+  },
+  {
+    "title": "File:Bill Gates 2017 (cropped).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Bill_Gates_2017_(cropped).jpg",
+    "author": "Kuhlmann /MSC",
+    "credit": "https://securityconference.org/en/medialibrary/asset/bill-gates-1523-18-02-2017/",
+    "license": "CC BY 3.0 de",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/de/deed.en",
+    "description": "Bill Gates during the Munich Security Conference 2017",
+    "date": "2017-02-18",
+    "changes": "cropped to a circle",
+    "files": [
+      "gates.jpg"
+    ]
   }
 ]

@@ -6,8 +6,8 @@
   },
   {
     "key": "reveal",
-    "text": "Մի շտապիր։ Փչացած սառնարանները վաղուց աղբանոցում են։ Տեսնում ենք միայն ողջ մնացածներին։",
-    "visual": "A grid of 20 fridge icons; 19 turn grey and fall away, 1 stays lit; tagged as an illustration (the 1 in 20 is invented, not a measured survival rate).",
+    "text": "Մի շտապիր։ Հազարավոր սառնարաններ վաղուց փչացել ու աղբանոցում են։ Տեսնում ենք միայն մի քանիսը, որոնք ողջ են մնացել։",
+    "visual": "Hundreds of tiny fridge icons fill the frame ('thousands'); on 'փչացել' almost all turn grey and drop away into a heap labelled as the dump; a handful stay lit; tagged as an illustration (the share is invented, not a measured survival rate).",
     "screen_small": "նկարազարդում, ոչ իրական թվեր"
   },
   {
@@ -31,13 +31,13 @@
   },
   {
     "key": "more",
-    "text": "Հին երգերի դեպքում էլ նույնն է՝ լավերն են մնացել, վատերը մոռացվել են։ Իսկ «պապս ամբողջ կյանքում ծխել է ու ապրել իննսուն տարի» պատմությունը լսում ենք, որովհետև վաղ մահացածները ոչինչ չեն պատմում։",
-    "visual": "Quick cuts: a vinyl record (few kept, many crossed out); then a cigarette icon and a big 90."
+    "text": "Նույնն է, երբ ասում ենք, որ հին ժամանակներում երաժշտությունն ավելի լավն էր։ Վատ երգերը վաղուց մոռացվել են, լավերն են մնացել։ Իսկ «պապս ամբողջ կյանքում ծխել է ու ապրել իննսուն տարի» պատմությունը լսում ենք, որովհետև վաղ մահացածները ոչինչ չեն պատմում։",
+    "visual": "The time sieve: a decade label '1980' over a pile of ~40 vinyl records (a few gold, most grey); a sieve labelled «ժամանակ» shakes; the grey records crumble and fall through, the gold ones stay and slide into a 'today' playlist; beside it '2025' keeps all its records, good and bad. Then a cigarette icon and a big 90, with faded crosses behind it."
   },
   {
     "key": "dropouts",
     "text": "Սթիվ Ջոբսն ու Բիլ Գեյթսը թողել են համալսարանն ու հարստացել։ Բայց համալսարանը թողած ու չհարստացած հազարավոր մարդկանց մասին ոչ ոք գիրք չի գրում։",
-    "visual": "Two silhouettes lit, a crowd of hundreds of grey silhouettes behind them fades in."
+    "visual": "Photos of Steve Jobs and Bill Gates (Wikimedia Commons, credited) lit; behind them a crowd of hundreds of grey silhouettes fades in, the dropouts nobody writes about."
   },
   {
     "key": "lesson",
@@ -47,7 +47,7 @@
   },
   {
     "key": "outro",
-    "text": "Հա, գուցե սովետական սառնարաններն իսկապես ամուր էին։ Բայց ողջ մնացածներից դա չես իմանա՝ պետք է իմանալ, թե քանիսն էին փչանում։",
+    "text": "Հա, գուցե սովետական սառնարաններն իսկապես ամուր էին։ Բայց հարցը միշտ նույնն է՝ իսկ ի՞նչ ինֆորմացիա կա, որ մեզ չի հասել։",
     "visual": "Back to the fridge photo; the question as big text; the last frame matches the first for a loop."
   }
 ]

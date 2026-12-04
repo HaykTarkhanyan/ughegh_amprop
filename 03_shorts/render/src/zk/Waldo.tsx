@@ -4,7 +4,7 @@
 import React, { useMemo } from "react";
 import { random, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, FONT, easeInOut, lerp, pop, ramp } from "../theme";
-import { Backdrop, Bubble, CheckMark, Label } from "./common";
+import { Backdrop, Bubble, CheckMark, FaceKind, FunFace, Label } from "./common";
 
 export const WALDO_T = {
   page: 0.2, ref: 1.8, search: 2.8, found: 5.2, sheet: 7.2, sheetDur: 1.9, opaque: 9.2, zoom: 10.0, anywhere: 11.8, verdict: 15.6, end: 19, look: 0, leak: 0 };
@@ -86,13 +86,9 @@ const Scenery: React.FC = () => (
   </g>
 );
 
-const Avatar: React.FC<{ x: number; y: number; color: string; label: string }> = ({ x, y, color, label }) => (
+const Avatar: React.FC<{ x: number; y: number; color: string; label: string; kind: FaceKind; glance?: number }> = ({ x, y, color, label, kind, glance }) => (
   <div style={{ position: "absolute", left: x - 50, top: y - 50, width: 100, textAlign: "center" }}>
-    <svg width="100" height="100" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="46" fill="rgba(255,255,255,0.05)" stroke={color} strokeWidth="3" />
-      <circle cx="50" cy="38" r="15" fill={color} />
-      <path d="M22 80 Q50 50 78 80 Z" fill={color} />
-    </svg>
+    <FunFace kind={kind} size={100} ring={color} glance={glance} />
     <div style={{ fontFamily: FONT, fontSize: 24, fontWeight: 600, color: C.dim }}>{label}</div>
   </div>
 );
@@ -100,7 +96,7 @@ const Avatar: React.FC<{ x: number; y: number; color: string; label: string }> =
 // portrait: the 9:16 Short shows this 16:9 scene scaled 0.75 around the page, so the people, bubbles and reference
 // card move inward to stay inside a 1080-wide frame (ZkShort.tsx)
 export const WaldoScene: React.FC<{ T?: WaldoTimes; portrait?: boolean }> = ({ T = WALDO_T, portrait = false }) => {
-  const AL = portrait ? 380 : 125, AR = portrait ? 1560 : 1795;
+  const AL = portrait ? 380 : 125, AR = portrait ? 1560 : 1795, AVY = portrait ? -20 : 170;
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -222,17 +218,21 @@ export const WaldoScene: React.FC<{ T?: WaldoTimes; portrait?: boolean }> = ({ T
       </div>
 
       {/* who is who, and what they say (outside the camera move) */}
-      <Avatar x={AL} y={170} color={C.ink} label="Դու" />
-      <Avatar x={AR} y={170} color={C.blue} label="Ընկերդ" />
-      <Label text="չի նայում" x={AR} y={262} size={26} color={C.khaki} width={260} opacity={away} />
+      {/* portrait: the faces sit above the page (they covered its corners) and the bubbles beside them, so nothing
+          rises into the platform's top bar */}
+      <Avatar x={AL} y={AVY} color={C.ink} label="Դու" kind="you" />
+      <Avatar x={AR} y={AVY} color={C.blue} label="Ընկերդ" kind="friend" glance={away} />
+      <Label text="չի նայում" x={portrait ? AR - 70 : AR} y={portrait ? 25 : 262} size={26} color={C.khaki} width={260} align={portrait ? "right" : "center"} opacity={away} />
       <div style={{ position: "absolute", left: 0, right: 0, top: 24, textAlign: "center", fontFamily: FONT, fontSize: 34, fontWeight: 700, color: C.khaki, opacity: away * (1 - ramp(t, T.opaque, 0.4)) }}>
         Սա միայն դու ես տեսնում
       </div>
-      <Bubble text="Գտա" x={AL + 65} y={110} t={t} t0={T.found + 0.2} tail="left" accent={C.orange} out={T.sheet + 0.4} />
-      <Bubble text="Ապացուցի՛ր" x={AR - 65} y={110} t={t} t0={T.found + 0.8} tail="right" accent={C.blue} out={T.sheet + 0.4} />
+      <Bubble text="Գտա" x={portrait ? AL + 150 : AL + 65} y={portrait ? 15 : 110} t={t} t0={T.found + 0.2} tail="left" accent={C.orange} out={T.sheet + 0.4} />
+      <Bubble text="Ապացուցի՛ր" x={portrait ? AR - 200 : AR - 65} y={portrait ? 15 : 110} t={t} t0={T.found + 0.8} tail="right" accent={C.blue} out={T.sheet + 0.4} />
 
-      {/* the person to find (our own character) */}
-      <div style={{ position: "absolute", left: portrait ? 1330 : 1500, top: 64, width: 210, height: 240, borderRadius: 18, background: "#F7F0DE", boxShadow: "0 18px 40px rgba(0,0,0,0.5)", border: `4px solid ${C.orange}`, opacity: ramp(t, T.ref, 0.5) * (1 - ramp(t, T.sheet, 0.4)), transform: `scale(${Math.min(1, pop(t, T.ref, 10, 0.5))}) rotate(3deg)` }}>
+      {/* the person to find (our own character). At its old place (top right, x 1500) it covered the friend's blue
+          «Ապացուցի՛ր» bubble in both videos; now in portrait top centre, between the bubbles and above the magnifier's
+          path, and in landscape in the right margin under the friend, beside the page (which ends at x 1670) */}
+      <div style={{ position: "absolute", left: portrait ? 855 : 1690, top: portrait ? -20 : 300, width: 210, height: 240, borderRadius: 18, background: "#F7F0DE", boxShadow: "0 18px 40px rgba(0,0,0,0.5)", border: `4px solid ${C.orange}`, opacity: ramp(t, T.ref, 0.5) * (1 - ramp(t, T.sheet, 0.4)), transform: `scale(${Math.min(1, pop(t, T.ref, 10, 0.5))}) rotate(3deg)` }}>
         <svg width="210" height="190" viewBox="0 0 210 190">
           <g transform="translate(105 112) scale(4.6)"><Figure p={{ ...HIDDEN, x: 0, y: 0, s: 1 }} target /></g>
         </svg>
@@ -243,7 +243,8 @@ export const WaldoScene: React.FC<{ T?: WaldoTimes; portrait?: boolean }> = ({ T
         Ընկերդ տեսնում է միայն սա
       </div>
       {T.leak > 0 ? (
-        <div style={{ position: "absolute", left: portrait ? 1000 : 1180, top: 700, width: 520, fontFamily: FONT, fontSize: 28, fontWeight: 600, color: C.dim, opacity: ramp(t, T.leak, 0.5) * (1 - ramp(t, T.anywhere, 0.4)) }}>
+        // under the hole, clear of its ring (zoomed 1.8x around TARGET, the ring ends near y 736); it overlapped at 700
+        <div style={{ position: "absolute", left: portrait ? 1000 : TARGET.x - 260, top: portrait ? 700 : 770, width: 520, textAlign: "center", fontFamily: FONT, fontSize: 28, fontWeight: 600, color: C.dim, opacity: ramp(t, T.leak, 0.5) * (1 - ramp(t, T.anywhere, 0.4)) }}>
           միայն նա ու մի փոքր կտոր շուրջը
         </div>
       ) : null}

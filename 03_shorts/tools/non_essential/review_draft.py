@@ -1,10 +1,15 @@
-"""Make a rendered draft ready for the owner's review: a 540x960 preview, a contact sheet (every 2 s) and a review
-page (media_gallery.py), then open the page with html-review so the owner can comment.
+"""Make a rendered draft ready for the owner's review: a contact sheet (every 2 s) and a review page
+(media_gallery.py) that embeds the full-quality render itself, then open the page with html-review so the owner can
+comment.
+
+Hayk, 2026-12-04: review pages carry the full-quality video; the ~10 MB standalone-page rule does not apply to them
+(the old 540x960 crf-30 preview made the gradients look blocky). A 1-min Short gives a ~40 MB page, the 5-min long
+video ~170 MB.
 
 Usage (from 03_shorts/):
     python tools/non_essential/review_draft.py <short> <name_draft.mp4> <page stem> "<title>" "<intro>"
-The draft is render/out/drafts/<short>/<name_draft.mp4>; the preview is saved next to it as <name_preview.mp4>.
-Runtime: about 30 s.
+The draft is render/out/drafts/<short>/<name_draft.mp4>.
+Runtime: a few seconds plus the contact sheet (~20 s).
 """
 import subprocess
 import sys
@@ -28,15 +33,11 @@ def main() -> None:
     src = folder / draft
     if not src.exists():
         raise FileNotFoundError(src)
-    preview = folder / draft.replace("_draft.mp4", "_preview.mp4")
-    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(src), "-vf", "scale=540:960",
-                    "-c:v", "libx264", "-crf", "30", "-preset", "slow", "-c:a", "aac", "-b:a", "96k", str(preview)],
-                   check=True)
-    log.info(f"preview {preview.stat().st_size / 1e6:.1f} MB")
+    log.info(f"embedding the full render, {src.stat().st_size / 1e6:.1f} MB")
     subprocess.run([sys.executable, "tools/contact_sheet.py", str(src), "--out", str(folder / "contact.png"), "--every", "2",
                     "--width", "180", "--cols", "14"], cwd=SHORTS, check=True)
     page = folder / f"{stem}.html"
-    subprocess.run([sys.executable, "tools/media_gallery.py", str(preview), "--out", str(page), "--title", title,
+    subprocess.run([sys.executable, "tools/media_gallery.py", str(src), "--out", str(page), "--title", title,
                     "--intro", intro], cwd=SHORTS, check=True)
     subprocess.run([sys.executable, "-I", str(REVIEW), "open", str(page)], check=True)
     log.info(f"opened {page} ({time.time() - t0:.0f} s)")

@@ -36,7 +36,7 @@ most of it to fix things a still frame or a check would have shown.
    leaving the safe area and words running together, which no automatic check caught. At 1 fps it can miss a
    moment (the grid overlap at 10.0-11.0 s showed only as a partial overlap); use `--every 0.5 --start --end` on
    busy beats.
-5b. **A fixed caption band** (done): pages measured with the real font, at most 2 lines, so captions always sit in
+5b. **A fixed caption band** (done): pages measured with the real font, at most 2 lines (3 since 2026-12-04, DECISIONS #31), so captions always sit in
    y ~1040-1200 and every scene keeps its content above ~1030. New scenes should be designed against that line.
 6. **One command per short** (not built yet): `make_short.py <short>` = narration (reuses unchanged beats) ->
    timeline -> copy assets -> draft render -> contact sheet -> Gemini review -> review page. Removes ~10 manual

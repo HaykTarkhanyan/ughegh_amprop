@@ -1,9 +1,9 @@
 [
   {
     "key": "gossip",
-    "text": "Ընկերուհիդ գրում է՝ «Լսե՞լ ես Անիի մասին»։ Դու մի գաղտնիք գիտես Անիի մասին։ Բայց չգիտես՝ ընկերուհիդ էլ գիտի՞ նույնը, թե ուզում է քեզնից իմանալ։ Եթե առաջինը դու պատմես, իսկ նա չգիտեր, գաղտնիքը դու ես տարածել։ Նա էլ նույն վախն ունի։ Ուրեմն ինչպե՞ս պարզել, որ երկուսդ էլ գիտեք, առանց որևէ մեկի բարձրաձայնելու։",
+    "text": "«Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել»։ Դու գիտես, որ դա Վազգենչիկն էր։ Բայց չգիտես՝ ընկերուհիդ էլ գիտի՞ նույնը, թե ուզում է քեզնից իմանալ։ Եթե առաջինը դու պատմես, իսկ նա չգիտեր, գաղտնիքը դու ես տարածել։ Նա էլ նույն վախն ունի։ Ուրեմն ինչպե՞ս պարզել, որ երկուսդ էլ գիտեք, առանց որևէ մեկի բարձրաձայնելու։",
     "pause_after": 1.5,
-    "visual": "16:9. A phone chat on the left: the friend's message «Լսե՞լ ես Անիի մասին»; on the right two thought bubbles, yours with a locked envelope «գաղտնիք», hers with a '?'. Two typing dots that start and stop."
+    "visual": "16:9. A phone chat on the left: the friend's message «Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել», on screen from frame 0 as the voice reads it; on the right two thought bubbles, yours with a locked envelope «Վազգենչիկ», hers with a '?'."
   },
   {
     "key": "same_problem",
@@ -27,7 +27,7 @@
   {
     "key": "waldo_trick",
     "text": "Ընկերդ շրջվում է, իսկ դու վերցնում ես մի մեծ ստվարաթուղթ՝ նկարից շատ ավելի մեծ, և մեջտեղում փոքրիկ անցք ես բացում։ Ստվարաթուղթը դնում ես նկարի վրա այնպես, որ անցքից երևա հենց նա։ Հիմա ընկերդ կարող է նայել։",
-    "pause_after": 2,
+    "pause_after": 0.6,
     "visual": "The showcase, labelled as what only you see while the friend looks away: a huge dark cardboard sheet (several times the page) slides in, see-through at first so the viewer sees the page underneath, its small round hole landing on the person; then the sheet turns opaque and the friend turns back."
   },
   {
@@ -45,14 +45,14 @@
   {
     "key": "balls",
     "text": "Իսկ երբեմն պետք է ապացուցել ոչ թե գաղտնիք, այլ տարբերություն։ Ընկերդ դալտոնիկ է, և ձեռքին երկու գնդակ ունի՝ կարմիր ու կանաչ։ Նրա համար դրանք նույնն են։ Նա գնդակները թաքցնում է մեջքի ետևում, փոխում է ձեռքերը կամ չի փոխում, հետո ցույց է տալիս և հարցնում՝ փոխեցի՞։",
-    "pause_after": 3,
+    "pause_after": 1,
     "visual": "Split frame: what you see (red, green) and what the friend sees (grey, grey). One round plays in near silence: hands behind the back, a coin flip decides, the balls come back; the viewer sees the grey side and has to guess too."
   },
   {
     "key": "balls_logic",
-    "text": "Դու ամեն անգամ ճիշտ ես պատասխանում։ Եթե գնդակներն իսկապես նույն գույնի լինեին, չէիր կարող իմանալ, միայն կգուշակեիր։ Մեկ անգամ գուշակելը կարող է հաջողվել՝ հիսուն տոկոս։ Երկու անգամ անընդմեջ՝ քառորդ, տասը անգամ՝ մոտ հազարից մեկ, քսան անգամ՝ մոտ միլիոնից մեկ։ Քսան փուլից հետո նա համոզված է։ Իսկ թե որն է կարմիրը, մինչև հիմա չգիտի։",
+    "text": "Դու ամեն անգամ ճիշտ ես պատասխանում։ Եթե գնդակներն իսկապես նույն գույնի լինեին, չէիր կարող իմանալ, միայն կգուշակեիր։ Համակարգչի լեզվով ամեն փուլը մեկ բիթ է։ Փոխեց՝ մեկ, չփոխեց՝ զրո։ Ընկերդ այդպես պատահական կոդ է կազմում, իսկ դու պետք է այն բիթ առ բիթ կրկնես։ Մեկ բիթը պատահաբար գուշակելը կարող է հաջողվել՝ հիսուն տոկոս։ Երկու բիթը՝ քառորդ, տասը՝ մոտ հազարից մեկ, քսանը՝ մոտ միլիոնից մեկ։ Իրական համակարգերում այդ կոդը հարյուրից ավելի բիթ է, և այն պատահաբար գուշակելը գործնականում անհնար է։ Քսան փուլից հետո ընկերդ համոզված է։ Իսկ թե որն է կարմիրը, մինչև հիմա չգիտի։",
     "pause_after": 2,
-    "visual": "Your answers with check marks; 20 fast rounds while the 'just guessing' bar halves to 1 / 1 048 576; the friend's side still shows two khaki balls with a check mark between them."
+    "visual": "Rounds 2-4 at normal speed with the balls in view: curtain, swap or keep, curtain up, your answer under your panel (swap, keep, keep, swap in rounds 1-4). On 'bit': two rows of 20 cells under the panels, the friend's code (1 = swapped, 0 = kept) and your answers, the 4 played rounds filled in and matching. On 'one', 'two', 'ten', 'twenty' the probability bar counts that many bits (1/2 ... 1/1 048 576); rounds 5-20 play fast with the balls in view (a quick slide on a swap, a small hop on a keep) and fill the rows. On 'real systems': 'more than a hundred bits'. End: he is sure, still does not know which is red."
   },
   {
     "key": "why_zero",
@@ -68,16 +68,16 @@
   },
   {
     "key": "gossip_close",
-    "text": "Իսկ ի՞նչ անի ընկերուհիդ։ Գաղտնիքներ համեմատելու համար էլ կա մեթոդ, և այն կա իրական ծրագրերում։ Որոշ գաղտնի չատերում երկուսդ էլ գրում եք նույն հարցի պատասխանը, և ծրագիրն ասում է միայն՝ համընկնում է, թե ոչ։ Պատասխանն ինքը ոչ ոք չի տեսնում։ Միայն թե «ոչ»-ն էլ է տեղեկություն, ուստի պատասխանը պետք է դժվար լինի գուշակել։",
+    "text": "Իսկ ի՞նչ անի ընկերուհիդ։ Գաղտնիքներ համեմատելու համար էլ կա մեթոդ, և այն կա իրական ծրագրերում։ Որոշ գաղտնի չատերում երկուսդ էլ գրում եք անունը, և ծրագիրն ասում է միայն՝ համընկնում է, թե ոչ։ Անունն ինքը ոչ ոք չի տեսնում։ Միայն թե «ոչ»-ն էլ է տեղեկություն, ուստի պատասխանը պետք է դժվար լինի գուշակել։",
     "pause_after": 1,
     "screen_small": "Socialist Millionaires' Protocol, Off-the-Record Messaging",
     "visual": "The chat from the hook returns: both type an answer to the same question into a locked box; the boxes meet and a single word appears, 'համընկնում է ✓'; the answers stay hidden. A last small line: a 'no' also tells something, so the answer must be hard to guess."
   },
   {
     "key": "takeaway",
-    "text": "Ապացուցելն ու բացահայտելը նույն բանը չեն։ Կարելի է համոզել՝ ոչինչ ավել չտալով։",
+    "text": "Ապացուցելն ու բացահայտելը նույն բանը չեն։ Կարելի է համոզել՝ ոչինչ ավել չտալով։ Ավելին իմանալու համար նայիր նկարագրության հղումները։",
     "pause_after": 1.5,
     "screen": "Ապացուցել ≠ բացահայտել",
-    "visual": "The locked envelope from the hook and a check mark joined by a dotted line that never opens it."
+    "visual": "The locked envelope from the hook and a check mark joined by a dotted line that never opens it. On 'Ավելին': a small line under the title, '↓ հղումները՝ նկարագրության մեջ'."
   }
 ]

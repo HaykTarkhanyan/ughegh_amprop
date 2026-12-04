@@ -5,6 +5,16 @@ body { margin: 0 auto; max-width: 980px; padding: 24px 16px 64px; color: var(--t
        font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
 a { color: var(--link); }
 nav { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; margin: 16px 0 24px; }
+nav ul { margin: 6px 0; padding-left: 18px; }
+nav ul ul { font-size: .93em; }
+nav a { text-decoration: none; }
+nav a.here { font-weight: 700; text-decoration: underline; }
+@media (min-width: 1280px) {
+  nav { position: fixed; top: 16px; left: 16px; width: 248px; max-height: calc(100vh - 32px); overflow-y: auto;
+        margin: 0; box-sizing: border-box; font-size: .9em; line-height: 1.4; }
+  nav li { margin: 4px 0; }
+  body { margin-left: max(288px, calc((100vw - 980px) / 2)); margin-right: auto; }
+}
 details { border-top: 1px solid var(--line); padding: 8px 0; }
 summary { cursor: pointer; font-size: 1.3em; font-weight: 650; padding: 4px 0; }
 .table { overflow-x: auto; }
@@ -17,7 +27,7 @@ pre code { padding: 0; }
 img { max-width: 100%; }
 </style></head><body><h1 id="long-video-zero-knowledge-proofs-horizontal-169-narrated-by-hayk---script-and-plan">Long video: Zero-knowledge proofs (horizontal 16:9, narrated by Hayk) - script and plan</h1>
 <p>Rewritten 2026-11-25 to Hayk's structure, as <strong>the channel's first video</strong> (DECISIONS.md #23). Two videos (Q18): this long explainer (horizontal 16:9, Q19, about 4-5 min) and a short intro, <code>../zero_knowledge_short/</code> (vertical, about 1 min). <strong>Hayk narrates both himself</strong> (one take, free reading, Q21); the animation is fitted to his recording. Script source: <code>beats.hy.json</code>. The earlier TTS version of this short is in git history (commit 8e2e7a3).</p>
-<nav><strong>Contents</strong><ul><li><a href="#hayks-structure-and-where-it-is-in-the-script">Hayk's structure, and where it is in the script</a></li><li><a href="#the-script-armenian">The script (Armenian)</a></li><li><a href="#facts-checked">Facts (checked)</a></li><li><a href="#visuals-169-1920-x-1080">Visuals (16:9, 1920 x 1080)</a></li><li><a href="#recording-guide-for-your-one-take">Recording guide (for your one take)</a></li><li><a href="#after-the-recording-my-side">After the recording (my side)</a></li><li><a href="#questions-for-hayk-review-points">Questions for Hayk (review points)</a></li><li><a href="#after-the-codex-review-2026-11-26">After the Codex review (2026-11-26)</a></li><li><a href="#evidence-record-codex-review-x60-2026-11-26">Evidence record (Codex review X60, 2026-11-26)</a></li><li><a href="#source-check-2026-11-27-_knowledgeshort_videosfact_sources_2026-11-26md">Source check (2026-11-27, ../../_knowledge/short_videos/fact_sources_2026-11-26.md)</a></li></ul></nav><details open id="hayks-structure-and-where-it-is-in-the-script"><summary>Hayk's structure, and where it is in the script</summary>
+<nav><strong>Contents</strong><ul><li><a href="#hayks-structure-and-where-it-is-in-the-script">Hayk's structure, and where it is in the script</a></li><li><a href="#the-script-armenian">The script (Armenian)</a></li><li><a href="#facts-checked">Facts (checked)</a></li><li><a href="#visuals-169-1920-x-1080">Visuals (16:9, 1920 x 1080)</a></li><li><a href="#recording-guide-for-your-one-take">Recording guide (for your one take)</a></li><li><a href="#after-the-recording-my-side">After the recording (my side)</a></li><li><a href="#questions-for-hayk-review-points">Questions for Hayk (review points)</a></li><li><a href="#after-the-codex-review-2026-11-26">After the Codex review (2026-11-26)</a></li><li><a href="#evidence-record-codex-review-x60-2026-11-26">Evidence record (Codex review X60, 2026-11-26)</a></li><li><a href="#source-check-2026-11-27-_knowledgeshort_videosfact_sources_2026-11-26md">Source check (2026-11-27, ../../_knowledge/short_videos/fact_sources_2026-11-26.md)</a></li><li><a href="#after-hayks-review-of-the-v2-render-2026-12-04">After Hayk's review of the v2 render (2026-12-04)</a></li></ul></nav><details open id="hayks-structure-and-where-it-is-in-the-script"><summary>Hayk's structure, and where it is in the script</summary>
 <ol type="1">
 <li><strong>The motivating question:</strong> your friend wants to gossip about Ani, but does she really know the secret, or is she fishing? How can you both find out without anyone saying it? (beat 1)</li>
 <li><strong>The same problem in real life:</strong> a website checking your password without receiving it, a bank checking your income is enough without the exact number, an age check without your birth date. Named: zero-knowledge proof. (beats 2-3)</li>
@@ -31,20 +41,20 @@ img { max-width: 100%; }
 </details><details open id="the-script-armenian"><summary>The script (Armenian)</summary>
 <!-- script:start -->
 
-<p>13 beats, 3,825 characters (3,840 with numbers spelled out): ~264 s of speech, ~4:45 with pauses and the end tail, 18.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).</p>
-<p><strong>1. gossip.</strong> Ընկերուհիդ գրում է՝ «Լսե՞լ ես Անիի մասին»։ Դու մի գաղտնիք գիտես Անիի մասին։ Բայց չգիտես՝ ընկերուհիդ էլ գիտի՞ նույնը, թե ուզում է քեզնից իմանալ։ Եթե առաջինը դու պատմես, իսկ նա չգիտեր, գաղտնիքը դու ես տարածել։ Նա էլ նույն վախն ունի։ Ուրեմն ինչպե՞ս պարզել, որ երկուսդ էլ գիտեք, առանց որևէ մեկի բարձրաձայնելու։ <em>[pause 1.5 s]</em></p>
+<p>13 beats, 4,116 characters (4,131 with numbers spelled out): ~284 s of speech, ~5:02 with pauses and the end tail, 15.1 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length). <strong>Over the 2:45 speech ceiling: cut a beat.</strong></p>
+<p><strong>1. gossip.</strong> «Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել»։ Դու գիտես, որ դա Վազգենչիկն էր։ Բայց չգիտես՝ ընկերուհիդ էլ գիտի՞ նույնը, թե ուզում է քեզնից իմանալ։ Եթե առաջինը դու պատմես, իսկ նա չգիտեր, գաղտնիքը դու ես տարածել։ Նա էլ նույն վախն ունի։ Ուրեմն ինչպե՞ս պարզել, որ երկուսդ էլ գիտեք, առանց որևէ մեկի բարձրաձայնելու։ <em>[pause 1.5 s]</em></p>
 <p><strong>2. same_problem.</strong> Թվում է՝ բամբասանքի խնդիր է։ Բայց նույն խնդիրն ունեն կայքերն ու բանկերը։ Կայքը պետք է համոզվի, որ գիտես գաղտնաբառդ, բայց ավելի ապահով է, եթե գաղտնաբառն ինքը երբեք չուղարկես։ Բանկը պետք է իմանա, որ եկամուտդ բավական է վարկի համար, բայց պարտադիր չէ, որ իմանա ճշգրիտ թիվը։ Իսկ կայքը պետք է իմանա, որ 18 տարեկանից մեծ ես, բայց ոչ քո ծննդյան ամսաթիվը։</p>
 <p><strong>3. name.</strong> Բոլոր դեպքերում հարցը նույնն է՝ ինչպե՞ս ապացուցել, որ ինչ-որ բան ճիշտ է, և ոչինչ ավել չբացահայտել։ Մաթեմատիկոսներն ունեն դրա պատասխանը, և այն կոչվում է զրոյական գիտելիքով ապացույց։ <em>[pause 1 s]</em></p>
 <p><strong>4. waldo_setup.</strong> Ամենապարզ օրինակը մանկական գրքերից է՝ «Որտե՞ղ է Վալոդը»։ Հսկայական նկար՝ հարյուրավոր մարդկանցով, և պետք է գտնել մեկին։ Դու գտել ես նրան։ Ընկերդ չի հավատում, բայց դու չես ուզում ցույց տալ՝ որտեղ է, որ նրա խաղը չփչացնես։ <em>[pause 1 s]</em></p>
-<p><strong>5. waldo_trick.</strong> Ընկերդ շրջվում է, իսկ դու վերցնում ես մի մեծ ստվարաթուղթ՝ նկարից շատ ավելի մեծ, և մեջտեղում փոքրիկ անցք ես բացում։ Ստվարաթուղթը դնում ես նկարի վրա այնպես, որ անցքից երևա հենց նա։ Հիմա ընկերդ կարող է նայել։ <em>[pause 2 s]</em></p>
+<p><strong>5. waldo_trick.</strong> Ընկերդ շրջվում է, իսկ դու վերցնում ես մի մեծ ստվարաթուղթ՝ նկարից շատ ավելի մեծ, և մեջտեղում փոքրիկ անցք ես բացում։ Ստվարաթուղթը դնում ես նկարի վրա այնպես, որ անցքից երևա հենց նա։ Հիմա ընկերդ կարող է նայել։ <em>[pause 0.6 s]</em></p>
 <p><strong>6. waldo_zero.</strong> Ընկերդ անցքից տեսնում է նրան և համոզվում, որ գտել ես։ Երևում է միայն նա ու մի փոքր կտոր շուրջը, իսկ ստվարաթուղթը ծածկում է ամբողջ էջը՝ մինչև եզրերը։ Էջը դրա տակ կարող էր լինել ցանկացած տեղ, ուստի ընկերդ չգիտի՝ էջի որ մասում է նա։ <em>[pause 2 s]</em></p>
 <p><strong>7. card.</strong> Նույն սկզբունքը գործում է քարտերով։ Լրիվ, խառը կապոցից մի քարտ ես քաշում և առանց ցույց տալու ասում՝ «Կարմիր է»։ Ինչպե՞ս ապացուցել՝ առանց քարտը բացելու։ Մնացած կապոցից հանում ես բոլոր սև քարտերը և ցույց տալիս՝ 26-ն էլ այնտեղ են։ Կարմիրները ցույց չես տալիս։ Եթե ոչ մի սև քարտ պակաս չէ, ուրեմն ձեռքիդ քարտը կարմիր է։ Ընկերդ դա գիտի, բայց չգիտի՝ որ կարմիր քարտն է՝ յոթնո՞ց, թե՞ թագուհի։ <em>[pause 1.5 s]</em></p>
-<p><strong>8. balls.</strong> Իսկ երբեմն պետք է ապացուցել ոչ թե գաղտնիք, այլ տարբերություն։ Ընկերդ դալտոնիկ է, և ձեռքին երկու գնդակ ունի՝ կարմիր ու կանաչ։ Նրա համար դրանք նույնն են։ Նա գնդակները թաքցնում է մեջքի ետևում, փոխում է ձեռքերը կամ չի փոխում, հետո ցույց է տալիս և հարցնում՝ փոխեցի՞։ <em>[pause 3 s]</em></p>
-<p><strong>9. balls_logic.</strong> Դու ամեն անգամ ճիշտ ես պատասխանում։ Եթե գնդակներն իսկապես նույն գույնի լինեին, չէիր կարող իմանալ, միայն կգուշակեիր։ Մեկ անգամ գուշակելը կարող է հաջողվել՝ հիսուն տոկոս։ Երկու անգամ անընդմեջ՝ քառորդ, տասը անգամ՝ մոտ հազարից մեկ, քսան անգամ՝ մոտ միլիոնից մեկ։ Քսան փուլից հետո նա համոզված է։ Իսկ թե որն է կարմիրը, մինչև հիմա չգիտի։ <em>[pause 2 s]</em></p>
+<p><strong>8. balls.</strong> Իսկ երբեմն պետք է ապացուցել ոչ թե գաղտնիք, այլ տարբերություն։ Ընկերդ դալտոնիկ է, և ձեռքին երկու գնդակ ունի՝ կարմիր ու կանաչ։ Նրա համար դրանք նույնն են։ Նա գնդակները թաքցնում է մեջքի ետևում, փոխում է ձեռքերը կամ չի փոխում, հետո ցույց է տալիս և հարցնում՝ փոխեցի՞։ <em>[pause 1 s]</em></p>
+<p><strong>9. balls_logic.</strong> Դու ամեն անգամ ճիշտ ես պատասխանում։ Եթե գնդակներն իսկապես նույն գույնի լինեին, չէիր կարող իմանալ, միայն կգուշակեիր։ Համակարգչի լեզվով ամեն փուլը մեկ բիթ է։ Փոխեց՝ մեկ, չփոխեց՝ զրո։ Ընկերդ այդպես պատահական կոդ է կազմում, իսկ դու պետք է այն բիթ առ բիթ կրկնես։ Մեկ բիթը պատահաբար գուշակելը կարող է հաջողվել՝ հիսուն տոկոս։ Երկու բիթը՝ քառորդ, տասը՝ մոտ հազարից մեկ, քսանը՝ մոտ միլիոնից մեկ։ Իրական համակարգերում այդ կոդը հարյուրից ավելի բիթ է, և այն պատահաբար գուշակելը գործնականում անհնար է։ Քսան փուլից հետո ընկերդ համոզված է։ Իսկ թե որն է կարմիրը, մինչև հիմա չգիտի։ <em>[pause 2 s]</em></p>
 <p><strong>10. why_zero.</strong> Բայց ինչո՞ւ «զրոյական գիտելիք»։ Ամեն փուլում դու ասում ես միայն այն, ինչ ընկերդ արդեն գիտի՝ փոխե՞լ է, թե ոչ։ Ուրեմն զրույցից նա իմանում է միայն մի բան՝ դու գույները տարբերում ես։ Թե որ գնդակն է կարմիրը, զրույցում ոչ մի տեղ չկա։ Դրա համար էլ, եթե նա ամբողջը նկարի, տեսանյութն ուրիշին չի համոզի։ Այն կարելի է սարքել նախապես՝ պայմանավորվելով, թե երբ է փոխելու։ <em>[pause 2 s]</em></p>
 <p><strong>11. real.</strong> Իրական համակարգերում ստվարաթղթի ու գնդակների փոխարեն մաթեմատիկական խնդիրներ են, որոնց պատասխանը կարող է անընդհատ ճիշտ տալ միայն գաղտնիքն իմացողը։ Փուլերն էլ անում է համակարգիչը՝ վայրկյանի մի մասում։ Հոլանդական մի խոշոր բանկ, օրինակ, հրապարակեց անվճար կոդ, որով կարելի է ապացուցել, որ աշխատավարձդ որոշակի միջակայքում է՝ առանց ճշգրիտ թիվը ցույց տալու։ Եվրոպական միությունն այսպես տարիքի ստուգում է փորձարկում։ Այստեղ ապացույցը վերաբերում է ոչ թե քո գրած ամսաթվին, այլ «18-ից մեծ է» նշմանը, որը վստահելի կազմակերպությունն է ստորագրում՝ ստուգելով անձնագիրդ։ Իսկ որոշ կրիպտոարժույթներ թաքցնում են, թե ով ում որքան է փոխանցել։</p>
-<p><strong>12. gossip_close.</strong> Իսկ ի՞նչ անի ընկերուհիդ։ Գաղտնիքներ համեմատելու համար էլ կա մեթոդ, և այն կա իրական ծրագրերում։ Որոշ գաղտնի չատերում երկուսդ էլ գրում եք նույն հարցի պատասխանը, և ծրագիրն ասում է միայն՝ համընկնում է, թե ոչ։ Պատասխանն ինքը ոչ ոք չի տեսնում։ Միայն թե «ոչ»-ն էլ է տեղեկություն, ուստի պատասխանը պետք է դժվար լինի գուշակել։ <em>[pause 1 s]</em></p>
-<p><strong>13. takeaway.</strong> Ապացուցելն ու բացահայտելը նույն բանը չեն։ Կարելի է համոզել՝ ոչինչ ավել չտալով։ <em>[pause 1.5 s]</em></p>
+<p><strong>12. gossip_close.</strong> Իսկ ի՞նչ անի ընկերուհիդ։ Գաղտնիքներ համեմատելու համար էլ կա մեթոդ, և այն կա իրական ծրագրերում։ Որոշ գաղտնի չատերում երկուսդ էլ գրում եք անունը, և ծրագիրն ասում է միայն՝ համընկնում է, թե ոչ։ Անունն ինքը ոչ ոք չի տեսնում։ Միայն թե «ոչ»-ն էլ է տեղեկություն, ուստի պատասխանը պետք է դժվար լինի գուշակել։ <em>[pause 1 s]</em></p>
+<p><strong>13. takeaway.</strong> Ապացուցելն ու բացահայտելը նույն բանը չեն։ Կարելի է համոզել՝ ոչինչ ավել չտալով։ Ավելին իմանալու համար նայիր նկարագրության հղումները։ <em>[pause 1.5 s]</em></p>
 <!-- script:end -->
 
 <p>Armenian lint: 0 errors; one false hint («կողմից» here means "from the side", not a passive "by"). The length line uses the TTS reading rate; your own pace will differ, and the pauses are for the animation (you do not need to pause while reading, F222 silences are added in the edit).</p>
@@ -184,4 +194,34 @@ img { max-width: 100%; }
 <li><strong>Zcash, OTR (supported):</strong> only fully shielded Zcash transactions hide sender, receiver and amount (launch 28 Oct 2016); the OTR spec mirror at otr.cypherpunks.ca (the uwaterloo URL fails its certificate check).</li>
 <li><strong>Waldo (supported, checked directly 2026-11-27):</strong> <a href="https://www.wisdom.weizmann.ac.il/~naor/PUZZLES/waldo_sol.html">https://www.wisdom.weizmann.ac.il/~naor/PUZZLES/waldo_sol.html</a>: "Both solutions are imperfect in that they reveal information about his immediate surrounding."</li>
 </ul>
-</details></body></html>
+</details><details open id="after-hayks-review-of-the-v2-render-2026-12-04"><summary>After Hayk's review of the v2 render (2026-12-04)</summary>
+<p>Timestamps refer to the v2 render (4:39.5). New length 4:54.6.</p>
+<ul>
+<li><strong>Hook:</strong> the ice-cream line from the Short, «Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել», then «Դու գիտես, որ դա Վազգենչիկն էր» in place of the Ani secret. The phone contact is «Ընկերուհի» (Hayk's wording for the Short, used in both videos); the message is on screen from frame 0. The close says «գրում եք անունը» and «Անունն ինքը ոչ ոք չի տեսնում».</li>
+<li><strong>01:27-01:29, friend looks back:</strong> the 2 s pause after waldo_trick is now 0.6 s.</li>
+<li><strong>01:36, the leak label</strong> «միայն նա ու մի փոքր կտոր շուրջը» overlapped the hole's ring; it now sits centred under the hole (top 770, the zoomed ring ends near y 736).</li>
+<li><strong>02:34-02:37:</strong> the 3 s pause after the first ball round is now 1 s.</li>
+<li><strong>02:52, the fast rounds:</strong> the curtain stayed closed so the balls were never seen, and the «չփոխեցիր ✓» label overlapped the round dots. Now rounds 2-4 play at normal speed with the balls in view (rounds 1-4: swap, keep, keep, swap, so both cases show) and the answer label shows only before the bar exists. Hayk's idea, "treat the colours as 1 0 bits and do code matching", became the new middle of balls_logic: each round is one bit (swapped = 1, kept = 0), the friend's swaps make a random code, you must repeat it bit by bit; two rows of 20 cells show both codes, the bar counts 1, 2, 10, 20 bits on the spoken numbers, rounds 5-20 play fast with the balls in view (a slide on a swap, a hop on a keep). Link to reality: «Իրական համակարգերում այդ կոդը հարյուրից ավելի բիթ է» (on screen: «իրական համակարգերում՝ 100-ից ավելի բիթ»).</li>
+<li><strong>End:</strong> the takeaway adds «Ավելին իմանալու համար նայիր նկարագրության հղումները» with «↓ հղումները՝ նկարագրության մեջ» on screen. The YouTube description must then carry the source links (Facts section above).</li>
+<li><strong>Faces:</strong> the plain profile icons are cartoon faces (FunFace in common.tsx): you, the friend (glasses; his eyes turn away while «չի նայում» shows) and «Ընկերուհիդ» in the hook.</li>
+<li><strong>Quality:</strong> renders now capture PNG frames at crf 16, slow preset (DECISIONS #30); the old JPEG frames made the glow gradients blocky.</li>
+</ul>
+<p>Evidence for the new claim, «իրական համակարգերում այդ կոդը հարյուրից ավելի բիթ է»: in Schnorr-type proofs the verifier's challenge plays the role of the code. A Sigma protocol with a t-bit challenge has knowledge error 2^-t (Damgard, "On Sigma-protocols", <a href="https://users-cs.au.dk/~ivan/Sigma.pdf">https://users-cs.au.dk/~ivan/Sigma.pdf</a>, Theorem 1); with the challenge drawn from the group order the soundness error is about 1/q, about 2^-256 for the groups used in practice (UC Berkeley security notes, <a href="https://securitybook.eecs.berkeley.edu/chapters/lec24.html">https://securitybook.eecs.berkeley.edu/chapters/lec24.html</a>); RFC 8235 (Schnorr NIZK) makes the challenge bit length a parameter t (<a href="https://datatracker.ietf.org/doc/html/rfc8235">https://datatracker.ietf.org/doc/html/rfc8235</a>). "More than a hundred bits" is the safe reading of "about 256 bits".</p>
+</details><script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function () {
+      for (var d = targets[i] && targets[i].closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    });
+  });
+  function mark() {
+    var here = -1;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) here = i; });
+    links.forEach(function (a, i) { a.classList.toggle('here', i === here); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
+</script></body></html>

@@ -1,0 +1,28 @@
+title = "Zero-knowledge videos: two review rounds, render quality and speed, survivorship pilot moved into render/"
+date = "2026-12-04"
+time = "01:43"
+areas = ["03_shorts/zero_knowledge", "03_shorts/zero_knowledge_short", "03_shorts/pilot_survivorship", "03_shorts/render", "03_shorts/tools", "DECISIONS.md", "CONVENTIONS.md"]
+
+done = [
+  "ZK Short v3 then v4: Hayk's ice-cream hook «Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել» + «Դու գիտես, որ դա Վազգենչիկն էր» (U5), phone contact «Ընկերուհի», Waldo card moved off the blue bubble, new ending (both outcomes of the name check, takeaway, then the long-video pointer), faces above the page with bubbles beside them, cartoon faces (FunFace). Hayk: 'the Zk short is good'",
+  "ZK long v3: same hook; pause after waldo_trick 2 -> 0.6 s, after balls 3 -> 1 s; leak label under the hole; balls rework (rounds 2-4 shown, bits rows = friend's code vs your answers, rounds 5-20 during the code sentence, bar holds 1/2, 1/4, ~1/1000, ~1/10^6 while spoken, 'more than a hundred bits' in real systems, sourced: Damgard Sigma notes, Berkeley security notes, RFC 8235); takeaway points to the description; card in the right margin",
+  "Render quality: JPEG q80 frames were the blocky gradients (longest flat run 168 px vs 11 px with PNG + crf 16 + slow; DECISIONS #30); grain layer tested and rejected",
+  "Render speed (Q9, Q10): reviews at half resolution, JPEG, crf 23, veryfast, 4 workers (long video 5:20 instead of ~45 min); finals at full quality on a 12-vCPU GCP VM (not set up yet)",
+  "Captions for all Shorts: measured = drawn (68 px, weight 650), up to 3 lines, top at y 1190 (DECISIONS #31)",
+  "Review pages embed the full render; the 10 MB rule does not apply to them (CONVENTIONS)",
+  "Survivorship pilot: Hayk's notes P1-P7; script edits, Jobs/Gates Commons photos, 5 beats re-voiced, timeline rebuilt, composition moved to render/src/series/Survivorship.tsx with the thousands-of-fridges reveal and the time-sieve old-songs scene; not rendered (Hayk: wait for the translation)",
+  "Paid: TTS $0.043 (Short 4 beats, long 4 beats, pilot 5 beats)",
+]
+pending = [
+  "Hayk: the correct Armenian name of survivorship bias (ARMENIAN_DECISIONS O13); then re-voice the name beat, rebuild, stills, review render",
+  "Hayk: review the ZK long v3 (review quality page) and the survivorship v2 page notes are applied in code",
+  "ZK Short final: one more render for the y 1190 captions; finals at full quality need the GCP VM setup (gcp-compute skill)",
+  "Survivorship: stills of the new reveal, sieve and dropouts scenes not yet checked (no rendering until O13)",
+]
+next = [
+  "When Hayk sends the term: update the name beat + L.title, TTS name, build_timeline + sync, stills, review render",
+  "When Hayk approves a video: set up the GCP render VM and render the final there",
+]
+files = ["03_shorts/render/src/zk/Balls.tsx", "03_shorts/render/src/zk/Short.tsx", "03_shorts/render/src/zk/Story.tsx", "03_shorts/render/src/zk/Waldo.tsx", "03_shorts/render/src/zk/common.tsx", "03_shorts/render/src/series/Survivorship.tsx", "03_shorts/render/src/series/captions.tsx", "03_shorts/render/remotion.config.ts", "03_shorts/tools/build_timeline.py", "03_shorts/tools/non_essential/review_draft.py"]
+commits = ["(this session's commit)"]
+notes = "CONVENTIONS.md, DECISIONS.md and DEFERRED_TODO.md carried uncommitted Power of Habit edits from 2026-10-27; only this session's blocks were staged (byte-exact, the files are CRLF in the repo), the rest is left as it was."
