@@ -399,8 +399,11 @@ Instagram (instagram.com > New post > Post; Business Suite's trim tool caps Inst
 - "Add AI label". End the caption with a space so a hashtag suggestion cannot replace the last tag, and check it.
 - Escape inside the composer asks "Discard post?": answer Cancel.
 
-TikTok (tiktok.com/tiktokstudio/upload)
-- Caption: tiktok.txt. Content disclosure > "AI-generated content" if the AI label is on.
+TikTok (tiktok.com/tiktokstudio/upload; log in with "Continue with Google" as the channel Gmail, no password)
+- Caption: tiktok.txt, but type each hashtag by hand: the editor turns "#" into a picker, and pasted hashtags vanish.
+- Show more > "AI-generated content" (confirm "Turn on") if the AI label is on.
+- Cover: Edit cover > Upload cover; the profile grid crops it to a 3:4 centre, so a 16:9 thumbnail loses its edges.
+- Post after "Content check lite" finishes (about 10 minutes).
 """
 
 

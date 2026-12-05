@@ -114,15 +114,14 @@ which `ugheghamprop` satisfies.
   30 Mar 2026 and permanently disabled (final notice 28 Sep 2026, no review left); the new Instagram shares the email,
   kept anyway and watched (DECISIONS #34). A TikTok account `@user9746359968330` (display name «ՈւղեղԱմպրոպ», 0
   videos, 0 followers), made on 28 Feb 2026 by logging in through that Facebook profile.
-- **TikTok (in progress, 2026-12-05):** the old account above is being taken over instead of making a new one (the
-  email cannot hold a second account: sign-up said "You've already signed up"). Password reset by email code to the
-  generated `key_info.toml` `logins.ugheghamprop_tiktok_password` (login `logins.ugheghamprop_tiktok_login`); the first
-  try hit "Maximum number of attempts reached. Try again later." after two code requests within minutes; the second
-  try, at 16:58 after an hour's wait, with every field filled first and a single fresh code (375056), ended the same
-  way. So it is not the request rate: TikTok refuses this reset from the Playwright browser (perhaps because the
-  account never had a password, being made through the now disabled Facebook login). Stopped there; the way on is
-  Hayk's call (the TikTok phone app's "Forgot password", or a new account). Then: rename to `ugheghamprop` /
-  «Ուղեղ Ամպրոպ», logo, bio, links. Stays a Personal account (DECISIONS #34).
+- **TikTok (2026-12-05):** https://www.tiktok.com/@ugheghamprop, a **new account made by Hayk with "Continue with
+  Google" as the channel Gmail** (17:10): log in the same way, no password (the generated `ugheghamprop_tiktok_password`
+  in key_info is marked unused). Personal account (DECISIONS #34). Name «Ուղեղ Ամպրոպ» (TikTok then locks it for 7
+  days), picture `profile_logo.png`, bio = the first sentence of Hayk's bio line (TikTok allows 80 characters, the whole
+  line is about 86). How we got there: the email sign-up said "You've already signed up" (the old empty
+  `@user9746359968330`, made through the disabled Facebook login, holds the email); taking it over by password reset
+  failed twice with "Maximum number of attempts reached", the second time after an hour with one fresh code, so not
+  the request rate; Google login is a separate identity, so it made a fresh account. The old one stays orphaned.
 - **LinkedIn:** no Page for the channel (DECISIONS #35); Hayk shares selected videos from his own profile.
 
 ## Published videos
