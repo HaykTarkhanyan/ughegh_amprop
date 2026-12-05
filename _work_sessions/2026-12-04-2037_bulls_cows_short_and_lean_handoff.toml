@@ -1,7 +1,7 @@
-title = "Bulls and Cows and diminishing-returns Shorts voiced; channel brand (logo, cover, banner) and accounts (Facebook Page, YouTube, Instagram; TikTok started, no LinkedIn); the Lean / RH video moved to sample_problems_qysu"
+title = "Bulls and Cows and diminishing-returns Shorts voiced; channel brand (logo, cover, banner) and accounts (Facebook Page, YouTube, Instagram, TikTok; no LinkedIn); zero-knowledge videos live on all four; publish.py texts / record; YouTube and Meta APIs set up; the Lean / RH video moved to sample_problems_qysu"
 date = "2026-12-04"
 time = "20:37"
-areas = ["03_shorts/bulls_cows", "03_shorts/diminishing_returns", "03_shorts/_parked_compositions", "03_shorts/render/src/series", "03_shorts/render/public/bulls_cows", "03_shorts/tools/non_essential", "03_shorts/assets/brand", "03_shorts/PUBLISHING.md", "DECISIONS.md"]
+areas = ["03_shorts/bulls_cows", "03_shorts/diminishing_returns", "03_shorts/_parked_compositions", "03_shorts/render/src/series", "03_shorts/render/public/bulls_cows", "03_shorts/tools/non_essential", "03_shorts/assets/brand", "03_shorts/PUBLISHING.md", "DECISIONS.md", "03_shorts/zero_knowledge", "03_shorts/zero_knowledge_short", "03_shorts/tools/publish.py", "03_shorts/tests", ".gitignore"]
 
 done = [
   "Lean / Riemann hypothesis long video: researched (Alpöge + Claude, 20 Nov 2026, Lean FRO statement), designed, Codex-reviewed; at Hayk's request everything lives in sample_problems_qysu (lean_riemann/, _knowledge/lean_riemann_facts.md, DECISIONS #38, _claude_inbox note); nothing of it stays here",
@@ -96,3 +96,38 @@ next = [
 files = ["03_shorts/assets/brand/logo/", "03_shorts/assets/brand/profile_logo.png", "03_shorts/assets/brand/make_logo_review.py", "03_shorts/assets/brand/yt_banner.html", "03_shorts/assets/brand/banner/yt_banner.png", "03_shorts/PUBLISHING.md", "DECISIONS.md (#34, #35)"]
 commits = ["e44df28 logo options rendered", "de252fa logo live on YouTube and Facebook", "157ed8a YouTube banner live", "d8c2358 Instagram, forwarding, TikTok start (#34)", "0d642ea no LinkedIn Page (#35)", "and the commit with this log"]
 notes = "Instagram linking gotchas: the post-signup cookie screen dropped the hand-off to Facebook; the new account made Facebook ask for Hayk's password again, which voided the pending link ('CSRF nonce is invalid'): switch into the Page and connect once more. Facebook's deep link settings/?tab=linked_instagram renders blank: go through Settings > Linked accounts. Instagram and TikTok screenshots often come out blank in Playwright: read the DOM instead. Every login pasted from key_info.py copy, the clipboard overwritten after; no value printed. DECISIONS.md also holds the other session's uncommitted #16-18: commit only this session's hunks (git apply --cached on the extracted hunk). The local http server for the brand renders (127.0.0.1:8765) was stopped at the end; restart it from the repo root (python -m http.server 8765 --bind 127.0.0.1) for the next brand render. Self-review of this log (15:25): commit hashes, file paths and TTS costs checked against git and tts_ledger.csv; fixed the two wrong time ranges, the stale parked-composition path, and the unresolved first-block items."
+
+[[later]]
+when = "2026-12-05 15:25 - 19:25 CET"
+done = [
+  "Zero-knowledge videos on YouTube: long https://youtu.be/rNuMDW--NIo and Short https://youtube.com/shorts/GjzwYAUwfsg; uploaded by hand in Studio, unlisted first, then public after the checks (Q43); Related video on the Short = the long one; AI use Yes, Education, Armenian; thumbnail option 3 'Gossip' (Q44); 15:46",
+  "Two Armenian share texts for the links (style guide lint clean)",
+  "Facebook: long video and Short as Reels (Q45), AI label on both (the long one's label was missing after Business Suite; added through Edit reel on facebook.com and checked after a reload); text post option 1 from text_post_options.html (Q46, Q47, Hayk's comment 'this is good')",
+  "Instagram: long video and Short through instagram.com (Business Suite caps Instagram videos at 60 s), crop Original, cover, AI label; 16:46",
+  "publish.py texts <short> (paste-ready texts per platform + hand-upload checklist in render/out/handoff/<short>/texts/) and record <short> <platform> <url> (log a hand upload in published.json); Shorts point to the long video per platform (Facebook link on Facebook, 'Երկար տեսանյութը մեր էջում է։' on Instagram / TikTok once the long one is there); 4 new tests, 13 in test_publish.py, 32 in the suite",
+  "TikTok: the reset of the old account stayed blocked; Hayk made a new account @ugheghamprop with 'Continue with Google' (Q48); profile set; both videos posted by Hayk with the AI toggle (17:35, 17:38); key_info TikTok labels updated (Google login, password unused)",
+  "Stats about 1-2 h in: YouTube long 4 views, Short 144 (analytics 170, 51.5% viewed); Facebook long 21 (12 s average), Short 2, text post 1; Instagram long 92 (79 reach, 3 shares, 1 save, 34 s average), Short 93 (65 reach, 1 like); TikTok long 21 (2 likes), Short 47",
+  "DECISIONS #36 (Q49): post through the official APIs; TikTok by Hayk in his browser; the browser co-pilot no longer presses Publish",
+  "YouTube API: Google Cloud project ugheghamprop-publish on the channel Gmail, consent screen External in Testing, Desktop OAuth client, token; publish.py check OK (Q50: re-login weekly for now)",
+  "Meta API (Q51 'Now'): app 'ugheghamprop publish' (1082759874781542), six permissions, consent limited to the one Page, business and Instagram account; Page token never expires (data access until 2027-03-05); META_PAGE_ID / META_PAGE_TOKEN / META_IG_USER_ID in api_keys.env through a scratch file, never printed; publish.py check: YouTube, Page and Instagram all OK, 19:19",
+  ".gitignore: .playwright-mcp/ (its downloads and snapshots can hold secrets)",
+]
+pending = [
+  "Meta app is in Development mode: posts it makes are probably visible only to app roles (Meta docs on app modes); going Live needs a privacy policy URL, the same page Google wants before its app leaves Testing (Q52)",
+  "YouTube: run publish.py auth youtube when check fails (Testing refresh tokens last 7 days, so about 12 Dec)",
+  "Hayk on his phone: Instagram bio links",
+  "Optional: a 3:4 portrait cover for the TikTok grid",
+  "Re-check analytics on all four in about a week",
+  "Q41 still open: save the Instagram / Facebook upload gotchas to _learnings/?",
+  "Carried over: render the Bulls and Cows and diminishing-returns drafts (Q36, ask first); Lean / RH design page comments in sample_problems_qysu; GEMINI_API_KEY_QARAKUSI invalid; watch Instagram for restrictions (#34)",
+]
+resolved = [
+  "TikTok: the old account is left orphaned; the new Google-login @ugheghamprop replaces the reset plan",
+  "The Facebook long video's missing AI label (fixed the same hour)",
+]
+next = [
+  "Q52: pick where the privacy policy page lives, then switch the Meta app to Live; the first API post (a real video) checks visibility from a logged-out browser",
+]
+files = ["03_shorts/zero_knowledge/published.json", "03_shorts/zero_knowledge_short/published.json", "03_shorts/zero_knowledge/publish.json", "03_shorts/zero_knowledge/text_post_options.md", "03_shorts/zero_knowledge/text_post_options.html", "03_shorts/tools/publish.py", "03_shorts/tests/test_publish.py", "03_shorts/PUBLISHING.md", "03_shorts/README.md", "DECISIONS.md (#36)", ".gitignore", "outside the repo: 00_notes/.secrets/ (youtube_oauth_client_ugheghamprop.json, youtube_token_ugheghamprop.json, api_keys.env META_*), key_info.toml TikTok labels"]
+commits = ["f0b5a60 YouTube live", "afd70e2 Facebook and Instagram", "a373d00 publish.py texts / record", "1f981c8 TikTok account", "6cdbb76 TikTok posts", "d914e16 TikTok times", "5ee4cee DECISIONS #36", "2045a32 gitignore .playwright-mcp", "82a215b YouTube API", "8837b88 Meta API", "and the commit with this log"]
+notes = "Upload gotchas: Business Suite's composer has no AI label, shows a misleading link card and caps Instagram videos at 60 s; Instagram's composer discards the post on Escape and its hashtag autocomplete can replace the last tag (end the caption with a space); TikTok's editor eats pasted hashtags (type them), the AI toggle sits under Show more, the grid crops covers to 3:4. Google: the test-user add saved only with focus + Enter; reading the dialog instead of the saved list caused Hayk's 'Error 403: access_denied'. The OAuth client JSON download was also copied into .playwright-mcp/ (deleted by exact name, then the folder was gitignored). Meta tokens: every token step ran inside one Playwright script that returned only lengths and ids, the debugger tab was closed before the tool printed its tab list, and the Page token reached disk as a browser download in the scratchpad, merged by a script that printed names, lengths and hashes, then deleted. One Playwright error message earlier showed Hayk's prefilled Meta contact email in the tool log (not in any file). DECISIONS.md still holds the other session's uncommitted #16-18: commit only this session's hunks."
