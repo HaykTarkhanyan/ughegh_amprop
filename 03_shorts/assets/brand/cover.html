@@ -3,32 +3,38 @@
 <head>
 <meta charset="utf-8">
 <title>Facebook cover, «Ուղեղ Ամպրոպ»</title>
-<!-- The chosen cover (Hayk, 2026-12-05: design 1 of banner_designs.html, the logo mascot, his two doodles without
-     outlines; second round: no bubbles, the title on top, the mascot below it, both doodles inside the phone crop). 1640 x 624; rendered to banner/cover.png by screenshotting #cover, served
-     over http from the repo root. The bottom centre (x 600-1040, y > 470) stays clear for the profile-picture circle;
-     the phone crop is about x 266-1375. -->
+<!-- The chosen cover (Hayk, 2026-12-05: option 8 of cover_options.html, in the feel of the «Սովորենք» logo,
+     reference/sovorenq_logo.png). Final tweak: title a little smaller and higher, the row lifted ~50 px, so the mascot,
+     the triangle and the square stay clear of Facebook's profile-picture circle (x 600-1040, y > 480 on computers);
+     everything is inside the phone view (x 266-1375). 1640 x 624, rendered to banner/cover.png from #cover. -->
 <style>
-  @font-face { font-family: Glazz; src: url("../../../01_idiot_brain/banner/assets/fonts/GlazzArm-Regular.ttf"); }
+  @font-face { font-family: NotoArm; src: url("../fonts/NotoSansArmenian-Variable.ttf"); font-weight: 100 900; }
   body { margin: 0; background: #555; }
-  #cover { position: relative; width: 1640px; height: 624px; overflow: hidden;
-    background: repeating-conic-gradient(from -4deg at 50% 50%, #FFDCC4 0deg 9deg, #FFF0E3 9deg 18deg); }
-  .title { position: absolute; left: 0; width: 100%; top: 52px; text-align: center; white-space: nowrap;
-    font-family: Glazz; font-size: 124px; color: #4A2340; letter-spacing: 2px;
-    text-shadow: 6px 6px 0 #fff, 10px 10px 0 rgba(74, 35, 64, .18); }
+  #cover { position: relative; width: 1640px; height: 624px; overflow: hidden; background: #FFF8F5; }
+  #cover svg.brush { position: absolute; left: 0; top: 0; overflow: visible; }
+  .t { position: absolute; left: 0; width: 100%; text-align: center; top: 58px; white-space: nowrap;
+       font-family: NotoArm; font-weight: 700; font-size: 118px; color: #4E5656; letter-spacing: 1px; }
   .art { position: absolute; }
-  .star { position: absolute; color: #F9C74F; text-shadow: 3px 3px 0 #fff; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="rough" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.45" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="30"/>
+    </filter>
+  </defs>
+</svg>
 <div id="cover">
-  <span class="star" style="left:300px;top:250px;font-size:46px">✦</span>
-  <span class="star" style="left:1300px;top:240px;font-size:40px">✦</span>
-  <span class="star" style="left:620px;top:300px;font-size:32px">✦</span>
-  <span class="star" style="left:985px;top:280px;font-size:36px">✦</span>
-  <div class="title">Ուղեղ Ամպրոպ</div>
-  <img class="art" src="mascot_cutout.png" style="left:705px;top:230px;height:236px">
-  <img class="art" src="doodles/doodle_triangle.png" style="left:292px;top:328px;height:256px">
-  <img class="art" src="doodles/doodle_square.png" style="right:292px;top:346px;height:238px">
+  <svg class="brush" width="1640" height="624">
+    <rect x="330" y="60" width="980" height="158" rx="66" fill="#B3E1D2" filter="url(#rough)" transform="rotate(-2 820 139)"/>
+    <rect x="370" y="410" width="900" height="78" rx="36" fill="#F8E8A8" filter="url(#rough)" transform="rotate(1.5 820 449)"/>
+  </svg>
+  <div class="t">Ուղեղ Ամպրոպ</div>
+  <img class="art" src="doodles/doodle_triangle.png" style="left:420px;top:246px;height:218px">
+  <img class="art" src="mascot_cutout.png" style="left:705px;top:226px;height:236px">
+  <img class="art" src="doodles/doodle_square_yellow.png" style="left:985px;top:262px;height:198px">
 </div>
 </body>
 </html>
