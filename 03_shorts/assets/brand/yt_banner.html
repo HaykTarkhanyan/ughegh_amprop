@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>YouTube banner, «Ուղեղ Ամպրոպ»</title>
+<!-- The Facebook cover (cover.html) laid out for YouTube: 2560 x 1440 (YouTube asks for at least 2048 x 1152). TVs show
+     everything, computers a 2560 x 423 strip through the middle, phones and the "safe area" only the centre 1546 x 423
+     (x 507-2053, y 508-931): the title and the three characters stay inside it; the brush strokes run wider for the
+     computer view. Rendered to banner/yt_banner.png from #yt; served over http from the repo root. -->
+<style>
+  @font-face { font-family: Glazz; src: url("../../../01_idiot_brain/banner/assets/fonts/GlazzArm-Regular.ttf"); }
+  body { margin: 0; background: #555; }
+  #yt { position: relative; width: 2560px; height: 1440px; overflow: hidden; background: #FFF8F5; }
+  #yt svg.brush { position: absolute; left: 0; top: 0; overflow: visible; }
+  .art { position: absolute; }
+  .t { position: absolute; left: 0; width: 100%; text-align: center; top: 532px; white-space: nowrap; line-height: 1.05;
+       font-family: Glazz; letter-spacing: 3px; -webkit-text-stroke: 5px #3B2440; paint-order: stroke fill;
+       text-shadow: 6px 6px 0 rgba(59, 36, 64, .35); }
+  .t span { display: inline-block; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="rough" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.45" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="30"/>
+    </filter>
+  </defs>
+</svg>
+<div id="yt">
+  <svg class="brush" width="2560" height="1440">
+    <rect x="450" y="524" width="1660" height="140" rx="62" fill="#B3E1D2" filter="url(#rough)" transform="rotate(-1.1 1280 594)"/>
+    <rect x="500" y="842" width="1560" height="66" rx="32" fill="#F8E8A8" filter="url(#rough)" transform="rotate(0.9 1280 875)"/>
+  </svg>
+  <img class="art" src="doodles/doodle_triangle.png" style="left:800px;top:684px;height:200px">
+  <img class="art" src="mascot_cutout.png" style="left:1172px;top:668px;height:218px">
+  <img class="art" src="doodles/doodle_square_yellow.png" style="left:1520px;top:702px;height:182px">
+  <div class="t" data-letters="#F06292,#3DAA55,#F2BE00">Ուղեղ Ամպրոպ</div>
+</div>
+<script>
+  // «Ու» is one letter: one colour (as on the cover)
+  document.querySelectorAll("[data-letters]").forEach(t => {
+    const cols = t.dataset.letters.split(","); let i = 0;
+    t.innerHTML = t.textContent.match(/Ու|ու|ՈՒ|./gu).map(ch => ch === " " ? " " : `<span style="color:${cols[i++ % cols.length]}">${ch}</span>`).join("");
+  });
+  // fit the title to ~1100 px wide and at most 120 px tall
+  window.fitTitles = () => document.querySelectorAll(".t").forEach(t => {
+    let size = 200; t.style.fontSize = size + "px";
+    const range = document.createRange(); range.selectNodeContents(t);
+    while (size > 40) {
+      const r = range.getBoundingClientRect();
+      if (r.width <= 1100 && r.height <= 120) break;
+      size -= 2; t.style.fontSize = size + "px";
+    }
+    t.dataset.size = size;
+  });
+</script>
+</body>
+</html>

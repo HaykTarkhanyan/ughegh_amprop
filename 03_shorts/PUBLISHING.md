@@ -86,7 +86,9 @@ which `ugheghamprop` satisfies.
   Telegram, Facebook and the feedback form («Թեմայի առաջարկ, կարծիք կամ սխալ», https://forms.gle/z81Y7DbTpZQmVBdp7:
   suggest a topic, opinions, report a mistake; the Notion materials link removed); Links: Telegram, Facebook. Kept:
   the handle `@Ուղեղամպրոպ` in Armenian letters (Hayk, Q27; so `@ugheghamprop` stays free on YouTube), the profile
-  picture until 2026-12-05 10:33, then `assets/brand/profile_logo.png` (as on Facebook). No banner yet. Hayk's Facebook login: `key_info.toml` `logins.facebook_login` /
+  picture until 2026-12-05 10:33, then `assets/brand/profile_logo.png` (as on Facebook). Banner (2026-12-05 10:40):
+  `assets/brand/banner/yt_banner.png` (2560 x 1440) from `assets/brand/yt_banner.html`, the Facebook cover's design
+  with the title and the three characters inside YouTube's 1546 x 423 safe strip, the strokes wider for computers. Hayk's Facebook login: `key_info.toml` `logins.facebook_login` /
   `facebook_password`.
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
