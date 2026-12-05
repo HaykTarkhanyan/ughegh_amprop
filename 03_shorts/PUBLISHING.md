@@ -55,10 +55,19 @@ the label cannot be forgotten.
 | YouTube | free (404; a real channel returns 200) | page status |
 | TikTok | free ("Couldn't find this account") | page text |
 | Instagram | very likely free ("Profile isn't available"; a real account shows its name) | page title |
-| Facebook | unknown (logged-out pages say "not available" either way) | confirmed when the Page username is set |
+| Facebook | **taken by us**: the Page's username, set 2026-12-05 ("Username is available", saved) | Page settings |
 
 `ughegh_amprop` and `ughegh.amprop` were also free on YouTube. Facebook usernames allow letters, digits and dots only,
 which `ugheghamprop` satisfies.
+
+## Accounts done
+
+- **Facebook Page** (2026-12-05, made from Hayk's profile in the Playwright browser): «Ուղեղ Ամպրոպ»,
+  https://www.facebook.com/ugheghamprop (Page id 61596987880899), categories Education + Digital creator (Facebook
+  has no "Video creator"), bio in Hayk's words: «Մտքիս որ ինչ-որ թեմա փչում ա Claude Code-ի հետ վիդեո ենք սարքում։
+  Հուսամ օգտակար ա :^)». No contact details, location or WhatsApp; no friends invited; Meta marketing emails off.
+  Still missing: profile picture and cover. Hayk's Facebook login: `key_info.toml` `logins.facebook_login` /
+  `facebook_password`.
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 

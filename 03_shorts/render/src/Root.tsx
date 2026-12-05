@@ -20,6 +20,8 @@ import { ES_FPS, ES_FRAMES, EnglishSpelling } from "./series/EnglishSpelling";
 import { CP_FPS, CP_FRAMES, CryptoPaint } from "./series/CryptoPaint";
 import { YAWN_FPS, YAWN_FRAMES, Yawning } from "./series/Yawning";
 import { WEEK_FPS, WEEK_FRAMES, WeekSeven } from "./series/WeekSeven";
+import { BC_FPS, BC_FRAMES, BullsCows } from "./series/BullsCows";
+import { DIMINISHING_RETURNS_FPS, DIMINISHING_RETURNS_FRAMES, DiminishingReturns } from "./series/DiminishingReturns";
 import { SHORT_FPS, SHORT_FRAMES, ZkShort } from "./zk/Short";
 import { WALDO_T, WaldoScene } from "./zk/Waldo";
 
@@ -45,5 +47,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Yawning" component={Yawning} durationInFrames={YAWN_FRAMES} fps={YAWN_FPS} width={1080} height={1920} />
     <Composition id="WeekSeven" component={WeekSeven} durationInFrames={WEEK_FRAMES} fps={WEEK_FPS} width={1080} height={1920} />
     <Composition id="Bayes" component={Bayes} durationInFrames={BAYES_FRAMES} fps={BAYES_FPS} width={1080} height={1920} />
+    <Composition id="BullsCows" component={BullsCows} durationInFrames={BC_FRAMES} fps={BC_FPS} width={1080} height={1920} />
+    <Composition id="DiminishingReturns" component={DiminishingReturns} durationInFrames={DIMINISHING_RETURNS_FRAMES} fps={DIMINISHING_RETURNS_FPS} width={1080} height={1920} />
   </>
 );
