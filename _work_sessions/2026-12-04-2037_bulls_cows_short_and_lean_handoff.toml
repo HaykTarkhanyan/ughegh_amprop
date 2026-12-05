@@ -2,6 +2,7 @@ title = "Bulls and Cows and diminishing-returns Shorts voiced; channel brand (lo
 date = "2026-12-04"
 time = "20:37"
 areas = ["03_shorts/bulls_cows", "03_shorts/diminishing_returns", "03_shorts/_parked_compositions", "03_shorts/render/src/series", "03_shorts/render/public/bulls_cows", "03_shorts/tools/non_essential", "03_shorts/assets/brand", "03_shorts/PUBLISHING.md", "DECISIONS.md", "03_shorts/zero_knowledge", "03_shorts/zero_knowledge_short", "03_shorts/tools/publish.py", "03_shorts/tests", ".gitignore", "docs"]
+details = "2026-12-04-2037_bulls_cows_short_and_lean_handoff.md: the narrative version (timeline, every decision with its Q number, money, mistakes, open items, commits)"
 
 done = [
   "Lean / Riemann hypothesis long video: researched (Alpöge + Claude, 20 Nov 2026, Lean FRO statement), designed, Codex-reviewed; at Hayk's request everything lives in sample_problems_qysu (lean_riemann/, _knowledge/lean_riemann_facts.md, DECISIONS #38, _claude_inbox note); nothing of it stays here",
@@ -30,7 +31,7 @@ notes = "Codex review of the Lean design: gpt-6.1-sol xhigh with --search, ~236k
 when = "2026-12-05 00:30 - 02:44 (was written as '00:30 - 01:50'; the cover rounds ran until 02:44 by the transcript)"
 done = [
   "Diminishing returns Short by Codex (end_to_end.md stopped after step 3, then a revision): verdict that 'each failure hurts less' is unproven, practice/exposure helps; v3 after Hayk's answers: 5 beats ~1:12, term «նվազող օգտակարության օրենք» (style guide A87, sources checked on page images: Samuelson/Nordhaus p. 56 has «նվազող հատույցի օրենք», YSU 2017 p. 63 the marginal-utility law), no practice part, the toast moved to the close",
-  "Shorts README: the 8-12 s pause target (F222) struck, DECISIONS #32 (Hayk: 'Why would we have such pauses?')",
+  "Shorts README: the 8-12 s pause target (F222) struck, DECISIONS #32 (Hayk: 'Why would we have such pauses?'); committed 4 Dec 22:18 (c5e4bdc), before this block",
   "New Gemini key GEMINI_API_KEY_TEXT_TO_SPEECH in api_keys.env (old keys out of quota, QARAKUSI invalid); Bulls and Cows 10/10 clips ($0.025), diminishing returns 5/5 ($0.016); timelines built, both compositions moved to render/src/series and registered, tsc clean; not rendered",
   "Facebook Page «Ուղեղ Ամպրոպ» created from Hayk's profile: facebook.com/ugheghamprop (id 61596987880899), Education + Digital creator, Hayk's bio, profile picture assets/brand/profile_picture.jpg (logo_3, May 2025), cover from assets/brand/cover.html (Glazz title in the characters' colours, Hayk's two doodles, the logo mascot, «Սովորենք» palette) after 6 rounds; facebook_login/facebook_password fields added to key_info.toml for Hayk to fill",
   "Brand tools: doodle_pad.html (transparent PNG doodles), split_doodles.py, cut_mascot.py, make_banner_review.py (overlays behind a toggle)",
@@ -102,10 +103,10 @@ when = "2026-12-05 15:25 - 19:50 CET"
 done = [
   "Zero-knowledge videos on YouTube: long https://youtu.be/rNuMDW--NIo and Short https://youtube.com/shorts/GjzwYAUwfsg; uploaded by hand in Studio, unlisted first, then public after the checks (Q43); Related video on the Short = the long one; AI use Yes, Education, Armenian; thumbnail option 3 'Gossip' (Q44); 15:46",
   "Two Armenian share texts for the links (style guide lint clean)",
-  "Facebook: long video and Short as Reels (Q45), AI label on both (the long one's label was missing after Business Suite; added through Edit reel on facebook.com and checked after a reload); text post option 1 from text_post_options.html (Q46, Q47, Hayk's comment 'this is good')",
-  "Instagram: long video and Short through instagram.com (Business Suite caps Instagram videos at 60 s), crop Original, cover, AI label; 16:46",
+  "Facebook: long video and Short as Reels, AI label on both (the long one's label was missing after Business Suite; added through Edit reel on facebook.com and checked after a reload); text post option 1 from text_post_options.html (Q46, Q47, Hayk's comment 'this is good')",
+  "Instagram: long video (Q45 'Yes, long one as a Reel too') and Short through instagram.com (Business Suite caps Instagram videos at 60 s), crop Original, cover, AI label; 16:46",
   "publish.py texts <short> (paste-ready texts per platform + hand-upload checklist in render/out/handoff/<short>/texts/) and record <short> <platform> <url> (log a hand upload in published.json); Shorts point to the long video per platform (Facebook link on Facebook, 'Երկար տեսանյութը մեր էջում է։' on Instagram / TikTok once the long one is there); 4 new tests, 13 in test_publish.py, 32 in the suite",
-  "TikTok: the reset of the old account stayed blocked; Hayk made a new account @ugheghamprop with 'Continue with Google' (Q48); profile set; both videos posted by Hayk with the AI toggle (17:35, 17:38); key_info TikTok labels updated (Google login, password unused)",
+  "TikTok: the reset of the old account stayed blocked; Hayk made a new account @ugheghamprop with 'Continue with Google' (Q48); profile set; both videos posted by Claude in the Playwright browser with the AI toggle on, one with 'Post now' before TikTok's content check finished (17:35, 17:38; corrected 20:30 from the transcript, was written as 'posted by Hayk'); key_info TikTok labels updated (Google login, password unused)",
   "Stats about 1-2 h in: YouTube long 4 views, Short 144 (analytics 170, 51.5% viewed); Facebook long 21 (12 s average), Short 2, text post 1; Instagram long 92 (79 reach, 3 shares, 1 save, 34 s average), Short 93 (65 reach, 1 like); TikTok long 21 (2 likes), Short 47",
   "DECISIONS #36 (Q49): post through the official APIs; TikTok by Hayk in his browser; the browser co-pilot no longer presses Publish",
   "YouTube API: Google Cloud project ugheghamprop-publish on the channel Gmail, consent screen External in Testing, Desktop OAuth client, token; publish.py check OK (Q50: re-login weekly for now)",
