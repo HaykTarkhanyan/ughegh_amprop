@@ -66,7 +66,9 @@ which `ugheghamprop` satisfies.
   https://www.facebook.com/ugheghamprop (Page id 61596987880899), categories Education + Digital creator (Facebook
   has no "Video creator"), bio in Hayk's words: «Մտքիս որ ինչ-որ թեմա փչում ա Claude Code-ի հետ վիդեո ենք սարքում։
   Հուսամ օգտակար ա :^)». No contact details, location or WhatsApp; no friends invited; Meta marketing emails off.
-  Still missing: profile picture and cover. Hayk's Facebook login: `key_info.toml` `logins.facebook_login` /
+  Profile picture (2026-12-05, Hayk's pick A of four): `assets/brand/profile_picture.jpg` (612 x 612, the smiling
+  pink brain with a light bulb, copied from `misc/06_ugheghapmrop/logo_3.jpg`, May 2025); use the same file on every
+  platform. Still missing: the cover banner. Hayk's Facebook login: `key_info.toml` `logins.facebook_login` /
   `facebook_password`.
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
