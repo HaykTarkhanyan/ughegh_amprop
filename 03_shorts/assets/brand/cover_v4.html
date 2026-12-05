@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Cover v4: Glazz in colour schemes, «Ուղեղ Ամպրոպ»</title>
+<!-- Hayk, 2026-12-05: "lets try two but in 1s colors and some other colors as well, also colors of 4 are nice".
+     The v3 layout (bigger), the title in Glazz (v3 variant 2) with five colour schemes, dark outline. Rendered to
+     banner/v4_N.png from #wN; the title is fitted to ~1180 px wide, at most 172 px tall. -->
+<style>
+  @font-face { font-family: Glazz; src: url("../../../01_idiot_brain/banner/assets/fonts/GlazzArm-Regular.ttf"); }
+  body { margin: 0; background: #555; }
+  .cv { position: relative; width: 1640px; height: 624px; overflow: hidden; background: #FFF8F5; margin-bottom: 40px; }
+  .cv svg.brush { position: absolute; left: 0; top: 0; overflow: visible; }
+  .art { position: absolute; }
+  .t { position: absolute; left: 0; width: 100%; text-align: center; top: 42px; white-space: nowrap; line-height: 1.05;
+       font-family: Glazz; letter-spacing: 3px; -webkit-text-stroke: 6px #3B2440; paint-order: stroke fill;
+       text-shadow: 7px 7px 0 rgba(59, 36, 64, .35); }
+  .t span { display: inline-block; }
+  /* a text-shadow shows through transparent gradient letters (muddy): the gradient title uses a drop-shadow filter */
+  .t.grad { text-shadow: none; filter: drop-shadow(7px 7px 0 rgba(59, 36, 64, .35)); }
+  .grad span { background-clip: text; -webkit-background-clip: text; color: transparent; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="rough" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.45" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="30"/>
+    </filter>
+  </defs>
+</svg>
+<template id="scene">
+  <svg class="brush" width="1640" height="624">
+    <rect x="150" y="38" width="1340" height="200" rx="80" fill="#B3E1D2" filter="url(#rough)" transform="rotate(-1.6 820 138)"/>
+    <rect x="200" y="452" width="1240" height="92" rx="40" fill="#F8E8A8" filter="url(#rough)" transform="rotate(1.2 820 498)"/>
+  </svg>
+  <img class="art" src="doodles/doodle_triangle.png" style="left:262px;top:240px;height:285px">
+  <img class="art" src="mascot_cutout.png" style="left:672px;top:212px;height:300px">
+  <img class="art" src="doodles/doodle_square_yellow.png" style="left:1080px;top:262px;height:255px">
+</template>
+
+<!-- 1. variant 1's letter colours: pink, green, yellow, orange, purple -->
+<div class="cv" id="w1"><div class="t" data-letters="#F06292,#3DAA55,#F2BE00,#FF8A3D,#8E6CD1">Ուղեղ Ամպրոպ</div></div>
+<!-- 2. variant 4's colours: «Ուղեղ» pink, «Ամպրոպ» yellow -->
+<div class="cv" id="w2"><div class="t"><span style="color:#F06292">Ուղեղ</span> <span style="color:#F2BE00">Ամպրոպ</span></div></div>
+<!-- 3. the three characters' colours, letter by letter: brain pink, triangle green, square yellow -->
+<div class="cv" id="w3"><div class="t" data-letters="#F06292,#3DAA55,#F2BE00">Ուղեղ Ամպրոպ</div></div>
+<!-- 4. candy: hot pink, teal, orange, violet, letter by letter -->
+<div class="cv" id="w4"><div class="t" data-letters="#FF4F9A,#14B8A6,#FF9F1C,#7B61FF">Ուղեղ Ամպրոպ</div></div>
+<!-- 5. gradient words: pink to yellow, then orange to violet -->
+<div class="cv" id="w5"><div class="t grad"><span style="background-image:linear-gradient(180deg,#FF6FA8,#FFC83D)">Ուղեղ</span> <span style="background-image:linear-gradient(180deg,#FF9F1C,#8E6CD1)">Ամպրոպ</span></div></div>
+
+<script>
+  const scene = document.getElementById("scene");
+  document.querySelectorAll(".cv").forEach(cv => cv.prepend(scene.content.cloneNode(true)));
+  document.querySelectorAll("[data-letters]").forEach(t => {
+    const cols = t.dataset.letters.split(","); let i = 0;
+    t.innerHTML = [...t.textContent].map(ch => ch === " " ? " " : `<span style="color:${cols[i++ % cols.length]}">${ch}</span>`).join("");
+  });
+  window.fitTitles = () => document.querySelectorAll(".t").forEach(t => {
+    let size = 230; t.style.fontSize = size + "px";
+    const range = document.createRange(); range.selectNodeContents(t);
+    while (size > 40) {
+      const r = range.getBoundingClientRect();
+      if (r.width <= 1180 && r.height <= 172) break;
+      size -= 2; t.style.fontSize = size + "px";
+    }
+    t.dataset.size = size;
+  });
+</script>
+</body>
+</html>
