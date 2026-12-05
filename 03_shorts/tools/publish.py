@@ -11,11 +11,13 @@ Usage (from 03_shorts/):
                                          [--schedule 2026-12-10T19:00+04:00] --yes
     python tools/publish.py auth youtube                        # one-time OAuth as the channel Gmail (opens a browser)
     python tools/publish.py check                               # are the YouTube token and the Meta Page token alive?
+    python tools/publish.py tiktok <short>                      # hand-off folder for the upload in TikTok Studio
 Runtime: plan and check a few seconds; post = upload time (a 77 MB long video ~1-3 min per platform).
 
 Per episode, <short>/publish.json (no secrets, tracked in git):
     {"video": "render/out/final/ZkShort.mp4", "title": "...", "caption": "...", "hashtags": ["#..."],
-     "long_video": "zero_knowledge", "ai_voice": true, "made_for_kids": false, "youtube_category": 27}
+     "long_video": "zero_knowledge", "ai_voice": true, "made_for_kids": false, "youtube_category": 27,
+     "chapters": [["beat_key", "title"], ...], "links": [["label", "https://..."], ...]}
 Results go to <short>/published.json (ids, URLs, times). A Short's description links its long video's YouTube URL
 from <long_video>/published.json once that exists.
 
@@ -29,6 +31,7 @@ import argparse
 import json
 import logging
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -51,12 +54,16 @@ YT_SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.goog
 GRAPH = "https://graph.facebook.com/v27.0"
 GRAPH_VIDEO = "https://graph-video.facebook.com/v27.0"
 REELS_MAX_S = 90          # Facebook video_reels accepts 3-90 s; longer videos go to /{page}/videos (no AI flag)
+REELS_SCHEDULE_MAX_DAYS = 29   # Reels: 10 min to 29 days ahead; /videos: 10 min to 6 months (docs, 2026-12-05)
+IG_POLLS, IG_POLL_S = 5, 60    # Meta: check a container "once per minute, for no more than 5 minutes"
 IG_HASHTAGS_MAX = 5       # Instagram is rolling out a 5-hashtag cap
 IG_CAPTION_MAX = 2200
+TIKTOK_CAPTION_MAX = 4000
 YT_TITLE_MAX = 100
 PLATFORMS = ("youtube", "facebook", "instagram")
 LONG_LINK = "Երկար տեսանյութը՝"      # Shorts point to their long video (DECISIONS #27)
 CREDITS_HEAD = "Նկարներ՝"
+LINKS_HEAD = "Աղբյուրներ ու ավելին (անգլերեն)՝"   # YouTube and Facebook only: links are not clickable on IG
 
 
 # ---------- inputs ----------
@@ -118,19 +125,47 @@ def record(short, platform, entry):
     log.info(f"recorded {platform} in {p}")
 
 
+def chapters(m):
+    """YouTube chapter lines from publish.json "chapters" ([[beat key, title], ...]) and the beat start times in
+    render/src/data/<short>.json. YouTube needs the first at 0:00, at least 3, each at least 10 s long."""
+    spec = m.get("chapters")
+    if not spec:
+        return None
+    tl = json.loads((SHORTS / "render" / "src" / "data" / f"{m['short']}.json").read_text(encoding="utf-8"))
+    starts = {b["key"]: b["start"] for b in tl["beats"]}
+    missing = [k for k, _ in spec if k not in starts]
+    if missing:
+        raise SystemExit(f"chapters: beats {missing} are not in the {m['short']} timeline")
+    times = [0.0 if i == 0 else starts[k] for i, (k, _) in enumerate(spec)]
+    if starts[spec[0][0]] > 1.0:
+        raise SystemExit(f"chapters: the first chapter's beat {spec[0][0]} starts at {starts[spec[0][0]]:.1f} s, not 0:00")
+    ends = times[1:] + [tl["duration"]]
+    short = [spec[i][1] for i in range(len(spec)) if ends[i] - times[i] < 10]
+    if len(spec) < 3 or short or times != sorted(times):
+        raise SystemExit(f"chapters: need >= 3 in order, each >= 10 s (too short: {short})")
+    return "\n".join(f"{int(t // 60)}:{int(t % 60):02d} {title}" for t, (_, title) in zip(times, spec))
+
+
 def text_for(m, platform):
-    """The description / caption: the episode caption, the long-video link (Shorts), the image credits, hashtags."""
+    """The description / caption: the episode caption, YouTube chapters, the long-video link (Shorts), the image
+    credits, hashtags."""
     parts = [m["caption"].strip()]
+    ch = chapters(m) if platform == "youtube" else None
+    if ch:
+        parts.append(ch)
     if m.get("long_video"):
         yt = published(m["long_video"]).get("youtube")
         if yt:
             parts.append(f"{LONG_LINK} {yt['url']}")
         else:
             log.warning(f"long video {m['long_video']} has no YouTube URL yet; the link is left out")
+    if m.get("links") and platform in ("youtube", "facebook"):
+        parts.append(LINKS_HEAD + "\n" + "\n".join(f"{label}՝ {url}" for label, url in m["links"]))
     credits = SHORTS / m["short"] / "assets" / "credits.txt"   # written by tools/fetch_commons.py
     if credits.exists():
         parts.append(CREDITS_HEAD + "\n" + credits.read_text(encoding="utf-8").strip())
-    tags = m["hashtags"][:IG_HASHTAGS_MAX] if platform == "instagram" else m["hashtags"]
+    tags = [h for h in m["hashtags"] if platform == "youtube" or h.lower() != "#shorts"]   # a YouTube-only tag
+    tags = tags[:IG_HASHTAGS_MAX] if platform == "instagram" else tags
     if tags:
         parts.append(" ".join(tags))
     text = "\n\n".join(parts)
@@ -225,10 +260,13 @@ def fb_post(short, m, sched):
     desc = text_for(m, "facebook")
     size = m["video_path"].stat().st_size
     if fb_route(dur, w, h) == "reels":
+        if sched and sched > time.time() + REELS_SCHEDULE_MAX_DAYS * 86400:
+            raise SystemExit(f"Facebook Reels can be scheduled at most {REELS_SCHEDULE_MAX_DAYS} days ahead")
         start = graph("POST", f"{GRAPH}/{page}/video_reels", data={"upload_phase": "start", "access_token": token})
         vid = start["video_id"]
+        upload_url = start.get("upload_url") or f"https://rupload.facebook.com/video-upload/v27.0/{vid}"
         with open(m["video_path"], "rb") as f:
-            graph("POST", f"https://rupload.facebook.com/video-upload/v27.0/{vid}",
+            graph("POST", upload_url,
                   headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}, data=f)
         fin = {"upload_phase": "finish", "video_id": vid, "description": desc, "access_token": token,
                "is_ai_generated": "true" if m["ai_voice"] else "false"}
@@ -257,18 +295,48 @@ def ig_post(short, m):
     cid, uri = cont["id"], cont["uri"]
     with open(m["video_path"], "rb") as f:
         graph("POST", uri, headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}, data=f)
-    for _ in range(60):                      # processing: poll up to 10 minutes
+    for _ in range(IG_POLLS):
+        time.sleep(IG_POLL_S)
         st = graph("GET", f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": token})
+        log.info(f"Instagram container {cid}: {st.get('status_code')}")
         if st.get("status_code") == "FINISHED":
             break
         if st.get("status_code") in ("ERROR", "EXPIRED"):
             raise SystemExit(f"Instagram container {cid} {st.get('status_code')}: {st.get('status')}")
-        time.sleep(10)
     else:
-        raise SystemExit(f"Instagram container {cid} not ready after 10 minutes")
+        raise SystemExit(f"Instagram container {cid} not FINISHED after {IG_POLLS} checks; it stays publishable for 24 h: "
+                         f"POST /{ig}/media_publish with creation_id={cid} once it is FINISHED")
     mid = graph("POST", f"{GRAPH}/{ig}/media_publish", data={"creation_id": cid, "access_token": token})["id"]
     link = graph("GET", f"{GRAPH}/{mid}", params={"fields": "permalink", "access_token": token}).get("permalink")
     record(short, "instagram", {"id": mid, "url": link, "at": datetime.now().astimezone().isoformat()})
+
+
+# ---------- TikTok: a hand-off folder, uploaded by Hayk in TikTok Studio (Q34) ----------
+TIKTOK_STEPS = """Upload in TikTok Studio (web), about 2 minutes:
+1. tiktok.com/tiktokstudio/upload, choose {video}.
+2. Description: paste caption.txt (links are not clickable on TikTok; the video's own pointer beat names the long video).
+3. Content disclosure > "AI-generated content": {ai}.
+4. Schedule if wanted (up to 10 days ahead), otherwise post.
+5. Afterwards: put the TikTok link into {short}/published.json under "tiktok" (url, at), by hand or ask Claude.
+Video: {w}x{h}, {dur:.0f} s, {mb:.1f} MB.
+"""
+
+
+def tiktok_handoff(short):
+    m = load_meta(short)
+    dur, w, h = probe(m["video_path"])
+    text = text_for(m, "tiktok")
+    if len(text) > TIKTOK_CAPTION_MAX:
+        raise SystemExit(f"TikTok caption is {len(text)} characters, the limit is {TIKTOK_CAPTION_MAX}")
+    out = SHORTS / "render" / "out" / "handoff" / short / "tiktok"
+    out.mkdir(parents=True, exist_ok=True)
+    video = out / f"{short}.mp4"
+    shutil.copy2(m["video_path"], video)
+    (out / "caption.txt").write_text(text + "\n", encoding="utf-8")
+    ai = "ON (the narration is a realistic TTS voice; labelling does not reduce reach)" if m["ai_voice"] else "off"
+    (out / "README.txt").write_text(TIKTOK_STEPS.format(video=video.name, ai=ai, short=short, w=w, h=h, dur=dur,
+                                                        mb=video.stat().st_size / 1e6), encoding="utf-8")
+    log.info(f"TikTok hand-off ready: {out} (video, caption.txt, README.txt)")
 
 
 # ---------- commands ----------
@@ -318,7 +386,7 @@ def check():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("command", choices=["plan", "post", "auth", "check"])
+    ap.add_argument("command", choices=["plan", "post", "auth", "check", "tiktok"])
     ap.add_argument("target", nargs="?", help="the episode folder (plan, post) or 'youtube' (auth)")
     ap.add_argument("--platforms", default="youtube,facebook,instagram")
     ap.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private")
@@ -333,6 +401,10 @@ def main():
         yt_auth()
     elif a.command == "check":
         check()
+    elif a.command == "tiktok":
+        if not a.target:
+            raise SystemExit("tiktok: give the episode folder")
+        tiktok_handoff(a.target)
     else:
         if not a.target:
             raise SystemExit(f"{a.command}: give the episode folder")

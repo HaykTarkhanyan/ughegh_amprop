@@ -118,6 +118,24 @@ which `ugheghamprop` satisfies.
      roles).
    - First posts: YouTube `--privacy private`; Facebook and Instagram have no private mode, so test with a throwaway
      clip and delete it, or test straight with the first real video.
+   - Same day: the Meta endpoint details were re-read on the live docs (Graph API v27.0, newest; 2026-12-05) and three
+     fixes applied: Reels upload to the `upload_url` the start call returns; Reels scheduling at most 29 days ahead
+     (regular Page videos 6 months); Instagram container checked once a minute for at most 5 minutes (a container
+     stays publishable for 24 h). Confirmed: Instagram `upload_type=resumable` returns `id` and `uri`
+     (rupload.facebook.com/ig-api-upload/v27.0/<id>, headers `Authorization: OAuth`, `offset`, `file_size`);
+     `is_ai_generated` on Instagram containers and Facebook Reels; Reels 3-90 s; `/videos` takes the file as `source`.
+   - `publish.json` can also hold `chapters` ([[beat key, title], ...]: YouTube chapter lines from the timeline's beat
+     starts; >= 3, first at 0:00, each >= 10 s) and `links` ([[label, url], ...]: a sources list on YouTube and
+     Facebook only, where links are clickable). `#Shorts` goes to YouTube only.
+3a. **TikTok hand-off (done 2026-12-05):** `python tools/publish.py tiktok <short>` writes
+   `render/out/handoff/<short>/tiktok/` with the video, `caption.txt` (no links, no `#Shorts`) and `README.txt` (the
+   TikTok Studio steps, AI-generated label ON for the TTS voice, scheduling up to 10 days).
+
+**After the first YouTube upload: check the yellow glow on YouTube itself at 1080p** (the takeaway, the dark glows).
+The file is clean (PNG frames, crf 16; DECISIONS #30), but YouTube re-encodes every upload and a 1080p upload gets
+a lower-bitrate encode, which can bring the banding back. If it bands: upload a 1440p render (YouTube then uses its
+better codec for 1080p viewers too; `--scale` on the VM, about twice the render time), or add the faint grain layer
+tested on 2026-12-04 (DECISIONS #30, option C).
 3. A TikTok hand-off folder per video (file, caption, AI-label note) for Hayk's upload in TikTok Studio (Q34). The
    Playwright co-pilot is no longer planned for TikTok; the YouTube "Related video" field stays a manual Studio step.
 4. Per video: Armenian caption, hashtags, the link to the long video for the Shorts, the photo credits

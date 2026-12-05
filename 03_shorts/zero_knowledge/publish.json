@@ -1,5 +1,5 @@
 {
-  "draft": "titles and captions are Claude's drafts, not yet approved by Hayk (2026-12-05)",
+  "draft": "titles, captions and chapter titles are Claude's drafts, not yet approved by Hayk (2026-12-05)",
   "video": "render/out/final/ZkLong.mp4",
   "title": "Ինչպե՞ս ապացուցել՝ առանց բացահայտելու | Զրոյական գիտելիքով ապացույց",
   "caption": "Ինչպե՞ս համոզել, որ գիտես գաղտնիքը, և ոչինչ ավել չասել։ Բամբասանք, «Որտե՞ղ է Վալոդը», քարտեր ու գնդակներ, իսկ վերջում՝ իրական համակարգեր։",
@@ -11,5 +11,77 @@
   ],
   "ai_voice": true,
   "made_for_kids": false,
-  "youtube_category": 27
+  "youtube_category": 27,
+  "chapters": [
+    [
+      "gossip",
+      "Բամբասանքի խնդիրը"
+    ],
+    [
+      "same_problem",
+      "Նույն խնդիրը կայքերում ու բանկերում"
+    ],
+    [
+      "name",
+      "Զրոյական գիտելիքով ապացույց"
+    ],
+    [
+      "waldo_setup",
+      "«Որտե՞ղ է Վալոդը»"
+    ],
+    [
+      "card",
+      "Կարմիր քարտը"
+    ],
+    [
+      "balls",
+      "Գնդակներ ու բիթեր"
+    ],
+    [
+      "why_zero",
+      "Ինչո՞ւ «զրոյական գիտելիք»"
+    ],
+    [
+      "real",
+      "Իրական համակարգեր"
+    ],
+    [
+      "gossip_close",
+      "Վերադարձ բամբասանքին"
+    ],
+    [
+      "takeaway",
+      "Ամփոփում"
+    ]
+  ],
+  "links": [
+    [
+      "«Որտե՞ղ է Վալոդը» ապացույցը (Naor, Naor, Reingold, 1999)",
+      "https://www.wisdom.weizmann.ac.il/~naor/PAPERS/waldo_abs.html"
+    ],
+    [
+      "Զրոյական գիտելիքով ապացույցներ, ներածություն (Goldreich)",
+      "https://www.wisdom.weizmann.ac.il/~oded/zk-tut02.html"
+    ],
+    [
+      "Zero-knowledge proof (Wikipedia)",
+      "https://en.wikipedia.org/wiki/Zero-knowledge_proof"
+    ],
+    [
+      "Ինչո՞ւ է 100-ից ավելի բիթը բավական (UC Berkeley)",
+      "https://securitybook.eecs.berkeley.edu/chapters/lec24.html"
+    ],
+    [
+      "ԵՄ-ի տարիքի ստուգման հավելվածը",
+      "https://docs.ageverification.dev/Roadmap/"
+    ],
+    [
+      "zk-SNARK-ները Zcash-ում",
+      "https://z.cash/learn/what-are-zk-snarks/"
+    ],
+    [
+      "Գաղտնիքների համեմատում (Socialist millionaire problem)",
+      "https://en.wikipedia.org/wiki/Socialist_millionaire_problem"
+    ]
+  ]
 }

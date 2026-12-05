@@ -37,8 +37,38 @@ class PublishTextTest(unittest.TestCase):
         ig = publish.text_for(self.m, "instagram")
         self.assertTrue(ig.endswith("#t0 #t1 #t2 #t3 #t4"))         # Instagram: at most 5
 
+    def test_shorts_tag_only_on_youtube(self):
+        self.m["hashtags"] = ["#Shorts", "#ա"]
+        self.assertTrue(publish.text_for(self.m, "youtube").endswith("#Shorts #ա"))
+        for platform in ("facebook", "instagram", "tiktok"):
+            self.assertTrue(publish.text_for(self.m, platform).endswith("\n#ա"))
+
     def test_missing_long_url_leaves_link_out(self):
         self.assertNotIn(publish.LONG_LINK, publish.text_for(self.m, "facebook"))
+
+    def test_chapters_from_timeline(self):
+        d = self.root / "render" / "src" / "data"
+        d.mkdir(parents=True)
+        (d / "short.json").write_text(json.dumps({"duration": 70.0, "beats": [
+            {"key": "a", "start": 0.0}, {"key": "b", "start": 12.3}, {"key": "c", "start": 40.0}]}), encoding="utf-8")
+        self.m["chapters"] = [["a", "Ա"], ["b", "Բ"], ["c", "Գ"]]
+        self.assertEqual(publish.chapters(self.m), "0:00 Ա\n0:12 Բ\n0:40 Գ")
+        self.assertIn("0:12 Բ", publish.text_for(self.m, "youtube"))
+        self.assertNotIn("0:12 Բ", publish.text_for(self.m, "facebook"))     # chapters are a YouTube feature
+        self.m["chapters"] = [["a", "Ա"], ["b", "Բ"]]                         # fewer than 3
+        with self.assertRaises(SystemExit):
+            publish.chapters(self.m)
+        (d / "short.json").write_text(json.dumps({"duration": 45.0, "beats": [
+            {"key": "a", "start": 0.0}, {"key": "b", "start": 12.3}, {"key": "c", "start": 40.0}]}), encoding="utf-8")
+        self.m["chapters"] = [["a", "Ա"], ["b", "Բ"], ["c", "Գ"]]           # the last one only 5 s long
+        with self.assertRaises(SystemExit):
+            publish.chapters(self.m)
+
+    def test_links_only_where_clickable(self):
+        self.m["links"] = [["Ա", "https://example.org/a"]]
+        for platform in ("youtube", "facebook"):
+            self.assertIn("Ա՝ https://example.org/a", publish.text_for(self.m, platform))
+        self.assertNotIn("example.org", publish.text_for(self.m, "instagram"))
 
     def test_instagram_caption_limit(self):
         self.m["caption"] = "ա" * (publish.IG_CAPTION_MAX + 1)
