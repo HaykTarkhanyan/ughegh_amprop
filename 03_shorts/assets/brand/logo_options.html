@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Logo options, «Ուղեղ Ամպրոպ»</title>
+<!-- Profile-picture logo options (Hayk, 2026-12-05: "for the logo I like having text on top, lets iterate on the
+     logo and update it in both places"). 800 x 800 each, content kept inside the circle YouTube and Facebook crop to.
+     Reference: reference/youtube_avatar_2026-12.jpg (the current YouTube picture). Rendered to logo/logo_N.png from
+     #lN; served over http from the repo root. Titles fitted by script. -->
+<style>
+  @font-face { font-family: Glazz; src: url("../../../01_idiot_brain/banner/assets/fonts/GlazzArm-Regular.ttf"); }
+  @font-face { font-family: NotoArm; src: url("../fonts/NotoSansArmenian-Variable.ttf"); font-weight: 100 900; }
+  body { margin: 0; background: #555; }
+  .lg { position: relative; width: 800px; height: 800px; overflow: hidden; margin-bottom: 30px; background: #FFF8F5; }
+  .art { position: absolute; }
+  .line { position: absolute; left: 0; width: 100%; text-align: center; white-space: nowrap; line-height: 1; }
+  .line span { display: inline-block; }
+  .glazz { font-family: Glazz; letter-spacing: 2px; -webkit-text-stroke: 5px #3B2440; paint-order: stroke fill;
+           text-shadow: 5px 5px 0 rgba(59, 36, 64, .30); }
+  .noto { font-family: NotoArm; font-weight: 800; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="rough" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.5" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="22"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- 1. the current idea in the cover's style: Glazz in the characters' colours, two lines, the brain below -->
+<div class="lg" id="l1">
+  <div class="line glazz" data-colors="#F06292,#3DAA55,#F2BE00" data-fit="560" style="top:118px">Ուղեղ</div>
+  <div class="line glazz" data-colors="#F06292,#3DAA55,#F2BE00" data-fit="640" data-offset="4" style="top:252px">Ամպրոպ</div>
+  <img class="art" src="mascot_cutout.png" style="left:247px;top:398px;height:312px">
+</div>
+
+<!-- 2. the same on a mint disc -->
+<div class="lg" id="l2">
+  <div style="position:absolute;left:14px;top:14px;width:772px;height:772px;border-radius:50%;background:#B3E1D2"></div>
+  <div class="line glazz" data-colors="#F06292,#3DAA55,#F2BE00" data-fit="520" style="top:128px">Ուղեղ</div>
+  <div class="line glazz" data-colors="#F06292,#3DAA55,#F2BE00" data-fit="600" data-offset="4" style="top:256px">Ամպրոպ</div>
+  <img class="art" src="mascot_cutout.png" style="left:256px;top:396px;height:294px">
+</div>
+
+<!-- 3. «Սովորենք»-style badge: thin ring, the name curved along the top, the brain on mint and butter strokes -->
+<div class="lg" id="l3">
+  <svg class="art" style="left:0;top:0" width="800" height="800" viewBox="0 0 800 800">
+    <rect x="170" y="430" width="460" height="96" rx="40" fill="#B3E1D2" filter="url(#rough)" transform="rotate(-8 400 478)"/>
+    <rect x="200" y="500" width="420" height="74" rx="34" fill="#F8E8A8" filter="url(#rough)" transform="rotate(6 410 537)"/>
+    <circle cx="400" cy="400" r="368" fill="none" stroke="#606868" stroke-width="7"/>
+    <path id="arc" d="M 118 430 A 284 284 0 0 1 682 430" fill="none"/>
+    <text font-family="Glazz" font-size="116" letter-spacing="3" stroke="#3B2440" stroke-width="5" paint-order="stroke fill" text-anchor="middle">
+      <textPath href="#arc" startOffset="50%" id="arcText"></textPath>
+    </text>
+  </svg>
+  <img class="art" src="mascot_cutout.png" style="left:288px;top:356px;height:256px">
+</div>
+
+<!-- 4. closest to the current picture, bigger and sharper: a heavy plain font in the characters' colours, on white -->
+<div class="lg" id="l4" style="background:#FFFFFF">
+  <div class="line noto" data-colors="#F06292,#3DAA55,#F2BE00" data-fit="540" style="top:110px">Ուղեղ</div>
+  <div class="line noto" data-colors="#F06292,#3DAA55,#F2BE00" data-fit="640" data-offset="4" style="top:248px">Ամպրոպ</div>
+  <img class="art" src="mascot_cutout.png" style="left:247px;top:396px;height:312px">
+</div>
+
+<script>
+  // «Ու» is one letter: one colour. data-offset continues the colour cycle from the line above (Ուղեղ has 4 letters).
+  const split = s => s.match(/Ու|ու|ՈՒ|./gu);
+  document.querySelectorAll("[data-colors]").forEach(el => {
+    const cols = el.dataset.colors.split(","), off = Number(el.dataset.offset || 0);
+    el.innerHTML = split(el.textContent).map((ch, i) => `<span style="color:${cols[(i + off) % cols.length]}">${ch}</span>`).join("");
+  });
+  // the curved title of option 3: same colours, letter by letter
+  const cols = ["#F06292", "#3DAA55", "#F2BE00"]; let k = 0;
+  document.getElementById("arcText").innerHTML = split("Ուղեղ Ամպրոպ").map(ch => ch === " " ? " " : `<tspan fill="${cols[k++ % 3]}">${ch}</tspan>`).join("");
+  // fit each line to its data-fit width (px)
+  window.fitLines = () => document.querySelectorAll("[data-fit]").forEach(el => {
+    let size = 260; el.style.fontSize = size + "px";
+    const r = document.createRange(); r.selectNodeContents(el);
+    while (size > 30 && r.getBoundingClientRect().width > Number(el.dataset.fit)) { size -= 2; el.style.fontSize = size + "px"; }
+    el.dataset.size = size;
+  });
+</script>
+</body>
+</html>

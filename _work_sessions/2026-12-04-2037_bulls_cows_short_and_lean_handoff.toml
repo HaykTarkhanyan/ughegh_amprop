@@ -43,3 +43,20 @@ pending = [
   "Hayk to paste the Facebook login into key_info.toml (fields exist, empty)",
 ]
 commits = ["8048762..53b2d0f and the cover commits through this session"]
+
+[[later]]
+when = "2026-12-05 01:50 - 02:10 (paused by Hayk: 'we continue tmrw')"
+done = [
+  "Facebook cover final live: Glazz title in the characters' colours (cover_v4 scheme 3), bigger layout",
+  "key_info.toml: logins.ugheghamprop_google_login / _password added (Hayk filled them; channel Gmail); facebook_login / _password filled",
+  "YouTube (channel UCflbCf38rkyrOaRH8ZiloTg): name -> «Ուղեղ Ամպրոպ», description = bio + Telegram + Facebook + feedback form (Notion removed), Links = Telegram + Facebook; handle @Ուղեղամպրոպ kept (Hayk); picture kept for now",
+  "Facebook Page links: Telegram + YouTube (About > Links)",
+  "Current YouTube avatar saved as assets/brand/reference/youtube_avatar_2026-12.jpg; logo_options.html written (4 options: Glazz two lines; on a mint disc; Սովորենք-style ring badge with curved name; heavy plain font) - NOT rendered yet",
+]
+pending = [
+  "Logo (Hayk: name on top, then update YouTube AND Facebook): render logo_options.html (serve repo root on 127.0.0.1:8765, screenshot #l1-#l4 to assets/brand/logo/logo_N.png, review page with circle previews at 176 and 48 px)",
+  "YouTube banner: the cover redrawn for 2560 x 1440 with the 1546 x 423 safe strip",
+  "Tomorrow (Hayk): set up LinkedIn, Instagram, TikTok",
+  "Render the Bulls and Cows and diminishing returns drafts and their review pages",
+  "Optional: delete the Page's first cover-photo post (option 8)",
+]
