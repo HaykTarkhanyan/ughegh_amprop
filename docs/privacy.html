@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy - Ուղեղ Ամպրոպ (Ughegh Amprop) publishing tool</title>
+<style>
+  :root { --ink: #1d1d1f; --muted: #5f6368; --line: #e3e3e3; --accent: #0033A0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 60px; display: grid; gap: 32px; grid-template-columns: 1fr; }
+  nav { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+  nav h2 { font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 6px; }
+  nav ol { margin: 0; padding-left: 20px; }
+  nav a { color: var(--ink); text-decoration: none; }
+  nav a.current { color: var(--accent); font-weight: 600; }
+  main { max-width: 720px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 4px; }
+  .meta { color: var(--muted); margin: 0 0 24px; }
+  details { border-top: 1px solid var(--line); padding: 8px 0; }
+  summary { cursor: pointer; font-size: 19px; font-weight: 600; padding: 6px 0; }
+  code { font-size: 14px; background: #f4f4f4; padding: 1px 4px; border-radius: 3px; }
+  a { color: var(--accent); }
+  @media (min-width: 900px) {
+    .wrap { grid-template-columns: 240px 1fr; }
+    nav { position: sticky; top: 24px; align-self: start; border: 0; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Contents">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#who">Who we are</a></li>
+    <li><a href="#what">What the tool does</a></li>
+    <li><a href="#data">What data it uses</a></li>
+    <li><a href="#storage">What is stored, and where</a></li>
+    <li><a href="#sharing">Sharing</a></li>
+    <li><a href="#delete">Removing access and deleting data</a></li>
+    <li><a href="#google">Google API Services</a></li>
+    <li><a href="#contact">Changes and contact</a></li>
+  </ol>
+</nav>
+<main>
+  <h1>Privacy policy</h1>
+  <p class="meta">«Ուղեղ Ամպրոպ» (Ughegh Amprop) publishing tool. Effective 5 December 2026.</p>
+
+  <details open id="who"><summary>1. Who we are</summary>
+    <p>«Ուղեղ Ամպրոպ» is a small Armenian-language channel of short educational videos on
+    <a href="https://www.youtube.com/channel/UCflbCf38rkyrOaRH8ZiloTg">YouTube</a>,
+    <a href="https://www.facebook.com/1558681767321520">Facebook</a>,
+    <a href="https://www.instagram.com/ugheghamprop/">Instagram</a> and
+    <a href="https://www.tiktok.com/@ugheghamprop">TikTok</a>.
+    This policy covers the channel's publishing tool: the Meta app "ugheghamprop publish" and the Google Cloud app
+    "ugheghamprop publish". The tool's code is public in
+    <a href="https://github.com/HaykTarkhanyan/ughegh_amprop">this repository</a>.</p>
+  </details>
+
+  <details open id="what"><summary>2. What the tool does</summary>
+    <p>The tool is used only by the channel's owner, on the owner's own computer. It uploads the channel's own videos,
+    with their titles, descriptions and thumbnails, to the channel's own YouTube channel, Facebook Page and Instagram
+    account. It is not offered to anyone else, and nobody else can log in to it.</p>
+  </details>
+
+  <details open id="data"><summary>3. What data it uses</summary>
+    <p>The tool reads only what it needs to post a video and confirm the post: the name of the YouTube channel and of
+    the Facebook Page, the Instagram username, the processing status of an upload, and the link to the new post.</p>
+    <p>It does not read, collect or store any data about viewers, followers, commenters or anyone else.</p>
+    <p>Permissions it asks for. Google: <code>youtube.upload</code> and <code>youtube.readonly</code>. Meta:
+    <code>pages_show_list</code>, <code>pages_read_engagement</code>, <code>pages_manage_posts</code>,
+    <code>instagram_basic</code>, <code>instagram_content_publish</code> and <code>business_management</code>, limited
+    to the one Facebook Page, business portfolio and Instagram account of the channel.</p>
+  </details>
+
+  <details open id="storage"><summary>4. What is stored, and where</summary>
+    <p>The access tokens Google and Meta issue to the tool are stored only on the owner's computer, outside the code
+    repository, and are never published or shared. The links to the channel's published posts are kept in the public
+    repository so later videos can point to earlier ones.</p>
+  </details>
+
+  <details open id="sharing"><summary>5. Sharing</summary>
+    <p>The tool sends data only to the platform it posts to (YouTube, Facebook or Instagram). Nothing is sold, shared
+    with third parties or used for advertising.</p>
+  </details>
+
+  <details open id="delete"><summary>6. Removing access and deleting data</summary>
+    <p>The tool keeps no personal data of anyone other than the owner's own access tokens. The owner can revoke them at
+    any time: for Meta in Facebook Settings &gt; Business integrations, for Google at
+    <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Revoking access makes the
+    stored tokens useless; the local copies are then deleted. To ask about any data, write to us (section 8).</p>
+  </details>
+
+  <details open id="google"><summary>7. Google API Services</summary>
+    <p>The tool's use and transfer of information received from Google APIs adheres to the
+    <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data
+    Policy</a>, including the Limited Use requirements.</p>
+  </details>
+
+  <details open id="contact"><summary>8. Changes and contact</summary>
+    <p>If the tool starts using data in a new way, this page will be updated first and the effective date changed. Its
+    history is public in the repository. For questions, send a message to the channel's
+    <a href="https://www.facebook.com/1558681767321520">Facebook Page</a>.</p>
+  </details>
+</main>
+</div>
+<script>
+  // mark the section being read in the contents list
+  const links = [...document.querySelectorAll('nav a')];
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) links.forEach(a => a.classList.toggle('current', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '0px 0px -70% 0px' });
+  document.querySelectorAll('main details').forEach(d => obs.observe(d));
+</script>
+</body>
+</html>
