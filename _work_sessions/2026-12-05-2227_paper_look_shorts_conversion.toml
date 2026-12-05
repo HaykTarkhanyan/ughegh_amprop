@@ -1,0 +1,35 @@
+title = "Engine check (Remotion stays), the paper look and one caption size for the Shorts, four Shorts converted from Hayk's review comments; survivorship, Bayes and own voice approved"
+date = "2026-12-05"
+time = "22:27"
+areas = ["03_shorts/render/src/series", "03_shorts/tools", "03_shorts/own_voice", "03_shorts/decoy_popcorn", "03_shorts/bayes_test", "03_shorts/yawning", "03_shorts/plan_board.json", "DECISIONS.md", "CONVENTIONS.md"]
+
+done = [
+  "Web check of the animation engine (Hayk: 'is the engine we use for animations really the best fit?'): Remotion stays. npm/GitHub on 5 Dec: Remotion 4.0.548 (30 Nov), HyperFrames 0.10.15 (still 0.x, telemetry still on by default, disk spike only half fixed: falls back to 1 streaming worker), Motion Canvas no stable release since Feb 2025, Revideo inactive since July 2026, Manim 0.30.0a1. Remotion 5.0 licence (PR #3750, unmerged) counts contractors toward the 3-person limit. Q1 (mark DECISIONS #21 revisited) still open",
+  "Review pages rebuilt around the full-quality drafts (own voice, decoy, yawning, Bayes; their old pages embedded the blurry 540x960 previews); survivorship v3 page opened",
+  "Look options round for own_voice: looks.ts (paper, midnight, pop, clean, dark), 5 x 3 stills + 6 s clips, page render/out/drafts/own_voice/looks/look_options.html. Hayk: Q2 Paper (brand), Q3 the look's own caption style, Q4 series, convert as I go, Q5 ending = callback to the hook",
+  "CaptionsV2 + build_timeline profile portrait_v2: 80 px weight 750, two lines, box x 160-920, top y 1210 (moved from 1150 on Hayk's comment), highlighter; a single overlong word down to 48 px; page break one word earlier where a break is not allowed",
+  "kit.tsx: background, hand-drawn filter (every 8 frames at 60% after 'the flashing ... dial it down'), titles on a brush stroke (lines prop), SourceLine, Face with moods/hair/headphones, Bubble, SubscribeEnd (the logo's brain taps «Բաժանորդագրվիր»)",
+  "own_voice: all scenes redrawn (phone + face hook; travelling air waves, bone pulse, hand, try-it-now chip with countdown fixing the 0:38 overlap; friends who nod; flipping voice cards with the Hughes & Harrison source; surprise/stranger; headphones, replays and a gauge; ending as hook callback, re-voiced), head redrawn and chart labels one at a time after v2 comments; v3 approved by Hayk ('own voice is also fine, add to schedule plan')",
+  "decoy: Hayk's 6 comments (hook wording «օգնում է, որ վաճառվի մեծը», «ամենահայտնի ցուցադրումներից մեկը», «Էկոնոմիստ» named, all sources on screen (were never drawn), pauses 135 -> 128 s, «երեք տարբերակ»), paper look, redrawn scenes (balance for 'why'); v2 comments: scale cut off at the left, $125 card shown too early, wobble, general comments line, captions lower -> v3",
+  "bayes_test: Hayk's list (rare disease in the hook, «հետազոտություն» + source on screen, 'depends on how rare' cards, «մոտ տասը», every calculation on screen as chips, simpler retest without 'different test' and the independence condition as a small line, shorter pauses 161 -> 153 s, drawn strike instead of the red cross, bigger grid); v2 approved ('bayes is fine like this, add to scheduling plans')",
+  "yawning: paper look with the animations kept (Hayk liked them), faces outlined, end card; v2 page",
+  "review_draft.py: the script beside the video (click a time to jump) and a General comments line",
+  "Tracker: survivorship (approved, 'remind when we start to schedule'), Bayes, own voice approved (episodes.py --approve) and first three in the release plan",
+  "DECISIONS #38 (paper look + captions, converted per Short), #39 (subscribe end card, draft); CONVENTIONS: script beside review videos, studies = «հետազոտություն» + source on screen, calculations on screen",
+  "All 12 review comments answered in their threads (review.py reply)",
+]
+pending = [
+  "Decoy v3 review page (render running at the end of this log)",
+  "Hayk: review yawning v2 (end card is a first version) and decoy v3",
+  "Final full-quality renders of survivorship, Bayes, own voice before scheduling (GCP VM or local); survivorship: post in the dark look or convert to paper first? (asked in its comment thread)",
+  "Q1: mark DECISIONS #21 as revisited with the engine numbers",
+  "«Էկոնոմիստ» as the Armenian name of The Economist: unchecked against Armenian usage (flagged to Hayk)",
+  "Convert the other drafts (map projection, friendship, painted statues, petrov, ...) to the paper look when each is next worked on (Q4)",
+]
+next = [
+  "When Hayk starts scheduling: remind him survivorship is approved (plan_board.json note), then Bayes and own voice",
+  "Final renders: npx remotion render src/index.ts <Comp> out/final/<Comp>.mp4 (full quality per remotion.config.ts) or the GCP VM (gcp-compute skill)",
+]
+files = ["03_shorts/render/src/series/looks.ts", "03_shorts/render/src/series/kit.tsx", "03_shorts/render/src/series/captions.tsx", "03_shorts/render/src/series/OwnVoice.tsx", "03_shorts/render/src/series/Decoy.tsx", "03_shorts/render/src/series/Bayes.tsx", "03_shorts/render/src/series/Yawning.tsx", "03_shorts/tools/build_timeline.py", "03_shorts/tools/non_essential/review_draft.py", "03_shorts/plan_board.json"]
+commits = ["d9b78a7 paper look, one caption size, four Shorts converted, approvals (pushed to main)"]
+notes = "Paid: Gemini TTS $0.0254 for 8 clips (own voice 1, decoy 3, Bayes 4). Review renders at half resolution took 1.5-3.2 min each. Gotcha hit twice: Remotion evaluates every composition when it bundles, so syncing a timeline with the new layout (portrait_v2) breaks every render until that composition's loadTimeline call says portrait_v2 too. Usage: account 2 at 77% weekly at 23:05 (resets Tue 8 Dec 20:00), so no subagents were used."
