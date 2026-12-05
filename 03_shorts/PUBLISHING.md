@@ -169,7 +169,7 @@ which `ugheghamprop` satisfies.
   greeting): «Ինչպե՞ս համոզել, որ գաղտնիքը գիտես, ու ոչինչ ավել չասել։ Նոր վիդեո՝ զրոյական գիտելիքով ապացույցների
   մասին։» + the long video's Facebook link,
   https://www.facebook.com/ugheghamprop/posts/pfbid0BUSE2VsEAtY9r25isLugvW6xeV3i1NaCfvPcg3Q7qZ5z8jNVBmp7MRejLV3QEnssl
-- **TikTok (17:36 and 17:42):** long https://www.tiktok.com/@ugheghamprop/video/7715859575764782358 (cover
+- **TikTok (17:35 and 17:38):** long https://www.tiktok.com/@ugheghamprop/video/7715859575764782358 (cover
   `thumb_3_gossip.jpg`, AI-generated content on), Short https://www.tiktok.com/@ugheghamprop/video/7715860209461218582
   (caption with «Երկար տեսանյութը մեր էջում է։», made by `publish.py texts` after `record` logged the long one). Both
   "Content under review" right after posting (normal for a new account). TikTok's optional "Content check lite"
