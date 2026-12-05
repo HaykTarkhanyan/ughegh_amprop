@@ -191,6 +191,21 @@
   {
    "id": "CX75",
    "title": "The theremin, played without touching"
+  },
+  {
+   "id": "N1",
+   "title": "Shorts from The Idiot Brain book (a series)",
+   "notes": "Hayk, 6 Dec 2026; to sharpen later. Material: 01_idiot_brain (chapter texts and webinar decks)."
+  },
+  {
+   "id": "N2",
+   "title": "Does cannabis change light sensitivity?",
+   "notes": "Hayk, 6 Dec 2026; to sharpen later (check the evidence first)."
+  },
+  {
+   "id": "N3",
+   "title": "Does cold make you more tired?",
+   "notes": "Hayk, 6 Dec 2026; to sharpen later (check the evidence first)."
   }
  ],
  "videos": {
@@ -209,6 +224,10 @@
   "yawning": {
    "next_step": "Final render at full quality, then schedule after own voice",
    "notes": "Approved by Hayk on 6 Dec 2026 after the v3 review render ('yawning one is good i guess, we can plan it for publication'). Paper look, CaptionsV2, end card with the mascot (subscribe + like). Caption sync fix pending (Q8 test on decoy)."
+  },
+  "decoy_popcorn": {
+   "next_step": "Hayk: review v4 (end card) and the caption-sync comparison (Q8); then approve",
+   "notes": "6 Dec 2026: paper look, sources on screen, Hayk's two comment rounds applied (v2, v3), end card in v4. Caption highlight drifts from the voice in all Shorts: comparing a no-model fix (dips) with the MMS aligner on this video."
   }
  },
  "release": [

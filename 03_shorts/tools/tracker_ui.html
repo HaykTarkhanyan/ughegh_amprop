@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ուղեղ Ամպրոպ - video tracker</title>
 <style>
-  :root { --ink: #1d1d1f; --muted: #6b6f76; --line: #e2e2e5; --bg: #f5f5f7; --blue: #0033A0; --red: #D90012; --orange: #F2A800; }
+  :root { --ink: #1d1d1f; --muted: #6b6f76; --line: #e2e2e5; --bg: #f5f5f7; --blue: #0033A0; --red: #D90012; --orange: #F2A800; --short: #1E9C8C; --long: #6B4FD8; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
   header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); }
@@ -38,7 +38,15 @@
   .bd.id { background: #e8ecf8; color: var(--blue); } .bd.plan { background: #fff4d6; color: #7a5300; }
   .bd.p1 { background: var(--red); color: #fff; } .bd.p2 { background: var(--orange); color: #1d1d1f; } .bd.p3 { background: #d5d7db; }
   .bd.wk { background: #e3f1e6; color: #1e5e2c; } .bd.warn { background: #fff; color: var(--red); border: 1px solid var(--red); }
-  .bd.ok { background: #e8ecf8; color: var(--blue); }
+  .bd.ok { background: #1e7e34; color: #fff; }
+  /* format and look (Hayk, 2026-12-06: "different colors for short and long form vids instead of showing the aspect ratio") */
+  .card.fmt-short { border-left: 5px solid var(--short); } .card.fmt-long { border-left: 5px solid var(--long); }
+  .bd.short { background: var(--short); color: #fff; } .bd.long { background: var(--long); color: #fff; }
+  .bd.old { background: #3c4043; color: #fff; } .bd.paper { background: #c4ebdd; color: #1d4d40; }
+  .fdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .fdot.short { background: var(--short); } .fdot.long { background: var(--long); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 12px; color: var(--muted); margin: 0 0 10px; }
+  .card.approved { background: #f3fbf5; }
   .next { margin-top: 5px; font-size: 12px; color: #3c4043; }
   .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
   .chip { font-size: 12px; padding: 1px 7px; border-radius: 4px; text-decoration: none; color: #fff; }
@@ -77,6 +85,7 @@
 </header>
 <div id="err"></div>
 <main>
+  <div class="legend" id="legend"><span><span class="fdot short"></span>Short (9:16)</span><span><span class="fdot long"></span>Long (16:9)</span><span><span class="bd paper">paper look</span> converted to the new style</span><span><span class="bd old">old look</span> still the dark style</span><span><span class="bd ok">approved</span> ready for its final render</span></div>
   <div id="board"></div>
   <section id="release" class="hidden">
     <h2>Release order</h2>
@@ -173,6 +182,8 @@ function resolve(k) {   // an idea whose folder now has a script shows as that e
 }
 const aliases = it => new Set([it.key, ...(it.idea ? [it.idea.id] : [])]);
 
+const fmt = it => (it.layout === 'landscape' ? 'long' : 'short');   // Short or long-form video
+
 function card(it) {
   const b = [];
   if (it.idea) b.push(`<span class="bd id">${esc(it.idea.id)}</span>`);
@@ -180,7 +191,9 @@ function card(it) {
   if (it.p.priority) b.push(`<span class="bd p${it.p.priority}">P${it.p.priority}</span>`);
   if (it.p.target_week) b.push(`<span class="bd wk">${weekLabel(it.p.target_week)}</span>`);
   if (it.kind === 'episode') {
-    b.push(`<span class="bd">${it.layout === 'landscape' ? '16:9' : '9:16'}</span>`);
+    b.push(`<span class="bd ${fmt(it)}">${fmt(it) === 'long' ? 'Long' : 'Short'}</span>`);
+    if (it.layout === 'portrait') b.push('<span class="bd old" title="still in the dark style; convert it when it is next worked on (DECISIONS #38)">old look</span>');
+    if (it.layout === 'portrait_v2') b.push('<span class="bd paper" title="the paper look and one caption size (DECISIONS #38)">paper look</span>');
     if (it.planned_s) b.push(`<span class="bd">${len(it.planned_s)}</span>`);
   }
   if (it.voice_outdated) b.push('<span class="bd warn" title="the script changed after the voice was made">voice outdated</span>');
@@ -193,7 +206,8 @@ function card(it) {
   }).join('') + '</div>';
   const k = it.kind === 'episode' ? `<div class="k">${esc(it.key)}</div>` : '';
   const next = it.p.next_step ? `<div class="next">Next: ${esc(it.p.next_step)}</div>` : '';
-  return `<div class="card" data-key="${esc(it.key)}" tabindex="0"><div class="t">${esc(it.title)}</div>${k}<div class="badges">${b.join('')}</div>${next}${chips}</div>`;
+  const cls = ['card', it.kind === 'episode' ? 'fmt-' + fmt(it) : '', it.approved ? 'approved' : ''].join(' ');
+  return `<div class="${cls}" data-key="${esc(it.key)}" tabindex="0"><div class="t">${esc(it.title)}</div>${k}<div class="badges">${b.join('')}</div>${next}${chips}</div>`;
 }
 const order = (a, b) => (POS[a.key] || 999) - (POS[b.key] || 999) || (a.p.priority || 9) - (b.p.priority || 9) || a.title.localeCompare(b.title);
 
@@ -206,7 +220,7 @@ function render() {
     return `<div class="col ${st}"><h2>${NAMES[st]} <span>${list.length}</span></h2>${add}<div class="cards">${list.map(card).join('')}</div></div>`;
   }).join('');
   const stage = it => `<span class="st ${it.stage}">${NAMES[it.stage]}</span>`;
-  const link = it => `<a href="#" data-open="${esc(it.key)}">${esc(it.title)}</a>${it.idea ? ` <span class="bd id">${esc(it.idea.id)}</span>` : ''}`;
+  const link = it => `${it.kind === 'episode' ? `<span class="fdot ${fmt(it)}" title="${fmt(it) === 'long' ? 'Long' : 'Short'}"></span>` : ''}<a href="#" data-open="${esc(it.key)}">${esc(it.title)}</a>${it.approved ? ' <span class="bd ok">approved</span>' : ''}${it.idea ? ` <span class="bd id">${esc(it.idea.id)}</span>` : ''}`;
   const n = S.plan.release.length;
   $('#rel').innerHTML = S.plan.release.map((k, i) => {
     const it = resolve(k);

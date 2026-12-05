@@ -112,10 +112,10 @@ def episode(folder: Path, old: dict) -> dict:
                      "matches_script": all(clips.get(b["key"], {}).get("text") == b["text"] for b in beats)}
     script_sha = sha(folder / "beats.hy.json")[:12]
     approved = old.get("approved_sha")
-    if folder.name == "pilot_survivorship":
-        status = "pilot (rendered; script changed by the Codex review, voice and render outdated)"
-    elif approved == script_sha:
+    if approved == script_sha:  # an approval wins over the pilot note (survivorship approved 2026-12-05)
         status = "approved"
+    elif folder.name == "pilot_survivorship":
+        status = "pilot (rendered; script changed by the Codex review, voice and render outdated)"
     elif approved:
         status = "changed since approval"
     else:

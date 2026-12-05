@@ -417,7 +417,7 @@
    "narrator": "gemini-tts",
    "matches_script": true
   },
-  "status": "pilot (rendered; script changed by the Codex review, voice and render outdated)"
+  "status": "approved"
  },
  {
   "folder": "qwerty",
