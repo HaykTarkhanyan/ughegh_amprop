@@ -18,5 +18,10 @@
     "ai_label": true,
     "via": "by hand in the browser (Playwright): Facebook Business Suite / facebook.com, instagram.com",
     "at": "2026-12-05T15:43:27+00:00"
+  },
+  "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7715860209461218582",
+    "via": "hand upload",
+    "at": "2026-12-05T17:38:45.197346+01:00"
   }
 }
