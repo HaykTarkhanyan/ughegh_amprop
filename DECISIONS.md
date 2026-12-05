@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 40. Posting: 4 Shorts a week at 19:00 Yerevan, with a 4-week test of 13:00 against 19:00
+
+- **Date / status:** 2026-12-06, active
+- **Decision:** Four Shorts a week (Monday, Wednesday, Friday, Sunday by default) on all four platforms the same day, at 19:00 Yerevan; for the first 16 posts half go out at 13:00 (slots swap days weekly), views are logged at 24 h and 7 days, and the slot changes only for a gap of 1.5x or more on at least 3 platforms. Details in `03_shorts/PUBLISHING.md`, "Posting schedule".
+- **Why:** Hayk asked for it to be done "scientifically" (Q9 "lets do 4", Q10 "19:00 Yerevan + a light test"). Evidence read on 2026-12-06: Buffer's TikTok frequency study (11.4M posts, account fixed effects: 2-5 a week up to +17% views per post, the median post flat), Buffer's best-time pages (Shorts Friday 4-7 pm; TikTok Saturday / evenings; Instagram Thursday 9 am) against Sprout Social (TikTok Tuesday-Thursday afternoons): the only agreement is evening over afternoon. No controlled study of posting time on algorithmic short-video feeds was found; observational papers show small, context-specific effects.
+- **Alternatives rejected:** 3, 5 a week or daily (Q9: Hayk chose 4); a fixed 19:00 with no test; each platform's "studied best time" (the studies contradict each other).
+- **What would change this:** the 16-post test showing a 1.5x gap; the platforms' own audience-activity data once there are viewers; the review pipeline not keeping up with 4 approved videos a week.
+
 ## 39. Shorts end with a subscribe card: the logo's brain taps «Բաժանորդագրվիր»
 
 - **Date / status:** 2026-12-05, draft to iterate (yawning only so far)

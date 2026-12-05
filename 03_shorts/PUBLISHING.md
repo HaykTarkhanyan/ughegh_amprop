@@ -271,6 +271,29 @@ tested on 2026-12-04 (DECISIONS #30, option C).
    (`<short>/assets/credits.txt`), chosen from one metadata file per episode.
 5. Apply for the TikTok Content Posting API audit (and the YouTube API audit) once the accounts are live.
 
+## Posting schedule (DECISIONS #40, 2026-12-06)
+
+- **4 Shorts a week** (Hayk, Q9), on all four platforms the same day: **Monday, Wednesday, Friday, Sunday** (the days
+  are a default; change them freely). Release order: the tracker's release plan.
+- **19:00 Yerevan** (UTC+4) by default (Hayk, Q10), with a light test for the first 4 weeks (16 posts): each week two
+  posts at 19:00 and two at 13:00, the slot of each day swapping every week so every day gets both. Log each post's
+  views at 24 h and 7 days per platform in the tracker. After the 16 posts compare the median 7-day views of the two
+  slots, per platform; switch only for a clear gap (1.5x or more on at least 3 of the 4 platforms), otherwise keep
+  19:00. Once the channel has viewers, use YouTube Studio's "When your viewers are on YouTube" and Instagram's
+  "Most active times" instead of guesses.
+- **Why so little weight on the hour:** in Buffer's TikTok study (11.4M posts, 150k accounts, each account compared
+  with itself) frequency mattered (2-5 a week: up to +17% views per post over 1 a week; 6-10: up to +29%) while the
+  median post barely moved (489 -> 506 -> 487 views): more posts mostly add breakout chances. The best-time studies
+  (Buffer: Shorts Friday 4-7 pm, TikTok Saturday and evenings 6-11 pm, Instagram Thursday 9 am; Sprout Social: TikTok
+  Tuesday to Thursday afternoons) contradict each other except that early evening beats the afternoon; all are
+  correlational, mostly US accounts. Buffer says publish time matters less for Shorts, which keep being shown for
+  days. Peer-reviewed work found only small, context-specific time effects in single organisations.
+  With video-to-video spread this large (TikTok's top 10% of posts reach 7-31x the median), 16 posts can only show
+  a large difference between the slots; that is the point of the 1.5x rule.
+- Sources: https://buffer.com/resources/how-often-should-you-post-on-tiktok/ ,
+  https://buffer.com/resources/best-time-to-post-on-youtube/ , https://buffer.com/resources/best-time-to-post-social-media/ ,
+  https://doi.org/10.1108/intr-02-2022-0121 , https://doi.org/10.15847/obsobs15420211856
+
 ## Money and links (research, 2026-11-27)
 
 - **YouTube Partner Program:** available in Armenia since 2026-05-11, the full tier only (1,000 subscribers), not the
@@ -282,7 +305,6 @@ tested on 2026-12-04 (DECISIONS #30, option C).
 
 ## Open
 
-- Posting time and cadence (an Armenian audience: evenings in Yerevan is a guess, to check against the first
-  analytics).
+- Posting time and cadence: decided, see "Posting schedule" above (DECISIONS #40).
 - Which video goes first on each platform: the zero-knowledge Short everywhere, the long video on YouTube and
   Facebook.
