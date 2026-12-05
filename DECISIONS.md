@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 41. Caption word times come from the MMS forced aligner (tools/align_words.py), not from estimates
+
+- **Date / status:** 2026-12-06, active (reverses the "a forced aligner now" rejection in #25)
+- **Decision:** After `tools/build_timeline.py` estimates the word times, it runs `tools/align_words.py` (a uv script with its own Python 3.12 and CPU torch / torchaudio 2.7.1): torchaudio's MMS_FA pipeline aligns each beat's words to that beat's audio (numbers spelled out with `hy_numbers.spoken`, Armenian romanized with uroman, lcode hye), the measured start/end replace the estimates and the caption pages are regrouped with the build's own `pages()` rules. `--no-align` keeps the estimates. All converted Shorts and survivorship re-aligned and re-rendered on 2026-12-06.
+- **Why:** Hayk on decoy v3: "the subtitle highligh and audio arent really that much at sync maybe in other vids as well". Measured on decoy against the aligner: the estimate was off by a median 131 ms, 90% of words within 725 ms, worst 1,866 ms (45% within 100 ms); on yawning 108 / 431 / 1,017 ms. A side-by-side page (estimate, dips, aligner on the same audio) made Hayk pick the aligner: "MMS forced aligner ... for sure no contest at all lets use it". Licence: the MMS model is CC-BY-NC; Hayk: "were not making money this isnt commercial were fine".
+- **Alternatives rejected:** snapping estimated boundaries to dips in the sound (tried as `build_timeline.py --dips`: worse than the plain estimate, median 159 ms, 38% within 100 ms, because the voice dips inside words as often as between them; the code is removed); Whisper word timestamps (built into Remotion, but weak on Armenian per the lit review); `ctc-forced-aligner` 1.0.2 (no Windows wheel, its C++ build failed to link); torchaudio 2.9+ (the forced-alignment APIs were deprecated in 2.8 and removed).
+- **What would change this:** the channel starting to earn money (the model's licence is non-commercial: then a commercial aligner or a self-trained one); visible misalignments the aligner makes on some words; torch 2.7.1 CPU wheels disappearing for Python 3.12.
+
 ## 40. Posting: 4 Shorts a week at 19:00 Yerevan, with a 4-week test of 13:00 against 19:00
 
 - **Date / status:** 2026-12-06, active
@@ -164,6 +172,7 @@ Newest at the top.
 - **Why:** Hayk, asked Q7 for the fourth time: "whichever u think is the best". The bake-off (`03_shorts/bakeoff/README.md`) gave nearly identical videos, so the choice is about the process: Remotion is mature (4.x for years), sends no telemetry, streams frames into the encoder (HyperFrames needed ~2.9 GB of temp disk with 2 workers and failed once at 1.8 GB free), and its components and types carry over between shorts. Its weakness, no built-in layout check, is covered by the measured caption band, `tools/contact_sheet.py` with the safe area drawn, and the Gemini review.
 - **Alternatives rejected:** HyperFrames (pre-1.0, telemetry on by default, roadmap tied to HeyGen's paid app, the disk spike; its `check` was the one real advantage); Manim alone (weak at photos and text, see the lit review); Remotion + Manim clips (kept as an option for one math-heavy scene, not a default).
 - **What would change this:** Remotion's licence (free for teams up to 3) if the channel becomes a team of 4+; a scene Remotion cannot do well (then a Manim clip for that scene); HyperFrames reaching 1.0 with telemetry off by default.
+- **Revisited 2026-12-05 (stays):** Hayk asked "is the engine we use for animations really the best fit?". npm / GitHub that night: Remotion 4.0.548 (30 Nov, weekly releases); HyperFrames 0.10.15 (several releases a day, 96k stars, still 0.x, telemetry still on by default, the disk spike only falls back to one streaming worker); Motion Canvas no stable release since Feb 2025, Revideo inactive since July 2026; Manim 0.30.0a1 (for a math clip only). Remotion 5.0's licence (PR #3750, not merged) counts contractors toward the 3-person limit; free for an individual either way. None of the conditions above was met.
 
 ## 20. Shorts: voice Sadaltager with no style prompt, ~70 s with a takeaway, the Wald story told as a story
 

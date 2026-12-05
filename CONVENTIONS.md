@@ -43,6 +43,8 @@ Recurring choices, written down once they have been made twice.
 
 ## Shorts scripts and screens (03_shorts)
 
+- "How are the videos doing?" is answered with `tools/analytics_report.py` (collect, then report) and its page,
+  following PUBLISHING.md "Analytics"; never with numbers typed into the reply alone.
 - A study named in a script is called «հետազոտություն» (not «դասընթաց» or the like), and its source is on screen: the
   beat's `screen_small`, drawn by `SourceLine` (`render/src/series/kit.tsx`). Hayk on bayes_test, 2026-12-05: "if its a
   study say hetazotutun and cite on the screen (lets make this a convecntion)".

@@ -16,25 +16,25 @@ their owners. The honest answer: we do not fully know, and that is the point of 
 
 <!-- script:start -->
 
-9 beats, 1,412 characters (1,429 with numbers spelled out): ~98 s of speech, ~1:49 with pauses and the end tail, 8.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+9 beats, 1,438 characters (1,455 with numbers spelled out): ~100 s of speech, ~1:50 with pauses and the end tail, 8.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Զգուշացում՝ այս տեսանյութը դիտելիս հավանաբար կհորանջես։ Եվ ահա թե ինչու։ *[pause 1.5 s]*
+**1. hook.** Զգուշացում՝ այս տեսանյութը դիտելիս գուցե հորանջես։ Եվ ահա թե ինչու։ *[pause 1.5 s]*
 
-**2. contagious.** Հորանջը վարակիչ է։ Մարդկանց մոտ կեսը հորանջում է՝ տեսնելով, թե ինչպես է ուրիշը հորանջում։ Փորձերը ցույց են տալիս, որ նույնիսկ հորանջի մասին կարդալը կամ մտածելը բավական է։ *[pause 1.5 s]*
+**2. contagious.** Հորանջը վարակիչ է։ Մի փորձում մասնակիցների մոտ կեսը հորանջեց՝ դիտելով ուրիշների հորանջները։ Իսկ որոշ մարդկանց համար բավական է նույնիսկ հորանջի մասին կարդալը կամ մտածելը։ *[pause 1.5 s]*
 
 **3. why_yawn.** Բայց ինչո՞ւ ենք ընդհանրապես հորանջում։ Երկար ժամանակ կարծում էին, թե ուղեղին թթվածին է պետք։ Այդ միտքը ստուգեցին, և այն չհաստատվեց։
 
-**4. cooling.** Ավելի նոր տեսություններից մեկն ասում է, որ հորանջը սառեցնում է ուղեղը՝ խորը շունչ ես քաշում, ծնոտը ձգվում է, և գլխում արյան հոսքն ուժեղանում է։ Բայց այս տեսությունն էլ կասկածողներ ունի։
+**4. cooling.** Ավելի նոր վարկածներից մեկն ասում է, որ հորանջը կարող է սառեցնել ուղեղը՝ խորը շունչ, ծնոտի ձգում, արյան հոսքի փոփոխություն։ Բայց այս վարկածը դեռ վիճելի է։
 
-**5. empathy.** Իսկ ինչո՞ւ է վարակիչ։ Ամենահայտնի բացատրությունը կարեկցանքն է՝ ակամա կրկնում ենք նրանց, ում հետ կապված ենք։
+**5. empathy.** Իսկ ինչո՞ւ է վարակիչ։ Վարկածներից մեկը կապում է այն կարեկցանքի ու մտերմության հետ, բայց տվյալները հակասական են։
 
-**6. kin.** Իտալացի հետազոտողները մեկ տարի հետևում էին մարդկանց առօրյա կյանքում։ Հորանջն ամենից շատ փոխանցվում էր ազգականներից, հետո՝ ընկերներից, հետո՝ ծանոթներից, և ամենաքիչը՝ անծանոթներից։ *[pause 1.5 s]*
+**6. kin.** Իտալացի հետազոտողները մեկ տարի դիտարկում էին մարդկանց առօրյա կյանքում։ Հորանջն ավելի հաճախ փոխանցվում էր ազգականներից ու զուգընկերներից, քան ընկերներից, ծանոթներից կամ անծանոթներից։ *[pause 1.5 s]*
 
-**7. but.** Բայց ամեն ինչ այդքան պարզ չէ։ 328 մարդու մասնակցությամբ մի հետազոտությունում կարեկցանքի թեստերը չէին կանխատեսում, թե ով կհորանջի։ Մի փոքր կանխատեսում էր միայն տարիքը՝ տարեցներն ավելի քիչ էին «վարակվում»։ Իսկ մեկ այլ, ավելի ուշ հետազոտություն նորից կապ գտավ կարեկցանքի հետ։ *[pause 1.5 s]*
+**7. but.** Բայց ամեն ինչ այդքան պարզ չէ։ 328 մարդու մասնակցությամբ մի հետազոտությունում կարեկցանքի թեստերը, տարիքը հաշվի առնելուց հետո, չէին կանխատեսում, թե ով կհորանջի։ Մի փոքր կանխատեսում էր միայն տարիքը՝ տարեցներն ավելի քիչ էին «վարակվում»։ Իսկ ավելի ուշ, ուսանողների հետ երկու փորձում կապ գտան կարեկցանքի հարցաշարի հետ։ *[pause 1.5 s]*
 
-**8. unknown.** Ազնիվ պատասխանն այսօր այն է, որ լիովին չգիտենք՝ ինչու ենք հորանջում և ինչու է այն փոխանցվում։ Հաստատ է միայն, որ հորանջը վարակիչ է, իսկ թթվածնի բացատրությունը սխալ էր։ *[pause 1.5 s]*
+**8. unknown.** Ազնիվ պատասխանն այսօր այն է, որ լիովին չգիտենք՝ ինչու ենք հորանջում և ինչու է այն փոխանցվում։ Հաստատ է միայն, որ հորանջը վարակիչ է, իսկ փորձերը չհաստատեցին թթվածնի բացատրությունը։ *[pause 1.5 s]*
 
-**9. takeaway.** Իսկ եթե այս տեսանյութի ընթացքում հորանջեցիր, ուրեմն դու էլ մասնակցեցիր փորձին։ Քանի՞ անգամ հորանջեցիր։ Գրիր մեկնաբանություններում։ *[pause 1 s]*
+**9. takeaway.** Իսկ եթե այս տեսանյութի ընթացքում հորանջեցիր, գուցե հենց այս հորանջներն էին պատճառը։ Քանի՞ անգամ հորանջեցիր։ Գրիր մեկնաբանություններում։ *[pause 1 s]*
 
 <!-- script:end -->
 
@@ -91,3 +91,29 @@ Fixes by finding ID (CODEX_REVIEW.md):
 - `dogs`: Հետաքրքիրն այն է, որ շներն էլ են մեզնից հորանջ «վարակվում»։ Մի փորձում 29 շնից 21-ը հորանջեց՝ տեսնելով մարդու հորանջը։ Ավելի ուշ պարզվեց, որ շներն ավելի հաճախ են արձագանքում տիրոջ հորանջին, քան անծանոթի։ (source line: Joly-Mascheroni et al., 2008)
 
 - `card`: Ինչ գիտենք՝ հորանջը վարակիչ է, իսկ թթվածնի բացատրությունը սխալ էր։ Ինչ է վիճելի՝ ինչու ենք հորանջում և ինչու է այն փոխանցվում։ (screen: գիտենք՝ վարակիչ է, վիճելի՝ ինչու)
+
+## After the Codex fact-check (2026-12-06)
+
+Hayk: "is this correct ... maybe ask codex to review the script from fact check perspective, i got a bit suspecifas
+now". Report: `CODEX_FACTCHECK.md` (gpt-6.1-terra, xhigh, web search; 8 findings, all 7 cited papers checked to exist
+in OpenAlex; the 328-person paper's numbers read in the paper itself: 222 of 328 yawned, the empathy questionnaire
+covered 202, age explained 8%). All 8 applied (Hayk, Q11):
+
+- **hook:** «հավանաբար կհորանջես» -> «գուցե հորանջես» (a rate from one experiment is not a prediction for the viewer).
+- **contagious:** «Մարդկանց մոտ կեսը» -> «Մի փորձում մասնակիցների մոտ կեսը» (Provine: 55% within 5 minutes of 30 yawns);
+  reading or thinking about yawning is enough «որոշ մարդկանց համար»; the crowd is labelled «մեկ փորձում՝ մոտ կեսը».
+- **cooling:** a hypothesis that «կարող է» cool the brain, «դեռ վիճելի» (Gallup & Gallup 2007 tested it indirectly);
+  a «վարկած» tag on the thermometer scene.
+- **empathy:** «Վարկածներից մեկը կապում է այն կարեկցանքի ու մտերմության հետ, բայց տվյալները հակասական են» instead of
+  "the best-known explanation"; a question mark by the heart.
+- **kin:** one observational study; the closest group is relatives and partners, «ավելի հաճախ ..., քան» the others,
+  not a four-step ranking (Norscia & Palagi 2011: 109 adults, 480 yawning bouts); labels without numbers.
+- **but:** the empathy tests did not predict yawning «տարիքը հաշվի առնելուց հետո»; the scatter shows the 202 who took
+  the questionnaire; the later result is two student experiments with an empathy questionnaire, on screen as
+  «Franzen, Mader & Winter, 2018».
+- **unknown:** «փորձերը չհաստատեցին թթվածնի բացատրությունը» instead of "it was wrong" (Provine, Tate & Geldmacher 1987).
+- **takeaway:** «գուցե հենց այս հորանջներն էին պատճառը» instead of "you took part in the experiment".
+
+The "shifting alertness" claim Hayk asked about: yawning is most frequent after waking, before sleep and when bored
+(Provine, Hamernik & Curchack 1987; Provine & Hamernik 1986), but that it helps the brain switch states is a
+hypothesis; an EEG study found no rise in arousal after yawns (Guggisberg et al. 2007). Not added to the script.

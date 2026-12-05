@@ -98,7 +98,7 @@ const Contagious: React.FC<{ m: Record<string, number> }> = ({ m }) => {
             return <Face key={i} x={x} y={y} r={22} y0={HALF.has(i) ? yawn(t, m.half + d * 1.6, 2.2) : 0} skin={SKIN[i % 4]} />;
           })}
         </Svg>
-        <Tag text="մոտ կեսը" x={504} y={1110} size={44} color={L.hot} opacity={ramp(t, m.half + 0.8, 0.4)} />
+        <Tag text="մեկ փորձում՝ մոտ կեսը" x={504} y={1110} size={44} color={L.hot} opacity={ramp(t, m.half + 0.8, 0.4)} />
       </div>
       <Svg opacity={book}>
         <path d="M 300 760 L 504 720 L 708 760 L 708 960 L 504 920 L 300 960 Z" fill="#FFFFFF" stroke={L.headLine} strokeWidth={L.lineW} />
@@ -169,6 +169,7 @@ const Cooling: React.FC<{ m: Record<string, number> }> = ({ m }) => {
           return flow > 0 ? <path key={`r${i}`} d={`M ${640 + i * 40} ${520} q 60 ${-40 - 80 * k} 120 ${-140 * k - 20}`} stroke={RED} strokeWidth={8} fill="none" strokeLinecap="round" opacity={flow * (1 - k)} /> : null;
         })}
       </Svg>
+      <Tag text="վարկած" x={504} y={1000} size={40} weight={850} color={L.hot} opacity={ramp(t, m.cools, 0.4)} width={400} />
       <Tag text="?" x={860} y={360} size={120} weight={900} color={L.hot} opacity={q} width={200} />
       <SourceLine text="Gallup & Gallup, 2007" on={ramp(t, m.cools - 0.5, 0.5)} />
     </Backdrop>
@@ -177,6 +178,7 @@ const Cooling: React.FC<{ m: Record<string, number> }> = ({ m }) => {
 
 // ---------- empathy: two faces mirror each other ----------
 const Empathy: React.FC<{ m: Record<string, number> }> = ({ m }) => {
+  // the empathy link is one hypothesis with mixed evidence: the heart gets a question mark (Codex fact-check)
   const t = useT();
   const L = useLook();
   const heart = ramp(t, m.empathy, 0.5);
@@ -189,6 +191,7 @@ const Empathy: React.FC<{ m: Record<string, number> }> = ({ m }) => {
         <g opacity={heart} transform={`translate(504 560) scale(${1 + 0.06 * Math.sin(t * 6)})`}>
           <path d="M 0 30 C -50 -10 -40 -60 0 -36 C 40 -60 50 -10 0 30 Z" fill={L.bone} stroke={L.headLine} strokeWidth={4} />
         </g>
+        <text x={560} y={540} fontFamily="NotoArm, sans-serif" fontSize={80} fontWeight={900} fill={L.hot} opacity={ramp(t, m.mixed, 0.4)}>?</text>
         <path d="M 460 640 Q 504 600 548 640" stroke={L.bone} strokeWidth={4} fill="none" strokeDasharray="8 8" opacity={heart} />
       </Svg>
     </Backdrop>
@@ -196,7 +199,9 @@ const Empathy: React.FC<{ m: Record<string, number> }> = ({ m }) => {
 };
 
 // ---------- kin: thick ties catch first ----------
-const TIES = [{ n: "ազգականներ", w: 18 }, { n: "ընկերներ", w: 11 }, { n: "ծանոթներ", w: 6 }, { n: "անծանոթներ", w: 2.5 }];
+// one observational study: the closest group (kin and partners) caught yawns more often than the rest; the widths show
+// that direction, not four measured steps (Codex fact-check)
+const TIES = [{ n: "ազգականներ, զուգընկերներ", w: 18 }, { n: "ընկերներ", w: 8 }, { n: "ծանոթներ", w: 6 }, { n: "անծանոթներ", w: 4 }];
 const Kin: React.FC<{ m: Record<string, number> }> = ({ m }) => {
   const t = useT();
   const L = useLook();
@@ -216,7 +221,7 @@ const Kin: React.FC<{ m: Record<string, number> }> = ({ m }) => {
         <Face x={230} y={640} r={90} y0={yawn(t, m.yawn, 2.4)} />
       </Svg>
       {TIES.map((tie, i) => (
-        <Tag key={i} text={`${i + 1}. ${tie.n}`} x={900} y={360 + i * 190 + 84} size={30} color={ramp(t, cues[i], 0.3) > 0 ? L.hot : L.dim} width={340} opacity={ramp(t, 0.3 + i * 0.2, 0.4)} dx={0} />
+        <Tag key={i} text={tie.n} x={900} y={360 + i * 190 + 84} size={30} color={ramp(t, cues[i], 0.3) > 0 ? L.hot : L.dim} width={340} opacity={ramp(t, 0.3 + i * 0.2, 0.4)} dx={0} />
       ))}
       <SourceLine text="Norscia & Palagi, 2011" on={ramp(t, 0.3, 0.5)} />
     </Backdrop>
@@ -243,19 +248,26 @@ const But: React.FC<{ m: Record<string, number> }> = ({ m }) => {
           </g>
         ) : null}
         {DOTS.map((d, i) => {
-          // age: a slight downward tilt (older people catch it a little less)
+          // only 202 of the 328 took the empathy questionnaire (the paper's IRI subset): they form the empathy scatter
+          // while the rest fade; age was known for all 328, so everyone joins the age scatter (Codex fact-check,
+          // checked in the paper 2026-12-06). age: a slight downward tilt (older people caught it a little less)
+          const inSub = i < 202;
+          const k = inSub ? scatter : age;
           const sy = lerp(d.y, d.y * 0.75 + (1 - d.a) * 0.25, age);
           const sx = lerp(d.e, d.a, age);
-          return <circle key={i} cx={lerp(d.gx, lerp(X0 + 20, X1 - 20, sx), scatter)} cy={lerp(d.gy, lerp(Y0 - 20, Y1 + 20, sy), scatter)} r={8} fill={L.bone} opacity={0.85} />;
+          const op = inSub ? 0.85 : 0.85 * (1 - 0.85 * scatter * (1 - age));
+          return <circle key={i} cx={lerp(d.gx, lerp(X0 + 20, X1 - 20, sx), k)} cy={lerp(d.gy, lerp(Y0 - 20, Y1 + 20, sy), k)} r={8} fill={L.bone} opacity={op} />;
         })}
       </Svg>
       <Tag text="328 մարդ" x={504} y={1060} size={38} opacity={ramp(t, m.n, 0.4) * (1 - scatter)} />
       <Tag text="կարեկցանք" x={(X0 + X1) / 2} y={Y0 + 44} size={30} color={L.dim} opacity={scatter * (1 - age) * (1 - card)} width={400} />
+      <Tag text="202-ը՝ կարեկցանքի թեստ" x={(X0 + X1) / 2} y={Y1 - 70} size={30} weight={800} color={L.ink} opacity={scatter * (1 - age) * (1 - card)} width={600} />
       <Tag text="տարիք" x={(X0 + X1) / 2} y={Y0 + 44} size={30} color={L.dim} opacity={age * (1 - card)} width={400} />
       <Tag text="հորանջ" x={X0 - 10} y={Y1 - 30} size={28} color={L.dim} opacity={scatter * (1 - card)} width={200} />
       <Tag text="նկարազարդում" x={X1 - 60} y={Y1 - 30} size={24} weight={650} color={L.dim} opacity={scatter * (1 - card)} width={260} />
-      <Card text="Ավելի ուշ հետազոտություն՝ կապ կարեկցանքի հետ" x={150 + DX} y={560} w={708} on={pop(t, m.later)} />
-      <SourceLine text="Bartholomew & Cirulli, 2014" on={ramp(t, 0.3, 0.5)} />
+      <Card text="Ավելի ուշ՝ ուսանողների 2 փորձ. կապ կարեկցանքի հարցաշարի հետ" x={150 + DX} y={560} w={708} on={pop(t, m.later)} />
+      <SourceLine text="Bartholomew & Cirulli, 2014" on={ramp(t, 0.3, 0.5) * (1 - card)} />
+      <SourceLine text="Franzen, Mader & Winter, 2018" on={card} />
     </Backdrop>
   );
 };
@@ -271,7 +283,7 @@ const Unknown: React.FC<{ m: Record<string, number> }> = ({ m }) => {
         <div key={i} style={{ position: "absolute", left: p.x, top: p.y, width: 360, height: 180, borderRadius: 18, border: `4px dashed ${L.dim}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 38, fontWeight: 800, color: L.dim, fontFamily: "NotoArm, sans-serif", opacity: ramp(t, 0.2, 0.4) * (0.35 + 0.65 * ramp(t, m.dontKnow + i * 0.3, 0.4)) }}>{p.n}</div>
       ))}
       <Card text="վարակիչ է ✓" x={560} y={600} w={360} on={pop(t, m.sure)} color={L.air} size={38} />
-      <Card text="թթվածին ✗" x={360} y={820} w={360} on={pop(t, m.oxygen)} color={RED} size={38} />
+      <Card text="թթվածին՝ չհաստատվեց" x={360} y={820} w={360} on={pop(t, m.oxygen)} color={RED} size={38} />
     </Backdrop>
   );
 };
@@ -291,13 +303,13 @@ const Takeaway: React.FC<{ m: Record<string, number> }> = ({ m }) => {
 type G = { keys: string[]; render: () => React.ReactNode };
 const at = (k: string, w: string, nth?: number) => rel(S.beat(k).start, S.at(k, w, nth));
 const GROUPS: G[] = [
-  { keys: ["hook"], render: () => <Hook m={{ catch: at("hook", "կհորանջես") }} /> },
+  { keys: ["hook"], render: () => <Hook m={{ catch: at("hook", "հորանջես") }} /> },
   { keys: ["contagious"], render: () => <Contagious m={{ half: at("contagious", "կեսը"), read: at("contagious", "կարդալը") }} /> },
   { keys: ["why_yawn"], render: () => <WhyYawn m={{ oxygen: at("why_yawn", "թթվածին"), notConfirmed: at("why_yawn", "չհաստատվեց") }} /> },
-  { keys: ["cooling"], render: () => <Cooling m={{ cools: at("cooling", "սառեցնում"), breath: at("cooling", "շունչ"), jaw: at("cooling", "ծնոտը"), blood: at("cooling", "արյան"), doubt: at("cooling", "կասկածողներ") }} /> },
-  { keys: ["empathy"], render: () => <Empathy m={{ empathy: at("empathy", "կարեկցանքն"), mirror: at("empathy", "կրկնում") }} /> },
+  { keys: ["cooling"], render: () => <Cooling m={{ cools: at("cooling", "սառեցնել"), breath: at("cooling", "շունչ"), jaw: at("cooling", "ծնոտի"), blood: at("cooling", "արյան"), doubt: at("cooling", "վիճելի") }} /> },
+  { keys: ["empathy"], render: () => <Empathy m={{ empathy: at("empathy", "կարեկցանքի"), mirror: at("empathy", "կապում"), mixed: at("empathy", "հակասական") }} /> },
   { keys: ["kin"], render: () => <Kin m={{ yawn: at("kin", "Հորանջն"), kin: at("kin", "ազգականներից"), friends: at("kin", "ընկերներից"), known: at("kin", "ծանոթներից"), strangers: at("kin", "անծանոթներից") }} /> },
-  { keys: ["but"], render: () => <But m={{ n: at("but", "328"), empathy: at("but", "կարեկցանքի", 0), age: at("but", "տարիքը"), later: at("but", "Իսկ") }} /> },
+  { keys: ["but"], render: () => <But m={{ n: at("but", "328"), empathy: at("but", "կարեկցանքի", 0), age: at("but", "տարիքը", 1), later: at("but", "Իսկ") }} /> },
   { keys: ["unknown"], render: () => <Unknown m={{ dontKnow: at("unknown", "չգիտենք"), sure: at("unknown", "Հաստատ"), oxygen: at("unknown", "թթվածնի") }} /> },
   { keys: ["takeaway"], render: () => <Takeaway m={{ count: at("takeaway", "Քանի՞") }} /> },
 ];

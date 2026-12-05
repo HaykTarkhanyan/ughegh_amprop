@@ -8,7 +8,8 @@ plus a look-ahead limiter, after the pause scan, so timing is untouched), the cl
 beat's pause_after) between them, and every word gets a start and end time spread over its beat in proportion to its
 spoken length, with extra weight after punctuation (method B in _knowledge/short_videos/lit_review.md, section 5.1).
 Then the pauses the voice really makes (-35 dB for 80 ms or more) are snapped onto the nearest word boundaries and
-the words between them re-spread. Words are grouped into caption pages for the episode's layout (PROFILES):
+the words between them re-spread. Finally tools/align_words.py replaces these estimates with the times the MMS forced aligner
+measures in the audio and regroups the caption pages (DECISIONS #41; skip with --no-align). Words are grouped into caption pages for the episode's layout (PROFILES):
 portrait (the Shorts) or landscape (the 16:9 long video), chosen by <short>/episode.json {"layout": "landscape"}.
 
 Caption guarantees (Codex review X2, X14, 2026-11-26): every page fits its box in at most max_lines lines at a size
@@ -26,7 +27,6 @@ import argparse
 import hashlib
 import json
 import logging
-import math
 import re
 import subprocess
 import sys
@@ -181,50 +181,6 @@ def pauses_in(samples, sr, t_from, t_to):
     return out
 
 
-
-DIP_WIN_S = 0.14   # how far a word boundary may move to a dip in the sound (--dips)
-DIP_DB = 6.0       # the dip must be this far below the loudest 10 ms in its window
-MIN_WORD_S = 0.06  # no word gets shorter than this when a boundary moves
-
-
-def energy_db(samples, sr):
-    """RMS level of every 10 ms window, in dB (window k covers k*0.01 .. (k+1)*0.01 s)."""
-    win = int(sr * 0.01)
-    out = []
-    for k in range(len(samples) // win):
-        seg = samples[k * win:(k + 1) * win]
-        rms = (sum(x * x for x in seg) / len(seg)) ** 0.5
-        out.append(20 * math.log10(max(rms, 1.0)))
-    return out
-
-
-def snap_dips(words, samples, sr, t0):
-    """Move each word boundary that is not at a real pause to the quietest 10 ms within DIP_WIN_S (and within 45% of
-    either word), if that dip is DIP_DB below the loudest point of the window: the voice dips between most words even
-    without a pause. Words keep MIN_WORD_S. t0 is the beat's start (word times are absolute, samples the beat's clip).
-    The no-model fix for the caption drift (Hayk, 2026-12-06: "lets try frist without model and maybe in parallel
-    and test the mms forces as well so we know comparions"); on only with --dips until compared."""
-    env = energy_db(samples, sr)
-    out = [dict(w) for w in words]
-    moved = 0
-    for i in range(len(out) - 1):
-        b = out[i]["end"]
-        if abs(out[i + 1]["start"] - b) > 0.001:
-            continue  # a pause sits here already (snapped to the real silence)
-        w = min(DIP_WIN_S, 0.45 * (b - out[i]["start"]), 0.45 * (out[i + 1]["end"] - b))
-        k0, k1 = max(0, int((b - t0 - w) / 0.01)), min(len(env) - 1, int((b - t0 + w) / 0.01))
-        if k1 - k0 < 2:
-            continue
-        window = env[k0:k1 + 1]
-        km = min(range(len(window)), key=window.__getitem__)
-        if max(window) - window[km] < DIP_DB:
-            continue
-        nb = t0 + (k0 + km) * 0.01 + 0.005
-        if nb - out[i]["start"] < MIN_WORD_S or out[i + 1]["end"] - nb < MIN_WORD_S:
-            continue
-        out[i]["end"] = out[i + 1]["start"] = round(nb, 3)
-        moved += 1
-    return out, moved
 
 def snap(words, pauses):
     """Move word boundaries onto the real pauses of the voice, then re-spread the words between those anchors by
@@ -423,7 +379,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("short", type=Path, help="folder of the short, e.g. pilot_survivorship")
     ap.add_argument("--no-snap", action="store_true", help="length-only word times, no snapping to real pauses")
-    ap.add_argument("--dips", action="store_true", help="also move word boundaries to dips in the sound (snap_dips)")
+    ap.add_argument("--no-align", action="store_true", help="keep the estimated word times (skip tools/align_words.py)")
     args = ap.parse_args()
     t_start = time.time()
     errs = validate(args.short, "audio")
@@ -442,7 +398,7 @@ def main():
     out_dir = args.short / "build"
     out_dir.mkdir(exist_ok=True)
 
-    joined, sr_all, t, snapped, short_pages, gains, dipped = array("h"), None, 0.0, 0, [], {}, 0
+    joined, sr_all, t, snapped, short_pages, gains = array("h"), None, 0.0, 0, [], {}
     timeline = {"fps": FPS, "width": P["width"], "height": P["height"], "layout": layout,
                 "narrator": manifest.get("narrator", "gemini-tts"), "voice": manifest.get("voice"),
                 "model": manifest.get("model"), "audio": "narration.wav", "beats": []}
@@ -464,9 +420,6 @@ def main():
             found = [(start + a, start + z) for a, z in pauses_in(clip, sr, s0 + 0.05, s1 - 0.05)]
             words, n = snap(words, found)
             snapped += n
-            if args.dips:
-                words, nd = snap_dips(words, clip, sr, start)
-                dipped += nd
         # pause_after: seconds of silence for the picture after this beat (Fable review F122, 2026-11-25)
         gap_s = GAP_S + b.get("pause_after", 0)
         pg, short = pages(words, tail_hold=min(HOLD_S, (t - (start + s1)) + gap_s), key=b["key"])
@@ -495,9 +448,13 @@ def main():
         log.warning("caption page on screen only %.2f s (under %.1f s): %s «%s»", s["shown_s"], MIN_PAGE_S, s["beat"], s["text"])
     raw = sum(v["seconds"] for v in manifest["beats"].values())
     log.info("%s (%s): %d beats, %.1f s (clips were %.1f s before trimming), %d caption pages, %d short, %d word "
-             "boundaries snapped to real pauses, %d moved to dips, build %s, %.2f s", out_dir, layout, len(beats), t, raw,
-             sum(len(b["pages"]) for b in timeline["beats"]), len(short_pages), snapped, dipped, timeline["build"]["id"],
+             "boundaries snapped to real pauses, build %s, %.2f s", out_dir, layout, len(beats), t, raw,
+             sum(len(b["pages"]) for b in timeline["beats"]), len(short_pages), snapped, timeline["build"]["id"],
              time.time() - t_start)
+    # measured word times replace the estimates (MMS forced aligner, its own Python via uv; DECISIONS #41)
+    if not args.no_align:
+        log.info("aligning the words with tools/align_words.py (about 1-2 min)")
+        subprocess.run(["uv", "run", "--quiet", str(Path(__file__).resolve().parent / "align_words.py"), str(args.short)], check=True)
 
 
 if __name__ == "__main__":

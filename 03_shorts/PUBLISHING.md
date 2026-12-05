@@ -294,6 +294,24 @@ tested on 2026-12-04 (DECISIONS #30, option C).
   https://buffer.com/resources/best-time-to-post-on-youtube/ , https://buffer.com/resources/best-time-to-post-social-media/ ,
   https://doi.org/10.1108/intr-02-2022-0121 , https://doi.org/10.15847/obsobs15420211856
 
+## Analytics: how the videos are doing (tools/analytics_report.py, 2026-12-06)
+
+Hayk: "check analytics of the videos on the 4 platforms ... create a template page which ull use to answer to this
+question with plots ... make it reusable". The steps, every time:
+
+1. Read the numbers that have no API, in the Playwright browser (logged-out pages work):
+   - TikTok profile https://www.tiktok.com/@ugheghamprop : each post's views (`[data-e2e="video-views"]`); each video
+     page: likes, comments, saves (`[data-e2e="like-count"]`, `comment-count`, `undefined-count`).
+   - Instagram https://www.instagram.com/ugheghamprop/reels/ : each reel's views (the number on its grid tile).
+2. Put them in `03_shorts/analytics/manual_<YYYY-MM-DD-HHMM>.json` (`{"<short>": {"tiktok": {"views": .., "likes": ..},
+   "instagram": {"views": ..}}}`), then `python tools/analytics_report.py collect --manual <that file>`: YouTube and
+   Facebook come from the APIs, everything goes into `analytics/snapshots/<time>.json` (the record, committed).
+3. `python tools/analytics_report.py report`, open `analytics/report.html` with html-review: totals, views per video
+   and platform, views per hour since posting, likes per 100 views, views over time across all snapshots, the table.
+
+Not measured yet: Instagram views (needs `instagram_manage_insights`), YouTube watch time and retention (needs the
+`yt-analytics.readonly` scope), Facebook watch time (`read_insights`), TikTok watch time (only in TikTok Studio).
+
 ## Money and links (research, 2026-11-27)
 
 - **YouTube Partner Program:** available in Armenia since 2026-05-11, the full tier only (1,000 subscribers), not the

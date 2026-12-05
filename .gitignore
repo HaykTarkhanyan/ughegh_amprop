@@ -32,3 +32,7 @@ node_modules/
 
 # Playwright MCP screenshots, page snapshots and downloads (may hold personal data or secrets)
 .playwright-mcp/
+
+# analytics page, rebuilt from 03_shorts/analytics/snapshots by tools/analytics_report.py report
+03_shorts/analytics/report.html
+03_shorts/analytics/report.comments.json
