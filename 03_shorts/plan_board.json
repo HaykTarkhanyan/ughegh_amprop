@@ -193,11 +193,25 @@
    "title": "The theremin, played without touching"
   }
  ],
- "videos": {},
+ "videos": {
+  "pilot_survivorship": {
+   "next_step": "Schedule it first when scheduling starts (remind Hayk then)",
+   "notes": "Approved by Hayk on 5 Dec 2026 (review comment on review_survivorship_v3: 'this one is good we can publish it soon, remind when we start to schedule the vids'). Still the dark look and old captions; ask whether to convert it to the paper look before posting."
+  },
+  "bayes_test": {
+   "next_step": "Final render at full quality (v2 content, current captions at y 1210), then schedule after survivorship",
+   "notes": "Approved by Hayk on 5 Dec 2026 after the v2 review render ('bayes is fine like this, add to scheduling plans'). The v2 review render predates two small series changes (captions moved 1150 -> 1210, calmer wobble); the final render picks them up."
+  },
+  "own_voice": {
+   "next_step": "Final render at full quality, then schedule third (after survivorship and Bayes)",
+   "notes": "Approved by Hayk on 5 Dec 2026 after the v3 review render ('own voice is also fine, add to schedule plan'). Paper look, CaptionsV2, ending re-voiced as the hook callback."
+  }
+ },
  "release": [
+  "pilot_survivorship",
+  "bayes_test",
   "own_voice",
   "decoy_popcorn",
-  "bayes_test",
   "map_projection",
   "friendship",
   "painted_statues",

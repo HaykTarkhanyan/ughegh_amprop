@@ -3,10 +3,10 @@
 // word must be unique unless its occurrence is given (X11).
 export type Word = { w: string; start: number; end: number };
 export type Page = { text: string; start: number; end: number; words: Word[]; size: number };
-export type Beat = { key: string; start: number; end: number; words: Word[]; pages: Page[]; pause_after?: number };
+export type Beat = { key: string; start: number; end: number; words: Word[]; pages: Page[]; pause_after?: number; screen?: string; screen_small?: string };
 type Raw = { beats: Beat[]; duration: number; audio: string; layout?: string; build?: { id: string } };
 
-export const loadTimeline = (raw: unknown, name: string, layout: "landscape" | "portrait") => {
+export const loadTimeline = (raw: unknown, name: string, layout: "landscape" | "portrait" | "portrait_v2") => {
   const tl = raw as Raw;
   const fail = (why: string): never => {
     throw new Error(`${name} timeline: ${why} (rebuild: tools/build_timeline.py ${name}, then render/sync_short.py ${name})`);

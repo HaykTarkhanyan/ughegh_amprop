@@ -37,3 +37,16 @@ Recurring choices, written down once they have been made twice.
 - A draft's review page (`tools/non_essential/review_draft.py`) embeds the full-quality render itself, not a shrunk
   preview. The global "standalone HTML under ~10 MB" rule does not apply to these pages (Hayk, 2026-12-04: "that 10 mb
   rule is not applicable here"); a 1-min Short gives a ~40 MB page, the 5-min long video ~170 MB.
+- Review pages also carry the script beside the video, one row per beat with its start time (click it to jump the
+  video there), and a "General comments" line on top (Hayk, 2026-12-05: "in this review pages pls show the transctip as
+  well so i can comment on it", "pls also add a location for generatl coment").
+
+## Shorts scripts and screens (03_shorts)
+
+- A study named in a script is called «հետազոտություն» (not «դասընթաց» or the like), and its source is on screen: the
+  beat's `screen_small`, drawn by `SourceLine` (`render/src/series/kit.tsx`). Hayk on bayes_test, 2026-12-05: "if its a
+  study say hetazotutun and cite on the screen (lets make this a convecntion)".
+- Every number the narrator says that comes from a calculation is on screen with its calculation (`1000 − 10 = 990`,
+  `990 × 1% ≈ 10`), and a rounded number is said as rounded («մոտ տասը») (Hayk on bayes_test, 2026-12-05).
+- New-style Shorts: the paper look and `CaptionsV2` (DECISIONS.md #38), `{"layout": "portrait_v2"}` in `episode.json`,
+  shared pieces from `kit.tsx`; drawings fill the frame between the title (y ~290) and the captions (y 1210).

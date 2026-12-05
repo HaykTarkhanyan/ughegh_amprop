@@ -2,6 +2,22 @@
 
 Newest at the top.
 
+## 39. Shorts end with a subscribe card: the logo's brain taps «Բաժանորդագրվիր»
+
+- **Date / status:** 2026-12-05, draft to iterate (yawning only so far)
+- **Decision:** `SubscribeEnd` in `03_shorts/render/src/series/kit.tsx`: in the ~2.5 s after the last beat the brain mascot from the logo (`render/public/brand/mascot.png`, copied from `assets/brand/mascot_cutout.png`) pops up from the bottom, leans over and taps a «Բաժանորդագրվիր» button, which turns into «✓ Բաժանորդագրված» with a few sparks. The Short's tail grows from 1.2 to 3.2 s for it, and the last caption leaves before it starts.
+- **Why:** Hayk on the yawning draft: "lets add in the enf part a small reminder for subscribing maybe the brain mascot from logo quikcly comes up and hits the subscribe or smthing like that - we can iterate".
+- **Alternatives rejected:** a spoken call to subscribe (costs speech time and sounds like an ad).
+- **What would change this:** Hayk's review of the card in yawning v2; whether it goes into every Short (not decided).
+
+## 38. Shorts move to the paper look and one caption size; each Short is converted when it is next worked on
+
+- **Date / status:** 2026-12-05, active (amends #31 for converted Shorts; the published zero-knowledge videos stay dark)
+- **Decision:** New and reworked Shorts use the "paper" look (`03_shorts/render/src/series/looks.ts`, shared pieces in `kit.tsx`: cream paper, the mint brush stroke under titles, hand-drawn lines that wobble a little, pink and teal, as on the logo, cover and banner) and `CaptionsV2` (profile `portrait_v2` in `tools/build_timeline.py`: 80 px, weight 750, at most two lines, box x 160-920, top at y 1210, the spoken word on a yellow highlighter swipe; only a single word wider than the box goes smaller, down to 48 px). A Short switches with `{"layout": "portrait_v2"}` in its `episode.json` and the composition's `look` prop. Converted so far: own_voice, decoy_popcorn, bayes_test, yawning.
+- **Why:** Hayk on the own_voice draft: "i dont like this dark theme with yellow now i guess, lets itearte on few other options" and "can the subtitle part be nicer e.g. highlighgt the wrod better, palce the captions better have bigger and more consistent size". Options page `render/out/drafts/own_voice/looks/look_options.html` (paper, midnight, pop, clean and the current dark; 3 stills and a 6 s clip each): Q2 "Paper (brand)", Q3 "The look's own" caption style, Q4 "Series, convert as I go". The old profile shrank long pages (68 px down to 44); the new one keeps one size by breaking pages by width (and breaks one word earlier where a break is not allowed, «տեսնում | ու համտեսում էին»). Later the same night: captions 1150 -> 1210 ("maybe move the subtitles a bit below"), the wobble every 8 frames at 60% strength instead of every 5 at full ("the flashing ... are too much sometimes, dial it dontw").
+- **Alternatives rejected:** midnight, pop and clean (shown, not picked); keeping the dark look; converting all ~14 drafts at once (Q4); own_voice only.
+- **What would change this:** the light frames feeling harsh in dark-mode feeds; the hand-drawn filter slowing renders noticeably (half-resolution review renders took 1.5-3 min for 1.7-2.6 min of video); a platform overlay covering the second caption line (two lines end at y ~1394).
+
 ## 37. Video tracker: a tiny local app (Python standard library) that reads progress from the files and stores only the plan
 
 - **Date / status:** 2026-12-05, active

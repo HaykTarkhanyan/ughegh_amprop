@@ -1,16 +1,91 @@
 [
  {
-  "folder": "bayes_test",
-  "title": "Short 2: \"The test is 99% accurate\" (Bayes)",
-  "strand": "thinking error",
+  "folder": "anchoring_wheel",
+  "title": "Anchoring - from a wheel to proposed sentences",
+  "strand": "why is it so",
   "layout": "portrait",
-  "beats": 12,
-  "planned_s": 154,
-  "script_sha": "573c5677fe22",
+  "beats": 9,
+  "planned_s": 118,
+  "script_sha": "24b4569f8b42",
   "approved_sha": null,
   "narration": {
    "narrator": null,
    "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "areni_shoe",
+  "title": "Areni-1's oldest known surviving leather shoe - revised script and plan",
+  "strand": "why is it so",
+  "layout": "portrait",
+  "beats": 8,
+  "planned_s": 100,
+  "script_sha": "aebaa0015b91",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "bayes_test",
+  "title": "Short 2: \"The test is 99% accurate\" (Bayes)",
+  "strand": "thinking error",
+  "layout": "portrait_v2",
+  "beats": 12,
+  "planned_s": 154,
+  "script_sha": "bd39ec720f7a",
+  "approved_sha": "bd39ec720f7a",
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "approved"
+ },
+ {
+  "folder": "blind_spot",
+  "title": "The blind spot - a patch that detects no light",
+  "strand": "why is it so",
+  "layout": "portrait",
+  "beats": 9,
+  "planned_s": 111,
+  "script_sha": "a2c07afaf137",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "bohr_beer",
+  "title": "Bohr's beer — the benefit and the imaginary pipe",
+  "strand": "why is it so",
+  "layout": "portrait",
+  "beats": 10,
+  "planned_s": 143,
+  "script_sha": "4650949af4da",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "bulls_cows",
+  "title": "Bulls and Cows («Կովիկներ ու ցուլիկներ»)",
+  "strand": "why is it so",
+  "layout": "portrait",
+  "beats": 10,
+  "planned_s": 104,
+  "script_sha": "d322b55859b5",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -20,8 +95,8 @@
   "strand": "thinking error",
   "layout": "landscape",
   "beats": 20,
-  "planned_s": 303,
-  "script_sha": "bc50c2b5ec4b",
+  "planned_s": 301,
+  "script_sha": "618c73fbac83",
   "approved_sha": null,
   "narration": {
    "narrator": null,
@@ -39,8 +114,8 @@
   "script_sha": "27e9d6571e27",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -48,14 +123,29 @@
   "folder": "decoy_popcorn",
   "title": "The decoy effect (why a medium popcorn exists mainly to sell you the large)",
   "strand": "thinking error",
-  "layout": "portrait",
+  "layout": "portrait_v2",
   "beats": 10,
   "planned_s": 127,
-  "script_sha": "689bc1bd2650",
+  "script_sha": "9841793be041",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "diminishing_returns",
+  "title": "Diminishing returns — water, repetition and confidence",
+  "strand": "why is it so",
+  "layout": "portrait",
+  "beats": 5,
+  "planned_s": 72,
+  "script_sha": "b2649e129669",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -69,8 +159,8 @@
   "script_sha": "3e8edddfb190",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": false
   },
   "status": "script waiting for review"
  },
@@ -84,8 +174,8 @@
   "script_sha": "abd4a4083cbd",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -97,6 +187,21 @@
   "beats": 10,
   "planned_s": 102,
   "script_sha": "f02fa1672fa2",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "gps_einstein",
+  "title": "GPS clock corrections and the size of a microsecond - revised script and plan",
+  "strand": "why is it so",
+  "layout": "portrait",
+  "beats": 8,
+  "planned_s": 116,
+  "script_sha": "ea064c3eaff8",
   "approved_sha": null,
   "narration": {
    "narrator": null,
@@ -114,8 +219,8 @@
   "script_sha": "afa968d714ec",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": false
   },
   "status": "script waiting for review"
  },
@@ -127,6 +232,36 @@
   "beats": 11,
   "planned_s": 165,
   "script_sha": "f98ea20b684a",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "leap_years",
+  "title": "Leap years and the 10 skipped dates - revised script and plan",
+  "strand": "why is it so",
+  "layout": "portrait",
+  "beats": 9,
+  "planned_s": 112,
+  "script_sha": "f15a9732cea7",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "london_bombs",
+  "title": "London V-1 impacts - three hits here, none there",
+  "strand": "why is it so",
+  "layout": "portrait",
+  "beats": 8,
+  "planned_s": 119,
+  "script_sha": "a5f822ccea98",
   "approved_sha": null,
   "narration": {
    "narrator": null,
@@ -159,8 +294,8 @@
   "script_sha": "5d5ccb5694df",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -170,8 +305,23 @@
   "strand": "why is it so",
   "layout": "portrait",
   "beats": 10,
-  "planned_s": 119,
-  "script_sha": "f34e4533742b",
+  "planned_s": 120,
+  "script_sha": "cf7caf96bf93",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "microwave",
+  "title": "Chocolate reveals microwave hot spots - revised script and plan",
+  "strand": "why is it so",
+  "layout": "portrait",
+  "beats": 8,
+  "planned_s": 114,
+  "script_sha": "33ad07ab6eb8",
   "approved_sha": null,
   "narration": {
    "narrator": null,
@@ -195,19 +345,34 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "monty_hall",
+  "title": "Monty Hall - the right answer drew protest letters",
+  "strand": "why is it so",
+  "layout": "portrait",
+  "beats": 9,
+  "planned_s": 119,
+  "script_sha": "d1298945f0d2",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "own_voice",
   "title": "Why your own voice sounds strange on a recording",
   "strand": "why is it so",
-  "layout": "portrait",
+  "layout": "portrait_v2",
   "beats": 10,
   "planned_s": 105,
-  "script_sha": "0f0462f5455a",
-  "approved_sha": null,
+  "script_sha": "b47f7093ff3b",
+  "approved_sha": "b47f7093ff3b",
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
   },
-  "status": "script waiting for review"
+  "status": "approved"
  },
  {
   "folder": "painted_statues",
@@ -219,8 +384,8 @@
   "script_sha": "9f8fdd2f14b1",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -234,23 +399,23 @@
   "script_sha": "e33c62be2eaf",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
  {
   "folder": "pilot_survivorship",
-  "title": "pilot_survivorship",
+  "title": "Survivorship bias (pilot)",
   "strand": "thinking error",
   "layout": "portrait",
   "beats": 9,
   "planned_s": null,
-  "script_sha": "b8be1fb992f7",
-  "approved_sha": null,
+  "script_sha": "3eb95a38cff7",
+  "approved_sha": "3eb95a38cff7",
   "narration": {
    "narrator": "gemini-tts",
-   "matches_script": false
+   "matches_script": true
   },
   "status": "pilot (rendered; script changed by the Codex review, voice and render outdated)"
  },
@@ -279,8 +444,8 @@
   "script_sha": "489b496d7d54",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": false
   },
   "status": "script waiting for review"
  },
@@ -324,8 +489,8 @@
   "script_sha": "f0aaab72d5fa",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -333,14 +498,14 @@
   "folder": "yawning",
   "title": "Why yawning is contagious",
   "strand": "why is it so",
-  "layout": "portrait",
+  "layout": "portrait_v2",
   "beats": 9,
   "planned_s": 109,
   "script_sha": "7656acfe3656",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -350,8 +515,8 @@
   "strand": "thinking error",
   "layout": "landscape",
   "beats": 13,
-  "planned_s": 285,
-  "script_sha": "1aa1e2ac9a7e",
+  "planned_s": 302,
+  "script_sha": "b6f3d633ba14",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
@@ -365,8 +530,8 @@
   "strand": "thinking error",
   "layout": "portrait",
   "beats": 5,
-  "planned_s": 61,
-  "script_sha": "4c38a097ed6b",
+  "planned_s": 67,
+  "script_sha": "3ea0d206968f",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",

@@ -58,6 +58,12 @@ PROFILES = {
                  "page_words": 3, "max_merged": 5, "min_px": 44},  # 44: one long word (X2)
     "landscape": {"width": 1920, "height": 1080, "box": 1500, "px": 46, "weight": 650, "gap": 18, "max_lines": 2,
                   "page_words": 7, "max_merged": 10, "min_px": 38},
+    # portrait_v2 (captions.tsx CaptionsV2, own_voice options round 2026-12-05, Hayk: "bigger and more consistent
+    # size"): one size for every page, at most two lines, box x 160-920, top fixed at y 1210; only a page whose
+    # single word is wider than the box goes below 80 px («ձայնագրությունը» 78, «ձայնագրությունները,» 61,
+    # «մեկնաբանություններում։» about 50)
+    "portrait_v2": {"width": 1080, "height": 1920, "box": 760, "px": 80, "weight": 750, "gap": 28, "max_lines": 2,
+                    "page_words": 4, "max_merged": 5, "min_px": 48},
 }
 P = dict(PROFILES["portrait"])               # the active profile; main() switches it
 FPS = 30
@@ -304,7 +310,17 @@ def pages(words, tail_hold=HOLD_S, key="?"):
         punct = end_mark or (comma and len(cur) >= 2)  # a lone "Հա," would flash for 0.3 s
         may_break = nxt not in AUXILIARY and not closes_quote and bare not in NO_BREAK_AFTER
         too_wide = bool(nxt_raw) and not fits(cur + [words[i + 1]])
-        full = (len(cur) >= P["page_words"] or too_wide) and may_break
+        # the next word would not fit, but no break is allowed here («տեսնում ու | համտեսում էին»): break before
+        # this word instead, if that is allowed, so the page does not grow past max_lines (portrait_v2, 2026-12-05)
+        if too_wide and not may_break and len(cur) >= 2:
+            prev_bare = re.sub(r"[^\w]", "", cur[-2]["w"])
+            here_closes = "»" in w["w"] and "«" not in w["w"]
+            if bare not in AUXILIARY and not here_closes and prev_bare not in NO_BREAK_AFTER and not re.search(r"[։.?!,՝]»?$", cur[-2]["w"]):
+                out.append(cur[:-1])
+                cur = [w]
+                punct = end_mark
+                too_wide = bool(nxt_raw) and not fits(cur + [words[i + 1]])
+        full =(len(cur) >= P["page_words"] or too_wide) and may_break
         if punct or full or len(cur) > P["page_words"] + 1:
             out.append(cur)
             cur = []

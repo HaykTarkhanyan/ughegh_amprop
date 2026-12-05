@@ -1,20 +1,20 @@
 [
   {
     "key": "hook",
-    "text": "Միջին չափի ադիբուդին վաճառում է մեծը։ Նույնիսկ երբ միջինը ոչ ոք չի գնում։",
+    "text": "Միջին չափի ադիբուդին օգնում է, որ վաճառվի մեծը։ Նույնիսկ երբ միջինը ոչ ոք չի գնում։",
     "visual": "Frame 0: three popcorn buckets, small / medium / large; the medium one flickers like a hologram while the large one glows orange."
   },
   {
     "key": "choice",
     "text": "Փոքրն արժի 1000 դրամ, մեծը՝ 2000, բայց երեք անգամ ավելի մեծ է։ Դու ո՞րը կվերցնես։",
-    "pause_after": 1.5,
+    "pause_after": 1.0,
     "screen_small": "օրինակ, գները հորինված են",
     "visual": "Two buckets: small '1000 դրամ', large three times its size '2000 դրամ', sizes drawn to scale; a pointer hovers between them during the pause (the viewer chooses, F191)."
   },
   {
     "key": "medium",
     "text": "Հիմա ավելացնենք միջինը՝ երկու անգամ մեծ, բայց 1800 դրամ։",
-    "pause_after": 1.5,
+    "pause_after": 0.6,
     "visual": "The medium bucket, twice the small's size, drops in between at 1800; hold."
   },
   {
@@ -25,12 +25,13 @@
   {
     "key": "name",
     "text": "Սա կոչվում է խայծի էֆեկտ։ Երրորդ տարբերակը, որ գրեթե ոչ ոք չի վերցնում, փոխում է, թե ինչպես ենք համեմատում մյուս երկուսը։ Ամենամաքուր դեպքում խայծը վատ է ամեն ինչով։",
+    "screen_small": "Huber, Payne & Puto, Journal of Consumer Research, 1982",
     "visual": "The medium bucket gets a fishing-hook icon and the label 'խայծ'."
   },
   {
     "key": "economist",
-    "text": "Ամենահայտնի ցուցադրումը մի ամսագրի բաժանորդագրությունն էր։ Միայն կայքը՝ 59 դոլար, միայն տպագիրը՝ 125, տպագիրն ու կայքը միասին՝ նույնպես 125։ Ուսանողների 84 տոկոսն ընտրեց միասինը։ Հետո հանեցին «միայն տպագիրը», որ ոչ ոք չէր ընտրել, և միասինն ընտրողները նվազեցին 32 տոկոսի։",
-    "pause_after": 2.5,
+    "text": "Ամենահայտնի ցուցադրումներից մեկը «Էկոնոմիստ» ամսագրի բաժանորդագրությունն էր։ Միայն կայքը՝ 59 դոլար, միայն տպագիրը՝ 125, տպագիրն ու կայքը միասին՝ նույնպես 125։ Ուսանողների 84 տոկոսն ընտրեց միասինը։ Հետո հանեցին «միայն տպագիրը», որ ոչ ոք չէր ընտրել, և միասինն ընտրողները նվազեցին 32 տոկոսի։",
+    "pause_after": 1.2,
     "screen_small": "Ariely, Predictably Irrational, 2008",
     "visual": "The showcase: three cards ($59 / $125 / $125); 100 dots flow, 16 to web, 0 to print, 84 to both; the print card is pulled away and the dots re-flow to 68 web / 32 both. Hold for the pause."
   },
@@ -47,14 +48,14 @@
   {
     "key": "limits",
     "text": "Բայց էֆեկտն այնքան ամուր չէ, որքան պատմում են։ Հետազոտողների մի խումբ 19 փորձ արեց իրական ապրանքներով, որոնք մարդիկ տեսնում ու համտեսում էին, և էֆեկտը չգտավ։ Այս փորձերում այն ավելի կայուն էր, երբ տարբերակները նկարագրված էին թվերով՝ գներ, գիգաբայթեր, գրամներ։ Բայց դա չի նշանակում, որ ամեն թվային ցանկում կգործի։",
-    "pause_after": 1,
-    "screen_small": "Frederick, Lee & Baskin, 2014",
+    "pause_after": 0.5,
+    "screen_small": "Frederick, Lee & Baskin, Journal of Marketing Research, 2014",
     "visual": "Two panels: real products (tasting cups) with the effect at zero; numeric tags (prices, GB, grams) with the effect clearly present; the popcorn price tag slides into the numeric panel."
   },
   {
     "key": "takeaway",
-    "text": "Հաջորդ անգամ, երբ երեք չափ տեսնես, մի համեմատիր դրանք իրար հետ։ Հարցրու՝ ինձ որքա՞ն է պետք, և որքա՞ն եմ պատրաստ վճարել։",
-    "pause_after": 1.5,
+    "text": "Հաջորդ անգամ, երբ երեք տարբերակ տեսնես, մի համեմատիր դրանք իրար հետ։ Հարցրու՝ ինձ որքա՞ն է պետք, և որքա՞ն եմ պատրաստ վճարել։",
+    "pause_after": 1.0,
     "screen": "Ինձ որքա՞ն է պետք, և որքա՞ն եմ պատրաստ վճարել",
     "visual": "The three buckets fade; one bucket and a wallet stand alone with the question; loops to the hook."
   }
