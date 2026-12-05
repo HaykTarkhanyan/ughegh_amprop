@@ -57,3 +57,17 @@ pending = [
   "Hayk: review the survivorship v3 draft",
 ]
 
+[[later]]
+when = "2026-12-05 11:15 - 13:40 (Hayk: 'If there is other stuff you can do without me - pls do it')"
+done = [
+  "Meta endpoint details re-read on the live docs (one web-fetch agent; Graph API v27.0 is the newest): confirmed the IG resumable upload, is_ai_generated on IG and FB Reels, Reels 3-90 s, /videos source upload; fixed Reels to use the returned upload_url, Reels scheduling <= 29 days, IG polling once a minute for 5 minutes",
+  "publish.py: YouTube chapters from the timeline (publish.json 'chapters'), a sources list on YouTube and Facebook ('links'), #Shorts only on YouTube, a TikTok hand-off command (render/out/handoff/<short>/tiktok: video, caption.txt, README.txt), optional YouTube thumbnail; 28 offline tests pass",
+  "ZK long video's description: 10 draft chapters and 7 source links (each checked to resolve; ING's repository and announcement 404, left out), so the video's closing line about the description has something to point to",
+  "tools/make_thumbnail.py (frame + Glazz title in the Facebook cover's style, caption strip blacked out, refuses glyphs Glazz lacks: it has no ՝) and three thumbnail drafts for the ZK long video with a review page",
+]
+pending = [
+  "Hayk: pick or redirect a thumbnail (render/out/thumbnails/zero_knowledge/thumbnail_drafts.html); approve the draft titles, captions, chapters and links in zero_knowledge*/publish.json",
+  "Hayk: the one-time API setup (PUBLISHING.md); YouTube custom thumbnails need a verified channel",
+  "After the first YouTube upload: check the glow for banding at 1080p (PUBLISHING.md)",
+]
+
