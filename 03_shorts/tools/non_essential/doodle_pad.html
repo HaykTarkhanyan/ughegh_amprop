@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Doodle pad: drawings for the «Ուղեղ Ամպրոպ» banner</title>
+<style>
+  :root { --bg:#fff9f2; --ink:#2a2230; --line:#e6d8c8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  header { padding: 14px 20px 6px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .hint { font-size: 14px; color: #6b5f6e; margin: 0; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 20px; position: sticky; top: 0; background: var(--bg); z-index: 2; border-bottom: 1px solid var(--line); }
+  .swatch { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px #bbb; cursor: pointer; }
+  .swatch.on { box-shadow: 0 0 0 3px var(--ink); }
+  .size { width: 38px; height: 38px; border-radius: 10px; border: 1px solid #ccc; background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .size.on { outline: 3px solid var(--ink); }
+  .size span { display: block; border-radius: 50%; background: var(--ink); }
+  button.act { font-size: 15px; padding: 8px 14px; border-radius: 10px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
+  button.save { background: #F06292; color: #fff; border-color: #F06292; font-weight: 600; }
+  button.act.on { outline: 3px solid var(--ink); }
+  .sep { width: 1px; height: 30px; background: var(--line); }
+  #wrap { padding: 16px 20px; }
+  canvas { display: block; width: 100%; max-width: 1200px; aspect-ratio: 1200 / 700; background:
+    repeating-conic-gradient(#f3ece4 0% 25%, #fbf7f2 0% 50%) 50% / 28px 28px; border: 2px dashed #d9c9b8; border-radius: 16px; touch-action: none; cursor: crosshair; }
+  #msg { font-size: 15px; min-height: 22px; padding: 0 20px; color: #2e7d32; }
+  #gallery { display: flex; flex-wrap: wrap; gap: 14px; padding: 6px 20px 30px; }
+  #gallery figure { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 8px; text-align: center; font-size: 13px; }
+  #gallery img { max-height: 120px; max-width: 200px; display: block; margin: 0 auto 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Doodle pad for the banner</h1>
+  <p class="hint">Draw one thing at a time (a lightning bolt, a bulb, a cow, a question mark...), then press <b>Save doodle</b>.
+  Each one downloads as a transparent PNG named <code>ughegh_doodle_N.png</code> (your downloads folder) and the pad clears for the next.
+  The checkerboard is transparent: it will not appear on the banner. Keys: Ctrl+Z undo, E eraser, B brush.</p>
+</header>
+<div class="bar" id="bar"></div>
+<div id="wrap"><canvas id="pad" width="2400" height="1400"></canvas></div>
+<div id="msg"></div>
+<div id="gallery"></div>
+<script>
+const COLORS = ["#2a2230", "#F06292", "#F9C74F", "#4FC3F7", "#F2A800", "#E8383D", "#3DAA55", "#7E57C2", "#ffffff"];
+const SIZES = [4, 8, 14, 24, 40];
+const cv = document.getElementById("pad"), ctx = cv.getContext("2d");
+let color = COLORS[1], size = SIZES[2], erasing = false, drawing = false, last = null, mid = null;
+const undo = [];
+const bar = document.getElementById("bar");
+
+COLORS.forEach((c, i) => {
+  const s = document.createElement("div");
+  s.className = "swatch" + (i === 1 ? " on" : ""); s.style.background = c; s.title = c;
+  s.onclick = () => { color = c; setErase(false); document.querySelectorAll(".swatch").forEach(x => x.classList.remove("on")); s.classList.add("on"); };
+  bar.appendChild(s);
+});
+bar.appendChild(Object.assign(document.createElement("div"), { className: "sep" }));
+SIZES.forEach((z, i) => {
+  const b = document.createElement("button");
+  b.className = "size" + (i === 2 ? " on" : ""); b.title = z + " px";
+  const dot = document.createElement("span"); const d = Math.min(28, Math.max(4, z * 0.7)); dot.style.width = dot.style.height = d + "px"; b.appendChild(dot);
+  b.onclick = () => { size = z; document.querySelectorAll(".size").forEach(x => x.classList.remove("on")); b.classList.add("on"); };
+  bar.appendChild(b);
+});
+bar.appendChild(Object.assign(document.createElement("div"), { className: "sep" }));
+const mk = (label, fn, cls = "act") => { const b = document.createElement("button"); b.className = cls; b.textContent = label; b.onclick = fn; bar.appendChild(b); return b; };
+const eraseBtn = mk("Eraser", () => setErase(!erasing));
+mk("Undo", doUndo);
+mk("Clear", () => { snapshot(); ctx.clearRect(0, 0, cv.width, cv.height); });
+mk("Save doodle", save, "act save");
+
+function setErase(on) { erasing = on; eraseBtn.classList.toggle("on", on); }
+function snapshot() { undo.push(ctx.getImageData(0, 0, cv.width, cv.height)); if (undo.length > 40) undo.shift(); }
+function doUndo() { const s = undo.pop(); if (s) ctx.putImageData(s, 0, 0); }
+function pos(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; }
+
+cv.addEventListener("pointerdown", e => {
+  cv.setPointerCapture(e.pointerId); snapshot(); drawing = true; last = pos(e); mid = last;
+  ctx.globalCompositeOperation = erasing ? "destination-out" : "source-over";
+  ctx.fillStyle = color; ctx.beginPath(); ctx.arc(last.x, last.y, size * 1.0, 0, Math.PI * 2); ctx.fill();
+});
+cv.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  const p = pos(e), m = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 };
+  ctx.globalCompositeOperation = erasing ? "destination-out" : "source-over";
+  ctx.strokeStyle = color; ctx.lineWidth = size * 2; ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath(); ctx.moveTo(mid.x, mid.y); ctx.quadraticCurveTo(last.x, last.y, m.x, m.y); ctx.stroke();
+  last = p; mid = m;
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(t => cv.addEventListener(t, () => { drawing = false; }));
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); doUndo(); }
+  else if (e.key === "e" || e.key === "E") setErase(true);
+  else if (e.key === "b" || e.key === "B") setErase(false);
+});
+
+function save() {
+  const { width: W, height: H } = cv, data = ctx.getImageData(0, 0, W, H).data;
+  let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x += 2) {
+    if (data[(y * W + x) * 4 + 3] > 8) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  const msg = document.getElementById("msg");
+  if (x1 < 0) { msg.style.color = "#c62828"; msg.textContent = "Nothing drawn yet."; return; }
+  const pad = 16; x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(W - 1, x1 + pad); y1 = Math.min(H - 1, y1 + pad);
+  const out = document.createElement("canvas"); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+  out.getContext("2d").drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+  const n = Number(localStorage.getItem("ughegh_doodle_n") || 0) + 1; localStorage.setItem("ughegh_doodle_n", n);
+  const name = `ughegh_doodle_${n}.png`, url = out.toDataURL("image/png");
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  const fig = document.createElement("figure"); fig.innerHTML = `<img src="${url}"><figcaption>${name}</figcaption>`;
+  document.getElementById("gallery").prepend(fig);
+  msg.style.color = "#2e7d32"; msg.textContent = `Saved as ${name} (${out.width} x ${out.height} px). Draw the next one.`;
+  snapshot(); ctx.clearRect(0, 0, W, H);
+}
+</script>
+</body>
+</html>
