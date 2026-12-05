@@ -70,6 +70,40 @@ class PublishTextTest(unittest.TestCase):
             self.assertIn("Ա՝ https://example.org/a", publish.text_for(self.m, platform))
         self.assertNotIn("example.org", publish.text_for(self.m, "instagram"))
 
+    def test_long_pointer_per_platform(self):
+        (self.root / "long" / "published.json").write_text(json.dumps({
+            "youtube": {"url": "https://youtu.be/YT"}, "facebook": {"url": "https://www.facebook.com/reel/FB/"},
+            "instagram": {"url": "https://www.instagram.com/x/reel/IG/"}}), encoding="utf-8")
+        self.assertIn(f"{publish.LONG_LINK} https://youtu.be/YT", publish.text_for(self.m, "youtube"))
+        self.assertIn(f"{publish.LONG_LINK} https://www.facebook.com/reel/FB/", publish.text_for(self.m, "facebook"))
+        ig = publish.text_for(self.m, "instagram")
+        self.assertIn(publish.LONG_ON_PAGE, ig)          # links are not clickable there (Q47)
+        self.assertNotIn("http", ig)
+        tt = publish.text_for(self.m, "tiktok")          # the long video is not on TikTok: say nothing
+        self.assertNotIn(publish.LONG_ON_PAGE, tt)
+        self.assertNotIn(publish.LONG_LINK, tt)
+
+    def test_facebook_falls_back_to_youtube_link(self):
+        (self.root / "long" / "published.json").write_text(
+            json.dumps({"youtube": {"url": "https://youtu.be/YT"}}), encoding="utf-8")
+        self.assertIn(f"{publish.LONG_LINK} https://youtu.be/YT", publish.text_for(self.m, "facebook"))
+        self.assertNotIn(publish.LONG_ON_PAGE, publish.text_for(self.m, "instagram"))
+
+    def test_record_hand_upload(self):
+        (self.root / "short" / "publish.json").write_text("{}", encoding="utf-8")
+        e = publish.record_hand_upload("short", "youtube", "https://youtube.com/shorts/AbC-12_x?feature=share",
+                                       "unlisted")
+        self.assertEqual((e["id"], e["privacy"], e["via"]), ("AbC-12_x", "unlisted", "hand upload"))
+        publish.record_hand_upload("short", "instagram", "https://www.instagram.com/x/reel/IG/")
+        data = json.loads((self.root / "short" / "published.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(data), {"youtube", "instagram"})
+        self.assertNotIn("privacy", data["instagram"])
+        for bad in (("myspace", "https://x.org"), ("facebook", "http://x.org")):
+            with self.assertRaises(SystemExit):
+                publish.record_hand_upload("short", *bad)
+        with self.assertRaises(SystemExit):
+            publish.record_hand_upload("no_such_episode", "youtube", "https://youtu.be/YT")
+
     def test_instagram_caption_limit(self):
         self.m["caption"] = "ա" * (publish.IG_CAPTION_MAX + 1)
         with self.assertRaises(SystemExit):
@@ -77,6 +111,13 @@ class PublishTextTest(unittest.TestCase):
 
 
 class PublishRulesTest(unittest.TestCase):
+    def test_youtube_id(self):
+        for url in ("https://youtu.be/rNuMDW--NIo", "https://youtube.com/shorts/GjzwYAUwfsg?feature=share",
+                    "https://www.youtube.com/watch?v=rNuMDW--NIo&t=4"):
+            self.assertIn(publish.youtube_id(url), ("rNuMDW--NIo", "GjzwYAUwfsg"))
+        with self.assertRaises(SystemExit):
+            publish.youtube_id("https://www.facebook.com/reel/1/")
+
     def test_facebook_route(self):
         self.assertEqual(publish.fb_route(64.9, 1080, 1920), "reels")
         self.assertEqual(publish.fb_route(91.0, 1080, 1920), "videos")    # Reels API: 3-90 s

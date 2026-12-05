@@ -12,15 +12,24 @@ Usage (from 03_shorts/):
     python tools/publish.py auth youtube                        # one-time OAuth as the channel Gmail (opens a browser)
     python tools/publish.py check                               # are the YouTube token and the Meta Page token alive?
     python tools/publish.py tiktok <short>                      # hand-off folder for the upload in TikTok Studio
-Runtime: plan and check a few seconds; post = upload time (a 77 MB long video ~1-3 min per platform).
+    python tools/publish.py texts <short>                       # paste-ready texts + checklist for hand uploads
+    python tools/publish.py record <short> <platform> <url> [--privacy unlisted]   # log a hand upload
+Runtime: plan and check a few seconds; post = upload time (a 77 MB long video ~1-3 min per platform); texts and
+record under a second.
+
+Hand uploads (2026-12-05: no OAuth client or Meta token yet, so the zero-knowledge videos went up in the browser):
+`texts` writes every platform's text to render/out/handoff/<short>/texts/ with a checklist of what each site needs;
+`record` puts the resulting URL into published.json, so a Short's texts can link its long video on each platform.
 
 Per episode, <short>/publish.json (no secrets, tracked in git):
     {"video": "render/out/final/ZkShort.mp4", "title": "...", "caption": "...", "hashtags": ["#..."],
      "long_video": "zero_knowledge", "ai_voice": true, "made_for_kids": false, "youtube_category": 27,
      "chapters": [["beat_key", "title"], ...], "links": [["label", "https://..."], ...],
      "thumbnail": "zero_knowledge/thumbnail.jpg"}   (YouTube custom thumbnail; needs a verified channel)
-Results go to <short>/published.json (ids, URLs, times). A Short's description links its long video's YouTube URL
-from <long_video>/published.json once that exists.
+Results go to <short>/published.json (ids, URLs, times). A Short points to its long video from
+<long_video>/published.json: on YouTube its YouTube URL, on Facebook the Facebook copy (YouTube if there is none), on
+Instagram and TikTok, where caption links are not clickable, «Երկար տեսանյութը մեր էջում է։» if the long video is
+there too (Hayk, Q47, 2026-12-05).
 
 Secrets (never printed, never in the repo), in ~/OneDrive/Desktop/00_notes/.secrets/:
     api_keys.env: META_PAGE_ID, META_PAGE_TOKEN (a Page token from a long-lived user token; does not expire),
@@ -63,6 +72,8 @@ TIKTOK_CAPTION_MAX = 4000
 YT_TITLE_MAX = 100
 PLATFORMS = ("youtube", "facebook", "instagram")
 LONG_LINK = "Երկար տեսանյութը՝"      # Shorts point to their long video (DECISIONS #27)
+LONG_ON_PAGE = "Երկար տեսանյութը մեր էջում է։"   # Instagram / TikTok: caption links are not clickable (Q47)
+CLICKABLE = ("youtube", "facebook")   # platforms where a link in the text works
 CREDITS_HEAD = "Նկարներ՝"
 LINKS_HEAD = "Աղբյուրներ ու ավելին (անգլերեն)՝"   # YouTube and Facebook only: links are not clickable on IG
 
@@ -152,6 +163,21 @@ def chapters(m):
     return "\n".join(f"{int(t // 60)}:{int(t % 60):02d} {title}" for t, (_, title) in zip(times, spec))
 
 
+def long_line(long_short, platform):
+    """How a Short points to its long video on one platform: a link to the platform's own copy where links are
+    clickable (Facebook falls back to the YouTube link), «... մեր էջում է» where they are not, and only when the long
+    video is really there. None (with a warning) when there is nothing true to say yet."""
+    pub = published(long_short)
+    if platform in CLICKABLE:
+        own = pub.get(platform) or pub.get("youtube")
+        if own:
+            return f"{LONG_LINK} {own['url']}"
+    elif pub.get(platform):
+        return LONG_ON_PAGE
+    log.warning(f"long video {long_short} is not on {platform} yet; the pointer to it is left out")
+    return None
+
+
 def text_for(m, platform):
     """The description / caption: the episode caption, YouTube chapters, the long-video link (Shorts), the image
     credits, hashtags."""
@@ -160,12 +186,10 @@ def text_for(m, platform):
     if ch:
         parts.append(ch)
     if m.get("long_video"):
-        yt = published(m["long_video"]).get("youtube")
-        if yt:
-            parts.append(f"{LONG_LINK} {yt['url']}")
-        else:
-            log.warning(f"long video {m['long_video']} has no YouTube URL yet; the link is left out")
-    if m.get("links") and platform in ("youtube", "facebook"):
+        line = long_line(m["long_video"], platform)
+        if line:
+            parts.append(line)
+    if m.get("links") and platform in CLICKABLE:
         parts.append(LINKS_HEAD + "\n" + "\n".join(f"{label}՝ {url}" for label, url in m["links"]))
     credits = SHORTS / m["short"] / "assets" / "credits.txt"   # written by tools/fetch_commons.py
     if credits.exists():
@@ -353,6 +377,80 @@ def tiktok_handoff(short):
     log.info(f"TikTok hand-off ready: {out} (video, caption.txt, README.txt)")
 
 
+HAND_CHECKLIST = """Hand upload of {short}: {video} ({kind}, {dur:.0f} s, {w}x{h}). AI label: {ai}.
+Upload the long video first, so Shorts can point to it; after each upload log the link with
+    python tools/publish.py record {short} <youtube|facebook|instagram|tiktok> <url> [--privacy unlisted]
+and run `texts` again for the next Short. What each site needed on 2026-12-05 (PUBLISHING.md, "Published videos"):
+
+YouTube Studio (Create > Upload videos)
+- Title: youtube_title.txt. Description: youtube_description.txt. Thumbnail: {thumb}.
+- Audience: not made for kids. Show more: no paid promotion; AI use "Yes" if the AI label is on; category
+  Education; video language Armenian.
+- A Short: Video elements > Related video = its long video (settable during the upload).
+- Make it public only after "Checks complete. No issues found." (Studio: publishing during the check
+  "may be limited or removed").
+
+Facebook Page (facebook.com/reels/create while acting as the Page; Business Suite's composer has no AI label)
+- Edit step: facebook.txt in "Describe your reel". Settings step: "Add AI label".
+- Every video becomes a Reel. Thumbnail of a long video: open the reel > ... > Edit reel > Choose a thumbnail.
+
+Instagram (instagram.com > New post > Post; Business Suite's trim tool caps Instagram videos at 60 s)
+- Crop: Original. Edit step: Cover photo (the YouTube thumbnail for a long video). Caption: instagram.txt.
+- "Add AI label". End the caption with a space so a hashtag suggestion cannot replace the last tag, and check it.
+- Escape inside the composer asks "Discard post?": answer Cancel.
+
+TikTok (tiktok.com/tiktokstudio/upload)
+- Caption: tiktok.txt. Content disclosure > "AI-generated content" if the AI label is on.
+"""
+
+
+def write_texts(short):
+    """Paste-ready texts for every platform plus the hand-upload checklist, in render/out/handoff/<short>/texts/."""
+    m = load_meta(short)
+    dur, w, h = probe(m["video_path"])
+    texts = {"youtube_title.txt": m["title"], "youtube_description.txt": text_for(m, "youtube"),
+             "facebook.txt": text_for(m, "facebook"), "instagram.txt": text_for(m, "instagram"),
+             "tiktok.txt": text_for(m, "tiktok")}
+    if len(texts["tiktok.txt"]) > TIKTOK_CAPTION_MAX:
+        raise SystemExit(f"TikTok caption is {len(texts['tiktok.txt'])} characters, the limit is {TIKTOK_CAPTION_MAX}")
+    out = SHORTS / "render" / "out" / "handoff" / short / "texts"
+    out.mkdir(parents=True, exist_ok=True)
+    for name, text in texts.items():
+        (out / name).write_text(text + "\n", encoding="utf-8")
+    kind = "vertical Short" if h > w else "landscape long video"
+    thumb = str(m["thumbnail_path"]) if m.get("thumbnail_path") else "none in publish.json (pick a frame)"
+    (out / "CHECKLIST.txt").write_text(HAND_CHECKLIST.format(
+        short=short, video=m["video_path"], kind=kind, dur=dur, w=w, h=h, thumb=thumb,
+        ai="ON (TTS narrator)" if m["ai_voice"] else "off"), encoding="utf-8")
+    log.info(f"{short}: {len(texts)} texts and CHECKLIST.txt in {out}")
+    return out
+
+
+def youtube_id(url):
+    """The video id in a youtu.be/ID, youtube.com/shorts/ID or watch?v=ID link."""
+    for marker in ("youtu.be/", "/shorts/", "v="):
+        if marker in url:
+            return url.split(marker, 1)[1].split("?")[0].split("&")[0].strip("/")
+    raise SystemExit(f"no YouTube video id in {url}")
+
+
+def record_hand_upload(short, platform, url, privacy=None):
+    """Log a video uploaded by hand in a browser, in the same shape the API posts use."""
+    if platform not in PLATFORMS + ("tiktok",):
+        raise SystemExit(f"record: unknown platform {platform!r}")
+    if not url.startswith("https://"):
+        raise SystemExit(f"record: {url!r} is not an https link")
+    if not (SHORTS / short / "publish.json").exists():
+        raise SystemExit(f"record: {short}/publish.json missing (wrong episode folder?)")
+    entry = {"url": url, "via": "hand upload", "at": datetime.now().astimezone().isoformat()}
+    if platform == "youtube":
+        entry["id"] = youtube_id(url)
+    if privacy:
+        entry["privacy"] = privacy
+    record(short, platform, entry)
+    return entry
+
+
 # ---------- commands ----------
 def plan(short, platforms, privacy, sched):
     m = load_meta(short)
@@ -401,8 +499,9 @@ def check():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("command", choices=["plan", "post", "auth", "check", "tiktok"])
-    ap.add_argument("target", nargs="?", help="the episode folder (plan, post) or 'youtube' (auth)")
+    ap.add_argument("command", choices=["plan", "post", "auth", "check", "tiktok", "texts", "record"])
+    ap.add_argument("target", nargs="?", help="the episode folder (plan, post, texts, record) or 'youtube' (auth)")
+    ap.add_argument("extra", nargs="*", help="record: <platform> <url>")
     ap.add_argument("--platforms", default="youtube,facebook,instagram")
     ap.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private")
     ap.add_argument("--schedule", help="publish time with a zone, e.g. 2026-12-10T19:00+04:00")
@@ -420,6 +519,15 @@ def main():
         if not a.target:
             raise SystemExit("tiktok: give the episode folder")
         tiktok_handoff(a.target)
+    elif a.command == "texts":
+        if not a.target:
+            raise SystemExit("texts: give the episode folder")
+        write_texts(a.target)
+    elif a.command == "record":
+        if not a.target or len(a.extra) != 2:
+            raise SystemExit("record: give <short> <platform> <url>")
+        privacy = a.privacy if "--privacy" in sys.argv else None
+        record_hand_upload(a.target, a.extra[0], a.extra[1], privacy)
     else:
         if not a.target:
             raise SystemExit(f"{a.command}: give the episode folder")

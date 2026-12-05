@@ -20,6 +20,12 @@ The co-pilot (Playwright on TikTok Studio / YouTube Studio) fills the file, capt
 for Hayk to press the final button. Driving these websites by script is against the letter of their terms, so it
 stays supervised, low-volume and temporary.
 
+**Hand uploads until the API tokens exist (since 2026-12-05):** `python tools/publish.py texts <short>` writes every
+platform's text to `render/out/handoff/<short>/texts/` with `CHECKLIST.txt` (what each site needs: Related video, AI
+labels, crop, covers, the hashtag and Escape traps); after each upload `python tools/publish.py record <short>
+<platform> <url>` logs the link in `published.json`, so the next Short's texts point to the long video on each platform
+(Facebook copy on Facebook, «Երկար տեսանյութը մեր էջում է։» on Instagram and TikTok).
+
 ## Shorts point to their long video
 
 Every Short with a long companion says so in the video and links it on each platform (Hayk, 2026-11-26):
@@ -111,8 +117,12 @@ which `ugheghamprop` satisfies.
 - **TikTok (in progress, 2026-12-05):** the old account above is being taken over instead of making a new one (the
   email cannot hold a second account: sign-up said "You've already signed up"). Password reset by email code to the
   generated `key_info.toml` `logins.ugheghamprop_tiktok_password` (login `logins.ugheghamprop_tiktok_login`); the first
-  try hit "Maximum number of attempts reached. Try again later." after two code requests within minutes. Then: rename
-  to `ugheghamprop` / «Ուղեղ Ամպրոպ», logo, bio, links. Stays a Personal account (DECISIONS #34).
+  try hit "Maximum number of attempts reached. Try again later." after two code requests within minutes; the second
+  try, at 16:58 after an hour's wait, with every field filled first and a single fresh code (375056), ended the same
+  way. So it is not the request rate: TikTok refuses this reset from the Playwright browser (perhaps because the
+  account never had a password, being made through the now disabled Facebook login). Stopped there; the way on is
+  Hayk's call (the TikTok phone app's "Forgot password", or a new account). Then: rename to `ugheghamprop` /
+  «Ուղեղ Ամպրոպ», logo, bio, links. Stays a Personal account (DECISIONS #34).
 - **LinkedIn:** no Page for the channel (DECISIONS #35); Hayk shares selected videos from his own profile.
 
 ## Published videos
