@@ -1,0 +1,82 @@
+"""Offline tests for tools/publish.py: no network, no accounts (the API calls themselves are untested until the
+accounts and tokens exist, Q14). Run from 03_shorts/: python -m pytest -q tests"""
+import json
+import sys
+import tempfile
+import time
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import publish  # noqa: E402
+
+
+class PublishTextTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.saved = publish.SHORTS
+        publish.SHORTS = self.root
+        (self.root / "short" / "assets").mkdir(parents=True)
+        (self.root / "long").mkdir()
+        self.m = {"short": "short", "caption": "Ապացուցելն ու բացահայտելը նույն բանը չեն։",
+                  "hashtags": [f"#t{i}" for i in range(7)], "long_video": "long"}
+
+    def tearDown(self):
+        publish.SHORTS = self.saved
+        self.tmp.cleanup()
+
+    def test_long_link_credits_and_hashtags(self):
+        (self.root / "long" / "published.json").write_text(
+            json.dumps({"youtube": {"url": "https://www.youtube.com/watch?v=abc"}}), encoding="utf-8")
+        (self.root / "short" / "assets" / "credits.txt").write_text("Photo X: Author, CC BY 4.0", encoding="utf-8")
+        yt = publish.text_for(self.m, "youtube")
+        self.assertIn(f"{publish.LONG_LINK} https://www.youtube.com/watch?v=abc", yt)
+        self.assertIn(publish.CREDITS_HEAD + "\nPhoto X: Author, CC BY 4.0", yt)
+        self.assertTrue(yt.endswith("#t5 #t6"))                     # YouTube keeps every hashtag
+        ig = publish.text_for(self.m, "instagram")
+        self.assertTrue(ig.endswith("#t0 #t1 #t2 #t3 #t4"))         # Instagram: at most 5
+
+    def test_missing_long_url_leaves_link_out(self):
+        self.assertNotIn(publish.LONG_LINK, publish.text_for(self.m, "facebook"))
+
+    def test_instagram_caption_limit(self):
+        self.m["caption"] = "ա" * (publish.IG_CAPTION_MAX + 1)
+        with self.assertRaises(SystemExit):
+            publish.text_for(self.m, "instagram")
+
+
+class PublishRulesTest(unittest.TestCase):
+    def test_facebook_route(self):
+        self.assertEqual(publish.fb_route(64.9, 1080, 1920), "reels")
+        self.assertEqual(publish.fb_route(91.0, 1080, 1920), "videos")    # Reels API: 3-90 s
+        self.assertEqual(publish.fb_route(60.0, 1920, 1080), "videos")    # landscape is not a Reel
+
+    def test_schedule_needs_zone_and_lead_time(self):
+        with self.assertRaises(SystemExit):
+            publish.schedule_ts("2030-01-01T19:00")                      # no zone
+        with self.assertRaises(SystemExit):
+            publish.schedule_ts(time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(time.time() + 60)))
+        self.assertIsNone(publish.schedule_ts(None))
+        self.assertGreater(publish.schedule_ts("2030-01-01T19:00+04:00"), time.time())
+
+    def test_youtube_body_always_sends_privacy_and_placement(self):
+        m = {"title": "t", "caption": "c", "hashtags": ["#a"], "made_for_kids": False, "ai_voice": True,
+             "youtube_category": 27, "short": "x"}
+        saved = publish.SHORTS
+        with tempfile.TemporaryDirectory() as d:
+            publish.SHORTS = Path(d)
+            try:
+                b = publish.yt_body(m, "unlisted", None)
+                self.assertEqual(b["status"]["privacyStatus"], "unlisted")
+                self.assertTrue(b["status"]["containsSyntheticMedia"])
+                self.assertFalse(b["paidProductPlacementDetails"]["hasPaidProductPlacement"])
+                s = publish.yt_body(m, "public", 1893456000)
+                self.assertEqual(s["status"]["privacyStatus"], "private")   # scheduled uploads stay private until publishAt
+                self.assertIn("publishAt", s["status"])
+            finally:
+                publish.SHORTS = saved
+
+
+if __name__ == "__main__":
+    unittest.main()

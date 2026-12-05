@@ -104,6 +104,20 @@ which `ugheghamprop` satisfies.
    token in `00_notes/.secrets/api_keys.env`, never printed), the YouTube Data API (a Google Cloud project with
    OAuth), and TikTok's Content Posting API once audited. A dry run, the AI label from the manifest, the long-video
    link from the episode metadata, and a confirmation before anything is posted. Meta first (Hayk's steps 3-4).
+   **Status 2026-12-05 (DECISIONS #33): written, dry run works, 6 offline tests; no live call yet.** `plan <short>`
+   prints what each platform gets; `post <short> --platforms ... --yes` posts; `check` tests the tokens. One-time setup
+   before the first live test:
+   - YouTube (Q13): as the channel Gmail, a new Google Cloud project, the YouTube Data API v3 enabled, an OAuth consent
+     screen (audience "Personal" if offered, else External with the channel Gmail as test user), a Desktop OAuth
+     client saved as `00_notes/.secrets/youtube_oauth_client_ugheghamprop.json`; then `python tools/publish.py auth
+     youtube` and log in as the channel Gmail (the token lands next to the client file).
+   - Meta: once Instagram exists and is linked to the Page, a Meta developer app (Facebook Login for Business,
+     permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `instagram_basic`,
+     `instagram_content_publish`), a long-lived user token, then the Page token; `META_PAGE_ID`, `META_PAGE_TOKEN`,
+     `META_IG_USER_ID` into `api_keys.env`; switch the app to Live (in Development mode posts are visible only to app
+     roles).
+   - First posts: YouTube `--privacy private`; Facebook and Instagram have no private mode, so test with a throwaway
+     clip and delete it, or test straight with the first real video.
 3. A TikTok hand-off folder per video (file, caption, AI-label note) for Hayk's upload in TikTok Studio (Q34). The
    Playwright co-pilot is no longer planned for TikTok; the YouTube "Related video" field stays a manual Studio step.
 4. Per video: Armenian caption, hashtags, the link to the long video for the Shorts, the photo credits

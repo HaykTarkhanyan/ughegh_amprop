@@ -1,0 +1,358 @@
+"""Post a finished video to YouTube, the Facebook Page and Instagram through their official APIs (PUBLISHING.md,
+DECISIONS #27; TikTok stays a hand upload in TikTok Studio, Q34).
+
+Written 2026-12-05 from the publishing research (_knowledge/short_videos/publishing_research_2026-11-26.md, Graph API
+v27.0) and NOT yet tested against the live APIs (Hayk, Q14: "code all three, test later"). The first real run per
+platform goes to a private / test post.
+
+Usage (from 03_shorts/):
+    python tools/publish.py plan <short>                       # dry run: what each platform would get (default)
+    python tools/publish.py post <short> --platforms youtube,facebook,instagram [--privacy private|unlisted|public]
+                                         [--schedule 2026-12-10T19:00+04:00] --yes
+    python tools/publish.py auth youtube                        # one-time OAuth as the channel Gmail (opens a browser)
+    python tools/publish.py check                               # are the YouTube token and the Meta Page token alive?
+Runtime: plan and check a few seconds; post = upload time (a 77 MB long video ~1-3 min per platform).
+
+Per episode, <short>/publish.json (no secrets, tracked in git):
+    {"video": "render/out/final/ZkShort.mp4", "title": "...", "caption": "...", "hashtags": ["#..."],
+     "long_video": "zero_knowledge", "ai_voice": true, "made_for_kids": false, "youtube_category": 27}
+Results go to <short>/published.json (ids, URLs, times). A Short's description links its long video's YouTube URL
+from <long_video>/published.json once that exists.
+
+Secrets (never printed, never in the repo), in ~/OneDrive/Desktop/00_notes/.secrets/:
+    api_keys.env: META_PAGE_ID, META_PAGE_TOKEN (a Page token from a long-lived user token; does not expire),
+                  META_IG_USER_ID (the Instagram professional account linked to the Page)
+    youtube_oauth_client_ugheghamprop.json (OAuth client of the Google Cloud project owned by the channel Gmail, Q13)
+    youtube_token_ugheghamprop.json (written by `auth youtube`)
+"""
+import argparse
+import json
+import logging
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+import requests
+
+SHORTS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SHORTS / "tools"))
+from runlog import setup  # noqa: E402
+
+log = logging.getLogger("publish")
+
+SECRETS = Path.home() / "OneDrive/Desktop/00_notes/.secrets"
+ENV_FILE = SECRETS / "api_keys.env"
+YT_CLIENT = SECRETS / "youtube_oauth_client_ugheghamprop.json"
+YT_TOKEN = SECRETS / "youtube_token_ugheghamprop.json"
+YT_SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
+GRAPH = "https://graph.facebook.com/v27.0"
+GRAPH_VIDEO = "https://graph-video.facebook.com/v27.0"
+REELS_MAX_S = 90          # Facebook video_reels accepts 3-90 s; longer videos go to /{page}/videos (no AI flag)
+IG_HASHTAGS_MAX = 5       # Instagram is rolling out a 5-hashtag cap
+IG_CAPTION_MAX = 2200
+YT_TITLE_MAX = 100
+PLATFORMS = ("youtube", "facebook", "instagram")
+LONG_LINK = "Երկար տեսանյութը՝"      # Shorts point to their long video (DECISIONS #27)
+CREDITS_HEAD = "Նկարներ՝"
+
+
+# ---------- inputs ----------
+def secret(name):
+    """A value from the environment or api_keys.env; the value is never logged."""
+    val = os.environ.get(name)
+    if not val and ENV_FILE.exists():
+        for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
+            if line.strip().startswith(name + "="):
+                val = line.split("=", 1)[1].strip().strip('"').strip("'")
+    if not val:
+        raise SystemExit(f"{name} not found in the environment or in {ENV_FILE}")
+    return val
+
+
+def load_meta(short):
+    p = SHORTS / short / "publish.json"
+    if not p.exists():
+        raise SystemExit(f"{p} missing: write the episode's publish metadata first (see this tool's docstring)")
+    m = json.loads(p.read_text(encoding="utf-8"))
+    for k in ("video", "title", "caption"):
+        if not m.get(k):
+            raise SystemExit(f"{p}: '{k}' is required")
+    if len(m["title"]) > YT_TITLE_MAX:
+        raise SystemExit(f"{p}: title is {len(m['title'])} characters, YouTube allows {YT_TITLE_MAX}")
+    video = (SHORTS / m["video"]).resolve()
+    if not video.exists():
+        raise SystemExit(f"{p}: video {video} does not exist")
+    m["video_path"] = video
+    m["short"] = short
+    m.setdefault("hashtags", [])
+    m.setdefault("ai_voice", True)        # every video so far is narrated by the Gemini TTS voice
+    m.setdefault("made_for_kids", False)
+    m.setdefault("youtube_category", 27)  # Education
+    return m
+
+
+def probe(video):
+    """Duration in seconds, width and height (ffprobe)."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                          "-show_entries", "format=duration", "-of", "json", str(video)],
+                         capture_output=True, text=True, check=True).stdout
+    j = json.loads(out)
+    return float(j["format"]["duration"]), j["streams"][0]["width"], j["streams"][0]["height"]
+
+
+def published(short):
+    p = SHORTS / short / "published.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def record(short, platform, entry):
+    p = SHORTS / short / "published.json"
+    data = published(short)
+    data[platform] = entry
+    tmp = p.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, p)
+    log.info(f"recorded {platform} in {p}")
+
+
+def text_for(m, platform):
+    """The description / caption: the episode caption, the long-video link (Shorts), the image credits, hashtags."""
+    parts = [m["caption"].strip()]
+    if m.get("long_video"):
+        yt = published(m["long_video"]).get("youtube")
+        if yt:
+            parts.append(f"{LONG_LINK} {yt['url']}")
+        else:
+            log.warning(f"long video {m['long_video']} has no YouTube URL yet; the link is left out")
+    credits = SHORTS / m["short"] / "assets" / "credits.txt"   # written by tools/fetch_commons.py
+    if credits.exists():
+        parts.append(CREDITS_HEAD + "\n" + credits.read_text(encoding="utf-8").strip())
+    tags = m["hashtags"][:IG_HASHTAGS_MAX] if platform == "instagram" else m["hashtags"]
+    if tags:
+        parts.append(" ".join(tags))
+    text = "\n\n".join(parts)
+    if platform == "instagram" and len(text) > IG_CAPTION_MAX:
+        raise SystemExit(f"Instagram caption is {len(text)} characters, the limit is {IG_CAPTION_MAX}")
+    return text
+
+
+def schedule_ts(s):
+    """ISO time with an offset -> unix seconds; refuses naive times (the zone must be explicit)."""
+    if not s:
+        return None
+    dt = datetime.fromisoformat(s)
+    if dt.tzinfo is None:
+        raise SystemExit(f"--schedule {s}: give the time zone, e.g. 2026-12-10T19:00+04:00")
+    if dt.timestamp() < time.time() + 15 * 60:
+        raise SystemExit(f"--schedule {s} is less than 15 minutes ahead (Facebook needs 10 min to 6 months)")
+    return int(dt.timestamp())
+
+
+def fb_route(duration, width, height):
+    return "reels" if duration <= REELS_MAX_S and height > width else "videos"
+
+
+# ---------- YouTube ----------
+def yt_service():
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    if not YT_TOKEN.exists():
+        raise SystemExit(f"{YT_TOKEN} missing: run `python tools/publish.py auth youtube` once (as the channel Gmail)")
+    creds = Credentials.from_authorized_user_file(str(YT_TOKEN), YT_SCOPES)
+    if not creds.valid:
+        if not (creds.expired and creds.refresh_token):
+            raise SystemExit("YouTube token is invalid and cannot be refreshed: run `auth youtube` again")
+        creds.refresh(Request())
+        YT_TOKEN.write_text(creds.to_json(), encoding="utf-8")
+    return build("youtube", "v3", credentials=creds)
+
+
+def yt_auth():
+    from google_auth_oauthlib.flow import InstalledAppFlow
+    if not YT_CLIENT.exists():
+        raise SystemExit(f"{YT_CLIENT} missing: create a Desktop OAuth client in the channel Gmail's Google Cloud project")
+    creds = InstalledAppFlow.from_client_secrets_file(str(YT_CLIENT), YT_SCOPES).run_local_server(port=0)
+    YT_TOKEN.write_text(creds.to_json(), encoding="utf-8")
+    log.info(f"YouTube token saved to {YT_TOKEN} (not printed)")
+
+
+def yt_body(m, privacy, sched):
+    status = {"privacyStatus": "private" if sched else privacy, "selfDeclaredMadeForKids": m["made_for_kids"],
+              # TTS narration: YouTube's altered-or-synthetic disclosure (status.containsSyntheticMedia, 2024-10-30)
+              "containsSyntheticMedia": bool(m["ai_voice"])}
+    if sched:
+        status["publishAt"] = datetime.fromtimestamp(sched).astimezone().isoformat()
+    return {"snippet": {"title": m["title"], "description": text_for(m, "youtube"),
+                        "tags": [h.lstrip("#") for h in m["hashtags"]], "categoryId": str(m["youtube_category"]),
+                        "defaultLanguage": "hy", "defaultAudioLanguage": "hy"},
+            "status": status,
+            # since 2026-11-16 an omitted value no longer means "no paid placement": send false explicitly
+            "paidProductPlacementDetails": {"hasPaidProductPlacement": False}}
+
+
+def yt_post(short, m, privacy, sched):
+    from googleapiclient.http import MediaFileUpload
+    yt = yt_service()
+    req = yt.videos().insert(part="snippet,status,paidProductPlacementDetails", body=yt_body(m, privacy, sched),
+                             media_body=MediaFileUpload(str(m["video_path"]), mimetype="video/mp4",
+                                                        chunksize=8 * 1024 * 1024, resumable=True))
+    resp = None
+    while resp is None:
+        st, resp = req.next_chunk()
+        if st:
+            log.info(f"YouTube upload {st.progress() * 100:.0f}%")
+    vid = resp["id"]
+    record(short, "youtube", {"id": vid, "url": f"https://www.youtube.com/watch?v={vid}", "privacy": resp["status"]["privacyStatus"],
+                              "publish_at": resp["status"].get("publishAt"), "at": datetime.now().astimezone().isoformat()})
+
+
+# ---------- Meta: Facebook Page and Instagram ----------
+def graph(method, url, **kw):
+    r = requests.request(method, url, timeout=600, **kw)
+    if r.status_code >= 400:
+        # Graph errors carry no token; still never log the request (its params hold the token)
+        raise SystemExit(f"Graph API {method} {url.split('?')[0]} failed {r.status_code}: {r.text[:500]}")
+    return r.json()
+
+
+def fb_post(short, m, sched):
+    page, token = secret("META_PAGE_ID"), secret("META_PAGE_TOKEN")
+    dur, w, h = probe(m["video_path"])
+    desc = text_for(m, "facebook")
+    size = m["video_path"].stat().st_size
+    if fb_route(dur, w, h) == "reels":
+        start = graph("POST", f"{GRAPH}/{page}/video_reels", data={"upload_phase": "start", "access_token": token})
+        vid = start["video_id"]
+        with open(m["video_path"], "rb") as f:
+            graph("POST", f"https://rupload.facebook.com/video-upload/v27.0/{vid}",
+                  headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}, data=f)
+        fin = {"upload_phase": "finish", "video_id": vid, "description": desc, "access_token": token,
+               "is_ai_generated": "true" if m["ai_voice"] else "false"}
+        fin.update({"video_state": "SCHEDULED", "scheduled_publish_time": str(sched)} if sched else {"video_state": "PUBLISHED"})
+        graph("POST", f"{GRAPH}/{page}/video_reels", data=fin)
+        route = "reels"
+    else:
+        # longer than 90 s or landscape: a regular Page video, simple upload (Graph documents up to 1 GB this way);
+        # /videos documents no AI flag, so the label must be added by hand in Meta Business Suite if it exists there
+        log.warning("Facebook /videos has no documented AI-label parameter: add the label by hand if Meta offers it")
+        data = {"title": m["title"], "description": desc, "access_token": token}
+        data.update({"published": "false", "scheduled_publish_time": str(sched)} if sched else {"published": "true"})
+        with open(m["video_path"], "rb") as f:
+            vid = graph("POST", f"{GRAPH_VIDEO}/{page}/videos", data=data, files={"source": f})["id"]
+        route = "videos"
+    record(short, "facebook", {"id": vid, "route": route, "url": f"https://www.facebook.com/{page}/videos/{vid}",
+                               "scheduled": sched, "at": datetime.now().astimezone().isoformat()})
+
+
+def ig_post(short, m):
+    ig, token = secret("META_IG_USER_ID"), secret("META_PAGE_TOKEN")
+    size = m["video_path"].stat().st_size
+    cont = graph("POST", f"{GRAPH}/{ig}/media", data={
+        "media_type": "REELS", "upload_type": "resumable", "caption": text_for(m, "instagram"), "share_to_feed": "true",
+        "is_ai_generated": "true" if m["ai_voice"] else "false", "access_token": token})
+    cid, uri = cont["id"], cont["uri"]
+    with open(m["video_path"], "rb") as f:
+        graph("POST", uri, headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}, data=f)
+    for _ in range(60):                      # processing: poll up to 10 minutes
+        st = graph("GET", f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": token})
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise SystemExit(f"Instagram container {cid} {st.get('status_code')}: {st.get('status')}")
+        time.sleep(10)
+    else:
+        raise SystemExit(f"Instagram container {cid} not ready after 10 minutes")
+    mid = graph("POST", f"{GRAPH}/{ig}/media_publish", data={"creation_id": cid, "access_token": token})["id"]
+    link = graph("GET", f"{GRAPH}/{mid}", params={"fields": "permalink", "access_token": token}).get("permalink")
+    record(short, "instagram", {"id": mid, "url": link, "at": datetime.now().astimezone().isoformat()})
+
+
+# ---------- commands ----------
+def plan(short, platforms, privacy, sched):
+    m = load_meta(short)
+    dur, w, h = probe(m["video_path"])
+    log.info(f"{short}: {m['video_path'].name}, {w}x{h}, {dur:.1f} s, {m['video_path'].stat().st_size / 1e6:.1f} MB, "
+             f"AI voice {m['ai_voice']}")
+    for p in platforms:
+        log.info(f"--- {p} ---")
+        if p == "youtube":
+            body = yt_body(m, privacy, sched)
+            log.info(json.dumps({k: v for k, v in body.items() if k != "snippet"}, ensure_ascii=False))
+            log.info(f"title: {body['snippet']['title']}")
+            log.info(f"description:\n{body['snippet']['description']}")
+        elif p == "facebook":
+            log.info(f"route: {fb_route(dur, w, h)} ({'Reel with the AI flag' if fb_route(dur, w, h) == 'reels' else 'regular video, no AI flag'})"
+                     f", {'scheduled ' + str(sched) if sched else 'published at once'}")
+            log.info(f"description:\n{text_for(m, 'facebook')}")
+        elif p == "instagram":
+            if sched:
+                raise SystemExit("Instagram's publishing API cannot schedule: post it without --schedule at the time")
+            log.info(f"Reel, share to feed, AI label {m['ai_voice']}; caption:\n{text_for(m, 'instagram')}")
+    return m
+
+
+def check():
+    ok = True
+    try:
+        ch = yt_service().channels().list(part="snippet", mine=True).execute()
+        log.info(f"YouTube token OK: channel '{ch['items'][0]['snippet']['title']}'")
+    except SystemExit as e:
+        ok = False
+        log.error(f"YouTube: {e}")
+    try:
+        token = secret("META_PAGE_TOKEN")
+        page = graph("GET", f"{GRAPH}/{secret('META_PAGE_ID')}", params={"fields": "name", "access_token": token})
+        log.info(f"Meta Page token OK: Page '{page['name']}'")
+        ig = graph("GET", f"{GRAPH}/{secret('META_IG_USER_ID')}", params={"fields": "username", "access_token": token})
+        log.info(f"Instagram account OK: @{ig['username']}")
+    except SystemExit as e:
+        ok = False
+        log.error(f"Meta: {e}")
+    if not ok:
+        raise SystemExit(1)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("command", choices=["plan", "post", "auth", "check"])
+    ap.add_argument("target", nargs="?", help="the episode folder (plan, post) or 'youtube' (auth)")
+    ap.add_argument("--platforms", default="youtube,facebook,instagram")
+    ap.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private")
+    ap.add_argument("--schedule", help="publish time with a zone, e.g. 2026-12-10T19:00+04:00")
+    ap.add_argument("--yes", action="store_true", help="really post (without it, post only prints the plan)")
+    a = ap.parse_args()
+    setup("publish")
+    t0 = time.time()
+    if a.command == "auth":
+        if a.target != "youtube":
+            raise SystemExit("auth: only 'youtube' (Meta tokens are made in the Graph API Explorer, see PUBLISHING.md)")
+        yt_auth()
+    elif a.command == "check":
+        check()
+    else:
+        if not a.target:
+            raise SystemExit(f"{a.command}: give the episode folder")
+        platforms = [p.strip() for p in a.platforms.split(",") if p.strip()]
+        bad = [p for p in platforms if p not in PLATFORMS]
+        if bad:
+            raise SystemExit(f"unknown platform(s) {bad}; TikTok is uploaded by hand in TikTok Studio")
+        sched = schedule_ts(a.schedule)
+        m = plan(a.target, platforms, a.privacy, sched)
+        if a.command == "post":
+            if not a.yes:
+                log.info("dry run: add --yes to post")
+            else:
+                for p in platforms:
+                    log.info(f"posting to {p}")
+                    {"youtube": lambda: yt_post(a.target, m, a.privacy, sched),
+                     "facebook": lambda: fb_post(a.target, m, sched),
+                     "instagram": lambda: ig_post(a.target, m)}[p]()
+    log.info(f"done in {time.time() - t0:.1f} s")
+
+
+if __name__ == "__main__":
+    main()

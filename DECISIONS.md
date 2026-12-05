@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 33. tools/publish.py: one CLI over the official APIs, a dry run unless told to post; the YouTube OAuth client lives in a Google Cloud project owned by the channel Gmail
+
+- **Date / status:** 2026-12-05, active (written; not yet tested against the live APIs)
+- **Decision:** `03_shorts/tools/publish.py` posts a finished video to YouTube (Data API, resumable upload), the Facebook Page (the Reels API up to 90 s and vertical, otherwise the regular `/videos` endpoint with a simple upload) and Instagram (a Reels container with the resumable upload). It prints the plan unless run as `post --yes`; metadata per episode in `<short>/publish.json`, results in `<short>/published.json`, so a Short links its long video's URL. The YouTube OAuth client lives in a free Google Cloud project owned by the channel Gmail.
+- **Why:** Hayk, Q13: the trial project (eabaxtimail) closes on 19 Feb 2027 or when its credit is used, and an OAuth client there could stop with it; the channel Gmail owns the channel anyway. Q14: "code all three, test later". `video_reels` accepts only 3-90 s (publishing research 2026-11-26), so longer or landscape videos go to `/videos`, which documents no AI flag (the tool warns). Instagram's publishing API cannot schedule, so the tool refuses `--schedule` for it rather than posting at once. 6 offline tests (tests/test_publish.py) cover the text assembly, the Facebook route, scheduling and the YouTube body.
+- **Alternatives rejected:** the trial project (above); Instagram Login with its own 60-day token (two token systems instead of one non-expiring Page token, research 4a-4b); Facebook's resumable `/uploads` API for long videos (needs a user token; the simple `source` upload takes files up to 1 GB, the long video is 77.5 MB); a paid third-party scheduler.
+- **What would change this:** the first live test failing on an endpoint detail (the code follows docs read on 2026-11-26, Graph API v27.0); Meta adding an AI flag to `/videos`; videos over 1 GB; TikTok's API audit becoming possible.
+
 ## 32. Shorts get a pause only where the viewer has a real task; the 8-12 s target is struck
 
 - **Date / status:** 2026-12-04, active; supersedes the pause rule from FABLE_REVIEW_2 F222 in `03_shorts/README.md`

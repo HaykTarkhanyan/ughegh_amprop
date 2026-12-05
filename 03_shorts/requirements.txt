@@ -5,3 +5,7 @@
 Pillow==13.0.0      # caption widths (build_timeline), contact sheets, card cutting
 numpy==2.5.5        # card cutting (render/assets_src/cut_cards.py), regression simulation
 networkx==3.7       # friendship network (friendship/network.py)
+google-api-python-client==2.202.0   # YouTube Data API uploads (tools/publish.py)
+google-auth-oauthlib==1.5.0         # the one-time YouTube OAuth login (tools/publish.py auth youtube)
+google-auth==2.62.2                 # token refresh for the YouTube client
+requests==2.34.2                    # Graph API calls for the Facebook Page and Instagram (tools/publish.py)
