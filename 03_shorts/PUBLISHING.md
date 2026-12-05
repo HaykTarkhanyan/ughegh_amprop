@@ -11,7 +11,7 @@ long as its free and reliable"); the Playwright co-pilot is only a bridge while 
 
 | Platform | Route | What the research found (2026-11-27, `../_knowledge/short_videos/publishing_research_2026-11-26.md`) |
 |---|---|---|
-| Instagram (Reels) | Meta Content Publishing API from `tools/publish.py` (to build) | Reels 3 s to 15 min, at most 300 MB; `is_ai_generated=true` sets "AI info". **The Meta app must be switched to Live:** in Development mode, posts it makes are visible only to people with a role on the app (check from a logged-out browser). Keep captions to 5 hashtags (a cap is rolling out) |
+| Instagram (Reels) | Meta Content Publishing API from `tools/publish.py` (to build) | Reels 3 s to 15 min, at most 300 MB; `is_ai_generated=true` sets "AI info". **The Meta app must be switched to Live** (done 2026-12-05): in Development mode, posts it makes are visible only to people with a role on the app (check from a logged-out browser). Keep captions to 5 hashtags (a cap is rolling out) |
 | Facebook Page | Meta Graph API, same tool | The Reels endpoint takes **3 to 90 s only**, with the AI flag. Longer Shorts (most of ours: 1:40-2:50) and the long videos go through `/{page-id}/videos`, which documents no AI flag: label them by hand in Business Suite, or test Instagram's "share to Facebook" (whether the shared copy keeps the label: unverified). How a `/videos` upload shows on the Page is undocumented: one test post |
 | YouTube | YouTube Data API from the same tool | Free; each upload is 1 unit in its own bucket (100 a day). **Since 2026-11-02 unaudited uploads are no longer forced private, and an omitted `status.privacyStatus` now means public**: the tool always sends it (`private` + `publishAt` to schedule). Since 2026-11-16 `hasPaidProductPlacement` must be sent (`false`). OAuth: the new "Personal" app audience avoids the 7-day token expiry of "Testing" (whether it works for a Brand Account channel: test). Shorts up to 3 min, but a Short over 1 min with any Content ID claim is blocked. The "Related video" link cannot be set by API (manual, needs advanced features) |
 | TikTok | **Not the official API**: TikTok's Content Sharing Guidelines say "Not acceptable: A utility tool to help upload contents to the account(s) you or your team manages", and App Review rejects apps "for private or personal use" (checked on TikTok's page 2026-11-27) | **Decided (Hayk, Q34, 2026-11-27): by hand in TikTok Studio**, fully allowed: each video gets a folder with the file, the caption and a note whether to tick the AI label; Hayk uploads and schedules (up to 10 days ahead), about 2 minutes a video. Every account can post 3 min; 5-10 min only for some (`max_video_post_duration_sec`) |
@@ -40,8 +40,13 @@ faculty Page; the one business; Instagram @ugheghamprop (17841456636077115). The
 gave a long-lived user token (until 2027-02-03), and `/me/accounts` the Page token: type PAGE, **never expires**,
 data access until 2027-03-05 (it may stop working then; `check` will show it). `META_PAGE_ID`, `META_PAGE_TOKEN`,
 `META_IG_USER_ID` are in `api_keys.env`; `publish.py check`: "Meta Page token OK", "Instagram account OK:
-@ugheghamprop". **Still in Development mode:** Meta's docs say posts an app makes in that mode are visible only to
-people with a role on the app; going Live needs only a privacy policy URL (Publish page, 2026-12-05). To renew the
+@ugheghamprop". **Live since 2026-12-05 19:43 CET** (Q52): in Development mode, posts an app makes are visible only
+to people with a role on the app (Meta docs), and Live needed only a privacy policy URL:
+https://hayktarkhanyan.github.io/ughegh_amprop/privacy.html (`docs/privacy.html`, GitHub Pages from `main` / `docs`).
+`check` still passed after the switch; whether a Live app on Standard Access posts publicly for its own admin is
+proven only by the first API post (check it from a logged-out browser). Switch back: the Publish page's Unpublish
+button. The same privacy URL can serve Google's Branding page, which also needs a home page and a verified domain
+before the YouTube app can leave Testing (untested for a github.io address). To renew the
 token: Explorer > this app > the six permissions > Generate Access Token > the same choices > Debugger > Extend >
 `/me/accounts`, with the token kept inside the browser script and saved through a scratch file, never printed.
 Gotchas: with Facebook acting as the Page, the consent popup first shows "Switching accounts" (Continue switches to
@@ -226,7 +231,7 @@ which `ugheghamprop` satisfies.
    link from the episode metadata, and a confirmation before anything is posted. Meta first (Hayk's steps 3-4).
    **Status 2026-12-05 (DECISIONS #33): written, dry run works, 6 offline tests; no live call yet.** Later that day:
    YouTube and Meta tokens set up and `check` passes (see the two "API ready" paragraphs at the top); still no post
-   through the API, and the Meta app is still in Development mode. `plan <short>`
+   through the API; the Meta app went Live at 19:43 (Q52). `plan <short>`
    prints what each platform gets; `post <short> --platforms ... --yes` posts; `check` tests the tokens. One-time setup
    before the first live test:
    - YouTube (Q13): as the channel Gmail, a new Google Cloud project, the YouTube Data API v3 enabled, an OAuth consent
