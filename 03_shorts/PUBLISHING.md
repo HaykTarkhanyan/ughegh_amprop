@@ -20,6 +20,16 @@ The co-pilot (Playwright on TikTok Studio / YouTube Studio) fills the file, capt
 for Hayk to press the final button. Driving these websites by script is against the letter of their terms, so it
 stays supervised, low-volume and temporary.
 
+**YouTube API ready (2026-12-05, DECISIONS #36):** Google Cloud project `ugheghamprop-publish` owned by the channel
+Gmail (terms accepted with country Germany, no billing), YouTube Data API v3 enabled, Google Auth Platform: app
+"ugheghamprop publish", External, **Testing** status with the channel Gmail as the only test user, a Desktop OAuth
+client in `00_notes/.secrets/youtube_oauth_client_ugheghamprop.json`, the token from `publish.py auth youtube` in
+`youtube_token_ugheghamprop.json`; `publish.py check`: "YouTube token OK: channel 'Ուղեղ Ամպրոպ'". In Testing the
+refresh token expires after 7 days: run `auth youtube` again when `check` fails (the browser asks the channel account;
+"Google hasn't verified this app" > Continue). Publishing the app (no weekly expiry) needs a home page, a privacy
+policy link and their domain as an authorized domain on the Branding page. Gotcha: the "Add users" panel's Save did
+nothing on a mouse click; focus + Enter saved it (check the list after a reload).
+
 **Hand uploads until the API tokens exist (since 2026-12-05):** `python tools/publish.py texts <short>` writes every
 platform's text to `render/out/handoff/<short>/texts/` with `CHECKLIST.txt` (what each site needs: Related video, AI
 labels, crop, covers, the hashtag and Escape traps); after each upload `python tools/publish.py record <short>
