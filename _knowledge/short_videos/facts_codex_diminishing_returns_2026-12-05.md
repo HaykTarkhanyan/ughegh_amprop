@@ -1,6 +1,6 @@
 # Diminishing returns, water and confidence — fact sheet
 
-Checked 2026-12-05 for «Ուղեղ Ամպրոպ». Scope: a 9:16 short, one everyday economic idea and one explicitly qualified psychological analogy. Primary research, original theoretical work, a consensus review, a meta-analysis and a textbook were checked before considering popular accounts. No popular article is needed as evidence. Confidence describes each bounded claim, not every possible application.
+Checked 2026-12-05 for «Ուղեղ Ամպրոպ». Scope: a 9:16 short, one everyday economic idea and one bounded psychological analogy, with exactly one spoken caveat about confidence. Primary research, original theoretical work, a consensus review, a meta-analysis and a textbook were checked before considering popular accounts. No popular article is needed as evidence. Confidence describes each bounded claim, not every possible application.
 
 ## 1. Verdict on the premise
 
@@ -23,6 +23,8 @@ Checked 2026-12-05 for «Ուղեղ Ամպրոպ». Scope: a 9:16 short, one eve
 - **F9 — High as the original theory's statement; medium for applying it to any individual.** Bandura (1977), *Self-efficacy: Toward a Unifying Theory of Behavioral Change*, original theoretical article with empirical evidence, https://www.vanalab.com/wp-content/uploads/2024/09/Bandura-1977.pdf ; DOI https://doi.org/10.1037/0033-295X.84.2.191 . p. 195, performance accomplishments: “Successes raise mastery expectations; repeated failures lower them”; after repeated success, “the negative impact of occasional failures is likely to be reduced.” The timing, interpretation and overall pattern matter. Confidence may be supported by recovering from setbacks within mastery experiences, not by accumulating failures alone.
 - **F10 — Medium, editorial application: a manageable rehearsal and expectation/outcome comparison.** Craske source above, expectancy-violation section, asks clients to predict and review feared outcomes; exact excerpt: “what occurred”. A friend's small audience and a family toast are **invented examples**, not a tested Armenian protocol or fixed dose. Less sting is possible (F7/F9), not a measured per-attempt effect. No failure counter or psychological decline curve.
 
+- **F11 — High for response decrement and treatment benefit separately; medium for joining them as life advice.** Newly used in the revision: repetition can soften a response (F4), and interventions containing repeated approach/practice have helped with speaking fear (F5). The revised «Վախն էլ կարող է կրկնությունից թուլանալ» is a bounded possibility, not a finding that each rehearsal reduces fear or that habituation is the sole treatment mechanism. Source: Rankin et al., https://doi.org/10.1016/j.nlm.2008.09.012 , and Ebrahimi et al., https://pmc.ncbi.nlm.nih.gov/articles/PMC6428748/ . The one spoken caveat then places confidence in coping/continuing (F7/F9). Mechanism limits remain here rather than becoming additional spoken doubt beats.
+
 **Source dates:** Saker and Craske: 2014 (article metadata); Bandura: 1977 (journal title page); Ebrahimi: 2019 (article metadata); OpenStax third edition: 2022, exact publication-date entry “Dec 14, 2022”, https://openstax.org/books/principles-microeconomics-3e/pages/index . Rankin appeared online in 2008 and in the 2009 issue; use 2009 for the cited publication, not two different studies.
 
 ## 3. Retellings to avoid
@@ -39,11 +41,11 @@ Checked 2026-12-05 for «Ուղեղ Ամպրոպ». Scope: a 9:16 short, one eve
 
 ## 4. Best hook
 
-“When you are thirsty, that first glass of water feels wonderful. As your thirst fades, the next glass can do less for you.” Then name diminishing returns and briefly specify diminishing marginal utility. Do not open with a technical label or claim a guaranteed cup-by-cup curve.
+«Ջրի առաջին բաժակը՝ ի՜նչ հաճույք։» — “That first glass of water — what a pleasure!” The next sentences establish thirst, relief and less added pleasure as thirst fades. The revised voice then names **diminishing marginal utility** once. No production-law detour or universal per-cup measurement.
 
 ## 5. Showcase idea
 
-Three equal drawn cups, present from the opening, tip in sequence toward the same thirsty face. Qualitative relief halos get smaller as satiation is illustrated; mark the scene «օրինակ» and show no measured scores, units, axes or recommended cup count. Then the last cup's rim becomes a microphone: keep the shape transition but break the inference in words and visuals. In the speaking scene, an imagined disaster bubble splits from the actual outcome: the speaker loses a word, breathes, and continues. Keep the red fear ripple visibly present instead of shrinking it mechanically. This shows learning to cope rather than a fabricated failure-to-confidence dose response.
+Three equal drawn cups, present from the opening, tip in spoken order. Qualitative relief halos shrink with satiation; mark the scene «օրինակ», with no scores, axes or recommended cup count. The last cup becomes a microphone. A red worry ripple softens once, irregularly, but remains visible: a possible response to repetition, not a measured per-attempt course. An imagined disaster separates from the actual outcome. In the single caveat, a word goes missing, the speaker briefly stops and then completes the speech through an orange route. The prediction/outcome notebook makes the practical learning step visible. No error pile, automatic confidence meter or second warning card.
 
 ## 6. Images
 
@@ -57,5 +59,51 @@ No sourced Armenia-specific research connection found. Use an explicitly hypothe
 
 - The search did not establish how often confident speakers have a history of repeated failure, or a monotone within-person reduction in the sting of failures. Leave these claims out as facts.
 - The optimal practice dose and pathway differ between people; the proposed small rehearsal is an example, not a clinical prescription.
-- Armenian terms “նվազող հատույց”, “նվազող սահմանային օգտակարություն” and the everyday “վարժվել” need Hayk's native wording review; the supplied glossary/owner decisions do not settle these technical terms.
+- Armenian source usage is now documented below. Hayk's preference between the attested names, source-name transliterations and ordinary wording remains open as PLAN questions B1/B2/B5/B6; no preference is recorded as answered.
 - Layout and word alignment cannot be visually or aurally verified before narration; no voice, timeline, stills or render are part of this draft handoff.
+
+
+## Armenian terms
+
+Checked 2026-12-05. These are **usage findings**, not a claim that one phrase is mandated everywhere. Exact short quotations below were read in the linked pages/scans; line-break hyphenation and spacing are joined where needed. Capitalization/inflection in the quotation follows the source. Normalized head forms in the first column are for comparison. Search-result paraphrases are not treated as exact quotations.
+
+### Law of diminishing returns: production
+
+| Form found | URL and exact quote | Assessment |
+|---|---|---|
+| **նվազող հատույցի օրենք** | Samuelson & Nordhaus, *Տնտեսագիտություն II. Միկրոտնտեսագիտություն*, Armenian AUA translation, printed p. 56, [ASUE library, PDF p. 64](https://library.asue.am/open/7_2.pdf#page=64): «Ըստ նվազող հատույցի օրենքի» | Best-attested concise production name among the consulted sources: the standard-textbook translation and Melkumyan independently use it. The owner's doubt prompted a lookup; this is attested Armenian, not an invented term. The standalone «նվազող հատույց» is its shortened phrase, not the best label for drinking pleasure. |
+| **նվազող արտադրողականության օրենք**, alongside **նվազող հատույցի օրենք** | M. Melkumyan (ed.), ASUE, *Միկրոէկոնոմիկա*, 2011, printed p. 203, [university-hosted scan, PDF p. 103](https://eftneu.am/files_list/60fe8052143ca/Միկրոէկոնոմիկա,Մելքումյան.pdf#page=103): «նվազող արտադրողականության կամ նվազող հատույցի օրենք» | Explicit alternatives for fixed-other-input production. The shared final «օրենք» belongs to both alternatives. |
+| **սահմանային արտադրողականության նվազման օրենք** | Same ASUE manual, printed p. 204, [PDF p. 104](https://eftneu.am/files_list/60fe8052143ca/Միկրոէկոնոմիկա,Մելքումյան.pdf#page=104): «Սահմանային արտադրողականության նվազման օրենքը» | More explicit production variant, not marginal *utility*. |
+| **արտադրողականության նվազման օրենք** | Same p. 204 / PDF p. 104: «Արտադրողականության նվազման օրենք» | Another explicitly named production variant. |
+| **փոփոխվող համամասնությունների օրենք** | Same p. 204 / PDF p. 104: ««փոփոխվող համամասնությունների» օրենք» | The book's alternative name; retain its production context. |
+| **հատույց**; rejected alternatives for Russian *отдача*: **փոխհատուցում**, **վերադարձում** | Language Committee-hosted [*Terminology and spelling guide*, printed p. 127 / PDF p. 122](https://www.langcom.am/wp-content/uploads/2019/07/Terminology-and-spelling-guide.pdf#page=122), row «отдача»: preferred «հատույց (ներդրված միջոցների, աշխատանքի դիմաց ստացվող արդյունք)»; other column «փոխհատուցում, վերադարձում» | Supports the base word «հատույց» in the returns sense. This row is **not** an entry approving the entire law name; the full economic names were not found in this guide. |
+
+The ASUE-hosted Samuelson/Nordhaus scan's copyright page says 1997 for the Armenian-language translation; its bibliographic line also prints 1996. This dating discrepancy is irrelevant to term usage, so neither year is used as an on-screen research date. All quoted terms were checked directly on the scans.
+
+### Diminishing marginal utility: consumption
+
+| Form found | URL and exact quote | Assessment |
+|---|---|---|
+| **նվազող սահմանային օգտակարության օրենք** | H. L. Sargsyan & H. G. Sargsyan, *Տնտեսագիտության տեսություն*, YSU, 2017, printed p. 63: «Նվազող սահմանային օգտակարության օրենք». [YSU library copy](https://lib.ysu.am/open_books/336117.pdf#page=63); inspected [matching-title 2017 mirror, PDF p. 64](https://assets.nicepagecdn.com/c6bd51ee/6249235/files/Yntesagitutyan_tesutyun.pdf#page=64). Independent confirmation in Samuelson/Nordhaus, printed p. 26, [ASUE PDF p. 34](https://library.asue.am/open/7_2.pdf#page=34): «նվազող սահմանային օգտակարության օրենքը» | **Chosen in the script.** Best-attested full name among the consulted sources: both the YSU manual and a standard-textbook translation. Say it once, then use cups and added pleasure. |
+| **սահմանային օգտակարության նվազման օրենք** | Sargsyan & Sargsyan, same YSU manual, printed p. 35: «Սահմանային օգտակարության նվազման օրենք». [YSU PDF indexed page](https://lib.ysu.am/open_books/336117.pdf#page=35); inspected [mirror, PDF p. 36](https://assets.nicepagecdn.com/c6bd51ee/6249235/files/Yntesagitutyan_tesutyun.pdf#page=36) | Equally explicit attested alternative in the same book. Preference is B1, not a correction of the selected form. |
+| **նվազող օգտակարության օրենք** | G. Khachatryan, *Տնտեսագիտության տեսություն*, YSU Publishing, 2007, printed p. 197, [university-hosted scan, PDF p. 100](https://eftneu.am/files_list/6101166a9c11e/Տնտեսագիտությանտեսություն,Գ․Խաչատրյան.pdf#page=100): «նվազող օգտակարության օրենքը» | Shorter form used in a marginal-utility discussion with successive cups of coffee. Less explicit; not preferred for the defining label. |
+| **սահմանային օգտակարություն** | [YSU official course, *Բարձրագույն մաթեմատիկա-2*, topic 7](https://www.ysu.am/subject/425599): «սահմանային օգտակարություն»; Sargsyan manual, printed p. 35: «Սահմանային օգտակարություն»; Samuelson/Nordhaus, p. 26: «սահմանային օգտակարություն» | **Yes, established.** Independently present in current YSU teaching materials, a YSU manual and the Armenian standard-textbook translation. It is not a coinage to replace merely because «սահմանային» sounds technical. The standalone diminishing form «նվազող սահմանային օգտակարություն» describes the concept; the directly quoted full law name above is used in the script. |
+
+Access note: `lib.ysu.am` timed out on direct download. Its indexed title/term leads were checked against the fully downloaded, visually inspected 2017 book mirror, including title page and printed pp. 35/63. The university course page was independently opened on `ysu.am`. No byte-identity claim is made for the inaccessible original and the mirror.
+
+### Habituation: psychology
+
+| Form found | URL and exact quote | Assessment |
+|---|---|---|
+| **հաբիտուացիա** | A. A. Nalchajyan, *Ընդհանուր հոգեբանության հիմունքներ*, Book I, 1991, printed p. 134, [HMK-hosted textbook scan, PDF p. 69](https://hmk.am/wp-content/uploads/2021/07/Nalchajyan.pdf#page=69): «Հաբիտուացիա» | A directly attested technical borrowing in an Armenian psychology textbook. Strongest technical attestation located here, but the search does not establish that it is the only or most frequent Armenian term. **Not needed in this script.** |
+| **սովորության առաջացում** | Same textbook page: «սովորության առաջացումն է»; immediately followed by the technical borrowing in parentheses | Attested explanatory Armenian phrase for the process of response probability weakening with repeated stimuli. This is the author's explanation of habituation in animal learning, not proof of a universal human-speaking mechanism. |
+
+No verified YSU/ASUE psychology course/textbook entry for the exact habituation term was located. «վարժվել» stays ordinary narration/practice language; it is not asserted as a formal synonym. «Ընտելացում» was a search candidate, but no directly verified equivalence for this specific psychological term was established in the consulted sources; it is not promoted to an attested finding.
+
+### Armenian Wikipedia and Language Committee search coverage
+
+- Armenian Wikipedia was explicitly searched for the law, marginal utility and habituation, including «նվազող հատույց», «սահմանային օգտակարություն», «հաբիտուացիա» and «ընտելացում». Direct article requests for [Սահմանային օգտակարություն](https://hy.wikipedia.org/wiki/Սահմանային_օգտակարություն), [Նվազող հատույցի օրենք](https://hy.wikipedia.org/wiki/Նվազող_հատույցի_օրենք), [Հաբիտուացիա](https://hy.wikipedia.org/wiki/Հաբիտուացիա) and [Օգտակարություն](https://hy.wikipedia.org/wiki/Օգտակարություն) were inaccessible; the API returned HTTP 403. No Armenian Wikipedia wording is claimed as verified, and inaccessible URLs are not evidence that an article is absent. A third-party Wikipedia proxy search hit was excluded as unverified.
+- Searched Language Committee materials on `langcom.am`/`www.langcom.am` for the full law names and psychological term, and searched/examined the downloaded terminology/spelling guide. The directly verified positive result is the «отдача» → «հատույց» row above. No full-law or habituation entry was verified; absence in these checked materials is not a claim about all committee publications.
+- The supplied style-guide glossary and `OWNER_ANSWERS.md` contain no settled entry for these concepts. U1 continues to govern singular address. No native preference has been recorded as answered.
+
+**Recommendation and alternatives for Hayk (B1):** use «նվազող սահմանային օգտակարության օրենք» once for the water example; «սահմանային օգտակարության նվազման օրենք» is the strongest equivalent alternative, and Khachatryan also uses the shorter «նվազող օգտակարության օրենք». Keep the production family («նվազող հատույցի օրենք» and the productivity/proportions variants above) in the research notes. For psychology, use plain repetition/learning language; if a technical label is later wanted, review «հաբիտուացիա» and Nalchajyan's «սովորության առաջացում». These choices preserve the owner's analogy without introducing a second spoken caveat or treating the two domains as one law.

@@ -1,4 +1,5 @@
 // Parked 9:16 draft. Qualitative water illustration -> microphone -> coping with a missed word.
+// Repetition can soften fear; one caveat locates confidence in coping and learning to continue.
 // No empirical utility/fear scale, failure counter, or promise that each mistake hurts less.
 // Import paths are for its eventual home in render/src/series/. No live timeline exists yet.
 import React from "react";
@@ -22,7 +23,7 @@ const gesture = (t: number, at: number) => ramp(t, at, 0.45) * (1 - ramp(t, at +
 
 // All labels >=30 px. Source occupies the same top band as parts.SourceLine, enlarged to 30 px.
 const Source: React.FC<{ text: string; on?: number }> = ({ text, on = 1 }) => (
-  <Tag text={text} x={540} y={155} width={860} size={30} weight={600} color={C.dim} opacity={on} />
+  <Tag text={<span style={{ whiteSpace: "pre-line" }}>{text}</span>} x={540} y={155} width={860} size={30} weight={600} color={C.dim} opacity={on} />
 );
 const Example: React.FC = () => <Tag text="օրինակ" x={540} y={1095} size={30} color={C.dim} />;
 const Canvas: React.FC<{ children: React.ReactNode }> = ({ children }) => (
@@ -99,18 +100,16 @@ const Audience: React.FC<{ t: number; on?: number; small?: boolean }> = ({ t, on
   </g>
 );
 
-// Scene 1: the only diminishing sequence is a clearly marked, qualitative water example.
+// Scene 1: a qualitative water example, followed by its attested consumption term.
 const Water: React.FC<{ m: Moments }> = ({ m }) => {
   const t = useT();
   const name = ramp(t, m.name, 0.6);
-  const precise = ramp(t, m.precise, 0.5);
   const focus = ramp(t, m.extra, 0.6);
-  const starts = [m.first, m.next, m.each];
+  const starts = [m.first, m.next, m.sated];
   return (
     <Backdrop>
-      <Source text={t < m.source ? "Սաքեր և ուրիշներ, 2014" : "Գրինլոու և ուրիշներ, 2022"} />
-      <Tag text="Նվազող հատույց" x={540} y={285} size={52} opacity={name * (1 - precise)} />
-      <Tag text={<>նվազող սահմանային<br />օգտակարություն</>} x={540} y={265} size={44} opacity={precise} />
+      <Source text={t < m.source ? "Սաքեր և ուրիշներ, 2014" : "Սարգսյան, Սարգսյան, 2017, էջ 63"} />
+      <Tag text={<>Նվազող սահմանային<br />օգտակարության օրենք</>} x={540} y={265} size={44} opacity={name} />
       <Canvas>
         {[280, 540, 800].map((x, i) => (
           <React.Fragment key={x}>
@@ -128,79 +127,46 @@ const Water: React.FC<{ m: Moments }> = ({ m }) => {
   );
 };
 
-// Scene 2: preserve the shape connection, then explicitly separate the psychological explanation.
+// Scene 2: the repetition analogy, evidence within it, then the single caveat through a recovered mistake.
 const Speaking: React.FC<{ m: Moments }> = ({ m }) => {
   const t = useT();
-  const morph = ramp(t, m.public, 1.2, easeInOut);
-  const mistake = ramp(t, m.forgot, 0.45);
-  const repair = ramp(t, m.continue, 1.0, easeInOut);
-  const split = ramp(t, m.analogy, 0.8);
-  const learn = ramp(t, m.learn, 0.8);
+  const morph = ramp(t, m.repeat, 1.2, easeInOut);
+  const softer = ramp(t, m.softer, 1.4);
+  const imagined = ramp(t, m.imagined, 0.5);
+  const split = ramp(t, m.caveat, 0.8);
+  const mistake = ramp(t, m.mistake, 0.45);
+  const repair = ramp(t, m.finish, Math.max(0.1, Math.min(0.65, m.end - m.finish - 0.03)), easeInOut);
+  const study = ramp(t, m.study, 0.5) * (1 - split);
+  // A single illustrative softening, with an irregular residual ripple. No repeated-failure trajectory.
+  const worry = morph * lerp(0.85, 0.55 + 0.06 * pulse(t * 0.7), softer);
   return (
     <Backdrop>
-      <Source text="Քրասք և ուրիշներ, 2014" on={ramp(t, m.analogy, 0.4)} />
-      <Tag text="Կարո՞ղ է պակաս ցավեցնել" x={540} y={285} size={44} opacity={ramp(t, m.ask, 0.4) * (1 - learn)} />
-      <Tag text="Վարժվել ու սովորել" x={540} y={285} size={48} opacity={learn} />
+      <Source text={t < m.caveat ? "Ռանկին և ուրիշներ, 2009\nԷբրահիմի և ուրիշներ, 2019" : "Բանդուրա, 1977"} />
+      <Tag text="Վախն էլ կարող է թուլանալ" x={540} y={285} size={44} opacity={ramp(t, m.fear, 0.4) * (1 - split)} />
+      <Tag text="Կարողացար շարունակել" x={540} y={285} size={48} opacity={ramp(t, m.continue, 0.5)} />
       <Canvas>
         <Microphone x={800} y={580} morph={morph} />
-        <Speaker x={375} y={745} t={t} worry={0.85 * morph} speaking={0.5 + 0.25 * pulse(t)} />
+        <Speaker x={375} y={745} t={t} worry={worry} speaking={(0.5 + 0.25 * pulse(t)) * (1 - 0.8 * gesture(t, m.pause))} />
         <SpeechPath x={220} y={455} t={t} missing={mistake} repair={repair} on={morph} />
-        <Audience t={t} on={morph} />
-        {/* Imagined catastrophe moves away from the recoverable actual speech, rather than disappearing as a cure. */}
-        <g transform={`translate(${720 + split * 125} ${840 - split * 100})`} opacity={mistake * (1 - 0.65 * split)}>
+        <Audience t={t} on={ramp(t, m.audience, 0.5)} />
+        {/* The prediction is separate from the actual recoverable interruption. */}
+        <g transform={`translate(${720 + split * 125} ${840 - split * 100})`} opacity={imagined * (1 - 0.7 * split)}>
           <circle r={62} fill={C.panel} stroke={C.red} strokeWidth={4} strokeDasharray="9 9" />
           <path d="M -22 -22 L 22 22 M 22 -22 L -22 22" stroke={C.red} strokeWidth={7} strokeLinecap="round" />
         </g>
-        <path d="M 515 800 Q 630 905 750 800" fill="none" stroke={C.orange} strokeWidth={8} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - ramp(t, m.cope, 1)} />
-        <g opacity={ramp(t, m.fear, 0.5)} stroke={C.red} strokeWidth={5} fill="none">
-          <path d={`M 252 718 Q ${230 - 5 * pulse(t)} 752 252 784`} />
+        <g transform={`translate(710 ${385 + 4 * Math.sin(t * 1.4)})`} opacity={study}>
+          <rect x={-110} y={-55} width={220} height={115} rx={18} fill={C.panel} stroke={C.dim} strokeWidth={4} />
+          {[-15, 5, 25].map((y) => <path key={y} d={`M -72 ${y} H 70`} stroke={C.dim} strokeWidth={7} strokeLinecap="round" />)}
+          <path d="M -60 45 H 75" stroke={C.orange} strokeWidth={8} strokeLinecap="round" opacity={ramp(t, m.help, 0.6)} />
         </g>
+        <path d="M 515 800 Q 630 905 750 800" fill="none" stroke={C.orange} strokeWidth={8} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - repair} />
       </Canvas>
       <Example />
     </Backdrop>
   );
 };
 
-// Scene 3: qualitative rehearsal and a source sheet, followed by the limitation on failure accumulation.
-const Evidence: React.FC<{ m: Moments }> = ({ m }) => {
-  const t = useT();
-  const doubt = ramp(t, m.doubt, 0.6);
-  const success = ramp(t, m.success, 0.8);
-  const repair = ramp(t, m.overcome, 1.1);
-  const caution = ramp(t, m.promise, 0.5);
-  return (
-    <Backdrop>
-      <Source text={t < m.doubt ? "Էբրահիմի և ուրիշներ, 2019" : "Բանդուրա, 1977"} />
-      <Tag text="Վարժությունները կարող են օգնել" x={540} y={280} size={42} opacity={ramp(t, m.exercise, 0.5) * (1 - doubt)} />
-      <Tag text="Ամեն սխալ պարտադիր չի օգնում" x={540} y={280} size={42} opacity={doubt} />
-      <Canvas>
-        <Speaker x={345} y={730} t={t} worry={0.85} speaking={0.6 + 0.25 * pulse(t)} />
-        <Microphone x={790} y={665} />
-        <Audience t={t} small on={1 - doubt} />
-        <g transform={`translate(710 ${390 + 4 * Math.sin(t * 1.4)})`} opacity={ramp(t, m.study, 0.5) * (1 - doubt)}>
-          <rect x={-110} y={-55} width={220} height={200} rx={18} fill={C.panel} stroke={C.dim} strokeWidth={4} />
-          {[-15, 15, 45].map((y) => <path key={y} d={`M -72 ${y} H 70`} stroke={C.dim} strokeWidth={7} strokeLinecap="round" />)}
-          <path d="M -60 90 L -5 90 M 25 90 H 75" stroke={C.orange} strokeWidth={8} strokeLinecap="round" />
-        </g>
-        {/* Error slips do not transform into a confidence meter. */}
-        <g opacity={doubt * (1 - success)}>
-          {[0, 1, 2].map((i) => (
-            <g key={i} transform={`translate(${570 + i * 95} ${965 - i * 32}) rotate(${(i - 1) * (8 + 4 * pulse(t))})`}>
-              <rect x={-57} y={-48} width={114} height={96} rx={15} fill={C.panel} stroke={C.grey} strokeWidth={4} />
-              <path d="M -19 -18 L 19 18 M 19 -18 L -19 18" stroke={C.red} strokeWidth={6} />
-            </g>
-          ))}
-        </g>
-        <SpeechPath x={220} y={425} t={t} missing={1} repair={repair} on={success} />
-        <path d="M 250 980 Q 445 1040 745 950 L 725 950 M 745 950 L 738 970" fill="none" stroke={C.orange} strokeWidth={7} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - success} />
-        <circle cx={925} cy={790} r={28 + 3 * pulse(t)} stroke={C.red} strokeWidth={4} fill="none" opacity={caution} />
-      </Canvas>
-      <Example />
-    </Backdrop>
-  );
-};
-
-// Scene 4: a familiar toast -> one friend's rehearsal -> inspect prediction and outcome.
+// Scene 3: a familiar toast -> one friend's rehearsal -> inspect prediction and outcome.
 const Rehearsal: React.FC<{ m: Moments }> = ({ m }) => {
   const t = useT();
   const friend = ramp(t, m.friend, 0.8);
@@ -209,9 +175,10 @@ const Rehearsal: React.FC<{ m: Moments }> = ({ m }) => {
   const mistake = ramp(t, m.mistake, 0.4);
   const continued = ramp(t, m.continued, 0.9);
   const note = ramp(t, m.helped, 0.7);
-  const reuse = ramp(t, m.repeat, 0.9);
+  const reuse = ramp(t, m.repeat, Math.max(0.1, Math.min(0.9, m.end - m.repeat - 0.03)));
   return (
     <Backdrop>
+      <Source text="Քրասք և ուրիշներ, 2014" />
       <Tag text="Ի՞նչ կլինի, ի՞նչ եղավ" x={540} y={285} size={44} opacity={predict * (1 - note)} />
       <Tag text="Ի՞նչն օգնեց շարունակել" x={540} y={285} size={44} opacity={note} />
       <Canvas>
@@ -276,25 +243,22 @@ const GROUPS: Group[] = [
   { name: "water+name", from: S.beat("water").start, to: S.slotEnd("name", TAIL_S), render: () => {
     const g0 = S.beat("water").start;
     return <Water m={{ first: rel(g0, S.at("water", "առաջին")), next: rel(g0, S.at("water", "Հաջորդ")), relief: rel(g0, S.at("water", "թեթևանում")),
-      sated: rel(g0, S.at("water", "անցնում")), name: rel(g0, S.at("name", "նվազող", 0)), each: rel(g0, S.at("name", "ամեն")),
-      precise: rel(g0, S.at("name", "սահմանային")), extra: rel(g0, S.at("name", "հավելյալ")), source: rel(g0, S.beat("name").start) }} />;
+      sated: rel(g0, S.at("water", "անցնելուն")), name: rel(g0, S.at("name", "նվազող")),
+      extra: rel(g0, S.at("name", "հավելյալ")), source: rel(g0, S.beat("name").start) }} />;
   } },
-  { name: "turn+distinction", from: S.beat("turn").start, to: S.slotEnd("distinction", TAIL_S), render: () => {
-    const g0 = S.beat("turn").start;
-    return <Speaking m={{ ask: rel(g0, S.at("turn", "կարո՞ղ")), public: rel(g0, S.at("turn", "հանրության")), forgot: rel(g0, S.at("turn", "մոռացել")),
-      continue: rel(g0, S.at("turn", "շարունակել")), analogy: rel(g0, S.at("distinction", "նմանություն")), learn: rel(g0, S.at("distinction", "վարժվելու")),
-      cope: rel(g0, S.at("distinction", "կհաղթահարես")), fear: rel(g0, S.at("distinction", "վախդ")) }} />;
+  { name: "fear+caveat", from: S.beat("fear").start, to: S.slotEnd("caveat", TAIL_S), render: () => {
+    const g0 = S.beat("fear").start;
+    return <Speaking m={{ repeat: rel(g0, S.at("fear", "կրկնությունից")), fear: rel(g0, S.at("fear", "թուլանալ")),
+      softer: rel(g0, S.at("fear", "մեղմ")), audience: rel(g0, S.at("fear", "լսարանի")), imagined: rel(g0, S.at("fear", "մոռանամ")),
+      study: rel(g0, S.at("fear", "փորձերում")), help: rel(g0, S.at("fear", "օգնել")), caveat: rel(g0, S.at("caveat", "Բայց")),
+      continue: rel(g0, S.at("caveat", "շարունակել")), mistake: rel(g0, S.at("caveat", "մոռացար")),
+      pause: rel(g0, S.at("caveat", "կանգ")), finish: rel(g0, S.at("caveat", "ավարտեցիր")), end: rel(g0, S.beat("caveat").end) }} />;
   } },
-  { name: "evidence+doubt", from: S.beat("evidence").start, to: S.slotEnd("doubt", TAIL_S), render: () => {
-    const g0 = S.beat("evidence").start;
-    return <Evidence m={{ study: rel(g0, S.at("evidence", "փորձերում")), exercise: rel(g0, S.at("evidence", "վարժությունները")),
-      doubt: rel(g0, S.at("doubt", "Միայն")), success: rel(g0, S.at("doubt", "Հաջող")), overcome: rel(g0, S.at("doubt", "հաղթահարելն")), promise: rel(g0, S.at("doubt", "խոստում")) }} />;
-  } },
-  { name: "practice+learn", from: S.beat("practice").start, to: S.slotEnd("learn", TAIL_S), render: () => {
+  { name: "practice", from: S.beat("practice").start, to: S.slotEnd("practice", TAIL_S), render: () => {
     const g0 = S.beat("practice").start;
     return <Rehearsal m={{ toast: rel(g0, S.at("practice", "կենաց")), friend: rel(g0, S.at("practice", "ընկերոջդ")), predict: rel(g0, S.at("practice", "Նախապես")),
-      outcome: rel(g0, S.at("practice", "Հետո")), mistake: rel(g0, S.at("learn", "շփոթվեցիր")), continued: rel(g0, S.at("learn", "շարունակեցիր")),
-      helped: rel(g0, S.at("learn", "օգնեց")), repeat: rel(g0, S.at("learn", "կրկնի՛ր")) }} />;
+      outcome: rel(g0, S.at("practice", "համեմատի՛ր")), mistake: rel(g0, S.at("practice", "շփոթվեցիր")), continued: rel(g0, S.at("practice", "շարունակեցիր")),
+      helped: rel(g0, S.at("practice", "օգնեց")), repeat: rel(g0, S.at("practice", "կրկնի՛ր")), end: rel(g0, S.beat("practice").end) }} />;
   } },
   { name: "close", from: S.beat("close").start, to: S.slotEnd("close", TAIL_S), render: () => {
     const g0 = S.beat("close").start;
