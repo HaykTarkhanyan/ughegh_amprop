@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ուղեղ Ամպրոպ - video tracker</title>
+<style>
+  :root { --ink: #1d1d1f; --muted: #6b6f76; --line: #e2e2e5; --bg: #f5f5f7; --blue: #0033A0; --red: #D90012; --orange: #F2A800; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 17px; margin: 0 8px 0 0; }
+  .tabs button { border: 0; background: none; padding: 6px 10px; font: inherit; cursor: pointer; border-bottom: 2px solid transparent; }
+  .tabs button.on { border-color: var(--blue); color: var(--blue); font-weight: 600; }
+  #meta { color: var(--muted); margin-left: auto; }
+  button { font: inherit; cursor: pointer; }
+  .btn { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 5px 10px; }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .primary { background: var(--blue); color: #fff; border: 1px solid var(--blue); border-radius: 6px; padding: 6px 14px; }
+  .danger { color: var(--red); border: 1px solid var(--red); background: #fff; border-radius: 6px; padding: 6px 10px; }
+  #err { display: none; margin: 10px 16px 0; padding: 10px 12px; border: 1px solid var(--red); background: #fff1f1; color: #8a0010; border-radius: 6px; white-space: pre-wrap; }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #1d1d1f; color: #fff; padding: 8px 14px; border-radius: 6px; display: none; }
+  main { padding: 12px 16px 40px; }
+  #board { display: grid; grid-template-columns: repeat(6, minmax(230px, 1fr)); gap: 12px; overflow-x: auto; align-items: start; }
+  .col { background: #ebebef; border-radius: 8px; padding: 8px; border-top: 4px solid #9aa0a6; }
+  .col.script { border-color: var(--blue); } .col.voiced { border-color: var(--orange); } .col.draft { border-color: #c77700; }
+  .col.final { border-color: #00205f; } .col.live { border-color: var(--red); }
+  .col h2 { font-size: 14px; margin: 2px 4px 8px; display: flex; justify-content: space-between; }
+  .col h2 span { color: var(--muted); font-weight: 400; }
+  .cards { display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 150px); overflow-y: auto; }
+  .add { width: 100%; margin-bottom: 8px; border: 1px dashed #9aa0a6; background: transparent; border-radius: 6px; padding: 5px; }
+  .card { background: #fff; border-radius: 6px; padding: 8px 10px; box-shadow: 0 1px 2px rgba(0,0,0,.08); cursor: pointer; }
+  .card:hover, .card:focus { outline: 2px solid #c8d3ef; }
+  .card .t { font-weight: 600; }
+  .card .k { color: var(--muted); font-size: 12px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .bd { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #eef0f3; color: #3c4043; }
+  .bd.id { background: #e8ecf8; color: var(--blue); } .bd.plan { background: #fff4d6; color: #7a5300; }
+  .bd.p1 { background: var(--red); color: #fff; } .bd.p2 { background: var(--orange); color: #1d1d1f; } .bd.p3 { background: #d5d7db; }
+  .bd.wk { background: #e3f1e6; color: #1e5e2c; } .bd.warn { background: #fff; color: var(--red); border: 1px solid var(--red); }
+  .bd.ok { background: #e8ecf8; color: var(--blue); }
+  .next { margin-top: 5px; font-size: 12px; color: #3c4043; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .chip { font-size: 12px; padding: 1px 7px; border-radius: 4px; text-decoration: none; color: #fff; }
+  .chip.youtube { background: #c4302b; } .chip.facebook { background: #1877f2; } .chip.instagram { background: #c13584; } .chip.tiktok { background: #111; }
+  section h2 { font-size: 16px; margin: 18px 0 8px; }
+  table { border-collapse: collapse; width: 100%; max-width: 1100px; background: #fff; table-layout: fixed; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  td.num, th.num { text-align: right; }
+  td.act { white-space: nowrap; } td.act button { border: 1px solid var(--line); background: #fff; border-radius: 4px; padding: 0 6px; margin-right: 2px; }
+  .st { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #eef0f3; }
+  .st.script { background: #e8ecf8; } .st.voiced, .st.draft { background: #fff4d6; } .st.final { background: #dfe6f5; } .st.live { background: #fde3e5; }
+  td a { color: var(--blue); text-decoration: none; }
+  dialog { border: 0; border-radius: 10px; padding: 0; width: min(560px, 94vw); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  dialog form { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  dialog h3 { margin: 0; font-size: 17px; }
+  dialog label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+  dialog label.inline { flex-direction: row; align-items: center; gap: 6px; color: var(--ink); font-size: 14px; }
+  dialog input:not([type=checkbox]), dialog select, dialog textarea { font: inherit; color: var(--ink); padding: 5px 7px; border: 1px solid #c9ccd1; border-radius: 5px; }
+  .row { display: flex; gap: 10px; } .row label { flex: 1; }
+  .info { font-size: 12px; color: #3c4043; background: var(--bg); border-radius: 6px; padding: 7px 9px; }
+  .info a { color: var(--blue); }
+  .vrow { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  .vrow .lab { width: 210px; } .vrow input { width: 100px; }
+  .btns { display: flex; gap: 8px; align-items: center; } .sp { flex: 1; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ուղեղ Ամպրոպ · tracker</h1>
+  <div class="tabs"><button data-tab="board" class="on">Board</button><button data-tab="release">Release plan</button></div>
+  <span id="meta"></span>
+  <button class="btn" id="reload" title="Read the repo files again">Reload</button>
+  <button class="btn" id="yt">Refresh YouTube views</button>
+</header>
+<div id="err"></div>
+<main>
+  <div id="board"></div>
+  <section id="release" class="hidden">
+    <h2>Release order</h2>
+    <table><colgroup><col style="width:44px"><col><col style="width:110px"><col style="width:150px"><col style="width:26%"><col style="width:96px"></colgroup>
+      <thead><tr><th>#</th><th>Video</th><th>Stage</th><th>Target week</th><th>Next step</th><th></th></tr></thead><tbody id="rel"></tbody></table>
+    <h2>Not in the plan yet</h2>
+    <table><colgroup><col><col style="width:110px"><col style="width:150px"><col style="width:26%"><col style="width:96px"></colgroup>
+      <thead><tr><th>Video or idea</th><th>Stage</th><th>Target week</th><th>Next step</th><th></th></tr></thead><tbody id="rest"></tbody></table>
+    <h2>Live videos</h2>
+    <table><colgroup><col><col style="width:110px"><col style="width:90px"><col style="width:90px"><col style="width:90px"><col style="width:90px"></colgroup>
+      <thead><tr><th>Video</th><th>Published</th><th class="num">YouTube</th><th class="num">Facebook</th><th class="num">Instagram</th><th class="num">TikTok</th></tr></thead><tbody id="live"></tbody></table>
+  </section>
+</main>
+<div id="toast"></div>
+
+<dialog id="dlg"><form method="dialog" id="form">
+  <h3 id="d-title"></h3>
+  <div id="d-info" class="info"></div>
+  <label id="l-title">Title <input name="title" maxlength="200"></label>
+  <label id="l-folder">Folder, once a script exists (lowercase, digits, _) <input name="folder" pattern="[a-z0-9_]+"></label>
+  <div class="row">
+    <label>Priority <select name="priority"><option value="">-</option><option value="1">1 high</option><option value="2">2 normal</option><option value="3">3 low</option></select></label>
+    <label>Target week <input type="week" name="target_week"></label>
+  </div>
+  <label>Next step <input name="next_step" maxlength="300"></label>
+  <label>Notes <textarea name="notes" rows="3"></textarea></label>
+  <label class="inline"><input type="checkbox" name="in_plan"> In the release plan</label>
+  <div id="d-views"></div>
+  <div class="btns"><button type="button" id="d-del" class="danger">Delete idea</button><span class="sp"></span>
+    <button value="cancel" formnovalidate class="btn">Cancel</button><button value="save" class="primary">Save</button></div>
+</form></dialog>
+
+<script>
+const H = { 'Content-Type': 'application/json', 'X-Tracker': '1' };
+const NAMES = { idea: 'Idea', script: 'Script', voiced: 'Voiced', draft: 'Draft video', final: 'Final', live: 'Live' };
+const ABBR = { youtube: 'YT', facebook: 'FB', instagram: 'IG', tiktok: 'TT' };
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const $ = s => document.querySelector(s);
+const f = $('#form'), dlg = $('#dlg');
+let S = null, ALL = [], BY = {}, POS = {}, cur = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function when(s) {   // times shown in local time; a date-only value stays a date
+  if (!s) return '';
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) { const [, m, d] = s.split('-').map(Number); return `${d} ${MON[m - 1]}`; }
+  const t = new Date(s);
+  if (isNaN(t)) return s;
+  const hm = t.toTimeString().slice(0, 5);
+  return t.toDateString() === new Date().toDateString() ? hm : `${t.getDate()} ${MON[t.getMonth()]} ${hm}`;
+}
+function weekLabel(w) {
+  if (!w) return '';
+  const [y, n] = w.split('-W').map(Number);
+  const jan4 = new Date(y, 0, 4), mon = new Date(y, 0, 4 - ((jan4.getDay() + 6) % 7) + (n - 1) * 7);
+  return `wk ${n} (${mon.getDate()} ${MON[mon.getMonth()]})`;
+}
+const len = s => s ? `~${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: 'POST', headers: H, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));
+  if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
+  return j;
+}
+function fail(e) { console.error(e); const b = $('#err'); b.textContent = 'Error: ' + e.message; b.style.display = 'block'; }
+function toast(t) { const x = $('#toast'); x.textContent = t; x.style.display = 'block'; setTimeout(() => x.style.display = 'none', 2500); }
+async function load() { try { S = await api('/api/state'); $('#err').style.display = 'none'; render(); } catch (e) { fail(e); } }
+async function savePlan(mutate) {
+  const plan = structuredClone(S.plan);
+  mutate(plan);
+  try { S = await api('/api/plan', { base: S.plan_hash, plan }); $('#err').style.display = 'none'; render(); toast('Saved'); }
+  catch (e) { fail(e); }
+}
+
+const PLANF = ['priority', 'target_week', 'next_step', 'notes'];
+function build() {   // episodes from the files, plus ideas that have no script yet
+  const scripted = new Set(S.episodes.map(e => e.key)), ideaOf = {};
+  S.plan.ideas.forEach(i => { if (i.folder) ideaOf[i.folder] = i; });
+  ALL = S.episodes.map(e => {
+    const idea = ideaOf[e.key] || null, p = {};
+    if (idea) PLANF.forEach(k => { if (idea[k] != null) p[k] = idea[k]; });
+    return { ...e, kind: 'episode', idea, p: Object.assign(p, S.plan.videos[e.key] || {}) };
+  });
+  S.plan.ideas.filter(i => !(i.folder && scripted.has(i.folder)))
+    .forEach(i => ALL.push({ key: i.id, kind: 'idea', title: i.title, stage: 'idea', idea: i, p: i }));
+  BY = Object.fromEntries(ALL.map(i => [i.key, i]));
+  POS = {};
+  S.plan.release.forEach((k, n) => { const it = resolve(k); if (it) POS[it.key] = n + 1; });
+}
+function resolve(k) {   // an idea whose folder now has a script shows as that episode
+  if (BY[k]) return BY[k];
+  const i = S.plan.ideas.find(x => x.id === k);
+  return i && i.folder && BY[i.folder] ? BY[i.folder] : null;
+}
+const aliases = it => new Set([it.key, ...(it.idea ? [it.idea.id] : [])]);
+
+function card(it) {
+  const b = [];
+  if (it.idea) b.push(`<span class="bd id">${esc(it.idea.id)}</span>`);
+  if (POS[it.key]) b.push(`<span class="bd plan">#${POS[it.key]} in plan</span>`);
+  if (it.p.priority) b.push(`<span class="bd p${it.p.priority}">P${it.p.priority}</span>`);
+  if (it.p.target_week) b.push(`<span class="bd wk">${weekLabel(it.p.target_week)}</span>`);
+  if (it.kind === 'episode') {
+    b.push(`<span class="bd">${it.layout === 'landscape' ? '16:9' : '9:16'}</span>`);
+    if (it.planned_s) b.push(`<span class="bd">${len(it.planned_s)}</span>`);
+  }
+  if (it.voice_outdated) b.push('<span class="bd warn" title="the script changed after the voice was made">voice outdated</span>');
+  if (it.approved) b.push('<span class="bd ok">approved</span>');
+  let chips = '';
+  if (it.stage === 'live') chips = '<div class="chips">' + S.platforms.filter(p => it.published[p]).map(p => {
+    const v = (S.views[it.key] || {})[p];
+    const tip = v ? `${p}: ${v.views} views, ${when(v.at)} (${v.source})` : `${p}: no count yet`;
+    return `<a class="chip ${p}" href="${esc(it.published[p].url)}" target="_blank" rel="noopener" title="${esc(tip)}">${ABBR[p]} ${v ? v.views.toLocaleString('en') : '?'}</a>`;
+  }).join('') + '</div>';
+  const k = it.kind === 'episode' ? `<div class="k">${esc(it.key)}</div>` : '';
+  const next = it.p.next_step ? `<div class="next">Next: ${esc(it.p.next_step)}</div>` : '';
+  return `<div class="card" data-key="${esc(it.key)}" tabindex="0"><div class="t">${esc(it.title)}</div>${k}<div class="badges">${b.join('')}</div>${next}${chips}</div>`;
+}
+const order = (a, b) => (POS[a.key] || 999) - (POS[b.key] || 999) || (a.p.priority || 9) - (b.p.priority || 9) || a.title.localeCompare(b.title);
+
+function render() {
+  build();
+  $('#meta').textContent = `Files read ${when(S.generated)} · YouTube views ${S.youtube_refreshed ? when(S.youtube_refreshed) : 'never refreshed'}`;
+  $('#board').innerHTML = S.stages.map(st => {
+    const list = ALL.filter(i => i.stage === st).sort(order);
+    const add = st === 'idea' ? '<button class="add" data-act="new-idea">+ Add idea</button>' : '';
+    return `<div class="col ${st}"><h2>${NAMES[st]} <span>${list.length}</span></h2>${add}<div class="cards">${list.map(card).join('')}</div></div>`;
+  }).join('');
+  const stage = it => `<span class="st ${it.stage}">${NAMES[it.stage]}</span>`;
+  const link = it => `<a href="#" data-open="${esc(it.key)}">${esc(it.title)}</a>${it.idea ? ` <span class="bd id">${esc(it.idea.id)}</span>` : ''}`;
+  const n = S.plan.release.length;
+  $('#rel').innerHTML = S.plan.release.map((k, i) => {
+    const it = resolve(k);
+    if (!it) return `<tr><td>${i + 1}</td><td colspan="4">unknown item ${esc(k)}</td><td class="act"><button data-act="drop" data-i="${i}">✕</button></td></tr>`;
+    return `<tr><td>${i + 1}</td><td>${link(it)}</td><td>${stage(it)}</td><td>${weekLabel(it.p.target_week)}</td><td>${esc(it.p.next_step || '')}</td>
+      <td class="act"><button data-act="up" data-i="${i}" ${i ? '' : 'disabled'} title="Earlier">▲</button><button data-act="down" data-i="${i}" ${i < n - 1 ? '' : 'disabled'} title="Later">▼</button><button data-act="drop" data-i="${i}" title="Remove from the plan">✕</button></td></tr>`;
+  }).join('') || '<tr><td colspan="6">Nothing planned yet.</td></tr>';
+  const rank = { final: 0, draft: 1, voiced: 2, script: 3, idea: 4 };
+  const rest = ALL.filter(i => !POS[i.key] && i.stage !== 'live').sort((a, b) => rank[a.stage] - rank[b.stage] || order(a, b));
+  $('#rest').innerHTML = rest.map(it => `<tr><td>${link(it)}</td><td>${stage(it)}</td><td>${weekLabel(it.p.target_week)}</td><td>${esc(it.p.next_step || '')}</td>
+      <td class="act"><button data-act="plan-add" data-key="${esc(it.key)}">Add to plan</button></td></tr>`).join('') || '<tr><td colspan="5">Everything is in the plan.</td></tr>';
+  $('#live').innerHTML = ALL.filter(i => i.stage === 'live').map(it => {
+    const first = Object.values(it.published).map(p => p.at).filter(Boolean).sort()[0];
+    const cells = S.platforms.map(p => {
+      const v = (S.views[it.key] || {})[p];
+      if (!it.published[p]) return '<td class="num">-</td>';
+      return `<td class="num" title="${v ? esc(when(v.at) + ', ' + v.source) : 'no count yet'}"><a href="${esc(it.published[p].url)}" target="_blank" rel="noopener">${v ? v.views.toLocaleString('en') : '?'}</a></td>`;
+    }).join('');
+    return `<tr><td>${link(it)}</td><td>${when(first)}</td>${cells}</tr>`;
+  }).join('') || '<tr><td colspan="6">Nothing live yet.</td></tr>';
+}
+
+function viewsBlock(it) {
+  if (!it || it.stage !== 'live') return '';
+  return '<div class="info"><b>Views</b> (YouTube also comes from "Refresh YouTube views")' + S.platforms.filter(p => it.published[p]).map(p => {
+    const v = (S.views[it.key] || {})[p];
+    return `<div class="vrow"><span class="lab">${p}: ${v ? `${v.views.toLocaleString('en')} (${when(v.at)}, ${v.source})` : 'no count yet'}</span>
+      <input type="number" min="0" step="1" data-vin="${p}" placeholder="count now"><button type="button" class="btn" data-act="views" data-p="${p}">Add</button></div>`;
+  }).join('') + '</div>';
+}
+function openEditor(it) {
+  cur = it;
+  const isIdea = !it || it.kind === 'idea';
+  $('#d-title').textContent = it ? it.title : 'New idea';
+  let info = '';
+  if (it && it.kind === 'episode') {
+    info = `<div>${esc(it.key)} · ${NAMES[it.stage]}${it.idea ? ' · idea ' + esc(it.idea.id) : ''} · ${it.beats} beats ${len(it.planned_s)}</div>`;
+    if (it.draft) info += `<div>Draft: ${esc(it.draft)} (${when(it.draft_at)})</div>`;
+    if (it.final) info += `<div>Final: ${esc(it.final)}</div>`;
+    S.platforms.filter(p => it.published[p]).forEach(p => {
+      info += `<div><a href="${esc(it.published[p].url)}" target="_blank" rel="noopener">${p}</a>, published ${when(it.published[p].at)}</div>`;
+    });
+  } else if (it) info = `<div>Idea ${esc(it.key)}${it.idea.folder ? ' · folder ' + esc(it.idea.folder) + ' (no script yet)' : ''}</div>`;
+  $('#d-info').innerHTML = info;
+  $('#d-info').classList.toggle('hidden', !info);
+  $('#l-title').classList.toggle('hidden', !isIdea);
+  $('#l-folder').classList.toggle('hidden', !isIdea);
+  $('#d-del').classList.toggle('hidden', !(it && it.kind === 'idea'));
+  f.title.required = isIdea;
+  const p = it ? it.p : {};
+  f.title.value = isIdea && it ? it.title : '';
+  f.folder.value = isIdea && it ? (it.idea.folder || '') : '';
+  f.priority.value = p.priority || '';
+  f.target_week.value = p.target_week || '';
+  f.next_step.value = p.next_step || '';
+  f.notes.value = p.notes || '';
+  f.in_plan.checked = !!(it && POS[it.key]);
+  $('#d-views').innerHTML = viewsBlock(it);
+  dlg.returnValue = '';
+  dlg.showModal();
+}
+function clean(o) { Object.keys(o).forEach(k => { if (o[k] === '' || o[k] == null) delete o[k]; }); return o; }
+function applyEdit() {
+  const vals = clean({ priority: f.priority.value ? Number(f.priority.value) : null, target_week: f.target_week.value,
+    next_step: f.next_step.value.trim(), notes: f.notes.value.trim() });
+  const inPlan = f.in_plan.checked, it = cur;
+  savePlan(plan => {
+    let key, names;
+    if (!it) {
+      const used = plan.ideas.map(i => /^N(\d+)$/.exec(i.id)).filter(Boolean).map(m => +m[1]);
+      key = 'N' + (1 + Math.max(0, ...used));
+      plan.ideas.push(clean({ id: key, title: f.title.value.trim(), folder: f.folder.value.trim(), ...vals }));
+      names = new Set([key]);
+    } else if (it.kind === 'idea') {
+      const i = plan.ideas.find(x => x.id === it.key);
+      ['folder', ...PLANF].forEach(k => delete i[k]);
+      Object.assign(i, clean({ title: f.title.value.trim(), folder: f.folder.value.trim(), ...vals }));
+      key = it.key; names = aliases(it);
+    } else {
+      if (Object.keys(vals).length) plan.videos[it.key] = vals; else delete plan.videos[it.key];
+      if (it.idea) { const i = plan.ideas.find(x => x.id === it.idea.id); if (i) PLANF.forEach(k => delete i[k]); }
+      key = it.key; names = aliases(it);
+    }
+    const present = plan.release.some(k => names.has(k));
+    if (inPlan && !present) plan.release.push(key);
+    if (!inPlan && present) plan.release = plan.release.filter(k => !names.has(k));
+  });
+}
+dlg.addEventListener('close', () => { if (dlg.returnValue === 'save') applyEdit(); });
+
+document.addEventListener('click', async ev => {
+  const t = ev.target.closest('[data-act], [data-open], [data-tab], .card');
+  if (!t || ev.target.closest('a.chip')) return;
+  if (t.dataset.tab) {
+    document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b === t));
+    $('#board').classList.toggle('hidden', t.dataset.tab !== 'board');
+    $('#release').classList.toggle('hidden', t.dataset.tab !== 'release');
+    return;
+  }
+  if (t.dataset.open) { ev.preventDefault(); return openEditor(BY[t.dataset.open]); }
+  if (t.classList.contains('card')) return openEditor(BY[t.dataset.key]);
+  const act = t.dataset.act, i = Number(t.dataset.i);
+  if (act === 'new-idea') return openEditor(null);
+  if (act === 'up' || act === 'down') {
+    const j = act === 'up' ? i - 1 : i + 1;
+    return savePlan(p => { [p.release[i], p.release[j]] = [p.release[j], p.release[i]]; });
+  }
+  if (act === 'drop') return savePlan(p => { p.release.splice(i, 1); });
+  if (act === 'plan-add') return savePlan(p => { p.release.push(t.dataset.key); });
+  if (act === 'views') {
+    const p = t.dataset.p, inp = dlg.querySelector(`[data-vin="${p}"]`), n = Number(inp.value);
+    if (inp.value === '' || !Number.isInteger(n) || n < 0) return fail(new Error('Type a whole number of views first'));
+    try {
+      S = await api('/api/views', { key: cur.key, platform: p, views: n });
+      render(); cur = BY[cur.key]; $('#d-views').innerHTML = viewsBlock(cur); toast(`${p} views saved`);
+    } catch (e) { fail(e); }
+  }
+});
+$('#d-del').addEventListener('click', () => {
+  if (!cur || !confirm(`Delete idea ${cur.key} "${cur.title}"?`)) return;
+  const id = cur.key;
+  dlg.close();
+  savePlan(p => { p.ideas = p.ideas.filter(i => i.id !== id); p.release = p.release.filter(k => k !== id); });
+});
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.classList?.contains('card')) openEditor(BY[ev.target.dataset.key]); });
+$('#reload').addEventListener('click', load);
+$('#yt').addEventListener('click', async ev => {
+  const b = ev.currentTarget;
+  b.disabled = true;
+  try { S = await api('/api/youtube', {}); $('#err').style.display = 'none'; render(); toast('YouTube views updated'); }
+  catch (e) { fail(e); }
+  finally { b.disabled = false; }
+});
+window.addEventListener('focus', () => { if (!dlg.open) load(); });   // pick up files changed while away
+load();
+</script>
+</body>
+</html>

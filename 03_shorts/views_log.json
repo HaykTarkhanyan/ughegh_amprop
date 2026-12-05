@@ -1,0 +1,82 @@
+{
+ "entries": [
+  {
+   "at": "2026-12-05",
+   "key": "zero_knowledge",
+   "platform": "youtube",
+   "views": 4,
+   "source": "hand",
+   "note": "stats check about 1-2 h after posting"
+  },
+  {
+   "at": "2026-12-05",
+   "key": "zero_knowledge",
+   "platform": "facebook",
+   "views": 21,
+   "source": "hand",
+   "note": "stats check about 1-2 h after posting"
+  },
+  {
+   "at": "2026-12-05",
+   "key": "zero_knowledge",
+   "platform": "instagram",
+   "views": 92,
+   "source": "hand",
+   "note": "stats check about 1-2 h after posting"
+  },
+  {
+   "at": "2026-12-05",
+   "key": "zero_knowledge",
+   "platform": "tiktok",
+   "views": 21,
+   "source": "hand",
+   "note": "stats check about 1-2 h after posting"
+  },
+  {
+   "at": "2026-12-05",
+   "key": "zero_knowledge_short",
+   "platform": "youtube",
+   "views": 144,
+   "source": "hand",
+   "note": "stats check about 1-2 h after posting"
+  },
+  {
+   "at": "2026-12-05",
+   "key": "zero_knowledge_short",
+   "platform": "facebook",
+   "views": 2,
+   "source": "hand",
+   "note": "stats check about 1-2 h after posting"
+  },
+  {
+   "at": "2026-12-05",
+   "key": "zero_knowledge_short",
+   "platform": "instagram",
+   "views": 93,
+   "source": "hand",
+   "note": "stats check about 1-2 h after posting"
+  },
+  {
+   "at": "2026-12-05",
+   "key": "zero_knowledge_short",
+   "platform": "tiktok",
+   "views": 47,
+   "source": "hand",
+   "note": "stats check about 1-2 h after posting"
+  },
+  {
+   "at": "2026-12-05T20:10",
+   "key": "zero_knowledge",
+   "platform": "youtube",
+   "views": 4,
+   "source": "youtube api"
+  },
+  {
+   "at": "2026-12-05T20:10",
+   "key": "zero_knowledge_short",
+   "platform": "youtube",
+   "views": 204,
+   "source": "youtube api"
+  }
+ ]
+}

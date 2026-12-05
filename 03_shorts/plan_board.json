@@ -1,0 +1,221 @@
+{
+ "ideas": [
+  {
+   "id": "C1",
+   "title": "Small places at both extremes"
+  },
+  {
+   "id": "C2",
+   "title": "London's V-1 bombs",
+   "folder": "london_bombs"
+  },
+  {
+   "id": "C3",
+   "title": "Monty Hall",
+   "folder": "monty_hall"
+  },
+  {
+   "id": "C4",
+   "title": "The anchoring wheel",
+   "folder": "anchoring_wheel"
+  },
+  {
+   "id": "C5",
+   "title": "Leap years",
+   "folder": "leap_years"
+  },
+  {
+   "id": "C6",
+   "title": "Why the sky is blue"
+  },
+  {
+   "id": "T1",
+   "title": "The birthday paradox"
+  },
+  {
+   "id": "T5",
+   "title": "The chocolate weight-loss hoax"
+  },
+  {
+   "id": "T13",
+   "title": "Hanoi's rats and the cobra effect"
+  },
+  {
+   "id": "W3",
+   "title": "Seasons come from the tilt"
+  },
+  {
+   "id": "W6",
+   "title": "Why you cannot tickle yourself"
+  },
+  {
+   "id": "B1",
+   "title": "Goosebumps"
+  },
+  {
+   "id": "B2",
+   "title": "Wrinkled fingers"
+  },
+  {
+   "id": "B4",
+   "title": "Time speeds up with age"
+  },
+  {
+   "id": "S1",
+   "title": "The dark night sky"
+  },
+  {
+   "id": "P2",
+   "title": "Do mirrors flip left and right"
+  },
+  {
+   "id": "P4",
+   "title": "How a microwave heats",
+   "folder": "microwave"
+  },
+  {
+   "id": "I1",
+   "title": "GPS needs Einstein",
+   "folder": "gps_einstein"
+  },
+  {
+   "id": "I3",
+   "title": "A torn QR code still works"
+  },
+  {
+   "id": "I4",
+   "title": "Batteries in the cold"
+  },
+  {
+   "id": "I6",
+   "title": "Noise-cancelling headphones"
+  },
+  {
+   "id": "L1",
+   "title": "Why \"mama\" sounds alike"
+  },
+  {
+   "id": "L4",
+   "title": "Right-to-left scripts"
+  },
+  {
+   "id": "F3",
+   "title": "Honey never goes bad"
+  },
+  {
+   "id": "A1",
+   "title": "The Mona Lisa's theft"
+  },
+  {
+   "id": "A3",
+   "title": "Earworms"
+  },
+  {
+   "id": "A5",
+   "title": "12 notes in an octave"
+  },
+  {
+   "id": "X2",
+   "title": "Folding paper"
+  },
+  {
+   "id": "X4",
+   "title": "Six degrees of separation"
+  },
+  {
+   "id": "K2",
+   "title": "The Areni-1 shoe",
+   "folder": "areni_shoe"
+  },
+  {
+   "id": "K3",
+   "title": "The Areni-1 winery"
+  },
+  {
+   "id": "I10",
+   "title": "How a phone reads a fingerprint"
+  },
+  {
+   "id": "I12",
+   "title": "How sites store passwords without knowing them"
+  },
+  {
+   "id": "O2",
+   "title": "Faces in sockets and clouds"
+  },
+  {
+   "id": "O5",
+   "title": "Two squares of the same grey"
+  },
+  {
+   "id": "X13",
+   "title": "How a computer makes a random number"
+  },
+  {
+   "id": "U2",
+   "title": "Why forecasts stop at about 10 days"
+  },
+  {
+   "id": "Q3",
+   "title": "Why planes leave white trails"
+  },
+  {
+   "id": "Z1",
+   "title": "Why CAPTCHAs ask for traffic lights"
+  },
+  {
+   "id": "M8",
+   "title": "The card digit that checks the others"
+  },
+  {
+   "id": "CX11",
+   "title": "The blind spot",
+   "folder": "blind_spot"
+  },
+  {
+   "id": "CX40",
+   "title": "How ships climb a hill (locks and ship lifts)"
+  },
+  {
+   "id": "CX42",
+   "title": "Why a computer gets 0.1 + 0.2 wrong"
+  },
+  {
+   "id": "CX43",
+   "title": "Delete does not erase a file"
+  },
+  {
+   "id": "CX47",
+   "title": "The one-sided surface (Möbius strip)"
+  },
+  {
+   "id": "CX75",
+   "title": "The theremin, played without touching"
+  }
+ ],
+ "videos": {},
+ "release": [
+  "own_voice",
+  "decoy_popcorn",
+  "bayes_test",
+  "map_projection",
+  "friendship",
+  "painted_statues",
+  "petrov",
+  "mashtots",
+  "english_spelling",
+  "crypto_paint",
+  "crypto_long",
+  "yawning",
+  "week_seven",
+  "regression",
+  "dmanisi",
+  "ikea_effect",
+  "kids_tv",
+  "simpson",
+  "minute_60",
+  "luggage_wheels",
+  "waiting",
+  "qwerty"
+ ]
+}

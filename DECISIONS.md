@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 37. Video tracker: a tiny local app (Python standard library) that reads progress from the files and stores only the plan
+
+- **Date / status:** 2026-12-05, active
+- **Decision:** `03_shorts/tools/tracker.py` serves a board (Idea > Script > Voiced > Draft video > Final > Live) and a release plan on 127.0.0.1:8790. Stages are worked out from the files on every load (`beats.hy.json`, `audio/manifest.json`, `render/out/drafts/<folder>/*_draft.mp4`, the `publish.json` video file, `published.json`); only the plan (ideas, priority, target week, next step, notes, release order) is stored, in `03_shorts/plan_board.json`, and view counts in `03_shorts/views_log.json` (YouTube from the Data API, the rest typed in). No framework, no database.
+- **Why:** Hayk, Q53 "Tiny local app", Q54 all four contents (stages, links, views, backlog + plan), Q55 "Board + release list". The hand-kept index `episodes.json` had gone stale (zero-knowledge listed as "script waiting for review" while live on four platforms; 11 newer folders missing), so a stored stage would drift the same way; derived stages cannot. The plan file is versioned with git and editable by Claude too; each save carries the hash of the file it started from, so a concurrent edit is refused (409) instead of overwritten. The "Approved" column of the mock-up became a badge: since #28 scripts are reviewed as draft videos, not approved first.
+- **Alternatives rejected:** a generated read-only page with edits by telling Claude (no direct editing); an editable page in localStorage with a JSON download (two copies of the truth); a web framework or database (more than a one-user local tool needs); kachayt for the plan (splits the plan from the progress).
+- **What would change this:** wanting it on the phone or for a second person (then a hosted app or kachayt); Facebook / Instagram view counts worth automating (needs `read_insights` / `instagram_manage_insights` on the Meta app); the plan file growing past what one JSON file edits comfortably.
+
 ## 36. Posting goes through the official APIs (YouTube, Facebook, Instagram); TikTok by Hayk in his own browser; the browser co-pilot no longer presses the final button
 
 - **Date / status:** 2026-12-05, active; tightens #27 (the supervised co-pilot) after the zero-knowledge launch
