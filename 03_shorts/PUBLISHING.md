@@ -115,6 +115,26 @@ which `ugheghamprop` satisfies.
   to `ugheghamprop` / «Ուղեղ Ամպրոպ», logo, bio, links. Stays a Personal account (DECISIONS #34).
 - **LinkedIn:** no Page for the channel (DECISIONS #35); Hayk shares selected videos from his own profile.
 
+## Published videos
+
+- **Zero-knowledge proofs, long video (YouTube, uploaded 2026-12-05 15:34 CET, public 15:45):**
+  https://youtu.be/rNuMDW--NIo. Unlisted first (Q43), made public once YouTube's checks passed (Hayk: "once all good
+  make public"). Uploaded by Claude in YouTube Studio (Playwright):
+  `publish.py` has no YouTube OAuth client or token yet (`publish.py check`). Title and description exactly as
+  `publish.py` builds them (`text_for`; drafts approved by Hayk, Q42): 10 chapters, 7 source links, hashtags.
+  Thumbnail `render/out/thumbnails/zero_knowledge/thumb_3_gossip.jpg` («Գիտեմ, բայց չեմ ասի», Hayk's pick). Not made
+  for kids, no paid promotion, AI use "Yes" (the TTS narrator; Q31: every TTS video is labelled), category Education,
+  video language Armenian, remixing left at the default. YouTube's initial check: no issues. Recorded in
+  `zero_knowledge/published.json`.
+- **Zero-knowledge proofs, Short (YouTube, uploaded 2026-12-05 15:35 CET, public 15:44):**
+  https://youtube.com/shorts/GjzwYAUwfsg; Related video = the long one (it can be set during the upload: Video
+  elements > Related video; no need to wait for the edit page), description links the long video («Երկար
+  տեսանյութը՝ ...»), same settings as the long video. Kept private while YouTube's check ran (about 9 minutes; Studio
+  warns that publishing during the check "may be limited or removed"), then public. Checked logged out: both play,
+  the Short shows the AI label and the ▶ link chip to the long video, the long video shows the AI label and its
+  chapters. Recorded in `zero_knowledge_short/published.json`.
+- Not posted yet: Facebook, Instagram, TikTok.
+
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 
 1. A dedicated channel email with two-step login (its address and passwords go into `key_info.toml`, never into this
