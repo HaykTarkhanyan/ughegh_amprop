@@ -29,3 +29,6 @@ node_modules/
 03_shorts/*/audio/recording.wav
 03_shorts/zero_knowledge_short/audio/*.wav
 03_shorts/*/audio/*.wav
+
+# Playwright MCP screenshots, page snapshots and downloads (may hold personal data or secrets)
+.playwright-mcp/
