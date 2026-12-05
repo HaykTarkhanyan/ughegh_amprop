@@ -1,4 +1,4 @@
-// Parked 9:16 draft. Qualitative water illustration -> microphone -> coping with a missed word.
+// Parked 9:16 draft. Qualitative water illustration -> microphone -> coping with a missed word -> one small step (toast).
 // Repetition can soften fear; one caveat locates confidence in coping and learning to continue.
 // No empirical utility/fear scale, failure counter, or promise that each mistake hurts less.
 // Import paths are for its eventual home in render/src/series/. No live timeline exists yet.
@@ -108,8 +108,8 @@ const Water: React.FC<{ m: Moments }> = ({ m }) => {
   const starts = [m.first, m.next, m.sated];
   return (
     <Backdrop>
-      <Source text={t < m.source ? "Սաքեր և ուրիշներ, 2014" : "Սարգսյան, Սարգսյան, 2017, էջ 63"} />
-      <Tag text={<>Նվազող սահմանային<br />օգտակարության օրենք</>} x={540} y={265} size={44} opacity={name} />
+      <Source text={t < m.source ? "Սաքեր և ուրիշներ, 2014" : "Խաչատրյան, 2007, էջ 197"} />
+      <Tag text={<>Նվազող<br />օգտակարության օրենք</>} x={540} y={265} size={44} opacity={name} />
       <Canvas>
         {[280, 540, 800].map((x, i) => (
           <React.Fragment key={x}>
@@ -166,74 +166,38 @@ const Speaking: React.FC<{ m: Moments }> = ({ m }) => {
   );
 };
 
-// Scene 3: a familiar toast -> one friend's rehearsal -> inspect prediction and outcome.
-const Rehearsal: React.FC<{ m: Moments }> = ({ m }) => {
-  const t = useT();
-  const friend = ramp(t, m.friend, 0.8);
-  const predict = ramp(t, m.predict, 0.5);
-  const outcome = ramp(t, m.outcome, 0.5);
-  const mistake = ramp(t, m.mistake, 0.4);
-  const continued = ramp(t, m.continued, 0.9);
-  const note = ramp(t, m.helped, 0.7);
-  const reuse = ramp(t, m.repeat, Math.max(0.1, Math.min(0.9, m.end - m.repeat - 0.03)));
-  return (
-    <Backdrop>
-      <Source text="Քրասք և ուրիշներ, 2014" />
-      <Tag text="Ի՞նչ կլինի, ի՞նչ եղավ" x={540} y={285} size={44} opacity={predict * (1 - note)} />
-      <Tag text="Ի՞նչն օգնեց շարունակել" x={540} y={285} size={44} opacity={note} />
-      <Canvas>
-        <g opacity={1 - friend}>
-          <rect x={180} y={835} width={720} height={55} rx={22} fill={C.panel} stroke={C.grey} strokeWidth={5} />
-          <path d="M 230 890 V 1005 M 850 890 V 1005" stroke={C.grey} strokeWidth={12} />
-          {[330, 540, 750].map((x) => <ellipse key={x} cx={x} cy={846} rx={50} ry={12} fill="none" stroke={C.ink} strokeWidth={4} />)}
-          <g opacity={ramp(t, m.toast, 0.4)} transform={`translate(660 ${700 - 12 * gesture(t, m.toast)})`}>
-            <path d="M -35 -20 Q -40 55 0 55 Q 40 55 35 -20 Z M 0 55 V 105 M -25 105 H 25" fill={C.panel} stroke={C.ink} strokeWidth={5} />
-          </g>
-        </g>
-        <Speaker x={340} y={650} t={t} scale={0.9} worry={0.85} speaking={0.6} />
-        <g opacity={friend}><Speaker x={785} y={690} t={t} scale={0.72} speaking={0.2} /></g>
-        <SpeechPath x={230} y={370} t={t} missing={mistake} repair={continued} on={friend} />
-        <g opacity={gesture(t, m.continued)} fill="none" stroke={C.blue} strokeWidth={4} strokeLinecap="round">
-          <path d="M 382 680 Q 415 665 428 683 M 385 694 Q 420 691 431 710" />
-        </g>
-        <g transform="translate(160 870)" opacity={predict}>
-          <rect width={760} height={190} rx={20} fill={C.panel} stroke={C.grey} strokeWidth={4} />
-          <path d="M 380 20 V 170" stroke={C.grey} strokeWidth={3} />
-          <path d="M 50 125 L 80 100 L 110 130 L 140 95 L 175 130 L 205 105 L 240 125" fill="none" stroke={C.red} strokeWidth={6} strokeLinecap="round" />
-          <g opacity={outcome}>
-            <path d="M 425 120 H 510 M 580 120 H 710" fill="none" stroke={C.ink} strokeWidth={6} strokeLinecap="round" />
-            <path d="M 510 120 Q 545 175 580 120" fill="none" stroke={C.orange} strokeWidth={7} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - continued} />
-            <ellipse cx={545} cy={132} rx={65} ry={40} fill="none" stroke={C.orange} strokeWidth={4} pathLength={1} strokeDasharray={1} strokeDashoffset={1 - note} />
-          </g>
-        </g>
-        <g transform={`translate(${lerp(705, 575, reuse)} ${lerp(1000, 755, reuse)}) rotate(${-20 + 20 * reuse})`} opacity={note}>
-          <path d="M -30 20 L 30 -40 L 43 -27 L -17 33 L -36 39 Z" fill={C.orange} stroke={C.ink} strokeWidth={3} />
-        </g>
-      </Canvas>
-      <Tag text="սպասում" x={350} y={915} width={330} size={32} color={C.dim} opacity={predict} />
-      <Tag text="ի՞նչ եղավ" x={730} y={915} width={330} size={32} color={C.ink} opacity={outcome} />
-      <Example />
-    </Backdrop>
-  );
-};
-
-// All animated time clamps before the narration ends; the end tail is completely static.
+// Scene 3 (close): the closing line with one small step, then the toast example: tell it to one friend first
+// (owner, 2026-12-05: no practice routine, keep the toast). All animated time clamps before the narration ends; the
+// end tail is completely static.
 const Close: React.FC<{ m: Moments }> = ({ m }) => {
   const t = useT();
   const still = Math.min(t, m.freeze);
-  const step = ramp(still, m.step, Math.max(0.2, m.freeze - m.step - 0.1), easeInOut);
+  const step = ramp(still, m.step, Math.max(0.2, m.toast - m.step - 0.5), easeInOut);
+  const toast = ramp(still, m.toast - 0.2, 0.6);
+  const friend = ramp(still, m.friend, 0.8);
   return (
     <Backdrop>
       <Tag text="Ընտրի՛ր մի փոքր քայլ" x={540} y={330} size={52} opacity={ramp(still, m.choose, 0.5)} />
       <Canvas>
-        <path d="M 210 970 H 495 V 935 H 850" fill="none" stroke={C.dim} strokeWidth={7} strokeLinejoin="round" />
-        <Speaker x={lerp(330, 455, step)} y={lerp(795, 760, step)} t={still} worry={0.85} speaking={0.2} />
-        <Microphone x={800} y={721} />
-        <g transform={`translate(${lerp(480, 605, step)} ${lerp(835, 800, step)}) rotate(${-8 * (1 - ramp(still, m.today, 0.2))})`}>
-          <rect width={90} height={65} rx={10} fill={C.panel} stroke={C.orange} strokeWidth={4} />
-          <path d="M 15 33 Q 45 70 75 28" fill="none" stroke={C.orange} strokeWidth={5} />
+        <g opacity={1 - toast}>
+          <path d="M 210 970 H 495 V 935 H 850" fill="none" stroke={C.dim} strokeWidth={7} strokeLinejoin="round" />
+          <Speaker x={lerp(330, 455, step)} y={lerp(795, 760, step)} t={still} worry={0.85} speaking={0.2} />
+          <Microphone x={800} y={721} />
+        </g>
+        <g opacity={toast}>
+          <g opacity={1 - friend}>
+            <rect x={180} y={835} width={720} height={55} rx={22} fill={C.panel} stroke={C.grey} strokeWidth={5} />
+            <path d="M 230 890 V 1005 M 850 890 V 1005" stroke={C.grey} strokeWidth={12} />
+            {[330, 540, 750].map((x) => <ellipse key={x} cx={x} cy={846} rx={50} ry={12} fill="none" stroke={C.ink} strokeWidth={4} />)}
+            <g transform={`translate(660 ${700 - 12 * gesture(still, m.toast)})`}>
+              <path d="M -35 -20 Q -40 55 0 55 Q 40 55 35 -20 Z M 0 55 V 105 M -25 105 H 25" fill={C.panel} stroke={C.ink} strokeWidth={5} />
+            </g>
+          </g>
+          <Speaker x={340} y={650} t={still} scale={0.9} worry={0.85} speaking={0.6 * (1 - 0.5 * friend)} />
+          <g opacity={friend}><Speaker x={785} y={690} t={still} scale={0.72} speaking={0.2} /></g>
         </g>
       </Canvas>
+      <div style={{ opacity: toast }}><Example /></div>
     </Backdrop>
   );
 };
@@ -254,15 +218,10 @@ const GROUPS: Group[] = [
       continue: rel(g0, S.at("caveat", "շարունակել")), mistake: rel(g0, S.at("caveat", "մոռացար")),
       pause: rel(g0, S.at("caveat", "կանգ")), finish: rel(g0, S.at("caveat", "ավարտեցիր")), end: rel(g0, S.beat("caveat").end) }} />;
   } },
-  { name: "practice", from: S.beat("practice").start, to: S.slotEnd("practice", TAIL_S), render: () => {
-    const g0 = S.beat("practice").start;
-    return <Rehearsal m={{ toast: rel(g0, S.at("practice", "կենաց")), friend: rel(g0, S.at("practice", "ընկերոջդ")), predict: rel(g0, S.at("practice", "Նախապես")),
-      outcome: rel(g0, S.at("practice", "համեմատի՛ր")), mistake: rel(g0, S.at("practice", "շփոթվեցիր")), continued: rel(g0, S.at("practice", "շարունակեցիր")),
-      helped: rel(g0, S.at("practice", "օգնեց")), repeat: rel(g0, S.at("practice", "կրկնի՛ր")), end: rel(g0, S.beat("practice").end) }} />;
-  } },
   { name: "close", from: S.beat("close").start, to: S.slotEnd("close", TAIL_S), render: () => {
     const g0 = S.beat("close").start;
-    return <Close m={{ choose: rel(g0, S.at("close", "ընտրի՛ր")), step: rel(g0, S.at("close", "քայլ")), today: rel(g0, S.at("close", "այսօր")), freeze: rel(g0, S.beat("close").end) - 0.2 }} />;
+    return <Close m={{ choose: rel(g0, S.at("close", "ընտրի՛ր")), step: rel(g0, S.at("close", "քայլ")), toast: rel(g0, S.at("close", "կենաց")),
+      friend: rel(g0, S.at("close", "ընկերոջդ")), freeze: rel(g0, S.beat("close").end) - 0.2 }} />;
   } },
 ];
 

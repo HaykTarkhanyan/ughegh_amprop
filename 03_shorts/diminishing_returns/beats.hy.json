@@ -8,10 +8,10 @@
   },
   {
     "key": "name",
-    "text": "Տնտեսագիտության մեջ սա կոչվում է նվազող սահմանային օգտակարության օրենք։ Նույնից ավելացնում ես, բայց ամեն հավելումից ավելի քիչ ես ստանում։ Ջրի դեպքում պակասում է հաջորդ բաժակից ստացած հավելյալ հաճույքը։",
-    "screen": "Նվազող սահմանային օգտակարության օրենք",
-    "screen_small": "Սարգսյան, Սարգսյան, 2017, էջ 63",
-    "visual": "Keep the cups. Reveal the attested consumption term once, over two lines, on its spoken name; isolate the extra relief halo on հավելյալ. No second technical label or numeric utility units."
+    "text": "Տնտեսագիտության մեջ սա կոչվում է նվազող օգտակարության օրենք։ Նույնից ավելացնում ես, բայց ամեն հավելումից ավելի քիչ ես ստանում։ Ջրի դեպքում պակասում է հաջորդ բաժակից ստացած հավելյալ հաճույքը։",
+    "screen": "Նվազող օգտակարության օրենք",
+    "screen_small": "Խաչատրյան, 2007, էջ 197",
+    "visual": "Keep the cups. Reveal the term (owner's choice, B1: «նվազող օգտակարության օրենք», attested in Khachatryan 2007) once, over two lines, on its spoken name; isolate the extra relief halo on հավելյալ. No second technical label or numeric utility units."
   },
   {
     "key": "fear",
@@ -28,16 +28,9 @@
     "visual": "The only caveat. Continue the same speaker scene: imagined catastrophe moves aside; the actual speech path loses a segment, pauses, and gains an orange route past the mistake. Confidence attaches to completing the task. No failure tally, crossed-out pile or second warning card."
   },
   {
-    "key": "practice",
-    "text": "Օրինակ՝ ընտանեկան սեղանի շուրջ կենաց ասելն է քեզ վախեցնում։ Սկսի՛ր փոքր փորձից՝ նախ ընկերոջդ պատմի՛ր ասելիքդ։ Նախապես գրի՛ր՝ ի՞նչ ես վախենում, որ կլինի։ Գուցե բառերդ մոռանա՞ս ու ասելիքդ կիսատ թողնե՞ս։ Փորձից հետո համեմատի՛ր՝ ի՞նչ եղավ։ Եթե շփոթվեցիր, բայց շարունակեցիր, արդեն սովորելու բան ունես։ Նկատի՛ր՝ ի՞նչն օգնեց շարունակել, ու հաջորդ փորձին դա կրկնի՛ր։",
-    "screen": "Ի՞նչ կլինի, ի՞նչ եղավ",
-    "screen_small": "Քրասք և ուրիշներ, 2014",
-    "visual": "Family-table toast becomes rehearsal with one friend. Notebook prediction and outcome sides reveal on the spoken instructions. A feared unfinished speech is compared with a recovered interruption. Circle what helped and carry that note to the next rehearsal. No imposed pause: this is a task for after viewing."
-  },
-  {
     "key": "close",
-    "text": "Վախդ լրիվ անցնելուն սպասելու փոխարեն ընտրի՛ր մի փոքր քայլ, որ կարող ես փորձել այսօր։",
+    "text": "Վախդ լրիվ անցնելուն սպասելու փոխարեն ընտրի՛ր մի փոքր քայլ, որ կարող ես փորձել այսօր։ Օրինակ՝ եթե ընտանեկան սեղանի շուրջ կենաց ասելն է քեզ վախեցնում, նախ ընկերոջդ պատմի՛ր ասելիքդ։",
     "screen": "Ընտրի՛ր մի փոքր քայլ",
-    "visual": "The same speaker takes a single modest step toward the microphone with the repair note in hand. The small red worry ripple remains. Closing line spoken verbatim; motion settles completely for the end tail."
+    "visual": "The same speaker takes a single modest step toward the microphone; the small red worry ripple remains. On «կենաց» the scene cross-fades to a family table with a raised glass; on «ընկերոջդ» the table fades and one friend appears to listen, tagged «օրինակ». Closing line spoken verbatim; motion settles completely for the end tail."
   }
 ]

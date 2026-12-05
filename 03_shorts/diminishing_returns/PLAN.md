@@ -10,19 +10,17 @@ Water first: as thirst subsides, another equal cup can give less pleasure. Say t
 
 <!-- script:start -->
 
-6 beats, 1,291 characters (1,291 with numbers spelled out): ~89 s of speech, ~1:31 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+5 beats, 1,016 characters (1,016 with numbers spelled out): ~70 s of speech, ~1:12 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. water.** Ջրի առաջին բաժակը՝ ի՜նչ հաճույք։ Ծարավ ես, խմում ես, ու թեթևանում ես։ Հաջորդ բաժակն էլ հաճելի է։ Ծարավդ անցնելուն զուգընթաց նույնքան ջրից արդեն կարող ես պակաս հաճույք ստանալ։
 
-**2. name.** Տնտեսագիտության մեջ սա կոչվում է նվազող սահմանային օգտակարության օրենք։ Նույնից ավելացնում ես, բայց ամեն հավելումից ավելի քիչ ես ստանում։ Ջրի դեպքում պակասում է հաջորդ բաժակից ստացած հավելյալ հաճույքը։
+**2. name.** Տնտեսագիտության մեջ սա կոչվում է նվազող օգտակարության օրենք։ Նույնից ավելացնում ես, բայց ամեն հավելումից ավելի քիչ ես ստանում։ Ջրի դեպքում պակասում է հաջորդ բաժակից ստացած հավելյալ հաճույքը։
 
 **3. fear.** Վախն էլ կարող է կրկնությունից թուլանալ՝ նույն իրավիճակին ավելի մեղմ ես արձագանքում։ Պատկերացրո՛ւ՝ պետք է խոսես լսարանի առաջ։ Մտածում ես՝ բառերս մոռանամ, հետո ի՞նչ եմ անելու։ Հանրության առաջ խոսելու վախի վերաբերյալ փորձերում հոգեբանական օգնությունը, այդ թվում՝ կրկնվող վարժությունները, օգնել են։
 
 **4. caveat.** Բայց վստահություն կարող է տալ ոչ թե անհաջողությունն ինքնին, այլ այն փորձը, որ դժվարությունից հետո էլ կարողացար շարունակել։ Բառերը մոռացար, մի պահ կանգ առար, հետո ասելիքդ ավարտեցիր։
 
-**5. practice.** Օրինակ՝ ընտանեկան սեղանի շուրջ կենաց ասելն է քեզ վախեցնում։ Սկսի՛ր փոքր փորձից՝ նախ ընկերոջդ պատմի՛ր ասելիքդ։ Նախապես գրի՛ր՝ ի՞նչ ես վախենում, որ կլինի։ Գուցե բառերդ մոռանա՞ս ու ասելիքդ կիսատ թողնե՞ս։ Փորձից հետո համեմատի՛ր՝ ի՞նչ եղավ։ Եթե շփոթվեցիր, բայց շարունակեցիր, արդեն սովորելու բան ունես։ Նկատի՛ր՝ ի՞նչն օգնեց շարունակել, ու հաջորդ փորձին դա կրկնի՛ր։
-
-**6. close.** Վախդ լրիվ անցնելուն սպասելու փոխարեն ընտրի՛ր մի փոքր քայլ, որ կարող ես փորձել այսօր։
+**5. close.** Վախդ լրիվ անցնելուն սպասելու փոխարեն ընտրի՛ր մի փոքր քայլ, որ կարող ես փորձել այսօր։ Օրինակ՝ եթե ընտանեկան սեղանի շուրջ կենաց ասելն է քեզ վախեցնում, նախ ընկերոջդ պատմի՛ր ասելիքդ։
 
 <!-- script:end -->
 
@@ -92,7 +90,22 @@ Static font QA with Pillow/FontTools and the actual `NotoSansArmenian-Variable.t
 
 Handoff: component `DiminishingReturns`, exports `DIMINISHING_RETURNS_FPS` and `DIMINISHING_RETURNS_FRAMES`. After the later voice/timeline/sync steps, move the parked file into `render/src/series/` and register portrait 1080 × 1920 using those exports.
 
+## Owner's answers (2026-12-05)
+
+- **B1:** «նվազող օգտակարության օրենք» (Khachatryan 2007, p. 197; style guide A87). The `name` beat, its screen line,
+  the source line and the composition's title use it.
+- **B3:** keep the toast example. **B5:** "no practice part": the `practice` beat (predict, compare, notice what
+  helped) is cut; my reading of the two answers together is that the toast stays as the concrete small step in the
+  `close` beat («Օրինակ՝ եթե ... կենաց ասելն է քեզ վախեցնում, նախ ընկերոջդ պատմի՛ր ասելիքդ։», reworded by Claude from
+  the cut beat's sentences). The composition's Rehearsal scene is gone; Close cross-fades to the table and the friend.
+- **B4:** obsolete («սպասում» was the practice notebook's label). **B6:** «ավելի մեղմ ես արձագանքում» stays.
+- Result: 5 beats, 1,016 characters, ~1:12 (check_scripts clean; check_parked 22 cues, 0 lint errors, tsc clean).
+
 ## Questions for Hayk
+
+- **B2 — Source names:** the surname forms on the source lines: «Սաքեր», «Ռանկին», «Էբրահիմի», «Բանդուրա», «Խաչատրյան».
+
+Earlier wording (answered above, kept for the record):
 
 - **B1 — Terms:** keep the chosen «նվազող սահմանային օգտակարության օրենք», or the attested equivalent «սահմանային օգտակարության նվազման օրենք» (Khachatryan also uses the shorter «նվազող օգտակարության օրենք»)? For the broader production idea, the sources attest «նվազող հատույցի օրենք», «նվազող արտադրողականության [օրենք]», «արտադրողականության նվազման օրենք», «սահմանային արտադրողականության նվազման օրենք» and «փոփոխվող համամասնությունների օրենք» (quotes/context in the fact sheet). None is substituted for the water term. Psychology sources attest «հաբիտուացիա» and «սովորության առաջացում»; neither is needed as a second technical name in this voice. Research establishes usage, not your wording preference.
 - **B2 — Native wording/source names:** review the retained/new surname forms «Սաքեր», «Ռանկին», «Էբրահիմի», «Քրասք». Removed the obsolete questions about «վարժվելու ու սովորելու», «գուցե պակաս ցավեցնի» and «Գրինլոու», which no longer appear.
