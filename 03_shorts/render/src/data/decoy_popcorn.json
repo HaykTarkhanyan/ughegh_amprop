@@ -6,7 +6,7 @@
  "narrator": "gemini-tts",
  "voice": "Sadaltager",
  "model": "gemini-3.8-flash-tts",
- "audio": "narration_20261205-231940-57503cb5.wav",
+ "audio": "narration_20261206-000503-57503cb5.wav",
  "beats": [
   {
    "key": "hook",
@@ -3484,7 +3484,7 @@
   ]
  },
  "build": {
-  "id": "20261205-231940-57503cb5",
+  "id": "20261206-000503-57503cb5",
   "script_sha": "9841793be0417e1308ec129ec71afa4e7bfe75868666bbc9576f113388cb3825",
   "manifest_sha": "47a10196db2dc5340546882000f17e05492bf67cd063ec85cfd9ac2760e1a032",
   "audio_sha": "57503cb57cb7ad2aa349fb52f50a7e6e1309008dab24eca714cc423bb20e99b5",

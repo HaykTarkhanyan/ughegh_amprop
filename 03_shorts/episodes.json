@@ -502,12 +502,12 @@
   "beats": 9,
   "planned_s": 109,
   "script_sha": "7656acfe3656",
-  "approved_sha": null,
+  "approved_sha": "7656acfe3656",
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
   },
-  "status": "script waiting for review"
+  "status": "approved"
  },
  {
   "folder": "zero_knowledge",
