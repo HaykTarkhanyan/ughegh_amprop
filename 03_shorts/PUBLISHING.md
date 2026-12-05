@@ -66,7 +66,9 @@ which `ugheghamprop` satisfies.
   https://www.facebook.com/ugheghamprop (Page id 61596987880899), categories Education + Digital creator (Facebook
   has no "Video creator"), bio in Hayk's words: «Մտքիս որ ինչ-որ թեմա փչում ա Claude Code-ի հետ վիդեո ենք սարքում։
   Հուսամ օգտակար ա :^)». No contact details, location or WhatsApp; no friends invited; Meta marketing emails off.
-  Profile picture (2026-12-05, Hayk's pick A of four): `assets/brand/profile_picture.jpg` (612 x 612, the smiling
+  Profile picture since 2026-12-05 10:35: `assets/brand/profile_logo.png` (800 x 800; logo option 1 of
+  `assets/brand/logo_options.html`: «ՈՒՂԵՂ» / «ԱՄՊՐՈՊ» in Glazz in the characters' colours above the brain; Hayk wants
+  the name on top), the same file on YouTube. Before that (first hours): `assets/brand/profile_picture.jpg` (612 x 612, the smiling
   pink brain with a light bulb, copied from `misc/06_ugheghapmrop/logo_3.jpg`, May 2025); use the same file on every
   platform. Cover (2026-12-05, live): `assets/brand/banner/cover.png` (1640 x 624) from `assets/brand/cover.html`, in
   the feel of Hayk's «Սովորենք» logo (`assets/brand/reference/`): «Ուղեղ Ամպրոպ» in Glazz, letter by letter in the
@@ -84,7 +86,7 @@ which `ugheghamprop` satisfies.
   Telegram, Facebook and the feedback form («Թեմայի առաջարկ, կարծիք կամ սխալ», https://forms.gle/z81Y7DbTpZQmVBdp7:
   suggest a topic, opinions, report a mistake; the Notion materials link removed); Links: Telegram, Facebook. Kept:
   the handle `@Ուղեղամպրոպ` in Armenian letters (Hayk, Q27; so `@ugheghamprop` stays free on YouTube), the profile
-  picture (Hayk wants the name above the brain; a new logo for YouTube and Facebook is next). No banner yet. Hayk's Facebook login: `key_info.toml` `logins.facebook_login` /
+  picture until 2026-12-05 10:33, then `assets/brand/profile_logo.png` (as on Facebook). No banner yet. Hayk's Facebook login: `key_info.toml` `logins.facebook_login` /
   `facebook_password`.
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
