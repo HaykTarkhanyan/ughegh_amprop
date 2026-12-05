@@ -5,5 +5,24 @@
     "privacy": "public",
     "via": "YouTube Studio (hand upload by Claude in Playwright)",
     "at": "2026-12-05T14:46:27+00:00"
+  },
+  "facebook": {
+    "url": "https://www.facebook.com/reel/29425674113710054/",
+    "ai_label": true,
+    "thumbnail": "thumb_3_gossip.jpg",
+    "via": "by hand in the browser (Playwright): Facebook Business Suite / facebook.com, instagram.com",
+    "at": "2026-12-05T15:43:27+00:00"
+  },
+  "instagram": {
+    "url": "https://www.instagram.com/ugheghamprop/reel/DgkmKinh9Tj/",
+    "ai_label": true,
+    "cover": "thumb_3_gossip.jpg",
+    "via": "by hand in the browser (Playwright): Facebook Business Suite / facebook.com, instagram.com",
+    "at": "2026-12-05T15:43:27+00:00"
+  },
+  "facebook_text_post": {
+    "url": "https://www.facebook.com/ugheghamprop/posts/pfbid0BUSE2VsEAtY9r25isLugvW6xeV3i1NaCfvPcg3Q7qZ5z8jNVBmp7MRejLV3QEnssl",
+    "text": "option 1 of zero_knowledge/text_post_options.md",
+    "at": "2026-12-05T15:45:38+00:00"
   }
 }

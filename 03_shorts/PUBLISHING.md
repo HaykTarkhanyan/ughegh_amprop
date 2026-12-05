@@ -95,7 +95,7 @@ which `ugheghamprop` satisfies.
   login in `key_info.toml` `logins.ugheghamprop_instagram_login` / `_password` (generated). Creator account (not
   Business: Creator keeps the full Reels music library, Business only the licensed commercial one; both can publish
   by API; switchable in settings), category Education, hidden on the profile. Linked to the Page: Meta put both into a
-  business portfolio «Ուղեղ Ամպրոպ» (Hayk the only person with access) with an empty ad account (no payment method).
+  business portfolio «Ուղեղ Ամպրոպ» (Business Suite lists Hayk and two "ugheghamprop" entries as Business Admins; no other people) with an empty ad account (no payment method).
   Not added to Hayk's personal Accounts Center ("Connect to Facebook" > Not now), so his profile and the channel stay
   apart. Picture `assets/brand/profile_logo.png`, bio = the Facebook line. **Links (YouTube, Telegram, Facebook) only
   in the phone app:** Instagram's web edit page says "Editing your links is only available on mobile".
@@ -133,7 +133,34 @@ which `ugheghamprop` satisfies.
   warns that publishing during the check "may be limited or removed"), then public. Checked logged out: both play,
   the Short shows the AI label and the ▶ link chip to the long video, the long video shows the AI label and its
   chapters. Recorded in `zero_knowledge_short/published.json`.
-- Not posted yet: Facebook, Instagram, TikTok.
+- **Zero-knowledge proofs, long video (Facebook Page, 2026-12-05 16:19 CET):**
+  https://www.facebook.com/reel/29425674113710054/ (Business Suite > Create post, Page only; Facebook posts every
+  video as a Reel now). Text: the YouTube description without chapters, with the 7 sources and hashtags (Q47). The
+  composer offers no AI label for Facebook. The desktop preview showed a link card for the first source link, but
+  the Link preview button was disabled with a video attached, and the post went up as the video (checked in Posts &
+  reels).
+- **Zero-knowledge proofs, long video (Instagram, 2026-12-05):** shared from instagram.com, not Business Suite: the
+  Business Suite trim tool says "Instagram videos can't be longer than 60 seconds", while instagram.com took all
+  296 s as a Reel, crop "Original" (16:9), cover `thumb_3_gossip.jpg`, "Add AI label" on (Hayk, Q45).
+  Gotchas: Escape inside the Instagram composer asks "Discard post?" (press Cancel); hashtag suggestions replace
+  the last tag (end the caption with a space, then check it).
+  Link: https://www.instagram.com/ugheghamprop/reel/DgkmKinh9Tj/
+- **The Facebook long video got its AI label afterwards** (16:30): Business Suite's composer has no AI-label switch,
+  but facebook.com > the reel > ... > Edit reel has "Add AI label" (and "Choose a thumbnail": set to
+  `thumb_3_gossip.jpg`); checked after a reload. Rule from now on: post Facebook videos from facebook.com's own
+  composers (`facebook.com/reels/create`), which offer the label up front.
+- **Zero-knowledge proofs, Short (Facebook Page, 16:39):** https://www.facebook.com/reel/2590804164747523/, posted from
+  facebook.com/reels/create (caption on the Edit step, then Settings: "Add AI label" on); caption = the Short's text
+  with «Երկար տեսանյութը՝» + the Facebook long video's link. Posted while Facebook's copyright check was still
+  running after ~4 min (original narration and visuals, no music).
+- **Zero-knowledge proofs, Short (Instagram, 16:43):** https://www.instagram.com/ugheghamprop/reel/DgkoCD0hndA/, from
+  instagram.com, crop Original, AI label on, caption with «Երկար տեսանյութը մեր էջում է։» instead of an unclickable
+  link (Q47).
+- **Facebook text post (16:46):** Hayk's pick, option 1 of `zero_knowledge/text_post_options.md` (Q46: short, no
+  greeting): «Ինչպե՞ս համոզել, որ գաղտնիքը գիտես, ու ոչինչ ավել չասել։ Նոր վիդեո՝ զրոյական գիտելիքով ապացույցների
+  մասին։» + the long video's Facebook link,
+  https://www.facebook.com/ugheghamprop/posts/pfbid0BUSE2VsEAtY9r25isLugvW6xeV3i1NaCfvPcg3Q7qZ5z8jNVBmp7MRejLV3QEnssl
+- All links are in `zero_knowledge/published.json` and `zero_knowledge_short/published.json`. Not posted yet: TikTok.
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 
