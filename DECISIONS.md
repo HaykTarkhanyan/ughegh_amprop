@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 36. Posting goes through the official APIs (YouTube, Facebook, Instagram); TikTok by Hayk in his own browser; the browser co-pilot no longer presses the final button
+
+- **Date / status:** 2026-12-05, active; tightens #27 (the supervised co-pilot) after the zero-knowledge launch
+- **Decision:** next videos are posted with `tools/publish.py post` once its YouTube OAuth client/token and Meta Page token exist; TikTok, which forbids tools like ours on its API, is uploaded by Hayk in his normal browser from `publish.py texts`; until the tokens exist, Claude prepares texts and Hayk uploads.
+- **Why:** on 2026-12-05 Claude posted all eight launch posts by driving a Playwright browser and pressing Publish/Post itself, which PUBLISHING.md already called against the letter of the sites' terms. Signs that fit (none proves detection): TikTok refused the password reset from that browser twice ("Maximum number of attempts reached"), Facebook asked for Hayk's password again mid-session; the accounts are new, and the channel Gmail already carries a permanently disabled Facebook profile. Hayk pressing the last button barely changes this (the session is scripted and Playwright marks itself as automated); the APIs are the allowed route. Hayk, Q49: "Set up the APIs".
+- **Alternatives rejected:** keep the co-pilot pressing (fast, unmeasured risk to new accounts); co-pilot fills, Hayk presses (same automation footprint); Hayk uploads everything by hand for good (about 2 minutes per platform, kept as the fallback).
+- **What would change this:** Meta's app review or Live mode blocking the Page/Instagram publishing permissions; YouTube's API quota (100 uploads a day) or audit rules changing; TikTok opening an allowed route for single-creator tools.
+
 ## 35. No LinkedIn Page for the channel; selected videos go out from Hayk's personal LinkedIn
 
 - **Date / status:** 2026-12-05, active; reverses the same day's Q35 ("A LinkedIn Page for the channel")
