@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Facebook cover designs, «Ուղեղ Ամպրոպ»</title>
+<!-- Four 1640 x 624 cover designs (Facebook shows 820 x 312 on desktop, a centre crop on mobile). Rendered to PNG
+     by screenshotting each #bN element; served over http from the repo root (Playwright blocks file://).
+     The bottom centre (x 600-1040, y > 470) stays clear: Facebook's profile-picture circle overlaps it. -->
+<style>
+  @font-face { font-family: Glazz; src: url("../../../01_idiot_brain/banner/assets/fonts/GlazzArm-Regular.ttf"); }
+  @font-face { font-family: Mardoto; src: url("../../../01_idiot_brain/banner/assets/fonts/Mardoto-Black.ttf"); font-weight: 900; }
+  @font-face { font-family: Mardoto; src: url("../../../01_idiot_brain/banner/assets/fonts/Mardoto-Bold.ttf"); font-weight: 700; }
+  @font-face { font-family: NotoArm; src: url("../fonts/NotoSansArmenian-Variable.ttf"); font-weight: 100 900; }
+  body { margin: 0; background: #555; }
+  .banner { position: relative; width: 1640px; height: 624px; overflow: hidden; margin: 0 0 40px; }
+  .doodle { position: absolute; }
+  .sticker { filter: drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(0 10px 12px rgba(40, 20, 40, .28)); }
+  .title { position: absolute; left: 0; width: 100%; text-align: center; white-space: nowrap; }
+
+  /* 1. sunburst sticker, the webinar look */
+  #b1 { background: repeating-conic-gradient(from -4deg at 50% 38%, #FFDCC4 0deg 9deg, #FFF0E3 9deg 18deg); }
+  #b1 .title { top: 92px; font-family: Glazz; font-size: 168px; color: #4A2340; text-shadow: 7px 7px 0 #fff, 12px 12px 0 rgba(74, 35, 64, .18); letter-spacing: 2px; }
+  #b1 .star { position: absolute; color: #F9C74F; font-size: 54px; text-shadow: 3px 3px 0 #fff; }
+  #b1 .dot { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: #F7A8C4; border: 4px solid #fff; }
+
+  /* 2. brainstorm sky: clouds, lightning, a hill */
+  #b2 { background: linear-gradient(180deg, #8EC5FC 0%, #B9B4F3 62%, #EBCFF0 100%); }
+  #b2 .cloud { position: absolute; background: #fff; border-radius: 50%; }
+  #b2 .title { top: 168px; font-family: Mardoto; font-weight: 900; font-size: 116px; color: #4A2340; }
+  #b2 .hill { position: absolute; left: -200px; width: 2040px; height: 360px; top: 470px; border-radius: 50%; background: #9BD88B; box-shadow: inset 0 18px 0 #B6E6A8; }
+
+  /* 3. notebook page */
+  #b3 { background:
+      linear-gradient(90deg, transparent 150px, #F28B82 150px 154px, transparent 154px),
+      repeating-linear-gradient(180deg, transparent 0 46px, #BFD4F2 46px 48px), #FFFDF5; }
+  #b3 .title { top: 128px; font-family: Mardoto; font-weight: 700; font-size: 118px; color: #1F3B8C; }
+  #b3 .hl { position: absolute; left: 430px; top: 228px; width: 780px; height: 58px; background: #FFE45C; opacity: .75; transform: rotate(-1.5deg); border-radius: 12px; }
+  #b3 svg.pen { position: absolute; overflow: visible; }
+
+  /* 4. dark, the video look */
+  #b4 { background:
+      radial-gradient(ellipse 48% 70% at 50% 40%, rgba(242, 168, 0, .20), transparent 70%),
+      radial-gradient(circle, rgba(244, 241, 234, .10) 2px, transparent 2.5px) 0 0 / 34px 34px, #0E0F12; }
+  #b4 .title { top: 128px; font-family: NotoArm; font-weight: 900; font-size: 118px; color: #F4F1EA; letter-spacing: -1px; }
+  #b4 .title span { color: #F2A800; }
+  #b4 .bar { position: absolute; left: 520px; width: 600px; top: 300px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, transparent, #F2A800, transparent); }
+</style>
+</head>
+<body>
+
+<div class="banner" id="b1">
+  <span class="star" style="left:370px;top:70px">✦</span><span class="star" style="left:1240px;top:60px;font-size:40px">✦</span>
+  <span class="star" style="left:520px;top:350px;font-size:36px">✦</span><span class="star" style="left:1090px;top:360px;font-size:46px">✦</span>
+  <span class="dot" style="left:300px;top:330px"></span><span class="dot" style="left:1350px;top:300px"></span><span class="dot" style="left:760px;top:40px"></span>
+  <div class="title">Ուղեղ Ամպրոպ</div>
+  <img class="doodle sticker" src="doodles/doodle_triangle.png" style="left:140px;top:250px;height:330px;transform:rotate(-7deg)">
+  <img class="doodle sticker" src="doodles/doodle_square.png" style="right:120px;top:270px;height:330px;transform:rotate(6deg)">
+</div>
+
+<div class="banner" id="b2">
+  <div class="cloud" style="left:380px;top:150px;width:330px;height:230px"></div>
+  <div class="cloud" style="left:600px;top:80px;width:420px;height:300px"></div>
+  <div class="cloud" style="left:930px;top:140px;width:340px;height:240px"></div>
+  <div class="cloud" style="left:470px;top:250px;width:720px;height:150px;border-radius:80px"></div>
+  <svg style="position:absolute;left:1010px;top:360px" width="96" height="136" viewBox="0 0 120 170">
+    <polygon points="60,0 10,95 52,95 28,170 110,62 66,62 92,0" fill="#F9C74F" stroke="#4A2340" stroke-width="7" stroke-linejoin="round"/>
+  </svg>
+  <svg style="position:absolute;left:530px;top:370px" width="80" height="113" viewBox="0 0 120 170">
+    <polygon points="60,0 10,95 52,95 28,170 110,62 66,62 92,0" fill="#F9C74F" stroke="#4A2340" stroke-width="7" stroke-linejoin="round"/>
+  </svg>
+  <div class="title">Ուղեղ Ամպրոպ</div>
+  <div class="hill"></div>
+  <img class="doodle sticker" src="doodles/doodle_triangle.png" style="left:150px;top:300px;height:270px">
+  <img class="doodle sticker" src="doodles/doodle_square.png" style="right:130px;top:285px;height:295px">
+</div>
+
+<div class="banner" id="b3">
+  <div class="hl"></div>
+  <div class="title">Ուղեղ Ամպրոպ</div>
+  <svg class="pen" style="left:345px;top:40px" width="60" height="80" viewBox="0 0 60 80"><path d="M12 22 Q14 4 30 6 Q50 8 44 26 Q38 38 30 42 L30 54 M30 66 L30 70" fill="none" stroke="#1F3B8C" stroke-width="6" stroke-linecap="round"/></svg>
+  <svg class="pen" style="left:1265px;top:35px" width="40" height="90" viewBox="0 0 40 90"><path d="M20 6 L20 58 M20 74 L20 78" fill="none" stroke="#1F3B8C" stroke-width="7" stroke-linecap="round"/></svg>
+  <svg class="pen" style="left:985px;top:345px" width="120" height="60" viewBox="0 0 120 60"><path d="M6 40 Q30 6 60 30 T114 22 M100 10 L114 22 L98 32" fill="none" stroke="#1F3B8C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="pen" style="left:200px;top:60px" width="90" height="90" viewBox="0 0 90 90"><path d="M45 45 m0 -4 a4 4 0 1 1 -1 8 a10 10 0 1 1 12 -12 a18 18 0 1 1 -24 20 a28 28 0 1 1 38 -30" fill="none" stroke="#1F3B8C" stroke-width="5" stroke-linecap="round"/></svg>
+  <img class="doodle" src="doodles/doodle_triangle.png" style="left:175px;top:300px;height:280px;mix-blend-mode:multiply">
+  <img class="doodle" src="doodles/doodle_square.png" style="right:120px;top:285px;height:310px;mix-blend-mode:multiply">
+</div>
+
+<div class="banner" id="b4">
+  <div class="title">Ուղեղ <span>Ամպրոպ</span></div>
+  <div class="bar"></div>
+  <img class="doodle sticker" src="doodles/doodle_triangle.png" style="left:150px;top:310px;height:275px;transform:rotate(-5deg)">
+  <img class="doodle sticker" src="doodles/doodle_square.png" style="right:130px;top:290px;height:305px;transform:rotate(5deg)">
+</div>
+
+</body>
+</html>
