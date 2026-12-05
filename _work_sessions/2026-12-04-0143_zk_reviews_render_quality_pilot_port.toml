@@ -44,3 +44,16 @@ pending = [
   "Bucket gs://ughegh-render-313180 stays for future finals; empty it before the trial credit ends (19 Feb 2027)",
 ]
 
+[[later]]
+when = "2026-12-05 10:15 - 11:15 (resumed by the aziz briefing)"
+done = [
+  "Checked what the other session (721553ba) already did overnight: Facebook Page, YouTube name/description/links, profile picture, cover, logins; left it the logo, YouTube banner and the Instagram/TikTok/LinkedIn accounts",
+  "Drawn ≠ in CryptoPaint, MapProjection (NotEqualMark inside the SVG) and OwnVoice; 3 stills match the old glyph's size and place (78ef379)",
+  "tools/publish.py (Q13: OAuth client in a Google Cloud project of the channel Gmail; Q14: all three platforms coded, tested later): plan / post --yes / auth youtube / check; Facebook Reels <= 90 s vertical, else /videos; Instagram Reels resumable, no scheduling; draft publish.json for both ZK videos (titles and captions are drafts for Hayk); 6 offline tests, 25 pass; DECISIONS #33",
+]
+pending = [
+  "Hayk: approve or rewrite the draft titles, captions and hashtags in zero_knowledge*/publish.json",
+  "Hayk: the one-time setup in PUBLISHING.md (YouTube OAuth client in the channel Gmail's project, Meta app and Page token once Instagram exists), then the first live tests",
+  "Hayk: review the survivorship v3 draft",
+]
+
