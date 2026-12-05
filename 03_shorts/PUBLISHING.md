@@ -30,6 +30,24 @@ refresh token expires after 7 days: run `auth youtube` again when `check` fails 
 policy link and their domain as an authorized domain on the Branding page. Gotcha: the "Add users" panel's Save did
 nothing on a mouse click; focus + Enter saved it (check the list after a reload).
 
+**Meta API ready (2026-12-05, DECISIONS #36):** developer app "ugheghamprop publish" (id 1082759874781542) in the
+«Ուղեղ Ամպրոպ» business portfolio, use cases "Manage everything on your Page" and "Manage messaging & content on
+Instagram", Standard Access, no App Review. Permissions: `pages_show_list`, `pages_read_engagement`,
+`pages_manage_posts`, `instagram_basic`, `instagram_content_publish`, `business_management` (needed because the Page
+sits in a business portfolio). Token from the Graph API Explorer through the Facebook Login for Business consent:
+"current Pages only" with only «Ուղեղ Ամպրոպ» (1558681767321520) ticked, not the old «Ուղեղամպրոպ» Page or the
+faculty Page; the one business; Instagram @ugheghamprop (17841456636077115). The Access Token Debugger's "Extend"
+gave a long-lived user token (until 2027-02-03), and `/me/accounts` the Page token: type PAGE, **never expires**,
+data access until 2027-03-05 (it may stop working then; `check` will show it). `META_PAGE_ID`, `META_PAGE_TOKEN`,
+`META_IG_USER_ID` are in `api_keys.env`; `publish.py check`: "Meta Page token OK", "Instagram account OK:
+@ugheghamprop". **Still in Development mode:** Meta's docs say posts an app makes in that mode are visible only to
+people with a role on the app; going Live needs only a privacy policy URL (Publish page, 2026-12-05). To renew the
+token: Explorer > this app > the six permissions > Generate Access Token > the same choices > Debugger > Extend >
+`/me/accounts`, with the token kept inside the browser script and saved through a scratch file, never printed.
+Gotchas: with Facebook acting as the Page, the consent popup first shows "Switching accounts" (Continue switches to
+Hayk's profile); adding `pages_read_engagement` in one use case asks to add it to the other too (Add); the
+dashboard's welcome box blocks every click until its X is clicked.
+
 **Hand uploads until the API tokens exist (since 2026-12-05):** `python tools/publish.py texts <short>` writes every
 platform's text to `render/out/handoff/<short>/texts/` with `CHECKLIST.txt` (what each site needs: Related video, AI
 labels, crop, covers, the hashtag and Escape traps); after each upload `python tools/publish.py record <short>
@@ -206,7 +224,9 @@ which `ugheghamprop` satisfies.
    token in `00_notes/.secrets/api_keys.env`, never printed), the YouTube Data API (a Google Cloud project with
    OAuth), and TikTok's Content Posting API once audited. A dry run, the AI label from the manifest, the long-video
    link from the episode metadata, and a confirmation before anything is posted. Meta first (Hayk's steps 3-4).
-   **Status 2026-12-05 (DECISIONS #33): written, dry run works, 6 offline tests; no live call yet.** `plan <short>`
+   **Status 2026-12-05 (DECISIONS #33): written, dry run works, 6 offline tests; no live call yet.** Later that day:
+   YouTube and Meta tokens set up and `check` passes (see the two "API ready" paragraphs at the top); still no post
+   through the API, and the Meta app is still in Development mode. `plan <short>`
    prints what each platform gets; `post <short> --platforms ... --yes` posts; `check` tests the tokens. One-time setup
    before the first live test:
    - YouTube (Q13): as the channel Gmail, a new Google Cloud project, the YouTube Data API v3 enabled, an OAuth consent
