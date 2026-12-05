@@ -6,7 +6,7 @@ import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, random, staticFile } from "remotion";
 import TL from "../data/crypto_paint.json";
 import { C, FONT, easeInOut, lerp, pop, ramp } from "../theme";
-import { Backdrop } from "../zk/common";
+import { Backdrop, NotEqual } from "../zk/common";
 import { loadTimeline } from "../zk/timeline";
 import { PortraitCaptions } from "./captions";
 import { Card, SourceLine, Tag, Title, rel, useT } from "./parts";
@@ -222,7 +222,7 @@ const Eve: React.FC<{ m: Record<string, number> }> = ({ m }) => {
         </>
       ) : null}
       {cmp > 0 ? <Blob x={640} y={780} r={60} color={P.brown} t={t + 2} opacity={cmp} /> : null}
-      <Tag text="≠" x={510} y={780} size={90} weight={900} opacity={cmp} width={120} />
+      <Tag text={<NotEqual size={90} color={C.ink} />} x={510} y={780} size={90} weight={900} opacity={cmp} width={120} />
       <Tag text="Եվայի խառնուրդը" x={380} y={880} size={26} color={C.dim} opacity={cmp} width={300} />
       <Tag text="Անիի և Արամի գույնը" x={660} y={880} size={26} color={C.dim} opacity={cmp} width={320} />
       <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, opacity: arrows }}>

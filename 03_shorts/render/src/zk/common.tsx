@@ -58,13 +58,20 @@ export const FunFace: React.FC<{ kind: FaceKind; size: number; ring: string; gla
 // "≠" drawn, not typed: Noto Sans Armenian has no ≠, so the glyph came from a system font, a heavy one on Windows but
 // a thin slanted one on the Debian render VM that ran into the next word (2026-12-04 final render). Size = the
 // surrounding font size in px; sits on the text's middle like the glyph did.
+const notEqualPaths = (color: string) => (
+  <g stroke={color} strokeWidth="12" fill="none">
+    <path d="M 4 30 H 58 M 4 52 H 58" />
+    <path d="M 44 8 L 18 74" strokeLinecap="round" />
+  </g>
+);
 export const NotEqual: React.FC<{ size: number; color: string }> = ({ size, color }) => (
   <svg width={size * 0.62} height={size * 0.8} viewBox="0 0 62 80" style={{ display: "inline-block", verticalAlign: "middle", margin: `0 ${size * 0.08}px` }}>
-    <g stroke={color} strokeWidth="12" fill="none">
-      <path d="M 4 30 H 58 M 4 52 H 58" />
-      <path d="M 44 8 L 18 74" strokeLinecap="round" />
-    </g>
+    {notEqualPaths(color)}
   </svg>
+);
+// the same shape inside an SVG drawing, centred on (cx, cy); size as the font size it replaces
+export const NotEqualMark: React.FC<{ cx: number; cy: number; size: number; color: string }> = ({ cx, cy, size, color }) => (
+  <g transform={`translate(${cx - 0.31 * size} ${cy - 0.4 * size}) scale(${size / 100})`}>{notEqualPaths(color)}</g>
 );
 
 export const Label: React.FC<{

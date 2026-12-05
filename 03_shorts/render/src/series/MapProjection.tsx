@@ -15,7 +15,7 @@ import W110 from "world-atlas/countries-110m.json";
 import W50 from "world-atlas/countries-50m.json";
 import TL from "../data/map_projection.json";
 import { C, FONT, easeInOut, lerp, pop, ramp } from "../theme";
-import { Backdrop } from "../zk/common";
+import { Backdrop, NotEqualMark } from "../zk/common";
 import { loadTimeline } from "../zk/timeline";
 import { PortraitCaptions } from "./captions";
 
@@ -239,7 +239,7 @@ const Orange: React.FC<{ m: Record<string, number> }> = ({ m }) => {
           <circle cx={330} cy={CY} r={110} fill="#F39C1F" />
           <ellipse cx={330} cy={CY} rx={45} ry={110} fill="none" stroke="#B5620A" strokeWidth={4} />
           <path d={`M 220 ${CY} A 110 30 0 0 0 440 ${CY}`} fill="none" stroke="#B5620A" strokeWidth={4} />
-          <text x={540} y={CY + 28} textAnchor="middle" fontFamily={FONT} fontSize={110} fontWeight={800} fill={C.ink}>≠</text>
+          <NotEqualMark cx={540} cy={CY - 10} size={110} color={C.ink} />
           <path d={`M 690 ${CY - 80} L 910 ${CY - 80} L 870 ${CY + 80} L 650 ${CY + 80} Z`} fill="#F39C1F" />
         </svg>
       ) : null}

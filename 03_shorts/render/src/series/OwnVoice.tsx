@@ -7,7 +7,7 @@ import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import TL from "../data/own_voice.json";
 import { C, FONT, easeInOut, lerp, pop, ramp } from "../theme";
-import { Backdrop, CheckMark, Label } from "../zk/common";
+import { Backdrop, CheckMark, Label, NotEqual } from "../zk/common";
 import { loadTimeline } from "../zk/timeline";
 import { PortraitCaptions } from "./captions";
 
@@ -215,7 +215,7 @@ const WhyCringe: React.FC<{ m: Record<string, number> }> = ({ m }) => {
     <Backdrop>
       <div style={{ position: "absolute", left: 160, top: 360, fontFamily: FONT, fontSize: 32, fontWeight: 700, color: C.orange, opacity: ramp(t, 0.3, 0.5) }}>Սպասում էիր</div>
       <div style={{ position: "absolute", left: 160, top: 410, opacity: ramp(t, 0.3, 0.5) }}><Wave w={580} h={170} t={t} rich color={C.orange} /></div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 600, textAlign: "center", fontFamily: FONT, fontSize: 80, fontWeight: 900, color: C.ink, opacity: ramp(t, 1.4, 0.5) }}>≠</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 600, textAlign: "center", fontFamily: FONT, fontSize: 80, fontWeight: 900, color: C.ink, opacity: ramp(t, 1.4, 0.5) }}><NotEqual size={80} color={C.ink} /></div>
       <div style={{ position: "absolute", left: 160, top: 710, fontFamily: FONT, fontSize: 32, fontWeight: 700, color: C.blue, opacity: ramp(t, 1.0, 0.5) }}>Լսեցիր</div>
       <div style={{ position: "absolute", left: 160, top: 760, opacity: ramp(t, 1.0, 0.5) }}><Wave w={580} h={120} t={t} rich={false} color={C.blue} /></div>
       <Label text="անակնկալ (հավանաբար՝ մասամբ)" x={504} y={940} size={32} color={C.khaki} weight={700} width={760} opacity={ramp(t, 2.0, 0.5)} />
