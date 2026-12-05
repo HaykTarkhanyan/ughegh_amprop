@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Cover v3 variants, «Ուղեղ Ամպրոպ»</title>
+<!-- Round after the first upload (Hayk, 2026-12-05: "make it bigger, too much empty space on left and right, add
+     colors to the text, a cooler font"). Option 8's design, scaled up to fill the width; four title treatments. The
+     title is fitted by script to ~1180 px wide and at most 172 px tall. Rendered to banner/v3_N.png from #vN. -->
+<style>
+  @font-face { font-family: Glazz; src: url("../../../01_idiot_brain/banner/assets/fonts/GlazzArm-Regular.ttf"); }
+  @font-face { font-family: Bubble; src: url("../../../01_idiot_brain/banner/assets/fonts/MyBubbleFont-Regular.ttf"); }
+  @font-face { font-family: Mardoto; src: url("../../../01_idiot_brain/banner/assets/fonts/Mardoto-Black.ttf"); font-weight: 900; }
+  body { margin: 0; background: #555; }
+  .cv { position: relative; width: 1640px; height: 624px; overflow: hidden; background: #FFF8F5; margin-bottom: 40px; }
+  .cv svg.brush { position: absolute; left: 0; top: 0; overflow: visible; }
+  .art { position: absolute; }
+  .t { position: absolute; left: 0; width: 100%; text-align: center; top: 42px; white-space: nowrap; line-height: 1.05; }
+  .t span { display: inline-block; }
+  /* a dark outline under the fill keeps coloured letters readable on the mint stroke */
+  .outl { -webkit-text-stroke: 6px #3B2440; paint-order: stroke fill; }
+
+  /* 1. bubble font, every letter in a colour from the characters (pink brain, green triangle, yellow square) */
+  #v1 .t { font-family: Bubble; text-shadow: 6px 7px 0 rgba(59, 36, 64, .35); }
+  /* 2. Glazz (the webinar title font), «Ուղեղ» pink and «Ամպրոպ» green */
+  #v2 .t { font-family: Glazz; letter-spacing: 3px; text-shadow: 7px 7px 0 rgba(59, 36, 64, .35); }
+  /* 3. Mardoto Black with gradient words, pink to orange and green to teal */
+  #v3 .t { font-family: Mardoto; font-weight: 900; }
+  #v3 .t span { background-clip: text; -webkit-background-clip: text; color: transparent; -webkit-text-stroke: 0; filter: drop-shadow(5px 6px 0 rgba(59, 36, 64, .35)); }
+  /* 4. bubble font, «Ուղեղ» pink and «Ամպրոպ» yellow, white letters' outline */
+  #v4 .t { font-family: Bubble; text-shadow: 6px 7px 0 rgba(59, 36, 64, .35); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="rough" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.45" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="30"/>
+    </filter>
+  </defs>
+</svg>
+
+<template id="scene">
+  <svg class="brush" width="1640" height="624">
+    <rect x="150" y="38" width="1340" height="200" rx="80" fill="#B3E1D2" filter="url(#rough)" transform="rotate(-1.6 820 138)"/>
+    <rect x="200" y="452" width="1240" height="92" rx="40" fill="#F8E8A8" filter="url(#rough)" transform="rotate(1.2 820 498)"/>
+  </svg>
+  <img class="art" src="doodles/doodle_triangle.png" style="left:262px;top:240px;height:285px">
+  <img class="art" src="mascot_cutout.png" style="left:672px;top:212px;height:300px">
+  <img class="art" src="doodles/doodle_square_yellow.png" style="left:1080px;top:262px;height:255px">
+</template>
+
+<div class="cv" id="v1"><div class="t outl" data-letters="#F06292,#3DAA55,#F2BE00,#FF8A3D,#8E6CD1">Ուղեղ Ամպրոպ</div></div>
+<div class="cv" id="v2"><div class="t outl"><span style="color:#F06292">Ուղեղ</span> <span style="color:#3DAA55">Ամպրոպ</span></div></div>
+<div class="cv" id="v3"><div class="t"><span style="background-image:linear-gradient(180deg,#F48FB1,#FF8A3D)">Ուղեղ</span> <span style="background-image:linear-gradient(180deg,#4CC38A,#159A8C)">Ամպրոպ</span></div></div>
+<div class="cv" id="v4"><div class="t outl"><span style="color:#F06292">Ուղեղ</span> <span style="color:#F2BE00">Ամպրոպ</span></div></div>
+
+<script>
+  // put the shared scene (strokes and characters) behind each title
+  const scene = document.getElementById("scene");
+  document.querySelectorAll(".cv").forEach(cv => cv.prepend(scene.content.cloneNode(true)));
+  // per-letter colours where asked
+  document.querySelectorAll("[data-letters]").forEach(t => {
+    const cols = t.dataset.letters.split(","); let i = 0;
+    t.innerHTML = [...t.textContent].map(ch => ch === " " ? " " : `<span style="color:${cols[i++ % cols.length]}">${ch}</span>`).join("");
+  });
+  // fit each title to ~1180 px wide and at most 172 px tall
+  window.fitTitles = () => document.querySelectorAll(".t").forEach(t => {
+    let size = 230; t.style.fontSize = size + "px";
+    const range = document.createRange(); range.selectNodeContents(t);
+    while (size > 40) {
+      const r = range.getBoundingClientRect();
+      if (r.width <= 1180 && r.height <= 172) break;
+      size -= 2; t.style.fontSize = size + "px";
+    }
+    t.dataset.size = size;
+  });
+</script>
+</body>
+</html>

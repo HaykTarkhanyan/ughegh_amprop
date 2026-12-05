@@ -25,6 +25,10 @@ NAMES = {
     "option_7": "«Սովորենք» feel: the mascot in a thin ring over mint and butter strokes, the doodles at the corners",
     "option_8": "«Սովորենք» feel: the title on a big mint stroke, the three in a row on a butter stroke",
     "option_9": "«Սովորենք» feel with option 1's layout: title on top, the mascot in a ring on strokes, doodles beside",
+    "v3_1": "Bigger; bubble font, every letter in a colour from the characters (fun, least readable)",
+    "v3_2": "Bigger; Glazz (the webinar title font), «Ուղեղ» pink and «Ամպրոպ» green, dark outline",
+    "v3_3": "Bigger; Mardoto Black with gradient words (pink to orange, green to teal)",
+    "v3_4": "Bigger; bubble font, «Ուղեղ» pink and «Ամպրոպ» yellow, dark outline",
 }
 PATTERN = sys.argv[1] if len(sys.argv) > 1 else "design_*.png"
 OUT_NAME = sys.argv[2] if len(sys.argv) > 2 else "review.html"
