@@ -90,6 +90,29 @@ which `ugheghamprop` satisfies.
   `assets/brand/banner/yt_banner.png` (2560 x 1440) from `assets/brand/yt_banner.html`, the Facebook cover's design
   with the title and the three characters inside YouTube's 1546 x 423 safe strip, the strokes wider for computers. Hayk's Facebook login: `key_info.toml` `logins.facebook_login` /
   `facebook_password`.
+- **Instagram** (2026-12-05, made from the Facebook Page: Page settings > Linked accounts > Instagram > Connect
+  account > Sign up): https://www.instagram.com/ugheghamprop/, name «Ուղեղ Ամպրոպ», signed up with the channel Gmail,
+  login in `key_info.toml` `logins.ugheghamprop_instagram_login` / `_password` (generated). Creator account (not
+  Business: Creator keeps the full Reels music library, Business only the licensed commercial one; both can publish
+  by API; switchable in settings), category Education, hidden on the profile. Linked to the Page: Meta put both into a
+  business portfolio «Ուղեղ Ամպրոպ» (Hayk the only person with access) with an empty ad account (no payment method).
+  Not added to Hayk's personal Accounts Center ("Connect to Facebook" > Not now), so his profile and the channel stay
+  apart. Picture `assets/brand/profile_logo.png`, bio = the Facebook line. **Links (YouTube, Telegram, Facebook) only
+  in the phone app:** Instagram's web edit page says "Editing your links is only available on mobile".
+  Gotchas met: the post-signup cookie screen broke the hand-off to Facebook (connect again once logged in); the new
+  account made Facebook ask for Hayk's password again, which voided the pending link ("CSRF nonce is invalid"; switch
+  into the Page and connect once more).
+- **Channel Gmail forwarding** (2026-12-05): Settings > Forwarding and POP/IMAP forwards a copy of all incoming mail to
+  Hayk's main Gmail and keeps the copy in the channel inbox (Google asked for a phone confirmation first).
+- **Old accounts found on the channel Gmail (2026-12-05):** a person-type Facebook profile «Ուղեղ Ամպրոպ», warned
+  30 Mar 2026 and permanently disabled (final notice 28 Sep 2026, no review left); the new Instagram shares the email,
+  kept anyway and watched (DECISIONS #34). A TikTok account `@user9746359968330` (display name «ՈւղեղԱմպրոպ», 0
+  videos, 0 followers), made on 28 Feb 2026 by logging in through that Facebook profile.
+- **TikTok (in progress, 2026-12-05):** the old account above is being taken over instead of making a new one (the
+  email cannot hold a second account: sign-up said "You've already signed up"). Password reset by email code to the
+  generated `key_info.toml` `logins.ugheghamprop_tiktok_password` (login `logins.ugheghamprop_tiktok_login`); the first
+  try hit "Maximum number of attempts reached. Try again later." after two code requests within minutes. Then: rename
+  to `ugheghamprop` / «Ուղեղ Ամպրոպ», logo, bio, links. Stays a Personal account (DECISIONS #34).
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 
@@ -98,7 +121,8 @@ which `ugheghamprop` satisfies.
 2. YouTube: a channel named «Ուղեղ Ամպրոպ», handle `@ugheghamprop`.
 3. Facebook: a Page «Ուղեղ Ամպրոպ», username `ugheghamprop`.
 4. Instagram: account `ugheghamprop`, switched to a professional account (Creator or Business), linked to the Page.
-5. TikTok: account `ugheghamprop`, switched to a Business account (needed for the web scheduler).
+5. TikTok: account `ugheghamprop`, a Personal account for now (DECISIONS #34: Business only if we want TikTok's
+   web scheduler or the bio link before 1,000 followers).
 6. Log in to TikTok Studio and YouTube Studio once in the Playwright browser, so the co-pilot can use that session.
 
 ## My steps
