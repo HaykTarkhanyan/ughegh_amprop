@@ -27,8 +27,16 @@
   #o3 .t { left: 0; width: 100%; text-align: center; top: 52px; font-family: Mardoto; font-weight: 900; font-size: 122px; color: #4A2340; }
   #o3 .stage { position: absolute; left: -120px; width: 1880px; top: 445px; height: 420px; border-radius: 50%; background: #FFF3E6; }
 
-  #o4 { background: radial-gradient(circle at 50% 42%, #5FD8E7 0%, #1EAAC1 75%); }
-  #o4 .t { left: 0; width: 100%; text-align: center; top: 50px; font-family: Glazz; font-size: 132px; color: #fff; letter-spacing: 2px; text-shadow: 7px 7px 0 #4A2340; }
+  /* 7-9: the «Սովորենք» logo's feel (reference/sovorenq_logo.png): off-white #FFF8F5, mint and butter brush strokes,
+     a thin grey ring, a calm grey title; the square in yellow as in that logo. Option 4 (turquoise) was dropped. */
+  @font-face { font-family: NotoArm; src: url("../fonts/NotoSansArmenian-Variable.ttf"); font-weight: 100 900; }
+  .sov { background: #FFF8F5; }
+  .sov .t { font-family: NotoArm; font-weight: 600; color: #4E5656; letter-spacing: 1px; }
+  .sov svg.brush { position: absolute; overflow: visible; }
+  .ring { position: absolute; border-radius: 50%; border: 5px solid #606868; box-sizing: border-box; }
+  #o7 .t { left: 0; width: 100%; text-align: center; top: 32px; font-size: 96px; }
+  #o8 .t { left: 0; width: 100%; text-align: center; top: 92px; font-size: 128px; font-weight: 700; }
+  #o9 .t { left: 0; width: 100%; text-align: center; top: 50px; font-size: 112px; }
 
   #o5 { background: repeating-linear-gradient(0deg, #DCE7F6 0 2px, transparent 2px 40px),
                     repeating-linear-gradient(90deg, #DCE7F6 0 2px, transparent 2px 40px), #FFFFFF; }
@@ -66,13 +74,6 @@
   <img class="art" src="doodles/doodle_square.png" style="left:990px;top:262px;height:218px">
 </div>
 
-<!-- 4. turquoise from the old logo, white title -->
-<div class="cv" id="o4">
-  <div class="t">Ուղեղ Ամպրոպ</div>
-  <img class="art" src="mascot_cutout.png" style="left:700px;top:228px;height:240px">
-  <img class="art" src="doodles/doodle_triangle.png" style="left:300px;top:318px;height:262px">
-  <img class="art" src="doodles/doodle_square.png" style="right:300px;top:338px;height:242px">
-</div>
 
 <!-- 5. graph paper: big mascot on the left, title with a marker line, the doodles under it -->
 <div class="cv" id="o5">
@@ -89,6 +90,54 @@
   <div class="t glazz">Ուղեղ Ամպրոպ</div>
   <img class="art" src="doodles/doodle_triangle.png" style="left:770px;top:290px;height:270px">
   <img class="art" src="doodles/doodle_square.png" style="left:1190px;top:305px;height:250px">
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- rough, streaky edges for the brush strokes -->
+    <filter id="rough" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.45" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="30"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- 7. «Սովորենք» badge: the mascot in a thin ring over mint and butter strokes; the doodles in the corners -->
+<div class="cv sov" id="o7">
+  <svg class="brush" style="left:0;top:0" width="1640" height="624">
+    <rect x="520" y="250" width="600" height="120" rx="50" fill="#B3E1D2" filter="url(#rough)" transform="rotate(-7 820 310)"/>
+    <rect x="590" y="330" width="560" height="90" rx="40" fill="#F8E8A8" filter="url(#rough)" transform="rotate(5 870 375)"/>
+  </svg>
+  <div class="ring" style="left:680px;top:192px;width:280px;height:280px"></div>
+  <div class="t">Ուղեղ Ամպրոպ</div>
+  <img class="art" src="mascot_cutout.png" style="left:719px;top:222px;height:206px">
+  <img class="art" src="doodles/doodle_triangle.png" style="left:270px;top:205px;height:195px;transform:rotate(-14deg)">
+  <img class="art" src="doodles/doodle_square_yellow.png" style="left:1110px;top:330px;height:200px;transform:rotate(8deg)">
+</div>
+
+<!-- 8. the title on a big mint stroke; the three in a row on a butter stroke -->
+<div class="cv sov" id="o8">
+  <svg class="brush" style="left:0;top:0" width="1640" height="624">
+    <rect x="300" y="90" width="1040" height="170" rx="70" fill="#B3E1D2" filter="url(#rough)" transform="rotate(-2 820 175)"/>
+    <rect x="360" y="470" width="920" height="80" rx="36" fill="#F8E8A8" filter="url(#rough)" transform="rotate(1.5 820 510)"/>
+  </svg>
+  <div class="t">Ուղեղ Ամպրոպ</div>
+  <img class="art" src="doodles/doodle_triangle.png" style="left:430px;top:300px;height:220px">
+  <img class="art" src="mascot_cutout.png" style="left:705px;top:278px;height:236px">
+  <img class="art" src="doodles/doodle_square_yellow.png" style="left:975px;top:312px;height:200px">
+</div>
+
+<!-- 9. option 1's layout in the «Սովորենք» palette: title on top, the mascot in a ring on strokes, the doodles beside -->
+<div class="cv sov" id="o9">
+  <svg class="brush" style="left:0;top:0" width="1640" height="624">
+    <rect x="560" y="280" width="520" height="110" rx="46" fill="#B3E1D2" filter="url(#rough)" transform="rotate(-8 820 335)"/>
+    <rect x="600" y="345" width="470" height="80" rx="36" fill="#F8E8A8" filter="url(#rough)" transform="rotate(6 835 385)"/>
+  </svg>
+  <div class="ring" style="left:690px;top:206px;width:260px;height:260px"></div>
+  <div class="t">Ուղեղ Ամպրոպ</div>
+  <img class="art" src="mascot_cutout.png" style="left:728px;top:230px;height:196px">
+  <img class="art" src="doodles/doodle_triangle.png" style="left:300px;top:320px;height:250px">
+  <img class="art" src="doodles/doodle_square_yellow.png" style="right:300px;top:338px;height:232px">
 </div>
 
 </body>

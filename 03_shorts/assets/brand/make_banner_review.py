@@ -22,6 +22,9 @@ NAMES = {
     "option_4": "Turquoise from the old logo; white title",
     "option_5": "Graph paper: big mascot on the left; title with a pink marker line; doodles under it",
     "option_6": "Split: a pink panel with a big mascot; title and doodles on cream",
+    "option_7": "«Սովորենք» feel: the mascot in a thin ring over mint and butter strokes, the doodles at the corners",
+    "option_8": "«Սովորենք» feel: the title on a big mint stroke, the three in a row on a butter stroke",
+    "option_9": "«Սովորենք» feel with option 1's layout: title on top, the mascot in a ring on strokes, doodles beside",
 }
 PATTERN = sys.argv[1] if len(sys.argv) > 1 else "design_*.png"
 OUT_NAME = sys.argv[2] if len(sys.argv) > 2 else "review.html"
