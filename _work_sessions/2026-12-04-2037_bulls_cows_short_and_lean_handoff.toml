@@ -133,3 +133,21 @@ next = [
 files = ["docs/privacy.html","03_shorts/zero_knowledge/published.json", "03_shorts/zero_knowledge_short/published.json", "03_shorts/zero_knowledge/publish.json", "03_shorts/zero_knowledge/text_post_options.md", "03_shorts/zero_knowledge/text_post_options.html", "03_shorts/tools/publish.py", "03_shorts/tests/test_publish.py", "03_shorts/PUBLISHING.md", "03_shorts/README.md", "DECISIONS.md (#36)", ".gitignore", "outside the repo: 00_notes/.secrets/ (youtube_oauth_client_ugheghamprop.json, youtube_token_ugheghamprop.json, api_keys.env META_*), key_info.toml TikTok labels"]
 commits = ["f0b5a60 YouTube live", "afd70e2 Facebook and Instagram", "a373d00 publish.py texts / record", "1f981c8 TikTok account", "6cdbb76 TikTok posts", "d914e16 TikTok times", "5ee4cee DECISIONS #36", "2045a32 gitignore .playwright-mcp", "82a215b YouTube API", "8837b88 Meta API", "9c648a5 this block", "4befa8a privacy page", "and the commit with the Live update"]
 notes = "Upload gotchas: Business Suite's composer has no AI label, shows a misleading link card and caps Instagram videos at 60 s; Instagram's composer discards the post on Escape and its hashtag autocomplete can replace the last tag (end the caption with a space); TikTok's editor eats pasted hashtags (type them), the AI toggle sits under Show more, the grid crops covers to 3:4. Google: the test-user add saved only with focus + Enter; reading the dialog instead of the saved list caused Hayk's 'Error 403: access_denied'. The OAuth client JSON download was also copied into .playwright-mcp/ (deleted by exact name, then the folder was gitignored). Meta tokens: every token step ran inside one Playwright script that returned only lengths and ids, the debugger tab was closed before the tool printed its tab list, and the Page token reached disk as a browser download in the scratchpad, merged by a script that printed names, lengths and hashes, then deleted. One Playwright error message earlier showed Hayk's prefilled Meta contact email in the tool log (not in any file). DECISIONS.md still holds the other session's uncommitted #16-18: commit only this session's hunks."
+
+[[later]]
+when = "2026-12-05 19:55 - 20:20 CET"
+done = [
+  "Hayk: 'page is fine' (the privacy policy stays as written)",
+  "Video tracker (Q53 'Tiny local app', Q54 all four contents, Q55 'Board + release list'; DECISIONS #37): tools/tracker.py (stdlib server, 127.0.0.1:8790) + tools/tracker_ui.html; stages read from the files on every load (16 script, 5 voiced, 13 draft, 0 final, 2 live; 3 flagged 'voice outdated'); plan_board.json seeded with the 46 picked topics (8 linked to their folders) and the old ORDER from episodes.py as the release order; views_log.json with the afternoon's hand counts plus a live YouTube refresh (Short 204, long 4 at 20:10)",
+  "Checked in the browser: board and release tabs, YouTube refresh, an edit refused after the file changed on disk (409) and saved after a reload, move up, add and delete an idea; every test edit undone, plan_board.json byte-identical to the seed (hash 9b27aba0607303d7); 5 new offline tests, 37 pass",
+]
+pending = [
+  "episodes.py: by its code it would stop with 'episodes not in the publishing order' for the 11 newer folders (not run); episodes.json stays stale until ORDER is updated or the tracker replaces it",
+  "Facebook / Instagram / TikTok view counts are typed in by hand (automating them needs read_insights / instagram_manage_insights on the Meta app)",
+]
+next = [
+  "Hayk sets priorities, target weeks and the release order on the tracker (python tools/tracker.py from 03_shorts/)",
+]
+files = ["03_shorts/tools/tracker.py", "03_shorts/tools/tracker_ui.html", "03_shorts/tests/test_tracker.py", "03_shorts/plan_board.json", "03_shorts/views_log.json", "03_shorts/README.md", "DECISIONS.md (#37)"]
+commits = ["f35f81b video tracker", "and the commit with this block"]
+notes = "The Playwright MCP intercepts confirm() dialogs itself; an in-script page.once('dialog') handler still accepted it here, but browser_handle_dialog is the documented route. The tracker server was started from this session in the background; it stops when the session ends (restart with python tools/tracker.py)."
