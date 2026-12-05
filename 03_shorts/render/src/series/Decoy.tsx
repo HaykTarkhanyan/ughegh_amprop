@@ -11,13 +11,14 @@ import TL from "../data/decoy_popcorn.json";
 import { FONT, easeInOut, lerp, pop, ramp } from "../theme";
 import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "./captions";
-import { Bg, Lbl, Rough, SourceLine, TitleBar, rel, useRough, useT } from "./kit";
+import { Bg, Lbl, Rough, SourceLine, SubscribeEnd, TitleBar, endCardTiming, rel, useRough, useT } from "./kit";
 import { LookCtx, lookOf, useLook } from "./looks";
 
 const S = loadTimeline(TL, "decoy_popcorn", "portrait_v2");
 export const DECOY_FPS = 30;
-const TAIL_S = 1.2;
-export const DECOY_FRAMES = Math.ceil((S.duration + TAIL_S) * DECOY_FPS);
+const EC = endCardTiming(S.beats); // the subscribe end card after the last word (DECISIONS #39)
+const TAIL_S = EC.total - S.duration;
+export const DECOY_FRAMES = Math.ceil(EC.total * DECOY_FPS);
 const src = (key: string) => S.beat(key).screen_small;
 
 // a popcorn bucket; size 1, 2 or 3 is the volume, drawn with the area growing in proportion (scale = sqrt(size))
@@ -352,7 +353,8 @@ export const Decoy: React.FC<{ look: string }> = ({ look }) => {
             </Sequence>
           );
         })}
-        <CaptionsV2 pages={S.pages} end={S.duration + TAIL_S} look={L} />
+        <Sequence from={Math.round(EC.from * DECOY_FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
+        <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={L} />
         <Audio src={staticFile(`decoy_popcorn/${S.audio}`)} />
       </AbsoluteFill>
     </LookCtx.Provider>

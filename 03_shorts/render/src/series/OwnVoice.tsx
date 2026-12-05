@@ -14,15 +14,16 @@ import { FONT, easeInOut, lerp, pop, ramp } from "../theme";
 import { CheckMark, NotEqual } from "../zk/common";
 import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "./captions";
-import { Bg, Bubble, Face, Lbl, Rough, SourceLine, TitleBar, rel, useRough, useT } from "./kit";
+import { Bg, Bubble, Face, HEAD_PATH, Lbl, Rough, SourceLine, SubscribeEnd, TitleBar, endCardTiming, rel, useRough, useT } from "./kit";
 import { LookCtx, lookOf, useLook } from "./looks";
 
 const S = loadTimeline(TL, "own_voice", "portrait_v2");
 export const OV_FPS = 30;
-const TAIL_S = 1.2;
-export const OV_FRAMES = Math.ceil((S.duration + TAIL_S) * OV_FPS);
+const EC = endCardTiming(S.beats); // the subscribe end card after the last word (DECISIONS #39)
+const TAIL_S = EC.total - S.duration;
+export const OV_FRAMES = Math.ceil(EC.total * OV_FPS);
 // ---------- drawings ----------
-const HEAD = "M 232 560 C 232 520 228 492 214 470 C 160 420 120 350 128 270 C 138 170 222 98 330 92 C 430 86 498 146 510 226 C 512 244 514 256 520 268 L 556 318 C 560 326 554 332 546 332 L 526 334 C 530 344 532 354 524 362 C 530 368 532 378 526 386 C 522 396 524 410 516 424 C 506 446 486 458 460 462 C 440 466 424 474 414 490 L 404 560 Z";
+const HEAD = HEAD_PATH;
 const EAR = { x: 300, y: 292 };
 const MOUTH = { x: 524, y: 374 };
 const INNER = { x: EAR.x + 22, y: EAR.y + 10 }; // the inner ear, where both paths end
@@ -486,7 +487,8 @@ export const OwnVoice: React.FC<{ look: string }> = ({ look }) => {
             </Sequence>
           );
         })}
-        <CaptionsV2 pages={S.pages} end={S.duration + TAIL_S} look={L} />
+        <Sequence from={Math.round(EC.from * OV_FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
+        <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={L} />
         <Audio src={staticFile(`own_voice/${S.audio}`)} />
       </AbsoluteFill>
     </LookCtx.Provider>

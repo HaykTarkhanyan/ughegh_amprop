@@ -12,14 +12,15 @@ import TL from "../data/bayes_test.json";
 import { FONT, easeInOut, lerp, pop, ramp, shuffled } from "../theme";
 import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "./captions";
-import { Bg, Lbl, Rough, SourceLine, TitleBar, rel, useRough, useT } from "./kit";
+import { Bg, Lbl, Rough, SourceLine, SubscribeEnd, TitleBar, endCardTiming, rel, useRough, useT } from "./kit";
 import { LookCtx, lookOf, useLook } from "./looks";
 import type { Look } from "./looks";
 
 const S = loadTimeline(TL, "bayes_test", "portrait_v2");
 export const BAYES_FPS = 30;
-const TAIL_S = 1.2;
-export const BAYES_FRAMES = Math.ceil((S.duration + TAIL_S) * BAYES_FPS);
+const EC = endCardTiming(S.beats); // the subscribe end card after the last word (DECISIONS #39)
+const TAIL_S = EC.total - S.duration;
+export const BAYES_FRAMES = Math.ceil(EC.total * BAYES_FPS);
 const src = (key: string) => S.beat(key).screen_small;
 
 const COLS = 40, CELL = 20, GX = 140, GY = 380;
@@ -401,7 +402,8 @@ export const Bayes: React.FC<{ look: string }> = ({ look }) => {
             </Sequence>
           );
         })}
-        <CaptionsV2 pages={S.pages} end={S.duration + TAIL_S} look={L} />
+        <Sequence from={Math.round(EC.from * BAYES_FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
+        <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={L} />
         <Audio src={staticFile(`bayes_test/${S.audio}`)} />
       </AbsoluteFill>
     </LookCtx.Provider>

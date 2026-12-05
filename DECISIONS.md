@@ -9,6 +9,7 @@ Newest at the top.
 - **Why:** Hayk on the yawning draft: "lets add in the enf part a small reminder for subscribing maybe the brain mascot from logo quikcly comes up and hits the subscribe or smthing like that - we can iterate".
 - **Alternatives rejected:** a spoken call to subscribe (costs speech time and sounds like an ad).
 - **What would change this:** Hayk's review of the card in yawning v2; whether it goes into every Short (not decided).
+- **Amended 2026-12-05 ~23:50:** Hayk on yawning v2: "the mascot for subscrie is super cute maybe it also goes and presses like as well, u can move it to where the actual like button would be sitting likely, also for the other videos that i said are good - we need to add this cuteness as well". The card now also hops to the right edge (`LIKE_AT` x 985, y 1140, an estimate across TikTok, YouTube and Instagram) and taps there with a heart; it lasts 3.8 s from 0.6 s after the last spoken word (`endCardTiming`), and is in yawning, own_voice, bayes_test, decoy_popcorn and pilot_survivorship.
 
 ## 38. Shorts move to the paper look and one caption size; each Short is converted when it is next worked on
 

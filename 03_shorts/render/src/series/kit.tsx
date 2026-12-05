@@ -167,30 +167,79 @@ export const Bubble: React.FC<{ x: number; y: number; w: number; h: number; on: 
   );
 };
 
-// The end card (Hayk on yawning, 2026-12-05: "a small reminder for subscribing maybe the brain mascot from logo quickly
-// comes up and hits the subscribe"): the logo's brain pops up from the bottom, leans over and taps the button, which
-// turns into "subscribed" with a few sparks. Starts at `from` (seconds in the current Sequence) and needs ~2.2 s.
+// The end card (DECISIONS #39). Hayk on yawning, 2026-12-05: "a small reminder for subscribing maybe the brain mascot
+// from logo quickly comes up and hits the subscribe", then on v2: "maybe it also goes and presses like as well, u can
+// move it to where the actual like button would be sitting likely". The logo's brain pops up at the bottom left, taps
+// «Բաժանորդագրվիր» (it turns into «✓ Բաժանորդագրված» with sparks), hops to the right edge where the platforms put the
+// like button (about x 985, y 1140 on a 1080 x 1920 frame; TikTok, YouTube and Instagram differ by ~100 px), taps
+// there and a heart pops. `from` is in seconds of the current Sequence; it needs END_CARD_S.
+export const END_CARD_S = 3.8;
+export const LIKE_AT = { x: 985, y: 1140 };
+// when the card starts (0.6 s after the last spoken word), when the last caption must be gone, and the video's length
+export const endCardTiming = (beats: { words: { end: number }[] }[]) => {
+  const last = beats[beats.length - 1];
+  const lastEnd = last.words[last.words.length - 1].end;
+  const from = lastEnd + 0.6;
+  return { from, captionsEnd: from + 0.3, total: from + END_CARD_S };
+};
+const HEART = "M 0 12 C -16 -2 -14 -18 0 -10 C 14 -18 16 -2 0 12 Z";
 export const SubscribeEnd: React.FC<{ from: number }> = ({ from }) => {
   const t = useT();
   const L = useLook();
   if (t < from) return null;
+  const k = t - from;
   const up = Math.min(1.08, pop(t, from, 8, 0.55));
-  const lean = ramp(t, from + 0.75, 0.3, easeOut) * (1 - ramp(t, from + 1.25, 0.4));
-  const press = ramp(t, from + 1.0, 0.08) * (1 - ramp(t, from + 1.15, 0.15));
-  const done = t >= from + 1.1;
-  const spark = ramp(t, from + 1.1, 0.6);
+  const lean1 = ramp(k, 0.7, 0.3, easeOut) * (1 - ramp(k, 1.2, 0.3));
+  const press1 = ramp(k, 0.95, 0.08) * (1 - ramp(k, 1.1, 0.15));
+  const done = k >= 1.05;
+  const spark = ramp(k, 1.05, 0.6);
+  const hop = ramp(k, 1.5, 0.75, (x) => x); // to the like button
+  const arc = Math.sin(Math.PI * hop) * 180;
+  const lean2 = ramp(k, 2.3, 0.25, easeOut) * (1 - ramp(k, 2.75, 0.3));
+  const liked = ramp(k, 2.5, 0.5);
+  const wave = k > 3.0 ? Math.sin((k - 3.0) * 12) * 6 : 0;
+  // the mascot image is 300 px wide; its raised right hand sits at about (280, 98) in it
+  const mx = lerp(lerp(120, 170, lean1), LIKE_AT.x - 300, hop) + 30 * lean2;
+  const my = lerp(lerp(1560, 1110, Math.min(1, up)), LIKE_AT.y - 70, hop) - arc + 10 * lean2;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <Img src={staticFile("brand/mascot.png")} style={{ position: "absolute", left: lerp(120, 170, lean), top: lerp(1560, 1110, Math.min(1, up)), width: 300, transform: `rotate(${lerp(-4, 16, lean)}deg)`, transformOrigin: "50% 90%" }} />
-      <div style={{ position: "absolute", left: 420, top: 1250, opacity: clamp01(up * 2), transform: `scale(${(0.7 + 0.3 * Math.min(1, up)) * (1 - 0.1 * press)})`, transformOrigin: "0% 50%" }}>
+      <div style={{ position: "absolute", left: 420, top: 1250, opacity: clamp01(up * 2) * (1 - ramp(k, 1.9, 0.4)), transform: `scale(${(0.7 + 0.3 * Math.min(1, up)) * (1 - 0.1 * press1)})`, transformOrigin: "0% 50%" }}>
         <span style={{ display: "inline-block", padding: "18px 34px", borderRadius: 44, background: done ? L.panel : L.bone, border: `${L.lineW}px solid ${done ? L.faint : L.headLine}`, color: done ? L.dim : "#FFFFFF", fontFamily: FONT, fontSize: 42, fontWeight: 900, whiteSpace: "nowrap" }}>
           {done ? "✓ Բաժանորդագրված" : "Բաժանորդագրվիր"}
         </span>
-        {[0, 1, 2, 3, 4].map((k) => {
-          const a = (-150 + k * 30) * (Math.PI / 180);
-          return <span key={k} style={{ position: "absolute", left: 40 + Math.cos(a) * (30 + 50 * spark), top: 40 + Math.sin(a) * (30 + 50 * spark), width: 12, height: 12, borderRadius: 6, background: L.hot, opacity: spark > 0 ? 1 - spark : 0 }} />;
+        {[0, 1, 2, 3, 4].map((j) => {
+          const a = (-150 + j * 30) * (Math.PI / 180);
+          return <span key={j} style={{ position: "absolute", left: 40 + Math.cos(a) * (30 + 50 * spark), top: 40 + Math.sin(a) * (30 + 50 * spark), width: 12, height: 12, borderRadius: 6, background: L.hot, opacity: spark > 0 ? 1 - spark : 0 }} />;
         })}
       </div>
+      {/* the like: a heart that pops where the platform's like button sits, and a few small ones floating up */}
+      {liked > 0 ? (
+        <svg width={300} height={400} viewBox="-150 -300 300 400" style={{ position: "absolute", left: LIKE_AT.x - 150, top: LIKE_AT.y - 300, overflow: "visible" }}>
+          <path d={HEART} fill={L.bone} stroke={L.headLine} strokeWidth={2.5} transform={`scale(${3.4 * Math.min(1.15, pop(k, 2.5, 10, 0.45))})`} opacity={1 - ramp(k, 3.2, 0.5)} />
+          {[0, 1, 2].map((j) => {
+            const f = ramp(k, 2.6 + j * 0.12, 0.9, (x) => x);
+            return <path key={j} d={HEART} fill={L.bone} transform={`translate(${(j - 1) * 40 + 10 * Math.sin(f * 6 + j)} ${-60 - 180 * f}) scale(${1.1 - 0.4 * f})`} opacity={f > 0 ? 1 - f : 0} />;
+          })}
+        </svg>
+      ) : null}
+      <Img src={staticFile("brand/mascot.png")} style={{ position: "absolute", left: mx, top: my, width: 300, transform: `rotate(${lerp(-4, 16, Math.max(lean1, lean2)) + wave}deg)`, transformOrigin: "50% 90%" }} />
     </AbsoluteFill>
+  );
+};
+
+// A head in profile, facing right, in a 620 x 600 box (centre about (344, 326)): the round skull, brow, nose, lips,
+// chin and neck redrawn for own_voice after "the head figure looks a bit deformed" (2026-12-05); reused by yawning.
+export const HEAD_PATH = "M 232 560 C 232 520 228 492 214 470 C 160 420 120 350 128 270 C 138 170 222 98 330 92 C 430 86 498 146 510 226 C 512 244 514 256 520 268 L 556 318 C 560 326 554 332 546 332 L 526 334 C 530 344 532 354 524 362 C 530 368 532 378 526 386 C 522 396 524 410 516 424 C 506 446 486 458 460 462 C 440 466 424 474 414 490 L 404 560 Z";
+export const ProfileHead: React.FC<{ eyeOpen?: number }> = ({ eyeOpen = 1 }) => {
+  const L = useLook();
+  const ex = 300, ey = 292;
+  return (
+    <g>
+      <path d={HEAD_PATH} fill={L.head} stroke={L.headLine} strokeWidth={L.lineW} strokeLinejoin="round" />
+      <ellipse cx={452} cy={238} rx={10} ry={12 * eyeOpen} fill={L.headLine} />
+      <path d="M 432 206 Q 452 196 474 204" fill="none" stroke={L.headLine} strokeWidth={L.lineW} strokeLinecap="round" />
+      <path d={`M ${ex - 16} ${ey - 38} C ${ex + 30} ${ey - 52} ${ex + 38} ${ey + 30} ${ex - 4} ${ey + 42} C ${ex - 18} ${ey + 44} ${ex - 20} ${ey + 30} ${ex - 10} ${ey + 24}`} fill={L.head} stroke={L.headLine} strokeWidth={L.lineW} strokeLinecap="round" />
+      <path d="M 506 378 Q 514 382 522 376" fill="none" stroke={L.headLine} strokeWidth={L.lineW * 0.8} strokeLinecap="round" />
+    </g>
   );
 };

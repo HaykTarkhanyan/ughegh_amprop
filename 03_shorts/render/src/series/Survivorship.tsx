@@ -12,11 +12,14 @@ import { C, FONT, pop, ramp } from "../theme";
 import { loadTimeline } from "../zk/timeline";
 import { PortraitCaptions } from "./captions";
 import { useT } from "./parts";
+import { SubscribeEnd, endCardTiming } from "./kit";
 
 const S = loadTimeline(TL, "pilot_survivorship", "portrait");
 export const SURV_FPS = 30;
-const TAIL_S = 1.2;
-export const SURV_FRAMES = Math.ceil((S.duration + TAIL_S) * SURV_FPS);
+// the subscribe end card after the last word (DECISIONS #39; Hayk, 2026-12-05: add it to the Shorts he approved)
+const EC = endCardTiming(S.beats);
+const TAIL_S = EC.total - S.duration;
+export const SURV_FRAMES = Math.ceil(EC.total * SURV_FPS);
 const DIR = "pilot_survivorship";
 const img = (f: string) => staticFile(`${DIR}/${f}`);
 // seconds from the start of beat `key` to its word starting with `prefix`
@@ -367,7 +370,8 @@ export const Survivorship: React.FC = () => (
         </Sequence>
       );
     })}
-    <PortraitCaptions pages={PAGES} end={S.duration + TAIL_S} />
+    <Sequence from={Math.round(EC.from * SURV_FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
+    <PortraitCaptions pages={PAGES} end={EC.captionsEnd} />
     <Audio src={staticFile(`${DIR}/${S.audio}`)} />
   </AbsoluteFill>
 );

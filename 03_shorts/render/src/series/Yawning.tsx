@@ -10,13 +10,17 @@ import TL from "../data/yawning.json";
 import { FONT, easeInOut, lerp, pop, ramp } from "../theme";
 import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "./captions";
-import { Bg as Backdrop, Lbl, SourceLine, SubscribeEnd, TitleBar, rel, useT } from "./kit";
+import { Bg as Backdrop, Lbl, ProfileHead, SourceLine, SubscribeEnd, TitleBar, endCardTiming, rel, useT } from "./kit";
 import { LookCtx, lookOf, useLook } from "./looks";
 
 const S = loadTimeline(TL, "yawning", "portrait_v2");
 export const YAWN_FPS = 30;
-const TAIL_S = 3.2; // room for the subscribe end card after the last beat
-export const YAWN_FRAMES = Math.ceil((S.duration + TAIL_S) * YAWN_FPS);
+const EC = endCardTiming(S.beats); // the subscribe end card after the last word (DECISIONS #39)
+const TAIL_S = EC.total - S.duration;
+export const YAWN_FRAMES = Math.ceil(EC.total * YAWN_FPS);
+// the drawings were laid out around x 504 (the middle of the old safe area); titles and captions are centred on 540
+// now, so drawings and their labels move 36 px right (Hayk: "are the 2 facss and other staff horizonayll centered?")
+const DX = 36;
 
 // a yawn: 0 -> 1 -> 0 over `d` seconds from t0
 const yawn = (t: number, t0: number, d = 2.6) => {
@@ -24,8 +28,8 @@ const yawn = (t: number, t0: number, d = 2.6) => {
   return k <= 0 || k >= 1 ? 0 : Math.pow(Math.sin(Math.PI * k), 0.7);
 };
 const SKIN = ["#F1C9A5", "#D9A57A", "#E8B996", "#C98E62"];
-const Tag: React.FC<{ text: React.ReactNode; x: number; y: number; size?: number; color?: string; weight?: number; opacity?: number; width?: number }> = ({ text, x, y, size = 34, color, weight = 800, opacity = 1, width = 800 }) => (
-  <Lbl text={text} x={x} y={y - size * 0.6} size={size} color={color} weight={weight} opacity={opacity} width={width} />
+const Tag: React.FC<{ text: React.ReactNode; x: number; y: number; size?: number; color?: string; weight?: number; opacity?: number; width?: number; dx?: number }> = ({ text, x, y, size = 34, color, weight = 800, opacity = 1, width = 800, dx = DX }) => (
+  <Lbl text={text} x={x + dx} y={y - size * 0.6} size={size} color={color} weight={weight} opacity={opacity} width={width} />
 );
 const Title: React.FC<{ text: React.ReactNode; on: number; y?: number; size?: number }> = ({ text, on, y = 300, size = 52 }) => (
   <TitleBar y={Math.max(y, 290)} on={on} size={size}>{text}</TitleBar>
@@ -57,8 +61,8 @@ const Face: React.FC<{ x: number; y: number; r: number; y0: number; skin?: strin
     </g>
   );
 };
-const Svg: React.FC<{ children: React.ReactNode; opacity?: number }> = ({ children, opacity = 1 }) => (
-  <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, opacity }}>{children}</svg>
+const Svg: React.FC<{ children: React.ReactNode; opacity?: number; dx?: number }> = ({ children, opacity = 1, dx = DX }) => (
+  <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, opacity }}><g transform={`translate(${dx} 0)`}>{children}</g></svg>
 );
 
 // ---------- hook ----------
@@ -94,7 +98,7 @@ const Contagious: React.FC<{ m: Record<string, number> }> = ({ m }) => {
             return <Face key={i} x={x} y={y} r={22} y0={HALF.has(i) ? yawn(t, m.half + d * 1.6, 2.2) : 0} skin={SKIN[i % 4]} />;
           })}
         </Svg>
-        <Tag text="մոտ կեսը" x={540} y={1110} size={44} color={L.hot} opacity={ramp(t, m.half + 0.8, 0.4)} />
+        <Tag text="մոտ կեսը" x={504} y={1110} size={44} color={L.hot} opacity={ramp(t, m.half + 0.8, 0.4)} />
       </div>
       <Svg opacity={book}>
         <path d="M 300 760 L 504 720 L 708 760 L 708 960 L 504 920 L 300 960 Z" fill="#FFFFFF" stroke={L.headLine} strokeWidth={L.lineW} />
@@ -108,15 +112,13 @@ const Contagious: React.FC<{ m: Record<string, number> }> = ({ m }) => {
 };
 
 // ---------- why_yawn: the oxygen idea, tested and not confirmed ----------
-const Head: React.FC<{ x: number; y: number; s?: number; children?: React.ReactNode }> = ({ x, y, s = 1, children }) => {
-  const L = useLook();
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M -150 120 Q -190 -60 -60 -170 Q 80 -230 160 -110 Q 200 -40 170 30 L 200 90 L 160 100 L 165 150 Q 120 190 60 170 L 40 260 L -110 260 Z" fill={L.head} stroke={L.headLine} strokeWidth={L.lineW} strokeLinejoin="round" />
-      {children}
-    </g>
-  );
-};
+// the shared profile head (kit ProfileHead), centred on (x, y)
+const Head: React.FC<{ x: number; y: number; s?: number; children?: React.ReactNode }> = ({ x, y, s = 1, children }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <g transform="translate(-344 -300)"><ProfileHead /></g>
+    {children}
+  </g>
+);
 const WhyYawn: React.FC<{ m: Record<string, number> }> = ({ m }) => {
   const t = useT();
   const L = useLook();
@@ -134,7 +136,7 @@ const WhyYawn: React.FC<{ m: Record<string, number> }> = ({ m }) => {
           </g>
         ) : null}
       </Svg>
-      <div style={{ position: "absolute", left: 250, top: 900, width: 508, padding: "12px 0", border: `7px solid ${RED}`, borderRadius: 16, textAlign: "center", fontSize: 52, fontWeight: 900, color: RED, fontFamily: "NotoArm, sans-serif", transform: `rotate(-6deg) scale(${2 - stamp})`, opacity: stamp, background: "rgba(255,255,255,0.75)" }}>չհաստատվեց</div>
+      <div style={{ position: "absolute", left: 250 + DX, top: 900, width: 508, padding: "12px 0", border: `7px solid ${RED}`, borderRadius: 16, textAlign: "center", fontSize: 52, fontWeight: 900, color: RED, fontFamily: "NotoArm, sans-serif", transform: `rotate(-6deg) scale(${2 - stamp})`, opacity: stamp, background: "rgba(255,255,255,0.75)" }}>չհաստատվեց</div>
     </Backdrop>
   );
 };
@@ -201,7 +203,7 @@ const Kin: React.FC<{ m: Record<string, number> }> = ({ m }) => {
   const cues = [m.kin, m.friends, m.known, m.strangers];
   return (
     <Backdrop>
-      <Svg>
+      <Svg dx={0}>
         {TIES.map((tie, i) => {
           const y = 360 + i * 190;
           return (
@@ -214,7 +216,7 @@ const Kin: React.FC<{ m: Record<string, number> }> = ({ m }) => {
         <Face x={230} y={640} r={90} y0={yawn(t, m.yawn, 2.4)} />
       </Svg>
       {TIES.map((tie, i) => (
-        <Tag key={i} text={`${i + 1}. ${tie.n}`} x={900} y={360 + i * 190 + 84} size={30} color={ramp(t, cues[i], 0.3) > 0 ? L.hot : L.dim} width={340} opacity={ramp(t, 0.3 + i * 0.2, 0.4)} />
+        <Tag key={i} text={`${i + 1}. ${tie.n}`} x={900} y={360 + i * 190 + 84} size={30} color={ramp(t, cues[i], 0.3) > 0 ? L.hot : L.dim} width={340} opacity={ramp(t, 0.3 + i * 0.2, 0.4)} dx={0} />
       ))}
       <SourceLine text="Norscia & Palagi, 2011" on={ramp(t, 0.3, 0.5)} />
     </Backdrop>
@@ -252,7 +254,7 @@ const But: React.FC<{ m: Record<string, number> }> = ({ m }) => {
       <Tag text="տարիք" x={(X0 + X1) / 2} y={Y0 + 44} size={30} color={L.dim} opacity={age * (1 - card)} width={400} />
       <Tag text="հորանջ" x={X0 - 10} y={Y1 - 30} size={28} color={L.dim} opacity={scatter * (1 - card)} width={200} />
       <Tag text="նկարազարդում" x={X1 - 60} y={Y1 - 30} size={24} weight={650} color={L.dim} opacity={scatter * (1 - card)} width={260} />
-      <Card text="Ավելի ուշ հետազոտություն՝ կապ կարեկցանքի հետ" x={150} y={560} w={708} on={pop(t, m.later)} />
+      <Card text="Ավելի ուշ հետազոտություն՝ կապ կարեկցանքի հետ" x={150 + DX} y={560} w={708} on={pop(t, m.later)} />
       <SourceLine text="Bartholomew & Cirulli, 2014" on={ramp(t, 0.3, 0.5)} />
     </Backdrop>
   );
@@ -275,14 +277,13 @@ const Unknown: React.FC<{ m: Record<string, number> }> = ({ m }) => {
 };
 
 // ---------- takeaway ----------
-const Takeaway: React.FC<{ m: Record<string, number>; end: number }> = ({ m, end }) => {
+const Takeaway: React.FC<{ m: Record<string, number> }> = ({ m }) => {
   const t = useT();
   const L = useLook();
   return (
     <Backdrop>
       <Svg><Face x={504} y={760} r={170} y0={yawn(t, Math.max(0.5, m.count - 1.5), 4)} /></Svg>
       <Title text={<>Քանի՞ անգամ <span style={{ color: L.hot }}>հորանջեցիր</span></>} on={ramp(t, m.count, 0.5)} y={330} size={60} />
-      <SubscribeEnd from={end} />
     </Backdrop>
   );
 };
@@ -298,7 +299,7 @@ const GROUPS: G[] = [
   { keys: ["kin"], render: () => <Kin m={{ yawn: at("kin", "Հորանջն"), kin: at("kin", "ազգականներից"), friends: at("kin", "ընկերներից"), known: at("kin", "ծանոթներից"), strangers: at("kin", "անծանոթներից") }} /> },
   { keys: ["but"], render: () => <But m={{ n: at("but", "328"), empathy: at("but", "կարեկցանքի", 0), age: at("but", "տարիքը"), later: at("but", "Իսկ") }} /> },
   { keys: ["unknown"], render: () => <Unknown m={{ dontKnow: at("unknown", "չգիտենք"), sure: at("unknown", "Հաստատ"), oxygen: at("unknown", "թթվածնի") }} /> },
-  { keys: ["takeaway"], render: () => <Takeaway m={{ count: at("takeaway", "Քանի՞") }} end={rel(S.beat("takeaway").start, S.duration - 0.25)} /> },
+  { keys: ["takeaway"], render: () => <Takeaway m={{ count: at("takeaway", "Քանի՞") }} /> },
 ];
 
 export const Yawning: React.FC<{ look: string }> = ({ look }) => {
@@ -315,7 +316,8 @@ export const Yawning: React.FC<{ look: string }> = ({ look }) => {
             </Sequence>
           );
         })}
-        <CaptionsV2 pages={S.pages} end={S.duration - 0.1} look={L} />
+        <Sequence from={Math.round(EC.from * YAWN_FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
+        <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={L} />
         <Audio src={staticFile(`yawning/${S.audio}`)} />
       </AbsoluteFill>
     </LookCtx.Provider>
