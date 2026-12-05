@@ -1,7 +1,7 @@
-title = "Bulls and Cows Short drafted (script, composition, 5 of 10 clips); the Lean / RH video moved to sample_problems_qysu"
+title = "Bulls and Cows and diminishing-returns Shorts voiced; channel brand (logo, cover, banner) and accounts (Facebook Page, YouTube, Instagram; TikTok started, no LinkedIn); the Lean / RH video moved to sample_problems_qysu"
 date = "2026-12-04"
 time = "20:37"
-areas = ["03_shorts/bulls_cows", "03_shorts/_parked_compositions", "03_shorts/render/public/bulls_cows", "03_shorts/tools/non_essential"]
+areas = ["03_shorts/bulls_cows", "03_shorts/diminishing_returns", "03_shorts/_parked_compositions", "03_shorts/render/src/series", "03_shorts/render/public/bulls_cows", "03_shorts/tools/non_essential", "03_shorts/assets/brand", "03_shorts/PUBLISHING.md", "DECISIONS.md"]
 
 done = [
   "Lean / Riemann hypothesis long video: researched (Alpöge + Claude, 20 Nov 2026, Lean FRO statement), designed, Codex-reviewed; at Hayk's request everything lives in sample_problems_qysu (lean_riemann/, _knowledge/lean_riemann_facts.md, DECISIONS #38, _claude_inbox note); nothing of it stays here",
@@ -22,12 +22,12 @@ next = [
   "python tools/tts_gemini.py beats bulls_cows/beats.hy.json bulls_cows/audio (default key after the reset), build_timeline.py bulls_cows, check_sync.py, render/sync_short.py bulls_cows",
   "Move _parked_compositions/BullsCows.tsx to render/src/series/, register BullsCows (BC_FPS, BC_FRAMES, 1080 x 1920) in render/src/Root.tsx, tsc, stills (tools/non_essential/stills.py), review draft at half resolution, review page (review_draft.py)",
 ]
-files = ["03_shorts/bulls_cows/beats.hy.json", "03_shorts/bulls_cows/PLAN.md", "03_shorts/_parked_compositions/BullsCows.tsx", "03_shorts/tools/non_essential/bulls_cows_example.py", "03_shorts/render/public/bulls_cows/"]
+files = ["03_shorts/bulls_cows/beats.hy.json", "03_shorts/bulls_cows/PLAN.md", "03_shorts/_parked_compositions/BullsCows.tsx (moved on 5 Dec to render/src/series/BullsCows.tsx)", "03_shorts/tools/non_essential/bulls_cows_example.py", "03_shorts/render/public/bulls_cows/"]
 commits = ["8873a35 script, plan, example tool", "0e162b5 parked composition, icons, photo, 5 clips"]
 notes = "Codex review of the Lean design: gpt-6.1-sol xhigh with --search, ~236k tokens, 25 findings all verified and applied (in qysu). The first example-game search ran >3 min (minimax recomputed per secret); cached per answer history it took 29 s."
 
 [[later]]
-when = "2026-12-05 00:30 - 01:50"
+when = "2026-12-05 00:30 - 02:44 (was written as '00:30 - 01:50'; the cover rounds ran until 02:44 by the transcript)"
 done = [
   "Diminishing returns Short by Codex (end_to_end.md stopped after step 3, then a revision): verdict that 'each failure hurts less' is unproven, practice/exposure helps; v3 after Hayk's answers: 5 beats ~1:12, term «նվազող օգտակարության օրենք» (style guide A87, sources checked on page images: Samuelson/Nordhaus p. 56 has «նվազող հատույցի օրենք», YSU 2017 p. 63 the marginal-utility law), no practice part, the toast moved to the close",
   "Shorts README: the 8-12 s pause target (F222) struck, DECISIONS #32 (Hayk: 'Why would we have such pauses?')",
@@ -45,7 +45,7 @@ pending = [
 commits = ["8048762..53b2d0f and the cover commits through this session"]
 
 [[later]]
-when = "2026-12-05 01:50 - 02:10 (paused by Hayk: 'we continue tmrw')"
+when = "2026-12-05 02:44 - 03:05 (paused by Hayk: 'we continue tmrw'; was written as '01:50 - 02:10', corrected from the transcript)"
 done = [
   "Facebook cover final live: Glazz title in the characters' colours (cover_v4 scheme 3), bigger layout",
   "key_info.toml: logins.ugheghamprop_google_login / _password added (Hayk filled them; channel Gmail); facebook_login / _password filled",
@@ -60,3 +60,39 @@ pending = [
   "Render the Bulls and Cows and diminishing returns drafts and their review pages",
   "Optional: delete the Page's first cover-photo post (option 8)",
 ]
+
+[[later]]
+when = "2026-12-05 10:16 - 10:20 (reopened by the aziz session) and 14:31 - 15:25"
+done = [
+  "Logo: logo_options.html rendered to assets/brand/logo/logo_1..4.png with a circle-crop review page (make_logo_review.py, logo/review.html), 10:19",
+  "Hayk's pick (via aziz): option 1, «ՈՒՂԵՂ» / «ԱՄՊՐՈՊ» in Glazz in the characters' colours above the brain -> assets/brand/profile_logo.png (800 x 800); live on YouTube 14:32 and on the Facebook Page 14:34 CET",
+  "YouTube banner: assets/brand/yt_banner.html -> banner/yt_banner.png (2560 x 1440, title and the three characters inside the 1546 x 423 safe strip, strokes wider for computers), live 14:38 CET",
+  "Instagram @ugheghamprop, made from the Page (Settings > Linked accounts > Instagram > Connect account > Sign up) with the channel Gmail and a generated password (key_info logins.ugheghamprop_instagram_*); Hayk did the 'confirm it's you' check; email code read from the channel inbox; Creator account, category Education (hidden); linked to the Page 14:59 CET (business portfolio «Ուղեղ Ամպրոպ», new empty ad account); not added to Hayk's personal Accounts Center; picture profile_logo.png and the Facebook bio, checked on the live profile",
+  "Channel Gmail forwards a copy of all incoming mail to Hayk's main Gmail and keeps its own copy (Hayk approved Google's phone prompt), 15:01 CET, checked after a reload",
+  "Found on the channel Gmail: a person-type Facebook profile «Ուղեղ Ամպրոպ», permanently disabled (warned 30 Mar 2026, final notice 28 Sep 2026, no appeal left), and an empty TikTok account @user9746359968330 made through that profile on 28 Feb 2026",
+  "TikTok: key_info fields logins.ugheghamprop_tiktok_login / _password (generated); sign-up refused ('You've already signed up'), so the old account is being taken over by a password reset",
+  "Decisions: DECISIONS #34 (Instagram Creator, TikTok Personal, both stay on the channel Gmail; Q38 'Stay Personal', Q39 'Keep it, watch it'), #35 (no LinkedIn Page, Q40 'Skip the Page'; reverses Q35)",
+  "PUBLISHING.md: Instagram, forwarding, the old accounts, TikTok status, LinkedIn, step 5 (Personal); three upload times corrected (written as 10:33 / 10:35 / 10:40, really 14:32 / 14:34 / 14:38 CET by the transcript)",
+]
+pending = [
+  "TikTok: the reset was blocked at 15:08 CET ('Maximum number of attempts reached. Try again later.') after two code requests within minutes; retry once after ~16:15, then rename to ugheghamprop / «Ուղեղ Ամպրոպ», picture, bio, links; stays Personal",
+  "Hayk on his phone: Instagram bio links (YouTube, Telegram, Facebook); Instagram's web edit page cannot edit links",
+  "Watch the Instagram for restrictions: it shares the email with the disabled Facebook profile (DECISIONS #34)",
+  "Render the Bulls and Cows and diminishing-returns drafts and their review pages (Hayk, Q36: 'we do later'; ask first, the laptop renders)",
+  "Lean / RH video: waiting for Hayk's comments on the design page in sample_problems_qysu",
+  "Optional: delete the Page's first cover-photo post (option 8)",
+  "GEMINI_API_KEY_QARAKUSI in 00_notes/.secrets/api_keys.env is still invalid (API_KEY_INVALID): Hayk to fix or remove (TTS now runs on GEMINI_API_KEY_TEXT_TO_SPEECH)",
+  "Hayk has not reviewed the Bulls and Cows or diminishing-returns scripts yet: the draft renders are the review (DECISIONS #28)",
+]
+resolved = [
+  "From the first block: the other 5 Bulls and Cows clips voiced (5 Dec 01:41, $0.0123; all 10 clips $0.025 by tts_ledger.csv); the 8-12 s pause rule struck (DECISIONS #32)",
+  "From the earlier blocks: the YouTube handle stays @Ուղեղամպրոպ (Hayk, Q27), so '@ugheghamprop ... set it in YouTube Studio' is dropped",
+  "Facebook login and the channel Gmail are in key_info (filled by Hayk)",
+  "Logo and YouTube banner done; Instagram done; LinkedIn dropped (#35)",
+]
+next = [
+  "After ~16:15 CET: one TikTok reset-code request at tiktok.com/login/email/forget-password (email and password pasted from key_info), the code from the channel inbox (search 'from:tiktok newer_than:1d'), then the profile",
+]
+files = ["03_shorts/assets/brand/logo/", "03_shorts/assets/brand/profile_logo.png", "03_shorts/assets/brand/make_logo_review.py", "03_shorts/assets/brand/yt_banner.html", "03_shorts/assets/brand/banner/yt_banner.png", "03_shorts/PUBLISHING.md", "DECISIONS.md (#34, #35)"]
+commits = ["e44df28 logo options rendered", "de252fa logo live on YouTube and Facebook", "157ed8a YouTube banner live", "d8c2358 Instagram, forwarding, TikTok start (#34)", "0d642ea no LinkedIn Page (#35)", "and the commit with this log"]
+notes = "Instagram linking gotchas: the post-signup cookie screen dropped the hand-off to Facebook; the new account made Facebook ask for Hayk's password again, which voided the pending link ('CSRF nonce is invalid'): switch into the Page and connect once more. Facebook's deep link settings/?tab=linked_instagram renders blank: go through Settings > Linked accounts. Instagram and TikTok screenshots often come out blank in Playwright: read the DOM instead. Every login pasted from key_info.py copy, the clipboard overwritten after; no value printed. DECISIONS.md also holds the other session's uncommitted #16-18: commit only this session's hunks (git apply --cached on the extracted hunk). The local http server for the brand renders (127.0.0.1:8765) was stopped at the end; restart it from the repo root (python -m http.server 8765 --bind 127.0.0.1) for the next brand render. Self-review of this log (15:25): commit hashes, file paths and TTS costs checked against git and tts_ledger.csv; fixed the two wrong time ranges, the stale parked-composition path, and the unresolved first-block items."

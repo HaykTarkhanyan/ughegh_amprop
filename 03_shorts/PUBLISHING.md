@@ -66,7 +66,7 @@ which `ugheghamprop` satisfies.
   https://www.facebook.com/ugheghamprop (Page id 61596987880899), categories Education + Digital creator (Facebook
   has no "Video creator"), bio in Hayk's words: «Մտքիս որ ինչ-որ թեմա փչում ա Claude Code-ի հետ վիդեո ենք սարքում։
   Հուսամ օգտակար ա :^)». No contact details, location or WhatsApp; no friends invited; Meta marketing emails off.
-  Profile picture since 2026-12-05 10:35: `assets/brand/profile_logo.png` (800 x 800; logo option 1 of
+  Profile picture since 2026-12-05 14:34 CET: `assets/brand/profile_logo.png` (800 x 800; logo option 1 of
   `assets/brand/logo_options.html`: «ՈՒՂԵՂ» / «ԱՄՊՐՈՊ» in Glazz in the characters' colours above the brain; Hayk wants
   the name on top), the same file on YouTube. Before that (first hours): `assets/brand/profile_picture.jpg` (612 x 612, the smiling
   pink brain with a light bulb, copied from `misc/06_ugheghapmrop/logo_3.jpg`, May 2025); use the same file on every
@@ -86,7 +86,7 @@ which `ugheghamprop` satisfies.
   Telegram, Facebook and the feedback form («Թեմայի առաջարկ, կարծիք կամ սխալ», https://forms.gle/z81Y7DbTpZQmVBdp7:
   suggest a topic, opinions, report a mistake; the Notion materials link removed); Links: Telegram, Facebook. Kept:
   the handle `@Ուղեղամպրոպ` in Armenian letters (Hayk, Q27; so `@ugheghamprop` stays free on YouTube), the profile
-  picture until 2026-12-05 10:33, then `assets/brand/profile_logo.png` (as on Facebook). Banner (2026-12-05 10:40):
+  picture until 2026-12-05 14:32 CET, then `assets/brand/profile_logo.png` (as on Facebook). Banner (2026-12-05 14:38 CET):
   `assets/brand/banner/yt_banner.png` (2560 x 1440) from `assets/brand/yt_banner.html`, the Facebook cover's design
   with the title and the three characters inside YouTube's 1546 x 423 safe strip, the strokes wider for computers. Hayk's Facebook login: `key_info.toml` `logins.facebook_login` /
   `facebook_password`.
