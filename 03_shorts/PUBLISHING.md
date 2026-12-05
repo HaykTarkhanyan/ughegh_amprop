@@ -52,7 +52,7 @@ the label cannot be forgotten.
 
 | Platform | `ugheghamprop` | How it was checked |
 |---|---|---|
-| YouTube | free (404; a real channel returns 200) | page status |
+| YouTube | free (404); our channel uses the Armenian handle `@Ուղեղամպրոպ` (kept by Hayk, 2026-12-05) | page status |
 | TikTok | free ("Couldn't find this account") | page text |
 | Instagram | very likely free ("Profile isn't available"; a real account shows its name) | page title |
 | Facebook | **taken by us**: the Page's username, set 2026-12-05 ("Username is available", saved) | Page settings |
@@ -75,7 +75,16 @@ which `ugheghamprop` satisfies.
   designs (`banner_designs.html`), cover v1-v2, 8 options (`cover_options.html`; option 8 was live first), bigger
   variants (`cover_v3.html`), Glazz colour schemes (`cover_v4.html`, scheme 3 chosen). The overlays (profile-picture
   circle, phone crop) are drawn only on the review pages, behind a toggle, never in the image. Other platforms get
-  their own sizes. Hayk's Facebook login: `key_info.toml` `logins.facebook_login` /
+  their own sizes. Links (About > Links, 2026-12-05): Telegram https://t.me/ugheghamprop and YouTube
+  https://www.youtube.com/channel/UCflbCf38rkyrOaRH8ZiloTg (Facebook's social-link list has no Telegram, and its
+  YouTube entry wants a username, while our handle is in Armenian letters).
+- **YouTube channel** (existed before; channel id UCflbCf38rkyrOaRH8ZiloTg; 21 subscribers, 10 videos on 2026-12-05;
+  owner: the channel Gmail, login in `key_info.toml` `logins.ugheghamprop_google_login` / `_password`). Changed
+  2026-12-05: name «Ուղեղամպրոպ» -> «Ուղեղ Ամպրոպ» (two words, as on Facebook); description = Hayk's bio line, then
+  Telegram, Facebook and the feedback form («Թեմայի առաջարկ, կարծիք կամ սխալ», https://forms.gle/z81Y7DbTpZQmVBdp7:
+  suggest a topic, opinions, report a mistake; the Notion materials link removed); Links: Telegram, Facebook. Kept:
+  the handle `@Ուղեղամպրոպ` in Armenian letters (Hayk, Q27; so `@ugheghamprop` stays free on YouTube), the profile
+  picture (Hayk wants the name above the brain; a new logo for YouTube and Facebook is next). No banner yet. Hayk's Facebook login: `key_info.toml` `logins.facebook_login` /
   `facebook_password`.
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
