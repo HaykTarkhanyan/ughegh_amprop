@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<title>Cover options, round 3, «Ուղեղ Ամպրոպ»</title>
+<!-- Round 3 (Hayk, 2026-12-05: "suggest few other options with different sizes positions and backgrounds, lets go
+     broad first"; no sparkles, no bubbles). Six 1640 x 624 covers with the title, the logo mascot and his two doodles,
+     rendered to banner/option_N.png by screenshotting #oN; served over http from the repo root. -->
+<style>
+  @font-face { font-family: Glazz; src: url("../../../01_idiot_brain/banner/assets/fonts/GlazzArm-Regular.ttf"); }
+  @font-face { font-family: Mardoto; src: url("../../../01_idiot_brain/banner/assets/fonts/Mardoto-Black.ttf"); font-weight: 900; }
+  @font-face { font-family: Mardoto; src: url("../../../01_idiot_brain/banner/assets/fonts/Mardoto-Bold.ttf"); font-weight: 700; }
+  body { margin: 0; background: #555; }
+  .cv { position: relative; width: 1640px; height: 624px; overflow: hidden; margin-bottom: 40px; }
+  .art { position: absolute; }
+  .t { position: absolute; white-space: nowrap; }
+  .glazz { font-family: Glazz; color: #4A2340; letter-spacing: 2px; text-shadow: 6px 6px 0 #fff, 10px 10px 0 rgba(74, 35, 64, .18); }
+
+  #o1 { background: repeating-conic-gradient(from -4deg at 50% 50%, #FFDCC4 0deg 9deg, #FFF0E3 9deg 18deg); }
+  #o1 .t { left: 0; width: 100%; text-align: center; top: 52px; font-size: 124px; }
+
+  #o2 { background: radial-gradient(circle at 70% 52%, #FFD1DF 0 330px, transparent 331px),
+                    radial-gradient(circle at 8% 100%, #FFE0C7 0 260px, transparent 261px), #FFF6EC; }
+  #o2 .t { left: 110px; top: 118px; font-size: 150px; line-height: 1.02; }
+
+  #o3 { background: linear-gradient(180deg, #FFD9C4 0%, #F9BFD6 55%, #D9C4F5 100%); }
+  #o3 .t { left: 0; width: 100%; text-align: center; top: 52px; font-family: Mardoto; font-weight: 900; font-size: 122px; color: #4A2340; }
+  #o3 .stage { position: absolute; left: -120px; width: 1880px; top: 445px; height: 420px; border-radius: 50%; background: #FFF3E6; }
+
+  #o4 { background: radial-gradient(circle at 50% 42%, #5FD8E7 0%, #1EAAC1 75%); }
+  #o4 .t { left: 0; width: 100%; text-align: center; top: 50px; font-family: Glazz; font-size: 132px; color: #fff; letter-spacing: 2px; text-shadow: 7px 7px 0 #4A2340; }
+
+  #o5 { background: repeating-linear-gradient(0deg, #DCE7F6 0 2px, transparent 2px 40px),
+                    repeating-linear-gradient(90deg, #DCE7F6 0 2px, transparent 2px 40px), #FFFFFF; }
+  #o5 .hl { position: absolute; left: 590px; top: 196px; width: 800px; height: 52px; background: #F7A8C4; opacity: .65; border-radius: 10px; transform: rotate(-1.2deg); }
+  #o5 .t { left: 600px; top: 112px; font-family: Mardoto; font-weight: 700; font-size: 108px; color: #4A2340; }
+
+  #o6 { background: linear-gradient(90deg, #F7A8C4 0 620px, #FFF6EC 620px); }
+  #o6 .t { left: 620px; width: 1020px; text-align: center; top: 104px; font-size: 118px; }
+</style>
+</head>
+<body>
+
+<!-- 1. the current cover, sparkles removed -->
+<div class="cv" id="o1">
+  <div class="t glazz">Ուղեղ Ամպրոպ</div>
+  <img class="art" src="mascot_cutout.png" style="left:705px;top:230px;height:236px">
+  <img class="art" src="doodles/doodle_triangle.png" style="left:292px;top:328px;height:256px">
+  <img class="art" src="doodles/doodle_square.png" style="right:292px;top:346px;height:238px">
+</div>
+
+<!-- 2. big two-line title on the left, the three together on the right -->
+<div class="cv" id="o2">
+  <div class="t glazz">Ուղեղ<br>Ամպրոպ</div>
+  <img class="art" src="doodles/doodle_triangle.png" style="left:730px;top:330px;height:240px">
+  <img class="art" src="mascot_cutout.png" style="left:1000px;top:130px;height:330px">
+  <img class="art" src="doodles/doodle_square.png" style="left:1338px;top:345px;height:216px">
+</div>
+
+<!-- 3. pastel sky, the three in a row on a cream stage -->
+<div class="cv" id="o3">
+  <div class="stage"></div>
+  <div class="t">Ուղեղ Ամպրոպ</div>
+  <img class="art" src="doodles/doodle_triangle.png" style="left:410px;top:252px;height:230px">
+  <img class="art" src="mascot_cutout.png" style="left:692px;top:210px;height:262px">
+  <img class="art" src="doodles/doodle_square.png" style="left:990px;top:262px;height:218px">
+</div>
+
+<!-- 4. turquoise from the old logo, white title -->
+<div class="cv" id="o4">
+  <div class="t">Ուղեղ Ամպրոպ</div>
+  <img class="art" src="mascot_cutout.png" style="left:700px;top:228px;height:240px">
+  <img class="art" src="doodles/doodle_triangle.png" style="left:300px;top:318px;height:262px">
+  <img class="art" src="doodles/doodle_square.png" style="right:300px;top:338px;height:242px">
+</div>
+
+<!-- 5. graph paper: big mascot on the left, title with a marker line, the doodles under it -->
+<div class="cv" id="o5">
+  <img class="art" src="mascot_cutout.png" style="left:140px;top:80px;height:390px">
+  <div class="hl"></div>
+  <div class="t">Ուղեղ Ամպրոպ</div>
+  <img class="art" src="doodles/doodle_triangle.png" style="left:690px;top:300px;height:250px">
+  <img class="art" src="doodles/doodle_square.png" style="left:1090px;top:305px;height:240px">
+</div>
+
+<!-- 6. split: a pink panel with a big mascot, the title and the doodles on cream -->
+<div class="cv" id="o6">
+  <img class="art" src="mascot_cutout.png" style="left:92px;top:92px;height:440px">
+  <div class="t glazz">Ուղեղ Ամպրոպ</div>
+  <img class="art" src="doodles/doodle_triangle.png" style="left:770px;top:290px;height:270px">
+  <img class="art" src="doodles/doodle_square.png" style="left:1190px;top:305px;height:250px">
+</div>
+
+</body>
+</html>
