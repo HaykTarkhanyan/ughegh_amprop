@@ -30,10 +30,10 @@ NAMES = {
     "v3_3": "Bigger; Mardoto Black with gradient words (pink to orange, green to teal)",
     "v3_4": "Bigger; bubble font, «Ուղեղ» pink and «Ամպրոպ» yellow, dark outline",
     "v4_1": "Glazz with variant 1's letter colours (pink, green, yellow, orange, purple)",
-    "v4_2": "Glazz with variant 4's colours («Ուղեղ» pink, «Ամպրոպ» yellow)",
     "v4_3": "Glazz with the characters' colours, letter by letter (brain pink, triangle green, square yellow)",
     "v4_4": "Glazz in candy colours, letter by letter (hot pink, teal, orange, violet)",
-    "v4_5": "Glazz with gradient words (pink to yellow, orange to violet)",
+    "v4_6": "Glazz in rainbow colours, letter by letter (red, orange, yellow, green, blue, purple)",
+    "v4_7": "Glazz in sweet colours, letter by letter (coral, tangerine, sunflower, mint green, indigo)",
 }
 PATTERN = sys.argv[1] if len(sys.argv) > 1 else "design_*.png"
 OUT_NAME = sys.argv[2] if len(sys.argv) > 2 else "review.html"
