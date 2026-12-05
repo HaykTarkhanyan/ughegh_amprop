@@ -113,6 +113,7 @@ which `ugheghamprop` satisfies.
   generated `key_info.toml` `logins.ugheghamprop_tiktok_password` (login `logins.ugheghamprop_tiktok_login`); the first
   try hit "Maximum number of attempts reached. Try again later." after two code requests within minutes. Then: rename
   to `ugheghamprop` / «Ուղեղ Ամպրոպ», logo, bio, links. Stays a Personal account (DECISIONS #34).
+- **LinkedIn:** no Page for the channel (DECISIONS #35); Hayk shares selected videos from his own profile.
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 

@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 35. No LinkedIn Page for the channel; selected videos go out from Hayk's personal LinkedIn
+
+- **Date / status:** 2026-12-05, active; reverses the same day's Q35 ("A LinkedIn Page for the channel")
+- **Decision:** «Ուղեղ Ամպրոպ» gets no LinkedIn Page. Hayk shares the occasional video (the long ones first) or a post on how the channel is made from his own profile.
+- **Why:** Hayk, Q40: "Skip the Page". LinkedIn Page posts reach far fewer people than personal posts: every 2026 source found agrees on the direction, the size runs from 2.75x more impressions (Refine Labs) to 6-10x (vendor compilations), mostly marketing-vendor data. A new Page starts at 0 followers. The audience for Armenian Shorts is on Shorts, Reels and TikTok; the LinkedIn-shaped story ("made with Claude Code") is about Hayk and lands better from his profile. One more account and one more upload per video otherwise, and an empty Page looks abandoned.
+- **Alternatives rejected:** creating the Page anyway (above); creating it only to hold the name (an empty Page reads as a dead channel).
+- **What would change this:** a sponsor or partner asking for a company presence; more people working on the channel; Hayk posting about the process often enough to feed a Page.
+
 ## 34. Account types: Instagram is a Creator account, TikTok stays Personal; both stay on the channel Gmail
 
 - **Date / status:** 2026-12-05, active; changes step 5 of `03_shorts/PUBLISHING.md` ("switched to a Business account")
