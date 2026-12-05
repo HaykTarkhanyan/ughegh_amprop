@@ -25,3 +25,21 @@ next = [
 files = ["03_shorts/bulls_cows/beats.hy.json", "03_shorts/bulls_cows/PLAN.md", "03_shorts/_parked_compositions/BullsCows.tsx", "03_shorts/tools/non_essential/bulls_cows_example.py", "03_shorts/render/public/bulls_cows/"]
 commits = ["8873a35 script, plan, example tool", "0e162b5 parked composition, icons, photo, 5 clips"]
 notes = "Codex review of the Lean design: gpt-6.1-sol xhigh with --search, ~236k tokens, 25 findings all verified and applied (in qysu). The first example-game search ran >3 min (minimax recomputed per secret); cached per answer history it took 29 s."
+
+[[later]]
+when = "2026-12-05 00:30 - 01:50"
+done = [
+  "Diminishing returns Short by Codex (end_to_end.md stopped after step 3, then a revision): verdict that 'each failure hurts less' is unproven, practice/exposure helps; v3 after Hayk's answers: 5 beats ~1:12, term «նվազող օգտակարության օրենք» (style guide A87, sources checked on page images: Samuelson/Nordhaus p. 56 has «նվազող հատույցի օրենք», YSU 2017 p. 63 the marginal-utility law), no practice part, the toast moved to the close",
+  "Shorts README: the 8-12 s pause target (F222) struck, DECISIONS #32 (Hayk: 'Why would we have such pauses?')",
+  "New Gemini key GEMINI_API_KEY_TEXT_TO_SPEECH in api_keys.env (old keys out of quota, QARAKUSI invalid); Bulls and Cows 10/10 clips ($0.025), diminishing returns 5/5 ($0.016); timelines built, both compositions moved to render/src/series and registered, tsc clean; not rendered",
+  "Facebook Page «Ուղեղ Ամպրոպ» created from Hayk's profile: facebook.com/ugheghamprop (id 61596987880899), Education + Digital creator, Hayk's bio, profile picture assets/brand/profile_picture.jpg (logo_3, May 2025), cover from assets/brand/cover.html (Glazz title in the characters' colours, Hayk's two doodles, the logo mascot, «Սովորենք» palette) after 6 rounds; facebook_login/facebook_password fields added to key_info.toml for Hayk to fill",
+  "Brand tools: doodle_pad.html (transparent PNG doodles), split_doodles.py, cut_mascot.py, make_banner_review.py (overlays behind a toggle)",
+]
+pending = [
+  "Render the two Shorts' drafts (Bulls and Cows, diminishing returns) and their review pages",
+  "YouTube handle @ugheghamprop is still free (404): Hayk's existing channel uses another handle; set it in YouTube Studio",
+  "Instagram, TikTok accounts; channel Gmail exists (address not in key_info yet)",
+  "Optional: delete the Page's first 'updated their cover photo' post (option 8) for a clean feed",
+  "Hayk to paste the Facebook login into key_info.toml (fields exist, empty)",
+]
+commits = ["8048762..53b2d0f and the cover commits through this session"]

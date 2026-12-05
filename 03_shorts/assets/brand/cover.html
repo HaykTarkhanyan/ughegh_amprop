@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <title>Facebook cover, «Ուղեղ Ամպրոպ»</title>
-<!-- The chosen cover (Hayk, 2026-12-05: option 8 of cover_options.html, in the feel of the «Սովորենք» logo,
-     reference/sovorenq_logo.png). Final tweak: title a little smaller and higher, the row lifted ~50 px, so the mascot,
-     the triangle and the square stay clear of Facebook's profile-picture circle (x 600-1040, y > 480 on computers);
-     everything is inside the phone view (x 266-1375). 1640 x 624, rendered to banner/cover.png from #cover. -->
+<!-- The cover (Hayk, 2026-12-05). History: option 8 of cover_options.html (the «Սովորենք» logo's feel, uploaded first),
+     then "bigger, coloured title, cooler font" (cover_v3.html), then scheme 3 of cover_v4.html: the title in Glazz with
+     the characters' colours letter by letter (brain pink, triangle green, square yellow; «Ու» is one letter), dark
+     outline, on a mint brush stroke; the green triangle, the logo mascot and the yellow square on a butter stroke.
+     1640 x 624, rendered to banner/cover.png from #cover (serve the repo root over http; Playwright blocks file://). -->
 <style>
-  @font-face { font-family: NotoArm; src: url("../fonts/NotoSansArmenian-Variable.ttf"); font-weight: 100 900; }
+  @font-face { font-family: Glazz; src: url("../../../01_idiot_brain/banner/assets/fonts/GlazzArm-Regular.ttf"); }
   body { margin: 0; background: #555; }
   #cover { position: relative; width: 1640px; height: 624px; overflow: hidden; background: #FFF8F5; }
   #cover svg.brush { position: absolute; left: 0; top: 0; overflow: visible; }
-  .t { position: absolute; left: 0; width: 100%; text-align: center; top: 58px; white-space: nowrap;
-       font-family: NotoArm; font-weight: 700; font-size: 118px; color: #4E5656; letter-spacing: 1px; }
   .art { position: absolute; }
+  .t { position: absolute; left: 0; width: 100%; text-align: center; top: 42px; white-space: nowrap; line-height: 1.05;
+       font-family: Glazz; letter-spacing: 3px; -webkit-text-stroke: 6px #3B2440; paint-order: stroke fill;
+       text-shadow: 7px 7px 0 rgba(59, 36, 64, .35); }
+  .t span { display: inline-block; }
 </style>
 </head>
 <body>
@@ -28,13 +31,31 @@
 </svg>
 <div id="cover">
   <svg class="brush" width="1640" height="624">
-    <rect x="330" y="60" width="980" height="158" rx="66" fill="#B3E1D2" filter="url(#rough)" transform="rotate(-2 820 139)"/>
-    <rect x="370" y="410" width="900" height="78" rx="36" fill="#F8E8A8" filter="url(#rough)" transform="rotate(1.5 820 449)"/>
+    <rect x="150" y="38" width="1340" height="200" rx="80" fill="#B3E1D2" filter="url(#rough)" transform="rotate(-1.6 820 138)"/>
+    <rect x="200" y="452" width="1240" height="92" rx="40" fill="#F8E8A8" filter="url(#rough)" transform="rotate(1.2 820 498)"/>
   </svg>
-  <div class="t">Ուղեղ Ամպրոպ</div>
-  <img class="art" src="doodles/doodle_triangle.png" style="left:420px;top:246px;height:218px">
-  <img class="art" src="mascot_cutout.png" style="left:705px;top:226px;height:236px">
-  <img class="art" src="doodles/doodle_square_yellow.png" style="left:985px;top:262px;height:198px">
+  <img class="art" src="doodles/doodle_triangle.png" style="left:262px;top:240px;height:285px">
+  <img class="art" src="mascot_cutout.png" style="left:672px;top:212px;height:300px">
+  <img class="art" src="doodles/doodle_square_yellow.png" style="left:1080px;top:262px;height:255px">
+  <div class="t" data-letters="#F06292,#3DAA55,#F2BE00">Ուղեղ Ամպրոպ</div>
 </div>
+<script>
+  // «Ու» / «ու» / «ՈՒ» is one Armenian letter written with two characters: one colour for both
+  document.querySelectorAll("[data-letters]").forEach(t => {
+    const cols = t.dataset.letters.split(","); let i = 0;
+    t.innerHTML = t.textContent.match(/Ու|ու|ՈՒ|./gu).map(ch => ch === " " ? " " : `<span style="color:${cols[i++ % cols.length]}">${ch}</span>`).join("");
+  });
+  // fit the title to ~1180 px wide and at most 172 px tall (Glazz lands on 162 px)
+  window.fitTitles = () => document.querySelectorAll(".t").forEach(t => {
+    let size = 230; t.style.fontSize = size + "px";
+    const range = document.createRange(); range.selectNodeContents(t);
+    while (size > 40) {
+      const r = range.getBoundingClientRect();
+      if (r.width <= 1180 && r.height <= 172) break;
+      size -= 2; t.style.fontSize = size + "px";
+    }
+    t.dataset.size = size;
+  });
+</script>
 </body>
 </html>

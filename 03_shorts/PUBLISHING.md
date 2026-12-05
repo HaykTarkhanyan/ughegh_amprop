@@ -68,11 +68,14 @@ which `ugheghamprop` satisfies.
   Հուսամ օգտակար ա :^)». No contact details, location or WhatsApp; no friends invited; Meta marketing emails off.
   Profile picture (2026-12-05, Hayk's pick A of four): `assets/brand/profile_picture.jpg` (612 x 612, the smiling
   pink brain with a light bulb, copied from `misc/06_ugheghapmrop/logo_3.jpg`, May 2025); use the same file on every
-  platform. Cover (2026-12-05, uploaded): `assets/brand/banner/cover.png` (1640 x 624) from `assets/brand/cover.html`,
-  Hayk's pick (option 8 of `cover_options.html`) in the feel of his «Սովորենք» logo (`assets/brand/reference/`): the
-  title on a mint brush stroke, his two doodles (green triangle, yellow square) and the logo mascot on a butter
-  stroke. Rounds: 4 designs (`banner_designs.html`), cover v1-v2, 8 options; the overlays (profile-picture circle,
-  phone crop) are drawn only on the review pages, never in the image. Other platforms get their own sizes. Hayk's Facebook login: `key_info.toml` `logins.facebook_login` /
+  platform. Cover (2026-12-05, live): `assets/brand/banner/cover.png` (1640 x 624) from `assets/brand/cover.html`, in
+  the feel of Hayk's «Սովորենք» logo (`assets/brand/reference/`): «Ուղեղ Ամպրոպ» in Glazz, letter by letter in the
+  characters' colours (brain pink, triangle green, square yellow; «Ու» counts as one letter), dark outline, on a mint
+  brush stroke; his two doodles (green triangle, yellow square) and the logo mascot on a butter stroke. Rounds: 4
+  designs (`banner_designs.html`), cover v1-v2, 8 options (`cover_options.html`; option 8 was live first), bigger
+  variants (`cover_v3.html`), Glazz colour schemes (`cover_v4.html`, scheme 3 chosen). The overlays (profile-picture
+  circle, phone crop) are drawn only on the review pages, behind a toggle, never in the image. Other platforms get
+  their own sizes. Hayk's Facebook login: `key_info.toml` `logins.facebook_login` /
   `facebook_password`.
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
