@@ -9,3 +9,4 @@ google-api-python-client==2.202.0   # YouTube Data API uploads (tools/publish.py
 google-auth-oauthlib==1.5.0         # the one-time YouTube OAuth login (tools/publish.py auth youtube)
 google-auth==2.62.2                 # token refresh for the YouTube client
 requests==2.34.2                    # Graph API calls for the Facebook Page and Instagram (tools/publish.py)
+fonttools==4.68.0                   # glyph checks (tools/make_thumbnail.py refuses characters Glazz lacks)

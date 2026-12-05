@@ -131,6 +131,8 @@ which `ugheghamprop` satisfies.
    `render/out/handoff/<short>/tiktok/` with the video, `caption.txt` (no links, no `#Shorts`) and `README.txt` (the
    TikTok Studio steps, AI-generated label ON for the TTS voice, scheduling up to 10 days).
 
+**Thumbnails (2026-12-05):** `python tools/make_thumbnail.py <video> --at <s> --text "line 1|line 2" --out <jpg>`: a frame plus a Glazz title, the caption strip blacked out; refuses characters Glazz lacks (no ՝). Drafts for the zero-knowledge long video in `render/out/thumbnails/zero_knowledge/` (review page there). The chosen one goes into the episode folder and `publish.json` `thumbnail`; `publish.py` sets it after the upload. YouTube allows custom thumbnails only on a verified channel (phone check in YouTube Studio > Settings > Channel > Feature eligibility).
+
 **After the first YouTube upload: check the yellow glow on YouTube itself at 1080p** (the takeaway, the dark glows).
 The file is clean (PNG frames, crf 16; DECISIONS #30), but YouTube re-encodes every upload and a 1080p upload gets
 a lower-bitrate encode, which can bring the banding back. If it bands: upload a 1440p render (YouTube then uses its

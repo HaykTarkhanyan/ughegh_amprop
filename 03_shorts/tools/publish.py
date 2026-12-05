@@ -17,7 +17,8 @@ Runtime: plan and check a few seconds; post = upload time (a 77 MB long video ~1
 Per episode, <short>/publish.json (no secrets, tracked in git):
     {"video": "render/out/final/ZkShort.mp4", "title": "...", "caption": "...", "hashtags": ["#..."],
      "long_video": "zero_knowledge", "ai_voice": true, "made_for_kids": false, "youtube_category": 27,
-     "chapters": [["beat_key", "title"], ...], "links": [["label", "https://..."], ...]}
+     "chapters": [["beat_key", "title"], ...], "links": [["label", "https://..."], ...],
+     "thumbnail": "zero_knowledge/thumbnail.jpg"}   (YouTube custom thumbnail; needs a verified channel)
 Results go to <short>/published.json (ids, URLs, times). A Short's description links its long video's YouTube URL
 from <long_video>/published.json once that exists.
 
@@ -94,6 +95,11 @@ def load_meta(short):
         raise SystemExit(f"{p}: video {video} does not exist")
     m["video_path"] = video
     m["short"] = short
+    if m.get("thumbnail"):
+        th = (SHORTS / m["thumbnail"]).resolve()
+        if not th.exists() or th.stat().st_size > 2_000_000:
+            raise SystemExit(f"{p}: thumbnail {th} is missing or over YouTube's 2 MB limit")
+        m["thumbnail_path"] = th
     m.setdefault("hashtags", [])
     m.setdefault("ai_voice", True)        # every video so far is narrated by the Gemini TTS voice
     m.setdefault("made_for_kids", False)
@@ -243,6 +249,14 @@ def yt_post(short, m, privacy, sched):
     vid = resp["id"]
     record(short, "youtube", {"id": vid, "url": f"https://www.youtube.com/watch?v={vid}", "privacy": resp["status"]["privacyStatus"],
                               "publish_at": resp["status"].get("publishAt"), "at": datetime.now().astimezone().isoformat()})
+    if m.get("thumbnail_path"):
+        mime = "image/png" if m["thumbnail_path"].suffix.lower() == ".png" else "image/jpeg"
+        try:
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(m["thumbnail_path"]), mimetype=mime)).execute()
+        except Exception as e:  # the video is up and recorded; say so instead of losing that
+            raise SystemExit(f"YouTube video {vid} uploaded and recorded, but the thumbnail failed (a custom thumbnail "
+                             f"needs a verified channel): {e}") from e
+        log.info(f"YouTube thumbnail set from {m['thumbnail_path'].name}")
 
 
 # ---------- Meta: Facebook Page and Instagram ----------
@@ -351,6 +365,7 @@ def plan(short, platforms, privacy, sched):
             body = yt_body(m, privacy, sched)
             log.info(json.dumps({k: v for k, v in body.items() if k != "snippet"}, ensure_ascii=False))
             log.info(f"title: {body['snippet']['title']}")
+            log.info(f"thumbnail: {m['thumbnail_path'].name if m.get('thumbnail_path') else 'none (YouTube picks a frame)'}")
             log.info(f"description:\n{body['snippet']['description']}")
         elif p == "facebook":
             log.info(f"route: {fb_route(dur, w, h)} ({'Reel with the AI flag' if fb_route(dur, w, h) == 'reels' else 'regular video, no AI flag'})"

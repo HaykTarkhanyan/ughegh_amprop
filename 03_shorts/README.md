@@ -91,7 +91,7 @@ PATH, and `npm ci` in `render/`. Offline tests: `python -m unittest discover -s 
 | Path | What |
 |------|------|
 | `pilot_survivorship/` | First short: survivorship bias (Yerevan Zoo ZIL fridge, Wald's bombers, old songs, a 90-year-old smoker, Jobs and Gates). `beats.hy.json`, `labels.hy.json`, `audio/`, `assets/` + `credits.json`, `build/` |
-| `tools/` | `tts_gemini.py` (adapted for the series), `import_recording.py`, `validate_episode.py`, `build_timeline.py`, `check_sync.py`, `plan_script.py`, `hy_numbers.py`, `episodes.py`, `fetch_commons.py` (search, get, credits), `contact_sheet.py`, `gemini_review.py`, `media_gallery.py`, `runlog.py` (shared logging) |
+| `tools/` | `tts_gemini.py` (adapted for the series), `import_recording.py`, `validate_episode.py`, `build_timeline.py`, `check_sync.py`, `plan_script.py`, `hy_numbers.py`, `episodes.py`, `fetch_commons.py` (search, get, credits), `contact_sheet.py`, `gemini_review.py`, `media_gallery.py`, `runlog.py` (shared logging), `publish.py` (YouTube, Facebook Page, Instagram; TikTok hand-off), `make_thumbnail.py` (YouTube thumbnails) |
 | `tools/non_essential/` | Reusable helpers that an episode does not need: script checks and stats, the on-screen labels page, stills, review pages, loudness, TTS transcription check, music audition and research (its README lists them) |
 | `codex_briefs/` | The Codex briefs for topics, fact checks, scripts, revisions and the pipeline review (its README says how to reuse them) |
 | `render/` | The series' Remotion project (`render/README.md`): the zero-knowledge long video (`ZkLong`) and Short (`ZkShort`) |
