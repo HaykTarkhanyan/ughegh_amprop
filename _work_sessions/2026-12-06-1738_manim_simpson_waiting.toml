@@ -29,3 +29,32 @@ next = [
 files = ["03_shorts/manim/paper.py", "03_shorts/manim/scenes/simpson.py", "03_shorts/manim/scenes/waiting.py", "03_shorts/manim/publish.py", "03_shorts/manim/README.md", "03_shorts/manim/pyproject.toml", "03_shorts/render/src/series/ManimShort.tsx", "03_shorts/waiting/assets/credits.json"]
 commits = ["8ad787d Manim pictures for Simpson and waiting (#44)"]
 notes = "Render times on the laptop (one core, ~1.5 GB RAM): 540x960 30 fps previews with the voice muxed in, Simpson 155 s of video in 3 min 09 s, waiting 126 s in 1 min 58 s (18:45-18:50); 15 fps first looks about half that. Cost: Gemini TTS ~$0.06 (20 clips). Free RAM was 0.9-2.8 GB of 15.6 GB during the session (Chrome, other Claude sessions, Telegram), so renders ran one at a time."
+
+[[later]]
+when = "2026-12-06 20:05 - 23:35"
+done = [
+  "Hayk: 'work on 6 new video animations ... use 2 agents ... pick videos ... likely to generate more views ... dont ask any questions' -> DECISIONS #45: Monty Hall, London V-1 bombs, blind spot, GPS and Einstein, microwave hot spots, QWERTY; voiced (50 clips, $0.145), MMS timelines, registered as ManimShort compositions",
+  "manim/lock.py (one render at a time across agents, stale-lock cleanup) and manim/AUTHORING.md (brief, house style, review loop); two general-purpose agents drew three Shorts each, v1 drafts, then a polish round (London's empty zoom-out frame, bigger table values, Monty's bigger case rows, GPS orbit tagged schematic, fuller transition frames) and Simpson / waiting v2 renders",
+  "Hayk on the reference Short: ours lack its sound effects and do not look 'like real animation'; my read: it is not real 3D but staging (a world, perspective, camera moves from world to diagram), quiet sound on reveals, deforming objects, living lines. Q6 sound on all 8, Q7 wobble on one Short with a measurement, Q8 characters + a stage on one Short first",
+  "paper.py: ShortScene.sfx / play_at(sfx=...), cue files per Short, SHORTS_CUES_ONLY (cues in seconds without drawing), BoilCamera + BOIL (Remotion Rough-filter wobble, text still); publish.py --cues -> render/src/data/manim_sfx.json; ManimShort plays them via sfx.tsx; all 8 Shorts have 10-14 cues; Simpson's pause after the paradox: -91 dB in v2, -20 dB (the chime) in v3",
+  "manim/characters.py (jointed Person, poses, faces, idle breathing, walk; host and contestant) and Monty Hall v3 on a game-show stage with push-in and pull-out; wobble +18% render time (44 vs 52 s on 26.8 s at 15 fps), kept on for Monty Hall",
+  "v3 review pages open for all 8 (render/out/drafts/<short>/review_<short>_v3.html)",
+  "Q9 / DECISIONS #46: previews and drafts on the laptop, finals of approved Shorts on a GCP VM (trial credit); the Manim step in render/cloud/gce_render.sh is still to write",
+  "Global CLAUDE.md: sessions launched from inside a session always go on account 2 (synced: notes b5126153, claude-setup 63c2d46); a new session opened in sample_problems_qysu on account 2",
+  "Q10: Hayk wants all four next topics scripted by a Fable agent with detailed animation storyboards: map_projection (storyboard only, voiced text kept), shazam, birthday_paradox, seasons_tilt (running at the end of this block)",
+]
+pending = [
+  "Hayk reviews the 8 v3 drafts; Q1-Q4 (Simpson / waiting wording) still parked",
+  "Monty Hall open points: characters ~330 px tall (small faces on a phone), the payoff shows one switching win (could read as 'always wins'), yellow curtain trim = the prize colour, a 0.2 s floor dip into the caption band in the push-in, two unused icons in monty_hall/assets",
+  "QWERTY's Armenian keyboard: only 19 sure keys flipped; GPS inset exaggerates the 38 us on purpose (labelled)",
+  "Characters / stage roll-out to other Shorts and the wobble roll-out: after Hayk judges Monty Hall v3",
+  "The Fable agent's four scripts: review, then voice and animate",
+  "DECISIONS.md keeps uncommitted Power of Habit entries (#17/#18 era) from an earlier session; only this session's entries were staged",
+]
+next = [
+  "Read the Fable report; check FACTS.md sources on a sample; Hayk reads the scripts before voicing",
+  "Hayk's comments on the 8 review pages (review.py comments), apply, v4 drafts",
+  "First approved Shorts: add the Manim step to render/cloud/gce_render.sh, finals on GCP (#46)",
+]
+commits = ["8ad787d..0586383 (this block: e4c648d prep, 7ed0567 + 1c6c233 agents' v1, 77976b9 v2, 255bd3e sound + wobble, 54457f9, 10137f5 + 25136b9 DECISIONS #45 #46, 0586383 Monty v3)"]
+notes = "Mistake: two Edit inserts at the top of DECISIONS.md dropped the '## 44.' and '## 45.' heading prefixes in the working copy; caught when a script failed, repaired, the committed file is right; commit 10137f5's message names #45/#46 but holds only the README (25136b9 has them). Agents: ~460k-690k tokens each per round, about 1.5 h for the first round."
