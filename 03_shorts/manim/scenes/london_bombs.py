@@ -36,11 +36,11 @@ EXP_TXT = ["226,74", "211,39", "98,54", "30,62", "7,14", "1,57"]
 CATS = ["0", "1", "2", "3", "4", "5+"]
 
 N, TILE, GX0, GY0 = 24, 32, 156, 330  # the study grid (Remotion px): 24 x 24 squares
-CX = [200 + 140 * k for k in range(6)]  # chart categories
-BASE_Y, SCALE = 1000, 2.1  # chart baseline and px per square
+CX = [140 + 164 * k for k in range(6)]  # chart categories
+BASE_Y, SCALE = 960, 2.1  # chart baseline and px per square
 STACK_COLS, CELL = 7, 17  # the tile histogram: stacks 7 squares wide
 SRC_Y = 1154
-ROW_OBS_Y, ROW_EXP_Y = 1074, 1114
+ROW_OBS_Y, ROW_EXP_Y = 1046, 1102
 
 
 def ic(code: str, h: float) -> VMobject:
@@ -361,9 +361,9 @@ class LondonBombs(ShortScene):
         lab = {}
         for k in range(6):
             lab[k] = VGroup(label(CATS[k], size=40, weight=900).move_to(P(CX[k], BASE_Y + 32)),
-                            label(str(OBS[k]), size=34, weight=900).move_to(P(CX[k], stack_top(k) - 26)))
-        axis = Line(P(110, BASE_Y + 2), P(990, BASE_Y + 2), stroke_color=INK, stroke_width=sw(4))
-        hits_word = label("հարված", size=28, weight=750, color=DIM).move_to(P(68, BASE_Y + 34))
+                            label(str(OBS[k]), size=40, weight=900).move_to(P(CX[k], stack_top(k) - 28)))
+        axis = Line(P(56, BASE_Y + 2), P(1040, BASE_Y + 2), stroke_color=INK, stroke_width=sw(4))
+        hits_word = label("հարված", size=26, weight=750, color=DIM).move_to(P(50, BASE_Y + 34))
         s1 = label("229 դատարկ", size=46, weight=900).move_to(P(300, 226))
         s2 = label("35-ը՝ 3 հարվածով", size=46, weight=900).move_to(P(760, 226))
         dotsep = label("·", size=46, weight=750, color=DIM).move_to(P(505, 226))
@@ -386,8 +386,8 @@ class LondonBombs(ShortScene):
         self.play_at(T.word("counts", "Նայի՛ր"), LaggedStart(*rest, lag_ratio=0.002), run_time=1.1)
         self.play(*[FadeIn(lab[k]) for k in (1, 2, 4, 5)], run_time=0.3)
         # which surprises you more? (3 s pause)
-        q0 = label("?", size=80, weight=900, color=PINK).move_to(P(CX[0] + 70, stack_top(0) - 30))
-        q3 = label("?", size=80, weight=900, color=PINK).move_to(P(CX[3] + 70, stack_top(3) - 30))
+        q0 = label("?", size=80, weight=900, color=PINK).move_to(P(CX[0] + 82, stack_top(0) - 32))
+        q3 = label("?", size=80, weight=900, color=PINK).move_to(P(CX[3] + 82, stack_top(3) - 32))
         self.play_at(T.word("counts", "ո՞րն"), FadeIn(q0, scale=0.4), FadeIn(q3, scale=0.4), run_time=0.4,
                      rate_func=rate_functions.ease_out_back)
         self.play_at(T.word("counts", "դատարկ", 1), pop(self.stacks[0], 1.05), pop(q0, 1.3), run_time=0.6)
@@ -415,7 +415,7 @@ class LondonBombs(ShortScene):
         T = self.T
         obs, exp = self.bars()
         self.obs, self.exp = obs, exp
-        moved_counts = [self.labels[k][1].animate.move_to(P(CX[k] - 31, BASE_Y - max(OBS[k] * SCALE, 2.5) - 24)).scale(0.85)
+        moved_counts = [self.labels[k][1].animate.move_to(P(CX[k] - 31, BASE_Y - max(OBS[k] * SCALE, 2.5) - 26))
                         for k in range(6)]
         self.play_at(T.word("model", "Հաշվարկի"), FadeOut(self.counts_top),
                      *[ReplacementTransform(self.stacks[k], obs[k]) for k in range(6)], *moved_counts, run_time=0.9,
@@ -464,16 +464,18 @@ class LondonBombs(ShortScene):
         pairs = [VGroup(obs[k], exp[k]) for k in range(6)]
         self.play_at(T.word("showcase", "զույգ"), LaggedStart(*[pop(p, 1.06) for p in pairs], lag_ratio=0.15),
                      run_time=0.9)
-        sw_w = Square(side_length=px(30), fill_color=PANEL, fill_opacity=1, stroke_color=INK, stroke_width=sw(4))
-        sw_o = Square(side_length=px(30), fill_color=ORANGE, fill_opacity=1, stroke_color=INK, stroke_width=sw(4))
-        leg = VGroup(VGroup(sw_w.copy(), label("դիտված", size=36, weight=850)).arrange(RIGHT, buff=px(12)),
-                     VGroup(sw_o.copy(), label("մոդել", size=36, weight=850)).arrange(RIGHT, buff=px(12)))
+        sw_w = Square(side_length=px(38), fill_color=PANEL, fill_opacity=1, stroke_color=INK, stroke_width=sw(4))
+        sw_o = Square(side_length=px(38), fill_color=ORANGE, fill_opacity=1, stroke_color=INK, stroke_width=sw(4))
+        leg = VGroup(VGroup(sw_w.copy(), label("դիտված", size=44, weight=900)).arrange(RIGHT, buff=px(14)),
+                     VGroup(sw_o.copy(), label("մոդել", size=44, weight=900)).arrange(RIGHT, buff=px(14)))
         leg[0].move_to(P(330, 320))
         leg[1].move_to(P(720, 320))
-        row_o = VGroup(sw_w.copy().move_to(P(68, ROW_OBS_Y)),
-                       *[label(str(OBS[k]), size=30, weight=900).move_to(P(CX[k], ROW_OBS_Y)) for k in range(6)])
-        row_e = VGroup(sw_o.copy().move_to(P(68, ROW_EXP_Y)),
-                       *[label(EXP_TXT[k], size=30, weight=850).move_to(P(CX[k], ROW_EXP_Y)) for k in range(6)])
+        # the table: observed counts in ink, the model's in orange chips (the legend's colours), big enough for a phone
+        row_o = VGroup(*[label(str(OBS[k]), size=46, weight=900).move_to(P(CX[k], ROW_OBS_Y)) for k in range(6)])
+        row_e = VGroup(*[pill(EXP_TXT[k], ORANGE, INK, size=42, weight=850).move_to(P(CX[k], ROW_EXP_Y))
+                         for k in range(6)])
+        for chip_ in row_e:  # snug chips so neighbours keep a gap
+            chip_[0].stretch_to_fit_width(chip_[1].width + px(14)).stretch_to_fit_height(chip_[1].height + px(16))
         self.play_at(T.word("showcase", "Սպիտակները"), FadeIn(leg[0], shift=DOWN * px(12)), run_time=0.4)
         self.play_at(T.word("showcase", "դիտված"), LaggedStart(*[FadeIn(m, shift=UP * px(10)) for m in row_o],
                                                                lag_ratio=0.08), *[pop(b, 1.08) for b in obs], run_time=0.7)
@@ -495,8 +497,8 @@ class LondonBombs(ShortScene):
                                   stroke_width=0).move_to(self.labels[k][0]).set_z_index(-1)
             marks.add(hl)
             top = BASE_Y - max(OBS[k], EXP[k]) * SCALE - 70
-            fr = RoundedRectangle(width=px(150), height=px(ROW_EXP_Y + 26 - top), corner_radius=px(18), stroke_color=INK,
-                                  stroke_width=sw(6), fill_opacity=0).move_to(P(CX[k], (top + ROW_EXP_Y + 26) / 2))
+            fr = RoundedRectangle(width=px(162), height=px(ROW_EXP_Y + 36 - top), corner_radius=px(18), stroke_color=INK,
+                                  stroke_width=sw(6), fill_opacity=0).move_to(P(CX[k], (top + ROW_EXP_Y + 36) / 2))
             frames.add(fr)
         self.play_at(T.word("showcase", "0"), GrowFromCenter(marks[0]), Create(frames[0]), run_time=0.5)
         self.play_at(T.word("showcase", "3"), GrowFromCenter(marks[1]), Create(frames[1]), run_time=0.5)
@@ -508,37 +510,44 @@ class LondonBombs(ShortScene):
     def doubt(self):
         T = self.T
         chart = self.chart
-        box = RoundedRectangle(width=px(250), height=px(200), corner_radius=px(16), fill_color=PANEL, fill_opacity=1,
-                               stroke_color=INK, stroke_width=sw(5)).move_to(P(560, 880))
+        box = RoundedRectangle(width=px(330), height=px(250), corner_radius=px(16), fill_color=PANEL, fill_opacity=1,
+                               stroke_color=INK, stroke_width=sw(5)).move_to(P(540, 865))
         sq = RoundedRectangle(width=px(720), height=px(720), corner_radius=px(28), fill_color=PANEL, fill_opacity=1,
                               stroke_color=INK, stroke_width=SW).move_to(P(540, 660))
         whole = label("ամբողջ Լոնդոն", size=44, weight=900).move_to(P(540, 252))
         sq.set_z_index(-3)
         box.set_z_index(-2)  # under the mini chart (its yellow marks sit at z -1)
+        # zoomed out: the chart shrinks into its southern corner and the whole city fills with impacts, denser to
+        # the south (Shaw & Shaw, qualitative: an illustration with no numbers or real places)
+        rng = np.random.default_rng(SEED + 7)
+        pts = []
+        while len(pts) < 190:
+            x, y = 200 + 680 * rng.random(), 320 + 680 * rng.random()
+            if rng.random() < 0.08 + 0.92 * (y - 320) / 680 and not (360 < x < 720 and 725 < y < 1005):
+                pts.append((x, y))
+        pts.sort(key=lambda q: q[1])  # north to south
+        sdots = VGroup(*[dot(7, PINK, INK, 1.5).move_to(P(x, y)) for x, y in pts])
+        tag = pill("սխեմա", PANEL, DIM, size=28, weight=750, line=DIM).move_to(P(820, 345))
+        north = label("հյուսիս", size=34, weight=800, color=DIM).move_to(P(330, 345))
+        south = label("հարավ", size=42, weight=900).move_to(P(540, 1060))
         mini = chart.copy()
         self.add(chart)  # gathers the bars from any group they were animated in, so remove() takes them all
         self.remove(chart)
         self.add(mini)
-        self.play_at(T.word("doubt", "Բայց"), FadeOut(VGroup(self.scr, self.legend, self.frames)),
+        small = chart.copy().scale(0.3).move_to(box.get_center() + UP * px(4))
+        for sub in small.family_members_with_points():  # thin lines in the inset, as if seen from farther away
+            sub.set_stroke(width=sub.get_stroke_width() * 0.45)
+        order = rng.permutation(len(sdots))
+        self.play_at(T.word("doubt", "Բայց"), FadeOut(VGroup(self.scr, self.legend, self.frames), run_time=0.3),
                      Transform(self.src, source("R. D. Clarke, 1946 · Shaw & Shaw, 2019 · սխեմա")),
-                     FadeIn(sq), FadeIn(box), mini.animate.scale(0.21).move_to(box.get_center() + UP * px(6)),
-                     run_time=0.8, rate_func=rate_functions.ease_in_out_sine)
+                     FadeIn(sq, scale=0.45), FadeIn(box), Transform(mini, small), FadeIn(tag), FadeIn(north),
+                     LaggedStart(*[FadeIn(sdots[i], scale=0.3) for i in order], lag_ratio=0.004), run_time=0.9,
+                     rate_func=rate_functions.ease_in_out_sine)
         self.play_at(T.word("doubt", "Լոնդոնի"), FadeIn(whole, shift=DOWN * px(12)), run_time=0.4)
         self.play_at(T.word("doubt", "Ոչ"), pop(box, 1.12), pop(mini, 1.12), run_time=0.5)
-        # the wider study: denser toward the south (qualitative sketch, no numbers)
-        rng = np.random.default_rng(SEED + 7)
-        pts = []
-        while len(pts) < 150:
-            x, y = 200 + 680 * rng.random(), 320 + 680 * rng.random()
-            if rng.random() < 0.1 + 0.9 * (y - 320) / 680 and not (420 < x < 700 and 770 < y < 990):
-                pts.append(P(x, y))
-        sdots = VGroup(*[dot(7, PINK, INK, 1.5).move_to(p) for p in pts])
-        tag = pill("սխեմա", PANEL, DIM, size=26, weight=750, line=DIM).move_to(P(820, 345))
-        north = label("հյուսիս", size=32, weight=750, color=DIM).move_to(P(330, 345))
-        south = label("հարավ", size=40, weight=900).move_to(P(540, 1060))
+        # the wider study: a sweep from north to south shows the density growing
         self.play_at(T.word("doubt", "ուսումնասիրությունը"),
-                     LaggedStart(*[FadeIn(d, scale=0.3) for d in sdots], lag_ratio=0.01), FadeIn(tag), FadeIn(north),
-                     run_time=0.9)
+                     LaggedStart(*[pop(d, 1.8) for d in sdots], lag_ratio=0.006), run_time=0.85)
         arr = Arrow(P(950, 380), P(950, 980), buff=0, stroke_color=PINK, stroke_width=sw(10),
                     max_tip_length_to_length_ratio=0.08)
         self.play_at(T.word("doubt", "հարավում"), FadeIn(south, shift=DOWN * px(14)), GrowArrow(arr), run_time=0.6)
@@ -566,7 +575,7 @@ class LondonBombs(ShortScene):
         full = self.full
         l1 = label("Կուտակումը դեռ հատուկ", size=62, weight=900).move_to(P(540, 222))
         l2 = label("պատճառի ապացույց չէ", size=62, weight=900).move_to(P(540, 312))
-        dim = VGroup(*[veil(150, 660, P(CX[k], 808), opacity=0.72) for k in (1, 2, 4, 5)])
+        dim = VGroup(*[veil(160, 700, P(CX[k], 785), opacity=0.72) for k in (1, 2, 4, 5)])
         self.play_at(T.word("takeaway", "Կուտակումը"), FadeOut(self.doubt_top, shift=UP * px(20)),
                      FadeIn(l1, shift=UP * px(14)), FadeIn(dim), run_time=0.5)
         self.play_at(T.word("takeaway", "պատճառի"), FadeIn(l2, shift=UP * px(14)), run_time=0.4)

@@ -450,9 +450,17 @@ class MontyHall(ShortScene):
         self.choose_stuff = VGroup(q, stay, switch, timer_bg, pie_fix)
 
     # ---------------------------------------------------------------- the three equally likely cases
-    ROW_Y = (430, 662, 894)
-    ROW_DX = (215, 345, 475)
-    STAY_X, SWITCH_X = 735, 945
+    ROW_Y = (425, 665, 905)
+    ROW_DX = (185, 345, 505)
+    ROW_DOOR = (132, 180)  # door width, height in the case rows
+    STAY_X, SWITCH_X = 720, 935
+    ARC = -0.36 * PI
+
+    def outcome(self, x: float, y: float, win: bool, prize_icon: bool) -> VGroup:
+        """One table cell: what you end up with, and a big check or cross."""
+        thing = prize(104) if prize_icon else goat(96)
+        mark = check_mark(66, TEAL, 15) if win else cross_mark(54, PINK, 14)
+        return VGroup(thing.move_to(P(x - 34, y)), mark.move_to(P(x + 64, y + 22)))
 
     def three_cases(self):
         T = self.T
@@ -460,8 +468,9 @@ class MontyHall(ShortScene):
         RY, DX = self.ROW_Y, self.ROW_DX
         rows = []
         for r in range(3):
-            row_doors = VGroup(*[Door(i + 1, 104, 156, line_px=4).move_to(P(DX[i], RY[r] + 18)) for i in range(3)])
-            frame = RoundedRectangle(width=px(1030), height=px(222), corner_radius=px(24), stroke_color=FAINT,
+            row_doors = VGroup(*[Door(i + 1, *self.ROW_DOOR, line_px=4.5).move_to(P(DX[i], RY[r] + 20))
+                                 for i in range(3)])
+            frame = RoundedRectangle(width=px(1044), height=px(230), corner_radius=px(24), stroke_color=FAINT,
                                      stroke_width=sw(4), fill_opacity=0).move_to(P(540, RY[r]))
             rows.append({"doors": row_doors, "frame": frame})
         self.rows = rows
@@ -474,7 +483,8 @@ class MontyHall(ShortScene):
         self.remove(*d, self.hand, self.ring1)
         self.play_at(T.word("three_cases", "3"), *[TransformFromCopy(rows[0]["doors"], rows[r]["doors"]) for r in (1, 2)],
                      *[Create(rows[r]["frame"]) for r in (1, 2)], run_time=0.45)
-        thirds = VGroup(*[pill("1/3", PANEL, INK, size=34, weight=900, line=INK).move_to(P(78, RY[r])) for r in range(3)])
+        thirds = VGroup(*[pill("1/3", PANEL, INK, size=36, weight=900, line=INK).move_to(P(60, RY[r] + 20))
+                          for r in range(3)])
         self.play_at(T.word("three_cases", "հավասարահավանական"),
                      LaggedStart(*[FadeIn(c, shift=RIGHT * px(16)) for c in thirds], lag_ratio=0.3), run_time=0.7)
         rings = VGroup(*[ring(rows[r]["doors"][0].opening, INK, 8, 6) for r in range(3)])
@@ -486,26 +496,25 @@ class MontyHall(ShortScene):
         for r in range(3):
             row = []
             for i in range(3):
-                m = prize(70) if i == r else goat(64)
-                row.append(rows[r]["doors"][i].put(m, dy=px(6)))
+                m = prize(96) if i == r else goat(88)
+                row.append(rows[r]["doors"][i].put(m, dy=px(8)))
             contents.append(row)
         self.contents = contents
-        veils = [veil(1040, 230, P(540, RY[r])) for r in range(3)]
+        veils = [veil(1060, 238, P(540, RY[r])) for r in range(3)]
         # case 1: the prize is behind your door
         self.play_at(T.word("three_cases", "Եթե"), FadeIn(veils[1]), FadeIn(veils[2]), run_time=0.3)
         self.play_at(T.word("three_cases", "մրցանակն"), *[dr.xray(run_time=0.5) for dr in rows[0]["doors"]],
                      run_time=0.5)
         self.play_at(T.word("three_cases", "այնտեղ"), pop(contents[0][0], 1.3), run_time=0.4)
-        sw_head = label("փոխել", size=38, weight=850).move_to(P(self.SWITCH_X, 282))
-        halves = VGroup(*[label("1/2", size=26, weight=900).move_to(rows[0]["doors"][i].opening.get_bottom()
-                                                                    + UP * px(20) + RIGHT * px(12)) for i in (1, 2)])
+        sw_head = label("փոխել", size=44, weight=900).move_to(P(self.SWITCH_X, 280))
+        halves = VGroup(*[label("1/2", size=32, weight=900).move_to(rows[0]["doors"][i].opening.get_bottom()
+                                                                    + UP * px(24) + RIGHT * px(18)) for i in (1, 2)])
         self.play_at(T.word("three_cases", "փոխելիս"), FadeIn(sw_head), rows[0]["doors"][1].swing(1.0),
                      rows[0]["doors"][2].swing(1.0), FadeIn(halves), run_time=0.5)
         r0 = rows[0]["doors"]
         a0 = arc_arrow(r0[0].opening.get_top() + UP * px(4), (r0[1].opening.get_top() + r0[2].opening.get_top()) / 2
-                       + UP * px(4), PINK, angle=-0.42 * PI, width_px=6, tip_px=20)
-        out0 = VGroup(goat(66).move_to(P(self.SWITCH_X - 24, RY[0])), cross_mark(40, PINK, 11).move_to(
-            P(self.SWITCH_X + 50, RY[0] + 26)))
+                       + UP * px(4), PINK, angle=self.ARC, width_px=7, tip_px=26)
+        out0 = self.outcome(self.SWITCH_X, RY[0], False, False)
         self.play_at(T.word("three_cases", "պարտվում"), Create(a0), FadeIn(out0[0], scale=0.5), Create(out0[1]),
                      run_time=0.5)
         # cases 2 and 3: the prize is behind another door, so the host has one legal goat to open
@@ -518,12 +527,11 @@ class MontyHall(ShortScene):
         for r, tgt in ((1, 1), (2, 2)):
             rd = rows[r]["doors"]
             arrows[r] = arc_arrow(rd[0].opening.get_top() + UP * px(4), rd[tgt].opening.get_top() + UP * px(4), TEAL,
-                                  angle=-0.42 * PI, width_px=6, tip_px=20)
+                                  angle=self.ARC, width_px=7, tip_px=26)
         self.play_at(T.word("three_cases", "Փոխելիս"), Create(arrows[1]), Create(arrows[2]), run_time=0.5)
         outs = {}
         for r in (1, 2):
-            outs[r] = VGroup(prize(74).move_to(P(self.SWITCH_X - 24, RY[r])),
-                             check_mark(48, TEAL, 12).move_to(P(self.SWITCH_X + 50, RY[r] + 22)))
+            outs[r] = self.outcome(self.SWITCH_X, RY[r], True, True)
         self.play_at(T.word("three_cases", "շահում"), FadeOut(veils[0]),
                      LaggedStart(*[AnimationGroup(FadeIn(outs[r][0], scale=0.5), Create(outs[r][1])) for r in (1, 2)],
                                  lag_ratio=0.3), run_time=0.6)
@@ -543,30 +551,27 @@ class MontyHall(ShortScene):
         self.play_at(T.word("count", "փրկում"), *[self.arrows[r].animate.set_stroke(width=sw(10)) for r in (1, 2)],
                      *[pop(self.outs[r][0], 1.2) for r in (1, 2)], run_time=0.6)
         # 2/3 for switching: the two teal checks drop into the total
-        tot_y = 1078
-        two3 = label("2/3", size=72, weight=900, color=TEAL).move_to(P(self.SWITCH_X, tot_y))
-        line_ = Line(P(640, 1012), P(1040, 1012), stroke_color=FAINT, stroke_width=sw(4))
+        tot_y = 1084
+        two3 = label("2/3", size=78, weight=900, color=TEAL).move_to(P(self.SWITCH_X, tot_y))
+        line_ = Line(P(610, 1032), P(1050, 1032), stroke_color=FAINT, stroke_width=sw(4))
         flies = [self.outs[r][1].copy() for r in (1, 2)]
         self.play_at(T.word("count", "2/3"), Create(line_), *[f.animate.move_to(two3) for f in flies], run_time=0.5)
         self.remove(*flies)
         self.play(FadeIn(two3, scale=1.4), run_time=0.3)
         # 1/3 for staying: the stay column fills in
-        st_head = label("մնալ", size=38, weight=850).move_to(P(self.STAY_X, 282))
-        stay_cells = VGroup(
-            VGroup(prize(74).move_to(P(self.STAY_X - 24, RY[0])), check_mark(48, TEAL, 12).move_to(
-                P(self.STAY_X + 50, RY[0] + 22))),
-            *[VGroup(goat(66).move_to(P(self.STAY_X - 24, RY[r])), cross_mark(40, PINK, 11).move_to(
-                P(self.STAY_X + 50, RY[r] + 26))) for r in (1, 2)])
+        st_head = label("մնալ", size=44, weight=900).move_to(P(self.STAY_X, 280))
+        stay_cells = VGroup(self.outcome(self.STAY_X, RY[0], True, True),
+                            *[self.outcome(self.STAY_X, RY[r], False, False) for r in (1, 2)])
         self.play_at(T.word("count", "մնալիս"), FadeIn(st_head),
                      LaggedStart(*[FadeIn(c, shift=LEFT * px(16)) for c in stay_cells], lag_ratio=0.25), run_time=0.7)
-        one3 = label("1/3", size=72, weight=900).move_to(P(self.STAY_X, tot_y))
+        one3 = label("1/3", size=78, weight=900).move_to(P(self.STAY_X, tot_y))
         fly = stay_cells[0][1].copy()
         self.play_at(T.word("count", "1/3"), fly.animate.move_to(one3), run_time=0.4)
         self.remove(fly)
         scr = label("Մնալ՝ 1/3 · փոխել՝ 2/3", size=52, weight=900).move_to(P(540, 196))
         self.play(FadeIn(one3, scale=1.4), FadeIn(scr, shift=DOWN * px(16)), run_time=0.35)
         # doubled
-        x2 = label("×2", size=40, weight=900, color=TEAL).move_to(P((self.STAY_X + self.SWITCH_X) / 2, tot_y - 4))
+        x2 = label("×2", size=44, weight=900, color=TEAL).move_to(P((self.STAY_X + self.SWITCH_X) / 2 + 4, tot_y - 4))
         self.play_at(T.word("count", "կրկնապատկվեց"), FadeIn(x2, scale=0.5), pop(two3, 1.25), run_time=0.6)
         # count the winning arrows (the pause)
         a0 = self.arrows[0]
@@ -576,9 +581,9 @@ class MontyHall(ShortScene):
         self.play_at(T.word("count", "Հաշվի՛ր"), Transform(a0, a0_dim), run_time=0.4)
         badges = []
         for k, r in enumerate((1, 2)):
-            b = VGroup(Circle(radius=px(24), fill_color=TEAL, fill_opacity=1, stroke_color=INK, stroke_width=sw(3)),
-                       label(str(k + 1), size=32, weight=900, color=PANEL))
-            b.move_to(self.arrows[r].point_from_proportion(0.5) + UP * px(30))
+            b = VGroup(Circle(radius=px(27), fill_color=TEAL, fill_opacity=1, stroke_color=INK, stroke_width=sw(3)),
+                       label(str(k + 1), size=36, weight=900, color=PANEL))
+            b.move_to(self.arrows[r].point_from_proportion(0.5))
             badges.append(b)
         self.play_at(T.word("count", "շահող"), GrowFromCenter(badges[0]), pop(self.arrows[1], 1.08), run_time=0.45)
         self.play(GrowFromCenter(badges[1]), pop(self.arrows[2], 1.08), run_time=0.45)
