@@ -228,9 +228,12 @@ which `ugheghamprop` satisfies.
     `rupload.facebook.com/ig-api-upload/v27.0/<id>` answers 400 `ProcessingFailedError` ("retriable": false), also
     with a spec-clean copy (no edit lists, 128 kbps audio: `render/out/final/Survivorship_ig.mp4`). Not the file.
     Untested guesses: the upload wants the user token rather than the Page token, or the account restored at 15:48
-    was still restricted. Next try: the hosted `video_url` route or a user token, on a later day. Hand upload
-    meanwhile (texts in `render/out/handoff/pilot_survivorship/texts/instagram.txt`).
-  - TikTok: hand-off folder `render/out/handoff/pilot_survivorship/tiktok/` for Hayk (Q34).
+    was still restricted. Next try: the hosted `video_url` route or a user token, on a later day. **Hand upload by
+    Hayk from instagram.com at 17:28** (Reel, the API's permalink https://www.instagram.com/reel/DgnR6aohcr6/; the
+    copied link was the `/p/` form of the same post, which `analytics_report.py` now accepts too).
+  - TikTok: uploaded by Hayk in TikTok Studio from the hand-off folder (Q34), hashtags typed by hand:
+    https://www.tiktok.com/@ugheghamprop/video/7716228668204387606 . All four links are in
+    `pilot_survivorship/published.json`: survivorship is on every platform.
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 

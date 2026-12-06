@@ -105,7 +105,7 @@ def collect(manual_path, skip):
                 r = P.graph("GET", f"{P.GRAPH}/{vid.group(1)}", params={"fields": "views,comments.summary(true).limit(0),likes.summary(true).limit(0)", "access_token": token})
                 e.update(views=r.get("views"), likes=r["likes"]["summary"]["total_count"], comments=r["comments"]["summary"]["total_count"], source="Graph API")
             elif p == "instagram":
-                code = re.search(r"/reel/([^/]+)", info["url"]).group(1)
+                code = re.search(r"/(?:reel|p)/([^/]+)", info["url"]).group(1)   # a copied post link is /p/<code>/
                 m = ig_by_code.get(code)
                 if m is None:
                     raise SystemExit(f"{key}: Instagram reel {code} not in the account's media list")

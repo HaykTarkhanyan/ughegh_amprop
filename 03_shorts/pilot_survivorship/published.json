@@ -1,17 +1,27 @@
 {
- "youtube": {
-  "id": "-rPxR5qp7hk",
-  "url": "https://youtube.com/shorts/-rPxR5qp7hk",
-  "privacy": "public",
-  "publish_at": null,
-  "at": "2026-12-06T17:02:52.959709+01:00",
-  "public_at": "2026-12-06T17:12+01:00 (YouTube Studio: the API token has upload and read scopes only)"
- },
- "facebook": {
-  "id": "1753463039682037",
-  "route": "reels",
-  "url": "https://www.facebook.com/reel/1753463039682037/",
-  "scheduled": null,
-  "at": "2026-12-06T17:03:30.220627+01:00"
- }
+  "youtube": {
+    "id": "-rPxR5qp7hk",
+    "url": "https://youtube.com/shorts/-rPxR5qp7hk",
+    "privacy": "public",
+    "publish_at": null,
+    "at": "2026-12-06T17:02:52.959709+01:00",
+    "public_at": "2026-12-06T17:12+01:00 (YouTube Studio: the API token has upload and read scopes only)"
+  },
+  "facebook": {
+    "id": "1753463039682037",
+    "route": "reels",
+    "url": "https://www.facebook.com/reel/1753463039682037/",
+    "scheduled": null,
+    "at": "2026-12-06T17:03:30.220627+01:00"
+  },
+  "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7716228668204387606",
+    "via": "hand upload",
+    "at": "2026-12-06T17:29:35.481731+01:00"
+  },
+  "instagram": {
+    "url": "https://www.instagram.com/reel/DgnR6aohcr6/",
+    "via": "hand upload",
+    "at": "2026-12-06T17:29:47.614986+01:00"
+  }
 }
