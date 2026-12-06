@@ -140,3 +140,31 @@ card (keep ours short instead); the 4K upload (about 4x the render time for a ga
 
 Effects mixed under the speech (stem separation would settle it: CPU-heavy, needs Hayk's OK); TTS or human narrator;
 which effects library and caption font; the three uncertain sounds; the source of the "ten thousand times" claim.
+The animation tool is now known: Manim (section 12).
+
+## 12. It was made in Manim (added 2026-12-06)
+
+The creator told Hayk on 2026-12-06 that the video is made in Manim (Python; 3Blue1Brown's engine or its community
+fork). The caption, voice and effects tools are still unknown.
+
+That explains why the moves in section 4 look effortless: most are Manim built-ins.
+
+| In the video | Manim | Remotion (ours) |
+|---|---|---|
+| Push-in, zoom-out, match cut at the peak | `MovingCameraScene`, `self.camera.frame.animate.scale(...)` | a scale / translate on a wrapper around the scene (not in kit.tsx yet) |
+| Counter x5 -> x10,000 | `DecimalNumber` + `ValueTracker` | `interpolate` + number formatting |
+| Axis that draws itself | `Create(Axes(...))` | `evolvePath` (`@remotion/paths`) or stroke-dashoffset |
+| Dashed ghost bars | `DashedVMobject` | SVG `stroke-dasharray` |
+| A dot tracing a page's path | `MoveAlongPath`, `TracedPath` | `getPointAtLength` (already used for OwnVoice's air packets) |
+| Heat ramp spreading inward | `interpolate_color` per layer | `interpolateColors` |
+| One shape morphing into another | `Transform` (any two shapes) | `interpolatePath` (needs matching paths: Manim is clearly better here) |
+| Equations | `MathTex` (LaTeX) | KaTeX to SVG (possible, heavier) |
+
+What it does not change: DECISIONS #21. The engine is not what makes the video good. Section 9 is about direction:
+one accent colour, camera moves for changes of scale, sparse quiet sound. Every move above except free-form morphs and
+equations takes a few lines in Remotion. Manim is weakest exactly where our Shorts lean on the engine: large Armenian
+captions with the spoken word highlighted on aligned times, two-line layout, photos. #21's escape hatch covers the
+rest: render a math-heavy scene in Manim with a transparent background (`manim -t --format=webm`) and lay it over the
+Remotion video with `<OffthreadVideo transparent>` (both checked in the docs on 2026-12-06). To start such a clip, use
+the existing Manim setup in `sample_problems_qysu/animations/` (Manim CE in a uv venv, `NarratedScene`). Candidates:
+N4 how Shazam works (spectrogram, Fourier peaks), Bayes-style math.
