@@ -27,8 +27,10 @@ From this folder, one render at a time (one core, up to ~1.5 GB RAM):
    (earlier beats are built but not drawn). The log lists cues that started late (`late by ...`).
 3. Review draft with captions and end card: `uv run python publish.py <short> --preview`, then in `render/`:
    `npx remotion render src/index.ts <Composition> out/drafts/<short>/<Composition>_vN_draft.mp4 --scale=0.5 --image-format=jpeg --crf=23 --x264-preset=veryfast --concurrency=4`.
-4. Final: `SHORTS_FINAL=1 SHORTS_AUDIO=0 uv run manim --disable_caching -o <short> scenes/<short>.py <Scene>`,
-   `uv run python publish.py <short>`, then the Remotion final render.
+4. Final, only for a Short Hayk approved, on a GCP VM (DECISIONS #46; gcp-compute skill, `render/README.md` "Final
+   renders on GCP"): `SHORTS_FINAL=1 SHORTS_AUDIO=0 uv run manim --disable_caching -o <short> scenes/<short>.py <Scene>`,
+   `uv run python publish.py <short>`, then the Remotion final render. `render/cloud/gce_render.sh` renders Remotion
+   compositions; the Manim step (Debian needs cairo, pango and ffmpeg; the fonts come from the repo) is still to add.
 
 ## Gotchas
 
