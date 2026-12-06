@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 SHORTS = Path(__file__).resolve().parents[2]
+LADDER = [2, 4, 7, 12]  # semitones above pluck.wav for pluck1..pluck4
 OUT = SHORTS / "render" / "public" / "sfx"
 SR = 48000
 # name -> (pack, Kenney file stem): what each effect is for in the videos
@@ -77,13 +78,19 @@ def main():
                              capture_output=True, check=True).stdout
         write_wav(OUT / f"{name}.wav", peak_norm(np.frombuffer(raw, dtype="<f4").astype(float)))
     write_wav(OUT / "whoosh.wav", whoosh())
+    # a rising pitch ladder for escalation steps (the reference Short pitches its steps upward, ANALYSIS.md section 6)
+    for n, semis in enumerate(LADDER, start=1):
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(OUT / "pluck.wav"), "-af", f"asetrate={SR}*{2 ** (semis / 12):.6f},aresample={SR}",
+                              "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        write_wav(OUT / f"pluck{n}.wav", peak_norm(np.frombuffer(raw, dtype="<f4").astype(float)))
     (OUT / "README.md").write_text(
         "# Sound effects\n\nMade by `tools/non_essential/make_sfx.py`. pop, pluck, tick, click, ding, chime, swish: Kenney "
         "\"Interface Sounds\" 1.0; thud: Kenney \"Impact Sounds\" 1.0 (both CC0, https://kenney.nl). whoosh: synthesized "
         "(filtered noise). 48 kHz mono WAV, peak -10 dBFS; levels are set in `render/src/series/sfx.tsx`.\n\n"
-        + "\n".join(f"- `{n}.wav`: Kenney `{s}` ({p})" for n, (p, s) in PICKS.items()) + "\n- `whoosh.wav`: synthesized\n",
+        + "\n".join(f"- `{n}.wav`: Kenney `{s}` ({p})" for n, (p, s) in PICKS.items()) + "\n- `whoosh.wav`: synthesized\n"
+        + "- `pluck1.wav` .. `pluck4.wav`: pluck.wav pitched up 2, 4, 7, 12 semitones (an escalation ladder)\n",
         encoding="utf-8")
-    print(f"{len(PICKS) + 1} effects in {OUT}")
+    print(f"{len(PICKS) + 1 + len(LADDER)} effects in {OUT}")
 
 
 if __name__ == "__main__":

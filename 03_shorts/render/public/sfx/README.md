@@ -11,3 +11,4 @@ Made by `tools/non_essential/make_sfx.py`. pop, pluck, tick, click, ding, chime,
 - `swish.wav`: Kenney `maximize_003` (interface)
 - `thud.wav`: Kenney `impactSoft_medium_002` (impact)
 - `whoosh.wav`: synthesized
+- `pluck1.wav` .. `pluck4.wav`: pluck.wav pitched up 2, 4, 7, 12 semitones (an escalation ladder)

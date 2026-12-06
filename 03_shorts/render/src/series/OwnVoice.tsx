@@ -16,7 +16,7 @@ import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "./captions";
 import { Bg, Bubble, Face, HEAD_PATH, Lbl, Rough, SourceLine, SubscribeEnd, TitleBar, endCardTiming, rel, useRough, useT } from "./kit";
 import { LookCtx, lookOf, useLook } from "./looks";
-import { Sfx, sceneWhooshes } from "./sfx";
+import { Sfx, whooshAt } from "./sfx";
 import type { Cue } from "./sfx";
 
 const S = loadTimeline(TL, "own_voice", "portrait_v2");
@@ -475,39 +475,29 @@ const GROUPS: G[] = [
   { keys: ["takeaway"], render: () => <Takeaway m={{ inside: rel(S.beat("takeaway").start, S.at("takeaway", "Պարզապես")) }} /> },
 ];
 
-// sound effects, on the same words as the animation (2026-12-06; the end card adds its own)
-const tryWords = S.beat("try").words;
-const tryPause = { from: tryWords[tryWords.length - 1].end, to: S.slotEnd("try", TAIL_S) };
-const practice = { start: S.beat("practice").start, len: S.slotEnd("practice", TAIL_S) - S.beat("practice").start };
+// sound effects, the reference style (2026-12-06, _reference_interleaved_books/ANALYSIS.md): about a dozen, only on
+// reveals; whooshes only where the scale changes; chimes at a word's end. The dense first version (~40 cues) is
+// review render v5; the end card adds its own sounds.
+const wordEnd = (key: string, prefix: string, nth?: number) => {
+  const hits = S.beat(key).words.filter((w) => w.w.replace(/^[«"(]+/, "").startsWith(prefix));
+  const w = hits[nth ?? 0];
+  if (!w || (nth === undefined && hits.length > 1)) throw new Error(`own_voice cue: "${prefix}" in ${key} is missing or ambiguous`);
+  return w.end;
+};
 const CUES: Cue[] = [
-  ...sceneWhooshes(GROUPS.map((g) => S.beat(g.keys[0]).start)),
-  { t: S.beat("hook").start + 0.35, name: "click" }, // play on the phone
-  { t: S.at("hook", "իսկապե"), name: "pop" }, // the face cringes
-  { t: S.at("two_paths", "երկու"), name: "pop" },
-  { t: S.at("two_paths", "օդով"), name: "swish" }, // waves through the air
-  { t: S.at("two_paths", "ներսից"), name: "thud" }, // the pulse through the bones
-  { t: S.beat("bone_bass").start, name: "pop" }, // the chart
-  { t: S.at("bone_bass", "Դրա"), name: "pluck" }, // the bass bars
-  { t: S.at("recording", "միկրոֆոնը"), name: "pop" },
+  { t: wordEnd("hook", "մյուսները"), name: "ding" }, // yes, that is how others hear you
+  whooshAt(S.beat("two_paths").start), // from the phone to the head: a change of scale
+  { t: S.at("bone_bass", "Դրա"), name: "pluck" }, // the bones add bass (ladder step 0)
   { t: S.at("recording", "Ոսկորների"), name: "swish" }, // the bone bars go
   { t: S.at("try", "Փորձիր"), name: "ding" }, // try it now
-  { t: S.at("try", "Ձայնդ"), name: "pluck" },
-  ...Array.from({ length: Math.max(0, Math.floor(tryPause.to - tryPause.from - 0.3)) }, (_, k) => ({ t: tryPause.from + 0.5 + k, name: "tick" as const, gain: 0.35 })),
-  { t: S.beat("used_to").start + 0.3, name: "pop" },
-  { t: S.at("used_to", "ոչ"), name: "pop" },
-  ...[0, 1, 2].map((k) => ({ t: S.at("used_to", "մյուսների") + 0.2 + k * 0.15, name: "tick" as const })),
-  { t: S.beat("study").start + 0.05, name: "chime" }, // good news
-  { t: S.at("study", "տարբեր"), name: "pop" },
-  { t: S.at("study", "իրենց", 0), name: "swish" }, // the card flips
-  ...[0, 1, 2, 3, 4].map((k) => ({ t: S.at("study", "Մարդիկ") + 0.25 * k, name: "pluck" as const, gain: 0.4 })),
-  ...[0, 1, 2].map((k) => ({ t: S.at("study", "Մարդիկ") + 1.2 + 0.25 * k, name: "pluck" as const, gain: 0.3 })),
-  { t: S.at("why_cringe", "անակնկալն"), name: "thud" },
-  { t: S.at("why_cringe", "Ձայնը") + 0.2, name: "pop" },
-  { t: S.at("why_cringe", "ուրիշ"), name: "pop" },
-  { t: S.at("why_cringe", "օտարին"), name: "pluck" },
-  ...Array.from({ length: 6 }, (_, k) => ({ t: practice.start + 0.8 + (k * Math.max(2, practice.len - 2.5)) / 6, name: "click" as const, gain: 0.45 })),
-  { t: S.beat("takeaway").start + 0.05, name: "ding" },
-  { t: S.at("takeaway", "Պարզապես"), name: "swish" },
+  { t: S.at("try", "Ձայնդ"), name: "pluck2" }, // louder and deeper (ladder step up)
+  { t: wordEnd("used_to", "ձայնն"), name: "chime" }, // for others it IS your voice
+  { t: S.at("study", "իրենց", 0), name: "swish" }, // the card flips: it was yours
+  { t: S.at("study", "Մարդիկ") + 1.95, name: "chime" }, // the two ratings landed
+  { t: S.at("why_cringe", "օտարին"), name: "pluck3" }, // a stranger?
+  whooshAt(S.beat("takeaway").start), // back to the phone: a change of scale
+  { t: wordEnd("takeaway", "ներսից"), name: "chime" }, // the punchline: a chord (chime + ding together)
+  { t: wordEnd("takeaway", "ներսից"), name: "ding", gain: 0.22 },
 ];
 
 export const OwnVoice: React.FC<{ look: string }> = ({ look }) => {

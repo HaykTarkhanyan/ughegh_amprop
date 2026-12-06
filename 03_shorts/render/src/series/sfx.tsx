@@ -1,16 +1,20 @@
 // Sound effects for the Shorts (2026-12-06, Hayk: "lets have some mre audio effects"). Files in public/sfx/ are made by
 // tools/non_essential/make_sfx.py (Kenney CC0 packs + a synthesized whoosh), all peak -10 dBFS; the gains below are
-// the only level settings, set so an effect peaks roughly 10-14 dB under the narration's peaks (first guess, to tune
-// by ear). A composition lists its cues in absolute seconds, tied to the same narration words as its animation.
+// the only level settings. Levels and use follow the reference Short Hayk pointed to (_reference_interleaved_books/
+// ANALYSIS.md): few effects, only on reveals (a whoosh for a change of scale, a ding or chime when a result lands, a
+// rising pluck ladder for escalation steps, a chord on the punchline), whooshes about 30 dB under the voice's peaks
+// and chimes about 20 dB under; nothing on ordinary entrances or caption changes. A composition lists its cues in
+// absolute seconds, tied to the narration's words (a chime at a word's end rings into the pause).
 import React from "react";
 import { Audio } from "@remotion/media";
 import { Sequence, staticFile, useVideoConfig } from "remotion";
 
-export type SfxName = "pop" | "pluck" | "tick" | "click" | "ding" | "chime" | "swish" | "thud" | "whoosh";
+export type SfxName = "pop" | "pluck" | "pluck1" | "pluck2" | "pluck3" | "pluck4" | "tick" | "click" | "ding" | "chime" | "swish" | "thud" | "whoosh";
 export type Cue = { t: number; name: SfxName; gain?: number };
 
 const GAIN: Record<SfxName, number> = {
-  pop: 0.7, pluck: 0.55, tick: 0.5, click: 0.65, ding: 0.55, chime: 0.5, swish: 0.5, thud: 0.7, whoosh: 0.6,
+  pop: 0.18, pluck: 0.2, pluck1: 0.2, pluck2: 0.2, pluck3: 0.2, pluck4: 0.22, tick: 0.15, click: 0.2, ding: 0.3, chime: 0.3,
+  swish: 0.12, thud: 0.2, whoosh: 0.1,
 };
 
 export const Sfx: React.FC<{ cues: Cue[] }> = ({ cues }) => {
@@ -26,5 +30,5 @@ export const Sfx: React.FC<{ cues: Cue[] }> = ({ cues }) => {
   );
 };
 
-// a whoosh just before every scene change (not before the first scene)
-export const sceneWhooshes = (sceneStarts: number[]): Cue[] => sceneStarts.slice(1).map((t) => ({ t: t - 0.12, name: "whoosh" }));
+// a whoosh that peaks on a change of scale or world (the reference whooshes on 2 of ~7 transitions, never on plain cuts)
+export const whooshAt = (cut: number): Cue => ({ t: cut - 0.35, name: "whoosh" });
