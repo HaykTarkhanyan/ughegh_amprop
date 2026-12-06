@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 42. Map projections, the next Short, is a Manim test: Manim draws the picture, Remotion adds captions, end card and sounds
+
+- **Date / status:** 2026-12-06, active (a trial: #21 stays the default until the test is judged)
+- **Decision:** The map projections Short (`03_shorts/map_projection/`) gets its animation from Manim CE (Python), rendered as one 1080x1920 video in the paper look's colours (#38). A thin Remotion composition plays that video and adds the parts that already work: CaptionsV2 on the aligned word times (#41), the subscribe end card (#39) and the sound cues. The Manim scene takes its timing from the same build timeline (beat and word times) the captions use.
+- **Why:** Hayk, Q18: "Next video we do with manim as a test", after learning that the reference Short (`03_shorts/_reference_interleaved_books/ANALYSIS.md`, section 12) was made in Manim. Q19: map projections, next in the release queue; stretching the Mercator grid is a Manim strength, and the old Remotion draft of the same script (`render/src/series/MapProjection.tsx`) allows a side-by-side comparison. Q20: Manim for the picture only, since captions with word highlight are Manim's weak spot and already solved in Remotion.
+- **Alternatives rejected:** stay on Remotion and copy the reference's moves (recommended; Hayk chose the test); everything in Manim, captions and end card included (Q20: the test would go into rebuilding parts that work); a full switch to Manim (rewrites the look, captions, end card, sounds and five Shorts before there is any evidence).
+- **What would change this:** the comparison with the Remotion draft: Hayk's review of the look, the hours it took to build, the render time. If the Manim picture is clearly better at a similar cost, diagram-heavy Shorts get a Manim picture by default (a new entry); if not, back to Remotion only, and #21 stands.
+
 ## 41. Caption word times come from the MMS forced aligner (tools/align_words.py), not from estimates
 
 - **Date / status:** 2026-12-06, active (reverses the "a forced aligner now" rejection in #25)

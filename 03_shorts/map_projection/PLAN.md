@@ -1,6 +1,6 @@
 # Short: Map projections (why Greenland looks as big as Africa) - script and plan
 
-Draft for Hayk's review, 2026-11-25. Script first (Q17), rendered in Remotion (DECISIONS.md #21). Script source:
+Draft for Hayk's review, 2026-11-25. Script first (Q17), rendered in Remotion (DECISIONS.md #21). Since 2026-12-06 this is the Manim test Short (DECISIONS.md #42): Manim draws the picture, Remotion adds the captions, the end card and the sounds; the old Remotion draft stays for the comparison. Script source:
 `beats.hy.json`. Follows the Fable batch notes (F131-F134). A strong animation candidate: almost every beat is a
 moving map.
 

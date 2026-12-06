@@ -22,6 +22,7 @@ done = [
   "Sound effects: Kenney CC0 packs + a synthesized whoosh (make_sfx.py, sfx.tsx); v5 dense (~40 cues), v6 in the reference style (~12 cues on reveals, ~15 dB quieter, pluck ladder, a chord at the end)",
   "Reference Short studied by a subagent: _reference_interleaved_books/ANALYSIS.md (no music, 7 quiet effects on reveals, hook title on frame 0, push-in + match cut)",
   "Learning: _learnings/2026-12-06-0100_remotion_bundle_evaluates_every_composition.md (Q7); Q6 survivorship stays in the dark look; Q12 keep «Էկոնոմիստ»",
+  "6 Dec: the reference creator replied that his Short is made in Manim -> ANALYSIS.md section 12 (his Manim moves vs our Remotion equivalents; overlay path checked in both docs). Q18 next video as a Manim test, Q19 map projections, Q20 Manim draws the picture, Remotion adds captions / end card / sounds -> DECISIONS #42; map_projection/PLAN.md notes it",
 ]
 pending = [
   "Q14-Q17 (asked, session ended): which fact-check fixes to apply to survivorship, Bayes, own voice, decoy; decoy's showcase failed to replicate",
@@ -29,13 +30,13 @@ pending = [
   "Record the chosen sound style in DECISIONS; add effects to the other Shorts",
   "Final full-quality renders of the approved Shorts after the fact-check fixes; first posts on the schedule (survivorship first: remind Hayk)",
   "Housekeeping: reference folder's images / frames / transcript untracked; 03_shorts/yawning/CODEX_FACTCHECK.html untracked; views_log.json uncommitted; the tracker server is not running",
-  "The reference creator's reply about his tech stack (Hayk asked him)",
 ]
 next = [
   "Ask Q14-Q17 again with the interview tool (recommendations in the .md, 'Open items' 1)",
+  "Map projections as the Manim test (#42): Hayk reviews the script first; then a Manim scene in the paper colours timed from the build timeline, a thin Remotion composition on top; compare with the old Remotion draft (look, build hours, render time)",
   "Apply the chosen fixes: edit scripts, lint, re-voice changed beats, build_timeline (aligns), sync_short, one-frame test of each composition, review renders",
   "Try reference techniques on the next Short: hook title on frame 0, a number ticker with a ding, push-in + match cut, dashed 'expected' bars",
 ]
 files = ["03_shorts/render/src/series/looks.ts", "03_shorts/render/src/series/kit.tsx", "03_shorts/render/src/series/captions.tsx", "03_shorts/render/src/series/sfx.tsx", "03_shorts/render/src/series/OwnVoice.tsx", "03_shorts/render/src/series/Decoy.tsx", "03_shorts/render/src/series/Bayes.tsx", "03_shorts/render/src/series/Yawning.tsx", "03_shorts/render/src/series/Survivorship.tsx", "03_shorts/tools/build_timeline.py", "03_shorts/tools/align_words.py", "03_shorts/tools/analytics_report.py", "03_shorts/tools/non_essential/review_draft.py", "03_shorts/tools/non_essential/make_sfx.py", "03_shorts/tools/tracker_ui.html", "03_shorts/tools/episodes.py", "03_shorts/plan_board.json", "03_shorts/PUBLISHING.md", "03_shorts/*/CODEX_FACTCHECK.md", "03_shorts/_reference_interleaved_books/ANALYSIS.md"]
-commits = ["d9b78a7 paper look, captions, four Shorts converted", "d6cc3ba session log", "1d7aa07 end card taps like, yawning head and centring", "c6f09be dips option, yawning approved", "00af869 tracker colours, ideas, approval fix", "2bf2e7e posting schedule (#40), yawning fact-check", "647ef50 MMS alignment (#41), yawning fixes, analytics", "0ef2191 sound effects v5, idea N4", "2c055a4 README", "bc9796c four fact-checks, effects v6, reference analysis"]
+commits = ["d9b78a7 paper look, captions, four Shorts converted", "d6cc3ba session log", "1d7aa07 end card taps like, yawning head and centring", "c6f09be dips option, yawning approved", "00af869 tracker colours, ideas, approval fix", "2bf2e7e posting schedule (#40), yawning fact-check", "647ef50 MMS alignment (#41), yawning fixes, analytics", "0ef2191 sound effects v5, idea N4", "2c055a4 README", "bc9796c four fact-checks, effects v6, reference analysis", "1c058e0 detailed session log", "a9fdf6e reference made in Manim"]
 notes = "Paid: Gemini TTS $0.0455 for 16 clips (own voice 1, decoy 3, Bayes 4, yawning 8). Codex 5 runs on the subscription; one subagent (reference study, 226k tokens). Review renders at half resolution took 1 min 15 s to 3 min 11 s. Usage: account 2 at 77% weekly at 23:05 (resets Tue 8 Dec 20:00). The MMS model (~1.2 GB) sits in the torch hub cache; the Kenney packs were unpacked in the session scratchpad (the made WAVs are committed)."
