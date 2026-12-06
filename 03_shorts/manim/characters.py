@@ -407,3 +407,120 @@ class Person(VGroup):
                 if sub.get_stroke_width() > 0:
                     sub.set_stroke(opacity=sub.get_stroke_opacity() * a)
         return g
+
+
+# ---------------------------------------------------------------- a head on its own (a crowd of faces)
+FACES["think"] = dict(w=14.0, c=-1.0, o=1.0, r=5.0, s=-3.0)
+HAIR_STYLES = ("messy", "slick", "bob", "bun", "short")
+
+
+class Head(VGroup):
+    """Just a face: a skull circle, hair in one of HAIR_STYLES, eyes that can look around, brows and a mouth from FACES,
+    and an optional coloured ring (a highlight: 'you', 'a match'). Move or scale it like any mobject; a face change
+    redraws it where it is now (its centre and size are read from the skull).
+
+        h = Head(68, hair=DIM, style="bob").move_to(P(540, 700))
+        self.play(h.face_to("surprised", look=(0.6, 0)))   # eyes to the viewer's right
+        self.play(h.ring_to(PINK))                         # a pink ring appears around it
+    """
+
+    def __init__(self, size_px: float = 68, hair: str = INK, style: str = "messy", face: str = "smile",
+                 look: tuple = (0.0, 0.0), line_px: float = 4.5):
+        super().__init__()
+        self.hair_color, self.style, self.line_px = hair, style, line_px
+        self.face = dict(FACES[face])
+        self.look = np.array(look, dtype=float)
+        self.ring_color, self.ring_alpha = PINK, 0.0
+        self._center, self._size = ORIGIN.copy(), float(size_px)
+        self.add(*self._build().submobjects)  # become() into an empty group would leave bare points
+
+    # the skull is submobject 1; centre and size are read from it so moves and scales are kept
+    def _read(self):
+        skull = self.submobjects[1]
+        self._center = skull.get_center()
+        self._size = skull.width / px(1)
+
+    def refresh(self) -> "Head":
+        self._read()
+        self.become(self._build())
+        return self
+
+    def face_to(self, face: str | dict | None = None, look: tuple | None = None, **kw) -> UpdateFromAlphaFunc:
+        a_face, a_look = dict(self.face), self.look.copy()
+        b_face = a_face if face is None else (dict(FACES[face]) if isinstance(face, str) else dict(face))
+        b_look = a_look if look is None else np.array(look, dtype=float)
+
+        def upd(m, t):
+            m.face = _lerp(a_face, b_face, t)
+            m.look = a_look + (b_look - a_look) * t
+            m.refresh()
+
+        kw.setdefault("rate_func", rate_functions.ease_in_out_sine)
+        return UpdateFromAlphaFunc(self, upd, **kw)
+
+    def ring_to(self, color: str = PINK, alpha: float = 1.0, **kw) -> UpdateFromAlphaFunc:
+        a0 = self.ring_alpha
+        self.ring_color = color
+
+        def upd(m, t):
+            m.ring_alpha = a0 + (alpha - a0) * t
+            m.refresh()
+
+        return UpdateFromAlphaFunc(self, upd, **kw)
+
+    def _build(self) -> VGroup:
+        s = self._size  # skull diameter in px
+        k = s / (2 * HEAD_R)  # model units of Person's head -> px
+        c = self._center
+        lw = self.line_px
+
+        def Pm(x, y):  # model coordinates around the skull centre (y up) -> Manim point
+            return c + np.array([px(x * k), px(y * k), 0.0])
+
+        r = HEAD_R
+        ring = Circle(radius=px((r + 9) * k), stroke_color=self.ring_color, stroke_width=sw(lw * 1.6),
+                      stroke_opacity=self.ring_alpha, fill_opacity=0).move_to(c)
+        skull = Circle(radius=px(r * k), fill_color=SKIN, fill_opacity=1, stroke_color=INK,
+                       stroke_width=sw(lw)).move_to(c)
+        # hair
+        st = self.style
+        if st == "slick":
+            pts = [(-1.0, 0.05), (-1.02, 0.45), (-0.7, 0.92), (0.0, 1.12), (0.7, 0.95), (1.02, 0.5), (1.0, 0.1),
+                   (0.82, 0.42), (0.35, 0.62), (-0.2, 0.55), (-0.62, 0.42), (-0.9, 0.2)]
+        elif st == "bob":
+            pts = [(-1.12, -0.55), (-1.15, 0.3), (-0.8, 0.95), (0.0, 1.15), (0.8, 0.95), (1.15, 0.3), (1.12, -0.55),
+                   (0.88, -0.5), (0.86, 0.3), (0.4, 0.55), (-0.4, 0.55), (-0.86, 0.3), (-0.88, -0.5)]
+        elif st == "bun":
+            pts = [(-1.0, 0.1), (-0.95, 0.6), (-0.5, 0.98), (-0.25, 1.05), (-0.3, 1.35), (0.0, 1.5), (0.3, 1.35),
+                   (0.25, 1.05), (0.5, 0.98), (0.95, 0.6), (1.0, 0.1), (0.7, 0.5), (0.0, 0.62), (-0.7, 0.5)]
+        elif st == "short":
+            pts = [(-0.98, 0.25), (-0.85, 0.72), (-0.4, 1.0), (0.4, 1.0), (0.85, 0.72), (0.98, 0.25), (0.6, 0.6),
+                   (0.0, 0.7), (-0.6, 0.6)]
+        else:  # messy
+            pts = [(-1.02, 0.1), (-1.1, 0.55), (-0.85, 0.75), (-0.8, 1.05), (-0.45, 0.95), (-0.25, 1.22),
+                   (0.05, 1.0), (0.35, 1.2), (0.5, 0.95), (0.85, 1.05), (0.85, 0.72), (1.1, 0.5), (1.02, 0.1),
+                   (0.8, 0.45), (0.3, 0.55), (-0.3, 0.52), (-0.8, 0.42)]
+        R = r + 3
+        hair = VMobject(fill_color=self.hair_color, fill_opacity=1, stroke_color=INK, stroke_width=sw(lw * 0.8))
+        hp = [Pm(x * R, y * R) for x, y in pts]
+        hair.set_points_smoothly(hp + hp[:1])
+        # face
+        f, lx, ly = self.face, self.look[0] * 5.0, self.look[1] * 4.0
+        eyes = VGroup(*[Circle(radius=px(4.8 * k), fill_color=INK, fill_opacity=1, stroke_width=0).move_to(
+            Pm(sx * 14 + lx, 3 + ly)) for sx in (-1, 1)])
+        brows = VGroup()
+        for sx in (-1, 1):
+            b = VMobject(stroke_color=INK, stroke_width=sw(max(1.5, 3.6 * k)))
+            b.set_points_as_corners([Pm(sx * 7 + lx * 0.5, 17 + f["r"] + f["s"]),
+                                     Pm(sx * 21 + lx * 0.5, 17 + f["r"] - f["s"] * 0.4)])
+            b.cap_style = CapStyleType.ROUND
+            brows.add(b)
+        w, cc, o = f["w"], f["c"], f["o"]
+        xs = np.linspace(-w / 2, w / 2, 9)
+        top = [Pm(x + lx * 0.4, -16 - cc * (1 - (2 * x / w) ** 2)) for x in xs]
+        bot = [Pm(x + lx * 0.4, -16 - (cc + o) * (1 - (2 * x / w) ** 2)) for x in xs[::-1]]
+        mouth = VMobject(fill_color=INK, fill_opacity=1, stroke_color=INK, stroke_width=sw(max(1.2, 3.2 * k)))
+        mouth.set_points_smoothly(top + bot + top[:1])
+        cheeks = VGroup(*[Circle(radius=px(6 * k), fill_color=PINK, fill_opacity=0.25, stroke_width=0).move_to(
+            Pm(sx * 24, -8)) for sx in (-1, 1)])
+        return VGroup(ring, skull, hair, cheeks, eyes, brows, mouth)

@@ -1,4 +1,58 @@
 {
+ "birthday_paradox": [
+  {
+   "t": 4.833,
+   "name": "ding"
+  },
+  {
+   "t": 9.767,
+   "name": "whoosh"
+  },
+  {
+   "t": 18.133,
+   "name": "ding"
+  },
+  {
+   "t": 30.583,
+   "name": "pluck1"
+  },
+  {
+   "t": 34.317,
+   "name": "pluck2"
+  },
+  {
+   "t": 35.483,
+   "name": "pluck3"
+  },
+  {
+   "t": 36.067,
+   "name": "pluck4"
+  },
+  {
+   "t": 39.033,
+   "name": "ding"
+  },
+  {
+   "t": 72.533,
+   "name": "chime"
+  },
+  {
+   "t": 97.4,
+   "name": "whoosh"
+  },
+  {
+   "t": 105.4,
+   "name": "swish"
+  },
+  {
+   "t": 108.267,
+   "name": "ding"
+  },
+  {
+   "t": 126.383,
+   "name": "whoosh"
+  }
+ ],
  "blind_spot": [
   {
    "t": 38.071,
