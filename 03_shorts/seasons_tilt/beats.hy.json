@@ -1,0 +1,63 @@
+[
+  {
+    "key": "hook",
+    "text": "Ե՞րբ է Երկիրն Արեգակին ամենամոտը՝ հուլիսի՞ն, թե՞ հունվարին։",
+    "pause_after": 1.5,
+    "visual": "Frame 0 (thumbnail): the question as a two-line title at y 185-330, «Ե՞րբ ենք Արեգակին» / «ամենամոտը» (second line on a yellow highlighter bar). In the middle the Sun (yellow disc, radius 70, short rays, at (540, 660)) and Earth's orbit seen at a slant as one thin ink ellipse (860 by 340 px). Two Earths sit on it (radius 46, mint sea, white land, each with a tilted axis rod): the left one labelled «հուլիս», the right one «հունվար», each with a question mark chip. Bottom strip y 980-1170: left a small sunny beach umbrella under «հուլիս», right a snowman under «հունվար». Moves: the Sun's rays turn slowly all through the video. On «հուլիսի՞ն» the left Earth bobs and a dashed line from it to the Sun blinks; on «հունվարին» the right one does the same. In the 1.5 s pause the two question mark chips tick alternately (the viewer picks one)."
+  },
+  {
+    "key": "answer",
+    "text": "Հունվարի սկզբին։ Հենց այն ժամանակ, երբ Երևանում ձմեռ է։ Ուրեմն ամառն Արեգակին մոտ լինելուց չէ։",
+    "screen_small": "USNO՝ 3 հունվարի 2027",
+    "visual": "First frame: the two Earths with their question chips. On «Հունվարի սկզբին» the right Earth gets a pink ring, its chip flips to «3 հունվարի» with a check mark (sfx ding at the end); the left chip flips to «5 հուլիսի» and dims; the snowman at the bottom right waves, the beach umbrella folds. Source line at y 352. On «Երևանում ձմեռ է» camera pushes in on the January Earth (frame scale 1 -> 0.5, sfx whoosh mid) to a pin on it labelled «Երևան»; a round vignette opens beside the globe: a cartoon person in a hat and scarf, shivering, snowflakes falling past, Ararat's two peaks behind (own drawing). On «մոտ լինելուց չէ» a thought bubble over the person shows the wrong idea, a big Sun right next to a small Earth with a beach umbrella, drawn dashed; a cross mark stamps onto it (sfx thud)."
+  },
+  {
+    "key": "distance",
+    "text": "Երկրի ուղեծիրը գրեթե շրջան է։ Հունվարին Արեգակից 147 միլիոն կիլոմետր ենք հեռու, հուլիսին՝ 152 միլիոն։ Տարբերությունն ընդամենը մոտ 3 տոկոս է։",
+    "screen_small": "NASA, Earth Fact Sheet",
+    "visual": "First frame: the close view of the January Earth. Camera eases back out to the whole orbit; as it does, the slanted ellipse swings up into a view from straight above (the same ring: 860 by 340 px becomes a circle 760 px across, centre (540, 660)). On «գրեթե շրջան» a perfect dashed circle is laid over the orbit and the two nearly coincide (drawn to true proportion: the Sun sits 6 px off-centre). On «147» a ruler line draws from the Sun to the January Earth and a ticker runs to «147 մլն կմ»; on «152» the same to the July Earth, «152 մլն կմ». The two ruler lines then swing down and lie side by side under the orbit (y 1080-1150) as two bars, 735 and 760 px long. On «3 տոկոս» a small bracket marks the 25 px difference, «մոտ 3%» (sfx ding at the end). Source line at y 352."
+  },
+  {
+    "key": "australia",
+    "text": "Եվ եթե պատճառը հեռավորությունը լիներ, ամբողջ Երկրում միաժամանակ ամառ կլիներ։ Մինչդեռ երբ Երևանում ձմեռ է, Ավստրալիայում ամառ է։",
+    "pause_after": 1,
+    "visual": "First frame: the top-view orbit with the two bars. Camera pushes in on the January Earth until it fills the middle of the frame (globe radius 270 at (540, 660), sfx whoosh mid); the globe shows Asia, Africa and Australia (orthographic view centred on 85°E, 10°N, real coastlines), the pin «Երևան» in the upper left part. On «ամբողջ Երկրում միաժամանակ ամառ» the whole globe tints pink with a dashed outline (the 'if it were distance' picture) and small sun icons pop over both hemispheres. On «Մինչդեռ» the pink tint and the suns drop away. On «Երևանում ձմեռ է» the northern half tints teal and a snowflake icon lands by the pin «Երևան». On «Ավստրալիայում ամառ է» the southern half tints pink, a pin «Ավստրալիա» with a sun icon pops (sfx ding at the end), the equator draws as a dashed line between the two tints. Hold through the 1 s pause: one planet, one distance, two seasons."
+  },
+  {
+    "key": "tilt",
+    "text": "Իրական պատճառը թեքությունն է։ Երկրի առանցքը թեքված է մոտ 23 ու կես աստիճանով և ամբողջ տարին նայում է նույն կողմ։ Դրա համար հունիսին հյուսիսային կիսագունդն է թեքված դեպի Արեգակը, իսկ դեկտեմբերին՝ հարավայինը։",
+    "screen_small": "NASA՝ 23,44°",
+    "visual": "First frame: the big two-tint globe. On «թեքությունն է» the tints fade and the view rolls to a side view of the Earth (sunlight from the left): an axis rod draws through the poles and leans away from a dashed vertical line; an angle arc opens between them with «23,5°»; the globe starts to spin around the rod (the coastlines slide) and keeps spinning. Source line at y 352. On «նայում է նույն կողմ» camera zooms out (sfx whoosh mid) to the slanted orbit of frame 0 with the Sun in the middle; the Earth runs one full lap in 5 s while its rod stays parallel to itself: faint ghost Earths stay at the four quarter points, all leaning the same way. The half of each Earth that faces the Sun is lit (the far half shaded grey). On «հունիսին» the lap passes the left point: the north end of the rod leans into the light, label «հունիս», a pink cap on the northern half; on «դեկտեմբերին» it reaches the right point: the north end leans away, label «դեկտեմբեր», the pink cap on the southern half, the northern one teal."
+  },
+  {
+    "key": "yerevan",
+    "text": "Տեսնենք, թե դա ինչ է փոխում Երևանում։ Հունիսի կեսօրին Արեգակը հորիզոնից 73 աստիճան բարձր է, դեկտեմբերին՝ ընդամենը 26։",
+    "screen_small": "հաշվարկ՝ Երևան, 40,18° հս. լ.",
+    "pause_after": 1,
+    "visual": "First frame: the orbit with the June and December Earths. On «Երևանում» camera pushes in on the pin of the June Earth and at the peak of the zoom match-cuts (sfx whoosh mid) to a ground scene: the horizon at y 1010, Ararat's two peaks and a few Yerevan roofs in ink at the back, a cartoon person at x 250 facing right, and a protractor arc (centre (540, 1010), radius 430, ticks every 10°) from the horizon up over the scene. The Sun (yellow disc, radius 46) sits on the horizon at the arc's right end. On «Հունիսի կեսօրին» the Sun climbs the arc, a degree ticker beside it; on «73 աստիճան» it stops at 73° with the label «հունիս · 73°» in pink (sfx ding at the end); the person, in a T-shirt, shades their eyes; the person's shadow is short. On «դեկտեմբերին» a dashed ghost Sun stays at 73° and the Sun slides down the arc; on «26» it stops at 26°, label «դեկտեմբեր · 26°» in teal (no sound: the next beat explains it); the person's shirt turns into a coat with a scarf and the shadow stretches along the ground as the Sun moves. Source line at y 352. Hold through the 1 s pause."
+  },
+  {
+    "key": "spread",
+    "text": "Ցածր Արեգակի լույսը թեք է ընկնում, և ճառագայթների նույն փունջը փռվում է երկու անգամից ավելի մեծ մակերեսի վրա։ Ուրեմն ամեն քառակուսի մետրին կեսից քիչ լույս ու ջերմություն է հասնում։ Ստվերն էլ է դա ցույց տալիս՝ մեկ մետրանոց փայտի ստվերը հունիսի կեսօրին 30 սանտիմետր է, դեկտեմբերին՝ 2 մետր։",
+    "pause_after": 1.5,
+    "visual": "The showcase. First frame: the ground scene with both Suns (June dashed, December solid). Camera pushes in on the ground right of the person (frame scale 1 -> 0.7). The ground gets a row of square tiles, 1 m each (120 px). A band of five parallel yellow rays, exactly one tile wide across the band, comes down from the June Sun at 73°: it lights 1,04 tiles, which glow strong yellow; a bracket on the ground reads «1,04 մ». On «թեք է ընկնում» the same band swings down to 26° (the June band stays as a dashed ghost): its footprint stretches along the tiles and the bracket grows with it to «2,25 մ»; the glow thins to a pale yellow as it spreads (colour = light per square metre). On «երկու անգամից ավելի» a chip «×2,2» lands on the bracket (sfx ding at the end). On «կեսից քիչ» one tile is framed in ink and a half-filled gauge beside it drops below the half mark. On «մեկ մետրանոց փայտի» the band fades to 30% and a 1 m stick stands up on the tiles at x 620. On «30 սանտիմետր» the June ghost Sun throws a short pink shadow, ruler label «30 սմ» (sfx pluck1); on «2 մետր» the December Sun throws a long teal shadow, the ruler stretching to «2 մ» (sfx pluck2). Hold through the 1.5 s pause."
+  },
+  {
+    "key": "daylight",
+    "text": "Երկրորդ հետևանքը ցերեկվա տևողությունն է։ Հունիսին Երևանում ցերեկը 15 ժամ է, դեկտեմբերին՝ 9 ժամից քիչ ավելի։ Ավելի թույլ լույս, այն էլ՝ ավելի քիչ ժամ։",
+    "screen_small": "հաշվարկ՝ 15 ժ 02 ր և 9 ժ 18 ր",
+    "visual": "First frame: the close ground view with the stick and its two shadows. Camera eases back to the whole ground scene. Two Sun paths draw over the skyline from sunrise to sunset: on «Հունիսին» a high, wide pink arc peaking at 73°, a small Sun riding along it; on «դեկտեմբերին» a low, short teal arc peaking at 26°, a second small Sun riding along it (it rises later and sets earlier: its ends sit closer to the middle of the horizon). Under the horizon (y 1050-1160) two 24-hour bars with hour ticks: on «15 ժամ» the June bar's daylight part fills yellow from 05:32 to 20:34, label «15 ժ»; on «9 ժամից» the December bar fills from 08:20 to 17:38, label «9 ժ 18 ր». On «Ավելի թույլ լույս» the December Sun on its arc dims to pale yellow; on «ավելի քիչ ժամ» the dark ends of the December bar pulse. Source line at y 352."
+  },
+  {
+    "key": "doubt",
+    "text": "Ուրեմն հեռավորությունը ոչինչ չի՞ փոխում։ Փոխում է, բայց քիչ։ Հունվարին Երկրին հասնող արևի լույսը մոտ 7 տոկոսով ավելի ուժեղ է, քան հուլիսին։ Իսկ թեքության պատճառով Երևանի կեսօրվա լույսը փոխվում է ավելի քան երկու անգամ։",
+    "pause_after": 1,
+    "visual": "Camera pulls up and back out of the ground scene to the top-view orbit of the distance beat, the two rulers «147 մլն կմ» and «152 մլն կմ» back in place for a moment. Then the orbit shrinks into the top left corner (260 px across, x 80-340, y 190-450) and two pairs of columns rise from a baseline at y 1120 (left pair at x 150-420, right pair at x 620-930). Left pair, title «հեռավորություն»: «հուլիս» 300 px tall and «հունվար» 321 px tall, nearly level; on «7 տոկոսով» a small bracket on the gap and «+7%» land (no sound: it is the small one). Right pair, title «թեքություն · Երևան, կեսօր»: «դեկտեմբեր» 300 px; on «ավելի քան երկու անգամ» the «հունիս» column shoots up to 647 px (to y 473, more than twice its partner), and the chip «×2,2» lands on it (sfx chime, ringing into the 1 s pause). Dashed ghost lines carry the height of each short column across to its partner, so both gaps can be compared at a glance."
+  },
+  {
+    "key": "takeaway",
+    "text": "Դեկտեմբերի կեսօրին չափիր ստվերդ, հունիսին՝ նորից։ Ձմռանն Արեգակը հեռու չէ։ Այն ցածր է։",
+    "screen": "Ձմռանն Արեգակը հեռու չէ։ Այն ցածր է",
+    "visual": "Camera drops back into the ground scene: December noon over Yerevan, the Sun at 26° on the protractor arc, the dashed June Sun at 73°, the person in coat and scarf, snowflakes drifting. On «չափիր ստվերդ» the person looks down and a ruler unrolls along their long teal shadow; on «հունիսին» the short pink June shadow flashes beside it for comparison. On «հեռու չէ» the screen line writes in at y 185-330 (two lines); on «ցածր է» the Sun pulses once on the arc and its «26°» label shows. Last frame holds still. After the end card starts (T.end_card + 0.2) the scene pulls out to the slanted orbit with the two question-mark Earths: frame 0."
+  }
+]

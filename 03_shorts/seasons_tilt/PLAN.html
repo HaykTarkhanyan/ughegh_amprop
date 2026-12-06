@@ -1,0 +1,201 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Short: Seasons come from the tilt, not the distance (the winter Sun is not far, it is low) - script and plan</title><style>
+:root { color-scheme: light dark; --text: #1f2328; --muted: #59636e; --line: #d1d9e0; --soft: #f6f8fa; --link: #0033a0; }
+@media (prefers-color-scheme: dark) { :root { --text: #e6edf3; --muted: #9198a1; --line: #3d444d; --soft: #161b22; --link: #79a6ff; } }
+body { margin: 0 auto; max-width: 980px; padding: 24px 16px 64px; color: var(--text); background: Canvas;
+       font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
+a { color: var(--link); }
+nav { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; margin: 16px 0 24px; }
+nav ul { margin: 6px 0; padding-left: 18px; }
+nav ul ul { font-size: .93em; }
+nav a { text-decoration: none; }
+nav a.here { font-weight: 700; text-decoration: underline; }
+@media (min-width: 1280px) {
+  nav { position: fixed; top: 16px; left: 16px; width: 248px; max-height: calc(100vh - 32px); overflow-y: auto;
+        margin: 0; box-sizing: border-box; font-size: .9em; line-height: 1.4; }
+  nav li { margin: 4px 0; }
+  body { margin-left: max(288px, calc((100vw - 980px) / 2)); margin-right: auto; }
+}
+details { border-top: 1px solid var(--line); padding: 8px 0; }
+summary { cursor: pointer; font-size: 1.3em; font-weight: 650; padding: 4px 0; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .94em; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--soft); }
+code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: .9em; }
+pre { background: var(--soft); border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { padding: 0; }
+img { max-width: 100%; }
+</style></head><body><h1 id="short-seasons-come-from-the-tilt-not-the-distance-the-winter-sun-is-not-far-it-is-low---script-and-plan">Short: Seasons come from the tilt, not the distance (the winter Sun is not far, it is low) - script and plan</h1>
+<p>Draft for Hayk's review, 2026-12-06 (topic W3 of <code>TOPIC_PLAN.md</code>, his comment there: "good"). Script source: <code>beats.hy.json</code>. No voice yet. To be drawn in Manim (DECISIONS #42, #44); the <code>visual</code> field of every beat is the storyboard, the "Animation plan" below has the layout. Facts: <code>FACTS.md</code> (NASA and USNO read directly, the Yerevan numbers calculated and checked with an ephemeris).</p>
+<nav><strong>Contents</strong><ul><li><a href="#the-idea-in-one-paragraph">The idea in one paragraph</a></li><li><a href="#the-script-armenian">The script (Armenian)</a></li><li><a href="#facts-checked">Facts (checked)</a></li><li><a href="#animation-plan">Animation plan</a></li><li><a href="#sound-plan">Sound plan</a></li><li><a href="#assets">Assets</a></li><li><a href="#questions-for-hayk">Questions for Hayk</a></li></ul></nav><details open id="the-idea-in-one-paragraph"><summary>The idea in one paragraph</summary>
+<p>When is Earth nearest the Sun: July or January? January, in the middle of Yerevan's winter, so summer cannot be about being near. The orbit is almost a circle (147 million km in January, 152 in July, a 3% difference), and if distance made the seasons the whole planet would have summer at once, while Australia has summer when Yerevan has winter. The real cause is the tilt: the axis leans 23.5° and keeps pointing the same way all year, so in June the northern hemisphere leans toward the Sun and in December the southern one does. Seen from Yerevan that means a noon Sun 73° high in June and only 26° in December. Low sunlight falls at a slant and the same bundle of rays covers more than twice the ground, so every square metre gets less than half (a one-metre stick throws a 30 cm shadow in June and a 2 m shadow in December), and the day is 15 hours long instead of a little over 9. The doubt beat: does distance do nothing? A little: about 7% more sunlight in January than in July, against a factor of more than two from the tilt. The winter Sun is not far. It is low.</p>
+</details><details open id="the-script-armenian"><summary>The script (Armenian)</summary>
+<!-- script:start -->
+
+<p>10 beats, 1,482 characters (1,559 with numbers spelled out): ~105 s of speech, ~1:53 with pauses and the end tail, 6 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).</p>
+<p><strong>1. hook.</strong> Ե՞րբ է Երկիրն Արեգակին ամենամոտը՝ հուլիսի՞ն, թե՞ հունվարին։ <em>[pause 1.5 s]</em></p>
+<p><strong>2. answer.</strong> Հունվարի սկզբին։ Հենց այն ժամանակ, երբ Երևանում ձմեռ է։ Ուրեմն ամառն Արեգակին մոտ լինելուց չէ։</p>
+<p><strong>3. distance.</strong> Երկրի ուղեծիրը գրեթե շրջան է։ Հունվարին Արեգակից 147 միլիոն կիլոմետր ենք հեռու, հուլիսին՝ 152 միլիոն։ Տարբերությունն ընդամենը մոտ 3 տոկոս է։</p>
+<p><strong>4. australia.</strong> Եվ եթե պատճառը հեռավորությունը լիներ, ամբողջ Երկրում միաժամանակ ամառ կլիներ։ Մինչդեռ երբ Երևանում ձմեռ է, Ավստրալիայում ամառ է։ <em>[pause 1 s]</em></p>
+<p><strong>5. tilt.</strong> Իրական պատճառը թեքությունն է։ Երկրի առանցքը թեքված է մոտ 23 ու կես աստիճանով և ամբողջ տարին նայում է նույն կողմ։ Դրա համար հունիսին հյուսիսային կիսագունդն է թեքված դեպի Արեգակը, իսկ դեկտեմբերին՝ հարավայինը։</p>
+<p><strong>6. yerevan.</strong> Տեսնենք, թե դա ինչ է փոխում Երևանում։ Հունիսի կեսօրին Արեգակը հորիզոնից 73 աստիճան բարձր է, դեկտեմբերին՝ ընդամենը 26։ <em>[pause 1 s]</em></p>
+<p><strong>7. spread.</strong> Ցածր Արեգակի լույսը թեք է ընկնում, և ճառագայթների նույն փունջը փռվում է երկու անգամից ավելի մեծ մակերեսի վրա։ Ուրեմն ամեն քառակուսի մետրին կեսից քիչ լույս ու ջերմություն է հասնում։ Ստվերն էլ է դա ցույց տալիս՝ մեկ մետրանոց փայտի ստվերը հունիսի կեսօրին 30 սանտիմետր է, դեկտեմբերին՝ 2 մետր։ <em>[pause 1.5 s]</em></p>
+<p><strong>8. daylight.</strong> Երկրորդ հետևանքը ցերեկվա տևողությունն է։ Հունիսին Երևանում ցերեկը 15 ժամ է, դեկտեմբերին՝ 9 ժամից քիչ ավելի։ Ավելի թույլ լույս, այն էլ՝ ավելի քիչ ժամ։</p>
+<p><strong>9. doubt.</strong> Ուրեմն հեռավորությունը ոչինչ չի՞ փոխում։ Փոխում է, բայց քիչ։ Հունվարին Երկրին հասնող արևի լույսը մոտ 7 տոկոսով ավելի ուժեղ է, քան հուլիսին։ Իսկ թեքության պատճառով Երևանի կեսօրվա լույսը փոխվում է ավելի քան երկու անգամ։ <em>[pause 1 s]</em></p>
+<p><strong>10. takeaway.</strong> Դեկտեմբերի կեսօրին չափիր ստվերդ, հունիսին՝ նորից։ Ձմռանն Արեգակը հեռու չէ։ Այն ցածր է։</p>
+<!-- script:end -->
+
+<p>Armenian lint (<code>lint_armenian.py --style</code> on the narration, the screen lines and every on-screen label quoted in the storyboards): 0 errors, 0 hints.</p>
+</details><details open id="facts-checked"><summary>Facts (checked)</summary>
+<p>Full sheet with quotes, formulas, confidence and retellings to avoid: <code>FACTS.md</code>. In short:</p>
+<ul>
+<li><strong>Nearest in early January:</strong> USNO, "Perihelion 2027 January 3 02:33" UT (2026: January 3, 2028: January 5), so the voice says «հունվարի սկզբին». <a href="https://aa.usno.navy.mil/calculated/seasons?year=2027&amp;tz=0&amp;tz_sign=-1&amp;tz_label=false&amp;dst=false&amp;submit=Get+Data">https://aa.usno.navy.mil/calculated/seasons?year=2027&amp;tz=0&amp;tz_sign=-1&amp;tz_label=false&amp;dst=false&amp;submit=Get+Data</a></li>
+<li><strong>147 and 152 million km, tilt 23.44°, eccentricity 0.0167:</strong> NASA Earth Fact Sheet, <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html">https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html</a></li>
+<li><strong>The misconception, the fixed direction of the axis, opposite seasons:</strong> NASA Space Place, "What Causes the Seasons?", <a href="https://spaceplace.nasa.gov/seasons/en/">https://spaceplace.nasa.gov/seasons/en/</a> ("Many people believe that Earth is closer to the Sun in the summer"; "its tilted axis always points in the same direction").</li>
+<li><strong>Yerevan (40.18° N), calculated here and confirmed with the <code>astral</code> package:</strong> noon Sun 73.26° on 21 June, 26.38° on 21 December; a beam's footprint 1.04 and 2.25 times its width (ratio 2.16); a 1 m stick's shadow 0.30 m and 2.02 m; daylight 15 h 02 min (05:32-20:34) and 9 h 18 min (08:20-17:38).</li>
+<li><strong>About 7% more sunlight in January:</strong> (152.100 / 147.095)² = 1.069, from NASA's distances.</li>
+<li><strong>Medium or lower rows used:</strong> none. The "less than half per square metre" and "more than twice" statements are noon geometry without the atmosphere, and are presented that way on screen («Երևան, կեսօր»).</li>
+<li><strong>Left out:</strong> the whole-day energy ratio (about 3.1 at Yerevan's latitude), the 1987 film "A Private Universe", the slow drift of the axis.</li>
+</ul>
+</details><details open id="animation-plan"><summary>Animation plan</summary>
+<p><strong>Frame and zones (1080 x 1920, Remotion px).</strong> Drawing area y 170-1180 only; the caption band below stays empty. Title zone y 185-330. Source line at y 352 (28 px, grey).</p>
+<p><strong>Two worlds, joined by camera moves.</strong> (A) <strong>Space</strong>: the Sun at (540, 660), radius 70, with short rays that turn slowly through the whole video; Earth's orbit as one ink ring, seen at a slant (ellipse 860 x 340 px) or from above (a circle 760 px across); Earths of radius 46 with a tilted axis rod. (B) <strong>Ground</strong>: Yerevan at noon, horizon at y 1010, Ararat's two peaks (white caps) and a line of roofs in ink behind it, a protractor arc centred at (540, 1010) with radius 430 and ticks every 10°, a person at x 250, the Sun (radius 46) on the arc. Every change between the two is a push-in or pull-back through the pin «Երևան» on the globe, never a plain cut.</p>
+<p><strong>Colours (one meaning each).</strong> Yellow = the Sun and its light (paler = less light per square metre). Pink = June, summer, the hemisphere leaning toward the Sun. Teal = December, winter. Mint = sea; white = land; grey = the night side. Dashed = a ghost: the wrong idea, or the other season kept for comparison.</p>
+<p><strong>True proportions where it matters.</strong> The orbit from above is drawn with its real eccentricity (the Sun 6 px off the centre of a 380 px radius), which is the point of the distance beat. The slanted view and the size of the Sun and Earth are schematic and carry a small tag «սխեմա» (24 px, grey, bottom right of the orbit). The protractor angles (73° and 26°), the beam footprints, the shadow lengths and the 24-hour bars are drawn to their computed values.</p>
+<p><strong>Camera and the caption band.</strong> A camera move scales the whole picture, so it can push drawings into the caption band (screen y 1190-1420) or under it. During every push-in and pull-back, keep that part of the screen empty: aim the move so that only background lands there, fade what would cross it (as <code>scenes/monty_hall.py</code> does with its floor), or keep the zoomed picture inside a window with cream rectangles drawn over the rest (the map Short's plan uses this). The frame scales in the storyboards are intentions; adjust them to this rule.</p>
+<p>Beat by beat (durations are estimates, about 14.5 characters a second with numbers spelled out):</p>
+<ol type="1">
+<li><strong>hook (about 4 s + 1.5 s pause). Frame 0 = thumbnail.</strong> Title: «Ե՞րբ ենք Արեգակին» (ink, 76 px, y 185-255) and «ամենամոտը» (ink on a yellow highlighter bar, 84 px, y 260-335). Slanted orbit with the Sun; the July Earth at the left end (120, 660), the January Earth at the right end (960, 660), month labels under them (44 px), a white chip with a question mark above each. Bottom strip y 980-1170: beach umbrella icon under July, snowman icon under January (110 px). Each Earth bobs on its word with a dashed line to the Sun; in the pause the two chips tick alternately, once a half second.</li>
+<li><strong>answer (about 8 s).</strong> The January chip flips to «3 հունվարի» with a teal check, a pink ring around that Earth, ding; the July chip flips to «5 հուլիսի» and dims; source line «USNO՝ 3 հունվարի 2027». Push-in on the January Earth (whoosh) to the pin «Երևան»; a round vignette (radius 200, centred (380, 880)) opens: a person in hat and scarf (<code>Person</code>, casual, about 260 px tall, hat and scarf drawn in the scene, face worried, a small shiver), snowflakes falling, Ararat behind. Thought bubble (centred (760, 520)): a dashed big Sun beside a small Earth with a beach umbrella; a pink cross mark stamps on it at «մոտ լինելուց չէ», thud.</li>
+<li><strong>distance (about 11 s).</strong> Camera eases out; the ring swings from the slanted ellipse to the top view (1 s). A dashed perfect circle overlays it on «գրեթե շրջան». Ruler lines with tickers: «147 մլն կմ» to the January Earth, «152 մլն կմ» to the July Earth (48 px labels). The two rulers swing down to y 1080 and 1130 as bars from x 160: 735 and 760 px long (5 px per million km), a bracket on the 25 px difference, «մոտ 3%», ding. Source line «NASA, Earth Fact Sheet».</li>
+<li><strong>australia (about 10 s + 1 s pause).</strong> Push-in (whoosh) until the January Earth is a globe of radius 270 at (540, 660): orthographic view centred on 85°E, 10°N with Natural Earth coastlines; pin «Երևան» upper left, the equator as a dashed line. Hypothesis: the whole globe tinted pink at 40% with a dashed outline and four small sun icons on «միաժամանակ ամառ»; it drops away on «Մինչդեռ». Then the truth: northern half teal at 35% with a snowflake by «Երևան»; southern half pink at 35% with a sun icon and the pin «Ավստրալիա», ding. Hold.</li>
+<li><strong>tilt (about 16 s).</strong> The tints fade; the globe rolls to a side view (north up): an ink axis rod through the poles, leaning 23,5° to the right of a dashed vertical; angle arc and «23,5°» (56 px); the coastlines slide to show the spin, which continues to the end of the beat. Source line «NASA՝ 23,44°». Zoom out (whoosh) to the slanted orbit; the Earth runs one lap counter-clockwise in 5 s with the rod parallel to itself, ghost Earths at the four quarter points, the sunward half of each lit and the far half grey. At the left point: label «հունիս», pink cap north; at the right point: «դեկտեմբեր», pink cap south, teal cap north. All rods lean right, so at the left point the north end leans toward the Sun and at the right point away from it.</li>
+<li><strong>yerevan (about 9 s + 1 s pause).</strong> Push-in on the June Earth's pin, match cut at the peak of the zoom (whoosh) to the ground scene. The Sun climbs the protractor arc from the right end to 73° with a degree ticker; label «հունիս · 73°» (pink, 52 px), ding; the person in a T-shirt shades their eyes; shadow 0,3 of the person's height. A dashed ghost Sun stays at 73°; the Sun slides down to 26°; label «դեկտեմբեր · 26°» (teal), no sound; the T-shirt becomes a coat and scarf; the shadow stretches to twice the person's height while the Sun moves. Source line «հաշվարկ՝ Երևան, 40,18° հս. լ.».</li>
+<li><strong>spread (about 20 s + 1.5 s pause). The showcase.</strong> Push-in to 0.7 on the ground at x 420-1000. Ground tiles of 1 m (120 px) along y 1010-1040. The beam: five parallel yellow rays, the band exactly 120 px wide measured across the rays, a small tick mark across it. At 73° its footprint is 125 px («1,04 մ»); it swings to 26° in 1.2 s and the footprint grows to 270 px («2,25 մ»), the June band left as a dashed ghost; the lit tiles go from strong yellow to pale yellow. Chip «×2,2», ding. One tile framed in ink with a small gauge that drops below half on «կեսից քիչ». Then the stick: 120 px tall at x 620; June shadow 36 px to the left («30 սմ», pink, pluck1); December shadow 242 px («2 մ», teal, pluck2), each with a ruler under it.</li>
+<li><strong>daylight (about 10 s).</strong> Camera back to the whole ground scene. Two Sun paths over the skyline: the June arc (pink, 5 px, from x 110 to x 970 on the horizon, peak at the 73° height) and the December arc (teal, from x 300 to x 780, peak at the 26° height), a small Sun riding each in 2 s. Two 24-hour bars under the horizon (x 150-930, y 1060-1090 and y 1120-1150, 32,5 px per hour): June lit from 05:32 to 20:34 («15 ժ»), December from 08:20 to 17:38 («9 ժ 18 ր»). Source line «հաշվարկ՝ 15 ժ 02 ր և 9 ժ 18 ր». The arcs are a schematic of height against time of day (not compass directions).</li>
+<li><strong>doubt (about 16 s + 1 s pause).</strong> Pull up and back to the top-view orbit (no sound), the two rulers shown again for half a second; the orbit shrinks into the top left corner (x 80-340, y 190-450). Columns from a baseline at y 1120: left pair «հեռավորություն» at x 150-420: «հուլիս» 300 px and «հունվար» 321 px, bracket and «+7%» (no sound); right pair «թեքություն · Երևան, կեսօր» at x 620-930: «դեկտեմբեր» 300 px and «հունիս» 647 px (to y 473), chip «×2,2», <strong>chime</strong> into the pause. Dashed lines carry each short column's height across to its partner.</li>
+<li><strong>takeaway (about 6 s).</strong> Drop back into the December ground scene (no sound): Sun at 26°, dashed June Sun at 73°, the person in the coat, snowflakes. A ruler unrolls along the long teal shadow on «չափիր ստվերդ»; the short pink June shadow flashes beside it on «հունիսին». Screen line «Ձմռանն Արեգակը հեռու չէ։ Այն ցածր է» (two lines, 64 px) in the title zone. Loop: after <code>T.end_card + 0.2</code> the camera pulls out to the slanted orbit and the two question chips of frame 0.</li>
+</ol>
+</details><details open id="sound-plan"><summary>Sound plan</summary>
+<p>13 cues, reveals only:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Beat</th>
+<th>On</th>
+<th>Sound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>answer</td>
+<td>the chip flips to «3 հունվարի»</td>
+<td>ding</td>
+</tr>
+<tr>
+<td>2</td>
+<td>answer</td>
+<td>push-in to Yerevan's winter</td>
+<td>whoosh</td>
+</tr>
+<tr>
+<td>3</td>
+<td>answer</td>
+<td>the cross on the wrong idea</td>
+<td>thud</td>
+</tr>
+<tr>
+<td>4</td>
+<td>distance</td>
+<td>«մոտ 3%» lands</td>
+<td>ding</td>
+</tr>
+<tr>
+<td>5</td>
+<td>australia</td>
+<td>push-in to the big globe</td>
+<td>whoosh</td>
+</tr>
+<tr>
+<td>6</td>
+<td>australia</td>
+<td>the pink southern half and the pin «Ավստրալիա»</td>
+<td>ding</td>
+</tr>
+<tr>
+<td>7</td>
+<td>tilt</td>
+<td>zoom out to the orbit for the lap</td>
+<td>whoosh</td>
+</tr>
+<tr>
+<td>8</td>
+<td>yerevan</td>
+<td>match cut to the ground</td>
+<td>whoosh</td>
+</tr>
+<tr>
+<td>9</td>
+<td>yerevan</td>
+<td>the Sun stops at 73°</td>
+<td>ding</td>
+</tr>
+<tr>
+<td>10</td>
+<td>spread</td>
+<td>«×2,2» lands</td>
+<td>ding</td>
+</tr>
+<tr>
+<td>11-12</td>
+<td>spread</td>
+<td>the two shadows</td>
+<td>pluck1, pluck2</td>
+</tr>
+<tr>
+<td>13</td>
+<td>doubt</td>
+<td>the June column passes twice its partner, into the pause</td>
+<td>chime</td>
+</tr>
+</tbody>
+</table></div>
+<p>Deliberately silent: the Sun stopping at 26° (the spread beat explains it), «+7%» (the small effect stays small), the pull-back of the doubt beat and the drop into the last scene.</p>
+</details><details open id="assets"><summary>Assets</summary>
+<ul>
+<li><strong>Drawn in the scene file:</strong> the Sun, the orbit, Earths with axis rods and day/night halves, the pins, the protractor, the skyline (Ararat as two peaks with white caps, the bigger on the right as seen from Yerevan, a row of plain roofs; our own drawing), the beam and tiles, the stick and rulers, the 24-hour bars, the columns, the hat, scarf and coat on the character, snowflakes (six-armed ink stars, a slow fall with drift).</li>
+<li><strong>Characters (<code>manim/characters.py</code>):</strong> one <code>Person</code> (casual), used in the vignette and the ground scene; pose "think" in the thought-bubble moment, a hand raised to the brow in June.</li>
+<li><strong>Globe coastlines:</strong> Natural Earth 110m land (public domain), the same source as the map Short; one orthographic view (85°E, 10°N) for the australia beat and a side view for the tilt beat.</li>
+<li><strong>OpenMoji:</strong> snowman <code>26C4</code>, beach with umbrella <code>1F3D6</code>, snowflake <code>2744</code>, sun <code>2600</code>, into <code>seasons_tilt/assets/openmoji/</code> with a <code>credits.json</code> in the format of <code>waiting/assets/credits.json</code>.</li>
+<li><strong>Computed values:</strong> all in <code>FACTS.md</code>; the animator recomputes the angles and footprints in the scene file from latitude 40,18° and tilt 23,44° instead of typing them.</li>
+<li><strong>New on-screen Armenian (not in the narration or the screen fields; all linted, for Hayk's approval):</strong> «Ե՞րբ ենք Արեգակին ամենամոտը», «հուլիս», «հունվար», «3 հունվարի», «5 հուլիսի», «Երևան», «Ավստրալիա», «147 մլն կմ», «152 մլն կմ», «մոտ 3%», «հունիս», «դեկտեմբեր», «հունիս · 73°», «դեկտեմբեր · 26°», «1,04 մ», «2,25 մ», «30 սմ», «2 մ», «15 ժ», «9 ժ 18 ր», «հեռավորություն», «թեքություն · Երևան, կեսօր», «սխեմա».</li>
+</ul>
+</details><details open id="questions-for-hayk"><summary>Questions for Hayk</summary>
+<ul>
+<li><strong>ST1, the hook as a question</strong> («Ե՞րբ է Երկիրն Արեգակին ամենամոտը՝ հուլիսի՞ն, թե՞ հունվարին») with 1.5 s to choose, or the claim first («Հունվարին Երկիրն Արեգակին ամենամոտն է, իսկ մեզ մոտ ձմեռ է»)?</li>
+<li><strong>ST2, «23 ու կես աստիճանով»</strong> in the voice (the screen shows «23,5°», the source line NASA's 23,44°): fine?</li>
+<li><strong>ST3, «ճառագայթների նույն փունջը փռվում է»</strong> for "the same bundle of rays spreads": natural, or another wording?</li>
+<li><strong>ST4, the try-it line</strong> («Դեկտեմբերի կեսօրին չափիր ստվերդ, հունիսին՝ նորից»): solar noon in Yerevan is about 13:00 by the clock. Say «ժամը մեկին» instead of «կեսօրին», or leave it?</li>
+<li><strong>ST5, publishing date:</strong> the hook is strongest around 3 January (perihelion) or 21-22 December (the solstice). The source line names 3 January 2027; it changes with the year.</li>
+<li><strong>ST6, Ararat in the skyline:</strong> drawn as two plain peaks behind the roofs. Fine, or a more recognisable Yerevan landmark as well (the Cascade, the TV tower)?</li>
+</ul>
+</details><script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function () {
+      for (var d = targets[i] && targets[i].closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    });
+  });
+  function mark() {
+    var here = -1;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) here = i; });
+    links.forEach(function (a, i) { a.classList.toggle('here', i === here); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
+</script></body></html>
