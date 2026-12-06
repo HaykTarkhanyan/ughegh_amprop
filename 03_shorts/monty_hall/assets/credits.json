@@ -1,0 +1,20 @@
+[
+ {
+  "title": "OpenMoji emoji (colour SVG)",
+  "page_url": "https://openmoji.org/",
+  "author": "OpenMoji (HfG Schwäbisch Gmünd)",
+  "credit": "OpenMoji, https://openmoji.org/",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "date": "2026-12-06",
+  "description": "Icons: goat, person in tuxedo (the host), backhand index pointing down, eye, raised hand; downloaded 2026-12-06 from github.com/hfg-gmuend/openmoji (color/svg)",
+  "changes": "black outlines recoloured to the paper look's ink (#2E2933) at a fixed line width (03_shorts/manim/paper.py icon()); the yellow skin (#FCEA2B) of the host and the hands recoloured to the paper look's skin (#F7CBA6) so it does not read as the prize's yellow",
+  "files": [
+   "openmoji/1F410.svg",
+   "openmoji/1F441.svg",
+   "openmoji/1F447.svg",
+   "openmoji/1F590.svg",
+   "openmoji/1F935.svg"
+  ]
+ }
+]
