@@ -1,5 +1,7 @@
 # Survivorship: fact-check fixes to choose
 
+**Decision (6 Dec, DECISIONS #43): ships as it is, none of the five fixes** (Hayk: "the survival video is good as it is now").
+
 Status: approved (v4), first in the release plan. The findings come from Codex's fact-check of 6 Dec
 (`CODEX_FACTCHECK.md` next to this file). I checked each one against the script and its source.
 

@@ -120,6 +120,7 @@ const Guess: React.FC<{ m: Record<string, number> }> = ({ m }) => {
   const L = useLook();
   const strike = ramp(t, 0.6, 0.5);
   const docs = ramp(t, m.doctors, 0.4) * (1 - ramp(t, m.real - 0.2, 0.3));
+  // 21% of 160 lit as a rounded picture; the label gives only the paper's 21% (fact-check B6, 2026-12-06: no count in the source)
   const lit = Math.round(34 * ramp(t, m.doctors + 1.6, 1.2, (x) => x));
   const dep = ramp(t, m.real, 0.4) * (1 - ramp(t, m.count, 0.4));
   return (
@@ -138,7 +139,7 @@ const Guess: React.FC<{ m: Record<string, number> }> = ({ m }) => {
           return <svg key={i} width="40" height="40" viewBox="0 0 100 100"><circle cx="50" cy="34" r="17" fill={c} /><path d="M 18 90 Q 50 50 82 90 Z" fill={c} /></svg>;
         })}
       </div>
-      <Lbl text={<>160 գինեկոլոգ՝ ճիշտ է <span style={{ color: L.air }}>{lit}</span>-ը (21%)</>} x={540} y={1000} size={40} weight={850} opacity={docs} width={900} />
+      <Lbl text={<>160 գինեկոլոգ՝ ճիշտ է <span style={{ color: L.air }}>21%</span>-ը</>} x={540} y={1000} size={40} weight={850} opacity={docs} width={900} />
       {/* the answer depends on how rare the disease is */}
       <div style={{ position: "absolute", left: 0, width: 1080, top: 520, opacity: dep }}>
         <Lbl text="կախված է՝ որքան հազվադեպ է" x={540} y={0} size={40} weight={850} color={L.dim} width={900} />
@@ -312,7 +313,7 @@ const Retest: React.FC<{ m: Record<string, number> }> = ({ m }) => {
       <Calc on={ramp(t, m.healthy + 0.6, 0.3) * (1 - result)} y={740}>10 × 1% = <span style={{ color: L.air }}>0,1 մարդ</span></Calc>
       <Big text={<span style={{ color: L.hot }}>≈ 99%</span>} on={result * (1 - hiv)} y={760} size={110} />
       <div style={{ position: "absolute", left: 0, width: 1080, top: 790, textAlign: "center", opacity: hiv, transform: `scale(${0.9 + 0.1 * hiv})` }}>
-        <span style={{ display: "inline-block", padding: "20px 34px", borderRadius: 26, background: L.panel, border: `${L.lineW}px solid ${L.air}`, fontFamily: FONT, fontSize: 38, fontWeight: 850, color: L.ink }}>ՄԻԱՎ՝ դրականը հաստատում են երկրորդ թեստով</span>
+        <span style={{ display: "inline-block", padding: "20px 34px", borderRadius: 26, background: L.panel, border: `${L.lineW}px solid ${L.air}`, fontFamily: FONT, fontSize: 38, fontWeight: 850, color: L.ink }}>ՄԻԱՎ՝ դրականը հաստատում են լրացուցիչ թեստերով</span>
       </div>
     </Bg>
   );
@@ -378,7 +379,7 @@ const GROUPS: G[] = [
     const g0 = S.beat("retest").start;
     return <Retest m={{
       again: rel(g0, S.at("retest", "Դրական")), sickAgain: rel(g0, S.at("retest", "Հիվանդները")), healthy: rel(g0, S.at("retest", "Իսկ")),
-      result: rel(g0, S.at("retest", "Երկու")), hiv: rel(g0, S.at("retest", "բժիշկները")),
+      result: rel(g0, S.at("retest", "Եթե")), hiv: rel(g0, S.at("retest", "բժիշկները")),
     }} />;
   } },
   { keys: ["formula"], render: () => {

@@ -1,5 +1,7 @@
 # Bayes (the 99% test): fact-check fixes to choose
 
+**Decision (6 Dec, DECISIONS #43): B1, B2, B5, B6 applied** (Hayk: "for the bayes you can make the fixes which u want"); B3 was already gone, B4 and B7 stay.
+
 Status: approved (v3). The findings come from Codex's fact-check of 6 Dec (`CODEX_FACTCHECK.md` next to this file).
 I checked each one against the script, the current animation and the source.
 
@@ -52,8 +54,9 @@ to the first test's. The screen line names only the second condition. A viewer c
 **Proposed:**
 - Voice: «Եթե երկրորդ թեստը նույնքան ճշգրիտ է, երկու դրականից հետո հավանականությունը դառնում է մոտ 99 տոկոս։»
   ("If the second test is just as accurate, two positives bring the probability to about 99%.")
-- Screen: «եթե երկրորդ թեստը նույնքան ճշգրիտ է, և սխալները կախված չեն առաջինից»
-  ("if the second test is just as accurate and its errors don't depend on the first")
+- Screen: «եթե 2-րդ թեստը նույնքան ճշգրիտ է, և սխալներն անկախ են»
+  ("if the 2nd test is just as accurate and the errors are independent"; shortened from the first proposal so it fits
+  the source-line box on one line)
 
 **If left as is:** low to medium. It's the only spot where a viewer could leave with a wrong rule. The fix is one
 clause, and B5 changes the same line.
