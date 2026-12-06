@@ -9,10 +9,17 @@ switch and picks fairly between two goats. Facts and their checks: monty_hall/PL
 Colours: yellow = the prize (dram envelope), teal = a win, pink = a loss or a warning; the chosen door has an ink ring
 and the hand.
 
+v3 (Hayk's "real animation" request, 2026-12-06): the game is set on a drawn game-show stage (curtains, a floor in
+one-point perspective, light cones) with two cartoon people from characters.py: the host (grey suit, microphone,
+the knowledge card) and the contestant. The stage opens the video (frame 0 = title + stage + doors), the camera
+pushes in from it onto the doors (they become the diagram's doors), the counting stays in diagrams, and at "our game:
+switching helps" the camera pulls back out to the stage, where the contestant switches and wins one game (a 2/3 chip
+says it is a chance), then asks how the door was opened. The hand-drawn wobble (BOIL) is on. Sound cues: see sfx=.
+
 Render from 03_shorts/manim/ (one core; a preview is 540x960, see paper.py), always through lock.py:
   python lock.py monty_hall-preview -- uv run manim --disable_caching -o monty_hall_preview scenes/monty_hall.py MontyHall
   SHORTS_FINAL=1 SHORTS_AUDIO=0 python lock.py monty_hall-final -- uv run manim --disable_caching -o monty_hall scenes/monty_hall.py MontyHall
-Runtime: the 30 fps preview took 118 s on this laptop (2026-12-06), plus any wait for the render lock.
+Runtime: the v3 30 fps preview (stage, people, wobble) took the time logged in the v3 report; v1 took 118 s.
 """
 import sys
 from pathlib import Path
@@ -22,6 +29,7 @@ from manim import *  # noqa: F403  (manim first: paper's colour names must win o
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paper import *  # noqa: E402,F403
+from characters import FACES as FACES_, POSES as POSES_, Person  # noqa: E402
 
 ICONS = SHORTS / "monty_hall" / "assets" / "openmoji"
 OPENMOJI_SKIN = "#FCEA2B"
@@ -31,9 +39,21 @@ BIG_W, BIG_H, BIG_Y = 250, 420, 720  # the three doors of the game
 BIG_X = (205, 540, 875)
 SRC_Y = 1152
 
+# The game-show stage (Remotion px). Its three doors are the diagram's doors seen from farther away: a camera push-in by
+# ZOOM onto CAM_C turns them exactly into the big doors at BIG_X, BIG_Y (their lines are drawn 1/ZOOM as thick, so the
+# swap at the end of the push-in is invisible). Same for the prize above them.
+ZOOM = 2.4
+STAGE_TOP, FLOOR_BACK, FLOOR_FRONT, STAGE_BOTTOM = 398, 868, 1150, 1180
+S_DOOR_W, S_DOOR_H = BIG_W / ZOOM, BIG_H / ZOOM
+S_DOOR_X = tuple(540 + (x - 540) / ZOOM for x in BIG_X)
+S_DOOR_Y = FLOOR_BACK - S_DOOR_H / 2
+CAM_C = (540, S_DOOR_Y + (960 - BIG_Y) / ZOOM)
+S_PRIZE_Y = CAM_C[1] + (335 - 960) / ZOOM
+HOST_AT, GUEST_AT, PEOPLE_H = (255, 1146), (825, 1146), 330
 
-def ic(code: str, h: float, skin: bool = False) -> VMobject:
-    m = icon(ICONS / f"{code}.svg", h)
+
+def ic(code: str, h: float, skin: bool = False, line_px: float = 4.5) -> VMobject:
+    m = icon(ICONS / f"{code}.svg", h, line_px=line_px)
     if skin:  # OpenMoji's yellow skin would read as the prize's yellow: use the paper look's skin colour
         for sub in m.family_members_with_points():
             if sub.get_fill_opacity() > 0 and str(sub.get_fill_color()).upper() == OPENMOJI_SKIN:
@@ -41,8 +61,8 @@ def ic(code: str, h: float, skin: bool = False) -> VMobject:
     return m
 
 
-def goat(h: float) -> VMobject:
-    return ic("1F410", h)
+def goat(h: float, line_px: float = 4.5) -> VMobject:
+    return ic("1F410", h, line_px=line_px)
 
 
 def host(h: float) -> VMobject:
@@ -78,16 +98,17 @@ def pop(m: Mobject, k: float = 1.1):
     return m.animate(rate_func=there_and_back).scale(k)
 
 
-def prize(w: float = 220) -> VGroup:
-    """The prize: a yellow envelope sealed with the dram sign (no amount, no banknote)."""
+def prize(w: float = 220, lw: float = 1.0) -> VGroup:
+    """The prize: a yellow envelope sealed with the dram sign (no amount, no banknote). lw > 1 draws the lines of a
+    w * lw envelope, scaled down (the stage copy that a camera push-in by lw turns into the big one)."""
     h = w * 0.64
     body = RoundedRectangle(width=px(w), height=px(h), corner_radius=px(w * 0.06), fill_color=YELLOW, fill_opacity=1,
-                            stroke_color=INK, stroke_width=sw(max(3, w / 40)))
-    flap = VMobject(stroke_color=INK, stroke_width=sw(max(2.5, w / 55)))
+                            stroke_color=INK, stroke_width=sw(max(3, w * lw / 40) / lw))
+    flap = VMobject(stroke_color=INK, stroke_width=sw(max(2.5, w * lw / 55) / lw))
     flap.set_points_as_corners([body.get_corner(UL) + RIGHT * px(w * 0.03), ORIGIN + UP * px(h * 0.02),
                                 body.get_corner(UR) + LEFT * px(w * 0.03)])
     seal = Circle(radius=px(h * 0.25), fill_color=PANEL, fill_opacity=1, stroke_color=INK,
-                  stroke_width=sw(max(2.5, w / 55))).move_to(DOWN * px(h * 0.04))
+                  stroke_width=sw(max(2.5, w * lw / 55) / lw)).move_to(DOWN * px(h * 0.04))
     sign = label("֏", size=h * 0.36, weight=900).move_to(seal)
     return VGroup(body, flap, seal, sign)
 
@@ -213,6 +234,92 @@ def ring(m: Mobject, color: str = INK, buff_px: float = 12, width_px: float = 8)
     return SurroundingRectangle(m, color=color, buff=px(buff_px), corner_radius=px(18), stroke_width=sw(width_px))
 
 
+def remember(g: Mobject) -> Mobject:
+    """Store every part's opacities, so set_alpha() can fade the whole group and bring it back exactly."""
+    for sub in g.family_members_with_points():
+        sub.base_alpha = (sub.get_fill_opacity(), sub.get_stroke_opacity())
+    return g
+
+
+def set_alpha(g: Mobject, a: float) -> Mobject:
+    for sub in g.family_members_with_points():
+        f, st = getattr(sub, "base_alpha", (sub.get_fill_opacity(), sub.get_stroke_opacity()))
+        sub.set_fill(opacity=f * a)
+        sub.set_stroke(opacity=st * a)
+    return g
+
+
+def stage_set() -> dict:
+    """The stage without doors and people: back curtain with a valance, side drapes, lamps and light cones, a wooden floor
+    in one-point perspective and the apron. Returns its layers (back to front) as groups, opacities remembered."""
+    back = VGroup()
+    curtain = Rectangle(width=px(1080), height=px(FLOOR_BACK - STAGE_TOP), fill_color=DIM, fill_opacity=1,
+                        stroke_width=0).move_to(P(540, (STAGE_TOP + FLOOR_BACK) / 2))
+    folds = VGroup()
+    for x in range(30, 1080, 58):
+        f = VMobject(stroke_color=INK, stroke_width=sw(5), stroke_opacity=0.28)
+        f.set_points_smoothly([P(x + 6 * np.sin(y / 70), y) for y in range(STAGE_TOP + 40, FLOOR_BACK + 1, 60)])
+        folds.add(f)
+    back.add(curtain, folds)
+    # lamps hang under the valance; their cones light the doors and the two people
+    lamps, cones, pools = VGroup(), VGroup(), VGroup()
+    for lx, (fx, fy, rx) in ((540, (540, FLOOR_BACK + 6, 230)), (HOST_AT[0] + 30, (HOST_AT[0], HOST_AT[1] - 4, 120)),
+                             (GUEST_AT[0] - 30, (GUEST_AT[0], GUEST_AT[1] - 4, 120))):
+        lamps.add(Polygon(P(lx - 22, 452), P(lx + 22, 452), P(lx + 14, 478), P(lx - 14, 478), fill_color=INK,
+                          fill_opacity=1, stroke_width=0))
+        cones.add(Polygon(P(lx - 14, 478), P(lx + 14, 478), P(fx + rx, fy), P(fx - rx, fy), fill_color=PANEL,
+                          fill_opacity=0.16, stroke_width=0))
+        pools.add(Ellipse(width=px(2 * rx), height=px(rx * 0.32), fill_color=PANEL, fill_opacity=0.32,
+                          stroke_width=0).move_to(P(fx, fy)))
+    valance = VMobject(fill_color=INK, fill_opacity=1, stroke_width=0)
+    top_pts = [P(0, STAGE_TOP), P(1080, STAGE_TOP)]
+    scallop = [P(1080 - 30 * i, 452 + (12 if i % 2 else 0)) for i in range(0, 37)]
+    valance.set_points_as_corners(top_pts + scallop + [P(0, STAGE_TOP)])
+    fringe = VMobject(stroke_color=YELLOW, stroke_width=sw(5))
+    fringe.set_points_smoothly([P(30 * i, 452 + (12 if i % 2 else 0)) for i in range(0, 37)])
+    floor = VGroup()
+    boards = Polygon(P(-80, FLOOR_FRONT), P(130, FLOOR_BACK), P(950, FLOOR_BACK), P(1160, FLOOR_FRONT),
+                     fill_color=FAINT, fill_opacity=1, stroke_width=0)
+    edge = Line(P(0, FLOOR_BACK), P(1080, FLOOR_BACK), stroke_color=INK, stroke_width=sw(5))
+    planks = VGroup(*[Line(P(130 + i * 820 / 10, FLOOR_BACK), P(-80 + i * 1240 / 10, FLOOR_FRONT), stroke_color=INK,
+                           stroke_width=sw(3), stroke_opacity=0.22) for i in range(1, 10)])
+    seams = VGroup(*[Line(P(-80, y), P(1160, y), stroke_color=INK, stroke_width=sw(2.5), stroke_opacity=0.14)
+                     for y in (930, 1010, 1100)])
+    apron = Rectangle(width=px(1080), height=px(STAGE_BOTTOM - FLOOR_FRONT), fill_color=INK, fill_opacity=1,
+                      stroke_width=0).move_to(P(540, (FLOOR_FRONT + STAGE_BOTTOM) / 2))
+    floor.add(boards, planks, seams, edge, apron)
+    drapes = VGroup()
+    for sx in (-1, 1):
+        def X(x):
+            return 540 + sx * (x - 540)
+        pts = [(-20, STAGE_TOP), (190, STAGE_TOP), (165, 560), (106, 785), (132, 815), (158, 1000), (196, FLOOR_FRONT),
+               (-20, FLOOR_FRONT)]
+        d = Polygon(*[P(X(x), y) for x, y in pts], fill_color=DIM, fill_opacity=1, stroke_color=INK, stroke_width=sw(5))
+        d.round_corners(radius=px(36))
+        lines = VGroup(*[VMobject(stroke_color=INK, stroke_width=sw(4), stroke_opacity=0.35).set_points_smoothly(
+            [P(X(x0), STAGE_TOP + 20), P(X(x0 * 0.62 + 22), 790), P(X(x0 * 0.9 + 10), FLOOR_FRONT - 10)])
+            for x0 in (45, 95, 140)])
+        tie = RoundedRectangle(width=px(70), height=px(22), corner_radius=px(10), fill_color=YELLOW, fill_opacity=1,
+                               stroke_color=INK, stroke_width=sw(3)).move_to(P(X(95), 790)).rotate(sx * 0.25)
+        drapes.add(VGroup(d, lines, tie))
+    g = {"back": back, "floor": floor, "pools": pools, "cones": cones, "lamps": VGroup(valance, fringe, lamps),
+         "drapes": drapes}
+    # drawing layers by z, so a fade (which re-adds a group on top) never changes what covers what:
+    # curtain < floor < light < doors (0) < letters on the floor < people < drapes < valance
+    for key, z in (("back", -3.0), ("floor", -2.6), ("cones", -2.2), ("pools", -2.1), ("drapes", 1.0), ("lamps", 1.1)):
+        g[key].set_z_index(z)
+        remember(g[key])
+    return g
+
+
+def stage_doors() -> list:
+    doors = []
+    for i in range(3):
+        d = Door(i + 1, S_DOOR_W, S_DOOR_H, line_px=LINE_W / ZOOM).move_to(P(S_DOOR_X[i], S_DOOR_Y))
+        doors.append(d)
+    return doors
+
+
 def column_page() -> VGroup:
     """A schematic newspaper column (reconstruction): header bar, text lines, a small three-door drawing."""
     page = card(370, 520).move_to(P(262, 720))
@@ -229,117 +336,171 @@ def column_page() -> VGroup:
     return VGroup(page, bar_, lines, minis, lines2)
 
 
-# Where the letters land around the column (x, y, degrees); the first five are on screen from frame 0.
-LETTERS = [(118, 470, 14), (420, 455, -10), (110, 1000, -8), (300, 1028, 6), (450, 968, -14),
-           (150, 640, 10), (455, 620, -6), (240, 905, -12), (420, 820, 8),
-           (210, 560, 5), (330, 650, -8), (160, 790, 12), (370, 760, -4), (260, 980, 9), (110, 880, -15),
-           (440, 1040, 10)]
-CAPS = (1, 3, 4, 6, 8, 10, 11, 13, 15)  # letters that get a mortarboard: many, not all
+# Letters on the stage floor (x, y, degrees): the first four lie there from frame 0, the rest fall in the hook.
+FLOOR_LETTERS = [(375, 1080, -12), (495, 1115, 8), (640, 1095, -6), (720, 1050, 14),
+                 (390, 975, 10), (470, 1020, -8), (575, 1050, 6), (690, 985, -14), (600, 930, 9)]
+PAGE_SHIFT = (278, 70)  # column_page() is drawn at x 262; on the stage it stands in the middle
+PAGE_LETTERS = [(488, 630, 5), (608, 720, -8), (438, 860, 12), (648, 830, -4), (538, 1050, 9), (388, 950, -15),
+                (718, 1110, 10)]
+CAPS = (0, 1, 3, 4, 6)  # page letters that get a mortarboard: many, not all
 
 
 class MontyHall(ShortScene):
     SHORT = "monty_hall"
+    BOIL = True  # the hand-drawn wobble (tested 2026-12-06, see the report); SHORTS_BOIL=0 turns it off
+
+    # ---------------------------------------------------------------- the stage
+    def build_stage(self, src_text: str) -> dict:
+        """The game-show stage in its opening state: title-free; doors shut; host left with a microphone (the knowledge
+        card hidden in his other hand), the contestant right."""
+        st = stage_set()
+        doors = stage_doors()
+        host_p = Person(height_px=PEOPLE_H, outfit="suit", props=("mic", "card"), pose="stand", face="smile", z=0.5)
+        host_p.prop_alpha["card"] = 0.0
+        host_p.place(P(*HOST_AT))
+        guest = Person(height_px=PEOPLE_H, outfit="casual", pose="stand", face="smile", z=0.5).place(P(*GUEST_AT))
+        floor_letters = VGroup(*[letter(84).rotate(d * DEGREES).move_to(P(x, y)) for x, y, d in FLOOR_LETTERS])
+        floor_letters.set_z_index(0.2)
+        return {**st, "doors": doors, "host": host_p, "guest": guest, "letters": floor_letters, "src": source(src_text)}
+
+    def add_stage(self, h: dict, letters: int = 4):
+        """Add the stage layers back to front; only the first `letters` floor letters are on the floor yet."""
+        self.add(h["back"], h["floor"], h["cones"], h["pools"], *h["doors"], *h["letters"][:letters], h["host"],
+                 h["guest"], h["drapes"], h["lamps"], h["src"])
+
+    def world_layers(self, h: dict) -> tuple:
+        """What fades slowly during a camera move (far from the caption band) and what fades fast (the floor, which a
+        zoom would push into the caption band)."""
+        far = VGroup(h["back"], h["lamps"])  # never lower than y 868: stays out of the caption band at any zoom
+        near = VGroup(h["floor"], h["drapes"], h["cones"], h["pools"], *[m for m in h["letters"] if m in self.mobjects
+                                                                          or any(m in f.get_family() for f in self.mobjects)])
+        remember(near)
+        return far, near
 
     # ---------------------------------------------------------------- hook
     def hook_frame(self) -> dict:
         t1 = label("Ճիշտ պատասխանին՝", size=78, weight=900).move_to(P(540, 238))
         t2 = label("բողոքի նամակներ", size=78, weight=900, color=PINK).move_to(P(540, 336))
-        page = column_page()
-        tag = pill("վերակազմություն", PANEL, DIM, size=26, weight=750, line=DIM).rotate(4 * DEGREES)
-        tag.move_to(P(300, 455))
-        doors = VGroup(*[Door(i + 1, 140, 236, line_px=5).move_to(P(x, 720)) for i, x in enumerate((612, 778, 944))])
-        letters = VGroup()
-        for x, y, deg in LETTERS:
-            letters.add(letter().rotate(deg * DEGREES).move_to(P(x, y)))
-        src = source("Marilyn vos Savant, Parade, 1990 · Tierney, 1991 · վերակազմություն")
-        return {"t1": t1, "t2": t2, "page": page, "tag": tag, "doors": doors, "letters": letters, "src": src}
+        h = self.build_stage("Marilyn vos Savant, Parade, 1990 · Tierney, 1991 · վերակազմություն")
+        h.update({"t1": t1, "t2": t2})
+        return h
 
     def hook(self):
         T = self.T
         h = self.hook_frame()
         self.h = h
-        first = VGroup(h["t1"], h["t2"], h["page"], h["doors"], *h["letters"][:5], h["tag"], h["src"])
-        self.add(first)
-        self.wait(1 / config.frame_rate)
-        arrivals = []
-        for k in range(5, 9):
-            m = h["letters"][k]
-            start = m.get_center() + UP * px(700) + RIGHT * px(300 + 60 * k)
-            arrivals.append(m)
+        arrivals = list(h["letters"][4:])
+        for m in arrivals:  # waiting above the frame, already in the right drawing order
             m.save_state()
-            m.move_to(start).rotate(40 * DEGREES)
+            m.shift(UP * px(1250)).rotate(40 * DEGREES)
+        self.add(h["t1"], h["t2"])
+        self.add_stage(h, letters=len(h["letters"]))
+        self.wait(1 / config.frame_rate)
+        h["host"].idle()
+        h["guest"].idle()
         self.play_at(T.word("hook", "բողոքի"),
                      LaggedStart(*[m.animate(rate_func=rate_functions.ease_out_cubic).restore() for m in arrivals],
-                                 lag_ratio=0.22), run_time=1.0)
-        self.play_at(T.word("hook", "բերեց"), Wiggle(h["page"], scale_value=1.03, rotation_angle=0.015 * TAU),
-                     run_time=0.45)
+                                 lag_ratio=0.2), run_time=1.0, sfx="thud", sfx_when="end")
+        self.play_at(T.word("hook", "բերեց"), h["host"].face_to("surprised", run_time=0.4),
+                     h["guest"].face_to("surprised", run_time=0.4), run_time=0.4)
         self.src = h["src"]
 
     # ---------------------------------------------------------------- letters
     def letters(self):
         T = self.T
         h = self.h
-        # the column itself comes forward, over the letters
-        h["page"].set_z_index(2)
+        vl = veil(1080, STAGE_BOTTOM - STAGE_TOP + 4, P(540, (STAGE_TOP + STAGE_BOTTOM) / 2), opacity=0.72)
+        page = column_page().shift(RIGHT * px(PAGE_SHIFT[0]) + DOWN * px(PAGE_SHIFT[1])).set_z_index(6)
+        tag = pill("վերակազմություն", PANEL, DIM, size=26, weight=750, line=DIM).rotate(4 * DEGREES)
+        tag.move_to(P(600, 520)).set_z_index(7)
         self.play_at(T.word("letters", "սյունակագիր"), Transform(self.src, source(
-            "vos Savant, 9.09.1990 · Tierney, 21.07.1991 · վերակազմություն")),
-                     h["page"].animate.scale(1.12).move_to(P(272, 728)), run_time=0.6)
-        minis = h["page"][3]
-        self.play_at(T.word("letters", "3"), LaggedStart(*[pop(d, 1.18) for d in minis], lag_ratio=0.3),
-                     LaggedStart(*[pop(d, 1.08) for d in h["doors"]], lag_ratio=0.3), run_time=0.9)
+            "vos Savant, 9.09.1990 · Tierney, 21.07.1991 · վերակազմություն")), FadeIn(vl),
+                     FadeIn(page, scale=0.6), FadeIn(tag), h["host"].face_to("smile", run_time=0.6),
+                     h["guest"].face_to("flat", run_time=0.6), run_time=0.6)
+        minis = page[3]
+        self.play_at(T.word("letters", "3"), LaggedStart(*[pop(d, 1.18) for d in minis], lag_ratio=0.3), run_time=0.9)
         sw_arrow = arc_arrow(minis[0].get_top() + UP * px(6), minis[1].get_top() + UP * px(6), TEAL, width_px=7,
-                             tip_px=22)
-        sw_arrow.set_z_index(3)
+                             tip_px=22).set_z_index(7)
         self.play_at(T.word("letters", "փոխելն"), Create(sw_arrow), run_time=0.5)
-        ck = check_mark(64, TEAL, 13).move_to(minis[2].get_top() + UP * px(46)).set_z_index(3)
-        self.play_at(T.word("letters", "շահավետ"), Create(ck), run_time=0.4)
-        # the protest letters pile up; many carry a scientific degree
-        rain = VGroup(*h["letters"][9:])
+        ck = check_mark(64, TEAL, 13).move_to(minis[2].get_top() + UP * px(46)).set_z_index(7)
+        self.play_at(T.word("letters", "շահավետ"), Create(ck), run_time=0.4, sfx="ding", sfx_when="end")
+        # the protest letters pile up on the column; many carry a scientific degree
+        rain = VGroup(*[letter().rotate(d * DEGREES).move_to(P(x, y)).set_z_index(8) for x, y, d in PAGE_LETTERS])
         for m in rain:
             m.save_state()
             m.shift(UP * px(1300)).rotate(-30 * DEGREES)
-            m.set_z_index(3)
-        self.play_at(T.word("letters", "Բողոքող"), h["page"].animate.scale(1 / 1.12).move_to(P(262, 720)),
+        self.play_at(T.word("letters", "Բողոքող"),
                      LaggedStart(*[m.animate(rate_func=rate_functions.ease_out_cubic).restore() for m in rain],
                                  lag_ratio=0.12), run_time=1.3)
-        caps = VGroup(*[cap(56).move_to(h["letters"][i].get_corner(UR) + LEFT * px(14) + DOWN * px(4))
-                        .set_z_index(4) for i in CAPS])
+        caps = VGroup(*[cap(56).move_to(rain[i].get_corner(UR) + LEFT * px(14) + DOWN * px(4)).set_z_index(9)
+                        for i in CAPS])
         self.play_at(T.word("letters", "գիտական"),
                      LaggedStart(*[FadeIn(c, scale=1.6, shift=DOWN * px(16)) for c in caps], lag_ratio=0.12),
                      run_time=1.0)
-        # and now you: the story steps away, the doors come forward
-        story = VGroup(h["page"], h["letters"], caps, sw_arrow, ck, h["tag"])
-        big = [Door(i + 1).move_to(P(BIG_X[i], BIG_Y)) for i in range(3)]
-        self.play_at(T.word("letters", "Տե՛ս"), story.animate.shift(LEFT * px(700)).set_opacity(0),
+        # and now you: the story steps away, the spotlight finds the contestant
+        story = VGroup(page, rain, caps, sw_arrow, ck, tag)
+        guest_cone = h["cones"][2]
+        self.play_at(T.word("letters", "Տե՛ս"), story.animate.shift(LEFT * px(700)).set_opacity(0), FadeOut(vl),
                      FadeOut(VGroup(h["t1"], h["t2"]), shift=UP * px(40)),
-                     *[ReplacementTransform(h["doors"][i], big[i]) for i in range(3)], run_time=0.75,
-                     rate_func=rate_functions.ease_in_out_sine)
+                     guest_cone.animate.set_fill(opacity=0.34), h["guest"].pose_to("think", face="flat", run_time=0.75),
+                     run_time=0.75, rate_func=rate_functions.ease_in_out_sine)
         self.remove(story)
-        self.doors = big
-        q = label("?", size=170, weight=900, color=PINK).move_to(P(540, 340))
-        self.play_at(T.word("letters", "պատասխանը"), FadeIn(q, scale=0.4), run_time=0.4,
+        you = pill("դու", PANEL, INK, size=44, weight=900, line=INK).move_to(P(GUEST_AT[0], 790)).set_z_index(3)
+        self.play_at(T.word("letters", "պատասխանը"), FadeIn(you, scale=0.4), run_time=0.4,
                      rate_func=rate_functions.ease_out_back)
-        self.q = q
+        self.you = you
 
-    # ---------------------------------------------------------------- game
+    # ---------------------------------------------------------------- game: from the stage into the doors
     def game(self):
         T = self.T
-        d = self.doors
-        self.play_at(T.start("game") + 0.03, FadeOut(self.q, scale=0.6),
-                     Transform(self.src, source("մտավոր խաղ · Rosenthal, 2008")), run_time=0.4)
+        h = self.h
+        self.play_at(T.start("game") + 0.03, FadeOut(self.you, scale=0.6),
+                     Transform(self.src, source("մտավոր խաղ · Rosenthal, 2008")),
+                     h["cones"][2].animate.set_fill(opacity=0.16),
+                     h["host"].pose_to("mic", face="talk", run_time=0.5),
+                     h["guest"].pose_to("stand", face="smile", run_time=0.5), run_time=0.5)
+        s_env = prize(230 / ZOOM, lw=ZOOM).move_to(P(540, S_PRIZE_Y))
+        self.play_at(T.word("game", "դրամով"), GrowFromCenter(s_env), h["cones"][0].animate.set_fill(opacity=0.3),
+                     run_time=0.5, rate_func=rate_functions.ease_out_back)
+        self.play_at(T.word("game", "3"), LaggedStart(*[sd.animate(rate_func=there_and_back).shift(UP * px(14))
+                                                        for sd in h["doors"]], lag_ratio=0.3), run_time=0.6)
+        # the camera pushes in from the stage onto the doors, which become the diagram's doors
+        cam = self.camera.frame
+        cam.save_state()
+        far, near = self.world_layers(h)
+        quick = lambda t: min(1.0, t / 0.3)  # noqa: E731
+
+        def fade_far(m, a):
+            set_alpha(m, 1 - a)
+
+        def fade_near(m, a):
+            set_alpha(m, 1 - quick(a))
+
+        # (no play-level rate_func: it would override the quick fades)
+        self.play_at(T.word("game", "Մրցանակը"),
+                     cam.animate(rate_func=rate_functions.ease_in_out_sine).scale(1 / ZOOM).move_to(P(*CAM_C)),
+                     UpdateFromAlphaFunc(far, fade_far), UpdateFromAlphaFunc(near, fade_near),
+                     h["host"].fade_to(0, rate_func=quick), h["guest"].fade_to(0, rate_func=quick),
+                     FadeOut(self.src, rate_func=quick), run_time=1.0, sfx="whoosh", sfx_when="mid")
+        for person in (h["host"], h["guest"]):
+            person.clear_updaters()
+        self.remove(far, near, h["host"], h["guest"], *h["doors"], s_env, h["letters"])
+        cam.restore()
+        d = [Door(i + 1).move_to(P(BIG_X[i], BIG_Y)) for i in range(3)]
         env = prize(230).move_to(P(540, 335))
-        self.play_at(T.word("game", "դրամով"), GrowFromCenter(env), run_time=0.5, rate_func=rate_functions.ease_out_back)
-        self.play_at(T.word("game", "3"), LaggedStart(*[d[i].animate(rate_func=there_and_back).shift(UP * px(30))
-                                                        for i in range(3)], lag_ratio=0.3), run_time=0.8)
+        self.src = source("մտավոր խաղ · Rosenthal, 2008")
+        self.add(*d, env, self.src)
+        self.doors = d
         # one prize, three possible places: the envelope visits each door in turn, never three at once
         ghost = soften(prize(120), 0.85).move_to(env)
-        self.play_at(T.word("game", "հավասար"), ReplacementTransform(env.copy(), ghost), run_time=0.3)
+        self.play(ReplacementTransform(env.copy(), ghost), run_time=0.3)
         chips = []
         for i in range(3):
             tgt = d[i].opening.get_center() + DOWN * px(70)
             self.play(ghost.animate.move_to(tgt), run_time=0.45, rate_func=rate_functions.ease_in_out_sine)
             chip = pill("1/3", PANEL, INK, size=36, weight=900, line=INK).move_to(P(BIG_X[i], 990))
             self.play(FadeIn(chip, shift=UP * px(14)), pop(d[i], 1.05), run_time=0.35)
+            self.sfx(f"pluck{i + 1}")
             chips.append(chip)
         self.play(FadeOut(ghost, target_position=env, scale=1.6), run_time=0.45)
         self.chips = VGroup(*chips)
@@ -360,16 +521,18 @@ class MontyHall(ShortScene):
     def host_rules(self):
         T = self.T
         d = self.doors
-        hst = host(190).move_to(P(140, 300))
+        hst = Person(height_px=240, outfit="suit", props=("mic",), pose="point", face="talk").place(P(140, 425))
         kcard = VGroup(card(150, 176, radius_px=16), ic("1F441", 52).move_to(P(0, 0)), prize(96))
         kcard[1].move_to(kcard[0].get_center() + UP * px(42))
         kcard[2].move_to(kcard[0].get_center() + DOWN * px(30))
         kcard.move_to(P(320, 300))
         self.play_at(T.word("host_rules", "Հաղորդավարը"), FadeOut(self.legend, shift=UP * px(40)),
                      FadeOut(self.chips), FadeIn(hst, shift=RIGHT * px(80)), run_time=0.6)
+        hst.idle()
         self.play_at(T.word("host_rules", "գիտի"), FadeIn(kcard, scale=0.4), run_time=0.45,
                      rate_func=rate_functions.ease_out_back)
-        self.host_g = VGroup(hst, kcard)
+        self.host_g = VGroup(kcard)
+        self.host_p = hst
         self.kcard = kcard
         # rule 1: always opens an unchosen door with a goat
         p1 = VGroup(goat(56), label("միշտ բացում է այծով դուռ", size=35, weight=750)).arrange(RIGHT, buff=px(12))
@@ -418,11 +581,14 @@ class MontyHall(ShortScene):
                     stroke_color=INK, stroke_width=sw(6), max_tip_length_to_length_ratio=0.07)
         self.play_at(T.word("choose", "բացեց"), GrowArrow(to3), run_time=0.4)
         g3 = d[2].put(goat(150), dy=-px(40))
-        self.play_at(T.word("choose", "3-րդը"), d[2].swing(1.0), run_time=0.8, rate_func=rate_functions.ease_out_cubic)
+        self.play_at(T.word("choose", "3-րդը"), d[2].swing(1.0), run_time=0.8, rate_func=rate_functions.ease_out_cubic,
+                     sfx="swish")
         self.play_at(T.word("choose", "այծ"), pop(g3, 1.2), run_time=0.45)
         self.v3 = veil(BIG_W + 30, BIG_H + 30, d[2].opening.get_center(), opacity=0.62)
         self.play_at(T.word("choose", "Մնում"), FadeOut(to3), FadeOut(self.host_g, shift=LEFT * px(60)),
-                     FadeIn(self.v3), run_time=0.5)
+                     self.host_p.fade_to(0, run_time=0.5), FadeIn(self.v3), run_time=0.5)
+        self.host_p.clear_updaters()
+        self.remove(self.host_p)
         self.play_at(T.word("choose", "դուռն"), d[0].animate(rate_func=there_and_back).shift(UP * px(26)), run_time=0.4)
         self.play_at(T.word("choose", "2-րդը"), d[1].animate(rate_func=there_and_back).shift(UP * px(26)), run_time=0.4)
         q = label("Մնա՞լ, թե՞ փոխել", size=84, weight=900).move_to(P(540, 262))
@@ -480,6 +646,7 @@ class MontyHall(ShortScene):
         d[2].slot.remove(*d[2].slot.submobjects)
         self.play(*[ReplacementTransform(d[i], rows[0]["doors"][i]) for i in range(3)], Create(rows[0]["frame"]),
                   run_time=0.6, rate_func=rate_functions.ease_in_out_sine)
+        self.sfx("whoosh", at=self.now - 0.3)
         self.remove(*d, self.hand, self.ring1)
         self.play_at(T.word("three_cases", "3"), *[TransformFromCopy(rows[0]["doors"], rows[r]["doors"]) for r in (1, 2)],
                      *[Create(rows[r]["frame"]) for r in (1, 2)], run_time=0.45)
@@ -502,10 +669,10 @@ class MontyHall(ShortScene):
         self.contents = contents
         veils = [veil(1060, 238, P(540, RY[r])) for r in range(3)]
         # case 1: the prize is behind your door
-        self.play_at(T.word("three_cases", "Եթե"), FadeIn(veils[1]), FadeIn(veils[2]), run_time=0.3)
-        self.play_at(T.word("three_cases", "մրցանակն"), *[dr.xray(run_time=0.5) for dr in rows[0]["doors"]],
-                     run_time=0.5)
-        self.play_at(T.word("three_cases", "այնտեղ"), pop(contents[0][0], 1.3), run_time=0.4)
+        self.play_at(T.word("three_cases", "Եթե"), FadeIn(veils[1]), FadeIn(veils[2]), run_time=0.2)
+        self.play_at(T.word("three_cases", "մրցանակն"), *[dr.xray(run_time=0.4) for dr in rows[0]["doors"]],
+                     run_time=0.4)
+        self.play_at(T.word("three_cases", "այնտեղ"), pop(contents[0][0], 1.3), run_time=0.35)
         sw_head = label("փոխել", size=44, weight=900).move_to(P(self.SWITCH_X, 280))
         halves = VGroup(*[label("1/2", size=32, weight=900).move_to(rows[0]["doors"][i].opening.get_bottom()
                                                                     + UP * px(24) + RIGHT * px(18)) for i in (1, 2)])
@@ -534,7 +701,7 @@ class MontyHall(ShortScene):
             outs[r] = self.outcome(self.SWITCH_X, RY[r], True, True)
         self.play_at(T.word("three_cases", "շահում"), FadeOut(veils[0]),
                      LaggedStart(*[AnimationGroup(FadeIn(outs[r][0], scale=0.5), Create(outs[r][1])) for r in (1, 2)],
-                                 lag_ratio=0.3), run_time=0.6)
+                                 lag_ratio=0.3), run_time=0.6, sfx="ding", sfx_when="end")
         self.arrows = {0: a0, 1: arrows[1], 2: arrows[2]}
         self.outs = {0: out0, 1: outs[1], 2: outs[2]}
         self.sw_head, self.halves = sw_head, halves
@@ -558,6 +725,7 @@ class MontyHall(ShortScene):
         self.play_at(T.word("count", "2/3"), Create(line_), *[f.animate.move_to(two3) for f in flies], run_time=0.5)
         self.remove(*flies)
         self.play(FadeIn(two3, scale=1.4), run_time=0.3)
+        self.sfx("chime")
         # 1/3 for staying: the stay column fills in
         st_head = label("մնալ", size=44, weight=900).move_to(P(self.STAY_X, 280))
         stay_cells = VGroup(self.outcome(self.STAY_X, RY[0], True, True),
@@ -618,17 +786,24 @@ class MontyHall(ShortScene):
         self.play_at(T.word("doubt", "այծ"), FadeIn(gt, scale=0.5), run_time=0.45, rate_func=rate_functions.ease_out_back)
         self.play_at(T.word("doubt", "մի՞շտ"), FadeIn(qm, scale=0.3), run_time=0.4, rate_func=rate_functions.ease_out_back)
         # a new host: no knowledge card
-        nh = host(260).move_to(P(470, 560))
+        nh = Person(height_px=320, outfit="suit", props=("mic",), pose="shrug", face="worried").place(P(450, 760))
         bub = VGroup(Circle(radius=px(62), fill_color=PANEL, fill_opacity=1, stroke_color=INK, stroke_width=SW),
-                     label("?", size=84, weight=900, color=PINK)).move_to(P(680, 410))
-        dots_ = VGroup(*[dot(r, PANEL, INK, 4).move_to(P(x, y)) for r, x, y in ((10, 600, 480), (6, 575, 510))])
+                     label("?", size=84, weight=900, color=PINK)).move_to(P(680, 400))
+        dots_ = VGroup(*[dot(r, PANEL, INK, 4).move_to(P(x, y)) for r, x, y in ((10, 590, 468), (6, 562, 494))])
         self.play_at(T.word("doubt", "հաղորդավարը"), FadeOut(gt, shift=LEFT * px(60)), FadeOut(qm, target_position=bub[1]),
                      FadeIn(bub, scale=0.6), FadeIn(nh, shift=RIGHT * px(40)), FadeIn(dots_), run_time=0.6)
-        nolab = label("չգիտի", size=46, weight=900, color=PINK).move_to(P(470, 740))
-        self.play_at(T.word("doubt", "չգիտի"), FadeIn(nolab, shift=UP * px(14)), run_time=0.4)
-        nh_g = VGroup(nh, bub, dots_)
-        self.play_at(T.word("doubt", "քո"), nh_g.animate.scale(0.42).move_to(P(120, 260)), FadeOut(nolab),
-                     run_time=0.6)
+        nh.idle()
+        nolab = label("չգիտի", size=46, weight=900, color=PINK).move_to(P(450, 815))
+        self.play_at(T.word("doubt", "չգիտի"), FadeIn(nolab, shift=UP * px(14)), nh.face_to("surprised", run_time=0.4),
+                     run_time=0.4)
+        # shrink into the corner, the thought bubble with him
+        k = 130 / 320
+        corner = np.array(P(100, 335))
+        bd = VGroup(bub, dots_)
+        bd_target = corner + (bd.get_center() - np.array(P(450, 760))) * k
+        self.play_at(T.word("doubt", "քո"), nh.move_to_size(corner, 130, run_time=0.6),
+                     bd.animate.scale(k).move_to(bd_target), FadeOut(nolab), run_time=0.6)
+        nh_g = VGroup(bub, dots_)
         # every random opening, prize reveals included: rows = where the prize is, columns = which door opens
         cols = (330, 760)
         rys = (440, 646, 852)
@@ -646,7 +821,7 @@ class MontyHall(ShortScene):
         xs = VGroup(*[cross_mark(120, PINK, 14).move_to(k["frame"]) for k in out])
         self.play_at(T.word("doubt", "պատահմամբ"), *[pop(k["doors"][k["opens"] - 1].slot, 1.4) for k in out],
                      run_time=0.5)
-        self.play_at(T.word("doubt", "այծ", 1), *[Create(x) for x in xs], run_time=0.45)
+        self.play_at(T.word("doubt", "այծ", 1), *[Create(x) for x in xs], run_time=0.45, sfx="thud", sfx_when="end")
         self.play(*[FadeOut(VGroup(k["group"], x)) for k, x in zip(out, xs)], run_time=0.4)
         # sort what is left: the prize behind your door (stay wins) or behind the other shut door (switch wins)
         st_h = label("մնալ", size=42, weight=850).move_to(P(300, 360))
@@ -672,11 +847,15 @@ class MontyHall(ShortScene):
                      run_time=0.5)
         grid = VGroup(*[k["group"] for k in keep], *marks, st_h, sw_h, halves, scr, nh_g)
         # same goat, other rule: the two hosts side by side
-        self.play_at(T.word("doubt", "Նույն"), FadeOut(grid, shift=DOWN * px(30)), run_time=0.45)
+        self.play_at(T.word("doubt", "Նույն"), FadeOut(grid, shift=DOWN * px(30)), nh.fade_to(0, run_time=0.45),
+                     run_time=0.45)
+        nh.clear_updaters()
+        self.remove(nh)
         g0 = goat(120).move_to(P(540, 250))
         panels = {}
         for side, cx, knows in (("L", 280, True), ("R", 800, False)):
-            hh = host(170).move_to(P(cx - 70, 440))
+            hh = Person(height_px=200, outfit="suit", props=("mic",), pose="point" if knows else "shrug",
+                        face="smile" if knows else "worried").place(P(cx - 80, 540))
             if knows:
                 badge = self.kcard.copy().scale(0.8).move_to(P(cx + 90, 440))
                 word = label("գիտի", size=40, weight=900, color=TEAL).move_to(P(cx, 585))
@@ -704,55 +883,110 @@ class MontyHall(ShortScene):
         L, R = panels["L"], panels["R"]
         self.play(FadeIn(g0, scale=0.6), FadeIn(L["head"], shift=UP * px(20)), Create(L["axis"]), FadeIn(L["names"]),
                   *[GrowFromEdge(b, DOWN) for b in L["bars"]], FadeIn(L["nums"]), run_time=0.7)
+        L["head"][0].idle()
         self.play_at(T.word("doubt", "ուրիշ"), FadeIn(R["head"], shift=UP * px(20)), Create(R["axis"]),
                      FadeIn(R["names"]), *[GrowFromEdge(b, DOWN) for b in R["bars"]], FadeIn(R["nums"]), run_time=0.7)
+        R["head"][0].idle()
         # our game: the host knows, so switching helps
         vr = veil(500, 860, P(800, 690), opacity=0.7)
-        self.play_at(T.word("doubt", "Մեր"), FadeIn(vr), run_time=0.4)
         win_ring = ring(VGroup(L["bars"][1], L["nums"][1]), TEAL, 14, 8)
-        self.play_at(T.word("doubt", "օգնում"), Create(win_ring), run_time=0.5)
-        self.play_at(T.word("doubt", "իմանալով"), pop(L["head"][1], 1.3), Circumscribe(L["head"][1], color=TEAL,
-                                                                                         buff=px(10), stroke_width=sw(6)),
-                     run_time=0.9)
-        self.compare = VGroup(g0, L["all"], R["all"], vr, win_ring)
+        self.play_at(T.word("doubt", "Մեր"), FadeIn(vr), Create(win_ring), run_time=0.5)
+        persons = [L["head"][0], R["head"][0]]
+        rest = VGroup(g0, *[m for m in L["all"] if m is not persons[0]], *[m for m in R["all"] if m is not persons[1]],
+                      vr, win_ring)
+        self.stage_payoff(rest, persons)
 
-    # ---------------------------------------------------------------- takeaway and loop
-    def takeaway(self):
+    # ---------------------------------------------------------------- back on the stage: the switch pays off
+    def stage_payoff(self, rest: VGroup, persons: list):
+        """Pull out from the doors to the stage: the informed host shows his card, the contestant switches to door 2
+        (one game; 2/3 is a chance, said by the chip) and wins; then the stage stays for the takeaway."""
         T = self.T
-        doors = [Door(i + 1).move_to(P(BIG_X[i], BIG_Y)) for i in range(3)]
-        g3 = doors[2].put(goat(150), dy=-px(40))
+        self.play_at(T.word("doubt", "օգնում"), FadeOut(rest), FadeOut(self.src), *[p.fade_to(0, run_time=0.25)
+                                                                                    for p in persons], run_time=0.25)
+        for p in persons:
+            p.clear_updaters()
+        self.remove(*persons)
+        h = self.build_stage("մտավոր խաղ · Rosenthal, 2008")
+        doors = h["doors"]
+        g3 = doors[2].put(goat(150 / ZOOM, line_px=4.5 / ZOOM), dy=-px(40 / ZOOM))
         doors[2].leaf.become(doors[2].leaf_at(1.0))
         doors[2].openness = 1.0
-        rg = ring(doors[0].opening)
-        hd = hand(84).move_to(P(BIG_X[0], 462))
-        self.play_at(T.word("takeaway", "Հաջորդ"), FadeOut(self.compare, shift=UP * px(40)), run_time=0.45)
-        self.play(*[FadeIn(dr, shift=UP * px(30)) for dr in doors], FadeIn(rg), FadeIn(hd), run_time=0.6)
-        qs = VGroup(*[pill("1/2 ?", PANEL, DIM, size=38, weight=900, line=DIM).move_to(P(BIG_X[i], 1000)) for i in (0, 1)])
-        self.play_at(T.word("takeaway", "2"), LaggedStart(*[FadeIn(q, shift=UP * px(14)) for q in qs], lag_ratio=0.3),
+        win = doors[1].put(prize(110 / ZOOM, lw=ZOOM), dy=-px(30 / ZOOM))
+        h["host"].pose = dict(POSES_["mic_card"])
+        h["host"].refresh()
+        h["guest"].place(P(S_DOOR_X[0], GUEST_AT[1]))
+        h["guest"].pose = dict(POSES_["think"])
+        h["guest"].face = dict(FACES_["flat"])
+        h["guest"].refresh()
+        self.add_stage(h, letters=0)
+        self.remove(h["src"])
+        far, near = self.world_layers(h)
+        people = (h["host"], h["guest"])
+        for m in (far, near):
+            set_alpha(m, 0.0)
+        for p in people:
+            p.alpha = 0.0
+            p.refresh()
+        cam = self.camera.frame
+        cam.save_state()
+        cam.scale(1 / ZOOM).move_to(P(*CAM_C))
+        self.play(*[FadeIn(dr) for dr in doors], UpdateFromAlphaFunc(far, lambda m, a: set_alpha(m, a)), run_time=0.3)
+        late = lambda t: max(0.0, (t - 0.72) / 0.28)  # noqa: E731  (the floor and people come in once above the captions)
+        self.src = h["src"]
+        self.play(cam.animate(rate_func=rate_functions.ease_in_out_sine).restore(),
+                  UpdateFromAlphaFunc(near, lambda m, a: set_alpha(m, late(a))),
+                  *[p.fade_to(1, rate_func=late) for p in people], FadeIn(self.src, rate_func=late), run_time=0.85)
+        self.sfx("whoosh", at=self.now - 0.42)
+        for p in people:
+            p.idle()
+        hst, guest = people
+        self.play_at(T.word("doubt", "իմանալով"), hst.pose_to("point_card", face="talk", run_time=0.5),
+                     hst.show_prop("card", 1.0, run_time=0.5), run_time=0.5)
+        chance = pill("2/3", TEAL, PANEL, size=38, weight=900).move_to(P(S_DOOR_X[1], 640))
+        self.play_at(T.word("doubt", "դուռը"), guest.walk_to(P(S_DOOR_X[1] + 6, GUEST_AT[1]), run_time=1.0),
+                     FadeIn(chance, shift=DOWN * px(10)), run_time=1.0)
+        self.play(doors[1].swing(1.0), guest.pose_to("stand", face="surprised", run_time=0.6), run_time=0.6,
+                  rate_func=rate_functions.ease_out_cubic)
+        self.sfx("ding")
+        self.play(guest.pose_to("cheer", face="grin", run_time=0.5), hst.face_to("grin", run_time=0.5), run_time=0.5)
+        self.stage = {"h": h, "g3": g3, "win": win, "chance": chance}
+
+    # ---------------------------------------------------------------- takeaway and loop (on the stage)
+    def takeaway(self):
+        T = self.T
+        st = self.stage
+        h = st["h"]
+        doors, hst, guest = h["doors"], h["host"], h["guest"]
+        # back to the moment of choice: door 2 shuts again, two doors left
+        mid = P((S_DOOR_X[0] + S_DOOR_X[1]) / 2, GUEST_AT[1])
+        self.play_at(T.word("takeaway", "Հաջորդ"), doors[1].swing(0.0), FadeOut(st["chance"]),
+                     guest.pose_to("stand", face="flat", run_time=0.5), hst.pose_to("mic_card", face="smile", run_time=0.5),
                      run_time=0.5)
-        self.play_at(T.word("takeaway", "հավասար"), *[pop(q, 1.15) for q in qs], run_time=0.5)
-        # how did the door open: the host's hand on door 3, the knowledge card beside it
-        hst = host(230).move_to(P(150, 620))
-        kc = self.kcard.copy().move_to(P(150, 860))
-        grab = ic("1F590", 96, skin=True).rotate(-20 * DEGREES)
-        self.play_at(T.word("takeaway", "հարցրո՛ւ"), FadeOut(VGroup(doors[0], doors[1], rg, hd, qs), shift=LEFT * px(60)),
-                     doors[2].animate.scale(1.3).move_to(P(640, 760)), run_time=0.55,
-                     rate_func=rate_functions.ease_in_out_sine)
-        grab.move_to(doors[2].leaf.get_center() + DOWN * px(10))
-        self.play(FadeIn(hst, shift=RIGHT * px(40)), FadeIn(kc, scale=0.5), FadeIn(grab, shift=RIGHT * px(30)),
-                  run_time=0.4)
+        self.play(guest.walk_to(mid, steps=2, run_time=0.6), run_time=0.6)
+        qs = VGroup(*[pill("1/2 ?", PANEL, DIM, size=34, weight=900, line=DIM).move_to(P(S_DOOR_X[i], 640)) for i in (0, 1)])
+        self.play_at(T.word("takeaway", "2"), LaggedStart(*[FadeIn(q, shift=DOWN * px(10)) for q in qs], lag_ratio=0.3),
+                     guest.pose_to("think", run_time=0.5), run_time=0.5)
+        self.play_at(T.word("takeaway", "հավասար"), *[pop(q, 1.15) for q in qs], guest.pose_to("shrug", face="worried",
+                                                                                            run_time=0.5), run_time=0.5)
+        # ask how the door was opened: the host, his card up, points at door 3
+        r3 = ring(doors[2].opening, INK, 6, 5)
+        self.play_at(T.word("takeaway", "հարցրո՛ւ"), FadeOut(qs), hst.pose_to("point_card", face="talk", run_time=0.6),
+                     Create(r3), run_time=0.6)
         ttl = label("Ինչպե՞ս բացվեց դուռը", size=70, weight=900).move_to(P(540, 262))
         brush = brush_stroke(ttl.width + px(50), ttl.height * 0.72, MINT).move_to(ttl.get_center() + DOWN * px(10))
         brush.set_z_index(-1)
         self.play_at(T.word("takeaway", "ինչպե՞ս"), FadeIn(brush, scale=0.7), Write(ttl), run_time=0.5)
-        self.play_at(T.word("takeaway", "բացվեց"), doors[2].swing(0.55, rate_func=there_and_back),
-                     grab.animate(rate_func=there_and_back).shift(RIGHT * px(40)), run_time=0.9)
+        self.play_at(T.word("takeaway", "բացվեց"), doors[2].swing(0.45, rate_func=there_and_back), run_time=0.9)
         doors[2].openness = 1.0
-        # back to the first frame for the loop, while Remotion plays the end card over it
-        h = self.hook_frame()
-        first = VGroup(h["t1"], h["t2"], h["page"], h["doors"], *h["letters"][:5], h["tag"], h["src"])
-        self.play_at(T.end_card + 0.2, FadeOut(VGroup(doors[2], g3, hst, kc, grab, ttl, brush, self.src)),
-                     FadeIn(first), run_time=0.8)
+        # back to the first frame for the loop (the stage stays; doors shut, people back, title and letters return),
+        # while Remotion plays the end card over it
+        first = self.hook_frame()
+        letters = first["letters"][:4]
+        self.play_at(T.end_card + 0.2, FadeOut(VGroup(ttl, brush, r3)), FadeIn(VGroup(first["t1"], first["t2"])),
+                     doors[2].swing(0.0), guest.walk_to(P(*GUEST_AT), steps=2, run_time=0.8),
+                     hst.pose_to("stand", face="smile", run_time=0.8), hst.show_prop("card", 0.0, run_time=0.8),
+                     FadeIn(letters), Transform(self.src, first["src"]), run_time=0.8)
+        self.play(guest.pose_to("stand", face="smile", run_time=0.4), run_time=0.4)
 
     BEATS = ["hook", "letters", "game", "host_rules", "choose", "three_cases", "count", "doubt", "takeaway"]
 

@@ -186,7 +186,7 @@ class LondonBombs(ShortScene):
         self.wait(1 / config.frame_rate)
         waves = [Circle(radius=px(30), stroke_color=PINK, stroke_width=sw(6), fill_opacity=0).move_to(b) for b in h["bursts"]]
         self.play_at(T.word("hook", "3"), LaggedStart(*[AnimationGroup(pop(b, 1.35), FadeIn(w)) for b, w in
-                                                       zip(h["bursts"], waves)], lag_ratio=0.3), run_time=0.7)
+                                                       zip(h["bursts"], waves)], lag_ratio=0.3), run_time=0.7, sfx="thud")
         self.play(*[w.animate.scale(3.2).set_stroke(opacity=0) for w in waves], run_time=0.5)
         self.remove(*waves)
         self.play_at(T.word("hook", "Մյուսում"), pop(h["tr"], 1.04), run_time=0.5)
@@ -231,7 +231,7 @@ class LondonBombs(ShortScene):
         # the city as a whole was the target
         aim = crosshair(210).move_to(P(540, 860))
         self.play_at(T.word("target", "միտումնավոր"), FadeIn(aim, scale=1.6), run_time=0.6,
-                     rate_func=rate_functions.ease_out_cubic)
+                     rate_func=rate_functions.ease_out_cubic, sfx="thud", sfx_when="end")
         # Londoners saw clusters (an illustration: these dots are uniform random, the point of the whole video)
         frame = RoundedRectangle(width=px(840), height=px(740), corner_radius=px(28), fill_color=PANEL, fill_opacity=1,
                                  stroke_color=INK, stroke_width=SW).move_to(P(540, 720))
@@ -257,7 +257,7 @@ class LondonBombs(ShortScene):
         rings = VGroup(*[DashedVMobject(Circle(radius=px(78), stroke_color=PINK, stroke_width=sw(6)), num_dashes=18)
                          .move_to(pts[i]) for i in picks])
         self.play_at(T.word("target", "կուտակումները"), LaggedStart(*[Create(r) for r in rings], lag_ratio=0.3),
-                     run_time=0.8)
+                     run_time=0.8, sfx="ding", sfx_when="end")
         ch = crosshair(90).move_to(P(1250, 640))
         self.play_at(T.word("target", "վայրե՞րն"), ch.animate.move_to(pts[picks[0]]), run_time=0.7,
                      rate_func=rate_functions.ease_out_cubic)
@@ -282,7 +282,7 @@ class LondonBombs(ShortScene):
         self.play_at(T.word("study", "ընտրեցին"), FadeOut(VGroup(c["dots"], c["rings"], c["ch"], c["die"], c["q"], c["ill"],
                                                                  c["fname"])),
                      FadeOut(c["frame"]), ReplacementTransform(south, study), run_time=0.55,
-                     rate_func=rate_functions.ease_in_out_sine)
+                     rate_func=rate_functions.ease_in_out_sine, sfx="whoosh", sfx_when="mid")
         area = label("144 քառ. կմ", size=72, weight=900).move_to(study)
         self.play_at(T.word("study", "144"), FadeIn(area, scale=0.6), run_time=0.5, rate_func=rate_functions.ease_out_back)
         # 576 squares; each gets its count of hits (Clarke's counts, places shuffled: a data schematic)
@@ -321,7 +321,7 @@ class LondonBombs(ShortScene):
         big.move_to(P(520, 740)).set_z_index(6)
         start = sel.copy().set_z_index(6)
         self.play_at(T.word("study", "կողմը"), FadeIn(vl), ReplacementTransform(start, big), run_time=0.6,
-                     rate_func=rate_functions.ease_in_out_sine)
+                     rate_func=rate_functions.ease_in_out_sine, sfx="whoosh", sfx_when="mid")
         b_top = bracket(big.get_corner(UL), big.get_corner(UR), UP * px(26), "500 մ", 44).set_z_index(6)
         self.play_at(T.word("study", "500"), FadeIn(b_top), FadeIn(line_[3]), FadeIn(line_[4], shift=DOWN * px(12)),
                      run_time=0.5)
@@ -337,7 +337,8 @@ class LondonBombs(ShortScene):
         self.zoom = {"veil": vl, "big": big, "icons": icons, "b": VGroup(b_top, b_side), "sel": sel}
 
     # ---------------------------------------------------------------- counts: the squares sort themselves into a histogram
-    def fly_to_stacks(self, cat: int, run_time: float, extra=(), cue: float | None = None, lag: float = 0.004):
+    def fly_to_stacks(self, cat: int, run_time: float, extra=(), cue: float | None = None, lag: float = 0.004,
+                      sfx: str | None = None):
         idx = [i for i in range(N * N) if self.cats[i] == cat]
         anims = []
         for j, i in enumerate(idx):
@@ -345,7 +346,7 @@ class LondonBombs(ShortScene):
         if cue is None:
             self.play(LaggedStart(*anims, lag_ratio=lag), *extra, run_time=run_time)
         else:
-            self.play_at(cue, LaggedStart(*anims, lag_ratio=lag), *extra, run_time=run_time)
+            self.play_at(cue, LaggedStart(*anims, lag_ratio=lag), *extra, run_time=run_time, sfx=sfx)
         self.stacks[cat] = VGroup(*[self.tiles[i] for i in idx])
 
     def counts(self):
@@ -368,13 +369,13 @@ class LondonBombs(ShortScene):
         s2 = label("35-ը՝ 3 հարվածով", size=46, weight=900).move_to(P(760, 226))
         dotsep = label("·", size=46, weight=750, color=DIM).move_to(P(505, 226))
         self.fly_to_stacks(0, 1.2, extra=(FadeOut(self.study), Create(axis), FadeIn(s1, shift=DOWN * px(12))),
-                           cue=T.word("counts", "դատարկ"))
+                           cue=T.word("counts", "դատարկ"), sfx="pluck1")
         self.play(FadeIn(lab[0]), FadeIn(hits_word), run_time=0.3)
         three = [self.tiles[i][0] for i in range(N * N) if self.cats[i] == 3]
         self.play_at(T.word("counts", "35"), LaggedStart(*[s.animate.set_fill(YELLOW) for s in three], lag_ratio=0.02),
                      run_time=0.5)
         self.fly_to_stacks(3, 0.8, extra=(FadeIn(dotsep), FadeIn(s2, shift=DOWN * px(12))), cue=T.word("counts", "3", 1),
-                           lag=0.02)
+                           lag=0.02, sfx="pluck2")
         self.play(FadeIn(lab[3]), run_time=0.3)
         # the rest of the squares fill the other four bars
         rest = []
@@ -383,7 +384,7 @@ class LondonBombs(ShortScene):
             for j, i in enumerate(idx):
                 rest.append(self.tiles[i].animate.scale(15 / (TILE - 2)).move_to(stack_pos(cat, j)))
             self.stacks[cat] = VGroup(*[self.tiles[i] for i in idx])
-        self.play_at(T.word("counts", "Նայի՛ր"), LaggedStart(*rest, lag_ratio=0.002), run_time=1.1)
+        self.play_at(T.word("counts", "Նայի՛ր"), LaggedStart(*rest, lag_ratio=0.002), run_time=1.1, sfx="pluck3")
         self.play(*[FadeIn(lab[k]) for k in (1, 2, 4, 5)], run_time=0.3)
         # which surprises you more? (3 s pause)
         q0 = label("?", size=80, weight=900, color=PINK).move_to(P(CX[0] + 82, stack_top(0) - 32))
@@ -486,7 +487,8 @@ class LondonBombs(ShortScene):
         for k in range(6):
             top = BASE_Y - max(OBS[k], EXP[k]) * SCALE
             checks.add(check_mark(44, TEAL, 11).move_to(P(CX[k], top - 34)))
-        self.play_at(T.word("showcase", "մոտ"), LaggedStart(*[Create(c) for c in checks], lag_ratio=0.12), run_time=0.8)
+        self.play_at(T.word("showcase", "մոտ"), LaggedStart(*[Create(c) for c in checks], lag_ratio=0.12), run_time=0.8,
+                     sfx="chime", sfx_when="end")
         self.play_at(T.word("showcase", "դատարկ"), pop(exp[0], 1.08), run_time=0.5)
         self.play_at(T.word("showcase", "բազմակի"), LaggedStart(*[pop(exp[k], 1.25) for k in (2, 3, 4, 5)],
                                                                 lag_ratio=0.15), run_time=0.7)
@@ -501,7 +503,8 @@ class LondonBombs(ShortScene):
                                   stroke_width=sw(6), fill_opacity=0).move_to(P(CX[k], (top + ROW_EXP_Y + 36) / 2))
             frames.add(fr)
         self.play_at(T.word("showcase", "0"), GrowFromCenter(marks[0]), Create(frames[0]), run_time=0.5)
-        self.play_at(T.word("showcase", "3"), GrowFromCenter(marks[1]), Create(frames[1]), run_time=0.5)
+        self.play_at(T.word("showcase", "3"), GrowFromCenter(marks[1]), Create(frames[1]), run_time=0.5,
+                     sfx="ding", sfx_when="end")
         self.chart = VGroup(obs, exp, self.axis, self.hits_word, *[self.labels[k][0] for k in range(6)], row_o, row_e,
                             marks, checks)
         self.legend, self.frames, self.scr = leg, frames, scr
@@ -542,7 +545,7 @@ class LondonBombs(ShortScene):
                      Transform(self.src, source("R. D. Clarke, 1946 · Shaw & Shaw, 2019 · սխեմա")),
                      FadeIn(sq, scale=0.45), FadeIn(box), Transform(mini, small), FadeIn(tag), FadeIn(north),
                      LaggedStart(*[FadeIn(sdots[i], scale=0.3) for i in order], lag_ratio=0.004), run_time=0.9,
-                     rate_func=rate_functions.ease_in_out_sine)
+                     rate_func=rate_functions.ease_in_out_sine, sfx="whoosh", sfx_when="mid")
         self.play_at(T.word("doubt", "Լոնդոնի"), FadeIn(whole, shift=DOWN * px(12)), run_time=0.4)
         self.play_at(T.word("doubt", "Ոչ"), pop(box, 1.12), pop(mini, 1.12), run_time=0.5)
         # the wider study: a sweep from north to south shows the density growing
@@ -556,7 +559,8 @@ class LondonBombs(ShortScene):
         full = chart.copy()
         sel_t = label("ընտրված տարածք", size=50, weight=900).move_to(P(540, 226))
         self.play_at(T.word("doubt", "սյուներն"), FadeOut(VGroup(sq, sdots, tag, north, south, arr, whole, box)),
-                     ReplacementTransform(mini, full), run_time=0.8, rate_func=rate_functions.ease_in_out_sine)
+                     ReplacementTransform(mini, full), run_time=0.8, rate_func=rate_functions.ease_in_out_sine,
+                     sfx="whoosh", sfx_when="mid")
         self.play_at(T.word("doubt", "ընտրված"), FadeIn(sel_t, shift=DOWN * px(12)), run_time=0.4)
         chip = VGroup(Square(side_length=px(30), fill_color=PANEL, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)),
                       label("կողմը՝ 500 մ", size=36, weight=850)).arrange(RIGHT, buff=px(12)).move_to(P(540, 310))
@@ -564,7 +568,7 @@ class LondonBombs(ShortScene):
         ok = check_mark(80, TEAL, 16).next_to(sel_t, LEFT, buff=px(22))
         obs, exp = full[0], full[1]
         self.play_at(T.word("doubt", "մոտ"), Create(ok), LaggedStart(*[pop(VGroup(obs[k], exp[k]), 1.06) for k in range(6)],
-                                                                     lag_ratio=0.1), run_time=0.8)
+                                                                     lag_ratio=0.1), run_time=0.8, sfx="ding")
         self.play_at(T.word("doubt", "կուտակումների"),
                      LaggedStart(*[pop(VGroup(obs[k], exp[k]), 1.3) for k in (3, 4, 5)], lag_ratio=0.2), run_time=0.7)
         self.full, self.doubt_top = full, VGroup(sel_t, chip, ok)

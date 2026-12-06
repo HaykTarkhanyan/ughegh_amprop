@@ -199,11 +199,12 @@ class BlindSpot(ShortScene):
         no = cross_mark(70, PINK, 14).move_to(wander.point_from_proportion(0.5))
         self.play_at(T.word("notice", "փնտրիր"), Create(wander), run_time=0.5)
         self.play(Create(no), run_time=0.3)
+        self.sfx("thud")
         stay = Arrow(P(CROSS_X, 760), P(CROSS_X, 590), buff=0, stroke_color=TEAL, stroke_width=sw(9),
                      max_tip_length_to_length_ratio=0.2)
         ok = check_mark(70, TEAL, 14).move_to(P(CROSS_X - 90, 700))
         self.play_at(T.word("notice", "Շարունակի՛ր"), FadeOut(VGroup(wander, no)), GrowArrow(stay), Create(ok),
-                     run_time=0.5)
+                     run_time=0.5, sfx="ding", sfx_when="end")
         # the distance changes; how far depends on the screen, the marks and you
         hd = head_profile().scale(0.75).move_to(P(200, 900))
         side = RoundedRectangle(width=px(26), height=px(110), corner_radius=px(8), fill_color=INK, fill_opacity=1,
@@ -297,7 +298,8 @@ class BlindSpot(ShortScene):
         objs = VGroup(e["cross_m"], e["dot_m"])
         # the eye is on screen from the beat's first frame (fades in during the gap before it)
         self.play_at(T.start("anatomy") - 0.39, FadeOut(self.notice_stuff), FadeIn(eye), FadeIn(objs),
-                     Transform(self.src, source("Meermeier et al., 2023 · սխեմա")), run_time=0.36)
+                     Transform(self.src, source("Meermeier et al., 2023 · սխեմա")), run_time=0.36, sfx="whoosh",
+                     sfx_when="mid")
         ttl = title("Կույր բիծ", size=76).move_to(P(540, 250))
         ring_ = Circle(radius=px(30), stroke_color=PINK, stroke_width=sw(7), fill_opacity=0).move_to(P(*e["disc"]))
         tag = label("կույր բիծ", size=36, weight=900, color=PINK)
@@ -325,7 +327,8 @@ class BlindSpot(ShortScene):
         self.play_at(T.word("anatomy", "ընկալող"), LaggedStart(*[pop(t, 1.6) for t in e["ticks"]], lag_ratio=0.02),
                      run_time=0.8)
         gap = DashedVMobject(Circle(radius=px(40), stroke_color=PINK, stroke_width=sw(6)), num_dashes=14).move_to(P(*disc))
-        self.play_at(T.word("anatomy", "չկան"), ReplacementTransform(ring_, gap), run_time=0.4)
+        self.play_at(T.word("anatomy", "չկան"), ReplacementTransform(ring_, gap), run_time=0.4, sfx="ding",
+                     sfx_when="end")
         self.play(pop(gap, 1.3), run_time=0.4)
         # where the images land: the cross on the centre of sight, the dot on the disc
         N = e["N"]
@@ -337,7 +340,7 @@ class BlindSpot(ShortScene):
         self.play_at(T.word("anatomy", "Երբ"), Create(fix), FadeIn(img_c, scale=0.5), run_time=0.28)
         self.play_at(T.word("anatomy", "կետի"), Create(ray), run_time=0.6)
         img_d = Circle(radius=px(8), fill_color=PINK, fill_opacity=1, stroke_width=0).move_to(P(*disc))
-        self.play_at(T.word("anatomy", "այդտեղ"), FadeIn(img_d, scale=2.5), run_time=0.35)
+        self.play_at(T.word("anatomy", "այդտեղ"), FadeIn(img_d, scale=2.5), run_time=0.35, sfx="chime", sfx_when="end")
         nope = cross_mark(36, PINK, 9).move_to(P(*e["dot_o"]) + LEFT * px(46) + DOWN * px(30))
         self.play_at(T.word("anatomy", "չես"), Create(nope), run_time=0.35)
         self.anat = VGroup(eye, objs, ttl, gap, tag, lead, ret_t, fibres, nerve_t, fix, ray, img_c, img_d, nope)
@@ -357,11 +360,12 @@ class BlindSpot(ShortScene):
         rR = Line(P(385, 1000), P(296, 785), stroke_color=TEAL, stroke_width=sw(6))
         okR = check_mark(50, TEAL, 12).move_to(P(400, 880))
         self.play_at(T.word("filling", "2"), FadeOut(self.anat), Transform(self.src, source(
-            "Magnussen et al., 2007 · He & Davis, 2001 · սխեմա")), run_time=0.4)
+            "Magnussen et al., 2007 · He & Davis, 2001 · սխեմա")), run_time=0.4, sfx="whoosh", sfx_when="mid")
         self.play(FadeIn(VGroup(fa, ta, spot, eL, eR, nL, nR)), Create(rL), run_time=0.5)
         self.play_at(T.word("filling", "մյուս"), Create(rR), Create(okR), run_time=0.6)
         shut = almond(False, 120).move_to(P(395, 1040))
-        self.play_at(T.word("filling", "փակ"), ReplacementTransform(eR, shut), FadeOut(rR), FadeOut(okR), run_time=0.5)
+        self.play_at(T.word("filling", "փակ"), ReplacementTransform(eR, shut), FadeOut(rR), FadeOut(okR), run_time=0.5,
+                     sfx="swish")
         q = label("?", size=96, weight=900, color=PINK).move_to(P(380, 790))
         self.play_at(T.word("filling", "չնկատելը"), FadeIn(q, scale=0.4), run_time=0.4, rate_func=rate_functions.ease_out_back)
         # panel B: the brain fills the gap from what surrounds it
@@ -384,7 +388,7 @@ class BlindSpot(ShortScene):
                      Create(hole), run_time=0.6)
         self.play_at(T.word("filling", "լրացնել"), GrowArrow(arrow), LaggedStart(*[FadeIn(d, scale=0.3) for d in wall_in],
                                                                                  lag_ratio=0.15),
-                     hole.animate.set_stroke(opacity=0.25), run_time=1.0)
+                     hole.animate.set_stroke(opacity=0.25), run_time=1.0, sfx="ding", sfx_when="end")
         self.play_at(T.word("filling", "1"), pop(tb, 1.15), run_time=0.5)
         self.fill_stuff = VGroup(fa, ta, spot, eL, shut, nL, nR, rL, q, fb, tb, brain, wall_in, wall_out, hole, arrow)
 
@@ -415,7 +419,8 @@ class BlindSpot(ShortScene):
         star = Star(n=5, outer_radius=px(30), inner_radius=px(13), fill_color=YELLOW, fill_opacity=1, stroke_color=INK,
                     stroke_width=sw(4)).move_to(P(gap_x, yr))
         self.play_at(T.word("doubt", "Մի՞թե"), FadeOut(self.q), FadeIn(rows["real"]["name"]), Create(real_line), run_time=0.5)
-        self.play_at(T.word("doubt", "ինչ"), GrowFromCenter(star), run_time=0.4, rate_func=rate_functions.ease_out_back)
+        self.play_at(T.word("doubt", "ինչ"), GrowFromCenter(star), run_time=0.4, rate_func=rate_functions.ease_out_back,
+                     sfx="pop")
         # what reaches the eye: nothing from the blind spot
         gap_r = 52
         sig = VGroup(Line(P(x0, ys), P(gap_x - gap_r, ys), stroke_color=INK, stroke_width=sw(7)),
@@ -434,10 +439,10 @@ class BlindSpot(ShortScene):
                                num_dashes=20).move_to(P(gap_x, yp - 62))
         self.play_at(T.word("doubt", "թաքնված"), pop(star, 1.35), run_time=0.5)
         no = cross_mark(46, PINK, 11).move_to(ghost.get_center() + RIGHT * px(56))
-        self.play_at(T.word("doubt", "վերականգնել"), Create(ghost), Create(no), run_time=0.5)
+        self.play_at(T.word("doubt", "վերականգնել"), Create(ghost), Create(no), run_time=0.5, sfx="thud", sfx_when="end")
         whole = SurroundingRectangle(VGroup(left, right), color=TEAL, buff=px(20), corner_radius=px(16),
                                      stroke_width=sw(6))
-        self.play_at(T.word("doubt", "ամբողջական"), Create(whole), run_time=0.5)
+        self.play_at(T.word("doubt", "ամբողջական"), Create(whole), run_time=0.5, sfx="ding", sfx_when="end")
         self.play_at(T.word("doubt", "առանց"), pop(hole, 1.25), run_time=0.6)
         self.doubt_stuff = VGroup(*[r["name"] for r in rows.values()], real_line, star, sig, hole, left, right, fill_l,
                                   fill_r, ghost, no, whole)

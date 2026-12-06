@@ -191,6 +191,60 @@
    "name": "swish"
   }
  ],
+ "monty_hall": [
+  {
+   "t": 2.167,
+   "name": "thud"
+  },
+  {
+   "t": 7.4,
+   "name": "ding"
+  },
+  {
+   "t": 18.283,
+   "name": "whoosh"
+  },
+  {
+   "t": 20.267,
+   "name": "pluck1"
+  },
+  {
+   "t": 21.1,
+   "name": "pluck2"
+  },
+  {
+   "t": 21.933,
+   "name": "pluck3"
+  },
+  {
+   "t": 44.267,
+   "name": "swish"
+  },
+  {
+   "t": 57.283,
+   "name": "whoosh"
+  },
+  {
+   "t": 75.133,
+   "name": "ding"
+  },
+  {
+   "t": 84.1,
+   "name": "chime"
+  },
+  {
+   "t": 104.033,
+   "name": "thud"
+  },
+  {
+   "t": 112.097,
+   "name": "whoosh"
+  },
+  {
+   "t": 115.633,
+   "name": "ding"
+  }
+ ],
  "qwerty": [
   {
    "t": 6.299,
