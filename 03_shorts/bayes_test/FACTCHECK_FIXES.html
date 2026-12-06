@@ -1,0 +1,159 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bayes (the 99% test): fact-check fixes to choose</title><style>
+:root { color-scheme: light dark; --text: #1f2328; --muted: #59636e; --line: #d1d9e0; --soft: #f6f8fa; --link: #0033a0; }
+@media (prefers-color-scheme: dark) { :root { --text: #e6edf3; --muted: #9198a1; --line: #3d444d; --soft: #161b22; --link: #79a6ff; } }
+body { margin: 0 auto; max-width: 980px; padding: 24px 16px 64px; color: var(--text); background: Canvas;
+       font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
+a { color: var(--link); }
+nav { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; margin: 16px 0 24px; }
+nav ul { margin: 6px 0; padding-left: 18px; }
+nav ul ul { font-size: .93em; }
+nav a { text-decoration: none; }
+nav a.here { font-weight: 700; text-decoration: underline; }
+@media (min-width: 1280px) {
+  nav { position: fixed; top: 16px; left: 16px; width: 248px; max-height: calc(100vh - 32px); overflow-y: auto;
+        margin: 0; box-sizing: border-box; font-size: .9em; line-height: 1.4; }
+  nav li { margin: 4px 0; }
+  body { margin-left: max(288px, calc((100vw - 980px) / 2)); margin-right: auto; }
+}
+details { border-top: 1px solid var(--line); padding: 8px 0; }
+summary { cursor: pointer; font-size: 1.3em; font-weight: 650; padding: 4px 0; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .94em; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--soft); }
+code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: .9em; }
+pre { background: var(--soft); border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { padding: 0; }
+img { max-width: 100%; }
+</style></head><body><h1 id="bayes-the-99-test-fact-check-fixes-to-choose">Bayes (the 99% test): fact-check fixes to choose</h1>
+<p>Status: approved (v3). The findings come from Codex's fact-check of 6 Dec (<code>CODEX_FACTCHECK.md</code> next to this file). I checked each one against the script, the current animation and the source.</p>
+<p>How to answer: comment on a finding (select its heading, press C) with <strong>fix</strong>, <strong>keep</strong>, or your own wording. The IDs (B1-B7) don't repeat across the four pages.</p>
+<p>What a fix costs: re-voicing a line is under 1 cent of Gemini TTS. The real costs are elsewhere:</p>
+<ul>
+<li>a re-voiced line can sound a little different in tone from the lines around it;</li>
+<li>the captions re-align automatically;</li>
+<li>one review render (about 3 minutes);</li>
+<li>your second look at the video.</li>
+</ul>
+<nav><strong>Contents</strong><ul><li><a href="#summary">Summary</a></li><li><a href="#b1-most-will-say-99">B1: "most will say 99%"</a></li><li><a href="#b2-the-99-after-two-tests-needs-one-more-condition">B2: the 99% after two tests needs one more condition</a></li><li><a href="#b3-the-same-test-again-panel">B3: the "same test again" panel</a></li><li><a href="#b4-expected-counts-said-as-exact-numbers">B4: expected counts said as exact numbers</a></li><li><a href="#b5-hiv-right-after-the-models-99">B5: HIV right after the model's 99%</a></li><li><a href="#b6-34-of-160-on-screen">B6: "34 of 160" on screen</a></li><li><a href="#b7-depends-on-how-rare-the-disease-is">B7: "depends on how rare the disease is"</a></li></ul></nav><details open id="summary"><summary>Summary</summary>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Line (time)</th>
+<th>Problem</th>
+<th>If left as is</th>
+<th>My pick</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td><code>guess</code> (0:12)</td>
+<td>"Most will say 99%": no source for "most"</td>
+<td>Low</td>
+<td>Fix</td>
+</tr>
+<tr>
+<td>B2</td>
+<td><code>retest</code> (2:07)</td>
+<td>Two positives give 99% only if the second test is just as accurate</td>
+<td>Low to medium</td>
+<td>Fix</td>
+</tr>
+<tr>
+<td>B3</td>
+<td><code>retest</code> (visual)</td>
+<td>The "same test again, still 50%" panel</td>
+<td>None</td>
+<td>Already gone (removed in v2)</td>
+</tr>
+<tr>
+<td>B4</td>
+<td><code>test_sick</code>, <code>reveal</code>, <code>rarer</code></td>
+<td>Expected counts said as exact ("all ten found", 9.9 really)</td>
+<td>Very low</td>
+<td>Keep</td>
+</tr>
+<tr>
+<td>B5</td>
+<td><code>retest</code> (2:11)</td>
+<td>HIV appears right after the model's 99%</td>
+<td>Low</td>
+<td>Fix (same line as B2)</td>
+</tr>
+<tr>
+<td>B6</td>
+<td><code>guess</code> (screen)</td>
+<td>"34 of 160 doctors": the paper only gives 21%</td>
+<td>Very low</td>
+<td>Fix (screen only)</td>
+</tr>
+<tr>
+<td>B7</td>
+<td><code>guess</code> (0:12)</td>
+<td>"Depends on how rare" also depends on what "accurate" means</td>
+<td>Very low</td>
+<td>Keep</td>
+</tr>
+</tbody>
+</table></div>
+<p>My pick re-voices 2 lines (<code>guess</code>, <code>retest</code>) and changes 2 screen texts.</p>
+</details><details open id="b1-most-will-say-99"><summary>B1: "most will say 99%"</summary>
+<p><strong>Now (0:12):</strong> «Մեծ մասը կասի՝ 99 տոկոս։ ...»</p>
+<p><strong>The problem:</strong> the study we cite asked 160 gynecologists a multiple-choice question about a different test (mammography), with 81%, 90%, 10% and 1% as the answers, and 99% wasn't one of them. Nothing measures what "most people" answer to our question.</p>
+<p><strong>Proposed:</strong> «Շատերը կասեն՝ 99 տոկոս։ ...» (the rest of the line unchanged) ("Many will say 99%.")</p>
+<p><strong>If left as is:</strong> low. It's the usual first guess, and no viewer will ask for a survey. But "many" is just as strong on screen and is true.</p>
+</details><details open id="b2-the-99-after-two-tests-needs-one-more-condition"><summary>B2: the 99% after two tests needs one more condition</summary>
+<p><strong>Now (2:07):</strong> «... Երկու դրականից հետո հավանականությունը դառնում է մոտ 99 տոկոս։ ...», with on screen «եթե երկու թեստի սխալներն իրարից անկախ են»</p>
+<p><strong>The problem:</strong> 99% comes out only if the second test is also 99% accurate both ways, and its errors are unrelated to the first test's. The screen line names only the second condition. A viewer can take away "any second test gives 99%", which isn't true. The arithmetic itself is right: <code>0.01 × 0.99² / (0.01 × 0.99² + 0.99 × 0.01²) = 99%</code>.</p>
+<p><strong>Proposed:</strong></p>
+<ul>
+<li>Voice: «Եթե երկրորդ թեստը նույնքան ճշգրիտ է, երկու դրականից հետո հավանականությունը դառնում է մոտ 99 տոկոս։» ("If the second test is just as accurate, two positives bring the probability to about 99%.")</li>
+<li>Screen: «եթե երկրորդ թեստը նույնքան ճշգրիտ է, և սխալները կախված չեն առաջինից» ("if the second test is just as accurate and its errors don't depend on the first")</li>
+</ul>
+<p><strong>If left as is:</strong> low to medium. It's the only spot where a viewer could leave with a wrong rule. The fix is one clause, and B5 changes the same line.</p>
+</details><details open id="b3-the-same-test-again-panel"><summary>B3: the "same test again" panel</summary>
+<p>Codex flagged a panel where repeating the same test kept every false positive and stayed at 50%. That panel was removed in v2 when the retest was simplified, so there's nothing to do.</p>
+</details><details open id="b4-expected-counts-said-as-exact-numbers"><summary>B4: expected counts said as exact numbers</summary>
+<p><strong>Now:</strong></p>
+<ul>
+<li><code>test_sick</code> (0:54): «Տասը հիվանդին էլ թեստը գտնում է։»</li>
+<li><code>reveal</code> (1:09): «Քսան մարդ։»</li>
+<li><code>retest</code> (1:50): «Հիվանդները նորից դրական են։»</li>
+</ul>
+<p><strong>The problem:</strong> with a 99% test, the expected number of the 10 sick people found is 9.9, not exactly 10. In a real group, one sick person can be missed.</p>
+<p><strong>Proposed (if you want it):</strong> «մոտ» before the counts, «գրեթե բոլորը» for the sick.</p>
+<p><strong>If left as is:</strong> very low. Rounding to whole people is how this method is taught (Gigerenzer, the source we cite, does the same), and «մոտ տասը» is already said for the crowd. Adding "about" five more times slows the video for no real gain. I'd keep it.</p>
+</details><details open id="b5-hiv-right-after-the-models-99"><summary>B5: HIV right after the model's 99%</summary>
+<p><strong>Now (2:11):</strong> «Դրա համար էլ բժիշկները դրական պատասխանը հաստատում են երկրորդ թեստով, օրինակ՝ ՄԻԱՎ-ի դեպքում։»</p>
+<p><strong>The problem:</strong> "that's why" ties HIV testing to our exact model: two independent tests, each 99% accurate. Real HIV confirmation is its own procedure: a screening test, then a different differentiation test, and a third type in unclear cases (CDC and APHL guidance). The example is right; only the "that's why" link is too tight.</p>
+<p><strong>Proposed:</strong> «Իրական կյանքում էլ բժիշկները դրական պատասխանը հաստատում են լրացուցիչ թեստերով, օրինակ՝ ՄԻԱՎ-ի դեպքում։» ("In real life, too, doctors confirm a positive result with further tests, for example for HIV.")</p>
+<p><strong>If left as is:</strong> low. The HIV card stays either way; the fix rides along with B2 in the same line.</p>
+</details><details open id="b6-34-of-160-on-screen"><summary>B6: "34 of 160" on screen</summary>
+<p><strong>Now (screen during <code>guess</code>):</strong> «160 գինեկոլոգ՝ ճիշտ է 34-ը (21%)»</p>
+<p><strong>The problem:</strong> the paper gives 21% of 160, not a count. 33 and 34 both round to 21%, so the exact 34 is made-up precision. Also, a 2010 account by Gigerenzer gives 19% for the right answer instead of 21%. The spoken «ամեն հինգերորդը» (one in five) is right either way.</p>
+<p><strong>Proposed:</strong> «160 գինեկոլոգ՝ ճիշտ է 21%-ը». The grid keeps 34 figures lit, as a rounded picture.</p>
+<p><strong>If left as is:</strong> very low: nobody can check 33 against 34. But it's a number the source doesn't contain. Screen only, no re-voicing.</p>
+</details><details open id="b7-depends-on-how-rare-the-disease-is"><summary>B7: "depends on how rare the disease is"</summary>
+<p><strong>Now (0:12):</strong> «Իսկ ճիշտ պատասխանը կախված է նրանից, թե որքան հազվադեպ է հիվանդությունը ...»</p>
+<p><strong>The problem:</strong> the answer also depends on what "99% accurate" means (how often it finds the sick, how often it wrongly flags the healthy).</p>
+<p><strong>If left as is:</strong> very low. The <code>meaning</code> line explains exactly that 30 seconds later. I'd keep it.</p>
+</details><script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function () {
+      for (var d = targets[i] && targets[i].closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    });
+  });
+  function mark() {
+    var here = -1;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) here = i; });
+    links.forEach(function (a, i) { a.classList.toggle('here', i === here); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
+</script></body></html>
