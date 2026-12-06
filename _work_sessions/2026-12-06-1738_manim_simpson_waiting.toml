@@ -1,0 +1,31 @@
+title = "Manim pictures for the Simpson's paradox and waiting Shorts: voiced, timed, drawn in Manim, wrapped in Remotion for captions and the end card"
+date = "2026-12-06"
+time = "17:38"
+areas = ["03_shorts/manim", "03_shorts/simpson", "03_shorts/waiting", "03_shorts/render/src/series", "03_shorts/render/src/Root.tsx", "DECISIONS.md", ".gitignore"]
+
+done = [
+  "Hayk: 'start creating animations for the simpsons paradox and the disney waiting with manim, i want a nice animation, feel free to download stuff' -> DECISIONS #44 (the #42 Manim test, run on these two)",
+  "Voice: both scripts with Gemini TTS (Sadaltager); GEMINI_API_KEY_VOICE ran out of quota after 10 Simpson clips (retry delay ~15 h), GEMINI_API_KEY_TEXT_TO_SPEECH did the rest; ~$0.06 for 20 clips",
+  "Timelines (MMS-aligned): simpson 150.96 s of narration (composition 155.14 s with the end card), waiting 121.61 s (125.79 s); check_sync gate pass for both; episode.json portrait_v2 for both",
+  "03_shorts/manim: uv project (Python 3.12, manim 0.22.1, fonttools 4.68.0, uharfbuzz 0.53.1); paper.py (paper look colours, P(x, y) in Remotion px, label/title/card/dot/icon/Clock, Timeline, ShortScene with play_at(word time), late-cue report, SHORTS_FROM/UNTIL to render a stretch); publish.py (checks 9:16 and length, copies to render/public/<short>/manim.mp4); README",
+  "Text: manim's Text (Pango) cost ~1.8 s per string per registered font (0.1 / 1.8 / 9 s with 0 / 1 / 5 fonts), so counters took minutes and a dry run reached 2.5 GB RAM (stopped). Replaced by HarfBuzz shaping + fontTools glyph outlines: 60 labels in 1.75 s, any Noto weight, missing glyphs raise",
+  "scenes/simpson.py: hook cards (frame 0 = thumbnail = loop end), A-better badges, Glazz title, study (BMJ card, open cut vs keyhole, 350 counters), two 350-dot crowds that fill teal with counters, split into stone-size bands, the small/large/total table with highlights, a push-in on the paradox, recolour by stone size with counts, weighted average as a balance (ball area = patients, the triangle slides to 78% / 83%), Berkeley (100 vs 100 dots, stamp, six department bar pairs with 4 checks, regroup easy/hard, 93%), the causal picture (stone size -> treatment and outcome), like-with-like pairs, the years caveat, the takeaway and the loop",
+  "scenes/waiting.py: same 8 minutes (stretching vs shrinking clock, standing vs walking), Houston map (plane, belt, walker on a short then a 6x winding path, before/after 8-minute bars, angry -> smiling faces), unverified stamp, Maister 1985 (busy vs empty with clocks running at different speeds, real vs felt bars), the four other rules as bar pairs, posted 60 vs about 40 min, the switchback queue with a camera zoom-out from 'you', decorations and games, the takeaway and the loop",
+  "OpenMoji colour SVGs (17) in waiting/assets/openmoji with credits.json; lines recoloured to the ink colour",
+  "render/src/series/ManimShort.tsx: the Manim video muted + CaptionsV2 + SubscribeEnd + narration; compositions Simpson and Waiting registered; tsc clean",
+  "Review drafts (Remotion, half resolution): render/out/drafts/simpson/Simpson_v1_draft.mp4 (155.2 s, rendered in 2 min 55 s) and waiting/Waiting_v1_draft.mp4 (125.8 s, 2 min 18 s); review pages review_simpson_v1.html and review_waiting_v1.html opened with html-review",
+]
+pending = [
+  "Hayk reviews both drafts (comments in render/out/drafts/<short>/review_<short>_v1.comments.json)",
+  "Open wording points from the plans, never answered: simpson U-e («ֆակուլտետ»), U-f (method names), waiting U-m («Մայստեր»), U-n (keep the Houston story), U-o («ուղեբեռի ժապավեն»); a changed word means re-voicing that beat and re-checking the cue words the scene waits for (T.word raises if a cue word is gone)",
+  "Fixed after the v1 previews, not yet rendered: Simpson cue at 64.96 s (0.41 s late), waiting rules title (0.5 s late)",
+  "No sound effects yet (sfx.tsx cues) in ManimShort",
+  "The #42 comparison: Hayk's verdict on the Manim look against the Remotion paper-look Shorts",
+]
+next = [
+  "Read Hayk's comments on both pages (review.py comments), apply, re-render preview -> publish.py --preview -> Remotion draft v2",
+  "Final: SHORTS_FINAL=1 SHORTS_AUDIO=0 manim render, publish.py, Remotion final render",
+]
+files = ["03_shorts/manim/paper.py", "03_shorts/manim/scenes/simpson.py", "03_shorts/manim/scenes/waiting.py", "03_shorts/manim/publish.py", "03_shorts/manim/README.md", "03_shorts/manim/pyproject.toml", "03_shorts/render/src/series/ManimShort.tsx", "03_shorts/waiting/assets/credits.json"]
+commits = ["8ad787d Manim pictures for Simpson and waiting (#44)"]
+notes = "Render times on the laptop (one core, ~1.5 GB RAM): 540x960 30 fps previews with the voice muxed in, Simpson 155 s of video in 3 min 09 s, waiting 126 s in 1 min 58 s (18:45-18:50); 15 fps first looks about half that. Cost: Gemini TTS ~$0.06 (20 clips). Free RAM was 0.9-2.8 GB of 15.6 GB during the session (Chrome, other Claude sessions, Telegram), so renders ran one at a time."
