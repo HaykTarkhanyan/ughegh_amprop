@@ -255,7 +255,7 @@ class GpsEinstein(ShortScene):
             [max(h["pulse"].get_center()[0], P(x0 + 1, 0)[0]), P(0, yb)[1], 0.0])))
         marks = h["ruler"][2]
         self.play_at(T.word("hook", "300"), h["pulse"].animate.move_to(P(x1, yb)), run_time=1.9,
-                     rate_func=rate_functions.linear)
+                     rate_func=rate_functions.linear, sfx="ding", sfx_when="end")
         self.play(LaggedStart(*[Indicate(m, color=INK, scale_factor=1.25) for m in marks], lag_ratio=0.15),
                   run_time=0.6)
         new_beam.clear_updaters()
@@ -283,7 +283,7 @@ class GpsEinstein(ShortScene):
         s = src("Neil Ashby, 2003 · ժամանակի ու դիրքի համատեղ հաշվարկ")
         self.play_at(T.start("travel_time") + 0.04, FadeOut(self.hook_rest, shift=UP * px(40)),
                      Transform(ph, big), FadeOut(pn), FadeIn(tg), FadeIn(s), run_time=0.8,
-                     rate_func=rate_functions.ease_in_out_sine)
+                     rate_func=rate_functions.ease_in_out_sine, sfx="whoosh", sfx_when="mid")
         # Yerevan: the pin drops onto the map
         pn2 = pin(100).shift(pin_tip)
         yer = pill("Երևան", PANEL, INK, size=36, weight=850, line=INK).move_to(pin_tip + DOWN * px(50))
@@ -369,7 +369,8 @@ class GpsEinstein(ShortScene):
         ride(sat_g)
         s = src("Էյնշտեյնի հարաբերականության տեսություն · Neil Ashby, 2003 · NIST, 2025")
         self.play_at(T.start("orbit") + 0.04, FadeOut(self.travel, shift=DOWN * px(40)), FadeIn(globe, scale=0.8),
-                     Create(orbit_c), FadeIn(home, shift=DOWN * px(20)), FadeIn(sat_g), FadeIn(s), run_time=0.8)
+                     Create(orbit_c), FadeIn(home, shift=DOWN * px(20)), FadeIn(sat_g), FadeIn(s), run_time=0.8,
+                     sfx="whoosh", sfx_when="mid")
         sat_g.add_updater(ride)
         theta.add_updater(lambda m, dt: m.increment_value(dt * 0.32))
         self.add(theta)
@@ -444,19 +445,18 @@ class GpsEinstein(ShortScene):
         self.play_at(T.start("clock_showcase") + 0.04, FadeOut(scene_out, shift=DOWN * px(30)),
                      *[tr.animate.set_value(np.ceil(tr.get_value())) for tr in (*de.turns, *ds.turns)],
                      Create(nl), FadeIn(nt), FadeIn(n0), FadeIn(unit), FadeIn(s),
-                     run_time=0.6, rate_func=rate_functions.ease_in_out_sine)
+                     run_time=0.42, rate_func=rate_functions.ease_in_out_sine)
+        # the two clocks become one dial with both hands (teal = Earth time, pink = unadjusted satellite clock)
+        dc = P(290, 480)
+        self.play(de.animate.scale(160 / 110).move_to(dc), ds.animate.scale(160 / 110).move_to(dc),
+                  run_time=0.42, rate_func=rate_functions.ease_in_out_sine)
         ya = 885
         a7 = arrow(NX(0), NX(-7), ya, MINT, 22, outline=True)
         l7 = VGroup(label("-7", 46, weight=900), label("շարժում", 32, weight=850)).arrange(DOWN, buff=px(4))
         l7.move_to(P(NX(-3.5), ya - 78))
         self.play_at(T.word("clock_showcase", "7"), GrowFromPoint(a7, P(NX(0), ya)), FadeIn(l7, shift=LEFT * px(10)),
-                     run_time=0.5)
-        # the two clocks become one dial with both hands (teal = Earth time, pink = unadjusted satellite clock)
-        dc = P(290, 480)
-        self.play(de.animate.scale(160 / 110).move_to(dc), ds.animate.scale(160 / 110).move_to(dc),
-                  run_time=0.6, rate_func=rate_functions.ease_in_out_sine)
-        self.play(ds.face.animate.set_opacity(0), ds.ticks.animate.set_opacity(0), ds.hub.animate.set_opacity(0),
-                  de.face.animate.set_stroke(INK), run_time=0.3)
+                     ds.face.animate.set_opacity(0), ds.ticks.animate.set_opacity(0), ds.hub.animate.set_opacity(0),
+                     de.face.animate.set_stroke(INK), run_time=0.5, sfx="pluck1")
         self.bring_to_front(ds.hands, de.hub)
         leg = VGroup(Line(ORIGIN, RIGHT * px(46), stroke_color=TEAL, stroke_width=sw(15)),
                      label("Երկիր", 32, color=TEAL, weight=900),
@@ -470,13 +470,14 @@ class GpsEinstein(ShortScene):
         a45 = arrow(NX(0), NX(45), ya, PINK, 22)
         l45 = VGroup(label("+45", 46, weight=900), label("ձգողության տարբերություն", 32, weight=850)).arrange(DOWN, buff=px(4))
         l45.move_to(P(NX(22.5), ya - 78))
-        self.play_at(T.word("clock_showcase", "45"), GrowArrow(a45), FadeIn(l45, shift=RIGHT * px(10)), run_time=0.7)
+        self.play_at(T.word("clock_showcase", "45"), GrowArrow(a45), FadeIn(l45, shift=RIGHT * px(10)), run_time=0.7,
+                     sfx="pluck2")
         # add them: the -7 arrow moves to the tip of the +45 one
         a7_moved = arrow(NX(45), NX(38), ya - 60, MINT, 22, outline=True)
         self.play_at(T.word("clock_showcase", "տարբերությունից", end=True) - 0.1, Transform(a7, a7_moved),
                      l7.animate.arrange(RIGHT, buff=px(10)).move_to(P(NX(48), ya - 116), aligned_edge=RIGHT),
                      l45.animate.move_to(P(NX(3), ya - 78), aligned_edge=LEFT), run_time=0.8,
-                     rate_func=rate_functions.ease_in_out_sine)
+                     rate_func=rate_functions.ease_in_out_sine, sfx="pluck3")
         # look at the big hand: one notional day, the pink hand ends a hair ahead (magnified inset)
         ic_c, ic_r = P(815, 440), 135
         lens = Circle(radius=px(26), stroke_color=INK, stroke_width=sw(5)).move_to(dc + UP * px(140))
@@ -502,13 +503,14 @@ class GpsEinstein(ShortScene):
         cnt = always_redraw(lambda: label(f"+{int(round(cnt_v.get_value()))} միկրովայրկյան", 38, color=PINK,
                                           weight=900).move_to(ic_c + DOWN * px(ic_r + 36)))
         self.play_at(T.word("clock_showcase", "Մեծ"), Create(lens), Create(cone), FadeIn(inset), FadeIn(rim),
-                     FadeIn(tick12), FadeIn(hands_in), FadeIn(mag), run_time=0.5)
+                     FadeIn(tick12), FadeIn(hands_in), FadeIn(mag), run_time=0.5, sfx="whoosh", sfx_when="mid")
         self.add(cnt)
         # the day runs until the voice says 38
         sweep = max(2.0, T.word("clock_showcase", "38") - self.now)
         self.play(*[tr.animate.increment_value(1.0) for tr in (*de.turns, *ds.turns)],
                   gapv.animate.set_value(58), cnt_v.animate.set_value(38), run_time=sweep,
                   rate_func=rate_functions.ease_in_out_sine)
+        self.sfx("chime")
         # +38: the net bar under the line and the equation on top
         yn = 1040
         net = Rectangle(width=px(NX(38) - NX(0)), height=px(38), fill_color=PINK, fill_opacity=1, stroke_color=INK,
@@ -597,20 +599,25 @@ class GpsEinstein(ShortScene):
         self.r = r
         # the phone's own clock is not perfect: its hand wobbles off the reference
         s = src("Neil Ashby, 2003 · հիմնական հաշվարկ")
+        small_at = r["clk"].get_center()
+        clk = Dial(130, TEAL, [(INK, 12, 0.75)]).move_to(P(540, 985))
+        ghost = DashedLine(clk.face.get_center(), clk.face.get_center() + UP * px(104), stroke_color=TEAL,
+                           stroke_width=sw(6), dash_length=px(12))
+        clk_l = label("հեռախոսի ժամացույց", 38, color=TEAL, weight=900).move_to(P(540, 808))
         self.play_at(T.start("receiver") + 0.02, FadeOut(self.show, shift=UP * px(40)), FadeIn(r["ph"], shift=UP * px(20)),
-                     FadeIn(r["ph_pin"]), FadeIn(r["clk"], scale=0.6), FadeIn(s), run_time=0.7)
-        ghost = DashedLine(r["clk"].face.get_center(), r["clk"].face.get_center() + UP * px(34), stroke_color=TEAL,
-                           stroke_width=sw(5), dash_length=px(7))
-        self.add(ghost)
-        self.play_at(T.word("receiver", "կատարյալ"), r["clk"].turns[0].animate.set_value(0.07), run_time=0.4,
+                     FadeIn(r["ph_pin"]), FadeIn(clk, scale=0.6), FadeIn(ghost), FadeIn(clk_l), FadeIn(s), run_time=0.7)
+        self.play_at(T.word("receiver", "կատարյալ"), clk.turns[0].animate.set_value(0.07), run_time=0.33,
                      rate_func=rate_functions.ease_out_back)
-        self.play(r["clk"].turns[0].animate.set_value(-0.04), run_time=0.4, rate_func=rate_functions.ease_in_out_sine)
-        self.play(r["clk"].turns[0].animate.set_value(0.05), run_time=0.4, rate_func=rate_functions.ease_in_out_sine)
-        # four satellites
+        self.play(clk.turns[0].animate.set_value(-0.04), run_time=0.33, rate_func=rate_functions.ease_in_out_sine)
+        self.play(clk.turns[0].animate.set_value(0.05), run_time=0.32, rate_func=rate_functions.ease_in_out_sine)
+        # the clock goes to its badge by the phone as the four satellites come in
+        badge = VGroup(clk, ghost)
+        self.play_at(T.word("receiver", "Հիմնական"), FadeOut(clk_l), badge.animate.scale(42 / 130).move_to(small_at),
+                     LaggedStart(*[FadeIn(st, shift=DOWN * px(30), scale=0.7) for st in r["sats"]], lag_ratio=0.2),
+                     run_time=0.9)
+        r["clk"] = clk
         self.play_at(T.word("receiver", "4"), FadeIn(r["head4"]),
-                     LaggedStart(*[FadeIn(s, shift=DOWN * px(30), scale=0.7) for s in r["sats"]], lag_ratio=0.2),
-                     run_time=0.8)
-        self.play(LaggedStart(*[Create(p) for p in r["paths"]], lag_ratio=0.15), run_time=0.6)
+                     LaggedStart(*[Create(p) for p in r["paths"]], lag_ratio=0.15), run_time=0.7)
         # solved at the same time: both outputs
         self.play_at(T.word("receiver", "միաժամանակ"), *self.flow(r, outputs=False), run_time=0.9)
         self.play(GrowArrow(r["to_pos"]), GrowArrow(r["to_clk"]), FadeIn(r["pos_card"]), FadeIn(r["clk_card"]),
@@ -628,6 +635,7 @@ class GpsEinstein(ShortScene):
         self.add(wedge)
         self.bring_to_front(oc.hands, oc.hub)
         self.play(oc.turns[1].animate.set_value(0.09), run_time=0.6, rate_func=rate_functions.ease_out_back)
+        self.sfx("ding")
         # not only the map point
         hl = hilite(r["clk_h"])
         self.play_at(T.word("receiver", "միայն"), Indicate(r["pos_pin"], color=TEAL), run_time=0.6)
@@ -646,7 +654,7 @@ class GpsEinstein(ShortScene):
         self.play_at(T.word("doubt", "38") - 0.1, FadeIn(chip, scale=0.6), run_time=0.35)
         self.play(chip.animate.move_to(P(140, 800)), FadeIn(q), run_time=0.7, rate_func=rate_functions.ease_in_out_sine)
         no = cross_mark(76, PINK, 15).move_to(chip)
-        self.play_at(T.word("doubt", "Ոչ"), Create(no), run_time=0.35)
+        self.play_at(T.word("doubt", "Ոչ"), Create(no), run_time=0.35, sfx="thud", sfx_when="end")
         self.play(FadeOut(VGroup(chip, no, q), shift=UP * px(30)), run_time=0.4)
         simp = tag("պարզեցված դեպք").move_to(P(880, 178))
         # a clock error shared by all four satellites
@@ -680,7 +688,7 @@ class GpsEinstein(ShortScene):
                      *[b.face.animate.set_stroke(TEAL) for b in badges], *[b.turns[0].animate.set_value(0) for b in badges],
                      run_time=0.6)
         self.play_at(T.word("doubt", "ուղղումները"), LaggedStart(*[Create(f) for f in fixes], lag_ratio=0.15),
-                     run_time=0.6)
+                     run_time=0.6, sfx="ding", sfx_when="end")
         self.doubt_stuff = VGroup(simp, badges, fixes, stay, s)
 
     # ---------------------------------------------------------------- real orbits: a periodic correction too
@@ -691,10 +699,11 @@ class GpsEinstein(ShortScene):
                                        "pos_pin", "slots", "oc", "head4", "paths", "to_pos", "to_clk")],
                      self.r_extra[0], self.r_extra[1], self.r_extra[2], self.doubt_stuff)
         s = src("IS-GPS-200N, 2022 · ESA Navipedia, 2011 · ուղեծրի պարբերական ուղղում")
-        # a noncircular orbit (schematic; real GPS orbits are far rounder than this drawing)
-        oc_, a, b = P(585, 420), 290, 230
+        # a noncircular orbit, tagged as schematic: real GPS orbits are nearly circles, far rounder than this
+        oc_, a, b = P(585, 442), 300, 270
         foc = oc_ + LEFT * px(np.sqrt(a * a - b * b))
-        globe = earth(160).move_to(foc)
+        globe = earth(190).move_to(foc)
+        sk = tag("սխեմատիկ պատկեր").move_to(P(905, 196))
         ell = DashedVMobject(Ellipse(width=px(2 * a), height=px(2 * b), stroke_color=INK, stroke_width=sw(5)),
                              num_dashes=60).move_to(oc_)
         sat = satellite(120)
@@ -711,18 +720,18 @@ class GpsEinstein(ShortScene):
 
         sat.add_updater(lambda m: m.move_to(kepler_pos(ph.get_value())))
         sat.move_to(kepler_pos(0))
-        self.play_at(T.start("corrections") + 0.04, FadeOut(old, shift=UP * px(40)), FadeIn(globe, scale=0.8),
-                     Create(ell), FadeIn(sat), FadeIn(s), run_time=0.7)
-        self.add(ph)
-        orbit_rate = 0.42  # turns per second
-        ph.add_updater(lambda m, dt: m.increment_value(dt * orbit_rate))
         # the clock correction over time: a steady rate (ink) plus a periodic part (pink), one wave per orbit
         x0, x1, y0, periods = 140, 940, 1010, 2
         ax = Arrow(P(x0, y0), P(x1 + 30, y0), buff=0, stroke_color=INK, stroke_width=sw(6), tip_length=px(24),
                    max_tip_length_to_length_ratio=0.1)
         tl = label("ժամանակ", 30, color=DIM, weight=750).move_to(P(890, y0 + 36))
+        self.play_at(T.start("corrections") + 0.04, FadeOut(old, shift=UP * px(40)), FadeIn(globe, scale=0.8),
+                     Create(ell), FadeIn(sat), FadeIn(s), FadeIn(sk), GrowArrow(ax), FadeIn(tl), run_time=0.7)
+        self.add(ph)
+        orbit_rate = 0.42  # turns per second
+        ph.add_updater(lambda m, dt: m.increment_value(dt * orbit_rate))
         rate = Line(P(x0, y0 - 20), P(x1, y0 - 260), stroke_color=INK, stroke_width=sw(7))
-        rate_l = label("ընդհանուր տեմպ", 36, weight=900).move_to(P(800, 702))
+        rate_l = label("ընդհանուր տեմպ", 36, weight=900).move_to(P(820, 742))
         wave_t = ValueTracker(0.0)
         off = {"p": 0.0}  # orbit phase where the drawing starts; the drawn ellipse has its perigee at phase 0.5
 
@@ -734,7 +743,7 @@ class GpsEinstein(ShortScene):
         wave = always_redraw(lambda: VMobject(stroke_color=PINK, stroke_width=sw(8)).set_points_smoothly(
             wave_pts(max(0.01, wave_t.get_value()))))
         wave_l = label("պարբերական ուղղում", 36, color=PINK, weight=900).move_to(P(400, 1052))
-        self.play_at(T.word("corrections", "ժամանակային"), GrowArrow(ax), FadeIn(tl), run_time=0.4)
+        self.at(T.word("corrections", "ժամանակային"))
         # the wave is drawn in step with the orbit: start where the satellite is now
         ph0 = ph.get_value()
         off["p"] = ph0
@@ -749,9 +758,9 @@ class GpsEinstein(ShortScene):
         yer = pill("Երևան", PANEL, INK, size=34, weight=850, line=INK).move_to(pn.get_bottom() + DOWN * px(48))
         wave_t.clear_updaters()
         wave.clear_updaters()
-        behind = VGroup(globe, ell, sat, ax, tl, rate, rate_l, wave, wave_l)
+        behind = VGroup(globe, ell, sat, ax, tl, rate, rate_l, wave, wave_l, sk)
         self.play_at(T.word("corrections", "հետևում") - 0.2, behind.animate.set_opacity(0.18),
-                     FadeIn(big, shift=UP * px(40)), run_time=0.7)
+                     FadeIn(big, shift=UP * px(40)), run_time=0.7, sfx="whoosh", sfx_when="mid")
         self.play(FadeIn(pn, shift=DOWN * px(80)), FadeIn(yer), run_time=0.5, rate_func=rate_functions.ease_out_bounce)
         self.corr = dict(behind=behind, sat=sat, ph=ph, wave=wave, s=s, phone=big, pin=pn, yer=yer)
 

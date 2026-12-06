@@ -338,11 +338,13 @@ class Qwerty(ShortScene):
         self.play_at(T.word("hook", "դանդաղեցնեն"), snail.animate.shift(RIGHT * px(30)), run_time=1.0,
                      rate_func=rate_functions.linear)
         st = stamp("առասպել").move_to(P(540, 1020))
-        self.play_at(T.word("hook", "առասպել"), FadeIn(st, scale=1.9), run_time=0.35, rate_func=rate_functions.ease_out_cubic)
+        self.play_at(T.word("hook", "առասպել"), FadeIn(st, scale=1.9), run_time=0.35, rate_func=rate_functions.ease_out_cubic,
+                     sfx="thud", sfx_when="end")
         self.play(mcard.animate.set_opacity(0.45), run_time=0.3)
         # the real story is messier: the keys jumble for a moment
         jum = shuffled_pos(SEED)
-        self.play_at(T.word("hook", "խառն"), *kb.morph(jum), run_time=0.6, rate_func=rate_functions.ease_in_out_sine)
+        self.play_at(T.word("hook", "խառն"), *kb.morph(jum), run_time=0.6, rate_func=rate_functions.ease_in_out_sine,
+                     sfx="swish")
         self.play(*kb.morph(modern_pos()), run_time=0.6, rate_func=rate_functions.ease_in_out_sine)
         self.hook_stuff = VGroup(h["title"], mcard, st)
 
@@ -370,7 +372,7 @@ class Qwerty(ShortScene):
         self.play(*kb.morph(shuffled_pos(SEED + 3)), run_time=0.55, rate_func=rate_functions.ease_in_out_sine)
         # the first versions: nearly alphabetical, piano-like keys in two rows
         self.play_at(T.word("sholes", "այբբենական"), *kb.morph(piano_pos(), "piano"), run_time=1.0,
-                     rate_func=rate_functions.ease_in_out_sine)
+                     rate_func=rate_functions.ease_in_out_sine, sfx="ding", sfx_when="end")
         abc = VGroup(*[kb.keys[c] for c in "ABCDEFG"])
         self.play(LaggedStart(*[Indicate(k.let, color=INK, scale_factor=1.35) for k in abc], lag_ratio=0.15),
                   run_time=1.0)
@@ -416,6 +418,7 @@ class Qwerty(ShortScene):
         bars[iT].set_color(PINK)
         bars[iH].set_color(PINK)
         meet = piv[iT] + (C - piv[iT]) * 0.86
+        self.sfx("thud")  # the two typebars collide
         self.play(Wiggle(VGroup(bars[iT], bars[iH]), scale_value=1.0, rotation_angle=0.02 * TAU, n_wiggles=4),
                   Flash(meet, color=PINK, line_length=px(22), flash_radius=px(30)), run_time=0.6)
         # moved apart (the story says)
@@ -466,7 +469,7 @@ class Qwerty(ShortScene):
                          for k in range(1)])
         doc = VGroup(paper, t1, t2, lines)
         self.play_at(T.word("telegraph", "Երկու"), FadeOut(self.jm, shift=UP * px(30)), FadeIn(s),
-                     FadeIn(doc, shift=UP * px(20)), run_time=0.7)
+                     FadeIn(doc, shift=UP * px(20)), run_time=0.7, sfx="whoosh", sfx_when="mid")
         # telegraph operators: the key clicks, Morse runs down the wire into the keyboard
         tk = telegraph_key().move_to(P(230, 600))
         wire = VMobject(stroke_color=INK, stroke_width=sw(5))
@@ -520,7 +523,7 @@ class Qwerty(ShortScene):
         self.play_at(max(self.now, T.word("telegraph", "շփոթվում") + 0.6), Create(same), run_time=0.5)
         # so Z went right next to S and E
         self.play_at(T.word("telegraph", "դրեցին"), *self.kb_to(NEAR, "sq", scale=0.8, centre=(560, 880)),
-                     run_time=1.0, rate_func=rate_functions.ease_in_out_sine)
+                     run_time=1.0, rate_func=rate_functions.ease_in_out_sine, sfx="chime", sfx_when="end")
         self.play(*kb.light("ZSE", TEAL), run_time=0.5)
         self.play_at(T.speech_end("telegraph") + 0.3,
                      LaggedStart(*[Indicate(kb.keys[c], color=TEAL, scale_factor=1.15) for c in "ZSE"],
@@ -544,9 +547,11 @@ class Qwerty(ShortScene):
         yr = label("1873", 44, color=DIM, weight=850).move_to(P(540, 312))
         self.play_at(T.start("remington") + 0.04, FadeOut(self.tg, shift=UP * px(30)), FadeIn(s),
                      kb.group.animate.scale(1 / 0.8).move_to(P(540, 744)), run_time=0.6)
+        t_tw = self.now
         self.play(FadeOut(kb.frame), FadeIn(body), FadeIn(pl, shift=DOWN * px(20)),
                   *kb.morph(NEAR, "round", fills={c: PANEL for c in "ZSE"}), FadeIn(name[0], scale=0.7), Write(name[1]),
                   FadeIn(yr), run_time=0.8)
+        self.sfx("whoosh", at=(t_tw + self.now) / 2)  # the keyboard becomes a typewriter
         self.bring_to_front(*kb.keys.values())
         gun = rifle().move_to(P(170, 400))
         sew = sewing_machine().move_to(P(915, 395))
@@ -581,7 +586,7 @@ class Qwerty(ShortScene):
         self.play_at(T.word("standard", "քվերթին"), *kb.morph(modern_pos(), fills={"R": YELLOW, "M": PANEL}),
                      FadeOut(r["ghost"]), run_time=0.7)
         self.play_at(T.word("standard", "ստանդարտ"), FadeIn(badge, scale=1.6), run_time=0.4,
-                     rate_func=rate_functions.ease_out_back)
+                     rate_func=rate_functions.ease_out_back, sfx="ding", sfx_when="end")
         # inherited, machine to machine: the same lit top row passed on like a baton
         xs = [150, 410, 670, 930]
         baton = pill("QWERTY", YELLOW, INK, 34, 900, INK).move_to(P(150, 600))
@@ -597,7 +602,7 @@ class Qwerty(ShortScene):
         for i, word in ((1, "հեռատիպերին"), (2, "համակարգիչներին"), (3, "հեռախոսներին")):
             self.play_at(T.word("standard", word), GrowArrow(arrows[i - 1]), FadeIn(devs[i], scale=0.6),
                          FadeIn(names[i]), baton.animate.move_to(P(xs[i], 600)), run_time=0.6,
-                         rate_func=rate_functions.ease_in_out_sine)
+                         rate_func=rate_functions.ease_in_out_sine, sfx=f"pluck{i}", sfx_when="end")
         # every new machine inherited the previous one's layout
         inh = label("ժառանգեց", 40, color=INK, weight=900).move_to(P(540, 1000))
         hl = hilite(inh)
@@ -644,7 +649,7 @@ class Qwerty(ShortScene):
                 k.newlet = new
             else:
                 flips.append(k.let.animate.set_opacity(0.3))
-        self.play_at(T.word("armenian", "տառերը"), LaggedStart(*flips, lag_ratio=0.06), run_time=2.2)
+        self.play_at(T.word("armenian", "տառերը"), LaggedStart(*flips, lag_ratio=0.06), run_time=2.2, sfx="swish")
         for ch in ARM:
             kb.keys[ch].remove(kb.keys[ch].let)
             kb.keys[ch].let = kb.keys[ch].newlet
@@ -665,7 +670,7 @@ class Qwerty(ShortScene):
                      FadeIn(myth, shift=DOWN * px(12)), run_time=0.5)
         wrong = stamp("սխալ", PINK, 64).move_to(P(540, 300))
         self.play_at(T.word("takeaway", "սխալ"), FadeIn(wrong, scale=1.9), myth.animate.set_opacity(0.45),
-                     run_time=0.35, rate_func=rate_functions.ease_out_cubic)
+                     run_time=0.35, rate_func=rate_functions.ease_out_cubic, sfx="thud", sfx_when="end")
         # the plain truth, word by word
         lines = [["Ամեն", "նոր", "մեքենա"], ["ժառանգեց", "նախորդի"], ["ստեղնաշարը"]]
         words, rows = [], VGroup()

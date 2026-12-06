@@ -250,7 +250,8 @@ class Microwave(ShortScene):
                      *[sp.animate.scale(1.12) for sp in h["spots"]], run_time=0.9)
         self.remove(shimmer)
         # the invisible wave shows itself, its peaks right above the spots
-        self.play_at(T.word("hook", "անտեսանելի"), self.wop.animate.set_value(1.0), run_time=0.7)
+        self.play_at(T.word("hook", "անտեսանելի"), self.wop.animate.set_value(1.0), run_time=0.7, sfx="ding",
+                     sfx_when="end")
         guides = VGroup(*[DashedLine(P(x, WY - WA - 6), P(x, BY - 60), stroke_color=PINK, stroke_width=sw(5),
                                      dash_length=px(12)) for x in ANTI])
         self.play_at(T.word("hook", "հետք"), LaggedStart(*[Create(g) for g in guides], lag_ratio=0.2), run_time=0.7)
@@ -284,6 +285,7 @@ class Microwave(ShortScene):
         t_ref = T.word("field", "անդրադառնում")
         self.play(front.animate.set_value(CX1), run_time=max(0.5, t_ref - self.now), rate_func=rate_functions.linear)
         # reflection at the metal wall
+        self.sfx("swish")  # the wave bounces off the metal wall
         self.play(Flash(P(CX1 + WALL / 2, WY), color=INK, line_length=px(26), flash_radius=px(40)),
                   back.animate.set_value(CX0),
                   run_time=max(0.5, T.word("field", "գումարվում") - self.now), rate_func=rate_functions.linear)
@@ -332,7 +334,8 @@ class Microwave(ShortScene):
         head1 = label("կես ալիք՝ մոտ 6 սմ", 56, weight=900).move_to(P(540, 236))
         self.play_at(T.word("spacing", "կես"), FadeOut(f["strong"]), Create(b1), FadeIn(head1, shift=DOWN * px(12)),
                      run_time=0.6)
-        self.play_at(T.word("spacing", "6"), FadeIn(l1, scale=0.8), Indicate(head1[-6:], color=INK), run_time=0.5)
+        self.play_at(T.word("spacing", "6"), FadeIn(l1, scale=0.8), Indicate(head1[-6:], color=INK), run_time=0.5,
+                     sfx="pluck1")
         # the next half makes a whole wave
         rings2 = Circle(radius=px(74), stroke_color=YELLOW, stroke_width=sw(10)).move_to(P(ANTI[2], BY))
         b2 = span(ANTI[1], ANTI[2], 548)
@@ -343,10 +346,10 @@ class Microwave(ShortScene):
         l12 = label("12 սմ", 46, weight=900, color=INK).move_to(P(ANTI[1], 394))
         head2 = label("ամբողջ ալիք՝ մոտ 12 սմ", 56, weight=900).move_to(P(540, 320))
         self.play_at(T.word("spacing", "Մեկ"), Create(rings2), Create(b2), FadeIn(l2, scale=0.8), FadeIn(hl_curve),
-                     FadeIn(head2, shift=DOWN * px(12)), run_time=0.6)
+                     FadeIn(head2, shift=DOWN * px(12)), run_time=0.6, sfx="pluck2")
         self.bring_to_front(self.wave)
         self.play_at(T.word("spacing", "12"), TransformFromCopy(VGroup(b1, b2), b12), FadeIn(l12, shift=UP * px(10)),
-                     run_time=0.7)
+                     run_time=0.7, sfx="chime", sfx_when="end")
         hl12 = hilite(l12)
         self.play(GrowFromEdge(hl12, LEFT), run_time=0.4)
         # join the two halves by eye (and during the pause): each half lights in turn
@@ -372,7 +375,9 @@ class Microwave(ShortScene):
         self.play_at(T.start("water") + 0.04, self.wop.animate.set_value(0.0), FadeOut(self.fld["arr"]),
                      FadeOut(self.sp), everything.animate.set_opacity(0.1), FadeIn(lens0), run_time=0.4)
         self.remove(self.wave)
+        t_zoom = self.now
         self.play(Transform(lens0, lens), run_time=0.7, rate_func=rate_functions.ease_in_out_sine)
+        self.sfx("whoosh", at=(t_zoom + self.now) / 2)
         # a crowded liquid: molecules on a jittered grid inside the lens
         pos = []
         for gy in np.arange(-280, 281, 96):
@@ -438,7 +443,7 @@ class Microwave(ShortScene):
             w.set_points_smoothly([P(540 + dx + 9 * np.sin(y / 10), 430 - y) for y in ys])
             waves.add(w)
         self.play_at(T.word("water", "ջերմություն"), heat.animate.set_value(1.0),
-                     LaggedStart(*[Create(w) for w in waves], lag_ratio=0.2), run_time=1.0)
+                     LaggedStart(*[Create(w) for w in waves], lag_ratio=0.2), run_time=1.0, sfx="ding", sfx_when="end")
         # dissolved ions join in: they are pushed back and forth along the field
         ions = VGroup()
         for j, (x, y) in enumerate(ions_at):
@@ -465,11 +470,12 @@ class Microwave(ShortScene):
         for m in (*w["mols"], *w["ions"]):
             m.clear_updaters()
         w["wph"].clear_updaters()
-        old = VGroup(w["lens"], w["mols"], w["ions"], w["e_arrow"], w["e_lab"], w["ttl"], w["s"], w["mol_l"],
-                     w["ion_l"], w["waves"], w["everything"])
+        old = VGroup(w["e_arrow"], w["e_lab"], w["ttl"], w["s"], w["mol_l"], w["ion_l"], w["waves"], w["everything"])
+        keep = VGroup(w["lens"], w["mols"], w["ions"])
         self.remove(w["bg"])
         s = src("CCOHS, 2024 · Baird, 2014 · Vollmer, 2004 · նաև ISM հատկացված տիրույթ")
-        self.play_at(T.start("frequency") + 0.04, FadeOut(old, shift=DOWN * px(30)), FadeIn(s), run_time=0.5)
+        self.play_at(T.start("frequency") + 0.04, FadeOut(old, shift=DOWN * px(30)), FadeIn(s),
+                     keep.animate.scale(0.7).move_to(P(540, 880)), run_time=0.6)
         # the field keeps changing direction: a row of arrows along a travelling wave
         fph = ValueTracker(0.0)
         fph.add_updater(lambda m, dt: m.increment_value(dt * TAU * 0.8))
@@ -482,9 +488,10 @@ class Microwave(ShortScene):
         arrows = always_redraw(row)
         base = DashedLine(P(110, 452), P(970, 452), stroke_color=FAINT, stroke_width=sw(4), dash_length=px(12))
         ghz = label("մոտ 2,45 գիգահերց", 84, weight=900).move_to(P(540, 262))
-        self.play_at(T.word("frequency", "հաճախությունը"), Create(base), FadeIn(arrows), run_time=0.5)
-        self.play_at(T.word("frequency", "2,45"), FadeIn(ghz, shift=DOWN * px(16)), run_time=0.6)
-        self.play_at(T.word("frequency", "գիգահերց"), Indicate(ghz, color=INK, scale_factor=1.06), run_time=0.6)
+        self.play(Create(base), FadeIn(arrows), run_time=0.4)
+        self.play_at(T.word("frequency", "հաճախությունը"), FadeIn(ghz, shift=DOWN * px(16)), run_time=0.6)
+        self.play_at(T.word("frequency", "2,45"), Indicate(ghz, color=INK, scale_factor=1.06), run_time=0.6)
+        self.play_at(T.word("frequency", "գիգահերց"), Indicate(ghz, color=INK, scale_factor=1.04), run_time=0.5)
         # not a special resonance of water
         drop = VMobject(fill_color=TEAL, fill_opacity=1, stroke_color=INK, stroke_width=sw(5))
         drop.set_points_smoothly([P(0, -44), P(20, -10), P(28, 14), P(14, 34), P(0, 38), P(-14, 34), P(-28, 14),
@@ -494,7 +501,7 @@ class Microwave(ShortScene):
         line = VGroup(drop, res).arrange(RIGHT, buff=px(22)).move_to(P(540, 588))
         no = cross_mark(70, PINK, 14).move_to(drop)
         self.play_at(T.word("frequency", "ջրի"), FadeIn(line, shift=UP * px(12)), run_time=0.5)
-        self.play_at(T.word("frequency", "չէ"), Create(no), run_time=0.4)
+        self.play_at(T.word("frequency", "չէ"), Create(no), run_time=0.4, sfx="thud", sfx_when="end")
         # a useful depth into food: the wave gets weaker as it goes in; heat is strongest near the surface
         fx0, fx1, fy0, fy1 = 200, 880, 720, 1080
         food = RoundedRectangle(width=px(fx1 - fx0), height=px(fy1 - fy0), corner_radius=px(30), fill_color=SKIN,
@@ -521,8 +528,8 @@ class Microwave(ShortScene):
         inw = always_redraw(in_waves)
         dep = Arrow(P(945, fy0), P(945, fy1 - 20), buff=0, stroke_color=DIM, stroke_width=sw(7), tip_length=px(24))
         dep_l = label("խորություն", 30, color=DIM, weight=850).rotate(-PI / 2).move_to(P(1000, (fy0 + fy1) / 2))
-        self.play_at(T.word("frequency", "ընտրությունը"), FadeIn(food, shift=UP * px(20)), FadeIn(food_l),
-                     run_time=0.5)
+        self.play_at(T.word("frequency", "ընտրությունը"), FadeOut(keep, scale=0.8), FadeIn(food, shift=UP * px(20)),
+                     FadeIn(food_l), run_time=0.5)
         self.add(inw)
         self.play_at(T.word("frequency", "էներգիային"), depth.animate.set_value(1.0),
                      LaggedStart(*[FadeIn(b) for b in bands], lag_ratio=0.12), run_time=1.2,
@@ -573,7 +580,8 @@ class Microwave(ShortScene):
         l71 = label("7,1 սմ", 40, color=PINK, weight=900).move_to(P(330 + g71 / 2, 662))
         l71.move_to(P(330 + g71 + 90, 698))
         self.play_at(T.word("doubt", "Իրական"), FadeIn(exp_h), FadeIn(exp, shift=UP * px(20)), run_time=0.6)
-        self.play_at(T.word("doubt", "7,1"), Create(b71), FadeIn(l71, shift=LEFT * px(10)), run_time=0.5)
+        self.play_at(T.word("doubt", "7,1"), Create(b71), FadeIn(l71, shift=LEFT * px(10)), run_time=0.5, sfx="ding",
+                     sfx_when="end")
         guide_a = DashedLine(P(330 + g6, 330), P(330 + g6, 860), stroke_color=DIM, stroke_width=sw(4),
                              dash_length=px(10))
         guide_b = DashedLine(P(330 + g71, 690), P(330 + g71, 860), stroke_color=PINK, stroke_width=sw(4),
@@ -662,10 +670,17 @@ class Microwave(ShortScene):
         self.tt = t
         tg = tag("նկարազարդում").move_to(P(900, 190))
         s = src("Michael Vollmer, 2004")
-        self.play_at(T.start("turntable") + 0.04, FadeOut(self.db, shift=UP * px(30)), FadeIn(t["plate"], scale=0.9),
-                     FadeIn(t["field"]), FadeIn(tg), FadeIn(s), run_time=0.7)
-        self.play_at(T.word("turntable", "տոլմա"), LaggedStart(*[FadeIn(p, scale=0.5) for p in t["pieces"]],
-                                                               lag_ratio=0.1), run_time=0.8)
+        choc = VGroup(*self.db[:3])
+        rest = VGroup(*self.db[3:])
+        self.play_at(T.start("turntable") + 0.04, FadeOut(rest, shift=UP * px(30)), FadeIn(t["plate"], scale=0.9),
+                     FadeIn(t["field"]), FadeIn(tg), FadeIn(s), choc.animate.scale(0.62).move_to(t["pc"]), run_time=0.7)
+        self.bring_to_front(choc)
+        # instead of chocolate: tolma
+        self.play_at(T.word("turntable", "փոխարեն"), choc.animate.scale(1.1), run_time=0.5,
+                     rate_func=rate_functions.there_and_back)
+        self.play_at(T.word("turntable", "տոլմա"), FadeOut(choc, scale=0.6),
+                     LaggedStart(*[FadeIn(p, scale=0.5) for p in t["pieces"]], lag_ratio=0.1), run_time=0.8,
+                     sfx="swish")
         self.add(t["ring"])
         # the plate turns; the field does not
         rate = ValueTracker(0.0)

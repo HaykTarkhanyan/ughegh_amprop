@@ -1,4 +1,50 @@
 {
+ "blind_spot": [
+  {
+   "t": 38.071,
+   "name": "thud"
+  },
+  {
+   "t": 39.453,
+   "name": "ding"
+  },
+  {
+   "t": 48.694,
+   "name": "whoosh"
+  },
+  {
+   "t": 59.054,
+   "name": "ding"
+  },
+  {
+   "t": 61.466,
+   "name": "chime"
+  },
+  {
+   "t": 63.128,
+   "name": "whoosh"
+  },
+  {
+   "t": 69.705,
+   "name": "swish"
+  },
+  {
+   "t": 78.595,
+   "name": "ding"
+  },
+  {
+   "t": 100.364,
+   "name": "pop"
+  },
+  {
+   "t": 105.811,
+   "name": "thud"
+  },
+  {
+   "t": 109.437,
+   "name": "ding"
+  }
+ ],
  "gps_einstein": [
   {
    "t": 2.901,
@@ -47,6 +93,60 @@
   {
    "t": 103.036,
    "name": "whoosh"
+  }
+ ],
+ "london_bombs": [
+  {
+   "t": 1.201,
+   "name": "thud"
+  },
+  {
+   "t": 13.414,
+   "name": "thud"
+  },
+  {
+   "t": 17.338,
+   "name": "ding"
+  },
+  {
+   "t": 23.691,
+   "name": "whoosh"
+  },
+  {
+   "t": 35.884,
+   "name": "whoosh"
+  },
+  {
+   "t": 44.781,
+   "name": "pluck1"
+  },
+  {
+   "t": 48.507,
+   "name": "pluck2"
+  },
+  {
+   "t": 50.29,
+   "name": "pluck3"
+  },
+  {
+   "t": 86.684,
+   "name": "chime"
+  },
+  {
+   "t": 93.789,
+   "name": "ding"
+  },
+  {
+   "t": 100.81,
+   "name": "whoosh"
+  },
+  {
+   "t": 108.309,
+   "name": "whoosh"
+  },
+  {
+   "t": 112.925,
+   "name": "ding"
   }
  ],
  "microwave": [
