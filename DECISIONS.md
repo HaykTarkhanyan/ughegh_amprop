@@ -2,6 +2,22 @@
 
 Newest at the top.
 
+## 46. Manim Shorts: previews and drafts on the laptop, finals of approved Shorts on a GCP VM
+
+- **Date / status:** 2026-12-06, active
+- **Decision:** Iteration (15 and 30 fps 540x960 Manim previews, half-resolution Remotion drafts) stays on the laptop through `manim/lock.py`. Once Hayk approves a Short, its 1080x1920 Manim picture and the Remotion final render on one trial-account VM (c2d-highcpu-16, bucket `gs://ughegh-render-313180`, `render/cloud/gce_render.sh` extended with a Manim step), several Shorts in parallel.
+- **Why:** Hayk asked "Is all on laptop? Why arent u using the gcloud?" and chose Q9 "Finals on GCP after review". Previews took 1.5-3.5 min and drafts 2-4 min, less than a VM run's own overhead (archive, upload, boot, installs, download), and the agents' render-look-fix loop needs answers fast. Finals are 4x the pixels: guessed 6-12 min per Manim picture, and Remotion finals run at ~3 frames/s on the laptop (render/README.md), ~20-25 min per Short, so ~4-5 h for eight against ~30-40 min on one VM for about $0.5-1 of credit. Text drawn from the repo's font files (#44) makes the VM's Manim output match the laptop's.
+- **Alternatives rejected:** finals of all eight tonight before the review (wasted if he asks for changes); a render VM for the agents' previews (3-5 min of transfer per preview slows iteration).
+- **What would change this:** the trial credit or its 19 Feb 2027 end (then laptop finals, or a decision about paid compute); previews getting much longer (e.g. the wobble making every frame a full redraw).
+
+## 45. Six more Shorts drawn in Manim by two agents: Monty Hall, London V-1 bombs, blind spot, GPS and Einstein, microwave hot spots, QWERTY
+
+- **Date / status:** 2026-12-06, active (drafts v1, polish v2 for four of them; none reviewed by Hayk yet)
+- **Decision:** These six scripted but unrendered Shorts get Manim pictures (#44's pipeline), each voiced (Gemini TTS, 50 clips, $0.145), timed, registered as `ManimShort` compositions and drafted. Two general-purpose agents drew them in parallel, three each, from `03_shorts/manim/AUTHORING.md`; every render ran through `manim/lock.py`, so only one render ran at a time.
+- **Why:** Hayk: "pls work on 6 new video animations make them real nice don't cut too many corners use 2 agents. Pick videos yourself but those which are more likely to generate more views. Dont ask any questions". Picked from the 16 scripted Shorts without a video, by likely reach and fit for diagrams: Monty Hall (famous, argued over in comments), blind spot (a test viewers do on their phone, shareable), GPS needs Einstein (relativity in everyone's pocket), microwave chocolate spots (an everyday experiment), QWERTY (a classic "why is it like that"), London V-1 bombs (a WWII story about clustering). Three thinking-error and three "why" Shorts, alternating as the Shorts README asks.
+- **Alternatives rejected:** regression to the mean (already voiced, but a narrower audience than QWERTY); leap years, the anchoring wheel, minute 60, luggage wheels (good, but weaker hooks or less to animate); one agent working through all six (slower, and Hayk asked for two); parallel renders without a lock (two Manim renders plus Remotion would not fit in the 2-3 GB of RAM that was free).
+- **What would change this:** view counts once they are published (the analytics snapshots); Hayk's review of the drafts.
+
 ## 44. Simpson and waiting get their pictures from Manim (the #42 test, run on these two); Manim's text is drawn from the font files
 
 - **Date / status:** 2026-12-06, active (takes #42 off hold for these two Shorts; map projections stays as #42 says)
