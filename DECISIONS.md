@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 44. Simpson and waiting get their pictures from Manim (the #42 test, run on these two); Manim's text is drawn from the font files
+
+- **Date / status:** 2026-12-06, active (takes #42 off hold for these two Shorts; map projections stays as #42 says)
+- **Decision:** The Simpson's paradox and waiting Shorts are drawn in Manim CE 0.22.1 (`03_shorts/manim/`, scenes `Simpson` and `Waiting`) in the paper look's colours, every animation started on a spoken word from the Short's build timeline. Remotion's `ManimShort` composition (registered as `Simpson` and `Waiting`) plays the Manim video muted under CaptionsV2, the subscribe end card and the narration, as #42 planned. Manim's text goes through HarfBuzz and fontTools (`paper.label()`), not through manim's Pango `Text`. The waiting Short's icons come from OpenMoji (`waiting/assets/openmoji`, `credits.json`).
+- **Why:** Hayk: "pls start createing animaations for the simpons baradox and the disney wainitng with manim, i anna nice animation feel free to download staff". Pango, measured on fresh strings: 0.1 s per text with no font registered for the process, 1.8 s with one, 9 s with five (Noto cut into five weights plus Glazz), so a counting number took minutes and a dry run used 2.5 GB of RAM before it was stopped. HarfBuzz plus fontTools: 60 labels in 1.75 s, any weight of the variable Noto Sans Armenian (the captions' font), the same output on any machine. OpenMoji's black outlines and flat fills match the paper look's outlined drawings.
+- **Alternatives rejected:** Pango with a system font such as Arial (fast, but neither Noto Sans Armenian nor Glazz); installing the fonts into Windows (changes the system, and a cloud render VM would need the same step); Twemoji (no outlines, unlike the paper look); drawing every icon by hand (about 15 icons).
+- **What would change this:** Hayk's review of the two drafts against the Remotion paper-look Shorts (own voice, yawning), as #42 asks: look, build hours and render times (recorded in the session log of 2026-12-06). HarfBuzz text differing visibly from the Remotion captions.
+
 ## 43. Fact-check outcomes: survivorship ships as it is; Bayes gets four fixes, own voice two, decoy three
 
 - **Date / status:** 2026-12-06, active

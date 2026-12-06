@@ -1,0 +1,13 @@
+[project]
+name = "shorts-manim"
+version = "0.1.0"
+description = "Manim CE pictures for the Shorts (DECISIONS #42): Manim draws the animation, Remotion adds captions, end card and sounds"
+requires-python = "==3.12.*"  # manim 0.22.1 needs >= 3.11; 3.12 has wheels for every native dependency on Windows
+dependencies = [
+    "fonttools==4.68.0",  # glyph outlines for paper.label() (variable Noto Sans Armenian at any weight)
+    "manim==0.22.1",
+    "uharfbuzz==0.53.1",  # text shaping (advances, kerning) for paper.label(); replaces Pango, see paper.py
+]
+
+[tool.uv]
+package = false

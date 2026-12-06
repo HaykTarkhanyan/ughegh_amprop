@@ -1,0 +1,42 @@
+// Shorts whose picture is drawn in Manim (DECISIONS #42; 03_shorts/manim): the Manim video, copied to
+// public/<short>/manim.mp4 by manim/publish.py, plays muted under the parts that already work here: CaptionsV2 on the
+// aligned word times, the subscribe end card with the mascot, and the narration. The Manim scene reads the same
+// timeline (beat and word times) and runs exactly as long as this composition (endCardTiming), so the two stay in sync.
+import React from "react";
+import { Audio, Video } from "@remotion/media";
+import { AbsoluteFill, Sequence, staticFile } from "remotion";
+import SIMPSON from "../data/simpson.json";
+import WAITING from "../data/waiting.json";
+import { loadTimeline } from "../zk/timeline";
+import { CaptionsV2 } from "./captions";
+import { SubscribeEnd, endCardTiming } from "./kit";
+import { LookCtx, lookOf } from "./looks";
+
+export const MANIM_FPS = 30;
+
+const make = (tl: Parameters<typeof loadTimeline>[0], short: string) => {
+  const S = loadTimeline(tl, short, "portrait_v2");
+  const EC = endCardTiming(S.beats);
+  return { S, EC, frames: Math.ceil(EC.total * MANIM_FPS) };
+};
+
+export const MANIM_SHORTS = {
+  simpson: make(SIMPSON, "simpson"),
+  waiting: make(WAITING, "waiting"),
+};
+export type ManimShortId = keyof typeof MANIM_SHORTS;
+
+export const ManimShort: React.FC<{ short: ManimShortId }> = ({ short }) => {
+  const { S, EC } = MANIM_SHORTS[short];
+  const L = lookOf("paper");
+  return (
+    <LookCtx.Provider value={L}>
+      <AbsoluteFill style={{ background: L.bg }}>
+        <Video muted src={staticFile(`${short}/manim.mp4`)} />
+        <Sequence from={Math.round(EC.from * MANIM_FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
+        <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={L} />
+        <Audio src={staticFile(`${short}/${S.audio}`)} />
+      </AbsoluteFill>
+    </LookCtx.Provider>
+  );
+};
