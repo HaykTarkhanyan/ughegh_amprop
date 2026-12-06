@@ -1,0 +1,94 @@
+# Writing a Manim Short: brief, house style, checklist
+
+For anyone (person or agent) drawing a Short's picture in Manim (DECISIONS #42, #44). Read `README.md` (setup, loop)
+first, then the two finished scenes `scenes/simpson.py` and `scenes/waiting.py`: they are the reference for structure,
+pacing and style. Hayk wants these to look **really nice**: motion that explains, not decoration; no lazy slides of text.
+
+## What the scene is
+
+- One class per Short in `scenes/<short>.py`, subclass of `ShortScene` with `SHORT = "<short>"`, one method per beat
+  named exactly like the beat keys in `<short>/beats.hy.json`, `BEATS = [...]` in order, and
+  `def construct(self): self.run_beats(self.BEATS)`.
+- The voice, the timeline and the captions already exist: `<short>/build/timeline.json` has every beat's start/end and
+  every word's time. Never change the script, the audio or the timeline; the picture follows them.
+- Start animations on words: `self.play_at(T.word("beat", "prefix", nth=0), anim, ..., run_time=...)`. `T.start(k)`,
+  `T.end(k)`, `T.speech_end(k)`, `T.end_card` (0.6 s after the last word), `T.total` (end of the composition). A prefix
+  that is not in the beat raises: pick a word that is. The render log lists late cues (`late by ...`): aim for none
+  over 0.15 s; when one appears, shorten or merge the animations before it.
+- Remotion draws the captions (y 1210-1394), the subscribe end card (mascot from the bottom, a like-tap near x 985,
+  y 1140 in the last ~4 s) and plays the voice. So: **draw only in y 170-1180** (Remotion px), nothing in the caption
+  band, nothing below it.
+- Frame 0 is the thumbnail: the hook's key picture and words must be on screen at frame 0 (`self.add(...)`, then
+  `self.wait(1 / config.frame_rate)`). After `T.end_card + 0.2`, fade back to that first frame for the loop.
+
+## The look (paper, DECISIONS #38)
+
+- Colours from `paper.py` only: `BG` cream, `INK`, `DIM`, `FAINT`, `PANEL` white, `TEAL`, `PINK` (emphasis), `MINT`
+  (brush under titles, hedges), `YELLOW` (highlighter, sun), `SKIN`, `HEAD`. One meaning per colour inside a video
+  (e.g. in Simpson teal = cleared, pink = large stones / hard cases, yellow = small stones / winner highlight).
+- Outlined, flat drawings: ink outlines (`SW` = the 6 px paper line; `sw(px)` for others), white or coloured fills.
+- Positions in Remotion pixels: `P(x, y)` (x 0-1080 left to right, y 0-1920 top to bottom), lengths `px(n)`.
+- Text: `label(text, size, color, weight)` with size = CSS px (captions are 80 px; titles 60-90; labels 34-48;
+  source lines 24-28, never smaller than 24) and weight one of 500, 650, 750, 850, 900. Titles in the brand font:
+  `title(text, size)` (Glazz with a mint brush stroke; Glazz has no `՝ ։ « » % ? ՞ ՛ ՜ – ; ( ) !`, it raises).
+  A missing glyph raises too: Noto Sans Armenian has no `≈ → ✓ ✗ ↔`; draw them (`check_mark`, `cross_mark`,
+  `Arrow`, `DoubleArrow`) or write words (`մոտ 2/3`). Never use manim's `Text`/`MathTex` (slow / wrong font, see the
+  learning `_learnings/2026-12-06-1850_manim_text_slow_with_registered_fonts.md`).
+- Helpers in `paper.py`: `card`, `brush_stroke`, `check_mark`, `cross_mark`, `dot`, `grid_positions`, `icon` (OpenMoji
+  SVG with ink lines), `Clock` (hands follow `clock.minutes`, stretch `clock.dial`). Do not edit `paper.py`; put new
+  helpers in your scene file.
+- Icons: OpenMoji colour SVGs, `https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/<HEX>.svg`
+  (uppercase code point, e.g. `1F4A3` bomb), saved in `<short>/assets/openmoji/`, with a `credits.json` there in the
+  format of `waiting/assets/credits.json`. Look at what you download (the SVGs are small text files). Draw it yourself
+  when a drawing explains better than an icon (doors, satellites, waves, keyboards).
+- Numbers as the script writes them: digits, decimal comma (`44,5%`), `%` without a space.
+
+## Armenian on screen
+
+- Prefer words that the voice says or that the beat's `screen` / `screen_small` / `visual` fields and the PLAN give.
+  Show `screen` text and the `screen_small` source line in their beat.
+- Any other Armenian label goes through the `armenian-style-guide` skill (load it with the Skill tool before writing
+  labels) and its lint: put every label of the scene in a .txt in the scratchpad and run
+  `python ~/.claude/skills/armenian-style-guide/scripts/lint_armenian.py --style <file.txt>`; fix every error.
+- Facts and numbers only from the Short's `PLAN.md` (it records what was checked). Do not invent data; schematic
+  pictures must look schematic or say so.
+
+## Motion that reads on a phone
+
+- Something meaningful moves in every beat; hold a finished picture ~1 s so it can be read. Prefer transforms of the
+  same objects over fade-out / fade-in of new ones (dots that move into groups, a counter that ticks, a bar that grows,
+  a camera push-in at the key moment, a morph). Ease with `rate_functions.ease_out_back` for pops, `ease_in_out_sine`
+  for moves; `LaggedStart` for crowds.
+- Big and few: a phone shows the frame ~6 cm wide. Two or three things on screen at once, not ten.
+- The beat's `visual` field is the storyboard written with the script; follow its intent, improve on it freely.
+
+## Rendering: one at a time, always through the lock
+
+The laptop has 16 GB of RAM (often only 2-3 GB free) and a weak GPU. Two agents work in parallel, so **every render
+goes through `lock.py`**, which waits until no other render runs:
+
+    cd 03_shorts/manim
+    SHORTS_FPS=15 SHORTS_AUDIO=0 python lock.py <short>-try -- uv run manim --disable_caching -o <short>_try scenes/<short>.py <Class>
+    SHORTS_FROM=<beat> SHORTS_UNTIL=<beat> SHORTS_FPS=15 SHORTS_AUDIO=0 python lock.py <short>-part -- uv run manim ...
+    python lock.py <short>-preview -- uv run manim --disable_caching -o <short>_preview scenes/<short>.py <Class>
+
+Videos land in `media/videos/<short>/<res>/`. A skipped stretch (`SHORTS_FROM`) starts the video at that beat. Keep
+heavy per-frame work down: `always_redraw` only for small things (a number, a marker); a few hundred dots are fine.
+
+## Review loop (do it at least twice per video)
+
+1. Render at 15 fps; pull frames with ffmpeg at the key moments of every beat (e.g.
+   `ffmpeg -ss <t> -i <mp4> -frames:v 1 -vf scale=270:480 f_<t>.png`, then `-filter_complex tile=6x3` into one
+   sheet) and **look at the sheet** (Read the PNG). Check: text cut off or overlapping, things too small, empty or
+   cluttered frames, anything in the caption band, timing against the words, colour meanings consistent.
+2. Fix, render again, look again. Then the full 30 fps preview (with the voice muxed in, the default).
+3. `uv run python publish.py <short> --preview` (checks size and length, copies to the Remotion project), then the
+   draft with captions and end card, from `03_shorts/render/`:
+   `python ../manim/lock.py <short>-draft -- npx remotion render src/index.ts <CompositionId> out/drafts/<short>/<CompositionId>_v1_draft.mp4 --scale=0.5 --image-format=jpeg --crf=23 --x264-preset=veryfast --concurrency=4`
+4. Look at 6-10 frames of the draft too (captions over the picture, end card).
+
+## Don't
+
+- Edit `paper.py`, `render/src/**`, another Short's files, the script, the audio, the timeline.
+- Commit, push, or ask Hayk anything (he is away); write open points into your report instead.
+- Run two renders at once, or run anything heavy outside `lock.py`.

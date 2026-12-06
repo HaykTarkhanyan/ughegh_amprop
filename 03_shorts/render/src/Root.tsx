@@ -52,5 +52,11 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="DiminishingReturns" component={DiminishingReturns} durationInFrames={DIMINISHING_RETURNS_FRAMES} fps={DIMINISHING_RETURNS_FPS} width={1080} height={1920} />
     <Composition id="Simpson" component={ManimShort} durationInFrames={MANIM_SHORTS.simpson.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "simpson" as const }} />
     <Composition id="Waiting" component={ManimShort} durationInFrames={MANIM_SHORTS.waiting.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "waiting" as const }} />
+    <Composition id="MontyHall" component={ManimShort} durationInFrames={MANIM_SHORTS.monty_hall.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "monty_hall" as const }} />
+    <Composition id="LondonBombs" component={ManimShort} durationInFrames={MANIM_SHORTS.london_bombs.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "london_bombs" as const }} />
+    <Composition id="BlindSpot" component={ManimShort} durationInFrames={MANIM_SHORTS.blind_spot.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "blind_spot" as const }} />
+    <Composition id="GpsEinstein" component={ManimShort} durationInFrames={MANIM_SHORTS.gps_einstein.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "gps_einstein" as const }} />
+    <Composition id="Microwave" component={ManimShort} durationInFrames={MANIM_SHORTS.microwave.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "microwave" as const }} />
+    <Composition id="Qwerty" component={ManimShort} durationInFrames={MANIM_SHORTS.qwerty.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "qwerty" as const }} />
   </>
 );

@@ -7,6 +7,12 @@ import { Audio, Video } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile } from "remotion";
 import SIMPSON from "../data/simpson.json";
 import WAITING from "../data/waiting.json";
+import MONTY_HALL from "../data/monty_hall.json";
+import LONDON_BOMBS from "../data/london_bombs.json";
+import BLIND_SPOT from "../data/blind_spot.json";
+import GPS_EINSTEIN from "../data/gps_einstein.json";
+import MICROWAVE from "../data/microwave.json";
+import QWERTY from "../data/qwerty.json";
 import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "./captions";
 import { SubscribeEnd, endCardTiming } from "./kit";
@@ -23,6 +29,12 @@ const make = (tl: Parameters<typeof loadTimeline>[0], short: string) => {
 export const MANIM_SHORTS = {
   simpson: make(SIMPSON, "simpson"),
   waiting: make(WAITING, "waiting"),
+  monty_hall: make(MONTY_HALL, "monty_hall"),
+  london_bombs: make(LONDON_BOMBS, "london_bombs"),
+  blind_spot: make(BLIND_SPOT, "blind_spot"),
+  gps_einstein: make(GPS_EINSTEIN, "gps_einstein"),
+  microwave: make(MICROWAVE, "microwave"),
+  qwerty: make(QWERTY, "qwerty"),
 };
 export type ManimShortId = keyof typeof MANIM_SHORTS;
 
