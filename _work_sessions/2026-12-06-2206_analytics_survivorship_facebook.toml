@@ -1,0 +1,24 @@
+title = "Analytics after the survivorship Short went live; why its Facebook Reel has 0 views"
+date = "2026-12-06"
+time = "22:06"
+areas = ["03_shorts/analytics"]
+
+done = [
+  "Hayk: 'pls check video analytics, we published one today' -> analytics_report.py collect + report (PUBLISHING.md 'Analytics' steps), snapshot 2026-12-06-2208, report opened with html-review",
+  "TikTok counts read over plain HTTP: the public video page embeds __UNIVERSAL_DATA_FOR_REHYDRATION__ JSON with playCount, diggCount, commentCount, collectCount, shareCount (no login, ~1 s a video). The Playwright browser was held by another session at the time. The snapshot's source label still says 'page (Playwright)' (hardcoded in collect)",
+  "Survivorship at ~5 h (22:08 CET): YouTube 449 views / 4 likes, TikTok 125 / 0, Instagram likes 5 (views need Hayk, no API permission), Facebook 0",
+  "Zero-knowledge: Short YouTube 610 (+135 since 14:53), long YouTube 7 (flat), TikTok 133 and 147 (flat), Facebook 58 and 157 (flat since 14:53)",
+  "Facebook 0 investigated: Graph API says published, processing complete, no copyright match, views 0, post_views 0; Business Suite (Hayk's screenshot) 0 views, 0 impressions; Page has 0 followers; video_insights needs read_insights (403)",
+  "Playwright (Hayk's OK, Q1: closed the other session's Playwright Chrome, pid 27784): Page status 'Page recommendation: Recommendable', nothing flagged; survivorship reel insights 1 view (Hayk's), 0 viewers, no warning; browser switched back to Hayk's personal profile afterwards",
+  "Zero-knowledge Short Facebook insights: 157 views, 152 viewers, 100% non-followers, 100% from the Reels tab; average watch 4 s (7%), biggest drop at 0:02, 50 three-second views, 3 one-minute views, 0 reactions; audience mostly 35-64",
+]
+pending = [
+  "Tomorrow (queued with continue_tomorrow.py for the aziz briefing): delete the API-posted survivorship Facebook Reel 1753463039682037 and re-upload it by hand at facebook.com/reels/create (AI label on, caption from publish.py texts). Confirm the exact delete with Hayk first. Then update pilot_survivorship/published.json and check its reach after a few hours",
+  "Instagram views for survivorship and the zero-knowledge reels: Hayk reads them in the app (no API permission)",
+]
+next = [
+  "Hand vs API test: if the hand-posted reel gets a test batch, the API route was the problem (post Facebook Reels by hand from now on); if it also gets 0, Facebook stopped testing the Page's reels after the weak zero-knowledge test, and the fix is the first 2 seconds",
+]
+files = ["03_shorts/analytics/manual_2026-12-06-2210.json", "03_shorts/analytics/snapshots/2026-12-06-2208.json"]
+commits = ["d278089 Analytics: snapshot 6 Dec 22:08"]
+notes = "The reasons for Facebook's 0 are not proven. Ruled out: app in Development mode (Live since 5 Dec 19:43), Page restriction (Recommendable), copyright, private visibility. Left: no test batch after the weak zero-knowledge test, or the API route. Deleting and re-uploading the same file may still be matched as a re-upload, which would muddy the test."
