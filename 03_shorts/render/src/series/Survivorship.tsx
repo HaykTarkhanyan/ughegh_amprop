@@ -317,7 +317,7 @@ const Dropouts: React.FC = () => {
 };
 
 // ---------- beat 8: the lesson, big karaoke text (captions off) ----------
-const Lesson: React.FC<{ dur: number }> = ({ dur }) => {
+const Lesson: React.FC<{ dur: number; hi?: string }> = ({ dur, hi = C.orange }) => {
   const t = useT();
   const b = S.beat("lesson");
   const abs = b.start + t;
@@ -332,7 +332,7 @@ const Lesson: React.FC<{ dur: number }> = ({ dur }) => {
       <div style={{ position: "absolute", left: 140, width: 800, top: 470, textAlign: "center", fontFamily: FONT, fontSize: 72, fontWeight: 800, lineHeight: 1.25 }}>
         {b.words.map((w, i) => {
           const on = abs >= w.start, now = abs >= w.start && abs < w.end;
-          return <span key={i} style={{ color: now ? C.orange : C.ink, opacity: on ? 1 : 0.5 }}>{w.w} </span>;
+          return <span key={i} style={{ color: now ? hi : C.ink, opacity: on ? 1 : 0.5 }}>{w.w} </span>;
         })}
       </div>
     </AbsoluteFill>
@@ -351,27 +351,41 @@ const Outro: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-const SCENES: Record<string, React.FC<{ dur: number }>> = {
+const SCENES: Record<string, React.FC<{ dur: number; hi?: string }>> = {
   hook: Hook, reveal: Reveal, name: Name, wald: Wald, wald_answer: WaldAnswer, more: More, dropouts: Dropouts, lesson: Lesson, outro: Outro,
 };
 const NO_CAPTIONS = new Set(["name", "lesson"]); // the title card and the karaoke lesson carry the words themselves
 const PAGES = S.beats.filter((b) => !NO_CAPTIONS.has(b.key)).flatMap((b) => b.pages);
 
-export const Survivorship: React.FC = () => (
+// The Facebook re-upload (Hayk, 2026-12-06, Q3 "light changes throughout"): the API-posted Reel got 0 impressions, so
+// it is deleted and posted again by hand, slightly changed so it is not the identical file. Each scene drifts in 4%
+// over its beat (the outro drifts out, so the last frame still matches the first and the Short loops), a light warm
+// grade on the pictures, and blue instead of orange for the spoken word. Captions and the end card are not graded.
+const FB = { zoom: 0.04, grade: "contrast(1.06) saturate(1.12) sepia(0.06)", hi: C.blue };
+const Drift: React.FC<{ dur: number; out: boolean; children: React.ReactNode }> = ({ dur, out, children }) => {
+  const s = interpolate(useT(), [0, dur], out ? [1 + FB.zoom, 1] : [1, 1 + FB.zoom], { extrapolateRight: "clamp" });
+  return <AbsoluteFill style={{ scale: String(s) }}>{children}</AbsoluteFill>;
+};
+
+export const Survivorship: React.FC<{ fb?: boolean }> = ({ fb = false }) => (
   <AbsoluteFill style={{ background: C.bg }}>
-    {S.beats.map((b) => {
-      const Comp = SCENES[b.key];
-      if (!Comp) throw new Error(`no scene for beat ${b.key}`);
-      const from = Math.round(b.start * SURV_FPS);
-      const len = Math.round(S.slotEnd(b.key, TAIL_S) * SURV_FPS) - from;
-      return (
-        <Sequence key={b.key} name={b.key} from={from} durationInFrames={len}>
-          <Comp dur={len / SURV_FPS} />
-        </Sequence>
-      );
-    })}
+    <AbsoluteFill style={{ filter: fb ? FB.grade : undefined }}>
+      {S.beats.map((b) => {
+        const Comp = SCENES[b.key];
+        if (!Comp) throw new Error(`no scene for beat ${b.key}`);
+        const from = Math.round(b.start * SURV_FPS);
+        const len = Math.round(S.slotEnd(b.key, TAIL_S) * SURV_FPS) - from;
+        const scene = <Comp dur={len / SURV_FPS} hi={fb ? FB.hi : undefined} />;
+        return (
+          <Sequence key={b.key} name={b.key} from={from} durationInFrames={len}>
+            {fb ? <Drift dur={len / SURV_FPS} out={b.key === "outro"}>{scene}</Drift> : scene}
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
     <Sequence from={Math.round(EC.from * SURV_FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
-    <PortraitCaptions pages={PAGES} end={EC.captionsEnd} />
+    <PortraitCaptions pages={PAGES} end={EC.captionsEnd} hi={fb ? FB.hi : undefined} />
     <Audio src={staticFile(`${DIR}/${S.audio}`)} />
   </AbsoluteFill>
 );
+export const SurvivorshipFb: React.FC = () => <Survivorship fb />;

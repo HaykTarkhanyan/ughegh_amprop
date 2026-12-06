@@ -8,7 +8,7 @@ import { C, FONT, pop } from "../theme";
 import type { Page } from "../zk/timeline";
 import type { Look } from "./looks";
 
-export const PortraitCaptions: React.FC<{ pages: Page[]; end: number }> = ({ pages, end }) => {
+export const PortraitCaptions: React.FC<{ pages: Page[]; end: number; hi?: string }> = ({ pages, end, hi = C.orange }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -19,7 +19,7 @@ export const PortraitCaptions: React.FC<{ pages: Page[]; end: number }> = ({ pag
   return (
     <div style={{ position: "absolute", left: 200, width: 680, top: 1190, textAlign: "center", opacity: pop }}>
       {page.words.map((w, k) => (
-        <span key={k} style={{ display: "inline-block", margin: "0 12px", fontFamily: FONT, fontSize: page.size, fontWeight: 650, lineHeight: 1.15, color: t >= w.start && t < w.end ? C.orange : C.ink, textShadow: "0 2px 3px rgba(0,0,0,0.9), 0 4px 20px rgba(0,0,0,0.85)" }}>{w.w}</span>
+        <span key={k} style={{ display: "inline-block", margin: "0 12px", fontFamily: FONT, fontSize: page.size, fontWeight: 650, lineHeight: 1.15, color: t >= w.start && t < w.end ? hi : C.ink, textShadow: "0 2px 3px rgba(0,0,0,0.9), 0 4px 20px rgba(0,0,0,0.85)" }}>{w.w}</span>
       ))}
     </div>
   );

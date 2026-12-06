@@ -15,7 +15,7 @@ import { MAP_FPS, MAP_FRAMES, MapProjection } from "./series/MapProjection";
 import { OV_FPS, OV_FRAMES, OwnVoice } from "./series/OwnVoice";
 import { PS_FPS, PS_FRAMES, PaintedStatues } from "./series/PaintedStatues";
 import { PETROV_FPS, PETROV_FRAMES, Petrov } from "./series/Petrov";
-import { SURV_FPS, SURV_FRAMES, Survivorship } from "./series/Survivorship";
+import { SURV_FPS, SURV_FRAMES, Survivorship, SurvivorshipFb } from "./series/Survivorship";
 import { ES_FPS, ES_FRAMES, EnglishSpelling } from "./series/EnglishSpelling";
 import { CP_FPS, CP_FRAMES, CryptoPaint } from "./series/CryptoPaint";
 import { YAWN_FPS, YAWN_FRAMES, Yawning } from "./series/Yawning";
@@ -43,6 +43,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PaintedStatues" component={PaintedStatues} durationInFrames={PS_FRAMES} fps={PS_FPS} width={1080} height={1920} />
     <Composition id="Petrov" component={Petrov} durationInFrames={PETROV_FRAMES} fps={PETROV_FPS} width={1080} height={1920} />
     <Composition id="Survivorship" component={Survivorship} durationInFrames={SURV_FRAMES} fps={SURV_FPS} width={1080} height={1920} />
+    <Composition id="SurvivorshipFb" component={SurvivorshipFb} durationInFrames={SURV_FRAMES} fps={SURV_FPS} width={1080} height={1920} />
     <Composition id="EnglishSpelling" component={EnglishSpelling} durationInFrames={ES_FRAMES} fps={ES_FPS} width={1080} height={1920} />
     <Composition id="CryptoPaint" component={CryptoPaint} durationInFrames={CP_FRAMES} fps={CP_FPS} width={1080} height={1920} />
     <Composition id="Yawning" component={Yawning} durationInFrames={YAWN_FRAMES} fps={YAWN_FPS} width={1080} height={1920} defaultProps={{ look: "paper" }} />
