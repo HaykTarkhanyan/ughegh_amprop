@@ -15,6 +15,9 @@ import BLIND_SPOT from "../data/blind_spot.json";
 import GPS_EINSTEIN from "../data/gps_einstein.json";
 import MICROWAVE from "../data/microwave.json";
 import QWERTY from "../data/qwerty.json";
+import SHAZAM from "../data/shazam.json";
+import BIRTHDAY_PARADOX from "../data/birthday_paradox.json";
+import SEASONS_TILT from "../data/seasons_tilt.json";
 import MANIM_SFX from "../data/manim_sfx.json";
 import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "./captions";
@@ -40,6 +43,9 @@ export const MANIM_SHORTS = {
   gps_einstein: make(GPS_EINSTEIN, "gps_einstein"),
   microwave: make(MICROWAVE, "microwave"),
   qwerty: make(QWERTY, "qwerty"),
+  shazam: make(SHAZAM, "shazam"),
+  birthday_paradox: make(BIRTHDAY_PARADOX, "birthday_paradox"),
+  seasons_tilt: make(SEASONS_TILT, "seasons_tilt"),
 };
 export type ManimShortId = keyof typeof MANIM_SHORTS;
 

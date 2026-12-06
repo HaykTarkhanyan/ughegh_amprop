@@ -1,0 +1,3488 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "layout": "portrait_v2",
+ "narrator": "gemini-tts",
+ "voice": "Sadaltager",
+ "model": "gemini-3.8-flash-tts",
+ "audio": "narration_20261206-235711-97ac159b.wav",
+ "beats": [
+  {
+   "key": "hook",
+   "text": "23 մարդ հավաքիր մի սենյակում։ Հավանականությունը, որ նրանցից գոնե երկուսը ծնվել են տարվա նույն օրը, կեսից մեծ է։",
+   "visual": "Frame 0 (thumbnail): title at y 185-330, line 1 «23 մարդ» (big, brand font), line 2 «նույն ծննդյան օ՞րը» (pink). Under it a ring of 23 cartoon heads (circle centre (540, 700), radius 310; each head 68 px: skin fill, ink outline, a hair cap in one of five palette colours, two eyes, a mouth). Two heads (ring places 5 and 16) are already joined by a pink chord with a birthday cake icon at its middle, drawn at 40% until the voice reaches it. Moves: on «23 մարդ» the heads hop in a wave around the ring and a counter in the ring's centre runs 1 -> 23. On «գոնե երկուսը» the two joined heads turn surprised, the chord brightens and the cake pops to full size (sfx ding at the end). On «կեսից մեծ» a ring gauge around the cake fills just past the half mark and the label «51%» lands beside it. Heads keep a small idle bob to the end of the beat.",
+   "start": 0.0,
+   "end": 7.876,
+   "words": [
+    {
+     "w": "23",
+     "start": 0.02,
+     "end": 0.561
+    },
+    {
+     "w": "մարդ",
+     "start": 0.641,
+     "end": 0.862
+    },
+    {
+     "w": "հավաքիր",
+     "start": 0.902,
+     "end": 1.283
+    },
+    {
+     "w": "մի",
+     "start": 1.343,
+     "end": 1.403
+    },
+    {
+     "w": "սենյակում։",
+     "start": 1.463,
+     "end": 1.924
+    },
+    {
+     "w": "Հավանականությունը,",
+     "start": 2.425,
+     "end": 3.207
+    },
+    {
+     "w": "որ",
+     "start": 3.247,
+     "end": 3.367
+    },
+    {
+     "w": "նրանցից",
+     "start": 3.447,
+     "end": 3.888
+    },
+    {
+     "w": "գոնե",
+     "start": 3.948,
+     "end": 4.189
+    },
+    {
+     "w": "երկուսը",
+     "start": 4.349,
+     "end": 4.89
+    },
+    {
+     "w": "ծնվել",
+     "start": 4.97,
+     "end": 5.311
+    },
+    {
+     "w": "են",
+     "start": 5.351,
+     "end": 5.431
+    },
+    {
+     "w": "տարվա",
+     "start": 5.511,
+     "end": 5.792
+    },
+    {
+     "w": "նույն",
+     "start": 5.952,
+     "end": 6.193
+    },
+    {
+     "w": "օրը,",
+     "start": 6.353,
+     "end": 6.533
+    },
+    {
+     "w": "կեսից",
+     "start": 6.974,
+     "end": 7.375
+    },
+    {
+     "w": "մեծ",
+     "start": 7.475,
+     "end": 7.696
+    },
+    {
+     "w": "է։",
+     "start": 7.736,
+     "end": 7.756
+    }
+   ],
+   "pages": [
+    {
+     "text": "23 մարդ հավաքիր մի",
+     "start": 0.02,
+     "end": 1.403,
+     "words": [
+      {
+       "w": "23",
+       "start": 0.02,
+       "end": 0.561
+      },
+      {
+       "w": "մարդ",
+       "start": 0.641,
+       "end": 0.862
+      },
+      {
+       "w": "հավաքիր",
+       "start": 0.902,
+       "end": 1.283
+      },
+      {
+       "w": "մի",
+       "start": 1.343,
+       "end": 1.403
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "սենյակում։",
+     "start": 1.463,
+     "end": 1.924,
+     "words": [
+      {
+       "w": "սենյակում։",
+       "start": 1.463,
+       "end": 1.924
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հավանականությունը,",
+     "start": 2.425,
+     "end": 3.207,
+     "words": [
+      {
+       "w": "Հավանականությունը,",
+       "start": 2.425,
+       "end": 3.207
+      }
+     ],
+     "size": 62
+    },
+    {
+     "text": "որ նրանցից գոնե երկուսը",
+     "start": 3.247,
+     "end": 4.89,
+     "words": [
+      {
+       "w": "որ",
+       "start": 3.247,
+       "end": 3.367
+      },
+      {
+       "w": "նրանցից",
+       "start": 3.447,
+       "end": 3.888
+      },
+      {
+       "w": "գոնե",
+       "start": 3.948,
+       "end": 4.189
+      },
+      {
+       "w": "երկուսը",
+       "start": 4.349,
+       "end": 4.89
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ծնվել են տարվա նույն",
+     "start": 4.97,
+     "end": 6.193,
+     "words": [
+      {
+       "w": "ծնվել",
+       "start": 4.97,
+       "end": 5.311
+      },
+      {
+       "w": "են",
+       "start": 5.351,
+       "end": 5.431
+      },
+      {
+       "w": "տարվա",
+       "start": 5.511,
+       "end": 5.792
+      },
+      {
+       "w": "նույն",
+       "start": 5.952,
+       "end": 6.193
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "օրը, կեսից մեծ է։",
+     "start": 6.353,
+     "end": 7.756,
+     "words": [
+      {
+       "w": "օրը,",
+       "start": 6.353,
+       "end": 6.533
+      },
+      {
+       "w": "կեսից",
+       "start": 6.974,
+       "end": 7.375
+      },
+      {
+       "w": "մեծ",
+       "start": 7.475,
+       "end": 7.696
+      },
+      {
+       "w": "է։",
+       "start": 7.736,
+       "end": 7.756
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "yourself",
+   "text": "Դժվար է հավատալ, որովհետև պատկերացնում ես քեզ՝ կա՞ այստեղ մեկը, որը ծնվել է հենց իմ օրը։ Դրա հավանականությունն իսկապես փոքր է՝ մոտ 6 տոկոս։ Որ այն կեսից անցնի, պետք է ևս 253 մարդ։",
+   "visual": "First frame: the ring with the pink chord. The chord and cake fade to 15%. Camera pushes in on the head at the bottom of the ring (frame scale 1 -> 0.55, sfx whoosh mid): it gets a yellow ring and the label «դու», face thinking. On «հենց իմ օրը» camera eases back to scale 1 while 22 thin teal lines fan from 'you' to every other head, each ending in a small question mark. On «6 տոկոս» the lines turn grey one after another (no match, no match ...), and «6%» lands next to 'you' (sfx ding at the end); 'you' shrugs (face flat). On «253 մարդ» the ring shrinks to the top (centre (540, 470), radius 190) and a crowd pours in under it: a block of 253 small dots, 23 columns by 11 rows on a 40 px pitch (x 80-1000, y 700-1140), filling row by row while a counter runs 22 -> 253; a dashed outline closes around the block and the gauge beside 'you' creeps up to just past half: this is how many people the 'my own birthday' question needs.",
+   "start": 7.996,
+   "end": 23.113,
+   "words": [
+    {
+     "w": "Դժվար",
+     "start": 8.036,
+     "end": 8.396
+    },
+    {
+     "w": "է",
+     "start": 8.436,
+     "end": 8.457
+    },
+    {
+     "w": "հավատալ,",
+     "start": 8.517,
+     "end": 8.977
+    },
+    {
+     "w": "որովհետև",
+     "start": 9.057,
+     "end": 9.598
+    },
+    {
+     "w": "պատկերացնում",
+     "start": 9.678,
+     "end": 10.359
+    },
+    {
+     "w": "ես",
+     "start": 10.379,
+     "end": 10.499
+    },
+    {
+     "w": "քեզ՝",
+     "start": 10.919,
+     "end": 11.18
+    },
+    {
+     "w": "կա՞",
+     "start": 11.34,
+     "end": 11.44
+    },
+    {
+     "w": "այստեղ",
+     "start": 11.5,
+     "end": 11.86
+    },
+    {
+     "w": "մեկը,",
+     "start": 11.92,
+     "end": 12.161
+    },
+    {
+     "w": "որը",
+     "start": 12.201,
+     "end": 12.381
+    },
+    {
+     "w": "ծնվել",
+     "start": 12.461,
+     "end": 12.801
+    },
+    {
+     "w": "է",
+     "start": 12.841,
+     "end": 12.861
+    },
+    {
+     "w": "հենց",
+     "start": 12.982,
+     "end": 13.282
+    },
+    {
+     "w": "իմ",
+     "start": 13.542,
+     "end": 13.702
+    },
+    {
+     "w": "օրը։",
+     "start": 13.943,
+     "end": 14.163
+    },
+    {
+     "w": "Դրա",
+     "start": 14.804,
+     "end": 14.964
+    },
+    {
+     "w": "հավանականությունն",
+     "start": 15.004,
+     "end": 15.785
+    },
+    {
+     "w": "իսկապես",
+     "start": 15.805,
+     "end": 16.285
+    },
+    {
+     "w": "փոքր",
+     "start": 16.365,
+     "end": 16.666
+    },
+    {
+     "w": "է՝",
+     "start": 16.726,
+     "end": 16.746
+    },
+    {
+     "w": "մոտ",
+     "start": 17.066,
+     "end": 17.326
+    },
+    {
+     "w": "6",
+     "start": 17.667,
+     "end": 17.847
+    },
+    {
+     "w": "տոկոս։",
+     "start": 18.047,
+     "end": 18.388
+    },
+    {
+     "w": "Որ",
+     "start": 19.008,
+     "end": 19.129
+    },
+    {
+     "w": "այն",
+     "start": 19.169,
+     "end": 19.329
+    },
+    {
+     "w": "կեսից",
+     "start": 19.369,
+     "end": 19.709
+    },
+    {
+     "w": "անցնի,",
+     "start": 19.789,
+     "end": 20.13
+    },
+    {
+     "w": "պետք",
+     "start": 20.45,
+     "end": 20.65
+    },
+    {
+     "w": "է",
+     "start": 20.69,
+     "end": 20.71
+    },
+    {
+     "w": "ևս",
+     "start": 20.931,
+     "end": 21.151
+    },
+    {
+     "w": "253",
+     "start": 21.231,
+     "end": 22.552
+    },
+    {
+     "w": "մարդ։",
+     "start": 22.693,
+     "end": 22.973
+    }
+   ],
+   "pages": [
+    {
+     "text": "Դժվար է հավատալ,",
+     "start": 8.036,
+     "end": 8.977,
+     "words": [
+      {
+       "w": "Դժվար",
+       "start": 8.036,
+       "end": 8.396
+      },
+      {
+       "w": "է",
+       "start": 8.436,
+       "end": 8.457
+      },
+      {
+       "w": "հավատալ,",
+       "start": 8.517,
+       "end": 8.977
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որովհետև",
+     "start": 9.057,
+     "end": 9.598,
+     "words": [
+      {
+       "w": "որովհետև",
+       "start": 9.057,
+       "end": 9.598
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "պատկերացնում ես քեզ՝",
+     "start": 9.678,
+     "end": 11.18,
+     "words": [
+      {
+       "w": "պատկերացնում",
+       "start": 9.678,
+       "end": 10.359
+      },
+      {
+       "w": "ես",
+       "start": 10.379,
+       "end": 10.499
+      },
+      {
+       "w": "քեզ՝",
+       "start": 10.919,
+       "end": 11.18
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կա՞ այստեղ մեկը,",
+     "start": 11.34,
+     "end": 12.161,
+     "words": [
+      {
+       "w": "կա՞",
+       "start": 11.34,
+       "end": 11.44
+      },
+      {
+       "w": "այստեղ",
+       "start": 11.5,
+       "end": 11.86
+      },
+      {
+       "w": "մեկը,",
+       "start": 11.92,
+       "end": 12.161
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որը ծնվել է հենց",
+     "start": 12.201,
+     "end": 13.282,
+     "words": [
+      {
+       "w": "որը",
+       "start": 12.201,
+       "end": 12.381
+      },
+      {
+       "w": "ծնվել",
+       "start": 12.461,
+       "end": 12.801
+      },
+      {
+       "w": "է",
+       "start": 12.841,
+       "end": 12.861
+      },
+      {
+       "w": "հենց",
+       "start": 12.982,
+       "end": 13.282
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իմ օրը։",
+     "start": 13.542,
+     "end": 14.163,
+     "words": [
+      {
+       "w": "իմ",
+       "start": 13.542,
+       "end": 13.702
+      },
+      {
+       "w": "օրը։",
+       "start": 13.943,
+       "end": 14.163
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Դրա հավանականությունն",
+     "start": 14.804,
+     "end": 15.785,
+     "words": [
+      {
+       "w": "Դրա",
+       "start": 14.804,
+       "end": 14.964
+      },
+      {
+       "w": "հավանականությունն",
+       "start": 15.004,
+       "end": 15.785
+      }
+     ],
+     "size": 62
+    },
+    {
+     "text": "իսկապես փոքր է՝",
+     "start": 15.805,
+     "end": 16.746,
+     "words": [
+      {
+       "w": "իսկապես",
+       "start": 15.805,
+       "end": 16.285
+      },
+      {
+       "w": "փոքր",
+       "start": 16.365,
+       "end": 16.666
+      },
+      {
+       "w": "է՝",
+       "start": 16.726,
+       "end": 16.746
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մոտ 6 տոկոս։",
+     "start": 17.066,
+     "end": 18.388,
+     "words": [
+      {
+       "w": "մոտ",
+       "start": 17.066,
+       "end": 17.326
+      },
+      {
+       "w": "6",
+       "start": 17.667,
+       "end": 17.847
+      },
+      {
+       "w": "տոկոս։",
+       "start": 18.047,
+       "end": 18.388
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Որ այն կեսից անցնի,",
+     "start": 19.008,
+     "end": 20.13,
+     "words": [
+      {
+       "w": "Որ",
+       "start": 19.008,
+       "end": 19.129
+      },
+      {
+       "w": "այն",
+       "start": 19.169,
+       "end": 19.329
+      },
+      {
+       "w": "կեսից",
+       "start": 19.369,
+       "end": 19.709
+      },
+      {
+       "w": "անցնի,",
+       "start": 19.789,
+       "end": 20.13
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "պետք է ևս 253 մարդ։",
+     "start": 20.45,
+     "end": 22.973,
+     "words": [
+      {
+       "w": "պետք",
+       "start": 20.45,
+       "end": 20.65
+      },
+      {
+       "w": "է",
+       "start": 20.69,
+       "end": 20.71
+      },
+      {
+       "w": "ևս",
+       "start": 20.931,
+       "end": 21.151
+      },
+      {
+       "w": "253",
+       "start": 21.231,
+       "end": 22.552
+      },
+      {
+       "w": "մարդ։",
+       "start": 22.693,
+       "end": 22.973
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "pairs",
+   "text": "Բայց հարցը քո մասին չէր։ Բավական է, որ համընկնի ցանկացած երկու մարդու ծննդյան օրը։ Հաշվենք զույգերը՝ առաջինը կարող է համընկնել մյուս 22-ից յուրաքանչյուրի հետ, երկրորդը՝ մնացած 21-ի, և այսպես շարունակ։ Ստացվում է ուղիղ 253 զույգ։ Նույն 253 փորձը՝ ընդամենը 23 հոգով։",
+   "visual": "The showcase, part 1. First frame: the small ring on top, the block of 253 dots under it. On «քո մասին չէր» the yellow ring and the 22 grey lines leave 'you'. On «ցանկացած երկու» five random pairs of heads flash a pink chord, one after another. On «առաջինը» head 1 throws 22 chords to all the others (sfx pluck1) and the counter shows «22»; on «երկրորդը» head 2 throws 21 new ones (sfx pluck2), counter «22 + 21»; then head 3 (pluck3), head 4 (pluck4); on «այսպես շարունակ» the remaining heads sweep around in 1.2 s, the counter racing. Every chord is made from one dot of the block: the dot flies up, lands between its two heads and stretches into the line, so the block empties exactly as the web fills, while the ring grows back to full size (centre (540, 700), radius 310). On «253 զույգ» the last dot becomes the last chord: a complete web of 253 thin teal lines inside the ring, the block is gone, the counter reads «253 զույգ» (sfx ding at the end). On «Նույն 253 փորձը» the whole web pulses once and a small label «23 մարդ» sits under the ring. Hold through the 1.5 s pause; the heads look around at each other.",
+   "pause_after": 1.5,
+   "start": 23.233,
+   "end": 44.926,
+   "words": [
+    {
+     "w": "Բայց",
+     "start": 23.333,
+     "end": 23.513
+    },
+    {
+     "w": "հարցը",
+     "start": 23.593,
+     "end": 23.873
+    },
+    {
+     "w": "քո",
+     "start": 23.973,
+     "end": 24.074
+    },
+    {
+     "w": "մասին",
+     "start": 24.134,
+     "end": 24.414
+    },
+    {
+     "w": "չէր։",
+     "start": 24.454,
+     "end": 24.634
+    },
+    {
+     "w": "Բավական",
+     "start": 25.174,
+     "end": 25.574
+    },
+    {
+     "w": "է,",
+     "start": 25.594,
+     "end": 25.614
+    },
+    {
+     "w": "որ",
+     "start": 25.674,
+     "end": 25.775
+    },
+    {
+     "w": "համընկնի",
+     "start": 25.815,
+     "end": 26.195
+    },
+    {
+     "w": "ցանկացած",
+     "start": 26.315,
+     "end": 27.175
+    },
+    {
+     "w": "երկու",
+     "start": 27.255,
+     "end": 27.536
+    },
+    {
+     "w": "մարդու",
+     "start": 27.596,
+     "end": 27.896
+    },
+    {
+     "w": "ծննդյան",
+     "start": 27.936,
+     "end": 28.356
+    },
+    {
+     "w": "օրը։",
+     "start": 28.396,
+     "end": 28.536
+    },
+    {
+     "w": "Հաշվենք",
+     "start": 29.257,
+     "end": 29.577
+    },
+    {
+     "w": "զույգերը՝",
+     "start": 29.597,
+     "end": 29.977
+    },
+    {
+     "w": "առաջինը",
+     "start": 30.417,
+     "end": 30.798
+    },
+    {
+     "w": "կարող",
+     "start": 30.838,
+     "end": 31.098
+    },
+    {
+     "w": "է",
+     "start": 31.118,
+     "end": 31.138
+    },
+    {
+     "w": "համընկնել",
+     "start": 31.198,
+     "end": 31.618
+    },
+    {
+     "w": "մյուս",
+     "start": 31.718,
+     "end": 31.938
+    },
+    {
+     "w": "22-ից",
+     "start": 32.018,
+     "end": 32.739
+    },
+    {
+     "w": "յուրաքանչյուրի",
+     "start": 32.859,
+     "end": 33.499
+    },
+    {
+     "w": "հետ,",
+     "start": 33.539,
+     "end": 33.699
+    },
+    {
+     "w": "երկրորդը՝",
+     "start": 34.14,
+     "end": 34.64
+    },
+    {
+     "w": "մնացած",
+     "start": 34.82,
+     "end": 35.24
+    },
+    {
+     "w": "21-ի,",
+     "start": 35.32,
+     "end": 35.881
+    },
+    {
+     "w": "և",
+     "start": 36.261,
+     "end": 36.341
+    },
+    {
+     "w": "այսպես",
+     "start": 36.381,
+     "end": 36.621
+    },
+    {
+     "w": "շարունակ։",
+     "start": 36.641,
+     "end": 37.061
+    },
+    {
+     "w": "Ստացվում",
+     "start": 37.502,
+     "end": 37.942
+    },
+    {
+     "w": "է",
+     "start": 37.982,
+     "end": 38.002
+    },
+    {
+     "w": "ուղիղ",
+     "start": 38.182,
+     "end": 38.482
+    },
+    {
+     "w": "253",
+     "start": 38.642,
+     "end": 39.963
+    },
+    {
+     "w": "զույգ։",
+     "start": 40.043,
+     "end": 40.263
+    },
+    {
+     "w": "Նույն",
+     "start": 40.844,
+     "end": 41.104
+    },
+    {
+     "w": "253",
+     "start": 41.184,
+     "end": 42.525
+    },
+    {
+     "w": "փորձը՝",
+     "start": 42.625,
+     "end": 42.965
+    },
+    {
+     "w": "ընդամենը",
+     "start": 43.405,
+     "end": 43.865
+    },
+    {
+     "w": "23",
+     "start": 43.985,
+     "end": 44.506
+    },
+    {
+     "w": "հոգով։",
+     "start": 44.546,
+     "end": 44.806
+    }
+   ],
+   "pages": [
+    {
+     "text": "Բայց հարցը քո մասին",
+     "start": 23.333,
+     "end": 24.414,
+     "words": [
+      {
+       "w": "Բայց",
+       "start": 23.333,
+       "end": 23.513
+      },
+      {
+       "w": "հարցը",
+       "start": 23.593,
+       "end": 23.873
+      },
+      {
+       "w": "քո",
+       "start": 23.973,
+       "end": 24.074
+      },
+      {
+       "w": "մասին",
+       "start": 24.134,
+       "end": 24.414
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "չէր։ Բավական է,",
+     "start": 24.454,
+     "end": 25.614,
+     "words": [
+      {
+       "w": "չէր։",
+       "start": 24.454,
+       "end": 24.634
+      },
+      {
+       "w": "Բավական",
+       "start": 25.174,
+       "end": 25.574
+      },
+      {
+       "w": "է,",
+       "start": 25.594,
+       "end": 25.614
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որ համընկնի ցանկացած",
+     "start": 25.674,
+     "end": 27.175,
+     "words": [
+      {
+       "w": "որ",
+       "start": 25.674,
+       "end": 25.775
+      },
+      {
+       "w": "համընկնի",
+       "start": 25.815,
+       "end": 26.195
+      },
+      {
+       "w": "ցանկացած",
+       "start": 26.315,
+       "end": 27.175
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երկու մարդու ծննդյան օրը։",
+     "start": 27.255,
+     "end": 28.536,
+     "words": [
+      {
+       "w": "երկու",
+       "start": 27.255,
+       "end": 27.536
+      },
+      {
+       "w": "մարդու",
+       "start": 27.596,
+       "end": 27.896
+      },
+      {
+       "w": "ծննդյան",
+       "start": 27.936,
+       "end": 28.356
+      },
+      {
+       "w": "օրը։",
+       "start": 28.396,
+       "end": 28.536
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հաշվենք զույգերը՝",
+     "start": 29.257,
+     "end": 29.977,
+     "words": [
+      {
+       "w": "Հաշվենք",
+       "start": 29.257,
+       "end": 29.577
+      },
+      {
+       "w": "զույգերը՝",
+       "start": 29.597,
+       "end": 29.977
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "առաջինը կարող է համընկնել",
+     "start": 30.417,
+     "end": 31.618,
+     "words": [
+      {
+       "w": "առաջինը",
+       "start": 30.417,
+       "end": 30.798
+      },
+      {
+       "w": "կարող",
+       "start": 30.838,
+       "end": 31.098
+      },
+      {
+       "w": "է",
+       "start": 31.118,
+       "end": 31.138
+      },
+      {
+       "w": "համընկնել",
+       "start": 31.198,
+       "end": 31.618
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մյուս 22-ից յուրաքանչյուրի",
+     "start": 31.718,
+     "end": 33.499,
+     "words": [
+      {
+       "w": "մյուս",
+       "start": 31.718,
+       "end": 31.938
+      },
+      {
+       "w": "22-ից",
+       "start": 32.018,
+       "end": 32.739
+      },
+      {
+       "w": "յուրաքանչյուրի",
+       "start": 32.859,
+       "end": 33.499
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հետ, երկրորդը՝",
+     "start": 33.539,
+     "end": 34.64,
+     "words": [
+      {
+       "w": "հետ,",
+       "start": 33.539,
+       "end": 33.699
+      },
+      {
+       "w": "երկրորդը՝",
+       "start": 34.14,
+       "end": 34.64
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մնացած 21-ի,",
+     "start": 34.82,
+     "end": 35.881,
+     "words": [
+      {
+       "w": "մնացած",
+       "start": 34.82,
+       "end": 35.24
+      },
+      {
+       "w": "21-ի,",
+       "start": 35.32,
+       "end": 35.881
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "և այսպես շարունակ։",
+     "start": 36.261,
+     "end": 37.061,
+     "words": [
+      {
+       "w": "և",
+       "start": 36.261,
+       "end": 36.341
+      },
+      {
+       "w": "այսպես",
+       "start": 36.381,
+       "end": 36.621
+      },
+      {
+       "w": "շարունակ։",
+       "start": 36.641,
+       "end": 37.061
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ստացվում է ուղիղ 253",
+     "start": 37.502,
+     "end": 39.963,
+     "words": [
+      {
+       "w": "Ստացվում",
+       "start": 37.502,
+       "end": 37.942
+      },
+      {
+       "w": "է",
+       "start": 37.982,
+       "end": 38.002
+      },
+      {
+       "w": "ուղիղ",
+       "start": 38.182,
+       "end": 38.482
+      },
+      {
+       "w": "253",
+       "start": 38.642,
+       "end": 39.963
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "զույգ։",
+     "start": 40.043,
+     "end": 40.263,
+     "words": [
+      {
+       "w": "զույգ։",
+       "start": 40.043,
+       "end": 40.263
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Նույն 253 փորձը՝",
+     "start": 40.844,
+     "end": 42.965,
+     "words": [
+      {
+       "w": "Նույն",
+       "start": 40.844,
+       "end": 41.104
+      },
+      {
+       "w": "253",
+       "start": 41.184,
+       "end": 42.525
+      },
+      {
+       "w": "փորձը՝",
+       "start": 42.625,
+       "end": 42.965
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ընդամենը 23 հոգով։",
+     "start": 43.405,
+     "end": 44.806,
+     "words": [
+      {
+       "w": "ընդամենը",
+       "start": 43.405,
+       "end": 43.865
+      },
+      {
+       "w": "23",
+       "start": 43.985,
+       "end": 44.506
+      },
+      {
+       "w": "հոգով։",
+       "start": 44.546,
+       "end": 44.806
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "enter",
+   "text": "Հիմա հաշվենք ճշգրիտ։ Մարդիկ հերթով մտնում են սենյակ։ Որ համընկնում չլինի, երկրորդին մնում է 365 օրից 364-ը, երրորդին՝ 363-ը, չորրորդին՝ 362-ը։ Ազատ օրերը պակասում են, և այս կոտորակներն իրար բազմապատկելիս արդյունքն արագ փոքրանում է։ 23-րդ մարդուց հետո հավանականությունը, որ բոլորի օրերը տարբեր են, իջնում է 49 տոկոսի։ Ուրեմն մնացած 51 տոկոսում գոնե մեկ համընկնում կա։ Սա կոչվում է ծննդյան օրերի պարադոքս։",
+   "screen": "Ծննդյան օրերի պարադոքս",
+   "screen_small": "հաշվարկ՝ 365 օր, բոլոր օրերը հավասար հավանական",
+   "visual": "The showcase, part 2. On «հաշվենք ճշգրիտ» the chords pull back into the heads and the heads slide with small hops into a queue at the bottom left (y 990-1150) beside a door frame. The year grid draws itself in the middle (x 170-1007, y 560-884): 12 month rows of 27 px cells with month initials at the left, 365 cells, all white. A bar draws at the top (x 90-990, y 215-285), all teal, label «բոլորը տարբեր · 100%»; a dashed 50% mark at x 540. On «մտնում են սենյակ» person 1 hops through the door into a day cell (the days come from a seeded draw, seed 509), which turns teal with the head on it. On «364-ը» person 2 enters and a chip «364/365» pops under the bar; on «363-ը» person 3, chip «363/365»; on «362-ը» person 4, chip «362/365»; the chips line up with multiplication signs between them (y 330-410). On «պակասում են» people 5-22 enter in quick succession (0.15 s each), the chip row scrolls left, the teal bar shrinks from its right end and a pink part «կա համընկնում» grows in its place, the percentage ticking down 97 ... 52. On «23-րդ» the last person enters and the teal part stops at «49%». On «51 տոկոսում» the pink part crosses the dashed 50% mark, flashes, and «51%» lands (sfx chime, ringing into the pause). If the seeded draw has a real collision among the 23, show it at the moment it happens: the newcomer lands on an occupied cell, both heads turn pink and the cake icon pops between them; if it has none, nothing is faked. On «ծննդյան օրերի պարադոքս» the screen title writes in at y 440-520; source line at y 905-935.",
+   "pause_after": 1.5,
+   "start": 46.546,
+   "end": 77.405,
+   "words": [
+    {
+     "w": "Հիմա",
+     "start": 46.546,
+     "end": 46.726
+    },
+    {
+     "w": "հաշվենք",
+     "start": 46.786,
+     "end": 47.166
+    },
+    {
+     "w": "ճշգրիտ։",
+     "start": 47.186,
+     "end": 47.627
+    },
+    {
+     "w": "Մարդիկ",
+     "start": 48.307,
+     "end": 48.627
+    },
+    {
+     "w": "հերթով",
+     "start": 48.647,
+     "end": 48.947
+    },
+    {
+     "w": "մտնում",
+     "start": 49.008,
+     "end": 49.308
+    },
+    {
+     "w": "են",
+     "start": 49.328,
+     "end": 49.408
+    },
+    {
+     "w": "սենյակ։",
+     "start": 49.468,
+     "end": 49.788
+    },
+    {
+     "w": "Որ",
+     "start": 50.368,
+     "end": 50.488
+    },
+    {
+     "w": "համընկնում",
+     "start": 50.528,
+     "end": 50.949
+    },
+    {
+     "w": "չլինի,",
+     "start": 51.009,
+     "end": 51.329
+    },
+    {
+     "w": "երկրորդին",
+     "start": 51.669,
+     "end": 52.27
+    },
+    {
+     "w": "մնում",
+     "start": 52.31,
+     "end": 52.53
+    },
+    {
+     "w": "է",
+     "start": 52.55,
+     "end": 52.57
+    },
+    {
+     "w": "365",
+     "start": 52.65,
+     "end": 53.59
+    },
+    {
+     "w": "օրից",
+     "start": 53.61,
+     "end": 53.81
+    },
+    {
+     "w": "364-ը,",
+     "start": 53.871,
+     "end": 54.951
+    },
+    {
+     "w": "երրորդին՝",
+     "start": 55.311,
+     "end": 55.772
+    },
+    {
+     "w": "363-ը,",
+     "start": 55.872,
+     "end": 56.952
+    },
+    {
+     "w": "չորրորդին՝",
+     "start": 57.273,
+     "end": 57.733
+    },
+    {
+     "w": "362-ը։",
+     "start": 57.793,
+     "end": 59.014
+    },
+    {
+     "w": "Ազատ",
+     "start": 59.674,
+     "end": 59.994
+    },
+    {
+     "w": "օրերը",
+     "start": 60.034,
+     "end": 60.314
+    },
+    {
+     "w": "պակասում",
+     "start": 60.375,
+     "end": 60.875
+    },
+    {
+     "w": "են,",
+     "start": 60.915,
+     "end": 60.995
+    },
+    {
+     "w": "և",
+     "start": 61.355,
+     "end": 61.435
+    },
+    {
+     "w": "այս",
+     "start": 61.455,
+     "end": 61.575
+    },
+    {
+     "w": "կոտորակներն",
+     "start": 61.615,
+     "end": 62.196
+    },
+    {
+     "w": "իրար",
+     "start": 62.216,
+     "end": 62.416
+    },
+    {
+     "w": "բազմապատկելիս",
+     "start": 62.456,
+     "end": 63.176
+    },
+    {
+     "w": "արդյունքն",
+     "start": 63.236,
+     "end": 63.657
+    },
+    {
+     "w": "արագ",
+     "start": 63.717,
+     "end": 63.957
+    },
+    {
+     "w": "փոքրանում",
+     "start": 64.017,
+     "end": 64.517
+    },
+    {
+     "w": "է։",
+     "start": 64.557,
+     "end": 64.577
+    },
+    {
+     "w": "23-րդ",
+     "start": 65.217,
+     "end": 65.958
+    },
+    {
+     "w": "մարդուց",
+     "start": 65.998,
+     "end": 66.318
+    },
+    {
+     "w": "հետո",
+     "start": 66.358,
+     "end": 66.558
+    },
+    {
+     "w": "հավանականությունը,",
+     "start": 66.618,
+     "end": 67.339
+    },
+    {
+     "w": "որ",
+     "start": 67.379,
+     "end": 67.479
+    },
+    {
+     "w": "բոլորի",
+     "start": 67.559,
+     "end": 67.919
+    },
+    {
+     "w": "օրերը",
+     "start": 67.979,
+     "end": 68.239
+    },
+    {
+     "w": "տարբեր",
+     "start": 68.279,
+     "end": 68.6
+    },
+    {
+     "w": "են,",
+     "start": 68.64,
+     "end": 68.72
+    },
+    {
+     "w": "իջնում",
+     "start": 68.98,
+     "end": 69.28
+    },
+    {
+     "w": "է",
+     "start": 69.3,
+     "end": 69.32
+    },
+    {
+     "w": "49",
+     "start": 69.42,
+     "end": 70.121
+    },
+    {
+     "w": "տոկոսի։",
+     "start": 70.161,
+     "end": 70.561
+    },
+    {
+     "w": "Ուրեմն",
+     "start": 71.301,
+     "end": 71.541
+    },
+    {
+     "w": "մնացած",
+     "start": 71.581,
+     "end": 71.982
+    },
+    {
+     "w": "51",
+     "start": 72.042,
+     "end": 72.542
+    },
+    {
+     "w": "տոկոսում",
+     "start": 72.582,
+     "end": 73.002
+    },
+    {
+     "w": "գոնե",
+     "start": 73.142,
+     "end": 73.423
+    },
+    {
+     "w": "մեկ",
+     "start": 73.523,
+     "end": 73.703
+    },
+    {
+     "w": "համընկնում",
+     "start": 73.763,
+     "end": 74.223
+    },
+    {
+     "w": "կա։",
+     "start": 74.303,
+     "end": 74.403
+    },
+    {
+     "w": "Սա",
+     "start": 75.104,
+     "end": 75.204
+    },
+    {
+     "w": "կոչվում",
+     "start": 75.304,
+     "end": 75.684
+    },
+    {
+     "w": "է",
+     "start": 75.724,
+     "end": 75.744
+    },
+    {
+     "w": "ծննդյան",
+     "start": 75.824,
+     "end": 76.324
+    },
+    {
+     "w": "օրերի",
+     "start": 76.384,
+     "end": 76.645
+    },
+    {
+     "w": "պարադոքս։",
+     "start": 76.725,
+     "end": 77.225
+    }
+   ],
+   "pages": [
+    {
+     "text": "Հիմա հաշվենք ճշգրիտ։",
+     "start": 46.546,
+     "end": 47.627,
+     "words": [
+      {
+       "w": "Հիմա",
+       "start": 46.546,
+       "end": 46.726
+      },
+      {
+       "w": "հաշվենք",
+       "start": 46.786,
+       "end": 47.166
+      },
+      {
+       "w": "ճշգրիտ։",
+       "start": 47.186,
+       "end": 47.627
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Մարդիկ հերթով մտնում են",
+     "start": 48.307,
+     "end": 49.408,
+     "words": [
+      {
+       "w": "Մարդիկ",
+       "start": 48.307,
+       "end": 48.627
+      },
+      {
+       "w": "հերթով",
+       "start": 48.647,
+       "end": 48.947
+      },
+      {
+       "w": "մտնում",
+       "start": 49.008,
+       "end": 49.308
+      },
+      {
+       "w": "են",
+       "start": 49.328,
+       "end": 49.408
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "սենյակ։",
+     "start": 49.468,
+     "end": 49.788,
+     "words": [
+      {
+       "w": "սենյակ։",
+       "start": 49.468,
+       "end": 49.788
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Որ համընկնում չլինի,",
+     "start": 50.368,
+     "end": 51.329,
+     "words": [
+      {
+       "w": "Որ",
+       "start": 50.368,
+       "end": 50.488
+      },
+      {
+       "w": "համընկնում",
+       "start": 50.528,
+       "end": 50.949
+      },
+      {
+       "w": "չլինի,",
+       "start": 51.009,
+       "end": 51.329
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երկրորդին մնում է 365",
+     "start": 51.669,
+     "end": 53.59,
+     "words": [
+      {
+       "w": "երկրորդին",
+       "start": 51.669,
+       "end": 52.27
+      },
+      {
+       "w": "մնում",
+       "start": 52.31,
+       "end": 52.53
+      },
+      {
+       "w": "է",
+       "start": 52.55,
+       "end": 52.57
+      },
+      {
+       "w": "365",
+       "start": 52.65,
+       "end": 53.59
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "օրից 364-ը,",
+     "start": 53.61,
+     "end": 54.951,
+     "words": [
+      {
+       "w": "օրից",
+       "start": 53.61,
+       "end": 53.81
+      },
+      {
+       "w": "364-ը,",
+       "start": 53.871,
+       "end": 54.951
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երրորդին՝ 363-ը,",
+     "start": 55.311,
+     "end": 56.952,
+     "words": [
+      {
+       "w": "երրորդին՝",
+       "start": 55.311,
+       "end": 55.772
+      },
+      {
+       "w": "363-ը,",
+       "start": 55.872,
+       "end": 56.952
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "չորրորդին՝ 362-ը։",
+     "start": 57.273,
+     "end": 59.014,
+     "words": [
+      {
+       "w": "չորրորդին՝",
+       "start": 57.273,
+       "end": 57.733
+      },
+      {
+       "w": "362-ը։",
+       "start": 57.793,
+       "end": 59.014
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ազատ օրերը պակասում են,",
+     "start": 59.674,
+     "end": 60.995,
+     "words": [
+      {
+       "w": "Ազատ",
+       "start": 59.674,
+       "end": 59.994
+      },
+      {
+       "w": "օրերը",
+       "start": 60.034,
+       "end": 60.314
+      },
+      {
+       "w": "պակասում",
+       "start": 60.375,
+       "end": 60.875
+      },
+      {
+       "w": "են,",
+       "start": 60.915,
+       "end": 60.995
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "և այս կոտորակներն",
+     "start": 61.355,
+     "end": 62.196,
+     "words": [
+      {
+       "w": "և",
+       "start": 61.355,
+       "end": 61.435
+      },
+      {
+       "w": "այս",
+       "start": 61.455,
+       "end": 61.575
+      },
+      {
+       "w": "կոտորակներն",
+       "start": 61.615,
+       "end": 62.196
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իրար բազմապատկելիս",
+     "start": 62.216,
+     "end": 63.176,
+     "words": [
+      {
+       "w": "իրար",
+       "start": 62.216,
+       "end": 62.416
+      },
+      {
+       "w": "բազմապատկելիս",
+       "start": 62.456,
+       "end": 63.176
+      }
+     ],
+     "size": 74
+    },
+    {
+     "text": "արդյունքն արագ",
+     "start": 63.236,
+     "end": 63.957,
+     "words": [
+      {
+       "w": "արդյունքն",
+       "start": 63.236,
+       "end": 63.657
+      },
+      {
+       "w": "արագ",
+       "start": 63.717,
+       "end": 63.957
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "փոքրանում է։",
+     "start": 64.017,
+     "end": 64.577,
+     "words": [
+      {
+       "w": "փոքրանում",
+       "start": 64.017,
+       "end": 64.517
+      },
+      {
+       "w": "է։",
+       "start": 64.557,
+       "end": 64.577
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "23-րդ մարդուց հետո",
+     "start": 65.217,
+     "end": 66.558,
+     "words": [
+      {
+       "w": "23-րդ",
+       "start": 65.217,
+       "end": 65.958
+      },
+      {
+       "w": "մարդուց",
+       "start": 65.998,
+       "end": 66.318
+      },
+      {
+       "w": "հետո",
+       "start": 66.358,
+       "end": 66.558
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հավանականությունը,",
+     "start": 66.618,
+     "end": 67.339,
+     "words": [
+      {
+       "w": "հավանականությունը,",
+       "start": 66.618,
+       "end": 67.339
+      }
+     ],
+     "size": 62
+    },
+    {
+     "text": "որ բոլորի օրերը տարբեր են,",
+     "start": 67.379,
+     "end": 68.72,
+     "words": [
+      {
+       "w": "որ",
+       "start": 67.379,
+       "end": 67.479
+      },
+      {
+       "w": "բոլորի",
+       "start": 67.559,
+       "end": 67.919
+      },
+      {
+       "w": "օրերը",
+       "start": 67.979,
+       "end": 68.239
+      },
+      {
+       "w": "տարբեր",
+       "start": 68.279,
+       "end": 68.6
+      },
+      {
+       "w": "են,",
+       "start": 68.64,
+       "end": 68.72
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իջնում է 49 տոկոսի։",
+     "start": 68.98,
+     "end": 70.561,
+     "words": [
+      {
+       "w": "իջնում",
+       "start": 68.98,
+       "end": 69.28
+      },
+      {
+       "w": "է",
+       "start": 69.3,
+       "end": 69.32
+      },
+      {
+       "w": "49",
+       "start": 69.42,
+       "end": 70.121
+      },
+      {
+       "w": "տոկոսի։",
+       "start": 70.161,
+       "end": 70.561
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ուրեմն մնացած 51 տոկոսում",
+     "start": 71.301,
+     "end": 73.002,
+     "words": [
+      {
+       "w": "Ուրեմն",
+       "start": 71.301,
+       "end": 71.541
+      },
+      {
+       "w": "մնացած",
+       "start": 71.581,
+       "end": 71.982
+      },
+      {
+       "w": "51",
+       "start": 72.042,
+       "end": 72.542
+      },
+      {
+       "w": "տոկոսում",
+       "start": 72.582,
+       "end": 73.002
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "գոնե մեկ համընկնում կա։",
+     "start": 73.142,
+     "end": 74.403,
+     "words": [
+      {
+       "w": "գոնե",
+       "start": 73.142,
+       "end": 73.423
+      },
+      {
+       "w": "մեկ",
+       "start": 73.523,
+       "end": 73.703
+      },
+      {
+       "w": "համընկնում",
+       "start": 73.763,
+       "end": 74.223
+      },
+      {
+       "w": "կա։",
+       "start": 74.303,
+       "end": 74.403
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Սա կոչվում է ծննդյան",
+     "start": 75.104,
+     "end": 76.324,
+     "words": [
+      {
+       "w": "Սա",
+       "start": 75.104,
+       "end": 75.204
+      },
+      {
+       "w": "կոչվում",
+       "start": 75.304,
+       "end": 75.684
+      },
+      {
+       "w": "է",
+       "start": 75.724,
+       "end": 75.744
+      },
+      {
+       "w": "ծննդյան",
+       "start": 75.824,
+       "end": 76.324
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "օրերի պարադոքս։",
+     "start": 76.384,
+     "end": 77.225,
+     "words": [
+      {
+       "w": "օրերի",
+       "start": 76.384,
+       "end": 76.645
+      },
+      {
+       "w": "պարադոքս։",
+       "start": 76.725,
+       "end": 77.225
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "grows",
+   "text": "Մարդիկ ավելանում են մեկ-մեկ, իսկ զույգերը՝ շատ ավելի արագ։ 30 հոգանոց դասարանում արդեն 435 զույգ կա, և հավանականությունը 71 տոկոս է։ 50 հոգու դեպքում՝ 97 տոկոս։ Իսկ 70 հոգու դեպքում համընկնումը գրեթե անխուսափելի է։",
+   "visual": "First frame: the grid with 23 heads and the bar. The grid and queue shrink away into the bottom-left corner; the bar turns upright and becomes the first point of a chart: axes draw themselves (x 110-720, y 330-900; x axis «մարդ» 0-70, y axis «հավանականություն» 0-100%), the curve draws from 0 to 23 and a dot marks «23 · 51%». At the right (x 790-990, baseline y 900) two columns on one scale (1,3 px per unit): teal «մարդ» (30 px tall at 23) and pink «զույգ» (329 px at 253). On «մեկ-մեկ» the teal column ticks up by single steps; on «շատ ավելի արագ» the pink column jumps ahead. On «30 հոգանոց դասարանում» the curve runs on to 30, marker «30 · 71%», seven more heads join a small 6 by 5 class picture under the chart, the pink column grows to 435 (566 px). On «50 հոգու» marker «50 · 97%», the pink column climbs past the top of the frame (1 225 pairs) and keeps going. On «70 հոգու» the curve flattens against the 100% line, marker «70 · 99,9%», the pair counter by the column lands on «2 415 զույգ» while the teal column has only reached 91 px.",
+   "start": 79.025,
+   "end": 96.898,
+   "words": [
+    {
+     "w": "Մարդիկ",
+     "start": 79.085,
+     "end": 79.425
+    },
+    {
+     "w": "ավելանում",
+     "start": 79.485,
+     "end": 79.866
+    },
+    {
+     "w": "են",
+     "start": 79.886,
+     "end": 79.986
+    },
+    {
+     "w": "մեկ-մեկ,",
+     "start": 80.086,
+     "end": 80.526
+    },
+    {
+     "w": "իսկ",
+     "start": 80.786,
+     "end": 80.946
+    },
+    {
+     "w": "զույգերը՝",
+     "start": 81.006,
+     "end": 81.447
+    },
+    {
+     "w": "շատ",
+     "start": 81.707,
+     "end": 81.947
+    },
+    {
+     "w": "ավելի",
+     "start": 82.007,
+     "end": 82.227
+    },
+    {
+     "w": "արագ։",
+     "start": 82.287,
+     "end": 82.508
+    },
+    {
+     "w": "30",
+     "start": 83.088,
+     "end": 83.508
+    },
+    {
+     "w": "հոգանոց",
+     "start": 83.528,
+     "end": 83.889
+    },
+    {
+     "w": "դասարանում",
+     "start": 83.929,
+     "end": 84.449
+    },
+    {
+     "w": "արդեն",
+     "start": 84.509,
+     "end": 84.749
+    },
+    {
+     "w": "435",
+     "start": 84.829,
+     "end": 86.03
+    },
+    {
+     "w": "զույգ",
+     "start": 86.07,
+     "end": 86.27
+    },
+    {
+     "w": "կա,",
+     "start": 86.33,
+     "end": 86.41
+    },
+    {
+     "w": "և",
+     "start": 86.891,
+     "end": 86.991
+    },
+    {
+     "w": "հավանականությունը",
+     "start": 87.051,
+     "end": 87.811
+    },
+    {
+     "w": "71",
+     "start": 88.132,
+     "end": 88.892
+    },
+    {
+     "w": "տոկոս",
+     "start": 88.952,
+     "end": 89.252
+    },
+    {
+     "w": "է։",
+     "start": 89.312,
+     "end": 89.332
+    },
+    {
+     "w": "50",
+     "start": 89.833,
+     "end": 90.213
+    },
+    {
+     "w": "հոգու",
+     "start": 90.253,
+     "end": 90.433
+    },
+    {
+     "w": "դեպքում՝",
+     "start": 90.493,
+     "end": 90.854
+    },
+    {
+     "w": "97",
+     "start": 91.194,
+     "end": 91.954
+    },
+    {
+     "w": "տոկոս։",
+     "start": 92.014,
+     "end": 92.335
+    },
+    {
+     "w": "Իսկ",
+     "start": 92.935,
+     "end": 93.115
+    },
+    {
+     "w": "70",
+     "start": 93.215,
+     "end": 93.796
+    },
+    {
+     "w": "հոգու",
+     "start": 93.836,
+     "end": 94.036
+    },
+    {
+     "w": "դեպքում",
+     "start": 94.076,
+     "end": 94.396
+    },
+    {
+     "w": "համընկնումը",
+     "start": 94.716,
+     "end": 95.257
+    },
+    {
+     "w": "գրեթե",
+     "start": 95.477,
+     "end": 95.817
+    },
+    {
+     "w": "անխուսափելի",
+     "start": 96.037,
+     "end": 96.698
+    },
+    {
+     "w": "է։",
+     "start": 96.758,
+     "end": 96.778
+    }
+   ],
+   "pages": [
+    {
+     "text": "Մարդիկ ավելանում են",
+     "start": 79.085,
+     "end": 79.986,
+     "words": [
+      {
+       "w": "Մարդիկ",
+       "start": 79.085,
+       "end": 79.425
+      },
+      {
+       "w": "ավելանում",
+       "start": 79.485,
+       "end": 79.866
+      },
+      {
+       "w": "են",
+       "start": 79.886,
+       "end": 79.986
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մեկ-մեկ, իսկ զույգերը՝",
+     "start": 80.086,
+     "end": 81.447,
+     "words": [
+      {
+       "w": "մեկ-մեկ,",
+       "start": 80.086,
+       "end": 80.526
+      },
+      {
+       "w": "իսկ",
+       "start": 80.786,
+       "end": 80.946
+      },
+      {
+       "w": "զույգերը՝",
+       "start": 81.006,
+       "end": 81.447
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "շատ ավելի արագ։",
+     "start": 81.707,
+     "end": 82.508,
+     "words": [
+      {
+       "w": "շատ",
+       "start": 81.707,
+       "end": 81.947
+      },
+      {
+       "w": "ավելի",
+       "start": 82.007,
+       "end": 82.227
+      },
+      {
+       "w": "արագ։",
+       "start": 82.287,
+       "end": 82.508
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "30 հոգանոց դասարանում",
+     "start": 83.088,
+     "end": 84.449,
+     "words": [
+      {
+       "w": "30",
+       "start": 83.088,
+       "end": 83.508
+      },
+      {
+       "w": "հոգանոց",
+       "start": 83.528,
+       "end": 83.889
+      },
+      {
+       "w": "դասարանում",
+       "start": 83.929,
+       "end": 84.449
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "արդեն 435 զույգ կա,",
+     "start": 84.509,
+     "end": 86.41,
+     "words": [
+      {
+       "w": "արդեն",
+       "start": 84.509,
+       "end": 84.749
+      },
+      {
+       "w": "435",
+       "start": 84.829,
+       "end": 86.03
+      },
+      {
+       "w": "զույգ",
+       "start": 86.07,
+       "end": 86.27
+      },
+      {
+       "w": "կա,",
+       "start": 86.33,
+       "end": 86.41
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "և հավանականությունը",
+     "start": 86.891,
+     "end": 87.811,
+     "words": [
+      {
+       "w": "և",
+       "start": 86.891,
+       "end": 86.991
+      },
+      {
+       "w": "հավանականությունը",
+       "start": 87.051,
+       "end": 87.811
+      }
+     ],
+     "size": 62
+    },
+    {
+     "text": "71 տոկոս է։",
+     "start": 88.132,
+     "end": 89.332,
+     "words": [
+      {
+       "w": "71",
+       "start": 88.132,
+       "end": 88.892
+      },
+      {
+       "w": "տոկոս",
+       "start": 88.952,
+       "end": 89.252
+      },
+      {
+       "w": "է։",
+       "start": 89.312,
+       "end": 89.332
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "50 հոգու դեպքում՝",
+     "start": 89.833,
+     "end": 90.854,
+     "words": [
+      {
+       "w": "50",
+       "start": 89.833,
+       "end": 90.213
+      },
+      {
+       "w": "հոգու",
+       "start": 90.253,
+       "end": 90.433
+      },
+      {
+       "w": "դեպքում՝",
+       "start": 90.493,
+       "end": 90.854
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "97 տոկոս։",
+     "start": 91.194,
+     "end": 92.335,
+     "words": [
+      {
+       "w": "97",
+       "start": 91.194,
+       "end": 91.954
+      },
+      {
+       "w": "տոկոս։",
+       "start": 92.014,
+       "end": 92.335
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Իսկ 70 հոգու դեպքում",
+     "start": 92.935,
+     "end": 94.396,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 92.935,
+       "end": 93.115
+      },
+      {
+       "w": "70",
+       "start": 93.215,
+       "end": 93.796
+      },
+      {
+       "w": "հոգու",
+       "start": 93.836,
+       "end": 94.036
+      },
+      {
+       "w": "դեպքում",
+       "start": 94.076,
+       "end": 94.396
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "համընկնումը գրեթե",
+     "start": 94.716,
+     "end": 95.817,
+     "words": [
+      {
+       "w": "համընկնումը",
+       "start": 94.716,
+       "end": 95.257
+      },
+      {
+       "w": "գրեթե",
+       "start": 95.477,
+       "end": 95.817
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "անխուսափելի է։",
+     "start": 96.037,
+     "end": 96.778,
+     "words": [
+      {
+       "w": "անխուսափելի",
+       "start": 96.037,
+       "end": 96.698
+      },
+      {
+       "w": "է։",
+       "start": 96.758,
+       "end": 96.778
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "football",
+   "text": "Իսկ իրականո՞ւմ։ Ռուսաստանում անցկացված ֆուտբոլի աշխարհի առաջնությանը մասնակցում էր 32 հավաքական՝ ամեն մեկում 23 ֆուտբոլիստ։ Նույն օրը ծնված խաղացողներ կային ուղիղ 16 հավաքականում՝ կեսում։ Ճիշտ է, դրանցից մեկում նրանք երկվորյակ եղբայրներ էին։",
+   "screen_small": "Աշխարհի առաջնություն, 2018 · հայտացուցակների հաշվարկ",
+   "visual": "Camera zooms out and pans right off the chart (sfx whoosh mid) onto a mint board (x 60-1020, y 360-1000) with 32 white football shirts in 8 columns by 4 rows (the eight groups as columns), a small «23» on each. On «32 հավաքական» the shirts pop in column by column. On «23 ֆուտբոլիստ» one shirt opens into its 23 dots (the ring from the hook, tiny) and closes again. On «Նույն օրը ծնված» the squads that really had a shared birthday flip to pink with a small cake, in reading order, 0.12 s apart (sfx swish on the first flip), a counter above the board ticking «0 / 32» upward. The pink ones are, by column: 1 of 4, 4 of 4, 3 of 4, 2, 2, 2, 1, 1 (the exact list is in PLAN.md). On «ուղիղ 16» the counter lands on «16 / 32» (sfx ding at the end). On «կեսում» the 16 pink shirts slide to the left half of the board and the 16 white ones to the right: two equal blocks; a chip under the board gives one real pair: «Պորտուգալիա՝ Ռոնալդուն և թիմակիցը, 5 փետրվարի». On «երկվորյակ եղբայրներ» one pink shirt (Russia, column 1) opens and two identical heads lean out and wave; chip «Ռուսաստան՝ երկվորյակներ, 17 հոկտեմբերի». Source line at y 1040-1070. Hold through the 1 s pause.",
+   "pause_after": 1,
+   "start": 97.018,
+   "end": 112.96,
+   "words": [
+    {
+     "w": "Իսկ",
+     "start": 97.058,
+     "end": 97.258
+    },
+    {
+     "w": "իրականո՞ւմ։",
+     "start": 97.318,
+     "end": 97.819
+    },
+    {
+     "w": "Ռուսաստանում",
+     "start": 98.46,
+     "end": 98.981
+    },
+    {
+     "w": "անցկացված",
+     "start": 99.021,
+     "end": 99.501
+    },
+    {
+     "w": "ֆուտբոլի",
+     "start": 99.562,
+     "end": 99.942
+    },
+    {
+     "w": "աշխարհի",
+     "start": 100.082,
+     "end": 100.403
+    },
+    {
+     "w": "առաջնությանը",
+     "start": 100.463,
+     "end": 101.044
+    },
+    {
+     "w": "մասնակցում",
+     "start": 101.084,
+     "end": 101.624
+    },
+    {
+     "w": "էր",
+     "start": 101.644,
+     "end": 101.724
+    },
+    {
+     "w": "32",
+     "start": 101.785,
+     "end": 102.365
+    },
+    {
+     "w": "հավաքական՝",
+     "start": 102.425,
+     "end": 102.926
+    },
+    {
+     "w": "ամեն",
+     "start": 103.307,
+     "end": 103.527
+    },
+    {
+     "w": "մեկում",
+     "start": 103.567,
+     "end": 103.827
+    },
+    {
+     "w": "23",
+     "start": 103.948,
+     "end": 104.448
+    },
+    {
+     "w": "ֆուտբոլիստ։",
+     "start": 104.508,
+     "end": 105.009
+    },
+    {
+     "w": "Նույն",
+     "start": 105.43,
+     "end": 105.67
+    },
+    {
+     "w": "օրը",
+     "start": 105.85,
+     "end": 106.01
+    },
+    {
+     "w": "ծնված",
+     "start": 106.07,
+     "end": 106.411
+    },
+    {
+     "w": "խաղացողներ",
+     "start": 106.451,
+     "end": 107.012
+    },
+    {
+     "w": "կային",
+     "start": 107.072,
+     "end": 107.292
+    },
+    {
+     "w": "ուղիղ",
+     "start": 107.432,
+     "end": 107.733
+    },
+    {
+     "w": "16",
+     "start": 107.813,
+     "end": 108.374
+    },
+    {
+     "w": "հավաքականում՝",
+     "start": 108.434,
+     "end": 109.055
+    },
+    {
+     "w": "կեսում։",
+     "start": 109.335,
+     "end": 109.655
+    },
+    {
+     "w": "Ճիշտ",
+     "start": 109.936,
+     "end": 110.156
+    },
+    {
+     "w": "է,",
+     "start": 110.196,
+     "end": 110.216
+    },
+    {
+     "w": "դրանցից",
+     "start": 110.336,
+     "end": 110.777
+    },
+    {
+     "w": "մեկում",
+     "start": 110.857,
+     "end": 111.158
+    },
+    {
+     "w": "նրանք",
+     "start": 111.218,
+     "end": 111.498
+    },
+    {
+     "w": "երկվորյակ",
+     "start": 111.638,
+     "end": 112.159
+    },
+    {
+     "w": "եղբայրներ",
+     "start": 112.179,
+     "end": 112.66
+    },
+    {
+     "w": "էին։",
+     "start": 112.7,
+     "end": 112.88
+    }
+   ],
+   "pages": [
+    {
+     "text": "Իսկ իրականո՞ւմ։",
+     "start": 97.058,
+     "end": 97.819,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 97.058,
+       "end": 97.258
+      },
+      {
+       "w": "իրականո՞ւմ։",
+       "start": 97.318,
+       "end": 97.819
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ռուսաստանում անցկացված",
+     "start": 98.46,
+     "end": 99.501,
+     "words": [
+      {
+       "w": "Ռուսաստանում",
+       "start": 98.46,
+       "end": 98.981
+      },
+      {
+       "w": "անցկացված",
+       "start": 99.021,
+       "end": 99.501
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ֆուտբոլի աշխարհի",
+     "start": 99.562,
+     "end": 100.403,
+     "words": [
+      {
+       "w": "ֆուտբոլի",
+       "start": 99.562,
+       "end": 99.942
+      },
+      {
+       "w": "աշխարհի",
+       "start": 100.082,
+       "end": 100.403
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "առաջնությանը մասնակցում էր",
+     "start": 100.463,
+     "end": 101.724,
+     "words": [
+      {
+       "w": "առաջնությանը",
+       "start": 100.463,
+       "end": 101.044
+      },
+      {
+       "w": "մասնակցում",
+       "start": 101.084,
+       "end": 101.624
+      },
+      {
+       "w": "էր",
+       "start": 101.644,
+       "end": 101.724
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "32 հավաքական՝",
+     "start": 101.785,
+     "end": 102.926,
+     "words": [
+      {
+       "w": "32",
+       "start": 101.785,
+       "end": 102.365
+      },
+      {
+       "w": "հավաքական՝",
+       "start": 102.425,
+       "end": 102.926
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ամեն մեկում 23 ֆուտբոլիստ։",
+     "start": 103.307,
+     "end": 105.009,
+     "words": [
+      {
+       "w": "ամեն",
+       "start": 103.307,
+       "end": 103.527
+      },
+      {
+       "w": "մեկում",
+       "start": 103.567,
+       "end": 103.827
+      },
+      {
+       "w": "23",
+       "start": 103.948,
+       "end": 104.448
+      },
+      {
+       "w": "ֆուտբոլիստ։",
+       "start": 104.508,
+       "end": 105.009
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Նույն օրը ծնված խաղացողներ",
+     "start": 105.43,
+     "end": 107.012,
+     "words": [
+      {
+       "w": "Նույն",
+       "start": 105.43,
+       "end": 105.67
+      },
+      {
+       "w": "օրը",
+       "start": 105.85,
+       "end": 106.01
+      },
+      {
+       "w": "ծնված",
+       "start": 106.07,
+       "end": 106.411
+      },
+      {
+       "w": "խաղացողներ",
+       "start": 106.451,
+       "end": 107.012
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կային ուղիղ 16 հավաքականում՝",
+     "start": 107.072,
+     "end": 109.055,
+     "words": [
+      {
+       "w": "կային",
+       "start": 107.072,
+       "end": 107.292
+      },
+      {
+       "w": "ուղիղ",
+       "start": 107.432,
+       "end": 107.733
+      },
+      {
+       "w": "16",
+       "start": 107.813,
+       "end": 108.374
+      },
+      {
+       "w": "հավաքականում՝",
+       "start": 108.434,
+       "end": 109.055
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կեսում։ Ճիշտ է,",
+     "start": 109.335,
+     "end": 110.216,
+     "words": [
+      {
+       "w": "կեսում։",
+       "start": 109.335,
+       "end": 109.655
+      },
+      {
+       "w": "Ճիշտ",
+       "start": 109.936,
+       "end": 110.156
+      },
+      {
+       "w": "է,",
+       "start": 110.196,
+       "end": 110.216
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դրանցից մեկում նրանք",
+     "start": 110.336,
+     "end": 111.498,
+     "words": [
+      {
+       "w": "դրանցից",
+       "start": 110.336,
+       "end": 110.777
+      },
+      {
+       "w": "մեկում",
+       "start": 110.857,
+       "end": 111.158
+      },
+      {
+       "w": "նրանք",
+       "start": 111.218,
+       "end": 111.498
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երկվորյակ եղբայրներ էին։",
+     "start": 111.638,
+     "end": 112.88,
+     "words": [
+      {
+       "w": "երկվորյակ",
+       "start": 111.638,
+       "end": 112.159
+      },
+      {
+       "w": "եղբայրներ",
+       "start": 112.179,
+       "end": 112.66
+      },
+      {
+       "w": "էին։",
+       "start": 112.7,
+       "end": 112.88
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "honest",
+   "text": "Հաշվելիս ենթադրեցինք, որ տարվա բոլոր օրերը հավասար հավանական են։ Իրականում տարվա որոշ օրերին ավելի շատ երեխա է ծնվում, բայց դա համընկնումը միայն մի փոքր ավելի հավանական է դարձնում։",
+   "screen_small": "Berresford, 1980 · Նյու Յորք նահանգ, 1977 թ. ծնունդներ",
+   "visual": "First frame: the two blocks of shirts. The board shrinks to the top right corner and the year grid from the enter beat grows back to the centre (x 170-1007, y 470-794), every cell the same mint: «բոլոր օրերը հավասար». On «Իրականում» the cells take uneven tints in a weekly rhythm: every seventh day lighter, the weekdays between them darker (the pattern of the New York 1977 births, where Sundays had the fewest; drawn schematically and tagged «սխեմա»). Under the grid the bar from the enter beat (x 90-990, y 850-920) with its pink part at «50,7%». On «մի փոքր ավելի» the pink edge moves right by 3 px to «51,0%»; a round lens (zoom bubble, 4x) rides on the edge so the step can be seen, the old edge kept as a dashed ghost line. Source line at y 960-990.",
+   "start": 114.08,
+   "end": 126.097,
+   "words": [
+    {
+     "w": "Հաշվելիս",
+     "start": 114.08,
+     "end": 114.561
+    },
+    {
+     "w": "ենթադրեցինք,",
+     "start": 114.621,
+     "end": 115.362
+    },
+    {
+     "w": "որ",
+     "start": 115.442,
+     "end": 115.562
+    },
+    {
+     "w": "տարվա",
+     "start": 115.642,
+     "end": 115.943
+    },
+    {
+     "w": "բոլոր",
+     "start": 116.063,
+     "end": 116.483
+    },
+    {
+     "w": "օրերը",
+     "start": 116.624,
+     "end": 116.904
+    },
+    {
+     "w": "հավասար",
+     "start": 116.964,
+     "end": 117.425
+    },
+    {
+     "w": "հավանական",
+     "start": 117.465,
+     "end": 118.046
+    },
+    {
+     "w": "են։",
+     "start": 118.086,
+     "end": 118.186
+    },
+    {
+     "w": "Իրականում",
+     "start": 118.927,
+     "end": 119.347
+    },
+    {
+     "w": "տարվա",
+     "start": 119.388,
+     "end": 119.688
+    },
+    {
+     "w": "որոշ",
+     "start": 119.828,
+     "end": 120.189
+    },
+    {
+     "w": "օրերին",
+     "start": 120.229,
+     "end": 120.569
+    },
+    {
+     "w": "ավելի",
+     "start": 120.709,
+     "end": 120.95
+    },
+    {
+     "w": "շատ",
+     "start": 121.01,
+     "end": 121.17
+    },
+    {
+     "w": "երեխա",
+     "start": 121.23,
+     "end": 121.571
+    },
+    {
+     "w": "է",
+     "start": 121.671,
+     "end": 121.691
+    },
+    {
+     "w": "ծնվում,",
+     "start": 121.751,
+     "end": 122.091
+    },
+    {
+     "w": "բայց",
+     "start": 122.492,
+     "end": 122.672
+    },
+    {
+     "w": "դա",
+     "start": 122.772,
+     "end": 122.872
+    },
+    {
+     "w": "համընկնումը",
+     "start": 123.013,
+     "end": 123.533
+    },
+    {
+     "w": "միայն",
+     "start": 123.573,
+     "end": 123.854
+    },
+    {
+     "w": "մի",
+     "start": 123.974,
+     "end": 124.054
+    },
+    {
+     "w": "փոքր",
+     "start": 124.134,
+     "end": 124.415
+    },
+    {
+     "w": "ավելի",
+     "start": 124.575,
+     "end": 124.835
+    },
+    {
+     "w": "հավանական",
+     "start": 124.895,
+     "end": 125.436
+    },
+    {
+     "w": "է",
+     "start": 125.476,
+     "end": 125.496
+    },
+    {
+     "w": "դարձնում։",
+     "start": 125.536,
+     "end": 126.017
+    }
+   ],
+   "pages": [
+    {
+     "text": "Հաշվելիս ենթադրեցինք,",
+     "start": 114.08,
+     "end": 115.362,
+     "words": [
+      {
+       "w": "Հաշվելիս",
+       "start": 114.08,
+       "end": 114.561
+      },
+      {
+       "w": "ենթադրեցինք,",
+       "start": 114.621,
+       "end": 115.362
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որ տարվա բոլոր օրերը",
+     "start": 115.442,
+     "end": 116.904,
+     "words": [
+      {
+       "w": "որ",
+       "start": 115.442,
+       "end": 115.562
+      },
+      {
+       "w": "տարվա",
+       "start": 115.642,
+       "end": 115.943
+      },
+      {
+       "w": "բոլոր",
+       "start": 116.063,
+       "end": 116.483
+      },
+      {
+       "w": "օրերը",
+       "start": 116.624,
+       "end": 116.904
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հավասար հավանական են։",
+     "start": 116.964,
+     "end": 118.186,
+     "words": [
+      {
+       "w": "հավասար",
+       "start": 116.964,
+       "end": 117.425
+      },
+      {
+       "w": "հավանական",
+       "start": 117.465,
+       "end": 118.046
+      },
+      {
+       "w": "են։",
+       "start": 118.086,
+       "end": 118.186
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Իրականում տարվա որոշ",
+     "start": 118.927,
+     "end": 120.189,
+     "words": [
+      {
+       "w": "Իրականում",
+       "start": 118.927,
+       "end": 119.347
+      },
+      {
+       "w": "տարվա",
+       "start": 119.388,
+       "end": 119.688
+      },
+      {
+       "w": "որոշ",
+       "start": 119.828,
+       "end": 120.189
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "օրերին ավելի շատ երեխա է",
+     "start": 120.229,
+     "end": 121.691,
+     "words": [
+      {
+       "w": "օրերին",
+       "start": 120.229,
+       "end": 120.569
+      },
+      {
+       "w": "ավելի",
+       "start": 120.709,
+       "end": 120.95
+      },
+      {
+       "w": "շատ",
+       "start": 121.01,
+       "end": 121.17
+      },
+      {
+       "w": "երեխա",
+       "start": 121.23,
+       "end": 121.571
+      },
+      {
+       "w": "է",
+       "start": 121.671,
+       "end": 121.691
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ծնվում, բայց դա համընկնումը",
+     "start": 121.751,
+     "end": 123.533,
+     "words": [
+      {
+       "w": "ծնվում,",
+       "start": 121.751,
+       "end": 122.091
+      },
+      {
+       "w": "բայց",
+       "start": 122.492,
+       "end": 122.672
+      },
+      {
+       "w": "դա",
+       "start": 122.772,
+       "end": 122.872
+      },
+      {
+       "w": "համընկնումը",
+       "start": 123.013,
+       "end": 123.533
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "միայն մի փոքր ավելի",
+     "start": 123.573,
+     "end": 124.835,
+     "words": [
+      {
+       "w": "միայն",
+       "start": 123.573,
+       "end": 123.854
+      },
+      {
+       "w": "մի",
+       "start": 123.974,
+       "end": 124.054
+      },
+      {
+       "w": "փոքր",
+       "start": 124.134,
+       "end": 124.415
+      },
+      {
+       "w": "ավելի",
+       "start": 124.575,
+       "end": 124.835
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հավանական է դարձնում։",
+     "start": 124.895,
+     "end": 126.017,
+     "words": [
+      {
+       "w": "հավանական",
+       "start": 124.895,
+       "end": 125.436
+      },
+      {
+       "w": "է",
+       "start": 125.476,
+       "end": 125.496
+      },
+      {
+       "w": "դարձնում։",
+       "start": 125.536,
+       "end": 126.017
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "takeaway",
+   "text": "Հաջորդ անգամ, երբ 23 հոգի հավաքվեք, հարցրու բոլորի ծննդյան օրը։ Զուգադիպությունը հազվադեպ չէ, երբ զույգերը շատ են։",
+   "screen": "Զուգադիպությունը հազվադեպ չէ, երբ զույգերը շատ են",
+   "visual": "Camera pulls back (sfx whoosh mid) and the grid's 23 heads jump out of their cells into the ring of frame 0 (centre (540, 700), radius 310). On «հարցրու» speech bubbles with dates pop over six heads one after another; two of them show the same date and those two heads turn to each other. On «Զուգադիպությունը» the screen line writes in at y 185-330 (two lines) where the hook title was. On «զույգերը շատ են» the web of 253 chords draws again behind the heads in 1 s, the chord between the two same-date heads in pink with the cake. Last frame holds still. After the end card starts (T.end_card + 0.2) the web fades back to the single pink chord and the hook title returns: frame 0.",
+   "start": 126.217,
+   "end": 133.584,
+   "words": [
+    {
+     "w": "Հաջորդ",
+     "start": 126.237,
+     "end": 126.577
+    },
+    {
+     "w": "անգամ,",
+     "start": 126.617,
+     "end": 126.898
+    },
+    {
+     "w": "երբ",
+     "start": 126.958,
+     "end": 127.118
+    },
+    {
+     "w": "23",
+     "start": 127.178,
+     "end": 127.698
+    },
+    {
+     "w": "հոգի",
+     "start": 127.738,
+     "end": 127.939
+    },
+    {
+     "w": "հավաքվեք,",
+     "start": 127.999,
+     "end": 128.479
+    },
+    {
+     "w": "հարցրու",
+     "start": 128.799,
+     "end": 129.2
+    },
+    {
+     "w": "բոլորի",
+     "start": 129.34,
+     "end": 129.78
+    },
+    {
+     "w": "ծննդյան",
+     "start": 129.84,
+     "end": 130.341
+    },
+    {
+     "w": "օրը։",
+     "start": 130.381,
+     "end": 130.541
+    },
+    {
+     "w": "Զուգադիպությունը",
+     "start": 130.982,
+     "end": 131.702
+    },
+    {
+     "w": "հազվադեպ",
+     "start": 131.742,
+     "end": 132.223
+    },
+    {
+     "w": "չէ,",
+     "start": 132.283,
+     "end": 132.403
+    },
+    {
+     "w": "երբ",
+     "start": 132.463,
+     "end": 132.643
+    },
+    {
+     "w": "զույգերը",
+     "start": 132.683,
+     "end": 133.064
+    },
+    {
+     "w": "շատ",
+     "start": 133.144,
+     "end": 133.324
+    },
+    {
+     "w": "են։",
+     "start": 133.384,
+     "end": 133.464
+    }
+   ],
+   "pages": [
+    {
+     "text": "Հաջորդ անգամ,",
+     "start": 126.237,
+     "end": 126.898,
+     "words": [
+      {
+       "w": "Հաջորդ",
+       "start": 126.237,
+       "end": 126.577
+      },
+      {
+       "w": "անգամ,",
+       "start": 126.617,
+       "end": 126.898
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երբ 23 հոգի հավաքվեք,",
+     "start": 126.958,
+     "end": 128.479,
+     "words": [
+      {
+       "w": "երբ",
+       "start": 126.958,
+       "end": 127.118
+      },
+      {
+       "w": "23",
+       "start": 127.178,
+       "end": 127.698
+      },
+      {
+       "w": "հոգի",
+       "start": 127.738,
+       "end": 127.939
+      },
+      {
+       "w": "հավաքվեք,",
+       "start": 127.999,
+       "end": 128.479
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հարցրու բոլորի ծննդյան օրը։",
+     "start": 128.799,
+     "end": 130.541,
+     "words": [
+      {
+       "w": "հարցրու",
+       "start": 128.799,
+       "end": 129.2
+      },
+      {
+       "w": "բոլորի",
+       "start": 129.34,
+       "end": 129.78
+      },
+      {
+       "w": "ծննդյան",
+       "start": 129.84,
+       "end": 130.341
+      },
+      {
+       "w": "օրը։",
+       "start": 130.381,
+       "end": 130.541
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Զուգադիպությունը",
+     "start": 130.982,
+     "end": 131.702,
+     "words": [
+      {
+       "w": "Զուգադիպությունը",
+       "start": 130.982,
+       "end": 131.702
+      }
+     ],
+     "size": 70
+    },
+    {
+     "text": "հազվադեպ չէ,",
+     "start": 131.742,
+     "end": 132.403,
+     "words": [
+      {
+       "w": "հազվադեպ",
+       "start": 131.742,
+       "end": 132.223
+      },
+      {
+       "w": "չէ,",
+       "start": 132.283,
+       "end": 132.403
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երբ զույգերը շատ են։",
+     "start": 132.463,
+     "end": 133.464,
+     "words": [
+      {
+       "w": "երբ",
+       "start": 132.463,
+       "end": 132.643
+      },
+      {
+       "w": "զույգերը",
+       "start": 132.683,
+       "end": 133.064
+      },
+      {
+       "w": "շատ",
+       "start": 133.144,
+       "end": 133.324
+      },
+      {
+       "w": "են։",
+       "start": 133.384,
+       "end": 133.464
+      }
+     ],
+     "size": 80
+    }
+   ]
+  }
+ ],
+ "duration": 133.704,
+ "warnings": {
+  "short_pages": []
+ },
+ "build": {
+  "id": "20261206-235711-97ac159b",
+  "script_sha": "733879f850fab4687f52357ff0c6c54df2f7049d36b63580b3af2958becdd8f1",
+  "manifest_sha": "94ef58c4bbfbdf3b6268ef08aeb395515c5b4974fe116b20b88880470526213c",
+  "audio_sha": "97ac159b4dc4402c61a1f134e6f640b7f2764415a9102a881cd3ea66e47a40ca",
+  "loudness": {
+   "target_lufs": -17.0,
+   "limit_dbfs": -1.0,
+   "gains_db": {
+    "hook": 0.5,
+    "yourself": 2.0,
+    "pairs": 0.3,
+    "enter": 1.0,
+    "grows": 1.2,
+    "football": 1.2,
+    "honest": 1.8,
+    "takeaway": -0.1
+   }
+  },
+  "aligned": {
+   "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
+   "at": "2026-12-06T23:58:33"
+  }
+ }
+}

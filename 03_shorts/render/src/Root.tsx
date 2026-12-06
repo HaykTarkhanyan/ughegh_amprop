@@ -59,5 +59,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="GpsEinstein" component={ManimShort} durationInFrames={MANIM_SHORTS.gps_einstein.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "gps_einstein" as const }} />
     <Composition id="Microwave" component={ManimShort} durationInFrames={MANIM_SHORTS.microwave.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "microwave" as const }} />
     <Composition id="Qwerty" component={ManimShort} durationInFrames={MANIM_SHORTS.qwerty.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "qwerty" as const }} />
+    <Composition id="Shazam" component={ManimShort} durationInFrames={MANIM_SHORTS.shazam.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "shazam" as const }} />
+    <Composition id="BirthdayParadox" component={ManimShort} durationInFrames={MANIM_SHORTS.birthday_paradox.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "birthday_paradox" as const }} />
+    <Composition id="SeasonsTilt" component={ManimShort} durationInFrames={MANIM_SHORTS.seasons_tilt.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "seasons_tilt" as const }} />
   </>
 );

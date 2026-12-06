@@ -80,6 +80,15 @@ The scene marks them where it animates; Remotion plays them (`render/src/series/
   every full run writes it too), then `uv run python publish.py <short> --cues`, then a Remotion draft. `publish.py
   --preview` also hands the cues over, and refuses when they are missing or were made for another timeline.
 
+## Characters and scenes (Hayk, 2026-12-06: "real animation", tried first on Monty Hall v3)
+
+`characters.py` has a jointed cartoon `Person` in the paper look (poses that blend joint by joint: stand, point,
+present, mic, think, shrug, cheer, lean, ...; brows and mouth change; idle breathing; walk) and outfits; read it and
+`scenes/monty_hall.py` (the game-show stage, push-in from the stage to the diagram, pull-out at the payoff) before
+using people or a setting. Make people big enough to read on a phone (Monty Hall's ~330 px were too small; give the
+key moment a closer framing). Add poses or outfits only in your own scene file (subclass or helper there) unless
+the lead says you own `characters.py`.
+
 ## Hand-drawn wobble (being tested on Monty Hall)
 
 `BOIL = True` on the scene class (or `SHORTS_BOIL=1`) makes every drawing wobble like the Remotion paper look

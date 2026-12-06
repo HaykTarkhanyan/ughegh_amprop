@@ -1,0 +1,3095 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "layout": "portrait_v2",
+ "narrator": "gemini-tts",
+ "voice": "Sadaltager",
+ "model": "gemini-3.8-flash-tts",
+ "audio": "narration_20261207-000014-b5c67926.wav",
+ "beats": [
+  {
+   "key": "hook",
+   "text": "Ե՞րբ է Երկիրն Արեգակին ամենամոտը՝ հուլիսի՞ն, թե՞ հունվարին։",
+   "visual": "Frame 0 (thumbnail): the question as a two-line title at y 185-330, «Ե՞րբ ենք Արեգակին» / «ամենամոտը» (second line on a yellow highlighter bar). In the middle the Sun (yellow disc, radius 70, short rays, at (540, 660)) and Earth's orbit seen at a slant as one thin ink ellipse (860 by 340 px). Two Earths sit on it (radius 46, mint sea, white land, each with a tilted axis rod): the left one labelled «հուլիս», the right one «հունվար», each with a question mark chip. Bottom strip y 980-1170: left a small sunny beach umbrella under «հուլիս», right a snowman under «հունվար». Moves: the Sun's rays turn slowly all through the video. On «հուլիսի՞ն» the left Earth bobs and a dashed line from it to the Sun blinks; on «հունվարին» the right one does the same. In the 1.5 s pause the two question mark chips tick alternately (the viewer picks one).",
+   "pause_after": 1.5,
+   "start": 0.0,
+   "end": 4.106,
+   "words": [
+    {
+     "w": "Ե՞րբ",
+     "start": 0.08,
+     "end": 0.34
+    },
+    {
+     "w": "է",
+     "start": 0.401,
+     "end": 0.421
+    },
+    {
+     "w": "Երկիրն",
+     "start": 0.501,
+     "end": 0.981
+    },
+    {
+     "w": "Արեգակին",
+     "start": 1.021,
+     "end": 1.542
+    },
+    {
+     "w": "ամենամոտը՝",
+     "start": 1.702,
+     "end": 2.323
+    },
+    {
+     "w": "հուլիսի՞ն,",
+     "start": 2.624,
+     "end": 3.105
+    },
+    {
+     "w": "թե՞",
+     "start": 3.345,
+     "end": 3.445
+    },
+    {
+     "w": "հունվարին։",
+     "start": 3.505,
+     "end": 3.986
+    }
+   ],
+   "pages": [
+    {
+     "text": "Ե՞րբ է Երկիրն Արեգակին",
+     "start": 0.08,
+     "end": 1.542,
+     "words": [
+      {
+       "w": "Ե՞րբ",
+       "start": 0.08,
+       "end": 0.34
+      },
+      {
+       "w": "է",
+       "start": 0.401,
+       "end": 0.421
+      },
+      {
+       "w": "Երկիրն",
+       "start": 0.501,
+       "end": 0.981
+      },
+      {
+       "w": "Արեգակին",
+       "start": 1.021,
+       "end": 1.542
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ամենամոտը՝ հուլիսի՞ն,",
+     "start": 1.702,
+     "end": 3.105,
+     "words": [
+      {
+       "w": "ամենամոտը՝",
+       "start": 1.702,
+       "end": 2.323
+      },
+      {
+       "w": "հուլիսի՞ն,",
+       "start": 2.624,
+       "end": 3.105
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "թե՞ հունվարին։",
+     "start": 3.345,
+     "end": 3.986,
+     "words": [
+      {
+       "w": "թե՞",
+       "start": 3.345,
+       "end": 3.445
+      },
+      {
+       "w": "հունվարին։",
+       "start": 3.505,
+       "end": 3.986
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "answer",
+   "text": "Հունվարի սկզբին։ Հենց այն ժամանակ, երբ Երևանում ձմեռ է։ Ուրեմն ամառն Արեգակին մոտ լինելուց չէ։",
+   "screen_small": "USNO՝ 3 հունվարի 2027",
+   "visual": "First frame: the two Earths with their question chips. On «Հունվարի սկզբին» the right Earth gets a pink ring, its chip flips to «3 հունվարի» with a check mark (sfx ding at the end); the left chip flips to «5 հուլիսի» and dims; the snowman at the bottom right waves, the beach umbrella folds. Source line at y 352. On «Երևանում ձմեռ է» camera pushes in on the January Earth (frame scale 1 -> 0.5, sfx whoosh mid) to a pin on it labelled «Երևան»; a round vignette opens beside the globe: a cartoon person in a hat and scarf, shivering, snowflakes falling past, Ararat's two peaks behind (own drawing). On «մոտ լինելուց չէ» a thought bubble over the person shows the wrong idea, a big Sun right next to a small Earth with a beach umbrella, drawn dashed; a cross mark stamps onto it (sfx thud).",
+   "start": 5.726,
+   "end": 12.411,
+   "words": [
+    {
+     "w": "Հունվարի",
+     "start": 5.766,
+     "end": 6.166
+    },
+    {
+     "w": "սկզբին։",
+     "start": 6.226,
+     "end": 6.687
+    },
+    {
+     "w": "Հենց",
+     "start": 7.287,
+     "end": 7.467
+    },
+    {
+     "w": "այն",
+     "start": 7.547,
+     "end": 7.667
+    },
+    {
+     "w": "ժամանակ,",
+     "start": 7.707,
+     "end": 8.108
+    },
+    {
+     "w": "երբ",
+     "start": 8.148,
+     "end": 8.328
+    },
+    {
+     "w": "Երևանում",
+     "start": 8.368,
+     "end": 8.808
+    },
+    {
+     "w": "ձմեռ",
+     "start": 8.868,
+     "end": 9.209
+    },
+    {
+     "w": "է։",
+     "start": 9.269,
+     "end": 9.289
+    },
+    {
+     "w": "Ուրեմն",
+     "start": 10.049,
+     "end": 10.309
+    },
+    {
+     "w": "ամառն",
+     "start": 10.53,
+     "end": 10.87
+    },
+    {
+     "w": "Արեգակին",
+     "start": 10.91,
+     "end": 11.41
+    },
+    {
+     "w": "մոտ",
+     "start": 11.45,
+     "end": 11.61
+    },
+    {
+     "w": "լինելուց",
+     "start": 11.65,
+     "end": 12.051
+    },
+    {
+     "w": "չէ։",
+     "start": 12.131,
+     "end": 12.251
+    }
+   ],
+   "pages": [
+    {
+     "text": "Հունվարի սկզբին։",
+     "start": 5.766,
+     "end": 6.687,
+     "words": [
+      {
+       "w": "Հունվարի",
+       "start": 5.766,
+       "end": 6.166
+      },
+      {
+       "w": "սկզբին։",
+       "start": 6.226,
+       "end": 6.687
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հենց այն ժամանակ,",
+     "start": 7.287,
+     "end": 8.108,
+     "words": [
+      {
+       "w": "Հենց",
+       "start": 7.287,
+       "end": 7.467
+      },
+      {
+       "w": "այն",
+       "start": 7.547,
+       "end": 7.667
+      },
+      {
+       "w": "ժամանակ,",
+       "start": 7.707,
+       "end": 8.108
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երբ Երևանում ձմեռ է։",
+     "start": 8.148,
+     "end": 9.289,
+     "words": [
+      {
+       "w": "երբ",
+       "start": 8.148,
+       "end": 8.328
+      },
+      {
+       "w": "Երևանում",
+       "start": 8.368,
+       "end": 8.808
+      },
+      {
+       "w": "ձմեռ",
+       "start": 8.868,
+       "end": 9.209
+      },
+      {
+       "w": "է։",
+       "start": 9.269,
+       "end": 9.289
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ուրեմն ամառն Արեգակին մոտ",
+     "start": 10.049,
+     "end": 11.61,
+     "words": [
+      {
+       "w": "Ուրեմն",
+       "start": 10.049,
+       "end": 10.309
+      },
+      {
+       "w": "ամառն",
+       "start": 10.53,
+       "end": 10.87
+      },
+      {
+       "w": "Արեգակին",
+       "start": 10.91,
+       "end": 11.41
+      },
+      {
+       "w": "մոտ",
+       "start": 11.45,
+       "end": 11.61
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "լինելուց չէ։",
+     "start": 11.65,
+     "end": 12.251,
+     "words": [
+      {
+       "w": "լինելուց",
+       "start": 11.65,
+       "end": 12.051
+      },
+      {
+       "w": "չէ։",
+       "start": 12.131,
+       "end": 12.251
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "distance",
+   "text": "Երկրի ուղեծիրը գրեթե շրջան է։ Հունվարին Արեգակից 147 միլիոն կիլոմետր ենք հեռու, հուլիսին՝ 152 միլիոն։ Տարբերությունն ընդամենը մոտ 3 տոկոս է։",
+   "screen_small": "NASA, Earth Fact Sheet",
+   "visual": "First frame: the close view of the January Earth. Camera eases back out to the whole orbit; as it does, the slanted ellipse swings up into a view from straight above (the same ring: 860 by 340 px becomes a circle 760 px across, centre (540, 660)). On «գրեթե շրջան» a perfect dashed circle is laid over the orbit and the two nearly coincide (drawn to true proportion: the Sun sits 6 px off-centre). On «147» a ruler line draws from the Sun to the January Earth and a ticker runs to «147 մլն կմ»; on «152» the same to the July Earth, «152 մլն կմ». The two ruler lines then swing down and lie side by side under the orbit (y 1080-1150) as two bars, 735 and 760 px long. On «3 տոկոս» a small bracket marks the 25 px difference, «մոտ 3%» (sfx ding at the end). Source line at y 352.",
+   "start": 12.531,
+   "end": 23.437,
+   "words": [
+    {
+     "w": "Երկրի",
+     "start": 12.551,
+     "end": 12.851
+    },
+    {
+     "w": "ուղեծիրը",
+     "start": 12.931,
+     "end": 13.391
+    },
+    {
+     "w": "գրեթե",
+     "start": 13.472,
+     "end": 13.772
+    },
+    {
+     "w": "շրջան",
+     "start": 13.832,
+     "end": 14.252
+    },
+    {
+     "w": "է։",
+     "start": 14.312,
+     "end": 14.332
+    },
+    {
+     "w": "Հունվարին",
+     "start": 14.912,
+     "end": 15.293
+    },
+    {
+     "w": "Արեգակից",
+     "start": 15.353,
+     "end": 15.853
+    },
+    {
+     "w": "147",
+     "start": 15.933,
+     "end": 16.853
+    },
+    {
+     "w": "միլիոն",
+     "start": 16.933,
+     "end": 17.214
+    },
+    {
+     "w": "կիլոմետր",
+     "start": 17.254,
+     "end": 17.694
+    },
+    {
+     "w": "ենք",
+     "start": 17.734,
+     "end": 17.854
+    },
+    {
+     "w": "հեռու,",
+     "start": 17.874,
+     "end": 18.114
+    },
+    {
+     "w": "հուլիսին՝",
+     "start": 18.574,
+     "end": 19.035
+    },
+    {
+     "w": "152",
+     "start": 19.215,
+     "end": 20.015
+    },
+    {
+     "w": "միլիոն։",
+     "start": 20.055,
+     "end": 20.335
+    },
+    {
+     "w": "Տարբերությունն",
+     "start": 20.996,
+     "end": 21.576
+    },
+    {
+     "w": "ընդամենը",
+     "start": 21.636,
+     "end": 22.076
+    },
+    {
+     "w": "մոտ",
+     "start": 22.196,
+     "end": 22.376
+    },
+    {
+     "w": "3",
+     "start": 22.476,
+     "end": 22.777
+    },
+    {
+     "w": "տոկոս",
+     "start": 22.837,
+     "end": 23.197
+    },
+    {
+     "w": "է։",
+     "start": 23.277,
+     "end": 23.297
+    }
+   ],
+   "pages": [
+    {
+     "text": "Երկրի ուղեծիրը գրեթե շրջան է։",
+     "start": 12.551,
+     "end": 14.332,
+     "words": [
+      {
+       "w": "Երկրի",
+       "start": 12.551,
+       "end": 12.851
+      },
+      {
+       "w": "ուղեծիրը",
+       "start": 12.931,
+       "end": 13.391
+      },
+      {
+       "w": "գրեթե",
+       "start": 13.472,
+       "end": 13.772
+      },
+      {
+       "w": "շրջան",
+       "start": 13.832,
+       "end": 14.252
+      },
+      {
+       "w": "է։",
+       "start": 14.312,
+       "end": 14.332
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հունվարին Արեգակից 147",
+     "start": 14.912,
+     "end": 16.853,
+     "words": [
+      {
+       "w": "Հունվարին",
+       "start": 14.912,
+       "end": 15.293
+      },
+      {
+       "w": "Արեգակից",
+       "start": 15.353,
+       "end": 15.853
+      },
+      {
+       "w": "147",
+       "start": 15.933,
+       "end": 16.853
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "միլիոն կիլոմետր ենք հեռու,",
+     "start": 16.933,
+     "end": 18.114,
+     "words": [
+      {
+       "w": "միլիոն",
+       "start": 16.933,
+       "end": 17.214
+      },
+      {
+       "w": "կիլոմետր",
+       "start": 17.254,
+       "end": 17.694
+      },
+      {
+       "w": "ենք",
+       "start": 17.734,
+       "end": 17.854
+      },
+      {
+       "w": "հեռու,",
+       "start": 17.874,
+       "end": 18.114
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հուլիսին՝ 152 միլիոն։",
+     "start": 18.574,
+     "end": 20.335,
+     "words": [
+      {
+       "w": "հուլիսին՝",
+       "start": 18.574,
+       "end": 19.035
+      },
+      {
+       "w": "152",
+       "start": 19.215,
+       "end": 20.015
+      },
+      {
+       "w": "միլիոն։",
+       "start": 20.055,
+       "end": 20.335
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Տարբերությունն ընդամենը մոտ 3",
+     "start": 20.996,
+     "end": 22.777,
+     "words": [
+      {
+       "w": "Տարբերությունն",
+       "start": 20.996,
+       "end": 21.576
+      },
+      {
+       "w": "ընդամենը",
+       "start": 21.636,
+       "end": 22.076
+      },
+      {
+       "w": "մոտ",
+       "start": 22.196,
+       "end": 22.376
+      },
+      {
+       "w": "3",
+       "start": 22.476,
+       "end": 22.777
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տոկոս է։",
+     "start": 22.837,
+     "end": 23.297,
+     "words": [
+      {
+       "w": "տոկոս",
+       "start": 22.837,
+       "end": 23.197
+      },
+      {
+       "w": "է։",
+       "start": 23.277,
+       "end": 23.297
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "australia",
+   "text": "Եվ եթե պատճառը հեռավորությունը լիներ, ամբողջ Երկրում միաժամանակ ամառ կլիներ։ Մինչդեռ երբ Երևանում ձմեռ է, Ավստրալիայում ամառ է։",
+   "visual": "First frame: the top-view orbit with the two bars. Camera pushes in on the January Earth until it fills the middle of the frame (globe radius 270 at (540, 660), sfx whoosh mid); the globe shows Asia, Africa and Australia (orthographic view centred on 85°E, 10°N, real coastlines), the pin «Երևան» in the upper left part. On «ամբողջ Երկրում միաժամանակ ամառ» the whole globe tints pink with a dashed outline (the 'if it were distance' picture) and small sun icons pop over both hemispheres. On «Մինչդեռ» the pink tint and the suns drop away. On «Երևանում ձմեռ է» the northern half tints teal and a snowflake icon lands by the pin «Երևան». On «Ավստրալիայում ամառ է» the southern half tints pink, a pin «Ավստրալիա» with a sun icon pops (sfx ding at the end), the equator draws as a dashed line between the two tints. Hold through the 1 s pause: one planet, one distance, two seasons.",
+   "pause_after": 1,
+   "start": 23.557,
+   "end": 33.616,
+   "words": [
+    {
+     "w": "Եվ",
+     "start": 23.617,
+     "end": 23.757
+    },
+    {
+     "w": "եթե",
+     "start": 23.817,
+     "end": 24.078
+    },
+    {
+     "w": "պատճառը",
+     "start": 24.158,
+     "end": 24.659
+    },
+    {
+     "w": "հեռավորությունը",
+     "start": 24.719,
+     "end": 25.461
+    },
+    {
+     "w": "լիներ,",
+     "start": 25.501,
+     "end": 25.821
+    },
+    {
+     "w": "ամբողջ",
+     "start": 26.402,
+     "end": 26.803
+    },
+    {
+     "w": "Երկրում",
+     "start": 26.883,
+     "end": 27.324
+    },
+    {
+     "w": "միաժամանակ",
+     "start": 27.404,
+     "end": 28.166
+    },
+    {
+     "w": "ամառ",
+     "start": 28.286,
+     "end": 28.566
+    },
+    {
+     "w": "կլիներ։",
+     "start": 28.627,
+     "end": 29.027
+    },
+    {
+     "w": "Մինչդեռ",
+     "start": 29.749,
+     "end": 30.169
+    },
+    {
+     "w": "երբ",
+     "start": 30.41,
+     "end": 30.61
+    },
+    {
+     "w": "Երևանում",
+     "start": 30.69,
+     "end": 31.171
+    },
+    {
+     "w": "ձմեռ",
+     "start": 31.231,
+     "end": 31.572
+    },
+    {
+     "w": "է,",
+     "start": 31.652,
+     "end": 31.672
+    },
+    {
+     "w": "Ավստրալիայում",
+     "start": 32.193,
+     "end": 32.915
+    },
+    {
+     "w": "ամառ",
+     "start": 33.075,
+     "end": 33.396
+    },
+    {
+     "w": "է։",
+     "start": 33.456,
+     "end": 33.476
+    }
+   ],
+   "pages": [
+    {
+     "text": "Եվ եթե պատճառը",
+     "start": 23.617,
+     "end": 24.659,
+     "words": [
+      {
+       "w": "Եվ",
+       "start": 23.617,
+       "end": 23.757
+      },
+      {
+       "w": "եթե",
+       "start": 23.817,
+       "end": 24.078
+      },
+      {
+       "w": "պատճառը",
+       "start": 24.158,
+       "end": 24.659
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հեռավորությունը",
+     "start": 24.719,
+     "end": 25.461,
+     "words": [
+      {
+       "w": "հեռավորությունը",
+       "start": 24.719,
+       "end": 25.461
+      }
+     ],
+     "size": 78
+    },
+    {
+     "text": "լիներ, ամբողջ Երկրում",
+     "start": 25.501,
+     "end": 27.324,
+     "words": [
+      {
+       "w": "լիներ,",
+       "start": 25.501,
+       "end": 25.821
+      },
+      {
+       "w": "ամբողջ",
+       "start": 26.402,
+       "end": 26.803
+      },
+      {
+       "w": "Երկրում",
+       "start": 26.883,
+       "end": 27.324
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "միաժամանակ ամառ կլիներ։",
+     "start": 27.404,
+     "end": 29.027,
+     "words": [
+      {
+       "w": "միաժամանակ",
+       "start": 27.404,
+       "end": 28.166
+      },
+      {
+       "w": "ամառ",
+       "start": 28.286,
+       "end": 28.566
+      },
+      {
+       "w": "կլիներ։",
+       "start": 28.627,
+       "end": 29.027
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Մինչդեռ երբ Երևանում",
+     "start": 29.749,
+     "end": 31.171,
+     "words": [
+      {
+       "w": "Մինչդեռ",
+       "start": 29.749,
+       "end": 30.169
+      },
+      {
+       "w": "երբ",
+       "start": 30.41,
+       "end": 30.61
+      },
+      {
+       "w": "Երևանում",
+       "start": 30.69,
+       "end": 31.171
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ձմեռ է,",
+     "start": 31.231,
+     "end": 31.672,
+     "words": [
+      {
+       "w": "ձմեռ",
+       "start": 31.231,
+       "end": 31.572
+      },
+      {
+       "w": "է,",
+       "start": 31.652,
+       "end": 31.672
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ավստրալիայում ամառ է։",
+     "start": 32.193,
+     "end": 33.476,
+     "words": [
+      {
+       "w": "Ավստրալիայում",
+       "start": 32.193,
+       "end": 32.915
+      },
+      {
+       "w": "ամառ",
+       "start": 33.075,
+       "end": 33.396
+      },
+      {
+       "w": "է։",
+       "start": 33.456,
+       "end": 33.476
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "tilt",
+   "text": "Իրական պատճառը թեքությունն է։ Երկրի առանցքը թեքված է մոտ 23 ու կես աստիճանով և ամբողջ տարին նայում է նույն կողմ։ Դրա համար հունիսին հյուսիսային կիսագունդն է թեքված դեպի Արեգակը, իսկ դեկտեմբերին՝ հարավայինը։",
+   "screen_small": "NASA՝ 23,44°",
+   "visual": "First frame: the big two-tint globe. On «թեքությունն է» the tints fade and the view rolls to a side view of the Earth (sunlight from the left): an axis rod draws through the poles and leans away from a dashed vertical line; an angle arc opens between them with «23,5°»; the globe starts to spin around the rod (the coastlines slide) and keeps spinning. Source line at y 352. On «նայում է նույն կողմ» camera zooms out (sfx whoosh mid) to the slanted orbit of frame 0 with the Sun in the middle; the Earth runs one full lap in 5 s while its rod stays parallel to itself: faint ghost Earths stay at the four quarter points, all leaning the same way. The half of each Earth that faces the Sun is lit (the far half shaded grey). On «հունիսին» the lap passes the left point: the north end of the rod leans into the light, label «հունիս», a pink cap on the northern half; on «դեկտեմբերին» it reaches the right point: the north end leans away, label «դեկտեմբեր», the pink cap on the southern half, the northern one teal.",
+   "start": 34.736,
+   "end": 50.115,
+   "words": [
+    {
+     "w": "Իրական",
+     "start": 34.776,
+     "end": 35.157
+    },
+    {
+     "w": "պատճառը",
+     "start": 35.217,
+     "end": 35.677
+    },
+    {
+     "w": "թեքությունն",
+     "start": 36.038,
+     "end": 36.638
+    },
+    {
+     "w": "է։",
+     "start": 36.678,
+     "end": 36.698
+    },
+    {
+     "w": "Երկրի",
+     "start": 37.379,
+     "end": 37.7
+    },
+    {
+     "w": "առանցքը",
+     "start": 37.76,
+     "end": 38.12
+    },
+    {
+     "w": "թեքված",
+     "start": 38.18,
+     "end": 38.561
+    },
+    {
+     "w": "է",
+     "start": 38.601,
+     "end": 38.621
+    },
+    {
+     "w": "մոտ",
+     "start": 38.661,
+     "end": 38.801
+    },
+    {
+     "w": "23",
+     "start": 38.981,
+     "end": 39.522
+    },
+    {
+     "w": "ու",
+     "start": 39.562,
+     "end": 39.582
+    },
+    {
+     "w": "կես",
+     "start": 39.682,
+     "end": 39.862
+    },
+    {
+     "w": "աստիճանով",
+     "start": 39.942,
+     "end": 40.483
+    },
+    {
+     "w": "և",
+     "start": 40.984,
+     "end": 41.064
+    },
+    {
+     "w": "ամբողջ",
+     "start": 41.264,
+     "end": 41.705
+    },
+    {
+     "w": "տարին",
+     "start": 41.805,
+     "end": 42.085
+    },
+    {
+     "w": "նայում",
+     "start": 42.125,
+     "end": 42.385
+    },
+    {
+     "w": "է",
+     "start": 42.425,
+     "end": 42.446
+    },
+    {
+     "w": "նույն",
+     "start": 42.706,
+     "end": 42.926
+    },
+    {
+     "w": "կողմ։",
+     "start": 42.986,
+     "end": 43.267
+    },
+    {
+     "w": "Դրա",
+     "start": 44.007,
+     "end": 44.168
+    },
+    {
+     "w": "համար",
+     "start": 44.208,
+     "end": 44.428
+    },
+    {
+     "w": "հունիսին",
+     "start": 44.808,
+     "end": 45.229
+    },
+    {
+     "w": "հյուսիսային",
+     "start": 45.429,
+     "end": 46.01
+    },
+    {
+     "w": "կիսագունդն",
+     "start": 46.03,
+     "end": 46.631
+    },
+    {
+     "w": "է",
+     "start": 46.671,
+     "end": 46.691
+    },
+    {
+     "w": "թեքված",
+     "start": 46.751,
+     "end": 47.151
+    },
+    {
+     "w": "դեպի",
+     "start": 47.171,
+     "end": 47.392
+    },
+    {
+     "w": "Արեգակը,",
+     "start": 47.492,
+     "end": 47.932
+    },
+    {
+     "w": "իսկ",
+     "start": 48.313,
+     "end": 48.453
+    },
+    {
+     "w": "դեկտեմբերին՝",
+     "start": 48.493,
+     "end": 49.074
+    },
+    {
+     "w": "հարավայինը։",
+     "start": 49.414,
+     "end": 49.995
+    }
+   ],
+   "pages": [
+    {
+     "text": "Իրական պատճառը",
+     "start": 34.776,
+     "end": 35.677,
+     "words": [
+      {
+       "w": "Իրական",
+       "start": 34.776,
+       "end": 35.157
+      },
+      {
+       "w": "պատճառը",
+       "start": 35.217,
+       "end": 35.677
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "թեքությունն է։",
+     "start": 36.038,
+     "end": 36.698,
+     "words": [
+      {
+       "w": "թեքությունն",
+       "start": 36.038,
+       "end": 36.638
+      },
+      {
+       "w": "է։",
+       "start": 36.678,
+       "end": 36.698
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Երկրի առանցքը թեքված է",
+     "start": 37.379,
+     "end": 38.621,
+     "words": [
+      {
+       "w": "Երկրի",
+       "start": 37.379,
+       "end": 37.7
+      },
+      {
+       "w": "առանցքը",
+       "start": 37.76,
+       "end": 38.12
+      },
+      {
+       "w": "թեքված",
+       "start": 38.18,
+       "end": 38.561
+      },
+      {
+       "w": "է",
+       "start": 38.601,
+       "end": 38.621
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մոտ 23 ու կես",
+     "start": 38.661,
+     "end": 39.862,
+     "words": [
+      {
+       "w": "մոտ",
+       "start": 38.661,
+       "end": 38.801
+      },
+      {
+       "w": "23",
+       "start": 38.981,
+       "end": 39.522
+      },
+      {
+       "w": "ու",
+       "start": 39.562,
+       "end": 39.582
+      },
+      {
+       "w": "կես",
+       "start": 39.682,
+       "end": 39.862
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "աստիճանով և ամբողջ տարին",
+     "start": 39.942,
+     "end": 42.085,
+     "words": [
+      {
+       "w": "աստիճանով",
+       "start": 39.942,
+       "end": 40.483
+      },
+      {
+       "w": "և",
+       "start": 40.984,
+       "end": 41.064
+      },
+      {
+       "w": "ամբողջ",
+       "start": 41.264,
+       "end": 41.705
+      },
+      {
+       "w": "տարին",
+       "start": 41.805,
+       "end": 42.085
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "նայում է նույն կողմ։",
+     "start": 42.125,
+     "end": 43.267,
+     "words": [
+      {
+       "w": "նայում",
+       "start": 42.125,
+       "end": 42.385
+      },
+      {
+       "w": "է",
+       "start": 42.425,
+       "end": 42.446
+      },
+      {
+       "w": "նույն",
+       "start": 42.706,
+       "end": 42.926
+      },
+      {
+       "w": "կողմ։",
+       "start": 42.986,
+       "end": 43.267
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Դրա համար հունիսին",
+     "start": 44.007,
+     "end": 45.229,
+     "words": [
+      {
+       "w": "Դրա",
+       "start": 44.007,
+       "end": 44.168
+      },
+      {
+       "w": "համար",
+       "start": 44.208,
+       "end": 44.428
+      },
+      {
+       "w": "հունիսին",
+       "start": 44.808,
+       "end": 45.229
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հյուսիսային կիսագունդն է",
+     "start": 45.429,
+     "end": 46.691,
+     "words": [
+      {
+       "w": "հյուսիսային",
+       "start": 45.429,
+       "end": 46.01
+      },
+      {
+       "w": "կիսագունդն",
+       "start": 46.03,
+       "end": 46.631
+      },
+      {
+       "w": "է",
+       "start": 46.671,
+       "end": 46.691
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "թեքված դեպի Արեգակը,",
+     "start": 46.751,
+     "end": 47.932,
+     "words": [
+      {
+       "w": "թեքված",
+       "start": 46.751,
+       "end": 47.151
+      },
+      {
+       "w": "դեպի",
+       "start": 47.171,
+       "end": 47.392
+      },
+      {
+       "w": "Արեգակը,",
+       "start": 47.492,
+       "end": 47.932
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իսկ դեկտեմբերին՝",
+     "start": 48.313,
+     "end": 49.074,
+     "words": [
+      {
+       "w": "իսկ",
+       "start": 48.313,
+       "end": 48.453
+      },
+      {
+       "w": "դեկտեմբերին՝",
+       "start": 48.493,
+       "end": 49.074
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հարավայինը։",
+     "start": 49.414,
+     "end": 49.995,
+     "words": [
+      {
+       "w": "հարավայինը։",
+       "start": 49.414,
+       "end": 49.995
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "yerevan",
+   "text": "Տեսնենք, թե դա ինչ է փոխում Երևանում։ Հունիսի կեսօրին Արեգակը հորիզոնից 73 աստիճան բարձր է, դեկտեմբերին՝ ընդամենը 26։",
+   "screen_small": "հաշվարկ՝ Երևան, 40,18° հս. լ.",
+   "visual": "First frame: the orbit with the June and December Earths. On «Երևանում» camera pushes in on the pin of the June Earth and at the peak of the zoom match-cuts (sfx whoosh mid) to a ground scene: the horizon at y 1010, Ararat's two peaks and a few Yerevan roofs in ink at the back, a cartoon person at x 250 facing right, and a protractor arc (centre (540, 1010), radius 430, ticks every 10°) from the horizon up over the scene. The Sun (yellow disc, radius 46) sits on the horizon at the arc's right end. On «Հունիսի կեսօրին» the Sun climbs the arc, a degree ticker beside it; on «73 աստիճան» it stops at 73° with the label «հունիս · 73°» in pink (sfx ding at the end); the person, in a T-shirt, shades their eyes; the person's shadow is short. On «դեկտեմբերին» a dashed ghost Sun stays at 73° and the Sun slides down the arc; on «26» it stops at 26°, label «դեկտեմբեր · 26°» in teal (no sound: the next beat explains it); the person's shirt turns into a coat with a scarf and the shadow stretches along the ground as the Sun moves. Source line at y 352. Hold through the 1 s pause.",
+   "pause_after": 1,
+   "start": 50.235,
+   "end": 59.605,
+   "words": [
+    {
+     "w": "Տեսնենք,",
+     "start": 50.295,
+     "end": 50.695
+    },
+    {
+     "w": "թե",
+     "start": 50.936,
+     "end": 51.036
+    },
+    {
+     "w": "դա",
+     "start": 51.096,
+     "end": 51.196
+    },
+    {
+     "w": "ինչ",
+     "start": 51.396,
+     "end": 51.576
+    },
+    {
+     "w": "է",
+     "start": 51.596,
+     "end": 51.616
+    },
+    {
+     "w": "փոխում",
+     "start": 51.677,
+     "end": 51.997
+    },
+    {
+     "w": "Երևանում։",
+     "start": 52.057,
+     "end": 52.537
+    },
+    {
+     "w": "Հունիսի",
+     "start": 53.198,
+     "end": 53.519
+    },
+    {
+     "w": "կեսօրին",
+     "start": 53.579,
+     "end": 54.019
+    },
+    {
+     "w": "Արեգակը",
+     "start": 54.139,
+     "end": 54.56
+    },
+    {
+     "w": "հորիզոնից",
+     "start": 54.6,
+     "end": 55.16
+    },
+    {
+     "w": "73",
+     "start": 55.34,
+     "end": 56.161
+    },
+    {
+     "w": "աստիճան",
+     "start": 56.241,
+     "end": 56.682
+    },
+    {
+     "w": "բարձր",
+     "start": 56.782,
+     "end": 57.162
+    },
+    {
+     "w": "է,",
+     "start": 57.202,
+     "end": 57.222
+    },
+    {
+     "w": "դեկտեմբերին՝",
+     "start": 57.663,
+     "end": 58.264
+    },
+    {
+     "w": "ընդամենը",
+     "start": 58.464,
+     "end": 58.884
+    },
+    {
+     "w": "26։",
+     "start": 58.944,
+     "end": 59.405
+    }
+   ],
+   "pages": [
+    {
+     "text": "Տեսնենք, թե դա ինչ է",
+     "start": 50.295,
+     "end": 51.616,
+     "words": [
+      {
+       "w": "Տեսնենք,",
+       "start": 50.295,
+       "end": 50.695
+      },
+      {
+       "w": "թե",
+       "start": 50.936,
+       "end": 51.036
+      },
+      {
+       "w": "դա",
+       "start": 51.096,
+       "end": 51.196
+      },
+      {
+       "w": "ինչ",
+       "start": 51.396,
+       "end": 51.576
+      },
+      {
+       "w": "է",
+       "start": 51.596,
+       "end": 51.616
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "փոխում Երևանում։",
+     "start": 51.677,
+     "end": 52.537,
+     "words": [
+      {
+       "w": "փոխում",
+       "start": 51.677,
+       "end": 51.997
+      },
+      {
+       "w": "Երևանում։",
+       "start": 52.057,
+       "end": 52.537
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հունիսի կեսօրին Արեգակը",
+     "start": 53.198,
+     "end": 54.56,
+     "words": [
+      {
+       "w": "Հունիսի",
+       "start": 53.198,
+       "end": 53.519
+      },
+      {
+       "w": "կեսօրին",
+       "start": 53.579,
+       "end": 54.019
+      },
+      {
+       "w": "Արեգակը",
+       "start": 54.139,
+       "end": 54.56
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հորիզոնից 73 աստիճան",
+     "start": 54.6,
+     "end": 56.682,
+     "words": [
+      {
+       "w": "հորիզոնից",
+       "start": 54.6,
+       "end": 55.16
+      },
+      {
+       "w": "73",
+       "start": 55.34,
+       "end": 56.161
+      },
+      {
+       "w": "աստիճան",
+       "start": 56.241,
+       "end": 56.682
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բարձր է,",
+     "start": 56.782,
+     "end": 57.222,
+     "words": [
+      {
+       "w": "բարձր",
+       "start": 56.782,
+       "end": 57.162
+      },
+      {
+       "w": "է,",
+       "start": 57.202,
+       "end": 57.222
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դեկտեմբերին՝ ընդամենը 26։",
+     "start": 57.663,
+     "end": 59.405,
+     "words": [
+      {
+       "w": "դեկտեմբերին՝",
+       "start": 57.663,
+       "end": 58.264
+      },
+      {
+       "w": "ընդամենը",
+       "start": 58.464,
+       "end": 58.884
+      },
+      {
+       "w": "26։",
+       "start": 58.944,
+       "end": 59.405
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "spread",
+   "text": "Ցածր Արեգակի լույսը թեք է ընկնում, և ճառագայթների նույն փունջը փռվում է երկու անգամից ավելի մեծ մակերեսի վրա։ Ուրեմն ամեն քառակուսի մետրին կեսից քիչ լույս ու ջերմություն է հասնում։ Ստվերն էլ է դա ցույց տալիս՝ մեկ մետրանոց փայտի ստվերը հունիսի կեսօրին 30 սանտիմետր է, դեկտեմբերին՝ 2 մետր։",
+   "visual": "The showcase. First frame: the ground scene with both Suns (June dashed, December solid). Camera pushes in on the ground right of the person (frame scale 1 -> 0.7). The ground gets a row of square tiles, 1 m each (120 px). A band of five parallel yellow rays, exactly one tile wide across the band, comes down from the June Sun at 73°: it lights 1,04 tiles, which glow strong yellow; a bracket on the ground reads «1,04 մ». On «թեք է ընկնում» the same band swings down to 26° (the June band stays as a dashed ghost): its footprint stretches along the tiles and the bracket grows with it to «2,25 մ»; the glow thins to a pale yellow as it spreads (colour = light per square metre). On «երկու անգամից ավելի» a chip «×2,2» lands on the bracket (sfx ding at the end). On «կեսից քիչ» one tile is framed in ink and a half-filled gauge beside it drops below the half mark. On «մեկ մետրանոց փայտի» the band fades to 30% and a 1 m stick stands up on the tiles at x 620. On «30 սանտիմետր» the June ghost Sun throws a short pink shadow, ruler label «30 սմ» (sfx pluck1); on «2 մետր» the December Sun throws a long teal shadow, the ruler stretching to «2 մ» (sfx pluck2). Hold through the 1.5 s pause.",
+   "pause_after": 1.5,
+   "start": 60.725,
+   "end": 80.306,
+   "words": [
+    {
+     "w": "Ցածր",
+     "start": 60.765,
+     "end": 61.105
+    },
+    {
+     "w": "Արեգակի",
+     "start": 61.145,
+     "end": 61.566
+    },
+    {
+     "w": "լույսը",
+     "start": 61.626,
+     "end": 61.886
+    },
+    {
+     "w": "թեք",
+     "start": 61.986,
+     "end": 62.247
+    },
+    {
+     "w": "է",
+     "start": 62.347,
+     "end": 62.367
+    },
+    {
+     "w": "ընկնում,",
+     "start": 62.407,
+     "end": 62.727
+    },
+    {
+     "w": "և",
+     "start": 63.027,
+     "end": 63.108
+    },
+    {
+     "w": "ճառագայթների",
+     "start": 63.128,
+     "end": 63.888
+    },
+    {
+     "w": "նույն",
+     "start": 63.989,
+     "end": 64.229
+    },
+    {
+     "w": "փունջը",
+     "start": 64.289,
+     "end": 64.629
+    },
+    {
+     "w": "փռվում",
+     "start": 64.689,
+     "end": 65.05
+    },
+    {
+     "w": "է",
+     "start": 65.09,
+     "end": 65.11
+    },
+    {
+     "w": "երկու",
+     "start": 65.25,
+     "end": 65.61
+    },
+    {
+     "w": "անգամից",
+     "start": 65.73,
+     "end": 66.191
+    },
+    {
+     "w": "ավելի",
+     "start": 66.291,
+     "end": 66.551
+    },
+    {
+     "w": "մեծ",
+     "start": 66.671,
+     "end": 66.872
+    },
+    {
+     "w": "մակերեսի",
+     "start": 66.932,
+     "end": 67.472
+    },
+    {
+     "w": "վրա։",
+     "start": 67.512,
+     "end": 67.672
+    },
+    {
+     "w": "Ուրեմն",
+     "start": 68.333,
+     "end": 68.593
+    },
+    {
+     "w": "ամեն",
+     "start": 68.774,
+     "end": 69.014
+    },
+    {
+     "w": "քառակուսի",
+     "start": 69.074,
+     "end": 69.574
+    },
+    {
+     "w": "մետրին",
+     "start": 69.635,
+     "end": 69.975
+    },
+    {
+     "w": "կեսից",
+     "start": 70.095,
+     "end": 70.475
+    },
+    {
+     "w": "քիչ",
+     "start": 70.556,
+     "end": 70.816
+    },
+    {
+     "w": "լույս",
+     "start": 70.896,
+     "end": 71.136
+    },
+    {
+     "w": "ու",
+     "start": 71.196,
+     "end": 71.216
+    },
+    {
+     "w": "ջերմություն",
+     "start": 71.276,
+     "end": 71.797
+    },
+    {
+     "w": "է",
+     "start": 71.817,
+     "end": 71.837
+    },
+    {
+     "w": "հասնում։",
+     "start": 71.877,
+     "end": 72.237
+    },
+    {
+     "w": "Ստվերն",
+     "start": 72.818,
+     "end": 73.238
+    },
+    {
+     "w": "էլ",
+     "start": 73.278,
+     "end": 73.359
+    },
+    {
+     "w": "է",
+     "start": 73.399,
+     "end": 73.419
+    },
+    {
+     "w": "դա",
+     "start": 73.479,
+     "end": 73.579
+    },
+    {
+     "w": "ցույց",
+     "start": 73.659,
+     "end": 73.859
+    },
+    {
+     "w": "տալիս՝",
+     "start": 73.939,
+     "end": 74.219
+    },
+    {
+     "w": "մեկ",
+     "start": 74.62,
+     "end": 74.8
+    },
+    {
+     "w": "մետրանոց",
+     "start": 74.84,
+     "end": 75.301
+    },
+    {
+     "w": "փայտի",
+     "start": 75.361,
+     "end": 75.641
+    },
+    {
+     "w": "ստվերը",
+     "start": 75.701,
+     "end": 76.041
+    },
+    {
+     "w": "հունիսի",
+     "start": 76.101,
+     "end": 76.482
+    },
+    {
+     "w": "կեսօրին",
+     "start": 76.542,
+     "end": 76.982
+    },
+    {
+     "w": "30",
+     "start": 77.083,
+     "end": 77.523
+    },
+    {
+     "w": "սանտիմետր",
+     "start": 77.563,
+     "end": 78.104
+    },
+    {
+     "w": "է,",
+     "start": 78.144,
+     "end": 78.164
+    },
+    {
+     "w": "դեկտեմբերին՝",
+     "start": 78.564,
+     "end": 79.245
+    },
+    {
+     "w": "2",
+     "start": 79.505,
+     "end": 79.825
+    },
+    {
+     "w": "մետր։",
+     "start": 79.906,
+     "end": 80.186
+    }
+   ],
+   "pages": [
+    {
+     "text": "Ցածր Արեգակի լույսը թեք է",
+     "start": 60.765,
+     "end": 62.367,
+     "words": [
+      {
+       "w": "Ցածր",
+       "start": 60.765,
+       "end": 61.105
+      },
+      {
+       "w": "Արեգակի",
+       "start": 61.145,
+       "end": 61.566
+      },
+      {
+       "w": "լույսը",
+       "start": 61.626,
+       "end": 61.886
+      },
+      {
+       "w": "թեք",
+       "start": 61.986,
+       "end": 62.247
+      },
+      {
+       "w": "է",
+       "start": 62.347,
+       "end": 62.367
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ընկնում, և ճառագայթների",
+     "start": 62.407,
+     "end": 63.888,
+     "words": [
+      {
+       "w": "ընկնում,",
+       "start": 62.407,
+       "end": 62.727
+      },
+      {
+       "w": "և",
+       "start": 63.027,
+       "end": 63.108
+      },
+      {
+       "w": "ճառագայթների",
+       "start": 63.128,
+       "end": 63.888
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "նույն փունջը փռվում է",
+     "start": 63.989,
+     "end": 65.11,
+     "words": [
+      {
+       "w": "նույն",
+       "start": 63.989,
+       "end": 64.229
+      },
+      {
+       "w": "փունջը",
+       "start": 64.289,
+       "end": 64.629
+      },
+      {
+       "w": "փռվում",
+       "start": 64.689,
+       "end": 65.05
+      },
+      {
+       "w": "է",
+       "start": 65.09,
+       "end": 65.11
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երկու անգամից ավելի մեծ",
+     "start": 65.25,
+     "end": 66.872,
+     "words": [
+      {
+       "w": "երկու",
+       "start": 65.25,
+       "end": 65.61
+      },
+      {
+       "w": "անգամից",
+       "start": 65.73,
+       "end": 66.191
+      },
+      {
+       "w": "ավելի",
+       "start": 66.291,
+       "end": 66.551
+      },
+      {
+       "w": "մեծ",
+       "start": 66.671,
+       "end": 66.872
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մակերեսի վրա։",
+     "start": 66.932,
+     "end": 67.672,
+     "words": [
+      {
+       "w": "մակերեսի",
+       "start": 66.932,
+       "end": 67.472
+      },
+      {
+       "w": "վրա։",
+       "start": 67.512,
+       "end": 67.672
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ուրեմն ամեն քառակուսի",
+     "start": 68.333,
+     "end": 69.574,
+     "words": [
+      {
+       "w": "Ուրեմն",
+       "start": 68.333,
+       "end": 68.593
+      },
+      {
+       "w": "ամեն",
+       "start": 68.774,
+       "end": 69.014
+      },
+      {
+       "w": "քառակուսի",
+       "start": 69.074,
+       "end": 69.574
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մետրին կեսից քիչ լույս",
+     "start": 69.635,
+     "end": 71.136,
+     "words": [
+      {
+       "w": "մետրին",
+       "start": 69.635,
+       "end": 69.975
+      },
+      {
+       "w": "կեսից",
+       "start": 70.095,
+       "end": 70.475
+      },
+      {
+       "w": "քիչ",
+       "start": 70.556,
+       "end": 70.816
+      },
+      {
+       "w": "լույս",
+       "start": 70.896,
+       "end": 71.136
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ու ջերմություն է հասնում։",
+     "start": 71.196,
+     "end": 72.237,
+     "words": [
+      {
+       "w": "ու",
+       "start": 71.196,
+       "end": 71.216
+      },
+      {
+       "w": "ջերմություն",
+       "start": 71.276,
+       "end": 71.797
+      },
+      {
+       "w": "է",
+       "start": 71.817,
+       "end": 71.837
+      },
+      {
+       "w": "հասնում։",
+       "start": 71.877,
+       "end": 72.237
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ստվերն էլ է դա",
+     "start": 72.818,
+     "end": 73.579,
+     "words": [
+      {
+       "w": "Ստվերն",
+       "start": 72.818,
+       "end": 73.238
+      },
+      {
+       "w": "էլ",
+       "start": 73.278,
+       "end": 73.359
+      },
+      {
+       "w": "է",
+       "start": 73.399,
+       "end": 73.419
+      },
+      {
+       "w": "դա",
+       "start": 73.479,
+       "end": 73.579
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ցույց տալիս՝",
+     "start": 73.659,
+     "end": 74.219,
+     "words": [
+      {
+       "w": "ցույց",
+       "start": 73.659,
+       "end": 73.859
+      },
+      {
+       "w": "տալիս՝",
+       "start": 73.939,
+       "end": 74.219
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մեկ մետրանոց փայտի ստվերը",
+     "start": 74.62,
+     "end": 76.041,
+     "words": [
+      {
+       "w": "մեկ",
+       "start": 74.62,
+       "end": 74.8
+      },
+      {
+       "w": "մետրանոց",
+       "start": 74.84,
+       "end": 75.301
+      },
+      {
+       "w": "փայտի",
+       "start": 75.361,
+       "end": 75.641
+      },
+      {
+       "w": "ստվերը",
+       "start": 75.701,
+       "end": 76.041
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հունիսի կեսօրին 30",
+     "start": 76.101,
+     "end": 77.523,
+     "words": [
+      {
+       "w": "հունիսի",
+       "start": 76.101,
+       "end": 76.482
+      },
+      {
+       "w": "կեսօրին",
+       "start": 76.542,
+       "end": 76.982
+      },
+      {
+       "w": "30",
+       "start": 77.083,
+       "end": 77.523
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "սանտիմետր է,",
+     "start": 77.563,
+     "end": 78.164,
+     "words": [
+      {
+       "w": "սանտիմետր",
+       "start": 77.563,
+       "end": 78.104
+      },
+      {
+       "w": "է,",
+       "start": 78.144,
+       "end": 78.164
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դեկտեմբերին՝ 2 մետր։",
+     "start": 78.564,
+     "end": 80.186,
+     "words": [
+      {
+       "w": "դեկտեմբերին՝",
+       "start": 78.564,
+       "end": 79.245
+      },
+      {
+       "w": "2",
+       "start": 79.505,
+       "end": 79.825
+      },
+      {
+       "w": "մետր։",
+       "start": 79.906,
+       "end": 80.186
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "daylight",
+   "text": "Երկրորդ հետևանքը ցերեկվա տևողությունն է։ Հունիսին Երևանում ցերեկը 15 ժամ է, դեկտեմբերին՝ 9 ժամից քիչ ավելի։ Ավելի թույլ լույս, այն էլ՝ ավելի քիչ ժամ։",
+   "screen_small": "հաշվարկ՝ 15 ժ 02 ր և 9 ժ 18 ր",
+   "visual": "First frame: the close ground view with the stick and its two shadows. Camera eases back to the whole ground scene. Two Sun paths draw over the skyline from sunrise to sunset: on «Հունիսին» a high, wide pink arc peaking at 73°, a small Sun riding along it; on «դեկտեմբերին» a low, short teal arc peaking at 26°, a second small Sun riding along it (it rises later and sets earlier: its ends sit closer to the middle of the horizon). Under the horizon (y 1050-1160) two 24-hour bars with hour ticks: on «15 ժամ» the June bar's daylight part fills yellow from 05:32 to 20:34, label «15 ժ»; on «9 ժամից» the December bar fills from 08:20 to 17:38, label «9 ժ 18 ր». On «Ավելի թույլ լույս» the December Sun on its arc dims to pale yellow; on «ավելի քիչ ժամ» the dark ends of the December bar pulse. Source line at y 352.",
+   "start": 81.926,
+   "end": 94.165,
+   "words": [
+    {
+     "w": "Երկրորդ",
+     "start": 81.966,
+     "end": 82.387
+    },
+    {
+     "w": "հետևանքը",
+     "start": 82.427,
+     "end": 82.948
+    },
+    {
+     "w": "ցերեկվա",
+     "start": 83.048,
+     "end": 83.508
+    },
+    {
+     "w": "տևողությունն",
+     "start": 83.569,
+     "end": 84.23
+    },
+    {
+     "w": "է։",
+     "start": 84.29,
+     "end": 84.31
+    },
+    {
+     "w": "Հունիսին",
+     "start": 84.871,
+     "end": 85.371
+    },
+    {
+     "w": "Երևանում",
+     "start": 85.411,
+     "end": 85.892
+    },
+    {
+     "w": "ցերեկը",
+     "start": 85.952,
+     "end": 86.333
+    },
+    {
+     "w": "15",
+     "start": 86.473,
+     "end": 87.074
+    },
+    {
+     "w": "ժամ",
+     "start": 87.154,
+     "end": 87.354
+    },
+    {
+     "w": "է,",
+     "start": 87.394,
+     "end": 87.415
+    },
+    {
+     "w": "դեկտեմբերին՝",
+     "start": 87.975,
+     "end": 88.596
+    },
+    {
+     "w": "9",
+     "start": 88.937,
+     "end": 89.177
+    },
+    {
+     "w": "ժամից",
+     "start": 89.237,
+     "end": 89.578
+    },
+    {
+     "w": "քիչ",
+     "start": 89.678,
+     "end": 89.878
+    },
+    {
+     "w": "ավելի։",
+     "start": 89.938,
+     "end": 90.219
+    },
+    {
+     "w": "Ավելի",
+     "start": 91.16,
+     "end": 91.441
+    },
+    {
+     "w": "թույլ",
+     "start": 91.521,
+     "end": 91.801
+    },
+    {
+     "w": "լույս,",
+     "start": 91.881,
+     "end": 92.182
+    },
+    {
+     "w": "այն",
+     "start": 92.703,
+     "end": 92.863
+    },
+    {
+     "w": "էլ՝",
+     "start": 92.923,
+     "end": 93.023
+    },
+    {
+     "w": "ավելի",
+     "start": 93.224,
+     "end": 93.484
+    },
+    {
+     "w": "քիչ",
+     "start": 93.564,
+     "end": 93.804
+    },
+    {
+     "w": "ժամ։",
+     "start": 93.845,
+     "end": 94.045
+    }
+   ],
+   "pages": [
+    {
+     "text": "Երկրորդ հետևանքը",
+     "start": 81.966,
+     "end": 82.948,
+     "words": [
+      {
+       "w": "Երկրորդ",
+       "start": 81.966,
+       "end": 82.387
+      },
+      {
+       "w": "հետևանքը",
+       "start": 82.427,
+       "end": 82.948
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ցերեկվա տևողությունն է։",
+     "start": 83.048,
+     "end": 84.31,
+     "words": [
+      {
+       "w": "ցերեկվա",
+       "start": 83.048,
+       "end": 83.508
+      },
+      {
+       "w": "տևողությունն",
+       "start": 83.569,
+       "end": 84.23
+      },
+      {
+       "w": "է։",
+       "start": 84.29,
+       "end": 84.31
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հունիսին Երևանում",
+     "start": 84.871,
+     "end": 85.892,
+     "words": [
+      {
+       "w": "Հունիսին",
+       "start": 84.871,
+       "end": 85.371
+      },
+      {
+       "w": "Երևանում",
+       "start": 85.411,
+       "end": 85.892
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ցերեկը 15 ժամ է,",
+     "start": 85.952,
+     "end": 87.415,
+     "words": [
+      {
+       "w": "ցերեկը",
+       "start": 85.952,
+       "end": 86.333
+      },
+      {
+       "w": "15",
+       "start": 86.473,
+       "end": 87.074
+      },
+      {
+       "w": "ժամ",
+       "start": 87.154,
+       "end": 87.354
+      },
+      {
+       "w": "է,",
+       "start": 87.394,
+       "end": 87.415
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դեկտեմբերին՝ 9 ժամից քիչ",
+     "start": 87.975,
+     "end": 89.878,
+     "words": [
+      {
+       "w": "դեկտեմբերին՝",
+       "start": 87.975,
+       "end": 88.596
+      },
+      {
+       "w": "9",
+       "start": 88.937,
+       "end": 89.177
+      },
+      {
+       "w": "ժամից",
+       "start": 89.237,
+       "end": 89.578
+      },
+      {
+       "w": "քիչ",
+       "start": 89.678,
+       "end": 89.878
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ավելի։",
+     "start": 89.938,
+     "end": 90.219,
+     "words": [
+      {
+       "w": "ավելի։",
+       "start": 89.938,
+       "end": 90.219
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ավելի թույլ լույս,",
+     "start": 91.16,
+     "end": 92.182,
+     "words": [
+      {
+       "w": "Ավելի",
+       "start": 91.16,
+       "end": 91.441
+      },
+      {
+       "w": "թույլ",
+       "start": 91.521,
+       "end": 91.801
+      },
+      {
+       "w": "լույս,",
+       "start": 91.881,
+       "end": 92.182
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "այն էլ՝ ավելի քիչ ժամ։",
+     "start": 92.703,
+     "end": 94.045,
+     "words": [
+      {
+       "w": "այն",
+       "start": 92.703,
+       "end": 92.863
+      },
+      {
+       "w": "էլ՝",
+       "start": 92.923,
+       "end": 93.023
+      },
+      {
+       "w": "ավելի",
+       "start": 93.224,
+       "end": 93.484
+      },
+      {
+       "w": "քիչ",
+       "start": 93.564,
+       "end": 93.804
+      },
+      {
+       "w": "ժամ։",
+       "start": 93.845,
+       "end": 94.045
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "doubt",
+   "text": "Ուրեմն հեռավորությունը ոչինչ չի՞ փոխում։ Փոխում է, բայց քիչ։ Հունվարին Երկրին հասնող արևի լույսը մոտ 7 տոկոսով ավելի ուժեղ է, քան հուլիսին։ Իսկ թեքության պատճառով Երևանի կեսօրվա լույսը փոխվում է ավելի քան երկու անգամ։",
+   "visual": "Camera pulls up and back out of the ground scene to the top-view orbit of the distance beat, the two rulers «147 մլն կմ» and «152 մլն կմ» back in place for a moment. Then the orbit shrinks into the top left corner (260 px across, x 80-340, y 190-450) and two pairs of columns rise from a baseline at y 1120 (left pair at x 150-420, right pair at x 620-930). Left pair, title «հեռավորություն»: «հուլիս» 300 px tall and «հունվար» 321 px tall, nearly level; on «7 տոկոսով» a small bracket on the gap and «+7%» land (no sound: it is the small one). Right pair, title «թեքություն · Երևան, կեսօր»: «դեկտեմբեր» 300 px; on «ավելի քան երկու անգամ» the «հունիս» column shoots up to 647 px (to y 473, more than twice its partner), and the chip «×2,2» lands on it (sfx chime, ringing into the 1 s pause). Dashed ghost lines carry the height of each short column across to its partner, so both gaps can be compared at a glance.",
+   "pause_after": 1,
+   "start": 94.285,
+   "end": 109.363,
+   "words": [
+    {
+     "w": "Ուրեմն",
+     "start": 94.325,
+     "end": 94.685
+    },
+    {
+     "w": "հեռավորությունը",
+     "start": 94.946,
+     "end": 95.727
+    },
+    {
+     "w": "ոչինչ",
+     "start": 95.767,
+     "end": 96.147
+    },
+    {
+     "w": "չի՞",
+     "start": 96.167,
+     "end": 96.267
+    },
+    {
+     "w": "փոխում։",
+     "start": 96.327,
+     "end": 96.648
+    },
+    {
+     "w": "Փոխում",
+     "start": 97.208,
+     "end": 97.529
+    },
+    {
+     "w": "է,",
+     "start": 97.569,
+     "end": 97.589
+    },
+    {
+     "w": "բայց",
+     "start": 97.869,
+     "end": 98.049
+    },
+    {
+     "w": "քիչ։",
+     "start": 98.15,
+     "end": 98.37
+    },
+    {
+     "w": "Հունվարին",
+     "start": 98.971,
+     "end": 99.371
+    },
+    {
+     "w": "Երկրին",
+     "start": 99.431,
+     "end": 99.812
+    },
+    {
+     "w": "հասնող",
+     "start": 99.852,
+     "end": 100.232
+    },
+    {
+     "w": "արևի",
+     "start": 100.272,
+     "end": 100.512
+    },
+    {
+     "w": "լույսը",
+     "start": 100.613,
+     "end": 100.913
+    },
+    {
+     "w": "մոտ",
+     "start": 101.053,
+     "end": 101.233
+    },
+    {
+     "w": "7",
+     "start": 101.494,
+     "end": 101.714
+    },
+    {
+     "w": "տոկոսով",
+     "start": 101.814,
+     "end": 102.295
+    },
+    {
+     "w": "ավելի",
+     "start": 102.355,
+     "end": 102.595
+    },
+    {
+     "w": "ուժեղ",
+     "start": 102.635,
+     "end": 102.955
+    },
+    {
+     "w": "է,",
+     "start": 102.955,
+     "end": 102.975
+    },
+    {
+     "w": "քան",
+     "start": 103.096,
+     "end": 103.296
+    },
+    {
+     "w": "հուլիսին։",
+     "start": 103.376,
+     "end": 103.836
+    },
+    {
+     "w": "Իսկ",
+     "start": 104.397,
+     "end": 104.557
+    },
+    {
+     "w": "թեքության",
+     "start": 104.617,
+     "end": 105.058
+    },
+    {
+     "w": "պատճառով",
+     "start": 105.098,
+     "end": 105.578
+    },
+    {
+     "w": "Երևանի",
+     "start": 105.819,
+     "end": 106.239
+    },
+    {
+     "w": "կեսօրվա",
+     "start": 106.279,
+     "end": 106.72
+    },
+    {
+     "w": "լույսը",
+     "start": 106.82,
+     "end": 107.1
+    },
+    {
+     "w": "փոխվում",
+     "start": 107.16,
+     "end": 107.561
+    },
+    {
+     "w": "է",
+     "start": 107.601,
+     "end": 107.621
+    },
+    {
+     "w": "ավելի",
+     "start": 107.801,
+     "end": 108.142
+    },
+    {
+     "w": "քան",
+     "start": 108.202,
+     "end": 108.402
+    },
+    {
+     "w": "երկու",
+     "start": 108.502,
+     "end": 108.862
+    },
+    {
+     "w": "անգամ։",
+     "start": 108.942,
+     "end": 109.263
+    }
+   ],
+   "pages": [
+    {
+     "text": "Ուրեմն",
+     "start": 94.325,
+     "end": 94.685,
+     "words": [
+      {
+       "w": "Ուրեմն",
+       "start": 94.325,
+       "end": 94.685
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հեռավորությունը",
+     "start": 94.946,
+     "end": 95.727,
+     "words": [
+      {
+       "w": "հեռավորությունը",
+       "start": 94.946,
+       "end": 95.727
+      }
+     ],
+     "size": 78
+    },
+    {
+     "text": "ոչինչ չի՞ փոխում։",
+     "start": 95.767,
+     "end": 96.648,
+     "words": [
+      {
+       "w": "ոչինչ",
+       "start": 95.767,
+       "end": 96.147
+      },
+      {
+       "w": "չի՞",
+       "start": 96.167,
+       "end": 96.267
+      },
+      {
+       "w": "փոխում։",
+       "start": 96.327,
+       "end": 96.648
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Փոխում է,",
+     "start": 97.208,
+     "end": 97.589,
+     "words": [
+      {
+       "w": "Փոխում",
+       "start": 97.208,
+       "end": 97.529
+      },
+      {
+       "w": "է,",
+       "start": 97.569,
+       "end": 97.589
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բայց քիչ։",
+     "start": 97.869,
+     "end": 98.37,
+     "words": [
+      {
+       "w": "բայց",
+       "start": 97.869,
+       "end": 98.049
+      },
+      {
+       "w": "քիչ։",
+       "start": 98.15,
+       "end": 98.37
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հունվարին Երկրին հասնող",
+     "start": 98.971,
+     "end": 100.232,
+     "words": [
+      {
+       "w": "Հունվարին",
+       "start": 98.971,
+       "end": 99.371
+      },
+      {
+       "w": "Երկրին",
+       "start": 99.431,
+       "end": 99.812
+      },
+      {
+       "w": "հասնող",
+       "start": 99.852,
+       "end": 100.232
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "արևի լույսը մոտ 7",
+     "start": 100.272,
+     "end": 101.714,
+     "words": [
+      {
+       "w": "արևի",
+       "start": 100.272,
+       "end": 100.512
+      },
+      {
+       "w": "լույսը",
+       "start": 100.613,
+       "end": 100.913
+      },
+      {
+       "w": "մոտ",
+       "start": 101.053,
+       "end": 101.233
+      },
+      {
+       "w": "7",
+       "start": 101.494,
+       "end": 101.714
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տոկոսով ավելի ուժեղ է,",
+     "start": 101.814,
+     "end": 102.975,
+     "words": [
+      {
+       "w": "տոկոսով",
+       "start": 101.814,
+       "end": 102.295
+      },
+      {
+       "w": "ավելի",
+       "start": 102.355,
+       "end": 102.595
+      },
+      {
+       "w": "ուժեղ",
+       "start": 102.635,
+       "end": 102.955
+      },
+      {
+       "w": "է,",
+       "start": 102.955,
+       "end": 102.975
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քան հուլիսին։",
+     "start": 103.096,
+     "end": 103.836,
+     "words": [
+      {
+       "w": "քան",
+       "start": 103.096,
+       "end": 103.296
+      },
+      {
+       "w": "հուլիսին։",
+       "start": 103.376,
+       "end": 103.836
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Իսկ թեքության պատճառով",
+     "start": 104.397,
+     "end": 105.578,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 104.397,
+       "end": 104.557
+      },
+      {
+       "w": "թեքության",
+       "start": 104.617,
+       "end": 105.058
+      },
+      {
+       "w": "պատճառով",
+       "start": 105.098,
+       "end": 105.578
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Երևանի կեսօրվա լույսը",
+     "start": 105.819,
+     "end": 107.1,
+     "words": [
+      {
+       "w": "Երևանի",
+       "start": 105.819,
+       "end": 106.239
+      },
+      {
+       "w": "կեսօրվա",
+       "start": 106.279,
+       "end": 106.72
+      },
+      {
+       "w": "լույսը",
+       "start": 106.82,
+       "end": 107.1
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "փոխվում է ավելի քան",
+     "start": 107.16,
+     "end": 108.402,
+     "words": [
+      {
+       "w": "փոխվում",
+       "start": 107.16,
+       "end": 107.561
+      },
+      {
+       "w": "է",
+       "start": 107.601,
+       "end": 107.621
+      },
+      {
+       "w": "ավելի",
+       "start": 107.801,
+       "end": 108.142
+      },
+      {
+       "w": "քան",
+       "start": 108.202,
+       "end": 108.402
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երկու անգամ։",
+     "start": 108.502,
+     "end": 109.263,
+     "words": [
+      {
+       "w": "երկու",
+       "start": 108.502,
+       "end": 108.862
+      },
+      {
+       "w": "անգամ։",
+       "start": 108.942,
+       "end": 109.263
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "takeaway",
+   "text": "Դեկտեմբերի կեսօրին չափիր ստվերդ, հունիսին՝ նորից։ Ձմռանն Արեգակը հեռու չէ։ Այն ցածր է։",
+   "screen": "Ձմռանն Արեգակը հեռու չէ։ Այն ցածր է",
+   "visual": "Camera drops back into the ground scene: December noon over Yerevan, the Sun at 26° on the protractor arc, the dashed June Sun at 73°, the person in coat and scarf, snowflakes drifting. On «չափիր ստվերդ» the person looks down and a ruler unrolls along their long teal shadow; on «հունիսին» the short pink June shadow flashes beside it for comparison. On «հեռու չէ» the screen line writes in at y 185-330 (two lines); on «ցածր է» the Sun pulses once on the arc and its «26°» label shows. Last frame holds still. After the end card starts (T.end_card + 0.2) the scene pulls out to the slanted orbit with the two question-mark Earths: frame 0.",
+   "start": 110.483,
+   "end": 118.005,
+   "words": [
+    {
+     "w": "Դեկտեմբերի",
+     "start": 110.623,
+     "end": 111.145
+    },
+    {
+     "w": "կեսօրին",
+     "start": 111.205,
+     "end": 111.687
+    },
+    {
+     "w": "չափիր",
+     "start": 111.827,
+     "end": 112.228
+    },
+    {
+     "w": "ստվերդ,",
+     "start": 112.308,
+     "end": 112.75
+    },
+    {
+     "w": "հունիսին՝",
+     "start": 113.171,
+     "end": 113.652
+    },
+    {
+     "w": "նորից։",
+     "start": 114.074,
+     "end": 114.394
+    },
+    {
+     "w": "Ձմռանն",
+     "start": 115.177,
+     "end": 115.658
+    },
+    {
+     "w": "Արեգակը",
+     "start": 115.698,
+     "end": 116.119
+    },
+    {
+     "w": "հեռու",
+     "start": 116.16,
+     "end": 116.38
+    },
+    {
+     "w": "չէ։",
+     "start": 116.46,
+     "end": 116.581
+    },
+    {
+     "w": "Այն",
+     "start": 117.223,
+     "end": 117.383
+    },
+    {
+     "w": "ցածր",
+     "start": 117.423,
+     "end": 117.804
+    },
+    {
+     "w": "է։",
+     "start": 117.845,
+     "end": 117.865
+    }
+   ],
+   "pages": [
+    {
+     "text": "Դեկտեմբերի կեսօրին չափիր",
+     "start": 110.623,
+     "end": 112.228,
+     "words": [
+      {
+       "w": "Դեկտեմբերի",
+       "start": 110.623,
+       "end": 111.145
+      },
+      {
+       "w": "կեսօրին",
+       "start": 111.205,
+       "end": 111.687
+      },
+      {
+       "w": "չափիր",
+       "start": 111.827,
+       "end": 112.228
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ստվերդ, հունիսին՝",
+     "start": 112.308,
+     "end": 113.652,
+     "words": [
+      {
+       "w": "ստվերդ,",
+       "start": 112.308,
+       "end": 112.75
+      },
+      {
+       "w": "հունիսին՝",
+       "start": 113.171,
+       "end": 113.652
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "նորից։",
+     "start": 114.074,
+     "end": 114.394,
+     "words": [
+      {
+       "w": "նորից։",
+       "start": 114.074,
+       "end": 114.394
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ձմռանն Արեգակը հեռու",
+     "start": 115.177,
+     "end": 116.38,
+     "words": [
+      {
+       "w": "Ձմռանն",
+       "start": 115.177,
+       "end": 115.658
+      },
+      {
+       "w": "Արեգակը",
+       "start": 115.698,
+       "end": 116.119
+      },
+      {
+       "w": "հեռու",
+       "start": 116.16,
+       "end": 116.38
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "չէ։",
+     "start": 116.46,
+     "end": 116.581,
+     "words": [
+      {
+       "w": "չէ։",
+       "start": 116.46,
+       "end": 116.581
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Այն ցածր է։",
+     "start": 117.223,
+     "end": 117.865,
+     "words": [
+      {
+       "w": "Այն",
+       "start": 117.223,
+       "end": 117.383
+      },
+      {
+       "w": "ցածր",
+       "start": 117.423,
+       "end": 117.804
+      },
+      {
+       "w": "է։",
+       "start": 117.845,
+       "end": 117.865
+      }
+     ],
+     "size": 80
+    }
+   ]
+  }
+ ],
+ "duration": 118.125,
+ "warnings": {
+  "short_pages": []
+ },
+ "build": {
+  "id": "20261207-000014-b5c67926",
+  "script_sha": "0b62d9ce21300f77926bb52ff89bc75e805ab920615468f91d132ea96304ddfc",
+  "manifest_sha": "bf9970f183b4821ed7e05232ae4d7cc6f47c670e73987da3c87dcccf5d42989b",
+  "audio_sha": "b5c6792652a7a37b45a82f9034bc0f41a781f2a12dbacc43dffae762a0a154d8",
+  "loudness": {
+   "target_lufs": -17.0,
+   "limit_dbfs": -1.0,
+   "gains_db": {
+    "hook": -0.4,
+    "answer": -0.4,
+    "distance": 0.7,
+    "australia": -0.5,
+    "tilt": 0.4,
+    "yerevan": 0.4,
+    "spread": 2.0,
+    "daylight": 1.0,
+    "doubt": 1.4,
+    "takeaway": -0.2
+   }
+  },
+  "aligned": {
+   "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
+   "at": "2026-12-07T00:01:27"
+  }
+ }
+}
