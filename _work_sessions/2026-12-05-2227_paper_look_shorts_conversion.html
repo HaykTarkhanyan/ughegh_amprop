@@ -1,0 +1,363 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Session log, 5-6 Dec 2026: engine check, the paper look, four Shorts converted, measured caption timing, fact-checks, sound effects, analytics</title><style>
+:root { color-scheme: light dark; --text: #1f2328; --muted: #59636e; --line: #d1d9e0; --soft: #f6f8fa; --link: #0033a0; }
+@media (prefers-color-scheme: dark) { :root { --text: #e6edf3; --muted: #9198a1; --line: #3d444d; --soft: #161b22; --link: #79a6ff; } }
+body { margin: 0 auto; max-width: 980px; padding: 24px 16px 64px; color: var(--text); background: Canvas;
+       font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
+a { color: var(--link); }
+nav { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; margin: 16px 0 24px; }
+nav ul { margin: 6px 0; padding-left: 18px; }
+nav ul ul { font-size: .93em; }
+nav a { text-decoration: none; }
+nav a.here { font-weight: 700; text-decoration: underline; }
+@media (min-width: 1280px) {
+  nav { position: fixed; top: 16px; left: 16px; width: 248px; max-height: calc(100vh - 32px); overflow-y: auto;
+        margin: 0; box-sizing: border-box; font-size: .9em; line-height: 1.4; }
+  nav li { margin: 4px 0; }
+  body { margin-left: max(288px, calc((100vw - 980px) / 2)); margin-right: auto; }
+}
+details { border-top: 1px solid var(--line); padding: 8px 0; }
+summary { cursor: pointer; font-size: 1.3em; font-weight: 650; padding: 4px 0; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .94em; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--soft); }
+code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: .9em; }
+pre { background: var(--soft); border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { padding: 0; }
+img { max-width: 100%; }
+</style></head><body><h1 id="session-log-5-6-dec-2026-engine-check-the-paper-look-four-shorts-converted-measured-caption-timing-fact-checks-sound-effects-analytics">Session log, 5-6 Dec 2026: engine check, the paper look, four Shorts converted, measured caption timing, fact-checks, sound effects, analytics</h1>
+<p>Claude Code session <code>721553ba</code> (account 2), continued after <code>/clear</code> on 5 Dec at 22:27; last work 6 Dec about 01:35, when the session ended while a question (Q14-Q17) was open. This log was written 6 Dec 09:30. All times are local (Munich, CET). The question IDs restart at Q1 in this part (after <code>/clear</code>); they are not the Q5-Q55 of the 4-5 Dec log.</p>
+<p>The short, machine-readable record is the TOML file with the same name. This file is the long version: what happened in order, every decision with its question ID, the money, the mistakes and what is still open.</p>
+<nav><strong>Contents</strong><ul><li><a href="#in-one-minute">In one minute</a></li><li><a href="#timeline-at-a-glance">Timeline at a glance</a></li><li><a href="#1-2227-2236-is-remotion-the-right-engine">1. 22:27-22:36: is Remotion the right engine?</a></li><li><a href="#2-2240-2303-hayks-own-voice-notes-and-the-look-options-round">2. 22:40-23:03: Hayk's own voice notes and the look options round</a></li><li><a href="#3-2303-2316-decoy-comments-the-kit-own-voice-redrawn">3. 23:03-23:16: decoy comments, the kit, own voice redrawn</a></li><li><a href="#4-2316-2342-decoy-bayes-own-voice-yawning-first-approvals">4. 23:16-23:42: decoy, Bayes, own voice, yawning; first approvals</a></li><li><a href="#5-2343-2358-yawning-v3-the-end-card-taps-like">5. 23:43-23:58: yawning v3, the end card taps like</a></li><li><a href="#6-2358-0022-caption-sync-schedule-research-tracker-the-yawning-fact-check">6. 23:58-00:22: caption sync, schedule research, tracker, the yawning fact-check</a></li><li><a href="#7-0022-0048-mms-chosen-the-aligner-as-a-pipeline-step-yawning-fixed">7. 00:22-00:48: MMS chosen, the aligner as a pipeline step, yawning fixed</a></li><li><a href="#8-0048-0105-analytics-five-review-pages-sound-effects-v5-the-reference-study">8. 00:48-01:05: analytics, five review pages, sound effects v5, the reference study</a></li><li><a href="#9-0106-0135-four-fact-checks-the-reference-analysis-effects-v6">9. 01:06-01:35: four fact-checks, the reference analysis, effects v6</a></li><li><a href="#decisions-this-session">Decisions this session</a></li><li><a href="#money">Money</a></li><li><a href="#mistakes-and-fixes">Mistakes and fixes</a></li><li><a href="#open-items">Open items</a></li><li><a href="#commits">Commits</a></li></ul></nav><details open id="in-one-minute"><summary>In one minute</summary>
+<ul>
+<li><strong>Remotion stays.</strong> A web check of the engine found nothing better for these Shorts (DECISIONS #21, revisit note).</li>
+<li><strong>A new look for the series: "paper"</strong> (cream paper, mint brush strokes, hand-drawn lines, pink and teal, like the logo and banner), with captions at one size (80 px, two lines, y 1210, a yellow highlighter on the spoken word). Own voice, decoy, Bayes and yawning are converted; the rest convert when next worked on (DECISIONS #38).</li>
+<li><strong>Every scene of own voice redrawn</strong>, decoy, Bayes and yawning reworked from Hayk's review comments (three rounds for decoy, two for own voice and yawning).</li>
+<li><strong>A mascot end card:</strong> the logo's brain taps Subscribe, hops to the like button and taps it (DECISIONS #39); in five Shorts.</li>
+<li><strong>Captions now follow measured word times</strong> from the MMS forced aligner (DECISIONS #41): the old estimates were off by a median 108-140 ms, with 1 word in 10 more than 0.34-0.73 s off.</li>
+<li><strong>Fact-checks by Codex</strong> of yawning (8 findings, all applied) and of survivorship, Bayes, own voice and decoy (reports saved; fixes waiting for Hayk's answer to Q14-Q17). Decoy's showcase experiment failed to replicate.</li>
+<li><strong>Approved for publishing:</strong> survivorship, Bayes, own voice, yawning (yawning needs a second look after its fixes). <strong>Posting schedule:</strong> 4 Shorts a week at 19:00 Yerevan with a 4-week 13:00 test (DECISIONS #40).</li>
+<li><strong>Sound effects</strong> in two versions on own voice (dense v5, reference-style v6) for Hayk to choose; a study of the reference Short he pointed to.</li>
+<li><strong>An analytics tool and page</strong> for the four platforms: 936 views in all for the two zero-knowledge videos by 00:55.</li>
+<li><strong>Spend: $0.0455</strong> of text-to-speech (16 clips). Codex ran on the subscription (5 runs), one subagent (226k tokens).</li>
+</ul>
+</details><details open id="timeline-at-a-glance"><summary>Timeline at a glance</summary>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>22:27-22:36</td>
+<td>Engine check (web, npm, GitHub): Remotion stays; own voice full-quality review page</td>
+</tr>
+<tr>
+<td>22:40-23:03</td>
+<td>Hayk's own voice notes; look options round (5 looks, stills and clips); four other drafts opened; Q2-Q5</td>
+</tr>
+<tr>
+<td>23:03-23:16</td>
+<td>New ending re-voiced; decoy comments applied; kit.tsx; own voice redrawn; script column on review pages; own voice v2</td>
+</tr>
+<tr>
+<td>23:16-23:42</td>
+<td>Decoy v2, Bayes v2, own voice v3, yawning v2 (with the end card); Bayes and own voice approved; commit d9b78a7</td>
+</tr>
+<tr>
+<td>23:43-23:58</td>
+<td>Yawning head and centring, end card taps like and goes into 5 Shorts; decoy v3, v4</td>
+</tr>
+<tr>
+<td>23:58-00:22</td>
+<td>Caption sync (Q8): dips vs MMS on decoy; yawning approved; tracker colours, ideas; upload-schedule research; yawning fact-check</td>
+</tr>
+<tr>
+<td>00:22-00:48</td>
+<td>MMS chosen; Q9-Q11; yawning fixes re-voiced; align_words.py; batch of five (two failures fixed); Q1, Q6, Q7, Q12</td>
+</tr>
+<tr>
+<td>00:48-01:05</td>
+<td>Analytics tool; five re-timed review pages; sound effects v5; reference study started; Shazam idea</td>
+</tr>
+<tr>
+<td>01:06-01:35</td>
+<td>Four Codex fact-checks; reference analysis back; effects v6; reports checked; Q14-Q17 asked, session ended</td>
+</tr>
+</tbody>
+</table></div>
+</details><details open id="1-2227-2236-is-remotion-the-right-engine"><summary>1. 22:27-22:36: is Remotion the right engine?</summary>
+<p>Hayk: "is the engine we use for animations really the best fit? can u do some web search". Checked on npm and GitHub that night, beside the web results (mostly SEO pages that contradict each other):</p>
+<ul>
+<li>Remotion 4.0.548 (30 Nov; weekly releases; 77.8k stars).</li>
+<li>HyperFrames 0.10.15 (several releases a day, 96k stars), still 0.x, telemetry still on by default, the disk spike only half fixed (a render that will not fit on disk falls back to one streaming worker).</li>
+<li>Motion Canvas: no stable release since Feb 2025, last push July 2026. Revideo: inactive since July 2026 (its team on Midrender). Manim 0.30.0a1 (22 Nov 2026): only for a math clip.</li>
+<li>Remotion 5.0's licence (PR #3750, not merged) counts contractors toward the 3-person limit; free for an individual.</li>
+</ul>
+<p>None of #21's "what would change this" conditions held. Q1 (note it under #21): answered yes later (00:44), note written. The hello fact (Toy Story 2 deleted by <code>rm -rf</code>, saved by a home copy) was recorded in <code>used_facts.toml</code>.</p>
+<p>Hayk then asked to open the "own voice" video. The old review page embedded the blurry 540x960 preview, so a new page was built around the full-quality draft (<code>review_own_voice_full.html</code>).</p>
+</details><details open id="2-2240-2303-hayks-own-voice-notes-and-the-look-options-round"><summary>2. 22:40-23:03: Hayk's own voice notes and the look options round</summary>
+<p>Hayk's notes on own voice: «Փորձիր հիմա» at 0:38 too close to the animation; "isnt the claim in the end about good microphone weird? why would that fix it"; "animations are too low effort pls do better"; "i dont like this dark theme with yellow now i guess, lets itearte on few other options"; captions: "highlighgt the wrod better, palce the captions better have bigger and more consistent size".</p>
+<p>Built for the options round:</p>
+<ul>
+<li><code>render/src/series/looks.ts</code>: five looks (paper, midnight, pop, clean, dark), each a palette, outline width, a hand-drawn "boil" flag and a caption style.</li>
+<li><code>CaptionsV2</code> in <code>captions.tsx</code> and the <code>portrait_v2</code> profile in <code>tools/build_timeline.py</code>: one size, at most two lines, highlight styles pill / pop / marker / classic. The page grouping got a fix: when the next word does not fit and no break is allowed there («տեսնում ու | համտեսում էին»), break one word earlier.</li>
+<li>Own voice: a look prop, a new head drawing with travelling air waves and a bone pulse, a hand that plugs the ear, the "try it now" chip with a countdown ring (the 0:38 fix), a phone with a voice memo and a cringing face in the hook.</li>
+</ul>
+<p>Five looks x three stills plus a 6.6 s clip each went onto <code>render/out/drafts/own_voice/looks/look_options.html</code>. Meanwhile Hayk asked to open survivorship, decoy, yawning and Bayes: survivorship v3 opened as it was; the other three got new pages around their full-quality drafts (their old pages embedded the blurry previews).</p>
+<p>Decisions (interview tool):</p>
+<ul>
+<li><strong>Q2 look:</strong> "Paper (brand)".</li>
+<li><strong>Q3 captions:</strong> "The look's own" (paper = the highlighter swipe).</li>
+<li><strong>Q4 scope:</strong> "Series, convert as I go".</li>
+<li><strong>Q5 own voice ending:</strong> "Callback to the hook": «Այո, այդպես ես խոսում։ Պարզապես քեզ լսում ես նաև ներսից։». The microphone line came from a Codex fix meant to keep the "approximately" hedge; it read as "a good mic fixes it".</li>
+</ul>
+</details><details open id="3-2303-2316-decoy-comments-the-kit-own-voice-redrawn"><summary>3. 23:03-23:16: decoy comments, the kit, own voice redrawn</summary>
+<p>Decoy comments (6): «օգնում է, որ վաճառվի մեծը» in the hook; «ամենահայտնի ... -ներից մեկը»; "say which journal it is, cite sources a bit more"; "pauses are too long"; «երեք տարբերակ» instead of «երեք չափ»; and "show the transcript as well so i can comment on it", plus "the feedback regarding boring animations background and subtitle still applies".</p>
+<ul>
+<li>Scripts edited and linted; four clips re-voiced (own voice ending, decoy hook, magazine and ending): $0.0098.</li>
+<li>Decoy pauses shortened (135 s -&gt; 128 s); its sources added as on-screen lines (they had never been drawn); the magazine named «Էկոնոմիստ».</li>
+<li><code>render/src/series/kit.tsx</code>: background, the hand-drawn filter, titles on a mint brush stroke, <code>SourceLine</code>, faces with moods, hair and headphones, speech bubbles.</li>
+<li>Own voice, every remaining scene redrawn: friends who nod at "the recording", voice cards that flip to reveal "your voice" plus the Hughes &amp; Harrison source line (missing before), the surprise and the stranger, headphones, replays and a strangeness gauge, the ending as a callback to the hook.</li>
+<li><code>tools/non_essential/review_draft.py</code>: the script beside the video, a click on a time jumps there.</li>
+</ul>
+<p>Own voice v2 (render 1 min 33 s) opened 23:16.</p>
+</details><details open id="4-2316-2342-decoy-bayes-own-voice-yawning-first-approvals"><summary>4. 23:16-23:42: decoy, Bayes, own voice, yawning; first approvals</summary>
+<ul>
+<li><strong>Decoy v2</strong> (paper look, bigger buckets, a hand cursor, buyers walking over, a balance that tips for "why it works", decoy tags in "everywhere"); render 3 min 11 s.</li>
+<li><strong>Hayk's notes on the others:</strong> survivorship "is good we can publish it soon, remind when we start to schudule"; yawning "antimations for this ae cute ... still lets change bg and subtitles ... the brain mascot from logo quikcly comes up and hits the subscribe"; Bayes: a long list (the red cross on 9%, «հետազոտություն» not «դասընթաց» and cite it on screen as a convention, the answer depends on rarity, say we approximate, say it is a rare disease at the start, show numbers and calculations on screen, shorter pauses, the second-test part confusing, use the frame better).</li>
+<li><strong>Own voice v2 notes:</strong> the two labels at 0:30 overlap, the head looks deformed, captions a bit lower. Fixed: labels one after another, a new head profile, captions moved from y 1150 to 1210 (all new-style Shorts).</li>
+<li><strong>Bayes v2:</strong> the script rewritten from Hayk's list (rare disease in the hook, «հետազոտություն» + source, "depends on how rare" cards, «մոտ տասը», a simpler retest with the independence condition as a small line, pauses 161 -&gt; 153 s); every calculation on screen as a chip (1000 x 1% = 10, 1000 - 10 = 990, 990 x 1% ~ 10, 10 + 10 = 20, 10 / 20 = 50%); a drawn strike on "99%?"; a bigger grid. Four clips re-voiced: $0.0156. Render 2 min 51 s.</li>
+<li><strong>Decoy v2 notes:</strong> a place for general comments, "the flashing ... white thingies ... dial it down", the $125 card waits in the background, captions lower. Fixed: a General comments line on review pages, the hand-drawn wobble every 8 frames at 60% (read as the flashing; asked Hayk to say if he meant something else), the card hidden until spoken, the balance no longer cut off.</li>
+<li><strong>Yawning v2:</strong> the paper look with the animations kept, outlined faces, and the end card (the brain pops up, taps «Բաժանորդագրվիր»; the button turns into «✓ Բաժանորդագրված»).</li>
+<li><strong>Approvals:</strong> "bayes is fine like this, add to scheduling plans"; "own voice is also fine". <code>episodes.py --approve</code> and the tracker's release plan: survivorship, Bayes, own voice first.</li>
+<li>12 review comments answered in their threads. Commit <code>d9b78a7</code>, first session log <code>d6cc3ba</code>.</li>
+</ul>
+</details><details open id="5-2343-2358-yawning-v3-the-end-card-taps-like"><summary>5. 23:43-23:58: yawning v3, the end card taps like</summary>
+<p>Yawning v2 notes: the head in "why we yawn" looks deformed; "are the 2 facss and other staff horizonayll centered?"; "the mascot for subscrie is super cute maybe it also goes and presses like as well ... where the actual like button would be sitting likely, also for the other videos that i said are good".</p>
+<ul>
+<li>The redrawn profile head moved into the kit (<code>ProfileHead</code>) and used in yawning.</li>
+<li>Centring: the old layout centred drawings on x 504 (the middle of the old safe area), titles and captions on 540; yawning's drawings and labels moved 36 px right.</li>
+<li>End card v2: after Subscribe the brain hops to x 985, y 1140 (an estimate across TikTok, YouTube and Instagram) and taps, a heart pops; <code>endCardTiming</code> starts it 0.6 s after the last word. In own voice, Bayes, decoy, yawning and survivorship (dark look there). Yawning v3 render 1 min 16 s; commit <code>1d7aa07</code>.</li>
+<li>Decoy v3 (2 min 8 s) and v4 with the end card.</li>
+</ul>
+</details><details open id="6-2358-0022-caption-sync-schedule-research-tracker-the-yawning-fact-check"><summary>6. 23:58-00:22: caption sync, schedule research, tracker, the yawning fact-check</summary>
+<p>Decoy v3 note: "the subtitle highligh and audio arent really that much at sync maybe in other vids as well". Cause: word times were estimated (letters per phrase, only the pauses measured). Q8 offered the MMS aligner, Whisper or a better estimate; Hayk: "lets try frist without model and maybe in parallel and test the mms forces as well so we know comparions".</p>
+<ul>
+<li><code>build_timeline.py --dips</code>: boundaries moved to dips in the sound (169 moved on decoy).</li>
+<li>MMS: <code>ctc-forced-aligner</code> 1.0.2 has no Windows wheel and its C++ build failed to link; torchaudio's MMS_FA pipeline was used instead, pinned to 2.7.1 (the docs disagree on whether 2.9 removed it), in a throwaway Python 3.12 env.</li>
+<li>Yawning approved: "yawning one is good i guess".</li>
+<li>Upload schedule research (Buffer, Sprout Social, peer-reviewed work, Buffer's pages read directly by a fetch agent): frequency matters more than the hour; the best-time studies contradict each other except that early evening beats the afternoon.</li>
+<li>Tracker: Short / Long colours instead of 9:16 / 16:9, "old look" / "paper look" badges, approved in green, a legend; ideas N1 (Shorts from The Idiot Brain), N2 (cannabis and light sensitivity), N3 (does cold make you more tired); survivorship showed as not approved because a hard-coded November "pilot" status won over the approval: fixed. The tracker server was restarted to load the code. Commit <code>00af869</code>.</li>
+<li>Hayk asked whether a pasted "shifting alertness" claim about yawning is right and for Codex to fact-check the script. Codex (gpt-6.1-terra, xhigh, web search; the first run failed on the <code>--search</code> flag's position): 8 findings, all 7 cited papers checked to exist in OpenAlex. The pasted claim: the timing pattern is real, the "helps switch states" function is a hypothesis.</li>
+</ul>
+</details><details open id="7-0022-0048-mms-chosen-the-aligner-as-a-pipeline-step-yawning-fixed"><summary>7. 00:22-00:48: MMS chosen, the aligner as a pipeline step, yawning fixed</summary>
+<p>The comparison page (<code>sync_compare.html</code>: one audio player, three caption tracks) and the numbers on decoy, against the aligner: estimate median 131 ms, 90% within 725 ms, worst 1,866 ms (45% within 100 ms); dips worse, 159 ms and 38%.</p>
+<p>Decisions:</p>
+<ul>
+<li><strong>Q9 cadence:</strong> "lets do 4" (a week). <strong>Q10 time:</strong> "19:00 Yerevan + a light test". -&gt; DECISIONS #40, PUBLISHING.md "Posting schedule" (Monday, Wednesday, Friday, Sunday by default; for 16 posts half at 13:00, slots swapping days weekly; switch only for a 1.5x gap on 3 of 4 platforms). Commit <code>2bf2e7e</code>.</li>
+<li><strong>Q11 yawning:</strong> "Apply all 8 fixes". Hedged empathy, cooling and kin claims; one experiment's rate («մի փորձում ... մոտ կեսը»); the empathy scatter shows the 202 of 328 who took the questionnaire (checked in the paper: 222 of 328 yawned, age explained 8%); Franzen, Mader &amp; Winter 2018 on screen; «փորձերը չհաստատեցին» for oxygen; no "you took part in the experiment". Eight clips re-voiced: $0.0201.</li>
+<li>Hayk: "MMS forced aligner ... for sure no contest at all lets use it were not making money this isnt commercial were fine - lets redo the vids". -&gt; <code>tools/align_words.py</code> (a uv script with its own Python 3.12 and CPU torch 2.7.1), run by <code>build_timeline.py</code> unless <code>--no-align</code>; the dips code removed; DECISIONS #41.</li>
+<li>The batch (align five, sync, render five) stopped twice: Bayes' «ՄԻԱՎ-ի» romanized with a hyphen, which is the aligner's blank token (fixed: hyphen stripped); yawning's hook cue «կհորանջես» no longer existed after the fact-check fix (fixed: «հորանջես»). After a one-frame test of all five, the renders ran (11 min 21 s).</li>
+<li><strong>Q1:</strong> a revisit note under #21: yes. <strong>Q6:</strong> survivorship goes out "in the dark look". <strong>Q7:</strong> learning saved (<code>_learnings/2026-12-06-0100_remotion_bundle_evaluates_every_composition.md</code>). <strong>Q12:</strong> keep «Էկոնոմիստ».</li>
+</ul>
+</details><details open id="8-0048-0105-analytics-five-review-pages-sound-effects-v5-the-reference-study"><summary>8. 00:48-01:05: analytics, five review pages, sound effects v5, the reference study</summary>
+<ul>
+<li>Hayk: "check analytics of the videos on the 4 platforms ... create a template page ... make it reusable". The APIs: YouTube views / likes / comments; Facebook views / likes / comments; Instagram likes / comments only (views need <code>instagram_manage_insights</code>, error code 10). TikTok and Instagram views read in the browser (Playwright). <code>tools/analytics_report.py</code> (<code>collect</code> -&gt; <code>analytics/snapshots/&lt;time&gt;.json</code>, <code>report</code> -&gt; <code>analytics/report.html</code> with Plotly charts), steps in PUBLISHING.md "Analytics" and CONVENTIONS.md. Numbers at 00:55: long video YouTube 4, Facebook 56, Instagram 127, TikTok 82; Short 243, 147, 131, 146 (936 in all). YouTube's count for the Short read 304 and five minutes later 243.</li>
+<li>Five re-timed review pages: yawning v4 (fact-check fixes; asked for a second look), own voice v4, decoy v5, Bayes v3, survivorship v4.</li>
+<li>Hayk: "lets have some mre audio effects" and a reference Short (<a href="https://www.youtube.com/shorts/xKneXe1zYgM">https://www.youtube.com/shorts/xKneXe1zYgM</a>, "this guy did great job pls try to learn from him"; he asked the creator about his stack). One subagent studied it.</li>
+<li>Effects v5: Kenney "Interface Sounds" and "Impact Sounds" (CC0, fetched through the site's signed download link) plus a synthesized whoosh -&gt; <code>render/public/sfx/</code> (<code>tools/non_essential/make_sfx.py</code>), <code>sfx.tsx</code>, about 40 cues on own voice, the end card's own sounds. Own voice v5 (2 min 44 s). Commits <code>647ef50</code>, <code>0ef2191</code>, <code>2c055a4</code>.</li>
+<li>Idea N4: how Shazam recognizes a song.</li>
+</ul>
+</details><details open id="9-0106-0135-four-fact-checks-the-reference-analysis-effects-v6"><summary>9. 01:06-01:35: four fact-checks, the reference analysis, effects v6</summary>
+<ul>
+<li><strong>Q13:</strong> "Yes, all four": Codex fact-checked survivorship, Bayes, own voice and decoy (01:13-01:20).</li>
+<li><strong>The reference analysis</strong> (subagent, 26 min): no music; 7 effects in 64 s, all very quiet (whooshes 28-31 dB under the narration peaks), only on reveals (a number landing, a change of scale, a rising pitch for escalation steps, a chord on the punchline); hook title on frame 0; push-in + match cut; dashed "expected" bars. The subagent could not write files; its report was saved as <code>03_shorts/_reference_interleaved_books/ANALYSIS.md</code>.</li>
+<li><strong>Effects v6</strong> in that style: about 12 cues, about 15 dB quieter, whooshes only on changes of scale, a pluck ladder (pluck1-4, +2 / +4 / +7 / +12 semitones), a chord at the end. Own voice v6 (1 min 50 s). Commit <code>bc9796c</code> (also the four reports, <code>&lt;short&gt;/CODEX_FACTCHECK.md</code>).</li>
+<li><strong>The four reports, checked:</strong>
+<ul>
+<li>Survivorship (4 major, 1 minor): the famous Wald exchange is partly legend and the armour rule is stated as certain; "bad songs forgotten, good ones remained" claims a quality filter; fridges and "nobody writes a book" are strict but cheap.</li>
+<li>Bayes (5 major, 2 minor): "most will say 99%" -&gt; "many"; the retest condition should also say the second test is 99% accurate; "about 21%" instead of the exact 34 doctors; "about" for expected counts; one finding is moot (the "same test -&gt; 50%" panel no longer exists; the <code>visual</code> text is stale). HIV line: keep.</li>
+<li>Own voice (4 major, 2 minor): the practice line rests on one correlational survey; the study is a group average (4.6 vs 3.7 of 7); "approximately" in "for others it is your voice"; the bass chart should be labelled a schematic.</li>
+<li>Decoy (5 major, 3 minor): <strong>the Economist subscription menu failed to replicate</strong>, checked in Frederick, Lee &amp; Baskin 2014, Appendix B (515 picnickers and 2,003 online, no attraction effect); the 19 studies were not all tasting studies; "in these experiments it was steadier with numbers" mixes in other studies; the "why" is one hypothesis; the popcorn effect is stated as fact.</li>
+</ul></li>
+<li>Q14-Q17 (what to fix in each) were asked with the interview tool; the session ended before the answer.</li>
+</ul>
+</details><details open id="decisions-this-session"><summary>Decisions this session</summary>
+<div class="table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Question</th>
+<th>Answer</th>
+<th>Recorded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>Note the engine check under #21?</td>
+<td>Yes</td>
+<td>DECISIONS #21 revisit note</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>Look for the Shorts</td>
+<td>Paper (brand)</td>
+<td>#38</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>Caption style</td>
+<td>The look's own</td>
+<td>#38</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>New look for own voice only or the series</td>
+<td>Series, convert as I go</td>
+<td>#38</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td>Own voice ending</td>
+<td>Callback to the hook</td>
+<td>own_voice script</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>Survivorship: convert to paper first?</td>
+<td>Post it in the dark look</td>
+<td>tracker note</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>Save the bundling gotcha</td>
+<td>Yes</td>
+<td><code>_learnings/2026-12-06-0100_...</code></td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>Fixing caption sync</td>
+<td>Try dips and MMS side by side; then MMS, "no contest"</td>
+<td>#41</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>Shorts per week</td>
+<td>4</td>
+<td>#40</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>Posting time</td>
+<td>19:00 Yerevan + a light test</td>
+<td>#40</td>
+</tr>
+<tr>
+<td>Q11</td>
+<td>Yawning fact-check fixes</td>
+<td>Apply all 8</td>
+<td>yawning PLAN.md</td>
+</tr>
+<tr>
+<td>Q12</td>
+<td>«Էկոնոմիստ»</td>
+<td>Keep</td>
+<td>(no change)</td>
+</tr>
+<tr>
+<td>Q13</td>
+<td>Fact-check the other four</td>
+<td>Yes, all four</td>
+<td>reports</td>
+</tr>
+<tr>
+<td>Q14-Q17</td>
+<td>Which fixes for survivorship, Bayes, own voice, decoy</td>
+<td><strong>open</strong> (session ended)</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also recorded: #39 (the end card, amended for the like tap), CONVENTIONS (review pages carry the script and a General comments line; a study is «հետազոտություն» with its source on screen; every calculated number is shown with its calculation; analytics through the tool), PUBLISHING.md ("Posting schedule", "Analytics").</p>
+</details><details open id="money"><summary>Money</summary>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini TTS: own voice 1, decoy 3 clips (23:06)</td>
+<td>$0.0098</td>
+</tr>
+<tr>
+<td>Gemini TTS: Bayes 4 clips (23:23)</td>
+<td>$0.0156</td>
+</tr>
+<tr>
+<td>Gemini TTS: yawning 8 clips (00:32)</td>
+<td>$0.0201</td>
+</tr>
+<tr>
+<td><strong>Total paid</strong></td>
+<td><strong>$0.0455</strong> (16 clips)</td>
+</tr>
+<tr>
+<td>Codex (5 fact-check runs, gpt-6.1-terra xhigh)</td>
+<td>subscription</td>
+</tr>
+<tr>
+<td>Subagents: reference study (226k tokens), one page fetch</td>
+<td>account quota</td>
+</tr>
+</tbody>
+</table></div>
+</details><details open id="mistakes-and-fixes"><summary>Mistakes and fixes</summary>
+<ul>
+<li>The yawning render batch stopped on a cue word the fact-check fix had removed (<code>«կհորանջես»</code>): a script change must be followed by a one-frame test render of the composition before a long batch (now in the learning file).</li>
+<li>Decoy and then Bayes broke every render after their timelines moved to the new caption layout, because Remotion loads all compositions when it bundles (learning saved, Q7).</li>
+<li>The aligner failed on «ՄԻԱՎ-ի»: the hyphen is its blank token. Fixed in <code>align_words.py</code>.</li>
+<li>One render was started with a plain <code>&amp;</code> instead of the tracked background mode (it ran; no notification came).</li>
+<li><code>plan_board.json</code> was first written with the wrong indent (a whole-file diff); rewritten in the tracker's own format at once.</li>
+<li>The first Codex run failed: <code>--search</code> belongs before <code>exec</code>.</li>
+<li>Sound effects v5 were dense and loud (about 40 cues, 11-14 dB under the voice) before the reference study; v6 follows the reference. Both are on review pages for Hayk to choose.</li>
+<li>The dips experiment measured worse than the plain estimate (kept in DECISIONS #41 as a tested and rejected idea).</li>
+<li>I quoted yawning's TTS as $0.019; the ledger says $0.0201.</li>
+</ul>
+</details><details open id="open-items"><summary>Open items</summary>
+<ol type="1">
+<li><strong>Q14-Q17:</strong> which fact-check fixes to apply to survivorship, Bayes, own voice and decoy (recommended: all for survivorship and decoy; the fair ones plus the "about"s for Bayes; the fair ones plus the chart label for own voice). Decoy also needs a decision on presenting a showcase that failed to replicate.</li>
+<li>Hayk to review: yawning v4 (second look after the fixes), own voice v5 against v6 (which sound style), decoy v5, Bayes v3, survivorship v4.</li>
+<li>After the sound style is chosen: record it in DECISIONS, add effects to the other Shorts.</li>
+<li>Final full-quality renders of the approved Shorts (after the fact-check fixes), then the first posts on the 4-a-week schedule; remind Hayk that survivorship is first.</li>
+<li>Reference techniques worth trying (ANALYSIS.md section 9): a hook title on frame 0, a number ticker that lands with a ding, push-in + match cut, dashed "expected" bars, idle motion during holds.</li>
+<li>Richer analytics only with permissions: Instagram views (<code>instagram_manage_insights</code>), YouTube watch time and retention (<code>yt-analytics.readonly</code>, a one-time re-consent).</li>
+<li>Housekeeping: the reference folder's analysis images, frames and transcript are untracked (decide commit or ignore); <code>03_shorts/yawning/CODEX_FACTCHECK.html</code> is an untracked generated page; <code>views_log.json</code> has uncommitted changes from the tracker; the tracker server is not running (it stopped with the session).</li>
+<li>Waiting for the reference creator's reply about his tech stack (Hayk, "well get reply tmrw").</li>
+</ol>
+</details><details open id="commits"><summary>Commits</summary>
+<p><code>d9b78a7</code> paper look, captions, four Shorts converted, approvals - <code>d6cc3ba</code> session log - <code>1d7aa07</code> end card taps like, yawning head and centring - <code>c6f09be</code> dips option, yawning approved - <code>00af869</code> tracker colours, ideas N1-N3, approval fix - <code>2bf2e7e</code> posting schedule (#40), yawning fact-check report - <code>647ef50</code> MMS alignment (#41), yawning fixes, analytics tool - <code>0ef2191</code> sound effects v5, idea N4 - <code>2c055a4</code> README - <code>bc9796c</code> four fact-checks, effects v6, reference analysis. All on <code>main</code>, pushed.</p>
+</details><script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function () {
+      for (var d = targets[i] && targets[i].closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    });
+  });
+  function mark() {
+    var here = -1;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) here = i; });
+    links.forEach(function (a, i) { a.classList.toggle('here', i === here); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
+</script></body></html>

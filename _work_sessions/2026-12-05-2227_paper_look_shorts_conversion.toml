@@ -1,35 +1,41 @@
-title = "Engine check (Remotion stays), the paper look and one caption size for the Shorts, four Shorts converted from Hayk's review comments; survivorship, Bayes and own voice approved"
+title = "Engine check (Remotion stays); the paper look and one caption size; own voice, decoy, Bayes, yawning converted; mascot end card; captions on measured word times (MMS); Codex fact-checks; sound effects; analytics tool; posting schedule"
 date = "2026-12-05"
 time = "22:27"
-areas = ["03_shorts/render/src/series", "03_shorts/tools", "03_shorts/own_voice", "03_shorts/decoy_popcorn", "03_shorts/bayes_test", "03_shorts/yawning", "03_shorts/plan_board.json", "DECISIONS.md", "CONVENTIONS.md"]
+ended = "2026-12-06 about 01:35 (the session ended while Q14-Q17 were open); log written 2026-12-06 09:30"
+areas = ["03_shorts/render/src/series", "03_shorts/render/public/sfx", "03_shorts/tools", "03_shorts/own_voice", "03_shorts/decoy_popcorn", "03_shorts/bayes_test", "03_shorts/yawning", "03_shorts/pilot_survivorship", "03_shorts/analytics", "03_shorts/_reference_interleaved_books", "03_shorts/plan_board.json", "03_shorts/PUBLISHING.md", "DECISIONS.md", "CONVENTIONS.md", "_learnings"]
+details = "2026-12-05-2227_paper_look_shorts_conversion.md: the narrative version (timeline, decisions Q1-Q13 with Q14-Q17 open, money, mistakes, open items, commits); the .html next to it is the same as a page. Question IDs restart at Q1 after /clear: not the 4-5 Dec Q5-Q55."
 
 done = [
-  "Web check of the animation engine (Hayk: 'is the engine we use for animations really the best fit?'): Remotion stays. npm/GitHub on 5 Dec: Remotion 4.0.548 (30 Nov), HyperFrames 0.10.15 (still 0.x, telemetry still on by default, disk spike only half fixed: falls back to 1 streaming worker), Motion Canvas no stable release since Feb 2025, Revideo inactive since July 2026, Manim 0.30.0a1. Remotion 5.0 licence (PR #3750, unmerged) counts contractors toward the 3-person limit. Q1 (mark DECISIONS #21 revisited) still open",
-  "Review pages rebuilt around the full-quality drafts (own voice, decoy, yawning, Bayes; their old pages embedded the blurry 540x960 previews); survivorship v3 page opened",
-  "Look options round for own_voice: looks.ts (paper, midnight, pop, clean, dark), 5 x 3 stills + 6 s clips, page render/out/drafts/own_voice/looks/look_options.html. Hayk: Q2 Paper (brand), Q3 the look's own caption style, Q4 series, convert as I go, Q5 ending = callback to the hook",
-  "CaptionsV2 + build_timeline profile portrait_v2: 80 px weight 750, two lines, box x 160-920, top y 1210 (moved from 1150 on Hayk's comment), highlighter; a single overlong word down to 48 px; page break one word earlier where a break is not allowed",
-  "kit.tsx: background, hand-drawn filter (every 8 frames at 60% after 'the flashing ... dial it down'), titles on a brush stroke (lines prop), SourceLine, Face with moods/hair/headphones, Bubble, SubscribeEnd (the logo's brain taps «Բաժանորդագրվիր»)",
-  "own_voice: all scenes redrawn (phone + face hook; travelling air waves, bone pulse, hand, try-it-now chip with countdown fixing the 0:38 overlap; friends who nod; flipping voice cards with the Hughes & Harrison source; surprise/stranger; headphones, replays and a gauge; ending as hook callback, re-voiced), head redrawn and chart labels one at a time after v2 comments; v3 approved by Hayk ('own voice is also fine, add to schedule plan')",
-  "decoy: Hayk's 6 comments (hook wording «օգնում է, որ վաճառվի մեծը», «ամենահայտնի ցուցադրումներից մեկը», «Էկոնոմիստ» named, all sources on screen (were never drawn), pauses 135 -> 128 s, «երեք տարբերակ»), paper look, redrawn scenes (balance for 'why'); v2 comments: scale cut off at the left, $125 card shown too early, wobble, general comments line, captions lower -> v3",
-  "bayes_test: Hayk's list (rare disease in the hook, «հետազոտություն» + source on screen, 'depends on how rare' cards, «մոտ տասը», every calculation on screen as chips, simpler retest without 'different test' and the independence condition as a small line, shorter pauses 161 -> 153 s, drawn strike instead of the red cross, bigger grid); v2 approved ('bayes is fine like this, add to scheduling plans')",
-  "yawning: paper look with the animations kept (Hayk liked them), faces outlined, end card; v2 page",
-  "review_draft.py: the script beside the video (click a time to jump) and a General comments line",
-  "Tracker: survivorship (approved, 'remind when we start to schedule'), Bayes, own voice approved (episodes.py --approve) and first three in the release plan",
-  "DECISIONS #38 (paper look + captions, converted per Short), #39 (subscribe end card, draft); CONVENTIONS: script beside review videos, studies = «հետազոտություն» + source on screen, calculations on screen",
-  "All 12 review comments answered in their threads (review.py reply)",
+  "Engine check (web, npm, GitHub): Remotion 4.0.548 stays; HyperFrames still 0.x with telemetry on; Motion Canvas and Revideo stalled; Remotion 5.0 licence counts contractors (PR #3750, unmerged). Revisit note under DECISIONS #21 (Q1)",
+  "Look options round for own_voice (paper, midnight, pop, clean, dark; stills + clips, look_options.html): Q2 Paper (brand), Q3 the look's own caption style, Q4 series, convert as I go -> DECISIONS #38; looks.ts, kit.tsx, CaptionsV2 + build_timeline profile portrait_v2 (80 px, two lines, y 1210 after Hayk's 'a bit below', highlighter)",
+  "Own voice: every scene redrawn (phone + face hook, travelling air waves and bone pulse, hand, try-it-now chip with a countdown fixing the 0:38 overlap, nodding friends, flipping voice cards with the Hughes & Harrison source, surprise and stranger, headphones, replays and gauge, hook-callback ending re-voiced (Q5)); v2-v6 review renders; approved",
+  "Decoy: Hayk's three comment rounds (wording, «Էկոնոմիստ», sources on screen for the first time, pauses 135 -> 128 s, «երեք տարբերակ», balance not cut off, $125 card hidden until spoken, calmer wobble); paper look; v2-v5",
+  "Bayes: Hayk's list (rare disease in the hook, «հետազոտություն» + source, 'depends on how rare', «մոտ տասը», calculation chips on screen, simpler retest, pauses 161 -> 153 s, drawn strike, bigger grid); v2, v3; approved",
+  "Yawning: paper look with the animations kept, outlined faces, the shared profile head, drawings centred on 540 (+36 px); approved on v3, then the Codex fact-check (8 findings, all applied, Q11; 202 of 328 in the empathy scatter checked in the paper); v4 needs a second look",
+  "Mascot end card (DECISIONS #39, amended): the logo's brain taps Subscribe, hops to the like button (x 985, y 1140) and taps it; its own sounds; in own_voice, bayes_test, decoy_popcorn, yawning, pilot_survivorship",
+  "Caption sync (Q8): dips vs the MMS aligner compared on decoy (estimate median 131 ms off, 90% within 725 ms; dips worse); MMS chosen ('no contest', not commercial) -> tools/align_words.py (uv, Python 3.12, CPU torch 2.7.1), run by build_timeline.py; dips code removed; DECISIONS #41; five Shorts re-aligned and re-rendered",
+  "Review pages: the script beside the video (click a time to jump), a General comments line; all comment threads answered",
+  "Tracker: Short / Long colours, old look / paper look badges, approved in green, legend; ideas N1 Idiot Brain Shorts, N2 cannabis and light sensitivity, N3 cold and tiredness, N4 how Shazam works; the approval-over-pilot bug fixed; release plan: survivorship, Bayes, own voice, yawning, decoy",
+  "Upload schedule research (Buffer frequency and best-time studies read directly, Sprout Social, peer-reviewed work): Q9 4 a week, Q10 19:00 Yerevan + a 4-week 13:00 test -> DECISIONS #40, PUBLISHING.md 'Posting schedule'",
+  "Codex fact-checks (gpt-6.1-terra, xhigh, web search): yawning (applied), survivorship, Bayes, own voice, decoy (<short>/CODEX_FACTCHECK.md, checked; decoy's Economist menu failed to replicate, confirmed in Frederick, Lee & Baskin 2014 Appendix B)",
+  "tools/analytics_report.py: collect (YouTube and Facebook by API; TikTok and Instagram views read with Playwright) -> analytics/snapshots, report page with plots; PUBLISHING.md 'Analytics'; first snapshot 6 Dec 00:55: 936 views for the two zero-knowledge videos",
+  "Sound effects: Kenney CC0 packs + a synthesized whoosh (make_sfx.py, sfx.tsx); v5 dense (~40 cues), v6 in the reference style (~12 cues on reveals, ~15 dB quieter, pluck ladder, a chord at the end)",
+  "Reference Short studied by a subagent: _reference_interleaved_books/ANALYSIS.md (no music, 7 quiet effects on reveals, hook title on frame 0, push-in + match cut)",
+  "Learning: _learnings/2026-12-06-0100_remotion_bundle_evaluates_every_composition.md (Q7); Q6 survivorship stays in the dark look; Q12 keep «Էկոնոմիստ»",
 ]
 pending = [
-  "Decoy v3 review page (render running at the end of this log)",
-  "Hayk: review yawning v2 (end card is a first version) and decoy v3",
-  "Final full-quality renders of survivorship, Bayes, own voice before scheduling (GCP VM or local); survivorship: post in the dark look or convert to paper first? (asked in its comment thread)",
-  "Q1: mark DECISIONS #21 as revisited with the engine numbers",
-  "«Էկոնոմիստ» as the Armenian name of The Economist: unchecked against Armenian usage (flagged to Hayk)",
-  "Convert the other drafts (map projection, friendship, painted statues, petrov, ...) to the paper look when each is next worked on (Q4)",
+  "Q14-Q17 (asked, session ended): which fact-check fixes to apply to survivorship, Bayes, own voice, decoy; decoy's showcase failed to replicate",
+  "Hayk to review: yawning v4 (after the fact-check fixes), own voice v5 vs v6 (sound style), decoy v5, Bayes v3, survivorship v4",
+  "Record the chosen sound style in DECISIONS; add effects to the other Shorts",
+  "Final full-quality renders of the approved Shorts after the fact-check fixes; first posts on the schedule (survivorship first: remind Hayk)",
+  "Housekeeping: reference folder's images / frames / transcript untracked; 03_shorts/yawning/CODEX_FACTCHECK.html untracked; views_log.json uncommitted; the tracker server is not running",
+  "The reference creator's reply about his tech stack (Hayk asked him)",
 ]
 next = [
-  "When Hayk starts scheduling: remind him survivorship is approved (plan_board.json note), then Bayes and own voice",
-  "Final renders: npx remotion render src/index.ts <Comp> out/final/<Comp>.mp4 (full quality per remotion.config.ts) or the GCP VM (gcp-compute skill)",
+  "Ask Q14-Q17 again with the interview tool (recommendations in the .md, 'Open items' 1)",
+  "Apply the chosen fixes: edit scripts, lint, re-voice changed beats, build_timeline (aligns), sync_short, one-frame test of each composition, review renders",
+  "Try reference techniques on the next Short: hook title on frame 0, a number ticker with a ding, push-in + match cut, dashed 'expected' bars",
 ]
-files = ["03_shorts/render/src/series/looks.ts", "03_shorts/render/src/series/kit.tsx", "03_shorts/render/src/series/captions.tsx", "03_shorts/render/src/series/OwnVoice.tsx", "03_shorts/render/src/series/Decoy.tsx", "03_shorts/render/src/series/Bayes.tsx", "03_shorts/render/src/series/Yawning.tsx", "03_shorts/tools/build_timeline.py", "03_shorts/tools/non_essential/review_draft.py", "03_shorts/plan_board.json"]
-commits = ["d9b78a7 paper look, one caption size, four Shorts converted, approvals (pushed to main)"]
-notes = "Paid: Gemini TTS $0.0254 for 8 clips (own voice 1, decoy 3, Bayes 4). Review renders at half resolution took 1.5-3.2 min each. Gotcha hit twice: Remotion evaluates every composition when it bundles, so syncing a timeline with the new layout (portrait_v2) breaks every render until that composition's loadTimeline call says portrait_v2 too. Usage: account 2 at 77% weekly at 23:05 (resets Tue 8 Dec 20:00), so no subagents were used."
+files = ["03_shorts/render/src/series/looks.ts", "03_shorts/render/src/series/kit.tsx", "03_shorts/render/src/series/captions.tsx", "03_shorts/render/src/series/sfx.tsx", "03_shorts/render/src/series/OwnVoice.tsx", "03_shorts/render/src/series/Decoy.tsx", "03_shorts/render/src/series/Bayes.tsx", "03_shorts/render/src/series/Yawning.tsx", "03_shorts/render/src/series/Survivorship.tsx", "03_shorts/tools/build_timeline.py", "03_shorts/tools/align_words.py", "03_shorts/tools/analytics_report.py", "03_shorts/tools/non_essential/review_draft.py", "03_shorts/tools/non_essential/make_sfx.py", "03_shorts/tools/tracker_ui.html", "03_shorts/tools/episodes.py", "03_shorts/plan_board.json", "03_shorts/PUBLISHING.md", "03_shorts/*/CODEX_FACTCHECK.md", "03_shorts/_reference_interleaved_books/ANALYSIS.md"]
+commits = ["d9b78a7 paper look, captions, four Shorts converted", "d6cc3ba session log", "1d7aa07 end card taps like, yawning head and centring", "c6f09be dips option, yawning approved", "00af869 tracker colours, ideas, approval fix", "2bf2e7e posting schedule (#40), yawning fact-check", "647ef50 MMS alignment (#41), yawning fixes, analytics", "0ef2191 sound effects v5, idea N4", "2c055a4 README", "bc9796c four fact-checks, effects v6, reference analysis"]
+notes = "Paid: Gemini TTS $0.0455 for 16 clips (own voice 1, decoy 3, Bayes 4, yawning 8). Codex 5 runs on the subscription; one subagent (reference study, 226k tokens). Review renders at half resolution took 1 min 15 s to 3 min 11 s. Usage: account 2 at 77% weekly at 23:05 (resets Tue 8 Dec 20:00). The MMS model (~1.2 GB) sits in the torch hub cache; the Kenney packs were unpacked in the session scratchpad (the made WAVs are committed)."
