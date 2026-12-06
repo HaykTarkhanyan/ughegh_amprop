@@ -11,14 +11,16 @@ done = [
   "Facebook 0 investigated: Graph API says published, processing complete, no copyright match, views 0, post_views 0; Business Suite (Hayk's screenshot) 0 views, 0 impressions; Page has 0 followers; video_insights needs read_insights (403)",
   "Playwright (Hayk's OK, Q1: closed the other session's Playwright Chrome, pid 27784): Page status 'Page recommendation: Recommendable', nothing flagged; survivorship reel insights 1 view (Hayk's), 0 viewers, no warning; browser switched back to Hayk's personal profile afterwards",
   "Zero-knowledge Short Facebook insights: 157 views, 152 viewers, 100% non-followers, 100% from the Reels tab; average watch 4 s (7%), biggest drop at 0:02, 50 three-second views, 3 one-minute views, 0 reactions; audience mostly 35-64",
+  "Hayk: delete the Facebook Reel tomorrow and re-upload by hand, slightly changed (Q3 'light changes throughout'; adding the mascot changed nothing, the end card already has it). SurvivorshipFb composition (fd23373): 4% drift-in per scene (outro drifts out, so the loop still closes), light warm grade on the pictures, blue instead of orange for the spoken word; the published Survivorship composition renders as before",
+  "Final render on GCP (Hayk: 'why not gcloud?'): c2d-highcpu-16 on the trial account, setup 1 min, render 103 s at concurrency 12, VM up ~3.5 min, deleted; render/out/final/Survivorship_fb.mp4 (56.5 MB, 80.683 s, 1080x1920, MD5 matched the bucket). The end card's check mark looks the same as the laptop render. Spend ~$0.05 of trial credit (VM ~$0.04 at ~$0.66/h, download ~54 MB)",
 ]
 pending = [
-  "Tomorrow (queued with continue_tomorrow.py for the aziz briefing): delete the API-posted survivorship Facebook Reel 1753463039682037 and re-upload it by hand at facebook.com/reels/create (AI label on, caption from publish.py texts). Confirm the exact delete with Hayk first. Then update pilot_survivorship/published.json and check its reach after a few hours",
+  "Tomorrow (queued with continue_tomorrow.py for the aziz briefing): delete the API-posted survivorship Facebook Reel 1753463039682037 and upload render/out/final/Survivorship_fb.mp4 by hand at facebook.com/reels/create (AI label on, caption from publish.py texts). Confirm the exact delete with Hayk first. Then update pilot_survivorship/published.json and check its reach after a few hours",
   "Instagram views for survivorship and the zero-knowledge reels: Hayk reads them in the app (no API permission)",
 ]
 next = [
   "Hand vs API test: if the hand-posted reel gets a test batch, the API route was the problem (post Facebook Reels by hand from now on); if it also gets 0, Facebook stopped testing the Page's reels after the weak zero-knowledge test, and the fix is the first 2 seconds",
 ]
-files = ["03_shorts/analytics/manual_2026-12-06-2210.json", "03_shorts/analytics/snapshots/2026-12-06-2208.json"]
-commits = ["d278089 Analytics: snapshot 6 Dec 22:08"]
+files = ["03_shorts/analytics/manual_2026-12-06-2210.json", "03_shorts/analytics/snapshots/2026-12-06-2208.json", "03_shorts/render/src/series/Survivorship.tsx", "03_shorts/render/src/series/captions.tsx", "03_shorts/render/src/Root.tsx"]
+commits = ["d278089 Analytics: snapshot 6 Dec 22:08", "fd23373 SurvivorshipFb: the Facebook re-upload copy"]
 notes = "The reasons for Facebook's 0 are not proven. Ruled out: app in Development mode (Live since 5 Dec 19:43), Page restriction (Recommendable), copyright, private visibility. Left: no test batch after the weak zero-knowledge test, or the API route. Deleting and re-uploading the same file may still be matched as a re-upload, which would muddy the test."
