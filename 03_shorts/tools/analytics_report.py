@@ -13,7 +13,10 @@ collect  Reads every <short>/published.json and saves analytics/snapshots/<YYYY-
          --manual FILE: {"<short>": {"<platform>": {"views": 82, "likes": 3, "comments": 0, "saves": 1}}} for the
          numbers read from the pages (Claude reads them with Playwright: the TikTok profile grid shows views, a video
          page its likes / comments / saves; instagram.com/<account>/reels/ shows each reel's views).
-report   analytics/report.html from all snapshots plus the early hand counts in views_log.json: totals, views per video
+         --skip PLATFORM=REASON (repeatable): leave out a platform whose API or page cannot be reached; the snapshot
+         keeps its entries with no numbers and the reason (added 2026-12-06: the Instagram account was held at a
+         "confirm you're human" check and the Graph API no longer found it).
+report  analytics/report.html from all snapshots plus the early hand counts in views_log.json: totals, views per video
          and platform, views per hour since posting, likes per 100 views, views over time, the full table, and what
          is still missing. Standalone (Plotly inline), sections with a table of contents. Open it with html-review.
 
@@ -60,9 +63,11 @@ def parse_time(s):
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
-def collect(manual_path):
+def collect(manual_path, skip):
     import publish as P  # the API clients and tokens (imported here: report needs no credentials)
 
+    for p, reason in skip.items():
+        log.warning(f"{NAMES[p]} skipped: {reason}")
     videos = published_videos()
     manual = json.loads(Path(manual_path).read_text(encoding="utf-8")) if manual_path else {}
     for key in manual:
@@ -71,18 +76,21 @@ def collect(manual_path):
     snap = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "videos": {}}
     yt_ids = {k: v["youtube"]["id"] for k, v in videos.items() if "youtube" in v}
     yt_stats = {}
-    if yt_ids:
+    if yt_ids and "youtube" not in skip:
         r = P.yt_service().videos().list(part="statistics,snippet", id=",".join(yt_ids.values())).execute()
         yt_stats = {it["id"]: it for it in r["items"]}
     token = P.secret("META_PAGE_TOKEN")
-    ig_media = P.graph("GET", f"{P.GRAPH}/{P.secret('META_IG_USER_ID')}/media",
-                       params={"fields": "id,permalink,like_count,comments_count,timestamp", "limit": 100, "access_token": token})["data"]
+    ig_media = [] if "instagram" in skip else P.graph(
+        "GET", f"{P.GRAPH}/{P.secret('META_IG_USER_ID')}/media",
+        params={"fields": "id,permalink,like_count,comments_count,timestamp", "limit": 100, "access_token": token})["data"]
     ig_by_code = {re.search(r"/reel/([^/]+)", m["permalink"]).group(1): m for m in ig_media if "/reel/" in m.get("permalink", "")}
     for key, plats in videos.items():
         row = {}
         for p, info in plats.items():
             e = {"url": info.get("url"), "posted_at": info.get("at")}
-            if p == "youtube":
+            if p in skip:
+                e.update(unavailable=skip[p], source=f"unavailable: {skip[p]}")
+            elif p == "youtube":
                 it = yt_stats.get(info["id"])
                 if it is None:
                     raise SystemExit(f"{key}: YouTube video {info['id']} not returned by the API")
@@ -223,7 +231,8 @@ def report():
             cells = "".join(f"<td class=n>{'-' if e.get(m) is None else e[m]}</td>" for m in METRICS)
             posted = parse_time(e["posted_at"]).astimezone().strftime("%d %b %H:%M") if e.get("posted_at") else "-"
             rows.append(f"<tr><td>{html.escape(label[k])}</td><td>{NAMES[p]}</td>{cells}<td>{posted}</td><td>{html.escape(e.get('source', ''))}</td></tr>")
-    missing = [f"{label[k]} on {NAMES[p]}" for k in keys for p, e in last["videos"][k].items() if e.get("views") is None]
+    missing = [f"{label[k]} on {NAMES[p]}" + (f" ({e['unavailable']})" if e.get("unavailable") else "")
+               for k in keys for p, e in last["videos"][k].items() if e.get("views") is None]
     sections = [("summary", "Summary", f"""<p>{len(keys)} videos, {sum(tot.values()):,} views in all, numbers from {now.astimezone().strftime('%d %b %Y %H:%M')} (your local time).
       {len(snaps)} snapshot(s) so far. YouTube's public counts move while it filters views (the Short read 304, then
       243 five minutes later on 6 Dec), so one reading is rough; the trend over several snapshots is what counts.</p><table class=s><tr><th>Platform</th><th>Views</th></tr>{tot_rows}</table>""")]
@@ -260,10 +269,21 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
     c.add_argument("--manual", help="JSON with the numbers read from the pages (TikTok, Instagram views)")
+    c.add_argument("--skip", action="append", default=[], metavar="PLATFORM=REASON",
+                   help="leave out a platform that cannot be reached; the snapshot records the reason")
     sub.add_parser("report")
     args = ap.parse_args()
     t0 = time.time()
-    collect(args.manual) if args.cmd == "collect" else report()
+    if args.cmd == "collect":
+        skip = {}
+        for s in args.skip:
+            p, _, reason = s.partition("=")
+            if p not in PLATFORMS or not reason.strip():
+                raise SystemExit(f"--skip {s!r}: give PLATFORM=REASON, PLATFORM one of {PLATFORMS}")
+            skip[p] = reason.strip()
+        collect(args.manual, skip)
+    else:
+        report()
     log.info(f"done in {time.time() - t0:.1f} s")
 
 
