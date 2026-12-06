@@ -302,7 +302,11 @@ question with plots ... make it reusable". The steps, every time:
 1. Read the numbers that have no API, in the Playwright browser (logged-out pages work):
    - TikTok profile https://www.tiktok.com/@ugheghamprop : each post's views (`[data-e2e="video-views"]`); each video
      page: likes, comments, saves (`[data-e2e="like-count"]`, `comment-count`, `undefined-count`).
-   - Instagram https://www.instagram.com/ugheghamprop/reels/ : each reel's views (the number on its grid tile).
+   - Instagram: **never with Playwright.** The account was locked ("Confirm you're human", email at 01:22 on 6 Dec)
+     about 25 minutes after the first automated read of its Reels grid, in a Playwright browser logged in as the
+     channel. Not proven as the cause (the account was a day old and had posted twice through the API), but a second
+     lock can mean a permanent ban with no appeal. Hayk reads the reel views in the app, or the Meta app gets
+     `instagram_manage_insights` so the API gives them.
 2. Put them in `03_shorts/analytics/manual_<YYYY-MM-DD-HHMM>.json` (`{"<short>": {"tiktok": {"views": .., "likes": ..},
    "instagram": {"views": ..}}}`), then `python tools/analytics_report.py collect --manual <that file>`: YouTube and
    Facebook come from the APIs, everything goes into `analytics/snapshots/<time>.json` (the record, committed).

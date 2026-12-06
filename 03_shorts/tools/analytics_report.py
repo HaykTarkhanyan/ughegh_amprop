@@ -11,8 +11,9 @@ collect  Reads every <short>/published.json and saves analytics/snapshots/<YYYY-
                                                     permission, so they come from --manual (the profile's Reels grid)
            TikTok     everything                    no usable API (PUBLISHING.md): from --manual
          --manual FILE: {"<short>": {"<platform>": {"views": 82, "likes": 3, "comments": 0, "saves": 1}}} for the
-         numbers read from the pages (Claude reads them with Playwright: the TikTok profile grid shows views, a video
-         page its likes / comments / saves; instagram.com/<account>/reels/ shows each reel's views).
+         numbers read from the pages (TikTok: Claude reads them with Playwright, the profile grid shows views, a video
+         page its likes / comments / saves. Instagram: Hayk reads the views in the app, never Playwright: the account
+         was locked about 25 min after an automated read on 6 Dec, see PUBLISHING.md "Analytics").
          --skip PLATFORM=REASON (repeatable): leave out a platform whose API or page cannot be reached; the snapshot
          keeps its entries with no numbers and the reason (added 2026-12-06: the Instagram account was held at a
          "confirm you're human" check and the Graph API no longer found it).
