@@ -23,7 +23,7 @@
   },
   {
     "key": "try",
-    "text": "Փորձիր հիմա՝ մատներով փակիր ականջներդ և խոսիր։ Ձայնդ կհնչի ավելի ուժեղ ու թավ, որովհետև հիմա այն լսում ես հիմնականում ոսկորներով։",
+    "text": "Փորձիր հիմա՝ մատներով փակիր ականջներդ և խոսիր։ Ձայնդ կհնչի ավելի թավ, որովհետև օդի ճանապարհը փակ է, իսկ ոսկորներով եկող ցածր ձայները փակ ականջում ուժեղանում են։",
     "visual": "Fingers in ears; the air path fades, the bone path glows; the low bars grow even taller.",
     "pause_after": 3
   },
@@ -47,8 +47,9 @@
   },
   {
     "key": "practice",
-    "text": "Դրա համար էլ հաղորդավարներն ու երգիչները հաճախ են լսում իրենց ձայնագրությունները, և շատերի համար ժամանակի հետ տարօրինակությունը թուլանում է։",
-    "visual": "A podcast microphone and headphones; a 'cringe meter' dropping with each replay."
+    "text": "Մի հետազոտությունում նրանք, ովքեր հաճախ են լսում իրենց ձայնագրությունները, ավելի շատ էին հավանում իրենց ձայնը։ Բայց դա դեռ չի նշանակում, որ լսելն է օգնում։",
+    "visual": "A podcast microphone and headphones; a 'cringe meter' dropping with each replay.",
+    "screen_small": "Thomas et al., 2024"
   },
   {
     "key": "takeaway",

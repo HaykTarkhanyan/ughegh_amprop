@@ -141,6 +141,11 @@ which `ugheghamprop` satisfies.
   Gotchas met: the post-signup cookie screen broke the hand-off to Facebook (connect again once logged in); the new
   account made Facebook ask for Hayk's password again, which voided the pending link ("CSRF nonce is invalid"; switch
   into the Page and connect once more).
+  **Locked and restored (6 Dec):** "Confirm you're human" (email at 01:22, the profile hidden from everyone); Hayk's
+  SMS code to his German number, then a face photo uploaded as an appeal (15:14, "usually about an hour"); back by
+  15:48. Likely trigger: a day-old account, two API uploads and an automated read of the Reels grid; since then
+  Instagram is never read with Playwright (Analytics section). A second lock can be final ("you won't be able to
+  appeal again").
 - **Channel Gmail forwarding** (2026-12-05): Settings > Forwarding and POP/IMAP forwards a copy of all incoming mail to
   Hayk's main Gmail and keeps the copy in the channel inbox (Google asked for a phone confirmation first).
 - **Old accounts found on the channel Gmail (2026-12-05):** a person-type Facebook profile «Ուղեղ Ամպրոպ», warned

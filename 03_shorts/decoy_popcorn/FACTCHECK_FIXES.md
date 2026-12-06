@@ -1,5 +1,7 @@
 # Decoy (popcorn): fact-check fixes to choose
 
+**Decision (6 Dec, DECISIONS #43): D3, D4, D5 applied** (Hayk); D1, D2, D6, D7, D8 stay.
+
 Status: not approved yet (v5), so it needs another review either way. The findings come from Codex's fact-check of
 6 Dec (`CODEX_FACTCHECK.md` next to this file). I checked each one against the script and the animation. D2 I also
 checked in the paper last night.

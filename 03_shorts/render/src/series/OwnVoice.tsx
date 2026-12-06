@@ -367,50 +367,43 @@ const WhyCringe: React.FC<{ m: Record<string, number> }> = ({ m }) => {
   );
 };
 
-// practice: headphones on, replay after replay; the strangeness gauge drops and the face relaxes
-const Practice: React.FC<{ m: Record<string, number>; dur: number }> = ({ m, dur }) => {
+// practice: one study (Thomas et al., 2024: 128 voice-note users) found that people who replay their recordings often
+// also like their own voice more; a link, not a proven cause. Fact-check V1 (2026-12-06): the old scene's gauge,
+// dropping with each replay, showed exactly the cause the study cannot show. The bars are schematic (the paper gives a
+// correlation, not group averages), so they carry no numbers.
+const Practice: React.FC<{ m: Record<string, number> }> = ({ m }) => {
   const t = useT();
   const L = useLook();
-  const rough = useRough("ov-rough-gauge");
-  const span = Math.max(2, dur - 2.5);
-  const step = span / 6;
-  const k = Math.min(5, Math.max(0, Math.floor((t - 0.8) / step))); // replay k + 1 of 6
-  const replays = t > 0.8 ? k + 1 : 0;
-  const levelOf = (j: number) => (j < 0 ? 1 : 1 - j / 5); // 1 = very strange, 0 = fine
-  const shown = t > 0.8 ? lerp(levelOf(k - 1), levelOf(k), ramp(t, 0.8 + k * step, 0.5)) : 1;
-  const press = t > 0.8 ? 1 - Math.min(1, (t - 0.8 - k * step) / 0.25) : 0;
-  const ang = lerp(-160, -20, 1 - shown); // needle: left = strange, right = fine
-  const a = (ang * Math.PI) / 180;
+  const on = ramp(t, 0.1, 0.5);
+  const grow = ramp(t, m.more, 0.9, easeInOut);
+  const doubt = ramp(t, m.but, 0.5);
+  const group = (cx: number, label: string, hair: number, phones: number, smile: number, level: number, color: string) => (
+    <>
+      <Face x={cx - 115} y={390} size={230} hair={hair} headphones={phones} smile={smile} opacity={on} />
+      <Lbl text={label} x={cx} y={672} size={34} weight={850} opacity={on} width={440} />
+      <div style={{ position: "absolute", left: cx - 160, top: 820, width: 320, height: 40, borderRadius: 20, background: L.faint, opacity: on }}>
+        <div style={{ width: `${level * grow * 100}%`, height: 40, borderRadius: 20, background: color }} />
+      </div>
+    </>
+  );
+  const chip = (s: string) => <span style={{ padding: "10px 22px", borderRadius: 18, background: L.panel, border: `${L.lineW - 1}px solid ${L.headLine}`, fontFamily: FONT, fontSize: 40, fontWeight: 850, color: L.ink }}>{s}</span>;
   return (
     <Bg>
-      <Face x={110} y={440} size={300} hair={0} headphones={ramp(t, 0.1, 0.5)} cringe={shown > 0.55 ? shown : 0} smile={1 - shown} />
-      {/* studio microphone */}
-      <svg width={200} height={330} viewBox="0 0 200 330" style={{ position: "absolute", left: 330, top: 640, overflow: "visible" }}>
-        <Rough id="ov-rough-gauge" amount={4} />
-        <g filter={rough}>
-          <rect x="60" y="20" width="80" height="140" rx="40" fill={L.panel} stroke={L.headLine} strokeWidth={L.lineW} />
-          {[50, 76, 102, 128].map((yy) => <line key={yy} x1="76" y1={yy} x2="124" y2={yy} stroke={L.faint} strokeWidth="5" strokeLinecap="round" />)}
-          <path d="M 36 110 A 64 64 0 0 0 164 110 M 100 176 V 290 M 50 290 H 150" fill="none" stroke={L.headLine} strokeWidth={L.lineW + 2} strokeLinecap="round" />
-        </g>
-      </svg>
-      {/* the gauge */}
-      <svg width={400} height={260} viewBox="-200 -200 400 260" style={{ position: "absolute", left: 540, top: 360, overflow: "visible" }}>
-        <g filter={rough}>
-          <path d="M -170 0 A 170 170 0 0 1 -60 -159" fill="none" stroke={L.bone} strokeWidth="30" />
-          <path d="M -60 -159 A 170 170 0 0 1 60 -159" fill="none" stroke={L.hot === L.bone ? "#FFD43B" : L.hot} strokeWidth="30" opacity={0.8} />
-          <path d="M 60 -159 A 170 170 0 0 1 170 0" fill="none" stroke={L.air} strokeWidth="30" />
-          <line x1={0} y1={0} x2={150 * Math.cos(a)} y2={150 * Math.sin(a)} stroke={L.headLine} strokeWidth="10" strokeLinecap="round" />
-          <circle cx={0} cy={0} r={16} fill={L.headLine} />
-        </g>
-      </svg>
-      <Lbl text="տարօրինակություն" x={740} y={640} size={32} color={L.dim} width={420} />
-      <div style={{ position: "absolute", left: 640, top: 720, display: "flex", alignItems: "center", gap: 16, opacity: ramp(t, 0.6, 0.4) }}>
-        <div style={{ width: 84, height: 84, borderRadius: "50%", background: L.hot, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${1 + 0.18 * press})` }}>
-          <svg width="34" height="34" viewBox="0 0 34 34"><path d="M 9 4 L 30 17 L 9 30 Z" fill={L.onHot} /></svg>
-        </div>
-        <div style={{ fontFamily: FONT, fontSize: 56, fontWeight: 900, color: L.ink, fontVariantNumeric: "tabular-nums" }}>×{Math.max(1, replays)}</div>
+      <SourceLine text={S.beat("practice").screen_small} on={on} />
+      {group(290, "հաճախ են լսում", 0, 1, 1, 0.85, L.air)}
+      {group(790, "հազվադեպ են լսում", 1, 0, 0.3, 0.45, L.dim)}
+      <Lbl text="որքան են հավանում իրենց ձայնը" x={540} y={760} size={30} color={L.dim} opacity={on} width={900} />
+      <Lbl text="սխեմա" x={540} y={880} size={24} color={L.dim} opacity={0.8 * on} width={300} />
+      {/* a link, not a cause: listening -> liking, with a question mark */}
+      <div style={{ position: "absolute", left: 0, width: 1080, top: 965, display: "flex", justifyContent: "center", alignItems: "center", gap: 14, opacity: doubt }}>
+        {chip("լսել")}
+        <svg width={170} height={90} viewBox="0 0 170 90">
+          <path d="M 10 60 H 140" stroke={L.headLine} strokeWidth="6" strokeDasharray="14 10" strokeLinecap="round" />
+          <path d="M 132 48 L 156 60 L 132 72" fill="none" stroke={L.headLine} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="80" y="38" textAnchor="middle" fontFamily={FONT} fontSize="46" fontWeight="900" fill={L.hot}>?</text>
+        </svg>
+        {chip("հավանել")}
       </div>
-      <Lbl text="շատերի համար՝ ժամանակի հետ թուլանում է" x={540} y={990} size={34} opacity={ramp(t, m.many, 0.5)} />
     </Bg>
   );
 };
@@ -468,9 +461,9 @@ const GROUPS: G[] = [
     const g0 = S.beat("why_cringe").start;
     return <WhyCringe m={{ surprise: rel(g0, S.at("why_cringe", "անակնկալն")), self: rel(g0, S.at("why_cringe", "Ձայնը")), diff: rel(g0, S.at("why_cringe", "ուրիշ")), stranger: rel(g0, S.at("why_cringe", "օտարին")) }} />;
   } },
-  { keys: ["practice"], render: (dur) => {
+  { keys: ["practice"], render: () => {
     const g0 = S.beat("practice").start;
-    return <Practice dur={dur} m={{ many: rel(g0, S.at("practice", "շատերի")) }} />;
+    return <Practice m={{ more: rel(g0, S.at("practice", "ավելի")), but: rel(g0, S.at("practice", "Բայց")) }} />;
   } },
   { keys: ["takeaway"], render: () => <Takeaway m={{ inside: rel(S.beat("takeaway").start, S.at("takeaway", "Պարզապես")) }} /> },
 ];

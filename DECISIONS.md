@@ -2,12 +2,12 @@
 
 Newest at the top.
 
-## 43. Fact-check outcomes: survivorship ships as it is; Bayes gets four of the seven fixes
+## 43. Fact-check outcomes: survivorship ships as it is; Bayes gets four fixes, own voice two, decoy three
 
-- **Date / status:** 2026-12-06, active (own voice and decoy not decided yet)
-- **Decision:** Survivorship is published without any of the five Codex fact-check fixes. Bayes gets B1 («Շատերը կասեն»), B2 (the 99% after two tests is said to need an equally accurate second test, in the voice and the screen line), B5 (the HIV example is no longer tied to the model with «Դրա համար էլ») and B6 (the doctors label shows 21%, not the made-up count 34); B3 was already gone, B4 and B7 stay.
-- **Why:** Hayk, after reading the per-finding pages (`<short>/FACTCHECK_FIXES.md`): "the survival video is good as it is now, for the bayes you can make the fixes which u want". My own impact ratings were low for most survivorship findings (S3, S5 very low); the highest, S4 (songs filtered by quality), was rated medium.
-- **Alternatives rejected:** all five survivorship fixes (recommended on 6 Dec at 01:30 as Q14, then lowered to S1, S2, S4 on the page); all seven Bayes fixes (B4's "about" five more times slows the video for little gain; B7 is answered by the `meaning` beat 30 s later).
+- **Date / status:** 2026-12-06, active
+- **Decision:** Survivorship is published without any of the five Codex fact-check fixes. Bayes gets B1 («Շատերը կասեն»), B2 (the 99% after two tests is said to need an equally accurate second test, in the voice and the screen line), B5 (the HIV example is no longer tied to the model with «Դրա համար էլ») and B6 (the doctors label shows 21%, not the made-up count 34); B3 was already gone, B4 and B7 stay. Own voice gets V1 (the practice line says one study found a link between replaying your recordings and liking your voice, not that listening helps; the falling gauge became two schematic groups with the source Thomas et al., 2024) and V2 (the covered-ears line names the occlusion effect); V3-V6 stay. Decoy gets D3 and D4 (the limits line: the 19 studies used tasting, pictures and descriptions and found no effect; the numbers-only finding came from other experiments, more often but not always; no bars) and D5 («Ինչո՞ւ կարող է», «Մի բացատրության համաձայն»); D1, D2, D6, D7, D8 stay.
+- **Why:** Hayk, after reading the per-finding pages (`<short>/FACTCHECK_FIXES.md`): "the survival video is good as it is now, for the bayes you can make the fixes which u want", then "for the own voice one u can fix v1, v2, say ձայնագրություններ instaed of [ձ]այնային հաղորդագրություններ. for the deocy fix d3 , d4, d5". My own impact ratings were low for most survivorship findings (S3, S5 very low); the highest, S4 (songs filtered by quality), was rated medium.
+- **Alternatives rejected:** all five survivorship fixes (recommended on 6 Dec at 01:30 as Q14, then lowered to S1, S2, S4 on the page); all seven Bayes fixes (B4's "about" five more times slows the video for little gain; B7 is answered by the `meaning` beat 30 s later); decoy D2, the failed replication of the Economist menu in the paper the video cites, rated the highest risk of all findings, not chosen.
 - **What would change this:** a viewer or reviewer raising one of the kept points (the Wald legend, the songs line) in the comments; then fix it in a re-upload or a pinned comment.
 
 ## 42. Map projections, the next Short, is a Manim test: Manim draws the picture, Remotion adds captions, end card and sounds

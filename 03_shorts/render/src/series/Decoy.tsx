@@ -264,30 +264,41 @@ const Everywhere: React.FC<{ m: Record<string, number> }> = ({ m }) => {
   );
 };
 
-// the limits: no effect with real products people taste, a steadier one with numbers on paper
+// the limits: no effect found in 19 studies with natural choices (tasting, photos, descriptions); in other experiments
+// it showed up more often with numbers only, but not always. Fact-check D3, D4 (2026-12-06): the 19 were not all
+// tasting studies, the numbers comparison came from other experiments, and "not found" is not "zero", so no bars.
 const Limits: React.FC<{ m: Record<string, number> }> = ({ m }) => {
   const t = useT();
   const L = useLook();
-  const panel = (x: number, title: string, bar: number, on: number, note: string, art: React.ReactNode) => (
+  const panel = (x: number, title: string, on: number, note: string, art: React.ReactNode) => (
     <div style={{ position: "absolute", left: x, top: 400, width: 400, height: 520, borderRadius: 30, background: L.panel, border: `${L.lineW}px solid ${L.headLine}`, padding: 28, boxSizing: "border-box", opacity: on, transform: `translateY(${(1 - on) * 40}px)` }}>
       <div style={{ fontFamily: FONT, fontSize: 34, fontWeight: 850, color: L.ink, height: 90, lineHeight: 1.2 }}>{title}</div>
-      <div style={{ height: 150, display: "flex", alignItems: "center", justifyContent: "center", gap: 18 }}>{art}</div>
-      <div style={{ fontFamily: FONT, fontSize: 26, fontWeight: 700, color: L.dim, margin: "10px 0" }}>էֆեկտը</div>
-      <div style={{ height: 34, borderRadius: 17, background: L.faint }}>
-        <div style={{ height: 34, width: `${Math.max(0.03, bar) * 100}%`, borderRadius: 17, background: L.hot }} />
-      </div>
-      <div style={{ fontFamily: FONT, fontSize: 30, fontWeight: 800, color: L.ink, marginTop: 18, lineHeight: 1.3 }}>{note}</div>
+      <div style={{ height: 190, display: "flex", alignItems: "center", justifyContent: "center", gap: 16 }}>{art}</div>
+      <div style={{ fontFamily: FONT, fontSize: 32, fontWeight: 800, color: L.ink, marginTop: 30, lineHeight: 1.3 }}>{note}</div>
     </div>
   );
   const tag = (s: string) => <span style={{ padding: "8px 14px", borderRadius: 12, background: L.panel, border: `3px solid ${L.headLine}`, fontFamily: FONT, fontSize: 30, fontWeight: 900, color: L.ink }}>{s}</span>;
+  const photo = (
+    <svg width={84} height={70} viewBox="0 0 84 70">
+      <rect x="3" y="3" width="78" height="64" rx="8" fill="#FFFFFF" stroke={L.headLine} strokeWidth="4" />
+      <path d="M 10 58 L 32 30 L 46 46 L 56 37 L 74 58 Z" fill={L.brush ?? L.air} stroke={L.headLine} strokeWidth="3" strokeLinejoin="round" />
+      <circle cx="62" cy="19" r="7" fill={L.hot} />
+    </svg>
+  );
+  const card = (
+    <svg width={64} height={80} viewBox="0 0 64 80">
+      <rect x="3" y="3" width="58" height="74" rx="8" fill="#FFFFFF" stroke={L.headLine} strokeWidth="4" />
+      {[20, 33, 46, 59].map((y, k) => <line key={y} x1="13" x2={k === 3 ? 36 : 51} y1={y} y2={y} stroke={L.dim} strokeWidth="5" strokeLinecap="round" />)}
+    </svg>
+  );
   return (
     <Bg>
       <SourceLine text={src("limits")} on={ramp(t, 0.2, 0.5)} />
       <TitleBar y={292} on={ramp(t, 0.1, 0.5)} size={46}>Էֆեկտն այնքան ամուր չէ</TitleBar>
-      {panel(110, "Իրական ապրանքներ", 0.04 * ramp(t, m.real + 1, 0.6), ramp(t, m.real, 0.4), "19 փորձ՝ համարյա զրո",
-        <>{[0.9, 1.1, 1.3].map((s, k) => <Cup key={k} s={s * 1.4} color={L.brush ?? L.air} line={L.headLine} />)}</>)}
-      {panel(570, "Թվերով տարբերակներ", 0.6 * ramp(t, m.numbers + 0.6, 0.8), ramp(t, m.numbers, 0.4), "ավելի կայուն",
-        <div style={{ display: "flex", flexDirection: "column", gap: 10, alignItems: "center" }}>{tag("1800 ֏")}{tag("50 ԳԲ")}</div>)}
+      {panel(110, "Բնական ընտրություններ", ramp(t, m.real, 0.4), "19 փորձ՝ էֆեկտ չի գտնվել",
+        <><Cup s={1.3} color={L.brush ?? L.air} line={L.headLine} />{photo}{card}</>)}
+      {panel(570, "Այլ փորձեր՝ միայն թվեր", ramp(t, m.numbers, 0.4), "ավելի հաճախ է երևում",
+        <div style={{ display: "flex", flexDirection: "column", gap: 10, alignItems: "center" }}>{tag("գին")}{tag("%")}</div>)}
       <div style={{ position: "absolute", left: 0, width: 1080, top: 960, textAlign: "center", opacity: ramp(t, m.notAll, 0.4) }}>
         <span style={{ fontFamily: FONT, fontSize: 36, fontWeight: 850, color: L.ink }}>բայց ոչ միշտ</span>
       </div>
@@ -334,7 +345,7 @@ const GROUPS: G[] = [
   } },
   { keys: ["limits"], render: () => {
     const g0 = S.beat("limits").start;
-    return <Limits m={{ real: rel(g0, S.at("limits", "Հետազոտողների")), numbers: rel(g0, S.at("limits", "Այս")), notAll: rel(g0, S.at("limits", "Բայց", 1)) }} />;
+    return <Limits m={{ real: rel(g0, S.at("limits", "Հետազոտողների")), numbers: rel(g0, S.at("limits", "Իսկ")), notAll: rel(g0, S.at("limits", "ոչ")) }} />;
   } },
   { keys: ["takeaway"], render: () => <Takeaway /> },
 ];

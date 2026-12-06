@@ -1,5 +1,7 @@
 # Own voice: fact-check fixes to choose
 
+**Decision (6 Dec, DECISIONS #43): V1 and V2 applied, V1 with «ձայնագրություններ»** (Hayk); V3-V6 stay.
+
 Status: approved (v6 is the sound-style candidate). The findings come from Codex's fact-check of 6 Dec
 (`CODEX_FACTCHECK.md` next to this file). I checked each one against the script and the animation, and checked the
 two studies in OpenAlex.
@@ -44,7 +46,7 @@ correlation: it can't say that replaying causes the liking. The gauge falling wi
 the study can't show.
 
 **Proposed:**
-- Voice: «Մի հետազոտությունում նրանք, ովքեր հաճախ են լսում իրենց ձայնային հաղորդագրությունները, ավելի շատ էին հավանում իրենց ձայնը։ Բայց դա դեռ չի նշանակում, որ լսելն է օգնում։»
+- Voice: «Մի հետազոտությունում նրանք, ովքեր հաճախ են լսում իրենց ձայնագրությունները, ավելի շատ էին հավանում իրենց ձայնը։ Բայց դա դեռ չի նշանակում, որ լսելն է օգնում։»
   ("In one study, people who often replay their voice messages liked their own voice more. But that doesn't yet mean
   the listening is what helps.")
 - Screen: the falling gauge becomes two groups side by side, "often replay" and "rarely replay", each with a liking
