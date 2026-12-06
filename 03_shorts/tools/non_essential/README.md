@@ -18,6 +18,7 @@ Maintained and reusable, but not needed to make an episode. Run everything from 
 | `doodle_pad.html` | A drawing page (colours, sizes, eraser, undo) that saves each drawing as a cropped transparent PNG `ughegh_doodle_N.png` to the downloads folder; made 2026-12-05 for Hayk's doodles on the Facebook cover banner. Open with html-review; reuse for any hand-drawn element. |
 | `bulls_cows_example.py` | The bulls_cows Short's example game (each guess, its bulls and cows, candidates left) and `--search` for other secrets. Rerun if the example or the opening changes; the numbers on screen must match it. Added 2026-12-04. |
 | `music_research.py` | Reads saved Bandcamp album and Google Drive folder pages, prints a page's visible text, profiles track loudness every 10 s. Used in the music search (`_knowledge/short_videos/music_research_2026-11-27.md`). |
+| `make_sfx.py` | Rebuilds `render/public/sfx/` (the Shorts' sound effects) from the unpacked Kenney "Interface Sounds" and "Impact Sounds" packs (CC0) plus a synthesized whoosh; rerun to swap or re-level an effect (~2 s). |
 
 ## History
 
