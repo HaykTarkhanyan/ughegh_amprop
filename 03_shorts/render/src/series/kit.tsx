@@ -4,6 +4,7 @@ import React from "react";
 import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { FONT, easeOut, lerp, pop, ramp } from "../theme";
 import { useLook } from "./looks";
+import { Sfx } from "./sfx";
 
 export const useT = () => {
   const frame = useCurrentFrame();
@@ -203,6 +204,9 @@ export const SubscribeEnd: React.FC<{ from: number }> = ({ from }) => {
   const my = lerp(lerp(1560, 1110, Math.min(1, up)), LIKE_AT.y - 70, hop) - arc + 10 * lean2;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {/* its sounds: pops up, presses Subscribe, the button confirms, hops, taps like, the heart (times as above) */}
+      <Sfx cues={[{ t: from + 0.05, name: "pop" }, { t: from + 0.95, name: "click" }, { t: from + 1.05, name: "ding" },
+        { t: from + 1.5, name: "swish" }, { t: from + 2.42, name: "click" }, { t: from + 2.5, name: "chime" }]} />
       <div style={{ position: "absolute", left: 420, top: 1250, opacity: clamp01(up * 2) * (1 - ramp(k, 1.9, 0.4)), transform: `scale(${(0.7 + 0.3 * Math.min(1, up)) * (1 - 0.1 * press1)})`, transformOrigin: "0% 50%" }}>
         <span style={{ display: "inline-block", padding: "18px 34px", borderRadius: 44, background: done ? L.panel : L.bone, border: `${L.lineW}px solid ${done ? L.faint : L.headLine}`, color: done ? L.dim : "#FFFFFF", fontFamily: FONT, fontSize: 42, fontWeight: 900, whiteSpace: "nowrap" }}>
           {done ? "✓ Բաժանորդագրված" : "Բաժանորդագրվիր"}
