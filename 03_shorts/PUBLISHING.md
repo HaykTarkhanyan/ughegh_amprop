@@ -215,6 +215,22 @@ which `ugheghamprop` satisfies.
   now" while its check ran.
 - All links are in `zero_knowledge/published.json` and `zero_knowledge_short/published.json`: the zero-knowledge
   videos are on all four platforms.
+- **Survivorship Short «Փրկվածի մոլորություն» (2026-12-06, the first posts through `publish.py`'s APIs):** final render
+  `render/out/final/Survivorship.mp4` (1080x1920, 80.7 s, crf 16); texts in `pilot_survivorship/publish.json` (Q22
+  title, Q23 sources, and «Ճշգրտումներ» notes from the kept fact-check points, CONVENTIONS).
+  - YouTube: uploaded by the API as private at 17:02, public at 17:12 in YouTube Studio (the token's scopes are
+    `youtube.upload` + `youtube.readonly`, so the API cannot change visibility; a wider scope needs a new consent).
+    Studio showed altered content «Yes» (the API's `containsSyntheticMedia` works; `videos.list` does not echo it),
+    not made for kids, no paid promotion. https://youtube.com/shorts/-rPxR5qp7hk
+  - Facebook: Reel by the API at 17:03 (AI flag sent), published, copyright check complete with no matches.
+    https://www.facebook.com/reel/1753463039682037/
+  - Instagram: **the API upload failed 3 of 3 times**: the container is created, then the resumable upload to
+    `rupload.facebook.com/ig-api-upload/v27.0/<id>` answers 400 `ProcessingFailedError` ("retriable": false), also
+    with a spec-clean copy (no edit lists, 128 kbps audio: `render/out/final/Survivorship_ig.mp4`). Not the file.
+    Untested guesses: the upload wants the user token rather than the Page token, or the account restored at 15:48
+    was still restricted. Next try: the hosted `video_url` route or a user token, on a later day. Hand upload
+    meanwhile (texts in `render/out/handoff/pilot_survivorship/texts/instagram.txt`).
+  - TikTok: hand-off folder `render/out/handoff/pilot_survivorship/tiktok/` for Hayk (Q34).
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 
