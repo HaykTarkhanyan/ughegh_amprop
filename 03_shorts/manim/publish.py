@@ -4,9 +4,13 @@ Checks first that the video is 9:16 and as long as the composition (the timeline
 card, as kit.tsx endCardTiming computes it), so captions and picture cannot drift apart. A 540x960 preview is fine
 for half-resolution review drafts; the final render needs the 1080x1920 file.
 
+It also hands the scene's sound cues (<short>/build/manim_sfx.json, written by every full Manim run, or quickly with
+SHORTS_CUES_ONLY=1) to Remotion: render/src/data/manim_sfx.json holds every Manim Short's cues, keyed by short.
+
 Usage (from 03_shorts/manim/):
   uv run python publish.py simpson --preview     media/videos/simpson/960p30/simpson_preview.mp4
   uv run python publish.py simpson               media/videos/simpson/1920p30/simpson.mp4
+  uv run python publish.py simpson --cues        only the sound cues
 Runtime: under 2 s.
 """
 import argparse
@@ -37,12 +41,32 @@ def probe(path: Path) -> dict:
     return {"w": st["width"], "h": st["height"], "fps": st["r_frame_rate"], "dur": float(j["format"]["duration"])}
 
 
+def publish_cues(short: str) -> None:
+    src = SHORTS / short / "build" / "manim_sfx.json"
+    if not src.exists():
+        raise SystemExit(f"no cues at {src}: run the scene once in full (or with SHORTS_CUES_ONLY=1)")
+    cues = json.loads(src.read_text(encoding="utf-8"))
+    tl = json.loads((SHORTS / short / "build" / "timeline.json").read_text(encoding="utf-8"))
+    total = tl["beats"][-1]["words"][-1]["end"] + 0.6 + 3.8
+    if abs(cues["total"] - total) > 0.01:
+        raise SystemExit(f"cues were made for a {cues['total']} s timeline, now {total:.3f} s: run the scene again")
+    dst = SHORTS / "render" / "src" / "data" / "manim_sfx.json"
+    allc = json.loads(dst.read_text(encoding="utf-8")) if dst.exists() else {}
+    allc[short] = cues["cues"]
+    dst.write_text(json.dumps(dict(sorted(allc.items())), indent=1) + chr(10), encoding="utf-8")
+    log.info("%d sound cues for %s -> %s", len(cues["cues"]), short, dst)
+
+
 def main():
     t0 = time.time()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("short")
     ap.add_argument("--preview", action="store_true", help="publish the 540x960 preview instead of the final")
+    ap.add_argument("--cues", action="store_true", help="only hand over the sound cues, no video")
     args = ap.parse_args()
+    publish_cues(args.short)
+    if args.cues:
+        return
     folder, name = ("960p30", f"{args.short}_preview.mp4") if args.preview else ("1920p30", f"{args.short}.mp4")
     src = HERE / "media" / "videos" / args.short / folder / name
     if not src.exists():

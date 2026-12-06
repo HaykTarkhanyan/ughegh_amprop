@@ -182,12 +182,14 @@ class Simpson(ShortScene):
             ck = check_mark(44, TEAL, 11).next_to(b, RIGHT, buff=px(12))
             g = VGroup(b, ck).move_to(P(CX["A"], 920 + 100 * i))
             badges.append(g)
-            self.play_at(T.word("twist", word, nth), FadeIn(b, shift=UP * px(20)), Create(ck), run_time=0.5)
+            self.play_at(T.word("twist", word, nth), FadeIn(b, shift=UP * px(20)), Create(ck), run_time=0.5,
+                         sfx=f"pluck{i + 1}", sfx_when="end")
         hl = hilite(B[2], YELLOW)
         self.play_at(T.word("twist", "ընդհանուր"), GrowFromEdge(hl, LEFT), run_time=0.6)
         everything = VGroup(self.q_group, A, B, a_line, *badges, hl)
         ttl = title("Սիմպսոնի պարադոքս", size=78).move_to(P(540, 600))
-        self.play_at(T.word("twist", "Սա"), FadeOut(everything, shift=UP * px(60)), run_time=0.5)
+        self.play_at(T.word("twist", "Սա"), FadeOut(everything, shift=UP * px(60)), run_time=0.5, sfx="whoosh",
+                     sfx_when="end")
         self.play(FadeIn(ttl[0], scale=0.6), Write(ttl[1]), run_time=0.9)
         self.ttl = ttl
 
@@ -258,6 +260,7 @@ class Simpson(ShortScene):
             self.remove(cnt)
             self.add(final[1])
             self.play(FadeIn(final[0], scale=1.3), run_time=0.4)
+            self.sfx("ding")
             self.rows[("total", arm)] = final
         hl = hilite(self.rows[("total", "B")][0])
         self.play_at(T.word("crowd", "Երկրորդն"), GrowFromEdge(hl, LEFT), run_time=0.5)
@@ -285,7 +288,8 @@ class Simpson(ShortScene):
         mid = label("ընդհանուր", size=30, color=DIM, weight=750).move_to(P(540, ROW_Y["total"]))
         drop = DOWN * px(ROW_Y["total"] - COUNT_Y)
         totals = VGroup(self.rows[("total", "A")], self.rows[("total", "B")], self.hl[("total", "B")])
-        self.play_at(T.word("split", "բաժանենք"), *anims, totals.animate.shift(drop), run_time=2.6)
+        self.play_at(T.word("split", "բաժանենք"), *anims, totals.animate.shift(drop), run_time=2.6, sfx="whoosh",
+                     sfx_when="mid")
         self.play(*[FadeIn(g, shift=RIGHT * px(10)) for *_, g in tags], Create(divider), FadeIn(mid),
                   run_time=0.6)
         self.mid = {"total": mid}
@@ -310,6 +314,7 @@ class Simpson(ShortScene):
             self.rows[(size, arm)] = t
         hl = hilite(self.rows[(size, "A")][0])
         self.play(GrowFromEdge(hl, LEFT), run_time=0.5)
+        self.sfx("pluck1" if size == "small" else "pluck2")
         self.hl[(size, "A")] = hl
 
     def small_large(self):
@@ -325,7 +330,7 @@ class Simpson(ShortScene):
         self.camera.frame.save_state()
         self.play_at(T.speech_end("large") + 0.1, Create(ring),
                      self.camera.frame.animate.scale(0.78).move_to(P(540, 960)), run_time=1.0,
-                     rate_func=rate_functions.ease_in_out_sine)
+                     rate_func=rate_functions.ease_in_out_sine, sfx="chime", sfx_when="end")
         self.play(Indicate(self.rows[("total", "B")], color=PINK, scale_factor=1.1), run_time=0.8)
         self.ring = ring
 
@@ -423,7 +428,8 @@ class Simpson(ShortScene):
             nlabels = VGroup(*[label(str(S["balls"][s]["n"]), size=34, weight=900) for s in ("small", "large")])
             grow_at = T.word("weighted", "երեք", 0 if S is A else 1)
             self.play_at(grow_at, *[S["balls"][s]["rad"].animate.set_value(S["balls"][s]["target"])
-                                    for s in ("small", "large")], run_time=1.6, rate_func=rate_functions.ease_in_out_sine)
+                                    for s in ("small", "large")], run_time=1.6, rate_func=rate_functions.ease_in_out_sine,
+                         sfx="ding", sfx_when="end")
             for lab, s in zip(nlabels, ("small", "large")):
                 lab.move_to(P(S["balls"][s]["x"], self._ball_top(S, s) - 24))
             self.play(FadeIn(nlabels), run_time=0.3)
@@ -494,7 +500,7 @@ class Simpson(ShortScene):
                        label("խտրականությո՞ւն", size=50, weight=900, color=PINK)).rotate(6 * DEGREES)
         stamp.move_to(P(540, 480))
         self.play_at(T.word("berkeley", "խտրականություն"), FadeIn(stamp, scale=1.8), run_time=0.35,
-                     rate_func=rate_functions.ease_out_cubic)
+                     rate_func=rate_functions.ease_out_cubic, sfx="thud", sfx_when="end")
         # six departments: admission rate of men and women (Bickel et al.)
         depts = [(62, 82), (63, 68), (37, 34), (33, 35), (28, 24), (6, 7)]
         base_y, hmax = 1060, 3.0
@@ -517,7 +523,7 @@ class Simpson(ShortScene):
                                                              FadeIn(b[2])) for b in bars], lag_ratio=0.15),
                   run_time=0.85)
         self.play_at(T.word("berkeley", "կանայք", 0), LaggedStart(*[Create(c) for c in checks], lag_ratio=0.2),
-                     run_time=0.9)
+                     run_time=0.9, sfx="ding", sfx_when="end")
         # where women applied: easy departments (1-2) vs hard ones (3-6)
         self.play_at(T.word("berkeley", "Պարզվեց"), FadeOut(bars), FadeOut(checks), FadeOut(axis),
                      upper.animate.scale(1 / 0.62).move_to(P(540, 500)), run_time=0.6)
@@ -649,6 +655,7 @@ class Simpson(ShortScene):
         self.play_at(T.word("takeaway", "ինչո՞վ") - 0.1, FadeIn(l1, shift=UP * px(20)), run_time=0.4)
         self.play(FadeIn(l2, shift=UP * px(20)), run_time=0.4)
         self.play(GrowFromEdge(hl, LEFT), run_time=0.5)
+        self.sfx("ding")
         # back to the first frame for the loop, while Remotion plays the end card over it
         h = self.hook_frame()
         first = VGroup(h["q"], h["cards"]["A"], h["cards"]["B"])

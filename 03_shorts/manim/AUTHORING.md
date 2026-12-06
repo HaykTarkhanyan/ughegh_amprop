@@ -62,6 +62,30 @@ pacing and style. Hayk wants these to look **really nice**: motion that explains
 - Big and few: a phone shows the frame ~6 cm wide. Two or three things on screen at once, not ten.
 - The beat's `visual` field is the storyboard written with the script; follow its intent, improve on it freely.
 
+## Sound effects (Hayk, 2026-12-06: all Manim Shorts get them, quiet and sparse like the reference)
+
+The scene marks them where it animates; Remotion plays them (`render/src/series/sfx.tsx`, files in
+`render/public/sfx`, levels already set there). Model: `_reference_interleaved_books/ANALYSIS.md` section 6.
+
+- How: `self.play_at(t, anim, ..., sfx="ding", sfx_when="end")` (`"start"`, `"mid"`, `"end"` of that animation), or
+  `self.sfx("chime")` at the current time / `self.sfx("chime", at=t)`. Sounds: `whoosh` (a change of scale or world:
+  camera push-in or zoom-out, a cut to a new picture; use `sfx_when="mid"`, the whoosh is shifted to peak there),
+  `ding` (one result lands: a number, a check), `chime` (THE reveal of the video, ideally ringing into a pause),
+  `pluck1`..`pluck4` (an escalation, one step each, rising), `thud` (a stamp lands), `swish` (a quick swipe or flip),
+  `pop` (rarely, a small thing popping in).
+- How many: about 8-14 per Short, on reveals only. Nothing on ordinary entrances, labels, caption changes, counters
+  ticking. Prefer gaps in the voice to stressed words. Nothing after `T.end_card` (the end card has its own sounds).
+- Getting the cues to Remotion without a new render: `SHORTS_CUES_ONLY=1 python lock.py <short>-cues -- uv run manim
+  --disable_caching scenes/<short>.py <Class>` (draws nothing, takes seconds, writes `<short>/build/manim_sfx.json`;
+  every full run writes it too), then `uv run python publish.py <short> --cues`, then a Remotion draft. `publish.py
+  --preview` also hands the cues over, and refuses when they are missing or were made for another timeline.
+
+## Hand-drawn wobble (being tested on Monty Hall)
+
+`BOIL = True` on the scene class (or `SHORTS_BOIL=1`) makes every drawing wobble like the Remotion paper look
+(outlines re-jitter every 8 frames, about 1.5 px; text stays still). Off by default until the test says what it costs:
+every frame is then drawn in full.
+
 ## Rendering: one at a time, always through the lock
 
 The laptop has 16 GB of RAM (often only 2-3 GB free) and a weak GPU. Two agents work in parallel, so **every render
@@ -89,6 +113,7 @@ heavy per-frame work down: `always_redraw` only for small things (a number, a ma
 
 ## Don't
 
-- Edit `paper.py`, `render/src/**`, another Short's files, the script, the audio, the timeline.
+- Edit `paper.py`, `render/src/**` (except through `publish.py`), another Short's files, the script, the audio, the
+  timeline.
 - Commit, push, or ask Hayk anything (he is away); write open points into your report instead.
 - Run two renders at once, or run anything heavy outside `lock.py`.

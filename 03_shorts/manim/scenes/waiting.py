@@ -101,7 +101,7 @@ class Waiting(ShortScene):
         angry = VGroup(*[ic("1F620", 64).move_to(P(x, y)) for x, y in ((760, 340), (900, 330), (1010, 360))])
         self.play_at(T.word("houston", "բողոքում"), FadeIn(crowd),
                      LaggedStart(*[FadeIn(a, scale=0.4, rate_func=rate_functions.ease_out_back) for a in angry],
-                                 lag_ratio=0.3), run_time=0.9)
+                                 lag_ratio=0.3), run_time=0.9, sfx="pop")
         # timelines: 8 minutes = 800 px, before and after
         x0, y_before, y_after = 140, 790, 930
         lab_b = label("առաջ", size=30, color=DIM, weight=750).move_to(P(x0, y_before - 56), aligned_edge=LEFT)
@@ -138,7 +138,8 @@ class Waiting(ShortScene):
         long_path.set_points_as_corners(pts)
         long_dash = DashedVMobject(long_path, num_dashes=80)
         self.play_at(T.word("houston", "Այն"), FadeOut(short_path), Create(long_dash), FadeOut(angry),
-                     walker.animate.move_to(P(225, 440)), FadeIn(lab_a), Create(frame_a), run_time=1.0)
+                     walker.animate.move_to(P(225, 440)), FadeIn(lab_a), Create(frame_a), run_time=1.0, sfx="whoosh",
+                     sfx_when="mid")
         walk6 = bar(x0, y_after, 600, TEAL)
         t6 = label("6 րոպե քայլել", size=30, weight=850, color=PANEL).move_to(walk6)
         self.play_at(T.word("houston", "վեց"), MoveAlongPath(walker, long_path), GrowFromEdge(walk6, LEFT),
@@ -153,11 +154,11 @@ class Waiting(ShortScene):
                               stroke_width=sw(5), dash_length=px(12))
         same = label("8 = 8 րոպե", size=40, weight=900).move_to(P(x0 + 400, y_after + 92))
         self.play_at(T.word("houston", "Ընդհանուր"), Create(end_line), FadeIn(same, shift=UP * px(12)),
-                     run_time=0.7)
+                     run_time=0.7, sfx="ding", sfx_when="end")
         smile = VGroup(*[ic("1F642", 64).move_to(P(x, y)) for x, y in ((760, 340), (900, 330), (1010, 360))])
         self.play_at(T.word("houston", "բողոքները"),
                      LaggedStart(*[FadeIn(s, scale=0.4, rate_func=rate_functions.ease_out_back) for s in smile],
-                                 lag_ratio=0.3), run_time=0.9)
+                                 lag_ratio=0.3), run_time=0.9, sfx="chime", sfx_when="end")
         self.story = VGroup(tag, name, plane, belt, bags, crowd, long_dash, walker, clock, smile)
         self.bars = VGroup(lab_b, lab_a, frame_b, frame_a, walk1, t1, stand1, t7, walk6, t6, stand2, t2, end_line,
                            same)
@@ -168,7 +169,7 @@ class Waiting(ShortScene):
         self.play_at(T.word("honest", "կրկնում"), all_.animate.set_opacity(0.25), run_time=0.6)
         st = stamp("չստուգված պատմություն").move_to(P(540, 560))
         self.play_at(T.word("honest", "հաստատել"), FadeIn(st, scale=1.8), run_time=0.35,
-                     rate_func=rate_functions.ease_out_cubic)
+                     rate_func=rate_functions.ease_out_cubic, sfx="thud", sfx_when="end")
         q1 = ic("2753", 110).move_to(P(250, 330))
         q2 = ic("2753", 110).move_to(P(830, 330))
         self.play_at(T.word("honest", "օդանավակայանն"), FadeIn(q1, scale=0.5, rate_func=rate_functions.ease_out_back),
@@ -221,7 +222,7 @@ class Waiting(ShortScene):
                      GrowFromEdge(felt, LEFT), FadeIn(lf), run_time=0.7)
         felt_long = bar(200, 1040, 620, PINK, h=50)
         self.play_at(T.word("empty", "գերագնահատում"), Transform(felt, felt_long), run_time=1.0,
-                     rate_func=rate_functions.ease_out_back)
+                     rate_func=rate_functions.ease_out_back, sfx="ding", sfx_when="end")
         self.empty_stuff = VGroup(ttl, self.book, rc, phone, busy, lc, person, idle, eye, real, felt, lr, lf)
         self.clocks = (rc, lc)
 
@@ -252,7 +253,8 @@ class Waiting(ShortScene):
             gb = bar(200, y + 32, 430, TEAL, h=56)
             tb = label(bad, size=32, weight=850, color=PANEL).move_to(pb.get_left() + RIGHT * px(20), aligned_edge=LEFT)
             tg = label(good, size=32, weight=850, color=PANEL).move_to(gb.get_left() + RIGHT * px(20), aligned_edge=LEFT)
-            self.play_at(T.word("rules", *w_bad), FadeIn(ico, scale=0.6), GrowFromEdge(pb, LEFT), run_time=0.6)
+            self.play_at(T.word("rules", *w_bad), FadeIn(ico, scale=0.6), GrowFromEdge(pb, LEFT), run_time=0.6,
+                         sfx=f"pluck{k + 1}", sfx_when="end")
             self.add(tb)
             if code is None:  # the pink dot jumps to the front of the line
                 self.play(MoveAlongPath(cut, ArcBetweenPoints(P(160, y + 12), P(44, y + 12), angle=-PI * 0.8)),
@@ -295,7 +297,8 @@ class Waiting(ShortScene):
         self.play(GrowFromEdge(actual, LEFT), v.animate.set_value(40), clock.minutes.animate.increment_value(40),
                   run_time=2.0, rate_func=rate_functions.linear)
         two3 = label("մոտ 2/3", size=48, weight=900, color=TEAL).move_to(P(x0 + 610, y2))
-        self.play_at(T.word("disney_posted", "երկու"), FadeIn(two3, shift=LEFT * px(20)), run_time=0.5)
+        self.play_at(T.word("disney_posted", "երկու"), FadeIn(two3, shift=LEFT * px(20)), run_time=0.5, sfx="ding",
+                     sfx_when="end")
         smile = ic("1F642", 150).move_to(P(250, 680))
         self.play_at(T.word("disney_posted", "ուրախ"), FadeOut(clock), FadeIn(smile, scale=0.4), run_time=0.5,
                      rate_func=rate_functions.ease_out_back)
@@ -349,7 +352,8 @@ class Waiting(ShortScene):
         self.play_at(T.word("disney_queue", "ոլորվում"), offset.animate.increment_value(0.8), run_time=1.0,
                      rate_func=rate_functions.linear)
         self.play_at(T.word("disney_queue", "ամբողջ"), cam.animate.restore(), FadeOut(you_tag),
-                     offset.animate.increment_value(1.5), run_time=1.6, rate_func=rate_functions.ease_in_out_sine)
+                     offset.animate.increment_value(1.5), run_time=1.6, rate_func=rate_functions.ease_in_out_sine,
+                     sfx="whoosh", sfx_when="mid")
         # decorated, with games along the way
         deco = VGroup(*[Star(n=5, outer_radius=px(16), inner_radius=px(7), fill_color=YELLOW, fill_opacity=1,
                              stroke_color=INK, stroke_width=sw(3)).move_to(h.point_from_proportion(p))
@@ -361,7 +365,7 @@ class Waiting(ShortScene):
                          for c, p in (("1F3AE", 0.2), ("1F4F1", 0.5), ("1F3AE", 0.8))])
         self.play_at(T.word("disney_queue", "խաղերով"), LaggedStart(*[FadeIn(g, scale=0.4) for g in games],
                                                                     lag_ratio=0.25),
-                     offset.animate.increment_value(1.0), run_time=1.2, rate_func=rate_functions.linear)
+                     offset.animate.increment_value(1.0), run_time=1.2, rate_func=rate_functions.linear, sfx="pop")
         people.clear_updaters()
         self.queue_stuff = VGroup(queue, people, deco, games)
 
@@ -380,7 +384,8 @@ class Waiting(ShortScene):
         self.play_at(T.word("takeaway", "ժամացույցն"), FadeIn(l2, shift=UP * px(16)), GrowFromEdge(hl2, LEFT),
                      run_time=0.5)
         self.play_at(T.word("takeaway", "մասամբ", 1), FadeIn(l3, shift=UP * px(16)), run_time=0.4)
-        self.play_at(T.word("takeaway", "զգացողությունը"), GrowFromEdge(hl3, LEFT), run_time=0.5)
+        self.play_at(T.word("takeaway", "զգացողությունը"), GrowFromEdge(hl3, LEFT), run_time=0.5, sfx="ding",
+                     sfx_when="end")
         tip1 = VGroup(ic("1F4D6", 90), label("զբաղեցրու ժամանակդ", size=38, weight=850)).arrange(RIGHT, buff=px(20))
         prog_bg = RoundedRectangle(width=px(260), height=px(40), corner_radius=px(20), fill_color=PANEL,
                                    fill_opacity=1, stroke_color=INK, stroke_width=sw(4))

@@ -2,6 +2,8 @@
 // public/<short>/manim.mp4 by manim/publish.py, plays muted under the parts that already work here: CaptionsV2 on the
 // aligned word times, the subscribe end card with the mascot, and the narration. The Manim scene reads the same
 // timeline (beat and word times) and runs exactly as long as this composition (endCardTiming), so the two stay in sync.
+// Sound effects: the scene marks them where it animates (paper.py ShortScene.sfx); publish.py collects them per Short
+// into data/manim_sfx.json, played here by sfx.tsx (sounds and gains as in the Remotion Shorts).
 import React from "react";
 import { Audio, Video } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile } from "remotion";
@@ -13,10 +15,13 @@ import BLIND_SPOT from "../data/blind_spot.json";
 import GPS_EINSTEIN from "../data/gps_einstein.json";
 import MICROWAVE from "../data/microwave.json";
 import QWERTY from "../data/qwerty.json";
+import MANIM_SFX from "../data/manim_sfx.json";
 import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "./captions";
 import { SubscribeEnd, endCardTiming } from "./kit";
 import { LookCtx, lookOf } from "./looks";
+import { Sfx } from "./sfx";
+import type { Cue } from "./sfx";
 
 export const MANIM_FPS = 30;
 
@@ -48,6 +53,7 @@ export const ManimShort: React.FC<{ short: ManimShortId }> = ({ short }) => {
         <Sequence from={Math.round(EC.from * MANIM_FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
         <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={L} />
         <Audio src={staticFile(`${short}/${S.audio}`)} />
+        <Sfx cues={((MANIM_SFX as Record<string, Cue[]>)[short] ?? [])} />
       </AbsoluteFill>
     </LookCtx.Provider>
   );

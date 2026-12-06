@@ -9,6 +9,10 @@ y 0-1920 top to bottom) and returns Manim units (9 x 16 frame, 120 px per unit).
 Environment variables read at import time:
   SHORTS_FINAL=1   full size 1080x1920 at 30 fps (default: a 540x960 preview at 30 fps)
   SHORTS_AUDIO=0   no narration track in the MP4 (default: the narration is muxed in, for checking the sync)
+  SHORTS_FPS=15    a faster first look (default 30)
+  SHORTS_BOIL=1    hand-drawn wobble: outlines re-jitter every 8 frames, like the Remotion paper look's Rough
+                   filter (default off; overrides the scene class's BOIL)
+  SHORTS_CUES_ONLY=1  draw nothing, only collect the sound cues and write <short>/build/manim_sfx.json (seconds)
 """
 import json
 import logging
@@ -22,7 +26,10 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from manim.mobject.svg.svg_mobject import VMobjectFromSVGPath
-from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, TAU, UP, Circle, FadeIn, Line, LineJointType, MovingCameraScene,
+from manim.utils.family import extract_mobject_family_members
+from manim.utils.iterables import list_update
+from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, TAU, UP, Circle, FadeIn, Line, LineJointType, MovingCamera,
+                   MovingCameraScene,
                    Polygon, RoundedRectangle, ValueTracker, VGroup, VMobject, config, rate_functions)
 
 log = logging.getLogger("shorts_manim")
@@ -106,7 +113,10 @@ class _Face:
             pen = SVGPathPen(self.glyphs)
             self.glyphs[name].draw(pen)
             d = pen.getCommands()
-            self.cache[name] = VMobjectFromSVGPath(se.Path(d), stroke_width=0, fill_opacity=1) if d else None
+            g = VMobjectFromSVGPath(se.Path(d), stroke_width=0, fill_opacity=1) if d else None
+            if g is not None:
+                g.no_boil = True
+            self.cache[name] = g
         g = self.cache[name]
         return g.copy() if g is not None else None
 
@@ -242,10 +252,56 @@ class Timeline:
         return float(hits[nth]["end" if end else "start"])
 
 
+# Sound effects (render/src/series/sfx.tsx plays them; files in render/public/sfx). Use them like the reference Short:
+# few, on reveals only: whoosh on a change of scale or world, ding when one result lands, chime on the key reveal,
+# pluck1..pluck4 for a rising escalation, thud for a stamp, swish for a quick swipe, pop rarely.
+SFX_NAMES = {"pop", "pluck", "pluck1", "pluck2", "pluck3", "pluck4", "tick", "click", "ding", "chime", "swish", "thud",
+             "whoosh"}
+WHOOSH_PEAK = 0.35  # the whoosh file swells to its peak 0.35 s in (sfx.tsx whooshAt)
+
+# The hand-drawn wobble: a smooth displacement field (two octaves, ~29 and ~14 px wavelength, about +-1.5 px), one of
+# four fields chosen every 8 frames, as kit.tsx's Rough does with feTurbulence baseFrequency 0.035 and seed frame/8 % 4.
+_BOIL_RNG = np.random.default_rng(509)
+_BOIL_FIELDS = [[(_BOIL_RNG.uniform(0, TAU, 2), lam, amp) for lam, amp in ((29.0, 1.0), (14.0, 0.5))] for _ in range(4)]
+_BOIL_DIRS = [[_BOIL_RNG.uniform(0, TAU, 4) for _ in range(2)] for _ in range(4)]
+
+
+def _boil_offsets(points: np.ndarray, seed: int) -> np.ndarray:
+    x, y = points[:, 0] * PX, points[:, 1] * PX
+    out = np.zeros_like(points)
+    for axis in (0, 1):
+        for (ph, lam, amp), ang in zip(_BOIL_FIELDS[seed], _BOIL_DIRS[seed][axis][:2]):
+            k = TAU / lam
+            out[:, axis] += amp * np.sin(k * (np.cos(ang) * x + np.sin(ang) * y) + ph[axis])
+    return out / PX
+
+
+class BoilCamera(MovingCamera):
+    """Draws every VMobject with the wobble field of the current 8-frame bucket (None: no wobble). Mobjects are not
+    changed; only what is drawn moves. Text glyphs carry no_boil and stay still."""
+
+    boil_bucket: int | None = None
+
+    def transform_points_pre_display(self, mobject, points):
+        points = super().transform_points_pre_display(mobject, points)
+        if self.boil_bucket is None or len(points) == 0 or getattr(mobject, "no_boil", False):
+            return points
+        return points + _boil_offsets(points, self.boil_bucket % 4)
+
+
 class ShortScene(MovingCameraScene):
-    """Base class: set SHORT; build the video in construct() with self.at(time) / self.play_at(time, ...)."""
+    """Base class: set SHORT; build the video in construct() with self.at(time) / self.play_at(time, ...).
+
+    Sound: self.sfx("ding") at the current time, or play_at(t, ..., sfx="chime", sfx_when="end"); a full run writes the
+    cues to <short>/build/manim_sfx.json, and manim/publish.py hands them to Remotion."""
 
     SHORT: str = ""
+    BOIL: bool = False  # the hand-drawn wobble; SHORTS_BOIL=0/1 overrides
+
+    def __init__(self, **kwargs):
+        super().__init__(camera_class=BoilCamera, **kwargs)
+        env = os.environ.get("SHORTS_BOIL")
+        self.boil = (env == "1") if env in ("0", "1") else self.BOIL
 
     def setup(self):
         super().setup()
@@ -253,8 +309,42 @@ class ShortScene(MovingCameraScene):
             raise ValueError("set SHORT on the scene class")
         self.T = Timeline(self.SHORT)
         self.late: list[tuple[str, float]] = []
-        if os.environ.get("SHORTS_AUDIO", "1") == "1":
+        self.cues: list[dict] = []
+        self.cues_only = os.environ.get("SHORTS_CUES_ONLY") == "1"
+        if os.environ.get("SHORTS_AUDIO", "1") == "1" and not self.cues_only:
             self.add_sound(str(self.T.audio))
+
+    # ---- the hand-drawn wobble: redraw everything every frame, with the field of the current 8-frame bucket
+    def update_to_time(self, t: float) -> None:
+        super().update_to_time(t)
+        if self.boil:
+            self.renderer.camera.boil_bucket = int(round(self.renderer.time * config.frame_rate)) // 8
+
+    def get_moving_and_static_mobjects(self, animations):
+        if not self.boil:
+            return super().get_moving_and_static_mobjects(animations)
+        everything = extract_mobject_family_members(list_update(self.mobjects, self.foreground_mobjects),
+                                                    use_z_index=self.renderer.camera.use_z_index,
+                                                    only_those_with_points=True)
+        return everything, []
+
+    def wait(self, duration: float = 1.0, stop_condition=None, frozen_frame: bool | None = None):
+        if self.boil and frozen_frame is None:
+            frozen_frame = False  # a frozen frame would stop the wobble
+        super().wait(duration, stop_condition=stop_condition, frozen_frame=frozen_frame)
+
+    # ---- sound cues
+    def sfx(self, name: str, at: float | None = None, gain: float | None = None):
+        """A sound effect at time `at` (default: now). A whoosh is shifted so its swell peaks at that time."""
+        if name not in SFX_NAMES:
+            raise ValueError(f"unknown sound {name!r}; one of {sorted(SFX_NAMES)}")
+        t = self.now if at is None else at
+        if name == "whoosh":
+            t -= WHOOSH_PEAK
+        cue = {"t": round(max(0.0, t), 3), "name": name}
+        if gain is not None:
+            cue["gain"] = gain
+        self.cues.append(cue)
 
     @property
     def now(self) -> float:
@@ -268,9 +358,16 @@ class ShortScene(MovingCameraScene):
         elif dt < -0.12:
             self.late.append((what or f"{t:.2f}", -dt))
 
-    def play_at(self, t: float, *anims, what: str = "", **kw):
+    def play_at(self, t: float, *anims, what: str = "", sfx: str | None = None, sfx_when: str = "start",
+                sfx_gain: float | None = None, **kw):
+        """Start the animations at time t. sfx: a sound at the animation's start, middle (a whoosh on a camera move)
+        or end (a ding when a number lands)."""
         self.at(t, what)
+        start = self.now
         self.play(*anims, **kw)
+        if sfx:
+            when = {"start": start, "mid": (start + self.now) / 2, "end": self.now}[sfx_when]
+            self.sfx(sfx, at=when, gain=sfx_gain)
 
     def run_beats(self, names: list[str]):
         """Call the scene's beat methods in order. SHORTS_FROM=<method> skips (builds without drawing) the ones
@@ -279,9 +376,10 @@ class ShortScene(MovingCameraScene):
         for n in (frm, until):
             if n and n not in names:
                 raise ValueError(f"{n!r} is not one of {names}")
-        skipping = bool(frm)
+        self.partial = bool(frm or until)
+        skipping = bool(frm) or self.cues_only
         for name in names:
-            if name == frm:
+            if name == frm and not self.cues_only:
                 skipping = False
             self.next_section(name, skip_animations=skipping)
             getattr(self, name)()
@@ -296,6 +394,11 @@ class ShortScene(MovingCameraScene):
         for what, by in self.late:
             log.warning("late by %.2f s: %s", by, what)
         log.info("scene time %.2f s, composition %.2f s, %d late cues", self.now, self.T.total, len(self.late))
+        if not getattr(self, "partial", False):
+            out = SHORTS / self.SHORT / "build" / "manim_sfx.json"
+            out.write_text(json.dumps({"short": self.SHORT, "total": round(self.T.total, 3),
+                                       "cues": sorted(self.cues, key=lambda c: c["t"])}, indent=1), encoding="utf-8")
+            log.info("%d sound cues -> %s", len(self.cues), out)
 
 
 def icon(path: Path, height_px: float, line_px: float = 4.5) -> VMobject:
