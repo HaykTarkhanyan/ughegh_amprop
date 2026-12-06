@@ -41,6 +41,7 @@ import argparse
 import json
 import logging
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -76,6 +77,9 @@ LONG_ON_PAGE = "Երկար տեսանյութը մեր էջում է։"   # Inst
 CLICKABLE = ("youtube", "facebook")   # platforms where a link in the text works
 CREDITS_HEAD = "Նկարներ՝"
 LINKS_HEAD = "Աղբյուրներ ու ավելին (անգլերեն)՝"   # YouTube and Facebook only: links are not clickable on IG
+# fact-check points the video kept as they are, told in the description instead (Hayk, 2026-12-06: "regarding factual
+# claims that didn't go into the video u can put some in the descriptions"); every platform, they hold no links
+NOTES_HEAD = "Ճշգրտումներ՝"
 
 
 # ---------- inputs ----------
@@ -189,11 +193,18 @@ def text_for(m, platform):
         line = long_line(m["long_video"], platform)
         if line:
             parts.append(line)
+    if m.get("notes"):
+        parts.append(NOTES_HEAD + "\n" + "\n".join(f"- {n}" for n in m["notes"]))
     if m.get("links") and platform in CLICKABLE:
         parts.append(LINKS_HEAD + "\n" + "\n".join(f"{label}՝ {url}" for label, url in m["links"]))
     credits = SHORTS / m["short"] / "assets" / "credits.txt"   # written by tools/fetch_commons.py
     if credits.exists():
-        parts.append(CREDITS_HEAD + "\n" + credits.read_text(encoding="utf-8").strip())
+        ctext = credits.read_text(encoding="utf-8").strip()
+        if platform not in CLICKABLE:
+            # links are not clickable there: drop the URLs, keep author, licence and changes (2026-12-06: with the
+            # URLs the survivorship caption was 2,334 characters, over Instagram's 2,200)
+            ctext = re.sub(r" \(https?://(?:[^()\s]|\([^()\s]*\))*\)", "", ctext)   # a URL may hold "(cropped)"
+        parts.append(CREDITS_HEAD + "\n" + ctext)
     tags = [h for h in m["hashtags"] if platform == "youtube" or h.lower() != "#shorts"]   # a YouTube-only tag
     tags = tags[:IG_HASHTAGS_MAX] if platform == "instagram" else tags
     if tags:

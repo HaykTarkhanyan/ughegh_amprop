@@ -145,6 +145,9 @@ def credits(args):
     items = json.loads((Path(args.dir) / "credits.json").read_text(encoding="utf-8"))
     lines = []
     for c in items:
+        if c.get("changes", "").startswith("not used"):  # downloaded but not in the video: no credit line (2026-12-06)
+            log.info("skipped (not used): %s", c["title"])
+            continue
         line = f"{c['title'].split(':', 1)[1]}: {c['author']}"
         if c.get("credit") and c["credit"] not in c["author"]:
             line += f" ({c['credit']})"

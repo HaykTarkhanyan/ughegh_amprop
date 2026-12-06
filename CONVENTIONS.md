@@ -50,5 +50,9 @@ Recurring choices, written down once they have been made twice.
   study say hetazotutun and cite on the screen (lets make this a convecntion)".
 - Every number the narrator says that comes from a calculation is on screen with its calculation (`1000 − 10 = 990`,
   `990 × 1% ≈ 10`), and a rounded number is said as rounded («մոտ տասը») (Hayk on bayes_test, 2026-12-05).
+- Fact-check points a video keeps as they are (not re-voiced) can go into its description as short Armenian notes:
+  `notes` in `<short>/publish.json`, shown under «Ճշգրտումներ՝» on every platform (Hayk, 2026-12-06: "regarding
+  factual claims that didn't go into the video u can put some in the descriptions"). Only the points worth a
+  viewer's time; the per-finding pages `<short>/FACTCHECK_FIXES.md` list them.
 - New-style Shorts: the paper look and `CaptionsV2` (DECISIONS.md #38), `{"layout": "portrait_v2"}` in `episode.json`,
   shared pieces from `kit.tsx`; drawings fill the frame between the title (y ~290) and the captions (y 1210).
