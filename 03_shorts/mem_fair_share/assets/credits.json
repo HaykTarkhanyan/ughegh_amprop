@@ -1,0 +1,36 @@
+[
+ {
+  "title": "OpenMoji emoji (colour SVG)",
+  "page_url": "https://openmoji.org/",
+  "author": "OpenMoji (HfG Schwäbisch Gmünd)",
+  "credit": "OpenMoji, https://openmoji.org/",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "description": "Icons on the chore cards and film frames: cooking, plate, wastebasket, shopping cart, t-shirt, broom, baby bottle, money bag, house, telephone, heart, tickets, people, soap, bed, potted plant, socks, alarm clock, angry face, eye, speech balloon; downloaded 2026-12-07 from github.com/hfg-gmuend/openmoji (color/svg)",
+  "date": "2026-12-07",
+  "changes": "black outlines recoloured to the paper look's ink (#2E2933) at a fixed line width (03_shorts/manim/paper.py icon()); the heart is also shown in grey",
+  "files": [
+   "openmoji/1F373.svg",
+   "openmoji/1F37C.svg",
+   "openmoji/1F37D.svg",
+   "openmoji/1F39F.svg",
+   "openmoji/1F3E0.svg",
+   "openmoji/1F441.svg",
+   "openmoji/1F455.svg",
+   "openmoji/1F465.svg",
+   "openmoji/1F4AC.svg",
+   "openmoji/1F4B0.svg",
+   "openmoji/1F4DE.svg",
+   "openmoji/1F5D1.svg",
+   "openmoji/1F620.svg",
+   "openmoji/1F6CF.svg",
+   "openmoji/1F6D2.svg",
+   "openmoji/1F9E6.svg",
+   "openmoji/1F9F9.svg",
+   "openmoji/1F9FC.svg",
+   "openmoji/1FAB4.svg",
+   "openmoji/23F0.svg",
+   "openmoji/2764.svg"
+  ]
+ }
+]

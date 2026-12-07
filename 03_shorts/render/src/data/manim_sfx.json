@@ -321,6 +321,58 @@
    "name": "ding"
   }
  ],
+ "mem_crash_word": [
+  {
+   "t": 0.933,
+   "name": "thud",
+   "gain": 0.7
+  },
+  {
+   "t": 6.59,
+   "name": "whoosh"
+  },
+  {
+   "t": 19.633,
+   "name": "pluck1"
+  },
+  {
+   "t": 20.6,
+   "name": "pluck2"
+  },
+  {
+   "t": 21.567,
+   "name": "pluck3"
+  },
+  {
+   "t": 22.633,
+   "name": "pluck4"
+  },
+  {
+   "t": 30.6,
+   "name": "ding"
+  },
+  {
+   "t": 77.033,
+   "name": "chime"
+  },
+  {
+   "t": 82.523,
+   "name": "whoosh"
+  },
+  {
+   "t": 95.757,
+   "name": "whoosh"
+  },
+  {
+   "t": 109.733,
+   "name": "thud"
+  },
+  {
+   "t": 120.2,
+   "name": "ding",
+   "gain": 0.7
+  }
+ ],
  "mem_doorway": [
   {
    "t": 13.5,
@@ -414,6 +466,56 @@
   },
   {
    "t": 127.033,
+   "name": "ding"
+  }
+ ],
+ "mem_fair_share": [
+  {
+   "t": 7.89,
+   "name": "whoosh"
+  },
+  {
+   "t": 25.733,
+   "name": "ding"
+  },
+  {
+   "t": 27.933,
+   "name": "pluck1"
+  },
+  {
+   "t": 28.113,
+   "name": "pluck2"
+  },
+  {
+   "t": 28.293,
+   "name": "pluck3"
+  },
+  {
+   "t": 28.767,
+   "name": "chime"
+  },
+  {
+   "t": 42.367,
+   "name": "ding"
+  },
+  {
+   "t": 59.133,
+   "name": "thud"
+  },
+  {
+   "t": 66.523,
+   "name": "whoosh"
+  },
+  {
+   "t": 80.733,
+   "name": "ding"
+  },
+  {
+   "t": 99.49,
+   "name": "whoosh"
+  },
+  {
+   "t": 109.067,
    "name": "ding"
   }
  ],
