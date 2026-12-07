@@ -13,6 +13,7 @@ Render box (DECISIONS #47): while the file manim/.rbox exists (the GCE render bo
 without taking the local lock (the box renders several at once). SHORTS_CUES_ONLY=1 runs, SHORTS_REMOTE=0, and
 every other command (Remotion, timelines) stay local and take the lock as before.
 """
+import json
 import os
 import shutil
 import subprocess
@@ -23,6 +24,26 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 LOCK = HERE / ".render.lock"
 RBOX = HERE / ".rbox"
+GCLOUD = r"C:\Users\hayk_\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"
+GONE = {"STOPPING", "STOPPED", "TERMINATED", "SUSPENDING", "SUSPENDED"}
+
+
+def box_running() -> bool:
+    """True while the render box VM runs. A stopped or deleted box (idle shutdown, 6 h limit) removes manim/.rbox
+    with a message, so renders go back to the laptop instead of waiting on a queue nobody serves; any other gcloud
+    error stops the render."""
+    box = json.loads(RBOX.read_text(encoding="utf-8"))
+    r = subprocess.run([GCLOUD, "compute", "instances", "describe", box["vm"], "--zone", box["zone"],
+                        "--format=value(status)"], capture_output=True, text=True)
+    status = r.stdout.strip()
+    if r.returncode == 0 and status == "RUNNING":
+        return True
+    if (r.returncode == 0 and status in GONE) or "was not found" in r.stderr:
+        print(f"[lock] render box {box['vm']} is {status or 'deleted'}: removed manim/.rbox, rendering on the laptop "
+              f"(start a new box to render remotely again)", flush=True)
+        RBOX.unlink(missing_ok=True)
+        return False
+    raise SystemExit(f"[lock] could not check the render box {box['vm']}: status {status!r}, {r.stderr.strip()[-300:]}")
 
 
 def remote_manim_args(cmd: list[str]) -> list[str] | None:
@@ -30,6 +51,8 @@ def remote_manim_args(cmd: list[str]) -> list[str] | None:
     if not RBOX.exists() or os.environ.get("SHORTS_REMOTE", "1") == "0" or os.environ.get("SHORTS_CUES_ONLY") == "1":
         return None
     if "manim" not in cmd or not any(a.endswith(".py") and "scenes" in a.replace("\\", "/") for a in cmd):
+        return None
+    if not box_running():
         return None
     return cmd[cmd.index("manim") + 1:]
 
