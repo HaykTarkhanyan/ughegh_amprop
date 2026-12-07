@@ -26,7 +26,7 @@ from paper import *  # noqa: E402,F403
 from brain_kit import *  # noqa: E402,F403  (KitScene, lab, chip, tag, two_lines, src_line, rrect, poly, curve, mix, pop ...)
 from characters import FACES, HEAD_R, L_FORE, L_UPPER, NEUTRAL, POSES, Brain, Head, Person, _lerp  # noqa: E402
 
-RUNTIME = "540x960 preview at 30 fps with the voice: about 10 min on the 16-vCPU render box; a 15 fps try: about 5 min (2026-12-07)"
+RUNTIME = "540x960 preview at 30 fps with the voice: about 14 min on the laptop (9.4 min on the 16-vCPU render box); a 15 fps try: about 5 min on the box (2026-12-07)"
 ASSETS = SHORTS / "mem_fair_share" / "assets"
 ICONS = ASSETS / "openmoji"
 SRC_Y = 352
