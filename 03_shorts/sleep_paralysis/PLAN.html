@@ -1,0 +1,182 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Short: Sleep paralysis: awake, eyes open, unable to move - script and plan</title><style>
+:root { color-scheme: light dark; --text: #1f2328; --muted: #59636e; --line: #d1d9e0; --soft: #f6f8fa; --link: #0033a0; }
+@media (prefers-color-scheme: dark) { :root { --text: #e6edf3; --muted: #9198a1; --line: #3d444d; --soft: #161b22; --link: #79a6ff; } }
+body { margin: 0 auto; max-width: 980px; padding: 24px 16px 64px; color: var(--text); background: Canvas;
+       font: 16px/1.6 system-ui, "Segoe UI", sans-serif; }
+a { color: var(--link); }
+nav { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 10px 18px; margin: 16px 0 24px; }
+nav ul { margin: 6px 0; padding-left: 18px; }
+nav ul ul { font-size: .93em; }
+nav a { text-decoration: none; }
+nav a.here { font-weight: 700; text-decoration: underline; }
+@media (min-width: 1280px) {
+  nav { position: fixed; top: 16px; left: 16px; width: 248px; max-height: calc(100vh - 32px); overflow-y: auto;
+        margin: 0; box-sizing: border-box; font-size: .9em; line-height: 1.4; }
+  nav li { margin: 4px 0; }
+  body { margin-left: max(288px, calc((100vw - 980px) / 2)); margin-right: auto; }
+}
+details { border-top: 1px solid var(--line); padding: 8px 0; }
+summary { cursor: pointer; font-size: 1.3em; font-weight: 650; padding: 4px 0; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .94em; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: var(--soft); }
+code { background: var(--soft); border-radius: 4px; padding: 1px 5px; font-size: .9em; }
+pre { background: var(--soft); border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { padding: 0; }
+img { max-width: 100%; }
+</style></head><body><h1 id="short-sleep-paralysis-awake-eyes-open-unable-to-move---script-and-plan">Short: Sleep paralysis: awake, eyes open, unable to move - script and plan</h1>
+<p>Draft for Hayk's review, 2026-12-07. Third of five Shorts from chapter 1 of Dean Burnett's "The Idiot Brain" (webinar 1, «Ապուշ ուղեղը», «Մարմնի կառավարում», slides 41, 43, 44). Script source: <code>beats.hy.json</code>. No voice yet. To be drawn in Manim (DECISIONS #42, #44); the <code>visual</code> field of every beat is the storyboard, the "Animation plan" below has the layout. Facts: <code>FACTS.md</code> (every claim read in its source; the book's loose points are listed there).</p>
+<nav><strong>Contents</strong><ul><li><a href="#the-idea-in-one-paragraph">The idea in one paragraph</a></li><li><a href="#the-script-armenian">The script (Armenian)</a></li><li><a href="#facts-checked">Facts (checked)</a></li><li><a href="#animation-plan">Animation plan</a></li><li><a href="#sound-plan">Sound plan</a></li><li><a href="#images">Images</a></li><li><a href="#assets">Assets</a></li><li><a href="#questions-for-hayk">Questions for Hayk</a></li></ul></nav><details open id="the-idea-in-one-paragraph"><summary>The idea in one paragraph</summary>
+<p>You wake up, your eyes are open, you cannot move, and it feels as if someone is in the room. Old Armenian belief had a name for the visitor, the khipilik, an evil spirit that sits on the sleeper's chest; Henry Fuseli painted the European one in 1781. It is not a spirit, it is a switch: while you dream the brain turns the muscles off so that you do not act the dream out, and only the eyes and the breathing stay on. Normally consciousness and the muscles come back together; sometimes consciousness comes first, and for seconds or minutes you are awake inside a body that is still switched off. The presence is, on the most accepted account, the unfinished dream leaking into the real room while a helpless brain looks for danger; Ghevond Alishan already wrote that the khipilik belongs among illnesses, because the half-asleep person "thinks, dream-mixed" that someone else is pressing on them. The extension is how common it is: about 8% of people and 28% of students have had it at least once (35 studies), and it is harmless, with a calm line on when to see a doctor.</p>
+</details><details open id="the-script-armenian"><summary>The script (Armenian)</summary>
+<!-- script:start -->
+
+<p>9 beats, 1,613 characters (1,629 with numbers spelled out): ~112 s of speech, ~1:56 with pauses and the end tail, 2 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).</p>
+<p><strong>1. hook.</strong> Արթնանում ես, աչքերդ բաց են, բայց չես կարողանում շարժվել։ Ու թվում է՝ սենյակում ինչ-որ մեկը կա։</p>
+<p><strong>2. khipilik.</strong> Հայկական հին հավատալիքներում նրան խիպիլիկ էին ասում՝ չար ոգի, որը գիշերը նստում է քնածի կրծքին ու չի թողնում շնչի։ Եվրոպայում նույն հյուրին նկարիչ Հենրի Ֆյուզելին այսպես է պատկերել։</p>
+<p><strong>3. switch.</strong> Բայց դա ոգի չէ։ Դա քնի կաթված է, և ամեն ինչ սկսվում է մի անջատիչից։ Երբ երազ ես տեսնում, ուղեղդ անջատում է մկաններդ, որ երազներդ անկողնում չխաղաս։ Շարժվում են միայն աչքերդ, ու շարունակում ես շնչել։</p>
+<p><strong>4. mismatch.</strong> Սովորաբար արթնանալիս գիտակցությունդ ու մկաններդ միասին են միանում։ Բայց երբեմն գիտակցությունն առաջ է ընկնում։ Արդեն արթուն ես, իսկ մկանների անջատիչը դեռ մի քանի վայրկյան, երբեմն էլ մի քանի րոպե անջատված է։ <em>[pause 1 s]</em></p>
+<p><strong>5. presence.</strong> Իսկ ինչ-որ մե՞կը։ Ամենաընդունված բացատրությամբ՝ երազը դեռ չի ավարտվել, ու դրա պատկերները խառնվում են իրական սենյակին։ Անշարժ ու անօգնական մարդու ուղեղը վտանգ է փնտրում, և ստվերը կերպարանք է դառնում։ Ղևոնդ Ալիշանն էլ էր գրում, որ խիպիլիկին պետք է դասել հիվանդությունների շարքը՝ կիսաքուն մարդը «երազախառն կարծում է», թե իրեն ուրիշն է ճնշում։</p>
+<p><strong>6. numbers.</strong> Դա հազվադեպ չէ։ 35 հետազոտության ամփոփումով՝ կյանքում գոնե մեկ անգամ դա զգացել է մարդկանց շուրջ 8 տոկոսը, իսկ ուսանողների 28 տոկոսը, այսինքն՝ ամեն չորրորդից ավելին։ Հնարավոր պատճառը քնի պակասն ու խառը ռեժիմն են։</p>
+<p><strong>7. doctor.</strong> Քնի կաթվածը վտանգավոր չէ ու ինքն իրեն անցնում է։ Օգնում են կանոնավոր քունը և մեջքի վրա չքնելը։ Իսկ եթե հաճախ է կրկնվում, ու սկսել ես վախենալ քնելուց, արժե դիմել բժշկի։</p>
+<p><strong>8. long_pointer.</strong> Իսկ ինչու են դելֆինները քնում ուղեղի միայն կեսով և ինչպես է քնում մեդուզան, որն ուղեղ չունի, տե՛ս երկար տեսանյութում։ <em>[pause 1 s]</em></p>
+<p><strong>9. takeaway.</strong> Եթե մի գիշեր արթնանաս ու չկարողանաս շարժվել, հիշիր՝ խիպիլիկ չկա։ Կա երազ, որը մի քիչ ուշ է անջատվում։</p>
+<!-- script:end -->
+
+<p>Armenian lint (<code>lint_armenian.py --style</code> on the narration, the screen lines and every on-screen label quoted in the storyboards): 0 errors, 0 hints. <code>python tools/validate_episode.py sleep_paralysis --stage script</code>: OK.</p>
+</details><details open id="facts-checked"><summary>Facts (checked)</summary>
+<p>Full sheet with quotes, confidence, the book's corrections and retellings to avoid: <code>FACTS.md</code>. In short:</p>
+<ul>
+<li><strong>What it is</strong> (voluntary movement inhibited, "ocular and respiratory movements are intact", clear awareness; "a perseveration of REM activity into normal sleep transitions") <strong>and how common</strong> (35 studies, 36,533 people: "7.6% of the general population, 28.3% of students ... experienced at least one episode"): Sharpless &amp; Barber, Sleep Medicine Reviews, 2011, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3156892/">https://pmc.ncbi.nlm.nih.gov/articles/PMC3156892/</a> (read in full).</li>
+<li><strong>The muscle switch of dreaming sleep:</strong> Brooks &amp; Peever, Journal of Neuroscience, 2012, <a href="https://pubmed.ncbi.nlm.nih.gov/22815493/">https://pubmed.ncbi.nlm.nih.gov/22815493/</a> ("During REM sleep ... the skeletal motor system is paradoxically forced into a state of muscle paralysis").</li>
+<li><strong>The khipilik and Alishan's remark:</strong> Հ. Գալստյան, «Խիպիլիկը որպես մղձավանջի դև», Շիրակի հայագիտական հետազոտությունների կենտրոն, «Գիտական աշխատություններ», 2021, № 3, <a href="https://doi.org/10.52971/18294316-2021.3-188">https://doi.org/10.52971/18294316-2021.3-188</a> (read in full: «... մղձավանջը, որ քնի մեջ մարդկանց կրծքերը ճնշում և շնչահեղձություն էր պատճառում»).</li>
+<li><strong>The painting:</strong> Henry Fuseli, "The Nightmare", 1781, Detroit Institute of Arts, <a href="https://dia.org/collection/nightmare-45573">https://dia.org/collection/nightmare-45573</a></li>
+<li><strong>Advice and the doctor line:</strong> NHS, "Sleep paralysis", reviewed 9 September 2026, <a href="https://www.nhs.uk/conditions/sleep-paralysis/">https://www.nhs.uk/conditions/sleep-paralysis/</a> ("do not sleep on your back"; see a GP if you often have it and feel "very anxious or scared to go to sleep").</li>
+<li><strong>Medium-confidence rows used:</strong> why the presence appears (Cheyne et al., 1999, <a href="https://pubmed.ncbi.nlm.nih.gov/10487786/">https://pubmed.ncbi.nlm.nih.gov/10487786/</a> : "conjectured to originate in a hypervigilant state"; the voice says «ամենաընդունված բացատրությամբ»); the purpose of the switch ("so that you do not act out your dreams", inferred); the duration (NHS: "up to several minutes"); the students' reason (Sharpless &amp; Barber: "it is possible that ... regular sleep disturbances"); Alishan quoted through Galstyan; the imp's look (one region's description).</li>
+<li><strong>Left out:</strong> sleepwalking (the book's account is outdated, see <code>FACTS.md</code>), psychiatric patients' 31.9%, alien abductions, the medieval Armenian medical description of the khipilik. All in <code>FACTS.md</code>.</li>
+</ul>
+</details><details open id="animation-plan"><summary>Animation plan</summary>
+<p><strong>Frame and zones (1080 x 1920, Remotion px).</strong> Drawing area y 170-1180 only; the caption band below stays empty. Title zone y 185-340. Source line at y 352 (28 px, grey). Main zone y 400-940: the <strong>night card</strong>, an ink-filled rounded card at x 70-1010 that is the bedroom (bed along the bottom at y 720-900, window with a moon at the top right, a chair with clothes at the right wall). Bottom strip y 960-1170: the heartbeat line, later the small bed under the timeline, the students.</p>
+<p><strong>Colours (one meaning each).</strong> Yellow = awake, conscious (the lamp in the head, the consciousness track) and the highlighter. Teal = muscles on (the body outline, the muscles track, the eyelids and chest that stay on). Grey = muscles off (the body, the padlocks, the track). Pink = fear and the presence (the eyes of the shadow, the mist, the heartbeat, the hatched band of the paralysis, the students' bar). Ink card = night; the cream-white morning card of the doctor beat is the one change of light.</p>
+<p><strong>The place and the people.</strong> One bedroom and one sleeper carry the whole video. The sleeper is a <code>Head</code> (150 px) on a pillow, turned to the viewer, with a body shape under the blanket and two arms on top (drawn in the scene file); the eyes are the acting part: closed arcs, open discs with pupils that dart, eyelids that ripple. The imp (the khipilik) is our own drawing: short, shaggy, in a pointed woolly cap, about 200 px, tagged «նկարազարդում». The one photograph is Fuseli's painting. No brain character here beyond a small pink brain icon in the head that flips the switch: the mascot would break the night mood (it is back in the end card).</p>
+<p><strong>Camera.</strong> Three changes of scale: the push onto the imp that match-cuts to the painting (khipilik, whoosh), the card flip back to the bedroom (switch, swish, not a camera move), the drop from the timeline into the bedroom (presence, whoosh). The showcase is deliberately flat and still: two tracks and a playhead.</p>
+<p><strong>Camera and the caption band.</strong> A camera move scales the whole picture, so it can push drawings into the caption band (screen y 1190-1420) or under it. During every push-in and pull-back, keep that part of the screen empty: aim the move so that only background lands there, fade what would cross it (as <code>scenes/monty_hall.py</code> does with its floor), or keep the zoomed picture inside a window with cream rectangles drawn over the rest. The frame scales in the storyboards are intentions; adjust them to this rule.</p>
+<p>Beat by beat (durations are estimates from the text, about 14.5 characters a second; the timeline will give the real ones). Words in « » are the spoken words that start a move.</p>
+<ol type="1">
+<li><strong>hook (about 7 s). Frame 0 = thumbnail.</strong> Title, two lines centred at y 190-340: «Արթուն ես» (ink, 84 px) and «բայց չես շարժվում» (ink on a yellow highlighter bar, 76 px). Tag «նկարազարդում» at y 352. The night card: the sleeper with wide open eyes, the tall shadow with two pink dots by the chair. The lamp icon lights in the head on «Արթնանում ես»; pupils dart on «աչքերդ բաց են»; three grey padlocks (arm, chest, leg) on «չես կարողանում շարժվել»; the shadow grows 60 px and blinks on «ինչ-որ մեկը կա»; the pink heartbeat line in the strip speeds up.</li>
+<li><strong>khipilik (about 12 s).</strong> The shadow hops onto the chest and becomes the imp, label «խիպիլիկ» (48 px, white on ink); the blanket dents, four pressure strokes; the breath cloud shrinks. Source line «Հ. Գալստյան, 2021 · Հենրի Ֆյուզելի, «Մղձավանջ», 1781». Push-in on the imp (whoosh) and match cut to the painting in a thin ink frame (x 110-970, y 420-900, cropped to the sleeper and the incubus, the incubus where the imp sat); caption card «Հենրի Ֆյուզելի, «Մղձավանջ», 1781 · նկար» (28 px) under the frame; a slow push toward the incubus.</li>
+<li><strong>switch (about 14 s).</strong> The painting flips over (swish) to the bedroom at 85% ink; the imp a dashed outline with a cross mark, fading. Screen term «քնի կաթված» (72 px) at y 200-300. The wall switch (plate 150 x 230, label «մկաններ», a teal dot for on, a grey dot for off); the body outline teal. The dream bubble (x 150-640, y 430-680): the sleeper running after a football. The brain icon's arm flips the rocker down, thud: the body turns grey from the shoulders down, the hand slides off the blanket. A dashed ghost kicks the ball in bed and is crossed out. Eyelids ripple (teal highlight), the chest rises and falls (teal band). Source line «Brooks &amp; Peever, 2012».</li>
+<li><strong>mismatch (about 14 s + 1 s pause). The showcase.</strong> The bedroom shrinks into the strip (bed at y 990-1160). Two tracks: «գիտակցություն» (x 110-970, y 500-580, lamp icon) and «մկաններ» (y 680-760, switch icon), both grey; the dashed line «արթնացում» at x 520. Pass 1: at the line both light at once (yellow, teal), check mark, the sleeper sits up and stretches. Wipe back (swish). Pass 2: only the top track lights; a pink hatched band where yellow runs over grey, a bracket and the label «քնի կաթված» (44 px), <strong>chime</strong>; the sleeper below: eyes open, lamp lit, body grey, padlocks. The stopwatch chip: «վայրկյաններ», then the band stretches from 120 to 330 px and the chip reads «րոպեներ». In the pause the bottom track turns teal and the padlocks pop open. Source line «Sharpless &amp; Barber, 2011 · NHS». The viewer's task in the pause: see the gap between the two tracks close.</li>
+<li><strong>presence (about 23 s).</strong> Drop into the bedroom (whoosh). The dream bubble tears open; pink mist over the chair and the curtain; a pink radar sweep stops on the chair; the chair's shadow rises into the figure of frame 0; the heartbeat jumps. Source line «Cheyne et al., 1999 · Ղ. Ալիշան, «Հայոց հին հավատքը»». The old book (x 90-560, y 420-640) with the ribbon «Ղևոնդ Ալիշան»; chip «հիվանդություն, ոչ թե ոգի» (36 px); the quotation chip «երազախառն կարծում է» (44 px, in « ») lifts off the page; the figure dissolves into a chair, a coat and mist.</li>
+<li><strong>numbers (about 15 s).</strong> The night card shrinks to the top left (x 70-360, y 400-570). Bar chart on cream: baseline y 900, ticks 0, 10, 20, 30% at the left, 15 px per percent. Teal bar x 250-430, 114 px, «7,6%» on top, «բոլորը» under it; pink bar x 610-790, 425 px, «28,3%» on top, ding, «ուսանողներ» under it; note «կյանքում գոնե մեկ անգամ» (30 px) under the chart. Source line «Sharpless &amp; Barber, 2011 · 35 հետազոտություն, 36 533 մարդ». Four student heads (90 px) in the strip, one with a pink ring and a sliver of a ring on the second. A desk, a lamp, a laptop, a wall clock spinning from eleven to four; three bed icons at different hours on a week strip.</li>
+<li><strong>doctor (about 12 s).</strong> The morning card (cream-white, a yellow sun in the window): teal check on the headboard, the switch flips up by itself, the body teal. Two cards under the room: «կանոնավոր քուն» (clock and three calendar leaves) and «ոչ մեջքի վրա» (the small sleeper rolls onto the side). Source line «NHS, 2026». The doctor (<code>Person</code> in a white coat, stethoscope) sits on the chair where the shadow stood.</li>
+<li><strong>long_pointer (about 8 s + 1 s pause).</strong> Two white cards (the dolphin whose brain halves take turns to sleep, a small «զզզ»; the jellyfish with «զզզ» and an empty dashed outline where a brain would be), then the pill «▶ երկար տեսանյութ» (yellow rounded card x 250-830, y 640-760, drawn play triangle, 56 px) and the small card «Վեբինար 1 · «Ապուշ ուղեղը»» (30 px).</li>
+<li><strong>takeaway (about 7 s).</strong> The night bedroom of frame 0. The shadow thins into the dashed imp, gets a cross mark, fades to a chair with a coat. The dream bubble shows once more and closes into the head; the wall switch flips up, ding; the body turns teal, the padlocks drop, the sleeper turns onto the side. Screen line in two lines at y 185-340: «Խիպիլիկ չկա։» (72 px) and «Կա երազ, որը մի քիչ ուշ է անջատվում» (56 px, on the highlighter). Loop: after <code>T.end_card + 0.2</code> crossfade to frame 0.</li>
+</ol>
+</details><details open id="sound-plan"><summary>Sound plan</summary>
+<p>8 cues, reveals only (levels are set in <code>render/src/series/sfx.tsx</code>); a quiet video suits the subject:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Beat</th>
+<th>On</th>
+<th>Sound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>khipilik</td>
+<td>push onto the imp, match cut to the painting</td>
+<td>whoosh</td>
+</tr>
+<tr>
+<td>2</td>
+<td>switch</td>
+<td>the painting flips over to the bedroom</td>
+<td>swish</td>
+</tr>
+<tr>
+<td>3</td>
+<td>switch</td>
+<td>the rocker goes down, the body turns grey</td>
+<td>thud</td>
+</tr>
+<tr>
+<td>4</td>
+<td>mismatch</td>
+<td>the tracks wipe back for the second pass</td>
+<td>swish</td>
+</tr>
+<tr>
+<td>5</td>
+<td>mismatch</td>
+<td>the pink band between the tracks appears («քնի կաթված»), into the pause</td>
+<td>chime</td>
+</tr>
+<tr>
+<td>6</td>
+<td>presence</td>
+<td>drop from the timeline into the bedroom</td>
+<td>whoosh</td>
+</tr>
+<tr>
+<td>7</td>
+<td>numbers</td>
+<td>«28,3%» lands</td>
+<td>ding</td>
+</tr>
+<tr>
+<td>8</td>
+<td>takeaway</td>
+<td>the switch flips back on</td>
+<td>ding</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nothing on the hook (silence and the heartbeat line do the work), on the imp's hop, the mist, the labels, the pill.</p>
+</details><details open id="images"><summary>Images</summary>
+<ul>
+<li><strong>Henry Fuseli, "The Nightmare" (1781).</strong> Commons: <code>File:John Henry Fuseli - The Nightmare.JPG</code> (<a href="https://commons.wikimedia.org/wiki/File:John_Henry_Fuseli_-_The_Nightmare.JPG">https://commons.wikimedia.org/wiki/File:John_Henry_Fuseli_-_The_Nightmare.JPG</a> , 3013 x 2442 px, public domain). Fetch with <code>python tools/fetch_commons.py get "File:John Henry Fuseli - The Nightmare.JPG" sleep_paralysis/assets --name nightmare_fuseli</code> so the credit lands in <code>sleep_paralysis/assets/credits.json</code>; the webinar already has a copy at <code>01_idiot_brain/slides/webinar01/images/nightmare_fuseli.jpg</code>. Shown cropped to the two figures, in a thin ink frame, with the caption card «Հենրի Ֆյուզելի, «Մղձավանջ», 1781 · նկար» (the tag for a painting, as the Script rules ask).</li>
+</ul>
+</details><details open id="assets"><summary>Assets</summary>
+<ul>
+<li><strong>Drawn in the scene file:</strong> the bedroom (bed, pillow, blanket body, window, moon, chair with clothes, curtain, bedside lamp); open eyes with pupils and eyelids for the <code>Head</code>; padlocks; the shadow figure and the imp in its pointed cap; the heartbeat line; the wall switch; the dream bubble with the footballer; the two tracks, playhead, hatched band, stopwatch chip; the pink mist and radar sweep; the old book with a ribbon; the bar chart; the morning cards; the dolphin and the jellyfish; the pill.</li>
+<li><strong>Characters (<code>manim/characters.py</code>):</strong> <code>Head</code> for the sleeper (a helper in the scene file adds open eyes with pupils and closed lids) and for the four students; <code>Person</code> for the footballer in the dream bubble, the sleeper sitting up after pass 1, and the doctor (suit recoloured white, a stethoscope drawn).</li>
+<li><strong>The brain mascot:</strong> not used as a character in this Short (only a small pink brain icon in the head that flips the switch). The subject is a night fright; the cheerful mascot stays for the end card.</li>
+<li><strong>Photo:</strong> the Fuseli painting (see Images).</li>
+<li><strong>OpenMoji (optional, only if a drawing reads worse):</strong> dolphin <code>1F42C</code>, jellyfish <code>1FABC</code>, locked <code>1F512</code>. Saved to <code>sleep_paralysis/assets/openmoji/</code> with a <code>credits.json</code> in the format of <code>waiting/assets/credits.json</code>.</li>
+<li><strong>New on-screen Armenian (not in the narration or the screen fields; all linted, for Hayk's approval):</strong> «Արթուն ես», «բայց չես շարժվում», «նկարազարդում», «խիպիլիկ» (as a label), «Հենրի Ֆյուզելի, «Մղձավանջ», 1781 · նկար», «մկաններ», «գիտակցություն», «արթնացում», «վայրկյաններ», «րոպեներ», «Ղևոնդ Ալիշան», «հիվանդություն, ոչ թե ոգի», «7,6%», «28,3%», «բոլորը», «ուսանողներ», «կյանքում գոնե մեկ անգամ», «կանոնավոր քուն», «ոչ մեջքի վրա», «զզզ», «Վեբինար 1 · «Ապուշ ուղեղը»».</li>
+</ul>
+</details><details open id="questions-for-hayk"><summary>Questions for Hayk</summary>
+<ul>
+<li><strong>SP1, the spirit's name:</strong> the article's headword is «խիպիլիկ»; its variants are «խպլիկ» and «խիփիլիկ» (and «գաբուս» in Karin and Bulanykh). Which form do you want in the voice and on screen? Did you know the word, and will viewers?</li>
+<li><strong>SP2, «քնի կաթված»:</strong> the webinar's term for sleep paralysis, on screen and in the voice. Keep?</li>
+<li><strong>SP3, the Alishan sentence:</strong> «Ղևոնդ Ալիշանն էլ էր գրում, որ խիպիլիկին պետք է դասել հիվանդությունների շարքը՝ կիսաքուն մարդը «երազախառն կարծում է», թե իրեն ուրիշն է ճնշում։» It is quoted through Galstyan's article (which cites the 2002 Yerevan edition of «Հայոց հին հավատքը կամ հեթանոսական կրոնը», pp. 119-120); I could not open Alishan's book or confirm the year of the original, so the voice gives no date. Keep the sentence, and can you check the page?</li>
+<li><strong>SP4, «նույն հյուրին» for Fuseli's incubus:</strong> "the same visitor". Natural, or «նույն ոգուն», «նույն դևին»?</li>
+<li><strong>SP5, «խառը ռեժիմ»</strong> for an irregular sleep schedule (the webinar notes say «անկանոն ռեժիմ»). Which one?</li>
+<li><strong>SP6, the doctor line:</strong> «Իսկ եթե հաճախ է կրկնվում, ու սկսել ես վախենալ քնելուց, արժե դիմել բժշկի։» Gentle enough? The NHS wording behind it is about being "very anxious or scared to go to sleep".</li>
+<li><strong>SP7, «ամեն չորրորդից ավելին»</strong> for 28.3%: fine, or just «ամեն չորրորդը» as on the webinar slide?</li>
+<li><strong>SP8, how frightening the picture may be:</strong> a shadow with two pink dots, an imp in a woolly cap, Fuseli's painting for about 5 s. All drawn mildly. Is the painting acceptable for a general audience on the channel?</li>
+<li><strong>SP9, the webinar 1 recording:</strong> its YouTube link is not in the repository (needed for the description and the "Related video").</li>
+</ul>
+</details><script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a'));
+  var targets = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  links.forEach(function (a, i) {
+    a.addEventListener('click', function () {
+      for (var d = targets[i] && targets[i].closest('details'); d; d = d.parentElement && d.parentElement.closest('details')) d.open = true;
+    });
+  });
+  function mark() {
+    var here = -1;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < 120) here = i; });
+    links.forEach(function (a, i) { a.classList.toggle('here', i === here); });
+  }
+  window.addEventListener('scroll', mark, { passive: true });
+  mark();
+})();
+</script></body></html>
