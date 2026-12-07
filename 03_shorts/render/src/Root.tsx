@@ -22,6 +22,14 @@ import { YAWN_FPS, YAWN_FRAMES, Yawning } from "./series/Yawning";
 import { WEEK_FPS, WEEK_FRAMES, WeekSeven } from "./series/WeekSeven";
 import { BC_FPS, BC_FRAMES, BullsCows } from "./series/BullsCows";
 import { DIMINISHING_RETURNS_FPS, DIMINISHING_RETURNS_FRAMES, DiminishingReturns } from "./series/DiminishingReturns";
+import { ANCHOR_FPS, ANCHOR_FRAMES, AnchoringWheel } from "./series/AnchoringWheel";
+import { ARENI_SHOE_FPS, ARENI_SHOE_FRAMES, AreniShoe } from "./series/AreniShoe";
+import { DM_FPS, DM_FRAMES, Dmanisi } from "./series/Dmanisi";
+import { IKEA_FPS, IKEA_FRAMES, IkeaEffect } from "./series/IkeaEffect";
+import { LEAP_YEARS_FPS, LEAP_YEARS_FRAMES, LeapYears } from "./series/LeapYears";
+import { LUG_FPS, LUG_FRAMES, LuggageWheels } from "./series/LuggageWheels";
+import { MASHTOTS_FPS, MASHTOTS_FRAMES, Mashtots } from "./series/Mashtots";
+import { REG_FPS, REG_FRAMES, Regression } from "./series/Regression";
 import { MANIM_FPS, MANIM_SHORTS, ManimShort } from "./series/ManimShort";
 import { SHORT_FPS, SHORT_FRAMES, ZkShort } from "./zk/Short";
 import { WALDO_T, WaldoScene } from "./zk/Waldo";
@@ -51,6 +59,14 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Bayes" component={Bayes} durationInFrames={BAYES_FRAMES} fps={BAYES_FPS} width={1080} height={1920} defaultProps={{ look: "paper" }} />
     <Composition id="BullsCows" component={BullsCows} durationInFrames={BC_FRAMES} fps={BC_FPS} width={1080} height={1920} />
     <Composition id="DiminishingReturns" component={DiminishingReturns} durationInFrames={DIMINISHING_RETURNS_FRAMES} fps={DIMINISHING_RETURNS_FPS} width={1080} height={1920} />
+    <Composition id="AnchoringWheel" component={AnchoringWheel} durationInFrames={ANCHOR_FRAMES} fps={ANCHOR_FPS} width={1080} height={1920} />
+    <Composition id="AreniShoe" component={AreniShoe} durationInFrames={ARENI_SHOE_FRAMES} fps={ARENI_SHOE_FPS} width={1080} height={1920} />
+    <Composition id="Dmanisi" component={Dmanisi} durationInFrames={DM_FRAMES} fps={DM_FPS} width={1080} height={1920} />
+    <Composition id="IkeaEffect" component={IkeaEffect} durationInFrames={IKEA_FRAMES} fps={IKEA_FPS} width={1080} height={1920} />
+    <Composition id="LeapYears" component={LeapYears} durationInFrames={LEAP_YEARS_FRAMES} fps={LEAP_YEARS_FPS} width={1080} height={1920} />
+    <Composition id="LuggageWheels" component={LuggageWheels} durationInFrames={LUG_FRAMES} fps={LUG_FPS} width={1080} height={1920} />
+    <Composition id="Mashtots" component={Mashtots} durationInFrames={MASHTOTS_FRAMES} fps={MASHTOTS_FPS} width={1080} height={1920} />
+    <Composition id="Regression" component={Regression} durationInFrames={REG_FRAMES} fps={REG_FPS} width={1080} height={1920} />
     <Composition id="Simpson" component={ManimShort} durationInFrames={MANIM_SHORTS.simpson.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "simpson" as const }} />
     <Composition id="Waiting" component={ManimShort} durationInFrames={MANIM_SHORTS.waiting.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "waiting" as const }} />
     <Composition id="MontyHall" component={ManimShort} durationInFrames={MANIM_SHORTS.monty_hall.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "monty_hall" as const }} />

@@ -37,3 +37,7 @@ To finish one: generate its narration (`tools/tts_gemini.py`), `tools/build_time
 then move the file into `render/src/series/`, register it in `render/src/Root.tsx`, run tsc/eslint, check each cue
 word against the timeline, take stills, render, build the review page. On hold since 2026-11-28 03:05 (Hayk
 cancelled the scheduled run, Q42); waiting for his go.
+
+## 2026-12-08: eight moved out (Hayk, Q31: voice them and render low-quality drafts)
+
+`AnchoringWheel.tsx`, `AreniShoe.tsx`, `Dmanisi.tsx`, `IkeaEffect.tsx`, `LeapYears.tsx`, `LuggageWheels.tsx`, `Mashtots.tsx`, `Regression.tsx` were voiced, timed and moved to `render/src/series/`, registered in `render/src/Root.tsx`. Their rows above are kept as the record of what was checked before voicing.

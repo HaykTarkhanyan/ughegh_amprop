@@ -24,7 +24,6 @@ const Svg: React.FC<{ children: React.ReactNode; opacity?: number }> = ({ childr
 // ---------- the histogram ----------
 type St = { t1: number; t2: number; tag: string; top2: boolean };
 const ST = (SIM as { students: St[] }).students;
-const SUM = (SIM as { summary: Record<string, number> }).summary;
 const LO = 28, HI = 115, X0 = 90, X1 = 990, BASE = 1000, BIN = 2, R = 4.6, PITCH = 9.6;
 const xOf = (v: number) => X0 + ((v - LO) / (HI - LO)) * (X1 - X0);
 // stack each test into bins of 2 points, two dots side by side per bin
