@@ -58,3 +58,26 @@ next = [
 ]
 commits = ["8ad787d..0586383 (this block: e4c648d prep, 7ed0567 + 1c6c233 agents' v1, 77976b9 v2, 255bd3e sound + wobble, 54457f9, 10137f5 + 25136b9 DECISIONS #45 #46, 0586383 Monty v3)"]
 notes = "Mistake: two Edit inserts at the top of DECISIONS.md dropped the '## 44.' and '## 45.' heading prefixes in the working copy; caught when a script failed, repaired, the committed file is right; commit 10137f5's message names #45/#46 but holds only the README (25136b9 has them). Agents: ~460k-690k tokens each per round, about 1.5 h for the first round."
+
+[[later]]
+when = "2026-12-06 23:40 - 2026-12-07 17:20"
+done = [
+  "Cassette boarding reference analysed (_reference_cassette_boarding/README.md); Hayk: keep 30 fps (Q11), the look later (Q12), no recurring hero assumed (Q13: checked, Cassette has none), Armenian copyright-free music later (Q14)",
+  "Fable agent wrote four scripts with animation storyboards: shazam, birthday_paradox, seasons_tilt (voiced, timed, animated as v1-v3) and map_projection (storyboard only, animation parked)",
+  "Idiot Brain chapter 1 as five Shorts by a Fable agent (motion_sickness, dessert_room, sleep_paralysis, hypnic_jerk, fear_two_roads); Codex fact-check (4 Critical, 22 Major, 7 Minor), Hayk Q21 'fix all', all 33 fixed; voiced in two passes (72 clips, $0.21), timed, registered, flagged in .prep_done; two Fable animators (F1: carsick, dessert, hypnic jerk; F2: sleep paralysis, fear) at work",
+  "Codex on-screen check of the 11 earlier drafts (0 Critical, 10 Major, 5 Minor); I fixed all 15 (Q22): QWERTY full Armenian phonetic layout, Simpson / waiting / birthday / Shazam / seasons source and schematic notes; Birthday v3 arrow (ink beside the column) and Shazam v4 notes (row A, clear of the tag and the phone) checked on frames",
+  "Idiot Brain chapter 2 (memory) as five Shorts by a Fable agent; Codex fact-check 5 Critical, 24 Major, 6 Minor (Q23: fix, then voice + animate): 34 of 35 fixed, one rejected with the source image; mem_blackout kept planned for a separate alcohol video (Q24); the other four voiced, timed, registered (MemDoorway, MemFaceName, MemFairShare, MemCrashWord) and assigned: F1 doorway + face/name, F2 fair share + crash word",
+  "Render box (Q25, DECISIONS #47): Hayk asked why agents waited 2.5 h; nothing was stuck, six renders queued behind the one local lock at 85% CPU. Built manim/remote/ (rbox_server.py on the VM, rbox_startup.sh, remote_render.py client); lock.py sends `uv run manim ... scenes/*.py` to rbox-1207 (c2d-highcpu-16, $0.66/h trial credit by the live catalog price, 8 jobs at once, 45 min idle power-off, deleted by 22:50) while manim/.rbox exists and the VM runs; tested on QWERTY, motion sickness and Shazam (6-28 s rendering, 58-75 s end to end)",
+  "lock.py retries on Windows' brief PermissionError on the lock file (a timeline build crashed on it)",
+]
+pending = [
+  "Chapter-1 Shorts from F1 / F2: check frames, commit scenes + manim_sfx.json, review pages via tools/non_essential/review_draft.py; then their chapter-2 Shorts",
+  "Shazam v4 draft (running at the end of this block): check, commit shazam.py, then review pages for the six fixed drafts (Qwerty_v4, Simpson_v4, Waiting_v4, BirthdayParadox_v3, Shazam_v4, SeasonsTilt_v2)",
+  "Delete rbox-1207 when the animators are done (a stopped VM keeps its 30 GB disk); `gcloud compute instances start rbox-1207` + recreate manim/.rbox if it idles off while work remains",
+  "Parked: Q1-Q4 Simpson / waiting wording, Q12 look, Q13 hero, Q14 music, the earlier 5 topics, map_projection animation, the GCP finals step in gce_render.sh, mem_blackout alcohol video",
+]
+next = [
+  "Hayk reviews the drafts (comments on the review pages), apply, then finals on GCP per #46",
+]
+commits = ["c14f105..d6da89f (not cdf59e2, the Facebook commit from another session)"]
+notes = "Mistakes: the DECISIONS.md insert dropped a heading prefix again (#46 when adding #47), fixed at once, learning _learnings/2026-12-07-1700_decisions_insert_swallows_heading.md; background jobs started with a plain & inside foreground calls gave no notifications (waiter loops added); a heredoc mangled a Windows path's backslashes (redone as a script file, per the global rule). Opus considered weak today: important checks went to Codex and Fable."
