@@ -353,6 +353,114 @@
    "name": "thud"
   }
  ],
+ "seasons_tilt": [
+  {
+   "t": 6.367,
+   "name": "ding"
+  },
+  {
+   "t": 8.45,
+   "name": "whoosh"
+  },
+  {
+   "t": 11.967,
+   "name": "thud"
+  },
+  {
+   "t": 23.0,
+   "name": "ding"
+  },
+  {
+   "t": 23.6,
+   "name": "whoosh"
+  },
+  {
+   "t": 32.767,
+   "name": "ding"
+  },
+  {
+   "t": 42.1,
+   "name": "whoosh"
+  },
+  {
+   "t": 52.283,
+   "name": "whoosh"
+  },
+  {
+   "t": 55.967,
+   "name": "ding"
+  },
+  {
+   "t": 65.667,
+   "name": "ding"
+  },
+  {
+   "t": 77.1,
+   "name": "pluck1"
+  },
+  {
+   "t": 79.533,
+   "name": "pluck2"
+  },
+  {
+   "t": 108.8,
+   "name": "chime"
+  }
+ ],
+ "shazam": [
+  {
+   "t": 8.1,
+   "name": "ding"
+  },
+  {
+   "t": 10.75,
+   "name": "whoosh"
+  },
+  {
+   "t": 68.35,
+   "name": "whoosh"
+  },
+  {
+   "t": 72.633,
+   "name": "ding"
+  },
+  {
+   "t": 76.233,
+   "name": "whoosh"
+  },
+  {
+   "t": 77.937,
+   "name": "pluck1"
+  },
+  {
+   "t": 78.203,
+   "name": "pluck2"
+  },
+  {
+   "t": 78.47,
+   "name": "pluck3"
+  },
+  {
+   "t": 78.737,
+   "name": "pluck4"
+  },
+  {
+   "t": 90.433,
+   "name": "ding"
+  },
+  {
+   "t": 113.017,
+   "name": "whoosh"
+  },
+  {
+   "t": 116.767,
+   "name": "chime"
+  },
+  {
+   "t": 128.2,
+   "name": "thud"
+  }
+ ],
  "simpson": [
   {
    "t": 13.806,

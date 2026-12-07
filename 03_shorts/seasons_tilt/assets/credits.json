@@ -1,0 +1,26 @@
+[
+ {
+  "title": "OpenMoji emoji (colour SVG)",
+  "page_url": "https://openmoji.org/",
+  "author": "OpenMoji (HfG Schwäbisch Gmünd)",
+  "credit": "OpenMoji, https://openmoji.org/",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "description": "Icons: snowman, beach with umbrella, snowflake, sun; downloaded 2026-12-07 from github.com/hfg-gmuend/openmoji (color/svg)",
+  "date": "2026-12-07",
+  "changes": "black outlines recoloured to the paper look's ink (#2E2933) at a fixed line width (03_shorts/manim/paper.py icon())",
+  "files": ["openmoji/26C4.svg", "openmoji/1F3D6.svg", "openmoji/2744.svg", "openmoji/2600.svg"]
+ },
+ {
+  "title": "Natural Earth 1:110m land, as TopoJSON (world-atlas 2.0.2)",
+  "page_url": "https://www.naturalearthdata.com/ ; https://github.com/topojson/world-atlas",
+  "author": "Natural Earth; TopoJSON by Mike Bostock (world-atlas)",
+  "credit": "Made with Natural Earth",
+  "license": "public domain (Natural Earth data); world-atlas packaging ISC",
+  "license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "description": "Coastlines for the globe (orthographic view), copied from render/node_modules/world-atlas/land-110m.json",
+  "date": "2026-12-07",
+  "changes": "decoded from TopoJSON and projected orthographically in scenes/seasons_tilt.py",
+  "files": ["land-110m.json"]
+ }
+]
