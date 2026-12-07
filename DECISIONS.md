@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 48. The trial project's CPU quota goes to the thesis runs for about two days; the render box is deleted
+
+- **Date / status:** 2026-12-07, active (pauses #47; the box code stays)
+- **Decision:** rbox-1207 was deleted at 19:29 on Hayk's word (Q29 "Free it now"), so the thesis session's mech-interp runs (VMs `referee-*`, bucket `gs://mechinterp-referee-313180`) can hold all 16 CPUs of the trial project for about two days. Shorts renders go back to the laptop under the lock. No new VM in that project without messaging the thesis session first; its `referee-*` VMs are never stopped or deleted from here.
+- **Why:** the trial account's CPUS_ALL_REGIONS limit is 16 and a running VM holds all of its machine type's vCPUs whatever its load: the box reserved 16 while using 1.6-16.6% of them (Cloud Monitoring, 5-minute means, 18:40-19:19). The thesis runs need one n2-standard-16 for a 1 h smoke test, a 0.5 h check and two long runs (20-50 h, 14-20 h).
+- **Alternatives rejected:** keep the box until the chapter-2 drafts (~21:30), my recommendation, which Hayk declined for an earlier thesis start; split 8/8 (the thesis's long runs would take twice as long, and a bursty 8-vCPU box would hold its quota idle); fixed day/night windows (each interruption costs the thesis up to an hour of work).
+- **What would change this:** the thesis session reporting its last run done or a gap of more than an hour; a parallel animation round that would queue for hours on the laptop (then ask the thesis session for a gap).
+
 ## 47. Manim renders go to a GCE render box while agents animate in parallel (revisits #46 for previews)
 
 - **Date / status:** 2026-12-07, active (revisits #46: previews no longer always on the laptop)
