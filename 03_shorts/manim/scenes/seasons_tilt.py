@@ -555,6 +555,9 @@ class SeasonsTilt(ShortScene):
         sun = sun_m(70).move_to(P(*SUN_C))
         orbit = Ellipse(width=px(860), height=px(340), stroke_color=INK, stroke_width=sw(4)).move_to(P(*SUN_C))
         spin.clear_updaters()
+        # freeze the redrawn globe before fading it: in a cue-only run (skipped animations) it rebuilt itself with a
+        # different number of parts than the fade's start copy, and the fade crashed (zip() argument 2 is shorter)
+        side.clear_updaters()
         self.play_at(T.word("tilt", "նայում"), FadeOut(VGroup(side, rod, vert, arc, ang), scale=0.15),
                      FadeIn(orbit), FadeIn(sun), run_time=0.7, sfx="whoosh", sfx_when="mid")
         self.tl_pre = (orbit, sun)
