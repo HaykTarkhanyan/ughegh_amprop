@@ -1,7 +1,7 @@
 # Short: Why there is always room for dessert - script and plan
 
 Draft for Hayk's review, 2026-12-07. Second of five Shorts from chapter 1 of Dean Burnett's "The Idiot Brain" (webinar
-1, «Ապուշ ուղեղը», «Մարմնի կառավարում», slides 24-29). Script source: `beats.hy.json`. No voice yet. To be drawn in
+1, «Ապուշ ուղեղը», «Մարմնի կառավարում», slides 24-29). Script source: `beats.hy.json`. Voiced on 2026-12-07 and revised the same day after the Codex fact-check (the section near the end lists every change and the beats that need a new voice). To be drawn in
 Manim (DECISIONS #42, #44); the `visual` field of every beat is the storyboard, the "Animation plan" below has the
 layout. Facts: `FACTS.md` (every claim read in its source; the book's loose points are listed there).
 
@@ -11,18 +11,20 @@ You are full of khorovats, and then the gata arrives and there is room. The stom
 tells the brain "full", but that is only the lowest rung of a long ladder (the book's picture); above it are the
 hormones (ghrelin: eat; leptin: there are reserves) and at the top the brain, which has the last word. The checked
 core is an Oxford experiment of 1981: people rated eight foods, ate one of them for lunch and rated all eight again,
-and the eaten food had lost more of its appeal than the other seven. You get full of a particular taste, not of
-eating as such, and after savoury food it is the other savoury foods that fade while sweet ones lose less. The
-extension: the same researchers found that four different courses make people eat 60% more than the same course
-four times (hello, wedding table), and a 2025 experiment in mice found that the very neurons that signal fullness
-switch on an appetite for sugar. The doubt beat says what is not yet shown in people. The room for dessert is not in
-the stomach, it is in the head.
+and the eaten food had lost more of its appeal than the other seven. Satiety is partly tied to the food you have
+eaten: the stomach is full, the khorovats tempts less, and the gata you have not eaten has kept more of its appeal;
+after savoury food it is the other savoury foods that fade while sweet ones lose less. The extension: in one
+experiment of the same researchers (48 people) four different courses gave 60% more calories than the same course
+four times (perhaps that is the wedding table), and a 2025 experiment in mice found that the very neurons that
+restrain a sated mouse's eating switch on a pathway that drives eating of a high-sugar diet. The doubt beat says
+what is not yet shown in people (a scan of 30 people shows a response in the corresponding region, not the same
+pathway). The dessert goes into the stomach; the appetite for it is in the head.
 
 ## The script (Armenian)
 
 <!-- script:start -->
 
-10 beats, 1,740 characters (1,769 with numbers spelled out): ~121 s of speech, ~2:05 with pauses and the end tail, 2 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+10 beats, 1,912 characters (1,958 with numbers spelled out): ~133 s of speech, ~2:18 with pauses and the end tail, 2 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Կուշտ ես, էլ ոչ մի պատառ չի մտնի։ Բայց բերում են գաթան, ու տեղ է բացվում։
 
@@ -32,22 +34,22 @@ the stomach, it is in the head.
 
 **4. experiment.** Օքսֆորդի հետազոտողները մարդկանց խնդրեցին գնահատել 8 ուտելիքի համը։ Հետո նրանք ճաշին կերան դրանցից մեկն ու նորից գնահատեցին բոլորը։ Կերած ուտելիքի հաճելիությունն ընկել էր ավելի շատ, քան մյուս յոթինը։ *[pause 1 s]*
 
-**5. specific.** Այսինքն՝ կշտանում ես ոչ թե ուտելուց ընդհանրապես, այլ կոնկրետ համից։ Խորովածից կշտացել ես, գաթայից՝ դեռ ոչ։ Ավելին՝ աղի ուտելիքից հետո մյուս աղիներն էլ են պակաս հրապուրիչ դառնում, իսկ քաղցրերն ավելի քիչ են տուժում։
+**5. specific.** Այսինքն՝ հագեցումը մասամբ կապված է հենց այն ուտելիքի հետ, որը կերել ես։ Ստամոքսդ լիքն է, խորովածն արդեն պակաս է հրապուրում, իսկ գաթան, որը դեռ չես կերել, իր հրապույրն ավելի լավ է պահել։ Ավելին՝ աղի ուտելիքից հետո մյուս աղիներն էլ են պակաս հրապուրիչ դառնում, իսկ քաղցրերն ավելի քիչ են տուժում։
 
-**6. variety.** Նույն հետազոտողները ստուգեցին նաև հետևանքը։ Երբ ճաշի 4 ուտեստն էլ տարբեր էին, մարդիկ 60 տոկոսով ավելի շատ կերան, քան երբ 4 անգամ նույն ուտեստն էր։ Դին Բըրնեթի ենթադրությամբ՝ այդպես ուղեղը մեզ մղում է բազմազան սնվելու։ Իսկ հարսանիքի սեղանի մոտ դա նշանակում է՝ հազիվ ես վեր կենում։
+**6. variety.** Նույն հետազոտողների մի փորձում 48 մարդու ճաշը 4 ուտեստից էր։ Երբ 4 ուտեստն էլ տարբեր էին, մասնակիցները 60 տոկոսով ավելի շատ կալորիա ստացան, քան երբ 4 անգամ նույն ուտեստն էր։ Դին Բըրնեթի ենթադրությամբ՝ այդպես ուղեղը մեզ մղում է բազմազան սնվելու։ Գուցե դրա համար է, որ հարսանիքի սեղանից հազիվ ես վեր կենում։
 
-**7. sugar.** Իսկ քաղցրի հարցում ուղեղն ավելի հեռու է գնում։ 2025 թվականի փորձը մկների վրա ցույց տվեց՝ նույն նյարդային բջիջները, որոնք կշտության զգացում են տալիս, շաքարի դեպքում միաժամանակ բացում են քաղցրի ախորժակը։ Երբ գիտնականներն այդ ուղին փակեցին, կուշտ մկներն ավելի քիչ շաքար կերան։
+**7. sugar.** Քաղցրի մասին կա նաև նոր փորձ՝ մկների վրա։ 2025 թվականին պարզվեց՝ նույն նյարդային բջիջները, որոնք կուշտ մկան ուտելը զսպում են, միաժամանակ միացնում են մի ուղի, որը մղում է շատ շաքարով կեր ուտելու։ Երբ գիտնականներն այդ ուղին փակեցին, կուշտ մկներն այդ կերից ավելի քիչ կերան։
 
-**8. doubt.** Իսկ մարդու ուղեղո՞ւմ էլ է այդպես։ Դեռ հաստատ չգիտենք։ Սկաներում մարդու ուղեղի նույն հատվածն էլ է արձագանքում շաքարին, բայց ուղին փակելու փորձը միայն մկների վրա է արվել։ Հաստատ գիտենք Օքսֆորդի արդյունքը՝ նոր համը կուշտ մարդուն էլ է հաճելի։
+**8. doubt.** Իսկ մարդու ուղեղո՞ւմ էլ է այդպես։ Դեռ չգիտենք։ 30 մարդու ուղեղի սկանավորումը ցույց տվեց, որ համապատասխան հատվածն արձագանքում է գլյուկոզի լուծույթին, բայց դա դեռ չի ապացուցում, որ ուղին նույնն է։ Մարդկանց վրա ստուգված է Օքսֆորդի արդյունքը՝ չկերած ուտելիքն իր հրապույրն ավելի լավ է պահում։
 
-**9. long_pointer.** Իսկ ինչու ես սովածանում հենց ճաշի ժամին և ինչու ոչ ոք տխուր ժամանակ աղցան չի ուզում, տե՛ս երկար տեսանյութում։ *[pause 1 s]*
+**9. long_pointer.** Իսկ ինչու ես սովածանում հենց ճաշի ժամին և ինչու են շատերը տխուր ժամանակ կալորիական ուտելիք ուզում, տե՛ս երկար տեսանյութում։ *[pause 1 s]*
 
-**10. takeaway.** Աղանդերի տեղը ստամոքսումդ չէ։ Այն գլխումդ է։
+**10. takeaway.** Աղանդերի տեղը ստամոքսումդ է։ Իսկ ախորժակը՝ գլխումդ։
 
 <!-- script:end -->
 
 Armenian lint (`lint_armenian.py --style` on the narration, the screen lines and every on-screen label quoted in the
-storyboards): 0 errors, 0 hints. One hint of the first run was applied (house style «-ն» before a vowel: «մեկն ու
+storyboards): 0 errors, 0 hints, also after the fact-check revision. One hint of the first run was applied (house style «-ն» before a vowel: «մեկն ու
 նորից»). `python tools/validate_episode.py dessert_room --stage script`: OK.
 
 ## Facts (checked)
@@ -70,9 +72,10 @@ Full sheet with quotes, confidence, the book's corrections and retellings to avo
   satiety in fed conditions but concomitantly switch on sugar appetite"; "inhibiting its activity diminished
   high-sugar diet intake in sated mice").
 - **Burnett's guess about a varied diet:** the book, chapter 1 ("It may be that humans need quite a complex diet").
-- **Medium-confidence rows used:** "the last word is the brain's" (our summary of the review); the human part of the
-  2025 study, "the same region of the brain reacted to the sugar in humans" (from the Max Planck press release,
-  https://www.mpg.de/24159607/dessert-stomach-emerges-in-the-brain ; the paper's full text was not available).
+- **Medium-confidence rows used:** "the last word is the brain's" (our summary of the review). The human part of the
+  2025 study is no longer medium: since the fact-check it was read in the paper itself (Fig. 5H: 30 normal-weight
+  people, oral glucose solution against water, a change of the signal in the paraventricular thalamus), and the
+  script says what it does and does not show.
 - **Left out:** the sandwich and yoghurt experiments of 1981 (a third more with four fillings), the book's diet
   shakes and its "the brain gets used to the hormones". All in `FACTS.md`.
 
@@ -80,12 +83,12 @@ Full sheet with quotes, confidence, the book's corrections and retellings to avo
 
 **Frame and zones (1080 x 1920, Remotion px).** Drawing area y 170-1180 only; the caption band below stays empty.
 Title zone y 185-340. Source line at y 352 (28 px, grey). Main zone y 400-940: the feast table, the ladder, the lab
-table with its bars. Bottom strip y 960-1170: the stomach under the ladder, the participant, the calorie columns.
+table with its arrows. Bottom strip y 960-1170: the stomach under the ladder, the participant, the calorie columns.
 
 **Colours (one meaning each).** Teal = every "full" signal (the gauge, the nerve pulses, «լիքն ենք», leptin, the
-satiety neurons). Yellow = the sweet, new taste (the gata, the sweet group's bars, the sugar cube, the door) and the
-highlighter. Pink = the brain's verdict: how pleasant a food is (the rating bars), the brain character, the "open
-the appetite" signal. Grey = what has lost its appeal (the eaten food's bar, the plain meal's column, ghrelin's
+satiety neurons). Yellow = the sweet, new taste (the gata, the sweet group's plates, the high-sugar pellets, the door) and the
+highlighter. Pink = the brain's verdict: how pleasant a food is (the rating marks and the arrows of the experiment), the brain character, the "open
+the appetite" signal. Grey = what has lost its appeal (the plain meal's column, ghrelin's
 messenger is grey only because it is neither). Mint = the tablecloth and the hedge chip «ենթադրություն».
 
 **The place and the people.** The feast table with one guest is the wide shot and the frame of the whole video
@@ -124,39 +127,51 @@ ones). Words in « » are the spoken words that start a move.
    «լեպտին» (30 px). Pan up the ladder: rungs flash «պարգև», «սովորություն», «տեսք». The brain at a small judge's
    desk with a pink stamp, reading the two chips.
 4. **experiment (about 14 s + 1 s pause). The showcase.** Match cut (whoosh) to the lab table (x 70-1010, y 420-940):
-   eight plates at y 860 with plain food shapes; eight pink bars (70 px wide, 250-290 px tall, baseline y 800); the
-   scale arrow «հաճելիություն» at x 80; tag «սխեմա». The participant (Head, 110 px) eats the third plate. Dashed
-   lines mark the old tops; seven bars sink 15-30 px, the eaten food's bar falls to 80 px and turns grey, ding;
-   brackets on the big and a small drop. Source line «Rolls et al., 1981 · 32 մարդ · սխեմա». The viewer's task in
-   the pause: compare the one fallen bar with the seven that stand.
-5. **specific (about 15 s).** Screen term «զգայական-սպեցիֆիկ հագեցում» (two lines, 60 px) at y 190-300; the teal
-   «լիքն ենք» chip moves onto the grey bar alone. The eaten shape becomes a khorovats skewer, the last plate a slice
-   of gata with a yellow bar 20 px taller. The row parts into «աղի» (left four) and «քաղցր» (right four, bars turn
-   yellow); the three uneaten savoury bars sink another 60 px, the four yellow ones only 15 px. Source line «Rolls
-   et al., 1981, 1984».
-6. **variety (about 19 s).** Ease out (whoosh) to two tables: «նույն ուտեստը 4 անգամ» (x 80-500) and «4 տարբեր
-   ուտեստ» (x 580-1000), a diner (Head, 90 px) at each. Two columns from a baseline at y 1150: grey 250 px, yellow
-   400 px (ratio 1.6), chip «+60%» with the small word «կալորիա», ding. Source line «Rolls et al., 1984 · 48 մարդ ·
-   Դին Բըրնեթ, «Ապուշ ուղեղը»». The book with the brain leaning out, mint chip «ենթադրություն», label «բազմազան
-   սնունդ». The right table stretches into a wedding table with dozens of plates; the guest tries to stand.
-7. **sugar (about 19 s).** Push into the guest's head (whoosh), match cut to the schematic: the full mouse (200 px,
-   tag «մկներ»), the mouse-head outline with five teal neurons, label «կուշտ եմ». A teal signal to a stop sign; a
-   yellow sugar cube; the same neurons send a pink signal to the gate «քաղցրի ախորժակ», which opens, ding; the
-   clamp and the cross mark close the pink branch, thud; the mouse takes one bite of the third cube and leaves the
-   rest. Source line «Minère et al., Science, 2025 · մկներ».
-8. **doubt (about 16 s).** The mouse half slides left; a human head in a scanner ring on the right, a tube at the
-   lips; a pink question mark between them. A yellow drop down the tube; the same spot blinks pink, teal check
-   «արձագանքում է»; the clamp's dashed copy on the human side with «չի ստուգվել». Then the eight bars return at half
-   size at the top with the yellow gata bar and a teal check. Source line «Max Planck Society, 2025 · Rolls et al.,
-   1981».
+   eight plates at y 860 with plain food shapes. A small pink heart-shaped mark, the same size over every plate, on
+   «գնահատել 8 ուտելիքի» (a rating was given; no heights, no scale); tag «սխեմա». The participant (Head, 110 px)
+   eats the third plate; the teal gauge «լիքն է» small beside the head (general fullness stays in the picture). The
+   marks blink on «նորից գնահատեցին». On «ընկել էր ավելի շատ» two arrows from one dashed level line: a long pink
+   arrow down over the eaten plate, label «կերածը», and one short arrow down over a bracket around the other seven,
+   label «մյուս 7-ը միասին», ding; words «ավելի շատ» and «ավելի քիչ»; note «ցույց է տրված ուղղությունը, ոչ թե չափը»
+   (28 px). Source line «Rolls et al., 1981 · 32 մարդ · սխեմա». The viewer's task in the pause: compare the long
+   arrow with the short one. No bars and no numbers: the paper's per-food values were not read.
+5. **specific (about 20 s).** Screen term «զգայական-սպեցիֆիկ հագեցում» (two lines, 60 px) at y 190-300 with a mint
+   chip «մասամբ» beside it; the gauge «լիքն է» pulses on «Ստամոքսդ լիքն է» and stays. The eaten shape becomes a
+   khorovats skewer under its long arrow; the last plate becomes a slice of gata (yellow) with a short arrow down
+   (it does not rise). The row parts into «աղի» (left four) and «քաղցր» (right four, yellow); one medium arrow down
+   over the three uneaten savoury plates, label «չկերած աղիները»; one short arrow down over the sweet group, label
+   «քաղցրերը»; the two pulse in turn. Tag «սխեմա» and the direction note stay. Source line «Rolls et al., 1981,
+   1984 · սխեմա».
+6. **variety (about 21 s).** Ease out (whoosh) to two tables: «նույն ուտեստը 4 անգամ» (x 80-500) and «4 տարբեր
+   ուտեստ» (x 580-1000), a diner (Head, 90 px) at each; chip «մեկ փորձ · 48 մարդ» between them. Two columns from a
+   baseline at y 1150, each with the word «կալորիա» under it: grey 250 px, yellow 400 px (ratio 1.6); chip «+60%
+   կալորիա» in one size (56 px), ding. Source line «Rolls et al., 1984 · մեկ փորձ, 48 մարդ · Դին Բըրնեթ, «Ապուշ
+   ուղեղը»». The book with the brain leaning out, mint chip «ենթադրություն», label «բազմազան սնունդ». On «Գուցե» a
+   mint chip «գուցե»; the right table stretches into a wedding table with dozens of plates; the guest tries to
+   stand. The chip «գուցե» stays over the wedding table and the «+60%» column does not follow into it.
+7. **sugar (about 19 s).** Push into the guest's head (whoosh), match cut to the schematic, tagged «սխեմա · մկներ» from
+   its first frame: the full mouse (200 px) beside an emptied bowl of ordinary pellets; the mouse-head outline with
+   five teal neurons, label «զսպում են ուտելը». A teal signal to a stop sign; a second bowl of pale yellow pellets,
+   label «շատ շաքարով կեր»; the same neurons send a pink signal to the gate «շաքարի ախորժակ», which opens, ding;
+   the clamp and the cross mark close the pink branch, thud; the mouse takes a few yellow pellets and leaves most.
+   Source line «Minère et al., Science, 2025 · մկներ · սխեմա».
+8. **doubt (about 20 s).** The mouse half slides left; a human head in a scanner ring on the right, a thin drinking
+   tube at the lips; a pink question mark between them; chip «30 մարդ» on the ring. A yellow drop down the tube; the
+   corresponding spot changes its shade for a moment, label «արձագանք», no check mark; the clamp's dashed copy on the
+   human side with «չի ստուգվել», the human branch dashed. Then the two arrows of the experiment return at half
+   size at the top with the tag «սխեմա» and the chip «մարդիկ · 1981»; the short arrow pulses. Source line «Minère
+   et al., 2025՝ 30 մարդ · Rolls et al., 1981».
 9. **long_pointer (about 8 s + 1 s pause).** Two white cards (the clock at one, the lumberjack and the programmer
-   both hungry; the sad face that refuses salad and takes pizza), then the pill «▶ երկար տեսանյութ» (yellow rounded
-   card x 250-830, y 640-760, drawn play triangle, 56 px) and the small card «Վեբինար 1 · «Ապուշ ուղեղը»» (30 px).
-10. **takeaway (about 3 s).** The feast table of frame 0. The yellow door beside the gauge shuts and falls off with
-    a cross mark; the same door opens in the guest's forehead, a slice of gata floats up into it, the brain waves
-    from inside. Screen line in two lines at y 185-340 (60 px): «Աղանդերի տեղը ստամոքսումդ չէ։» and «Այն գլխումդ է»
-    on the highlighter. This beat is short for what it shows: let the door gag finish in the end-card tail. Loop:
-    after `T.end_card + 0.2` back to the hook title and the door with its question mark.
+   both hungry; a sad face that reaches for pizza, tagged «օրինակ», nothing refused), then the pill «▶ երկար
+   տեսանյութ» (yellow rounded card x 250-830, y 640-760, drawn play triangle, 56 px) and the small card «Վեբինար 1 ·
+   «Ապուշ ուղեղը»» (30 px).
+10. **takeaway (about 4 s).** The feast table of frame 0 with the yellow door and its question mark. A slice of
+    gata travels down a dotted line into the belly; the gauge's outline stretches a little to take it in and the
+    door's question mark becomes a check mark. The teal nerve line and a pink line beside it run from the belly to
+    the head; the brain in the forehead holds up a pink sign «ուզում եմ» (40 px). Screen line in two lines at
+    y 185-340 (60 px): «Աղանդերի տեղը ստամոքսումդ է։» and «Իսկ ախորժակը՝ գլխումդ» on the highlighter. Stomach and
+    brain stay joined; no food goes into the head. This beat is short for what it shows: let the picture finish in
+    the end-card tail. Loop: after `T.end_card + 0.2` back to the hook title and the door with its question mark.
 
 ## Sound plan
 
@@ -166,11 +181,11 @@ ones). Words in « » are the spoken words that start a move.
 |---|---|---|---|
 | 1 | stomach | push-in on the belly | whoosh |
 | 2 | experiment | match cut from the brain's desk to the lab table | whoosh |
-| 3 | experiment | the eaten food's bar falls (the reveal of the video; a ding here, then the pause) | ding |
+| 3 | experiment | the long arrow over the eaten food lands (the reveal of the video; a ding here, then the pause) | ding |
 | 4 | variety | ease out to the two tables | whoosh |
 | 5 | variety | «+60%» lands | ding |
 | 6 | sugar | push into the guest's head | whoosh |
-| 7 | sugar | the gate «քաղցրի ախորժակ» opens | ding |
+| 7 | sugar | the gate «շաքարի ախորժակ» opens | ding |
 | 8 | sugar | the clamp and the cross mark | thud |
 
 If Hayk wants the reveal marked more strongly, cue 3 becomes the chime. Nothing on the hook, the ladder, the
@@ -180,22 +195,67 @@ messengers, the labels, the pill, the takeaway.
 
 - **Drawn in the scene file:** the table, cloth, plates, skewers, glass, the gata (whole and a slice), the gauge and
   the yellow door; the stomach with a face, the nerve line, the ladder; the two hormone messengers, the empty
-  stomach outline, the fat cells; the judge's desk and stamp; the lab table, eight plain food shapes, the bars; the
+  stomach outline, the fat cells; the judge's desk and stamp; the lab table, eight plain food shapes, the rating marks and arrows; the
   two tables, the columns, the wedding table's plates; the mouse, the mouse-head outline, neurons, stop sign, gate,
-  sugar cube, clamp; the scanner ring and tube; the pill.
+  the two bowls of pellets, clamp; the scanner ring and tube; the sign «ուզում եմ»; the pill.
 - **Characters (`manim/characters.py`):** the guest (`Person`, casual, pose 'lean'; a crossed-arms pose and a
   hands-on-the-table pose as pose dicts in the scene file); `Head`s for the participant and the two diners.
 - **The brain mascot:** used as "the brain" at the top of the ladder, in the book of the variety beat and in the
   last door, redrawn in the paper look in the scene file after `render/public/brand/mascot.png` (so the face can
   change). One brain only.
-- **No photos, no data files.** The bars of the experiment are a schematic and carry the tag «սխեմա».
+- **No photos, no data files.** The experiment is shown as two arrows (direction only) with the tag «սխեմա» and
+  the note «ցույց է տրված ուղղությունը, ոչ թե չափը»; the mouse circuit carries «սխեմա · մկներ».
 - **OpenMoji (optional, only if a drawing reads worse):** shortcake `1F370`, mouse `1F401`, cheese wedge `1F9C0`.
   Saved to `dessert_room/assets/openmoji/` with a `credits.json` in the format of `waiting/assets/credits.json`.
 - **New on-screen Armenian (not in the narration or the screen fields; all linted, for Hayk's approval):** «բայց
   գաթայի տեղ կա», «լիքն է», «լիքն ենք», «ստամոքսի ձգում», «հորմոններ», «գրելին», «լեպտին», «կեր», «պաշար կա»,
-  «պարգև», «սովորություն», «տեսք», «հաճելիություն», «սխեմա», «աղի», «քաղցր», «նույն ուտեստը 4 անգամ», «4 տարբեր
-  ուտեստ», «+60%», «կալորիա», «ենթադրություն», «բազմազան սնունդ», «մկներ», «կուշտ եմ», «քաղցրի ախորժակ»,
-  «արձագանքում է», «չի ստուգվել», «Վեբինար 1 · «Ապուշ ուղեղը»».
+  «պարգև», «սովորություն», «տեսք», «սխեմա», «կերածը», «մյուս 7-ը միասին», «ավելի շատ», «ավելի քիչ», «ցույց է տրված
+  ուղղությունը, ոչ թե չափը», «մասամբ», «աղի», «քաղցր», «չկերած աղիները», «քաղցրերը», «նույն ուտեստը 4 անգամ»,
+  «4 տարբեր ուտեստ», «մեկ փորձ · 48 մարդ», «կալորիա», «+60% կալորիա», «ենթադրություն», «բազմազան սնունդ», «գուցե»,
+  «սխեմա · մկներ», «զսպում են ուտելը», «շատ շաքարով կեր», «շաքարի ախորժակ», «30 մարդ», «արձագանք», «չի ստուգվել»,
+  «մարդիկ · 1981», «օրինակ», «ուզում եմ», «Վեբինար 1 · «Ապուշ ուղեղը»».
+
+## After the Codex fact-check (2026-12-07)
+
+Codex's report: `CODEX_FACTCHECK.md` (its Armenian quotes were lost to an encoding bug; each finding was located by
+beat key). Every finding was checked against the source it cites before anything was changed. All seven were
+accepted. Beats whose `text` changed and need a new voice: **specific, variety, sugar, doubt, long_pointer,
+takeaway**. Unchanged text: hook, stomach, hormones, experiment (its picture changed).
+
+- **Finding 1 (Critical, satiety restricted to one taste): fixed.** The 1981 abstract says satiety "can be partly
+  specific to foods eaten". `specific`: «կշտանում ես ոչ թե ուտելուց ընդհանրապես, այլ կոնկրետ համից» became «հագեցումը
+  մասամբ կապված է հենց այն ուտելիքի հետ, որը կերել ես։ Ստամոքսդ լիքն է, խորովածն արդեն պակաս է հրապուրում, իսկ
+  գաթան ... իր հրապույրն ավելի լավ է պահել». The gauge «լիքն է» stays in view, a chip «մասամբ» sits by the term, and
+  the gata's mark no longer rises.
+- **Finding 2 (Major, 60% is energy in one experiment): fixed.** `variety`: «Նույն հետազոտողների մի փորձում 48 մարդու
+  ճաշը 4 ուտեստից էր ... մասնակիցները 60 տոկոսով ավելի շատ կալորիա ստացան»; the wedding sentence starts with
+  «Գուցե». On screen «+60% կալորիա» in one size, «կալորիա» under both columns, a chip «մեկ փորձ · 48 մարդ», and the
+  column does not follow into the wedding picture. (Codex's "label the bars study averages" was not copied: the
+  abstract gives the 60% difference, not the two means.)
+- **Finding 3 (Major, the charts invent detailed results): fixed.** The eight bars with exact-looking drops are gone
+  from `experiment`, `specific` and `doubt`. The result is drawn as two arrows from one level line (a long one over
+  the eaten food, a short one over the other seven together), and as two group arrows for savoury and sweet, with
+  the tag «սխեմա» and the note «ցույց է տրված ուղղությունը, ոչ թե չափը». The narration of `experiment` already
+  matched the abstract and is unchanged.
+- **Finding 4 (Major, a mouse mechanism told as a feeling and a universal sugar switch): fixed.** The paper measured
+  what sated mice ate (ordinary chow against a high-sugar diet), not a feeling. `sugar`: «որոնք կշտության զգացում են
+  տալիս» became «որոնք կուշտ մկան ուտելը զսպում են», «բացում են քաղցրի ախորժակը» became «միացնում են մի ուղի, որը
+  մղում է շատ շաքարով կեր ուտելու», and the opening no longer speaks for "the brain" in general. On screen a bowl
+  «շատ շաքարով կեր» instead of one sugar cube, the neurons' label «զսպում են ուտելը», the tag «սխեմա · մկներ». The
+  gate keeps the authors' own term from the title, "sugar appetite" («շաքարի ախորժակ»).
+- **Finding 5 (Major, the takeaway dismisses the stomach): fixed.** Voice and screen: «Աղանդերի տեղը ստամոքսումդ
+  չէ։ Այն գլխումդ է» became «Աղանդերի տեղը ստամոքսումդ է։ Իսկ ախորժակը՝ գլխումդ». In the picture the gata goes into
+  the belly, which stretches to take it, and the brain holds up «ուզում եմ»; stomach and brain stay joined by the
+  nerve line. The door in the forehead is gone.
+- **Finding 6 (Major, "nobody wants salad when sad"): fixed.** `long_pointer`: «ինչու ոչ ոք տխուր ժամանակ աղցան չի
+  ուզում» became «ինչու են շատերը տխուր ժամանակ կալորիական ուտելիք ուզում»; the card shows one case tagged «օրինակ»
+  and nothing is refused.
+- **Finding 7 (Minor, the human scan and "new taste" too confident): fixed.** The paper was read for this (Fig. 5H:
+  N = 30; oral glucose solution against water; the signal in the paraventricular thalamus changed, it fell).
+  `doubt`: «30 մարդու ուղեղի սկանավորումը ցույց տվեց, որ համապատասխան հատվածն արձագանքում է գլյուկոզի լուծույթին,
+  բայց դա դեռ չի ապացուցում, որ ուղին նույնն է», and the last sentence is now «չկերած ուտելիքն իր հրապույրն ավելի լավ
+  է պահում» instead of "a new taste is pleasant even to a full person". No check marks on the human head or on the
+  gata.
 
 ## Questions for Hayk
 
@@ -212,9 +272,9 @@ messengers, the labels, the pill, the takeaway.
 - **DR6, the 2025 mouse study:** it is new since the webinar. Keep it as the second half of the extension, or keep
   the Short to the 1981 and 1984 experiments and save the mice for the long video? It is also the only place where
   the voice says a year («2025 թվականի փորձը»), because here the date is the point.
-- **DR7, the human part of that study:** it rests on the Max Planck press release ("the same region of the brain
-  reacted to the sugar in humans"). Can you open the Science paper through the LMU library to confirm before
-  voicing?
+- **DR7, the human part of that study:** settled in the fact-check round. The paper itself was read (a copy of the
+  Science article): Fig. 5H, 30 normal-weight people, oral glucose solution against water, a change of the signal in
+  the paraventricular thalamus. The doubt beat now says exactly that and that it does not prove the same pathway.
 - **DR8, the webinar 1 recording:** its YouTube link is not in the repository (needed for the description and the
   "Related video").
 - **DR9, the takeaway is 44 characters (about 3 s)** while its picture needs about 5 s. Leave the rest to the tail

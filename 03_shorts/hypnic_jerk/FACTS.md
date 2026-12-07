@@ -30,9 +30,16 @@ presents three hypotheses as hypotheses and then what doctors have actually obse
 - **VETRUGNO**: Vetrugno R., Montagna P., "Sleep-to-wake transition movement disorders", Sleep Medicine 12 (Suppl.
   2):S11-16, 2011. https://pubmed.ncbi.nlm.nih.gov/22136891/ (abstract).
 - **COOLIDGE**: Coolidge F. L., Wynn T., "The effects of the tree-to-ground sleep transition in the evolution of
-  cognition in early Homo", Before Farming, 2006. https://doi.org/10.3828/bfarm.2006.4.11 (the record
-  was confirmed in OpenAlex; the text was **not** available, its content is known here only through secondary
-  reports).
+  cognition in early Homo", Before Farming, 2006. https://doi.org/10.3828/bfarm.2006.4.11 (read in full in the
+  fact-check round, in the copy that Codex's report linked:
+  https://cognitivearchaeologyblog.wordpress.com/wp-content/uploads/2017/04/coolidge-f-l-wynn-t-2006-the-effects-of-the-tree-to-ground-sleep-transition-in-the-evolution-of-cognition-in-early-homo-before-farming-20064-online-versions-article-11.pdf).
+- **GRUNBERGER** (added in the fact-check round): Grünberger T., Höhn C., Schabus M., Laireiter A.-R., "Sleep
+  starts: Phenomenology and associations with sleep, psychological, and demographic characteristics", PLOS Mental
+  Health 3(11): e0000737, 2026. https://doi.org/10.1371/journal.pmen.0000737 (full text, through the fetch tool).
+- **CUELLAR** (named in the fact-check round): Cuellar N. G., Whisenant D., Stanton M. P., "Hypnic Jerks: A Scoping
+  Literature Review", Sleep Medicine Clinics 10:393-401, 2015. https://pubmed.ncbi.nlm.nih.gov/26329450/ (abstract
+  only: "considered a benign sleep/movement disorder", but "may be a clinical characteristic for other sleep
+  disorders"). Codex's report cites this PMID under Sathe's name.
 - **FRUTH**: Fruth B., Tagg N., Stewart F., "Sleep and nesting behavior in primates: A review", American Journal of
   Physical Anthropology, 2018. https://doi.org/10.1002/ajpa.23373 (the first lines of the abstract, through OpenAlex).
 
@@ -41,25 +48,26 @@ presents three hypotheses as hypotheses and then what doctors have actually obse
 | # | Claim (as the script uses it) | Source and what it says | Confidence |
 |---|---|---|---|
 | 1 | Just as you fall asleep you jerk with the whole body and wake | CHIARO: "Hypnic jerks (HJs) are sudden contractions of one or more body segments occurring mostly at sleep onset." SATHE: "benign myoclonic jerks that usually occur on falling asleep". | high |
-| 2 | Often with a feeling of falling, sometimes a flash of light or a loud sound | SATHE: "Sleep starts are sometimes associated with the subjective impression of falling, a visual sleep start (sensation of blinding light coming from inside the eyes or head), an auditory sleep start (loud snapping noise that seems to come from inside the head) or a visual hypnagogic dream or hallucination." | high |
-| 3 | It happens to 60-70% of people, at all ages | CHIARO: "They are highly sporadic and affect all ages and both sexes with prevalence between 60% and 70% in the general population." SATHE: "They occur at all ages". The figure is the one the clinical classification gives; the survey behind it was not traced. | medium |
+| 2 | Sometimes with a feeling of falling, a flash of light or a loud sound; the jerk can be in one part of the body and need not wake you | SATHE: "Sleep starts are sometimes associated with the subjective impression of falling, a visual sleep start (sensation of blinding light coming from inside the eyes or head), an auditory sleep start (loud snapping noise that seems to come from inside the head) or a visual hypnagogic dream or hallucination." CHIARO: "sudden contractions of one or more body segments". GRUNBERGER: in their self-selected group 65.62% ticked "sensations of falling or loss of stability", but the study "does not report how often falling accompanies each jerk" and "many events may not be recalled upon full awakening". The voice says «Երբեմն». | high |
+| 3 | It is very common and happens at all ages (the voice no longer gives a percentage) | CHIARO: "They are highly sporadic and affect all ages and both sexes with prevalence between 60% and 70% in the general population." GRUNBERGER: "approximately 60-70% of individuals experience SS at least sporadically" (from earlier literature; their own design is "preventing prevalence estimation"). SATHE: "They occur at all ages". The 60-70% is repeated from the clinical classification; no survey with a defined time window was traced, by Codex or here. It is on the source line as «հաճախ նշվող գնահատական». | high (common, all ages), medium (the figure) |
 | 4 | The muscles relax gradually as you fall asleep | General sleep physiology (muscle tone falls from waking through the stages of sleep); VETRUGNO describes the transition from waking to sleep as a state of its own, with "state-dependent changes in firing patterns" that "release pacemakers responsible for different sleep-related motor phenomena". No single sentence was quoted for the gradual relaxing. | medium |
 | 5 | At the moment of passing from waking to sleep a short signal reaches the muscles and they contract | Rows 1 and 4; CHOKROVERTY recorded the jerks as bursts in many muscles at once ("synchronous and symmetrical patterned muscle bursts ... similar to those noted in audiogenic startle reflex"). | high |
-| 6 | Recordings suggest it is born deep in the brain, not in the cortex | CHIARO: "Neurophysiological analysis suggests a subcortical origin of HJs as shown previously for a healthy subject." "Suggests": the voice says «հուշում են», the picture carries a chip «հավանաբար». | medium |
+| 6 | Recordings in one study suggest it may arise below the cortex; the exact place is not known | CHIARO (66 patients with parkinsonism, jerks recorded in 16): "Neurophysiological analysis suggests a subcortical origin of HJs as shown previously for a healthy subject." GRUNBERGER: "The neurophysiological mechanisms underlying SS remain incompletely understood"; the proposed site is "the brainstem reticular formation". No source localises a generator; the picture shows question marks, not a spot. | medium |
 | 7 | Why: we do not know | BOOK: "overall they seem to be largely random ... It could even be something else entirely." SATHE: "Various hypotheses have been proposed in the etiology of hypnic jerks." | high |
-| 8 | Hypothesis 1: our ancestors slept in trees; relaxing muscles could mean falling off the branch, and the jolt woke them | BOOK: "an evolutionary holdover from a time when we slept in trees and sudden tilting or tipping sensations meant we were about to fall out, so the brain panics and wakes us." SATHE gives the non-evolutionary form: "a basic protective reflex. Complete relaxation of the muscles is interpreted by the brain as falling and in order to prevent this the brain orders the muscle to twitch." COOLIDGE is the paper usually credited with the tree version (not read). | high that the hypothesis exists; it is untested |
+| 8 | Explanation 1, an untested hypothesis: our ancestors slept in trees; relaxing muscles could mean falling off the branch, and the jolt woke them | COOLIDGE (read): "the onset of sleep in primates is often accompanied by a hypnic or hypnagogic jerk, which is a sudden muscle reflexive movement that frequently awakens the sleeper. Although the ultimate cause of the hypnic jerk is unknown, a common hypothesis is that it is an archaic reflex to the brain's misinterpreting the muscle relaxation accompanying the onset of sleep as a signal that the sleeping primate is falling out of a tree". BOOK: "an evolutionary holdover from a time when we slept in trees". SATHE gives the non-evolutionary form: "a basic protective reflex". | high that the hypothesis exists; it is untested |
 | 9 | Chimpanzees sleep in trees today | FRUTH: the review covers "sleep and sleep-related behavior ... across primate species, focusing on the role of great ape nest building in hominid evolution"; chimpanzees building a tree nest each night is standard primatology. | high |
-| 10 | Hypothesis 2: the brain mistakes falling asleep for dying; Burnett himself does not believe it, because the brain itself starts sleep | BOOK: "Some theories state it's the brain mistaking falling asleep for 'dying', so it tries urgently to wake us up. But this makes little sense as the brain needs to be complicit in us falling asleep." No scientific source for this idea was found; it is in the script as an idea that circulates, with the book's own objection. | medium (that the idea circulates) |
-| 11 | Hypothesis 3: the waking and the sleeping systems hand over, and the waking one fires once more by accident | SATHE: "these jerks are a natural step in the transition from alertness to sleep made via the reticular activating system, where some of the nerves of the hands and legs misfire". | high that the hypothesis exists; it is untested |
-| 12 | None of the three is proven | Rows 7, 8, 10, 11. | high |
-| 13 | Doctors have noticed more jerks after a lot of coffee, stress and hard exercise | SATHE: "Excessive caffeine or other stimulant intake, prior intense physical work or exercise, and emotional stress can increase the frequency and severity of sleep starts." A clinical description, not a controlled study; the voice says «նկատել են». | medium |
-| 14 | They are harmless | SATHE: "benign nonepileptic phenomena"; "From a prognostic perspective, these are benign phenomena". CHOKROVERTY: "Hypnic jerks are physiological phenomena". | high |
-| 15 | Only if they are so frequent that they keep you from sleeping is a doctor worth asking | SATHE: "they need to be treated if they interfere with one's sleep"; the first steps are "reducing caffeine intake, exercise in moderation during the daytime, and improved sleep hygiene" and reassurance. | high |
-| 16 | "It happens to most people" (closing line) | Row 3: 60-70% is a majority. | medium |
+| 10 | Explanation 2, a popular claim: the brain mistakes falling asleep for dying; no scientific evidence for it was found, and Burnett doubts it too | BOOK: "Some theories state it's the brain mistaking falling asleep for 'dying', so it tries urgently to wake us up. But this makes little sense as the brain needs to be complicit in us falling asleep." No scientific source for the idea was found here or by Codex ("no primary research was located"). Burnett's objection is an argument, not a test: the voice says «էլ է կասկածում». | medium (that the claim circulates) |
+| 11 | Explanation 3, a proposal from the medical literature: the passage from waking to sleep is an unstable moment in which a stray signal reaches the muscles | SATHE: "these jerks are a natural step in the transition from alertness to sleep made via the reticular activating system, where some of the nerves of the hands and legs misfire". GRUNBERGER: "instability during the wake-sleep transition triggers sudden descending volleys". A proposed model: the voice says «ենթադրվում է», the picture shows no agent. | high that the proposal exists; it is unproven |
+| 12 | The three are not equal, and none is proven; the cause is not known | Rows 7, 8, 10, 11: a speculative evolutionary hypothesis, a claim without evidence, a physiological proposal. | high |
+| 13 | Doctors have described more jerks in some people after a lot of coffee, stress and hard exercise | SATHE: "Excessive caffeine or other stimulant intake, prior intense physical work or exercise, and emotional stress can increase the frequency and severity of sleep starts." GRUNBERGER: such triggers are often suggested, but "these assumptions have not yet been systematically substantiated"; in their survey jerks "were perceived as more frequent under conditions of psychological stress". A clinical description, not a measured cause: «որոշ մարդկանց», «նկատել են», heading «հնարավոր կապ». | medium |
+| 14 | Ordinary jerks are harmless | SATHE: "benign nonepileptic phenomena"; "From a prognostic perspective, these are benign phenomena". CHOKROVERTY: "Hypnic jerks are physiological phenomena". GRUNBERGER: "generally considered benign", though "more pronounced manifestations may nevertheless cause considerable distress". | high |
+| 15 | If they disturb your sleep, are unusual or worry you, a doctor is worth asking | SATHE: "they need to be treated if they interfere with one's sleep"; the first steps are "reducing caffeine intake, exercise in moderation during the daytime, and improved sleep hygiene" and reassurance. CUELLAR: jerks "may be a clinical characteristic for other sleep disorders", hence "unusual" and "worry you" as further reasons to ask. | high |
+| 16 | "Very many people jerk as they fall asleep" (closing line; it no longer speaks of falling or of a majority) | Row 3. | high |
 
 ## Numbers on screen and where they come from
 
-`60-70%` (CHIARO). The grid of ten heads shows it as six rings and a half ring. No other numbers.
+`60-70%`, on the source line of the second beat only, as «հաճախ նշվող գնահատական՝ մարդկանց 60-70%-ը» (CHIARO).
+Since the fact-check there is no grid of ten heads and no counter. No other numbers.
 
 ## Where the book was corrected
 
@@ -106,3 +114,22 @@ three small scenes in the second beat (bed, lesson, minibus). No factual claim r
   the book.
 - The pointer beat names two things from the webinar's slides 37 and 45 (why dreams are strange; why we still do
   not know what sleep is for). They are the book's material and were not rechecked for this Short.
+
+## After the Codex fact-check (2026-12-07)
+
+An independent check (`CODEX_FACTCHECK.md`) raised six findings; each was compared with the sources above before
+the script changed. What changed in the evidence or in how it is used:
+
+- **Rows 2, 3, 6, 8, 10-16 were rewritten** (above). COOLIDGE was read (the tree hypothesis is theirs to report,
+  as "a common hypothesis", with the cause "unknown"); GRUNBERGER (2026) was added as the most recent statement of
+  what is and is not known; CUELLAR was named.
+- **The 60-70%** stays on screen only as an attributed, often-quoted estimate; neither Codex nor this check found
+  the survey behind it.
+- **The brainstem** is no longer drawn as the source: one study suggests a subcortical origin, the literature
+  proposes the brainstem reticular formation, nothing localises it.
+- **The three explanations** are told as unequal (rows 8, 10, 11), and the third no longer has a person pressing a
+  button.
+- **A correction to Codex's citation:** its "Sathe et al., 2015 scoping review (PMID 26329450)" is Cuellar et al.;
+  Sathe et al. (PMC4481805) is a case report whose introduction quotes the clinical classification. The script's
+  list of triggers comes from the latter, and the source line now says «կլինիկական նկարագրություն».
+- **Kept:** the hook's wording (a familiar scene; tagged «ծանո՞թ է») and the pointer's line about sleep's purpose.

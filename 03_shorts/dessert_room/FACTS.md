@@ -29,8 +29,9 @@ says so.
 - **CUMMINGS**: Cummings D. E., Overduin J., "Gastrointestinal regulation of food intake", Journal of Clinical
   Investigation 117:13-23, 2007. https://pmc.ncbi.nlm.nih.gov/articles/PMC1716217/ (full text).
 - **MINERE**: Minère M. et al. (last author H. Fenselau), "Thalamic opioids from POMC satiety neurons switch on sugar
-  appetite", Science 387:750-758, 13 February 2025. https://doi.org/10.1126/science.adp1510 (abstract read through
-  OpenAlex).
+  appetite", Science 387:750-758, 2025 (issue of 14 February). https://doi.org/10.1126/science.adp1510 (abstract
+  through OpenAlex and PubMed; since the fact-check also the full text, read in a copy of the article's PDF that
+  Codex's report linked).
 - **MPG**: Max Planck Society, press release "Dessert stomach emerges in the brain", 13 February 2025.
   https://www.mpg.de/24159607/dessert-stomach-emerges-in-the-brain
 - **CESARIO**: Cesario J., Johnson D. J., Eisthen H. L., "Your Brain Is Not an Onion With a Tiny Reptile Inside",
@@ -47,18 +48,18 @@ says so.
 | 4 | Leptin comes from fat cells and reports "there are reserves" | CUMMINGS: leptin is "a long-acting adiposity hormone (adipocyte leptin)"; "leptin levels fluctuate only very minimally with meals". So it is a report on stores, not a meal-by-meal "enough": the script's wording «պաշար կա» follows that. | high |
 | 5 | The brain has the last word | CUMMINGS: "The hindbrain is the principal central site receiving input from short-acting satiation signals"; "leptin and insulin acting in the brain, especially the hypothalamus, enhance central sensitivity" to them; this "normally interacts with higher cognitive centers to regulate feeding". «վերջին խոսքն ուղեղինն է» is our summary. | medium |
 | 6 | Oxford researchers had people rate the taste of 8 foods, eat one of them for lunch, and rate all again; the eaten food's pleasantness fell more than that of the other seven | ROLLS81 (authors at the University of Oxford): "subjects (n=32) rated the pleasantness of the taste of eight foods, were then given one of the foods to eat for lunch, and re-rated the pleasantness of the taste of the eight foods 2 and 20 min after the end of the meal. The pleasantness of the food eaten decreased more than that of the foods not eaten (p<0.001)." | high |
-| 7 | You get full of a particular taste, not of eating as such | ROLLS81: "Thus in man satiety can be partly specific to foods eaten and this specificity may be an important determinant of the foods selected for consumption." The second experiment (n=24) found the changes in liking "highly correlated (p<0.001) with the amounts of those foods eaten in an unexpected second course". Note the word "partly". | high |
+| 7 | Satiety is partly tied to the food you have eaten (before the fact-check the script said "not of eating as such, but of a particular taste", which overstated it) | ROLLS81: "Thus in man satiety can be partly specific to foods eaten and this specificity may be an important determinant of the foods selected for consumption." The second experiment (n=24) found the changes in liking "highly correlated (p<0.001) with the amounts of those foods eaten in an unexpected second course". The word is "partly": general fullness is there as well, and the picture keeps the gauge «լիքն է» in view. | high |
 | 8 | After savoury food, other savoury foods also lose appeal, sweet ones less | ROLLS84: "when a savory food was eaten, the pleasantness of (uneaten) savory foods decreased more than that of (uneaten) sweet foods. The converse was found when sweet foods were eaten." | high |
-| 9 | With four different courses people ate 60% more than with the same food four times | ROLLS84: "Forty-eight human subjects were given a four-course lunch with either a different food in each course (varied meal), or the same food in each course (plain meal). Energy intake was elevated by 60% in the varied meal". The 60% is energy; the screen chip says «+60% կալորիա». | high |
+| 9 | In one experiment with 48 people, four different courses gave 60% more calories than the same course four times | ROLLS84: "Forty-eight human subjects were given a four-course lunch with either a different food in each course (varied meal), or the same food in each course (plain meal). Energy intake was elevated by 60% in the varied meal". The 60% is energy, in one experiment; the voice says «կալորիա» and «մի փորձում», the chip says «+60% կալորիա». The wedding table is our guess and is tagged «գուցե». | high |
 | 10 | Burnett's guess: this way the brain pushes us toward a varied diet | BOOK: "It may be that humans need quite a complex diet ... so rather than just relying on our basic metabolic systems to eat whatever is available, the brain steps in and tries to regulate our diet better." Tagged «ենթադրություն» on screen. | high (that he says so; it is a guess) |
-| 11 | In mice, the same neurons that give the feeling of fullness open an appetite for sugar at the same time | MINERE: "POMC neurons not only promote satiety in fed conditions but concomitantly switch on sugar appetite, which drives overconsumption"; the circuit "was strongly activated during sugar consumption, which was most notable in satiety states". | high (mice) |
-| 12 | When the pathway was blocked, sated mice ate less sugar | MINERE: "inhibiting its activity diminished high-sugar diet intake in sated mice". MPG: "When the researchers blocked this pathway, the mice refrained from eating additional sugar. This effect was only observed in full animals." The script follows the paper's weaker verb («ավելի քիչ շաքար կերան»). | high (mice) |
-| 13 | In people, the same brain region responds to sugar in a scanner; the blocking experiment exists only in mice | MPG: volunteers "received a sugar solution through a tube" during brain scans, and "the same region of the brain reacted to the sugar in humans". This is in the press release; the paper's abstract does not mention the human part, and the paper's full text was not available. | medium |
-| 14 | A new taste is pleasant even to a full person | Rows 6-8. | high |
+| 11 | In mice, the same neurons that restrain a sated mouse's eating switch on a pathway that drives eating of a high-sugar diet | MINERE: "POMC neurons not only promote satiety in fed conditions but concomitantly switch on sugar appetite, which drives overconsumption"; the circuit "was strongly activated during sugar consumption, which was most notable in satiety states". Full text: mice were refed with chow for 90 min and then offered chow or "a high sugar-containing diet (HSD)" for 30 min. What was measured is eating, not a feeling. | high (mice) |
+| 12 | When the pathway was blocked, sated mice ate less of the high-sugar diet | MINERE: "inhibiting its activity diminished high-sugar diet intake in sated mice". MPG: "When the researchers blocked this pathway, the mice refrained from eating additional sugar. This effect was only observed in full animals." The script follows the paper's weaker verb («ավելի քիչ կերան»). | high (mice) |
+| 13 | In a scan of 30 people the corresponding region responds to a glucose solution; that does not prove the same pathway, and the blocking experiment exists only in mice | MINERE, full text: "we performed functional magnetic resonance imaging with normal-weight participants (Fig. 5H). Consumption of a high sugar-containing solution reduced the subsequent blood oxygen level-dependent (BOLD) response in the PVT relative to the baseline before consumption"; figure legend: "Number of human subjects, N = 30", oral intake of water or glucose solution; brain tissue of two donors showed the receptor in the regions the neurons reach ("Number of human donors: N = 2"). The response is a fall of the signal in the paraventricular thalamus; the script says only «արձագանքում է». | high (what was measured), medium (what it means) |
+| 14 | An uneaten food keeps more of its appeal | Rows 6-8 (group results; not every food for every person). | high |
 
 ## Numbers on screen and where they come from
 
-`8` foods, `32 մարդ` (ROLLS81); `4` courses, `48 մարդ`, `+60% կալորիա` (ROLLS84); `2025` (MINERE). The bars of the
+`8` foods, `32 մարդ` (ROLLS81); `4` courses, `մեկ փորձ · 48 մարդ`, `+60% կալորիա` (ROLLS84); `2025`, `30 մարդ` (MINERE). The bars of the
 experiment picture are a schematic (tag «սխեմա»): the paper's per-food values were not read, only its result.
 
 ## Where the book was corrected
@@ -108,3 +109,23 @@ claim rests on them (the experiments used other foods; the picture does not show
   "comfort salad"). They are the book's examples and were not rechecked for this Short.
 - The human part of MINERE should be read in the paper itself before the script is voiced, if Hayk can open it
   through the LMU library proxy.
+
+## After the Codex fact-check (2026-12-07)
+
+An independent check (`CODEX_FACTCHECK.md`) raised seven findings; each was compared with the sources above before
+the script changed. What changed in the evidence or in how it is used:
+
+- **Rows 7, 9, 11-14 were rewritten** (above) to say what the sources say and no more: "partly" specific; energy in
+  one experiment; eating of a high-sugar diet in mice, not a feeling; a scan of 30 people that shows a response, not
+  a pathway.
+- **The human part of MINERE was read in the paper** (row 13), so it no longer rests on the press release. One
+  detail differs from the release's wording: the release speaks of a tube, the figure legend of "oral intake" of
+  water or glucose solution; the picture shows a thin drinking tube.
+- **The experiment is no longer drawn as eight bars.** Neither abstract gives per-food values, so the picture shows
+  two arrows (direction only) under the tag «սխեմա».
+- **The takeaway** now keeps the stomach in the story («Աղանդերի տեղը ստամոքսումդ է։ Իսկ ախորժակը՝ գլխումդ»): row 1
+  and CUMMINGS ("when acting in concert" with other signals) are the basis.
+- **The pointer beat** no longer says "nobody wants salad when sad"; it says many people want high-calorie food when
+  sad, the book's comfort-eating point, still not rechecked for this Short.
+- **Not adopted from Codex's wording:** labelling the two columns "study averages" (the abstract gives the 60%
+  difference, not the means).

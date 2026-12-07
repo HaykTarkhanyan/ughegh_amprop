@@ -11,7 +11,7 @@ abstract where it says so). The script may use only rows rated high or medium.
 comes with a mismatch between what the senses report is the most widely accepted account and has direct experimental
 support. That the brain reads the mismatch as *poisoning* is Treisman's 1977 hypothesis: plausible, the most quoted
 explanation of why the answer is nausea of all things, and unproven. The book presents it as "the most popular current
-theory"; the Short tags it «վարկած» from frame 0 and has a doubt beat.
+theory"; the Short tags it «վարկած» from frame 0, says «չապացուցված վարկած» in the hook's second sentence (since the fact-check) and has a doubt beat.
 
 ## Sources
 
@@ -47,24 +47,24 @@ theory"; the Short tags it «վարկած» from frame 0 and has a doubt beat.
 | 1 | The sickness is decided in the brain, from senses that contradict each other | LACKNER: the sensory conflict theory "is the most widely accepted theory of motion sickness"; "A sensory conflict theory can explain many but not all aspects of motion sickness elicitation." CDC: "The most widely accepted explanation for motion sickness is the sensory conflict or neural mismatch theory." | high (as the leading explanation, not as proof) |
 | 2 | Looking at a phone in the back seat: the eyes see a still scene | GRIFFIN (4 experiments, 15 conditions, 20 subjects each, 30-minute car journeys): "Absence of a visual field (blindfolded) resulted in similar sickness to that with no external forward view"; "A wide or narrow forward view ... reduced sickness"; "sickness in cars is dependent on the visual scene". CDC lists "Avoiding reading or visual scanning". The phone itself was not tested in these sources. | medium |
 | 3 | The inner ear senses every turn, braking and bump | Textbook function of the vestibular organ (canals for rotation, otolith organs for linear acceleration and gravity). BERTOLINI discusses both as the stimuli of motion sickness and concludes "the vestibular system appears to always take part in a nauseogenic stimulus". | high |
-| 4 | The poison explanation: in nature such a disturbance of the senses came from ingested toxins, and vomiting gets rid of them | TREISMAN (abstract): perturbations of the kind "may be produced by certain types of motion, or by disturbances in sensory input or motor control produced by ingested toxins. The last would be the important cause in nature, the main function of the emesis being to rid the individual of ingested neurotoxins. Its occurrence in response to motion would be an accidental by product of this system." BOOK: "as far as the reptile brain is concerned, there's only one likely answer: poison". | high that the hypothesis says this; the hypothesis itself is unproven (row 5) |
+| 4 | The poison hypothesis (told as a hypothesis since the fact-check): in nature such a disturbance of the senses could come from an eaten poison, and old systems of the brain try to get it out | TREISMAN (abstract): perturbations of the kind "may be produced by certain types of motion, or by disturbances in sensory input or motor control produced by ingested toxins. The last would be the important cause in nature, the main function of the emesis being to rid the individual of ingested neurotoxins. Its occurrence in response to motion would be an accidental by product of this system." BOOK: "as far as the reptile brain is concerned, there's only one likely answer: poison". | high that the hypothesis says this; the hypothesis itself is unproven (row 5) |
 | 5 | It is a hypothesis, the best known one, not a proven fact | OMAN: "Treisman's 'poison' theory is plausible, and frequently cited as the accepted scientific explanation for motion sickness. However, alternative explanations have been proposed ... supporting evidence is equivocal, and contradictory evidence exists". LACKNER: "A fully adequate theory of motion sickness is not presently available." | high |
 | 6 | "Old systems of the brain" run the vomiting response | OMAN: "Vertebrates have evolved rapidly conditionable nausea and vomiting reflexes mediated by gut and brainstem receptors, clearly as a defense against neurotoxin ingestion." The script says «ուղեղի հին համակարգերը», not "the reptile brain" (CESARIO; webinar note on slide 16). | medium |
 | 7 | 30 people sailed into the North Atlantic and waited for a storm | KENNEDY: "Ten L-D and twenty normal subjects sailed from North Sydney, Nova Scotia, to St. Pierre and return, the latter trip being made under extremely severe weather conditions." The first crossing was calm, so "it was decided to await rough weather" for the return. | high |
-| 8 | Waves of about 12 m | KENNEDY: "Waves were estimated at 40 feet, and these produced an estimated roll of 40+ degrees"; winds of 40 knots with gusts to 80. 40 feet = 12.2 m. An estimate made on board, not a measurement. | high (as an estimate) |
+| 8 | The height of the waves was estimated at about 12 m | KENNEDY: "Waves were estimated at 40 feet, and these produced an estimated roll of 40+ degrees"; winds of 40 knots with gusts to 80. 40 feet = 12.2 m. An estimate made on board, not a measurement. | high (as an estimate) |
 | 9 | Of the 20 with a healthy inner ear, 15 vomited and the other 5 felt ill | KENNEDY: "Fifteen of the twenty normals vomited and five experienced severe or moderate malaise." | high |
-| 10 | The 10 whose inner ear did not work were frightened but did not get seasick | KENNEDY: "None of the L-D subjects manifested typical symptoms of motion sickness; one reported 'gas in the stomach' and another 'constriction in the throat and slight nausea - cerebral not gastrointestinal'." "The L-D subjects were extremely anxious throughout the first evening and none vomited." | high |
+| 10 | Of the 10 whose inner ears did not work nobody vomited; they were frightened, one noted slight nausea, none had the typical signs of seasickness | KENNEDY: "None of the L-D subjects manifested typical symptoms of motion sickness; one reported 'gas in the stomach' and another 'constriction in the throat and slight nausea - cerebral not gastrointestinal'." "The L-D subjects were extremely anxious throughout the first evening and none vomited." | high |
 | 11 | They tied themselves to chairs and tried to play cards | KENNEDY: "Indeed they would not go to sleep, but secured themselves to chairs in the salon and tried to play cards." | high |
 | 12 | Without a working inner ear there is no motion sickness | LACKNER: "only those without a functioning vestibular system are fully immune"; "The only individuals not susceptible to motion sickness under virtually every condition so far explored are those with total loss of labyrinthine function." KENNEDY's own conclusion: "vestibular function is a necessary requirement for the experience of motion sickness symptoms under seagoing conditions". | high |
-| 13 | A slow up-and-down swing is what sickens most (about once in 5 seconds) | LACKNER: "For vertical oscillation, the most nauseogenic frequency is circa .2 Hz". BERTOLINI: "any oscillation at frequencies between 0.1 and 0.5 Hz was found to be nauseogenic, with a peak around 0.16 Hz"; "vertical linear oscillation at low frequency is the most important stimulus in causing seasickness". 0.2 Hz = one cycle in 5 s (0.16 Hz = about 6 s). | high |
+| 13 | In laboratory tests a slow up-and-down swing is especially nauseating (about once in 5 seconds, shown in a card headed «լաբորատոր փորձ») | LACKNER: "For vertical oscillation, the most nauseogenic frequency is circa .2 Hz". BERTOLINI: "any oscillation at frequencies between 0.1 and 0.5 Hz was found to be nauseogenic, with a peak around 0.16 Hz"; "vertical linear oscillation at low frequency is the most important stimulus in causing seasickness". 0.2 Hz = one cycle in 5 s (0.16 Hz = about 6 s). | high |
 | 14 | Below deck the eyes see still walls while the body is moved | The conflict account applied to a cabin (BOOK: at sea "the visual system is even more likely to assert that there's no movement happening"); CDC recommends "obtaining a horizon view". No study of cabins was read. | medium |
 | 15 | Spike Milligan's "sit under a tree" | QI, from the memoir "Adolf Hitler: My Part in His Downfall" (1971), part 3, "January 1943 - At Sea", p. 135 of the 1972 Book Club Associates printing: a seasick man asks "Isn't there any bloody cure for seasickness?" - "'Yes,' I said. 'Sit under a tree.'" | high (that the exchange is in the memoir) |
-| 16 | Looking at the road ahead or the horizon calms it | GRIFFIN (row 2): a forward view reduced sickness. CDC: "obtaining a horizon view"; and "Apart from habituation, other behavioral countermeasures are only partially effective." | high (helps), medium (how much) |
+| 16 | Looking at the road ahead or the horizon can ease the nausea, though it does not help everyone | GRIFFIN (row 2): a forward view reduced sickness. CDC: "obtaining a horizon view"; and "Apart from habituation, other behavioral countermeasures are only partially effective." | high (helps), medium (how much) |
 
 ## Numbers on screen and where they come from
 
-`20` and `10` people, `15-ը 20-ից`, `0-ն 10-ից`, `մոտ 12 մ` (KENNEDY); `մոտ 5 վայրկյանը մեկ` and `մոտ 0,2 Հց`
-(LACKNER; 1 / 0.2 Hz). No other numbers.
+`20` and `10` people, `փսխեց՝ 15-ը 20-ից`, `փսխեց՝ 0-ն 10-ից`, `գնահատմամբ՝ մոտ 12 մ` (KENNEDY); `մոտ 5 վայրկյանը
+մեկ` and `մոտ 0,2 Հց`, both inside the laboratory card (LACKNER; 1 / 0.2 Hz). No other numbers.
 
 ## Where the book was corrected
 
@@ -120,3 +120,28 @@ claim (no distance, no count of bends).
 - The pointer beat names two things from the webinar (the cake that puts you off all cakes, room for dessert). They
   are in the webinar's slides 27-30; the taste-aversion claim was not rechecked for this Short.
 - If Hayk prefers the Dilijan bends as the anchor, only the sign and the first sentence of the second beat change.
+
+## After the Codex fact-check (2026-12-07)
+
+An independent check (`CODEX_FACTCHECK.md`) raised six findings; each was compared with the sources above before the
+script changed. What changed in the evidence or in how it is used:
+
+- **The hook and the poison beat** now say «չապացուցված վարկած» and «ամենաընդունված բացատրությամբ» in the voice;
+  rows 1, 4 and 5 are unchanged as evidence, but the script no longer states row 4 as fact.
+- **Row 10:** the counters count vomiting (a plain 0 of 10 in KENNEDY) and the voice mentions the one "slight nausea".
+- **Row 8:** KENNEDY says "Waves were estimated at 40 feet" and does not say by whom; the script says «գնահատեցին»
+  and the ruler is dashed. Codex's suggested "the crew estimated" is not in the report.
+- **Row 13:** the 0.2 Hz figure is a laboratory result for vertical oscillation; the script no longer says the sea
+  is "worst" (no source read here ranks sea travel above other motion) and shows the 5-second motion as a laboratory
+  example, not as the motion of the ship in the storm.
+- **Row 3:** the inner ear signals changes of motion (rotation, linear acceleration), not speed; «այն էլ արագ» was
+  cut from the ear beat.
+- **Row 16:** CDC: "Apart from habituation, other behavioral countermeasures are only partially effective." The advice
+  beat says «կարող է թուլանալ, թեև դա ոչ բոլորին է օգնում».
+- **New source for the pointer beat:** Chambers K. C., "Conditioned taste aversions", World Journal of
+  Otorhinolaryngology - Head and Neck Surgery 4:92-100, 2018, https://doi.org/10.1016/j.wjorl.2018.02.003 (cited by
+  Codex for "aversions vary in strength and persistence and can extinguish"; its record was confirmed in OpenAlex and
+  PubMed, the text was not read here). The pointer now says «կարող է ... երկար ժամանակով զզվեցնել տորթից».
+- **"Best known":** Oman's wording is "frequently cited"; the script says «հայտնի», not «ամենահայտնի».
+- **Kept against the finding:** the eyes beat («անշարժ էկրան ու անշարժ նստարան ... տեղում ենք»), because it
+  describes the tested situation (no view of the road: GRIFFIN) rather than a general law.

@@ -1,51 +1,54 @@
 # Short: Sleep paralysis: awake, eyes open, unable to move - script and plan
 
 Draft for Hayk's review, 2026-12-07. Third of five Shorts from chapter 1 of Dean Burnett's "The Idiot Brain" (webinar
-1, «Ապուշ ուղեղը», «Մարմնի կառավարում», slides 41, 43, 44). Script source: `beats.hy.json`. No voice yet. To be drawn
+1, «Ապուշ ուղեղը», «Մարմնի կառավարում», slides 41, 43, 44). Script source: `beats.hy.json`. Voiced on 2026-12-07 and revised the same day after the Codex fact-check (the section near the end lists every change and the beats that need a new voice). To be drawn
 in Manim (DECISIONS #42, #44); the `visual` field of every beat is the storyboard, the "Animation plan" below has the
 layout. Facts: `FACTS.md` (every claim read in its source; the book's loose points are listed there).
 
 ## The idea in one paragraph
 
 You wake up, your eyes are open, you cannot move, and it feels as if someone is in the room. Old Armenian belief
-had a name for the visitor, the khipilik, an evil spirit that sits on the sleeper's chest; Henry Fuseli painted the
-European one in 1781. It is not a spirit, it is a switch: while you dream the brain turns the muscles off so that
-you do not act the dream out, and only the eyes and the breathing stay on. Normally consciousness and the muscles
-come back together; sometimes consciousness comes first, and for seconds or minutes you are awake inside a body that
-is still switched off. The presence is, on the most accepted account, the unfinished dream leaking into the real
-room while a helpless brain looks for danger; Ghevond Alishan already wrote that the khipilik belongs among
-illnesses, because the half-asleep person "thinks, dream-mixed" that someone else is pressing on them. The
-extension is how common it is: about 8% of people and 28% of students have had it at least once (35 studies), and it
-is harmless, with a calm line on when to see a doctor.
+had a name for the visitor, the khipilik, an evil spirit that sits on the sleeper's chest; in another tradition
+Henry Fuseli painted a demon on a sleeper's chest in "The Nightmare" (1781). It is not a spirit, it is a switch: in
+REM sleep, the phase in which we often dream, the brain suppresses most of the voluntary muscles, which helps keep
+us from acting dreams out, while the eyes keep moving and the breathing goes on. Normally consciousness and the
+muscles come back together; sometimes consciousness comes first, and for seconds or minutes you are awake inside a
+body that is still switched off. Not everyone feels a presence, and why it appears is not known; on one explanation
+dream images mix with the real room while a helpless brain looks for danger. Ghevond Alishan already placed the
+khipilik among illnesses as well: the half-asleep person "thinks, dream-mixed" that someone else is pressing on
+them. The extension is how common it is: in a 2011 summary about 8% of the general-population samples and 28% of the
+student samples had had it at least once, other studies give other figures, and it is harmless, with a calm line on
+when to see a doctor.
 
 ## The script (Armenian)
 
 <!-- script:start -->
 
-9 beats, 1,613 characters (1,629 with numbers spelled out): ~112 s of speech, ~1:56 with pauses and the end tail, 2 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+9 beats, 1,843 characters (1,865 with numbers spelled out): ~128 s of speech, ~2:12 with pauses and the end tail, 2 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Արթնանում ես, աչքերդ բաց են, բայց չես կարողանում շարժվել։ Ու թվում է՝ սենյակում ինչ-որ մեկը կա։
 
-**2. khipilik.** Հայկական հին հավատալիքներում նրան խիպիլիկ էին ասում՝ չար ոգի, որը գիշերը նստում է քնածի կրծքին ու չի թողնում շնչի։ Եվրոպայում նույն հյուրին նկարիչ Հենրի Ֆյուզելին այսպես է պատկերել։
+**2. khipilik.** Հայկական հին հավատալիքներում նրան խիպիլիկ էին ասում՝ չար ոգի, որը գիշերը նստում է քնածի կրծքին ու չի թողնում շնչի։ Իսկ նկարիչ Հենրի Ֆյուզելին իր «Մղձավանջ» կտավում պատկերել է քնածի կրծքին նստած դև։
 
-**3. switch.** Բայց դա ոգի չէ։ Դա քնի կաթված է, և ամեն ինչ սկսվում է մի անջատիչից։ Երբ երազ ես տեսնում, ուղեղդ անջատում է մկաններդ, որ երազներդ անկողնում չխաղաս։ Շարժվում են միայն աչքերդ, ու շարունակում ես շնչել։
+**3. switch.** Բայց դա ոգի չէ։ Դա քնի կաթված է, և ամեն ինչ սկսվում է մի անջատիչից։ Արագ քնի փուլում, երբ հաճախ ես երազ տեսնում, ուղեղդ ճնշում է կամային մկաններիդ մեծ մասը, և դա օգնում է, որ երազներդ անկողնում չխաղաս։ Աչքերդ շարունակում են շարժվել, ու շարունակում ես շնչել։
 
 **4. mismatch.** Սովորաբար արթնանալիս գիտակցությունդ ու մկաններդ միասին են միանում։ Բայց երբեմն գիտակցությունն առաջ է ընկնում։ Արդեն արթուն ես, իսկ մկանների անջատիչը դեռ մի քանի վայրկյան, երբեմն էլ մի քանի րոպե անջատված է։ *[pause 1 s]*
 
-**5. presence.** Իսկ ինչ-որ մե՞կը։ Ամենաընդունված բացատրությամբ՝ երազը դեռ չի ավարտվել, ու դրա պատկերները խառնվում են իրական սենյակին։ Անշարժ ու անօգնական մարդու ուղեղը վտանգ է փնտրում, և ստվերը կերպարանք է դառնում։ Ղևոնդ Ալիշանն էլ էր գրում, որ խիպիլիկին պետք է դասել հիվանդությունների շարքը՝ կիսաքուն մարդը «երազախառն կարծում է», թե իրեն ուրիշն է ճնշում։
+**5. presence.** Իսկ ինչ-որ մե՞կը։ Ոչ բոլորն են նրան զգում, և ճշգրիտ պատճառը հայտնի չէ։ Բացատրություններից մեկով՝ երազի պատկերները խառնվում են իրական սենյակին, իսկ անշարժ ու անօգնական մարդու ուղեղը վտանգ է փնտրում։ Ղևոնդ Ալիշանն էլ խիպիլիկին դասում էր նաև հիվանդությունների շարքը՝ կիսաքուն մարդը «երազախառն կարծում է», թե իրեն ուրիշն է ճնշում։
 
-**6. numbers.** Դա հազվադեպ չէ։ 35 հետազոտության ամփոփումով՝ կյանքում գոնե մեկ անգամ դա զգացել է մարդկանց շուրջ 8 տոկոսը, իսկ ուսանողների 28 տոկոսը, այսինքն՝ ամեն չորրորդից ավելին։ Հնարավոր պատճառը քնի պակասն ու խառը ռեժիմն են։
+**6. numbers.** Դա հազվադեպ չէ։ 2011 թվականի ամփոփման մեջ կյանքում գոնե մեկ անգամ դա զգացել էր ընդհանուր բնակչության խմբերի շուրջ 8 տոկոսը և ուսանողների խմբերի 28 տոկոսը։ Այլ հետազոտություններում թվերը տարբեր են։ Քնի պակասն ու խառը ռեժիմը կապված են այս դրվագների հետ, բայց թե ինչու են խմբերի թվերը տարբեր, հայտնի չէ։
 
-**7. doctor.** Քնի կաթվածը վտանգավոր չէ ու ինքն իրեն անցնում է։ Օգնում են կանոնավոր քունը և մեջքի վրա չքնելը։ Իսկ եթե հաճախ է կրկնվում, ու սկսել ես վախենալ քնելուց, արժե դիմել բժշկի։
+**7. doctor.** Քնի կաթվածը վտանգավոր չէ ու ինքն իրեն անցնում է։ Կարող են օգնել կանոնավոր քունը և մեջքի վրա չքնելը։ Իսկ եթե դրվագները կրկնվում են կամ անհանգստացնում են քեզ, արժե դիմել բժշկի։
 
-**8. long_pointer.** Իսկ ինչու են դելֆինները քնում ուղեղի միայն կեսով և ինչպես է քնում մեդուզան, որն ուղեղ չունի, տե՛ս երկար տեսանյութում։ *[pause 1 s]*
+**8. long_pointer.** Իսկ ինչպես են դելֆինները քնում ուղեղի մեկ կիսագնդով՝ հերթով, և ինչու է քնի նման վիճակ ունենում նույնիսկ մեդուզան, որն ուղեղ չունի, տե՛ս երկար տեսանյութում։ *[pause 1 s]*
 
-**9. takeaway.** Եթե մի գիշեր արթնանաս ու չկարողանաս շարժվել, հիշիր՝ խիպիլիկ չկա։ Կա երազ, որը մի քիչ ուշ է անջատվում։
+**9. takeaway.** Եթե մի գիշեր արթնանալիս մի պահ չկարողանաս շարժվել, դա կարող է քնի կաթված լինել։ Խիպիլիկ չկա։ Կան մկաններ, որոնք մի քիչ ուշ են միանում։
 
 <!-- script:end -->
 
 Armenian lint (`lint_armenian.py --style` on the narration, the screen lines and every on-screen label quoted in the
-storyboards): 0 errors, 0 hints. `python tools/validate_episode.py sleep_paralysis --stage script`: OK.
+storyboards): 0 errors, 0 hints, also after the fact-check revision. `python tools/validate_episode.py
+sleep_paralysis --stage script`: OK.
 
 ## Facts (checked)
 
@@ -66,11 +69,12 @@ Full sheet with quotes, confidence, the book's corrections and retellings to avo
 - **Advice and the doctor line:** NHS, "Sleep paralysis", reviewed 9 September 2026,
   https://www.nhs.uk/conditions/sleep-paralysis/ ("do not sleep on your back"; see a GP if you often have it and
   feel "very anxious or scared to go to sleep").
-- **Medium-confidence rows used:** why the presence appears (Cheyne et al., 1999,
-  https://pubmed.ncbi.nlm.nih.gov/10487786/ : "conjectured to originate in a hypervigilant state"; the voice says
-  «ամենաընդունված բացատրությամբ»); the purpose of the switch ("so that you do not act out your dreams", inferred);
-  the duration (NHS: "up to several minutes"); the students' reason (Sharpless & Barber: "it is possible that ...
-  regular sleep disturbances"); Alishan quoted through Galstyan; the imp's look (one region's description).
+- **Medium-confidence rows used:** why a presence appears (Cheyne et al., 1999,
+  https://pubmed.ncbi.nlm.nih.gov/10487786/ : "conjectured to originate in a hypervigilant state"; since the
+  fact-check the voice says «ճշգրիտ պատճառը հայտնի չէ» and «բացատրություններից մեկով»); the purpose of the muscle
+  switch (the voice says «օգնում է, որ ... չխաղաս»); the duration (NHS: "up to several minutes"); the link with too
+  little and irregular sleep (an association, not the reason for the students' figure); Alishan quoted through
+  Galstyan; the imp's look (one region's description).
 - **Left out:** sleepwalking (the book's account is outdated, see `FACTS.md`), psychiatric patients' 31.9%, alien
   abductions, the medieval Armenian medical description of the khipilik. All in `FACTS.md`.
 
@@ -113,18 +117,22 @@ ones). Words in « » are the spoken words that start a move.
    sleeper with wide open eyes, the tall shadow with two pink dots by the chair. The lamp icon lights in the head on
    «Արթնանում ես»; pupils dart on «աչքերդ բաց են»; three grey padlocks (arm, chest, leg) on «չես կարողանում
    շարժվել»; the shadow grows 60 px and blinks on «ինչ-որ մեկը կա»; the pink heartbeat line in the strip speeds up.
-2. **khipilik (about 12 s).** The shadow hops onto the chest and becomes the imp, label «խիպիլիկ» (48 px, white on
+2. **khipilik (about 14 s).** The shadow hops onto the chest and becomes the imp, label «խիպիլիկ» (48 px, white on
    ink); the blanket dents, four pressure strokes; the breath cloud shrinks. Source line «Հ. Գալստյան, 2021 · Հենրի
-   Ֆյուզելի, «Մղձավանջ», 1781». Push-in on the imp (whoosh) and match cut to the painting in a thin ink frame
-   (x 110-970, y 420-900, cropped to the sleeper and the incubus, the incubus where the imp sat); caption card
-   «Հենրի Ֆյուզելի, «Մղձավանջ», 1781 · նկար» (28 px) under the frame; a slow push toward the incubus.
-3. **switch (about 14 s).** The painting flips over (swish) to the bedroom at 85% ink; the imp a dashed outline
+   Ֆյուզելի, «Մղձավանջ», 1781». On «Իսկ նկարիչ» push-in on the imp (whoosh) and match cut to the painting in a thin
+   ink frame (x 110-970, y 420-900, cropped to the sleeper and the incubus, the incubus where the imp sat); caption
+   card «Հենրի Ֆյուզելի, «Մղձավանջ», 1781 · նկար» (28 px) under the frame and a small chip «այլ ավանդույթ» beside
+   it (another tradition's picture, not the khipilik and not a record of sleep paralysis); a slow push toward the
+   incubus on «կրծքին նստած դև».
+3. **switch (about 18 s).** The painting flips over (swish) to the bedroom at 85% ink; the imp a dashed outline
    with a cross mark, fading. Screen term «քնի կաթված» (72 px) at y 200-300. The wall switch (plate 150 x 230,
-   label «մկաններ», a teal dot for on, a grey dot for off); the body outline teal. The dream bubble (x 150-640,
-   y 430-680): the sleeper running after a football. The brain icon's arm flips the rocker down, thud: the body
-   turns grey from the shoulders down, the hand slides off the blanket. A dashed ghost kicks the ball in bed and is
-   crossed out. Eyelids ripple (teal highlight), the chest rises and falls (teal band). Source line «Brooks &
-   Peever, 2012».
+   label «կամային մկանների մեծ մասը» in two lines, a teal dot for on, a grey dot for off); the body outline teal.
+   On «Արագ քնի փուլում» a chip «REM քուն» over the headboard, staying to the end of the beat; the dream bubble
+   (x 150-640, y 430-680): the sleeper running after a football. On «ճնշում է» the brain icon's arm pushes the
+   rocker down, thud: the body turns grey from the shoulders down, the hand slides off the blanket; one fingertip
+   gives a single teal twitch a second later (most muscles, not every one). A dashed ghost kicks the ball in bed
+   and is crossed out. Eyelids ripple (teal highlight), the chest rises and falls (teal band). Source line «Brooks &
+   Peever, 2012 · REM քուն».
 4. **mismatch (about 14 s + 1 s pause). The showcase.** The bedroom shrinks into the strip (bed at y 990-1160).
    Two tracks: «գիտակցություն» (x 110-970, y 500-580, lamp icon) and «մկաններ» (y 680-760, switch icon), both grey;
    the dashed line «արթնացում» at x 520. Pass 1: at the line both light at once (yellow, teal), check mark, the
@@ -133,30 +141,41 @@ ones). Words in « » are the spoken words that start a move.
    lamp lit, body grey, padlocks. The stopwatch chip: «վայրկյաններ», then the band stretches from 120 to 330 px and
    the chip reads «րոպեներ». In the pause the bottom track turns teal and the padlocks pop open. Source line
    «Sharpless & Barber, 2011 · NHS». The viewer's task in the pause: see the gap between the two tracks close.
-5. **presence (about 23 s).** Drop into the bedroom (whoosh). The dream bubble tears open; pink mist over the chair
-   and the curtain; a pink radar sweep stops on the chair; the chair's shadow rises into the figure of frame 0; the
-   heartbeat jumps. Source line «Cheyne et al., 1999 · Ղ. Ալիշան, «Հայոց հին հավատքը»». The old book (x 90-560,
-   y 420-640) with the ribbon «Ղևոնդ Ալիշան»; chip «հիվանդություն, ոչ թե ոգի» (36 px); the quotation chip
-   «երազախառն կարծում է» (44 px, in « ») lifts off the page; the figure dissolves into a chair, a coat and mist.
-6. **numbers (about 15 s).** The night card shrinks to the top left (x 70-360, y 400-570). Bar chart on cream:
-   baseline y 900, ticks 0, 10, 20, 30% at the left, 15 px per percent. Teal bar x 250-430, 114 px, «7,6%» on top,
-   «բոլորը» under it; pink bar x 610-790, 425 px, «28,3%» on top, ding, «ուսանողներ» under it; note «կյանքում գոնե
-   մեկ անգամ» (30 px) under the chart. Source line «Sharpless & Barber, 2011 · 35 հետազոտություն, 36 533 մարդ».
-   Four student heads (90 px) in the strip, one with a pink ring and a sliver of a ring on the second. A desk, a
-   lamp, a laptop, a wall clock spinning from eleven to four; three bed icons at different hours on a week strip.
+5. **presence (about 22 s).** Drop into the bedroom (whoosh). On «Ոչ բոլորն» three small beds in the strip, one
+   of them with a shadow beside it. A pink question mark over the room on «պատճառը հայտնի չէ». On «Բացատրություններից
+   մեկով» the mint chip «հնարավոր բացատրություն» (34 px) on the corner of the night card, staying; the dream bubble
+   tears open; pink mist over the chair and the curtain; a pink radar sweep stops on the chair; the chair's shadow
+   rises into the figure of frame 0 (one form a presence can take, an example); the heartbeat jumps. Source line
+   «Cheyne et al., 1999՝ վարկած · Ղ. Ալիշան՝ ըստ Հ. Գալստյանի, 2021». The old book (x 90-560, y 420-640) with the
+   ribbon «Ղևոնդ Ալիշան»; chip «նաև հիվանդություն» (36 px); the quotation chip «երազախառն կարծում է» (44 px, in
+   « ») lifts off the page; the figure dissolves into a chair, a coat and mist.
+6. **numbers (about 21 s).** The night card shrinks to the top left (x 70-360, y 400-570). Bar chart on cream
+   under the heading chip «2011 թ. ամփոփում» (36 px): baseline y 900, ticks 0, 10, 20, 30% at the left, 15 px per
+   percent. Teal bar x 170-330, 114 px, «7,6%» on top, «ընդհանուր բնակչության խմբեր» and «18 330 մարդ» under it;
+   pink bar x 460-620, 425 px, «28,3%» on top, ding, «ուսանողների խմբեր» and «9 095 մարդ» under it; note «կյանքում
+   գոնե մեկ անգամ» (30 px). On «Այլ հետազոտություններում» a third bar as a dashed grey outline (x 750-910, 282 px),
+   «18,8%» on top, «Նորվեգիա, 2026» under it, and the chip «գնահատականները տարբեր են». Source line «Sharpless &
+   Barber, 2011 · 35 հետազոտություն». On «Քնի պակասն» a small card in the strip, apart from the bars (desk, lamp,
+   laptop, a clock spinning from eleven to four, three bed icons on a week strip), label «կապված են դրվագների հետ».
+   On «հայտնի չէ» a pink question mark between the teal and the pink bar. The four student heads of the first
+   version are gone.
 7. **doctor (about 12 s).** The morning card (cream-white, a yellow sun in the window): teal check on the headboard,
-   the switch flips up by itself, the body teal. Two cards under the room: «կանոնավոր քուն» (clock and three
-   calendar leaves) and «ոչ մեջքի վրա» (the small sleeper rolls onto the side). Source line «NHS, 2026». The doctor
-   (`Person` in a white coat, stethoscope) sits on the chair where the shadow stood.
-8. **long_pointer (about 8 s + 1 s pause).** Two white cards (the dolphin whose brain halves take turns to sleep, a
-   small «զզզ»; the jellyfish with «զզզ» and an empty dashed outline where a brain would be), then the pill
-   «▶ երկար տեսանյութ» (yellow rounded card x 250-830, y 640-760, drawn play triangle, 56 px) and the small card
-   «Վեբինար 1 · «Ապուշ ուղեղը»» (30 px).
-9. **takeaway (about 7 s).** The night bedroom of frame 0. The shadow thins into the dashed imp, gets a cross mark,
-   fades to a chair with a coat. The dream bubble shows once more and closes into the head; the wall switch flips
-   up, ding; the body turns teal, the padlocks drop, the sleeper turns onto the side. Screen line in two lines at
-   y 185-340: «Խիպիլիկ չկա։» (72 px) and «Կա երազ, որը մի քիչ ուշ է անջատվում» (56 px, on the highlighter). Loop:
-   after `T.end_card + 0.2` crossfade to frame 0.
+   the switch flips up by itself, the body teal. Two cards under the room under one mint chip «կարող է օգնել»:
+   «կանոնավոր քուն» (clock and three calendar leaves) and «ոչ մեջքի վրա» (the small sleeper rolls onto the side);
+   no check marks on them. Pink marks on the calendar leaves on «կրկնվում են», a small worried face on
+   «անհանգստացնում են». Source line «NHS, 2026». The doctor (`Person` in a white coat, stethoscope) sits on the
+   chair where the shadow stood.
+8. **long_pointer (about 11 s + 1 s pause).** Two white cards (the dolphin whose brain halves take turns to sleep, a
+   small «զզզ», the halves swapping on «հերթով»; the jellyfish with the label «քնի նման վիճակ» and an empty dashed
+   outline where a brain would be), then the pill «▶ երկար տեսանյութ» (yellow rounded card x 250-830, y 640-760,
+   drawn play triangle, 56 px) and the small card «Վեբինար 1 · «Ապուշ ուղեղը»» (30 px).
+9. **takeaway (about 9 s).** The night bedroom of frame 0. On «կարող է քնի կաթված լինել» the term chip «քնի
+   կաթված» with a small mint chip «կարող է» before it. The shadow thins into the dashed imp, gets a cross mark,
+   fades to a chair with a coat. On «Կան մկաններ» the two tracks of the showcase small over the bed (x 250-830,
+   y 430-520), yellow on, the lower one grey; on «ուշ են միանում» the lower track turns teal, the wall switch
+   flips up, ding; the body turns teal, the padlocks drop, the sleeper turns onto the side. No dream bubble. Screen
+   line in two lines at y 185-340: «Խիպիլիկ չկա։» (72 px) and «Կան մկաններ, որոնք մի քիչ ուշ են միանում» (52 px, on
+   the highlighter). Loop: after `T.end_card + 0.2` crossfade to frame 0.
 
 ## Sound plan
 
@@ -202,9 +221,54 @@ Nothing on the hook (silence and the heartbeat line do the work), on the imp's h
   to `sleep_paralysis/assets/openmoji/` with a `credits.json` in the format of `waiting/assets/credits.json`.
 - **New on-screen Armenian (not in the narration or the screen fields; all linted, for Hayk's approval):** «Արթուն
   ես», «բայց չես շարժվում», «նկարազարդում», «խիպիլիկ» (as a label), «Հենրի Ֆյուզելի, «Մղձավանջ», 1781 · նկար»,
-  «մկաններ», «գիտակցություն», «արթնացում», «վայրկյաններ», «րոպեներ», «Ղևոնդ Ալիշան», «հիվանդություն, ոչ թե ոգի»,
-  «7,6%», «28,3%», «բոլորը», «ուսանողներ», «կյանքում գոնե մեկ անգամ», «կանոնավոր քուն», «ոչ մեջքի վրա», «զզզ»,
-  «Վեբինար 1 · «Ապուշ ուղեղը»».
+  «այլ ավանդույթ», «կամային մկանների մեծ մասը», «REM քուն», «մկաններ», «գիտակցություն», «արթնացում»,
+  «վայրկյաններ», «րոպեներ», «հնարավոր բացատրություն», «Ղևոնդ Ալիշան», «նաև հիվանդություն», «2011 թ. ամփոփում»,
+  «7,6%», «28,3%», «ընդհանուր բնակչության խմբեր», «18 330 մարդ», «ուսանողների խմբեր», «9 095 մարդ», «18,8%»,
+  «Նորվեգիա, 2026», «գնահատականները տարբեր են», «կյանքում գոնե մեկ անգամ», «կապված են դրվագների հետ», «կարող է
+  օգնել», «կանոնավոր քուն», «ոչ մեջքի վրա», «զզզ», «քնի նման վիճակ», «կարող է», «Վեբինար 1 · «Ապուշ ուղեղը»».
+
+## After the Codex fact-check (2026-12-07)
+
+Codex's report: `CODEX_FACTCHECK.md` (its Armenian quotes were lost to an encoding bug; each finding was located by
+beat key). Every finding was checked against the source it cites before anything was changed. All seven were
+accepted. Beats whose `text` changed and need a new voice: **khipilik, switch, presence, numbers, doctor,
+long_pointer, takeaway**. Unchanged: hook, mismatch.
+
+- **Finding 1 (Critical, dreaming equated with complete paralysis): fixed.** Siclari et al. (2018): "Dreaming can
+  occur in both rapid eye movement (REM) and non-REM (NREM) sleep"; Sharpless & Barber: eye and breathing movements
+  stay. `switch`: «Երբ երազ ես տեսնում, ուղեղդ անջատում է մկաններդ ... Շարժվում են միայն աչքերդ» became «Արագ քնի
+  փուլում, երբ հաճախ ես երազ տեսնում, ուղեղդ ճնշում է կամային մկաններիդ մեծ մասը, և դա օգնում է, որ երազներդ
+  անկողնում չխաղաս։ Աչքերդ շարունակում են շարժվել, ու շարունակում ես շնչել». On screen the switch is labelled
+  «կամային մկանների մեծ մասը», a chip «REM քուն» names the phase, and one finger still twitches.
+- **Finding 2 (Major, the ending makes an unfinished dream the mechanism): fixed.** `takeaway`, voice and screen:
+  «Կա երազ, որը մի քիչ ուշ է անջատվում» became «Կան մկաններ, որոնք մի քիչ ուշ են միանում» (what the sources define:
+  awareness back, muscle inhibition still on); the dream bubble is gone from the last picture. `presence`:
+  «Ամենաընդունված բացատրությամբ՝ երազը դեռ չի ավարտվել ...» became «Ոչ բոլորն են նրան զգում, և ճշգրիտ պատճառը հայտնի
+  չէ։ Բացատրություններից մեկով՝ երազի պատկերները խառնվում են իրական սենյակին ...»; "the shadow becomes a figure" is
+  no longer said, and the picture carries the chip «հնարավոր բացատրություն».
+- **Finding 3 (Major, old prevalence figures shown as universal): fixed.** `numbers`: the voice now says «2011
+  թվականի ամփոփման մեջ ... ընդհանուր բնակչության խմբերի շուրջ 8 տոկոսը և ուսանողների խմբերի 28 տոկոսը։ Այլ
+  հետազոտություններում թվերը տարբեր են». The bars are labelled by sample with their own sizes (18 330 and 9 095
+  people, from the review's Table 2) instead of «բոլորը» and the pooled 36 533; a third, dashed bar shows a later
+  general-population survey (Norway, 2026: 18.8% lifetime; read in the paper) under the chip «գնահատականները տարբեր
+  են». «ամեն չորրորդից ավելին» and the four student heads are gone.
+- **Finding 4 (Major, sleep shortage as the explanation of the students' figure): fixed.** The review says the
+  reasons "are unclear". `numbers`: «Հնարավոր պատճառը քնի պակասն ու խառը ռեժիմն են» became «Քնի պակասն ու խառը
+  ռեժիմը կապված են այս դրվագների հետ, բայց թե ինչու են խմբերի թվերը տարբեր, հայտնի չէ»; the night-desk card stands
+  apart from the bars and a question mark stands between them.
+- **Finding 5 (Major, the painting and the folklore as one thing): fixed.** `khipilik`: «Եվրոպայում նույն հյուրին
+  նկարիչ Հենրի Ֆյուզելին այսպես է պատկերել» became «Իսկ նկարիչ Հենրի Ֆյուզելին իր «Մղձավանջ» կտավում պատկերել է
+  քնածի կրծքին նստած դև»; a chip «այլ ավանդույթ» by the caption. `presence`: the chip «հիվանդություն, ոչ թե ոգի»
+  became «նաև հիվանդություն» and the voice says Alishan placed it «նաև հիվանդությունների շարքը» (Galstyan: among
+  the spirits and, at the same time, among illnesses); the source line says «Ղ. Ալիշան՝ ըստ Հ. Գալստյանի, 2021».
+- **Finding 6 (Major, not every inability to move on waking is sleep paralysis): fixed.** `takeaway`: «հիշիր՝
+  խիպիլիկ չկա» is now preceded by «դա կարող է քնի կաթված լինել» and the condition is narrowed to «արթնանալիս մի
+  պահ». `doctor`: «Օգնում են» became «Կարող են օգնել» (no check marks on the two advice cards), and the doctor line
+  is «եթե դրվագները կրկնվում են կամ անհանգստացնում են քեզ, արժե դիմել բժշկի».
+- **Finding 7 (Minor, dolphins and the jellyfish overgeneralised): fixed.** `long_pointer`: «ուղեղի մեկ կիսագնդով՝
+  հերթով» and «քնի նման վիճակ ունենում նույնիսկ մեդուզան» (Nath et al., 2017, is titled "... exhibits a sleep-like
+  state").
+- **From "Could not verify":** «ամենաընդունված» is gone from `presence` (no source ranks the explanations).
 
 ## Questions for Hayk
 
@@ -212,17 +276,22 @@ Nothing on the hook (silence and the heartbeat line do the work), on the imp's h
   «գաբուս» in Karin and Bulanykh). Which form do you want in the voice and on screen? Did you know the word, and
   will viewers?
 - **SP2, «քնի կաթված»:** the webinar's term for sleep paralysis, on screen and in the voice. Keep?
-- **SP3, the Alishan sentence:** «Ղևոնդ Ալիշանն էլ էր գրում, որ խիպիլիկին պետք է դասել հիվանդությունների շարքը՝
-  կիսաքուն մարդը «երազախառն կարծում է», թե իրեն ուրիշն է ճնշում։» It is quoted through Galstyan's article (which
-  cites the 2002 Yerevan edition of «Հայոց հին հավատքը կամ հեթանոսական կրոնը», pp. 119-120); I could not open
-  Alishan's book or confirm the year of the original, so the voice gives no date. Keep the sentence, and can you
-  check the page?
-- **SP4, «նույն հյուրին» for Fuseli's incubus:** "the same visitor". Natural, or «նույն ոգուն», «նույն դևին»?
+- **SP3, the Alishan sentence** (reworded in the fact-check round): «Ղևոնդ Ալիշանն էլ խիպիլիկին դասում էր նաև
+  հիվանդությունների շարքը՝ կիսաքուն մարդը «երազախառն կարծում է», թե իրեն ուրիշն է ճնշում։» It is quoted through
+  Galstyan's article (which cites the 2002 Yerevan edition of «Հայոց հին հավատքը կամ հեթանոսական կրոնը», pp.
+  119-120), and the source line now says so («Ղ. Ալիշան՝ ըստ Հ. Գալստյանի, 2021»); I could not open Alishan's book
+  or confirm the year of the original, so the voice gives no date. Keep the sentence, and can you check the page?
+- **SP4, Fuseli's line** (changed in the fact-check round; «նույն հյուրին» is gone): «Իսկ նկարիչ Հենրի Ֆյուզելին իր
+  «Մղձավանջ» կտավում պատկերել է քնածի կրծքին նստած դև։» Is «կտավում» natural, or «նկարում»?
 - **SP5, «խառը ռեժիմ»** for an irregular sleep schedule (the webinar notes say «անկանոն ռեժիմ»). Which one?
-- **SP6, the doctor line:** «Իսկ եթե հաճախ է կրկնվում, ու սկսել ես վախենալ քնելուց, արժե դիմել բժշկի։» Gentle
-  enough? The NHS wording behind it is about being "very anxious or scared to go to sleep".
-- **SP7, «ամեն չորրորդից ավելին»** for 28.3%: fine, or just «ամեն չորրորդը» as on the webinar slide?
+- **SP6, the doctor line** (changed in the fact-check round): «Իսկ եթե դրվագները կրկնվում են կամ անհանգստացնում են
+  քեզ, արժե դիմել բժշկի։» Gentle enough? Is «դրվագ» the word you would use for an episode?
+- **SP7** (closed: «ամեն չորրորդից ավելին» was cut in the fact-check round, the figure is now given for the student
+  samples of the 2011 summary only).
 - **SP8, how frightening the picture may be:** a shadow with two pink dots, an imp in a woolly cap, Fuseli's
   painting for about 5 s. All drawn mildly. Is the painting acceptable for a general audience on the channel?
+- **SP10, «արագ քնի փուլ»** for REM sleep (new in the fact-check round): the voice may not use Latin letters, so
+  «REM» is on screen only («REM քուն») and the voice says «Արագ քնի փուլում, երբ հաճախ ես երազ տեսնում». Is that
+  the term you use, or «երազների փուլում», «ռեմ քնի ժամանակ»?
 - **SP9, the webinar 1 recording:** its YouTube link is not in the repository (needed for the description and the
   "Related video").

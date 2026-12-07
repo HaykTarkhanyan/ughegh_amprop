@@ -1,56 +1,60 @@
 # Short: The dressing gown that looks like an axe murderer (fear's two roads) - script and plan
 
 Draft for Hayk's review, 2026-12-07. Fifth of five Shorts from chapter 1 of Dean Burnett's "The Idiot Brain" (webinar
-1, «Ապուշ ուղեղը», «Մարմնի կառավարում», slides 49-56). Script source: `beats.hy.json`. No voice yet. To be drawn in
+1, «Ապուշ ուղեղը», «Մարմնի կառավարում», slides 49-56). Script source: `beats.hy.json`. Voiced on 2026-12-07 and revised the same day after the Codex fact-check (the section near the end lists every change and the beats that need a new voice). To be drawn in
 Manim (DECISIONS #42, #44); the `visual` field of every beat is the storyboard, the "Animation plan" below has the
 layout. Facts: `FACTS.md` (every claim read in its source; the book's loose points are listed there).
 
 ## The idea in one paragraph
 
 At night a man with an axe stands by your door; your heart is already racing when you see it is your dressing gown.
-Fear came first and understanding second because the signal travels two roads. In Burnett's city, everything you
-see and hear arrives at the main station, the thalamus. A short road leads from there to the amygdala, the city's
-alarm, which sees no detail, only "something the size of a man by the door", and goes off at once; the hypothalamus,
-the taxi rank by the station, carries the order through the body (heart, breathing, muscles). Meanwhile the same
-signal takes the long road to the cortex, the detective, who checks the details against memory and concludes "a
-gown", after the alarm has rung. The checked source is Joseph LeDoux: rats without an auditory cortex still learned
-to fear a sound, and the human amygdala answers a frightened face within 74 ms, before the visual cortex. The
-extension is why a brain is built to be wrong this way: the two errors cost differently, so, like a smoke detector,
-it is better to shriek a hundred times for nothing than to stay silent once. The doubt beat says the real map has
-more than two roads and is still argued about; what stands is that the body answers before you understand.
+Why did the heart answer before you understood? On a well-known explanation the signal travels several roads in the
+brain, and one of them is shorter. In Burnett's city, most of what you see and hear arrives at the main station, the
+thalamus. In this model a short road leads from there to the amygdala, the city's alarm; only a coarse picture
+arrives that way, "something the size of a man by the door", and the alarm goes off; the hypothalamus, the taxi rank
+by the station, carries the order through the body (heart, breathing, muscles). At the same time the same signal
+takes a longer road to the cortex, the detective, who checks the details against memory and concludes "a gown",
+after the alarm has rung. The checked source is Joseph LeDoux and colleagues: rats with a damaged auditory cortex
+still learned to freeze at a sound that had been paired with a shock; and in recordings from a small group of
+patients an amygdala response to frightened faces began within 74 ms, earlier than at the recorded sites of the
+visual cortex. The extension is one possible reason why a brain would be built this way: the two errors cost
+differently, so, like a smoke detector, it is better to shriek many times for nothing than to stay silent once. The
+doubt beat says the real map has more than two roads and is still argued about; what is well supported is that some
+defensive responses can begin before you have consciously judged the danger.
 
 ## The script (Armenian)
 
 <!-- script:start -->
 
-11 beats, 1,838 characters (1,838 with numbers spelled out): ~127 s of speech, ~2:11 with pauses and the end tail, 2 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+11 beats, 2,089 characters (2,089 with numbers spelled out): ~144 s of speech, ~2:28 with pauses and the end tail, 2 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Գիշերն արթնանում ես, ու դռան մոտ կացնով մարդ է կանգնած։ Սիրտդ արդեն թպրտում է, երբ հասկանում ես՝ դա քո խալաթն է։
 
-**2. question.** Ինչո՞ւ նախ վախեցար ու հետո նոր հասկացար։ Որովհետև ուղեղումդ ազդանշանը երկու ճանապարհով է գնում։
+**2. question.** Ինչո՞ւ սիրտդ ավելի շուտ արձագանքեց, քան դու հասկացար։ Հայտնի բացատրությամբ՝ ուղեղումդ ազդանշանը մի քանի ճանապարհով է գնում, և դրանցից մեկն ավելի կարճ է։
 
-**3. station.** Դին Բըրնեթն առաջարկում է ուղեղը պատկերացնել որպես քաղաք։ Այն ամենը, ինչ տեսնում ու լսում ես, նախ հասնում է գլխավոր կայարան։ Ուղեղում դա թալամուսն է։
+**3. station.** Դին Բըրնեթն առաջարկում է ուղեղը պատկերացնել որպես քաղաք։ Տեսածիդ ու լսածիդ մեծ մասը նախ հասնում է գլխավոր կայարան։ Ուղեղում դա թալամուսն է։
 
-**4. fast.** Կայարանից կարճ ճանապարհը տանում է նշաձև մարմին։ Դա քաղաքի ահազանգն է։ Այն մանրամասներ չի տեսնում, միայն ուրվագիծ՝ դռան մոտ մարդու չափ մի բան։ Ու անմիջապես միանում է։
+**4. fast.** Այս մոդելում կայարանից կարճ ճանապարհ է տանում դեպի նշաձև մարմին՝ քաղաքի ահազանգը։ Այդ ճանապարհով հասնում է միայն կոպիտ պատկեր՝ դռան մոտ մարդու չափ մի բան։ Ու ահազանգը միանում է։
 
 **5. taxi.** Ահազանգը լսում է հիպոթալամուսը՝ կայարանի դիմացի տաքսիների կանգառը, և հրամանը ցրում է ամբողջ մարմնով։ Սիրտդ արագանում է, շնչառությունդ՝ նույնպես, մկաններդ լարվում են։
 
-**6. slow.** Մինչ այդ նույն ազդանշանը երկար ճանապարհով նոր է հասնում կեղև։ Կեղևը խուզարկուն է։ Այն զննում է մանրամասները, համեմատում հիշողության հետ ու եզրակացնում՝ խալաթ է։ Բայց ահազանգն արդեն հնչել է։
+**6. slow.** Միաժամանակ նույն ազդանշանն ավելի երկար ճանապարհով գնում է կեղև։ Կեղևը խուզարկուն է։ Այն զննում է մանրամասները, համեմատում հիշողության հետ ու եզրակացնում՝ խալաթ է։ Բայց ահազանգն արդեն հնչել է։
 
-**7. evidence.** Կարճ ճանապարհը գտել է Ջոզեֆ Լեդուն։ Առնետները, որոնց լսողական կեղևը հեռացված էր, այնուամենայնիվ սովորում էին վախենալ ձայնից։ Իսկ մարդու նշաձև մարմինը վախեցած դեմքին արձագանքում է վայրկյանի մեկ տասներորդից էլ շուտ՝ ավելի արագ, քան տեսողական կեղևը։ *[pause 1 s]*
+**7. evidence.** Ջոզեֆ Լեդուն և գործընկերները պարզեցին՝ առնետները, որոնց լսողական կեղևը վնասված էր, այնուամենայնիվ սովորում էին քարանալ այն ձայնից, որը զուգակցվում էր հոսանքի հարվածի հետ։ Իսկ հիվանդների մի փոքր խմբի գրանցումներում նշաձև մարմնի արձագանքը վախեցած դեմքին սկսվում էր վայրկյանի մեկ տասներորդից էլ շուտ՝ ավելի վաղ, քան տեսողական կեղևի գրանցված հատվածներում։ *[pause 1 s]*
 
-**8. why.** Ինչո՞ւ է ուղեղն այսպես կառուցված։ Որովհետև երկու սխալի գինը տարբեր է։ Խալաթից վախենալով կորցնում ես մի րոպե հանգիստ, իսկ իսկական վտանգը չնկատելով՝ ամեն ինչ։ Ծխի տվիչն էլ է այդպես սարքված՝ ավելի լավ է հարյուր անգամ իզուր ճչա, քան մեկ անգամ լռի։
+**8. why.** Ինչո՞ւ է ուղեղն այսպես կառուցված։ Հնարավոր բացատրություններից մեկն այն է, որ երկու սխալի գինը տարբեր է։ Խալաթից վախենալով կորցնում ես մի քիչ հանգիստ, իսկ իսկական վտանգը չնկատելով կարող ես կորցնել ամեն ինչ։ Ծխի տվիչն էլ է այդպես սարքված՝ ավելի լավ է շատ անգամ իզուր ճչա, քան մեկ անգամ լռի։
 
-**9. doubt.** Իսկ իրական ուղեղում ամեն ինչ այսքան պա՞րզ է։ Ոչ։ Ճանապարհները երկուսից շատ են, և թե մարդու ուղեղում կարճ ճանապարհն ինչքան է կարևոր, դեռ վիճում են։ Բայց հիմնականը հաստատված է՝ մարմինդ արձագանքում է ավելի շուտ, քան հասցնում ես հասկանալ։
+**9. doubt.** Իսկ իրական ուղեղում ամեն ինչ այսքան պա՞րզ է։ Ոչ։ Ճանապարհները երկուսից շատ են, և թե մարդու ուղեղում կարճ ճանապարհն ինչքան է կարևոր, դեռ վիճում են։ Բայց մի բան լավ հիմնավորված է՝ պաշտպանական որոշ ռեակցիաներ կարող են սկսվել ավելի շուտ, քան գիտակցաբար կգնահատես վտանգը։
 
 **10. long_pointer.** Իսկ ինչ է անում ադրենալինը մարմնիդ հետ և ինչու այն միանգամից չի անցնում, երբ պարզվում է, որ ընդամենը խալաթ էր, տե՛ս երկար տեսանյութում։ *[pause 1 s]*
 
-**11. takeaway.** Խալաթից կամ պայթած փուչիկից վեր թռչելու համար մի ամաչիր։ Ահազանգդ սարքին է։ Ավելի լավ է ապահով, քան ափսոս։
+**11. takeaway.** Խալաթից կամ պայթած փուչիկից վեր թռչելու համար մի ամաչիր։ Պաշտպանությունդ սարքին է։ Ավելի լավ է ապահով, քան ափսոս։
 
 <!-- script:end -->
 
 Armenian lint (`lint_armenian.py --style` on the narration, the screen lines and every on-screen label quoted in the
-storyboards): 0 errors, 0 hints. `python tools/validate_episode.py fear_two_roads --stage script`: OK.
+storyboards): 0 errors, 0 hints, also after the fact-check revision. `python tools/validate_episode.py
+fear_two_roads --stage script`: OK.
 
 ## Facts (checked)
 
@@ -77,10 +81,11 @@ Full sheet with quotes, confidence, the book's corrections and retellings to avo
   https://pmc.ncbi.nlm.nih.gov/articles/PMC3025529/ ("not ... a 'low road' versus a 'high road', but ... the
   'multiple roads'"); LeDoux & Pine, 2016, https://pubmed.ncbi.nlm.nih.gov/27609244/ (the body's defensive response
   and the conscious feeling of fear are two systems).
-- **Medium-confidence rows used:** "the alarm sees only an outline" (shown for faces in people, argued from simple
-  sounds in rats); the cortex as a detective who "compares with memory" (the book's description); tense muscles (the
-  book; the Harvard page speaks of blood pushed to the muscles); how far the 74 ms finding generalises (recordings
-  in a small group of patients, faces only).
+- **Medium-confidence rows used:** the short road for what a person sees (shown in rats for sounds; told as «այս
+  մոդելում» and drawn dashed since the fact-check); "only a coarse picture arrives that way" (shown for faces in
+  people, argued from simple sounds in rats); the cortex as a detective who "compares with memory" (the book's
+  description); tense muscles (the book; the Harvard page speaks of blood pushed to the muscles); how far the 74 ms
+  finding generalises (recordings in a small group of patients, faces only: said in the voice and on the card).
 - **Left out:** the balloon as an example of the amygdala's speed (the jump at a bang is a brainstem startle
   reflex, Davis et al., 1982; the balloon stays only in the closing line as an everyday case), travel times in
   milliseconds for the rat's two routes (not verifiable here). All in `FACTS.md`.
@@ -90,13 +95,15 @@ Full sheet with quotes, confidence, the book's corrections and retellings to avo
 **Frame and zones (1080 x 1920, Remotion px).** Drawing area y 170-1180 only; the caption band below stays empty.
 Title zone y 185-340. Source line at y 352 (28 px, grey). Main zone y 400-940: the **bedroom card** (ink at night,
 cream when the lamp is on) and the **city map** (x 70-1010). Bottom strip y 960-1170: the **time strip** with its two
-flags («վախ» first, «հասկացա» later), which stays from the second beat to the doubt beat and is the video's running
-argument; for the taxi beat the three body stations take its place.
+flags («մարմնի ռեակցիա» first, «հասկացա» later) and its tag «օրինակ», which stays from the second beat to the doubt
+beat and is the video's running example; for the taxi beat the three body stations take its place.
 
-**Colours (one meaning each).** Pink = the alarm and the fast road (the siren, its rings, the pink flag, the organs
-on alert, the heart). Teal = the calm second look and the slow road (the detective's stamp, the teal flag, the check
-marks). Yellow = the signal itself (the tram and its picture, the taxis, the dot on the ruler) and the highlighter.
-Mint = the dressing gown. Ink card = night. Grey = the "many roads" web.
+**Colours (one meaning each).** Pink = the alarm and the short road (the siren, its rings, the pink flag, the organs
+on alert, the heart); the short road itself is dashed pink. Teal = the calm second look and the long road (the
+detective's stamp, the teal flag, the check marks). Yellow = the signal itself (the tram and its picture, the taxis,
+the dot on the ruler) and the highlighter. Mint = the dressing gown, and the chips that mark what is a model or a
+possibility («մոդել», «հնարավոր բացատրություն», «կարող են», «օրինակ»). Ink card = night. Grey = the other roads and
+the "many roads" web.
 
 **The place and the people.** Two places. The bedroom (door, gown on a hook, bed corner, lamp) opens and closes the
 video and is where the person lives: a `Head` over a blanket in bed (150 px), a standing `Person` (320 px) in the
@@ -126,54 +133,73 @@ ones). Words in « » are the spoken words that start a move.
    blanket to the chin; a pink heart icon. The eyes glint on «կացնով մարդ»; the heart races on «Սիրտդ արդեն
    թպրտում է»; on «խալաթն է» the lamp goes on (the card fades from ink to cream in 0.25 s, ding): a mint dressing
    gown with white dots on a hook, the 'axe' the end of its belt over a folded sleeve.
-2. **question (about 7 s).** The time strip draws in the bottom strip (y 990-1080): the pink flag «վախ» near the
-   left, the teal flag «հասկացա» well to the right, a bracket with a question mark between them. Push into the
-   head (whoosh); the head's outline becomes the outline of the city; the short road draws pink, the long one teal.
+2. **question (about 10 s).** The time strip draws in the bottom strip (y 990-1080) with a small tag «օրինակ»: the pink
+   flag «մարմնի ռեակցիա» (with a small heart) near the left, the teal flag «հասկացա» well to the right, a bracket
+   with a question mark between them. On «Հայտնի բացատրությամբ» push into the head (whoosh) and a mint chip «մոդել»
+   (36 px) in the top right corner, staying until the end of the doubt beat. The head's outline becomes the outline
+   of the city; five roads draw from the station at the same time: three thin grey ones, the long teal one, the
+   short pink one, which is dashed.
 3. **station (about 10 s).** House blocks pop up in a wave, trees, a river; a faint side outline of a brain around
-   the map. Two tracks from the left edge, from an eye icon and an ear icon. The yellow tram (120 x 70) with the
-   tiny hooded figure in its window stops at the station (x 110-390, y 590-800: arched front, clock, tower, the
-   horseman statue on a plinth). Labels «գլխավոր կայարան» (34 px, under) and «թալամուս» (40 px, over, ink on a white
-   chip). Source line «Դին Բըրնեթ, «Ապուշ ուղեղը» · սխեմա».
-4. **fast (about 11 s).** The blocky copy of the picture (a dozen grey blocks) rides a pink scooter up the short
-   road in 0.4 s to the siren tower (x 430-560, y 440-640), labels «նշաձև մարմին» and «ահազանգ». The siren's eye
-   looks through a lens that only enlarges the blocks; a ruler and a dashed human outline fit the blocky figure; the
-   siren goes off, pink rings across the map, thud; the pink flag on the time strip flashes.
+   the map. Two tracks from the left edge, from an eye icon and an ear icon, and one thin dashed side track that
+   leaves the eye's track before the station and runs past it to a small unnamed stop (most, not all). The yellow
+   tram (120 x 70) with the tiny hooded figure in its window stops at the station (x 110-390, y 590-800: arched
+   front, clock, tower, the horseman statue on a plinth). Labels «գլխավոր կայարան» (34 px, under) and «թալամուս»
+   (40 px, over, ink on a white chip). Source line «Դին Բըրնեթ, «Ապուշ ուղեղը» · սխեմա».
+4. **fast (about 12 s).** The chip «մոդել» pulses on «Այս մոդելում»; source line «մոդել՝ LeDoux · մարդու
+   տեսողության համար դեռ ուսումնասիրվում է». The picture splits and both copies leave at the same instant: the sharp
+   one on the tram along the teal road (travelling through this beat and the next), the blocky one (a dozen grey
+   blocks) on a pink scooter up the short dashed road in 0.4 s to the siren tower (x 430-560, y 440-640), labels
+   «նշաձև մարմին» and «ահազանգ». The siren's eye looks through a lens that only enlarges the blocks; a ruler and a
+   dashed human outline fit the blocky figure; the siren goes off, pink rings across the map, thud; the pink flag
+   on the time strip flashes.
 5. **taxi (about 11 s).** The taxi rank under the station (x 150-420, y 820-920), labels «հիպոթալամուս» and
    «տաքսիների կանգառ»; three yellow taxis leave down three roads; tilt down 180 px to three body stations at
-   y 1000-1150: heart (beats twice as fast, pluck1), lungs (pump, pluck2), arm (flexes, pluck3), each turning pink.
-   Source line «Harvard Health, 2024». Tilt back up.
-6. **slow (about 13 s).** The sharp copy of the picture leaves only now on the tram along the teal road: three
-   bends, two stops, a bridge (2.5 s) to the office (x 720-980, y 430-640), labels «կեղև» and «խուզարկու». The
-   magnifying glass rings the hook, the empty hood, the dotted cloth, the belt in teal; the photo album from the
-   shelf; the teal stamp «խալաթ է» with a check mark, ding; a teal phone line to the siren, which stops shaking. In
-   the strip the heart still pounds; the teal flag lands far to the right of the pink one.
-7. **evidence (about 17 s + 1 s pause). The showcase.** The map shrinks to the top third (x 250-830, y 400-600).
-   Left card (x 70-520, y 640-1150): the rat (220 px) under a loudspeaker; three boxes «թալամուս», «նշաձև մարմին»,
-   «կեղև» with a short pink and a long teal arrow; the box «կեղև» crossed out, the teal arrow grey; three sound
-   arcs, the signal along the pink arrow alone, the rat freezes, ding; label «առնետներ, 1984». Right card
-   (x 560-1010): a human head with the small siren inside, the drawn frightened face (tag «նկարազարդում»), a time
-   ruler 0-200 «մվ» with ticks every 50; a yellow dot runs; the pink flag at «74 մվ», **chime** into the pause; a
-   dashed teal flag «կեղև» further right, without a number. Source line «LeDoux et al., 1984՝ առնետներ ·
-   Méndez-Bértolo et al., 2016՝ 74 մվ». The viewer's task in the pause: read the two flags on the ruler.
-8. **why (about 17 s).** Two columns: «իզուր վախեցա» (the gown) and «չնկատեցի» (a bush with two eyes and a striped
-   tail, tag «նկարազարդում»). Price tags: a clock with one minute shaded and a 40 px pink bar; a bar that grows out
-   of the top of the frame, thud. Source line «Nesse, 2001 · Դին Բըրնեթ, «Ապուշ ուղեղը»». Pan down to the kitchen:
-   the smoke detector, the toaster with a burnt slice, the person with a towel; the detector shrieks while a counter
-   runs to «100»; a dashed copy of the kitchen with real flames and a silent detector, crossed out.
-9. **doubt (about 16 s).** Pull back to the map (whoosh). A dozen thin grey roads grow between the buildings until
-   the pink and the teal road are only the two thickest lines of a web; label «սխեման պարզեցված է» (30 px). The
-   pink road's width breathes, a human head icon and a question mark beside it. Source line «Pessoa & Adolphs,
-   2010 · LeDoux & Pine, 2016». The web dims; the time strip comes forward large (y 980-1150): the pink flag with a
-   small heart, the teal flag with a small magnifying glass, a teal check mark on the gap.
+   y 1000-1150: heart (beats faster, no number; pluck1), lungs (pump, pluck2), arm (flexes, pluck3), each turning
+   pink. Source line «Harvard Health, 2024». Tilt back up.
+6. **slow (about 13 s).** The tram with the sharp copy is already more than halfway along the teal road. On
+   «Միաժամանակ» a dashed line with two identical clock faces joins the two starting points at the station (same
+   start). The last bend, a stop, a bridge, then the office (x 720-980, y 430-640), labels «կեղև» and «խուզարկու».
+   The magnifying glass rings the hook, the empty hood, the dotted cloth, the belt in teal; the photo album from
+   the shelf; the teal stamp «խալաթ է» with a check mark, ding; a teal phone line to the siren, which stops
+   shaking. In the strip the heart still pounds; the teal flag lands to the right of the pink one.
+7. **evidence (about 25 s + 1 s pause). The showcase.** The map shrinks to the top third (x 250-830, y 400-600).
+   Left card (x 70-520, y 640-1150): the rat (220 px) on a floor of thin bars under a loudspeaker; three boxes
+   «թալամուս», «նշաձև մարմին», «լսողական կեղև» with a short dashed pink arrow labelled «ենթադրվող ուղի» and a long
+   teal arrow; only the box «լսողական կեղև» crossed out, the teal arrow grey; three sound arcs, the rat freezes,
+   ding; an inset with the training (sound arcs and a lightning mark on the floor bars), label «ուսուցում՝ ձայն և
+   հոսանք»; label «առնետներ, 1984». Right card (x 560-1010): a human head with two thin electrode lines and the
+   small siren inside, the drawn frightened face (tag «նկարազարդում»), chip «դեմքեր · հիվանդների փոքր խումբ»; a
+   time ruler 0-200 «մվ» with ticks every 50 and the heading «վախի հետ կապված արձագանք» over it; a yellow dot runs;
+   the pink flag at «74 մվ» with «նշաձև մարմին», **chime** into the pause; a dashed teal flag «տեսողական կեղև՝
+   ավելի ուշ» further right, without a number; note «դեմքերի փորձ է, ոչ թե խալաթի» (28 px). Source line «LeDoux et
+   al., 1984՝ առնետներ, ձայն · Méndez-Bértolo et al., 2016՝ դեմքեր, 74 մվ». The viewer's task in the pause: read
+   the two flags on the ruler.
+8. **why (about 20 s).** Two columns: «իզուր վախեցա» (the gown) and «չնկատեցի» (a bush with two eyes and a striped
+   tail, tag «նկարազարդում»); the mint chip «հնարավոր բացատրություն» between them for the whole beat. Price tags: a
+   short pink bar of 40 px (no clock, no minutes); a bar that grows out of the top of the frame, thud. Source line
+   «Nesse, 2001՝ մոդել · Դին Բըրնեթ, «Ապուշ ուղեղը»». Pan down to the kitchen: the smoke detector, the toaster with
+   a burnt slice, the person with a towel; the detector shrieks while tally strokes are chalked on the wall (two
+   groups of five, no number written); a dashed copy of the kitchen with real flames and a silent detector, crossed
+   out.
+9. **doubt (about 19 s).** Pull back to the map (whoosh), the chip «մոդել» still in the corner. A dozen more thin
+   grey roads grow between the buildings until the pink and the teal road are only the two thickest lines of a web;
+   label «սխեման պարզեցված է» (30 px). The pink road's width breathes, a human head icon and a question mark beside
+   it. Source line «Pessoa & Adolphs, 2010 · LeDoux & Pine, 2016». The web dims; the time strip comes forward large
+   (y 980-1150) with its tag «օրինակ»: the pink flag «մարմնի ռեակցիա», the teal flag now reading «գիտակցված
+   գնահատում», and a third, small dashed flag «վախի զգացողություն» apart from the pink one; on «կարող են սկսվել
+   ավելի շուտ» the gap's bracket pulses and a mint chip «կարող են» lands on it. No check mark.
 10. **long_pointer (about 9 s + 1 s pause).** Two white cards (a body outline with a ring of icons and a pink drop
-    travelling through it; the person back in bed with the light on, hands still shaking while a clock moves five
-    minutes and a pink level drains slowly), then the pill «▶ երկար տեսանյութ» (yellow rounded card x 250-830,
-    y 640-760, drawn play triangle, 56 px) and the small card «Վեբինար 1 · «Ապուշ ուղեղը»» (30 px).
-11. **takeaway (about 8 s).** The lit bedroom; the person standing pats the gown; a yellow balloon on the bedpost
-    bursts, the person jumps (0.15 s pop, thud), lands and laughs, shrugs. The small siren tower over the head with
-    a teal check and «սարքին է» (36 px). Screen line in two lines at y 185-340 (68 px): «Ավելի լավ է ապահով,» and
-    «քան ափսոս» on the highlighter. The lamp goes off halfway; the gown stays a gown. Loop: after `T.end_card +
-    0.2` the room goes dark and the hooded figure with pink eyes and the hook title return.
+    travelling through it; the person back in bed with the light on, hands still shaking while a clock's hands move
+    on without any duration marked and a pink level drains slowly, tagged «օրինակ»), then the pill «▶ երկար
+    տեսանյութ» (yellow rounded card x 250-830, y 640-760, drawn play triangle, 56 px) and the small card «Վեբինար 1
+    · «Ապուշ ուղեղը»» (30 px).
+11. **takeaway (about 8 s).** The lit bedroom; the person standing pats the gown and the small siren tower shows
+    over the head; a yellow balloon on the bedpost bursts, the person jumps (0.15 s pop, thud), lands and laughs,
+    and a different mark shows low at the back of the head, a short yellow zigzag labelled «ցնցման ռեֆլեքս» (30 px);
+    a shrug. On «Պաշտպանությունդ սարքին է» the siren tower and the reflex zigzag side by side over the head, a teal
+    check on each, one label «սարքին է» (36 px). Screen line in two lines at y 185-340 (68 px): «Ավելի լավ է
+    ապահով,» and «քան ափսոս» on the highlighter. The lamp goes off halfway; the gown stays a gown. Loop: after
+    `T.end_card + 0.2` the room goes dark and the hooded figure with pink eyes and the hook title return.
 
 ## Sound plan
 
@@ -215,10 +241,62 @@ the voice. Nothing on labels, the tram, the pill.
   `1F400`. Saved to `fear_two_roads/assets/openmoji/` with a `credits.json` in the format of
   `waiting/assets/credits.json`.
 - **New on-screen Armenian (not in the narration or the screen fields; all linted, for Hayk's approval):** «Դռան
-  մոտ», «կացնով մարդ է», «վախ», «հասկացա», «գլխավոր կայարան», «թալամուս», «նշաձև մարմին», «ահազանգ»,
-  «հիպոթալամուս», «տաքսիների կանգառ», «կեղև», «խուզարկու», «խալաթ է», «առնետներ, 1984», «74 մվ», «մվ»,
-  «նկարազարդում», «սխեմա», «իզուր վախեցա», «չնկատեցի», «սխեման պարզեցված է», «սարքին է», «Վեբինար 1 · «Ապուշ
-  ուղեղը»».
+  մոտ», «կացնով մարդ է», «օրինակ», «մարմնի ռեակցիա», «հասկացա», «մոդել», «գլխավոր կայարան», «թալամուս», «նշաձև
+  մարմին», «ահազանգ», «հիպոթալամուս», «տաքսիների կանգառ», «կեղև», «խուզարկու», «խալաթ է», «լսողական կեղև»,
+  «ենթադրվող ուղի», «ուսուցում՝ ձայն և հոսանք», «առնետներ, 1984», «դեմքեր · հիվանդների փոքր խումբ», «վախի հետ
+  կապված արձագանք», «74 մվ», «մվ», «տեսողական կեղև՝ ավելի ուշ», «դեմքերի փորձ է, ոչ թե խալաթի», «նկարազարդում»,
+  «սխեմա», «հնարավոր բացատրություն», «իզուր վախեցա», «չնկատեցի», «սխեման պարզեցված է», «գիտակցված գնահատում»,
+  «վախի զգացողություն», «կարող են», «ցնցման ռեֆլեքս», «սարքին է», «Վեբինար 1 · «Ապուշ ուղեղը»».
+
+## After the Codex fact-check (2026-12-07)
+
+Codex's report: `CODEX_FACTCHECK.md` (its Armenian quotes were lost to an encoding bug; each finding was located by
+beat key). Every finding was checked against the source it cites before anything was changed. All seven were
+accepted. Beats whose `text` changed and need a new voice: **question, station, fast, slow, evidence, why, doubt,
+takeaway**. Unchanged text: hook, taxi, long_pointer (the pictures of the last two changed in one detail each).
+
+- **Finding 1 (Critical, a disputed visual circuit told as the proven explanation): fixed.** Pessoa & Adolphs (2010)
+  and McFadyen et al. (2019) confirm that a short road for vision in people is assumed, argued about and still being
+  studied, and that the routes work in parallel. `question`: «Որովհետև ուղեղումդ ազդանշանը երկու ճանապարհով է
+  գնում» became «Հայտնի բացատրությամբ՝ ուղեղումդ ազդանշանը մի քանի ճանապարհով է գնում, և դրանցից մեկն ավելի կարճ
+  է». `fast`: opens with «Այս մոդելում», and «Այն մանրամասներ չի տեսնում, միայն ուրվագիծ» became «Այդ ճանապարհով
+  հասնում է միայն կոպիտ պատկեր» (the coarseness belongs to the route, not to the amygdala). `slow`: «Մինչ այդ ...
+  նոր է հասնում կեղև» became «Միաժամանակ նույն ազդանշանն ավելի երկար ճանապարհով գնում է կեղև». In the picture both
+  copies of the signal leave the station at the same instant, the short road is dashed, three grey roads are there
+  from the start, a chip «մոդել» stays in the corner from the push into the head to the end of the doubt beat, and
+  the source line of `fast` says «մարդու տեսողության համար դեռ ուսումնասիրվում է».
+- **Finding 2 (Major, the 74 ms study overgeneralised): fixed.** The abstract: responses "to fearful, but not
+  neutral or happy, facial expressions", "considerably shorter latency than fear responses that we observed in
+  visual cortex", recorded intracranially in patients. `evidence`: «մարդու նշաձև մարմինը ... արձագանքում է ...
+  ավելի արագ, քան տեսողական կեղևը» became «հիվանդների մի փոքր խմբի գրանցումներում նշաձև մարմնի արձագանքը
+  վախեցած դեմքին սկսվում էր ... ավելի վաղ, քան տեսողական կեղևի գրանցված հատվածներում». On the card: the heading
+  «վախի հետ կապված արձագանք» over both flags, the chip «դեմքեր · հիվանդների փոքր խումբ», the note «դեմքերի փորձ է,
+  ոչ թե խալաթի». **Not copied from Codex:** its "8 patients". The paper's full text could not be opened here, and
+  the university's press release speaks of eleven patients; the script gives no number.
+- **Finding 3 (Major, the rat picture too confident): fixed.** `evidence`: «Կարճ ճանապարհը գտել է Ջոզեֆ Լեդուն։
+  Առնետները, որոնց լսողական կեղևը հեռացված էր, ... սովորում էին վախենալ ձայնից» became «Ջոզեֆ Լեդուն և
+  գործընկերները պարզեցին՝ առնետները, որոնց լսողական կեղևը վնասված էր, այնուամենայնիվ սովորում էին քարանալ այն
+  ձայնից, որը զուգակցվում էր հոսանքի հարվածի հետ» (colleagues named; lesions, not removal; freezing, which is what
+  was measured, not "fear"; the pairing with a shock). On the card the short arrow is dashed and labelled
+  «ենթադրվող ուղի», only the box «լսողական կեղև» is crossed out, and an inset shows the training.
+- **Finding 4 (Major, body-before-understanding as a universal finding): fixed.** `doubt`: «Բայց հիմնականը
+  հաստատված է՝ մարմինդ արձագանքում է ավելի շուտ, քան հասցնում ես հասկանալ» became «Բայց մի բան լավ հիմնավորված է՝
+  պաշտպանական որոշ ռեակցիաներ կարող են սկսվել ավելի շուտ, քան գիտակցաբար կգնահատես վտանգը». `question`
+  now asks about the heart, not about fear («Ինչո՞ւ սիրտդ ավելի շուտ արձագանքեց, քան դու հասկացար»). The time
+  strip is tagged «օրինակ», its pink flag reads «մարմնի ռեակցիա» instead of «վախ», the check mark is gone, and a
+  separate dashed flag «վախի զգացողություն» keeps the felt fear apart from the body's response (LeDoux & Pine).
+- **Finding 5 (Major, startle credited to the amygdala alarm): fixed.** `takeaway`: «Ահազանգդ սարքին է» became
+  «Պաշտպանությունդ սարքին է»; in the picture the balloon's jump gets its own mark, «ցնցման ռեֆլեքս», low at the
+  back of the head, and the siren tower shows only with the gown (Davis et al., 1982).
+- **Finding 6 (Minor, the evolutionary reason and the numbers too precise): fixed.** `why`: «Որովհետև երկու սխալի
+  գինը տարբեր է» became «Հնարավոր բացատրություններից մեկն այն է, որ ...»; «մի րոպե հանգիստ» became «մի քիչ
+  հանգիստ», «ամեն ինչ» became «կարող ես կորցնել ամեն ինչ», «հարյուր անգամ» became «շատ անգամ». The one-minute clock
+  and the counter «100» are gone (a plain short bar; tally strokes without a number); the source line says «Nesse,
+  2001՝ մոդել».
+- **Finding 7 (Minor, everything through one station): fixed.** `station`: «Այն ամենը, ինչ տեսնում ու լսում ես»
+  became «Տեսածիդ ու լսածիդ մեծ մասը»; a dashed side track from the eye passes the station by.
+- **From "Could not verify":** the five-minute clock of the pointer card now shows no duration and carries the tag
+  «օրինակ»; the heart in the taxi beat "beats faster" instead of "twice as fast". Neither needed a new voice.
 
 ## Questions for Hayk
 
@@ -232,11 +310,14 @@ the voice. Nothing on labels, the tram, the pill.
 - **FR5, «ծխի տվիչ»** for a smoke detector, and **«իզուր ճչա»** for a false alarm. Would you say «ծխի
   դետեկտոր», «հրդեհի ազդանշանիչ»?
 - **FR6, «թպրտում է»** for the racing heart in the hook. Natural, or «արագ-արագ խփում է»?
-- **FR7, the balloon:** the brief asks for the book's popping balloon. The first jump at a bang is a brainstem
-  startle reflex, not the amygdala's road, so it is only in the closing line («Խալաթից կամ պայթած փուչիկից վեր
-  թռչելու համար մի ամաչիր») and has no route on the map. Fine, or drop the balloon?
-- **FR8, the doubt beat** was cut to three sentences; the fuller version named LeDoux's present view (the amygdala
-  starts the body's defence, the conscious feeling of fear is a separate system). It is on the source line and in
-  `FACTS.md`. Put one sentence of it back into the voice (about 6 s)?
+- **FR7, the balloon** (changed in the fact-check round): the first jump at a bang is a brainstem startle reflex,
+  not the amygdala's road. The closing line keeps both the gown and the balloon («Խալաթից կամ պայթած փուչիկից վեր
+  թռչելու համար մի ամաչիր»), the next sentence is now «Պաշտպանությունդ սարքին է» instead of «Ահազանգդ սարքին է»,
+  and the picture gives the balloon its own mark («ցնցման ռեֆլեքս») instead of the siren. Fine, or drop the
+  balloon?
+- **FR8, the doubt beat** ends differently since the fact-check: «Բայց մի բան լավ հիմնավորված է՝ պաշտպանական որոշ
+  ռեակցիաներ կարող են սկսվել ավելի շուտ, քան գիտակցաբար կգնահատես վտանգը։» LeDoux's present view (the
+  body's defence and the felt fear are two systems) is on the source line and, as a third flag «վախի զգացողություն»,
+  on the time strip. Put one sentence of it into the voice as well (about 6 s)?
 - **FR9, the webinar 1 recording:** its YouTube link is not in the repository (needed for the description and the
   "Related video").
