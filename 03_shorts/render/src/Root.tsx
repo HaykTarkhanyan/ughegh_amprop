@@ -62,5 +62,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Shazam" component={ManimShort} durationInFrames={MANIM_SHORTS.shazam.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "shazam" as const }} />
     <Composition id="BirthdayParadox" component={ManimShort} durationInFrames={MANIM_SHORTS.birthday_paradox.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "birthday_paradox" as const }} />
     <Composition id="SeasonsTilt" component={ManimShort} durationInFrames={MANIM_SHORTS.seasons_tilt.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "seasons_tilt" as const }} />
+    <Composition id="MotionSickness" component={ManimShort} durationInFrames={MANIM_SHORTS.motion_sickness.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "motion_sickness" as const }} />
+    <Composition id="DessertRoom" component={ManimShort} durationInFrames={MANIM_SHORTS.dessert_room.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "dessert_room" as const }} />
+    <Composition id="SleepParalysis" component={ManimShort} durationInFrames={MANIM_SHORTS.sleep_paralysis.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "sleep_paralysis" as const }} />
+    <Composition id="HypnicJerk" component={ManimShort} durationInFrames={MANIM_SHORTS.hypnic_jerk.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "hypnic_jerk" as const }} />
+    <Composition id="FearTwoRoads" component={ManimShort} durationInFrames={MANIM_SHORTS.fear_two_roads.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "fear_two_roads" as const }} />
   </>
 );

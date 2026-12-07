@@ -18,6 +18,11 @@ import QWERTY from "../data/qwerty.json";
 import SHAZAM from "../data/shazam.json";
 import BIRTHDAY_PARADOX from "../data/birthday_paradox.json";
 import SEASONS_TILT from "../data/seasons_tilt.json";
+import MOTION_SICKNESS from "../data/motion_sickness.json";
+import DESSERT_ROOM from "../data/dessert_room.json";
+import SLEEP_PARALYSIS from "../data/sleep_paralysis.json";
+import HYPNIC_JERK from "../data/hypnic_jerk.json";
+import FEAR_TWO_ROADS from "../data/fear_two_roads.json";
 import MANIM_SFX from "../data/manim_sfx.json";
 import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "./captions";
@@ -46,6 +51,11 @@ export const MANIM_SHORTS = {
   shazam: make(SHAZAM, "shazam"),
   birthday_paradox: make(BIRTHDAY_PARADOX, "birthday_paradox"),
   seasons_tilt: make(SEASONS_TILT, "seasons_tilt"),
+  motion_sickness: make(MOTION_SICKNESS, "motion_sickness"),
+  dessert_room: make(DESSERT_ROOM, "dessert_room"),
+  sleep_paralysis: make(SLEEP_PARALYSIS, "sleep_paralysis"),
+  hypnic_jerk: make(HYPNIC_JERK, "hypnic_jerk"),
+  fear_two_roads: make(FEAR_TWO_ROADS, "fear_two_roads"),
 };
 export type ManimShortId = keyof typeof MANIM_SHORTS;
 
