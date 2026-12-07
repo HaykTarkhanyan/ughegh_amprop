@@ -223,7 +223,13 @@ which `ugheghamprop` satisfies.
     Studio showed altered content «Yes» (the API's `containsSyntheticMedia` works; `videos.list` does not echo it),
     not made for kids, no paid promotion. https://youtube.com/shorts/-rPxR5qp7hk
   - Facebook: Reel by the API at 17:03 (AI flag sent), published, copyright check complete with no matches.
-    https://www.facebook.com/reel/1753463039682037/
+    https://www.facebook.com/reel/1753463039682037/ . **It got 0 impressions** (Business Suite, 22:08; 4 views after
+    ~20 h), while the hand-posted zero-knowledge reels got 58 and 157, all from the Reels tab. Page status was
+    "Recommendable", nothing flagged. Deleted through the Graph API on 7 Dec 13:32 (Hayk, Q5) and **posted again by
+    hand at 13:35** from facebook.com/reels/create, acting as the Page: a slightly changed render
+    (`SurvivorshipFb`: 4% drift-in per scene, light grade, blue spoken word, Q3), same caption (Q6), AI label on.
+    https://www.facebook.com/reel/29316714307980844/ . One re-upload is not a clean API-vs-hand test (different day,
+    changed picture, same sound, a repeat of a deleted video, and reach on a 0-follower Page is noisy).
   - Instagram: **the API upload failed 3 of 3 times**: the container is created, then the resumable upload to
     `rupload.facebook.com/ig-api-upload/v27.0/<id>` answers 400 `ProcessingFailedError` ("retriable": false), also
     with a spec-clean copy (no edit lists, 128 kbps audio: `render/out/final/Survivorship_ig.mp4`). Not the file.

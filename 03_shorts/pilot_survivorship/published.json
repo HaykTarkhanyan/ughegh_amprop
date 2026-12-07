@@ -8,11 +8,14 @@
     "public_at": "2026-12-06T17:12+01:00 (YouTube Studio: the API token has upload and read scopes only)"
   },
   "facebook": {
-    "id": "1753463039682037",
-    "route": "reels",
-    "url": "https://www.facebook.com/reel/1753463039682037/",
-    "scheduled": null,
-    "at": "2026-12-06T17:03:30.220627+01:00"
+    "id": "29316714307980844",
+    "url": "https://www.facebook.com/reel/29316714307980844/",
+    "via": "hand upload by Claude at facebook.com/reels/create (Playwright, acting as the Page)",
+    "video": "render/out/final/Survivorship_fb.mp4 (SurvivorshipFb: 4% drift-in per scene, light grade, blue spoken word; Q3)",
+    "caption": "the same as the deleted API reel (Q6)",
+    "ai_label": true,
+    "at": "2026-12-07T13:35:06+01:00",
+    "api_publish_time": "2026-12-07T12:33:31+00:00"
   },
   "tiktok": {
     "url": "https://www.tiktok.com/@ugheghamprop/video/7716228668204387606",
@@ -23,5 +26,14 @@
     "url": "https://www.instagram.com/reel/DgnR6aohcr6/",
     "via": "hand upload",
     "at": "2026-12-06T17:29:47.614986+01:00"
+  },
+  "facebook_api_deleted": {
+    "id": "1753463039682037",
+    "route": "reels",
+    "url": "https://www.facebook.com/reel/1753463039682037/",
+    "scheduled": null,
+    "at": "2026-12-06T17:03:30.220627+01:00",
+    "deleted_at": "2026-12-07T13:32+01:00",
+    "deleted_why": "0 impressions after ~20 h (4 views); deleted via the Graph API with Hayk's OK (Q5) and posted again by hand"
   }
 }
