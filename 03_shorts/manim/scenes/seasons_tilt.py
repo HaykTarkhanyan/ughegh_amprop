@@ -660,7 +660,7 @@ class SeasonsTilt(ShortScene):
         self.remove(*[m for m in t.values() if isinstance(m, Mobject)])
         g = self.make_ground()
         self.g = g
-        src = label_src("հաշվարկ՝ Երևան, 40,18° հս. լ.")
+        src = label_src("հաշվարկ՝ Երևան, հունիսի 21 և դեկտեմբերի 21, արեգակնային կեսօր")
         sun = sun_m(46, rays=False).move_to(P(*sun_xy(0)))
         cam.restore()
         g["person"].alpha = 0.0
@@ -686,7 +686,7 @@ class SeasonsTilt(ShortScene):
         self.add(shad, ticker)
         self.play_at(T.word("yerevan", "Հունիսի"), h.animate.set_value(H_JUN),
                      run_time=max(1.0, T.word("yerevan", "73") + 0.45 - self.now), rate_func=rate_functions.ease_out_cubic)
-        l_jun = label(f"հունիս · {round(H_JUN)}°", 46, color=PINK, weight=900).move_to(P(*sun_xy(H_JUN)) + UP * px(80) + RIGHT * px(40))
+        l_jun = label(f"հունիսի 21 · {round(H_JUN)}°", 46, color=PINK, weight=900).move_to(P(*sun_xy(H_JUN)) + UP * px(80) + RIGHT * px(40))
         self.play(FadeIn(l_jun, shift=UP * px(10)), FadeOut(ticker), g["person"].pose_to(POSE_SHADE, face="smile", run_time=0.5),
                   run_time=0.5)
         self.sfx("ding", at=self.now - 0.5)
@@ -700,7 +700,7 @@ class SeasonsTilt(ShortScene):
         person.style["torso"] = person.style["sleeve"] = WOOL
         person.prop_alpha["hat"] = person.prop_alpha["scarf"] = 1.0
         person.refresh()
-        l_dec = label(f"դեկտեմբեր · {round(H_DEC)}°", 46, color=TEAL, weight=900).move_to(
+        l_dec = label(f"դեկտեմբերի 21 · {round(H_DEC)}°", 46, color=TEAL, weight=900).move_to(
             P(*sun_xy(H_DEC)) + UP * px(90) + RIGHT * px(120))
         self.play_at(T.word("yerevan", "26"), FadeIn(l_dec, shift=UP * px(10)), Flash(person.get_center(), color=TEAL,
                                                                                       line_length=px(20), flash_radius=px(120)),
@@ -789,7 +789,8 @@ class SeasonsTilt(ShortScene):
         T = self.T
         g, y, s = self.g, self.yv, self.sp
         cam = self.camera.frame
-        src = label_src("հաշվարկ՝ 15 ժ 02 ր և 9 ժ 18 ր")
+        src = label_src("հաշվարկ՝ 2026, հունիսի 21՝ 15 ժ 02 ր, դեկտեմբերի 21՝ 9 ժ 18 ր")
+        paths_note = label("Արևի ուղիները՝ սխեմատիկ", 24, color=DIM, weight=650).move_to(P(540, 392))
         self.play_at(T.start("daylight") + 0.03, cam.animate(rate_func=rate_functions.ease_in_out_sine).restore(),
                      FadeOut(VGroup(*s.values(), y["src"], y["sun"], y["ghost"])), FadeIn(src), run_time=0.8)
 
@@ -825,7 +826,8 @@ class SeasonsTilt(ShortScene):
         lab_j = label(f"{hrs_j} ժ", 30, weight=900).move_to(lj_)
         lab_d = label(f"{int(DAY_D[1] - DAY_D[0])} ժ {mins_d} ր", 30, weight=900).move_to(ld_)
         self.play(FadeIn(VGroup(bj, tj, bd, td)), run_time=0.4)
-        self.play_at(T.word("daylight", "Հունիսին"), Create(pj), MoveAlongPath(sj, pj.copy()), run_time=1.6)
+        self.play_at(T.word("daylight", "Հունիսին"), Create(pj), MoveAlongPath(sj, pj.copy()), FadeIn(paths_note),
+                     run_time=1.6)
         self.play_at(T.word("daylight", "15"), GrowFromEdge(lj_, LEFT), FadeIn(lab_j), run_time=0.6)
         self.play_at(T.word("daylight", "դեկտեմբերին"), Create(pd), MoveAlongPath(sd, pd.copy()), run_time=0.85)
         self.play_at(T.word("daylight", "9"), GrowFromEdge(ld_, LEFT), FadeIn(lab_d), run_time=0.6)
@@ -836,7 +838,7 @@ class SeasonsTilt(ShortScene):
                                 stroke_color=TEAL, stroke_width=sw(5)).move_to(P(X1 - ph * (24 - DAY_D[1]) / 2, 1122)))
         self.play_at(T.word("daylight", "ավելի", 1), FadeIn(ends), run_time=0.3)
         self.play(ends.animate(rate_func=there_and_back).scale(1.06), run_time=0.5)
-        self.dl = VGroup(pj, pd, sj, sd, bj, tj, lj_, bd, td, ld_, lab_j, lab_d, ends, src)
+        self.dl = VGroup(pj, pd, sj, sd, bj, tj, lj_, bd, td, ld_, lab_j, lab_d, ends, src, paths_note)
 
     # ---------------------------------------------------------------- doubt: 7% against more than twice
     def doubt(self):
@@ -895,10 +897,11 @@ class SeasonsTilt(ShortScene):
         x22 = pill(f"×{deg(ratio_t, 1)}", PINK, PANEL, 40, 900, INK).move_to(P(860, base_y - U * ratio_t - 50))
         self.play_at(T.word("doubt", "ավելի", 1) - 0.3, jun_h.animate.set_value(U * ratio_t), run_time=0.9,
                      rate_func=rate_functions.ease_out_cubic)
-        self.play(FadeIn(x22, scale=1.5), t_right.animate.shift(LEFT * px(0)), run_time=0.4,
-                  rate_func=rate_functions.ease_out_back)
+        geo_note = VGroup(label("միայն երկրաչափություն,", 26, color=DIM, weight=750),
+                          label("առանց մթնոլորտի", 26, color=DIM, weight=750)).arrange(DOWN, buff=px(8)).move_to(P(640, 620))
+        self.play(FadeIn(x22, scale=1.5), FadeIn(geo_note), run_time=0.4, rate_func=rate_functions.ease_out_back)
         self.sfx("chime")
-        self.db = VGroup(orbit, base, cjul, ljul, cjan, ljan, cdec, ldec, jun_col, ljun, t_left, t_right, g1, g2, p7, x22)
+        self.db = VGroup(orbit, base, cjul, ljul, cjan, ljan, cdec, ldec, jun_col, ljun, t_left, t_right, g1, g2, p7, x22, geo_note)
 
     # ---------------------------------------------------------------- takeaway and loop
     def takeaway(self):

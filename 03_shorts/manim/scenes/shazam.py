@@ -649,7 +649,7 @@ class Shazam(ShortScene):
             return VGroup(bg, g.move_to(bg)).move_to(world(540, 205))
 
         cnt = always_redraw(counter)
-        src2 = label("Wang, 2003՝ 1,8 միլիոն երգ", 26, color=DIM, weight=650).scale(S).move_to(world(540, 272))
+        src2 = label("Wang, 2003՝ ավելի քան 1,8 միլիոն երգ", 26, color=DIM, weight=650).scale(S).move_to(world(540, 272))
         src2_bg = BackgroundRectangle(src2, color=BG, fill_opacity=1, buff=px(8 * S))
         self.add(cnt)
         self.play(FadeIn(src2_bg), FadeIn(src2), run_time=0.3)
@@ -762,8 +762,9 @@ class Shazam(ShortScene):
         tick_v = ValueTracker(1.0)
         ticker = always_redraw(lambda: label("×" + f"{int(round(tick_v.get_value())):,}".replace(",", " "), 40,
                                              color=PINK, weight=900).move_to(P(300, 318)))
+        ex_note = label("օրինակ՝ Wang, 2003", 24, color=DIM, weight=650).move_to(P(300, 362))
         self.add(ticker)
-        self.play_at(T.word("pairs", "միլիոն"), tick_v.animate.set_value(1e6), run_time=0.8,
+        self.play_at(T.word("pairs", "միլիոն"), tick_v.animate.set_value(1e6), FadeIn(ex_note), run_time=0.8,
                      rate_func=rate_functions.ease_in_expo, sfx="ding", sfx_when="end")
         # the song's fingerprints: back to the whole card, and into the ledger
         self.play_at(T.word("pairs", "մատնահետքերն"), *[stars[j].animate.move_to(P(cx(STARS[j][0]), cyf(STARS[j][1]))).scale(1 / 1.4)
@@ -781,7 +782,7 @@ class Shazam(ShortScene):
                                  lag_ratio=0.06), all_pairs.animate.set_stroke(opacity=0.12), run_time=1.4)
         self.remove(mini)
         self.ledger = ledger
-        self.pairs_stuff = VGroup(all_pairs, tg_, ticker)
+        self.pairs_stuff = VGroup(all_pairs, tg_, ticker, ex_note)
 
     def make_ledger(self) -> VGroup:
         x0, x1 = 400, 1010
@@ -827,6 +828,9 @@ class Shazam(ShortScene):
                 Rectangle(width=px(max(2.0, unit * v.get_value())), height=px(30), fill_color=PINK, fill_opacity=1,
                           stroke_color=INK, stroke_width=sw(3)).move_to(P(420 + unit * v.get_value() / 2, y)),
                 label(str(int(round(v.get_value()))), 28, weight=900).move_to(P(450 + unit * v.get_value(), y)))))
+        all_note = label("ձայներ՝ հատվածի բոլոր մատնահետքերից", 24, color=DIM, weight=650).move_to(P(110, 404),
+                                                                                            aligned_edge=LEFT)
+        labs.add(all_note)
         h["person"].alpha = 0.0
         h["person"].place(P(200, 1166))
         self.add(h["person"])
@@ -890,7 +894,9 @@ class Shazam(ShortScene):
         chip = result_chip()
         h["person"].alpha = 0.0
         self.add(h["person"])
-        note = label("բավական է մատնահետքերի 1-2%-ը · Wang, 2003", 26, color=DIM, weight=750).move_to(P(640, 1000))
+        note = VGroup(label("շատ աղմկոտ 15 վայրկյանում բավական էր", 26, color=DIM, weight=750),
+                      label("մատնահետքերի մոտ 1-2%-ը · Wang, 2003", 26, color=DIM, weight=750)).arrange(
+            DOWN, buff=px(10)).move_to(P(600, 1000))
         self.play(cam.animate(rate_func=rate_functions.ease_in_out_sine).restore(), h["person"].fade_to(1.0),
                   FadeIn(note), run_time=0.7)
         h["person"].idle()

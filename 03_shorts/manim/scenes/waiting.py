@@ -218,12 +218,13 @@ class Waiting(ShortScene):
         felt = bar(200, 1040, 420, PINK, h=50)
         lr = label("իրական", size=28, color=DIM, weight=750).next_to(real, LEFT, buff=px(10))
         lf = label("թվացող", size=28, color=DIM, weight=750).next_to(felt, LEFT, buff=px(10))
+        schem1 = label("սխեմա", size=24, color=DIM, weight=650).move_to(P(930, 1000))
         self.play_at(T.word("empty", "Հետազոտություններում"), GrowFromEdge(real, LEFT), FadeIn(lr),
-                     GrowFromEdge(felt, LEFT), FadeIn(lf), run_time=0.7)
+                     GrowFromEdge(felt, LEFT), FadeIn(lf), FadeIn(schem1), run_time=0.7)
         felt_long = bar(200, 1040, 620, PINK, h=50)
         self.play_at(T.word("empty", "գերագնահատում"), Transform(felt, felt_long), run_time=1.0,
                      rate_func=rate_functions.ease_out_back, sfx="ding", sfx_when="end")
-        self.empty_stuff = VGroup(ttl, self.book, rc, phone, busy, lc, person, idle, eye, real, felt, lr, lf)
+        self.empty_stuff = VGroup(ttl, self.book, rc, phone, busy, lc, person, idle, eye, real, felt, lr, lf, schem1)
         self.clocks = (rc, lc)
 
     # ---------------------------------------------------------------- the other rules, as pairs of bars
@@ -238,9 +239,10 @@ class Waiting(ShortScene):
             ("1F464", "մենակ", "ընկերներով", ("մենակ", 0), ("ընկերների", 0)),
         ]
         ttl = title("Մյուս կանոնները", size=64).move_to(P(540, 200))
+        schem2 = label("սխեմա", size=24, color=DIM, weight=650).move_to(P(980, 1180 - 24))
         self.play_at(T.start("rules") + 0.02, FadeOut(self.empty_stuff, shift=UP * px(40)), FadeIn(ttl[0], scale=0.7),
-                     Write(ttl[1]), run_time=0.7)
-        self.rule_rows = VGroup(ttl)
+                     Write(ttl[1]), FadeIn(schem2), run_time=0.7)
+        self.rule_rows = VGroup(ttl, schem2)
         for k, (code, bad, good, w_bad, w_good) in enumerate(rows):
             y = 300 + 205 * k
             if code:
@@ -275,7 +277,8 @@ class Waiting(ShortScene):
                                  fill_opacity=1, stroke_color=INK, stroke_width=SW).move_to(P(720, 420))
         wait_t = label("սպասում", size=36, weight=750).move_to(P(720, 365))
         sixty = label("60 րոպե", size=76, weight=900).move_to(P(720, 450))
-        sign = VGroup(post, board, wait_t, sixty)
+        example = label("օրինակ", size=26, color=DIM, weight=750).move_to(P(720, 288))
+        sign = VGroup(post, board, wait_t, sixty, example)
         self.play_at(T.word("disney_posted", "գրված"), FadeIn(sign, shift=DOWN * px(40)), run_time=0.6,
                      rate_func=rate_functions.ease_out_back)
         # what fans measured: about two thirds
@@ -289,7 +292,7 @@ class Waiting(ShortScene):
         # the count rides in the middle of the growing bar (12 px per minute), once the bar is wide enough
         cnt = always_redraw(lambda: label(f"{int(round(v.get_value()))} րոպե", size=34, weight=900, color=PANEL)
                             .move_to(P(x0 + 6 * v.get_value(), y2)).set_opacity(1 if v.get_value() > 14 else 0))
-        src = label("TouringPlans", size=26, color=DIM, weight=650).move_to(P(x0 + 360, 1050))
+        src = label("TouringPlans, միջին ցուցանիշ", size=26, color=DIM, weight=650).move_to(P(x0 + 360, 1050))
         self.play_at(T.word("disney_posted", "Երկրպագուների"), Create(posted), FadeIn(lp), FadeIn(src),
                      FadeOut(castle), FadeIn(clock), run_time=0.6)
         self.at(T.word("disney_posted", "իրականում"))

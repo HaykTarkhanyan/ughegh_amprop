@@ -31,9 +31,12 @@ WOOD = "#B98A5E"
 ROWS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"]
 LETTERS = "".join(ROWS)
 TOP = "QWERTY"
-# Armenian phonetic keyboard: only the same-sound pairs we are sure of; the other keys keep their Latin letter, dimmed
-ARM = {"Q": "Ք", "E": "Ե", "T": "Տ", "I": "Ի", "O": "Օ", "P": "Պ", "A": "Ա", "S": "Ս", "D": "Դ", "F": "Ֆ", "G": "Գ",
-       "H": "Հ", "K": "Կ", "L": "Լ", "Z": "Զ", "V": "Վ", "B": "Բ", "N": "Ն", "M": "Մ"}
+# Armenian phonetic keyboard, the letter keys of Windows' "Armenian Phonetic" layout (kbdarmph; checked on
+# kbdlayout.info/kbdarmph, 2026-12-07, after the Codex on-screen check found W R Y U J X C left Latin). Note R is Ռ
+# there (Ր sits on the 8 key).
+ARM = {"Q": "Ք", "W": "Ո", "E": "Ե", "R": "Ռ", "T": "Տ", "Y": "Ը", "U": "Ւ", "I": "Ի", "O": "Օ", "P": "Պ",
+       "A": "Ա", "S": "Ս", "D": "Դ", "F": "Ֆ", "G": "Գ", "H": "Հ", "J": "Յ", "K": "Կ", "L": "Լ",
+       "Z": "Զ", "X": "Ղ", "C": "Ց", "V": "Վ", "B": "Բ", "N": "Ն", "M": "Մ"}
 
 
 def ic(code: str, h: float) -> VMobject:
@@ -635,7 +638,7 @@ class Qwerty(ShortScene):
         self.play_at(T.start("armenian") + 0.04, FadeOut(self.chain, shift=UP * px(30)), FadeIn(kb.group, shift=UP * px(20)),
                      run_time=0.7)
         self.play_at(T.word("armenian", "հայերեն"), FadeIn(head, shift=DOWN * px(12)), run_time=0.5)
-        # same-sound letters take the keys' places; the keys we leave Latin are dimmed
+        # every letter key flips to its Armenian letter (Windows Armenian Phonetic)
         order = sorted(LETTERS, key=lambda c: np.linalg.norm(np.array(modern_pos()[c]) - np.array(modern_pos()["A"])))
         flips, corners = [], VGroup()
         for ch in order:

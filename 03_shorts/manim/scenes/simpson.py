@@ -459,8 +459,10 @@ class Simpson(ShortScene):
         src = label("Bickel et al., Science, 1975 · վեց խոշոր ֆակուլտետ", size=24, color=DIM, weight=650)
         src.move_to(P(540, 1150))
         self.play(FadeIn(ttl[0], scale=0.7), Write(ttl[1]), FadeIn(src), run_time=0.8)
-        # 100 applicants each (one dot = 1%): men easy 51 (32 admitted) + hard 49 (12); women easy 7 (6) + hard 93 (25)
-        groups = {"men": {"easy": (32, 51), "hard": (12, 49)}, "women": {"easy": (6, 7), "hard": (25, 93)}}
+        # 100 applicants each (one dot = about 1%, rounded): men easy 51 (32 admitted) + hard 49 (12) = 44 for 44,5%;
+        # women easy 7 (6) + hard 93 (24) = 30 for 30,4%. Hard departments: women 24/93 = 25.8% > men 12/49 = 24.5%, as in
+        # the data (26.5% > 25.5%). Was 25 for women (31 dots), flagged by the Codex on-screen check, 2026-12-07.
+        groups = {"men": {"easy": (32, 51), "hard": (12, 49)}, "women": {"easy": (6, 7), "hard": (24, 93)}}
         colour = {"men": TEAL, "women": PINK}
         cx = {"men": 290, "women": 790}
         cell, rr = 30, 11
@@ -488,12 +490,13 @@ class Simpson(ShortScene):
                      LaggedStart(*[GrowFromCenter(d) for d in crowd["men"]], lag_ratio=0.01),
                      LaggedStart(*[GrowFromCenter(d) for d in crowd["women"]], lag_ratio=0.01), run_time=1.4)
         rates = {}
+        dot_note = label("1 կետը՝ մոտ 1% (կլորացված)", size=24, color=DIM, weight=650).move_to(P(540, 1112))
         for g, word, text in (("men", "45", "44,5%"), ("women", "30", "30,4%")):
             ok = [crowd[g][i] for i in order[g] if people[g][i][1]]
             r = label(text, size=60, weight=900, color=colour[g]).move_to(P(cx[g], 690))
             self.play_at(T.word("berkeley", word), LaggedStart(*[d.animate.set_fill(colour[g]).set_stroke(colour[g])
                                                                  for d in ok], lag_ratio=0.03),
-                         FadeIn(r, shift=UP * px(16)), run_time=0.9)
+                         *([FadeIn(dot_note)] if g == "men" else []), FadeIn(r, shift=UP * px(16)), run_time=0.9)
             rates[g] = r
         stamp = VGroup(RoundedRectangle(width=px(560), height=px(110), corner_radius=px(16), stroke_color=PINK,
                                         stroke_width=sw(8), fill_color=PANEL, fill_opacity=0.85),
@@ -503,7 +506,7 @@ class Simpson(ShortScene):
                      rate_func=rate_functions.ease_out_cubic, sfx="thud", sfx_when="end")
         # six departments: admission rate of men and women (Bickel et al.)
         depts = [(62, 82), (63, 68), (37, 34), (33, 35), (28, 24), (6, 7)]
-        base_y, hmax = 1060, 3.0
+        base_y, hmax = 1040, 3.0
         bars, checks = VGroup(), VGroup()
         for i, (m, w) in enumerate(depts):
             gx = 155 + i * 154
@@ -517,7 +520,7 @@ class Simpson(ShortScene):
                 checks.add(check_mark(40, PINK, 9).move_to(P(gx + 26, base_y - w * hmax - 34)))
         axis = Line(P(70, base_y), P(1010, base_y), stroke_color=INK, stroke_width=sw(4))
         upper = VGroup(*crowd["men"], *crowd["women"], heads["men"], heads["women"], rates["men"], rates["women"])
-        self.play_at(T.word("berkeley", "Բայց"), FadeOut(stamp), FadeOut(src),
+        self.play_at(T.word("berkeley", "Բայց"), FadeOut(stamp),
                      upper.animate.scale(0.62).move_to(P(540, 470)), run_time=0.5)
         self.play(Create(axis), LaggedStart(*[AnimationGroup(GrowFromEdge(b[0], DOWN), GrowFromEdge(b[1], DOWN),
                                                              FadeIn(b[2])) for b in bars], lag_ratio=0.15),
@@ -551,7 +554,7 @@ class Simpson(ShortScene):
         self.play_at(T.word("berkeley", "որտեղ"), Create(box), FadeIn(share, shift=UP * px(12)),
                      FadeIn(share_m, shift=UP * px(12)), run_time=0.7)
         upper.remove(rates["men"], rates["women"])
-        self.berk_stuff = VGroup(ttl, upper, *tags, box, share, share_m)
+        self.berk_stuff = VGroup(ttl, src, dot_note, upper, *tags, box, share, share_m)
 
     # ---------------------------------------------------------------- rule
     def rule(self):

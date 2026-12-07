@@ -512,7 +512,7 @@ class BirthdayParadox(ShortScene):
                      sfx_when="end")
         self.play(FadeOut(flash), run_time=0.3)
         ttl = title("Ծննդյան օրերի պարադոքս", size=64).move_to(P(540, 480))
-        src = source("հաշվարկ՝ 365 օր, բոլոր օրերը հավասար հավանական").move_to(P(540, 920))
+        src = source("հաշվարկ՝ 365 հավասար հավանական օր, անկախ ծնունդներ").move_to(P(540, 920))
         self.play_at(T.word("enter", "ծննդյան"), FadeIn(ttl[0], scale=0.7), Write(ttl[1]), FadeIn(src), run_time=0.8)
         self.enter_stuff = {"title": ttl, "src": src, "big": big}
 
@@ -631,17 +631,18 @@ class BirthdayParadox(ShortScene):
         self.play_at(T.word("grows", "71"), pop(m30, 1.15), run_time=0.4)
         cur50 = curve_to(50)
         m50 = marker(50, "50 · 97%")
+        # the pairs column passes the frame's top at about 38 people (1,3 px per pair): the arrow shows it right away
+        # (Codex on-screen check, 2026-12-07: the column looked frozen from there until 70)
+        arrow_up = Arrow(P(930, 260), P(930, 176), buff=0, stroke_color=PINK, stroke_width=sw(8),
+                         max_tip_length_to_length_ratio=0.4)
         self.play_at(T.word("grows", "50"), people.animate.set_value(50), Transform(cur, cur50), FadeIn(m50),
-                     run_time=0.9)
+                     GrowArrow(arrow_up), run_time=0.9)
         cur70 = curve_to(70)
         m70 = marker(70, "70 · 99,9%")
         self.play_at(T.word("grows", "70"), people.animate.set_value(70), Transform(cur, cur70), FadeIn(m70),
                      run_time=1.0)
         for m_ in (teal_col, pink_col, t_lab, p_lab):
             m_.clear_updaters()
-        arrow_up = Arrow(P(930, 260), P(930, 176), buff=0, stroke_color=PINK, stroke_width=sw(8),
-                         max_tip_length_to_length_ratio=0.4)
-        self.play(GrowArrow(arrow_up), run_time=0.3)
         self.chart = VGroup(axes, ticks, half, xl, yl, dot23, cur, m23, m30, m50, m70, teal_col, pink_col, t_lab,
                             p_lab, col_names, arrow_up)
         self.corner, self.cls = corner, cls
