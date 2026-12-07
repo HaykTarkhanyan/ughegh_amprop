@@ -1,5 +1,7 @@
 # Short: Awake all evening, gone in the morning (the alcohol blackout) - script and plan
 
+**Status (Hayk, 2026-12-07, Q24):** the topic fits the channel, but it stays planned, not produced now: "lets keep alcohol topic planned i wanna do a seperate video later". Not voiced or animated with the other chapter-2 Shorts.
+
 Draft for Hayk's review, 2026-12-07. Third of five Shorts from chapter 2 (memory) of Dean Burnett's "The Idiot
 Brain" (webinar 2, «#2 Հիշողություն | Ապուշ ուղեղը», frames 29-34: "A glass of wine to refresh your memory", with the
 "myth or fact" frame that corrects the book). Script source: `beats.hy.json`. No voice yet. To be drawn in Manim
