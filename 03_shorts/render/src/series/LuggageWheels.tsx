@@ -232,7 +232,7 @@ const GROUPS: G[] = [
   { keys: ["arrows"], render: () => <Arrows m={{ up: at("arrows", "վեր", 0), forward: at("arrows", "առաջ"), physics: at("arrows", "Ֆիզիկայում"), zero: at("arrows", "զրո") }} /> },
   { keys: ["two_things"], render: () => <TwoThings m={{ energy: at("two_things", "էներգիան"), holds: at("two_things", "պահում"), minute: at("two_things", "րոպե") }} /> },
   { keys: ["body"], render: () => <Body m={{ down: at("body", "իջնում"), lift: at("body", "բարձրացնում"), measured: at("body", "Չափումները") }} /> },
-  { keys: ["wheels"], render: () => <Wheels m={{ four: at("wheels", "Չորս"), two: at("wheels", "երկու"), force: at("wheels", "ուժ") }} /> },
+  { keys: ["wheels"], render: () => <Wheels m={{ four: at("wheels", "Չորս"), two: at("wheels", "երկու", 1), force: at("wheels", "ուժ") }} /> },
   { keys: ["floor"], render: () => <Floor m={{ steps: at("floor", "Աստիճաններին"), yerevan: at("floor", "Երևանի") }} /> },
   { keys: ["takeaway"], render: () => <Takeaway /> },
 ];
