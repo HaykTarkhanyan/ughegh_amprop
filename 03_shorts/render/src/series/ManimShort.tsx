@@ -23,6 +23,10 @@ import DESSERT_ROOM from "../data/dessert_room.json";
 import SLEEP_PARALYSIS from "../data/sleep_paralysis.json";
 import HYPNIC_JERK from "../data/hypnic_jerk.json";
 import FEAR_TWO_ROADS from "../data/fear_two_roads.json";
+import MEM_DOORWAY from "../data/mem_doorway.json";
+import MEM_FACE_NAME from "../data/mem_face_name.json";
+import MEM_FAIR_SHARE from "../data/mem_fair_share.json";
+import MEM_CRASH_WORD from "../data/mem_crash_word.json";
 import MANIM_SFX from "../data/manim_sfx.json";
 import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "./captions";
@@ -56,6 +60,10 @@ export const MANIM_SHORTS = {
   sleep_paralysis: make(SLEEP_PARALYSIS, "sleep_paralysis"),
   hypnic_jerk: make(HYPNIC_JERK, "hypnic_jerk"),
   fear_two_roads: make(FEAR_TWO_ROADS, "fear_two_roads"),
+  mem_doorway: make(MEM_DOORWAY, "mem_doorway"),
+  mem_face_name: make(MEM_FACE_NAME, "mem_face_name"),
+  mem_fair_share: make(MEM_FAIR_SHARE, "mem_fair_share"),
+  mem_crash_word: make(MEM_CRASH_WORD, "mem_crash_word"),
 };
 export type ManimShortId = keyof typeof MANIM_SHORTS;
 

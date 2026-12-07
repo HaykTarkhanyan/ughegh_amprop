@@ -1,0 +1,3997 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "layout": "portrait_v2",
+ "narrator": "gemini-tts",
+ "voice": "Sadaltager",
+ "model": "gemini-3.8-flash-tts",
+ "audio": "narration_20261207-165101-a33465e2.wav",
+ "beats": [
+  {
+   "key": "hook",
+   "text": "Նայիր այս վթարին։ Ի՞նչ արագությամբ էին գնում մեքենաները, երբ ջախջախվեցին իրար։",
+   "screen": "Ի՞նչ արագությամբ էին գնում, երբ ջախջախվեցին իրար",
+   "screen_small": "նկարազարդում",
+   "visual": "Frame 0 (thumbnail): hook title at y 185-340 in the label font (Glazz has no question mark): line 1 «Ի՞նչ արագությամբ էին գնում,» (ink, 60 px), line 2 «երբ ջախջախվեցին իրար» (60 px) in which only the verb «ջախջախվեցին» sits on a yellow highlighter bar. Tag «նկարազարդում» at y 352 from frame 0: this is our drawn crash, not the 1974 film. Main zone y 400-1150: a street crossing seen from above at a slight angle (two roads forming a cross, dashed centre lines, a zebra crossing, a traffic light, a kiosk at one corner; on the pavement at the lower left a witness, a Person of about 300 px seen from the back three-quarters, hands half raised). Two cars drawn from above (each about 220 px long, ink outlines): a teal one coming from the left, a mint-white one coming from the top. At frame 0 they are a car's length from the middle of the crossing. Moves: in the first 1.5 s, under «Նայիր այս վթարին», the two cars drive in at a steady moderate speed and meet in the middle: the teal car's nose hits the other car's side, both stop within half a car's length, the hit car turns about 20 degrees; one puff of dust, a short skid line. Nothing breaks: no glass, no flying parts, the headlamps stay whole (this matters later). The witness flinches (hands up, face 'surprised'). On «Ի՞նչ արագությամբ» a speedometer dial without numbers pops up at the right (a half circle, x 700-1000, y 430-640, the needle swinging freely left and right). On «ջախջախվեցին» the highlighter bar under the verb in the title pulses once. In the 2 s pause the cars stand still in the middle, the needle keeps swinging and three small dots blink under the dial: the viewer's task is to pick a number. Teal is what was really seen, yellow is the word in the question, pink is whatever the word adds. No camera move; one sound only: sfx thud, soft, at the moment the cars meet.",
+   "pause_after": 2,
+   "start": 0.0,
+   "end": 4.451,
+   "words": [
+    {
+     "w": "Նայիր",
+     "start": 0.06,
+     "end": 0.321
+    },
+    {
+     "w": "այս",
+     "start": 0.361,
+     "end": 0.501
+    },
+    {
+     "w": "վթարին։",
+     "start": 0.581,
+     "end": 1.023
+    },
+    {
+     "w": "Ի՞նչ",
+     "start": 1.383,
+     "end": 1.564
+    },
+    {
+     "w": "արագությամբ",
+     "start": 1.604,
+     "end": 2.125
+    },
+    {
+     "w": "էին",
+     "start": 2.165,
+     "end": 2.306
+    },
+    {
+     "w": "գնում",
+     "start": 2.346,
+     "end": 2.546
+    },
+    {
+     "w": "մեքենաները,",
+     "start": 2.586,
+     "end": 3.108
+    },
+    {
+     "w": "երբ",
+     "start": 3.148,
+     "end": 3.308
+    },
+    {
+     "w": "ջախջախվեցին",
+     "start": 3.348,
+     "end": 4.09
+    },
+    {
+     "w": "իրար։",
+     "start": 4.13,
+     "end": 4.351
+    }
+   ],
+   "pages": [
+    {
+     "text": "Նայիր այս վթարին։ Ի՞նչ",
+     "start": 0.06,
+     "end": 1.564,
+     "words": [
+      {
+       "w": "Նայիր",
+       "start": 0.06,
+       "end": 0.321
+      },
+      {
+       "w": "այս",
+       "start": 0.361,
+       "end": 0.501
+      },
+      {
+       "w": "վթարին։",
+       "start": 0.581,
+       "end": 1.023
+      },
+      {
+       "w": "Ի՞նչ",
+       "start": 1.383,
+       "end": 1.564
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "արագությամբ էին գնում",
+     "start": 1.604,
+     "end": 2.546,
+     "words": [
+      {
+       "w": "արագությամբ",
+       "start": 1.604,
+       "end": 2.125
+      },
+      {
+       "w": "էին",
+       "start": 2.165,
+       "end": 2.306
+      },
+      {
+       "w": "գնում",
+       "start": 2.346,
+       "end": 2.546
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մեքենաները, երբ ջախջախվեցին",
+     "start": 2.586,
+     "end": 4.09,
+     "words": [
+      {
+       "w": "մեքենաները,",
+       "start": 2.586,
+       "end": 3.108
+      },
+      {
+       "w": "երբ",
+       "start": 3.148,
+       "end": 3.308
+      },
+      {
+       "w": "ջախջախվեցին",
+       "start": 3.348,
+       "end": 4.09
+      }
+     ],
+     "size": 78
+    },
+    {
+     "text": "իրար։",
+     "start": 4.13,
+     "end": 4.351,
+     "words": [
+      {
+       "w": "իրար։",
+       "start": 4.13,
+       "end": 4.351
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "word",
+   "text": "Մի հայտնի փորձում այդ մեկ բառը փոխեց միջին պատասխանը։ Հոգեբան Էլիզաբեթ Լոֆթուսն ուսանողներին վթարների տեսագրություններ ցույց տվեց ու նույն հարցը տվեց։ Փոխվում էր միայն բայը, հայերեն թարգմանությամբ՝ հպվեցին, խփվեցին, բախվեցին, ջախջախվեցին։",
+   "screen_small": "Loftus & Palmer, 1974 · 45 ուսանող, 7 տեսագրություն · բայերը՝ անգլերենից",
+   "visual": "First frame: the stopped cars and the swinging needle. On «Մի հայտնի փորձում» the camera pulls back (frame scale 1 -> 1.5 in 0.6 s, sfx whoosh mid) and the whole crossing turns out to be a picture on a projection screen in a darkened classroom: a film projector on a stand at the lower right throwing a pale cone of light, five students at desks seen from behind (Persons from the shoulders up, about 200 px), the screen at x 240-840, y 430-800. Source line at y 352. On «Էլիզաբեթ Լոֆթուսն» a researcher steps in at the left of the screen (Person with a long dark top and a clipboard, about 360 px) and a small name card under her reads «Էլիզաբեթ Լոֆթուս». On «տեսագրություններ» the picture on the screen flicks through three more drawn crashes (different angles of the same two cars) and a counter in the corner of the screen runs 1 -> 7. On «նույն հարցը» a sheet of paper lands on every desk; one sheet grows to the middle of the frame (white card, x 140-940, y 860-1080) with the question printed on it in 40 px and a gap where the verb should be: «Ի՞նչ արագությամբ էին գնում մեքենաները, երբ ...... իրար»; the gap is a yellow outlined slot. On «Փոխվում էր միայն բայը» the slot blinks. On each of the four verbs a yellow card with that verb drops into the slot and pushes the previous one out below, like tiles in a split-flap board: «հպվեցին», «խփվեցին», «բախվեցին», «ջախջախվեցին» (sfx pluck1, pluck2, pluck3, pluck4, rising: the verbs get stronger); with each card the picture on the classroom screen replays the meeting of the two cars exactly as before, frame for frame: the film never changes, only the word on the sheet does. Under the slot a small tag: «անգլերեն բայերի թարգմանություն» (the experiment was run in English: contacted, hit, collided, smashed).",
+   "start": 6.571,
+   "end": 23.408,
+   "words": [
+    {
+     "w": "Մի",
+     "start": 6.611,
+     "end": 6.671
+    },
+    {
+     "w": "հայտնի",
+     "start": 6.751,
+     "end": 7.072
+    },
+    {
+     "w": "փորձում",
+     "start": 7.132,
+     "end": 7.552
+    },
+    {
+     "w": "այդ",
+     "start": 7.692,
+     "end": 7.812
+    },
+    {
+     "w": "մեկ",
+     "start": 7.972,
+     "end": 8.153
+    },
+    {
+     "w": "բառը",
+     "start": 8.253,
+     "end": 8.493
+    },
+    {
+     "w": "փոխեց",
+     "start": 8.533,
+     "end": 8.873
+    },
+    {
+     "w": "միջին",
+     "start": 8.993,
+     "end": 9.374
+    },
+    {
+     "w": "պատասխանը։",
+     "start": 9.454,
+     "end": 10.034
+    },
+    {
+     "w": "Հոգեբան",
+     "start": 10.575,
+     "end": 10.955
+    },
+    {
+     "w": "Էլիզաբեթ",
+     "start": 11.116,
+     "end": 11.656
+    },
+    {
+     "w": "Լոֆթուսն",
+     "start": 11.896,
+     "end": 12.377
+    },
+    {
+     "w": "ուսանողներին",
+     "start": 12.397,
+     "end": 12.977
+    },
+    {
+     "w": "վթարների",
+     "start": 13.038,
+     "end": 13.498
+    },
+    {
+     "w": "տեսագրություններ",
+     "start": 13.558,
+     "end": 14.359
+    },
+    {
+     "w": "ցույց",
+     "start": 14.399,
+     "end": 14.579
+    },
+    {
+     "w": "տվեց",
+     "start": 14.619,
+     "end": 14.859
+    },
+    {
+     "w": "ու",
+     "start": 15.02,
+     "end": 15.04
+    },
+    {
+     "w": "նույն",
+     "start": 15.24,
+     "end": 15.46
+    },
+    {
+     "w": "հարցը",
+     "start": 15.52,
+     "end": 15.84
+    },
+    {
+     "w": "տվեց։",
+     "start": 15.88,
+     "end": 16.121
+    },
+    {
+     "w": "Փոխվում",
+     "start": 16.641,
+     "end": 17.002
+    },
+    {
+     "w": "էր",
+     "start": 17.022,
+     "end": 17.102
+    },
+    {
+     "w": "միայն",
+     "start": 17.202,
+     "end": 17.562
+    },
+    {
+     "w": "բայը,",
+     "start": 17.722,
+     "end": 18.023
+    },
+    {
+     "w": "հայերեն",
+     "start": 18.363,
+     "end": 18.643
+    },
+    {
+     "w": "թարգմանությամբ՝",
+     "start": 18.663,
+     "end": 19.304
+    },
+    {
+     "w": "հպվեցին,",
+     "start": 19.544,
+     "end": 20.185
+    },
+    {
+     "w": "խփվեցին,",
+     "start": 20.505,
+     "end": 21.106
+    },
+    {
+     "w": "բախվեցին,",
+     "start": 21.486,
+     "end": 22.107
+    },
+    {
+     "w": "ջախջախվեցին։",
+     "start": 22.547,
+     "end": 23.328
+    }
+   ],
+   "pages": [
+    {
+     "text": "Մի հայտնի փորձում այդ",
+     "start": 6.611,
+     "end": 7.812,
+     "words": [
+      {
+       "w": "Մի",
+       "start": 6.611,
+       "end": 6.671
+      },
+      {
+       "w": "հայտնի",
+       "start": 6.751,
+       "end": 7.072
+      },
+      {
+       "w": "փորձում",
+       "start": 7.132,
+       "end": 7.552
+      },
+      {
+       "w": "այդ",
+       "start": 7.692,
+       "end": 7.812
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մեկ բառը փոխեց միջին",
+     "start": 7.972,
+     "end": 9.374,
+     "words": [
+      {
+       "w": "մեկ",
+       "start": 7.972,
+       "end": 8.153
+      },
+      {
+       "w": "բառը",
+       "start": 8.253,
+       "end": 8.493
+      },
+      {
+       "w": "փոխեց",
+       "start": 8.533,
+       "end": 8.873
+      },
+      {
+       "w": "միջին",
+       "start": 8.993,
+       "end": 9.374
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "պատասխանը։",
+     "start": 9.454,
+     "end": 10.034,
+     "words": [
+      {
+       "w": "պատասխանը։",
+       "start": 9.454,
+       "end": 10.034
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հոգեբան Էլիզաբեթ",
+     "start": 10.575,
+     "end": 11.656,
+     "words": [
+      {
+       "w": "Հոգեբան",
+       "start": 10.575,
+       "end": 10.955
+      },
+      {
+       "w": "Էլիզաբեթ",
+       "start": 11.116,
+       "end": 11.656
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Լոֆթուսն ուսանողներին",
+     "start": 11.896,
+     "end": 12.977,
+     "words": [
+      {
+       "w": "Լոֆթուսն",
+       "start": 11.896,
+       "end": 12.377
+      },
+      {
+       "w": "ուսանողներին",
+       "start": 12.397,
+       "end": 12.977
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վթարների տեսագրություններ",
+     "start": 13.038,
+     "end": 14.359,
+     "words": [
+      {
+       "w": "վթարների",
+       "start": 13.038,
+       "end": 13.498
+      },
+      {
+       "w": "տեսագրություններ",
+       "start": 13.558,
+       "end": 14.359
+      }
+     ],
+     "size": 70
+    },
+    {
+     "text": "ցույց տվեց ու նույն",
+     "start": 14.399,
+     "end": 15.46,
+     "words": [
+      {
+       "w": "ցույց",
+       "start": 14.399,
+       "end": 14.579
+      },
+      {
+       "w": "տվեց",
+       "start": 14.619,
+       "end": 14.859
+      },
+      {
+       "w": "ու",
+       "start": 15.02,
+       "end": 15.04
+      },
+      {
+       "w": "նույն",
+       "start": 15.24,
+       "end": 15.46
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հարցը տվեց։",
+     "start": 15.52,
+     "end": 16.121,
+     "words": [
+      {
+       "w": "հարցը",
+       "start": 15.52,
+       "end": 15.84
+      },
+      {
+       "w": "տվեց։",
+       "start": 15.88,
+       "end": 16.121
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Փոխվում էր միայն բայը,",
+     "start": 16.641,
+     "end": 18.023,
+     "words": [
+      {
+       "w": "Փոխվում",
+       "start": 16.641,
+       "end": 17.002
+      },
+      {
+       "w": "էր",
+       "start": 17.022,
+       "end": 17.102
+      },
+      {
+       "w": "միայն",
+       "start": 17.202,
+       "end": 17.562
+      },
+      {
+       "w": "բայը,",
+       "start": 17.722,
+       "end": 18.023
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հայերեն թարգմանությամբ՝",
+     "start": 18.363,
+     "end": 19.304,
+     "words": [
+      {
+       "w": "հայերեն",
+       "start": 18.363,
+       "end": 18.643
+      },
+      {
+       "w": "թարգմանությամբ՝",
+       "start": 18.663,
+       "end": 19.304
+      }
+     ],
+     "size": 72
+    },
+    {
+     "text": "հպվեցին, խփվեցին,",
+     "start": 19.544,
+     "end": 21.106,
+     "words": [
+      {
+       "w": "հպվեցին,",
+       "start": 19.544,
+       "end": 20.185
+      },
+      {
+       "w": "խփվեցին,",
+       "start": 20.505,
+       "end": 21.106
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բախվեցին, ջախջախվեցին։",
+     "start": 21.486,
+     "end": 23.328,
+     "words": [
+      {
+       "w": "բախվեցին,",
+       "start": 21.486,
+       "end": 22.107
+      },
+      {
+       "w": "ջախջախվեցին։",
+       "start": 22.547,
+       "end": 23.328
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "speed",
+   "text": "«Հպվեցին» լսածները միջինում ասացին ժամում մոտ 51 կիլոմետր, «ջախջախվեցին» լսածները՝ մոտ 66։ Տեսագրությունները նույնն էին։ Իսկ չորս բեմադրված վթարի դեպքում, որոնց իսկական արագությունը հայտնի էր ու տարբեր, միջին գնահատականները գրեթե նույնն էին։",
+   "screen_small": "Loftus & Palmer, 1974 · մղոն/ժամից վերածված",
+   "visual": "The showcase, part 1. First frame: the question sheet with «ջախջախվեցին» in its slot. The classroom fades to 30% and the sheet shrinks to the top (y 400-470, one line, the slot still yellow). Under it a horizontal bar chart builds, one row per verb, the verb cards from the slot flying down to become the row labels at the left (x 100-380): «հպվեցին», «խփվեցին», «դեմ առան», «բախվեցին», «ջախջախվեցին» (the fifth verb of the paper, «դեմ առան», joins here without being voiced). The bars grow from x 400 to the right, all in teal up to the length of the shortest one; a heading over the rows: «միջին գնահատականը». On «51 կիլոմետր» the first row's bar stops and its label lands at its end: «51 կմ/ժ» (48 px, no sound). The middle rows land quietly: «55», «61», «63». On «66» the last row's bar keeps growing past all the others; the part beyond the first row's length is filled pink (what the word added) and its label lands: «66 կմ/ժ» (56 px, pink; sfx ding, at the end of the word so it rings into the pause). A thin dashed line drops from the end of the first bar through all the rows, so the pink parts read as extra. On «Տեսագրությունները նույնն էին» a small filmstrip icon with an equals sign sits at the left of every row. On «չորս բեմադրված վթարի դեպքում» the chart slides up and a second, small picture opens under it (x 120-960, y 900-1120), heading «4 բեմադրված վթար»: four separate small film frames in a row, each with a teal tag for the real speed of that staged crash, converted and rounded: «32», «48», «64», «64 կմ/ժ», and over each a grey bar for the average guess, labelled with its value: «61», «58», «64», «58» (tag over the grey bars: «գնահատական, կմ/ժ»). On «գրեթե նույնն էին» a thin dashed line runs along the tops of the four grey bars: almost level, while the teal tags under them double from the first to the last. In the 1 s pause the chart holds: five bars, one dashed line, the pink surplus.",
+   "pause_after": 1,
+   "start": 23.528,
+   "end": 41.106,
+   "words": [
+    {
+     "w": "«Հպվեցին»",
+     "start": 23.548,
+     "end": 24.149
+    },
+    {
+     "w": "լսածները",
+     "start": 24.209,
+     "end": 24.869
+    },
+    {
+     "w": "միջինում",
+     "start": 25.09,
+     "end": 25.49
+    },
+    {
+     "w": "ասացին",
+     "start": 25.53,
+     "end": 25.89
+    },
+    {
+     "w": "ժամում",
+     "start": 25.93,
+     "end": 26.231
+    },
+    {
+     "w": "մոտ",
+     "start": 26.291,
+     "end": 26.451
+    },
+    {
+     "w": "51",
+     "start": 26.611,
+     "end": 27.172
+    },
+    {
+     "w": "կիլոմետր,",
+     "start": 27.232,
+     "end": 27.792
+    },
+    {
+     "w": "«ջախջախվեցին»",
+     "start": 28.213,
+     "end": 29.074
+    },
+    {
+     "w": "լսածները՝",
+     "start": 29.134,
+     "end": 29.734
+    },
+    {
+     "w": "մոտ",
+     "start": 29.854,
+     "end": 30.035
+    },
+    {
+     "w": "66։",
+     "start": 30.215,
+     "end": 30.795
+    },
+    {
+     "w": "Տեսագրությունները",
+     "start": 31.676,
+     "end": 32.417
+    },
+    {
+     "w": "նույնն",
+     "start": 32.477,
+     "end": 32.717
+    },
+    {
+     "w": "էին։",
+     "start": 32.757,
+     "end": 32.938
+    },
+    {
+     "w": "Իսկ",
+     "start": 33.598,
+     "end": 33.758
+    },
+    {
+     "w": "չորս",
+     "start": 33.819,
+     "end": 34.079
+    },
+    {
+     "w": "բեմադրված",
+     "start": 34.159,
+     "end": 34.699
+    },
+    {
+     "w": "վթարի",
+     "start": 34.739,
+     "end": 35.1
+    },
+    {
+     "w": "դեպքում,",
+     "start": 35.14,
+     "end": 35.54
+    },
+    {
+     "w": "որոնց",
+     "start": 35.6,
+     "end": 35.881
+    },
+    {
+     "w": "իսկական",
+     "start": 35.981,
+     "end": 36.461
+    },
+    {
+     "w": "արագությունը",
+     "start": 36.521,
+     "end": 37.042
+    },
+    {
+     "w": "հայտնի",
+     "start": 37.082,
+     "end": 37.382
+    },
+    {
+     "w": "էր",
+     "start": 37.482,
+     "end": 37.602
+    },
+    {
+     "w": "ու",
+     "start": 37.783,
+     "end": 37.803
+    },
+    {
+     "w": "տարբեր,",
+     "start": 37.883,
+     "end": 38.323
+    },
+    {
+     "w": "միջին",
+     "start": 38.804,
+     "end": 39.064
+    },
+    {
+     "w": "գնահատականները",
+     "start": 39.084,
+     "end": 39.885
+    },
+    {
+     "w": "գրեթե",
+     "start": 40.045,
+     "end": 40.405
+    },
+    {
+     "w": "նույնն",
+     "start": 40.525,
+     "end": 40.806
+    },
+    {
+     "w": "էին։",
+     "start": 40.846,
+     "end": 41.006
+    }
+   ],
+   "pages": [
+    {
+     "text": "«Հպվեցին» լսածները",
+     "start": 23.548,
+     "end": 24.869,
+     "words": [
+      {
+       "w": "«Հպվեցին»",
+       "start": 23.548,
+       "end": 24.149
+      },
+      {
+       "w": "լսածները",
+       "start": 24.209,
+       "end": 24.869
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "միջինում ասացին ժամում",
+     "start": 25.09,
+     "end": 26.231,
+     "words": [
+      {
+       "w": "միջինում",
+       "start": 25.09,
+       "end": 25.49
+      },
+      {
+       "w": "ասացին",
+       "start": 25.53,
+       "end": 25.89
+      },
+      {
+       "w": "ժամում",
+       "start": 25.93,
+       "end": 26.231
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մոտ 51 կիլոմետր,",
+     "start": 26.291,
+     "end": 27.792,
+     "words": [
+      {
+       "w": "մոտ",
+       "start": 26.291,
+       "end": 26.451
+      },
+      {
+       "w": "51",
+       "start": 26.611,
+       "end": 27.172
+      },
+      {
+       "w": "կիլոմետր,",
+       "start": 27.232,
+       "end": 27.792
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "«ջախջախվեցին»",
+     "start": 28.213,
+     "end": 29.074,
+     "words": [
+      {
+       "w": "«ջախջախվեցին»",
+       "start": 28.213,
+       "end": 29.074
+      }
+     ],
+     "size": 76
+    },
+    {
+     "text": "լսածները՝ մոտ 66։",
+     "start": 29.134,
+     "end": 30.795,
+     "words": [
+      {
+       "w": "լսածները՝",
+       "start": 29.134,
+       "end": 29.734
+      },
+      {
+       "w": "մոտ",
+       "start": 29.854,
+       "end": 30.035
+      },
+      {
+       "w": "66։",
+       "start": 30.215,
+       "end": 30.795
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Տեսագրությունները",
+     "start": 31.676,
+     "end": 32.417,
+     "words": [
+      {
+       "w": "Տեսագրությունները",
+       "start": 31.676,
+       "end": 32.417
+      }
+     ],
+     "size": 68
+    },
+    {
+     "text": "նույնն էին։",
+     "start": 32.477,
+     "end": 32.938,
+     "words": [
+      {
+       "w": "նույնն",
+       "start": 32.477,
+       "end": 32.717
+      },
+      {
+       "w": "էին։",
+       "start": 32.757,
+       "end": 32.938
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Իսկ չորս բեմադրված",
+     "start": 33.598,
+     "end": 34.699,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 33.598,
+       "end": 33.758
+      },
+      {
+       "w": "չորս",
+       "start": 33.819,
+       "end": 34.079
+      },
+      {
+       "w": "բեմադրված",
+       "start": 34.159,
+       "end": 34.699
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վթարի դեպքում,",
+     "start": 34.739,
+     "end": 35.54,
+     "words": [
+      {
+       "w": "վթարի",
+       "start": 34.739,
+       "end": 35.1
+      },
+      {
+       "w": "դեպքում,",
+       "start": 35.14,
+       "end": 35.54
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որոնց իսկական արագությունը",
+     "start": 35.6,
+     "end": 37.042,
+     "words": [
+      {
+       "w": "որոնց",
+       "start": 35.6,
+       "end": 35.881
+      },
+      {
+       "w": "իսկական",
+       "start": 35.981,
+       "end": 36.461
+      },
+      {
+       "w": "արագությունը",
+       "start": 36.521,
+       "end": 37.042
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հայտնի էր ու տարբեր,",
+     "start": 37.082,
+     "end": 38.323,
+     "words": [
+      {
+       "w": "հայտնի",
+       "start": 37.082,
+       "end": 37.382
+      },
+      {
+       "w": "էր",
+       "start": 37.482,
+       "end": 37.602
+      },
+      {
+       "w": "ու",
+       "start": 37.783,
+       "end": 37.803
+      },
+      {
+       "w": "տարբեր,",
+       "start": 37.883,
+       "end": 38.323
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "միջին գնահատականները",
+     "start": 38.804,
+     "end": 39.885,
+     "words": [
+      {
+       "w": "միջին",
+       "start": 38.804,
+       "end": 39.064
+      },
+      {
+       "w": "գնահատականները",
+       "start": 39.084,
+       "end": 39.885
+      }
+     ],
+     "size": 68
+    },
+    {
+     "text": "գրեթե նույնն էին։",
+     "start": 40.045,
+     "end": 41.006,
+     "words": [
+      {
+       "w": "գրեթե",
+       "start": 40.045,
+       "end": 40.405
+      },
+      {
+       "w": "նույնն",
+       "start": 40.525,
+       "end": 40.806
+      },
+      {
+       "w": "էին։",
+       "start": 40.846,
+       "end": 41.006
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "only_number",
+   "text": "Բայց սա մեկ փորձ է, ու 2021-ի մի կրկնություն այդ տարբերությունը չգտավ։ Եվ գուցե բառը փոխում է միայն թի՞վը, ոչ թե հիշողությունը։ Լոֆթուսը դա էլ էր ստուգել։",
+   "screen_small": "Raghunath, Fultz & Sanchez, 2021",
+   "visual": "First frame: the bar chart. On «մեկ փորձ է» a small card «1974 · մեկ փորձ» pins itself to the chart's corner. On «2021-ի մի կրկնություն» a second small chart slides in beside it (two bars only, «հպվեցին» and «ջախջախվեցին», of the same length, no numbers, tag «2021՝ տարբերություն չգտան») and the source line shows at y 352. The two charts stand side by side for a second, the old one with its pink surplus, the new one without. On «փոխում է միայն թի՞վը» both charts fold down to a single number card «66» with a pink question mark beside it, and next to it a thought bubble holding the plain drawn crash from the hook (the two cars touching, nothing broken) with a teal outline: maybe the picture in the head is untouched and only the number moved. The number card and the bubble sit on the two pans of a small pair of scales that rocks undecided. On «ոչ թե հիշողությունը» the bubble's teal outline pulses. On «դա էլ էր ստուգել» the researcher from the classroom walks in from the left with a new stack of sheets, and the camera slides right with her into the next room.",
+   "start": 42.226,
+   "end": 53.473,
+   "words": [
+    {
+     "w": "Բայց",
+     "start": 42.286,
+     "end": 42.426
+    },
+    {
+     "w": "սա",
+     "start": 42.486,
+     "end": 42.566
+    },
+    {
+     "w": "մեկ",
+     "start": 42.706,
+     "end": 42.926
+    },
+    {
+     "w": "փորձ",
+     "start": 43.006,
+     "end": 43.267
+    },
+    {
+     "w": "է,",
+     "start": 43.327,
+     "end": 43.347
+    },
+    {
+     "w": "ու",
+     "start": 43.987,
+     "end": 44.007
+    },
+    {
+     "w": "2021-ի",
+     "start": 44.087,
+     "end": 45.108
+    },
+    {
+     "w": "մի",
+     "start": 45.168,
+     "end": 45.248
+    },
+    {
+     "w": "կրկնություն",
+     "start": 45.328,
+     "end": 45.848
+    },
+    {
+     "w": "այդ",
+     "start": 46.048,
+     "end": 46.148
+    },
+    {
+     "w": "տարբերությունը",
+     "start": 46.188,
+     "end": 46.789
+    },
+    {
+     "w": "չգտավ։",
+     "start": 46.909,
+     "end": 47.329
+    },
+    {
+     "w": "Եվ",
+     "start": 48.09,
+     "end": 48.19
+    },
+    {
+     "w": "գուցե",
+     "start": 48.21,
+     "end": 48.45
+    },
+    {
+     "w": "բառը",
+     "start": 48.75,
+     "end": 49.01
+    },
+    {
+     "w": "փոխում",
+     "start": 49.05,
+     "end": 49.37
+    },
+    {
+     "w": "է",
+     "start": 49.43,
+     "end": 49.45
+    },
+    {
+     "w": "միայն",
+     "start": 49.511,
+     "end": 49.791
+    },
+    {
+     "w": "թի՞վը,",
+     "start": 49.891,
+     "end": 50.191
+    },
+    {
+     "w": "ոչ",
+     "start": 50.351,
+     "end": 50.531
+    },
+    {
+     "w": "թե",
+     "start": 50.591,
+     "end": 50.671
+    },
+    {
+     "w": "հիշողությունը։",
+     "start": 50.691,
+     "end": 51.312
+    },
+    {
+     "w": "Լոֆթուսը",
+     "start": 51.952,
+     "end": 52.392
+    },
+    {
+     "w": "դա",
+     "start": 52.592,
+     "end": 52.693
+    },
+    {
+     "w": "էլ",
+     "start": 52.773,
+     "end": 52.853
+    },
+    {
+     "w": "էր",
+     "start": 52.873,
+     "end": 52.953
+    },
+    {
+     "w": "ստուգել։",
+     "start": 52.993,
+     "end": 53.333
+    }
+   ],
+   "pages": [
+    {
+     "text": "Բայց սա մեկ փորձ է,",
+     "start": 42.286,
+     "end": 43.347,
+     "words": [
+      {
+       "w": "Բայց",
+       "start": 42.286,
+       "end": 42.426
+      },
+      {
+       "w": "սա",
+       "start": 42.486,
+       "end": 42.566
+      },
+      {
+       "w": "մեկ",
+       "start": 42.706,
+       "end": 42.926
+      },
+      {
+       "w": "փորձ",
+       "start": 43.006,
+       "end": 43.267
+      },
+      {
+       "w": "է,",
+       "start": 43.327,
+       "end": 43.347
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ու 2021-ի մի կրկնություն",
+     "start": 43.987,
+     "end": 45.848,
+     "words": [
+      {
+       "w": "ու",
+       "start": 43.987,
+       "end": 44.007
+      },
+      {
+       "w": "2021-ի",
+       "start": 44.087,
+       "end": 45.108
+      },
+      {
+       "w": "մի",
+       "start": 45.168,
+       "end": 45.248
+      },
+      {
+       "w": "կրկնություն",
+       "start": 45.328,
+       "end": 45.848
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "այդ տարբերությունը",
+     "start": 46.048,
+     "end": 46.789,
+     "words": [
+      {
+       "w": "այդ",
+       "start": 46.048,
+       "end": 46.148
+      },
+      {
+       "w": "տարբերությունը",
+       "start": 46.188,
+       "end": 46.789
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "չգտավ։",
+     "start": 46.909,
+     "end": 47.329,
+     "words": [
+      {
+       "w": "չգտավ։",
+       "start": 46.909,
+       "end": 47.329
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Եվ գուցե բառը փոխում է",
+     "start": 48.09,
+     "end": 49.45,
+     "words": [
+      {
+       "w": "Եվ",
+       "start": 48.09,
+       "end": 48.19
+      },
+      {
+       "w": "գուցե",
+       "start": 48.21,
+       "end": 48.45
+      },
+      {
+       "w": "բառը",
+       "start": 48.75,
+       "end": 49.01
+      },
+      {
+       "w": "փոխում",
+       "start": 49.05,
+       "end": 49.37
+      },
+      {
+       "w": "է",
+       "start": 49.43,
+       "end": 49.45
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "միայն թի՞վը,",
+     "start": 49.511,
+     "end": 50.191,
+     "words": [
+      {
+       "w": "միայն",
+       "start": 49.511,
+       "end": 49.791
+      },
+      {
+       "w": "թի՞վը,",
+       "start": 49.891,
+       "end": 50.191
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ոչ թե հիշողությունը։",
+     "start": 50.351,
+     "end": 51.312,
+     "words": [
+      {
+       "w": "ոչ",
+       "start": 50.351,
+       "end": 50.531
+      },
+      {
+       "w": "թե",
+       "start": 50.591,
+       "end": 50.671
+      },
+      {
+       "w": "հիշողությունը։",
+       "start": 50.691,
+       "end": 51.312
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Լոֆթուսը դա էլ էր",
+     "start": 51.952,
+     "end": 52.953,
+     "words": [
+      {
+       "w": "Լոֆթուսը",
+       "start": 51.952,
+       "end": 52.392
+      },
+      {
+       "w": "դա",
+       "start": 52.592,
+       "end": 52.693
+      },
+      {
+       "w": "էլ",
+       "start": 52.773,
+       "end": 52.853
+      },
+      {
+       "w": "էր",
+       "start": 52.873,
+       "end": 52.953
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ստուգել։",
+     "start": 52.993,
+     "end": 53.333,
+     "words": [
+      {
+       "w": "ստուգել։",
+       "start": 52.993,
+       "end": 53.333
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "glass",
+   "text": "150 ուսանող դիտեց մեկ վթար։ 50-ին հարցրին «խփվեցին» բառով, 50-ին՝ «ջախջախվեցին», իսկ 50-ին արագության մասին չհարցրին։ Մեկ շաբաթ անց բոլորին հարցրին՝ կոտրված ապակի տեսե՞լ եք։ Ապակի չէր եղել։ «Այո» ասաց չհարցվածներից 6-ը, «խփվեցին» լսածներից 7-ը, իսկ «ջախջախվեցին» լսածներից՝ 16-ը։ Մեկ բառից հետո ապակի «հիշողներն» ավելի շատ էին։",
+   "screen_small": "Loftus & Palmer, 1974 · 150 ուսանող",
+   "visual": "The showcase, part 2. First frame: the researcher entering a second classroom. On «150 ուսանող» three blocks of small heads fill the lower half (three groups of fifty, each a 10 x 5 grid of Heads of 30 px; x 60-360, 390-690, 720-1020; y 820-1120), all watching one screen at the top centre (x 340-740, y 420-640) on which the drawn crash from the hook plays once more (again: nothing breaks). Source line at y 352. On «խփվեցին» a yellow card «խփվեցին» lands over the middle group, on «ջախջախվեցին» a yellow card «ջախջախվեցին» over the right group, on «չհարցրին» a grey card with a dash over the left group. On «Մեկ շաբաթ անց» a wall calendar beside the screen flips seven leaves (fast, 0.8 s) and the screen goes dark: the film is not shown again. On «կոտրված ապակի տեսե՞լ եք» one question card appears over all three groups: «Կոտրված ապակի տեսե՞լ եք». On «Ապակի չէր եղել» the dark screen lights for a second with a still of the crash and a teal label «ապակի չկար»; the headlamps and windows are whole. On «չհարցվածներից 6-ը» six heads in the left group get a small pink shard icon over them and a counter under the group lands on «6-ը 50-ից»; on «7-ը» seven heads in the middle group and «7-ը 50-ից»; on «16-ը» sixteen heads in the right group light up one after another in a quick run and the counter lands on «16-ը 50-ից» (72 px, pink; sfx chime, ringing into the pause). On «ապակի «հիշողներն» ավելի շատ էին» the three groups stay as groups: three bars grow over them to the same scale, «6», «7» and «16» out of 50, the third one pink, with a dashed line at the height of the first two; nobody's head is opened and no single person is singled out: the experiment counted answers, it did not look at anyone's memory. In the 1 s pause: three counters and three bars side by side.",
+   "pause_after": 1,
+   "start": 53.593,
+   "end": 81.423,
+   "words": [
+    {
+     "w": "150",
+     "start": 53.633,
+     "end": 54.353
+    },
+    {
+     "w": "ուսանող",
+     "start": 54.413,
+     "end": 54.833
+    },
+    {
+     "w": "դիտեց",
+     "start": 54.853,
+     "end": 55.154
+    },
+    {
+     "w": "մեկ",
+     "start": 55.314,
+     "end": 55.474
+    },
+    {
+     "w": "վթար։",
+     "start": 55.514,
+     "end": 55.834
+    },
+    {
+     "w": "50-ին",
+     "start": 56.594,
+     "end": 57.014
+    },
+    {
+     "w": "հարցրին",
+     "start": 57.054,
+     "end": 57.454
+    },
+    {
+     "w": "«խփվեցին»",
+     "start": 57.694,
+     "end": 58.295
+    },
+    {
+     "w": "բառով,",
+     "start": 58.375,
+     "end": 58.675
+    },
+    {
+     "w": "50-ին՝",
+     "start": 58.955,
+     "end": 59.455
+    },
+    {
+     "w": "«ջախջախվեցին»,",
+     "start": 59.755,
+     "end": 60.676
+    },
+    {
+     "w": "իսկ",
+     "start": 61.036,
+     "end": 61.196
+    },
+    {
+     "w": "50-ին",
+     "start": 61.216,
+     "end": 61.676
+    },
+    {
+     "w": "արագության",
+     "start": 61.756,
+     "end": 62.196
+    },
+    {
+     "w": "մասին",
+     "start": 62.236,
+     "end": 62.556
+    },
+    {
+     "w": "չհարցրին։",
+     "start": 62.616,
+     "end": 63.176
+    },
+    {
+     "w": "Մեկ",
+     "start": 64.117,
+     "end": 64.257
+    },
+    {
+     "w": "շաբաթ",
+     "start": 64.297,
+     "end": 64.577
+    },
+    {
+     "w": "անց",
+     "start": 64.617,
+     "end": 64.757
+    },
+    {
+     "w": "բոլորին",
+     "start": 64.877,
+     "end": 65.317
+    },
+    {
+     "w": "հարցրին՝",
+     "start": 65.357,
+     "end": 65.797
+    },
+    {
+     "w": "կոտրված",
+     "start": 66.258,
+     "end": 66.738
+    },
+    {
+     "w": "ապակի",
+     "start": 66.878,
+     "end": 67.258
+    },
+    {
+     "w": "տեսե՞լ",
+     "start": 67.318,
+     "end": 67.638
+    },
+    {
+     "w": "եք։",
+     "start": 67.678,
+     "end": 67.778
+    },
+    {
+     "w": "Ապակի",
+     "start": 68.438,
+     "end": 68.738
+    },
+    {
+     "w": "չէր",
+     "start": 68.798,
+     "end": 68.979
+    },
+    {
+     "w": "եղել։",
+     "start": 69.019,
+     "end": 69.279
+    },
+    {
+     "w": "«Այո»",
+     "start": 69.979,
+     "end": 70.179
+    },
+    {
+     "w": "ասաց",
+     "start": 70.379,
+     "end": 70.679
+    },
+    {
+     "w": "չհարցվածներից",
+     "start": 70.839,
+     "end": 71.679
+    },
+    {
+     "w": "6-ը,",
+     "start": 71.86,
+     "end": 72.22
+    },
+    {
+     "w": "«խփվեցին»",
+     "start": 72.78,
+     "end": 73.3
+    },
+    {
+     "w": "լսածներից",
+     "start": 73.36,
+     "end": 73.94
+    },
+    {
+     "w": "7-ը,",
+     "start": 74.16,
+     "end": 74.521
+    },
+    {
+     "w": "իսկ",
+     "start": 74.861,
+     "end": 75.021
+    },
+    {
+     "w": "«ջախջախվեցին»",
+     "start": 75.161,
+     "end": 75.921
+    },
+    {
+     "w": "լսածներից՝",
+     "start": 75.961,
+     "end": 76.541
+    },
+    {
+     "w": "16-ը։",
+     "start": 76.761,
+     "end": 77.422
+    },
+    {
+     "w": "Մեկ",
+     "start": 78.262,
+     "end": 78.442
+    },
+    {
+     "w": "բառից",
+     "start": 78.502,
+     "end": 78.762
+    },
+    {
+     "w": "հետո",
+     "start": 78.802,
+     "end": 79.002
+    },
+    {
+     "w": "ապակի",
+     "start": 79.142,
+     "end": 79.502
+    },
+    {
+     "w": "«հիշողներն»",
+     "start": 79.742,
+     "end": 80.483
+    },
+    {
+     "w": "ավելի",
+     "start": 80.523,
+     "end": 80.803
+    },
+    {
+     "w": "շատ",
+     "start": 80.883,
+     "end": 81.083
+    },
+    {
+     "w": "էին։",
+     "start": 81.123,
+     "end": 81.303
+    }
+   ],
+   "pages": [
+    {
+     "text": "150 ուսանող դիտեց մեկ",
+     "start": 53.633,
+     "end": 55.474,
+     "words": [
+      {
+       "w": "150",
+       "start": 53.633,
+       "end": 54.353
+      },
+      {
+       "w": "ուսանող",
+       "start": 54.413,
+       "end": 54.833
+      },
+      {
+       "w": "դիտեց",
+       "start": 54.853,
+       "end": 55.154
+      },
+      {
+       "w": "մեկ",
+       "start": 55.314,
+       "end": 55.474
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վթար։",
+     "start": 55.514,
+     "end": 55.834,
+     "words": [
+      {
+       "w": "վթար։",
+       "start": 55.514,
+       "end": 55.834
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "50-ին հարցրին «խփվեցին»",
+     "start": 56.594,
+     "end": 58.295,
+     "words": [
+      {
+       "w": "50-ին",
+       "start": 56.594,
+       "end": 57.014
+      },
+      {
+       "w": "հարցրին",
+       "start": 57.054,
+       "end": 57.454
+      },
+      {
+       "w": "«խփվեցին»",
+       "start": 57.694,
+       "end": 58.295
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բառով, 50-ին՝",
+     "start": 58.375,
+     "end": 59.455,
+     "words": [
+      {
+       "w": "բառով,",
+       "start": 58.375,
+       "end": 58.675
+      },
+      {
+       "w": "50-ին՝",
+       "start": 58.955,
+       "end": 59.455
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "«ջախջախվեցին»,",
+     "start": 59.755,
+     "end": 60.676,
+     "words": [
+      {
+       "w": "«ջախջախվեցին»,",
+       "start": 59.755,
+       "end": 60.676
+      }
+     ],
+     "size": 74
+    },
+    {
+     "text": "իսկ 50-ին արագության",
+     "start": 61.036,
+     "end": 62.196,
+     "words": [
+      {
+       "w": "իսկ",
+       "start": 61.036,
+       "end": 61.196
+      },
+      {
+       "w": "50-ին",
+       "start": 61.216,
+       "end": 61.676
+      },
+      {
+       "w": "արագության",
+       "start": 61.756,
+       "end": 62.196
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մասին չհարցրին։",
+     "start": 62.236,
+     "end": 63.176,
+     "words": [
+      {
+       "w": "մասին",
+       "start": 62.236,
+       "end": 62.556
+      },
+      {
+       "w": "չհարցրին։",
+       "start": 62.616,
+       "end": 63.176
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Մեկ շաբաթ անց բոլորին",
+     "start": 64.117,
+     "end": 65.317,
+     "words": [
+      {
+       "w": "Մեկ",
+       "start": 64.117,
+       "end": 64.257
+      },
+      {
+       "w": "շաբաթ",
+       "start": 64.297,
+       "end": 64.577
+      },
+      {
+       "w": "անց",
+       "start": 64.617,
+       "end": 64.757
+      },
+      {
+       "w": "բոլորին",
+       "start": 64.877,
+       "end": 65.317
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հարցրին՝ կոտրված",
+     "start": 65.357,
+     "end": 66.738,
+     "words": [
+      {
+       "w": "հարցրին՝",
+       "start": 65.357,
+       "end": 65.797
+      },
+      {
+       "w": "կոտրված",
+       "start": 66.258,
+       "end": 66.738
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ապակի տեսե՞լ եք։",
+     "start": 66.878,
+     "end": 67.778,
+     "words": [
+      {
+       "w": "ապակի",
+       "start": 66.878,
+       "end": 67.258
+      },
+      {
+       "w": "տեսե՞լ",
+       "start": 67.318,
+       "end": 67.638
+      },
+      {
+       "w": "եք։",
+       "start": 67.678,
+       "end": 67.778
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ապակի չէր եղել։",
+     "start": 68.438,
+     "end": 69.279,
+     "words": [
+      {
+       "w": "Ապակի",
+       "start": 68.438,
+       "end": 68.738
+      },
+      {
+       "w": "չէր",
+       "start": 68.798,
+       "end": 68.979
+      },
+      {
+       "w": "եղել։",
+       "start": 69.019,
+       "end": 69.279
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "«Այո» ասաց չհարցվածներից",
+     "start": 69.979,
+     "end": 71.679,
+     "words": [
+      {
+       "w": "«Այո»",
+       "start": 69.979,
+       "end": 70.179
+      },
+      {
+       "w": "ասաց",
+       "start": 70.379,
+       "end": 70.679
+      },
+      {
+       "w": "չհարցվածներից",
+       "start": 70.839,
+       "end": 71.679
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "6-ը, «խփվեցին» լսածներից 7-ը,",
+     "start": 71.86,
+     "end": 74.521,
+     "words": [
+      {
+       "w": "6-ը,",
+       "start": 71.86,
+       "end": 72.22
+      },
+      {
+       "w": "«խփվեցին»",
+       "start": 72.78,
+       "end": 73.3
+      },
+      {
+       "w": "լսածներից",
+       "start": 73.36,
+       "end": 73.94
+      },
+      {
+       "w": "7-ը,",
+       "start": 74.16,
+       "end": 74.521
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իսկ «ջախջախվեցին»",
+     "start": 74.861,
+     "end": 75.921,
+     "words": [
+      {
+       "w": "իսկ",
+       "start": 74.861,
+       "end": 75.021
+      },
+      {
+       "w": "«ջախջախվեցին»",
+       "start": 75.161,
+       "end": 75.921
+      }
+     ],
+     "size": 76
+    },
+    {
+     "text": "լսածներից՝ 16-ը։",
+     "start": 75.961,
+     "end": 77.422,
+     "words": [
+      {
+       "w": "լսածներից՝",
+       "start": 75.961,
+       "end": 76.541
+      },
+      {
+       "w": "16-ը։",
+       "start": 76.761,
+       "end": 77.422
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Մեկ բառից հետո ապակի",
+     "start": 78.262,
+     "end": 79.502,
+     "words": [
+      {
+       "w": "Մեկ",
+       "start": 78.262,
+       "end": 78.442
+      },
+      {
+       "w": "բառից",
+       "start": 78.502,
+       "end": 78.762
+      },
+      {
+       "w": "հետո",
+       "start": 78.802,
+       "end": 79.002
+      },
+      {
+       "w": "ապակի",
+       "start": 79.142,
+       "end": 79.502
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "«հիշողներն» ավելի շատ էին։",
+     "start": 79.742,
+     "end": 81.303,
+     "words": [
+      {
+       "w": "«հիշողներն»",
+       "start": 79.742,
+       "end": 80.483
+      },
+      {
+       "w": "ավելի",
+       "start": 80.523,
+       "end": 80.803
+      },
+      {
+       "w": "շատ",
+       "start": 80.883,
+       "end": 81.083
+      },
+      {
+       "w": "էին։",
+       "start": 81.123,
+       "end": 81.303
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "two_sources",
+   "text": "Լոֆթուսի ու Փալմերի վարկածով՝ հիշողության մեջ կարող է երկու աղբյուր խառնվել՝ այն, ինչ տեսել ես, և այն, ինչ հետո լսել ես։ Ժամանակի ընթացքում դրանք կարող են ձուլվել, ու դժվար է լինում տարբերել՝ որը որտեղից է։",
+   "screen_small": "Loftus & Palmer, 1974 · վարկած",
+   "visual": "First frame: the three groups with their bars. On «վարկածով» the camera pushes toward the right group and, instead of entering any one head, match-cuts (scale 1 -> 0.3, sfx whoosh mid) to a diagram of the authors' idea drawn as a small cutting room (porthole card, x 90-990, y 400-1150), tagged «վարկած» beside the source line at y 352 for the whole beat: the brain character (the channel mascot redrawn in the paper look: pink body with a few fold lines, dot eyes, a mouth, stick arms, 240 px wide) stands at an editing table with two reels. On «այն, ինչ տեսել ես» the left reel lights up teal, label «տեսածը»: its film runs across the table, frames of the plain crash. On «այն, ինչ հետո լսել ես» the right reel lights up yellow, label «հետո լսածը»: it holds no picture at all, only the word card «ջախջախվեցին» (the question never mentioned glass). On «կարող են ձուլվել» the brain lays the word card on the film like a coloured filter: the frames under it take a yellow tint and their motion lines grow longer, as if the crash had been harder; at the last frame a pink dashed outline of shards appears with a pink question mark over it: an inference the viewer of the film might add, not something anyone supplied. On «դժվար է լինում տարբերել» the tint fades to the same teal as the rest and the brain runs the film through its hands, frame after frame, unsure which frames it tinted; it shrugs, face 'flat'. The question mark over the dashed shards stays to the end of the beat.",
+   "start": 82.543,
+   "end": 95.62,
+   "words": [
+    {
+     "w": "Լոֆթուսի",
+     "start": 82.563,
+     "end": 82.984
+    },
+    {
+     "w": "ու",
+     "start": 83.084,
+     "end": 83.104
+    },
+    {
+     "w": "Փալմերի",
+     "start": 83.164,
+     "end": 83.624
+    },
+    {
+     "w": "վարկածով՝",
+     "start": 83.664,
+     "end": 84.185
+    },
+    {
+     "w": "հիշողության",
+     "start": 84.566,
+     "end": 85.146
+    },
+    {
+     "w": "մեջ",
+     "start": 85.206,
+     "end": 85.327
+    },
+    {
+     "w": "կարող",
+     "start": 85.407,
+     "end": 85.667
+    },
+    {
+     "w": "է",
+     "start": 85.687,
+     "end": 85.707
+    },
+    {
+     "w": "երկու",
+     "start": 85.907,
+     "end": 86.188
+    },
+    {
+     "w": "աղբյուր",
+     "start": 86.288,
+     "end": 86.628
+    },
+    {
+     "w": "խառնվել՝",
+     "start": 86.688,
+     "end": 87.129
+    },
+    {
+     "w": "այն,",
+     "start": 87.69,
+     "end": 87.79
+    },
+    {
+     "w": "ինչ",
+     "start": 87.85,
+     "end": 87.99
+    },
+    {
+     "w": "տեսել",
+     "start": 88.03,
+     "end": 88.351
+    },
+    {
+     "w": "ես,",
+     "start": 88.391,
+     "end": 88.531
+    },
+    {
+     "w": "և",
+     "start": 88.971,
+     "end": 89.051
+    },
+    {
+     "w": "այն,",
+     "start": 89.192,
+     "end": 89.312
+    },
+    {
+     "w": "ինչ",
+     "start": 89.372,
+     "end": 89.492
+    },
+    {
+     "w": "հետո",
+     "start": 89.532,
+     "end": 89.712
+    },
+    {
+     "w": "լսել",
+     "start": 89.792,
+     "end": 90.073
+    },
+    {
+     "w": "ես։",
+     "start": 90.113,
+     "end": 90.213
+    },
+    {
+     "w": "Ժամանակի",
+     "start": 90.734,
+     "end": 91.114
+    },
+    {
+     "w": "ընթացքում",
+     "start": 91.174,
+     "end": 91.595
+    },
+    {
+     "w": "դրանք",
+     "start": 91.635,
+     "end": 91.855
+    },
+    {
+     "w": "կարող",
+     "start": 91.935,
+     "end": 92.196
+    },
+    {
+     "w": "են",
+     "start": 92.196,
+     "end": 92.276
+    },
+    {
+     "w": "ձուլվել,",
+     "start": 92.336,
+     "end": 92.796
+    },
+    {
+     "w": "ու",
+     "start": 92.876,
+     "end": 92.896
+    },
+    {
+     "w": "դժվար",
+     "start": 93.197,
+     "end": 93.557
+    },
+    {
+     "w": "է",
+     "start": 93.597,
+     "end": 93.617
+    },
+    {
+     "w": "լինում",
+     "start": 93.657,
+     "end": 93.898
+    },
+    {
+     "w": "տարբերել՝",
+     "start": 93.978,
+     "end": 94.438
+    },
+    {
+     "w": "որը",
+     "start": 94.659,
+     "end": 94.919
+    },
+    {
+     "w": "որտեղից",
+     "start": 94.959,
+     "end": 95.42
+    },
+    {
+     "w": "է։",
+     "start": 95.5,
+     "end": 95.52
+    }
+   ],
+   "pages": [
+    {
+     "text": "Լոֆթուսի ու Փալմերի",
+     "start": 82.563,
+     "end": 83.624,
+     "words": [
+      {
+       "w": "Լոֆթուսի",
+       "start": 82.563,
+       "end": 82.984
+      },
+      {
+       "w": "ու",
+       "start": 83.084,
+       "end": 83.104
+      },
+      {
+       "w": "Փալմերի",
+       "start": 83.164,
+       "end": 83.624
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վարկածով՝ հիշողության մեջ",
+     "start": 83.664,
+     "end": 85.327,
+     "words": [
+      {
+       "w": "վարկածով՝",
+       "start": 83.664,
+       "end": 84.185
+      },
+      {
+       "w": "հիշողության",
+       "start": 84.566,
+       "end": 85.146
+      },
+      {
+       "w": "մեջ",
+       "start": 85.206,
+       "end": 85.327
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կարող է երկու աղբյուր",
+     "start": 85.407,
+     "end": 86.628,
+     "words": [
+      {
+       "w": "կարող",
+       "start": 85.407,
+       "end": 85.667
+      },
+      {
+       "w": "է",
+       "start": 85.687,
+       "end": 85.707
+      },
+      {
+       "w": "երկու",
+       "start": 85.907,
+       "end": 86.188
+      },
+      {
+       "w": "աղբյուր",
+       "start": 86.288,
+       "end": 86.628
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "խառնվել՝ այն,",
+     "start": 86.688,
+     "end": 87.79,
+     "words": [
+      {
+       "w": "խառնվել՝",
+       "start": 86.688,
+       "end": 87.129
+      },
+      {
+       "w": "այն,",
+       "start": 87.69,
+       "end": 87.79
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ինչ տեսել ես, և այն,",
+     "start": 87.85,
+     "end": 89.312,
+     "words": [
+      {
+       "w": "ինչ",
+       "start": 87.85,
+       "end": 87.99
+      },
+      {
+       "w": "տեսել",
+       "start": 88.03,
+       "end": 88.351
+      },
+      {
+       "w": "ես,",
+       "start": 88.391,
+       "end": 88.531
+      },
+      {
+       "w": "և",
+       "start": 88.971,
+       "end": 89.051
+      },
+      {
+       "w": "այն,",
+       "start": 89.192,
+       "end": 89.312
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ինչ հետո լսել ես։",
+     "start": 89.372,
+     "end": 90.213,
+     "words": [
+      {
+       "w": "ինչ",
+       "start": 89.372,
+       "end": 89.492
+      },
+      {
+       "w": "հետո",
+       "start": 89.532,
+       "end": 89.712
+      },
+      {
+       "w": "լսել",
+       "start": 89.792,
+       "end": 90.073
+      },
+      {
+       "w": "ես։",
+       "start": 90.113,
+       "end": 90.213
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ժամանակի ընթացքում",
+     "start": 90.734,
+     "end": 91.595,
+     "words": [
+      {
+       "w": "Ժամանակի",
+       "start": 90.734,
+       "end": 91.114
+      },
+      {
+       "w": "ընթացքում",
+       "start": 91.174,
+       "end": 91.595
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դրանք կարող են ձուլվել,",
+     "start": 91.635,
+     "end": 92.796,
+     "words": [
+      {
+       "w": "դրանք",
+       "start": 91.635,
+       "end": 91.855
+      },
+      {
+       "w": "կարող",
+       "start": 91.935,
+       "end": 92.196
+      },
+      {
+       "w": "են",
+       "start": 92.196,
+       "end": 92.276
+      },
+      {
+       "w": "ձուլվել,",
+       "start": 92.336,
+       "end": 92.796
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ու դժվար է լինում",
+     "start": 92.876,
+     "end": 93.898,
+     "words": [
+      {
+       "w": "ու",
+       "start": 92.876,
+       "end": 92.896
+      },
+      {
+       "w": "դժվար",
+       "start": 93.197,
+       "end": 93.557
+      },
+      {
+       "w": "է",
+       "start": 93.597,
+       "end": 93.617
+      },
+      {
+       "w": "լինում",
+       "start": 93.657,
+       "end": 93.898
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տարբերել՝ որը որտեղից է։",
+     "start": 93.978,
+     "end": 95.52,
+     "words": [
+      {
+       "w": "տարբերել՝",
+       "start": 93.978,
+       "end": 94.438
+      },
+      {
+       "w": "որը",
+       "start": 94.659,
+       "end": 94.919
+      },
+      {
+       "w": "որտեղից",
+       "start": 94.959,
+       "end": 95.42
+      },
+      {
+       "w": "է։",
+       "start": 95.5,
+       "end": 95.52
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "court",
+   "text": "Դրա համար է հարցի ձևն այդքան կարևոր դատարանում։ Դին Բըրնեթի օրինակով՝ «Պանրի խանութի ո՞ր մասում էր ամբաստանյալը» հարցն արդեն պնդում է, որ նա այնտեղ էր, ու վկան կարող է անկեղծորեն «հիշել»՝ գորգոնզոլայի կողքին։",
+   "screen_small": "Դին Բըրնեթ, «Ապուշ ուղեղը» · հորինված օրինակ",
+   "visual": "First frame: the brain with the film in its hands. The camera pulls back out of the diagram (0.3 -> 1, sfx whoosh mid) and lands in a courtroom: a judge's bench at the top centre with a gavel, a lawyer standing at the left (Person, suit, about 380 px, a sheet in the hand), a witness in a witness box at the right (Person, casual, from the waist up, about 300 px showing), tag «հորինված օրինակ» with the source line at y 352. Over the witness a thought bubble shows a small cheese shop from the street: a striped awning, a window with round cheeses, the door; nobody in the picture: the witness has no memory of seeing the defendant. On «Պանրի խանութի ո՞ր մասում» the lawyer's speech bubble carries the question with the words «ո՞ր մասում» on a yellow chip. On «արդեն պնդում է» the thought bubble's picture swings open like a doll's house: we are inside the shop now (shelves, a counter, labelled cheeses), and a pink dashed figure is already standing inside before the witness has said anything: the question put him there. On «անկեղծորեն «հիշել»» the pink figure drifts along the counter and stops by a wheel with blue veins; its dashes turn solid. On «գորգոնզոլայի կողքին» the witness's mouth goes to 'talk', a speech bubble with the wheel of cheese and a pointing hand pops, and the judge's gavel lifts (sfx thud as it comes down).",
+   "start": 95.74,
+   "end": 109.954,
+   "words": [
+    {
+     "w": "Դրա",
+     "start": 95.8,
+     "end": 96.0
+    },
+    {
+     "w": "համար",
+     "start": 96.06,
+     "end": 96.321
+    },
+    {
+     "w": "է",
+     "start": 96.361,
+     "end": 96.381
+    },
+    {
+     "w": "հարցի",
+     "start": 96.441,
+     "end": 96.741
+    },
+    {
+     "w": "ձևն",
+     "start": 96.801,
+     "end": 97.081
+    },
+    {
+     "w": "այդքան",
+     "start": 97.121,
+     "end": 97.442
+    },
+    {
+     "w": "կարևոր",
+     "start": 97.502,
+     "end": 97.882
+    },
+    {
+     "w": "դատարանում։",
+     "start": 97.942,
+     "end": 98.483
+    },
+    {
+     "w": "Դին",
+     "start": 98.883,
+     "end": 99.043
+    },
+    {
+     "w": "Բըրնեթի",
+     "start": 99.083,
+     "end": 99.464
+    },
+    {
+     "w": "օրինակով՝",
+     "start": 99.524,
+     "end": 100.064
+    },
+    {
+     "w": "«Պանրի",
+     "start": 100.345,
+     "end": 100.665
+    },
+    {
+     "w": "խանութի",
+     "start": 100.725,
+     "end": 101.125
+    },
+    {
+     "w": "ո՞ր",
+     "start": 101.426,
+     "end": 101.626
+    },
+    {
+     "w": "մասում",
+     "start": 101.706,
+     "end": 102.046
+    },
+    {
+     "w": "էր",
+     "start": 102.066,
+     "end": 102.146
+    },
+    {
+     "w": "ամբաստանյալը»",
+     "start": 102.186,
+     "end": 102.907
+    },
+    {
+     "w": "հարցն",
+     "start": 103.147,
+     "end": 103.468
+    },
+    {
+     "w": "արդեն",
+     "start": 103.508,
+     "end": 103.828
+    },
+    {
+     "w": "պնդում",
+     "start": 103.908,
+     "end": 104.248
+    },
+    {
+     "w": "է,",
+     "start": 104.288,
+     "end": 104.308
+    },
+    {
+     "w": "որ",
+     "start": 104.348,
+     "end": 104.489
+    },
+    {
+     "w": "նա",
+     "start": 104.549,
+     "end": 104.649
+    },
+    {
+     "w": "այնտեղ",
+     "start": 104.729,
+     "end": 105.109
+    },
+    {
+     "w": "էր,",
+     "start": 105.129,
+     "end": 105.209
+    },
+    {
+     "w": "ու",
+     "start": 105.59,
+     "end": 105.61
+    },
+    {
+     "w": "վկան",
+     "start": 105.79,
+     "end": 106.05
+    },
+    {
+     "w": "կարող",
+     "start": 106.09,
+     "end": 106.35
+    },
+    {
+     "w": "է",
+     "start": 106.37,
+     "end": 106.39
+    },
+    {
+     "w": "անկեղծորեն",
+     "start": 106.471,
+     "end": 107.071
+    },
+    {
+     "w": "«հիշել»՝",
+     "start": 107.432,
+     "end": 107.872
+    },
+    {
+     "w": "գորգոնզոլայի",
+     "start": 108.593,
+     "end": 109.373
+    },
+    {
+     "w": "կողքին։",
+     "start": 109.433,
+     "end": 109.834
+    }
+   ],
+   "pages": [
+    {
+     "text": "Դրա համար է հարցի",
+     "start": 95.8,
+     "end": 96.741,
+     "words": [
+      {
+       "w": "Դրա",
+       "start": 95.8,
+       "end": 96.0
+      },
+      {
+       "w": "համար",
+       "start": 96.06,
+       "end": 96.321
+      },
+      {
+       "w": "է",
+       "start": 96.361,
+       "end": 96.381
+      },
+      {
+       "w": "հարցի",
+       "start": 96.441,
+       "end": 96.741
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ձևն այդքան կարևոր",
+     "start": 96.801,
+     "end": 97.882,
+     "words": [
+      {
+       "w": "ձևն",
+       "start": 96.801,
+       "end": 97.081
+      },
+      {
+       "w": "այդքան",
+       "start": 97.121,
+       "end": 97.442
+      },
+      {
+       "w": "կարևոր",
+       "start": 97.502,
+       "end": 97.882
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դատարանում։",
+     "start": 97.942,
+     "end": 98.483,
+     "words": [
+      {
+       "w": "դատարանում։",
+       "start": 97.942,
+       "end": 98.483
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Դին Բըրնեթի օրինակով՝",
+     "start": 98.883,
+     "end": 100.064,
+     "words": [
+      {
+       "w": "Դին",
+       "start": 98.883,
+       "end": 99.043
+      },
+      {
+       "w": "Բըրնեթի",
+       "start": 99.083,
+       "end": 99.464
+      },
+      {
+       "w": "օրինակով՝",
+       "start": 99.524,
+       "end": 100.064
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "«Պանրի խանութի",
+     "start": 100.345,
+     "end": 101.125,
+     "words": [
+      {
+       "w": "«Պանրի",
+       "start": 100.345,
+       "end": 100.665
+      },
+      {
+       "w": "խանութի",
+       "start": 100.725,
+       "end": 101.125
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ո՞ր մասում էր ամբաստանյալը»",
+     "start": 101.426,
+     "end": 102.907,
+     "words": [
+      {
+       "w": "ո՞ր",
+       "start": 101.426,
+       "end": 101.626
+      },
+      {
+       "w": "մասում",
+       "start": 101.706,
+       "end": 102.046
+      },
+      {
+       "w": "էր",
+       "start": 102.066,
+       "end": 102.146
+      },
+      {
+       "w": "ամբաստանյալը»",
+       "start": 102.186,
+       "end": 102.907
+      }
+     ],
+     "size": 78
+    },
+    {
+     "text": "հարցն արդեն պնդում է,",
+     "start": 103.147,
+     "end": 104.308,
+     "words": [
+      {
+       "w": "հարցն",
+       "start": 103.147,
+       "end": 103.468
+      },
+      {
+       "w": "արդեն",
+       "start": 103.508,
+       "end": 103.828
+      },
+      {
+       "w": "պնդում",
+       "start": 103.908,
+       "end": 104.248
+      },
+      {
+       "w": "է,",
+       "start": 104.288,
+       "end": 104.308
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որ նա այնտեղ էր,",
+     "start": 104.348,
+     "end": 105.209,
+     "words": [
+      {
+       "w": "որ",
+       "start": 104.348,
+       "end": 104.489
+      },
+      {
+       "w": "նա",
+       "start": 104.549,
+       "end": 104.649
+      },
+      {
+       "w": "այնտեղ",
+       "start": 104.729,
+       "end": 105.109
+      },
+      {
+       "w": "էր,",
+       "start": 105.129,
+       "end": 105.209
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ու վկան կարող է",
+     "start": 105.59,
+     "end": 106.39,
+     "words": [
+      {
+       "w": "ու",
+       "start": 105.59,
+       "end": 105.61
+      },
+      {
+       "w": "վկան",
+       "start": 105.79,
+       "end": 106.05
+      },
+      {
+       "w": "կարող",
+       "start": 106.09,
+       "end": 106.35
+      },
+      {
+       "w": "է",
+       "start": 106.37,
+       "end": 106.39
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "անկեղծորեն «հիշել»՝",
+     "start": 106.471,
+     "end": 107.872,
+     "words": [
+      {
+       "w": "անկեղծորեն",
+       "start": 106.471,
+       "end": 107.071
+      },
+      {
+       "w": "«հիշել»՝",
+       "start": 107.432,
+       "end": 107.872
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "գորգոնզոլայի կողքին։",
+     "start": 108.593,
+     "end": 109.834,
+     "words": [
+      {
+       "w": "գորգոնզոլայի",
+       "start": 108.593,
+       "end": 109.373
+      },
+      {
+       "w": "կողքին։",
+       "start": 109.433,
+       "end": 109.834
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "known",
+   "text": "Սա չի նշանակում, որ վկաներին չի կարելի հավատալ։ Որոշ հետազոտողներ վկայի հիշողությունը համեմատում են հանցանքի վայրից վերցված ապացույցի հետ՝ այն արժեքավոր է, եթե ճիշտ են հավաքել ու չեն աղտոտել հուշող հարցերով։ Բայց առանց հուշումների էլ վկան կարող է սխալվել։",
+   "screen_small": "Wixted, Mickes & Fisher, 2018",
+   "visual": "First frame: the courtroom with the gavel down. On «չի նշանակում» the courtroom dims and the witness's first thought bubble (the plain shop front, nobody there) comes forward. On «հանցանքի վայրից վերցված ապացույցի» the bubble slides into a clear evidence bag with a paper tag (a drawn zip bag, x 150-510, y 520-900); the tag reads «վաղ, առանց հուշող հարցերի». On «ճիշտ են հավաքել» a gloved hand seals the bag carefully (sfx ding, soft). On «չեն աղտոտել հուշող հարցերով» a second bag appears beside it (x 570-930): the same bubble, but two yellow word cards have been pushed into the bag and a pink smear spreads from them over the picture; its tag reads «հուշող հարցերից հետո». No check mark and no cross on either bag: the first is more useful, not guaranteed. On «առանց հուշումների էլ վկան կարող է սխալվել» the picture inside the first, clean bag turns out to be a little out of focus on its own (it was dusk, the witness stood far away: a small moon and a distance arrow appear beside the bag) and a small grey label lands under it: «սխալ դեռ հնարավոր է». Source line at y 352.",
+   "start": 110.074,
+   "end": 125.475,
+   "words": [
+    {
+     "w": "Սա",
+     "start": 110.134,
+     "end": 110.214
+    },
+    {
+     "w": "չի",
+     "start": 110.274,
+     "end": 110.374
+    },
+    {
+     "w": "նշանակում,",
+     "start": 110.394,
+     "end": 110.915
+    },
+    {
+     "w": "որ",
+     "start": 110.955,
+     "end": 111.075
+    },
+    {
+     "w": "վկաներին",
+     "start": 111.135,
+     "end": 111.596
+    },
+    {
+     "w": "չի",
+     "start": 111.636,
+     "end": 111.756
+    },
+    {
+     "w": "կարելի",
+     "start": 111.796,
+     "end": 112.097
+    },
+    {
+     "w": "հավատալ։",
+     "start": 112.137,
+     "end": 112.517
+    },
+    {
+     "w": "Որոշ",
+     "start": 113.218,
+     "end": 113.459
+    },
+    {
+     "w": "հետազոտողներ",
+     "start": 113.479,
+     "end": 114.12
+    },
+    {
+     "w": "վկայի",
+     "start": 114.18,
+     "end": 114.46
+    },
+    {
+     "w": "հիշողությունը",
+     "start": 114.5,
+     "end": 115.061
+    },
+    {
+     "w": "համեմատում",
+     "start": 115.081,
+     "end": 115.521
+    },
+    {
+     "w": "են",
+     "start": 115.561,
+     "end": 115.642
+    },
+    {
+     "w": "հանցանքի",
+     "start": 115.702,
+     "end": 116.182
+    },
+    {
+     "w": "վայրից",
+     "start": 116.242,
+     "end": 116.503
+    },
+    {
+     "w": "վերցված",
+     "start": 116.563,
+     "end": 116.943
+    },
+    {
+     "w": "ապացույցի",
+     "start": 116.983,
+     "end": 117.444
+    },
+    {
+     "w": "հետ՝",
+     "start": 117.484,
+     "end": 117.604
+    },
+    {
+     "w": "այն",
+     "start": 118.305,
+     "end": 118.445
+    },
+    {
+     "w": "արժեքավոր",
+     "start": 118.485,
+     "end": 119.026
+    },
+    {
+     "w": "է,",
+     "start": 119.066,
+     "end": 119.086
+    },
+    {
+     "w": "եթե",
+     "start": 119.247,
+     "end": 119.427
+    },
+    {
+     "w": "ճիշտ",
+     "start": 119.487,
+     "end": 119.787
+    },
+    {
+     "w": "են",
+     "start": 119.827,
+     "end": 119.907
+    },
+    {
+     "w": "հավաքել",
+     "start": 119.927,
+     "end": 120.328
+    },
+    {
+     "w": "ու",
+     "start": 120.709,
+     "end": 120.729
+    },
+    {
+     "w": "չեն",
+     "start": 120.829,
+     "end": 121.009
+    },
+    {
+     "w": "աղտոտել",
+     "start": 121.069,
+     "end": 121.45
+    },
+    {
+     "w": "հուշող",
+     "start": 121.51,
+     "end": 121.87
+    },
+    {
+     "w": "հարցերով։",
+     "start": 121.89,
+     "end": 122.311
+    },
+    {
+     "w": "Բայց",
+     "start": 122.891,
+     "end": 123.052
+    },
+    {
+     "w": "առանց",
+     "start": 123.152,
+     "end": 123.412
+    },
+    {
+     "w": "հուշումների",
+     "start": 123.452,
+     "end": 123.913
+    },
+    {
+     "w": "էլ",
+     "start": 123.953,
+     "end": 124.033
+    },
+    {
+     "w": "վկան",
+     "start": 124.213,
+     "end": 124.514
+    },
+    {
+     "w": "կարող",
+     "start": 124.574,
+     "end": 124.834
+    },
+    {
+     "w": "է",
+     "start": 124.834,
+     "end": 124.854
+    },
+    {
+     "w": "սխալվել։",
+     "start": 124.914,
+     "end": 125.315
+    }
+   ],
+   "pages": [
+    {
+     "text": "Սա չի նշանակում,",
+     "start": 110.134,
+     "end": 110.915,
+     "words": [
+      {
+       "w": "Սա",
+       "start": 110.134,
+       "end": 110.214
+      },
+      {
+       "w": "չի",
+       "start": 110.274,
+       "end": 110.374
+      },
+      {
+       "w": "նշանակում,",
+       "start": 110.394,
+       "end": 110.915
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որ վկաներին չի կարելի",
+     "start": 110.955,
+     "end": 112.097,
+     "words": [
+      {
+       "w": "որ",
+       "start": 110.955,
+       "end": 111.075
+      },
+      {
+       "w": "վկաներին",
+       "start": 111.135,
+       "end": 111.596
+      },
+      {
+       "w": "չի",
+       "start": 111.636,
+       "end": 111.756
+      },
+      {
+       "w": "կարելի",
+       "start": 111.796,
+       "end": 112.097
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հավատալ։",
+     "start": 112.137,
+     "end": 112.517,
+     "words": [
+      {
+       "w": "հավատալ։",
+       "start": 112.137,
+       "end": 112.517
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Որոշ հետազոտողներ",
+     "start": 113.218,
+     "end": 114.12,
+     "words": [
+      {
+       "w": "Որոշ",
+       "start": 113.218,
+       "end": 113.459
+      },
+      {
+       "w": "հետազոտողներ",
+       "start": 113.479,
+       "end": 114.12
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վկայի հիշողությունը",
+     "start": 114.18,
+     "end": 115.061,
+     "words": [
+      {
+       "w": "վկայի",
+       "start": 114.18,
+       "end": 114.46
+      },
+      {
+       "w": "հիշողությունը",
+       "start": 114.5,
+       "end": 115.061
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "համեմատում են հանցանքի",
+     "start": 115.081,
+     "end": 116.182,
+     "words": [
+      {
+       "w": "համեմատում",
+       "start": 115.081,
+       "end": 115.521
+      },
+      {
+       "w": "են",
+       "start": 115.561,
+       "end": 115.642
+      },
+      {
+       "w": "հանցանքի",
+       "start": 115.702,
+       "end": 116.182
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վայրից վերցված ապացույցի հետ՝",
+     "start": 116.242,
+     "end": 117.604,
+     "words": [
+      {
+       "w": "վայրից",
+       "start": 116.242,
+       "end": 116.503
+      },
+      {
+       "w": "վերցված",
+       "start": 116.563,
+       "end": 116.943
+      },
+      {
+       "w": "ապացույցի",
+       "start": 116.983,
+       "end": 117.444
+      },
+      {
+       "w": "հետ՝",
+       "start": 117.484,
+       "end": 117.604
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "այն արժեքավոր է,",
+     "start": 118.305,
+     "end": 119.086,
+     "words": [
+      {
+       "w": "այն",
+       "start": 118.305,
+       "end": 118.445
+      },
+      {
+       "w": "արժեքավոր",
+       "start": 118.485,
+       "end": 119.026
+      },
+      {
+       "w": "է,",
+       "start": 119.066,
+       "end": 119.086
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "եթե ճիշտ են հավաքել",
+     "start": 119.247,
+     "end": 120.328,
+     "words": [
+      {
+       "w": "եթե",
+       "start": 119.247,
+       "end": 119.427
+      },
+      {
+       "w": "ճիշտ",
+       "start": 119.487,
+       "end": 119.787
+      },
+      {
+       "w": "են",
+       "start": 119.827,
+       "end": 119.907
+      },
+      {
+       "w": "հավաքել",
+       "start": 119.927,
+       "end": 120.328
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ու չեն աղտոտել հուշող",
+     "start": 120.709,
+     "end": 121.87,
+     "words": [
+      {
+       "w": "ու",
+       "start": 120.709,
+       "end": 120.729
+      },
+      {
+       "w": "չեն",
+       "start": 120.829,
+       "end": 121.009
+      },
+      {
+       "w": "աղտոտել",
+       "start": 121.069,
+       "end": 121.45
+      },
+      {
+       "w": "հուշող",
+       "start": 121.51,
+       "end": 121.87
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հարցերով։",
+     "start": 121.89,
+     "end": 122.311,
+     "words": [
+      {
+       "w": "հարցերով։",
+       "start": 121.89,
+       "end": 122.311
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Բայց առանց հուշումների էլ",
+     "start": 122.891,
+     "end": 124.033,
+     "words": [
+      {
+       "w": "Բայց",
+       "start": 122.891,
+       "end": 123.052
+      },
+      {
+       "w": "առանց",
+       "start": 123.152,
+       "end": 123.412
+      },
+      {
+       "w": "հուշումների",
+       "start": 123.452,
+       "end": 123.913
+      },
+      {
+       "w": "էլ",
+       "start": 123.953,
+       "end": 124.033
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վկան կարող է սխալվել։",
+     "start": 124.213,
+     "end": 125.315,
+     "words": [
+      {
+       "w": "վկան",
+       "start": 124.213,
+       "end": 124.514
+      },
+      {
+       "w": "կարող",
+       "start": 124.574,
+       "end": 124.834
+      },
+      {
+       "w": "է",
+       "start": 124.834,
+       "end": 124.854
+      },
+      {
+       "w": "սխալվել։",
+       "start": 124.914,
+       "end": 125.315
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "long_pointer",
+   "text": "Իսկ ինչպես մի մարդ վիրահատությունից հետո կորցրեց նոր իրադարձություններ հիշելու ունակությունը, բայց օրեցօր ավելի լավ էր հայելու մեջ նայելով աստղ գծում, տե՛ս երկար տեսանյութում։",
+   "screen": "▶ երկար տեսանյութ",
+   "visual": "First frame: the two evidence bags. Two quick pictures of what the long video has, each about 3 s, on white cards that slide over the scene. Card 1 on «նոր իրադարձություններ հիշելու ունակությունը»: a man at a table meets a doctor; they shake hands; the doctor steps out and in again, and the man greets him as a stranger, the same handshake (tag «նկարազարդում»). Card 2 on «հայելու մեջ նայելով աստղ գծում»: a hand draws a five-pointed star between two outlines while looking only into a small mirror; three sheets side by side, day after day, the wobbly line getting cleaner on each; over the third a speech bubble with a pink question mark (he thinks it is the first time). On «տե՛ս երկար տեսանյութում» both cards shrink to the top and the pill «▶ երկար տեսանյութ» pops in at the centre (x 250-830, y 640-760: yellow rounded card, ink outline, the play triangle drawn as a shape, the words in 56 px), with a small card under it «#2 Հիշողություն · «Ապուշ ուղեղը»» (30 px). The pill breathes (scale 1 -> 1.04 -> 1) through the 1 s pause.",
+   "pause_after": 1,
+   "start": 125.595,
+   "end": 135.778,
+   "words": [
+    {
+     "w": "Իսկ",
+     "start": 125.635,
+     "end": 125.755
+    },
+    {
+     "w": "ինչպես",
+     "start": 125.795,
+     "end": 126.096
+    },
+    {
+     "w": "մի",
+     "start": 126.156,
+     "end": 126.216
+    },
+    {
+     "w": "մարդ",
+     "start": 126.297,
+     "end": 126.557
+    },
+    {
+     "w": "վիրահատությունից",
+     "start": 126.657,
+     "end": 127.359
+    },
+    {
+     "w": "հետո",
+     "start": 127.379,
+     "end": 127.559
+    },
+    {
+     "w": "կորցրեց",
+     "start": 127.64,
+     "end": 128.101
+    },
+    {
+     "w": "նոր",
+     "start": 128.261,
+     "end": 128.421
+    },
+    {
+     "w": "իրադարձություններ",
+     "start": 128.482,
+     "end": 129.283
+    },
+    {
+     "w": "հիշելու",
+     "start": 129.323,
+     "end": 129.664
+    },
+    {
+     "w": "ունակությունը,",
+     "start": 129.784,
+     "end": 130.386
+    },
+    {
+     "w": "բայց",
+     "start": 130.747,
+     "end": 130.907
+    },
+    {
+     "w": "օրեցօր",
+     "start": 131.027,
+     "end": 131.408
+    },
+    {
+     "w": "ավելի",
+     "start": 131.568,
+     "end": 131.849
+    },
+    {
+     "w": "լավ",
+     "start": 131.889,
+     "end": 132.05
+    },
+    {
+     "w": "էր",
+     "start": 132.07,
+     "end": 132.15
+    },
+    {
+     "w": "հայելու",
+     "start": 132.21,
+     "end": 132.511
+    },
+    {
+     "w": "մեջ",
+     "start": 132.571,
+     "end": 132.711
+    },
+    {
+     "w": "նայելով",
+     "start": 132.791,
+     "end": 133.132
+    },
+    {
+     "w": "աստղ",
+     "start": 133.292,
+     "end": 133.633
+    },
+    {
+     "w": "գծում,",
+     "start": 133.693,
+     "end": 133.994
+    },
+    {
+     "w": "տե՛ս",
+     "start": 134.335,
+     "end": 134.535
+    },
+    {
+     "w": "երկար",
+     "start": 134.776,
+     "end": 135.117
+    },
+    {
+     "w": "տեսանյութում։",
+     "start": 135.157,
+     "end": 135.698
+    }
+   ],
+   "pages": [
+    {
+     "text": "Իսկ ինչպես մի մարդ",
+     "start": 125.635,
+     "end": 126.557,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 125.635,
+       "end": 125.755
+      },
+      {
+       "w": "ինչպես",
+       "start": 125.795,
+       "end": 126.096
+      },
+      {
+       "w": "մի",
+       "start": 126.156,
+       "end": 126.216
+      },
+      {
+       "w": "մարդ",
+       "start": 126.297,
+       "end": 126.557
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վիրահատությունից",
+     "start": 126.657,
+     "end": 127.359,
+     "words": [
+      {
+       "w": "վիրահատությունից",
+       "start": 126.657,
+       "end": 127.359
+      }
+     ],
+     "size": 68
+    },
+    {
+     "text": "հետո կորցրեց նոր",
+     "start": 127.379,
+     "end": 128.421,
+     "words": [
+      {
+       "w": "հետո",
+       "start": 127.379,
+       "end": 127.559
+      },
+      {
+       "w": "կորցրեց",
+       "start": 127.64,
+       "end": 128.101
+      },
+      {
+       "w": "նոր",
+       "start": 128.261,
+       "end": 128.421
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իրադարձություններ",
+     "start": 128.482,
+     "end": 129.283,
+     "words": [
+      {
+       "w": "իրադարձություններ",
+       "start": 128.482,
+       "end": 129.283
+      }
+     ],
+     "size": 66
+    },
+    {
+     "text": "հիշելու ունակությունը,",
+     "start": 129.323,
+     "end": 130.386,
+     "words": [
+      {
+       "w": "հիշելու",
+       "start": 129.323,
+       "end": 129.664
+      },
+      {
+       "w": "ունակությունը,",
+       "start": 129.784,
+       "end": 130.386
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բայց օրեցօր ավելի լավ էր",
+     "start": 130.747,
+     "end": 132.15,
+     "words": [
+      {
+       "w": "բայց",
+       "start": 130.747,
+       "end": 130.907
+      },
+      {
+       "w": "օրեցօր",
+       "start": 131.027,
+       "end": 131.408
+      },
+      {
+       "w": "ավելի",
+       "start": 131.568,
+       "end": 131.849
+      },
+      {
+       "w": "լավ",
+       "start": 131.889,
+       "end": 132.05
+      },
+      {
+       "w": "էր",
+       "start": 132.07,
+       "end": 132.15
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հայելու մեջ նայելով աստղ",
+     "start": 132.21,
+     "end": 133.633,
+     "words": [
+      {
+       "w": "հայելու",
+       "start": 132.21,
+       "end": 132.511
+      },
+      {
+       "w": "մեջ",
+       "start": 132.571,
+       "end": 132.711
+      },
+      {
+       "w": "նայելով",
+       "start": 132.791,
+       "end": 133.132
+      },
+      {
+       "w": "աստղ",
+       "start": 133.292,
+       "end": 133.633
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "գծում, տե՛ս երկար",
+     "start": 133.693,
+     "end": 135.117,
+     "words": [
+      {
+       "w": "գծում,",
+       "start": 133.693,
+       "end": 133.994
+      },
+      {
+       "w": "տե՛ս",
+       "start": 134.335,
+       "end": 134.535
+      },
+      {
+       "w": "երկար",
+       "start": 134.776,
+       "end": 135.117
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տեսանյութում։",
+     "start": 135.157,
+     "end": 135.698,
+     "words": [
+      {
+       "w": "տեսանյութում։",
+       "start": 135.157,
+       "end": 135.698
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "takeaway",
+   "text": "Հիշողությունդ տեսագրություն չէ։ Վերհիշելիս մանրամասները կարող են նորից հավաքվել, ու հարցի բառն էլ կարող է փոխել այն, ինչ պատմում ես։",
+   "screen": "Հիշողությունդ տեսագրություն չէ։ Հարցի բառն էլ կարող է փոխել այն, ինչ պատմում ես",
+   "visual": "First frame: the pill, which slides off to the top right. The crossing from frame 0, seen from above, the two cars stopped in the middle, the witness on the pavement. On «տեսագրություն չէ» a small video-camera icon over the witness's head gets a drawn pink cross. On «կարող են նորից հավաքվել» the picture of the crash in a thought bubble over the witness comes apart into six film frames and reassembles (a quick shuffle). On «հարցի բառն էլ» the yellow card «ջախջախվեցին» floats down from the title zone and slips between two of the frames; on «փոխել այն, ինչ պատմում ես» a speech bubble grows from the witness with the reassembled strip inside it, one frame tinted yellow, and a small pink question mark where glass might or might not be. The screen line writes in at y 185-340 in two lines (60 px): «Հիշողությունդ տեսագրություն չէ։» and «Հարցի բառն էլ կարող է փոխել այն, ինչ պատմում ես» (the second on the yellow highlighter, on two rows if needed). Last frame holds still. After the end card starts (T.end_card + 0.2) the bubble fades, the cars roll back a car's length to where they stood at frame 0 and the screen line crossfades to the hook title: the loop lands on frame 0.",
+   "start": 136.898,
+   "end": 145.627,
+   "words": [
+    {
+     "w": "Հիշողությունդ",
+     "start": 136.918,
+     "end": 137.639
+    },
+    {
+     "w": "տեսագրություն",
+     "start": 137.779,
+     "end": 138.42
+    },
+    {
+     "w": "չէ։",
+     "start": 138.48,
+     "end": 138.58
+    },
+    {
+     "w": "Վերհիշելիս",
+     "start": 139.381,
+     "end": 139.941
+    },
+    {
+     "w": "մանրամասները",
+     "start": 140.001,
+     "end": 140.742
+    },
+    {
+     "w": "կարող",
+     "start": 140.822,
+     "end": 141.082
+    },
+    {
+     "w": "են",
+     "start": 141.102,
+     "end": 141.182
+    },
+    {
+     "w": "նորից",
+     "start": 141.283,
+     "end": 141.603
+    },
+    {
+     "w": "հավաքվել,",
+     "start": 141.663,
+     "end": 142.103
+    },
+    {
+     "w": "ու",
+     "start": 142.704,
+     "end": 142.724
+    },
+    {
+     "w": "հարցի",
+     "start": 142.844,
+     "end": 143.184
+    },
+    {
+     "w": "բառն",
+     "start": 143.285,
+     "end": 143.525
+    },
+    {
+     "w": "էլ",
+     "start": 143.545,
+     "end": 143.625
+    },
+    {
+     "w": "կարող",
+     "start": 143.665,
+     "end": 143.925
+    },
+    {
+     "w": "է",
+     "start": 143.945,
+     "end": 143.965
+    },
+    {
+     "w": "փոխել",
+     "start": 144.005,
+     "end": 144.346
+    },
+    {
+     "w": "այն,",
+     "start": 144.486,
+     "end": 144.666
+    },
+    {
+     "w": "ինչ",
+     "start": 144.786,
+     "end": 144.926
+    },
+    {
+     "w": "պատմում",
+     "start": 144.986,
+     "end": 145.347
+    },
+    {
+     "w": "ես։",
+     "start": 145.367,
+     "end": 145.487
+    }
+   ],
+   "pages": [
+    {
+     "text": "Հիշողությունդ տեսագրություն",
+     "start": 136.918,
+     "end": 138.42,
+     "words": [
+      {
+       "w": "Հիշողությունդ",
+       "start": 136.918,
+       "end": 137.639
+      },
+      {
+       "w": "տեսագրություն",
+       "start": 137.779,
+       "end": 138.42
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "չէ։",
+     "start": 138.48,
+     "end": 138.58,
+     "words": [
+      {
+       "w": "չէ։",
+       "start": 138.48,
+       "end": 138.58
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Վերհիշելիս մանրամասները",
+     "start": 139.381,
+     "end": 140.742,
+     "words": [
+      {
+       "w": "Վերհիշելիս",
+       "start": 139.381,
+       "end": 139.941
+      },
+      {
+       "w": "մանրամասները",
+       "start": 140.001,
+       "end": 140.742
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կարող են նորից հավաքվել,",
+     "start": 140.822,
+     "end": 142.103,
+     "words": [
+      {
+       "w": "կարող",
+       "start": 140.822,
+       "end": 141.082
+      },
+      {
+       "w": "են",
+       "start": 141.102,
+       "end": 141.182
+      },
+      {
+       "w": "նորից",
+       "start": 141.283,
+       "end": 141.603
+      },
+      {
+       "w": "հավաքվել,",
+       "start": 141.663,
+       "end": 142.103
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ու հարցի բառն էլ",
+     "start": 142.704,
+     "end": 143.625,
+     "words": [
+      {
+       "w": "ու",
+       "start": 142.704,
+       "end": 142.724
+      },
+      {
+       "w": "հարցի",
+       "start": 142.844,
+       "end": 143.184
+      },
+      {
+       "w": "բառն",
+       "start": 143.285,
+       "end": 143.525
+      },
+      {
+       "w": "էլ",
+       "start": 143.545,
+       "end": 143.625
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կարող է փոխել այն,",
+     "start": 143.665,
+     "end": 144.666,
+     "words": [
+      {
+       "w": "կարող",
+       "start": 143.665,
+       "end": 143.925
+      },
+      {
+       "w": "է",
+       "start": 143.945,
+       "end": 143.965
+      },
+      {
+       "w": "փոխել",
+       "start": 144.005,
+       "end": 144.346
+      },
+      {
+       "w": "այն,",
+       "start": 144.486,
+       "end": 144.666
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ինչ պատմում ես։",
+     "start": 144.786,
+     "end": 145.487,
+     "words": [
+      {
+       "w": "ինչ",
+       "start": 144.786,
+       "end": 144.926
+      },
+      {
+       "w": "պատմում",
+       "start": 144.986,
+       "end": 145.347
+      },
+      {
+       "w": "ես։",
+       "start": 145.367,
+       "end": 145.487
+      }
+     ],
+     "size": 80
+    }
+   ]
+  }
+ ],
+ "duration": 145.747,
+ "warnings": {
+  "short_pages": []
+ },
+ "build": {
+  "id": "20261207-165101-a33465e2",
+  "script_sha": "924b07a631a544ade3e98b1deda56826b3971fbac2b300c111b386384c6594ca",
+  "manifest_sha": "c3651f2dba11125f85b4ff70966242f4546686e2dc5d0d4890e8b32da5cec79f",
+  "audio_sha": "a33465e20efc907c9793944a4bd3da275368badcd71cfd45d8f3599386a60ddb",
+  "loudness": {
+   "target_lufs": -17.0,
+   "limit_dbfs": -1.0,
+   "gains_db": {
+    "hook": 0.4,
+    "word": 0.5,
+    "speed": 0.5,
+    "only_number": -0.4,
+    "glass": 0.9,
+    "two_sources": -0.1,
+    "court": 2.1,
+    "known": 0.2,
+    "long_pointer": -1.1,
+    "takeaway": -0.4
+   }
+  },
+  "aligned": {
+   "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
+   "at": "2026-12-07T16:53:38"
+  }
+ }
+}

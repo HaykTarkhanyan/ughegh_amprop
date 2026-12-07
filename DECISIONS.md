@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 47. Manim renders go to a GCE render box while agents animate in parallel (revisits #46 for previews)
+
+- **Date / status:** 2026-12-07, active (revisits #46: previews no longer always on the laptop)
+- **Decision:** While two or more animation agents work, a c2d-highcpu-16 VM on the trial account (`rbox-*`, bucket `gs://ughegh-render-313180/rbox/`) renders their Manim jobs, up to 8 at once. `manim/lock.py` sends every `uv run manim ... scenes/<short>.py` to it through `manim/remote/remote_render.py` while `manim/.rbox` exists; the VM runs `remote/rbox_server.py` from `remote/rbox_startup.sh`, self-deletes after at most 6 h and powers off after 45 idle minutes. Cue-only runs, timelines and Remotion drafts stay local under the lock.
+- **Why:** Hayk, seeing both agents "waiting on ... render" for 2 h 33 min: "why so long? any chance something is stuck?", then Q25 "Build a GCP render box". Nothing was stuck: one render ran (406 s of CPU in 6 min) and six jobs waited for the single local lock, with the laptop already at 85% CPU (i7-1165G7, 4 cores) and 3.9 GB of 15.6 GB RAM free, so a second local slot would risk a freeze. Live price on 2026-12-07 (Cloud Billing catalog, EMEA): C2D core $0.032551/h, RAM $0.004359/GiB-h, so the VM costs $0.66/h of trial credit.
+- **Alternatives rejected:** two local render slots (CPU already at 85%); leaving the single lock (the queue held agents for most of an afternoon); SSH-based remote rendering (gcloud ssh on Windows needs PuTTY keys; the bucket as a queue needs no SSH).
+- **What would change this:** the trial credit ending (19 Feb 2027) or its balance; box overhead per render (upload, polling, download) eating most of the gain for short renders; renders behaving differently on Linux than on the laptop.
+
 ## 46. Manim Shorts: previews and drafts on the laptop, finals of approved Shorts on a GCP VM
 
 - **Date / status:** 2026-12-06, active

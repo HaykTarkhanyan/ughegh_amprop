@@ -86,13 +86,15 @@ def main() -> int:
                 say(f"still rendering {job_id}, {time.time() - t0:.0f} s")
                 last_note = time.time()
             time.sleep(4)
-        gs("cp", f"{root}/results/{job_id}.done", str(tmp / "done.json"))
-        done = json.loads((tmp / "done.json").read_text(encoding="utf-8"))
-        r = gs("cp", f"{root}/results/{job_id}.log", str(tmp / "job.log"), check=False)
-        if r.returncode == 0:
-            print((tmp / "job.log").read_text(encoding="utf-8", errors="replace"), flush=True)
-        if gs("cp", f"{root}/results/{job_id}.tar.gz", str(tmp / "result.tar.gz"), check=False).returncode == 0:
-            with tarfile.open(tmp / "result.tar.gz") as tf:
+        # one download for the done marker, the log and the result archive (each gcloud call costs seconds here)
+        res = tmp / "res"
+        res.mkdir()
+        gs("cp", f"{root}/results/{job_id}.*", str(res))
+        done = json.loads((res / f"{job_id}.done").read_text(encoding="utf-8"))
+        if (res / f"{job_id}.log").exists():
+            print((res / f"{job_id}.log").read_text(encoding="utf-8", errors="replace"), flush=True)
+        if (res / f"{job_id}.tar.gz").exists():
+            with tarfile.open(res / f"{job_id}.tar.gz") as tf:
                 names = tf.getnames()
                 tf.extractall(REPO, filter="data")
             for n in names:

@@ -67,5 +67,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="SleepParalysis" component={ManimShort} durationInFrames={MANIM_SHORTS.sleep_paralysis.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "sleep_paralysis" as const }} />
     <Composition id="HypnicJerk" component={ManimShort} durationInFrames={MANIM_SHORTS.hypnic_jerk.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "hypnic_jerk" as const }} />
     <Composition id="FearTwoRoads" component={ManimShort} durationInFrames={MANIM_SHORTS.fear_two_roads.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "fear_two_roads" as const }} />
+    <Composition id="MemDoorway" component={ManimShort} durationInFrames={MANIM_SHORTS.mem_doorway.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "mem_doorway" as const }} />
+    <Composition id="MemFaceName" component={ManimShort} durationInFrames={MANIM_SHORTS.mem_face_name.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "mem_face_name" as const }} />
+    <Composition id="MemFairShare" component={ManimShort} durationInFrames={MANIM_SHORTS.mem_fair_share.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "mem_fair_share" as const }} />
+    <Composition id="MemCrashWord" component={ManimShort} durationInFrames={MANIM_SHORTS.mem_crash_word.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "mem_crash_word" as const }} />
   </>
 );

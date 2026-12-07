@@ -1,0 +1,4212 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "layout": "portrait_v2",
+ "narrator": "gemini-tts",
+ "voice": "Sadaltager",
+ "model": "gemini-3.8-flash-tts",
+ "audio": "narration_20261207-153511-fcf1cd4f.wav",
+ "beats": [
+  {
+   "key": "hook",
+   "text": "Մտնում ես խոհանոց ու քարանում՝ ինչի՞ համար էի եկել։ Հոգեբանները կասկածում են դռանը։",
+   "screen_small": "վարկած · Radvansky & Copeland, 2006",
+   "visual": "Frame 0 (thumbnail): hook title at y 185-340 in the label font (Glazz has no question mark): line 1 «Ինչի՞ համար» (ink), line 2 «էի եկել» on a yellow highlighter bar. Source line «վարկած · Radvansky & Copeland, 2006» at y 352 from frame 0, so the door claim is tagged as a hypothesis from the first frame. Main zone y 400-1150: a flat cut open from the side like a doll's house, floor line at y 1120. Left room (x 60-500): a sofa, a floor lamp, a low table with a sheet of paper. A wall at x 500-580 with an open doorway (the frame in teal, 6 px, the door leaf swung open into the kitchen). Right room, the kitchen (x 580-1020): a fridge, a counter with a jazzve on a small stove, one drawer with a round knob. A Person (characters.py, casual, about 420 px tall) stands one step inside the kitchen, pose 'think', face 'surprised'. Over the head a thought bubble (white card, x 600-1000, y 410-640): a dashed grey outline of a pair of scissors and a pink question mark. Moves: the beat opens on the last step of a walk, on «քարանում» the person stops dead (the lifted foot lands, the body rocks 6 px forward and back), on «ինչի՞ համար» the question mark pops (ease_out_back) and the dashed scissors blink once. On «կասկածում են դռանը» the teal door frame behind the person flashes twice, a drawn magnifying glass slides in over the frame from the top left, and the door leaf swings 10 degrees and back, as if caught. Teal is the door (the boundary) in this video, yellow the thing to remember, pink whatever pushes it out. No camera move, no sound.",
+   "start": 0.0,
+   "end": 6.874,
+   "words": [
+    {
+     "w": "Մտնում",
+     "start": 0.02,
+     "end": 0.321
+    },
+    {
+     "w": "ես",
+     "start": 0.361,
+     "end": 0.461
+    },
+    {
+     "w": "խոհանոց",
+     "start": 0.501,
+     "end": 1.002
+    },
+    {
+     "w": "ու",
+     "start": 1.182,
+     "end": 1.202
+    },
+    {
+     "w": "քարանում՝",
+     "start": 1.343,
+     "end": 1.884
+    },
+    {
+     "w": "ինչի՞",
+     "start": 2.365,
+     "end": 2.685
+    },
+    {
+     "w": "համար",
+     "start": 2.746,
+     "end": 3.066
+    },
+    {
+     "w": "էի",
+     "start": 3.106,
+     "end": 3.247
+    },
+    {
+     "w": "եկել։",
+     "start": 3.367,
+     "end": 3.868
+    },
+    {
+     "w": "Հոգեբանները",
+     "start": 4.67,
+     "end": 5.271
+    },
+    {
+     "w": "կասկածում",
+     "start": 5.351,
+     "end": 5.872
+    },
+    {
+     "w": "են",
+     "start": 5.912,
+     "end": 6.012
+    },
+    {
+     "w": "դռանը։",
+     "start": 6.313,
+     "end": 6.754
+    }
+   ],
+   "pages": [
+    {
+     "text": "Մտնում ես խոհանոց",
+     "start": 0.02,
+     "end": 1.002,
+     "words": [
+      {
+       "w": "Մտնում",
+       "start": 0.02,
+       "end": 0.321
+      },
+      {
+       "w": "ես",
+       "start": 0.361,
+       "end": 0.461
+      },
+      {
+       "w": "խոհանոց",
+       "start": 0.501,
+       "end": 1.002
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ու քարանում՝",
+     "start": 1.182,
+     "end": 1.884,
+     "words": [
+      {
+       "w": "ու",
+       "start": 1.182,
+       "end": 1.202
+      },
+      {
+       "w": "քարանում՝",
+       "start": 1.343,
+       "end": 1.884
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ինչի՞ համար էի եկել։",
+     "start": 2.365,
+     "end": 3.868,
+     "words": [
+      {
+       "w": "ինչի՞",
+       "start": 2.365,
+       "end": 2.685
+      },
+      {
+       "w": "համար",
+       "start": 2.746,
+       "end": 3.066
+      },
+      {
+       "w": "էի",
+       "start": 3.106,
+       "end": 3.247
+      },
+      {
+       "w": "եկել։",
+       "start": 3.367,
+       "end": 3.868
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հոգեբանները կասկածում են",
+     "start": 4.67,
+     "end": 6.012,
+     "words": [
+      {
+       "w": "Հոգեբանները",
+       "start": 4.67,
+       "end": 5.271
+      },
+      {
+       "w": "կասկածում",
+       "start": 5.351,
+       "end": 5.872
+      },
+      {
+       "w": "են",
+       "start": 5.912,
+       "end": 6.012
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դռանը։",
+     "start": 6.313,
+     "end": 6.754,
+     "words": [
+      {
+       "w": "դռանը։",
+       "start": 6.313,
+       "end": 6.754
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "walk",
+   "text": "Նստած ես սենյակում, ու քեզ մկրատ է պետք։ Վեր ես կենում, գնում ես խոհանոց, իսկ ճանապարհին հեռախոսդ ծլնգում է։ Հասար խոհանոց, իսկ գլխումդ այլևս մկրատ չկա։",
+   "visual": "First frame: the same flat, the story rewound: the person sits on the sofa in the left room with the sheet of paper in both hands (a dashed cut line across it), the magnifier and the title gone, the thought bubble empty. On «մկրատ է պետք» a pair of scissors (yellow handles, ink blades, 150 px) pops into the bubble, solid, and snips twice. On «Վեր ես կենում» the person stands up (sitting pose to 'stand', the paper stays on the sofa). On «գնում ես խոհանոց» they walk right (walk cycle, 1.6 s to the doorway) and the camera pans with them: the whole flat slides 160 px to the left; the bubble with the scissors trails over the head like a balloon on a string, bobbing with the steps. On «հեռախոսդ ծլնգում է» the phone in the trouser pocket lights pink and a pink chat bubble with three dots (90 px) shoots up from it and bumps into the thought bubble (sfx pop): the scissors wobble. The person pulls the phone out and looks down at it while still walking, and in that pose crosses the doorway: the teal frame passes over them. On «Հասար խոհանոց» they stand in the kitchen, the phone goes back into the pocket; the thought bubble now holds the pink chat bubble, and the scissors have slipped out of it: they lie as a fading dashed outline on the far side of the doorway. On «մկրատ չկա» pose 'shrug', face 'worried', a small pink question mark over the bubble. The camera holds on the kitchen.",
+   "start": 6.994,
+   "end": 17.631,
+   "words": [
+    {
+     "w": "Նստած",
+     "start": 7.014,
+     "end": 7.355
+    },
+    {
+     "w": "ես",
+     "start": 7.375,
+     "end": 7.455
+    },
+    {
+     "w": "սենյակում,",
+     "start": 7.515,
+     "end": 7.936
+    },
+    {
+     "w": "ու",
+     "start": 7.996,
+     "end": 8.016
+    },
+    {
+     "w": "քեզ",
+     "start": 8.056,
+     "end": 8.236
+    },
+    {
+     "w": "մկրատ",
+     "start": 8.336,
+     "end": 8.697
+    },
+    {
+     "w": "է",
+     "start": 8.737,
+     "end": 8.757
+    },
+    {
+     "w": "պետք։",
+     "start": 8.837,
+     "end": 9.057
+    },
+    {
+     "w": "Վեր",
+     "start": 9.738,
+     "end": 9.919
+    },
+    {
+     "w": "ես",
+     "start": 9.959,
+     "end": 10.039
+    },
+    {
+     "w": "կենում,",
+     "start": 10.099,
+     "end": 10.359
+    },
+    {
+     "w": "գնում",
+     "start": 10.7,
+     "end": 10.94
+    },
+    {
+     "w": "ես",
+     "start": 10.98,
+     "end": 11.081
+    },
+    {
+     "w": "խոհանոց,",
+     "start": 11.141,
+     "end": 11.601
+    },
+    {
+     "w": "իսկ",
+     "start": 11.962,
+     "end": 12.102
+    },
+    {
+     "w": "ճանապարհին",
+     "start": 12.122,
+     "end": 12.623
+    },
+    {
+     "w": "հեռախոսդ",
+     "start": 12.663,
+     "end": 13.184
+    },
+    {
+     "w": "ծլնգում",
+     "start": 13.224,
+     "end": 13.665
+    },
+    {
+     "w": "է։",
+     "start": 13.705,
+     "end": 13.725
+    },
+    {
+     "w": "Հասար",
+     "start": 14.646,
+     "end": 14.967
+    },
+    {
+     "w": "խոհանոց,",
+     "start": 15.007,
+     "end": 15.448
+    },
+    {
+     "w": "իսկ",
+     "start": 15.728,
+     "end": 15.888
+    },
+    {
+     "w": "գլխումդ",
+     "start": 15.928,
+     "end": 16.309
+    },
+    {
+     "w": "այլևս",
+     "start": 16.349,
+     "end": 16.689
+    },
+    {
+     "w": "մկրատ",
+     "start": 16.75,
+     "end": 17.11
+    },
+    {
+     "w": "չկա։",
+     "start": 17.23,
+     "end": 17.491
+    }
+   ],
+   "pages": [
+    {
+     "text": "Նստած ես սենյակում,",
+     "start": 7.014,
+     "end": 7.936,
+     "words": [
+      {
+       "w": "Նստած",
+       "start": 7.014,
+       "end": 7.355
+      },
+      {
+       "w": "ես",
+       "start": 7.375,
+       "end": 7.455
+      },
+      {
+       "w": "սենյակում,",
+       "start": 7.515,
+       "end": 7.936
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ու քեզ մկրատ է",
+     "start": 7.996,
+     "end": 8.757,
+     "words": [
+      {
+       "w": "ու",
+       "start": 7.996,
+       "end": 8.016
+      },
+      {
+       "w": "քեզ",
+       "start": 8.056,
+       "end": 8.236
+      },
+      {
+       "w": "մկրատ",
+       "start": 8.336,
+       "end": 8.697
+      },
+      {
+       "w": "է",
+       "start": 8.737,
+       "end": 8.757
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "պետք։",
+     "start": 8.837,
+     "end": 9.057,
+     "words": [
+      {
+       "w": "պետք։",
+       "start": 8.837,
+       "end": 9.057
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Վեր ես կենում,",
+     "start": 9.738,
+     "end": 10.359,
+     "words": [
+      {
+       "w": "Վեր",
+       "start": 9.738,
+       "end": 9.919
+      },
+      {
+       "w": "ես",
+       "start": 9.959,
+       "end": 10.039
+      },
+      {
+       "w": "կենում,",
+       "start": 10.099,
+       "end": 10.359
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "գնում ես խոհանոց,",
+     "start": 10.7,
+     "end": 11.601,
+     "words": [
+      {
+       "w": "գնում",
+       "start": 10.7,
+       "end": 10.94
+      },
+      {
+       "w": "ես",
+       "start": 10.98,
+       "end": 11.081
+      },
+      {
+       "w": "խոհանոց,",
+       "start": 11.141,
+       "end": 11.601
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իսկ ճանապարհին",
+     "start": 11.962,
+     "end": 12.623,
+     "words": [
+      {
+       "w": "իսկ",
+       "start": 11.962,
+       "end": 12.102
+      },
+      {
+       "w": "ճանապարհին",
+       "start": 12.122,
+       "end": 12.623
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հեռախոսդ ծլնգում է։",
+     "start": 12.663,
+     "end": 13.725,
+     "words": [
+      {
+       "w": "հեռախոսդ",
+       "start": 12.663,
+       "end": 13.184
+      },
+      {
+       "w": "ծլնգում",
+       "start": 13.224,
+       "end": 13.665
+      },
+      {
+       "w": "է։",
+       "start": 13.705,
+       "end": 13.725
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հասար խոհանոց,",
+     "start": 14.646,
+     "end": 15.448,
+     "words": [
+      {
+       "w": "Հասար",
+       "start": 14.646,
+       "end": 14.967
+      },
+      {
+       "w": "խոհանոց,",
+       "start": 15.007,
+       "end": 15.448
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իսկ գլխումդ այլևս մկրատ",
+     "start": 15.728,
+     "end": 17.11,
+     "words": [
+      {
+       "w": "իսկ",
+       "start": 15.728,
+       "end": 15.888
+      },
+      {
+       "w": "գլխումդ",
+       "start": 15.928,
+       "end": 16.309
+      },
+      {
+       "w": "այլևս",
+       "start": 16.349,
+       "end": 16.689
+      },
+      {
+       "w": "մկրատ",
+       "start": 16.75,
+       "end": 17.11
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "չկա։",
+     "start": 17.23,
+     "end": 17.491,
+     "words": [
+      {
+       "w": "չկա։",
+       "start": 17.23,
+       "end": 17.491
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "shelf",
+   "text": "Դին Բըրնեթի բացատրությամբ՝ մեղավորը կարճաժամկետ հիշողությունն է։ Այնտեղ է այն, ինչի մասին հենց հիմա մտածում ես, և այնտեղ քիչ բան է տեղավորվում՝ փորձերում երիտասարդները միաժամանակ պահում են մոտ 3-ից 5 իմաստալից բան։ Բըրնեթն այն համեմատում է կապուչինոյի փրփուրի վրա գրած ցուցակի հետ՝ մի պահ երևում է, հետո չկա։ Հնարավոր է՝ հեռախոսի ծլնգոցը նոր միտք բերեց, և մկրատը դուրս մնաց։",
+   "screen": "կարճաժամկետ հիշողություն՝ մոտ 3-5 բան",
+   "screen_small": "Դին Բըրնեթ, «Ապուշ ուղեղը» · Cowan, 2010՝ 3-5 միավոր, երիտասարդներ",
+   "visual": "First frame: the shrugging person in the kitchen. On «Դին Բըրնեթի բացատրությամբ» the camera pushes into the head (frame scale 1 -> 0.25 in 0.6 s, sfx whoosh mid) and at the peak match-cuts to the room inside the head: a round cream room (porthole card, x 90-990, y 400-1150). The brain character (the channel mascot redrawn in the paper look: pink body with a few fold lines, dot eyes, a mouth, stick arms and legs, 280 px wide, feet at y 1100, x 300) stands beside a short open wall shelf without partitions (white card, x 430-960, y 560-700): the things on it are not in fixed slots. On «կարճաժամկետ հիշողությունն է» the screen line «կարճաժամկետ հիշողություն» writes in over the shelf (48 px) and the source line shows at y 352. On «հենց հիմա մտածում ես» four things hop onto the shelf one by one, left to right: the yellow scissors, a music note, a bread loaf, a small calendar leaf; each lands with a soft bounce (sfx pluck1, pluck2, pluck3, pluck4, rising). On «քիչ բան է տեղավորվում» the shelf's right end slides in and out a little, so that it is now three things wide, now five: the limit is approximate. On «մոտ 3-ից 5» a bracket draws under the shelf with the words «մոտ 3-5 բան» (72 px, on the yellow highlighter) and a small tag under it «նայած ինչ ու ում համար»; the brain tries to squeeze two more things (a sock, a key) onto the end and they slide off. On «կապուչինոյի փրփուրի» the camera slides down to a cappuccino cup seen from above on a saucer (cup 360 px wide, centre (540, 900), foam cream-white): the brain leans over and writes «մկրատ» in the foam with a stirrer, letter by letter. On «մի պահ երևում է» the word holds for half a second; on «հետո չկա» the letters blur, swirl a quarter turn and melt into the foam (1.2 s), tag «համեմատությունը՝ գրքից» under the cup. On «Հնարավոր է» the camera slides back up to the shelf and a tag «հնարավոր բացատրություն» sits beside it: the pink chat bubble flies in from the right and settles on the crowded shelf, the brain's eyes go to it, and the scissors, no longer looked at, thin out into the dashed grey outline and fade (no shove, no sound: attention moved, the thing was lost). On «դուրս մնաց» the brain looks back at the empty spot, face 'surprised'.",
+   "start": 17.752,
+   "end": 43.722,
+   "words": [
+    {
+     "w": "Դին",
+     "start": 17.832,
+     "end": 17.992
+    },
+    {
+     "w": "Բըրնեթի",
+     "start": 18.072,
+     "end": 18.512
+    },
+    {
+     "w": "բացատրությամբ՝",
+     "start": 18.572,
+     "end": 19.253
+    },
+    {
+     "w": "մեղավորը",
+     "start": 19.453,
+     "end": 19.913
+    },
+    {
+     "w": "կարճաժամկետ",
+     "start": 20.053,
+     "end": 20.773
+    },
+    {
+     "w": "հիշողությունն",
+     "start": 20.793,
+     "end": 21.433
+    },
+    {
+     "w": "է։",
+     "start": 21.473,
+     "end": 21.493
+    },
+    {
+     "w": "Այնտեղ",
+     "start": 22.114,
+     "end": 22.454
+    },
+    {
+     "w": "է",
+     "start": 22.454,
+     "end": 22.474
+    },
+    {
+     "w": "այն,",
+     "start": 22.554,
+     "end": 22.734
+    },
+    {
+     "w": "ինչի",
+     "start": 22.914,
+     "end": 23.154
+    },
+    {
+     "w": "մասին",
+     "start": 23.254,
+     "end": 23.594
+    },
+    {
+     "w": "հենց",
+     "start": 23.674,
+     "end": 23.894
+    },
+    {
+     "w": "հիմա",
+     "start": 23.954,
+     "end": 24.134
+    },
+    {
+     "w": "մտածում",
+     "start": 24.194,
+     "end": 24.635
+    },
+    {
+     "w": "ես,",
+     "start": 24.675,
+     "end": 24.775
+    },
+    {
+     "w": "և",
+     "start": 25.275,
+     "end": 25.355
+    },
+    {
+     "w": "այնտեղ",
+     "start": 25.395,
+     "end": 25.715
+    },
+    {
+     "w": "քիչ",
+     "start": 25.895,
+     "end": 26.175
+    },
+    {
+     "w": "բան",
+     "start": 26.235,
+     "end": 26.395
+    },
+    {
+     "w": "է",
+     "start": 26.435,
+     "end": 26.455
+    },
+    {
+     "w": "տեղավորվում՝",
+     "start": 26.495,
+     "end": 27.036
+    },
+    {
+     "w": "փորձերում",
+     "start": 27.536,
+     "end": 27.976
+    },
+    {
+     "w": "երիտասարդները",
+     "start": 28.016,
+     "end": 28.776
+    },
+    {
+     "w": "միաժամանակ",
+     "start": 28.816,
+     "end": 29.396
+    },
+    {
+     "w": "պահում",
+     "start": 29.477,
+     "end": 29.737
+    },
+    {
+     "w": "են",
+     "start": 29.757,
+     "end": 29.857
+    },
+    {
+     "w": "մոտ",
+     "start": 29.917,
+     "end": 30.077
+    },
+    {
+     "w": "3-ից",
+     "start": 30.297,
+     "end": 30.797
+    },
+    {
+     "w": "5",
+     "start": 30.937,
+     "end": 31.197
+    },
+    {
+     "w": "իմաստալից",
+     "start": 31.377,
+     "end": 31.917
+    },
+    {
+     "w": "բան։",
+     "start": 31.997,
+     "end": 32.158
+    },
+    {
+     "w": "Բըրնեթն",
+     "start": 32.918,
+     "end": 33.318
+    },
+    {
+     "w": "այն",
+     "start": 33.338,
+     "end": 33.458
+    },
+    {
+     "w": "համեմատում",
+     "start": 33.498,
+     "end": 33.958
+    },
+    {
+     "w": "է",
+     "start": 33.998,
+     "end": 34.018
+    },
+    {
+     "w": "կապուչինոյի",
+     "start": 34.098,
+     "end": 34.659
+    },
+    {
+     "w": "փրփուրի",
+     "start": 34.719,
+     "end": 35.119
+    },
+    {
+     "w": "վրա",
+     "start": 35.159,
+     "end": 35.319
+    },
+    {
+     "w": "գրած",
+     "start": 35.379,
+     "end": 35.639
+    },
+    {
+     "w": "ցուցակի",
+     "start": 35.719,
+     "end": 36.199
+    },
+    {
+     "w": "հետ՝",
+     "start": 36.279,
+     "end": 36.459
+    },
+    {
+     "w": "մի",
+     "start": 37.019,
+     "end": 37.099
+    },
+    {
+     "w": "պահ",
+     "start": 37.199,
+     "end": 37.38
+    },
+    {
+     "w": "երևում",
+     "start": 37.44,
+     "end": 37.84
+    },
+    {
+     "w": "է,",
+     "start": 37.88,
+     "end": 37.9
+    },
+    {
+     "w": "հետո",
+     "start": 38.22,
+     "end": 38.44
+    },
+    {
+     "w": "չկա։",
+     "start": 38.52,
+     "end": 38.72
+    },
+    {
+     "w": "Հնարավոր",
+     "start": 39.8,
+     "end": 40.201
+    },
+    {
+     "w": "է՝",
+     "start": 40.221,
+     "end": 40.241
+    },
+    {
+     "w": "հեռախոսի",
+     "start": 40.281,
+     "end": 40.741
+    },
+    {
+     "w": "ծլնգոցը",
+     "start": 40.801,
+     "end": 41.301
+    },
+    {
+     "w": "նոր",
+     "start": 41.421,
+     "end": 41.581
+    },
+    {
+     "w": "միտք",
+     "start": 41.681,
+     "end": 41.901
+    },
+    {
+     "w": "բերեց,",
+     "start": 41.961,
+     "end": 42.201
+    },
+    {
+     "w": "և",
+     "start": 42.301,
+     "end": 42.381
+    },
+    {
+     "w": "մկրատը",
+     "start": 42.602,
+     "end": 43.022
+    },
+    {
+     "w": "դուրս",
+     "start": 43.082,
+     "end": 43.262
+    },
+    {
+     "w": "մնաց։",
+     "start": 43.322,
+     "end": 43.582
+    }
+   ],
+   "pages": [
+    {
+     "text": "Դին Բըրնեթի",
+     "start": 17.832,
+     "end": 18.512,
+     "words": [
+      {
+       "w": "Դին",
+       "start": 17.832,
+       "end": 17.992
+      },
+      {
+       "w": "Բըրնեթի",
+       "start": 18.072,
+       "end": 18.512
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բացատրությամբ՝",
+     "start": 18.572,
+     "end": 19.253,
+     "words": [
+      {
+       "w": "բացատրությամբ՝",
+       "start": 18.572,
+       "end": 19.253
+      }
+     ],
+     "size": 76
+    },
+    {
+     "text": "մեղավորը կարճաժամկետ",
+     "start": 19.453,
+     "end": 20.773,
+     "words": [
+      {
+       "w": "մեղավորը",
+       "start": 19.453,
+       "end": 19.913
+      },
+      {
+       "w": "կարճաժամկետ",
+       "start": 20.053,
+       "end": 20.773
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հիշողությունն է։",
+     "start": 20.793,
+     "end": 21.493,
+     "words": [
+      {
+       "w": "հիշողությունն",
+       "start": 20.793,
+       "end": 21.433
+      },
+      {
+       "w": "է։",
+       "start": 21.473,
+       "end": 21.493
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Այնտեղ է այն,",
+     "start": 22.114,
+     "end": 22.734,
+     "words": [
+      {
+       "w": "Այնտեղ",
+       "start": 22.114,
+       "end": 22.454
+      },
+      {
+       "w": "է",
+       "start": 22.454,
+       "end": 22.474
+      },
+      {
+       "w": "այն,",
+       "start": 22.554,
+       "end": 22.734
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ինչի մասին հենց հիմա",
+     "start": 22.914,
+     "end": 24.134,
+     "words": [
+      {
+       "w": "ինչի",
+       "start": 22.914,
+       "end": 23.154
+      },
+      {
+       "w": "մասին",
+       "start": 23.254,
+       "end": 23.594
+      },
+      {
+       "w": "հենց",
+       "start": 23.674,
+       "end": 23.894
+      },
+      {
+       "w": "հիմա",
+       "start": 23.954,
+       "end": 24.134
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մտածում ես,",
+     "start": 24.194,
+     "end": 24.775,
+     "words": [
+      {
+       "w": "մտածում",
+       "start": 24.194,
+       "end": 24.635
+      },
+      {
+       "w": "ես,",
+       "start": 24.675,
+       "end": 24.775
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "և այնտեղ քիչ բան է",
+     "start": 25.275,
+     "end": 26.455,
+     "words": [
+      {
+       "w": "և",
+       "start": 25.275,
+       "end": 25.355
+      },
+      {
+       "w": "այնտեղ",
+       "start": 25.395,
+       "end": 25.715
+      },
+      {
+       "w": "քիչ",
+       "start": 25.895,
+       "end": 26.175
+      },
+      {
+       "w": "բան",
+       "start": 26.235,
+       "end": 26.395
+      },
+      {
+       "w": "է",
+       "start": 26.435,
+       "end": 26.455
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տեղավորվում՝ փորձերում",
+     "start": 26.495,
+     "end": 27.976,
+     "words": [
+      {
+       "w": "տեղավորվում՝",
+       "start": 26.495,
+       "end": 27.036
+      },
+      {
+       "w": "փորձերում",
+       "start": 27.536,
+       "end": 27.976
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երիտասարդները",
+     "start": 28.016,
+     "end": 28.776,
+     "words": [
+      {
+       "w": "երիտասարդները",
+       "start": 28.016,
+       "end": 28.776
+      }
+     ],
+     "size": 76
+    },
+    {
+     "text": "միաժամանակ պահում են մոտ",
+     "start": 28.816,
+     "end": 30.077,
+     "words": [
+      {
+       "w": "միաժամանակ",
+       "start": 28.816,
+       "end": 29.396
+      },
+      {
+       "w": "պահում",
+       "start": 29.477,
+       "end": 29.737
+      },
+      {
+       "w": "են",
+       "start": 29.757,
+       "end": 29.857
+      },
+      {
+       "w": "մոտ",
+       "start": 29.917,
+       "end": 30.077
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "3-ից 5 իմաստալից",
+     "start": 30.297,
+     "end": 31.917,
+     "words": [
+      {
+       "w": "3-ից",
+       "start": 30.297,
+       "end": 30.797
+      },
+      {
+       "w": "5",
+       "start": 30.937,
+       "end": 31.197
+      },
+      {
+       "w": "իմաստալից",
+       "start": 31.377,
+       "end": 31.917
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բան։",
+     "start": 31.997,
+     "end": 32.158,
+     "words": [
+      {
+       "w": "բան։",
+       "start": 31.997,
+       "end": 32.158
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Բըրնեթն այն համեմատում է",
+     "start": 32.918,
+     "end": 34.018,
+     "words": [
+      {
+       "w": "Բըրնեթն",
+       "start": 32.918,
+       "end": 33.318
+      },
+      {
+       "w": "այն",
+       "start": 33.338,
+       "end": 33.458
+      },
+      {
+       "w": "համեմատում",
+       "start": 33.498,
+       "end": 33.958
+      },
+      {
+       "w": "է",
+       "start": 33.998,
+       "end": 34.018
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կապուչինոյի փրփուրի վրա",
+     "start": 34.098,
+     "end": 35.319,
+     "words": [
+      {
+       "w": "կապուչինոյի",
+       "start": 34.098,
+       "end": 34.659
+      },
+      {
+       "w": "փրփուրի",
+       "start": 34.719,
+       "end": 35.119
+      },
+      {
+       "w": "վրա",
+       "start": 35.159,
+       "end": 35.319
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "գրած ցուցակի հետ՝",
+     "start": 35.379,
+     "end": 36.459,
+     "words": [
+      {
+       "w": "գրած",
+       "start": 35.379,
+       "end": 35.639
+      },
+      {
+       "w": "ցուցակի",
+       "start": 35.719,
+       "end": 36.199
+      },
+      {
+       "w": "հետ՝",
+       "start": 36.279,
+       "end": 36.459
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մի պահ երևում է,",
+     "start": 37.019,
+     "end": 37.9,
+     "words": [
+      {
+       "w": "մի",
+       "start": 37.019,
+       "end": 37.099
+      },
+      {
+       "w": "պահ",
+       "start": 37.199,
+       "end": 37.38
+      },
+      {
+       "w": "երևում",
+       "start": 37.44,
+       "end": 37.84
+      },
+      {
+       "w": "է,",
+       "start": 37.88,
+       "end": 37.9
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հետո չկա։ Հնարավոր է՝",
+     "start": 38.22,
+     "end": 40.241,
+     "words": [
+      {
+       "w": "հետո",
+       "start": 38.22,
+       "end": 38.44
+      },
+      {
+       "w": "չկա։",
+       "start": 38.52,
+       "end": 38.72
+      },
+      {
+       "w": "Հնարավոր",
+       "start": 39.8,
+       "end": 40.201
+      },
+      {
+       "w": "է՝",
+       "start": 40.221,
+       "end": 40.241
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հեռախոսի ծլնգոցը նոր",
+     "start": 40.281,
+     "end": 41.581,
+     "words": [
+      {
+       "w": "հեռախոսի",
+       "start": 40.281,
+       "end": 40.741
+      },
+      {
+       "w": "ծլնգոցը",
+       "start": 40.801,
+       "end": 41.301
+      },
+      {
+       "w": "նոր",
+       "start": 41.421,
+       "end": 41.581
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "միտք բերեց,",
+     "start": 41.681,
+     "end": 42.201,
+     "words": [
+      {
+       "w": "միտք",
+       "start": 41.681,
+       "end": 41.901
+      },
+      {
+       "w": "բերեց,",
+       "start": 41.961,
+       "end": 42.201
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "և մկրատը դուրս մնաց։",
+     "start": 42.301,
+     "end": 43.582,
+     "words": [
+      {
+       "w": "և",
+       "start": 42.301,
+       "end": 42.381
+      },
+      {
+       "w": "մկրատը",
+       "start": 42.602,
+       "end": 43.022
+      },
+      {
+       "w": "դուրս",
+       "start": 43.082,
+       "end": 43.262
+      },
+      {
+       "w": "մնաց։",
+       "start": 43.322,
+       "end": 43.582
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "door",
+   "text": "Իսկ դո՞ւռն ինչ կապ ունի։ Ամերիկացի հոգեբանները 60 ուսանողի խնդրեցին 6 գունավոր առարկա դնել տուփի մեջ ու տանել հաջորդ սեղանի մոտ՝ մեկ նույն սենյակում, մեկ էլ դռնով՝ հարևան սենյակ։ Այնտեղ նրանք 2 րոպե թվաբանական խնդիրներ էին լուծում, հետո պատասխանում, օրինակ՝ կարմիր խորանարդը տուփում կա՞ր։ Տուփում եղած առարկաների մասին հարցերում նրանք նույն սենյակում սխալվում էին դեպքերի 23 տոկոսում, իսկ դռնով անցնելուց հետո՝ 28 տոկոսում։",
+   "screen_small": "Radvansky, Krawietz & Tamplin, 2011 · փորձ 2՝ 60 մարդ",
+   "visual": "The showcase, part 1: the experiment as it was run. First frame: the brain at the shelf. On «դո՞ւռն ինչ կապ ունի» the camera pulls back out of the head (0.25 -> 1, sfx whoosh mid) and lands in the laboratory, drawn as a floor plan seen from above (x 100-980, y 420-1000), tag «սխեմա» (the real laboratory had three rooms and six test places): a long room with two tables and, through a doorway in its right wall (the frame in teal), a second room with one table. The source line shows at y 352 and a counter «60 ուսանող» at the top left. One participant seen from above (a Head 70 px with shoulders) stands at the first table. On «6 գունավոր առարկա» the table's cover lifts and six small blocks show in a row: a cube, a ball, a disc, a wedge, a cross and a cylinder, each in its own tint (the paper's shapes; colours limited to the palette plus ink and white). On «դնել տուփի մեջ» they drop into a box one by one and a lid goes on. On «նույն սենյակում» the participant carries the box along a dashed path to the second table of the same room, footprints behind; a small label «նույն սենյակ» on the path. On «դռնով՝ հարևան սենյակ» the scene resets (the same person, a new set of six blocks: every participant did both) and this time the path leads through the teal doorway to the table in the next room, the frame flashing as they pass; label «դռնով»; no distances are drawn or compared. On «2 րոպե թվաբանական խնդիրներ» the participant sits at the table with a laptop: a sum with three-digit numbers scrolls on its screen and a small timer ring fills (label «2 րոպե»). On «կարմիր խորանարդը տուփում կա՞ր» a question card pops over the laptop, «կարմիր խորանարդ» with two buttons «այո» and «ոչ», then two more cards flick by. On «23 տոկոսում» a bar grows at the right under the heading «սխալներ» (teal, label «նույն սենյակ՝ 23%», 56 px); on «28 տոկոսում» a second, slightly longer bar grows beside it (the extra length pink, label «դռնից հետո՝ 28%»; sfx ding). The two bars are drawn to scale: the difference is five points, visible but small, and both bars are far from zero: people forgot plenty without any door.",
+   "start": 43.842,
+   "end": 71.568,
+   "words": [
+    {
+     "w": "Իսկ",
+     "start": 43.882,
+     "end": 44.082
+    },
+    {
+     "w": "դո՞ւռն",
+     "start": 44.322,
+     "end": 44.602
+    },
+    {
+     "w": "ինչ",
+     "start": 44.622,
+     "end": 44.782
+    },
+    {
+     "w": "կապ",
+     "start": 44.842,
+     "end": 45.022
+    },
+    {
+     "w": "ունի։",
+     "start": 45.062,
+     "end": 45.222
+    },
+    {
+     "w": "Ամերիկացի",
+     "start": 46.363,
+     "end": 46.823
+    },
+    {
+     "w": "հոգեբանները",
+     "start": 46.883,
+     "end": 47.463
+    },
+    {
+     "w": "60",
+     "start": 47.543,
+     "end": 47.863
+    },
+    {
+     "w": "ուսանողի",
+     "start": 47.903,
+     "end": 48.283
+    },
+    {
+     "w": "խնդրեցին",
+     "start": 48.343,
+     "end": 48.903
+    },
+    {
+     "w": "6",
+     "start": 49.143,
+     "end": 49.363
+    },
+    {
+     "w": "գունավոր",
+     "start": 49.423,
+     "end": 49.803
+    },
+    {
+     "w": "առարկա",
+     "start": 49.943,
+     "end": 50.303
+    },
+    {
+     "w": "դնել",
+     "start": 50.403,
+     "end": 50.663
+    },
+    {
+     "w": "տուփի",
+     "start": 50.743,
+     "end": 50.964
+    },
+    {
+     "w": "մեջ",
+     "start": 51.044,
+     "end": 51.184
+    },
+    {
+     "w": "ու",
+     "start": 51.564,
+     "end": 51.584
+    },
+    {
+     "w": "տանել",
+     "start": 51.664,
+     "end": 51.944
+    },
+    {
+     "w": "հաջորդ",
+     "start": 52.024,
+     "end": 52.324
+    },
+    {
+     "w": "սեղանի",
+     "start": 52.324,
+     "end": 52.644
+    },
+    {
+     "w": "մոտ՝",
+     "start": 52.664,
+     "end": 52.804
+    },
+    {
+     "w": "մեկ",
+     "start": 53.124,
+     "end": 53.284
+    },
+    {
+     "w": "նույն",
+     "start": 53.404,
+     "end": 53.544
+    },
+    {
+     "w": "սենյակում,",
+     "start": 53.584,
+     "end": 54.004
+    },
+    {
+     "w": "մեկ",
+     "start": 54.224,
+     "end": 54.364
+    },
+    {
+     "w": "էլ",
+     "start": 54.404,
+     "end": 54.484
+    },
+    {
+     "w": "դռնով՝",
+     "start": 54.664,
+     "end": 55.024
+    },
+    {
+     "w": "հարևան",
+     "start": 55.164,
+     "end": 55.505
+    },
+    {
+     "w": "սենյակ։",
+     "start": 55.565,
+     "end": 55.865
+    },
+    {
+     "w": "Այնտեղ",
+     "start": 56.865,
+     "end": 57.085
+    },
+    {
+     "w": "նրանք",
+     "start": 57.145,
+     "end": 57.345
+    },
+    {
+     "w": "2",
+     "start": 57.385,
+     "end": 57.585
+    },
+    {
+     "w": "րոպե",
+     "start": 57.605,
+     "end": 57.805
+    },
+    {
+     "w": "թվաբանական",
+     "start": 57.845,
+     "end": 58.405
+    },
+    {
+     "w": "խնդիրներ",
+     "start": 58.445,
+     "end": 58.885
+    },
+    {
+     "w": "էին",
+     "start": 58.925,
+     "end": 59.085
+    },
+    {
+     "w": "լուծում,",
+     "start": 59.125,
+     "end": 59.425
+    },
+    {
+     "w": "հետո",
+     "start": 59.645,
+     "end": 59.825
+    },
+    {
+     "w": "պատասխանում,",
+     "start": 59.865,
+     "end": 60.386
+    },
+    {
+     "w": "օրինակ՝",
+     "start": 60.666,
+     "end": 60.946
+    },
+    {
+     "w": "կարմիր",
+     "start": 61.226,
+     "end": 61.566
+    },
+    {
+     "w": "խորանարդը",
+     "start": 61.606,
+     "end": 62.126
+    },
+    {
+     "w": "տուփում",
+     "start": 62.206,
+     "end": 62.486
+    },
+    {
+     "w": "կա՞ր։",
+     "start": 62.546,
+     "end": 62.686
+    },
+    {
+     "w": "Տուփում",
+     "start": 63.746,
+     "end": 64.046
+    },
+    {
+     "w": "եղած",
+     "start": 64.106,
+     "end": 64.386
+    },
+    {
+     "w": "առարկաների",
+     "start": 64.466,
+     "end": 64.987
+    },
+    {
+     "w": "մասին",
+     "start": 65.027,
+     "end": 65.307
+    },
+    {
+     "w": "հարցերում",
+     "start": 65.347,
+     "end": 65.747
+    },
+    {
+     "w": "նրանք",
+     "start": 65.787,
+     "end": 66.007
+    },
+    {
+     "w": "նույն",
+     "start": 66.087,
+     "end": 66.267
+    },
+    {
+     "w": "սենյակում",
+     "start": 66.307,
+     "end": 66.707
+    },
+    {
+     "w": "սխալվում",
+     "start": 66.747,
+     "end": 67.127
+    },
+    {
+     "w": "էին",
+     "start": 67.147,
+     "end": 67.267
+    },
+    {
+     "w": "դեպքերի",
+     "start": 67.307,
+     "end": 67.647
+    },
+    {
+     "w": "23",
+     "start": 67.907,
+     "end": 68.347
+    },
+    {
+     "w": "տոկոսում,",
+     "start": 68.387,
+     "end": 68.787
+    },
+    {
+     "w": "իսկ",
+     "start": 69.107,
+     "end": 69.268
+    },
+    {
+     "w": "դռնով",
+     "start": 69.428,
+     "end": 69.748
+    },
+    {
+     "w": "անցնելուց",
+     "start": 69.788,
+     "end": 70.188
+    },
+    {
+     "w": "հետո՝",
+     "start": 70.228,
+     "end": 70.388
+    },
+    {
+     "w": "28",
+     "start": 70.628,
+     "end": 70.988
+    },
+    {
+     "w": "տոկոսում։",
+     "start": 71.048,
+     "end": 71.448
+    }
+   ],
+   "pages": [
+    {
+     "text": "Իսկ դո՞ւռն ինչ կապ",
+     "start": 43.882,
+     "end": 45.022,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 43.882,
+       "end": 44.082
+      },
+      {
+       "w": "դո՞ւռն",
+       "start": 44.322,
+       "end": 44.602
+      },
+      {
+       "w": "ինչ",
+       "start": 44.622,
+       "end": 44.782
+      },
+      {
+       "w": "կապ",
+       "start": 44.842,
+       "end": 45.022
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ունի։",
+     "start": 45.062,
+     "end": 45.222,
+     "words": [
+      {
+       "w": "ունի։",
+       "start": 45.062,
+       "end": 45.222
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ամերիկացի հոգեբանները 60",
+     "start": 46.363,
+     "end": 47.863,
+     "words": [
+      {
+       "w": "Ամերիկացի",
+       "start": 46.363,
+       "end": 46.823
+      },
+      {
+       "w": "հոգեբանները",
+       "start": 46.883,
+       "end": 47.463
+      },
+      {
+       "w": "60",
+       "start": 47.543,
+       "end": 47.863
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ուսանողի խնդրեցին 6",
+     "start": 47.903,
+     "end": 49.363,
+     "words": [
+      {
+       "w": "ուսանողի",
+       "start": 47.903,
+       "end": 48.283
+      },
+      {
+       "w": "խնդրեցին",
+       "start": 48.343,
+       "end": 48.903
+      },
+      {
+       "w": "6",
+       "start": 49.143,
+       "end": 49.363
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "գունավոր առարկա դնել",
+     "start": 49.423,
+     "end": 50.663,
+     "words": [
+      {
+       "w": "գունավոր",
+       "start": 49.423,
+       "end": 49.803
+      },
+      {
+       "w": "առարկա",
+       "start": 49.943,
+       "end": 50.303
+      },
+      {
+       "w": "դնել",
+       "start": 50.403,
+       "end": 50.663
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տուփի մեջ ու տանել",
+     "start": 50.743,
+     "end": 51.944,
+     "words": [
+      {
+       "w": "տուփի",
+       "start": 50.743,
+       "end": 50.964
+      },
+      {
+       "w": "մեջ",
+       "start": 51.044,
+       "end": 51.184
+      },
+      {
+       "w": "ու",
+       "start": 51.564,
+       "end": 51.584
+      },
+      {
+       "w": "տանել",
+       "start": 51.664,
+       "end": 51.944
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հաջորդ սեղանի մոտ՝",
+     "start": 52.024,
+     "end": 52.804,
+     "words": [
+      {
+       "w": "հաջորդ",
+       "start": 52.024,
+       "end": 52.324
+      },
+      {
+       "w": "սեղանի",
+       "start": 52.324,
+       "end": 52.644
+      },
+      {
+       "w": "մոտ՝",
+       "start": 52.664,
+       "end": 52.804
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մեկ նույն սենյակում,",
+     "start": 53.124,
+     "end": 54.004,
+     "words": [
+      {
+       "w": "մեկ",
+       "start": 53.124,
+       "end": 53.284
+      },
+      {
+       "w": "նույն",
+       "start": 53.404,
+       "end": 53.544
+      },
+      {
+       "w": "սենյակում,",
+       "start": 53.584,
+       "end": 54.004
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մեկ էլ դռնով՝",
+     "start": 54.224,
+     "end": 55.024,
+     "words": [
+      {
+       "w": "մեկ",
+       "start": 54.224,
+       "end": 54.364
+      },
+      {
+       "w": "էլ",
+       "start": 54.404,
+       "end": 54.484
+      },
+      {
+       "w": "դռնով՝",
+       "start": 54.664,
+       "end": 55.024
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հարևան սենյակ։",
+     "start": 55.164,
+     "end": 55.865,
+     "words": [
+      {
+       "w": "հարևան",
+       "start": 55.164,
+       "end": 55.505
+      },
+      {
+       "w": "սենյակ։",
+       "start": 55.565,
+       "end": 55.865
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Այնտեղ նրանք 2 րոպե",
+     "start": 56.865,
+     "end": 57.805,
+     "words": [
+      {
+       "w": "Այնտեղ",
+       "start": 56.865,
+       "end": 57.085
+      },
+      {
+       "w": "նրանք",
+       "start": 57.145,
+       "end": 57.345
+      },
+      {
+       "w": "2",
+       "start": 57.385,
+       "end": 57.585
+      },
+      {
+       "w": "րոպե",
+       "start": 57.605,
+       "end": 57.805
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "թվաբանական խնդիրներ էին",
+     "start": 57.845,
+     "end": 59.085,
+     "words": [
+      {
+       "w": "թվաբանական",
+       "start": 57.845,
+       "end": 58.405
+      },
+      {
+       "w": "խնդիրներ",
+       "start": 58.445,
+       "end": 58.885
+      },
+      {
+       "w": "էին",
+       "start": 58.925,
+       "end": 59.085
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "լուծում, հետո պատասխանում,",
+     "start": 59.125,
+     "end": 60.386,
+     "words": [
+      {
+       "w": "լուծում,",
+       "start": 59.125,
+       "end": 59.425
+      },
+      {
+       "w": "հետո",
+       "start": 59.645,
+       "end": 59.825
+      },
+      {
+       "w": "պատասխանում,",
+       "start": 59.865,
+       "end": 60.386
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "օրինակ՝ կարմիր խորանարդը",
+     "start": 60.666,
+     "end": 62.126,
+     "words": [
+      {
+       "w": "օրինակ՝",
+       "start": 60.666,
+       "end": 60.946
+      },
+      {
+       "w": "կարմիր",
+       "start": 61.226,
+       "end": 61.566
+      },
+      {
+       "w": "խորանարդը",
+       "start": 61.606,
+       "end": 62.126
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տուփում կա՞ր։",
+     "start": 62.206,
+     "end": 62.686,
+     "words": [
+      {
+       "w": "տուփում",
+       "start": 62.206,
+       "end": 62.486
+      },
+      {
+       "w": "կա՞ր։",
+       "start": 62.546,
+       "end": 62.686
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Տուփում եղած առարկաների",
+     "start": 63.746,
+     "end": 64.987,
+     "words": [
+      {
+       "w": "Տուփում",
+       "start": 63.746,
+       "end": 64.046
+      },
+      {
+       "w": "եղած",
+       "start": 64.106,
+       "end": 64.386
+      },
+      {
+       "w": "առարկաների",
+       "start": 64.466,
+       "end": 64.987
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մասին հարցերում",
+     "start": 65.027,
+     "end": 65.747,
+     "words": [
+      {
+       "w": "մասին",
+       "start": 65.027,
+       "end": 65.307
+      },
+      {
+       "w": "հարցերում",
+       "start": 65.347,
+       "end": 65.747
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "նրանք նույն սենյակում",
+     "start": 65.787,
+     "end": 66.707,
+     "words": [
+      {
+       "w": "նրանք",
+       "start": 65.787,
+       "end": 66.007
+      },
+      {
+       "w": "նույն",
+       "start": 66.087,
+       "end": 66.267
+      },
+      {
+       "w": "սենյակում",
+       "start": 66.307,
+       "end": 66.707
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "սխալվում էին դեպքերի 23",
+     "start": 66.747,
+     "end": 68.347,
+     "words": [
+      {
+       "w": "սխալվում",
+       "start": 66.747,
+       "end": 67.127
+      },
+      {
+       "w": "էին",
+       "start": 67.147,
+       "end": 67.267
+      },
+      {
+       "w": "դեպքերի",
+       "start": 67.307,
+       "end": 67.647
+      },
+      {
+       "w": "23",
+       "start": 67.907,
+       "end": 68.347
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տոկոսում, իսկ դռնով",
+     "start": 68.387,
+     "end": 69.748,
+     "words": [
+      {
+       "w": "տոկոսում,",
+       "start": 68.387,
+       "end": 68.787
+      },
+      {
+       "w": "իսկ",
+       "start": 69.107,
+       "end": 69.268
+      },
+      {
+       "w": "դռնով",
+       "start": 69.428,
+       "end": 69.748
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "անցնելուց հետո՝",
+     "start": 69.788,
+     "end": 70.388,
+     "words": [
+      {
+       "w": "անցնելուց",
+       "start": 69.788,
+       "end": 70.188
+      },
+      {
+       "w": "հետո՝",
+       "start": 70.228,
+       "end": 70.388
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "28 տոկոսում։",
+     "start": 70.628,
+     "end": 71.448,
+     "words": [
+      {
+       "w": "28",
+       "start": 70.628,
+       "end": 70.988
+      },
+      {
+       "w": "տոկոսում։",
+       "start": 71.048,
+       "end": 71.448
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "episodes",
+   "text": "Հետազոտողների վարկածով՝ ուղեղն օրը բաժանում է դրվագների, ինչպես սերիալը, և դուռը կարող է դրվագի սահման լինել։ Շեմն անցար, և նախորդ դրվագի մանրամասներն ավելի դժվար են գտնվում՝ մկրատն էլ հետը։",
+   "screen": "վարկած՝ դուռը դրվագի սահման է",
+   "screen_small": "Radvansky et al., 2011՝ event boundary · վարկած",
+   "visual": "The showcase, part 2: the same objects become the proposed explanation, tagged «վարկած» from its first frame (the tag sits beside the source line at y 352 for the whole beat). First frame: the floor plan with its two bars. On «բաժանում է դրվագների» the bars fade and the plan turns into a film strip: its two rooms stretch into two frames of a strip that runs across the screen (x 0-1080, y 560-900, sprocket holes along both edges), the left frame holding the living room of the flat in small (sofa, lamp, the scissors in a thought bubble), the right frame the kitchen. On «ինչպես սերիալը» the strip rolls half a frame to the left and back, and small labels «դրվագ 1» and «դրվագ 2» sit under the frames. On «դրվագի սահման լինել» the wall between the two frames lights up teal, the screen line «վարկած՝ դուռը դրվագի սահման է» writes in at y 185-340, and a clapperboard drops onto the boundary and snaps shut (sfx thud). On «Շեմն անցար» a small person token steps from frame 1 into frame 2 over the teal line. On «ավելի դժվար են գտնվում» frame 1 detaches from the strip and slides into a half-open drawer of a cabinet that has slid up from the bottom (cabinet x 380-700, y 940-1160, label «նախորդ դրվագ» on the drawer); the drawer stays half open and the frame can still be seen in it, dimmer: harder to reach, not gone. On «մկրատն էլ հետը» the scissors in their bubble are visible inside the dimmed frame. The person token in frame 2 stands under a bubble with the dashed outline of the scissors.",
+   "start": 71.688,
+   "end": 84.649,
+   "words": [
+    {
+     "w": "Հետազոտողների",
+     "start": 71.708,
+     "end": 72.469
+    },
+    {
+     "w": "վարկածով՝",
+     "start": 72.509,
+     "end": 73.03
+    },
+    {
+     "w": "ուղեղն",
+     "start": 73.291,
+     "end": 73.691
+    },
+    {
+     "w": "օրը",
+     "start": 73.731,
+     "end": 73.872
+    },
+    {
+     "w": "բաժանում",
+     "start": 73.932,
+     "end": 74.352
+    },
+    {
+     "w": "է",
+     "start": 74.392,
+     "end": 74.412
+    },
+    {
+     "w": "դրվագների,",
+     "start": 74.493,
+     "end": 75.094
+    },
+    {
+     "w": "ինչպես",
+     "start": 75.294,
+     "end": 75.614
+    },
+    {
+     "w": "սերիալը,",
+     "start": 75.674,
+     "end": 76.075
+    },
+    {
+     "w": "և",
+     "start": 76.536,
+     "end": 76.616
+    },
+    {
+     "w": "դուռը",
+     "start": 76.776,
+     "end": 77.077
+    },
+    {
+     "w": "կարող",
+     "start": 77.137,
+     "end": 77.417
+    },
+    {
+     "w": "է",
+     "start": 77.437,
+     "end": 77.457
+    },
+    {
+     "w": "դրվագի",
+     "start": 77.537,
+     "end": 77.938
+    },
+    {
+     "w": "սահման",
+     "start": 78.058,
+     "end": 78.439
+    },
+    {
+     "w": "լինել։",
+     "start": 78.499,
+     "end": 78.779
+    },
+    {
+     "w": "Շեմն",
+     "start": 79.4,
+     "end": 79.681
+    },
+    {
+     "w": "անցար,",
+     "start": 79.721,
+     "end": 80.102
+    },
+    {
+     "w": "և",
+     "start": 80.322,
+     "end": 80.402
+    },
+    {
+     "w": "նախորդ",
+     "start": 80.462,
+     "end": 80.783
+    },
+    {
+     "w": "դրվագի",
+     "start": 80.823,
+     "end": 81.183
+    },
+    {
+     "w": "մանրամասներն",
+     "start": 81.243,
+     "end": 81.925
+    },
+    {
+     "w": "ավելի",
+     "start": 81.965,
+     "end": 82.225
+    },
+    {
+     "w": "դժվար",
+     "start": 82.305,
+     "end": 82.686
+    },
+    {
+     "w": "են",
+     "start": 82.726,
+     "end": 82.806
+    },
+    {
+     "w": "գտնվում՝",
+     "start": 82.866,
+     "end": 83.307
+    },
+    {
+     "w": "մկրատն",
+     "start": 83.687,
+     "end": 84.128
+    },
+    {
+     "w": "էլ",
+     "start": 84.148,
+     "end": 84.248
+    },
+    {
+     "w": "հետը։",
+     "start": 84.288,
+     "end": 84.529
+    }
+   ],
+   "pages": [
+    {
+     "text": "Հետազոտողների",
+     "start": 71.708,
+     "end": 72.469,
+     "words": [
+      {
+       "w": "Հետազոտողների",
+       "start": 71.708,
+       "end": 72.469
+      }
+     ],
+     "size": 78
+    },
+    {
+     "text": "վարկածով՝ ուղեղն օրը",
+     "start": 72.509,
+     "end": 73.872,
+     "words": [
+      {
+       "w": "վարկածով՝",
+       "start": 72.509,
+       "end": 73.03
+      },
+      {
+       "w": "ուղեղն",
+       "start": 73.291,
+       "end": 73.691
+      },
+      {
+       "w": "օրը",
+       "start": 73.731,
+       "end": 73.872
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բաժանում է դրվագների,",
+     "start": 73.932,
+     "end": 75.094,
+     "words": [
+      {
+       "w": "բաժանում",
+       "start": 73.932,
+       "end": 74.352
+      },
+      {
+       "w": "է",
+       "start": 74.392,
+       "end": 74.412
+      },
+      {
+       "w": "դրվագների,",
+       "start": 74.493,
+       "end": 75.094
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ինչպես սերիալը,",
+     "start": 75.294,
+     "end": 76.075,
+     "words": [
+      {
+       "w": "ինչպես",
+       "start": 75.294,
+       "end": 75.614
+      },
+      {
+       "w": "սերիալը,",
+       "start": 75.674,
+       "end": 76.075
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "և դուռը կարող է",
+     "start": 76.536,
+     "end": 77.457,
+     "words": [
+      {
+       "w": "և",
+       "start": 76.536,
+       "end": 76.616
+      },
+      {
+       "w": "դուռը",
+       "start": 76.776,
+       "end": 77.077
+      },
+      {
+       "w": "կարող",
+       "start": 77.137,
+       "end": 77.417
+      },
+      {
+       "w": "է",
+       "start": 77.437,
+       "end": 77.457
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դրվագի սահման լինել։",
+     "start": 77.537,
+     "end": 78.779,
+     "words": [
+      {
+       "w": "դրվագի",
+       "start": 77.537,
+       "end": 77.938
+      },
+      {
+       "w": "սահման",
+       "start": 78.058,
+       "end": 78.439
+      },
+      {
+       "w": "լինել։",
+       "start": 78.499,
+       "end": 78.779
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Շեմն անցար,",
+     "start": 79.4,
+     "end": 80.102,
+     "words": [
+      {
+       "w": "Շեմն",
+       "start": 79.4,
+       "end": 79.681
+      },
+      {
+       "w": "անցար,",
+       "start": 79.721,
+       "end": 80.102
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "և նախորդ դրվագի",
+     "start": 80.322,
+     "end": 81.183,
+     "words": [
+      {
+       "w": "և",
+       "start": 80.322,
+       "end": 80.402
+      },
+      {
+       "w": "նախորդ",
+       "start": 80.462,
+       "end": 80.783
+      },
+      {
+       "w": "դրվագի",
+       "start": 80.823,
+       "end": 81.183
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մանրամասներն ավելի դժվար են",
+     "start": 81.243,
+     "end": 82.806,
+     "words": [
+      {
+       "w": "մանրամասներն",
+       "start": 81.243,
+       "end": 81.925
+      },
+      {
+       "w": "ավելի",
+       "start": 81.965,
+       "end": 82.225
+      },
+      {
+       "w": "դժվար",
+       "start": 82.305,
+       "end": 82.686
+      },
+      {
+       "w": "են",
+       "start": 82.726,
+       "end": 82.806
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "գտնվում՝ մկրատն էլ",
+     "start": 82.866,
+     "end": 84.248,
+     "words": [
+      {
+       "w": "գտնվում՝",
+       "start": 82.866,
+       "end": 83.307
+      },
+      {
+       "w": "մկրատն",
+       "start": 83.687,
+       "end": 84.128
+      },
+      {
+       "w": "էլ",
+       "start": 84.148,
+       "end": 84.248
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հետը։",
+     "start": 84.288,
+     "end": 84.529,
+     "words": [
+      {
+       "w": "հետը։",
+       "start": 84.288,
+       "end": 84.529
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "doubt",
+   "text": "Բայց 2021 թվականին ավստրալացի հետազոտողները նույն հարցը ստուգեցին 4 այլ փորձով, այդ թվում՝ վիրտուալ իրականության ակնոցով։ Դռան ազդեցությունը մոռանալու վրա նրանք չգտան։ Միայն մեկ փորձում, երբ մարդիկ ճանապարհին նաև բարձրաձայն հետ էին հաշվում, դռնից հետո նրանք ավելի հաճախ էին սխալ առարկան «ճանաչում»։ Գուցե դուռը խանգարում է, երբ գլուխդ առանց այն էլ զբաղված է, բայց դա դեռ պարզ չէ։",
+   "screen_small": "McFadyen et al., BMC Psychology, 2021 · 4 փորձ",
+   "visual": "First frame: the cabinet with its half-open drawer. On «2021 թվականին» the cabinet slides off and a participant walks in (Person, casual with a teal top, about 560 px tall so only the body from the knees up shows, x 300), and a virtual-reality headset (ink box with a strap, drawn) drops onto the face; the source line shows at y 352. On «4 այլ փորձով» four cards fan out on the right (each 200 x 150, x 620-1000, y 430-1100, labels «փորձ 1» ... «փորձ 4»), each with a tiny floor plan and a teal doorway; they are not copies of the 2011 set-up (different rooms, different tasks), and a small tag says so: «այլ փորձեր, նույն հարցը». On «վիրտուալ իրականության ակնոցով» the camera pushes into the headset's lens (scale 1 -> 0.4, sfx whoosh mid) and we see what the participant sees inside a rounded window: a grey room with a table, a doorway ahead; the view glides through the doorway. On «չգտան» the camera eases back and a grey label lands on each of the four cards: «տարբերություն չգտան» (no check marks, no equals signs: a difference was not detected, which is not the same as proof that there is none). On «Միայն մեկ փորձում» card 2 slides to the centre and grows (480 x 360). On «բարձրաձայն հետ էին հաշվում» the participant's mouth goes to 'talk' and speech chips stream from it, each a little lower than the last, like steps going down, with a backward arrow drawn over them and the label «հետ է հաշվում» (no particular numbers are shown). On «սխալ առարկան «ճանաչում»» in card 2 the token crosses the teal doorway, a question card shows an object that was not carried (a yellow cone beside the carried yellow cube) and the answer chip «այո» lands on it in pink; a pink chip «ավելի շատ սխալ «այո»» lands on the card (sfx thud). On «Գուցե դուռը խանգարում է» the four cards shrink away and the open shelf from the head room slides in at the top (x 280-800, y 430-600), crowded, with the teal door frame under it. On «դեռ պարզ չէ» a pink question mark pops between the shelf and the door frame and the words «դեռ պարզ չէ» write in under it. In the 1 s pause the question mark stays: nothing is settled, and the picture says so.",
+   "pause_after": 1,
+   "start": 84.769,
+   "end": 109.711,
+   "words": [
+    {
+     "w": "Բայց",
+     "start": 84.789,
+     "end": 84.969
+    },
+    {
+     "w": "2021",
+     "start": 85.029,
+     "end": 85.91
+    },
+    {
+     "w": "թվականին",
+     "start": 85.95,
+     "end": 86.471
+    },
+    {
+     "w": "ավստրալացի",
+     "start": 86.551,
+     "end": 87.111
+    },
+    {
+     "w": "հետազոտողները",
+     "start": 87.171,
+     "end": 87.892
+    },
+    {
+     "w": "նույն",
+     "start": 88.012,
+     "end": 88.232
+    },
+    {
+     "w": "հարցը",
+     "start": 88.272,
+     "end": 88.552
+    },
+    {
+     "w": "ստուգեցին",
+     "start": 88.592,
+     "end": 89.093
+    },
+    {
+     "w": "4",
+     "start": 89.173,
+     "end": 89.493
+    },
+    {
+     "w": "այլ",
+     "start": 89.653,
+     "end": 89.813
+    },
+    {
+     "w": "փորձով,",
+     "start": 89.894,
+     "end": 90.334
+    },
+    {
+     "w": "այդ",
+     "start": 90.654,
+     "end": 90.774
+    },
+    {
+     "w": "թվում՝",
+     "start": 90.794,
+     "end": 91.075
+    },
+    {
+     "w": "վիրտուալ",
+     "start": 91.195,
+     "end": 91.655
+    },
+    {
+     "w": "իրականության",
+     "start": 91.715,
+     "end": 92.256
+    },
+    {
+     "w": "ակնոցով։",
+     "start": 92.296,
+     "end": 92.736
+    },
+    {
+     "w": "Դռան",
+     "start": 93.417,
+     "end": 93.677
+    },
+    {
+     "w": "ազդեցությունը",
+     "start": 93.777,
+     "end": 94.438
+    },
+    {
+     "w": "մոռանալու",
+     "start": 94.478,
+     "end": 94.898
+    },
+    {
+     "w": "վրա",
+     "start": 94.938,
+     "end": 95.098
+    },
+    {
+     "w": "նրանք",
+     "start": 95.138,
+     "end": 95.398
+    },
+    {
+     "w": "չգտան։",
+     "start": 95.438,
+     "end": 95.819
+    },
+    {
+     "w": "Միայն",
+     "start": 96.639,
+     "end": 96.9
+    },
+    {
+     "w": "մեկ",
+     "start": 97.04,
+     "end": 97.22
+    },
+    {
+     "w": "փորձում,",
+     "start": 97.32,
+     "end": 97.76
+    },
+    {
+     "w": "երբ",
+     "start": 97.841,
+     "end": 98.021
+    },
+    {
+     "w": "մարդիկ",
+     "start": 98.061,
+     "end": 98.381
+    },
+    {
+     "w": "ճանապարհին",
+     "start": 98.421,
+     "end": 98.921
+    },
+    {
+     "w": "նաև",
+     "start": 98.962,
+     "end": 99.202
+    },
+    {
+     "w": "բարձրաձայն",
+     "start": 99.302,
+     "end": 99.942
+    },
+    {
+     "w": "հետ",
+     "start": 100.022,
+     "end": 100.203
+    },
+    {
+     "w": "էին",
+     "start": 100.263,
+     "end": 100.423
+    },
+    {
+     "w": "հաշվում,",
+     "start": 100.483,
+     "end": 100.843
+    },
+    {
+     "w": "դռնից",
+     "start": 101.224,
+     "end": 101.504
+    },
+    {
+     "w": "հետո",
+     "start": 101.544,
+     "end": 101.724
+    },
+    {
+     "w": "նրանք",
+     "start": 101.744,
+     "end": 101.984
+    },
+    {
+     "w": "ավելի",
+     "start": 102.044,
+     "end": 102.244
+    },
+    {
+     "w": "հաճախ",
+     "start": 102.324,
+     "end": 102.765
+    },
+    {
+     "w": "էին",
+     "start": 102.805,
+     "end": 102.945
+    },
+    {
+     "w": "սխալ",
+     "start": 103.065,
+     "end": 103.405
+    },
+    {
+     "w": "առարկան",
+     "start": 103.445,
+     "end": 103.886
+    },
+    {
+     "w": "«ճանաչում»։",
+     "start": 103.926,
+     "end": 104.446
+    },
+    {
+     "w": "Գուցե",
+     "start": 105.147,
+     "end": 105.387
+    },
+    {
+     "w": "դուռը",
+     "start": 105.527,
+     "end": 105.768
+    },
+    {
+     "w": "խանգարում",
+     "start": 105.828,
+     "end": 106.308
+    },
+    {
+     "w": "է,",
+     "start": 106.348,
+     "end": 106.368
+    },
+    {
+     "w": "երբ",
+     "start": 106.428,
+     "end": 106.608
+    },
+    {
+     "w": "գլուխդ",
+     "start": 106.668,
+     "end": 107.029
+    },
+    {
+     "w": "առանց",
+     "start": 107.089,
+     "end": 107.349
+    },
+    {
+     "w": "այն",
+     "start": 107.409,
+     "end": 107.549
+    },
+    {
+     "w": "էլ",
+     "start": 107.569,
+     "end": 107.649
+    },
+    {
+     "w": "զբաղված",
+     "start": 107.709,
+     "end": 108.29
+    },
+    {
+     "w": "է,",
+     "start": 108.35,
+     "end": 108.37
+    },
+    {
+     "w": "բայց",
+     "start": 108.65,
+     "end": 108.81
+    },
+    {
+     "w": "դա",
+     "start": 108.89,
+     "end": 108.97
+    },
+    {
+     "w": "դեռ",
+     "start": 109.05,
+     "end": 109.171
+    },
+    {
+     "w": "պարզ",
+     "start": 109.251,
+     "end": 109.451
+    },
+    {
+     "w": "չէ։",
+     "start": 109.491,
+     "end": 109.591
+    }
+   ],
+   "pages": [
+    {
+     "text": "Բայց 2021 թվականին",
+     "start": 84.789,
+     "end": 86.471,
+     "words": [
+      {
+       "w": "Բայց",
+       "start": 84.789,
+       "end": 84.969
+      },
+      {
+       "w": "2021",
+       "start": 85.029,
+       "end": 85.91
+      },
+      {
+       "w": "թվականին",
+       "start": 85.95,
+       "end": 86.471
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ավստրալացի",
+     "start": 86.551,
+     "end": 87.111,
+     "words": [
+      {
+       "w": "ավստրալացի",
+       "start": 86.551,
+       "end": 87.111
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հետազոտողները",
+     "start": 87.171,
+     "end": 87.892,
+     "words": [
+      {
+       "w": "հետազոտողները",
+       "start": 87.171,
+       "end": 87.892
+      }
+     ],
+     "size": 78
+    },
+    {
+     "text": "նույն հարցը ստուգեցին 4",
+     "start": 88.012,
+     "end": 89.493,
+     "words": [
+      {
+       "w": "նույն",
+       "start": 88.012,
+       "end": 88.232
+      },
+      {
+       "w": "հարցը",
+       "start": 88.272,
+       "end": 88.552
+      },
+      {
+       "w": "ստուգեցին",
+       "start": 88.592,
+       "end": 89.093
+      },
+      {
+       "w": "4",
+       "start": 89.173,
+       "end": 89.493
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "այլ փորձով, այդ թվում՝",
+     "start": 89.653,
+     "end": 91.075,
+     "words": [
+      {
+       "w": "այլ",
+       "start": 89.653,
+       "end": 89.813
+      },
+      {
+       "w": "փորձով,",
+       "start": 89.894,
+       "end": 90.334
+      },
+      {
+       "w": "այդ",
+       "start": 90.654,
+       "end": 90.774
+      },
+      {
+       "w": "թվում՝",
+       "start": 90.794,
+       "end": 91.075
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վիրտուալ իրականության",
+     "start": 91.195,
+     "end": 92.256,
+     "words": [
+      {
+       "w": "վիրտուալ",
+       "start": 91.195,
+       "end": 91.655
+      },
+      {
+       "w": "իրականության",
+       "start": 91.715,
+       "end": 92.256
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ակնոցով։",
+     "start": 92.296,
+     "end": 92.736,
+     "words": [
+      {
+       "w": "ակնոցով։",
+       "start": 92.296,
+       "end": 92.736
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Դռան ազդեցությունը",
+     "start": 93.417,
+     "end": 94.438,
+     "words": [
+      {
+       "w": "Դռան",
+       "start": 93.417,
+       "end": 93.677
+      },
+      {
+       "w": "ազդեցությունը",
+       "start": 93.777,
+       "end": 94.438
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մոռանալու վրա նրանք չգտան։",
+     "start": 94.478,
+     "end": 95.819,
+     "words": [
+      {
+       "w": "մոռանալու",
+       "start": 94.478,
+       "end": 94.898
+      },
+      {
+       "w": "վրա",
+       "start": 94.938,
+       "end": 95.098
+      },
+      {
+       "w": "նրանք",
+       "start": 95.138,
+       "end": 95.398
+      },
+      {
+       "w": "չգտան։",
+       "start": 95.438,
+       "end": 95.819
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Միայն մեկ փորձում,",
+     "start": 96.639,
+     "end": 97.76,
+     "words": [
+      {
+       "w": "Միայն",
+       "start": 96.639,
+       "end": 96.9
+      },
+      {
+       "w": "մեկ",
+       "start": 97.04,
+       "end": 97.22
+      },
+      {
+       "w": "փորձում,",
+       "start": 97.32,
+       "end": 97.76
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երբ մարդիկ ճանապարհին",
+     "start": 97.841,
+     "end": 98.921,
+     "words": [
+      {
+       "w": "երբ",
+       "start": 97.841,
+       "end": 98.021
+      },
+      {
+       "w": "մարդիկ",
+       "start": 98.061,
+       "end": 98.381
+      },
+      {
+       "w": "ճանապարհին",
+       "start": 98.421,
+       "end": 98.921
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "նաև բարձրաձայն",
+     "start": 98.962,
+     "end": 99.942,
+     "words": [
+      {
+       "w": "նաև",
+       "start": 98.962,
+       "end": 99.202
+      },
+      {
+       "w": "բարձրաձայն",
+       "start": 99.302,
+       "end": 99.942
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հետ էին հաշվում,",
+     "start": 100.022,
+     "end": 100.843,
+     "words": [
+      {
+       "w": "հետ",
+       "start": 100.022,
+       "end": 100.203
+      },
+      {
+       "w": "էին",
+       "start": 100.263,
+       "end": 100.423
+      },
+      {
+       "w": "հաշվում,",
+       "start": 100.483,
+       "end": 100.843
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դռնից հետո նրանք ավելի",
+     "start": 101.224,
+     "end": 102.244,
+     "words": [
+      {
+       "w": "դռնից",
+       "start": 101.224,
+       "end": 101.504
+      },
+      {
+       "w": "հետո",
+       "start": 101.544,
+       "end": 101.724
+      },
+      {
+       "w": "նրանք",
+       "start": 101.744,
+       "end": 101.984
+      },
+      {
+       "w": "ավելի",
+       "start": 102.044,
+       "end": 102.244
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հաճախ էին սխալ առարկան",
+     "start": 102.324,
+     "end": 103.886,
+     "words": [
+      {
+       "w": "հաճախ",
+       "start": 102.324,
+       "end": 102.765
+      },
+      {
+       "w": "էին",
+       "start": 102.805,
+       "end": 102.945
+      },
+      {
+       "w": "սխալ",
+       "start": 103.065,
+       "end": 103.405
+      },
+      {
+       "w": "առարկան",
+       "start": 103.445,
+       "end": 103.886
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "«ճանաչում»։",
+     "start": 103.926,
+     "end": 104.446,
+     "words": [
+      {
+       "w": "«ճանաչում»։",
+       "start": 103.926,
+       "end": 104.446
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Գուցե դուռը խանգարում է,",
+     "start": 105.147,
+     "end": 106.368,
+     "words": [
+      {
+       "w": "Գուցե",
+       "start": 105.147,
+       "end": 105.387
+      },
+      {
+       "w": "դուռը",
+       "start": 105.527,
+       "end": 105.768
+      },
+      {
+       "w": "խանգարում",
+       "start": 105.828,
+       "end": 106.308
+      },
+      {
+       "w": "է,",
+       "start": 106.348,
+       "end": 106.368
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երբ գլուխդ առանց այն",
+     "start": 106.428,
+     "end": 107.549,
+     "words": [
+      {
+       "w": "երբ",
+       "start": 106.428,
+       "end": 106.608
+      },
+      {
+       "w": "գլուխդ",
+       "start": 106.668,
+       "end": 107.029
+      },
+      {
+       "w": "առանց",
+       "start": 107.089,
+       "end": 107.349
+      },
+      {
+       "w": "այն",
+       "start": 107.409,
+       "end": 107.549
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "էլ զբաղված է,",
+     "start": 107.569,
+     "end": 108.37,
+     "words": [
+      {
+       "w": "էլ",
+       "start": 107.569,
+       "end": 107.649
+      },
+      {
+       "w": "զբաղված",
+       "start": 107.709,
+       "end": 108.29
+      },
+      {
+       "w": "է,",
+       "start": 108.35,
+       "end": 108.37
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բայց դա դեռ պարզ չէ։",
+     "start": 108.65,
+     "end": 109.591,
+     "words": [
+      {
+       "w": "բայց",
+       "start": 108.65,
+       "end": 108.81
+      },
+      {
+       "w": "դա",
+       "start": 108.89,
+       "end": 108.97
+      },
+      {
+       "w": "դեռ",
+       "start": 109.05,
+       "end": 109.171
+      },
+      {
+       "w": "պարզ",
+       "start": 109.251,
+       "end": 109.451
+      },
+      {
+       "w": "չէ։",
+       "start": 109.491,
+       "end": 109.591
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "advice",
+   "text": "Ուրեմն ի՞նչ անել։ Փորձիր ճանապարհին կրկնել՝ մկրատ, մկրատ, մկրատ։ Կրկնելն օգնում է միտքը պահել, թեև հեռախոսը միևնույն է կարող է շեղել։",
+   "screen_small": "Դին Բըրնեթ, «Ապուշ ուղեղը»՝ կրկնությունը",
+   "visual": "First frame: the shelf, the door frame and the question mark. The camera pulls back (eased, no sound: we return to a place we know) to the flat of the first beats, the person on the sofa again with the sheet of paper and the yellow scissors in the thought bubble. On «Փորձիր ճանապարհին կրկնել» they stand up and walk right, the camera panning as before. On each «մկրատ» (three times) the mouth opens and a small speech chip with the word «մկրատ» pops out and floats up into the thought bubble, where the scissors brighten for a moment and then slowly dim again until the next chip arrives (no sound: the voice carries the rhythm). On «օգնում է միտքը պահել» the person crosses the doorway mid-repetition; the teal frame flashes and the scissors are still in the bubble. On «հեռախոսը միևնույն է կարող է շեղել» the phone lights pink and the pink chat bubble shoots up and lands in the thought bubble beside the scissors, which dim almost to the dashed outline; the person glances at the pocket, says «մկրատ» once more (a fourth chip) and the scissors come back: no force field, only another try. In the kitchen the person opens the drawer, lifts out a real pair of scissors (the same yellow handles) and holds them up, pose 'cheer', face 'grin' (sfx ding). The source line shows at y 352.",
+   "start": 110.831,
+   "end": 122.173,
+   "words": [
+    {
+     "w": "Ուրեմն",
+     "start": 110.871,
+     "end": 111.152
+    },
+    {
+     "w": "ի՞նչ",
+     "start": 111.432,
+     "end": 111.613
+    },
+    {
+     "w": "անել։",
+     "start": 111.693,
+     "end": 111.913
+    },
+    {
+     "w": "Փորձիր",
+     "start": 112.554,
+     "end": 112.975
+    },
+    {
+     "w": "ճանապարհին",
+     "start": 113.015,
+     "end": 113.556
+    },
+    {
+     "w": "կրկնել՝",
+     "start": 113.616,
+     "end": 114.077
+    },
+    {
+     "w": "մկրատ,",
+     "start": 114.578,
+     "end": 114.979
+    },
+    {
+     "w": "մկրատ,",
+     "start": 115.68,
+     "end": 116.081
+    },
+    {
+     "w": "մկրատ։",
+     "start": 116.763,
+     "end": 117.143
+    },
+    {
+     "w": "Կրկնելն",
+     "start": 118.225,
+     "end": 118.626
+    },
+    {
+     "w": "օգնում",
+     "start": 118.666,
+     "end": 118.927
+    },
+    {
+     "w": "է",
+     "start": 118.947,
+     "end": 118.967
+    },
+    {
+     "w": "միտքը",
+     "start": 119.047,
+     "end": 119.327
+    },
+    {
+     "w": "պահել,",
+     "start": 119.428,
+     "end": 119.808
+    },
+    {
+     "w": "թեև",
+     "start": 120.069,
+     "end": 120.309
+    },
+    {
+     "w": "հեռախոսը",
+     "start": 120.349,
+     "end": 120.79
+    },
+    {
+     "w": "միևնույն",
+     "start": 120.83,
+     "end": 121.231
+    },
+    {
+     "w": "է",
+     "start": 121.251,
+     "end": 121.271
+    },
+    {
+     "w": "կարող",
+     "start": 121.331,
+     "end": 121.592
+    },
+    {
+     "w": "է",
+     "start": 121.592,
+     "end": 121.612
+    },
+    {
+     "w": "շեղել։",
+     "start": 121.692,
+     "end": 122.053
+    }
+   ],
+   "pages": [
+    {
+     "text": "Ուրեմն ի՞նչ անել։",
+     "start": 110.871,
+     "end": 111.913,
+     "words": [
+      {
+       "w": "Ուրեմն",
+       "start": 110.871,
+       "end": 111.152
+      },
+      {
+       "w": "ի՞նչ",
+       "start": 111.432,
+       "end": 111.613
+      },
+      {
+       "w": "անել։",
+       "start": 111.693,
+       "end": 111.913
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Փորձիր ճանապարհին",
+     "start": 112.554,
+     "end": 113.556,
+     "words": [
+      {
+       "w": "Փորձիր",
+       "start": 112.554,
+       "end": 112.975
+      },
+      {
+       "w": "ճանապարհին",
+       "start": 113.015,
+       "end": 113.556
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կրկնել՝ մկրատ,",
+     "start": 113.616,
+     "end": 114.979,
+     "words": [
+      {
+       "w": "կրկնել՝",
+       "start": 113.616,
+       "end": 114.077
+      },
+      {
+       "w": "մկրատ,",
+       "start": 114.578,
+       "end": 114.979
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մկրատ, մկրատ։",
+     "start": 115.68,
+     "end": 117.143,
+     "words": [
+      {
+       "w": "մկրատ,",
+       "start": 115.68,
+       "end": 116.081
+      },
+      {
+       "w": "մկրատ։",
+       "start": 116.763,
+       "end": 117.143
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Կրկնելն օգնում է միտքը",
+     "start": 118.225,
+     "end": 119.327,
+     "words": [
+      {
+       "w": "Կրկնելն",
+       "start": 118.225,
+       "end": 118.626
+      },
+      {
+       "w": "օգնում",
+       "start": 118.666,
+       "end": 118.927
+      },
+      {
+       "w": "է",
+       "start": 118.947,
+       "end": 118.967
+      },
+      {
+       "w": "միտքը",
+       "start": 119.047,
+       "end": 119.327
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "պահել, թեև հեռախոսը",
+     "start": 119.428,
+     "end": 120.79,
+     "words": [
+      {
+       "w": "պահել,",
+       "start": 119.428,
+       "end": 119.808
+      },
+      {
+       "w": "թեև",
+       "start": 120.069,
+       "end": 120.309
+      },
+      {
+       "w": "հեռախոսը",
+       "start": 120.349,
+       "end": 120.79
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "միևնույն է կարող է",
+     "start": 120.83,
+     "end": 121.612,
+     "words": [
+      {
+       "w": "միևնույն",
+       "start": 120.83,
+       "end": 121.231
+      },
+      {
+       "w": "է",
+       "start": 121.251,
+       "end": 121.271
+      },
+      {
+       "w": "կարող",
+       "start": 121.331,
+       "end": 121.592
+      },
+      {
+       "w": "է",
+       "start": 121.592,
+       "end": 121.612
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "շեղել։",
+     "start": 121.692,
+     "end": 122.053,
+     "words": [
+      {
+       "w": "շեղել։",
+       "start": 121.692,
+       "end": 122.053
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "long_pointer",
+   "text": "Իսկ ճի՞շտ է, որ ջրի տակ սովորածն ավելի լավ ես հիշում ջրի տակ, և ինչով է առանձնանում Լոնդոնի տաքսու վարորդների ուղեղը, տե՛ս երկար տեսանյութում։",
+   "screen": "▶ երկար տեսանյութ",
+   "visual": "First frame: the person in the kitchen with the scissors. Two quick pictures of what the long video has, each about 3 s, on white cards that slide over the flat. Card 1 on «ջրի տակ սովորածն»: a diver (Person with a drawn mask and an air tank) sits on the sea floor reading a slate with three grey word lines, bubbles rising; the card splits and the same diver stands on the shore with the same slate; a pink question mark hangs between the two halves. Card 2 on «Լոնդոնի տաքսու վարորդների»: a black cab seen from the side drives across a tangle of streets drawn as a map; over its roof floats a brain outline in which one small curved part at the back is filled yellow. On «տե՛ս երկար տեսանյութում» both cards shrink to the top and the pill «▶ երկար տեսանյութ» pops in at the centre (x 250-830, y 640-760: yellow rounded card, ink outline, the play triangle drawn as a shape, the words in 56 px), with a small card under it «#2 Հիշողություն · «Ապուշ ուղեղը»» (30 px). The pill breathes (scale 1 -> 1.04 -> 1) through the 1 s pause.",
+   "pause_after": 1,
+   "start": 122.293,
+   "end": 130.596,
+   "words": [
+    {
+     "w": "Իսկ",
+     "start": 122.373,
+     "end": 122.534
+    },
+    {
+     "w": "ճի՞շտ",
+     "start": 122.574,
+     "end": 122.835
+    },
+    {
+     "w": "է,",
+     "start": 122.875,
+     "end": 122.895
+    },
+    {
+     "w": "որ",
+     "start": 122.935,
+     "end": 123.055
+    },
+    {
+     "w": "ջրի",
+     "start": 123.135,
+     "end": 123.336
+    },
+    {
+     "w": "տակ",
+     "start": 123.396,
+     "end": 123.556
+    },
+    {
+     "w": "սովորածն",
+     "start": 123.597,
+     "end": 124.098
+    },
+    {
+     "w": "ավելի",
+     "start": 124.138,
+     "end": 124.379
+    },
+    {
+     "w": "լավ",
+     "start": 124.439,
+     "end": 124.599
+    },
+    {
+     "w": "ես",
+     "start": 124.619,
+     "end": 124.74
+    },
+    {
+     "w": "հիշում",
+     "start": 124.76,
+     "end": 125.041
+    },
+    {
+     "w": "ջրի",
+     "start": 125.101,
+     "end": 125.321
+    },
+    {
+     "w": "տակ,",
+     "start": 125.402,
+     "end": 125.622
+    },
+    {
+     "w": "և",
+     "start": 126.344,
+     "end": 126.424
+    },
+    {
+     "w": "ինչով",
+     "start": 126.465,
+     "end": 126.765
+    },
+    {
+     "w": "է",
+     "start": 126.785,
+     "end": 126.806
+    },
+    {
+     "w": "առանձնանում",
+     "start": 126.866,
+     "end": 127.387
+    },
+    {
+     "w": "Լոնդոնի",
+     "start": 127.467,
+     "end": 127.848
+    },
+    {
+     "w": "տաքսու",
+     "start": 127.889,
+     "end": 128.189
+    },
+    {
+     "w": "վարորդների",
+     "start": 128.229,
+     "end": 128.711
+    },
+    {
+     "w": "ուղեղը,",
+     "start": 128.771,
+     "end": 129.092
+    },
+    {
+     "w": "տե՛ս",
+     "start": 129.373,
+     "end": 129.573
+    },
+    {
+     "w": "երկար",
+     "start": 129.633,
+     "end": 129.934
+    },
+    {
+     "w": "տեսանյութում։",
+     "start": 129.974,
+     "end": 130.516
+    }
+   ],
+   "pages": [
+    {
+     "text": "Իսկ ճի՞շտ է,",
+     "start": 122.373,
+     "end": 122.895,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 122.373,
+       "end": 122.534
+      },
+      {
+       "w": "ճի՞շտ",
+       "start": 122.574,
+       "end": 122.835
+      },
+      {
+       "w": "է,",
+       "start": 122.875,
+       "end": 122.895
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որ ջրի տակ սովորածն",
+     "start": 122.935,
+     "end": 124.098,
+     "words": [
+      {
+       "w": "որ",
+       "start": 122.935,
+       "end": 123.055
+      },
+      {
+       "w": "ջրի",
+       "start": 123.135,
+       "end": 123.336
+      },
+      {
+       "w": "տակ",
+       "start": 123.396,
+       "end": 123.556
+      },
+      {
+       "w": "սովորածն",
+       "start": 123.597,
+       "end": 124.098
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ավելի լավ ես հիշում",
+     "start": 124.138,
+     "end": 125.041,
+     "words": [
+      {
+       "w": "ավելի",
+       "start": 124.138,
+       "end": 124.379
+      },
+      {
+       "w": "լավ",
+       "start": 124.439,
+       "end": 124.599
+      },
+      {
+       "w": "ես",
+       "start": 124.619,
+       "end": 124.74
+      },
+      {
+       "w": "հիշում",
+       "start": 124.76,
+       "end": 125.041
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ջրի տակ,",
+     "start": 125.101,
+     "end": 125.622,
+     "words": [
+      {
+       "w": "ջրի",
+       "start": 125.101,
+       "end": 125.321
+      },
+      {
+       "w": "տակ,",
+       "start": 125.402,
+       "end": 125.622
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "և ինչով է առանձնանում",
+     "start": 126.344,
+     "end": 127.387,
+     "words": [
+      {
+       "w": "և",
+       "start": 126.344,
+       "end": 126.424
+      },
+      {
+       "w": "ինչով",
+       "start": 126.465,
+       "end": 126.765
+      },
+      {
+       "w": "է",
+       "start": 126.785,
+       "end": 126.806
+      },
+      {
+       "w": "առանձնանում",
+       "start": 126.866,
+       "end": 127.387
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Լոնդոնի տաքսու վարորդների",
+     "start": 127.467,
+     "end": 128.711,
+     "words": [
+      {
+       "w": "Լոնդոնի",
+       "start": 127.467,
+       "end": 127.848
+      },
+      {
+       "w": "տաքսու",
+       "start": 127.889,
+       "end": 128.189
+      },
+      {
+       "w": "վարորդների",
+       "start": 128.229,
+       "end": 128.711
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ուղեղը, տե՛ս երկար",
+     "start": 128.771,
+     "end": 129.934,
+     "words": [
+      {
+       "w": "ուղեղը,",
+       "start": 128.771,
+       "end": 129.092
+      },
+      {
+       "w": "տե՛ս",
+       "start": 129.373,
+       "end": 129.573
+      },
+      {
+       "w": "երկար",
+       "start": 129.633,
+       "end": 129.934
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տեսանյութում։",
+     "start": 129.974,
+     "end": 130.516,
+     "words": [
+      {
+       "w": "տեսանյութում։",
+       "start": 129.974,
+       "end": 130.516
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "takeaway",
+   "text": "Եթե վաղը նորից խոհանոցում քարանաս, մի անհանգստացիր։ Մեկ-մեկ այդպես մոռանալը սովորական բան է։ Կարճաժամկետ հիշողության մեջ միանգամից քիչ բան է տեղավորվում։",
+   "screen": "Մեկ-մեկ այդպես մոռանալը սովորական բան է։ Կարճաժամկետ հիշողության մեջ միանգամից քիչ բան է տեղավորվում",
+   "visual": "First frame: the pill, which slides off to the top right. The flat as in frame 0: the person frozen one step inside the kitchen, pose 'think', the thought bubble with the dashed scissors and the pink question mark. On «մի անհանգստացիր» the person's shoulders drop, face 'smile', pose 'stand'; the question mark fades. On «սովորական բան է» three more thought bubbles with their own dashed things (keys, a cup, a charger) pop for a second in the windows of the facades seen through the kitchen window: other people, the same lapse; no check mark, nobody's memory is being certified. On «քիչ բան է տեղավորվում» the bubble widens and the short open shelf appears inside it with a few small things on it (the chat bubble, the music note, the loaf). The screen line writes in at y 185-340 in two lines (52 px): «Մեկ-մեկ այդպես մոռանալը սովորական բան է։» and «Կարճաժամկետ հիշողության մեջ միանգամից քիչ բան է տեղավորվում» (the second on the yellow highlighter, on two rows if needed). Last frame holds still. After the end card starts (T.end_card + 0.2) the screen line crossfades back to the hook title, the shelf fades and the dashed scissors with the question mark return: the loop lands on frame 0.",
+   "start": 131.716,
+   "end": 141.825,
+   "words": [
+    {
+     "w": "Եթե",
+     "start": 131.756,
+     "end": 131.916
+    },
+    {
+     "w": "վաղը",
+     "start": 131.976,
+     "end": 132.176
+    },
+    {
+     "w": "նորից",
+     "start": 132.236,
+     "end": 132.517
+    },
+    {
+     "w": "խոհանոցում",
+     "start": 132.577,
+     "end": 133.177
+    },
+    {
+     "w": "քարանաս,",
+     "start": 133.277,
+     "end": 133.978
+    },
+    {
+     "w": "մի",
+     "start": 134.338,
+     "end": 134.418
+    },
+    {
+     "w": "անհանգստացիր։",
+     "start": 134.498,
+     "end": 135.219
+    },
+    {
+     "w": "Մեկ-մեկ",
+     "start": 135.7,
+     "end": 136.04
+    },
+    {
+     "w": "այդպես",
+     "start": 136.08,
+     "end": 136.36
+    },
+    {
+     "w": "մոռանալը",
+     "start": 136.44,
+     "end": 136.881
+    },
+    {
+     "w": "սովորական",
+     "start": 136.981,
+     "end": 137.541
+    },
+    {
+     "w": "բան",
+     "start": 137.601,
+     "end": 137.761
+    },
+    {
+     "w": "է։",
+     "start": 137.801,
+     "end": 137.821
+    },
+    {
+     "w": "Կարճաժամկետ",
+     "start": 138.282,
+     "end": 138.902
+    },
+    {
+     "w": "հիշողության",
+     "start": 138.922,
+     "end": 139.443
+    },
+    {
+     "w": "մեջ",
+     "start": 139.483,
+     "end": 139.623
+    },
+    {
+     "w": "միանգամից",
+     "start": 139.683,
+     "end": 140.204
+    },
+    {
+     "w": "քիչ",
+     "start": 140.524,
+     "end": 140.764
+    },
+    {
+     "w": "բան",
+     "start": 140.844,
+     "end": 141.024
+    },
+    {
+     "w": "է",
+     "start": 141.084,
+     "end": 141.104
+    },
+    {
+     "w": "տեղավորվում։",
+     "start": 141.164,
+     "end": 141.725
+    }
+   ],
+   "pages": [
+    {
+     "text": "Եթե վաղը նորից խոհանոցում",
+     "start": 131.756,
+     "end": 133.177,
+     "words": [
+      {
+       "w": "Եթե",
+       "start": 131.756,
+       "end": 131.916
+      },
+      {
+       "w": "վաղը",
+       "start": 131.976,
+       "end": 132.176
+      },
+      {
+       "w": "նորից",
+       "start": 132.236,
+       "end": 132.517
+      },
+      {
+       "w": "խոհանոցում",
+       "start": 132.577,
+       "end": 133.177
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քարանաս, մի",
+     "start": 133.277,
+     "end": 134.418,
+     "words": [
+      {
+       "w": "քարանաս,",
+       "start": 133.277,
+       "end": 133.978
+      },
+      {
+       "w": "մի",
+       "start": 134.338,
+       "end": 134.418
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "անհանգստացիր։",
+     "start": 134.498,
+     "end": 135.219,
+     "words": [
+      {
+       "w": "անհանգստացիր։",
+       "start": 134.498,
+       "end": 135.219
+      }
+     ],
+     "size": 78
+    },
+    {
+     "text": "Մեկ-մեկ այդպես մոռանալը",
+     "start": 135.7,
+     "end": 136.881,
+     "words": [
+      {
+       "w": "Մեկ-մեկ",
+       "start": 135.7,
+       "end": 136.04
+      },
+      {
+       "w": "այդպես",
+       "start": 136.08,
+       "end": 136.36
+      },
+      {
+       "w": "մոռանալը",
+       "start": 136.44,
+       "end": 136.881
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "սովորական բան է։",
+     "start": 136.981,
+     "end": 137.821,
+     "words": [
+      {
+       "w": "սովորական",
+       "start": 136.981,
+       "end": 137.541
+      },
+      {
+       "w": "բան",
+       "start": 137.601,
+       "end": 137.761
+      },
+      {
+       "w": "է։",
+       "start": 137.801,
+       "end": 137.821
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Կարճաժամկետ հիշողության մեջ",
+     "start": 138.282,
+     "end": 139.623,
+     "words": [
+      {
+       "w": "Կարճաժամկետ",
+       "start": 138.282,
+       "end": 138.902
+      },
+      {
+       "w": "հիշողության",
+       "start": 138.922,
+       "end": 139.443
+      },
+      {
+       "w": "մեջ",
+       "start": 139.483,
+       "end": 139.623
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "միանգամից քիչ բան է",
+     "start": 139.683,
+     "end": 141.104,
+     "words": [
+      {
+       "w": "միանգամից",
+       "start": 139.683,
+       "end": 140.204
+      },
+      {
+       "w": "քիչ",
+       "start": 140.524,
+       "end": 140.764
+      },
+      {
+       "w": "բան",
+       "start": 140.844,
+       "end": 141.024
+      },
+      {
+       "w": "է",
+       "start": 141.084,
+       "end": 141.104
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տեղավորվում։",
+     "start": 141.164,
+     "end": 141.725,
+     "words": [
+      {
+       "w": "տեղավորվում։",
+       "start": 141.164,
+       "end": 141.725
+      }
+     ],
+     "size": 80
+    }
+   ]
+  }
+ ],
+ "duration": 141.945,
+ "warnings": {
+  "short_pages": [
+   {
+    "beat": "walk",
+    "text": "չկա։",
+    "shown_s": 0.522
+   },
+   {
+    "beat": "episodes",
+    "text": "հետը։",
+    "shown_s": 0.481
+   },
+   {
+    "beat": "long_pointer",
+    "text": "Իսկ ճի՞շտ է,",
+    "shown_s": 0.562
+   }
+  ]
+ },
+ "build": {
+  "id": "20261207-153511-fcf1cd4f",
+  "script_sha": "cad3593195416d7ac2e34f56bf5055a8aeceaa2eea64ed3cedb8f04a25bfa929",
+  "manifest_sha": "11c5303a2b2ded676355999633a376332ac88f07b9294876aa987b10432cc044",
+  "audio_sha": "fcf1cd4f6a41b4cb5163c0a7dcd48ae956e2bd6e238beb4c051fb62b1c8d2155",
+  "loudness": {
+   "target_lufs": -17.0,
+   "limit_dbfs": -1.0,
+   "gains_db": {
+    "hook": 1.1,
+    "walk": 0.9,
+    "shelf": 0.7,
+    "door": 1.6,
+    "episodes": -1.3,
+    "doubt": -0.6,
+    "advice": 1.9,
+    "long_pointer": -0.6,
+    "takeaway": 0.9
+   }
+  },
+  "aligned": {
+   "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
+   "at": "2026-12-07T15:36:20"
+  }
+ }
+}

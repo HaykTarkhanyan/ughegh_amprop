@@ -1,0 +1,3892 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "layout": "portrait_v2",
+ "narrator": "gemini-tts",
+ "voice": "Sadaltager",
+ "model": "gemini-3.8-flash-tts",
+ "audio": "narration_20261207-162145-16d0580d.wav",
+ "beats": [
+  {
+   "key": "hook",
+   "text": "Խմբային աշխատանքից հետո հարցրու ամեն մեկին՝ քանի՞ տոկոսն ես դու արել։ Պատասխանների գումարը հաճախ 100-ից շատ է ստացվում։",
+   "visual": "Frame 0 (thumbnail): hook title at y 185-340, line 1 «Բոլորի բաժինները միասին» (ink), line 2 «հաճախ 100%-ից շատ են» on a yellow highlighter bar. Main zone y 400-1150. Bottom part (y 760-1120): a table seen from the front with a laptop, a poster tube and coffee cups, and four students behind it (Persons from the waist up, about 300 px showing, four different tops and hair), each holding up a coloured block like a piece of a puzzle. Top part (y 440-700): the work as one long outlined bar, the 'whole' (teal outline, x 120-880, y 520-620, a label under its right end «100%» and under its left end «ամբողջ աշխատանքը»). Three of the four blocks are already lying in the bar end to end and fill it almost to the right end; the fourth student's block hangs over the bar's right end, half in, half out, and the part that sticks out past the 100% mark is pink. Moves: on «հարցրու ամեն մեկին» a small microphone card moves along the row of students; as it passes, each lifts the block a little and their mouth goes to 'talk'. On «քանի՞ տոկոսն ես դու արել» the four blocks fly up one by one and drop into the bar from left to right (the first three are in place by the end of the sentence). On «գումարը» the fourth block lands and pushes past the right end of the bar; on «100-ից շատ» the overhang turns pink, the «100%» label blinks, and the four students look up at the bar, then at each other, faces 'surprised'. No numbers on the blocks and no total over the bar: this is the question, the measured sums come in the next beat. The overhang is short (a tenth of the bar at most), in line with what was measured. Teal is the real whole, yellow is 'mine', pink is what was counted twice. No camera move, no sound.",
+   "start": 0.0,
+   "end": 7.74,
+   "words": [
+    {
+     "w": "Խմբային",
+     "start": 0.08,
+     "end": 0.501
+    },
+    {
+     "w": "աշխատանքից",
+     "start": 0.561,
+     "end": 1.163
+    },
+    {
+     "w": "հետո",
+     "start": 1.203,
+     "end": 1.424
+    },
+    {
+     "w": "հարցրու",
+     "start": 1.524,
+     "end": 1.925
+    },
+    {
+     "w": "ամեն",
+     "start": 2.085,
+     "end": 2.366
+    },
+    {
+     "w": "մեկին՝",
+     "start": 2.426,
+     "end": 2.747
+    },
+    {
+     "w": "քանի՞",
+     "start": 3.008,
+     "end": 3.228
+    },
+    {
+     "w": "տոկոսն",
+     "start": 3.288,
+     "end": 3.669
+    },
+    {
+     "w": "ես",
+     "start": 3.71,
+     "end": 3.79
+    },
+    {
+     "w": "դու",
+     "start": 3.85,
+     "end": 3.93
+    },
+    {
+     "w": "արել։",
+     "start": 4.03,
+     "end": 4.271
+    },
+    {
+     "w": "Պատասխանների",
+     "start": 4.893,
+     "end": 5.534
+    },
+    {
+     "w": "գումարը",
+     "start": 5.574,
+     "end": 5.875
+    },
+    {
+     "w": "հաճախ",
+     "start": 5.915,
+     "end": 6.256
+    },
+    {
+     "w": "100-ից",
+     "start": 6.316,
+     "end": 6.798
+    },
+    {
+     "w": "շատ",
+     "start": 6.878,
+     "end": 7.078
+    },
+    {
+     "w": "է",
+     "start": 7.138,
+     "end": 7.158
+    },
+    {
+     "w": "ստացվում։",
+     "start": 7.219,
+     "end": 7.64
+    }
+   ],
+   "pages": [
+    {
+     "text": "Խմբային աշխատանքից",
+     "start": 0.08,
+     "end": 1.163,
+     "words": [
+      {
+       "w": "Խմբային",
+       "start": 0.08,
+       "end": 0.501
+      },
+      {
+       "w": "աշխատանքից",
+       "start": 0.561,
+       "end": 1.163
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հետո հարցրու ամեն մեկին՝",
+     "start": 1.203,
+     "end": 2.747,
+     "words": [
+      {
+       "w": "հետո",
+       "start": 1.203,
+       "end": 1.424
+      },
+      {
+       "w": "հարցրու",
+       "start": 1.524,
+       "end": 1.925
+      },
+      {
+       "w": "ամեն",
+       "start": 2.085,
+       "end": 2.366
+      },
+      {
+       "w": "մեկին՝",
+       "start": 2.426,
+       "end": 2.747
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քանի՞ տոկոսն ես դու",
+     "start": 3.008,
+     "end": 3.93,
+     "words": [
+      {
+       "w": "քանի՞",
+       "start": 3.008,
+       "end": 3.228
+      },
+      {
+       "w": "տոկոսն",
+       "start": 3.288,
+       "end": 3.669
+      },
+      {
+       "w": "ես",
+       "start": 3.71,
+       "end": 3.79
+      },
+      {
+       "w": "դու",
+       "start": 3.85,
+       "end": 3.93
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "արել։",
+     "start": 4.03,
+     "end": 4.271,
+     "words": [
+      {
+       "w": "արել։",
+       "start": 4.03,
+       "end": 4.271
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Պատասխանների",
+     "start": 4.893,
+     "end": 5.534,
+     "words": [
+      {
+       "w": "Պատասխանների",
+       "start": 4.893,
+       "end": 5.534
+      }
+     ],
+     "size": 76
+    },
+    {
+     "text": "գումարը հաճախ 100-ից",
+     "start": 5.574,
+     "end": 6.798,
+     "words": [
+      {
+       "w": "գումարը",
+       "start": 5.574,
+       "end": 5.875
+      },
+      {
+       "w": "հաճախ",
+       "start": 5.915,
+       "end": 6.256
+      },
+      {
+       "w": "100-ից",
+       "start": 6.316,
+       "end": 6.798
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "շատ է ստացվում։",
+     "start": 6.878,
+     "end": 7.64,
+     "words": [
+      {
+       "w": "շատ",
+       "start": 6.878,
+       "end": 7.078
+      },
+      {
+       "w": "է",
+       "start": 7.138,
+       "end": 7.158
+      },
+      {
+       "w": "ստացվում։",
+       "start": 7.219,
+       "end": 7.64
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "students",
+   "text": "Չիկագոյի գիտության թանգարանի այցելուներին բաժանեցին 3 կամ 6 հոգանոց թիմերի։ Թիմերը մեկ րոպե մրցում էին՝ ով ավելի շատ կսեղմի ձեռքի էսպանդերը։ Հետո ամեն մեկին առանձին հարցրին՝ թիմի արդյունքի քանի՞ տոկոսն է քոնը։ Երեք հոգանոց թիմերում պատասխանների գումարը միջինում 104 տոկոս էր, վեց հոգանոցներում՝ մոտ 114։",
+   "screen_small": "Schroeder, Caruso & Epley, 2016 · փորձ 2՝ 339 մարդ",
+   "visual": "The data beat: sums that were really added up, team by team. First frame: the four students and the bar with its short pink overhang. On «թանգարանի այցելուներին» the camera pulls back (frame scale 1 -> 1.6 in 0.6 s, sfx whoosh mid): the students' table slides out and a museum hall slides in (two columns, a banner with a gear and an atom drawn on it, a counter «339 մարդ» at the top left). Source line at y 352. On «3 կամ 6 հոգանոց թիմերի» visitors of different ages and heights (Persons, about 260 px) sort themselves into two lines, a team of three at the left and a team of six at the right, side by side so that everyone can see everyone (as in the experiment). On «մեկ րոպե մրցում էին» each person gets a hand grip (a drawn spring with two handles) and squeezes it in their own rhythm, a small tick counter running over each head at a different speed, while a one-minute ring fills between the two teams. On «առանձին հարցրին» the grips drop, the people turn their backs to one another, and each holds up a yellow block: the share of the team's total they claim. On «Երեք հոգանոց թիմերում» the outlined bar from the hook appears over the team of three (teal outline, x 80-500, y 470-550, the «100%» mark at its right end); the three blocks slide in and the row ends a hair past the mark; a counter over it lands on «104%» (72 px), with a pink sliver beyond the mark (sfx ding). On «վեց հոգանոցներում» the same bar appears over the team of six (x 560-980); six smaller blocks slide in one after another (sfx pluck1, pluck2, pluck3 on the last three) and the row runs clearly past the mark; a dashed teal ghost stays where 100% is and the counter lands on «մոտ 114%» (72 px, pink; sfx chime, ringing into the pause). The two bars are drawn to the same scale, so the overhangs can be compared: 4 and 14 points. A heading over both: «թիմի պատասխանների գումարը՝ միջինում». In the 1 s pause the picture holds: two teams, two bars, two overhangs.",
+   "pause_after": 1,
+   "start": 7.86,
+   "end": 29.279,
+   "words": [
+    {
+     "w": "Չիկագոյի",
+     "start": 7.88,
+     "end": 8.34
+    },
+    {
+     "w": "գիտության",
+     "start": 8.4,
+     "end": 8.801
+    },
+    {
+     "w": "թանգարանի",
+     "start": 8.841,
+     "end": 9.321
+    },
+    {
+     "w": "այցելուներին",
+     "start": 9.461,
+     "end": 10.122
+    },
+    {
+     "w": "բաժանեցին",
+     "start": 10.202,
+     "end": 10.743
+    },
+    {
+     "w": "3",
+     "start": 10.903,
+     "end": 11.203
+    },
+    {
+     "w": "կամ",
+     "start": 11.303,
+     "end": 11.483
+    },
+    {
+     "w": "6",
+     "start": 11.583,
+     "end": 11.763
+    },
+    {
+     "w": "հոգանոց",
+     "start": 11.803,
+     "end": 12.204
+    },
+    {
+     "w": "թիմերի։",
+     "start": 12.264,
+     "end": 12.604
+    },
+    {
+     "w": "Թիմերը",
+     "start": 13.205,
+     "end": 13.545
+    },
+    {
+     "w": "մեկ",
+     "start": 13.745,
+     "end": 13.905
+    },
+    {
+     "w": "րոպե",
+     "start": 13.945,
+     "end": 14.126
+    },
+    {
+     "w": "մրցում",
+     "start": 14.186,
+     "end": 14.486
+    },
+    {
+     "w": "էին՝",
+     "start": 14.506,
+     "end": 14.666
+    },
+    {
+     "w": "ով",
+     "start": 14.826,
+     "end": 15.026
+    },
+    {
+     "w": "ավելի",
+     "start": 15.066,
+     "end": 15.287
+    },
+    {
+     "w": "շատ",
+     "start": 15.367,
+     "end": 15.547
+    },
+    {
+     "w": "կսեղմի",
+     "start": 15.607,
+     "end": 16.027
+    },
+    {
+     "w": "ձեռքի",
+     "start": 16.207,
+     "end": 16.548
+    },
+    {
+     "w": "էսպանդերը։",
+     "start": 16.708,
+     "end": 17.288
+    },
+    {
+     "w": "Հետո",
+     "start": 17.709,
+     "end": 17.909
+    },
+    {
+     "w": "ամեն",
+     "start": 18.129,
+     "end": 18.329
+    },
+    {
+     "w": "մեկին",
+     "start": 18.369,
+     "end": 18.63
+    },
+    {
+     "w": "առանձին",
+     "start": 18.77,
+     "end": 19.15
+    },
+    {
+     "w": "հարցրին՝",
+     "start": 19.19,
+     "end": 19.59
+    },
+    {
+     "w": "թիմի",
+     "start": 19.871,
+     "end": 20.111
+    },
+    {
+     "w": "արդյունքի",
+     "start": 20.271,
+     "end": 20.711
+    },
+    {
+     "w": "քանի՞",
+     "start": 20.952,
+     "end": 21.232
+    },
+    {
+     "w": "տոկոսն",
+     "start": 21.292,
+     "end": 21.672
+    },
+    {
+     "w": "է",
+     "start": 21.712,
+     "end": 21.732
+    },
+    {
+     "w": "քոնը։",
+     "start": 21.832,
+     "end": 22.073
+    },
+    {
+     "w": "Երեք",
+     "start": 22.753,
+     "end": 22.993
+    },
+    {
+     "w": "հոգանոց",
+     "start": 23.013,
+     "end": 23.334
+    },
+    {
+     "w": "թիմերում",
+     "start": 23.374,
+     "end": 23.714
+    },
+    {
+     "w": "պատասխանների",
+     "start": 23.774,
+     "end": 24.395
+    },
+    {
+     "w": "գումարը",
+     "start": 24.435,
+     "end": 24.755
+    },
+    {
+     "w": "միջինում",
+     "start": 24.795,
+     "end": 25.215
+    },
+    {
+     "w": "104",
+     "start": 25.396,
+     "end": 25.936
+    },
+    {
+     "w": "տոկոս",
+     "start": 25.976,
+     "end": 26.276
+    },
+    {
+     "w": "էր,",
+     "start": 26.336,
+     "end": 26.416
+    },
+    {
+     "w": "վեց",
+     "start": 26.757,
+     "end": 26.937
+    },
+    {
+     "w": "հոգանոցներում՝",
+     "start": 26.977,
+     "end": 27.638
+    },
+    {
+     "w": "մոտ",
+     "start": 27.858,
+     "end": 28.038
+    },
+    {
+     "w": "114։",
+     "start": 28.238,
+     "end": 29.139
+    }
+   ],
+   "pages": [
+    {
+     "text": "Չիկագոյի գիտության",
+     "start": 7.88,
+     "end": 8.801,
+     "words": [
+      {
+       "w": "Չիկագոյի",
+       "start": 7.88,
+       "end": 8.34
+      },
+      {
+       "w": "գիտության",
+       "start": 8.4,
+       "end": 8.801
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "թանգարանի այցելուներին",
+     "start": 8.841,
+     "end": 10.122,
+     "words": [
+      {
+       "w": "թանգարանի",
+       "start": 8.841,
+       "end": 9.321
+      },
+      {
+       "w": "այցելուներին",
+       "start": 9.461,
+       "end": 10.122
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բաժանեցին 3 կամ 6",
+     "start": 10.202,
+     "end": 11.763,
+     "words": [
+      {
+       "w": "բաժանեցին",
+       "start": 10.202,
+       "end": 10.743
+      },
+      {
+       "w": "3",
+       "start": 10.903,
+       "end": 11.203
+      },
+      {
+       "w": "կամ",
+       "start": 11.303,
+       "end": 11.483
+      },
+      {
+       "w": "6",
+       "start": 11.583,
+       "end": 11.763
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հոգանոց թիմերի։",
+     "start": 11.803,
+     "end": 12.604,
+     "words": [
+      {
+       "w": "հոգանոց",
+       "start": 11.803,
+       "end": 12.204
+      },
+      {
+       "w": "թիմերի։",
+       "start": 12.264,
+       "end": 12.604
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Թիմերը մեկ րոպե",
+     "start": 13.205,
+     "end": 14.126,
+     "words": [
+      {
+       "w": "Թիմերը",
+       "start": 13.205,
+       "end": 13.545
+      },
+      {
+       "w": "մեկ",
+       "start": 13.745,
+       "end": 13.905
+      },
+      {
+       "w": "րոպե",
+       "start": 13.945,
+       "end": 14.126
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մրցում էին՝",
+     "start": 14.186,
+     "end": 14.666,
+     "words": [
+      {
+       "w": "մրցում",
+       "start": 14.186,
+       "end": 14.486
+      },
+      {
+       "w": "էին՝",
+       "start": 14.506,
+       "end": 14.666
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ով ավելի շատ կսեղմի",
+     "start": 14.826,
+     "end": 16.027,
+     "words": [
+      {
+       "w": "ով",
+       "start": 14.826,
+       "end": 15.026
+      },
+      {
+       "w": "ավելի",
+       "start": 15.066,
+       "end": 15.287
+      },
+      {
+       "w": "շատ",
+       "start": 15.367,
+       "end": 15.547
+      },
+      {
+       "w": "կսեղմի",
+       "start": 15.607,
+       "end": 16.027
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ձեռքի էսպանդերը։",
+     "start": 16.207,
+     "end": 17.288,
+     "words": [
+      {
+       "w": "ձեռքի",
+       "start": 16.207,
+       "end": 16.548
+      },
+      {
+       "w": "էսպանդերը։",
+       "start": 16.708,
+       "end": 17.288
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հետո ամեն մեկին առանձին",
+     "start": 17.709,
+     "end": 19.15,
+     "words": [
+      {
+       "w": "Հետո",
+       "start": 17.709,
+       "end": 17.909
+      },
+      {
+       "w": "ամեն",
+       "start": 18.129,
+       "end": 18.329
+      },
+      {
+       "w": "մեկին",
+       "start": 18.369,
+       "end": 18.63
+      },
+      {
+       "w": "առանձին",
+       "start": 18.77,
+       "end": 19.15
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հարցրին՝ թիմի արդյունքի քանի՞",
+     "start": 19.19,
+     "end": 21.232,
+     "words": [
+      {
+       "w": "հարցրին՝",
+       "start": 19.19,
+       "end": 19.59
+      },
+      {
+       "w": "թիմի",
+       "start": 19.871,
+       "end": 20.111
+      },
+      {
+       "w": "արդյունքի",
+       "start": 20.271,
+       "end": 20.711
+      },
+      {
+       "w": "քանի՞",
+       "start": 20.952,
+       "end": 21.232
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տոկոսն է քոնը։",
+     "start": 21.292,
+     "end": 22.073,
+     "words": [
+      {
+       "w": "տոկոսն",
+       "start": 21.292,
+       "end": 21.672
+      },
+      {
+       "w": "է",
+       "start": 21.712,
+       "end": 21.732
+      },
+      {
+       "w": "քոնը։",
+       "start": 21.832,
+       "end": 22.073
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Երեք հոգանոց թիմերում",
+     "start": 22.753,
+     "end": 23.714,
+     "words": [
+      {
+       "w": "Երեք",
+       "start": 22.753,
+       "end": 22.993
+      },
+      {
+       "w": "հոգանոց",
+       "start": 23.013,
+       "end": 23.334
+      },
+      {
+       "w": "թիմերում",
+       "start": 23.374,
+       "end": 23.714
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "պատասխանների",
+     "start": 23.774,
+     "end": 24.395,
+     "words": [
+      {
+       "w": "պատասխանների",
+       "start": 23.774,
+       "end": 24.395
+      }
+     ],
+     "size": 74
+    },
+    {
+     "text": "գումարը միջինում 104",
+     "start": 24.435,
+     "end": 25.936,
+     "words": [
+      {
+       "w": "գումարը",
+       "start": 24.435,
+       "end": 24.755
+      },
+      {
+       "w": "միջինում",
+       "start": 24.795,
+       "end": 25.215
+      },
+      {
+       "w": "104",
+       "start": 25.396,
+       "end": 25.936
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տոկոս էր,",
+     "start": 25.976,
+     "end": 26.416,
+     "words": [
+      {
+       "w": "տոկոս",
+       "start": 25.976,
+       "end": 26.276
+      },
+      {
+       "w": "էր,",
+       "start": 26.336,
+       "end": 26.416
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վեց հոգանոցներում՝",
+     "start": 26.757,
+     "end": 27.638,
+     "words": [
+      {
+       "w": "վեց",
+       "start": 26.757,
+       "end": 26.937
+      },
+      {
+       "w": "հոգանոցներում՝",
+       "start": 26.977,
+       "end": 27.638
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մոտ 114։",
+     "start": 27.858,
+     "end": 29.139,
+     "words": [
+      {
+       "w": "մոտ",
+       "start": 27.858,
+       "end": 28.038
+      },
+      {
+       "w": "114։",
+       "start": 28.238,
+       "end": 29.139
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "couples",
+   "text": "Դասական փորձում 37 ամուսնական զույգի հարցրին 20 համատեղ գործի մասին՝ ով է նախաճաշ սարքում, ով է աման լվանում, ով է աղբը թափում։ 37 զույգից 27-ը միասին ավելին էր «արել», քան կար անելու։ Ավելցուկը մեծ չէր, բայց միջին գնահատականներով երևում էր 20 գործից 16-ում։",
+   "screen_small": "Ross & Sicoly, 1979 · 37 զույգ, 20 գործ",
+   "visual": "The showcase, part 1. First frame: the two museum teams with their bars. The camera slides right, out of the hall, into a kitchen: a counter with a sink and a stove, a rubbish bin by the door, a window. A husband and a wife (two Persons, about 380 px, different tops) stand back to back at the two ends of the frame, each with a clipboard, not looking at each other. Source line at y 352. On «20 համատեղ գործի մասին» a strip of chore icons runs across the top (y 420-520): twenty small round cards, the first ones readable: a frying pan with an egg, a plate with bubbles, a rubbish bag, a shopping basket, a washing machine. On «նախաճաշ սարքում» the pan card drops to the middle of the frame and under it the questionnaire's own answer line draws itself (a straight line x 190-890 at y 720, the left end labelled «հիմնականում կինը», the right end «հիմնականում ամուսինը»: the paper used exactly such a line, 150 mm long). The wife puts her slash (yellow) on the line nearer to her own end: 'mostly me'. The husband puts his slash (teal) nearer to his own end: 'mostly me'. If they agreed, the two slashes would sit on the same point of the line. They do not: the stretch of the line between the two slashes turns pink. That stretch is the work both of them count as their own (in the paper, the two claims together came to more than the 150 mm of the line). On «աման լվանում» the same happens faster for the plate card, on «աղբը թափում» for the rubbish bag: each time a pink stretch between the two slashes, of a different width (one of them tiny). On «37 զույգից 27-ը» the kitchen dims and thirty-seven small pairs of heads appear in rows (Heads of 40 px, two by two); twenty-seven pairs get a small pink bar between the two heads in a wave, ten stay plain; a counter lands on «27-ը 37-ից» (72 px, pink; sfx ding). On «Ավելցուկը մեծ չէր» one pair's pink bar is shown big for a second: it is short. On «միջին գնահատականներով» the strip of twenty chore cards comes back to the centre in a 5 x 4 grid under a small heading «բոլոր զույգերի միջինը»; on «20 գործից 16-ում» sixteen of them get a short pink bar, the bars of different lengths, most of them very short (the direction of the average for each activity, not sixteen separately proven effects); the counter changes to «միջինում՝ 16-ը 20-ից».",
+   "start": 30.399,
+   "end": 51.181,
+   "words": [
+    {
+     "w": "Դասական",
+     "start": 30.439,
+     "end": 30.94
+    },
+    {
+     "w": "փորձում",
+     "start": 30.98,
+     "end": 31.34
+    },
+    {
+     "w": "37",
+     "start": 31.4,
+     "end": 32.021
+    },
+    {
+     "w": "ամուսնական",
+     "start": 32.081,
+     "end": 32.641
+    },
+    {
+     "w": "զույգի",
+     "start": 32.681,
+     "end": 32.982
+    },
+    {
+     "w": "հարցրին",
+     "start": 33.022,
+     "end": 33.422
+    },
+    {
+     "w": "20",
+     "start": 33.502,
+     "end": 33.843
+    },
+    {
+     "w": "համատեղ",
+     "start": 33.903,
+     "end": 34.363
+    },
+    {
+     "w": "գործի",
+     "start": 34.403,
+     "end": 34.704
+    },
+    {
+     "w": "մասին՝",
+     "start": 34.744,
+     "end": 35.084
+    },
+    {
+     "w": "ով",
+     "start": 35.905,
+     "end": 36.025
+    },
+    {
+     "w": "է",
+     "start": 36.065,
+     "end": 36.085
+    },
+    {
+     "w": "նախաճաշ",
+     "start": 36.125,
+     "end": 36.626
+    },
+    {
+     "w": "սարքում,",
+     "start": 36.666,
+     "end": 37.086
+    },
+    {
+     "w": "ով",
+     "start": 37.406,
+     "end": 37.527
+    },
+    {
+     "w": "է",
+     "start": 37.567,
+     "end": 37.587
+    },
+    {
+     "w": "աման",
+     "start": 37.687,
+     "end": 37.907
+    },
+    {
+     "w": "լվանում,",
+     "start": 37.967,
+     "end": 38.347
+    },
+    {
+     "w": "ով",
+     "start": 38.508,
+     "end": 38.648
+    },
+    {
+     "w": "է",
+     "start": 38.688,
+     "end": 38.708
+    },
+    {
+     "w": "աղբը",
+     "start": 38.868,
+     "end": 39.108
+    },
+    {
+     "w": "թափում։",
+     "start": 39.148,
+     "end": 39.489
+    },
+    {
+     "w": "37",
+     "start": 40.129,
+     "end": 40.79
+    },
+    {
+     "w": "զույգից",
+     "start": 40.87,
+     "end": 41.271
+    },
+    {
+     "w": "27-ը",
+     "start": 41.391,
+     "end": 42.131
+    },
+    {
+     "w": "միասին",
+     "start": 42.272,
+     "end": 42.812
+    },
+    {
+     "w": "ավելին",
+     "start": 43.012,
+     "end": 43.393
+    },
+    {
+     "w": "էր",
+     "start": 43.433,
+     "end": 43.513
+    },
+    {
+     "w": "«արել»,",
+     "start": 43.733,
+     "end": 44.134
+    },
+    {
+     "w": "քան",
+     "start": 44.514,
+     "end": 44.694
+    },
+    {
+     "w": "կար",
+     "start": 44.854,
+     "end": 45.055
+    },
+    {
+     "w": "անելու։",
+     "start": 45.215,
+     "end": 45.515
+    },
+    {
+     "w": "Ավելցուկը",
+     "start": 46.396,
+     "end": 46.836
+    },
+    {
+     "w": "մեծ",
+     "start": 46.896,
+     "end": 47.077
+    },
+    {
+     "w": "չէր,",
+     "start": 47.117,
+     "end": 47.297
+    },
+    {
+     "w": "բայց",
+     "start": 47.377,
+     "end": 47.557
+    },
+    {
+     "w": "միջին",
+     "start": 47.677,
+     "end": 47.978
+    },
+    {
+     "w": "գնահատականներով",
+     "start": 48.018,
+     "end": 48.879
+    },
+    {
+     "w": "երևում",
+     "start": 48.919,
+     "end": 49.259
+    },
+    {
+     "w": "էր",
+     "start": 49.279,
+     "end": 49.379
+    },
+    {
+     "w": "20",
+     "start": 49.639,
+     "end": 49.94
+    },
+    {
+     "w": "գործից",
+     "start": 50.0,
+     "end": 50.38
+    },
+    {
+     "w": "16-ում։",
+     "start": 50.44,
+     "end": 51.081
+    }
+   ],
+   "pages": [
+    {
+     "text": "Դասական փորձում 37",
+     "start": 30.439,
+     "end": 32.021,
+     "words": [
+      {
+       "w": "Դասական",
+       "start": 30.439,
+       "end": 30.94
+      },
+      {
+       "w": "փորձում",
+       "start": 30.98,
+       "end": 31.34
+      },
+      {
+       "w": "37",
+       "start": 31.4,
+       "end": 32.021
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ամուսնական զույգի հարցրին",
+     "start": 32.081,
+     "end": 33.422,
+     "words": [
+      {
+       "w": "ամուսնական",
+       "start": 32.081,
+       "end": 32.641
+      },
+      {
+       "w": "զույգի",
+       "start": 32.681,
+       "end": 32.982
+      },
+      {
+       "w": "հարցրին",
+       "start": 33.022,
+       "end": 33.422
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "20 համատեղ գործի մասին՝",
+     "start": 33.502,
+     "end": 35.084,
+     "words": [
+      {
+       "w": "20",
+       "start": 33.502,
+       "end": 33.843
+      },
+      {
+       "w": "համատեղ",
+       "start": 33.903,
+       "end": 34.363
+      },
+      {
+       "w": "գործի",
+       "start": 34.403,
+       "end": 34.704
+      },
+      {
+       "w": "մասին՝",
+       "start": 34.744,
+       "end": 35.084
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ով է նախաճաշ սարքում,",
+     "start": 35.905,
+     "end": 37.086,
+     "words": [
+      {
+       "w": "ով",
+       "start": 35.905,
+       "end": 36.025
+      },
+      {
+       "w": "է",
+       "start": 36.065,
+       "end": 36.085
+      },
+      {
+       "w": "նախաճաշ",
+       "start": 36.125,
+       "end": 36.626
+      },
+      {
+       "w": "սարքում,",
+       "start": 36.666,
+       "end": 37.086
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ով է աման լվանում,",
+     "start": 37.406,
+     "end": 38.347,
+     "words": [
+      {
+       "w": "ով",
+       "start": 37.406,
+       "end": 37.527
+      },
+      {
+       "w": "է",
+       "start": 37.567,
+       "end": 37.587
+      },
+      {
+       "w": "աման",
+       "start": 37.687,
+       "end": 37.907
+      },
+      {
+       "w": "լվանում,",
+       "start": 37.967,
+       "end": 38.347
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ով է աղբը թափում։",
+     "start": 38.508,
+     "end": 39.489,
+     "words": [
+      {
+       "w": "ով",
+       "start": 38.508,
+       "end": 38.648
+      },
+      {
+       "w": "է",
+       "start": 38.688,
+       "end": 38.708
+      },
+      {
+       "w": "աղբը",
+       "start": 38.868,
+       "end": 39.108
+      },
+      {
+       "w": "թափում։",
+       "start": 39.148,
+       "end": 39.489
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "37 զույգից 27-ը միասին",
+     "start": 40.129,
+     "end": 42.812,
+     "words": [
+      {
+       "w": "37",
+       "start": 40.129,
+       "end": 40.79
+      },
+      {
+       "w": "զույգից",
+       "start": 40.87,
+       "end": 41.271
+      },
+      {
+       "w": "27-ը",
+       "start": 41.391,
+       "end": 42.131
+      },
+      {
+       "w": "միասին",
+       "start": 42.272,
+       "end": 42.812
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ավելին էր «արել»,",
+     "start": 43.012,
+     "end": 44.134,
+     "words": [
+      {
+       "w": "ավելին",
+       "start": 43.012,
+       "end": 43.393
+      },
+      {
+       "w": "էր",
+       "start": 43.433,
+       "end": 43.513
+      },
+      {
+       "w": "«արել»,",
+       "start": 43.733,
+       "end": 44.134
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քան կար անելու։",
+     "start": 44.514,
+     "end": 45.515,
+     "words": [
+      {
+       "w": "քան",
+       "start": 44.514,
+       "end": 44.694
+      },
+      {
+       "w": "կար",
+       "start": 44.854,
+       "end": 45.055
+      },
+      {
+       "w": "անելու։",
+       "start": 45.215,
+       "end": 45.515
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ավելցուկը մեծ չէր,",
+     "start": 46.396,
+     "end": 47.297,
+     "words": [
+      {
+       "w": "Ավելցուկը",
+       "start": 46.396,
+       "end": 46.836
+      },
+      {
+       "w": "մեծ",
+       "start": 46.896,
+       "end": 47.077
+      },
+      {
+       "w": "չէր,",
+       "start": 47.117,
+       "end": 47.297
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բայց միջին",
+     "start": 47.377,
+     "end": 47.978,
+     "words": [
+      {
+       "w": "բայց",
+       "start": 47.377,
+       "end": 47.557
+      },
+      {
+       "w": "միջին",
+       "start": 47.677,
+       "end": 47.978
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "գնահատականներով",
+     "start": 48.018,
+     "end": 48.879,
+     "words": [
+      {
+       "w": "գնահատականներով",
+       "start": 48.018,
+       "end": 48.879
+      }
+     ],
+     "size": 64
+    },
+    {
+     "text": "երևում էր 20 գործից",
+     "start": 48.919,
+     "end": 50.38,
+     "words": [
+      {
+       "w": "երևում",
+       "start": 48.919,
+       "end": 49.259
+      },
+      {
+       "w": "էր",
+       "start": 49.279,
+       "end": 49.379
+      },
+      {
+       "w": "20",
+       "start": 49.639,
+       "end": 49.94
+      },
+      {
+       "w": "գործից",
+       "start": 50.0,
+       "end": 50.38
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "16-ում։",
+     "start": 50.44,
+     "end": 51.081,
+     "words": [
+      {
+       "w": "16-ում։",
+       "start": 50.44,
+       "end": 51.081
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "not_bragging",
+   "text": "Թվում է՝ մարդիկ պարզապես իրենց գովում են։ Բայց ցուցակում կային նաև վատ բաներ, օրինակ՝ ով է վեճերը սկսում։ Այստեղ էլ ամուսինները միջինում իրենց բաժինն ավելի մեծ էին համարում։ Ուրեմն միայն գովվելու ցանկությամբ սա չես բացատրի։",
+   "screen_small": "Ross & Sicoly, 1979",
+   "visual": "The showcase, part 2: the turn. First frame: the grid of twenty chore cards, sixteen marked. On «իրենց գովում են» a small golden medal pops on the husband's and on the wife's chest in the dimmed kitchen behind the grid, and each polishes it with a sleeve. On «նաև վատ բաներ» four of the twenty cards flip over and show a darker back with different icons: two speech bubbles colliding with a lightning mark (arguments), a sock on the floor (mess), an alarm clock with a tapping foot (keeping the other waiting), a frowning face (irritating the other). On «ով է վեճերը սկսում» the arguments card drops to the centre, the grid fades, the kitchen lights up again, and the answer line draws itself under the card as before (x 190-890, y 720, the same two end labels). This time the two marks on the line are labelled as averages: a yellow slash «կանանց միջինը» and a teal slash «ամուսինների միջինը», each drawn with a faint cloud of small dots around it (the single answers, scattered: not every spouse answered this way). A beat of suspense: both slashes hover over the line. On «Այստեղ էլ» they land, hers nearer to her end, his nearer to his end, and the stretch between the two average marks turns pink (sfx thud). On «իրենց բաժինն ավելի մեծ էին համարում» the two in the kitchen turn their heads and look at each other over their clipboards for the first time, faces 'surprised'. On «միայն գովվելու ցանկությամբ» a small card with a medal and the word «միայն» appears at the top right, and on «չես բացատրի» a drawn cross mark lands on the word «միայն»: the medals on the two chests stay where they are (a wish to look good is not ruled out, it is just not the whole story).",
+   "start": 51.301,
+   "end": 66.387,
+   "words": [
+    {
+     "w": "Թվում",
+     "start": 51.381,
+     "end": 51.641
+    },
+    {
+     "w": "է՝",
+     "start": 51.681,
+     "end": 51.701
+    },
+    {
+     "w": "մարդիկ",
+     "start": 51.741,
+     "end": 52.081
+    },
+    {
+     "w": "պարզապես",
+     "start": 52.121,
+     "end": 52.602
+    },
+    {
+     "w": "իրենց",
+     "start": 52.682,
+     "end": 52.922
+    },
+    {
+     "w": "գովում",
+     "start": 53.002,
+     "end": 53.322
+    },
+    {
+     "w": "են։",
+     "start": 53.362,
+     "end": 53.462
+    },
+    {
+     "w": "Բայց",
+     "start": 54.242,
+     "end": 54.422
+    },
+    {
+     "w": "ցուցակում",
+     "start": 54.522,
+     "end": 54.962
+    },
+    {
+     "w": "կային",
+     "start": 55.002,
+     "end": 55.183
+    },
+    {
+     "w": "նաև",
+     "start": 55.223,
+     "end": 55.463
+    },
+    {
+     "w": "վատ",
+     "start": 55.523,
+     "end": 55.703
+    },
+    {
+     "w": "բաներ,",
+     "start": 55.763,
+     "end": 56.043
+    },
+    {
+     "w": "օրինակ՝",
+     "start": 56.363,
+     "end": 56.683
+    },
+    {
+     "w": "ով",
+     "start": 56.943,
+     "end": 57.143
+    },
+    {
+     "w": "է",
+     "start": 57.183,
+     "end": 57.203
+    },
+    {
+     "w": "վեճերը",
+     "start": 57.303,
+     "end": 57.764
+    },
+    {
+     "w": "սկսում։",
+     "start": 57.824,
+     "end": 58.264
+    },
+    {
+     "w": "Այստեղ",
+     "start": 59.004,
+     "end": 59.284
+    },
+    {
+     "w": "էլ",
+     "start": 59.284,
+     "end": 59.364
+    },
+    {
+     "w": "ամուսինները",
+     "start": 59.404,
+     "end": 59.964
+    },
+    {
+     "w": "միջինում",
+     "start": 60.004,
+     "end": 60.445
+    },
+    {
+     "w": "իրենց",
+     "start": 60.545,
+     "end": 60.765
+    },
+    {
+     "w": "բաժինն",
+     "start": 60.845,
+     "end": 61.265
+    },
+    {
+     "w": "ավելի",
+     "start": 61.325,
+     "end": 61.585
+    },
+    {
+     "w": "մեծ",
+     "start": 61.705,
+     "end": 61.905
+    },
+    {
+     "w": "էին",
+     "start": 61.945,
+     "end": 62.145
+    },
+    {
+     "w": "համարում։",
+     "start": 62.185,
+     "end": 62.545
+    },
+    {
+     "w": "Ուրեմն",
+     "start": 63.226,
+     "end": 63.486
+    },
+    {
+     "w": "միայն",
+     "start": 63.646,
+     "end": 63.986
+    },
+    {
+     "w": "գովվելու",
+     "start": 64.026,
+     "end": 64.406
+    },
+    {
+     "w": "ցանկությամբ",
+     "start": 64.466,
+     "end": 65.106
+    },
+    {
+     "w": "սա",
+     "start": 65.207,
+     "end": 65.307
+    },
+    {
+     "w": "չես",
+     "start": 65.527,
+     "end": 65.727
+    },
+    {
+     "w": "բացատրի։",
+     "start": 65.787,
+     "end": 66.247
+    }
+   ],
+   "pages": [
+    {
+     "text": "Թվում է՝ մարդիկ պարզապես",
+     "start": 51.381,
+     "end": 52.602,
+     "words": [
+      {
+       "w": "Թվում",
+       "start": 51.381,
+       "end": 51.641
+      },
+      {
+       "w": "է՝",
+       "start": 51.681,
+       "end": 51.701
+      },
+      {
+       "w": "մարդիկ",
+       "start": 51.741,
+       "end": 52.081
+      },
+      {
+       "w": "պարզապես",
+       "start": 52.121,
+       "end": 52.602
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իրենց գովում են։",
+     "start": 52.682,
+     "end": 53.462,
+     "words": [
+      {
+       "w": "իրենց",
+       "start": 52.682,
+       "end": 52.922
+      },
+      {
+       "w": "գովում",
+       "start": 53.002,
+       "end": 53.322
+      },
+      {
+       "w": "են։",
+       "start": 53.362,
+       "end": 53.462
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Բայց ցուցակում կային նաև",
+     "start": 54.242,
+     "end": 55.463,
+     "words": [
+      {
+       "w": "Բայց",
+       "start": 54.242,
+       "end": 54.422
+      },
+      {
+       "w": "ցուցակում",
+       "start": 54.522,
+       "end": 54.962
+      },
+      {
+       "w": "կային",
+       "start": 55.002,
+       "end": 55.183
+      },
+      {
+       "w": "նաև",
+       "start": 55.223,
+       "end": 55.463
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վատ բաներ,",
+     "start": 55.523,
+     "end": 56.043,
+     "words": [
+      {
+       "w": "վատ",
+       "start": 55.523,
+       "end": 55.703
+      },
+      {
+       "w": "բաներ,",
+       "start": 55.763,
+       "end": 56.043
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "օրինակ՝ ով է վեճերը",
+     "start": 56.363,
+     "end": 57.764,
+     "words": [
+      {
+       "w": "օրինակ՝",
+       "start": 56.363,
+       "end": 56.683
+      },
+      {
+       "w": "ով",
+       "start": 56.943,
+       "end": 57.143
+      },
+      {
+       "w": "է",
+       "start": 57.183,
+       "end": 57.203
+      },
+      {
+       "w": "վեճերը",
+       "start": 57.303,
+       "end": 57.764
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "սկսում։",
+     "start": 57.824,
+     "end": 58.264,
+     "words": [
+      {
+       "w": "սկսում։",
+       "start": 57.824,
+       "end": 58.264
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Այստեղ էլ ամուսինները",
+     "start": 59.004,
+     "end": 59.964,
+     "words": [
+      {
+       "w": "Այստեղ",
+       "start": 59.004,
+       "end": 59.284
+      },
+      {
+       "w": "էլ",
+       "start": 59.284,
+       "end": 59.364
+      },
+      {
+       "w": "ամուսինները",
+       "start": 59.404,
+       "end": 59.964
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "միջինում իրենց բաժինն ավելի",
+     "start": 60.004,
+     "end": 61.585,
+     "words": [
+      {
+       "w": "միջինում",
+       "start": 60.004,
+       "end": 60.445
+      },
+      {
+       "w": "իրենց",
+       "start": 60.545,
+       "end": 60.765
+      },
+      {
+       "w": "բաժինն",
+       "start": 60.845,
+       "end": 61.265
+      },
+      {
+       "w": "ավելի",
+       "start": 61.325,
+       "end": 61.585
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մեծ էին համարում։",
+     "start": 61.705,
+     "end": 62.545,
+     "words": [
+      {
+       "w": "մեծ",
+       "start": 61.705,
+       "end": 61.905
+      },
+      {
+       "w": "էին",
+       "start": 61.945,
+       "end": 62.145
+      },
+      {
+       "w": "համարում։",
+       "start": 62.185,
+       "end": 62.545
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ուրեմն միայն գովվելու",
+     "start": 63.226,
+     "end": 64.406,
+     "words": [
+      {
+       "w": "Ուրեմն",
+       "start": 63.226,
+       "end": 63.486
+      },
+      {
+       "w": "միայն",
+       "start": 63.646,
+       "end": 63.986
+      },
+      {
+       "w": "գովվելու",
+       "start": 64.026,
+       "end": 64.406
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ցանկությամբ սա չես",
+     "start": 64.466,
+     "end": 65.727,
+     "words": [
+      {
+       "w": "ցանկությամբ",
+       "start": 64.466,
+       "end": 65.106
+      },
+      {
+       "w": "սա",
+       "start": 65.207,
+       "end": 65.307
+      },
+      {
+       "w": "չես",
+       "start": 65.527,
+       "end": 65.727
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բացատրի։",
+     "start": 65.787,
+     "end": 66.247,
+     "words": [
+      {
+       "w": "բացատրի։",
+       "start": 65.787,
+       "end": 66.247
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "why",
+   "text": "Հնարավոր պատճառներից մեկը հիշողությունն է։ Քո արածն ավելի հեշտ է միտքդ գալիս, քան ուրիշինը։ Երբ ամուսիններին խնդրեցին օրինակներ գրել, ամեն մեկը միջինում հիշեց իր արածից մոտ 11 օրինակ, իսկ կողակցի արածից՝ 8։ Հետազոտողների բացատրությամբ՝ դրա համար էլ մեծ թիմերում ավելցուկն ավելի մեծ էր՝ ավելի շատ է ուրիշների արածը, որ աչքիցդ վրիպում է։ Դին Բըրնեթի գրքում սա կոչվում է եսակենտրոն շեղում, և, գրքի խոսքով, դա սուտ չէ՝ մարդն անկեղծորեն այդպես է հիշում։",
+   "screen": "եսակենտրոն շեղում (egocentric bias)",
+   "screen_small": "Ross & Sicoly, 1979՝ 10,9 և 8,1 · Դին Բըրնեթ, «Ապուշ ուղեղը» · հնարավոր բացատրություն",
+   "visual": "First frame: the couple looking at each other. On «Հնարավոր պատճառներից մեկը» the camera pushes into the wife's head (frame scale 1 -> 0.25, sfx whoosh mid) and at the peak match-cuts to the inside: a round cream room (porthole card, x 90-990, y 400-1150) where the brain character (the channel mascot redrawn in the paper look: pink body with a few fold lines, dot eyes, a mouth, stick arms, 240 px wide) sits at an editing desk with two film strips running across it; a tag «հնարավոր բացատրություն» sits beside the source line at y 352. On «Քո արածն ավելի հեշտ է միտքդ գալիս» the upper strip (label «իմ արածը», yellow edge, y 520-640) scrolls by: most of its frames are filled (a plate, a pan, a shopping bag, the rubbish bag), a few are blank: she has forgotten some of her own work too. On «քան ուրիշինը» the lower strip (label «նրա արածը», teal edge, y 760-880) scrolls at the same speed with clearly fewer filled frames: some she saw herself (a small eye icon), some she was told about (a small speech-bubble icon), and more blanks between them. The two strips sit one over the other: the same week, both incomplete, hers fuller. On «օրինակներ գրել» two sheets of paper slide in at the right, one under each strip, and a pencil ticks lines on them; counters at their ends run up and stop: «մոտ 11» beside the upper sheet (yellow), «մոտ 8» beside the lower one (teal) (sfx ding on the second). On «մեծ թիմերում» the lower strip splits into two, then five thin strips stacked under the yellow one (one for each teammate of the museum's team of six), each with its own share of blanks: with more teammates there is simply more that can slip by; the two museum bars «104%» and «մոտ 114%» show small beside the stack. On «եսակենտրոն շեղում» the screen line «եսակենտրոն շեղում (egocentric bias)» writes in at y 185-340. On «դա սուտ չէ» the brain holds the two strips up side by side, looks at the viewer and shrugs, face 'smile': it only has the film it has.",
+   "start": 66.507,
+   "end": 98.527,
+   "words": [
+    {
+     "w": "Հնարավոր",
+     "start": 66.527,
+     "end": 66.947
+    },
+    {
+     "w": "պատճառներից",
+     "start": 67.007,
+     "end": 67.648
+    },
+    {
+     "w": "մեկը",
+     "start": 67.728,
+     "end": 67.968
+    },
+    {
+     "w": "հիշողությունն",
+     "start": 68.088,
+     "end": 68.808
+    },
+    {
+     "w": "է։",
+     "start": 68.828,
+     "end": 68.848
+    },
+    {
+     "w": "Քո",
+     "start": 69.489,
+     "end": 69.609
+    },
+    {
+     "w": "արածն",
+     "start": 69.769,
+     "end": 70.089
+    },
+    {
+     "w": "ավելի",
+     "start": 70.129,
+     "end": 70.349
+    },
+    {
+     "w": "հեշտ",
+     "start": 70.409,
+     "end": 70.61
+    },
+    {
+     "w": "է",
+     "start": 70.65,
+     "end": 70.67
+    },
+    {
+     "w": "միտքդ",
+     "start": 70.75,
+     "end": 71.05
+    },
+    {
+     "w": "գալիս,",
+     "start": 71.11,
+     "end": 71.41
+    },
+    {
+     "w": "քան",
+     "start": 71.45,
+     "end": 71.61
+    },
+    {
+     "w": "ուրիշինը։",
+     "start": 71.75,
+     "end": 72.171
+    },
+    {
+     "w": "Երբ",
+     "start": 72.971,
+     "end": 73.151
+    },
+    {
+     "w": "ամուսիններին",
+     "start": 73.191,
+     "end": 73.732
+    },
+    {
+     "w": "խնդրեցին",
+     "start": 73.772,
+     "end": 74.252
+    },
+    {
+     "w": "օրինակներ",
+     "start": 74.332,
+     "end": 74.852
+    },
+    {
+     "w": "գրել,",
+     "start": 74.892,
+     "end": 75.132
+    },
+    {
+     "w": "ամեն",
+     "start": 75.553,
+     "end": 75.773
+    },
+    {
+     "w": "մեկը",
+     "start": 75.833,
+     "end": 76.053
+    },
+    {
+     "w": "միջինում",
+     "start": 76.113,
+     "end": 76.513
+    },
+    {
+     "w": "հիշեց",
+     "start": 76.553,
+     "end": 76.893
+    },
+    {
+     "w": "իր",
+     "start": 77.114,
+     "end": 77.214
+    },
+    {
+     "w": "արածից",
+     "start": 77.294,
+     "end": 77.694
+    },
+    {
+     "w": "մոտ",
+     "start": 77.774,
+     "end": 77.914
+    },
+    {
+     "w": "11",
+     "start": 78.054,
+     "end": 78.575
+    },
+    {
+     "w": "օրինակ,",
+     "start": 78.635,
+     "end": 78.975
+    },
+    {
+     "w": "իսկ",
+     "start": 79.315,
+     "end": 79.475
+    },
+    {
+     "w": "կողակցի",
+     "start": 79.495,
+     "end": 79.955
+    },
+    {
+     "w": "արածից՝",
+     "start": 80.035,
+     "end": 80.416
+    },
+    {
+     "w": "8։",
+     "start": 80.616,
+     "end": 80.736
+    },
+    {
+     "w": "Հետազոտողների",
+     "start": 81.777,
+     "end": 82.477
+    },
+    {
+     "w": "բացատրությամբ՝",
+     "start": 82.517,
+     "end": 83.217
+    },
+    {
+     "w": "դրա",
+     "start": 83.418,
+     "end": 83.578
+    },
+    {
+     "w": "համար",
+     "start": 83.658,
+     "end": 83.918
+    },
+    {
+     "w": "էլ",
+     "start": 83.958,
+     "end": 84.038
+    },
+    {
+     "w": "մեծ",
+     "start": 84.158,
+     "end": 84.378
+    },
+    {
+     "w": "թիմերում",
+     "start": 84.438,
+     "end": 84.798
+    },
+    {
+     "w": "ավելցուկն",
+     "start": 85.139,
+     "end": 85.599
+    },
+    {
+     "w": "ավելի",
+     "start": 85.619,
+     "end": 85.859
+    },
+    {
+     "w": "մեծ",
+     "start": 85.979,
+     "end": 86.219
+    },
+    {
+     "w": "էր՝",
+     "start": 86.259,
+     "end": 86.339
+    },
+    {
+     "w": "ավելի",
+     "start": 86.78,
+     "end": 87.02
+    },
+    {
+     "w": "շատ",
+     "start": 87.14,
+     "end": 87.38
+    },
+    {
+     "w": "է",
+     "start": 87.44,
+     "end": 87.46
+    },
+    {
+     "w": "ուրիշների",
+     "start": 87.62,
+     "end": 88.04
+    },
+    {
+     "w": "արածը,",
+     "start": 88.121,
+     "end": 88.421
+    },
+    {
+     "w": "որ",
+     "start": 88.461,
+     "end": 88.601
+    },
+    {
+     "w": "աչքիցդ",
+     "start": 88.721,
+     "end": 89.181
+    },
+    {
+     "w": "վրիպում",
+     "start": 89.221,
+     "end": 89.601
+    },
+    {
+     "w": "է։",
+     "start": 89.641,
+     "end": 89.661
+    },
+    {
+     "w": "Դին",
+     "start": 90.542,
+     "end": 90.682
+    },
+    {
+     "w": "Բըրնեթի",
+     "start": 90.742,
+     "end": 91.122
+    },
+    {
+     "w": "գրքում",
+     "start": 91.162,
+     "end": 91.483
+    },
+    {
+     "w": "սա",
+     "start": 91.563,
+     "end": 91.663
+    },
+    {
+     "w": "կոչվում",
+     "start": 91.743,
+     "end": 92.123
+    },
+    {
+     "w": "է",
+     "start": 92.163,
+     "end": 92.183
+    },
+    {
+     "w": "եսակենտրոն",
+     "start": 92.423,
+     "end": 93.244
+    },
+    {
+     "w": "շեղում,",
+     "start": 93.304,
+     "end": 93.624
+    },
+    {
+     "w": "և,",
+     "start": 94.144,
+     "end": 94.244
+    },
+    {
+     "w": "գրքի",
+     "start": 94.424,
+     "end": 94.685
+    },
+    {
+     "w": "խոսքով,",
+     "start": 94.765,
+     "end": 95.145
+    },
+    {
+     "w": "դա",
+     "start": 95.525,
+     "end": 95.625
+    },
+    {
+     "w": "սուտ",
+     "start": 95.745,
+     "end": 95.925
+    },
+    {
+     "w": "չէ՝",
+     "start": 96.045,
+     "end": 96.166
+    },
+    {
+     "w": "մարդն",
+     "start": 96.566,
+     "end": 96.866
+    },
+    {
+     "w": "անկեղծորեն",
+     "start": 96.906,
+     "end": 97.606
+    },
+    {
+     "w": "այդպես",
+     "start": 97.706,
+     "end": 98.047
+    },
+    {
+     "w": "է",
+     "start": 98.087,
+     "end": 98.107
+    },
+    {
+     "w": "հիշում։",
+     "start": 98.167,
+     "end": 98.447
+    }
+   ],
+   "pages": [
+    {
+     "text": "Հնարավոր պատճառներից",
+     "start": 66.527,
+     "end": 67.648,
+     "words": [
+      {
+       "w": "Հնարավոր",
+       "start": 66.527,
+       "end": 66.947
+      },
+      {
+       "w": "պատճառներից",
+       "start": 67.007,
+       "end": 67.648
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մեկը հիշողությունն է։",
+     "start": 67.728,
+     "end": 68.848,
+     "words": [
+      {
+       "w": "մեկը",
+       "start": 67.728,
+       "end": 67.968
+      },
+      {
+       "w": "հիշողությունն",
+       "start": 68.088,
+       "end": 68.808
+      },
+      {
+       "w": "է։",
+       "start": 68.828,
+       "end": 68.848
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Քո արածն ավելի հեշտ է",
+     "start": 69.489,
+     "end": 70.67,
+     "words": [
+      {
+       "w": "Քո",
+       "start": 69.489,
+       "end": 69.609
+      },
+      {
+       "w": "արածն",
+       "start": 69.769,
+       "end": 70.089
+      },
+      {
+       "w": "ավելի",
+       "start": 70.129,
+       "end": 70.349
+      },
+      {
+       "w": "հեշտ",
+       "start": 70.409,
+       "end": 70.61
+      },
+      {
+       "w": "է",
+       "start": 70.65,
+       "end": 70.67
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "միտքդ գալիս,",
+     "start": 70.75,
+     "end": 71.41,
+     "words": [
+      {
+       "w": "միտքդ",
+       "start": 70.75,
+       "end": 71.05
+      },
+      {
+       "w": "գալիս,",
+       "start": 71.11,
+       "end": 71.41
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քան ուրիշինը։",
+     "start": 71.45,
+     "end": 72.171,
+     "words": [
+      {
+       "w": "քան",
+       "start": 71.45,
+       "end": 71.61
+      },
+      {
+       "w": "ուրիշինը։",
+       "start": 71.75,
+       "end": 72.171
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Երբ ամուսիններին",
+     "start": 72.971,
+     "end": 73.732,
+     "words": [
+      {
+       "w": "Երբ",
+       "start": 72.971,
+       "end": 73.151
+      },
+      {
+       "w": "ամուսիններին",
+       "start": 73.191,
+       "end": 73.732
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "խնդրեցին օրինակներ գրել,",
+     "start": 73.772,
+     "end": 75.132,
+     "words": [
+      {
+       "w": "խնդրեցին",
+       "start": 73.772,
+       "end": 74.252
+      },
+      {
+       "w": "օրինակներ",
+       "start": 74.332,
+       "end": 74.852
+      },
+      {
+       "w": "գրել,",
+       "start": 74.892,
+       "end": 75.132
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ամեն մեկը միջինում հիշեց",
+     "start": 75.553,
+     "end": 76.893,
+     "words": [
+      {
+       "w": "ամեն",
+       "start": 75.553,
+       "end": 75.773
+      },
+      {
+       "w": "մեկը",
+       "start": 75.833,
+       "end": 76.053
+      },
+      {
+       "w": "միջինում",
+       "start": 76.113,
+       "end": 76.513
+      },
+      {
+       "w": "հիշեց",
+       "start": 76.553,
+       "end": 76.893
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իր արածից մոտ 11",
+     "start": 77.114,
+     "end": 78.575,
+     "words": [
+      {
+       "w": "իր",
+       "start": 77.114,
+       "end": 77.214
+      },
+      {
+       "w": "արածից",
+       "start": 77.294,
+       "end": 77.694
+      },
+      {
+       "w": "մոտ",
+       "start": 77.774,
+       "end": 77.914
+      },
+      {
+       "w": "11",
+       "start": 78.054,
+       "end": 78.575
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "օրինակ, իսկ կողակցի",
+     "start": 78.635,
+     "end": 79.955,
+     "words": [
+      {
+       "w": "օրինակ,",
+       "start": 78.635,
+       "end": 78.975
+      },
+      {
+       "w": "իսկ",
+       "start": 79.315,
+       "end": 79.475
+      },
+      {
+       "w": "կողակցի",
+       "start": 79.495,
+       "end": 79.955
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "արածից՝ 8։",
+     "start": 80.035,
+     "end": 80.736,
+     "words": [
+      {
+       "w": "արածից՝",
+       "start": 80.035,
+       "end": 80.416
+      },
+      {
+       "w": "8։",
+       "start": 80.616,
+       "end": 80.736
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հետազոտողների",
+     "start": 81.777,
+     "end": 82.477,
+     "words": [
+      {
+       "w": "Հետազոտողների",
+       "start": 81.777,
+       "end": 82.477
+      }
+     ],
+     "size": 78
+    },
+    {
+     "text": "բացատրությամբ՝",
+     "start": 82.517,
+     "end": 83.217,
+     "words": [
+      {
+       "w": "բացատրությամբ՝",
+       "start": 82.517,
+       "end": 83.217
+      }
+     ],
+     "size": 76
+    },
+    {
+     "text": "դրա համար էլ մեծ",
+     "start": 83.418,
+     "end": 84.378,
+     "words": [
+      {
+       "w": "դրա",
+       "start": 83.418,
+       "end": 83.578
+      },
+      {
+       "w": "համար",
+       "start": 83.658,
+       "end": 83.918
+      },
+      {
+       "w": "էլ",
+       "start": 83.958,
+       "end": 84.038
+      },
+      {
+       "w": "մեծ",
+       "start": 84.158,
+       "end": 84.378
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "թիմերում ավելցուկն",
+     "start": 84.438,
+     "end": 85.599,
+     "words": [
+      {
+       "w": "թիմերում",
+       "start": 84.438,
+       "end": 84.798
+      },
+      {
+       "w": "ավելցուկն",
+       "start": 85.139,
+       "end": 85.599
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ավելի մեծ էր՝",
+     "start": 85.619,
+     "end": 86.339,
+     "words": [
+      {
+       "w": "ավելի",
+       "start": 85.619,
+       "end": 85.859
+      },
+      {
+       "w": "մեծ",
+       "start": 85.979,
+       "end": 86.219
+      },
+      {
+       "w": "էր՝",
+       "start": 86.259,
+       "end": 86.339
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ավելի շատ է ուրիշների",
+     "start": 86.78,
+     "end": 88.04,
+     "words": [
+      {
+       "w": "ավելի",
+       "start": 86.78,
+       "end": 87.02
+      },
+      {
+       "w": "շատ",
+       "start": 87.14,
+       "end": 87.38
+      },
+      {
+       "w": "է",
+       "start": 87.44,
+       "end": 87.46
+      },
+      {
+       "w": "ուրիշների",
+       "start": 87.62,
+       "end": 88.04
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "արածը, որ աչքիցդ",
+     "start": 88.121,
+     "end": 89.181,
+     "words": [
+      {
+       "w": "արածը,",
+       "start": 88.121,
+       "end": 88.421
+      },
+      {
+       "w": "որ",
+       "start": 88.461,
+       "end": 88.601
+      },
+      {
+       "w": "աչքիցդ",
+       "start": 88.721,
+       "end": 89.181
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վրիպում է։",
+     "start": 89.221,
+     "end": 89.661,
+     "words": [
+      {
+       "w": "վրիպում",
+       "start": 89.221,
+       "end": 89.601
+      },
+      {
+       "w": "է։",
+       "start": 89.641,
+       "end": 89.661
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Դին Բըրնեթի գրքում սա",
+     "start": 90.542,
+     "end": 91.663,
+     "words": [
+      {
+       "w": "Դին",
+       "start": 90.542,
+       "end": 90.682
+      },
+      {
+       "w": "Բըրնեթի",
+       "start": 90.742,
+       "end": 91.122
+      },
+      {
+       "w": "գրքում",
+       "start": 91.162,
+       "end": 91.483
+      },
+      {
+       "w": "սա",
+       "start": 91.563,
+       "end": 91.663
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կոչվում է եսակենտրոն",
+     "start": 91.743,
+     "end": 93.244,
+     "words": [
+      {
+       "w": "կոչվում",
+       "start": 91.743,
+       "end": 92.123
+      },
+      {
+       "w": "է",
+       "start": 92.163,
+       "end": 92.183
+      },
+      {
+       "w": "եսակենտրոն",
+       "start": 92.423,
+       "end": 93.244
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "շեղում, և,",
+     "start": 93.304,
+     "end": 94.244,
+     "words": [
+      {
+       "w": "շեղում,",
+       "start": 93.304,
+       "end": 93.624
+      },
+      {
+       "w": "և,",
+       "start": 94.144,
+       "end": 94.244
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "գրքի խոսքով,",
+     "start": 94.424,
+     "end": 95.145,
+     "words": [
+      {
+       "w": "գրքի",
+       "start": 94.424,
+       "end": 94.685
+      },
+      {
+       "w": "խոսքով,",
+       "start": 94.765,
+       "end": 95.145
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դա սուտ չէ՝",
+     "start": 95.525,
+     "end": 96.166,
+     "words": [
+      {
+       "w": "դա",
+       "start": 95.525,
+       "end": 95.625
+      },
+      {
+       "w": "սուտ",
+       "start": 95.745,
+       "end": 95.925
+      },
+      {
+       "w": "չէ՝",
+       "start": 96.045,
+       "end": 96.166
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մարդն անկեղծորեն",
+     "start": 96.566,
+     "end": 97.606,
+     "words": [
+      {
+       "w": "մարդն",
+       "start": 96.566,
+       "end": 96.866
+      },
+      {
+       "w": "անկեղծորեն",
+       "start": 96.906,
+       "end": 97.606
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "այդպես է հիշում։",
+     "start": 97.706,
+     "end": 98.447,
+     "words": [
+      {
+       "w": "այդպես",
+       "start": 97.706,
+       "end": 98.047
+      },
+      {
+       "w": "է",
+       "start": 98.087,
+       "end": 98.107
+      },
+      {
+       "w": "հիշում։",
+       "start": 98.167,
+       "end": 98.447
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "fix",
+   "text": "Կա նաև միջոց։ Նույն թանգարանային փորձում, երբ մարդկանց նախ խնդրում էին գնահատել թիմի մյուս անդամների բաժինը, գումարը միջինում 115 տոկոսից իջնում էր 103-ի։ Բայց մեկ այլ հետազոտության մեջ նրանք, ովքեր իրենց կարծիքով շատ էին արել, դրանից հետո պակաս գոհ էին իրենց խմբից։",
+   "screen_small": "Schroeder, Caruso & Epley, 2016՝ 114,8% և 102,6% · Caruso, Epley & Bazerman, 2006",
+   "visual": "First frame: the brain with the two strips. The camera pulls back out of the head (0.25 -> 1, sfx whoosh mid) and lands in the museum hall again: two teams with their hand grips on the floor beside them, each team under its outlined bar. Source line at y 352. The left team is labelled «հարցրին միայն իր բաժինը», the right team «նախ՝ մյուսների բաժինը». On «նախ խնդրում էին գնահատել թիմի մյուս անդամների բաժինը» each member of the right team points in turn at the teammates (the head turns, a pointing hand) and a small grey block appears over each teammate before the member's own yellow block goes up; the left team just lifts its yellow blocks. On «115 տոկոսից» the left team's blocks slide into its bar and run past the «100%» mark; the counter lands on «115%» (pink). On «իջնում էր 103-ի» the right team's blocks slide into its bar and stop just past the mark; the counter lands on «103%» with a thin pink sliver (sfx ding): less over-claiming on average, not none, and not in every team (a small tag under the two bars: «միջին թվեր»). On «մեկ այլ հետազոտության մեջ» the hall slides away and the students' table from the hook slides back, tag «այլ հետազոտություն» at the top right. On «իրենց կարծիքով շատ էին արել» the student whose block is the longest looks along the row of smaller blocks beside it; on «պակաս գոհ էին» that face goes from 'smile' to 'flat' and the arms cross, while the other three stay as they were: seeing more clearly is not always pleasant.",
+   "start": 98.647,
+   "end": 117.282,
+   "words": [
+    {
+     "w": "Կա",
+     "start": 98.647,
+     "end": 98.727
+    },
+    {
+     "w": "նաև",
+     "start": 98.787,
+     "end": 99.027
+    },
+    {
+     "w": "միջոց։",
+     "start": 99.087,
+     "end": 99.468
+    },
+    {
+     "w": "Նույն",
+     "start": 100.248,
+     "end": 100.448
+    },
+    {
+     "w": "թանգարանային",
+     "start": 100.468,
+     "end": 101.089
+    },
+    {
+     "w": "փորձում,",
+     "start": 101.109,
+     "end": 101.529
+    },
+    {
+     "w": "երբ",
+     "start": 101.609,
+     "end": 101.77
+    },
+    {
+     "w": "մարդկանց",
+     "start": 101.83,
+     "end": 102.23
+    },
+    {
+     "w": "նախ",
+     "start": 102.37,
+     "end": 102.59
+    },
+    {
+     "w": "խնդրում",
+     "start": 102.61,
+     "end": 102.99
+    },
+    {
+     "w": "էին",
+     "start": 103.011,
+     "end": 103.151
+    },
+    {
+     "w": "գնահատել",
+     "start": 103.191,
+     "end": 103.671
+    },
+    {
+     "w": "թիմի",
+     "start": 103.751,
+     "end": 104.011
+    },
+    {
+     "w": "մյուս",
+     "start": 104.111,
+     "end": 104.352
+    },
+    {
+     "w": "անդամների",
+     "start": 104.412,
+     "end": 104.912
+    },
+    {
+     "w": "բաժինը,",
+     "start": 104.992,
+     "end": 105.432
+    },
+    {
+     "w": "գումարը",
+     "start": 105.913,
+     "end": 106.273
+    },
+    {
+     "w": "միջինում",
+     "start": 106.313,
+     "end": 106.693
+    },
+    {
+     "w": "115",
+     "start": 106.754,
+     "end": 107.614
+    },
+    {
+     "w": "տոկոսից",
+     "start": 107.654,
+     "end": 108.115
+    },
+    {
+     "w": "իջնում",
+     "start": 108.235,
+     "end": 108.535
+    },
+    {
+     "w": "էր",
+     "start": 108.575,
+     "end": 108.655
+    },
+    {
+     "w": "103-ի։",
+     "start": 108.695,
+     "end": 109.416
+    },
+    {
+     "w": "Բայց",
+     "start": 110.677,
+     "end": 110.837
+    },
+    {
+     "w": "մեկ",
+     "start": 110.917,
+     "end": 111.057
+    },
+    {
+     "w": "այլ",
+     "start": 111.077,
+     "end": 111.217
+    },
+    {
+     "w": "հետազոտության",
+     "start": 111.237,
+     "end": 111.858
+    },
+    {
+     "w": "մեջ",
+     "start": 111.918,
+     "end": 112.058
+    },
+    {
+     "w": "նրանք,",
+     "start": 112.378,
+     "end": 112.678
+    },
+    {
+     "w": "ովքեր",
+     "start": 112.698,
+     "end": 113.019
+    },
+    {
+     "w": "իրենց",
+     "start": 113.119,
+     "end": 113.359
+    },
+    {
+     "w": "կարծիքով",
+     "start": 113.419,
+     "end": 113.879
+    },
+    {
+     "w": "շատ",
+     "start": 113.959,
+     "end": 114.18
+    },
+    {
+     "w": "էին",
+     "start": 114.22,
+     "end": 114.38
+    },
+    {
+     "w": "արել,",
+     "start": 114.46,
+     "end": 114.66
+    },
+    {
+     "w": "դրանից",
+     "start": 114.98,
+     "end": 115.3
+    },
+    {
+     "w": "հետո",
+     "start": 115.34,
+     "end": 115.501
+    },
+    {
+     "w": "պակաս",
+     "start": 115.621,
+     "end": 115.961
+    },
+    {
+     "w": "գոհ",
+     "start": 116.041,
+     "end": 116.221
+    },
+    {
+     "w": "էին",
+     "start": 116.241,
+     "end": 116.401
+    },
+    {
+     "w": "իրենց",
+     "start": 116.501,
+     "end": 116.742
+    },
+    {
+     "w": "խմբից։",
+     "start": 116.802,
+     "end": 117.122
+    }
+   ],
+   "pages": [
+    {
+     "text": "Կա նաև միջոց։",
+     "start": 98.647,
+     "end": 99.468,
+     "words": [
+      {
+       "w": "Կա",
+       "start": 98.647,
+       "end": 98.727
+      },
+      {
+       "w": "նաև",
+       "start": 98.787,
+       "end": 99.027
+      },
+      {
+       "w": "միջոց։",
+       "start": 99.087,
+       "end": 99.468
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Նույն թանգարանային",
+     "start": 100.248,
+     "end": 101.089,
+     "words": [
+      {
+       "w": "Նույն",
+       "start": 100.248,
+       "end": 100.448
+      },
+      {
+       "w": "թանգարանային",
+       "start": 100.468,
+       "end": 101.089
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "փորձում, երբ մարդկանց նախ",
+     "start": 101.109,
+     "end": 102.59,
+     "words": [
+      {
+       "w": "փորձում,",
+       "start": 101.109,
+       "end": 101.529
+      },
+      {
+       "w": "երբ",
+       "start": 101.609,
+       "end": 101.77
+      },
+      {
+       "w": "մարդկանց",
+       "start": 101.83,
+       "end": 102.23
+      },
+      {
+       "w": "նախ",
+       "start": 102.37,
+       "end": 102.59
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "խնդրում էին գնահատել թիմի",
+     "start": 102.61,
+     "end": 104.011,
+     "words": [
+      {
+       "w": "խնդրում",
+       "start": 102.61,
+       "end": 102.99
+      },
+      {
+       "w": "էին",
+       "start": 103.011,
+       "end": 103.151
+      },
+      {
+       "w": "գնահատել",
+       "start": 103.191,
+       "end": 103.671
+      },
+      {
+       "w": "թիմի",
+       "start": 103.751,
+       "end": 104.011
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մյուս անդամների",
+     "start": 104.111,
+     "end": 104.912,
+     "words": [
+      {
+       "w": "մյուս",
+       "start": 104.111,
+       "end": 104.352
+      },
+      {
+       "w": "անդամների",
+       "start": 104.412,
+       "end": 104.912
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բաժինը, գումարը",
+     "start": 104.992,
+     "end": 106.273,
+     "words": [
+      {
+       "w": "բաժինը,",
+       "start": 104.992,
+       "end": 105.432
+      },
+      {
+       "w": "գումարը",
+       "start": 105.913,
+       "end": 106.273
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "միջինում 115 տոկոսից",
+     "start": 106.313,
+     "end": 108.115,
+     "words": [
+      {
+       "w": "միջինում",
+       "start": 106.313,
+       "end": 106.693
+      },
+      {
+       "w": "115",
+       "start": 106.754,
+       "end": 107.614
+      },
+      {
+       "w": "տոկոսից",
+       "start": 107.654,
+       "end": 108.115
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իջնում էր 103-ի։",
+     "start": 108.235,
+     "end": 109.416,
+     "words": [
+      {
+       "w": "իջնում",
+       "start": 108.235,
+       "end": 108.535
+      },
+      {
+       "w": "էր",
+       "start": 108.575,
+       "end": 108.655
+      },
+      {
+       "w": "103-ի։",
+       "start": 108.695,
+       "end": 109.416
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Բայց մեկ այլ հետազոտության",
+     "start": 110.677,
+     "end": 111.858,
+     "words": [
+      {
+       "w": "Բայց",
+       "start": 110.677,
+       "end": 110.837
+      },
+      {
+       "w": "մեկ",
+       "start": 110.917,
+       "end": 111.057
+      },
+      {
+       "w": "այլ",
+       "start": 111.077,
+       "end": 111.217
+      },
+      {
+       "w": "հետազոտության",
+       "start": 111.237,
+       "end": 111.858
+      }
+     ],
+     "size": 78
+    },
+    {
+     "text": "մեջ նրանք,",
+     "start": 111.918,
+     "end": 112.678,
+     "words": [
+      {
+       "w": "մեջ",
+       "start": 111.918,
+       "end": 112.058
+      },
+      {
+       "w": "նրանք,",
+       "start": 112.378,
+       "end": 112.678
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ովքեր իրենց կարծիքով",
+     "start": 112.698,
+     "end": 113.879,
+     "words": [
+      {
+       "w": "ովքեր",
+       "start": 112.698,
+       "end": 113.019
+      },
+      {
+       "w": "իրենց",
+       "start": 113.119,
+       "end": 113.359
+      },
+      {
+       "w": "կարծիքով",
+       "start": 113.419,
+       "end": 113.879
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "շատ էին արել,",
+     "start": 113.959,
+     "end": 114.66,
+     "words": [
+      {
+       "w": "շատ",
+       "start": 113.959,
+       "end": 114.18
+      },
+      {
+       "w": "էին",
+       "start": 114.22,
+       "end": 114.38
+      },
+      {
+       "w": "արել,",
+       "start": 114.46,
+       "end": 114.66
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դրանից հետո պակաս գոհ էին",
+     "start": 114.98,
+     "end": 116.401,
+     "words": [
+      {
+       "w": "դրանից",
+       "start": 114.98,
+       "end": 115.3
+      },
+      {
+       "w": "հետո",
+       "start": 115.34,
+       "end": 115.501
+      },
+      {
+       "w": "պակաս",
+       "start": 115.621,
+       "end": 115.961
+      },
+      {
+       "w": "գոհ",
+       "start": 116.041,
+       "end": 116.221
+      },
+      {
+       "w": "էին",
+       "start": 116.241,
+       "end": 116.401
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իրենց խմբից։",
+     "start": 116.501,
+     "end": 117.122,
+     "words": [
+      {
+       "w": "իրենց",
+       "start": 116.501,
+       "end": 116.742
+      },
+      {
+       "w": "խմբից։",
+       "start": 116.802,
+       "end": 117.122
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "long_pointer",
+   "text": "Իսկ ինչպես ստուգեցին Նիքսոնի խորհրդականի հիշողությունը գաղտնի ձայնագրություններով և ինչու բռնածդ ձուկը տարեցտարի մեծանում է, տե՛ս երկար տեսանյութում։",
+   "screen": "▶ երկար տեսանյութ",
+   "visual": "First frame: the students' table, one student with crossed arms. Two quick pictures of what the long video has, each about 3 s, on white cards that slide over the scene. Card 1 on «Նիքսոնի խորհրդականի»: a man in a suit at a microphone with a raised hand (a witness stand, tag «նկարազարդում»), a thought bubble with a tidy scene over his head, and beside him a reel-to-reel tape recorder whose reels turn; a jagged pink line links the bubble and the tape: they do not match. Card 2 on «բռնածդ ձուկը»: a fisherman holding a small fish; the card flips three times like calendar pages and each time the fish in his hands is bigger, until it does not fit on the card. On «տե՛ս երկար տեսանյութում» both cards shrink to the top and the pill «▶ երկար տեսանյութ» pops in at the centre (x 250-830, y 640-760: yellow rounded card, ink outline, the play triangle drawn as a shape, the words in 56 px), with a small card under it «#2 Հիշողություն · «Ապուշ ուղեղը»» (30 px). The pill breathes (scale 1 -> 1.04 -> 1) through the 1 s pause.",
+   "pause_after": 1,
+   "start": 117.402,
+   "end": 126.74,
+   "words": [
+    {
+     "w": "Իսկ",
+     "start": 117.442,
+     "end": 117.582
+    },
+    {
+     "w": "ինչպես",
+     "start": 117.622,
+     "end": 117.963
+    },
+    {
+     "w": "ստուգեցին",
+     "start": 118.003,
+     "end": 118.524
+    },
+    {
+     "w": "Նիքսոնի",
+     "start": 118.584,
+     "end": 119.005
+    },
+    {
+     "w": "խորհրդականի",
+     "start": 119.065,
+     "end": 119.747
+    },
+    {
+     "w": "հիշողությունը",
+     "start": 119.787,
+     "end": 120.488
+    },
+    {
+     "w": "գաղտնի",
+     "start": 120.608,
+     "end": 120.909
+    },
+    {
+     "w": "ձայնագրություններով",
+     "start": 120.969,
+     "end": 121.931
+    },
+    {
+     "w": "և",
+     "start": 122.472,
+     "end": 122.532
+    },
+    {
+     "w": "ինչու",
+     "start": 122.572,
+     "end": 122.792
+    },
+    {
+     "w": "բռնածդ",
+     "start": 122.873,
+     "end": 123.333
+    },
+    {
+     "w": "ձուկը",
+     "start": 123.394,
+     "end": 123.674
+    },
+    {
+     "w": "տարեցտարի",
+     "start": 123.794,
+     "end": 124.375
+    },
+    {
+     "w": "մեծանում",
+     "start": 124.456,
+     "end": 124.977
+    },
+    {
+     "w": "է,",
+     "start": 125.017,
+     "end": 125.037
+    },
+    {
+     "w": "տե՛ս",
+     "start": 125.437,
+     "end": 125.638
+    },
+    {
+     "w": "երկար",
+     "start": 125.698,
+     "end": 126.019
+    },
+    {
+     "w": "տեսանյութում։",
+     "start": 126.079,
+     "end": 126.62
+    }
+   ],
+   "pages": [
+    {
+     "text": "Իսկ ինչպես ստուգեցին",
+     "start": 117.442,
+     "end": 118.524,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 117.442,
+       "end": 117.582
+      },
+      {
+       "w": "ինչպես",
+       "start": 117.622,
+       "end": 117.963
+      },
+      {
+       "w": "ստուգեցին",
+       "start": 118.003,
+       "end": 118.524
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Նիքսոնի խորհրդականի",
+     "start": 118.584,
+     "end": 119.747,
+     "words": [
+      {
+       "w": "Նիքսոնի",
+       "start": 118.584,
+       "end": 119.005
+      },
+      {
+       "w": "խորհրդականի",
+       "start": 119.065,
+       "end": 119.747
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հիշողությունը գաղտնի",
+     "start": 119.787,
+     "end": 120.909,
+     "words": [
+      {
+       "w": "հիշողությունը",
+       "start": 119.787,
+       "end": 120.488
+      },
+      {
+       "w": "գաղտնի",
+       "start": 120.608,
+       "end": 120.909
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ձայնագրություններով",
+     "start": 120.969,
+     "end": 121.931,
+     "words": [
+      {
+       "w": "ձայնագրություններով",
+       "start": 120.969,
+       "end": 121.931
+      }
+     ],
+     "size": 60
+    },
+    {
+     "text": "և ինչու բռնածդ ձուկը",
+     "start": 122.472,
+     "end": 123.674,
+     "words": [
+      {
+       "w": "և",
+       "start": 122.472,
+       "end": 122.532
+      },
+      {
+       "w": "ինչու",
+       "start": 122.572,
+       "end": 122.792
+      },
+      {
+       "w": "բռնածդ",
+       "start": 122.873,
+       "end": 123.333
+      },
+      {
+       "w": "ձուկը",
+       "start": 123.394,
+       "end": 123.674
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տարեցտարի մեծանում է,",
+     "start": 123.794,
+     "end": 125.037,
+     "words": [
+      {
+       "w": "տարեցտարի",
+       "start": 123.794,
+       "end": 124.375
+      },
+      {
+       "w": "մեծանում",
+       "start": 124.456,
+       "end": 124.977
+      },
+      {
+       "w": "է,",
+       "start": 125.017,
+       "end": 125.037
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տե՛ս երկար տեսանյութում։",
+     "start": 125.437,
+     "end": 126.62,
+     "words": [
+      {
+       "w": "տե՛ս",
+       "start": 125.437,
+       "end": 125.638
+      },
+      {
+       "w": "երկար",
+       "start": 125.698,
+       "end": 126.019
+      },
+      {
+       "w": "տեսանյութում։",
+       "start": 126.079,
+       "end": 126.62
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "takeaway",
+   "text": "Հաջորդ անգամ, երբ թվա, թե ամեն ինչ դու ես արել, հիշիր՝ մարդիկ կարող են անկեղծորեն գերագնահատել իրենց բաժինը։ Գուցե նաև դու։",
+   "screen": "Մարդիկ կարող են անկեղծորեն գերագնահատել իրենց բաժինը։ Գուցե նաև դու",
+   "visual": "First frame: the pill, which slides off to the top right. The frame 0 picture: the four students behind the table, the outlined bar over them with three blocks inside and the fourth hanging over the end, its short overhang pink. On «ամեն ինչ դու ես արել» the student at the left gets a thought bubble with the fuller yellow film strip from the `why` beat, small. On «կարող են անկեղծորեն գերագնահատել» a similar bubble pops over two of the other three (not over everyone: the research speaks of averages), and the pink overhang pulses once. On «Գուցե նաև դու» the student at the left looks straight at the viewer, eyebrows up, a small pink question mark over the bubble. The screen line writes in at y 185-340 in two lines (56 px): «Մարդիկ կարող են անկեղծորեն գերագնահատել իրենց բաժինը։» and «Գուցե նաև դու» (the second on the yellow highlighter). Last frame holds still. After the end card starts (T.end_card + 0.2) the bubbles fade and the screen line crossfades back to the hook title: the loop lands on frame 0.",
+   "start": 127.86,
+   "end": 135.889,
+   "words": [
+    {
+     "w": "Հաջորդ",
+     "start": 127.88,
+     "end": 128.2
+    },
+    {
+     "w": "անգամ,",
+     "start": 128.26,
+     "end": 128.561
+    },
+    {
+     "w": "երբ",
+     "start": 128.641,
+     "end": 128.821
+    },
+    {
+     "w": "թվա,",
+     "start": 128.861,
+     "end": 129.081
+    },
+    {
+     "w": "թե",
+     "start": 129.161,
+     "end": 129.282
+    },
+    {
+     "w": "ամեն",
+     "start": 129.482,
+     "end": 129.782
+    },
+    {
+     "w": "ինչ",
+     "start": 129.822,
+     "end": 129.982
+    },
+    {
+     "w": "դու",
+     "start": 130.042,
+     "end": 130.123
+    },
+    {
+     "w": "ես",
+     "start": 130.203,
+     "end": 130.323
+    },
+    {
+     "w": "արել,",
+     "start": 130.383,
+     "end": 130.623
+    },
+    {
+     "w": "հիշիր՝",
+     "start": 130.863,
+     "end": 131.204
+    },
+    {
+     "w": "մարդիկ",
+     "start": 131.444,
+     "end": 131.744
+    },
+    {
+     "w": "կարող",
+     "start": 131.784,
+     "end": 132.025
+    },
+    {
+     "w": "են",
+     "start": 132.045,
+     "end": 132.125
+    },
+    {
+     "w": "անկեղծորեն",
+     "start": 132.225,
+     "end": 132.906
+    },
+    {
+     "w": "գերագնահատել",
+     "start": 132.986,
+     "end": 133.747
+    },
+    {
+     "w": "իրենց",
+     "start": 133.787,
+     "end": 133.987
+    },
+    {
+     "w": "բաժինը։",
+     "start": 134.047,
+     "end": 134.407
+    },
+    {
+     "w": "Գուցե",
+     "start": 134.788,
+     "end": 135.088
+    },
+    {
+     "w": "նաև",
+     "start": 135.328,
+     "end": 135.609
+    },
+    {
+     "w": "դու։",
+     "start": 135.669,
+     "end": 135.749
+    }
+   ],
+   "pages": [
+    {
+     "text": "Հաջորդ անգամ, երբ թվա,",
+     "start": 127.88,
+     "end": 129.081,
+     "words": [
+      {
+       "w": "Հաջորդ",
+       "start": 127.88,
+       "end": 128.2
+      },
+      {
+       "w": "անգամ,",
+       "start": 128.26,
+       "end": 128.561
+      },
+      {
+       "w": "երբ",
+       "start": 128.641,
+       "end": 128.821
+      },
+      {
+       "w": "թվա,",
+       "start": 128.861,
+       "end": 129.081
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "թե ամեն ինչ դու ես",
+     "start": 129.161,
+     "end": 130.323,
+     "words": [
+      {
+       "w": "թե",
+       "start": 129.161,
+       "end": 129.282
+      },
+      {
+       "w": "ամեն",
+       "start": 129.482,
+       "end": 129.782
+      },
+      {
+       "w": "ինչ",
+       "start": 129.822,
+       "end": 129.982
+      },
+      {
+       "w": "դու",
+       "start": 130.042,
+       "end": 130.123
+      },
+      {
+       "w": "ես",
+       "start": 130.203,
+       "end": 130.323
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "արել, հիշիր՝",
+     "start": 130.383,
+     "end": 131.204,
+     "words": [
+      {
+       "w": "արել,",
+       "start": 130.383,
+       "end": 130.623
+      },
+      {
+       "w": "հիշիր՝",
+       "start": 130.863,
+       "end": 131.204
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մարդիկ կարող են անկեղծորեն",
+     "start": 131.444,
+     "end": 132.906,
+     "words": [
+      {
+       "w": "մարդիկ",
+       "start": 131.444,
+       "end": 131.744
+      },
+      {
+       "w": "կարող",
+       "start": 131.784,
+       "end": 132.025
+      },
+      {
+       "w": "են",
+       "start": 132.045,
+       "end": 132.125
+      },
+      {
+       "w": "անկեղծորեն",
+       "start": 132.225,
+       "end": 132.906
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "գերագնահատել իրենց բաժինը։",
+     "start": 132.986,
+     "end": 134.407,
+     "words": [
+      {
+       "w": "գերագնահատել",
+       "start": 132.986,
+       "end": 133.747
+      },
+      {
+       "w": "իրենց",
+       "start": 133.787,
+       "end": 133.987
+      },
+      {
+       "w": "բաժինը։",
+       "start": 134.047,
+       "end": 134.407
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Գուցե նաև դու։",
+     "start": 134.788,
+     "end": 135.749,
+     "words": [
+      {
+       "w": "Գուցե",
+       "start": 134.788,
+       "end": 135.088
+      },
+      {
+       "w": "նաև",
+       "start": 135.328,
+       "end": 135.609
+      },
+      {
+       "w": "դու։",
+       "start": 135.669,
+       "end": 135.749
+      }
+     ],
+     "size": 80
+    }
+   ]
+  }
+ ],
+ "duration": 136.009,
+ "warnings": {
+  "short_pages": []
+ },
+ "build": {
+  "id": "20261207-162145-16d0580d",
+  "script_sha": "51a68fc2e000a8a06452defd1a20e7f10874eef15564009685f96e1ea7a0a4e4",
+  "manifest_sha": "0c5c530e08ff6f9c1a567a89638e6f37281270d3294d18143cce0d701572e0e2",
+  "audio_sha": "16d0580dc6f987088042ba74a56b60bc29dd88a59174ed99286318b6f2f5563b",
+  "loudness": {
+   "target_lufs": -17.0,
+   "limit_dbfs": -1.0,
+   "gains_db": {
+    "hook": 1.3,
+    "students": -0.7,
+    "couples": 3.2,
+    "not_bragging": 1.2,
+    "why": 0.4,
+    "fix": -0.6,
+    "long_pointer": -1.2,
+    "takeaway": 1.5
+   }
+  },
+  "aligned": {
+   "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
+   "at": "2026-12-07T16:23:31"
+  }
+ }
+}
