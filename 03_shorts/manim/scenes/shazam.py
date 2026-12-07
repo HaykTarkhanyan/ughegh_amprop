@@ -828,8 +828,10 @@ class Shazam(ShortScene):
                 Rectangle(width=px(max(2.0, unit * v.get_value())), height=px(30), fill_color=PINK, fill_opacity=1,
                           stroke_color=INK, stroke_width=sw(3)).move_to(P(420 + unit * v.get_value() / 2, y)),
                 label(str(int(round(v.get_value()))), 28, weight=900).move_to(P(450 + unit * v.get_value(), y)))))
-        all_note = label("ձայներ՝ հատվածի բոլոր մատնահետքերից", 24, color=DIM, weight=650).move_to(P(110, 404),
-                                                                                            aligned_edge=LEFT)
+        # in the first row, right of song Ա's bar (it ends at 2 votes, count at x ~500): under the board it touched
+        # the star card (v2 draft); in row Գ it ran into the board's border and the «մոդելավորում» tag (v3 draft)
+        all_note = label("ձայներ՝ բոլոր մատնահետքերից", 24, color=DIM, weight=650).move_to(P(960, 222),
+                                                                                    aligned_edge=RIGHT)
         labs.add(all_note)
         h["person"].alpha = 0.0
         h["person"].place(P(200, 1166))
@@ -896,7 +898,7 @@ class Shazam(ShortScene):
         self.add(h["person"])
         note = VGroup(label("շատ աղմկոտ 15 վայրկյանում բավական էր", 26, color=DIM, weight=750),
                       label("մատնահետքերի մոտ 1-2%-ը · Wang, 2003", 26, color=DIM, weight=750)).arrange(
-            DOWN, buff=px(10)).move_to(P(600, 1000))
+            DOWN, buff=px(10)).move_to(P(640, 1000))  # 640: at 600 it touched the person's phone (v3 draft)
         self.play(cam.animate(rate_func=rate_functions.ease_in_out_sine).restore(), h["person"].fade_to(1.0),
                   FadeIn(note), run_time=0.7)
         h["person"].idle()
