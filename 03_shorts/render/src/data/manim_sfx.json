@@ -321,6 +321,56 @@
    "name": "ding"
   }
  ],
+ "mem_doorway": [
+  {
+   "t": 13.5,
+   "name": "pop"
+  },
+  {
+   "t": 17.957,
+   "name": "whoosh"
+  },
+  {
+   "t": 23.75,
+   "name": "pluck1"
+  },
+  {
+   "t": 24.05,
+   "name": "pluck2"
+  },
+  {
+   "t": 24.417,
+   "name": "pluck3"
+  },
+  {
+   "t": 24.75,
+   "name": "pluck4"
+  },
+  {
+   "t": 44.29,
+   "name": "whoosh"
+  },
+  {
+   "t": 70.667,
+   "name": "ding"
+  },
+  {
+   "t": 78.133,
+   "name": "thud"
+  },
+  {
+   "t": 91.457,
+   "name": "whoosh"
+  },
+  {
+   "t": 104.2,
+   "name": "thud"
+  },
+  {
+   "t": 122.467,
+   "name": "ding"
+  }
+ ],
  "microwave": [
   {
    "t": 8.335,
