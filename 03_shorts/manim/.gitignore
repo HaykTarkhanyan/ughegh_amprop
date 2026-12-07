@@ -2,3 +2,4 @@ media/
 .venv/
 .render.lock
 .prep_done
+.rbox

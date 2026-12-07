@@ -7,6 +7,11 @@ Usage (any folder; standard library only):
 The command's output passes through unchanged and its exit code is returned. While another render holds the lock this
 waits (a line every 60 s says who holds it). A lock left by a process that no longer runs is removed.
 Runtime: the command's own, plus the wait.
+
+Render box (DECISIONS #47): while the file manim/.rbox exists (the GCE render box is up), a Manim render
+(`uv run manim ... scenes/<short>.py <Class>`) is sent to the box by remote/remote_render.py instead of running here,
+without taking the local lock (the box renders several at once). SHORTS_CUES_ONLY=1 runs, SHORTS_REMOTE=0, and
+every other command (Remotion, timelines) stay local and take the lock as before.
 """
 import os
 import shutil
@@ -15,7 +20,18 @@ import sys
 import time
 from pathlib import Path
 
-LOCK = Path(__file__).resolve().parent / ".render.lock"
+HERE = Path(__file__).resolve().parent
+LOCK = HERE / ".render.lock"
+RBOX = HERE / ".rbox"
+
+
+def remote_manim_args(cmd: list[str]) -> list[str] | None:
+    """The manim arguments when this command should go to the render box, else None."""
+    if not RBOX.exists() or os.environ.get("SHORTS_REMOTE", "1") == "0" or os.environ.get("SHORTS_CUES_ONLY") == "1":
+        return None
+    if "manim" not in cmd or not any(a.endswith(".py") and "scenes" in a.replace("\\", "/") for a in cmd):
+        return None
+    return cmd[cmd.index("manim") + 1:]
 
 
 def alive(pid: int) -> bool:
@@ -59,6 +75,10 @@ def main() -> int:
     label, cmd = sys.argv[1], sys.argv[3:]
     if not cmd:
         raise SystemExit("no command after --")
+    remote = remote_manim_args(cmd)
+    if remote is not None:
+        print(f"[lock] {label}: render box is up, rendering there (no local lock)", flush=True)
+        return subprocess.run([sys.executable, str(HERE / "remote" / "remote_render.py"), *remote]).returncode
     exe = shutil.which(cmd[0])
     if exe is None:
         raise SystemExit(f"command not found: {cmd[0]}")

@@ -1,0 +1,107 @@
+"""Run one Manim render on the render box (a GCE VM, DECISIONS #47) instead of the laptop.
+
+lock.py calls this automatically for `uv run manim ... scenes/<short>.py <Class>` while the box is up (the file
+manim/.rbox exists), so callers keep their usual command. It packs the scene, paper.py, characters.py, the Short's
+build/ and assets/ folders and the two fonts into a job archive, uploads it to gs://<bucket>/rbox/jobs/, waits for
+the server's results, prints the full Manim output, and unpacks the rendered video(s) and the scene's sound-cue file
+into the same paths a local render writes. The exit code is the remote render's.
+
+Usage (normally through lock.py): python remote/remote_render.py <manim args ...>
+Runtime: the render itself (renders run in parallel on the box) plus ~20-40 s of upload, polling and download.
+"""
+import io
+import json
+import os
+import secrets
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+from pathlib import Path
+
+MANIM = Path(__file__).resolve().parents[1]
+SHORTS = MANIM.parent
+REPO = SHORTS.parent
+GCLOUD = r"C:\Users\hayk_\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"
+FONTS = [SHORTS / "assets" / "fonts" / "NotoSansArmenian-Variable.ttf",
+         REPO / "01_idiot_brain" / "banner" / "assets" / "fonts" / "GlazzArm-Regular.ttf"]
+TIMEOUT_S = 90 * 60
+
+
+def say(msg: str) -> None:
+    print(f"[rbox] {msg}", flush=True)
+
+
+def gs(*args: str, check: bool = True) -> subprocess.CompletedProcess:
+    r = subprocess.run([GCLOUD, "storage", *args], capture_output=True, text=True)
+    if check and r.returncode != 0:
+        raise RuntimeError(f"gcloud storage {' '.join(args)} failed: {r.stderr.strip()[-500:]}")
+    return r
+
+
+def pack(args: list[str], short: str, scene: Path, job_id: str, out: Path) -> None:
+    env = {k: v for k, v in os.environ.items() if k.startswith("SHORTS_")}
+    files = [MANIM / "paper.py", MANIM / "characters.py", scene, *FONTS]
+    for sub in ("build", "assets"):
+        d = SHORTS / short / sub
+        if d.exists():
+            files += [f for f in d.rglob("*") if f.is_file()]
+    with tarfile.open(out, "w:gz") as tf:
+        for f in files:
+            if not f.exists():
+                raise FileNotFoundError(f)
+            tf.add(f, arcname=f.relative_to(REPO).as_posix())
+        meta = json.dumps({"id": job_id, "short": short, "args": args, "env": env}, ensure_ascii=False).encode()
+        info = tarfile.TarInfo("job.json")
+        info.size = len(meta)
+        tf.addfile(info, io.BytesIO(meta))
+
+
+def main() -> int:
+    args = sys.argv[1:]
+    scenes = [a for a in args if a.endswith(".py")]
+    if len(scenes) != 1:
+        raise SystemExit(f"expected exactly one scene file among the arguments, got {scenes}")
+    scene = (MANIM / scenes[0]).resolve()
+    short = scene.stem
+    if not (SHORTS / short).is_dir():
+        raise SystemExit(f"no folder 03_shorts/{short} for scene {scene.name}")
+    box = json.loads((MANIM / ".rbox").read_text(encoding="utf-8"))
+    root = f"gs://{box['bucket']}/rbox"
+    job_id = f"{short}-{time.strftime('%H%M%S')}-{secrets.token_hex(3)}"
+    t0 = time.time()
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        pack(args, short, scene, job_id, tmp / "job.tar.gz")
+        size = (tmp / "job.tar.gz").stat().st_size / 1e6
+        gs("cp", str(tmp / "job.tar.gz"), f"{root}/jobs/{job_id}.tar.gz")
+        say(f"job {job_id} uploaded ({size:.1f} MB) to the render box {box.get('vm', '')}; waiting for it")
+        last_note = time.time()
+        while gs("ls", f"{root}/results/{job_id}.done", check=False).returncode != 0:
+            if time.time() - t0 > TIMEOUT_S:
+                raise SystemExit(f"[rbox] no result for {job_id} after {TIMEOUT_S // 60} min: check the box "
+                                 f"({root}/server.log, gcloud compute instances list)")
+            if time.time() - last_note > 60:
+                say(f"still rendering {job_id}, {time.time() - t0:.0f} s")
+                last_note = time.time()
+            time.sleep(4)
+        gs("cp", f"{root}/results/{job_id}.done", str(tmp / "done.json"))
+        done = json.loads((tmp / "done.json").read_text(encoding="utf-8"))
+        r = gs("cp", f"{root}/results/{job_id}.log", str(tmp / "job.log"), check=False)
+        if r.returncode == 0:
+            print((tmp / "job.log").read_text(encoding="utf-8", errors="replace"), flush=True)
+        if gs("cp", f"{root}/results/{job_id}.tar.gz", str(tmp / "result.tar.gz"), check=False).returncode == 0:
+            with tarfile.open(tmp / "result.tar.gz") as tf:
+                names = tf.getnames()
+                tf.extractall(REPO, filter="data")
+            for n in names:
+                say(f"got {n}")
+        elif done["code"] == 0:
+            raise SystemExit(f"[rbox] job {job_id} reported success but has no result archive")
+    say(f"job {job_id}: exit code {done['code']}, {done['seconds']:.0f} s on the box, {time.time() - t0:.0f} s in all")
+    return int(done["code"])
+
+
+if __name__ == "__main__":
+    sys.exit(main())
