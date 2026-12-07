@@ -633,8 +633,9 @@ class BirthdayParadox(ShortScene):
         m50 = marker(50, "50 · 97%")
         # the pairs column passes the frame's top at about 38 people (1,3 px per pair): the arrow shows it right away
         # (Codex on-screen check, 2026-12-07: the column looked frozen from there until 70)
-        arrow_up = Arrow(P(930, 260), P(930, 176), buff=0, stroke_color=PINK, stroke_width=sw(8),
-                         max_tip_length_to_length_ratio=0.4)
+        # ink, beside the column: a pink arrow on the pink column was invisible (checked on the v2 draft)
+        arrow_up = Arrow(P(1000, 330), P(1000, 190), buff=0, stroke_color=INK, stroke_width=sw(8),
+                         max_tip_length_to_length_ratio=0.3)
         self.play_at(T.word("grows", "50"), people.animate.set_value(50), Transform(cur, cur50), FadeIn(m50),
                      GrowArrow(arrow_up), run_time=0.9)
         cur70 = curve_to(70)
