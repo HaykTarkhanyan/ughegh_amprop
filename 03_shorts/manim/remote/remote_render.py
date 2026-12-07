@@ -1,7 +1,7 @@
 """Run one Manim render on the render box (a GCE VM, DECISIONS #47) instead of the laptop.
 
 lock.py calls this automatically for `uv run manim ... scenes/<short>.py <Class>` while the box is up (the file
-manim/.rbox exists), so callers keep their usual command. It packs the scene, paper.py, characters.py, the Short's
+manim/.rbox exists), so callers keep their usual command. It packs the scene, every module in manim/ (paper.py, characters.py, brain_kit.py, ...), the Short's
 build/ and assets/ folders and the two fonts into a job archive, uploads it to gs://<bucket>/rbox/jobs/, waits for
 the server's results, prints the full Manim output, and unpacks the rendered video(s) and the scene's sound-cue file
 into the same paths a local render writes. The exit code is the remote render's.
@@ -40,9 +40,14 @@ def gs(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     return r
 
 
+def cues_path(short: str) -> Path:
+    return SHORTS / short / "build" / "manim_sfx.json"
+
+
 def pack(args: list[str], short: str, scene: Path, job_id: str, out: Path) -> None:
     env = {k: v for k, v in os.environ.items() if k.startswith("SHORTS_")}
-    files = [MANIM / "paper.py", MANIM / "characters.py", scene, *FONTS]
+    # every shared module next to the scenes (paper.py, characters.py, brain_kit.py, ...), tracked or not
+    files = [*sorted(MANIM.glob("*.py")), scene, *FONTS]
     for sub in ("build", "assets"):
         d = SHORTS / short / sub
         if d.exists():
@@ -73,6 +78,9 @@ def main() -> int:
     t0 = time.time()
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
+        # the cue file as packed: the box sends it back even when a partial run did not touch it, and writing that copy
+        # back could undo a newer full run that finished meanwhile, so it is written only when the box changed it
+        packed_cues = cues_path(short).read_bytes() if cues_path(short).exists() else None
         pack(args, short, scene, job_id, tmp / "job.tar.gz")
         size = (tmp / "job.tar.gz").stat().st_size / 1e6
         gs("cp", str(tmp / "job.tar.gz"), f"{root}/jobs/{job_id}.tar.gz")
@@ -94,11 +102,13 @@ def main() -> int:
         if (res / f"{job_id}.log").exists():
             print((res / f"{job_id}.log").read_text(encoding="utf-8", errors="replace"), flush=True)
         if (res / f"{job_id}.tar.gz").exists():
+            cues_name = cues_path(short).relative_to(REPO).as_posix()
             with tarfile.open(res / f"{job_id}.tar.gz") as tf:
-                names = tf.getnames()
-                tf.extractall(REPO, filter="data")
-            for n in names:
-                say(f"got {n}")
+                for m in tf.getmembers():
+                    if m.name == cues_name and tf.extractfile(m).read() == packed_cues:
+                        continue  # unchanged on the box: keep the local file
+                    tf.extract(m, REPO, filter="data")
+                    say(f"got {m.name}")
         elif done["code"] == 0:
             raise SystemExit(f"[rbox] job {job_id} reported success but has no result archive")
     say(f"job {job_id}: exit code {done['code']}, {done['seconds']:.0f} s on the box, {time.time() - t0:.0f} s in all")
