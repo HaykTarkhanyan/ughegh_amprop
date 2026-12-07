@@ -108,6 +108,14 @@ goes through `lock.py`**, which waits until no other render runs:
 Videos land in `media/videos/<short>/<res>/`. A skipped stretch (`SHORTS_FROM`) starts the video at that beat. Keep
 heavy per-frame work down: `always_redraw` only for small things (a number, a marker); a few hundred dots are fine.
 
+**Render box (DECISIONS #47).** While `manim/.rbox` exists, the same `lock.py ... uv run manim ... scenes/<short>.py`
+command renders on a 16-vCPU GCE VM instead of the laptop, up to 8 jobs at once and without the local lock: same
+output paths, same exit code, the full Manim log printed. Each job costs ~60-70 s of upload and polling on top of the
+render, so render longer stretches rather than many tiny ones; several renders may run at the same time. The box sees
+only `manim/*.py`, the scene, the Short's own `build/` and `assets/`, and the two fonts; a scene that reads anything
+else fails there (say so, don't work around it). Remotion, timelines, `SHORTS_CUES_ONLY=1` runs and anything not
+`uv run manim` stay local under the lock; `SHORTS_REMOTE=0` forces a render local.
+
 ## Review loop (do it at least twice per video)
 
 1. Render at 15 fps; pull frames with ffmpeg at the key moments of every beat (e.g.
@@ -125,4 +133,4 @@ heavy per-frame work down: `always_redraw` only for small things (a number, a ma
 - Edit `paper.py`, `render/src/**` (except through `publish.py`), another Short's files, the script, the audio, the
   timeline.
 - Commit, push, or ask Hayk anything (he is away); write open points into your report instead.
-- Run two renders at once, or run anything heavy outside `lock.py`.
+- Run two local renders at once, or run anything heavy outside `lock.py` (box renders may run in parallel).
