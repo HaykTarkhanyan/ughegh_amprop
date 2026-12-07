@@ -35,10 +35,13 @@ def acquire(label: str) -> None:
             if time.time() - t0 > 1:
                 print(f"[lock] got it after {time.time() - t0:.0f} s", flush=True)
             return
-        except FileExistsError:
+        except (FileExistsError, PermissionError):
+            # PermissionError: on Windows the lock file can be in use or pending deletion for a moment while another
+            # process writes or removes it (a timeline build crashed on this on 2026-12-07); just try again
             try:
                 holder = LOCK.read_text(encoding="utf-8").split()
-            except FileNotFoundError:
+            except (FileNotFoundError, PermissionError):
+                time.sleep(0.5)
                 continue
             if holder and holder[0].isdigit() and not alive(int(holder[0])):
                 print(f"[lock] removing a stale lock: {' '.join(holder)}", flush=True)

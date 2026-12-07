@@ -1,0 +1,4352 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "layout": "portrait_v2",
+ "narrator": "gemini-tts",
+ "voice": "Sadaltager",
+ "model": "gemini-3.8-flash-tts",
+ "audio": "narration_20261207-151343-b363c910.wav",
+ "beats": [
+  {
+   "key": "hook",
+   "text": "Գիշերն արթնանում ես, ու դռան մոտ կացնով մարդ է կանգնած։ Սիրտդ արդեն թպրտում է, երբ հասկանում ես՝ դա քո խալաթն է։",
+   "visual": "Frame 0 (thumbnail): hook title at y 185-340, line 1 «Դռան մոտ» (ink), line 2 «կացնով մարդ է» on a yellow highlighter bar. Main zone y 400-940: the night card (ink-filled rounded card, x 70-1010) is a bedroom: a panelled door in the middle (x 400-700, y 430-930, a shade lighter than the wall), and on it a tall hooded figure in black (the outline of a dressing gown on a hook: hood, shoulders, hanging sleeves, a long body, about 420 px tall) with two small pink dots where eyes would be and, at its right side, a slanted handle with a blade shape at the top (the end of the belt and a fold of the sleeve). At the bottom left the corner of a bed with a person sitting up (characters.py Head, 150 px, face 'surprised', a blanket pulled up to the chin with both fists). A pink heart icon beside the person. Moves: on «արթնանում ես» the person's eyes open and the head lifts from the pillow. On «կացնով մարդ» the pink eyes of the figure glint and a thin line of light runs along the blade. On «Սիրտդ արդեն թպրտում է» the heart icon beats faster and faster and three pink waves spread from the chest; the blanket goes up to the nose. On «հասկանում ես» the person's hand finds a lamp switch at the bed. On «խալաթն է» the light comes on (the card's fill fades from ink to cream in 0.25 s, sfx ding): the figure is a mint dressing gown with white dots hanging on a door hook, the hood empty, the 'axe' the end of its belt lying over a folded sleeve. The person lets the blanket drop, face 'flat', and breathes out. Pink is the alarm in this video, teal the calm second look. No camera move.",
+   "start": 0.0,
+   "end": 8.092,
+   "words": [
+    {
+     "w": "Գիշերն",
+     "start": 0.06,
+     "end": 0.421
+    },
+    {
+     "w": "արթնանում",
+     "start": 0.461,
+     "end": 0.901
+    },
+    {
+     "w": "ես,",
+     "start": 0.941,
+     "end": 1.082
+    },
+    {
+     "w": "ու",
+     "start": 1.622,
+     "end": 1.642
+    },
+    {
+     "w": "դռան",
+     "start": 1.703,
+     "end": 1.983
+    },
+    {
+     "w": "մոտ",
+     "start": 2.063,
+     "end": 2.203
+    },
+    {
+     "w": "կացնով",
+     "start": 2.303,
+     "end": 2.764
+    },
+    {
+     "w": "մարդ",
+     "start": 2.844,
+     "end": 3.085
+    },
+    {
+     "w": "է",
+     "start": 3.125,
+     "end": 3.145
+    },
+    {
+     "w": "կանգնած։",
+     "start": 3.225,
+     "end": 3.665
+    },
+    {
+     "w": "Սիրտդ",
+     "start": 4.286,
+     "end": 4.667
+    },
+    {
+     "w": "արդեն",
+     "start": 4.707,
+     "end": 4.987
+    },
+    {
+     "w": "թպրտում",
+     "start": 5.027,
+     "end": 5.508
+    },
+    {
+     "w": "է,",
+     "start": 5.568,
+     "end": 5.588
+    },
+    {
+     "w": "երբ",
+     "start": 6.029,
+     "end": 6.189
+    },
+    {
+     "w": "հասկանում",
+     "start": 6.249,
+     "end": 6.67
+    },
+    {
+     "w": "ես՝",
+     "start": 6.71,
+     "end": 6.81
+    },
+    {
+     "w": "դա",
+     "start": 7.131,
+     "end": 7.211
+    },
+    {
+     "w": "քո",
+     "start": 7.311,
+     "end": 7.391
+    },
+    {
+     "w": "խալաթն",
+     "start": 7.451,
+     "end": 7.892
+    },
+    {
+     "w": "է։",
+     "start": 7.932,
+     "end": 7.952
+    }
+   ],
+   "pages": [
+    {
+     "text": "Գիշերն արթնանում ես,",
+     "start": 0.06,
+     "end": 1.082,
+     "words": [
+      {
+       "w": "Գիշերն",
+       "start": 0.06,
+       "end": 0.421
+      },
+      {
+       "w": "արթնանում",
+       "start": 0.461,
+       "end": 0.901
+      },
+      {
+       "w": "ես,",
+       "start": 0.941,
+       "end": 1.082
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ու դռան մոտ կացնով",
+     "start": 1.622,
+     "end": 2.764,
+     "words": [
+      {
+       "w": "ու",
+       "start": 1.622,
+       "end": 1.642
+      },
+      {
+       "w": "դռան",
+       "start": 1.703,
+       "end": 1.983
+      },
+      {
+       "w": "մոտ",
+       "start": 2.063,
+       "end": 2.203
+      },
+      {
+       "w": "կացնով",
+       "start": 2.303,
+       "end": 2.764
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մարդ է կանգնած։",
+     "start": 2.844,
+     "end": 3.665,
+     "words": [
+      {
+       "w": "մարդ",
+       "start": 2.844,
+       "end": 3.085
+      },
+      {
+       "w": "է",
+       "start": 3.125,
+       "end": 3.145
+      },
+      {
+       "w": "կանգնած։",
+       "start": 3.225,
+       "end": 3.665
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Սիրտդ արդեն թպրտում է,",
+     "start": 4.286,
+     "end": 5.588,
+     "words": [
+      {
+       "w": "Սիրտդ",
+       "start": 4.286,
+       "end": 4.667
+      },
+      {
+       "w": "արդեն",
+       "start": 4.707,
+       "end": 4.987
+      },
+      {
+       "w": "թպրտում",
+       "start": 5.027,
+       "end": 5.508
+      },
+      {
+       "w": "է,",
+       "start": 5.568,
+       "end": 5.588
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երբ հասկանում ես՝",
+     "start": 6.029,
+     "end": 6.81,
+     "words": [
+      {
+       "w": "երբ",
+       "start": 6.029,
+       "end": 6.189
+      },
+      {
+       "w": "հասկանում",
+       "start": 6.249,
+       "end": 6.67
+      },
+      {
+       "w": "ես՝",
+       "start": 6.71,
+       "end": 6.81
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դա քո խալաթն է։",
+     "start": 7.131,
+     "end": 7.952,
+     "words": [
+      {
+       "w": "դա",
+       "start": 7.131,
+       "end": 7.211
+      },
+      {
+       "w": "քո",
+       "start": 7.311,
+       "end": 7.391
+      },
+      {
+       "w": "խալաթն",
+       "start": 7.451,
+       "end": 7.892
+      },
+      {
+       "w": "է։",
+       "start": 7.932,
+       "end": 7.952
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "question",
+   "text": "Ինչո՞ւ սիրտդ ավելի շուտ արձագանքեց, քան դու հասկացար։ Հայտնի բացատրությամբ՝ ուղեղումդ ազդանշանը մի քանի ճանապարհով է գնում, և դրանցից մեկն ավելի կարճ է։",
+   "visual": "First frame: the lit room, the gown on the door, the person in bed. On «սիրտդ ավելի շուտ արձագանքեց» a short time strip draws under the room (y 990-1080, an ink line with an arrow head to the right) with a small tag «օրինակ» at its left end (this night, this person: an example, not a law), and a pink flag with a small heart and the words «մարմնի ռեակցիա» plants itself near its left end. On «քան դու հասկացար» a teal flag with the word «հասկացա» plants itself well to the right, and a bracket marks the gap between the two flags with a question mark on it. On «Հայտնի բացատրությամբ» camera pushes in on the person's head (frame scale 1 -> 0.3 in 0.6 s, sfx whoosh mid), and a mint chip «մոդել» appears in the top right corner of the frame, where it stays until the end of the doubt beat. At the peak the head's outline has become the outline of a city seen from above on cream: at the left a station building, and roads leaving it. On «մի քանի ճանապարհով» five roads draw from the station at the same time: three thin grey ones, a long winding teal one going right and a short pink one going up. On «ավելի կարճ է» the short pink road pulses; it is drawn dashed (for what the eyes see, a short road in the human brain is still being studied), while the camera eases to the full map (the map fills x 70-1010, y 400-940). The time strip with its two flags and its tag «օրինակ» stays in the bottom strip through the next beats.",
+   "start": 8.212,
+   "end": 18.104,
+   "words": [
+    {
+     "w": "Ինչո՞ւ",
+     "start": 8.252,
+     "end": 8.532
+    },
+    {
+     "w": "սիրտդ",
+     "start": 8.612,
+     "end": 8.993
+    },
+    {
+     "w": "ավելի",
+     "start": 9.033,
+     "end": 9.293
+    },
+    {
+     "w": "շուտ",
+     "start": 9.353,
+     "end": 9.574
+    },
+    {
+     "w": "արձագանքեց,",
+     "start": 9.614,
+     "end": 10.275
+    },
+    {
+     "w": "քան",
+     "start": 10.335,
+     "end": 10.475
+    },
+    {
+     "w": "դու",
+     "start": 10.515,
+     "end": 10.595
+    },
+    {
+     "w": "հասկացար։",
+     "start": 10.635,
+     "end": 11.176
+    },
+    {
+     "w": "Հայտնի",
+     "start": 11.916,
+     "end": 12.217
+    },
+    {
+     "w": "բացատրությամբ՝",
+     "start": 12.277,
+     "end": 12.938
+    },
+    {
+     "w": "ուղեղումդ",
+     "start": 13.338,
+     "end": 13.799
+    },
+    {
+     "w": "ազդանշանը",
+     "start": 13.899,
+     "end": 14.52
+    },
+    {
+     "w": "մի",
+     "start": 14.62,
+     "end": 14.7
+    },
+    {
+     "w": "քանի",
+     "start": 14.78,
+     "end": 15.02
+    },
+    {
+     "w": "ճանապարհով",
+     "start": 15.06,
+     "end": 15.581
+    },
+    {
+     "w": "է",
+     "start": 15.621,
+     "end": 15.641
+    },
+    {
+     "w": "գնում,",
+     "start": 15.701,
+     "end": 15.921
+    },
+    {
+     "w": "և",
+     "start": 16.382,
+     "end": 16.462
+    },
+    {
+     "w": "դրանցից",
+     "start": 16.482,
+     "end": 16.903
+    },
+    {
+     "w": "մեկն",
+     "start": 17.023,
+     "end": 17.243
+    },
+    {
+     "w": "ավելի",
+     "start": 17.283,
+     "end": 17.543
+    },
+    {
+     "w": "կարճ",
+     "start": 17.623,
+     "end": 17.904
+    },
+    {
+     "w": "է։",
+     "start": 17.924,
+     "end": 17.944
+    }
+   ],
+   "pages": [
+    {
+     "text": "Ինչո՞ւ սիրտդ ավելի շուտ",
+     "start": 8.252,
+     "end": 9.574,
+     "words": [
+      {
+       "w": "Ինչո՞ւ",
+       "start": 8.252,
+       "end": 8.532
+      },
+      {
+       "w": "սիրտդ",
+       "start": 8.612,
+       "end": 8.993
+      },
+      {
+       "w": "ավելի",
+       "start": 9.033,
+       "end": 9.293
+      },
+      {
+       "w": "շուտ",
+       "start": 9.353,
+       "end": 9.574
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "արձագանքեց, քան դու",
+     "start": 9.614,
+     "end": 10.595,
+     "words": [
+      {
+       "w": "արձագանքեց,",
+       "start": 9.614,
+       "end": 10.275
+      },
+      {
+       "w": "քան",
+       "start": 10.335,
+       "end": 10.475
+      },
+      {
+       "w": "դու",
+       "start": 10.515,
+       "end": 10.595
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հասկացար։",
+     "start": 10.635,
+     "end": 11.176,
+     "words": [
+      {
+       "w": "հասկացար։",
+       "start": 10.635,
+       "end": 11.176
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հայտնի բացատրությամբ՝",
+     "start": 11.916,
+     "end": 12.938,
+     "words": [
+      {
+       "w": "Հայտնի",
+       "start": 11.916,
+       "end": 12.217
+      },
+      {
+       "w": "բացատրությամբ՝",
+       "start": 12.277,
+       "end": 12.938
+      }
+     ],
+     "size": 76
+    },
+    {
+     "text": "ուղեղումդ ազդանշանը մի",
+     "start": 13.338,
+     "end": 14.7,
+     "words": [
+      {
+       "w": "ուղեղումդ",
+       "start": 13.338,
+       "end": 13.799
+      },
+      {
+       "w": "ազդանշանը",
+       "start": 13.899,
+       "end": 14.52
+      },
+      {
+       "w": "մի",
+       "start": 14.62,
+       "end": 14.7
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քանի ճանապարհով է",
+     "start": 14.78,
+     "end": 15.641,
+     "words": [
+      {
+       "w": "քանի",
+       "start": 14.78,
+       "end": 15.02
+      },
+      {
+       "w": "ճանապարհով",
+       "start": 15.06,
+       "end": 15.581
+      },
+      {
+       "w": "է",
+       "start": 15.621,
+       "end": 15.641
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "գնում, և դրանցից մեկն",
+     "start": 15.701,
+     "end": 17.243,
+     "words": [
+      {
+       "w": "գնում,",
+       "start": 15.701,
+       "end": 15.921
+      },
+      {
+       "w": "և",
+       "start": 16.382,
+       "end": 16.462
+      },
+      {
+       "w": "դրանցից",
+       "start": 16.482,
+       "end": 16.903
+      },
+      {
+       "w": "մեկն",
+       "start": 17.023,
+       "end": 17.243
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ավելի կարճ է։",
+     "start": 17.283,
+     "end": 17.944,
+     "words": [
+      {
+       "w": "ավելի",
+       "start": 17.283,
+       "end": 17.543
+      },
+      {
+       "w": "կարճ",
+       "start": 17.623,
+       "end": 17.904
+      },
+      {
+       "w": "է։",
+       "start": 17.924,
+       "end": 17.944
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "station",
+   "text": "Դին Բըրնեթն առաջարկում է ուղեղը պատկերացնել որպես քաղաք։ Տեսածիդ ու լսածիդ մեծ մասը նախ հասնում է գլխավոր կայարան։ Ուղեղում դա թալամուսն է։",
+   "screen_small": "Դին Բըրնեթ, «Ապուշ ուղեղը» · սխեմա",
+   "visual": "First frame: the bare map with the station and the roads. On «որպես քաղաք» the city fills in: small white blocks of houses with ink outlines pop up in a wave from left to right, a few round trees, a river line; the whole map sits inside a faint outline of a brain seen from the side, so the city is clearly inside a head. Source line and the tag «սխեմա» at y 352. On «Տեսածիդ ու լսածիդ մեծ մասը» two rail tracks draw in from the left edge to the station: the upper one starts at an eye icon, the lower one at an ear icon; and one thin dashed side track branches off the eye's track before the station and runs past it to a small unnamed stop at the map's lower edge (most of it comes through the station, not all: part of what the eyes send goes to other places first). A small yellow tram car (120 x 70, ink outline) rolls in along the upper track; in its window it carries a tiny picture of the hooded figure by the door. Yellow is the signal itself in this video. On «գլխավոր կայարան» the station building (x 110-390, y 590-800: an arched front, a clock, a tower, and a small horseman statue on a plinth in the square before it, drawn as a schematic nod to Yerevan's station) lights its windows as the tram stops under its roof; label «գլխավոր կայարան» under it. On «թալամուսն է» a second label lands over the station: «թալամուս» (ink on a white chip), and the station bounces once.",
+   "start": 18.224,
+   "end": 27.338,
+   "words": [
+    {
+     "w": "Դին",
+     "start": 18.324,
+     "end": 18.484
+    },
+    {
+     "w": "Բըրնեթն",
+     "start": 18.565,
+     "end": 18.985
+    },
+    {
+     "w": "առաջարկում",
+     "start": 19.045,
+     "end": 19.566
+    },
+    {
+     "w": "է",
+     "start": 19.606,
+     "end": 19.626
+    },
+    {
+     "w": "ուղեղը",
+     "start": 19.686,
+     "end": 19.987
+    },
+    {
+     "w": "պատկերացնել",
+     "start": 20.027,
+     "end": 20.708
+    },
+    {
+     "w": "որպես",
+     "start": 20.768,
+     "end": 21.128
+    },
+    {
+     "w": "քաղաք։",
+     "start": 21.189,
+     "end": 21.509
+    },
+    {
+     "w": "Տեսածիդ",
+     "start": 22.07,
+     "end": 22.551
+    },
+    {
+     "w": "ու",
+     "start": 22.611,
+     "end": 22.631
+    },
+    {
+     "w": "լսածիդ",
+     "start": 22.691,
+     "end": 23.132
+    },
+    {
+     "w": "մեծ",
+     "start": 23.192,
+     "end": 23.352
+    },
+    {
+     "w": "մասը",
+     "start": 23.412,
+     "end": 23.692
+    },
+    {
+     "w": "նախ",
+     "start": 23.773,
+     "end": 23.973
+    },
+    {
+     "w": "հասնում",
+     "start": 23.993,
+     "end": 24.293
+    },
+    {
+     "w": "է",
+     "start": 24.313,
+     "end": 24.333
+    },
+    {
+     "w": "գլխավոր",
+     "start": 24.393,
+     "end": 24.834
+    },
+    {
+     "w": "կայարան։",
+     "start": 24.894,
+     "end": 25.295
+    },
+    {
+     "w": "Ուղեղում",
+     "start": 25.876,
+     "end": 26.216
+    },
+    {
+     "w": "դա",
+     "start": 26.276,
+     "end": 26.377
+    },
+    {
+     "w": "թալամուսն",
+     "start": 26.577,
+     "end": 27.158
+    },
+    {
+     "w": "է։",
+     "start": 27.198,
+     "end": 27.218
+    }
+   ],
+   "pages": [
+    {
+     "text": "Դին Բըրնեթն առաջարկում է",
+     "start": 18.324,
+     "end": 19.626,
+     "words": [
+      {
+       "w": "Դին",
+       "start": 18.324,
+       "end": 18.484
+      },
+      {
+       "w": "Բըրնեթն",
+       "start": 18.565,
+       "end": 18.985
+      },
+      {
+       "w": "առաջարկում",
+       "start": 19.045,
+       "end": 19.566
+      },
+      {
+       "w": "է",
+       "start": 19.606,
+       "end": 19.626
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ուղեղը պատկերացնել",
+     "start": 19.686,
+     "end": 20.708,
+     "words": [
+      {
+       "w": "ուղեղը",
+       "start": 19.686,
+       "end": 19.987
+      },
+      {
+       "w": "պատկերացնել",
+       "start": 20.027,
+       "end": 20.708
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որպես քաղաք։",
+     "start": 20.768,
+     "end": 21.509,
+     "words": [
+      {
+       "w": "որպես",
+       "start": 20.768,
+       "end": 21.128
+      },
+      {
+       "w": "քաղաք։",
+       "start": 21.189,
+       "end": 21.509
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Տեսածիդ ու լսածիդ մեծ",
+     "start": 22.07,
+     "end": 23.352,
+     "words": [
+      {
+       "w": "Տեսածիդ",
+       "start": 22.07,
+       "end": 22.551
+      },
+      {
+       "w": "ու",
+       "start": 22.611,
+       "end": 22.631
+      },
+      {
+       "w": "լսածիդ",
+       "start": 22.691,
+       "end": 23.132
+      },
+      {
+       "w": "մեծ",
+       "start": 23.192,
+       "end": 23.352
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մասը նախ հասնում է",
+     "start": 23.412,
+     "end": 24.333,
+     "words": [
+      {
+       "w": "մասը",
+       "start": 23.412,
+       "end": 23.692
+      },
+      {
+       "w": "նախ",
+       "start": 23.773,
+       "end": 23.973
+      },
+      {
+       "w": "հասնում",
+       "start": 23.993,
+       "end": 24.293
+      },
+      {
+       "w": "է",
+       "start": 24.313,
+       "end": 24.333
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "գլխավոր կայարան։",
+     "start": 24.393,
+     "end": 25.295,
+     "words": [
+      {
+       "w": "գլխավոր",
+       "start": 24.393,
+       "end": 24.834
+      },
+      {
+       "w": "կայարան։",
+       "start": 24.894,
+       "end": 25.295
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ուղեղում դա թալամուսն է։",
+     "start": 25.876,
+     "end": 27.218,
+     "words": [
+      {
+       "w": "Ուղեղում",
+       "start": 25.876,
+       "end": 26.216
+      },
+      {
+       "w": "դա",
+       "start": 26.276,
+       "end": 26.377
+      },
+      {
+       "w": "թալամուսն",
+       "start": 26.577,
+       "end": 27.158
+      },
+      {
+       "w": "է։",
+       "start": 27.198,
+       "end": 27.218
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "fast",
+   "text": "Այս մոդելում կայարանից կարճ ճանապարհ է տանում դեպի նշաձև մարմին՝ քաղաքի ահազանգը։ Այդ ճանապարհով հասնում է միայն կոպիտ պատկեր՝ դռան մոտ մարդու չափ մի բան։ Ու ահազանգը միանում է։",
+   "screen_small": "մոդել՝ LeDoux · մարդու տեսողության համար դեռ ուսումնասիրվում է",
+   "visual": "First frame: the tram at the station. On «Այս մոդելում» the mint chip «մոդել» in the corner pulses once and the source line shows at y 352. On «կարճ ճանապարհ» the tram's picture splits in two at the same instant, and both copies leave together: the sharp copy stays on the tram, which starts along the teal road at once (it will be travelling through this beat and the next), and a rough copy (the hooded figure reduced to a dozen big grey blocks, no detail) jumps onto a pink scooter and goes up the short dashed pink road in 0.4 s. On «նշաձև մարմին» it stops at a siren tower (x 430-560, y 440-640: a pole with a horn-shaped siren and a small round window with one eye in it); label «նշաձև մարմին» over the tower. On «քաղաքի ահազանգը» a second label under it: «ահազանգ». On «միայն կոպիտ պատկեր» the siren's eye looks at the blocky picture through a lens that only makes the blocks bigger: the coarseness belongs to what this road carries, and the tower's eye is otherwise drawn like any other. On «դռան մոտ մարդու չափ մի բան» a ruler slides up beside the blocky figure and a dashed human outline fits it: same height, that is all that came this way. On «ահազանգը միանում է» the siren goes off: the horn shakes and pink rings spread across the whole map (sfx thud at the first ring). On the time strip in the bottom strip the pink flag «մարմնի ռեակցիա» flashes. All through the beat the tram with the sharp picture is visibly on its way along the teal road: the two roads run at the same time, one is simply shorter.",
+   "start": 27.458,
+   "end": 40.115,
+   "words": [
+    {
+     "w": "Այս",
+     "start": 27.518,
+     "end": 27.638
+    },
+    {
+     "w": "մոդելում",
+     "start": 27.718,
+     "end": 28.119
+    },
+    {
+     "w": "կայարանից",
+     "start": 28.219,
+     "end": 28.7
+    },
+    {
+     "w": "կարճ",
+     "start": 28.82,
+     "end": 29.08
+    },
+    {
+     "w": "ճանապարհ",
+     "start": 29.12,
+     "end": 29.541
+    },
+    {
+     "w": "է",
+     "start": 29.561,
+     "end": 29.581
+    },
+    {
+     "w": "տանում",
+     "start": 29.621,
+     "end": 29.861
+    },
+    {
+     "w": "դեպի",
+     "start": 29.901,
+     "end": 30.122
+    },
+    {
+     "w": "նշաձև",
+     "start": 30.202,
+     "end": 30.642
+    },
+    {
+     "w": "մարմին՝",
+     "start": 30.702,
+     "end": 31.063
+    },
+    {
+     "w": "քաղաքի",
+     "start": 31.323,
+     "end": 31.764
+    },
+    {
+     "w": "ահազանգը։",
+     "start": 31.944,
+     "end": 32.465
+    },
+    {
+     "w": "Այդ",
+     "start": 33.246,
+     "end": 33.366
+    },
+    {
+     "w": "ճանապարհով",
+     "start": 33.386,
+     "end": 33.867
+    },
+    {
+     "w": "հասնում",
+     "start": 33.907,
+     "end": 34.207
+    },
+    {
+     "w": "է",
+     "start": 34.227,
+     "end": 34.247
+    },
+    {
+     "w": "միայն",
+     "start": 34.287,
+     "end": 34.568
+    },
+    {
+     "w": "կոպիտ",
+     "start": 34.868,
+     "end": 35.208
+    },
+    {
+     "w": "պատկեր՝",
+     "start": 35.289,
+     "end": 35.709
+    },
+    {
+     "w": "դռան",
+     "start": 36.21,
+     "end": 36.53
+    },
+    {
+     "w": "մոտ",
+     "start": 36.59,
+     "end": 36.771
+    },
+    {
+     "w": "մարդու",
+     "start": 36.951,
+     "end": 37.291
+    },
+    {
+     "w": "չափ",
+     "start": 37.371,
+     "end": 37.592
+    },
+    {
+     "w": "մի",
+     "start": 37.712,
+     "end": 37.772
+    },
+    {
+     "w": "բան։",
+     "start": 37.832,
+     "end": 38.012
+    },
+    {
+     "w": "Ու",
+     "start": 38.633,
+     "end": 38.653
+    },
+    {
+     "w": "ահազանգը",
+     "start": 38.873,
+     "end": 39.374
+    },
+    {
+     "w": "միանում",
+     "start": 39.574,
+     "end": 39.935
+    },
+    {
+     "w": "է։",
+     "start": 39.975,
+     "end": 39.995
+    }
+   ],
+   "pages": [
+    {
+     "text": "Այս մոդելում կայարանից",
+     "start": 27.518,
+     "end": 28.7,
+     "words": [
+      {
+       "w": "Այս",
+       "start": 27.518,
+       "end": 27.638
+      },
+      {
+       "w": "մոդելում",
+       "start": 27.718,
+       "end": 28.119
+      },
+      {
+       "w": "կայարանից",
+       "start": 28.219,
+       "end": 28.7
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կարճ ճանապարհ է",
+     "start": 28.82,
+     "end": 29.581,
+     "words": [
+      {
+       "w": "կարճ",
+       "start": 28.82,
+       "end": 29.08
+      },
+      {
+       "w": "ճանապարհ",
+       "start": 29.12,
+       "end": 29.541
+      },
+      {
+       "w": "է",
+       "start": 29.561,
+       "end": 29.581
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տանում դեպի նշաձև մարմին՝",
+     "start": 29.621,
+     "end": 31.063,
+     "words": [
+      {
+       "w": "տանում",
+       "start": 29.621,
+       "end": 29.861
+      },
+      {
+       "w": "դեպի",
+       "start": 29.901,
+       "end": 30.122
+      },
+      {
+       "w": "նշաձև",
+       "start": 30.202,
+       "end": 30.642
+      },
+      {
+       "w": "մարմին՝",
+       "start": 30.702,
+       "end": 31.063
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քաղաքի ահազանգը։",
+     "start": 31.323,
+     "end": 32.465,
+     "words": [
+      {
+       "w": "քաղաքի",
+       "start": 31.323,
+       "end": 31.764
+      },
+      {
+       "w": "ահազանգը։",
+       "start": 31.944,
+       "end": 32.465
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Այդ ճանապարհով",
+     "start": 33.246,
+     "end": 33.867,
+     "words": [
+      {
+       "w": "Այդ",
+       "start": 33.246,
+       "end": 33.366
+      },
+      {
+       "w": "ճանապարհով",
+       "start": 33.386,
+       "end": 33.867
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հասնում է միայն կոպիտ",
+     "start": 33.907,
+     "end": 35.208,
+     "words": [
+      {
+       "w": "հասնում",
+       "start": 33.907,
+       "end": 34.207
+      },
+      {
+       "w": "է",
+       "start": 34.227,
+       "end": 34.247
+      },
+      {
+       "w": "միայն",
+       "start": 34.287,
+       "end": 34.568
+      },
+      {
+       "w": "կոպիտ",
+       "start": 34.868,
+       "end": 35.208
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "պատկեր՝ դռան մոտ մարդու",
+     "start": 35.289,
+     "end": 37.291,
+     "words": [
+      {
+       "w": "պատկեր՝",
+       "start": 35.289,
+       "end": 35.709
+      },
+      {
+       "w": "դռան",
+       "start": 36.21,
+       "end": 36.53
+      },
+      {
+       "w": "մոտ",
+       "start": 36.59,
+       "end": 36.771
+      },
+      {
+       "w": "մարդու",
+       "start": 36.951,
+       "end": 37.291
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "չափ մի բան։",
+     "start": 37.371,
+     "end": 38.012,
+     "words": [
+      {
+       "w": "չափ",
+       "start": 37.371,
+       "end": 37.592
+      },
+      {
+       "w": "մի",
+       "start": 37.712,
+       "end": 37.772
+      },
+      {
+       "w": "բան։",
+       "start": 37.832,
+       "end": 38.012
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ու ահազանգը միանում է։",
+     "start": 38.633,
+     "end": 39.995,
+     "words": [
+      {
+       "w": "Ու",
+       "start": 38.633,
+       "end": 38.653
+      },
+      {
+       "w": "ահազանգը",
+       "start": 38.873,
+       "end": 39.374
+      },
+      {
+       "w": "միանում",
+       "start": 39.574,
+       "end": 39.935
+      },
+      {
+       "w": "է։",
+       "start": 39.975,
+       "end": 39.995
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "taxi",
+   "text": "Ահազանգը լսում է հիպոթալամուսը՝ կայարանի դիմացի տաքսիների կանգառը, և հրամանը ցրում է ամբողջ մարմնով։ Սիրտդ արագանում է, շնչառությունդ՝ նույնպես, մկաններդ լարվում են։",
+   "screen_small": "Harvard Health, 2024",
+   "visual": "First frame: the siren ringing, pink rings crossing the map. On «հիպոթալամուսը» a taxi rank lights up in the square right under the station (x 150-420, y 820-920): three yellow cars with checker stripes in a row under a small sign; labels «հիպոթալամուս» and «տաքսիների կանգառ». The pink rings reach it and the three drivers' heads pop up. On «հրամանը ցրում է» the three taxis leave one after another down three roads that run off the bottom of the map; camera tilts down with them (pan 180 px) so the bottom strip comes forward: there, in place of the time strip for this beat, three round stations of the body in a row at y 1000-1150: a heart, a pair of lungs, a bent arm. On «Սիրտդ արագանում է» the first taxi arrives at the heart: it turns pink and beats faster (no number: the source says faster, not by how much; sfx pluck1). On «շնչառությունդ» the second arrives at the lungs: they turn pink and pump quickly (sfx pluck2). On «մկաններդ լարվում են» the third arrives at the arm: it flexes and turns pink (sfx pluck3). Source line at y 352. Camera tilts back up to the whole map.",
+   "start": 40.235,
+   "end": 52.123,
+   "words": [
+    {
+     "w": "Ահազանգը",
+     "start": 40.315,
+     "end": 40.775
+    },
+    {
+     "w": "լսում",
+     "start": 40.795,
+     "end": 41.096
+    },
+    {
+     "w": "է",
+     "start": 41.116,
+     "end": 41.136
+    },
+    {
+     "w": "հիպոթալամուսը՝",
+     "start": 41.196,
+     "end": 41.996
+    },
+    {
+     "w": "կայարանի",
+     "start": 42.456,
+     "end": 42.837
+    },
+    {
+     "w": "դիմացի",
+     "start": 42.897,
+     "end": 43.257
+    },
+    {
+     "w": "տաքսիների",
+     "start": 43.317,
+     "end": 43.817
+    },
+    {
+     "w": "կանգառը,",
+     "start": 43.857,
+     "end": 44.278
+    },
+    {
+     "w": "և",
+     "start": 44.978,
+     "end": 45.058
+    },
+    {
+     "w": "հրամանը",
+     "start": 45.078,
+     "end": 45.398
+    },
+    {
+     "w": "ցրում",
+     "start": 45.459,
+     "end": 45.699
+    },
+    {
+     "w": "է",
+     "start": 45.739,
+     "end": 45.759
+    },
+    {
+     "w": "ամբողջ",
+     "start": 45.939,
+     "end": 46.359
+    },
+    {
+     "w": "մարմնով։",
+     "start": 46.439,
+     "end": 46.859
+    },
+    {
+     "w": "Սիրտդ",
+     "start": 47.7,
+     "end": 48.04
+    },
+    {
+     "w": "արագանում",
+     "start": 48.06,
+     "end": 48.501
+    },
+    {
+     "w": "է,",
+     "start": 48.541,
+     "end": 48.561
+    },
+    {
+     "w": "շնչառությունդ՝",
+     "start": 49.041,
+     "end": 49.701
+    },
+    {
+     "w": "նույնպես,",
+     "start": 49.761,
+     "end": 50.162
+    },
+    {
+     "w": "մկաններդ",
+     "start": 50.762,
+     "end": 51.342
+    },
+    {
+     "w": "լարվում",
+     "start": 51.603,
+     "end": 51.943
+    },
+    {
+     "w": "են։",
+     "start": 51.983,
+     "end": 52.063
+    }
+   ],
+   "pages": [
+    {
+     "text": "Ահազանգը լսում է",
+     "start": 40.315,
+     "end": 41.136,
+     "words": [
+      {
+       "w": "Ահազանգը",
+       "start": 40.315,
+       "end": 40.775
+      },
+      {
+       "w": "լսում",
+       "start": 40.795,
+       "end": 41.096
+      },
+      {
+       "w": "է",
+       "start": 41.116,
+       "end": 41.136
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հիպոթալամուսը՝",
+     "start": 41.196,
+     "end": 41.996,
+     "words": [
+      {
+       "w": "հիպոթալամուսը՝",
+       "start": 41.196,
+       "end": 41.996
+      }
+     ],
+     "size": 78
+    },
+    {
+     "text": "կայարանի դիմացի",
+     "start": 42.456,
+     "end": 43.257,
+     "words": [
+      {
+       "w": "կայարանի",
+       "start": 42.456,
+       "end": 42.837
+      },
+      {
+       "w": "դիմացի",
+       "start": 42.897,
+       "end": 43.257
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տաքսիների կանգառը,",
+     "start": 43.317,
+     "end": 44.278,
+     "words": [
+      {
+       "w": "տաքսիների",
+       "start": 43.317,
+       "end": 43.817
+      },
+      {
+       "w": "կանգառը,",
+       "start": 43.857,
+       "end": 44.278
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "և հրամանը ցրում է",
+     "start": 44.978,
+     "end": 45.759,
+     "words": [
+      {
+       "w": "և",
+       "start": 44.978,
+       "end": 45.058
+      },
+      {
+       "w": "հրամանը",
+       "start": 45.078,
+       "end": 45.398
+      },
+      {
+       "w": "ցրում",
+       "start": 45.459,
+       "end": 45.699
+      },
+      {
+       "w": "է",
+       "start": 45.739,
+       "end": 45.759
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ամբողջ մարմնով։",
+     "start": 45.939,
+     "end": 46.859,
+     "words": [
+      {
+       "w": "ամբողջ",
+       "start": 45.939,
+       "end": 46.359
+      },
+      {
+       "w": "մարմնով։",
+       "start": 46.439,
+       "end": 46.859
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Սիրտդ արագանում է,",
+     "start": 47.7,
+     "end": 48.561,
+     "words": [
+      {
+       "w": "Սիրտդ",
+       "start": 47.7,
+       "end": 48.04
+      },
+      {
+       "w": "արագանում",
+       "start": 48.06,
+       "end": 48.501
+      },
+      {
+       "w": "է,",
+       "start": 48.541,
+       "end": 48.561
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "շնչառությունդ՝ նույնպես,",
+     "start": 49.041,
+     "end": 50.162,
+     "words": [
+      {
+       "w": "շնչառությունդ՝",
+       "start": 49.041,
+       "end": 49.701
+      },
+      {
+       "w": "նույնպես,",
+       "start": 49.761,
+       "end": 50.162
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մկաններդ լարվում են։",
+     "start": 50.762,
+     "end": 52.063,
+     "words": [
+      {
+       "w": "մկաններդ",
+       "start": 50.762,
+       "end": 51.342
+      },
+      {
+       "w": "լարվում",
+       "start": 51.603,
+       "end": 51.943
+      },
+      {
+       "w": "են։",
+       "start": 51.983,
+       "end": 52.063
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "slow",
+   "text": "Միաժամանակ նույն ազդանշանն ավելի երկար ճանապարհով գնում է կեղև։ Կեղևը խուզարկուն է։ Այն զննում է մանրամասները, համեմատում հիշողության հետ ու եզրակացնում՝ խալաթ է։ Բայց ահազանգն արդեն հնչել է։",
+   "visual": "First frame: the map; the siren still ringing, the three body stations pink in the strip, and the yellow tram with the sharp copy of the picture already more than halfway along the teal road (it left the station together with the scooter). On «Միաժամանակ» a thin dashed line joins the two starting points at the station, with two small identical clock faces on it: the same start for both. On «ավելի երկար ճանապարհով» the tram finishes its ride: the last bend, a stop with a small sign (a district of the cortex, unnamed), a bridge over the river. On «գնում է կեղև» it arrives at an office building at the top right (x 720-980, y 430-640) with a lit window; label «կեղև» over it. On «խուզարկուն է» a detective stands at the desk inside (Person, suit, about 260 px, a hat and a magnifying glass drawn as scene props); second label «խուզարկու». On «զննում է մանրամասները» the magnifying glass passes over the picture: the hook, the empty hood, the dotted cloth, the belt, each ringed in teal. On «հիշողության հետ» the detective pulls a photo album from a shelf and lays the picture beside a photo of the same gown in daylight. On «խալաթ է» a teal stamp with the words «խալաթ է» and a check mark lands on the picture (sfx ding), and a teal phone line runs from the office to the siren tower, which stops shaking. On «արդեն հնչել է» the camera tilts to the strip: the heart is still pounding pink; on the time strip the teal flag «հասկացա» lands to the right of the pink one.",
+   "start": 52.243,
+   "end": 65.994,
+   "words": [
+    {
+     "w": "Միաժամանակ",
+     "start": 52.283,
+     "end": 52.984
+    },
+    {
+     "w": "նույն",
+     "start": 53.444,
+     "end": 53.704
+    },
+    {
+     "w": "ազդանշանն",
+     "start": 53.764,
+     "end": 54.425
+    },
+    {
+     "w": "ավելի",
+     "start": 54.465,
+     "end": 54.705
+    },
+    {
+     "w": "երկար",
+     "start": 54.785,
+     "end": 55.165
+    },
+    {
+     "w": "ճանապարհով",
+     "start": 55.225,
+     "end": 55.746
+    },
+    {
+     "w": "գնում",
+     "start": 55.806,
+     "end": 56.026
+    },
+    {
+     "w": "է",
+     "start": 56.066,
+     "end": 56.086
+    },
+    {
+     "w": "կեղև։",
+     "start": 56.226,
+     "end": 56.526
+    },
+    {
+     "w": "Կեղևը",
+     "start": 57.147,
+     "end": 57.527
+    },
+    {
+     "w": "խուզարկուն",
+     "start": 57.727,
+     "end": 58.308
+    },
+    {
+     "w": "է։",
+     "start": 58.368,
+     "end": 58.388
+    },
+    {
+     "w": "Այն",
+     "start": 58.848,
+     "end": 58.988
+    },
+    {
+     "w": "զննում",
+     "start": 59.048,
+     "end": 59.409
+    },
+    {
+     "w": "է",
+     "start": 59.429,
+     "end": 59.449
+    },
+    {
+     "w": "մանրամասները,",
+     "start": 59.509,
+     "end": 60.189
+    },
+    {
+     "w": "համեմատում",
+     "start": 60.49,
+     "end": 60.97
+    },
+    {
+     "w": "հիշողության",
+     "start": 61.01,
+     "end": 61.57
+    },
+    {
+     "w": "հետ",
+     "start": 61.631,
+     "end": 61.771
+    },
+    {
+     "w": "ու",
+     "start": 61.891,
+     "end": 61.911
+    },
+    {
+     "w": "եզրակացնում՝",
+     "start": 61.991,
+     "end": 62.651
+    },
+    {
+     "w": "խալաթ",
+     "start": 63.072,
+     "end": 63.412
+    },
+    {
+     "w": "է։",
+     "start": 63.492,
+     "end": 63.512
+    },
+    {
+     "w": "Բայց",
+     "start": 64.052,
+     "end": 64.253
+    },
+    {
+     "w": "ահազանգն",
+     "start": 64.453,
+     "end": 64.973
+    },
+    {
+     "w": "արդեն",
+     "start": 65.013,
+     "end": 65.293
+    },
+    {
+     "w": "հնչել",
+     "start": 65.474,
+     "end": 65.814
+    },
+    {
+     "w": "է։",
+     "start": 65.854,
+     "end": 65.874
+    }
+   ],
+   "pages": [
+    {
+     "text": "Միաժամանակ նույն",
+     "start": 52.283,
+     "end": 53.704,
+     "words": [
+      {
+       "w": "Միաժամանակ",
+       "start": 52.283,
+       "end": 52.984
+      },
+      {
+       "w": "նույն",
+       "start": 53.444,
+       "end": 53.704
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ազդանշանն ավելի երկար",
+     "start": 53.764,
+     "end": 55.165,
+     "words": [
+      {
+       "w": "ազդանշանն",
+       "start": 53.764,
+       "end": 54.425
+      },
+      {
+       "w": "ավելի",
+       "start": 54.465,
+       "end": 54.705
+      },
+      {
+       "w": "երկար",
+       "start": 54.785,
+       "end": 55.165
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ճանապարհով գնում է կեղև։",
+     "start": 55.225,
+     "end": 56.526,
+     "words": [
+      {
+       "w": "ճանապարհով",
+       "start": 55.225,
+       "end": 55.746
+      },
+      {
+       "w": "գնում",
+       "start": 55.806,
+       "end": 56.026
+      },
+      {
+       "w": "է",
+       "start": 56.066,
+       "end": 56.086
+      },
+      {
+       "w": "կեղև։",
+       "start": 56.226,
+       "end": 56.526
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Կեղևը խուզարկուն է։",
+     "start": 57.147,
+     "end": 58.388,
+     "words": [
+      {
+       "w": "Կեղևը",
+       "start": 57.147,
+       "end": 57.527
+      },
+      {
+       "w": "խուզարկուն",
+       "start": 57.727,
+       "end": 58.308
+      },
+      {
+       "w": "է։",
+       "start": 58.368,
+       "end": 58.388
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Այն զննում է մանրամասները,",
+     "start": 58.848,
+     "end": 60.189,
+     "words": [
+      {
+       "w": "Այն",
+       "start": 58.848,
+       "end": 58.988
+      },
+      {
+       "w": "զննում",
+       "start": 59.048,
+       "end": 59.409
+      },
+      {
+       "w": "է",
+       "start": 59.429,
+       "end": 59.449
+      },
+      {
+       "w": "մանրամասները,",
+       "start": 59.509,
+       "end": 60.189
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "համեմատում հիշողության",
+     "start": 60.49,
+     "end": 61.57,
+     "words": [
+      {
+       "w": "համեմատում",
+       "start": 60.49,
+       "end": 60.97
+      },
+      {
+       "w": "հիշողության",
+       "start": 61.01,
+       "end": 61.57
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հետ ու եզրակացնում՝",
+     "start": 61.631,
+     "end": 62.651,
+     "words": [
+      {
+       "w": "հետ",
+       "start": 61.631,
+       "end": 61.771
+      },
+      {
+       "w": "ու",
+       "start": 61.891,
+       "end": 61.911
+      },
+      {
+       "w": "եզրակացնում՝",
+       "start": 61.991,
+       "end": 62.651
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "խալաթ է։",
+     "start": 63.072,
+     "end": 63.512,
+     "words": [
+      {
+       "w": "խալաթ",
+       "start": 63.072,
+       "end": 63.412
+      },
+      {
+       "w": "է։",
+       "start": 63.492,
+       "end": 63.512
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Բայց ահազանգն",
+     "start": 64.052,
+     "end": 64.973,
+     "words": [
+      {
+       "w": "Բայց",
+       "start": 64.052,
+       "end": 64.253
+      },
+      {
+       "w": "ահազանգն",
+       "start": 64.453,
+       "end": 64.973
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "արդեն հնչել է։",
+     "start": 65.013,
+     "end": 65.874,
+     "words": [
+      {
+       "w": "արդեն",
+       "start": 65.013,
+       "end": 65.293
+      },
+      {
+       "w": "հնչել",
+       "start": 65.474,
+       "end": 65.814
+      },
+      {
+       "w": "է։",
+       "start": 65.854,
+       "end": 65.874
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "evidence",
+   "text": "Ջոզեֆ Լեդուն և գործընկերները պարզեցին՝ առնետները, որոնց լսողական կեղևը վնասված էր, այնուամենայնիվ սովորում էին քարանալ այն ձայնից, որը զուգակցվում էր հոսանքի հարվածի հետ։ Իսկ հիվանդների մի փոքր խմբի գրանցումներում նշաձև մարմնի արձագանքը վախեցած դեմքին սկսվում էր վայրկյանի մեկ տասներորդից էլ շուտ՝ ավելի վաղ, քան տեսողական կեղևի գրանցված հատվածներում։",
+   "screen_small": "LeDoux et al., 1984՝ առնետներ, ձայն · Méndez-Bértolo et al., 2016՝ դեմքեր, 74 մվ",
+   "visual": "The showcase. First frame: the whole city map with both roads travelled. The map shrinks into the top third (x 250-830, y 400-600) and two lab cards draw under it. Left card (x 70-520, y 640-1150), on «Ջոզեֆ Լեդուն»: a rat in side view (ink, grey fill, 220 px) on a floor of thin bars under a small loudspeaker, and over the rat three places as simple boxes: «թալամուս», «նշաձև մարմին», «լսողական կեղև», joined by a short pink arrow drawn dashed, with the small label «ենթադրվող ուղի» (it was inferred from what the lesions did and did not change, nobody saw the signal run), and a long teal arrow through the cortex box. On «վնասված էր» only the box «լսողական կեղև» is crossed out with a dashed outline, and the teal arrow turns grey. On «սովորում էին քարանալ» the loudspeaker throws three sound arcs and the rat freezes mid-step with its back arched (sfx ding). On «զուգակցվում էր հոսանքի հարվածի հետ» a small inset in the card's corner shows the training that came before: the same three sound arcs together with a small lightning mark on the floor bars, label «ուսուցում՝ ձայն և հոսանք». Small label under the card: «առնետներ, 1984». Right card (x 560-1010, y 640-1150), on «հիվանդների մի փոքր խմբի»: a human head in side view with two thin electrode lines going in (recordings from electrodes implanted for medical reasons) and the siren tower drawn small inside it, and in front of the head a drawn cartoon face with wide eyes and an open mouth (tag «նկարազարդում»); a chip on the card's top edge: «դեմքեր · հիվանդների փոքր խումբ». Under the head a time ruler from 0 to 200 with the unit «մվ» and ticks every 50, and over the ruler one small heading for both flags, «վախի հետ կապված արձագանք» (the same kind of response was compared in the two places). On «վախեցած դեմքին» the face flashes and a yellow dot starts along the ruler. On «վայրկյանի մեկ տասներորդից էլ շուտ» a pink flag plants itself at «74 մվ» with the words «նշաձև մարմին», before the dot reaches the 100 mark (sfx chime, ringing into the pause). On «տեսողական կեղևի գրանցված հատվածներում» a teal flag with the words «տեսողական կեղև՝ ավելի ուշ» plants itself further right, dashed and without a number (the study says later, at the cortical sites it recorded; we show no figure). A note under the right card: «դեմքերի փորձ է, ոչ թե խալաթի». Source line at y 352. The two cards hold through the 1 s pause.",
+   "pause_after": 1,
+   "start": 66.114,
+   "end": 90.058,
+   "words": [
+    {
+     "w": "Ջոզեֆ",
+     "start": 66.554,
+     "end": 66.915
+    },
+    {
+     "w": "Լեդուն",
+     "start": 66.975,
+     "end": 67.315
+    },
+    {
+     "w": "և",
+     "start": 67.455,
+     "end": 67.535
+    },
+    {
+     "w": "գործընկերները",
+     "start": 67.595,
+     "end": 68.296
+    },
+    {
+     "w": "պարզեցին՝",
+     "start": 68.356,
+     "end": 68.897
+    },
+    {
+     "w": "առնետները,",
+     "start": 69.658,
+     "end": 70.178
+    },
+    {
+     "w": "որոնց",
+     "start": 70.338,
+     "end": 70.598
+    },
+    {
+     "w": "լսողական",
+     "start": 70.679,
+     "end": 71.199
+    },
+    {
+     "w": "կեղևը",
+     "start": 71.239,
+     "end": 71.579
+    },
+    {
+     "w": "վնասված",
+     "start": 71.64,
+     "end": 72.16
+    },
+    {
+     "w": "էր,",
+     "start": 72.2,
+     "end": 72.28
+    },
+    {
+     "w": "այնուամենայնիվ",
+     "start": 72.701,
+     "end": 73.401
+    },
+    {
+     "w": "սովորում",
+     "start": 73.481,
+     "end": 73.882
+    },
+    {
+     "w": "էին",
+     "start": 73.922,
+     "end": 74.042
+    },
+    {
+     "w": "քարանալ",
+     "start": 74.122,
+     "end": 74.582
+    },
+    {
+     "w": "այն",
+     "start": 74.703,
+     "end": 74.843
+    },
+    {
+     "w": "ձայնից,",
+     "start": 74.863,
+     "end": 75.263
+    },
+    {
+     "w": "որը",
+     "start": 75.543,
+     "end": 75.724
+    },
+    {
+     "w": "զուգակցվում",
+     "start": 75.784,
+     "end": 76.384
+    },
+    {
+     "w": "էր",
+     "start": 76.404,
+     "end": 76.484
+    },
+    {
+     "w": "հոսանքի",
+     "start": 76.544,
+     "end": 77.025
+    },
+    {
+     "w": "հարվածի",
+     "start": 77.125,
+     "end": 77.545
+    },
+    {
+     "w": "հետ։",
+     "start": 77.585,
+     "end": 77.746
+    },
+    {
+     "w": "Իսկ",
+     "start": 78.747,
+     "end": 78.887
+    },
+    {
+     "w": "հիվանդների",
+     "start": 78.927,
+     "end": 79.387
+    },
+    {
+     "w": "մի",
+     "start": 79.447,
+     "end": 79.507
+    },
+    {
+     "w": "փոքր",
+     "start": 79.588,
+     "end": 79.888
+    },
+    {
+     "w": "խմբի",
+     "start": 79.928,
+     "end": 80.168
+    },
+    {
+     "w": "գրանցումներում",
+     "start": 80.208,
+     "end": 80.909
+    },
+    {
+     "w": "նշաձև",
+     "start": 81.209,
+     "end": 81.69
+    },
+    {
+     "w": "մարմնի",
+     "start": 81.75,
+     "end": 82.11
+    },
+    {
+     "w": "արձագանքը",
+     "start": 82.25,
+     "end": 82.811
+    },
+    {
+     "w": "վախեցած",
+     "start": 82.871,
+     "end": 83.371
+    },
+    {
+     "w": "դեմքին",
+     "start": 83.431,
+     "end": 83.792
+    },
+    {
+     "w": "սկսվում",
+     "start": 84.052,
+     "end": 84.432
+    },
+    {
+     "w": "էր",
+     "start": 84.452,
+     "end": 84.532
+    },
+    {
+     "w": "վայրկյանի",
+     "start": 84.613,
+     "end": 85.073
+    },
+    {
+     "w": "մեկ",
+     "start": 85.213,
+     "end": 85.393
+    },
+    {
+     "w": "տասներորդից",
+     "start": 85.473,
+     "end": 86.054
+    },
+    {
+     "w": "էլ",
+     "start": 86.114,
+     "end": 86.214
+    },
+    {
+     "w": "շուտ՝",
+     "start": 86.274,
+     "end": 86.454
+    },
+    {
+     "w": "ավելի",
+     "start": 86.935,
+     "end": 87.175
+    },
+    {
+     "w": "վաղ,",
+     "start": 87.295,
+     "end": 87.535
+    },
+    {
+     "w": "քան",
+     "start": 87.576,
+     "end": 87.736
+    },
+    {
+     "w": "տեսողական",
+     "start": 87.796,
+     "end": 88.336
+    },
+    {
+     "w": "կեղևի",
+     "start": 88.376,
+     "end": 88.757
+    },
+    {
+     "w": "գրանցված",
+     "start": 88.837,
+     "end": 89.357
+    },
+    {
+     "w": "հատվածներում։",
+     "start": 89.397,
+     "end": 89.978
+    }
+   ],
+   "pages": [
+    {
+     "text": "Ջոզեֆ Լեդուն և գործընկերները",
+     "start": 66.554,
+     "end": 68.296,
+     "words": [
+      {
+       "w": "Ջոզեֆ",
+       "start": 66.554,
+       "end": 66.915
+      },
+      {
+       "w": "Լեդուն",
+       "start": 66.975,
+       "end": 67.315
+      },
+      {
+       "w": "և",
+       "start": 67.455,
+       "end": 67.535
+      },
+      {
+       "w": "գործընկերները",
+       "start": 67.595,
+       "end": 68.296
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "պարզեցին՝ առնետները,",
+     "start": 68.356,
+     "end": 70.178,
+     "words": [
+      {
+       "w": "պարզեցին՝",
+       "start": 68.356,
+       "end": 68.897
+      },
+      {
+       "w": "առնետները,",
+       "start": 69.658,
+       "end": 70.178
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որոնց լսողական կեղևը",
+     "start": 70.338,
+     "end": 71.579,
+     "words": [
+      {
+       "w": "որոնց",
+       "start": 70.338,
+       "end": 70.598
+      },
+      {
+       "w": "լսողական",
+       "start": 70.679,
+       "end": 71.199
+      },
+      {
+       "w": "կեղևը",
+       "start": 71.239,
+       "end": 71.579
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վնասված էր,",
+     "start": 71.64,
+     "end": 72.28,
+     "words": [
+      {
+       "w": "վնասված",
+       "start": 71.64,
+       "end": 72.16
+      },
+      {
+       "w": "էր,",
+       "start": 72.2,
+       "end": 72.28
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "այնուամենայնիվ սովորում էին",
+     "start": 72.701,
+     "end": 74.042,
+     "words": [
+      {
+       "w": "այնուամենայնիվ",
+       "start": 72.701,
+       "end": 73.401
+      },
+      {
+       "w": "սովորում",
+       "start": 73.481,
+       "end": 73.882
+      },
+      {
+       "w": "էին",
+       "start": 73.922,
+       "end": 74.042
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քարանալ այն ձայնից,",
+     "start": 74.122,
+     "end": 75.263,
+     "words": [
+      {
+       "w": "քարանալ",
+       "start": 74.122,
+       "end": 74.582
+      },
+      {
+       "w": "այն",
+       "start": 74.703,
+       "end": 74.843
+      },
+      {
+       "w": "ձայնից,",
+       "start": 74.863,
+       "end": 75.263
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որը զուգակցվում էր",
+     "start": 75.543,
+     "end": 76.484,
+     "words": [
+      {
+       "w": "որը",
+       "start": 75.543,
+       "end": 75.724
+      },
+      {
+       "w": "զուգակցվում",
+       "start": 75.784,
+       "end": 76.384
+      },
+      {
+       "w": "էր",
+       "start": 76.404,
+       "end": 76.484
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հոսանքի հարվածի հետ։",
+     "start": 76.544,
+     "end": 77.746,
+     "words": [
+      {
+       "w": "հոսանքի",
+       "start": 76.544,
+       "end": 77.025
+      },
+      {
+       "w": "հարվածի",
+       "start": 77.125,
+       "end": 77.545
+      },
+      {
+       "w": "հետ։",
+       "start": 77.585,
+       "end": 77.746
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Իսկ հիվանդների մի",
+     "start": 78.747,
+     "end": 79.507,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 78.747,
+       "end": 78.887
+      },
+      {
+       "w": "հիվանդների",
+       "start": 78.927,
+       "end": 79.387
+      },
+      {
+       "w": "մի",
+       "start": 79.447,
+       "end": 79.507
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "փոքր խմբի գրանցումներում",
+     "start": 79.588,
+     "end": 80.909,
+     "words": [
+      {
+       "w": "փոքր",
+       "start": 79.588,
+       "end": 79.888
+      },
+      {
+       "w": "խմբի",
+       "start": 79.928,
+       "end": 80.168
+      },
+      {
+       "w": "գրանցումներում",
+       "start": 80.208,
+       "end": 80.909
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "նշաձև մարմնի արձագանքը",
+     "start": 81.209,
+     "end": 82.811,
+     "words": [
+      {
+       "w": "նշաձև",
+       "start": 81.209,
+       "end": 81.69
+      },
+      {
+       "w": "մարմնի",
+       "start": 81.75,
+       "end": 82.11
+      },
+      {
+       "w": "արձագանքը",
+       "start": 82.25,
+       "end": 82.811
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վախեցած դեմքին",
+     "start": 82.871,
+     "end": 83.792,
+     "words": [
+      {
+       "w": "վախեցած",
+       "start": 82.871,
+       "end": 83.371
+      },
+      {
+       "w": "դեմքին",
+       "start": 83.431,
+       "end": 83.792
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "սկսվում էր վայրկյանի մեկ",
+     "start": 84.052,
+     "end": 85.393,
+     "words": [
+      {
+       "w": "սկսվում",
+       "start": 84.052,
+       "end": 84.432
+      },
+      {
+       "w": "էր",
+       "start": 84.452,
+       "end": 84.532
+      },
+      {
+       "w": "վայրկյանի",
+       "start": 84.613,
+       "end": 85.073
+      },
+      {
+       "w": "մեկ",
+       "start": 85.213,
+       "end": 85.393
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տասներորդից էլ շուտ՝",
+     "start": 85.473,
+     "end": 86.454,
+     "words": [
+      {
+       "w": "տասներորդից",
+       "start": 85.473,
+       "end": 86.054
+      },
+      {
+       "w": "էլ",
+       "start": 86.114,
+       "end": 86.214
+      },
+      {
+       "w": "շուտ՝",
+       "start": 86.274,
+       "end": 86.454
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ավելի վաղ,",
+     "start": 86.935,
+     "end": 87.535,
+     "words": [
+      {
+       "w": "ավելի",
+       "start": 86.935,
+       "end": 87.175
+      },
+      {
+       "w": "վաղ,",
+       "start": 87.295,
+       "end": 87.535
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քան տեսողական",
+     "start": 87.576,
+     "end": 88.336,
+     "words": [
+      {
+       "w": "քան",
+       "start": 87.576,
+       "end": 87.736
+      },
+      {
+       "w": "տեսողական",
+       "start": 87.796,
+       "end": 88.336
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կեղևի գրանցված",
+     "start": 88.376,
+     "end": 89.357,
+     "words": [
+      {
+       "w": "կեղևի",
+       "start": 88.376,
+       "end": 88.757
+      },
+      {
+       "w": "գրանցված",
+       "start": 88.837,
+       "end": 89.357
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հատվածներում։",
+     "start": 89.397,
+     "end": 89.978,
+     "words": [
+      {
+       "w": "հատվածներում։",
+       "start": 89.397,
+       "end": 89.978
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "why",
+   "text": "Ինչո՞ւ է ուղեղն այսպես կառուցված։ Հնարավոր բացատրություններից մեկն այն է, որ երկու սխալի գինը տարբեր է։ Խալաթից վախենալով կորցնում ես մի քիչ հանգիստ, իսկ իսկական վտանգը չնկատելով կարող ես կորցնել ամեն ինչ։ Ծխի տվիչն էլ է այդպես սարքված՝ ավելի լավ է շատ անգամ իզուր ճչա, քան մեկ անգամ լռի։",
+   "screen_small": "Nesse, 2001՝ մոդել · Դին Բըրնեթ, «Ապուշ ուղեղը»",
+   "visual": "First frame: the two lab cards. They slide off left and right and a balance of two columns draws on cream. Left column (x 120-480), heading «իզուր վախեցա»: the mint gown on its hook, small. Right column (x 600-960), heading «չնկատեցի»: a bush with two eyes in it and a striped tail showing (the tiger of the book, tag «նկարազարդում»). On «Հնարավոր բացատրություններից մեկն» a mint chip «հնարավոր բացատրություն» lands between the columns and stays for the whole beat. On «երկու սխալի գինը» a price tag hangs itself on each column, both blank. On «մի քիչ հանգիստ» the left tag fills in with a short pink bar 40 px tall and nothing else (no clock, no minutes: the cost is small, not measured). On «ամեն ինչ» the right tag fills in with a bar that grows past the heading, past the title zone and out of the top of the frame (a bar that runs off the frame; sfx thud as it passes the top). Source line at y 352. On «Ծխի տվիչն» camera pans down and right to a small kitchen in the bottom half: a round smoke detector on the ceiling, a toaster with a burnt slice, a person waving a towel (Person, casual, about 300 px). On «շատ անգամ իզուր ճչա» the detector shrieks (pink arcs) again and again while tally strokes are chalked on the wall beside it, a first group of five, then a second, with no number written, and the person rolls the eyes. On «մեկ անգամ լռի» the tally is replaced by a dashed copy of the kitchen with real flames on the stove and a silent detector, crossed out with a pink cross mark.",
+   "start": 91.178,
+   "end": 110.836,
+   "words": [
+    {
+     "w": "Ինչո՞ւ",
+     "start": 91.198,
+     "end": 91.458
+    },
+    {
+     "w": "է",
+     "start": 91.478,
+     "end": 91.498
+    },
+    {
+     "w": "ուղեղն",
+     "start": 91.598,
+     "end": 91.899
+    },
+    {
+     "w": "այսպես",
+     "start": 91.959,
+     "end": 92.339
+    },
+    {
+     "w": "կառուցված։",
+     "start": 92.399,
+     "end": 93.02
+    },
+    {
+     "w": "Հնարավոր",
+     "start": 93.68,
+     "end": 94.081
+    },
+    {
+     "w": "բացատրություններից",
+     "start": 94.141,
+     "end": 94.961
+    },
+    {
+     "w": "մեկն",
+     "start": 95.062,
+     "end": 95.282
+    },
+    {
+     "w": "այն",
+     "start": 95.322,
+     "end": 95.482
+    },
+    {
+     "w": "է,",
+     "start": 95.522,
+     "end": 95.542
+    },
+    {
+     "w": "որ",
+     "start": 95.602,
+     "end": 95.762
+    },
+    {
+     "w": "երկու",
+     "start": 95.982,
+     "end": 96.263
+    },
+    {
+     "w": "սխալի",
+     "start": 96.323,
+     "end": 96.703
+    },
+    {
+     "w": "գինը",
+     "start": 96.823,
+     "end": 97.043
+    },
+    {
+     "w": "տարբեր",
+     "start": 97.143,
+     "end": 97.524
+    },
+    {
+     "w": "է։",
+     "start": 97.564,
+     "end": 97.584
+    },
+    {
+     "w": "Խալաթից",
+     "start": 98.124,
+     "end": 98.565
+    },
+    {
+     "w": "վախենալով",
+     "start": 98.645,
+     "end": 99.165
+    },
+    {
+     "w": "կորցնում",
+     "start": 99.245,
+     "end": 99.626
+    },
+    {
+     "w": "ես",
+     "start": 99.646,
+     "end": 99.726
+    },
+    {
+     "w": "մի",
+     "start": 99.806,
+     "end": 99.866
+    },
+    {
+     "w": "քիչ",
+     "start": 99.926,
+     "end": 100.126
+    },
+    {
+     "w": "հանգիստ,",
+     "start": 100.206,
+     "end": 100.707
+    },
+    {
+     "w": "իսկ",
+     "start": 101.107,
+     "end": 101.307
+    },
+    {
+     "w": "իսկական",
+     "start": 101.387,
+     "end": 101.808
+    },
+    {
+     "w": "վտանգը",
+     "start": 101.868,
+     "end": 102.248
+    },
+    {
+     "w": "չնկատելով",
+     "start": 102.288,
+     "end": 102.929
+    },
+    {
+     "w": "կարող",
+     "start": 102.989,
+     "end": 103.249
+    },
+    {
+     "w": "ես",
+     "start": 103.269,
+     "end": 103.329
+    },
+    {
+     "w": "կորցնել",
+     "start": 103.409,
+     "end": 103.87
+    },
+    {
+     "w": "ամեն",
+     "start": 104.03,
+     "end": 104.33
+    },
+    {
+     "w": "ինչ։",
+     "start": 104.39,
+     "end": 104.55
+    },
+    {
+     "w": "Ծխի",
+     "start": 105.251,
+     "end": 105.491
+    },
+    {
+     "w": "տվիչն",
+     "start": 105.551,
+     "end": 105.871
+    },
+    {
+     "w": "էլ",
+     "start": 105.891,
+     "end": 105.972
+    },
+    {
+     "w": "է",
+     "start": 105.992,
+     "end": 106.012
+    },
+    {
+     "w": "այդպես",
+     "start": 106.072,
+     "end": 106.372
+    },
+    {
+     "w": "սարքված՝",
+     "start": 106.412,
+     "end": 106.872
+    },
+    {
+     "w": "ավելի",
+     "start": 107.193,
+     "end": 107.413
+    },
+    {
+     "w": "լավ",
+     "start": 107.453,
+     "end": 107.593
+    },
+    {
+     "w": "է",
+     "start": 107.613,
+     "end": 107.633
+    },
+    {
+     "w": "շատ",
+     "start": 107.753,
+     "end": 107.953
+    },
+    {
+     "w": "անգամ",
+     "start": 108.013,
+     "end": 108.314
+    },
+    {
+     "w": "իզուր",
+     "start": 108.494,
+     "end": 108.774
+    },
+    {
+     "w": "ճչա,",
+     "start": 108.854,
+     "end": 109.154
+    },
+    {
+     "w": "քան",
+     "start": 109.555,
+     "end": 109.735
+    },
+    {
+     "w": "մեկ",
+     "start": 109.895,
+     "end": 110.075
+    },
+    {
+     "w": "անգամ",
+     "start": 110.135,
+     "end": 110.436
+    },
+    {
+     "w": "լռի։",
+     "start": 110.496,
+     "end": 110.696
+    }
+   ],
+   "pages": [
+    {
+     "text": "Ինչո՞ւ է ուղեղն այսպես",
+     "start": 91.198,
+     "end": 92.339,
+     "words": [
+      {
+       "w": "Ինչո՞ւ",
+       "start": 91.198,
+       "end": 91.458
+      },
+      {
+       "w": "է",
+       "start": 91.478,
+       "end": 91.498
+      },
+      {
+       "w": "ուղեղն",
+       "start": 91.598,
+       "end": 91.899
+      },
+      {
+       "w": "այսպես",
+       "start": 91.959,
+       "end": 92.339
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կառուցված։",
+     "start": 92.399,
+     "end": 93.02,
+     "words": [
+      {
+       "w": "կառուցված։",
+       "start": 92.399,
+       "end": 93.02
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Հնարավոր բացատրություններից",
+     "start": 93.68,
+     "end": 94.961,
+     "words": [
+      {
+       "w": "Հնարավոր",
+       "start": 93.68,
+       "end": 94.081
+      },
+      {
+       "w": "բացատրություններից",
+       "start": 94.141,
+       "end": 94.961
+      }
+     ],
+     "size": 60
+    },
+    {
+     "text": "մեկն այն է,",
+     "start": 95.062,
+     "end": 95.542,
+     "words": [
+      {
+       "w": "մեկն",
+       "start": 95.062,
+       "end": 95.282
+      },
+      {
+       "w": "այն",
+       "start": 95.322,
+       "end": 95.482
+      },
+      {
+       "w": "է,",
+       "start": 95.522,
+       "end": 95.542
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որ երկու սխալի գինը",
+     "start": 95.602,
+     "end": 97.043,
+     "words": [
+      {
+       "w": "որ",
+       "start": 95.602,
+       "end": 95.762
+      },
+      {
+       "w": "երկու",
+       "start": 95.982,
+       "end": 96.263
+      },
+      {
+       "w": "սխալի",
+       "start": 96.323,
+       "end": 96.703
+      },
+      {
+       "w": "գինը",
+       "start": 96.823,
+       "end": 97.043
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տարբեր է։",
+     "start": 97.143,
+     "end": 97.584,
+     "words": [
+      {
+       "w": "տարբեր",
+       "start": 97.143,
+       "end": 97.524
+      },
+      {
+       "w": "է։",
+       "start": 97.564,
+       "end": 97.584
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Խալաթից վախենալով",
+     "start": 98.124,
+     "end": 99.165,
+     "words": [
+      {
+       "w": "Խալաթից",
+       "start": 98.124,
+       "end": 98.565
+      },
+      {
+       "w": "վախենալով",
+       "start": 98.645,
+       "end": 99.165
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կորցնում ես մի քիչ",
+     "start": 99.245,
+     "end": 100.126,
+     "words": [
+      {
+       "w": "կորցնում",
+       "start": 99.245,
+       "end": 99.626
+      },
+      {
+       "w": "ես",
+       "start": 99.646,
+       "end": 99.726
+      },
+      {
+       "w": "մի",
+       "start": 99.806,
+       "end": 99.866
+      },
+      {
+       "w": "քիչ",
+       "start": 99.926,
+       "end": 100.126
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հանգիստ, իսկ իսկական",
+     "start": 100.206,
+     "end": 101.808,
+     "words": [
+      {
+       "w": "հանգիստ,",
+       "start": 100.206,
+       "end": 100.707
+      },
+      {
+       "w": "իսկ",
+       "start": 101.107,
+       "end": 101.307
+      },
+      {
+       "w": "իսկական",
+       "start": 101.387,
+       "end": 101.808
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վտանգը չնկատելով",
+     "start": 101.868,
+     "end": 102.929,
+     "words": [
+      {
+       "w": "վտանգը",
+       "start": 101.868,
+       "end": 102.248
+      },
+      {
+       "w": "չնկատելով",
+       "start": 102.288,
+       "end": 102.929
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կարող ես կորցնել ամեն",
+     "start": 102.989,
+     "end": 104.33,
+     "words": [
+      {
+       "w": "կարող",
+       "start": 102.989,
+       "end": 103.249
+      },
+      {
+       "w": "ես",
+       "start": 103.269,
+       "end": 103.329
+      },
+      {
+       "w": "կորցնել",
+       "start": 103.409,
+       "end": 103.87
+      },
+      {
+       "w": "ամեն",
+       "start": 104.03,
+       "end": 104.33
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ինչ։",
+     "start": 104.39,
+     "end": 104.55,
+     "words": [
+      {
+       "w": "ինչ։",
+       "start": 104.39,
+       "end": 104.55
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ծխի տվիչն էլ է",
+     "start": 105.251,
+     "end": 106.012,
+     "words": [
+      {
+       "w": "Ծխի",
+       "start": 105.251,
+       "end": 105.491
+      },
+      {
+       "w": "տվիչն",
+       "start": 105.551,
+       "end": 105.871
+      },
+      {
+       "w": "էլ",
+       "start": 105.891,
+       "end": 105.972
+      },
+      {
+       "w": "է",
+       "start": 105.992,
+       "end": 106.012
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "այդպես սարքված՝",
+     "start": 106.072,
+     "end": 106.872,
+     "words": [
+      {
+       "w": "այդպես",
+       "start": 106.072,
+       "end": 106.372
+      },
+      {
+       "w": "սարքված՝",
+       "start": 106.412,
+       "end": 106.872
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ավելի լավ է շատ",
+     "start": 107.193,
+     "end": 107.953,
+     "words": [
+      {
+       "w": "ավելի",
+       "start": 107.193,
+       "end": 107.413
+      },
+      {
+       "w": "լավ",
+       "start": 107.453,
+       "end": 107.593
+      },
+      {
+       "w": "է",
+       "start": 107.613,
+       "end": 107.633
+      },
+      {
+       "w": "շատ",
+       "start": 107.753,
+       "end": 107.953
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "անգամ իզուր ճչա,",
+     "start": 108.013,
+     "end": 109.154,
+     "words": [
+      {
+       "w": "անգամ",
+       "start": 108.013,
+       "end": 108.314
+      },
+      {
+       "w": "իզուր",
+       "start": 108.494,
+       "end": 108.774
+      },
+      {
+       "w": "ճչա,",
+       "start": 108.854,
+       "end": 109.154
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քան մեկ անգամ լռի։",
+     "start": 109.555,
+     "end": 110.696,
+     "words": [
+      {
+       "w": "քան",
+       "start": 109.555,
+       "end": 109.735
+      },
+      {
+       "w": "մեկ",
+       "start": 109.895,
+       "end": 110.075
+      },
+      {
+       "w": "անգամ",
+       "start": 110.135,
+       "end": 110.436
+      },
+      {
+       "w": "լռի։",
+       "start": 110.496,
+       "end": 110.696
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "doubt",
+   "text": "Իսկ իրական ուղեղում ամեն ինչ այսքան պա՞րզ է։ Ոչ։ Ճանապարհները երկուսից շատ են, և թե մարդու ուղեղում կարճ ճանապարհն ինչքան է կարևոր, դեռ վիճում են։ Բայց մի բան լավ հիմնավորված է՝ պաշտպանական որոշ ռեակցիաներ կարող են սկսվել ավելի շուտ, քան գիտակցաբար կգնահատես վտանգը։",
+   "screen_small": "Pessoa & Adolphs, 2010 · LeDoux & Pine, 2016",
+   "visual": "First frame: the kitchen. Camera pulls back up (sfx whoosh mid) to the city map at full size, the dashed pink road, the teal road and the three thin grey ones as we left them, the mint chip «մոդել» still in the corner. On «այսքան պա՞րզ է» a pink question mark stands over the map. On «երկուսից շատ են» a dozen more thin grey roads draw themselves between the station, the siren tower, the detective's office and several unnamed blocks, crossing each other, until the two coloured roads are only the two thickest lines of a web; label «սխեման պարզեցված է» under the map. On «կարճ ճանապարհն ինչքան է կարևոր» the pink road's width breathes between thin and thick, with a small human head icon and a question mark beside it. Source line at y 352. On «լավ հիմնավորված է» the web dims to 30% and the time strip in the bottom strip comes forward, large (y 980-1150), still with its tag «օրինակ»: the pink flag «մարմնի ռեակցիա» first, with its small heart; the teal flag later, its word now «գիտակցված գնահատում», with a small magnifying glass; and a third, small flag drawn dashed and apart from the pink one, «վախի զգացողություն» (the body's defensive response and the felt fear are not the same thing). On «կարող են սկսվել ավելի շուտ» the bracket of the gap between the pink and the teal flag pulses once and a mint chip «կարող են» lands on it; it gets no check mark (a possibility that is well supported, not a fixed order for every case).",
+   "start": 110.956,
+   "end": 129.403,
+   "words": [
+    {
+     "w": "Իսկ",
+     "start": 111.016,
+     "end": 111.216
+    },
+    {
+     "w": "իրական",
+     "start": 111.356,
+     "end": 111.736
+    },
+    {
+     "w": "ուղեղում",
+     "start": 111.816,
+     "end": 112.156
+    },
+    {
+     "w": "ամեն",
+     "start": 112.317,
+     "end": 112.497
+    },
+    {
+     "w": "ինչ",
+     "start": 112.537,
+     "end": 112.677
+    },
+    {
+     "w": "այսքան",
+     "start": 112.777,
+     "end": 113.077
+    },
+    {
+     "w": "պա՞րզ",
+     "start": 113.137,
+     "end": 113.437
+    },
+    {
+     "w": "է։",
+     "start": 113.517,
+     "end": 113.537
+    },
+    {
+     "w": "Ոչ։",
+     "start": 114.037,
+     "end": 114.257
+    },
+    {
+     "w": "Ճանապարհները",
+     "start": 114.958,
+     "end": 115.518
+    },
+    {
+     "w": "երկուսից",
+     "start": 115.578,
+     "end": 116.058
+    },
+    {
+     "w": "շատ",
+     "start": 116.178,
+     "end": 116.378
+    },
+    {
+     "w": "են,",
+     "start": 116.418,
+     "end": 116.518
+    },
+    {
+     "w": "և",
+     "start": 117.078,
+     "end": 117.138
+    },
+    {
+     "w": "թե",
+     "start": 117.198,
+     "end": 117.278
+    },
+    {
+     "w": "մարդու",
+     "start": 117.318,
+     "end": 117.619
+    },
+    {
+     "w": "ուղեղում",
+     "start": 117.739,
+     "end": 118.099
+    },
+    {
+     "w": "կարճ",
+     "start": 118.199,
+     "end": 118.519
+    },
+    {
+     "w": "ճանապարհն",
+     "start": 118.559,
+     "end": 119.059
+    },
+    {
+     "w": "ինչքան",
+     "start": 119.099,
+     "end": 119.419
+    },
+    {
+     "w": "է",
+     "start": 119.459,
+     "end": 119.479
+    },
+    {
+     "w": "կարևոր,",
+     "start": 119.539,
+     "end": 119.979
+    },
+    {
+     "w": "դեռ",
+     "start": 120.239,
+     "end": 120.42
+    },
+    {
+     "w": "վիճում",
+     "start": 120.64,
+     "end": 120.96
+    },
+    {
+     "w": "են։",
+     "start": 120.98,
+     "end": 121.08
+    },
+    {
+     "w": "Բայց",
+     "start": 121.92,
+     "end": 122.06
+    },
+    {
+     "w": "մի",
+     "start": 122.1,
+     "end": 122.16
+    },
+    {
+     "w": "բան",
+     "start": 122.22,
+     "end": 122.34
+    },
+    {
+     "w": "լավ",
+     "start": 122.42,
+     "end": 122.58
+    },
+    {
+     "w": "հիմնավորված",
+     "start": 122.64,
+     "end": 123.221
+    },
+    {
+     "w": "է՝",
+     "start": 123.261,
+     "end": 123.281
+    },
+    {
+     "w": "պաշտպանական",
+     "start": 123.601,
+     "end": 124.201
+    },
+    {
+     "w": "որոշ",
+     "start": 124.261,
+     "end": 124.561
+    },
+    {
+     "w": "ռեակցիաներ",
+     "start": 124.641,
+     "end": 125.161
+    },
+    {
+     "w": "կարող",
+     "start": 125.221,
+     "end": 125.441
+    },
+    {
+     "w": "են",
+     "start": 125.461,
+     "end": 125.521
+    },
+    {
+     "w": "սկսվել",
+     "start": 125.541,
+     "end": 125.862
+    },
+    {
+     "w": "ավելի",
+     "start": 125.982,
+     "end": 126.262
+    },
+    {
+     "w": "շուտ,",
+     "start": 126.422,
+     "end": 126.662
+    },
+    {
+     "w": "քան",
+     "start": 127.022,
+     "end": 127.242
+    },
+    {
+     "w": "գիտակցաբար",
+     "start": 127.422,
+     "end": 128.142
+    },
+    {
+     "w": "կգնահատես",
+     "start": 128.182,
+     "end": 128.803
+    },
+    {
+     "w": "վտանգը։",
+     "start": 128.883,
+     "end": 129.303
+    }
+   ],
+   "pages": [
+    {
+     "text": "Իսկ իրական ուղեղում ամեն",
+     "start": 111.016,
+     "end": 112.497,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 111.016,
+       "end": 111.216
+      },
+      {
+       "w": "իրական",
+       "start": 111.356,
+       "end": 111.736
+      },
+      {
+       "w": "ուղեղում",
+       "start": 111.816,
+       "end": 112.156
+      },
+      {
+       "w": "ամեն",
+       "start": 112.317,
+       "end": 112.497
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ինչ այսքան պա՞րզ է։",
+     "start": 112.537,
+     "end": 113.537,
+     "words": [
+      {
+       "w": "ինչ",
+       "start": 112.537,
+       "end": 112.677
+      },
+      {
+       "w": "այսքան",
+       "start": 112.777,
+       "end": 113.077
+      },
+      {
+       "w": "պա՞րզ",
+       "start": 113.137,
+       "end": 113.437
+      },
+      {
+       "w": "է։",
+       "start": 113.517,
+       "end": 113.537
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ոչ։",
+     "start": 114.037,
+     "end": 114.257,
+     "words": [
+      {
+       "w": "Ոչ։",
+       "start": 114.037,
+       "end": 114.257
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ճանապարհները երկուսից",
+     "start": 114.958,
+     "end": 116.058,
+     "words": [
+      {
+       "w": "Ճանապարհները",
+       "start": 114.958,
+       "end": 115.518
+      },
+      {
+       "w": "երկուսից",
+       "start": 115.578,
+       "end": 116.058
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "շատ են,",
+     "start": 116.178,
+     "end": 116.518,
+     "words": [
+      {
+       "w": "շատ",
+       "start": 116.178,
+       "end": 116.378
+      },
+      {
+       "w": "են,",
+       "start": 116.418,
+       "end": 116.518
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "և թե մարդու ուղեղում",
+     "start": 117.078,
+     "end": 118.099,
+     "words": [
+      {
+       "w": "և",
+       "start": 117.078,
+       "end": 117.138
+      },
+      {
+       "w": "թե",
+       "start": 117.198,
+       "end": 117.278
+      },
+      {
+       "w": "մարդու",
+       "start": 117.318,
+       "end": 117.619
+      },
+      {
+       "w": "ուղեղում",
+       "start": 117.739,
+       "end": 118.099
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կարճ ճանապարհն",
+     "start": 118.199,
+     "end": 119.059,
+     "words": [
+      {
+       "w": "կարճ",
+       "start": 118.199,
+       "end": 118.519
+      },
+      {
+       "w": "ճանապարհն",
+       "start": 118.559,
+       "end": 119.059
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ինչքան է կարևոր,",
+     "start": 119.099,
+     "end": 119.979,
+     "words": [
+      {
+       "w": "ինչքան",
+       "start": 119.099,
+       "end": 119.419
+      },
+      {
+       "w": "է",
+       "start": 119.459,
+       "end": 119.479
+      },
+      {
+       "w": "կարևոր,",
+       "start": 119.539,
+       "end": 119.979
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դեռ վիճում են։",
+     "start": 120.239,
+     "end": 121.08,
+     "words": [
+      {
+       "w": "դեռ",
+       "start": 120.239,
+       "end": 120.42
+      },
+      {
+       "w": "վիճում",
+       "start": 120.64,
+       "end": 120.96
+      },
+      {
+       "w": "են։",
+       "start": 120.98,
+       "end": 121.08
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Բայց մի բան լավ",
+     "start": 121.92,
+     "end": 122.58,
+     "words": [
+      {
+       "w": "Բայց",
+       "start": 121.92,
+       "end": 122.06
+      },
+      {
+       "w": "մի",
+       "start": 122.1,
+       "end": 122.16
+      },
+      {
+       "w": "բան",
+       "start": 122.22,
+       "end": 122.34
+      },
+      {
+       "w": "լավ",
+       "start": 122.42,
+       "end": 122.58
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հիմնավորված է՝",
+     "start": 122.64,
+     "end": 123.281,
+     "words": [
+      {
+       "w": "հիմնավորված",
+       "start": 122.64,
+       "end": 123.221
+      },
+      {
+       "w": "է՝",
+       "start": 123.261,
+       "end": 123.281
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "պաշտպանական",
+     "start": 123.601,
+     "end": 124.201,
+     "words": [
+      {
+       "w": "պաշտպանական",
+       "start": 123.601,
+       "end": 124.201
+      }
+     ],
+     "size": 78
+    },
+    {
+     "text": "որոշ ռեակցիաներ",
+     "start": 124.261,
+     "end": 125.161,
+     "words": [
+      {
+       "w": "որոշ",
+       "start": 124.261,
+       "end": 124.561
+      },
+      {
+       "w": "ռեակցիաներ",
+       "start": 124.641,
+       "end": 125.161
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կարող են սկսվել ավելի",
+     "start": 125.221,
+     "end": 126.262,
+     "words": [
+      {
+       "w": "կարող",
+       "start": 125.221,
+       "end": 125.441
+      },
+      {
+       "w": "են",
+       "start": 125.461,
+       "end": 125.521
+      },
+      {
+       "w": "սկսվել",
+       "start": 125.541,
+       "end": 125.862
+      },
+      {
+       "w": "ավելի",
+       "start": 125.982,
+       "end": 126.262
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "շուտ, քան գիտակցաբար",
+     "start": 126.422,
+     "end": 128.142,
+     "words": [
+      {
+       "w": "շուտ,",
+       "start": 126.422,
+       "end": 126.662
+      },
+      {
+       "w": "քան",
+       "start": 127.022,
+       "end": 127.242
+      },
+      {
+       "w": "գիտակցաբար",
+       "start": 127.422,
+       "end": 128.142
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կգնահատես վտանգը։",
+     "start": 128.182,
+     "end": 129.303,
+     "words": [
+      {
+       "w": "կգնահատես",
+       "start": 128.182,
+       "end": 128.803
+      },
+      {
+       "w": "վտանգը։",
+       "start": 128.883,
+       "end": 129.303
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "long_pointer",
+   "text": "Իսկ ինչ է անում ադրենալինը մարմնիդ հետ և ինչու այն միանգամից չի անցնում, երբ պարզվում է, որ ընդամենը խալաթ էր, տե՛ս երկար տեսանյութում։",
+   "screen": "▶ երկար տեսանյութ",
+   "visual": "First frame: the map and the time strip. Two quick white cards slide over them, about 2.5 s each. Card 1 on «ադրենալինը»: a body outline with eight small icons lighting around it in a ring (an eye with a wide pupil, a heart, lungs, a flexed arm, a dry mouth, a stomach with a butterfly, and so on, unnamed), a pink drop travelling through the outline. Card 2 on «միանգամից չի անցնում»: the same person back in bed with the light on and the gown clearly a gown, but the hands still shake and the heart icon still pounds while the hands of a wall clock (paper.py Clock) move on without any duration marked (how long it lasts was not checked for this Short); a pink level in a small tube drains slowly, with the tag «օրինակ» beside it. On «տե՛ս երկար տեսանյութում» the cards shrink to the top and the pill «▶ երկար տեսանյութ» pops in at the centre (x 250-830, y 640-760: yellow rounded card, ink outline, the play triangle drawn as a shape, 56 px words), with a small card under it «Վեբինար 1 · «Ապուշ ուղեղը»» (30 px). The pill breathes through the 1 s pause.",
+   "pause_after": 1,
+   "start": 129.523,
+   "end": 138.151,
+   "words": [
+    {
+     "w": "Իսկ",
+     "start": 129.683,
+     "end": 129.843
+    },
+    {
+     "w": "ինչ",
+     "start": 129.883,
+     "end": 130.064
+    },
+    {
+     "w": "է",
+     "start": 130.104,
+     "end": 130.124
+    },
+    {
+     "w": "անում",
+     "start": 130.204,
+     "end": 130.404
+    },
+    {
+     "w": "ադրենալինը",
+     "start": 130.564,
+     "end": 131.165
+    },
+    {
+     "w": "մարմնիդ",
+     "start": 131.205,
+     "end": 131.645
+    },
+    {
+     "w": "հետ",
+     "start": 131.685,
+     "end": 131.825
+    },
+    {
+     "w": "և",
+     "start": 132.145,
+     "end": 132.226
+    },
+    {
+     "w": "ինչու",
+     "start": 132.346,
+     "end": 132.586
+    },
+    {
+     "w": "այն",
+     "start": 132.646,
+     "end": 132.806
+    },
+    {
+     "w": "միանգամից",
+     "start": 132.906,
+     "end": 133.487
+    },
+    {
+     "w": "չի",
+     "start": 133.587,
+     "end": 133.687
+    },
+    {
+     "w": "անցնում,",
+     "start": 133.787,
+     "end": 134.127
+    },
+    {
+     "w": "երբ",
+     "start": 134.367,
+     "end": 134.548
+    },
+    {
+     "w": "պարզվում",
+     "start": 134.588,
+     "end": 134.968
+    },
+    {
+     "w": "է,",
+     "start": 134.988,
+     "end": 135.008
+    },
+    {
+     "w": "որ",
+     "start": 135.048,
+     "end": 135.168
+    },
+    {
+     "w": "ընդամենը",
+     "start": 135.288,
+     "end": 135.749
+    },
+    {
+     "w": "խալաթ",
+     "start": 135.789,
+     "end": 136.129
+    },
+    {
+     "w": "էր,",
+     "start": 136.169,
+     "end": 136.249
+    },
+    {
+     "w": "տե՛ս",
+     "start": 136.59,
+     "end": 136.81
+    },
+    {
+     "w": "երկար",
+     "start": 137.03,
+     "end": 137.41
+    },
+    {
+     "w": "տեսանյութում։",
+     "start": 137.45,
+     "end": 138.011
+    }
+   ],
+   "pages": [
+    {
+     "text": "Իսկ ինչ է անում",
+     "start": 129.683,
+     "end": 130.404,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 129.683,
+       "end": 129.843
+      },
+      {
+       "w": "ինչ",
+       "start": 129.883,
+       "end": 130.064
+      },
+      {
+       "w": "է",
+       "start": 130.104,
+       "end": 130.124
+      },
+      {
+       "w": "անում",
+       "start": 130.204,
+       "end": 130.404
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ադրենալինը մարմնիդ հետ",
+     "start": 130.564,
+     "end": 131.825,
+     "words": [
+      {
+       "w": "ադրենալինը",
+       "start": 130.564,
+       "end": 131.165
+      },
+      {
+       "w": "մարմնիդ",
+       "start": 131.205,
+       "end": 131.645
+      },
+      {
+       "w": "հետ",
+       "start": 131.685,
+       "end": 131.825
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "և ինչու այն միանգամից",
+     "start": 132.145,
+     "end": 133.487,
+     "words": [
+      {
+       "w": "և",
+       "start": 132.145,
+       "end": 132.226
+      },
+      {
+       "w": "ինչու",
+       "start": 132.346,
+       "end": 132.586
+      },
+      {
+       "w": "այն",
+       "start": 132.646,
+       "end": 132.806
+      },
+      {
+       "w": "միանգամից",
+       "start": 132.906,
+       "end": 133.487
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "չի անցնում,",
+     "start": 133.587,
+     "end": 134.127,
+     "words": [
+      {
+       "w": "չի",
+       "start": 133.587,
+       "end": 133.687
+      },
+      {
+       "w": "անցնում,",
+       "start": 133.787,
+       "end": 134.127
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երբ պարզվում է,",
+     "start": 134.367,
+     "end": 135.008,
+     "words": [
+      {
+       "w": "երբ",
+       "start": 134.367,
+       "end": 134.548
+      },
+      {
+       "w": "պարզվում",
+       "start": 134.588,
+       "end": 134.968
+      },
+      {
+       "w": "է,",
+       "start": 134.988,
+       "end": 135.008
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որ ընդամենը խալաթ էր,",
+     "start": 135.048,
+     "end": 136.249,
+     "words": [
+      {
+       "w": "որ",
+       "start": 135.048,
+       "end": 135.168
+      },
+      {
+       "w": "ընդամենը",
+       "start": 135.288,
+       "end": 135.749
+      },
+      {
+       "w": "խալաթ",
+       "start": 135.789,
+       "end": 136.129
+      },
+      {
+       "w": "էր,",
+       "start": 136.169,
+       "end": 136.249
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տե՛ս երկար տեսանյութում։",
+     "start": 136.59,
+     "end": 138.011,
+     "words": [
+      {
+       "w": "տե՛ս",
+       "start": 136.59,
+       "end": 136.81
+      },
+      {
+       "w": "երկար",
+       "start": 137.03,
+       "end": 137.41
+      },
+      {
+       "w": "տեսանյութում։",
+       "start": 137.45,
+       "end": 138.011
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "takeaway",
+   "text": "Խալաթից կամ պայթած փուչիկից վեր թռչելու համար մի ամաչիր։ Պաշտպանությունդ սարքին է։ Ավելի լավ է ապահով, քան ափսոս։",
+   "screen": "Ավելի լավ է ապահով, քան ափսոս",
+   "visual": "First frame: the pill, which slides away to the top right. The lit bedroom returns: the mint gown on the door, the person now standing beside the bed (Person, casual, about 320 px). On «Խալաթից» the person pats the gown's sleeve and the small siren tower from the map shows over the head for a moment (the alarm of this video belongs to the gown). On «պայթած փուչիկից» a yellow balloon tied to the bedpost bursts with a jagged flash and the person jumps (a 0.15 s pop upward, arms out, face 'surprised'; sfx thud), then lands and laughs (face 'grin'); beside the jump a different, small mark shows low at the back of the head, a short yellow zigzag with the label «ցնցման ռեֆլեքս» (the jump at a bang is a reflex of its own, lower in the brain; the siren tower is not shown for it). On «մի ամաչիր» the person shrugs (pose 'shrug'). On «Պաշտպանությունդ սարքին է» the two marks, the siren tower and the reflex zigzag, come back side by side over the head, each with a small teal check mark, under one label «սարքին է». On «Ավելի լավ է ապահով» the screen line writes in at y 185-340 in two lines, «Ավելի լավ է ապահով,» and «քան ափսոս» (the second on the yellow highlighter). The person switches the lamp off: the card darkens halfway toward night and the gown on the door stays a gown. Last frame holds still. After the end card starts (T.end_card + 0.2) the room goes fully dark, the hooded figure with its pink eyes is back on the door and the hook title returns: the loop lands on frame 0.",
+   "start": 139.272,
+   "end": 147.773,
+   "words": [
+    {
+     "w": "Խալաթից",
+     "start": 139.312,
+     "end": 139.873
+    },
+    {
+     "w": "կամ",
+     "start": 139.994,
+     "end": 140.174
+    },
+    {
+     "w": "պայթած",
+     "start": 140.295,
+     "end": 140.776
+    },
+    {
+     "w": "փուչիկից",
+     "start": 140.836,
+     "end": 141.277
+    },
+    {
+     "w": "վեր",
+     "start": 141.397,
+     "end": 141.598
+    },
+    {
+     "w": "թռչելու",
+     "start": 141.638,
+     "end": 142.059
+    },
+    {
+     "w": "համար",
+     "start": 142.119,
+     "end": 142.36
+    },
+    {
+     "w": "մի",
+     "start": 142.44,
+     "end": 142.52
+    },
+    {
+     "w": "ամաչիր։",
+     "start": 142.62,
+     "end": 143.021
+    },
+    {
+     "w": "Պաշտպանությունդ",
+     "start": 143.522,
+     "end": 144.244
+    },
+    {
+     "w": "սարքին",
+     "start": 144.284,
+     "end": 144.705
+    },
+    {
+     "w": "է։",
+     "start": 144.766,
+     "end": 144.786
+    },
+    {
+     "w": "Ավելի",
+     "start": 145.347,
+     "end": 145.588
+    },
+    {
+     "w": "լավ",
+     "start": 145.648,
+     "end": 145.788
+    },
+    {
+     "w": "է",
+     "start": 145.848,
+     "end": 145.868
+    },
+    {
+     "w": "ապահով,",
+     "start": 146.129,
+     "end": 146.65
+    },
+    {
+     "w": "քան",
+     "start": 146.791,
+     "end": 146.991
+    },
+    {
+     "w": "ափսոս։",
+     "start": 147.212,
+     "end": 147.613
+    }
+   ],
+   "pages": [
+    {
+     "text": "Խալաթից կամ պայթած",
+     "start": 139.312,
+     "end": 140.776,
+     "words": [
+      {
+       "w": "Խալաթից",
+       "start": 139.312,
+       "end": 139.873
+      },
+      {
+       "w": "կամ",
+       "start": 139.994,
+       "end": 140.174
+      },
+      {
+       "w": "պայթած",
+       "start": 140.295,
+       "end": 140.776
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "փուչիկից վեր թռչելու համար",
+     "start": 140.836,
+     "end": 142.36,
+     "words": [
+      {
+       "w": "փուչիկից",
+       "start": 140.836,
+       "end": 141.277
+      },
+      {
+       "w": "վեր",
+       "start": 141.397,
+       "end": 141.598
+      },
+      {
+       "w": "թռչելու",
+       "start": 141.638,
+       "end": 142.059
+      },
+      {
+       "w": "համար",
+       "start": 142.119,
+       "end": 142.36
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մի ամաչիր։",
+     "start": 142.44,
+     "end": 143.021,
+     "words": [
+      {
+       "w": "մի",
+       "start": 142.44,
+       "end": 142.52
+      },
+      {
+       "w": "ամաչիր։",
+       "start": 142.62,
+       "end": 143.021
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Պաշտպանությունդ",
+     "start": 143.522,
+     "end": 144.244,
+     "words": [
+      {
+       "w": "Պաշտպանությունդ",
+       "start": 143.522,
+       "end": 144.244
+      }
+     ],
+     "size": 70
+    },
+    {
+     "text": "սարքին է։",
+     "start": 144.284,
+     "end": 144.786,
+     "words": [
+      {
+       "w": "սարքին",
+       "start": 144.284,
+       "end": 144.705
+      },
+      {
+       "w": "է։",
+       "start": 144.766,
+       "end": 144.786
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ավելի լավ է ապահով,",
+     "start": 145.347,
+     "end": 146.65,
+     "words": [
+      {
+       "w": "Ավելի",
+       "start": 145.347,
+       "end": 145.588
+      },
+      {
+       "w": "լավ",
+       "start": 145.648,
+       "end": 145.788
+      },
+      {
+       "w": "է",
+       "start": 145.848,
+       "end": 145.868
+      },
+      {
+       "w": "ապահով,",
+       "start": 146.129,
+       "end": 146.65
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քան ափսոս։",
+     "start": 146.791,
+     "end": 147.613,
+     "words": [
+      {
+       "w": "քան",
+       "start": 146.791,
+       "end": 146.991
+      },
+      {
+       "w": "ափսոս։",
+       "start": 147.212,
+       "end": 147.613
+      }
+     ],
+     "size": 80
+    }
+   ]
+  }
+ ],
+ "duration": 147.893,
+ "warnings": {
+  "short_pages": [
+   {
+    "beat": "why",
+    "text": "մեկն այն է,",
+    "shown_s": 0.54
+   }
+  ]
+ },
+ "build": {
+  "id": "20261207-151343-b363c910",
+  "script_sha": "3a891efa0e338d77856eca79013816128ec6609c8ae69abcbad28292aa360380",
+  "manifest_sha": "296bb3097896886ede7d644b53ec16c3a1cc121fad11d460cb6be6008fd9dd98",
+  "audio_sha": "b363c9101dcbae527e2dc64b61e5163195b6ec68621b3145fa13a11d9ca454a1",
+  "loudness": {
+   "target_lufs": -17.0,
+   "limit_dbfs": -1.0,
+   "gains_db": {
+    "hook": 0.1,
+    "question": 2.2,
+    "station": 1.0,
+    "fast": -0.6,
+    "taxi": 0.7,
+    "slow": 1.6,
+    "evidence": 1.0,
+    "why": 0.8,
+    "doubt": 1.7,
+    "long_pointer": -1.5,
+    "takeaway": 0.3
+   }
+  },
+  "aligned": {
+   "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
+   "at": "2026-12-07T15:15:19"
+  }
+ }
+}

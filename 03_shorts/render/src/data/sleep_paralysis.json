@@ -1,0 +1,3922 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "layout": "portrait_v2",
+ "narrator": "gemini-tts",
+ "voice": "Sadaltager",
+ "model": "gemini-3.8-flash-tts",
+ "audio": "narration_20261207-153904-f70735a7.wav",
+ "beats": [
+  {
+   "key": "hook",
+   "text": "Արթնանում ես, աչքերդ բաց են, բայց չես կարողանում շարժվել։ Ու թվում է՝ սենյակում ինչ-որ մեկը կա։",
+   "screen_small": "նկարազարդում",
+   "visual": "Frame 0 (thumbnail): hook title at y 185-340, line 1 «Արթուն ես» (ink), line 2 «բայց չես շարժվում» on a yellow highlighter bar. Main zone y 400-940: the night card (ink-filled rounded card, x 70-1010) is a bedroom seen from the side: a bed along the bottom (white sheet, mint blanket, y 720-900), the sleeper lying on the back with the head on the pillow at the left (characters.py Head, 150 px, turned to face the viewer; the eyes drawn wide open as white discs with ink pupils, a helper in the scene file), the body a long shape under the blanket, both arms on top of it. A window with a thin moon at the top right, a chair with clothes thrown over it at the right wall. By the chair stands a tall dark shape with two small pink dots for eyes. Tag «նկարազարդում» at y 352 from frame 0 (a drawn scene, nobody's photograph). Moves: on «Արթնանում ես» the eyelids (two skin-coloured arcs) lift and a small yellow lamp icon lights inside the head outline: yellow is 'awake' in this video. On «աչքերդ բաց են» the pupils dart left, right, up. On «չես կարողանում շարժվել» three grey padlock icons snap onto the arm, the chest and the leg (grey is 'muscles off'); the fingers do not even twitch; a sweat drop slides down the temple. On «ինչ-որ մեկը կա» the pupils jump to the right and stop: the shadow by the chair stretches 60 px taller, its pink eyes blink once. A heartbeat line along the bottom strip (y 1000-1100, pink) speeds up from a slow pulse to a fast one. No camera move, no sound.",
+   "start": 0.0,
+   "end": 7.112,
+   "words": [
+    {
+     "w": "Արթնանում",
+     "start": 0.12,
+     "end": 0.581
+    },
+    {
+     "w": "ես,",
+     "start": 0.621,
+     "end": 0.741
+    },
+    {
+     "w": "աչքերդ",
+     "start": 1.002,
+     "end": 1.382
+    },
+    {
+     "w": "բաց",
+     "start": 1.462,
+     "end": 1.703
+    },
+    {
+     "w": "են,",
+     "start": 1.803,
+     "end": 1.923
+    },
+    {
+     "w": "բայց",
+     "start": 2.524,
+     "end": 2.705
+    },
+    {
+     "w": "չես",
+     "start": 2.885,
+     "end": 3.125
+    },
+    {
+     "w": "կարողանում",
+     "start": 3.185,
+     "end": 3.606
+    },
+    {
+     "w": "շարժվել։",
+     "start": 3.666,
+     "end": 4.107
+    },
+    {
+     "w": "Ու",
+     "start": 4.748,
+     "end": 4.768
+    },
+    {
+     "w": "թվում",
+     "start": 4.828,
+     "end": 5.089
+    },
+    {
+     "w": "է՝",
+     "start": 5.129,
+     "end": 5.149
+    },
+    {
+     "w": "սենյակում",
+     "start": 5.229,
+     "end": 5.67
+    },
+    {
+     "w": "ինչ-որ",
+     "start": 5.91,
+     "end": 6.271
+    },
+    {
+     "w": "մեկը",
+     "start": 6.371,
+     "end": 6.651
+    },
+    {
+     "w": "կա։",
+     "start": 6.811,
+     "end": 6.912
+    }
+   ],
+   "pages": [
+    {
+     "text": "Արթնանում ես,",
+     "start": 0.12,
+     "end": 0.741,
+     "words": [
+      {
+       "w": "Արթնանում",
+       "start": 0.12,
+       "end": 0.581
+      },
+      {
+       "w": "ես,",
+       "start": 0.621,
+       "end": 0.741
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "աչքերդ բաց են,",
+     "start": 1.002,
+     "end": 1.923,
+     "words": [
+      {
+       "w": "աչքերդ",
+       "start": 1.002,
+       "end": 1.382
+      },
+      {
+       "w": "բաց",
+       "start": 1.462,
+       "end": 1.703
+      },
+      {
+       "w": "են,",
+       "start": 1.803,
+       "end": 1.923
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բայց չես կարողանում",
+     "start": 2.524,
+     "end": 3.606,
+     "words": [
+      {
+       "w": "բայց",
+       "start": 2.524,
+       "end": 2.705
+      },
+      {
+       "w": "չես",
+       "start": 2.885,
+       "end": 3.125
+      },
+      {
+       "w": "կարողանում",
+       "start": 3.185,
+       "end": 3.606
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "շարժվել։ Ու թվում է՝",
+     "start": 3.666,
+     "end": 5.149,
+     "words": [
+      {
+       "w": "շարժվել։",
+       "start": 3.666,
+       "end": 4.107
+      },
+      {
+       "w": "Ու",
+       "start": 4.748,
+       "end": 4.768
+      },
+      {
+       "w": "թվում",
+       "start": 4.828,
+       "end": 5.089
+      },
+      {
+       "w": "է՝",
+       "start": 5.129,
+       "end": 5.149
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "սենյակում ինչ-որ մեկը կա։",
+     "start": 5.229,
+     "end": 6.912,
+     "words": [
+      {
+       "w": "սենյակում",
+       "start": 5.229,
+       "end": 5.67
+      },
+      {
+       "w": "ինչ-որ",
+       "start": 5.91,
+       "end": 6.271
+      },
+      {
+       "w": "մեկը",
+       "start": 6.371,
+       "end": 6.651
+      },
+      {
+       "w": "կա։",
+       "start": 6.811,
+       "end": 6.912
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "khipilik",
+   "text": "Հայկական հին հավատալիքներում նրան խիպիլիկ էին ասում՝ չար ոգի, որը գիշերը նստում է քնածի կրծքին ու չի թողնում շնչի։ Իսկ նկարիչ Հենրի Ֆյուզելին իր «Մղձավանջ» կտավում պատկերել է քնածի կրծքին նստած դև։",
+   "screen_small": "Հ. Գալստյան, 2021 · Հենրի Ֆյուզելի, «Մղձավանջ», 1781",
+   "visual": "First frame: the bedroom, the staring sleeper, the shadow by the chair. On «խիպիլիկ» the shadow shrinks and hops onto the blanket, onto the sleeper's chest, and in the hop it takes a shape: a short, shaggy imp in a pointed woolly cap (ink outline, grey fill, pink eyes, about 200 px tall, squatting), as one region's folk stories describe it; a name label «խիպիլիկ» pops over it and the tag «նկարազարդում» stays under the card. On «նստում է քնածի կրծքին» the imp settles down heavily: the blanket dents under it and four short pressure strokes fan out from the chest. On «չի թողնում շնչի» a small breath cloud at the sleeper's mouth shrinks to a dot. Source line at y 352. On «Իսկ նկարիչ» camera pushes in on the imp (frame scale 1 -> 0.45, sfx whoosh mid) and at the peak match-cuts to the painting: Henry Fuseli's The Nightmare as a photograph of the canvas in a thin ink frame (x 110-970, y 420-900), the incubus on the sleeping woman's chest in the same place of the frame where the imp sat. A caption card under the frame: «Հենրի Ֆյուզելի, «Մղձավանջ», 1781 · նկար», and beside it a small chip «այլ ավանդույթ»: it is another tradition's picture of a night visitor, not the khipilik and not a record of anyone's sleep paralysis. On «կրծքին նստած դև» a slow push toward the incubus (scale 1 -> 0.85 over the last 3 s). The picture is cropped to the two figures so it reads on a phone.",
+   "start": 7.232,
+   "end": 20.915,
+   "words": [
+    {
+     "w": "Հայկական",
+     "start": 7.252,
+     "end": 7.693
+    },
+    {
+     "w": "հին",
+     "start": 7.773,
+     "end": 7.953
+    },
+    {
+     "w": "հավատալիքներում",
+     "start": 8.013,
+     "end": 8.815
+    },
+    {
+     "w": "նրան",
+     "start": 8.855,
+     "end": 9.075
+    },
+    {
+     "w": "խիպիլիկ",
+     "start": 9.155,
+     "end": 9.656
+    },
+    {
+     "w": "էին",
+     "start": 9.696,
+     "end": 9.876
+    },
+    {
+     "w": "ասում՝",
+     "start": 9.937,
+     "end": 10.197
+    },
+    {
+     "w": "չար",
+     "start": 10.598,
+     "end": 10.838
+    },
+    {
+     "w": "ոգի,",
+     "start": 10.878,
+     "end": 11.159
+    },
+    {
+     "w": "որը",
+     "start": 11.499,
+     "end": 11.7
+    },
+    {
+     "w": "գիշերը",
+     "start": 11.72,
+     "end": 12.06
+    },
+    {
+     "w": "նստում",
+     "start": 12.12,
+     "end": 12.401
+    },
+    {
+     "w": "է",
+     "start": 12.441,
+     "end": 12.461
+    },
+    {
+     "w": "քնածի",
+     "start": 12.521,
+     "end": 12.881
+    },
+    {
+     "w": "կրծքին",
+     "start": 12.962,
+     "end": 13.442
+    },
+    {
+     "w": "ու",
+     "start": 13.563,
+     "end": 13.583
+    },
+    {
+     "w": "չի",
+     "start": 13.703,
+     "end": 13.863
+    },
+    {
+     "w": "թողնում",
+     "start": 13.923,
+     "end": 14.284
+    },
+    {
+     "w": "շնչի։",
+     "start": 14.364,
+     "end": 14.685
+    },
+    {
+     "w": "Իսկ",
+     "start": 15.326,
+     "end": 15.466
+    },
+    {
+     "w": "նկարիչ",
+     "start": 15.526,
+     "end": 15.907
+    },
+    {
+     "w": "Հենրի",
+     "start": 15.967,
+     "end": 16.247
+    },
+    {
+     "w": "Ֆյուզելին",
+     "start": 16.327,
+     "end": 16.808
+    },
+    {
+     "w": "իր",
+     "start": 17.129,
+     "end": 17.209
+    },
+    {
+     "w": "«Մղձավանջ»",
+     "start": 17.289,
+     "end": 17.85
+    },
+    {
+     "w": "կտավում",
+     "start": 17.93,
+     "end": 18.271
+    },
+    {
+     "w": "պատկերել",
+     "start": 18.331,
+     "end": 18.771
+    },
+    {
+     "w": "է",
+     "start": 18.811,
+     "end": 18.831
+    },
+    {
+     "w": "քնածի",
+     "start": 18.932,
+     "end": 19.412
+    },
+    {
+     "w": "կրծքին",
+     "start": 19.493,
+     "end": 19.933
+    },
+    {
+     "w": "նստած",
+     "start": 20.013,
+     "end": 20.454
+    },
+    {
+     "w": "դև։",
+     "start": 20.594,
+     "end": 20.775
+    }
+   ],
+   "pages": [
+    {
+     "text": "Հայկական հին",
+     "start": 7.252,
+     "end": 7.953,
+     "words": [
+      {
+       "w": "Հայկական",
+       "start": 7.252,
+       "end": 7.693
+      },
+      {
+       "w": "հին",
+       "start": 7.773,
+       "end": 7.953
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հավատալիքներում",
+     "start": 8.013,
+     "end": 8.815,
+     "words": [
+      {
+       "w": "հավատալիքներում",
+       "start": 8.013,
+       "end": 8.815
+      }
+     ],
+     "size": 70
+    },
+    {
+     "text": "նրան խիպիլիկ էին ասում՝",
+     "start": 8.855,
+     "end": 10.197,
+     "words": [
+      {
+       "w": "նրան",
+       "start": 8.855,
+       "end": 9.075
+      },
+      {
+       "w": "խիպիլիկ",
+       "start": 9.155,
+       "end": 9.656
+      },
+      {
+       "w": "էին",
+       "start": 9.696,
+       "end": 9.876
+      },
+      {
+       "w": "ասում՝",
+       "start": 9.937,
+       "end": 10.197
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "չար ոգի,",
+     "start": 10.598,
+     "end": 11.159,
+     "words": [
+      {
+       "w": "չար",
+       "start": 10.598,
+       "end": 10.838
+      },
+      {
+       "w": "ոգի,",
+       "start": 10.878,
+       "end": 11.159
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որը գիշերը նստում է",
+     "start": 11.499,
+     "end": 12.461,
+     "words": [
+      {
+       "w": "որը",
+       "start": 11.499,
+       "end": 11.7
+      },
+      {
+       "w": "գիշերը",
+       "start": 11.72,
+       "end": 12.06
+      },
+      {
+       "w": "նստում",
+       "start": 12.12,
+       "end": 12.401
+      },
+      {
+       "w": "է",
+       "start": 12.441,
+       "end": 12.461
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քնածի կրծքին ու չի",
+     "start": 12.521,
+     "end": 13.863,
+     "words": [
+      {
+       "w": "քնածի",
+       "start": 12.521,
+       "end": 12.881
+      },
+      {
+       "w": "կրծքին",
+       "start": 12.962,
+       "end": 13.442
+      },
+      {
+       "w": "ու",
+       "start": 13.563,
+       "end": 13.583
+      },
+      {
+       "w": "չի",
+       "start": 13.703,
+       "end": 13.863
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "թողնում շնչի։",
+     "start": 13.923,
+     "end": 14.685,
+     "words": [
+      {
+       "w": "թողնում",
+       "start": 13.923,
+       "end": 14.284
+      },
+      {
+       "w": "շնչի։",
+       "start": 14.364,
+       "end": 14.685
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Իսկ նկարիչ Հենրի Ֆյուզելին",
+     "start": 15.326,
+     "end": 16.808,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 15.326,
+       "end": 15.466
+      },
+      {
+       "w": "նկարիչ",
+       "start": 15.526,
+       "end": 15.907
+      },
+      {
+       "w": "Հենրի",
+       "start": 15.967,
+       "end": 16.247
+      },
+      {
+       "w": "Ֆյուզելին",
+       "start": 16.327,
+       "end": 16.808
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իր «Մղձավանջ» կտավում",
+     "start": 17.129,
+     "end": 18.271,
+     "words": [
+      {
+       "w": "իր",
+       "start": 17.129,
+       "end": 17.209
+      },
+      {
+       "w": "«Մղձավանջ»",
+       "start": 17.289,
+       "end": 17.85
+      },
+      {
+       "w": "կտավում",
+       "start": 17.93,
+       "end": 18.271
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "պատկերել է քնածի կրծքին",
+     "start": 18.331,
+     "end": 19.933,
+     "words": [
+      {
+       "w": "պատկերել",
+       "start": 18.331,
+       "end": 18.771
+      },
+      {
+       "w": "է",
+       "start": 18.811,
+       "end": 18.831
+      },
+      {
+       "w": "քնածի",
+       "start": 18.932,
+       "end": 19.412
+      },
+      {
+       "w": "կրծքին",
+       "start": 19.493,
+       "end": 19.933
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "նստած դև։",
+     "start": 20.013,
+     "end": 20.775,
+     "words": [
+      {
+       "w": "նստած",
+       "start": 20.013,
+       "end": 20.454
+      },
+      {
+       "w": "դև։",
+       "start": 20.594,
+       "end": 20.775
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "switch",
+   "text": "Բայց դա ոգի չէ։ Դա քնի կաթված է, և ամեն ինչ սկսվում է մի անջատիչից։ Արագ քնի փուլում, երբ հաճախ ես երազ տեսնում, ուղեղդ ճնշում է կամային մկաններիդ մեծ մասը, և դա օգնում է, որ երազներդ անկողնում չխաղաս։ Աչքերդ շարունակում են շարժվել, ու շարունակում ես շնչել։",
+   "screen": "քնի կաթված",
+   "screen_small": "Brooks & Peever, 2012 · REM քուն",
+   "visual": "First frame: the painting. On «ոգի չէ» the framed painting flips over like a card (sfx swish) and its back is our own bedroom again, now lit a little (the night card at 85% ink): the sleeper asleep, eyes closed (two arcs), the imp only a dashed outline over the chest that fades with a small cross mark. On «քնի կաթված» the screen term «քնի կաթված» writes in at y 200-300. On «անջատիչից» a big wall switch draws at the right of the bed (white plate 150 x 230, an ink rocker, label «կամային մկանների մեծ մասը» over it in two lines, two small marks: a teal dot at the top for 'on', a grey dot at the bottom for 'off'); the rocker is up, and the sleeper's body outline under the blanket glows teal: teal is 'muscles on'. On «Արագ քնի փուլում» a chip «REM քուն» lands over the bed's headboard and stays to the end of the beat; on «երազ տեսնում» a dream bubble opens over the head (white, x 150-640, y 430-680): the same person running after a football, legs spinning; a small pink brain icon inside the head outline pulses fast. On «ճնշում է» a thin arm reaches from the brain icon to the switch and pushes the rocker down (sfx thud): the body outline turns from teal to grey from the shoulders to the toes, the hand slides off the blanket and hangs; one fingertip gives a single small teal twitch a second later (most of the voluntary muscles, not every one). On «չխաղաս» a dashed ghost of the body kicks the ball in bed, knocks the lamp off the bedside table, and is crossed out. On «Աչքերդ» the closed eyelids ripple left and right, a small teal highlight on them; on «շնչել» the chest rises and falls slowly with a teal band across it: two of the things the switch leaves on. Source line at y 352.",
+   "start": 21.035,
+   "end": 40.225,
+   "words": [
+    {
+     "w": "Բայց",
+     "start": 21.095,
+     "end": 21.255
+    },
+    {
+     "w": "դա",
+     "start": 21.335,
+     "end": 21.415
+    },
+    {
+     "w": "ոգի",
+     "start": 21.495,
+     "end": 21.775
+    },
+    {
+     "w": "չէ։",
+     "start": 21.835,
+     "end": 21.955
+    },
+    {
+     "w": "Դա",
+     "start": 22.556,
+     "end": 22.636
+    },
+    {
+     "w": "քնի",
+     "start": 22.876,
+     "end": 23.156
+    },
+    {
+     "w": "կաթված",
+     "start": 23.236,
+     "end": 23.736
+    },
+    {
+     "w": "է,",
+     "start": 23.776,
+     "end": 23.796
+    },
+    {
+     "w": "և",
+     "start": 24.377,
+     "end": 24.477
+    },
+    {
+     "w": "ամեն",
+     "start": 24.637,
+     "end": 24.917
+    },
+    {
+     "w": "ինչ",
+     "start": 24.957,
+     "end": 25.057
+    },
+    {
+     "w": "սկսվում",
+     "start": 25.117,
+     "end": 25.497
+    },
+    {
+     "w": "է",
+     "start": 25.537,
+     "end": 25.557
+    },
+    {
+     "w": "մի",
+     "start": 25.817,
+     "end": 25.918
+    },
+    {
+     "w": "անջատիչից։",
+     "start": 26.098,
+     "end": 26.738
+    },
+    {
+     "w": "Արագ",
+     "start": 27.779,
+     "end": 27.999
+    },
+    {
+     "w": "քնի",
+     "start": 28.059,
+     "end": 28.259
+    },
+    {
+     "w": "փուլում,",
+     "start": 28.299,
+     "end": 28.599
+    },
+    {
+     "w": "երբ",
+     "start": 28.919,
+     "end": 29.099
+    },
+    {
+     "w": "հաճախ",
+     "start": 29.139,
+     "end": 29.459
+    },
+    {
+     "w": "ես",
+     "start": 29.499,
+     "end": 29.599
+    },
+    {
+     "w": "երազ",
+     "start": 29.639,
+     "end": 29.9
+    },
+    {
+     "w": "տեսնում,",
+     "start": 29.92,
+     "end": 30.26
+    },
+    {
+     "w": "ուղեղդ",
+     "start": 30.68,
+     "end": 31.02
+    },
+    {
+     "w": "ճնշում",
+     "start": 31.1,
+     "end": 31.54
+    },
+    {
+     "w": "է",
+     "start": 31.58,
+     "end": 31.601
+    },
+    {
+     "w": "կամային",
+     "start": 31.681,
+     "end": 32.121
+    },
+    {
+     "w": "մկաններիդ",
+     "start": 32.181,
+     "end": 32.721
+    },
+    {
+     "w": "մեծ",
+     "start": 32.801,
+     "end": 32.981
+    },
+    {
+     "w": "մասը,",
+     "start": 33.041,
+     "end": 33.341
+    },
+    {
+     "w": "և",
+     "start": 33.882,
+     "end": 33.962
+    },
+    {
+     "w": "դա",
+     "start": 33.982,
+     "end": 34.042
+    },
+    {
+     "w": "օգնում",
+     "start": 34.102,
+     "end": 34.342
+    },
+    {
+     "w": "է,",
+     "start": 34.362,
+     "end": 34.382
+    },
+    {
+     "w": "որ",
+     "start": 34.422,
+     "end": 34.542
+    },
+    {
+     "w": "երազներդ",
+     "start": 34.582,
+     "end": 35.082
+    },
+    {
+     "w": "անկողնում",
+     "start": 35.122,
+     "end": 35.563
+    },
+    {
+     "w": "չխաղաս։",
+     "start": 35.623,
+     "end": 36.103
+    },
+    {
+     "w": "Աչքերդ",
+     "start": 37.063,
+     "end": 37.424
+    },
+    {
+     "w": "շարունակում",
+     "start": 37.464,
+     "end": 37.984
+    },
+    {
+     "w": "են",
+     "start": 38.024,
+     "end": 38.084
+    },
+    {
+     "w": "շարժվել,",
+     "start": 38.144,
+     "end": 38.644
+    },
+    {
+     "w": "ու",
+     "start": 38.884,
+     "end": 38.904
+    },
+    {
+     "w": "շարունակում",
+     "start": 39.084,
+     "end": 39.565
+    },
+    {
+     "w": "ես",
+     "start": 39.585,
+     "end": 39.665
+    },
+    {
+     "w": "շնչել։",
+     "start": 39.725,
+     "end": 40.085
+    }
+   ],
+   "pages": [
+    {
+     "text": "Բայց դա ոգի չէ։",
+     "start": 21.095,
+     "end": 21.955,
+     "words": [
+      {
+       "w": "Բայց",
+       "start": 21.095,
+       "end": 21.255
+      },
+      {
+       "w": "դա",
+       "start": 21.335,
+       "end": 21.415
+      },
+      {
+       "w": "ոգի",
+       "start": 21.495,
+       "end": 21.775
+      },
+      {
+       "w": "չէ։",
+       "start": 21.835,
+       "end": 21.955
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Դա քնի կաթված է,",
+     "start": 22.556,
+     "end": 23.796,
+     "words": [
+      {
+       "w": "Դա",
+       "start": 22.556,
+       "end": 22.636
+      },
+      {
+       "w": "քնի",
+       "start": 22.876,
+       "end": 23.156
+      },
+      {
+       "w": "կաթված",
+       "start": 23.236,
+       "end": 23.736
+      },
+      {
+       "w": "է,",
+       "start": 23.776,
+       "end": 23.796
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "և ամեն ինչ սկսվում է",
+     "start": 24.377,
+     "end": 25.557,
+     "words": [
+      {
+       "w": "և",
+       "start": 24.377,
+       "end": 24.477
+      },
+      {
+       "w": "ամեն",
+       "start": 24.637,
+       "end": 24.917
+      },
+      {
+       "w": "ինչ",
+       "start": 24.957,
+       "end": 25.057
+      },
+      {
+       "w": "սկսվում",
+       "start": 25.117,
+       "end": 25.497
+      },
+      {
+       "w": "է",
+       "start": 25.537,
+       "end": 25.557
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մի անջատիչից։",
+     "start": 25.817,
+     "end": 26.738,
+     "words": [
+      {
+       "w": "մի",
+       "start": 25.817,
+       "end": 25.918
+      },
+      {
+       "w": "անջատիչից։",
+       "start": 26.098,
+       "end": 26.738
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Արագ քնի փուլում,",
+     "start": 27.779,
+     "end": 28.599,
+     "words": [
+      {
+       "w": "Արագ",
+       "start": 27.779,
+       "end": 27.999
+      },
+      {
+       "w": "քնի",
+       "start": 28.059,
+       "end": 28.259
+      },
+      {
+       "w": "փուլում,",
+       "start": 28.299,
+       "end": 28.599
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երբ հաճախ ես երազ",
+     "start": 28.919,
+     "end": 29.9,
+     "words": [
+      {
+       "w": "երբ",
+       "start": 28.919,
+       "end": 29.099
+      },
+      {
+       "w": "հաճախ",
+       "start": 29.139,
+       "end": 29.459
+      },
+      {
+       "w": "ես",
+       "start": 29.499,
+       "end": 29.599
+      },
+      {
+       "w": "երազ",
+       "start": 29.639,
+       "end": 29.9
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տեսնում, ուղեղդ ճնշում է",
+     "start": 29.92,
+     "end": 31.601,
+     "words": [
+      {
+       "w": "տեսնում,",
+       "start": 29.92,
+       "end": 30.26
+      },
+      {
+       "w": "ուղեղդ",
+       "start": 30.68,
+       "end": 31.02
+      },
+      {
+       "w": "ճնշում",
+       "start": 31.1,
+       "end": 31.54
+      },
+      {
+       "w": "է",
+       "start": 31.58,
+       "end": 31.601
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կամային մկաններիդ մեծ",
+     "start": 31.681,
+     "end": 32.981,
+     "words": [
+      {
+       "w": "կամային",
+       "start": 31.681,
+       "end": 32.121
+      },
+      {
+       "w": "մկաններիդ",
+       "start": 32.181,
+       "end": 32.721
+      },
+      {
+       "w": "մեծ",
+       "start": 32.801,
+       "end": 32.981
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մասը, և դա օգնում է,",
+     "start": 33.041,
+     "end": 34.382,
+     "words": [
+      {
+       "w": "մասը,",
+       "start": 33.041,
+       "end": 33.341
+      },
+      {
+       "w": "և",
+       "start": 33.882,
+       "end": 33.962
+      },
+      {
+       "w": "դա",
+       "start": 33.982,
+       "end": 34.042
+      },
+      {
+       "w": "օգնում",
+       "start": 34.102,
+       "end": 34.342
+      },
+      {
+       "w": "է,",
+       "start": 34.362,
+       "end": 34.382
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որ երազներդ անկողնում",
+     "start": 34.422,
+     "end": 35.563,
+     "words": [
+      {
+       "w": "որ",
+       "start": 34.422,
+       "end": 34.542
+      },
+      {
+       "w": "երազներդ",
+       "start": 34.582,
+       "end": 35.082
+      },
+      {
+       "w": "անկողնում",
+       "start": 35.122,
+       "end": 35.563
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "չխաղաս։",
+     "start": 35.623,
+     "end": 36.103,
+     "words": [
+      {
+       "w": "չխաղաս։",
+       "start": 35.623,
+       "end": 36.103
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Աչքերդ շարունակում են",
+     "start": 37.063,
+     "end": 38.084,
+     "words": [
+      {
+       "w": "Աչքերդ",
+       "start": 37.063,
+       "end": 37.424
+      },
+      {
+       "w": "շարունակում",
+       "start": 37.464,
+       "end": 37.984
+      },
+      {
+       "w": "են",
+       "start": 38.024,
+       "end": 38.084
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "շարժվել, ու շարունակում ես",
+     "start": 38.144,
+     "end": 39.665,
+     "words": [
+      {
+       "w": "շարժվել,",
+       "start": 38.144,
+       "end": 38.644
+      },
+      {
+       "w": "ու",
+       "start": 38.884,
+       "end": 38.904
+      },
+      {
+       "w": "շարունակում",
+       "start": 39.084,
+       "end": 39.565
+      },
+      {
+       "w": "ես",
+       "start": 39.585,
+       "end": 39.665
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "շնչել։",
+     "start": 39.725,
+     "end": 40.085,
+     "words": [
+      {
+       "w": "շնչել։",
+       "start": 39.725,
+       "end": 40.085
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "mismatch",
+   "text": "Սովորաբար արթնանալիս գիտակցությունդ ու մկաններդ միասին են միանում։ Բայց երբեմն գիտակցությունն առաջ է ընկնում։ Արդեն արթուն ես, իսկ մկանների անջատիչը դեռ մի քանի վայրկյան, երբեմն էլ մի քանի րոպե անջատված է։",
+   "screen_small": "Sharpless & Barber, 2011 · NHS",
+   "visual": "The showcase. First frame: the sleeper with the switch down. The bedroom slides down into the bottom strip (the bed now at y 990-1160, the sleeper 60% size) and two long tracks draw across the main zone like two lanes of a timeline, time running left to right: the top track (x 110-970, y 500-580) with the label «գիտակցություն» and a small lamp icon at its left end, the bottom track (y 680-760) with the label «մկաններ» and the switch icon. Both tracks are grey (off). A dashed vertical line at x 520 crosses both, label «արթնացում» over it. First pass, on «Սովորաբար»: a playhead sweeps from the left; when it reaches the dashed line the top track turns yellow and the bottom track turns teal at the same instant, and both stay lit to the right end; a small check mark lands on the line; in the strip the sleeper opens the eyes and sits up in one move, stretching both arms. On «Բայց երբեմն» the tracks wipe back to grey (sfx swish) and the playhead returns. Second pass, on «գիտակցությունն առաջ է ընկնում»: at the dashed line only the top track turns yellow; the bottom track stays grey and the playhead keeps going. The stretch where yellow runs over grey gets a pink hatched band across both tracks with a bracket under it and the label «քնի կաթված» (sfx chime as the band appears). In the strip the sleeper's eyes are open and the lamp in the head is lit, the body is grey, three padlocks on it. On «մի քանի վայրկյան» a stopwatch chip on the bracket starts to run; on «մի քանի րոպե» the band stretches further right (from 120 px to 330 px wide) and the stopwatch chip's small label changes from «վայրկյաններ» to «րոպեներ». Then, in the 1 s pause, the bottom track finally turns teal, the padlocks pop open and the sleeper's fingers move. Source line at y 352.",
+   "pause_after": 1,
+   "start": 40.345,
+   "end": 52.947,
+   "words": [
+    {
+     "w": "Սովորաբար",
+     "start": 40.405,
+     "end": 40.886
+    },
+    {
+     "w": "արթնանալիս",
+     "start": 40.946,
+     "end": 41.487
+    },
+    {
+     "w": "գիտակցությունդ",
+     "start": 41.547,
+     "end": 42.288
+    },
+    {
+     "w": "ու",
+     "start": 42.328,
+     "end": 42.348
+    },
+    {
+     "w": "մկաններդ",
+     "start": 42.429,
+     "end": 42.97
+    },
+    {
+     "w": "միասին",
+     "start": 43.01,
+     "end": 43.41
+    },
+    {
+     "w": "են",
+     "start": 43.45,
+     "end": 43.531
+    },
+    {
+     "w": "միանում։",
+     "start": 43.591,
+     "end": 43.931
+    },
+    {
+     "w": "Բայց",
+     "start": 44.793,
+     "end": 44.933
+    },
+    {
+     "w": "երբեմն",
+     "start": 44.973,
+     "end": 45.334
+    },
+    {
+     "w": "գիտակցությունն",
+     "start": 45.374,
+     "end": 46.015
+    },
+    {
+     "w": "առաջ",
+     "start": 46.075,
+     "end": 46.315
+    },
+    {
+     "w": "է",
+     "start": 46.396,
+     "end": 46.416
+    },
+    {
+     "w": "ընկնում։",
+     "start": 46.456,
+     "end": 46.756
+    },
+    {
+     "w": "Արդեն",
+     "start": 47.558,
+     "end": 47.818
+    },
+    {
+     "w": "արթուն",
+     "start": 47.878,
+     "end": 48.159
+    },
+    {
+     "w": "ես,",
+     "start": 48.219,
+     "end": 48.339
+    },
+    {
+     "w": "իսկ",
+     "start": 48.399,
+     "end": 48.559
+    },
+    {
+     "w": "մկանների",
+     "start": 48.619,
+     "end": 49.04
+    },
+    {
+     "w": "անջատիչը",
+     "start": 49.08,
+     "end": 49.541
+    },
+    {
+     "w": "դեռ",
+     "start": 49.601,
+     "end": 49.741
+    },
+    {
+     "w": "մի",
+     "start": 49.802,
+     "end": 49.862
+    },
+    {
+     "w": "քանի",
+     "start": 49.942,
+     "end": 50.162
+    },
+    {
+     "w": "վայրկյան,",
+     "start": 50.222,
+     "end": 50.623
+    },
+    {
+     "w": "երբեմն",
+     "start": 50.984,
+     "end": 51.324
+    },
+    {
+     "w": "էլ",
+     "start": 51.344,
+     "end": 51.404
+    },
+    {
+     "w": "մի",
+     "start": 51.444,
+     "end": 51.525
+    },
+    {
+     "w": "քանի",
+     "start": 51.585,
+     "end": 51.805
+    },
+    {
+     "w": "րոպե",
+     "start": 51.845,
+     "end": 52.146
+    },
+    {
+     "w": "անջատված",
+     "start": 52.266,
+     "end": 52.767
+    },
+    {
+     "w": "է։",
+     "start": 52.827,
+     "end": 52.847
+    }
+   ],
+   "pages": [
+    {
+     "text": "Սովորաբար արթնանալիս",
+     "start": 40.405,
+     "end": 41.487,
+     "words": [
+      {
+       "w": "Սովորաբար",
+       "start": 40.405,
+       "end": 40.886
+      },
+      {
+       "w": "արթնանալիս",
+       "start": 40.946,
+       "end": 41.487
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "գիտակցությունդ ու մկաններդ",
+     "start": 41.547,
+     "end": 42.97,
+     "words": [
+      {
+       "w": "գիտակցությունդ",
+       "start": 41.547,
+       "end": 42.288
+      },
+      {
+       "w": "ու",
+       "start": 42.328,
+       "end": 42.348
+      },
+      {
+       "w": "մկաններդ",
+       "start": 42.429,
+       "end": 42.97
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "միասին են միանում։",
+     "start": 43.01,
+     "end": 43.931,
+     "words": [
+      {
+       "w": "միասին",
+       "start": 43.01,
+       "end": 43.41
+      },
+      {
+       "w": "են",
+       "start": 43.45,
+       "end": 43.531
+      },
+      {
+       "w": "միանում։",
+       "start": 43.591,
+       "end": 43.931
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Բայց երբեմն գիտակցությունն",
+     "start": 44.793,
+     "end": 46.015,
+     "words": [
+      {
+       "w": "Բայց",
+       "start": 44.793,
+       "end": 44.933
+      },
+      {
+       "w": "երբեմն",
+       "start": 44.973,
+       "end": 45.334
+      },
+      {
+       "w": "գիտակցությունն",
+       "start": 45.374,
+       "end": 46.015
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "առաջ է ընկնում։",
+     "start": 46.075,
+     "end": 46.756,
+     "words": [
+      {
+       "w": "առաջ",
+       "start": 46.075,
+       "end": 46.315
+      },
+      {
+       "w": "է",
+       "start": 46.396,
+       "end": 46.416
+      },
+      {
+       "w": "ընկնում։",
+       "start": 46.456,
+       "end": 46.756
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Արդեն արթուն ես,",
+     "start": 47.558,
+     "end": 48.339,
+     "words": [
+      {
+       "w": "Արդեն",
+       "start": 47.558,
+       "end": 47.818
+      },
+      {
+       "w": "արթուն",
+       "start": 47.878,
+       "end": 48.159
+      },
+      {
+       "w": "ես,",
+       "start": 48.219,
+       "end": 48.339
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իսկ մկանների անջատիչը դեռ",
+     "start": 48.399,
+     "end": 49.741,
+     "words": [
+      {
+       "w": "իսկ",
+       "start": 48.399,
+       "end": 48.559
+      },
+      {
+       "w": "մկանների",
+       "start": 48.619,
+       "end": 49.04
+      },
+      {
+       "w": "անջատիչը",
+       "start": 49.08,
+       "end": 49.541
+      },
+      {
+       "w": "դեռ",
+       "start": 49.601,
+       "end": 49.741
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մի քանի վայրկյան,",
+     "start": 49.802,
+     "end": 50.623,
+     "words": [
+      {
+       "w": "մի",
+       "start": 49.802,
+       "end": 49.862
+      },
+      {
+       "w": "քանի",
+       "start": 49.942,
+       "end": 50.162
+      },
+      {
+       "w": "վայրկյան,",
+       "start": 50.222,
+       "end": 50.623
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երբեմն էլ մի քանի",
+     "start": 50.984,
+     "end": 51.805,
+     "words": [
+      {
+       "w": "երբեմն",
+       "start": 50.984,
+       "end": 51.324
+      },
+      {
+       "w": "էլ",
+       "start": 51.344,
+       "end": 51.404
+      },
+      {
+       "w": "մի",
+       "start": 51.444,
+       "end": 51.525
+      },
+      {
+       "w": "քանի",
+       "start": 51.585,
+       "end": 51.805
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "րոպե անջատված է։",
+     "start": 51.845,
+     "end": 52.847,
+     "words": [
+      {
+       "w": "րոպե",
+       "start": 51.845,
+       "end": 52.146
+      },
+      {
+       "w": "անջատված",
+       "start": 52.266,
+       "end": 52.767
+      },
+      {
+       "w": "է։",
+       "start": 52.827,
+       "end": 52.847
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "presence",
+   "text": "Իսկ ինչ-որ մե՞կը։ Ոչ բոլորն են նրան զգում, և ճշգրիտ պատճառը հայտնի չէ։ Բացատրություններից մեկով՝ երազի պատկերները խառնվում են իրական սենյակին, իսկ անշարժ ու անօգնական մարդու ուղեղը վտանգ է փնտրում։ Ղևոնդ Ալիշանն էլ խիպիլիկին դասում էր նաև հիվանդությունների շարքը՝ կիսաքուն մարդը «երազախառն կարծում է», թե իրեն ուրիշն է ճնշում։",
+   "screen_small": "Cheyne et al., 1999՝ վարկած · Ղ. Ալիշան՝ ըստ Հ. Գալստյանի, 2021",
+   "visual": "First frame: the two tracks with the pink band. Camera drops into the bottom strip (frame scale 1 -> 0.6, sfx whoosh mid) and the bedroom grows back to the full night card: the sleeper awake and locked. On «Ոչ բոլորն» three small copies of the bed line up along the bottom strip, and only one of them has a shadow standing beside it (some people, not all). On «պատճառը հայտնի չէ» a pink question mark stands over the room. On «Բացատրություններից մեկով» a mint chip «հնարավոր բացատրություն» lands on the corner of the night card and stays for everything that follows; the dream bubble with the football shows over the head and its edge tears open on the right. On «խառնվում են իրական սենյակին» its contents pour out as a pink mist that drifts across the room and settles over the chair with the clothes and over the curtain. On «վտանգ է փնտրում» a thin pink radar sweep turns once around the head and stops on the chair; the chair's shadow on the wall rises, thickens with the mist and becomes the tall figure with pink eyes of frame 0 (one form a 'presence' can take, drawn as an example); the heartbeat line in the strip under the card jumps. Source line at y 352. On «Ղևոնդ Ալիշանն» an old open book slides in at the top left (cream pages, ink lines of text, x 90-560, y 420-640) with the name «Ղևոնդ Ալիշան» on a ribbon; on «հիվանդությունների շարքը» the figure's label slot gets a chip «նաև հիվանդություն» (he listed it among the spirits and, at the same time, among illnesses); on «երազախառն կարծում է» the two words «երազախառն կարծում է» lift off the page as a quotation chip (in « », 44 px) and the tall figure dissolves back into what it was made of: a chair, a coat and a thinning pink mist.",
+   "start": 54.067,
+   "end": 78.211,
+   "words": [
+    {
+     "w": "Իսկ",
+     "start": 54.127,
+     "end": 54.427
+    },
+    {
+     "w": "ինչ-որ",
+     "start": 54.688,
+     "end": 55.048
+    },
+    {
+     "w": "մե՞կը։",
+     "start": 55.128,
+     "end": 55.388
+    },
+    {
+     "w": "Ոչ",
+     "start": 56.509,
+     "end": 56.73
+    },
+    {
+     "w": "բոլորն",
+     "start": 56.79,
+     "end": 57.09
+    },
+    {
+     "w": "են",
+     "start": 57.13,
+     "end": 57.21
+    },
+    {
+     "w": "նրան",
+     "start": 57.25,
+     "end": 57.49
+    },
+    {
+     "w": "զգում,",
+     "start": 57.53,
+     "end": 57.851
+    },
+    {
+     "w": "և",
+     "start": 58.031,
+     "end": 58.151
+    },
+    {
+     "w": "ճշգրիտ",
+     "start": 58.191,
+     "end": 58.672
+    },
+    {
+     "w": "պատճառը",
+     "start": 58.732,
+     "end": 59.152
+    },
+    {
+     "w": "հայտնի",
+     "start": 59.192,
+     "end": 59.472
+    },
+    {
+     "w": "չէ։",
+     "start": 59.552,
+     "end": 59.673
+    },
+    {
+     "w": "Բացատրություններից",
+     "start": 60.413,
+     "end": 61.294
+    },
+    {
+     "w": "մեկով՝",
+     "start": 61.394,
+     "end": 61.735
+    },
+    {
+     "w": "երազի",
+     "start": 61.955,
+     "end": 62.355
+    },
+    {
+     "w": "պատկերները",
+     "start": 62.435,
+     "end": 63.036
+    },
+    {
+     "w": "խառնվում",
+     "start": 63.136,
+     "end": 63.717
+    },
+    {
+     "w": "են",
+     "start": 63.777,
+     "end": 63.857
+    },
+    {
+     "w": "իրական",
+     "start": 63.997,
+     "end": 64.357
+    },
+    {
+     "w": "սենյակին,",
+     "start": 64.417,
+     "end": 64.918
+    },
+    {
+     "w": "իսկ",
+     "start": 65.278,
+     "end": 65.438
+    },
+    {
+     "w": "անշարժ",
+     "start": 65.498,
+     "end": 66.019
+    },
+    {
+     "w": "ու",
+     "start": 66.139,
+     "end": 66.159
+    },
+    {
+     "w": "անօգնական",
+     "start": 66.239,
+     "end": 66.78
+    },
+    {
+     "w": "մարդու",
+     "start": 66.84,
+     "end": 67.12
+    },
+    {
+     "w": "ուղեղը",
+     "start": 67.2,
+     "end": 67.54
+    },
+    {
+     "w": "վտանգ",
+     "start": 67.901,
+     "end": 68.281
+    },
+    {
+     "w": "է",
+     "start": 68.321,
+     "end": 68.341
+    },
+    {
+     "w": "փնտրում։",
+     "start": 68.401,
+     "end": 68.742
+    },
+    {
+     "w": "Ղևոնդ",
+     "start": 69.462,
+     "end": 69.803
+    },
+    {
+     "w": "Ալիշանն",
+     "start": 69.863,
+     "end": 70.323
+    },
+    {
+     "w": "էլ",
+     "start": 70.363,
+     "end": 70.443
+    },
+    {
+     "w": "խիպիլիկին",
+     "start": 70.503,
+     "end": 71.104
+    },
+    {
+     "w": "դասում",
+     "start": 71.144,
+     "end": 71.484
+    },
+    {
+     "w": "էր",
+     "start": 71.524,
+     "end": 71.584
+    },
+    {
+     "w": "նաև",
+     "start": 71.644,
+     "end": 71.905
+    },
+    {
+     "w": "հիվանդությունների",
+     "start": 72.165,
+     "end": 72.926
+    },
+    {
+     "w": "շարքը՝",
+     "start": 73.006,
+     "end": 73.346
+    },
+    {
+     "w": "կիսաքուն",
+     "start": 73.687,
+     "end": 74.247
+    },
+    {
+     "w": "մարդը",
+     "start": 74.307,
+     "end": 74.647
+    },
+    {
+     "w": "«երազախառն",
+     "start": 74.968,
+     "end": 75.829
+    },
+    {
+     "w": "կարծում",
+     "start": 75.889,
+     "end": 76.309
+    },
+    {
+     "w": "է»,",
+     "start": 76.349,
+     "end": 76.369
+    },
+    {
+     "w": "թե",
+     "start": 76.469,
+     "end": 76.569
+    },
+    {
+     "w": "իրեն",
+     "start": 76.689,
+     "end": 76.95
+    },
+    {
+     "w": "ուրիշն",
+     "start": 77.31,
+     "end": 77.63
+    },
+    {
+     "w": "է",
+     "start": 77.67,
+     "end": 77.69
+    },
+    {
+     "w": "ճնշում։",
+     "start": 77.711,
+     "end": 78.111
+    }
+   ],
+   "pages": [
+    {
+     "text": "Իսկ ինչ-որ մե՞կը։",
+     "start": 54.127,
+     "end": 55.388,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 54.127,
+       "end": 54.427
+      },
+      {
+       "w": "ինչ-որ",
+       "start": 54.688,
+       "end": 55.048
+      },
+      {
+       "w": "մե՞կը։",
+       "start": 55.128,
+       "end": 55.388
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ոչ բոլորն են նրան",
+     "start": 56.509,
+     "end": 57.49,
+     "words": [
+      {
+       "w": "Ոչ",
+       "start": 56.509,
+       "end": 56.73
+      },
+      {
+       "w": "բոլորն",
+       "start": 56.79,
+       "end": 57.09
+      },
+      {
+       "w": "են",
+       "start": 57.13,
+       "end": 57.21
+      },
+      {
+       "w": "նրան",
+       "start": 57.25,
+       "end": 57.49
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "զգում, և ճշգրիտ պատճառը",
+     "start": 57.53,
+     "end": 59.152,
+     "words": [
+      {
+       "w": "զգում,",
+       "start": 57.53,
+       "end": 57.851
+      },
+      {
+       "w": "և",
+       "start": 58.031,
+       "end": 58.151
+      },
+      {
+       "w": "ճշգրիտ",
+       "start": 58.191,
+       "end": 58.672
+      },
+      {
+       "w": "պատճառը",
+       "start": 58.732,
+       "end": 59.152
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հայտնի չէ։",
+     "start": 59.192,
+     "end": 59.673,
+     "words": [
+      {
+       "w": "հայտնի",
+       "start": 59.192,
+       "end": 59.472
+      },
+      {
+       "w": "չէ։",
+       "start": 59.552,
+       "end": 59.673
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Բացատրություններից",
+     "start": 60.413,
+     "end": 61.294,
+     "words": [
+      {
+       "w": "Բացատրություններից",
+       "start": 60.413,
+       "end": 61.294
+      }
+     ],
+     "size": 60
+    },
+    {
+     "text": "մեկով՝ երազի պատկերները",
+     "start": 61.394,
+     "end": 63.036,
+     "words": [
+      {
+       "w": "մեկով՝",
+       "start": 61.394,
+       "end": 61.735
+      },
+      {
+       "w": "երազի",
+       "start": 61.955,
+       "end": 62.355
+      },
+      {
+       "w": "պատկերները",
+       "start": 62.435,
+       "end": 63.036
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "խառնվում են իրական",
+     "start": 63.136,
+     "end": 64.357,
+     "words": [
+      {
+       "w": "խառնվում",
+       "start": 63.136,
+       "end": 63.717
+      },
+      {
+       "w": "են",
+       "start": 63.777,
+       "end": 63.857
+      },
+      {
+       "w": "իրական",
+       "start": 63.997,
+       "end": 64.357
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "սենյակին, իսկ անշարժ",
+     "start": 64.417,
+     "end": 66.019,
+     "words": [
+      {
+       "w": "սենյակին,",
+       "start": 64.417,
+       "end": 64.918
+      },
+      {
+       "w": "իսկ",
+       "start": 65.278,
+       "end": 65.438
+      },
+      {
+       "w": "անշարժ",
+       "start": 65.498,
+       "end": 66.019
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ու անօգնական մարդու ուղեղը",
+     "start": 66.139,
+     "end": 67.54,
+     "words": [
+      {
+       "w": "ու",
+       "start": 66.139,
+       "end": 66.159
+      },
+      {
+       "w": "անօգնական",
+       "start": 66.239,
+       "end": 66.78
+      },
+      {
+       "w": "մարդու",
+       "start": 66.84,
+       "end": 67.12
+      },
+      {
+       "w": "ուղեղը",
+       "start": 67.2,
+       "end": 67.54
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վտանգ է փնտրում։",
+     "start": 67.901,
+     "end": 68.742,
+     "words": [
+      {
+       "w": "վտանգ",
+       "start": 67.901,
+       "end": 68.281
+      },
+      {
+       "w": "է",
+       "start": 68.321,
+       "end": 68.341
+      },
+      {
+       "w": "փնտրում։",
+       "start": 68.401,
+       "end": 68.742
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ղևոնդ Ալիշանն էլ խիպիլիկին",
+     "start": 69.462,
+     "end": 71.104,
+     "words": [
+      {
+       "w": "Ղևոնդ",
+       "start": 69.462,
+       "end": 69.803
+      },
+      {
+       "w": "Ալիշանն",
+       "start": 69.863,
+       "end": 70.323
+      },
+      {
+       "w": "էլ",
+       "start": 70.363,
+       "end": 70.443
+      },
+      {
+       "w": "խիպիլիկին",
+       "start": 70.503,
+       "end": 71.104
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դասում էր նաև",
+     "start": 71.144,
+     "end": 71.905,
+     "words": [
+      {
+       "w": "դասում",
+       "start": 71.144,
+       "end": 71.484
+      },
+      {
+       "w": "էր",
+       "start": 71.524,
+       "end": 71.584
+      },
+      {
+       "w": "նաև",
+       "start": 71.644,
+       "end": 71.905
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հիվանդությունների",
+     "start": 72.165,
+     "end": 72.926,
+     "words": [
+      {
+       "w": "հիվանդությունների",
+       "start": 72.165,
+       "end": 72.926
+      }
+     ],
+     "size": 68
+    },
+    {
+     "text": "շարքը՝ կիսաքուն",
+     "start": 73.006,
+     "end": 74.247,
+     "words": [
+      {
+       "w": "շարքը՝",
+       "start": 73.006,
+       "end": 73.346
+      },
+      {
+       "w": "կիսաքուն",
+       "start": 73.687,
+       "end": 74.247
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մարդը «երազախառն",
+     "start": 74.307,
+     "end": 75.829,
+     "words": [
+      {
+       "w": "մարդը",
+       "start": 74.307,
+       "end": 74.647
+      },
+      {
+       "w": "«երազախառն",
+       "start": 74.968,
+       "end": 75.829
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կարծում է», թե իրեն ուրիշն է",
+     "start": 75.889,
+     "end": 77.69,
+     "words": [
+      {
+       "w": "կարծում",
+       "start": 75.889,
+       "end": 76.309
+      },
+      {
+       "w": "է»,",
+       "start": 76.349,
+       "end": 76.369
+      },
+      {
+       "w": "թե",
+       "start": 76.469,
+       "end": 76.569
+      },
+      {
+       "w": "իրեն",
+       "start": 76.689,
+       "end": 76.95
+      },
+      {
+       "w": "ուրիշն",
+       "start": 77.31,
+       "end": 77.63
+      },
+      {
+       "w": "է",
+       "start": 77.67,
+       "end": 77.69
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ճնշում։",
+     "start": 77.711,
+     "end": 78.111,
+     "words": [
+      {
+       "w": "ճնշում։",
+       "start": 77.711,
+       "end": 78.111
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "numbers",
+   "text": "Դա հազվադեպ չէ։ 2011 թվականի ամփոփման մեջ կյանքում գոնե մեկ անգամ դա զգացել էր ընդհանուր բնակչության խմբերի շուրջ 8 տոկոսը և ուսանողների խմբերի 28 տոկոսը։ Այլ հետազոտություններում թվերը տարբեր են։ Քնի պակասն ու խառը ռեժիմը կապված են այս դրվագների հետ, բայց թե ինչու են խմբերի թվերը տարբեր, հայտնի չէ։",
+   "screen_small": "Sharpless & Barber, 2011 · 35 հետազոտություն",
+   "visual": "First frame: the bedroom with the mist thinning. The night card shrinks into the top left corner (x 70-360, y 400-570) and a bar chart draws on cream in the main zone under a heading chip «2011 թ. ամփոփում» (36 px): a baseline at y 900, a light scale on the left with ticks at 0, 10, 20, 30%. On «8 տոկոսը» the first bar (x 170-330, teal) grows to its height for 7.6% (114 px at 15 px per percent) with the label «7,6%» on top and, under it in two lines, «ընդհանուր բնակչության խմբեր» and «18 330 մարդ». On «28 տոկոսը» the second bar (x 460-620, pink) grows to 28.3% (425 px), label «28,3%» on top (sfx ding at the end) and under it «ուսանողների խմբեր» and «9 095 մարդ». Small note under the chart: «կյանքում գոնե մեկ անգամ». Source line at y 352. On «Այլ հետազոտություններում» a third bar draws at the right (x 750-910) as a dashed grey outline, 282 px tall, with the label «18,8%» and under it «Նորվեգիա, 2026»; a small chip «գնահատականները տարբեր են» lands over the three. On «Քնի պակասն» a small card opens in the bottom strip, apart from the bars (y 980-1150): a desk with a lamp and a laptop, a wall clock (paper.py Clock) that spins from eleven in the evening to four in the morning, three small bed icons scattered at different hours along a week strip, and the label «կապված են դրվագների հետ». On «հայտնի չէ» a pink question mark stands between the teal bar and the pink bar: the card under them does not point at either.",
+   "start": 78.331,
+   "end": 100.288,
+   "words": [
+    {
+     "w": "Դա",
+     "start": 78.411,
+     "end": 78.511
+    },
+    {
+     "w": "հազվադեպ",
+     "start": 78.611,
+     "end": 79.052
+    },
+    {
+     "w": "չէ։",
+     "start": 79.132,
+     "end": 79.252
+    },
+    {
+     "w": "2011",
+     "start": 80.032,
+     "end": 80.933
+    },
+    {
+     "w": "թվականի",
+     "start": 80.953,
+     "end": 81.353
+    },
+    {
+     "w": "ամփոփման",
+     "start": 81.413,
+     "end": 81.894
+    },
+    {
+     "w": "մեջ",
+     "start": 81.974,
+     "end": 82.154
+    },
+    {
+     "w": "կյանքում",
+     "start": 82.534,
+     "end": 82.915
+    },
+    {
+     "w": "գոնե",
+     "start": 82.975,
+     "end": 83.175
+    },
+    {
+     "w": "մեկ",
+     "start": 83.295,
+     "end": 83.475
+    },
+    {
+     "w": "անգամ",
+     "start": 83.535,
+     "end": 83.835
+    },
+    {
+     "w": "դա",
+     "start": 83.895,
+     "end": 83.995
+    },
+    {
+     "w": "զգացել",
+     "start": 84.055,
+     "end": 84.456
+    },
+    {
+     "w": "էր",
+     "start": 84.476,
+     "end": 84.556
+    },
+    {
+     "w": "ընդհանուր",
+     "start": 84.696,
+     "end": 85.116
+    },
+    {
+     "w": "բնակչության",
+     "start": 85.156,
+     "end": 85.757
+    },
+    {
+     "w": "խմբերի",
+     "start": 85.797,
+     "end": 86.177
+    },
+    {
+     "w": "շուրջ",
+     "start": 86.297,
+     "end": 86.557
+    },
+    {
+     "w": "8",
+     "start": 86.738,
+     "end": 86.858
+    },
+    {
+     "w": "տոկոսը",
+     "start": 86.978,
+     "end": 87.458
+    },
+    {
+     "w": "և",
+     "start": 88.099,
+     "end": 88.199
+    },
+    {
+     "w": "ուսանողների",
+     "start": 88.279,
+     "end": 88.799
+    },
+    {
+     "w": "խմբերի",
+     "start": 88.839,
+     "end": 89.179
+    },
+    {
+     "w": "28",
+     "start": 89.239,
+     "end": 89.74
+    },
+    {
+     "w": "տոկոսը։",
+     "start": 89.84,
+     "end": 90.28
+    },
+    {
+     "w": "Այլ",
+     "start": 91.261,
+     "end": 91.401
+    },
+    {
+     "w": "հետազոտություններում",
+     "start": 91.421,
+     "end": 92.302
+    },
+    {
+     "w": "թվերը",
+     "start": 92.342,
+     "end": 92.642
+    },
+    {
+     "w": "տարբեր",
+     "start": 92.702,
+     "end": 93.062
+    },
+    {
+     "w": "են։",
+     "start": 93.082,
+     "end": 93.162
+    },
+    {
+     "w": "Քնի",
+     "start": 93.883,
+     "end": 94.043
+    },
+    {
+     "w": "պակասն",
+     "start": 94.123,
+     "end": 94.544
+    },
+    {
+     "w": "ու",
+     "start": 94.584,
+     "end": 94.604
+    },
+    {
+     "w": "խառը",
+     "start": 94.704,
+     "end": 94.984
+    },
+    {
+     "w": "ռեժիմը",
+     "start": 95.064,
+     "end": 95.404
+    },
+    {
+     "w": "կապված",
+     "start": 95.504,
+     "end": 95.865
+    },
+    {
+     "w": "են",
+     "start": 95.905,
+     "end": 95.965
+    },
+    {
+     "w": "այս",
+     "start": 96.005,
+     "end": 96.105
+    },
+    {
+     "w": "դրվագների",
+     "start": 96.145,
+     "end": 96.665
+    },
+    {
+     "w": "հետ,",
+     "start": 96.705,
+     "end": 96.845
+    },
+    {
+     "w": "բայց",
+     "start": 97.326,
+     "end": 97.506
+    },
+    {
+     "w": "թե",
+     "start": 97.586,
+     "end": 97.666
+    },
+    {
+     "w": "ինչու",
+     "start": 97.846,
+     "end": 98.106
+    },
+    {
+     "w": "են",
+     "start": 98.166,
+     "end": 98.246
+    },
+    {
+     "w": "խմբերի",
+     "start": 98.306,
+     "end": 98.627
+    },
+    {
+     "w": "թվերը",
+     "start": 98.667,
+     "end": 98.967
+    },
+    {
+     "w": "տարբեր,",
+     "start": 99.027,
+     "end": 99.447
+    },
+    {
+     "w": "հայտնի",
+     "start": 99.648,
+     "end": 99.948
+    },
+    {
+     "w": "չէ։",
+     "start": 100.008,
+     "end": 100.128
+    }
+   ],
+   "pages": [
+    {
+     "text": "Դա հազվադեպ չէ։",
+     "start": 78.411,
+     "end": 79.252,
+     "words": [
+      {
+       "w": "Դա",
+       "start": 78.411,
+       "end": 78.511
+      },
+      {
+       "w": "հազվադեպ",
+       "start": 78.611,
+       "end": 79.052
+      },
+      {
+       "w": "չէ։",
+       "start": 79.132,
+       "end": 79.252
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "2011 թվականի ամփոփման մեջ",
+     "start": 80.032,
+     "end": 82.154,
+     "words": [
+      {
+       "w": "2011",
+       "start": 80.032,
+       "end": 80.933
+      },
+      {
+       "w": "թվականի",
+       "start": 80.953,
+       "end": 81.353
+      },
+      {
+       "w": "ամփոփման",
+       "start": 81.413,
+       "end": 81.894
+      },
+      {
+       "w": "մեջ",
+       "start": 81.974,
+       "end": 82.154
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կյանքում գոնե մեկ անգամ",
+     "start": 82.534,
+     "end": 83.835,
+     "words": [
+      {
+       "w": "կյանքում",
+       "start": 82.534,
+       "end": 82.915
+      },
+      {
+       "w": "գոնե",
+       "start": 82.975,
+       "end": 83.175
+      },
+      {
+       "w": "մեկ",
+       "start": 83.295,
+       "end": 83.475
+      },
+      {
+       "w": "անգամ",
+       "start": 83.535,
+       "end": 83.835
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դա զգացել էր ընդհանուր",
+     "start": 83.895,
+     "end": 85.116,
+     "words": [
+      {
+       "w": "դա",
+       "start": 83.895,
+       "end": 83.995
+      },
+      {
+       "w": "զգացել",
+       "start": 84.055,
+       "end": 84.456
+      },
+      {
+       "w": "էր",
+       "start": 84.476,
+       "end": 84.556
+      },
+      {
+       "w": "ընդհանուր",
+       "start": 84.696,
+       "end": 85.116
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բնակչության խմբերի շուրջ 8",
+     "start": 85.156,
+     "end": 86.858,
+     "words": [
+      {
+       "w": "բնակչության",
+       "start": 85.156,
+       "end": 85.757
+      },
+      {
+       "w": "խմբերի",
+       "start": 85.797,
+       "end": 86.177
+      },
+      {
+       "w": "շուրջ",
+       "start": 86.297,
+       "end": 86.557
+      },
+      {
+       "w": "8",
+       "start": 86.738,
+       "end": 86.858
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տոկոսը և ուսանողների",
+     "start": 86.978,
+     "end": 88.799,
+     "words": [
+      {
+       "w": "տոկոսը",
+       "start": 86.978,
+       "end": 87.458
+      },
+      {
+       "w": "և",
+       "start": 88.099,
+       "end": 88.199
+      },
+      {
+       "w": "ուսանողների",
+       "start": 88.279,
+       "end": 88.799
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "խմբերի 28 տոկոսը։",
+     "start": 88.839,
+     "end": 90.28,
+     "words": [
+      {
+       "w": "խմբերի",
+       "start": 88.839,
+       "end": 89.179
+      },
+      {
+       "w": "28",
+       "start": 89.239,
+       "end": 89.74
+      },
+      {
+       "w": "տոկոսը։",
+       "start": 89.84,
+       "end": 90.28
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Այլ հետազոտություններում",
+     "start": 91.261,
+     "end": 92.302,
+     "words": [
+      {
+       "w": "Այլ",
+       "start": 91.261,
+       "end": 91.401
+      },
+      {
+       "w": "հետազոտություններում",
+       "start": 91.421,
+       "end": 92.302
+      }
+     ],
+     "size": 56
+    },
+    {
+     "text": "թվերը տարբեր են։",
+     "start": 92.342,
+     "end": 93.162,
+     "words": [
+      {
+       "w": "թվերը",
+       "start": 92.342,
+       "end": 92.642
+      },
+      {
+       "w": "տարբեր",
+       "start": 92.702,
+       "end": 93.062
+      },
+      {
+       "w": "են։",
+       "start": 93.082,
+       "end": 93.162
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Քնի պակասն ու խառը",
+     "start": 93.883,
+     "end": 94.984,
+     "words": [
+      {
+       "w": "Քնի",
+       "start": 93.883,
+       "end": 94.043
+      },
+      {
+       "w": "պակասն",
+       "start": 94.123,
+       "end": 94.544
+      },
+      {
+       "w": "ու",
+       "start": 94.584,
+       "end": 94.604
+      },
+      {
+       "w": "խառը",
+       "start": 94.704,
+       "end": 94.984
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ռեժիմը կապված են այս",
+     "start": 95.064,
+     "end": 96.105,
+     "words": [
+      {
+       "w": "ռեժիմը",
+       "start": 95.064,
+       "end": 95.404
+      },
+      {
+       "w": "կապված",
+       "start": 95.504,
+       "end": 95.865
+      },
+      {
+       "w": "են",
+       "start": 95.905,
+       "end": 95.965
+      },
+      {
+       "w": "այս",
+       "start": 96.005,
+       "end": 96.105
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դրվագների հետ,",
+     "start": 96.145,
+     "end": 96.845,
+     "words": [
+      {
+       "w": "դրվագների",
+       "start": 96.145,
+       "end": 96.665
+      },
+      {
+       "w": "հետ,",
+       "start": 96.705,
+       "end": 96.845
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "բայց թե ինչու են",
+     "start": 97.326,
+     "end": 98.246,
+     "words": [
+      {
+       "w": "բայց",
+       "start": 97.326,
+       "end": 97.506
+      },
+      {
+       "w": "թե",
+       "start": 97.586,
+       "end": 97.666
+      },
+      {
+       "w": "ինչու",
+       "start": 97.846,
+       "end": 98.106
+      },
+      {
+       "w": "են",
+       "start": 98.166,
+       "end": 98.246
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "խմբերի թվերը տարբեր,",
+     "start": 98.306,
+     "end": 99.447,
+     "words": [
+      {
+       "w": "խմբերի",
+       "start": 98.306,
+       "end": 98.627
+      },
+      {
+       "w": "թվերը",
+       "start": 98.667,
+       "end": 98.967
+      },
+      {
+       "w": "տարբեր,",
+       "start": 99.027,
+       "end": 99.447
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հայտնի չէ։",
+     "start": 99.648,
+     "end": 100.128,
+     "words": [
+      {
+       "w": "հայտնի",
+       "start": 99.648,
+       "end": 99.948
+      },
+      {
+       "w": "չէ։",
+       "start": 100.008,
+       "end": 100.128
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "doctor",
+   "text": "Քնի կաթվածը վտանգավոր չէ ու ինքն իրեն անցնում է։ Կարող են օգնել կանոնավոր քունը և մեջքի վրա չքնելը։ Իսկ եթե դրվագները կրկնվում են կամ անհանգստացնում են քեզ, արժե դիմել բժշկի։",
+   "screen_small": "NHS, 2026",
+   "visual": "First frame: the chart and the small card. The chart slides off to the left and the bedroom returns as a morning card (cream-white fill instead of ink, a yellow sun in the window): the same bed, the sleeper waking up normally. On «վտանգավոր չէ» a teal check mark lands on the bed's headboard and the padlock icons, lying open on the floor, fade. On «ինքն իրեն անցնում է» the muscles switch on the wall flips up by itself and the body outline turns teal. Then two cards pop in under the room under one mint chip «կարող է օգնել», one on each phrase: on «կանոնավոր քունը» a card with a clock whose hands stop at the same bedtime on three small calendar leaves (label «կանոնավոր քուն»); on «մեջքի վրա չքնելը» a card where a small sleeper lying on the back rolls onto the side (label «ոչ մեջքի վրա»). Neither card gets a check mark: it is advice, not a promise. Source line at y 352. On «կրկնվում են» the three calendar leaves get a small pink mark each; on «անհանգստացնում են» a small worried face shows beside them. On «դիմել բժշկի» a doctor walks in from the right (Person, suit recoloured white as a coat in the scene file, a stethoscope drawn around the neck, pose 'present', face 'smile') and sits on the chair by the bed where the shadow used to be.",
+   "start": 100.408,
+   "end": 113.18,
+   "words": [
+    {
+     "w": "Քնի",
+     "start": 100.428,
+     "end": 100.608
+    },
+    {
+     "w": "կաթվածը",
+     "start": 100.688,
+     "end": 101.169
+    },
+    {
+     "w": "վտանգավոր",
+     "start": 101.229,
+     "end": 101.829
+    },
+    {
+     "w": "չէ",
+     "start": 101.949,
+     "end": 102.11
+    },
+    {
+     "w": "ու",
+     "start": 102.45,
+     "end": 102.47
+    },
+    {
+     "w": "ինքն",
+     "start": 102.75,
+     "end": 102.97
+    },
+    {
+     "w": "իրեն",
+     "start": 102.99,
+     "end": 103.211
+    },
+    {
+     "w": "անցնում",
+     "start": 103.251,
+     "end": 103.631
+    },
+    {
+     "w": "է։",
+     "start": 103.651,
+     "end": 103.671
+    },
+    {
+     "w": "Կարող",
+     "start": 104.352,
+     "end": 104.572
+    },
+    {
+     "w": "են",
+     "start": 104.592,
+     "end": 104.672
+    },
+    {
+     "w": "օգնել",
+     "start": 104.712,
+     "end": 105.012
+    },
+    {
+     "w": "կանոնավոր",
+     "start": 105.092,
+     "end": 105.653
+    },
+    {
+     "w": "քունը",
+     "start": 105.733,
+     "end": 106.073
+    },
+    {
+     "w": "և",
+     "start": 106.354,
+     "end": 106.454
+    },
+    {
+     "w": "մեջքի",
+     "start": 106.554,
+     "end": 106.934
+    },
+    {
+     "w": "վրա",
+     "start": 106.994,
+     "end": 107.174
+    },
+    {
+     "w": "չքնելը։",
+     "start": 107.274,
+     "end": 107.775
+    },
+    {
+     "w": "Իսկ",
+     "start": 108.516,
+     "end": 108.656
+    },
+    {
+     "w": "եթե",
+     "start": 108.696,
+     "end": 108.856
+    },
+    {
+     "w": "դրվագները",
+     "start": 108.916,
+     "end": 109.436
+    },
+    {
+     "w": "կրկնվում",
+     "start": 109.497,
+     "end": 110.017
+    },
+    {
+     "w": "են",
+     "start": 110.057,
+     "end": 110.137
+    },
+    {
+     "w": "կամ",
+     "start": 110.197,
+     "end": 110.357
+    },
+    {
+     "w": "անհանգստացնում",
+     "start": 110.497,
+     "end": 111.318
+    },
+    {
+     "w": "են",
+     "start": 111.338,
+     "end": 111.418
+    },
+    {
+     "w": "քեզ,",
+     "start": 111.458,
+     "end": 111.639
+    },
+    {
+     "w": "արժե",
+     "start": 112.099,
+     "end": 112.299
+    },
+    {
+     "w": "դիմել",
+     "start": 112.339,
+     "end": 112.579
+    },
+    {
+     "w": "բժշկի։",
+     "start": 112.619,
+     "end": 113.0
+    }
+   ],
+   "pages": [
+    {
+     "text": "Քնի կաթվածը վտանգավոր չէ",
+     "start": 100.428,
+     "end": 102.11,
+     "words": [
+      {
+       "w": "Քնի",
+       "start": 100.428,
+       "end": 100.608
+      },
+      {
+       "w": "կաթվածը",
+       "start": 100.688,
+       "end": 101.169
+      },
+      {
+       "w": "վտանգավոր",
+       "start": 101.229,
+       "end": 101.829
+      },
+      {
+       "w": "չէ",
+       "start": 101.949,
+       "end": 102.11
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ու ինքն իրեն անցնում է։",
+     "start": 102.45,
+     "end": 103.671,
+     "words": [
+      {
+       "w": "ու",
+       "start": 102.45,
+       "end": 102.47
+      },
+      {
+       "w": "ինքն",
+       "start": 102.75,
+       "end": 102.97
+      },
+      {
+       "w": "իրեն",
+       "start": 102.99,
+       "end": 103.211
+      },
+      {
+       "w": "անցնում",
+       "start": 103.251,
+       "end": 103.631
+      },
+      {
+       "w": "է։",
+       "start": 103.651,
+       "end": 103.671
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Կարող են օգնել կանոնավոր",
+     "start": 104.352,
+     "end": 105.653,
+     "words": [
+      {
+       "w": "Կարող",
+       "start": 104.352,
+       "end": 104.572
+      },
+      {
+       "w": "են",
+       "start": 104.592,
+       "end": 104.672
+      },
+      {
+       "w": "օգնել",
+       "start": 104.712,
+       "end": 105.012
+      },
+      {
+       "w": "կանոնավոր",
+       "start": 105.092,
+       "end": 105.653
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քունը և մեջքի վրա",
+     "start": 105.733,
+     "end": 107.174,
+     "words": [
+      {
+       "w": "քունը",
+       "start": 105.733,
+       "end": 106.073
+      },
+      {
+       "w": "և",
+       "start": 106.354,
+       "end": 106.454
+      },
+      {
+       "w": "մեջքի",
+       "start": 106.554,
+       "end": 106.934
+      },
+      {
+       "w": "վրա",
+       "start": 106.994,
+       "end": 107.174
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "չքնելը։",
+     "start": 107.274,
+     "end": 107.775,
+     "words": [
+      {
+       "w": "չքնելը։",
+       "start": 107.274,
+       "end": 107.775
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Իսկ եթե դրվագները",
+     "start": 108.516,
+     "end": 109.436,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 108.516,
+       "end": 108.656
+      },
+      {
+       "w": "եթե",
+       "start": 108.696,
+       "end": 108.856
+      },
+      {
+       "w": "դրվագները",
+       "start": 108.916,
+       "end": 109.436
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կրկնվում են կամ",
+     "start": 109.497,
+     "end": 110.357,
+     "words": [
+      {
+       "w": "կրկնվում",
+       "start": 109.497,
+       "end": 110.017
+      },
+      {
+       "w": "են",
+       "start": 110.057,
+       "end": 110.137
+      },
+      {
+       "w": "կամ",
+       "start": 110.197,
+       "end": 110.357
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "անհանգստացնում են",
+     "start": 110.497,
+     "end": 111.418,
+     "words": [
+      {
+       "w": "անհանգստացնում",
+       "start": 110.497,
+       "end": 111.318
+      },
+      {
+       "w": "են",
+       "start": 111.338,
+       "end": 111.418
+      }
+     ],
+     "size": 72
+    },
+    {
+     "text": "քեզ, արժե դիմել բժշկի։",
+     "start": 111.458,
+     "end": 113.0,
+     "words": [
+      {
+       "w": "քեզ,",
+       "start": 111.458,
+       "end": 111.639
+      },
+      {
+       "w": "արժե",
+       "start": 112.099,
+       "end": 112.299
+      },
+      {
+       "w": "դիմել",
+       "start": 112.339,
+       "end": 112.579
+      },
+      {
+       "w": "բժշկի։",
+       "start": 112.619,
+       "end": 113.0
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "long_pointer",
+   "text": "Իսկ ինչպես են դելֆինները քնում ուղեղի մեկ կիսագնդով՝ հերթով, և ինչու է քնի նման վիճակ ունենում նույնիսկ մեդուզան, որն ուղեղ չունի, տե՛ս երկար տեսանյութում։",
+   "screen": "▶ երկար տեսանյութ",
+   "visual": "First frame: the morning room with the doctor. Two quick white cards slide over it, about 2.5 s each. Card 1 on «դելֆինները»: a dolphin drawn in ink swimming in a slow circle, its brain shown as two halves, one lit yellow (awake) and one teal with a small «զզզ»; on «հերթով» the halves swap once. Card 2 on «մեդուզան»: a jellyfish pulsing slower and slower, the label «քնի նման վիճակ» under it, and an empty dashed outline with a question mark where a brain would be. On «տե՛ս երկար տեսանյութում» the cards shrink to the top and the pill «▶ երկար տեսանյութ» pops in at the centre (x 250-830, y 640-760: yellow rounded card, ink outline, the play triangle drawn as a shape, 56 px words), with a small card under it «Վեբինար 1 · «Ապուշ ուղեղը»» (30 px). The pill breathes through the 1 s pause.",
+   "pause_after": 1,
+   "start": 113.3,
+   "end": 123.735,
+   "words": [
+    {
+     "w": "Իսկ",
+     "start": 113.32,
+     "end": 113.44
+    },
+    {
+     "w": "ինչպես",
+     "start": 113.48,
+     "end": 113.801
+    },
+    {
+     "w": "են",
+     "start": 113.861,
+     "end": 113.941
+    },
+    {
+     "w": "դելֆինները",
+     "start": 113.981,
+     "end": 114.542
+    },
+    {
+     "w": "քնում",
+     "start": 114.582,
+     "end": 114.862
+    },
+    {
+     "w": "ուղեղի",
+     "start": 115.043,
+     "end": 115.383
+    },
+    {
+     "w": "մեկ",
+     "start": 115.623,
+     "end": 115.784
+    },
+    {
+     "w": "կիսագնդով՝",
+     "start": 115.824,
+     "end": 116.485
+    },
+    {
+     "w": "հերթով,",
+     "start": 116.545,
+     "end": 116.965
+    },
+    {
+     "w": "և",
+     "start": 117.786,
+     "end": 117.867
+    },
+    {
+     "w": "ինչու",
+     "start": 117.907,
+     "end": 118.147
+    },
+    {
+     "w": "է",
+     "start": 118.227,
+     "end": 118.247
+    },
+    {
+     "w": "քնի",
+     "start": 118.307,
+     "end": 118.507
+    },
+    {
+     "w": "նման",
+     "start": 118.588,
+     "end": 118.808
+    },
+    {
+     "w": "վիճակ",
+     "start": 118.848,
+     "end": 119.108
+    },
+    {
+     "w": "ունենում",
+     "start": 119.168,
+     "end": 119.469
+    },
+    {
+     "w": "նույնիսկ",
+     "start": 119.529,
+     "end": 119.91
+    },
+    {
+     "w": "մեդուզան,",
+     "start": 120.03,
+     "end": 120.691
+    },
+    {
+     "w": "որն",
+     "start": 120.971,
+     "end": 121.191
+    },
+    {
+     "w": "ուղեղ",
+     "start": 121.231,
+     "end": 121.452
+    },
+    {
+     "w": "չունի,",
+     "start": 121.512,
+     "end": 121.792
+    },
+    {
+     "w": "տե՛ս",
+     "start": 122.573,
+     "end": 122.754
+    },
+    {
+     "w": "երկար",
+     "start": 122.794,
+     "end": 123.074
+    },
+    {
+     "w": "տեսանյութում։",
+     "start": 123.114,
+     "end": 123.655
+    }
+   ],
+   "pages": [
+    {
+     "text": "Իսկ ինչպես են դելֆինները",
+     "start": 113.32,
+     "end": 114.542,
+     "words": [
+      {
+       "w": "Իսկ",
+       "start": 113.32,
+       "end": 113.44
+      },
+      {
+       "w": "ինչպես",
+       "start": 113.48,
+       "end": 113.801
+      },
+      {
+       "w": "են",
+       "start": 113.861,
+       "end": 113.941
+      },
+      {
+       "w": "դելֆինները",
+       "start": 113.981,
+       "end": 114.542
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քնում ուղեղի մեկ կիսագնդով՝",
+     "start": 114.582,
+     "end": 116.485,
+     "words": [
+      {
+       "w": "քնում",
+       "start": 114.582,
+       "end": 114.862
+      },
+      {
+       "w": "ուղեղի",
+       "start": 115.043,
+       "end": 115.383
+      },
+      {
+       "w": "մեկ",
+       "start": 115.623,
+       "end": 115.784
+      },
+      {
+       "w": "կիսագնդով՝",
+       "start": 115.824,
+       "end": 116.485
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հերթով, և ինչու է",
+     "start": 116.545,
+     "end": 118.247,
+     "words": [
+      {
+       "w": "հերթով,",
+       "start": 116.545,
+       "end": 116.965
+      },
+      {
+       "w": "և",
+       "start": 117.786,
+       "end": 117.867
+      },
+      {
+       "w": "ինչու",
+       "start": 117.907,
+       "end": 118.147
+      },
+      {
+       "w": "է",
+       "start": 118.227,
+       "end": 118.247
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քնի նման վիճակ ունենում",
+     "start": 118.307,
+     "end": 119.469,
+     "words": [
+      {
+       "w": "քնի",
+       "start": 118.307,
+       "end": 118.507
+      },
+      {
+       "w": "նման",
+       "start": 118.588,
+       "end": 118.808
+      },
+      {
+       "w": "վիճակ",
+       "start": 118.848,
+       "end": 119.108
+      },
+      {
+       "w": "ունենում",
+       "start": 119.168,
+       "end": 119.469
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "նույնիսկ մեդուզան,",
+     "start": 119.529,
+     "end": 120.691,
+     "words": [
+      {
+       "w": "նույնիսկ",
+       "start": 119.529,
+       "end": 119.91
+      },
+      {
+       "w": "մեդուզան,",
+       "start": 120.03,
+       "end": 120.691
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որն ուղեղ չունի,",
+     "start": 120.971,
+     "end": 121.792,
+     "words": [
+      {
+       "w": "որն",
+       "start": 120.971,
+       "end": 121.191
+      },
+      {
+       "w": "ուղեղ",
+       "start": 121.231,
+       "end": 121.452
+      },
+      {
+       "w": "չունի,",
+       "start": 121.512,
+       "end": 121.792
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տե՛ս երկար տեսանյութում։",
+     "start": 122.573,
+     "end": 123.655,
+     "words": [
+      {
+       "w": "տե՛ս",
+       "start": 122.573,
+       "end": 122.754
+      },
+      {
+       "w": "երկար",
+       "start": 122.794,
+       "end": 123.074
+      },
+      {
+       "w": "տեսանյութում։",
+       "start": 123.114,
+       "end": 123.655
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "takeaway",
+   "text": "Եթե մի գիշեր արթնանալիս մի պահ չկարողանաս շարժվել, դա կարող է քնի կաթված լինել։ Խիպիլիկ չկա։ Կան մկաններ, որոնք մի քիչ ուշ են միանում։",
+   "screen": "Խիպիլիկ չկա։ Կան մկաններ, որոնք մի քիչ ուշ են միանում",
+   "visual": "First frame: the pill, which slides away to the top right. The night bedroom of frame 0 returns: the sleeper with wide open eyes, the padlocks, the tall shadow by the chair. On «կարող է քնի կաթված լինել» the term chip «քնի կաթված» shows over the bed with a small mint chip «կարող է» in front of it. On «Խիպիլիկ չկա» the shadow thins into a dashed outline of the imp in its pointed cap, gets a small cross mark and fades; what is left is the chair with the coat. On «Կան մկաններ» the two tracks of the showcase draw small over the bed (x 250-830, y 430-520): the top one yellow (awake), the bottom one still grey, the pink band between them. On «ուշ են միանում» the bottom track turns teal, the wall switch flips up (sfx ding), the body turns teal, the padlocks drop and the sleeper breathes out and turns onto the side. No dream bubble in this beat: the dream is one possible part of an episode, the late muscles are the episode itself. The screen line writes in at y 185-340 in two lines: «Խիպիլիկ չկա։» and «Կան մկաններ, որոնք մի քիչ ուշ են միանում» (the second on the yellow highlighter, 52 px so it fits the width). Last frame holds still. After the end card starts (T.end_card + 0.2) the room crossfades back to frame 0: the open eyes, the title, the shadow.",
+   "start": 124.855,
+   "end": 135.013,
+   "words": [
+    {
+     "w": "Եթե",
+     "start": 124.875,
+     "end": 125.075
+    },
+    {
+     "w": "մի",
+     "start": 125.115,
+     "end": 125.176
+    },
+    {
+     "w": "գիշեր",
+     "start": 125.236,
+     "end": 125.556
+    },
+    {
+     "w": "արթնանալիս",
+     "start": 125.596,
+     "end": 126.157
+    },
+    {
+     "w": "մի",
+     "start": 126.318,
+     "end": 126.398
+    },
+    {
+     "w": "պահ",
+     "start": 126.518,
+     "end": 126.718
+    },
+    {
+     "w": "չկարողանաս",
+     "start": 126.798,
+     "end": 127.44
+    },
+    {
+     "w": "շարժվել,",
+     "start": 127.5,
+     "end": 128.021
+    },
+    {
+     "w": "դա",
+     "start": 128.521,
+     "end": 128.602
+    },
+    {
+     "w": "կարող",
+     "start": 128.682,
+     "end": 128.982
+    },
+    {
+     "w": "է",
+     "start": 129.022,
+     "end": 129.042
+    },
+    {
+     "w": "քնի",
+     "start": 129.243,
+     "end": 129.523
+    },
+    {
+     "w": "կաթված",
+     "start": 129.603,
+     "end": 130.044
+    },
+    {
+     "w": "լինել։",
+     "start": 130.104,
+     "end": 130.365
+    },
+    {
+     "w": "Խիպիլիկ",
+     "start": 130.966,
+     "end": 131.427
+    },
+    {
+     "w": "չկա։",
+     "start": 131.487,
+     "end": 131.707
+    },
+    {
+     "w": "Կան",
+     "start": 132.228,
+     "end": 132.428
+    },
+    {
+     "w": "մկաններ,",
+     "start": 132.629,
+     "end": 133.23
+    },
+    {
+     "w": "որոնք",
+     "start": 133.43,
+     "end": 133.671
+    },
+    {
+     "w": "մի",
+     "start": 133.731,
+     "end": 133.791
+    },
+    {
+     "w": "քիչ",
+     "start": 133.831,
+     "end": 134.071
+    },
+    {
+     "w": "ուշ",
+     "start": 134.252,
+     "end": 134.432
+    },
+    {
+     "w": "են",
+     "start": 134.472,
+     "end": 134.552
+    },
+    {
+     "w": "միանում։",
+     "start": 134.612,
+     "end": 134.953
+    }
+   ],
+   "pages": [
+    {
+     "text": "Եթե մի գիշեր արթնանալիս",
+     "start": 124.875,
+     "end": 126.157,
+     "words": [
+      {
+       "w": "Եթե",
+       "start": 124.875,
+       "end": 125.075
+      },
+      {
+       "w": "մի",
+       "start": 125.115,
+       "end": 125.176
+      },
+      {
+       "w": "գիշեր",
+       "start": 125.236,
+       "end": 125.556
+      },
+      {
+       "w": "արթնանալիս",
+       "start": 125.596,
+       "end": 126.157
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մի պահ չկարողանաս",
+     "start": 126.318,
+     "end": 127.44,
+     "words": [
+      {
+       "w": "մի",
+       "start": 126.318,
+       "end": 126.398
+      },
+      {
+       "w": "պահ",
+       "start": 126.518,
+       "end": 126.718
+      },
+      {
+       "w": "չկարողանաս",
+       "start": 126.798,
+       "end": 127.44
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "շարժվել, դա կարող է",
+     "start": 127.5,
+     "end": 129.042,
+     "words": [
+      {
+       "w": "շարժվել,",
+       "start": 127.5,
+       "end": 128.021
+      },
+      {
+       "w": "դա",
+       "start": 128.521,
+       "end": 128.602
+      },
+      {
+       "w": "կարող",
+       "start": 128.682,
+       "end": 128.982
+      },
+      {
+       "w": "է",
+       "start": 129.022,
+       "end": 129.042
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "քնի կաթված լինել։",
+     "start": 129.243,
+     "end": 130.365,
+     "words": [
+      {
+       "w": "քնի",
+       "start": 129.243,
+       "end": 129.523
+      },
+      {
+       "w": "կաթված",
+       "start": 129.603,
+       "end": 130.044
+      },
+      {
+       "w": "լինել։",
+       "start": 130.104,
+       "end": 130.365
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Խիպիլիկ չկա։",
+     "start": 130.966,
+     "end": 131.707,
+     "words": [
+      {
+       "w": "Խիպիլիկ",
+       "start": 130.966,
+       "end": 131.427
+      },
+      {
+       "w": "չկա։",
+       "start": 131.487,
+       "end": 131.707
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Կան մկաններ,",
+     "start": 132.228,
+     "end": 133.23,
+     "words": [
+      {
+       "w": "Կան",
+       "start": 132.228,
+       "end": 132.428
+      },
+      {
+       "w": "մկաններ,",
+       "start": 132.629,
+       "end": 133.23
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որոնք մի քիչ ուշ են միանում։",
+     "start": 133.43,
+     "end": 134.953,
+     "words": [
+      {
+       "w": "որոնք",
+       "start": 133.43,
+       "end": 133.671
+      },
+      {
+       "w": "մի",
+       "start": 133.731,
+       "end": 133.791
+      },
+      {
+       "w": "քիչ",
+       "start": 133.831,
+       "end": 134.071
+      },
+      {
+       "w": "ուշ",
+       "start": 134.252,
+       "end": 134.432
+      },
+      {
+       "w": "են",
+       "start": 134.472,
+       "end": 134.552
+      },
+      {
+       "w": "միանում։",
+       "start": 134.612,
+       "end": 134.953
+      }
+     ],
+     "size": 80
+    }
+   ]
+  }
+ ],
+ "duration": 135.133,
+ "warnings": {
+  "short_pages": []
+ },
+ "build": {
+  "id": "20261207-153904-f70735a7",
+  "script_sha": "bbdf3dd08e03358e017c0b6ee70cc2d89207b941c199ebf19bf6ec04999450fb",
+  "manifest_sha": "925e6a723986d804c0095cfe2ed3309030266603c10812b90625a7546885474c",
+  "audio_sha": "f70735a734775fa44dadf7e7ce3ea25477505e6707a22dc2d0bf00ce7993ede0",
+  "loudness": {
+   "target_lufs": -17.0,
+   "limit_dbfs": -1.0,
+   "gains_db": {
+    "hook": 4.6,
+    "khipilik": 1.3,
+    "switch": -0.1,
+    "mismatch": 2.0,
+    "presence": -1.1,
+    "numbers": 1.3,
+    "doctor": 0.1,
+    "long_pointer": 0.8,
+    "takeaway": 1.8
+   }
+  },
+  "aligned": {
+   "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
+   "at": "2026-12-07T15:40:12"
+  }
+ }
+}
