@@ -213,7 +213,7 @@ const GROUPS: G[] = [
   { keys: ["finish"], render: () => <Finish m={{ apart: at("finish", "քանդում"), gone: at("finish", "անհետանում") }} /> },
   { keys: ["why"], render: () => <Why m={{ done: at("why", "Ավարտած"), part: at("why", "մասը"), yours: at("why", "այլ", 1) }} /> },
   { keys: ["trap"], render: () => <Trap m={{ biz: at("trap", "բիզնես"), code: at("trap", "կոդում"), fence: at("trap", "ցանկապատում"), notMeasured: at("trap", "չափված") }} /> },
-  { keys: ["takeaway"], render: () => <Takeaway m={{ ask: at("takeaway", "հարցրու"), pay: at("takeaway", "վճարեր") }} /> },
+  { keys: ["takeaway"], render: () => <Takeaway m={{ ask: at("takeaway", "հարցրու"), pay: at("takeaway", "կվճարեր") }} /> },
 ];
 
 export const IkeaEffect: React.FC = () => (
