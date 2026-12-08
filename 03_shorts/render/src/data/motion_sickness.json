@@ -6,7 +6,7 @@
  "narrator": "gemini-tts",
  "voice": "Sadaltager",
  "model": "gemini-3.8-flash-tts",
- "audio": "narration_20261207-145321-8b05908f.wav",
+ "audio": "narration_20261208-015645-2e2e8512.wav",
  "beats": [
   {
    "key": "hook",
@@ -288,331 +288,341 @@
   },
   {
    "key": "eyes",
-   "text": "Գնում ես Սևան։ Նստած ես հետևի նստարանին ու նայում ես հեռախոսիդ։ Աչքերդ տեսնում են անշարժ էկրան ու անշարժ նստարան և ուղեղիդ հայտնում են՝ տեղում ենք։",
+   "text": "Գնում ես Սևան։ Նստած ես հետևի նստարանին ու նայում ես հեռախոսիդ։ Աչքերդ տեսնում են անշարժ էկրան ու անշարժ նստարան և ուղեղիդ հայտնում են՝ մենք անշարժ ենք։",
    "visual": "First frame: the car on the road, the thought bubble fading out, the face back to skin colour (the story restarts from the beginning of the trip). On «Սևան» a road sign (white card, ink arrow, the word «Սևան») slides past from right to left and a flat strip of lake (mint, with three white wave ticks) opens behind the hills. On «հետևի նստարանին» camera pushes in on the rear window (frame scale 1 -> 0.5 in 0.6 s, sfx whoosh mid): the passenger now fills the middle of the frame (head about 170 px), the seat back in front of them, the phone (ink card 90 x 150 with a white screen and three grey text lines) in both hands; outside the window the hills keep sliding. On «Աչքերդ» the pupils drop to the phone and two teal dashed sight lines run from the eyes to the screen. On «անշարժ էկրան» the phone gets a teal outline and a small teal pin (a drawing pin: it does not move); on «անշարժ նստարան» the seat back gets the same outline and pin. The sliding hills in the window dim to 35% (the eyes do not look there). On «տեղում ենք» a teal speech chip pops up from the eyes to the top left (x 90-470, y 420-520): a drawn eye icon and the words «տեղում ենք». Teal is the colour of what the eyes report in this video.",
    "start": 7.957,
-   "end": 18.579,
+   "end": 19.181,
    "words": [
     {
      "w": "Գնում",
-     "start": 8.037,
-     "end": 8.258
+     "start": 8.077,
+     "end": 8.338
     },
     {
      "w": "ես",
-     "start": 8.298,
-     "end": 8.398
+     "start": 8.378,
+     "end": 8.498
     },
     {
      "w": "Սևան։",
-     "start": 8.478,
-     "end": 8.779
+     "start": 8.618,
+     "end": 8.939
     },
     {
      "w": "Նստած",
-     "start": 9.4,
-     "end": 9.741
+     "start": 9.621,
+     "end": 9.941
     },
     {
      "w": "ես",
-     "start": 9.781,
-     "end": 9.881
+     "start": 9.981,
+     "end": 10.062
     },
     {
      "w": "հետևի",
-     "start": 9.921,
-     "end": 10.242
+     "start": 10.122,
+     "end": 10.402
     },
     {
      "w": "նստարանին",
-     "start": 10.302,
-     "end": 10.903
+     "start": 10.462,
+     "end": 11.064
     },
     {
      "w": "ու",
-     "start": 11.003,
-     "end": 11.023
+     "start": 11.224,
+     "end": 11.244
     },
     {
      "w": "նայում",
-     "start": 11.104,
-     "end": 11.384
+     "start": 11.364,
+     "end": 11.685
     },
     {
      "w": "ես",
-     "start": 11.424,
-     "end": 11.524
+     "start": 11.725,
+     "end": 11.825
     },
     {
      "w": "հեռախոսիդ։",
-     "start": 11.564,
-     "end": 12.166
+     "start": 11.865,
+     "end": 12.467
     },
     {
      "w": "Աչքերդ",
-     "start": 12.967,
-     "end": 13.348
+     "start": 13.128,
+     "end": 13.489
     },
     {
      "w": "տեսնում",
-     "start": 13.368,
-     "end": 13.709
+     "start": 13.529,
+     "end": 13.87
     },
     {
      "w": "են",
-     "start": 13.729,
-     "end": 13.829
+     "start": 13.91,
+     "end": 13.99
     },
     {
      "w": "անշարժ",
-     "start": 13.989,
-     "end": 14.43
+     "start": 14.15,
+     "end": 14.611
     },
     {
      "w": "էկրան",
-     "start": 14.45,
-     "end": 14.751
+     "start": 14.631,
+     "end": 15.012
     },
     {
      "w": "ու",
-     "start": 14.831,
-     "end": 14.851
+     "start": 15.172,
+     "end": 15.192
     },
     {
      "w": "անշարժ",
-     "start": 14.911,
-     "end": 15.352
+     "start": 15.373,
+     "end": 15.794
     },
     {
      "w": "նստարան",
-     "start": 15.412,
-     "end": 15.833
+     "start": 15.834,
+     "end": 16.255
     },
     {
      "w": "և",
-     "start": 16.475,
-     "end": 16.555
+     "start": 16.896,
+     "end": 17.016
     },
     {
      "w": "ուղեղիդ",
-     "start": 16.615,
-     "end": 16.956
+     "start": 17.016,
+     "end": 17.317
     },
     {
      "w": "հայտնում",
-     "start": 16.996,
-     "end": 17.336
+     "start": 17.357,
+     "end": 17.678
     },
     {
      "w": "են՝",
-     "start": 17.356,
-     "end": 17.437
+     "start": 17.698,
+     "end": 17.778
     },
     {
-     "w": "տեղում",
-     "start": 17.998,
-     "end": 18.318
+     "w": "մենք",
+     "start": 18.079,
+     "end": 18.299
+    },
+    {
+     "w": "անշարժ",
+     "start": 18.5,
+     "end": 18.92
     },
     {
      "w": "ենք։",
-     "start": 18.339,
-     "end": 18.499
+     "start": 18.94,
+     "end": 19.061
     }
    ],
    "pages": [
     {
      "text": "Գնում ես Սևան։",
-     "start": 8.037,
-     "end": 8.779,
+     "start": 8.077,
+     "end": 8.939,
      "words": [
       {
        "w": "Գնում",
-       "start": 8.037,
-       "end": 8.258
+       "start": 8.077,
+       "end": 8.338
       },
       {
        "w": "ես",
-       "start": 8.298,
-       "end": 8.398
+       "start": 8.378,
+       "end": 8.498
       },
       {
        "w": "Սևան։",
-       "start": 8.478,
-       "end": 8.779
+       "start": 8.618,
+       "end": 8.939
       }
      ],
      "size": 80
     },
     {
      "text": "Նստած ես հետևի",
-     "start": 9.4,
-     "end": 10.242,
+     "start": 9.621,
+     "end": 10.402,
      "words": [
       {
        "w": "Նստած",
-       "start": 9.4,
-       "end": 9.741
+       "start": 9.621,
+       "end": 9.941
       },
       {
        "w": "ես",
-       "start": 9.781,
-       "end": 9.881
+       "start": 9.981,
+       "end": 10.062
       },
       {
        "w": "հետևի",
-       "start": 9.921,
-       "end": 10.242
+       "start": 10.122,
+       "end": 10.402
       }
      ],
      "size": 80
     },
     {
      "text": "նստարանին ու նայում ես",
-     "start": 10.302,
-     "end": 11.524,
+     "start": 10.462,
+     "end": 11.825,
      "words": [
       {
        "w": "նստարանին",
-       "start": 10.302,
-       "end": 10.903
+       "start": 10.462,
+       "end": 11.064
       },
       {
        "w": "ու",
-       "start": 11.003,
-       "end": 11.023
+       "start": 11.224,
+       "end": 11.244
       },
       {
        "w": "նայում",
-       "start": 11.104,
-       "end": 11.384
+       "start": 11.364,
+       "end": 11.685
       },
       {
        "w": "ես",
-       "start": 11.424,
-       "end": 11.524
+       "start": 11.725,
+       "end": 11.825
       }
      ],
      "size": 80
     },
     {
      "text": "հեռախոսիդ։",
-     "start": 11.564,
-     "end": 12.166,
+     "start": 11.865,
+     "end": 12.467,
      "words": [
       {
        "w": "հեռախոսիդ։",
-       "start": 11.564,
-       "end": 12.166
+       "start": 11.865,
+       "end": 12.467
       }
      ],
      "size": 80
     },
     {
      "text": "Աչքերդ տեսնում են անշարժ",
-     "start": 12.967,
-     "end": 14.43,
+     "start": 13.128,
+     "end": 14.611,
      "words": [
       {
        "w": "Աչքերդ",
-       "start": 12.967,
-       "end": 13.348
+       "start": 13.128,
+       "end": 13.489
       },
       {
        "w": "տեսնում",
-       "start": 13.368,
-       "end": 13.709
+       "start": 13.529,
+       "end": 13.87
       },
       {
        "w": "են",
-       "start": 13.729,
-       "end": 13.829
+       "start": 13.91,
+       "end": 13.99
       },
       {
        "w": "անշարժ",
-       "start": 13.989,
-       "end": 14.43
+       "start": 14.15,
+       "end": 14.611
       }
      ],
      "size": 80
     },
     {
      "text": "էկրան ու անշարժ",
-     "start": 14.45,
-     "end": 15.352,
+     "start": 14.631,
+     "end": 15.794,
      "words": [
       {
        "w": "էկրան",
-       "start": 14.45,
-       "end": 14.751
+       "start": 14.631,
+       "end": 15.012
       },
       {
        "w": "ու",
-       "start": 14.831,
-       "end": 14.851
+       "start": 15.172,
+       "end": 15.192
       },
       {
        "w": "անշարժ",
-       "start": 14.911,
-       "end": 15.352
+       "start": 15.373,
+       "end": 15.794
       }
      ],
      "size": 80
     },
     {
      "text": "նստարան և ուղեղիդ",
-     "start": 15.412,
-     "end": 16.956,
+     "start": 15.834,
+     "end": 17.317,
      "words": [
       {
        "w": "նստարան",
-       "start": 15.412,
-       "end": 15.833
+       "start": 15.834,
+       "end": 16.255
       },
       {
        "w": "և",
-       "start": 16.475,
-       "end": 16.555
+       "start": 16.896,
+       "end": 17.016
       },
       {
        "w": "ուղեղիդ",
-       "start": 16.615,
-       "end": 16.956
+       "start": 17.016,
+       "end": 17.317
       }
      ],
      "size": 80
     },
     {
      "text": "հայտնում են՝",
-     "start": 16.996,
-     "end": 17.437,
+     "start": 17.357,
+     "end": 17.778,
      "words": [
       {
        "w": "հայտնում",
-       "start": 16.996,
-       "end": 17.336
+       "start": 17.357,
+       "end": 17.678
       },
       {
        "w": "են՝",
-       "start": 17.356,
-       "end": 17.437
+       "start": 17.698,
+       "end": 17.778
       }
      ],
      "size": 80
     },
     {
-     "text": "տեղում ենք։",
-     "start": 17.998,
-     "end": 18.499,
+     "text": "մենք անշարժ ենք։",
+     "start": 18.079,
+     "end": 19.061,
      "words": [
       {
-       "w": "տեղում",
-       "start": 17.998,
-       "end": 18.318
+       "w": "մենք",
+       "start": 18.079,
+       "end": 18.299
+      },
+      {
+       "w": "անշարժ",
+       "start": 18.5,
+       "end": 18.92
       },
       {
        "w": "ենք։",
-       "start": 18.339,
-       "end": 18.499
+       "start": 18.94,
+       "end": 19.061
       }
      ],
      "size": 80
@@ -623,235 +633,235 @@
    "key": "ear",
    "text": "Իսկ ներքին ականջդ զգում է ամեն շրջադարձ, ամեն արգելակում ու ամեն փոս։ Այն հայտնում է հակառակը՝ շարժվում ենք։",
    "visual": "First frame: the close view of the passenger with the teal chip «տեղում ենք». On «ներքին ականջդ» a round lens (white disc, radius 190, ink rim, centre (790, 700)) opens beside the head with a thin line to the ear; inside it the inner ear drawn in ink with a yellow fluid fill: three loops (the canals) on a small sac that holds five pebbles on a cushion. Yellow is the colour of what the inner ear reports. Three events, one on each word, each sends a yellow pulse along a nerve line from the lens into the head (sfx pluck1, pluck2, pluck3, rising): on «շրջադարձ» the whole close-up leans 7 degrees (the car turns) and the fluid in the loops swings the other way; on «արգելակում» the passenger and the phone tip forward 20 px and the pebbles slide forward on their cushion; on «փոս» everything hops 16 px and lands, the pebbles jump. The organ answers changes of motion only (a turn, a braking, a jolt): between the three events, while the car drives straight at a steady speed, the fluid and the pebbles rest. The phone and its pin stay locked to the hands the whole time: the eyes still see nothing move. On «հակառակը» the yellow pulses gather above the head; on «շարժվում ենք» a yellow speech chip pops to the top right (x 610-1000, y 420-520): the snail-shaped ear icon and the words «շարժվում ենք» (no word about speed: the inner ear does not measure it). The two chips now face each other over the head, teal against yellow, and jitter toward each other like two people talking at once.",
-   "start": 18.699,
-   "end": 26.41,
+   "start": 19.301,
+   "end": 27.013,
    "words": [
     {
      "w": "Իսկ",
-     "start": 18.719,
-     "end": 18.859
+     "start": 19.321,
+     "end": 19.461
     },
     {
      "w": "ներքին",
-     "start": 18.899,
-     "end": 19.22
+     "start": 19.501,
+     "end": 19.822
     },
     {
      "w": "ականջդ",
-     "start": 19.28,
-     "end": 19.7
+     "start": 19.882,
+     "end": 20.303
     },
     {
      "w": "զգում",
-     "start": 19.72,
-     "end": 19.941
+     "start": 20.323,
+     "end": 20.543
     },
     {
      "w": "է",
-     "start": 19.981,
-     "end": 20.001
+     "start": 20.583,
+     "end": 20.603
     },
     {
      "w": "ամեն",
-     "start": 20.141,
-     "end": 20.421
+     "start": 20.743,
+     "end": 21.024
     },
     {
      "w": "շրջադարձ,",
-     "start": 20.502,
-     "end": 21.203
+     "start": 21.104,
+     "end": 21.805
     },
     {
      "w": "ամեն",
-     "start": 21.403,
-     "end": 21.643
+     "start": 22.005,
+     "end": 22.246
     },
     {
      "w": "արգելակում",
-     "start": 21.723,
-     "end": 22.244
+     "start": 22.326,
+     "end": 22.847
     },
     {
      "w": "ու",
-     "start": 22.565,
-     "end": 22.585
+     "start": 23.167,
+     "end": 23.187
     },
     {
      "w": "ամեն",
-     "start": 22.665,
-     "end": 22.945
+     "start": 23.267,
+     "end": 23.548
     },
     {
      "w": "փոս։",
-     "start": 22.985,
-     "end": 23.225
+     "start": 23.608,
+     "end": 23.828
     },
     {
      "w": "Այն",
-     "start": 24.047,
-     "end": 24.187
+     "start": 24.649,
+     "end": 24.79
     },
     {
      "w": "հայտնում",
-     "start": 24.227,
-     "end": 24.527
+     "start": 24.83,
+     "end": 25.15
     },
     {
      "w": "է",
-     "start": 24.567,
-     "end": 24.587
+     "start": 25.17,
+     "end": 25.19
     },
     {
      "w": "հակառակը՝",
-     "start": 24.627,
-     "end": 25.148
+     "start": 25.23,
+     "end": 25.751
     },
     {
      "w": "շարժվում",
-     "start": 25.549,
-     "end": 26.07
+     "start": 26.152,
+     "end": 26.672
     },
     {
      "w": "ենք։",
-     "start": 26.11,
-     "end": 26.27
+     "start": 26.713,
+     "end": 26.873
     }
    ],
    "pages": [
     {
      "text": "Իսկ ներքին ականջդ զգում է",
-     "start": 18.719,
-     "end": 20.001,
+     "start": 19.321,
+     "end": 20.603,
      "words": [
       {
        "w": "Իսկ",
-       "start": 18.719,
-       "end": 18.859
+       "start": 19.321,
+       "end": 19.461
       },
       {
        "w": "ներքին",
-       "start": 18.899,
-       "end": 19.22
+       "start": 19.501,
+       "end": 19.822
       },
       {
        "w": "ականջդ",
-       "start": 19.28,
-       "end": 19.7
+       "start": 19.882,
+       "end": 20.303
       },
       {
        "w": "զգում",
-       "start": 19.72,
-       "end": 19.941
+       "start": 20.323,
+       "end": 20.543
       },
       {
        "w": "է",
-       "start": 19.981,
-       "end": 20.001
+       "start": 20.583,
+       "end": 20.603
       }
      ],
      "size": 80
     },
     {
      "text": "ամեն շրջադարձ,",
-     "start": 20.141,
-     "end": 21.203,
+     "start": 20.743,
+     "end": 21.805,
      "words": [
       {
        "w": "ամեն",
-       "start": 20.141,
-       "end": 20.421
+       "start": 20.743,
+       "end": 21.024
       },
       {
        "w": "շրջադարձ,",
-       "start": 20.502,
-       "end": 21.203
+       "start": 21.104,
+       "end": 21.805
       }
      ],
      "size": 80
     },
     {
      "text": "ամեն արգելակում",
-     "start": 21.403,
-     "end": 22.244,
+     "start": 22.005,
+     "end": 22.847,
      "words": [
       {
        "w": "ամեն",
-       "start": 21.403,
-       "end": 21.643
+       "start": 22.005,
+       "end": 22.246
       },
       {
        "w": "արգելակում",
-       "start": 21.723,
-       "end": 22.244
+       "start": 22.326,
+       "end": 22.847
       }
      ],
      "size": 80
     },
     {
      "text": "ու ամեն փոս։",
-     "start": 22.565,
-     "end": 23.225,
+     "start": 23.167,
+     "end": 23.828,
      "words": [
       {
        "w": "ու",
-       "start": 22.565,
-       "end": 22.585
+       "start": 23.167,
+       "end": 23.187
       },
       {
        "w": "ամեն",
-       "start": 22.665,
-       "end": 22.945
+       "start": 23.267,
+       "end": 23.548
       },
       {
        "w": "փոս։",
-       "start": 22.985,
-       "end": 23.225
+       "start": 23.608,
+       "end": 23.828
       }
      ],
      "size": 80
     },
     {
      "text": "Այն հայտնում է հակառակը՝",
-     "start": 24.047,
-     "end": 25.148,
+     "start": 24.649,
+     "end": 25.751,
      "words": [
       {
        "w": "Այն",
-       "start": 24.047,
-       "end": 24.187
+       "start": 24.649,
+       "end": 24.79
       },
       {
        "w": "հայտնում",
-       "start": 24.227,
-       "end": 24.527
+       "start": 24.83,
+       "end": 25.15
       },
       {
        "w": "է",
-       "start": 24.567,
-       "end": 24.587
+       "start": 25.17,
+       "end": 25.19
       },
       {
        "w": "հակառակը՝",
-       "start": 24.627,
-       "end": 25.148
+       "start": 25.23,
+       "end": 25.751
       }
      ],
      "size": 80
     },
     {
      "text": "շարժվում ենք։",
-     "start": 25.549,
-     "end": 26.27,
+     "start": 26.152,
+     "end": 26.873,
      "words": [
       {
        "w": "շարժվում",
-       "start": 25.549,
-       "end": 26.07
+       "start": 26.152,
+       "end": 26.672
       },
       {
        "w": "ենք։",
-       "start": 26.11,
-       "end": 26.27
+       "start": 26.713,
+       "end": 26.873
       }
      ],
      "size": 80
@@ -860,512 +870,568 @@
   },
   {
    "key": "poison",
-   "text": "Երկու զգայարան իրար հակասում են։ Ամենաընդունված բացատրությամբ՝ սրտխառնոցն այս հակասությունից է։ Իսկ թե ինչու հենց սրտխառնոց, մի հայտնի վարկած ասում է՝ բնության մեջ զգայարաններն այդպես կարող էր խառնել կերած թույնը, և ուղեղի հին համակարգերը փորձում են այն դուրս հանել։",
+   "text": "Երկու զգայարան իրար հակասում են։ Ամենաընդունված բացատրությամբ՝ սրտխառնոցն այս հակասությունից է։ Իսկ թե ինչու հենց սրտխառնոց, մի հայտնի վարկած ասում է՝ բնության մեջ զգայարաններն այդպես կարող էր խառնել միայն կերած թույնը, և ուղեղի հին համակարգերը մի լուծում ունեն՝ արագ այն օրգանիզմից դուրս հանել։",
    "screen_small": "CDC, 2026 · վարկած՝ Treisman, 1977 · Դին Բըրնեթ, «Ապուշ ուղեղը»",
    "visual": "First frame: the two chips arguing over the passenger's head. On «հակասում են» camera pushes into the head between the chips (frame scale 0.5 -> 0.2, sfx whoosh mid) and at the peak match-cuts to the control room: a round cream room (porthole-shaped card, x 90-990, y 400-1150). The brain character (pink, 300 px wide, feet at y 1100, x 540) stands at a desk with two screens: the left one teal with the eye icon and «տեղում ենք», the right one yellow with the ear icon and «շարժվում ենք». The brain's eyes go left, right, left; the screens flash in turn. On «Ամենաընդունված բացատրությամբ» a plain ink label lands over the two screens, «զգայարանների հակասություն», with a small teal check mark (this part is the leading explanation), and the source line shows at y 352. On «ինչու հենց սրտխառնոց» a pink question mark pops over the brain's head. On «մի հայտնի վարկած» a dusty drawer slides out under the desk (a cobweb in its corner) and an old book rises from it, title on the cover «հին կանոններ», with a mint chip «վարկած» on the cover from the moment it appears; the brain blows the dust off and the book opens to its only page: the eye icon and the ear icon with a 'not equal' sign drawn between them (two bars and a slash, drawn, not typed), an arrow, a flask with a skull and a question mark. On «կերած թույնը» a dashed memory bubble opens at the top left: a hand picks three berries from a bush, eats them, and the eye and ear icons beside it spin dizzy (tag «վարկած · նկարազարդում» under the bubble); the flask lifts off the page to the middle of the frame (220 px) with the word «թո՞ւյն» under it, the question mark part of the word, and the mint chip «վարկած» stuck to its neck (sfx thud). On «դուրս հանել» the brain reaches for a pink lever on the wall, label «դուրս հանել», and pulls it halfway; a pink alarm lamp over the desk starts to turn. Camera pulls back out of the head (0.2 -> 0.5, sfx whoosh mid) to the passenger in the car: green face, cheeks puffed, one hand over the mouth, the phone forgotten on the knee. Pink is the brain and its alarm in this video; mint marks everything that is only a hypothesis.",
-   "start": 26.53,
-   "end": 43.013,
+   "start": 27.133,
+   "end": 48.629,
    "words": [
     {
      "w": "Երկու",
-     "start": 26.59,
-     "end": 26.87
+     "start": 27.173,
+     "end": 27.513
     },
     {
      "w": "զգայարան",
-     "start": 26.911,
-     "end": 27.371
+     "start": 27.593,
+     "end": 28.134
     },
     {
      "w": "իրար",
-     "start": 27.591,
-     "end": 27.772
+     "start": 28.314,
+     "end": 28.574
     },
     {
      "w": "հակասում",
-     "start": 27.832,
-     "end": 28.272
+     "start": 28.634,
+     "end": 29.134
     },
     {
      "w": "են։",
-     "start": 28.292,
-     "end": 28.373
+     "start": 29.155,
+     "end": 29.255
     },
     {
      "w": "Ամենաընդունված",
-     "start": 28.853,
-     "end": 29.574
+     "start": 30.135,
+     "end": 30.976
     },
     {
      "w": "բացատրությամբ՝",
-     "start": 29.614,
-     "end": 30.255
+     "start": 31.036,
+     "end": 31.676
     },
     {
      "w": "սրտխառնոցն",
-     "start": 30.576,
-     "end": 31.297
+     "start": 32.077,
+     "end": 32.837
     },
     {
      "w": "այս",
-     "start": 31.317,
-     "end": 31.457
+     "start": 32.877,
+     "end": 33.017
     },
     {
      "w": "հակասությունից",
-     "start": 31.517,
-     "end": 32.218
+     "start": 33.077,
+     "end": 33.918
     },
     {
      "w": "է։",
-     "start": 32.278,
-     "end": 32.298
+     "start": 33.998,
+     "end": 34.018
     },
     {
      "w": "Իսկ",
-     "start": 32.739,
-     "end": 32.859
+     "start": 34.959,
+     "end": 35.139
     },
     {
      "w": "թե",
-     "start": 32.899,
-     "end": 32.979
+     "start": 35.199,
+     "end": 35.299
     },
     {
      "w": "ինչու",
-     "start": 33.159,
-     "end": 33.46
+     "start": 35.479,
+     "end": 35.739
     },
     {
      "w": "հենց",
-     "start": 33.56,
-     "end": 33.76
+     "start": 35.819,
+     "end": 36.02
     },
     {
      "w": "սրտխառնոց,",
-     "start": 33.84,
-     "end": 34.381
+     "start": 36.1,
+     "end": 36.72
     },
     {
      "w": "մի",
-     "start": 34.701,
-     "end": 34.761
+     "start": 37.16,
+     "end": 37.221
     },
     {
      "w": "հայտնի",
-     "start": 34.862,
-     "end": 35.162
+     "start": 37.281,
+     "end": 37.521
     },
     {
      "w": "վարկած",
-     "start": 35.222,
-     "end": 35.543
+     "start": 37.561,
+     "end": 37.881
     },
     {
      "w": "ասում",
-     "start": 35.583,
-     "end": 35.803
+     "start": 37.921,
+     "end": 38.161
     },
     {
      "w": "է՝",
-     "start": 35.843,
-     "end": 35.863
+     "start": 38.181,
+     "end": 38.201
     },
     {
      "w": "բնության",
-     "start": 36.224,
-     "end": 36.624
+     "start": 38.622,
+     "end": 39.022
     },
     {
      "w": "մեջ",
-     "start": 36.664,
-     "end": 36.824
+     "start": 39.082,
+     "end": 39.242
     },
     {
      "w": "զգայարաններն",
-     "start": 37.005,
-     "end": 37.585
+     "start": 39.402,
+     "end": 40.103
     },
     {
      "w": "այդպես",
-     "start": 37.605,
-     "end": 37.866
+     "start": 40.143,
+     "end": 40.443
     },
     {
      "w": "կարող",
-     "start": 37.906,
-     "end": 38.146
+     "start": 40.503,
+     "end": 40.763
     },
     {
      "w": "էր",
-     "start": 38.146,
-     "end": 38.226
+     "start": 40.763,
+     "end": 40.843
     },
     {
      "w": "խառնել",
-     "start": 38.266,
-     "end": 38.607
+     "start": 40.883,
+     "end": 41.324
+    },
+    {
+     "w": "միայն",
+     "start": 41.404,
+     "end": 41.724
     },
     {
      "w": "կերած",
-     "start": 38.667,
-     "end": 38.967
+     "start": 41.784,
+     "end": 42.144
     },
     {
      "w": "թույնը,",
-     "start": 39.067,
-     "end": 39.408
+     "start": 42.244,
+     "end": 42.665
     },
     {
      "w": "և",
-     "start": 39.829,
-     "end": 39.909
+     "start": 43.465,
+     "end": 43.565
     },
     {
      "w": "ուղեղի",
-     "start": 40.229,
-     "end": 40.51
+     "start": 43.685,
+     "end": 43.986
     },
     {
      "w": "հին",
-     "start": 40.61,
-     "end": 40.79
+     "start": 44.066,
+     "end": 44.246
     },
     {
      "w": "համակարգերը",
-     "start": 40.85,
-     "end": 41.431
+     "start": 44.306,
+     "end": 44.906
     },
     {
-     "w": "փորձում",
-     "start": 41.471,
-     "end": 41.811
+     "w": "մի",
+     "start": 45.186,
+     "end": 45.266
     },
     {
-     "w": "են",
-     "start": 41.831,
-     "end": 41.911
+     "w": "լուծում",
+     "start": 45.327,
+     "end": 45.647
+    },
+    {
+     "w": "ունեն՝",
+     "start": 45.707,
+     "end": 45.927
+    },
+    {
+     "w": "արագ",
+     "start": 46.367,
+     "end": 46.688
     },
     {
      "w": "այն",
-     "start": 42.032,
-     "end": 42.192
+     "start": 46.848,
+     "end": 47.008
+    },
+    {
+     "w": "օրգանիզմից",
+     "start": 47.128,
+     "end": 47.728
     },
     {
      "w": "դուրս",
-     "start": 42.432,
-     "end": 42.652
+     "start": 47.928,
+     "end": 48.189
     },
     {
      "w": "հանել։",
-     "start": 42.713,
-     "end": 42.953
+     "start": 48.249,
+     "end": 48.509
     }
    ],
    "pages": [
     {
      "text": "Երկու զգայարան իրար",
-     "start": 26.59,
-     "end": 27.772,
+     "start": 27.173,
+     "end": 28.574,
      "words": [
       {
        "w": "Երկու",
-       "start": 26.59,
-       "end": 26.87
+       "start": 27.173,
+       "end": 27.513
       },
       {
        "w": "զգայարան",
-       "start": 26.911,
-       "end": 27.371
+       "start": 27.593,
+       "end": 28.134
       },
       {
        "w": "իրար",
-       "start": 27.591,
-       "end": 27.772
+       "start": 28.314,
+       "end": 28.574
       }
      ],
      "size": 80
     },
     {
      "text": "հակասում են։",
-     "start": 27.832,
-     "end": 28.373,
+     "start": 28.634,
+     "end": 29.255,
      "words": [
       {
        "w": "հակասում",
-       "start": 27.832,
-       "end": 28.272
+       "start": 28.634,
+       "end": 29.134
       },
       {
        "w": "են։",
-       "start": 28.292,
-       "end": 28.373
+       "start": 29.155,
+       "end": 29.255
       }
      ],
      "size": 80
     },
     {
      "text": "Ամենաընդունված",
-     "start": 28.853,
-     "end": 29.574,
+     "start": 30.135,
+     "end": 30.976,
      "words": [
       {
        "w": "Ամենաընդունված",
-       "start": 28.853,
-       "end": 29.574
+       "start": 30.135,
+       "end": 30.976
       }
      ],
      "size": 74
     },
     {
      "text": "բացատրությամբ՝",
-     "start": 29.614,
-     "end": 30.255,
+     "start": 31.036,
+     "end": 31.676,
      "words": [
       {
        "w": "բացատրությամբ՝",
-       "start": 29.614,
-       "end": 30.255
+       "start": 31.036,
+       "end": 31.676
       }
      ],
      "size": 76
     },
     {
      "text": "սրտխառնոցն այս",
-     "start": 30.576,
-     "end": 31.457,
+     "start": 32.077,
+     "end": 33.017,
      "words": [
       {
        "w": "սրտխառնոցն",
-       "start": 30.576,
-       "end": 31.297
+       "start": 32.077,
+       "end": 32.837
       },
       {
        "w": "այս",
-       "start": 31.317,
-       "end": 31.457
+       "start": 32.877,
+       "end": 33.017
       }
      ],
      "size": 80
     },
     {
      "text": "հակասությունից է։",
-     "start": 31.517,
-     "end": 32.298,
+     "start": 33.077,
+     "end": 34.018,
      "words": [
       {
        "w": "հակասությունից",
-       "start": 31.517,
-       "end": 32.218
+       "start": 33.077,
+       "end": 33.918
       },
       {
        "w": "է։",
-       "start": 32.278,
-       "end": 32.298
+       "start": 33.998,
+       "end": 34.018
       }
      ],
      "size": 80
     },
     {
      "text": "Իսկ թե ինչու հենց",
-     "start": 32.739,
-     "end": 33.76,
+     "start": 34.959,
+     "end": 36.02,
      "words": [
       {
        "w": "Իսկ",
-       "start": 32.739,
-       "end": 32.859
+       "start": 34.959,
+       "end": 35.139
       },
       {
        "w": "թե",
-       "start": 32.899,
-       "end": 32.979
+       "start": 35.199,
+       "end": 35.299
       },
       {
        "w": "ինչու",
-       "start": 33.159,
-       "end": 33.46
+       "start": 35.479,
+       "end": 35.739
       },
       {
        "w": "հենց",
-       "start": 33.56,
-       "end": 33.76
+       "start": 35.819,
+       "end": 36.02
       }
      ],
      "size": 80
     },
     {
      "text": "սրտխառնոց, մի հայտնի վարկած",
-     "start": 33.84,
-     "end": 35.543,
+     "start": 36.1,
+     "end": 37.881,
      "words": [
       {
        "w": "սրտխառնոց,",
-       "start": 33.84,
-       "end": 34.381
+       "start": 36.1,
+       "end": 36.72
       },
       {
        "w": "մի",
-       "start": 34.701,
-       "end": 34.761
+       "start": 37.16,
+       "end": 37.221
       },
       {
        "w": "հայտնի",
-       "start": 34.862,
-       "end": 35.162
+       "start": 37.281,
+       "end": 37.521
       },
       {
        "w": "վարկած",
-       "start": 35.222,
-       "end": 35.543
+       "start": 37.561,
+       "end": 37.881
       }
      ],
      "size": 80
     },
     {
      "text": "ասում է՝",
-     "start": 35.583,
-     "end": 35.863,
+     "start": 37.921,
+     "end": 38.201,
      "words": [
       {
        "w": "ասում",
-       "start": 35.583,
-       "end": 35.803
+       "start": 37.921,
+       "end": 38.161
       },
       {
        "w": "է՝",
-       "start": 35.843,
-       "end": 35.863
+       "start": 38.181,
+       "end": 38.201
       }
      ],
      "size": 80
     },
     {
      "text": "բնության մեջ զգայարաններն",
-     "start": 36.224,
-     "end": 37.585,
+     "start": 38.622,
+     "end": 40.103,
      "words": [
       {
        "w": "բնության",
-       "start": 36.224,
-       "end": 36.624
+       "start": 38.622,
+       "end": 39.022
       },
       {
        "w": "մեջ",
-       "start": 36.664,
-       "end": 36.824
+       "start": 39.082,
+       "end": 39.242
       },
       {
        "w": "զգայարաններն",
-       "start": 37.005,
-       "end": 37.585
+       "start": 39.402,
+       "end": 40.103
       }
      ],
      "size": 80
     },
     {
      "text": "այդպես կարող էր խառնել",
-     "start": 37.605,
-     "end": 38.607,
+     "start": 40.143,
+     "end": 41.324,
      "words": [
       {
        "w": "այդպես",
-       "start": 37.605,
-       "end": 37.866
+       "start": 40.143,
+       "end": 40.443
       },
       {
        "w": "կարող",
-       "start": 37.906,
-       "end": 38.146
+       "start": 40.503,
+       "end": 40.763
       },
       {
        "w": "էր",
-       "start": 38.146,
-       "end": 38.226
+       "start": 40.763,
+       "end": 40.843
       },
       {
        "w": "խառնել",
-       "start": 38.266,
-       "end": 38.607
+       "start": 40.883,
+       "end": 41.324
       }
      ],
      "size": 80
     },
     {
-     "text": "կերած թույնը,",
-     "start": 38.667,
-     "end": 39.408,
+     "text": "միայն կերած թույնը,",
+     "start": 41.404,
+     "end": 42.665,
      "words": [
       {
+       "w": "միայն",
+       "start": 41.404,
+       "end": 41.724
+      },
+      {
        "w": "կերած",
-       "start": 38.667,
-       "end": 38.967
+       "start": 41.784,
+       "end": 42.144
       },
       {
        "w": "թույնը,",
-       "start": 39.067,
-       "end": 39.408
+       "start": 42.244,
+       "end": 42.665
       }
      ],
      "size": 80
     },
     {
      "text": "և ուղեղի հին համակարգերը",
-     "start": 39.829,
-     "end": 41.431,
+     "start": 43.465,
+     "end": 44.906,
      "words": [
       {
        "w": "և",
-       "start": 39.829,
-       "end": 39.909
+       "start": 43.465,
+       "end": 43.565
       },
       {
        "w": "ուղեղի",
-       "start": 40.229,
-       "end": 40.51
+       "start": 43.685,
+       "end": 43.986
       },
       {
        "w": "հին",
-       "start": 40.61,
-       "end": 40.79
+       "start": 44.066,
+       "end": 44.246
       },
       {
        "w": "համակարգերը",
-       "start": 40.85,
-       "end": 41.431
+       "start": 44.306,
+       "end": 44.906
       }
      ],
      "size": 80
     },
     {
-     "text": "փորձում են այն դուրս հանել։",
-     "start": 41.471,
-     "end": 42.953,
+     "text": "մի լուծում ունեն՝",
+     "start": 45.186,
+     "end": 45.927,
      "words": [
       {
-       "w": "փորձում",
-       "start": 41.471,
-       "end": 41.811
+       "w": "մի",
+       "start": 45.186,
+       "end": 45.266
       },
       {
-       "w": "են",
-       "start": 41.831,
-       "end": 41.911
+       "w": "լուծում",
+       "start": 45.327,
+       "end": 45.647
+      },
+      {
+       "w": "ունեն՝",
+       "start": 45.707,
+       "end": 45.927
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "արագ այն օրգանիզմից",
+     "start": 46.367,
+     "end": 47.728,
+     "words": [
+      {
+       "w": "արագ",
+       "start": 46.367,
+       "end": 46.688
       },
       {
        "w": "այն",
-       "start": 42.032,
-       "end": 42.192
+       "start": 46.848,
+       "end": 47.008
       },
       {
+       "w": "օրգանիզմից",
+       "start": 47.128,
+       "end": 47.728
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դուրս հանել։",
+     "start": 47.928,
+     "end": 48.509,
+     "words": [
+      {
        "w": "դուրս",
-       "start": 42.432,
-       "end": 42.652
+       "start": 47.928,
+       "end": 48.189
       },
       {
        "w": "հանել։",
-       "start": 42.713,
-       "end": 42.953
+       "start": 48.249,
+       "end": 48.509
       }
      ],
      "size": 80
@@ -1377,237 +1443,237 @@
    "text": "Թույնի մասն ապացուցվա՞ծ է։ Ոչ, դա վարկած է, թեև շատ հայտնի։ Իսկ ներքին ականջի դերը ստուգել են փոթորկի մեջ։",
    "screen_small": "Oman, 2012 · Lackner, 2014",
    "visual": "First frame: the green passenger in the close view. On «ապացուցվա՞ծ» the flask from the book floats up over the car roof with its pink question mark and its mint chip «վարկած». On «վարկած է» the chip grows to twice its size and lands across the flask (sfx thud), tilted. On «շատ հայտնի» a small row of five book spines pops under the flask, each with the same tiny flask on it (the idea is repeated in many books), then dims. Source line at y 352. On «ներքին ականջի դերը» the round lens with the inner ear comes back beside the head and its rim turns yellow. On «փոթորկի մեջ» camera eases back to scale 1 while the picture changes by moving the same objects: the road under the car bulges into waves, the hills stretch into wave crests, the car's body lengthens into a ship's hull (the wheels sink away), rain strokes start. The lens with the inner ear stays in the top right corner as the thing being tested.",
-   "start": 43.133,
-   "end": 50.954,
+   "start": 48.749,
+   "end": 56.571,
    "words": [
     {
      "w": "Թույնի",
-     "start": 43.133,
-     "end": 43.354
+     "start": 48.749,
+     "end": 48.97
     },
     {
      "w": "մասն",
-     "start": 43.414,
-     "end": 43.634
+     "start": 49.03,
+     "end": 49.25
     },
     {
      "w": "ապացուցվա՞ծ",
-     "start": 43.674,
-     "end": 44.296
+     "start": 49.291,
+     "end": 49.912
     },
     {
      "w": "է։",
-     "start": 44.356,
-     "end": 44.376
+     "start": 49.972,
+     "end": 49.992
     },
     {
      "w": "Ոչ,",
-     "start": 44.998,
-     "end": 45.219
+     "start": 50.614,
+     "end": 50.835
     },
     {
      "w": "դա",
-     "start": 45.64,
-     "end": 45.72
+     "start": 51.256,
+     "end": 51.336
     },
     {
      "w": "վարկած",
-     "start": 45.78,
-     "end": 46.181
+     "start": 51.396,
+     "end": 51.798
     },
     {
      "w": "է,",
-     "start": 46.241,
-     "end": 46.261
+     "start": 51.858,
+     "end": 51.878
     },
     {
      "w": "թեև",
-     "start": 46.562,
-     "end": 46.803
+     "start": 52.179,
+     "end": 52.419
     },
     {
      "w": "շատ",
-     "start": 46.863,
-     "end": 47.064
+     "start": 52.479,
+     "end": 52.68
     },
     {
      "w": "հայտնի։",
-     "start": 47.104,
-     "end": 47.404
+     "start": 52.72,
+     "end": 53.021
     },
     {
      "w": "Իսկ",
-     "start": 48.247,
-     "end": 48.387
+     "start": 53.863,
+     "end": 54.004
     },
     {
      "w": "ներքին",
-     "start": 48.467,
-     "end": 48.788
+     "start": 54.084,
+     "end": 54.405
     },
     {
      "w": "ականջի",
-     "start": 48.848,
-     "end": 49.189
+     "start": 54.465,
+     "end": 54.806
     },
     {
      "w": "դերը",
-     "start": 49.229,
-     "end": 49.45
+     "start": 54.846,
+     "end": 55.067
     },
     {
      "w": "ստուգել",
-     "start": 49.731,
-     "end": 50.032
+     "start": 55.348,
+     "end": 55.648
     },
     {
      "w": "են",
-     "start": 50.072,
-     "end": 50.152
+     "start": 55.689,
+     "end": 55.769
     },
     {
      "w": "փոթորկի",
-     "start": 50.212,
-     "end": 50.613
+     "start": 55.829,
+     "end": 56.23
     },
     {
      "w": "մեջ։",
-     "start": 50.653,
-     "end": 50.814
+     "start": 56.27,
+     "end": 56.431
     }
    ],
    "pages": [
     {
      "text": "Թույնի մասն ապացուցվա՞ծ է։",
-     "start": 43.133,
-     "end": 44.376,
+     "start": 48.749,
+     "end": 49.992,
      "words": [
       {
        "w": "Թույնի",
-       "start": 43.133,
-       "end": 43.354
+       "start": 48.749,
+       "end": 48.97
       },
       {
        "w": "մասն",
-       "start": 43.414,
-       "end": 43.634
+       "start": 49.03,
+       "end": 49.25
       },
       {
        "w": "ապացուցվա՞ծ",
-       "start": 43.674,
-       "end": 44.296
+       "start": 49.291,
+       "end": 49.912
       },
       {
        "w": "է։",
-       "start": 44.356,
-       "end": 44.376
+       "start": 49.972,
+       "end": 49.992
       }
      ],
      "size": 80
     },
     {
      "text": "Ոչ, դա վարկած է,",
-     "start": 44.998,
-     "end": 46.261,
+     "start": 50.614,
+     "end": 51.878,
      "words": [
       {
        "w": "Ոչ,",
-       "start": 44.998,
-       "end": 45.219
+       "start": 50.614,
+       "end": 50.835
       },
       {
        "w": "դա",
-       "start": 45.64,
-       "end": 45.72
+       "start": 51.256,
+       "end": 51.336
       },
       {
        "w": "վարկած",
-       "start": 45.78,
-       "end": 46.181
+       "start": 51.396,
+       "end": 51.798
       },
       {
        "w": "է,",
-       "start": 46.241,
-       "end": 46.261
+       "start": 51.858,
+       "end": 51.878
       }
      ],
      "size": 80
     },
     {
      "text": "թեև շատ հայտնի։",
-     "start": 46.562,
-     "end": 47.404,
+     "start": 52.179,
+     "end": 53.021,
      "words": [
       {
        "w": "թեև",
-       "start": 46.562,
-       "end": 46.803
+       "start": 52.179,
+       "end": 52.419
       },
       {
        "w": "շատ",
-       "start": 46.863,
-       "end": 47.064
+       "start": 52.479,
+       "end": 52.68
       },
       {
        "w": "հայտնի։",
-       "start": 47.104,
-       "end": 47.404
+       "start": 52.72,
+       "end": 53.021
       }
      ],
      "size": 80
     },
     {
      "text": "Իսկ ներքին ականջի դերը",
-     "start": 48.247,
-     "end": 49.45,
+     "start": 53.863,
+     "end": 55.067,
      "words": [
       {
        "w": "Իսկ",
-       "start": 48.247,
-       "end": 48.387
+       "start": 53.863,
+       "end": 54.004
       },
       {
        "w": "ներքին",
-       "start": 48.467,
-       "end": 48.788
+       "start": 54.084,
+       "end": 54.405
       },
       {
        "w": "ականջի",
-       "start": 48.848,
-       "end": 49.189
+       "start": 54.465,
+       "end": 54.806
       },
       {
        "w": "դերը",
-       "start": 49.229,
-       "end": 49.45
+       "start": 54.846,
+       "end": 55.067
       }
      ],
      "size": 80
     },
     {
      "text": "ստուգել են փոթորկի մեջ։",
-     "start": 49.731,
-     "end": 50.814,
+     "start": 55.348,
+     "end": 56.431,
      "words": [
       {
        "w": "ստուգել",
-       "start": 49.731,
-       "end": 50.032
+       "start": 55.348,
+       "end": 55.648
       },
       {
        "w": "են",
-       "start": 50.072,
-       "end": 50.152
+       "start": 55.689,
+       "end": 55.769
       },
       {
        "w": "փոթորկի",
-       "start": 50.212,
-       "end": 50.613
+       "start": 55.829,
+       "end": 56.23
       },
       {
        "w": "մեջ։",
-       "start": 50.653,
-       "end": 50.814
+       "start": 56.27,
+       "end": 56.431
       }
      ],
      "size": 80
@@ -1616,801 +1682,801 @@
   },
   {
    "key": "storm",
-   "text": "Հետազոտողները 30 մարդու նավով տարան Հյուսիսային Ատլանտիկա ու սպասեցին փոթորկի։ Ալիքների բարձրությունը գնահատեցին մոտ 12 մետր։ Առողջ ներքին ականջ ունեցող 20 հոգուց 15-ը փսխեց, մնացած 5-ն էլ վատացավ։ Իսկ այն 10-ից, որոնց ներքին ականջը չէր գործում, ոչ ոք չփսխեց։ Նրանք վախեցած էին, մեկը թեթև սրտխառնոց նշեց, բայց ծովախտի բնորոշ նշաններ ոչ մեկը չունեցավ։ Նրանք իրենց կապել էին աթոռներին ու փորձում էին թուղթ խաղալ։",
+   "text": "Հետազոտողները 30 մարդու նավով տարան Հյուսիսային Ատլանտիկա ու սպասեցին փոթորկի։ Ալիքների բարձրությունը գնահատեցին մոտ 12 մետր։ Առողջ ներքին ականջ ունեցող 20 հոգուց 15-ը փսխեց, մնացած 5-ն էլ վատացավ։ Իսկ այն 10-ից, որոնց ներքին ականջը չէր գործում, ոչ ոք չփսխեց։ Նրանք վախեցած էին, մեկը թեթև սրտխառնոց նշեց, բայց ծովախտի բնորոշ նշաններ ոչ մեկը չունեցավ։ Նրանք իրենց կապել էին աթոռներին ու փորձում էին կարտ խաղալ։",
    "screen_small": "Kennedy et al., 1968 · 20 և 10 մարդ",
    "visual": "The showcase. First frame: the ship (ink hull 520 px long, white deckhouse, one funnel) on a calm grey-mint sea, centre (540, 700). On «30 մարդու» thirty small heads (characters.py Head, 40 px) pop up along the rail in two groups: twenty on the left with a small yellow ear badge (the snail icon, solid), ten on the right with a dashed grey ear badge (neither inner ear works); two group labels under the ship: «20 · առողջ ներքին ականջ» and «10 · ներքին ականջները չեն գործում». On «սպասեցին փոթորկի» a calendar leaf flips twice, then the sea rises: the waves grow from 20 px to 260 px, the ship climbs and drops and rolls 25 degrees each way, rain strokes slant. On «12 մետր» a dashed ruler bar (dashed because it is an estimate made on board, not a measurement) stands beside a wave with the label «գնահատմամբ՝ մոտ 12 մ» and a tiny person silhouette at its foot for scale. Source line at y 352. On «20 հոգուց» camera pushes in (frame scale 1 -> 0.6, sfx whoosh mid) on a cutaway of the hull with two rooms that swing together with the ship: the left room holds the twenty, the right one (the salon) the ten. On «15-ը փսխեց» the faces in the left room turn green one after another in a wave (0.08 s apart), fifteen of them bend over the rail or a bucket (seen from behind, nothing graphic), and a counter over the room runs to «փսխեց՝ 15-ը 20-ից» (sfx ding at the end). On «մնացած 5-ն» the other five turn pale with spiral eyes and slide down the wall. On «Իսկ այն 10-ից» the right room lights up: ten people of normal colour, faces 'worried', brows up, holding on to the table. On «ոչ ոք չփսխեց» the counter over the salon lands on «փսխեց՝ 0-ն 10-ից» (sfx chime, ringing into the pause): the counter counts vomiting, the one thing the report gives as a plain zero. On «թեթև սրտխառնոց» one of the ten gets a faint green tint on one cheek and a small note chip beside the head, «մեկը՝ թեթև սրտխառնոց»; the other nine keep their colour. On «կապել էին աթոռներին» camera pushes closer to one table of four (people about 300 px tall, sitting): a belt runs across each chest to the chair back. On «թուղթ խաղալ» they deal cards while the room swings like a pendulum: the cards slide across the table, one player catches a card in the air, the lamp over the table swings wide. In the 1 s pause the two counters stay side by side: «փսխեց՝ 15-ը 20-ից» in pink over a green room, «փսխեց՝ 0-ն 10-ից» in teal over the card table, the note chip still visible.",
    "pause_after": 1,
-   "start": 51.074,
-   "end": 82.016,
+   "start": 56.691,
+   "end": 84.452,
    "words": [
     {
      "w": "Հետազոտողները",
-     "start": 51.094,
-     "end": 51.835
+     "start": 56.711,
+     "end": 57.412
     },
     {
      "w": "30",
-     "start": 51.915,
-     "end": 52.415
+     "start": 57.472,
+     "end": 57.892
     },
     {
      "w": "մարդու",
-     "start": 52.455,
-     "end": 52.735
+     "start": 57.952,
+     "end": 58.232
     },
     {
      "w": "նավով",
-     "start": 52.775,
-     "end": 53.075
+     "start": 58.292,
+     "end": 58.592
     },
     {
      "w": "տարան",
-     "start": 53.135,
-     "end": 53.376
+     "start": 58.632,
+     "end": 58.893
     },
     {
      "w": "Հյուսիսային",
-     "start": 53.416,
-     "end": 53.976
+     "start": 58.913,
+     "end": 59.433
     },
     {
      "w": "Ատլանտիկա",
-     "start": 54.056,
-     "end": 54.637
+     "start": 59.513,
+     "end": 60.094
     },
     {
      "w": "ու",
-     "start": 54.937,
-     "end": 54.957
+     "start": 60.294,
+     "end": 60.314
     },
     {
      "w": "սպասեցին",
-     "start": 55.037,
-     "end": 55.597
+     "start": 60.414,
+     "end": 60.934
     },
     {
      "w": "փոթորկի։",
-     "start": 55.637,
-     "end": 56.078
+     "start": 60.974,
+     "end": 61.455
     },
     {
      "w": "Ալիքների",
-     "start": 56.638,
-     "end": 57.038
+     "start": 62.135,
+     "end": 62.535
     },
     {
      "w": "բարձրությունը",
-     "start": 57.078,
-     "end": 57.599
+     "start": 62.575,
+     "end": 63.116
     },
     {
      "w": "գնահատեցին",
-     "start": 57.619,
-     "end": 58.179
+     "start": 63.136,
+     "end": 63.756
     },
     {
      "w": "մոտ",
-     "start": 58.239,
-     "end": 58.399
+     "start": 63.816,
+     "end": 63.977
     },
     {
      "w": "12",
-     "start": 58.699,
-     "end": 59.18
+     "start": 64.077,
+     "end": 64.597
     },
     {
      "w": "մետր։",
-     "start": 59.24,
-     "end": 59.52
+     "start": 64.677,
+     "end": 64.957
     },
     {
      "w": "Առողջ",
-     "start": 60.601,
-     "end": 60.881
+     "start": 65.658,
+     "end": 65.978
     },
     {
      "w": "ներքին",
-     "start": 60.981,
-     "end": 61.281
+     "start": 66.078,
+     "end": 66.418
     },
     {
      "w": "ականջ",
-     "start": 61.341,
-     "end": 61.601
+     "start": 66.478,
+     "end": 66.759
     },
     {
      "w": "ունեցող",
-     "start": 61.662,
-     "end": 62.022
+     "start": 66.819,
+     "end": 67.179
     },
     {
      "w": "20",
-     "start": 62.082,
-     "end": 62.362
+     "start": 67.239,
+     "end": 67.519
     },
     {
      "w": "հոգուց",
-     "start": 62.422,
-     "end": 62.722
+     "start": 67.559,
+     "end": 67.859
     },
     {
      "w": "15-ը",
-     "start": 62.822,
-     "end": 63.423
+     "start": 67.94,
+     "end": 68.5
     },
     {
      "w": "փսխեց,",
-     "start": 63.483,
-     "end": 63.883
+     "start": 68.56,
+     "end": 68.98
     },
     {
      "w": "մնացած",
-     "start": 64.203,
-     "end": 64.624
+     "start": 69.341,
+     "end": 69.761
     },
     {
      "w": "5-ն",
-     "start": 64.664,
-     "end": 64.924
+     "start": 69.801,
+     "end": 70.021
     },
     {
      "w": "էլ",
-     "start": 64.944,
-     "end": 65.044
+     "start": 70.041,
+     "end": 70.121
     },
     {
      "w": "վատացավ։",
-     "start": 65.104,
-     "end": 65.564
+     "start": 70.161,
+     "end": 70.642
     },
     {
      "w": "Իսկ",
-     "start": 66.565,
-     "end": 66.725
+     "start": 71.242,
+     "end": 71.382
     },
     {
      "w": "այն",
-     "start": 66.765,
-     "end": 66.885
+     "start": 71.422,
+     "end": 71.522
     },
     {
      "w": "10-ից,",
-     "start": 66.925,
-     "end": 67.346
+     "start": 71.562,
+     "end": 71.923
     },
     {
      "w": "որոնց",
-     "start": 67.426,
-     "end": 67.686
+     "start": 71.983,
+     "end": 72.243
     },
     {
      "w": "ներքին",
-     "start": 67.766,
-     "end": 68.106
+     "start": 72.303,
+     "end": 72.623
     },
     {
      "w": "ականջը",
-     "start": 68.166,
-     "end": 68.506
+     "start": 72.663,
+     "end": 72.983
     },
     {
      "w": "չէր",
-     "start": 68.606,
-     "end": 68.787
+     "start": 73.043,
+     "end": 73.203
     },
     {
      "w": "գործում,",
-     "start": 68.847,
-     "end": 69.227
+     "start": 73.264,
+     "end": 73.604
     },
     {
      "w": "ոչ",
-     "start": 69.647,
-     "end": 69.907
+     "start": 73.804,
+     "end": 74.004
     },
     {
      "w": "ոք",
-     "start": 69.967,
-     "end": 70.108
+     "start": 74.044,
+     "end": 74.204
     },
     {
      "w": "չփսխեց։",
-     "start": 70.168,
-     "end": 70.628
+     "start": 74.244,
+     "end": 74.745
     },
     {
      "w": "Նրանք",
-     "start": 71.368,
-     "end": 71.629
+     "start": 75.205,
+     "end": 75.445
     },
     {
      "w": "վախեցած",
-     "start": 71.689,
-     "end": 72.309
+     "start": 75.525,
+     "end": 76.046
     },
     {
      "w": "էին,",
-     "start": 72.349,
-     "end": 72.529
+     "start": 76.086,
+     "end": 76.266
     },
     {
      "w": "մեկը",
-     "start": 72.709,
-     "end": 72.93
+     "start": 76.586,
+     "end": 76.786
     },
     {
      "w": "թեթև",
-     "start": 72.97,
-     "end": 73.25
+     "start": 76.826,
+     "end": 77.086
     },
     {
      "w": "սրտխառնոց",
-     "start": 73.29,
-     "end": 73.87
+     "start": 77.126,
+     "end": 77.667
     },
     {
      "w": "նշեց,",
-     "start": 73.97,
-     "end": 74.311
+     "start": 77.727,
+     "end": 78.027
     },
     {
      "w": "բայց",
-     "start": 74.451,
-     "end": 74.631
+     "start": 78.307,
+     "end": 78.467
     },
     {
      "w": "ծովախտի",
-     "start": 74.971,
-     "end": 75.451
+     "start": 78.548,
+     "end": 79.008
     },
     {
      "w": "բնորոշ",
-     "start": 75.531,
-     "end": 75.952
+     "start": 79.148,
+     "end": 79.568
     },
     {
      "w": "նշաններ",
-     "start": 76.012,
-     "end": 76.532
+     "start": 79.608,
+     "end": 80.049
     },
     {
      "w": "ոչ",
-     "start": 76.832,
-     "end": 77.072
+     "start": 80.149,
+     "end": 80.369
     },
     {
      "w": "մեկը",
-     "start": 77.153,
-     "end": 77.353
+     "start": 80.409,
+     "end": 80.589
     },
     {
      "w": "չունեցավ։",
-     "start": 77.413,
-     "end": 77.853
+     "start": 80.629,
+     "end": 81.089
     },
     {
      "w": "Նրանք",
-     "start": 78.754,
-     "end": 78.974
+     "start": 81.45,
+     "end": 81.69
     },
     {
      "w": "իրենց",
-     "start": 79.034,
-     "end": 79.214
+     "start": 81.73,
+     "end": 81.93
     },
     {
      "w": "կապել",
-     "start": 79.274,
-     "end": 79.594
+     "start": 81.99,
+     "end": 82.29
     },
     {
      "w": "էին",
-     "start": 79.614,
-     "end": 79.774
+     "start": 82.33,
+     "end": 82.491
     },
     {
      "w": "աթոռներին",
-     "start": 79.814,
-     "end": 80.375
+     "start": 82.551,
+     "end": 83.071
     },
     {
      "w": "ու",
-     "start": 80.475,
-     "end": 80.495
+     "start": 83.131,
+     "end": 83.151
     },
     {
      "w": "փորձում",
-     "start": 80.615,
-     "end": 80.975
+     "start": 83.191,
+     "end": 83.551
     },
     {
      "w": "էին",
-     "start": 81.015,
-     "end": 81.195
+     "start": 83.571,
+     "end": 83.731
     },
     {
-     "w": "թուղթ",
-     "start": 81.275,
-     "end": 81.536
+     "w": "կարտ",
+     "start": 83.792,
+     "end": 84.012
     },
     {
      "w": "խաղալ։",
-     "start": 81.576,
-     "end": 81.896
+     "start": 84.052,
+     "end": 84.352
     }
    ],
    "pages": [
     {
      "text": "Հետազոտողները",
-     "start": 51.094,
-     "end": 51.835,
+     "start": 56.711,
+     "end": 57.412,
      "words": [
       {
        "w": "Հետազոտողները",
-       "start": 51.094,
-       "end": 51.835
+       "start": 56.711,
+       "end": 57.412
       }
      ],
      "size": 78
     },
     {
      "text": "30 մարդու նավով տարան",
-     "start": 51.915,
-     "end": 53.376,
+     "start": 57.472,
+     "end": 58.893,
      "words": [
       {
        "w": "30",
-       "start": 51.915,
-       "end": 52.415
+       "start": 57.472,
+       "end": 57.892
       },
       {
        "w": "մարդու",
-       "start": 52.455,
-       "end": 52.735
+       "start": 57.952,
+       "end": 58.232
       },
       {
        "w": "նավով",
-       "start": 52.775,
-       "end": 53.075
+       "start": 58.292,
+       "end": 58.592
       },
       {
        "w": "տարան",
-       "start": 53.135,
-       "end": 53.376
+       "start": 58.632,
+       "end": 58.893
       }
      ],
      "size": 80
     },
     {
      "text": "Հյուսիսային Ատլանտիկա",
-     "start": 53.416,
-     "end": 54.637,
+     "start": 58.913,
+     "end": 60.094,
      "words": [
       {
        "w": "Հյուսիսային",
-       "start": 53.416,
-       "end": 53.976
+       "start": 58.913,
+       "end": 59.433
       },
       {
        "w": "Ատլանտիկա",
-       "start": 54.056,
-       "end": 54.637
+       "start": 59.513,
+       "end": 60.094
       }
      ],
      "size": 80
     },
     {
      "text": "ու սպասեցին փոթորկի։",
-     "start": 54.937,
-     "end": 56.078,
+     "start": 60.294,
+     "end": 61.455,
      "words": [
       {
        "w": "ու",
-       "start": 54.937,
-       "end": 54.957
+       "start": 60.294,
+       "end": 60.314
       },
       {
        "w": "սպասեցին",
-       "start": 55.037,
-       "end": 55.597
+       "start": 60.414,
+       "end": 60.934
       },
       {
        "w": "փոթորկի։",
-       "start": 55.637,
-       "end": 56.078
+       "start": 60.974,
+       "end": 61.455
       }
      ],
      "size": 80
     },
     {
      "text": "Ալիքների բարձրությունը",
-     "start": 56.638,
-     "end": 57.599,
+     "start": 62.135,
+     "end": 63.116,
      "words": [
       {
        "w": "Ալիքների",
-       "start": 56.638,
-       "end": 57.038
+       "start": 62.135,
+       "end": 62.535
       },
       {
        "w": "բարձրությունը",
-       "start": 57.078,
-       "end": 57.599
+       "start": 62.575,
+       "end": 63.116
       }
      ],
      "size": 80
     },
     {
      "text": "գնահատեցին մոտ 12 մետր։",
-     "start": 57.619,
-     "end": 59.52,
+     "start": 63.136,
+     "end": 64.957,
      "words": [
       {
        "w": "գնահատեցին",
-       "start": 57.619,
-       "end": 58.179
+       "start": 63.136,
+       "end": 63.756
       },
       {
        "w": "մոտ",
-       "start": 58.239,
-       "end": 58.399
+       "start": 63.816,
+       "end": 63.977
       },
       {
        "w": "12",
-       "start": 58.699,
-       "end": 59.18
+       "start": 64.077,
+       "end": 64.597
       },
       {
        "w": "մետր։",
-       "start": 59.24,
-       "end": 59.52
+       "start": 64.677,
+       "end": 64.957
       }
      ],
      "size": 80
     },
     {
      "text": "Առողջ ներքին ականջ ունեցող",
-     "start": 60.601,
-     "end": 62.022,
+     "start": 65.658,
+     "end": 67.179,
      "words": [
       {
        "w": "Առողջ",
-       "start": 60.601,
-       "end": 60.881
+       "start": 65.658,
+       "end": 65.978
       },
       {
        "w": "ներքին",
-       "start": 60.981,
-       "end": 61.281
+       "start": 66.078,
+       "end": 66.418
       },
       {
        "w": "ականջ",
-       "start": 61.341,
-       "end": 61.601
+       "start": 66.478,
+       "end": 66.759
       },
       {
        "w": "ունեցող",
-       "start": 61.662,
-       "end": 62.022
+       "start": 66.819,
+       "end": 67.179
       }
      ],
      "size": 80
     },
     {
      "text": "20 հոգուց 15-ը փսխեց,",
-     "start": 62.082,
-     "end": 63.883,
+     "start": 67.239,
+     "end": 68.98,
      "words": [
       {
        "w": "20",
-       "start": 62.082,
-       "end": 62.362
+       "start": 67.239,
+       "end": 67.519
       },
       {
        "w": "հոգուց",
-       "start": 62.422,
-       "end": 62.722
+       "start": 67.559,
+       "end": 67.859
       },
       {
        "w": "15-ը",
-       "start": 62.822,
-       "end": 63.423
+       "start": 67.94,
+       "end": 68.5
       },
       {
        "w": "փսխեց,",
-       "start": 63.483,
-       "end": 63.883
+       "start": 68.56,
+       "end": 68.98
       }
      ],
      "size": 80
     },
     {
      "text": "մնացած 5-ն էլ վատացավ։",
-     "start": 64.203,
-     "end": 65.564,
+     "start": 69.341,
+     "end": 70.642,
      "words": [
       {
        "w": "մնացած",
-       "start": 64.203,
-       "end": 64.624
+       "start": 69.341,
+       "end": 69.761
       },
       {
        "w": "5-ն",
-       "start": 64.664,
-       "end": 64.924
+       "start": 69.801,
+       "end": 70.021
       },
       {
        "w": "էլ",
-       "start": 64.944,
-       "end": 65.044
+       "start": 70.041,
+       "end": 70.121
       },
       {
        "w": "վատացավ։",
-       "start": 65.104,
-       "end": 65.564
+       "start": 70.161,
+       "end": 70.642
       }
      ],
      "size": 80
     },
     {
      "text": "Իսկ այն 10-ից,",
-     "start": 66.565,
-     "end": 67.346,
+     "start": 71.242,
+     "end": 71.923,
      "words": [
       {
        "w": "Իսկ",
-       "start": 66.565,
-       "end": 66.725
+       "start": 71.242,
+       "end": 71.382
       },
       {
        "w": "այն",
-       "start": 66.765,
-       "end": 66.885
+       "start": 71.422,
+       "end": 71.522
       },
       {
        "w": "10-ից,",
-       "start": 66.925,
-       "end": 67.346
+       "start": 71.562,
+       "end": 71.923
       }
      ],
      "size": 80
     },
     {
      "text": "որոնց ներքին ականջը չէր",
-     "start": 67.426,
-     "end": 68.787,
+     "start": 71.983,
+     "end": 73.203,
      "words": [
       {
        "w": "որոնց",
-       "start": 67.426,
-       "end": 67.686
+       "start": 71.983,
+       "end": 72.243
       },
       {
        "w": "ներքին",
-       "start": 67.766,
-       "end": 68.106
+       "start": 72.303,
+       "end": 72.623
       },
       {
        "w": "ականջը",
-       "start": 68.166,
-       "end": 68.506
+       "start": 72.663,
+       "end": 72.983
       },
       {
        "w": "չէր",
-       "start": 68.606,
-       "end": 68.787
+       "start": 73.043,
+       "end": 73.203
       }
      ],
      "size": 80
     },
     {
      "text": "գործում, ոչ ոք չփսխեց։",
-     "start": 68.847,
-     "end": 70.628,
+     "start": 73.264,
+     "end": 74.745,
      "words": [
       {
        "w": "գործում,",
-       "start": 68.847,
-       "end": 69.227
+       "start": 73.264,
+       "end": 73.604
       },
       {
        "w": "ոչ",
-       "start": 69.647,
-       "end": 69.907
+       "start": 73.804,
+       "end": 74.004
       },
       {
        "w": "ոք",
-       "start": 69.967,
-       "end": 70.108
+       "start": 74.044,
+       "end": 74.204
       },
       {
        "w": "չփսխեց։",
-       "start": 70.168,
-       "end": 70.628
+       "start": 74.244,
+       "end": 74.745
       }
      ],
      "size": 80
     },
     {
      "text": "Նրանք վախեցած էին,",
-     "start": 71.368,
-     "end": 72.529,
+     "start": 75.205,
+     "end": 76.266,
      "words": [
       {
        "w": "Նրանք",
-       "start": 71.368,
-       "end": 71.629
+       "start": 75.205,
+       "end": 75.445
       },
       {
        "w": "վախեցած",
-       "start": 71.689,
-       "end": 72.309
+       "start": 75.525,
+       "end": 76.046
       },
       {
        "w": "էին,",
-       "start": 72.349,
-       "end": 72.529
+       "start": 76.086,
+       "end": 76.266
       }
      ],
      "size": 80
     },
     {
      "text": "մեկը թեթև սրտխառնոց",
-     "start": 72.709,
-     "end": 73.87,
+     "start": 76.586,
+     "end": 77.667,
      "words": [
       {
        "w": "մեկը",
-       "start": 72.709,
-       "end": 72.93
+       "start": 76.586,
+       "end": 76.786
       },
       {
        "w": "թեթև",
-       "start": 72.97,
-       "end": 73.25
+       "start": 76.826,
+       "end": 77.086
       },
       {
        "w": "սրտխառնոց",
-       "start": 73.29,
-       "end": 73.87
+       "start": 77.126,
+       "end": 77.667
       }
      ],
      "size": 80
     },
     {
      "text": "նշեց, բայց ծովախտի",
-     "start": 73.97,
-     "end": 75.451,
+     "start": 77.727,
+     "end": 79.008,
      "words": [
       {
        "w": "նշեց,",
-       "start": 73.97,
-       "end": 74.311
+       "start": 77.727,
+       "end": 78.027
       },
       {
        "w": "բայց",
-       "start": 74.451,
-       "end": 74.631
+       "start": 78.307,
+       "end": 78.467
       },
       {
        "w": "ծովախտի",
-       "start": 74.971,
-       "end": 75.451
+       "start": 78.548,
+       "end": 79.008
       }
      ],
      "size": 80
     },
     {
      "text": "բնորոշ նշաններ ոչ մեկը",
-     "start": 75.531,
-     "end": 77.353,
+     "start": 79.148,
+     "end": 80.589,
      "words": [
       {
        "w": "բնորոշ",
-       "start": 75.531,
-       "end": 75.952
+       "start": 79.148,
+       "end": 79.568
       },
       {
        "w": "նշաններ",
-       "start": 76.012,
-       "end": 76.532
+       "start": 79.608,
+       "end": 80.049
       },
       {
        "w": "ոչ",
-       "start": 76.832,
-       "end": 77.072
+       "start": 80.149,
+       "end": 80.369
       },
       {
        "w": "մեկը",
-       "start": 77.153,
-       "end": 77.353
+       "start": 80.409,
+       "end": 80.589
       }
      ],
      "size": 80
     },
     {
      "text": "չունեցավ։",
-     "start": 77.413,
-     "end": 77.853,
+     "start": 80.629,
+     "end": 81.089,
      "words": [
       {
        "w": "չունեցավ։",
-       "start": 77.413,
-       "end": 77.853
+       "start": 80.629,
+       "end": 81.089
       }
      ],
      "size": 80
     },
     {
      "text": "Նրանք իրենց կապել էին",
-     "start": 78.754,
-     "end": 79.774,
+     "start": 81.45,
+     "end": 82.491,
      "words": [
       {
        "w": "Նրանք",
-       "start": 78.754,
-       "end": 78.974
+       "start": 81.45,
+       "end": 81.69
       },
       {
        "w": "իրենց",
-       "start": 79.034,
-       "end": 79.214
+       "start": 81.73,
+       "end": 81.93
       },
       {
        "w": "կապել",
-       "start": 79.274,
-       "end": 79.594
+       "start": 81.99,
+       "end": 82.29
       },
       {
        "w": "էին",
-       "start": 79.614,
-       "end": 79.774
+       "start": 82.33,
+       "end": 82.491
       }
      ],
      "size": 80
     },
     {
      "text": "աթոռներին ու փորձում էին",
-     "start": 79.814,
-     "end": 81.195,
+     "start": 82.551,
+     "end": 83.731,
      "words": [
       {
        "w": "աթոռներին",
-       "start": 79.814,
-       "end": 80.375
+       "start": 82.551,
+       "end": 83.071
       },
       {
        "w": "ու",
-       "start": 80.475,
-       "end": 80.495
+       "start": 83.131,
+       "end": 83.151
       },
       {
        "w": "փորձում",
-       "start": 80.615,
-       "end": 80.975
+       "start": 83.191,
+       "end": 83.551
       },
       {
        "w": "էին",
-       "start": 81.015,
-       "end": 81.195
+       "start": 83.571,
+       "end": 83.731
       }
      ],
      "size": 80
     },
     {
-     "text": "թուղթ խաղալ։",
-     "start": 81.275,
-     "end": 81.896,
+     "text": "կարտ խաղալ։",
+     "start": 83.792,
+     "end": 84.352,
      "words": [
       {
-       "w": "թուղթ",
-       "start": 81.275,
-       "end": 81.536
+       "w": "կարտ",
+       "start": 83.792,
+       "end": 84.012
       },
       {
        "w": "խաղալ։",
-       "start": 81.576,
-       "end": 81.896
+       "start": 84.052,
+       "end": 84.352
       }
      ],
      "size": 80
@@ -2422,687 +2488,687 @@
    "text": "Իսկ ինչո՞ւ է ծովում այդքան դժվար։ Նավախցում աչքերդ տեսնում են անշարժ պատեր, իսկ ալիքները քեզ դանդաղ վեր ու վար են տանում։ Լաբորատոր փորձերում հենց այդպիսի դանդաղ ճոճքն է հատկապես ուժեղ սիրտ խառնում։ Սփայք Միլիգանի պատերազմական հուշերում ծովախտից տանջվող ուղեկիցը հարցնում է՝ սրա դեմ դեղ չկա՞։ Կա, պատասխանում է Միլիգանը՝ նստիր ծառի տակ։",
    "screen_small": "Lackner, 2014՝ լաբորատորիայում մոտ 0,2 Հց · Spike Milligan, 1971",
    "visual": "First frame: the card table in the swinging salon. Camera eases back (0.45 -> 1) to the whole ship, then the hull opens on a small cabin below deck: a bunk, a lamp, a framed picture on the wall, no window, one passenger sitting on the bunk (Person, about 280 px). On «անշարժ պատեր» the walls, the lamp and the picture get the teal outline and the teal pins from the car beat, and the eye chip «տեղում ենք» pops again. On «դանդաղ վեր ու վար» the whole cabin rides a slow smooth swell, rising and sinking about 150 px with no period written on it (nobody timed the waves of that voyage); inside the round lens the pebbles of the inner ear slide up and down in step. On «Լաբորատոր փորձերում» a second, clearly separate picture opens in a white card at the top right (x 600-1000, y 410-760) with the heading «լաբորատոր փորձ»: a seat on a vertical piston that moves a seated figure up and down, one full rise and fall in 5 s, a yellow dot drawing the sine line it has travelled, and a stopwatch chip «մոտ 5 վայրկյանը մեկ»; the source line shows at y 352. On «հատկապես ուժեղ սիրտ խառնում» the traced line in the laboratory card turns from yellow to pink and the seated figure's face goes green; the cabin passenger's face follows a moment later. On «Սփայք Միլիգանի» the cabin and the card slide out of the frame and the open deck slides in: two soldiers at the rail of a troopship (helmet and greatcoat outlines, tag «հին կատակ · նկարազարդում»: the joke is older than the memoir), one green and bent over the rail, the other standing easy with a mug. On «դեղ չկա՞» a speech bubble with a question mark and a small medicine bottle rises from the green one. On «նստիր ծառի տակ» the other soldier's bubble shows a tree; the tree grows out of the bubble and plants itself on a small island of firm ground that does not move while the sea keeps heaving around it; a dashed copy of the green soldier sits under it with a normal face (sfx ding when the tree lands).",
-   "start": 83.136,
-   "end": 106.983,
+   "start": 85.572,
+   "end": 109.419,
    "words": [
     {
      "w": "Իսկ",
-     "start": 83.176,
-     "end": 83.316
+     "start": 85.612,
+     "end": 85.752
     },
     {
      "w": "ինչո՞ւ",
-     "start": 83.416,
-     "end": 83.696
+     "start": 85.852,
+     "end": 86.132
     },
     {
      "w": "է",
-     "start": 83.716,
-     "end": 83.736
+     "start": 86.152,
+     "end": 86.172
     },
     {
      "w": "ծովում",
-     "start": 83.816,
-     "end": 84.136
+     "start": 86.252,
+     "end": 86.572
     },
     {
      "w": "այդքան",
-     "start": 84.276,
-     "end": 84.676
+     "start": 86.712,
+     "end": 87.112
     },
     {
      "w": "դժվար։",
-     "start": 84.716,
-     "end": 85.097
+     "start": 87.152,
+     "end": 87.533
     },
     {
      "w": "Նավախցում",
-     "start": 85.697,
-     "end": 86.157
+     "start": 88.133,
+     "end": 88.593
     },
     {
      "w": "աչքերդ",
-     "start": 86.217,
-     "end": 86.677
+     "start": 88.653,
+     "end": 89.113
     },
     {
      "w": "տեսնում",
-     "start": 86.737,
-     "end": 87.077
+     "start": 89.173,
+     "end": 89.513
     },
     {
      "w": "են",
-     "start": 87.117,
-     "end": 87.197
+     "start": 89.553,
+     "end": 89.633
     },
     {
      "w": "անշարժ",
-     "start": 87.337,
-     "end": 87.817
+     "start": 89.773,
+     "end": 90.253
     },
     {
      "w": "պատեր,",
-     "start": 87.897,
-     "end": 88.278
+     "start": 90.333,
+     "end": 90.714
     },
     {
      "w": "իսկ",
-     "start": 88.638,
-     "end": 88.778
+     "start": 91.074,
+     "end": 91.214
     },
     {
      "w": "ալիքները",
-     "start": 88.818,
-     "end": 89.258
+     "start": 91.254,
+     "end": 91.694
     },
     {
      "w": "քեզ",
-     "start": 89.298,
-     "end": 89.478
+     "start": 91.734,
+     "end": 91.914
     },
     {
      "w": "դանդաղ",
-     "start": 89.558,
-     "end": 90.198
+     "start": 91.994,
+     "end": 92.634
     },
     {
      "w": "վեր",
-     "start": 90.238,
-     "end": 90.398
+     "start": 92.674,
+     "end": 92.834
     },
     {
      "w": "ու",
-     "start": 90.438,
-     "end": 90.458
+     "start": 92.874,
+     "end": 92.894
     },
     {
      "w": "վար",
-     "start": 90.498,
-     "end": 90.678
+     "start": 92.934,
+     "end": 93.114
     },
     {
      "w": "են",
-     "start": 90.718,
-     "end": 90.798
+     "start": 93.154,
+     "end": 93.234
     },
     {
      "w": "տանում։",
-     "start": 90.838,
-     "end": 91.138
+     "start": 93.274,
+     "end": 93.574
     },
     {
      "w": "Լաբորատոր",
-     "start": 91.618,
-     "end": 92.079
+     "start": 94.054,
+     "end": 94.515
     },
     {
      "w": "փորձերում",
-     "start": 92.139,
-     "end": 92.559
+     "start": 94.575,
+     "end": 94.995
     },
     {
      "w": "հենց",
-     "start": 92.599,
-     "end": 92.739
+     "start": 95.035,
+     "end": 95.175
     },
     {
      "w": "այդպիսի",
-     "start": 92.859,
-     "end": 93.359
+     "start": 95.295,
+     "end": 95.795
     },
     {
      "w": "դանդաղ",
-     "start": 93.459,
-     "end": 93.899
+     "start": 95.895,
+     "end": 96.335
     },
     {
      "w": "ճոճքն",
-     "start": 93.979,
-     "end": 94.399
+     "start": 96.415,
+     "end": 96.835
     },
     {
      "w": "է",
-     "start": 94.439,
-     "end": 94.459
+     "start": 96.875,
+     "end": 96.895
     },
     {
      "w": "հատկապես",
-     "start": 94.739,
-     "end": 95.34
+     "start": 97.175,
+     "end": 97.776
     },
     {
      "w": "ուժեղ",
-     "start": 95.52,
-     "end": 95.9
+     "start": 97.956,
+     "end": 98.336
     },
     {
      "w": "սիրտ",
-     "start": 95.98,
-     "end": 96.24
+     "start": 98.416,
+     "end": 98.676
     },
     {
      "w": "խառնում։",
-     "start": 96.3,
-     "end": 96.64
+     "start": 98.716,
+     "end": 99.096
     },
     {
      "w": "Սփայք",
-     "start": 97.52,
-     "end": 97.8
+     "start": 99.956,
+     "end": 100.236
     },
     {
      "w": "Միլիգանի",
-     "start": 97.86,
-     "end": 98.26
+     "start": 100.296,
+     "end": 100.696
     },
     {
      "w": "պատերազմական",
-     "start": 98.3,
-     "end": 98.961
+     "start": 100.736,
+     "end": 101.397
     },
     {
      "w": "հուշերում",
-     "start": 99.001,
-     "end": 99.401
+     "start": 101.437,
+     "end": 101.837
     },
     {
      "w": "ծովախտից",
-     "start": 99.461,
-     "end": 99.941
+     "start": 101.897,
+     "end": 102.377
     },
     {
      "w": "տանջվող",
-     "start": 100.041,
-     "end": 100.501
+     "start": 102.477,
+     "end": 102.937
     },
     {
      "w": "ուղեկիցը",
-     "start": 100.521,
-     "end": 100.961
+     "start": 102.957,
+     "end": 103.397
     },
     {
      "w": "հարցնում",
-     "start": 101.021,
-     "end": 101.441
+     "start": 103.457,
+     "end": 103.877
     },
     {
      "w": "է՝",
-     "start": 101.481,
-     "end": 101.501
+     "start": 103.917,
+     "end": 103.937
     },
     {
      "w": "սրա",
-     "start": 101.902,
-     "end": 102.082
+     "start": 104.338,
+     "end": 104.518
     },
     {
      "w": "դեմ",
-     "start": 102.142,
-     "end": 102.282
+     "start": 104.578,
+     "end": 104.718
     },
     {
      "w": "դեղ",
-     "start": 102.342,
-     "end": 102.582
+     "start": 104.778,
+     "end": 105.018
     },
     {
      "w": "չկա՞։",
-     "start": 102.622,
-     "end": 102.842
+     "start": 105.058,
+     "end": 105.278
     },
     {
      "w": "Կա,",
-     "start": 103.542,
-     "end": 103.642
+     "start": 105.978,
+     "end": 106.078
     },
     {
      "w": "պատասխանում",
-     "start": 104.062,
-     "end": 104.602
+     "start": 106.498,
+     "end": 107.038
     },
     {
      "w": "է",
-     "start": 104.642,
-     "end": 104.662
+     "start": 107.078,
+     "end": 107.098
     },
     {
      "w": "Միլիգանը՝",
-     "start": 104.702,
-     "end": 105.182
+     "start": 107.138,
+     "end": 107.618
     },
     {
      "w": "նստիր",
-     "start": 105.603,
-     "end": 105.983
+     "start": 108.039,
+     "end": 108.419
     },
     {
      "w": "ծառի",
-     "start": 106.243,
-     "end": 106.563
+     "start": 108.679,
+     "end": 108.999
     },
     {
      "w": "տակ։",
-     "start": 106.643,
-     "end": 106.863
+     "start": 109.079,
+     "end": 109.299
     }
    ],
    "pages": [
     {
      "text": "Իսկ ինչո՞ւ է ծովում",
-     "start": 83.176,
-     "end": 84.136,
+     "start": 85.612,
+     "end": 86.572,
      "words": [
       {
        "w": "Իսկ",
-       "start": 83.176,
-       "end": 83.316
+       "start": 85.612,
+       "end": 85.752
       },
       {
        "w": "ինչո՞ւ",
-       "start": 83.416,
-       "end": 83.696
+       "start": 85.852,
+       "end": 86.132
       },
       {
        "w": "է",
-       "start": 83.716,
-       "end": 83.736
+       "start": 86.152,
+       "end": 86.172
       },
       {
        "w": "ծովում",
-       "start": 83.816,
-       "end": 84.136
+       "start": 86.252,
+       "end": 86.572
       }
      ],
      "size": 80
     },
     {
      "text": "այդքան դժվար։",
-     "start": 84.276,
-     "end": 85.097,
+     "start": 86.712,
+     "end": 87.533,
      "words": [
       {
        "w": "այդքան",
-       "start": 84.276,
-       "end": 84.676
+       "start": 86.712,
+       "end": 87.112
       },
       {
        "w": "դժվար։",
-       "start": 84.716,
-       "end": 85.097
+       "start": 87.152,
+       "end": 87.533
       }
      ],
      "size": 80
     },
     {
      "text": "Նավախցում աչքերդ",
-     "start": 85.697,
-     "end": 86.677,
+     "start": 88.133,
+     "end": 89.113,
      "words": [
       {
        "w": "Նավախցում",
-       "start": 85.697,
-       "end": 86.157
+       "start": 88.133,
+       "end": 88.593
       },
       {
        "w": "աչքերդ",
-       "start": 86.217,
-       "end": 86.677
+       "start": 88.653,
+       "end": 89.113
       }
      ],
      "size": 80
     },
     {
      "text": "տեսնում են անշարժ",
-     "start": 86.737,
-     "end": 87.817,
+     "start": 89.173,
+     "end": 90.253,
      "words": [
       {
        "w": "տեսնում",
-       "start": 86.737,
-       "end": 87.077
+       "start": 89.173,
+       "end": 89.513
       },
       {
        "w": "են",
-       "start": 87.117,
-       "end": 87.197
+       "start": 89.553,
+       "end": 89.633
       },
       {
        "w": "անշարժ",
-       "start": 87.337,
-       "end": 87.817
+       "start": 89.773,
+       "end": 90.253
       }
      ],
      "size": 80
     },
     {
      "text": "պատեր, իսկ ալիքները քեզ",
-     "start": 87.897,
-     "end": 89.478,
+     "start": 90.333,
+     "end": 91.914,
      "words": [
       {
        "w": "պատեր,",
-       "start": 87.897,
-       "end": 88.278
+       "start": 90.333,
+       "end": 90.714
       },
       {
        "w": "իսկ",
-       "start": 88.638,
-       "end": 88.778
+       "start": 91.074,
+       "end": 91.214
       },
       {
        "w": "ալիքները",
-       "start": 88.818,
-       "end": 89.258
+       "start": 91.254,
+       "end": 91.694
       },
       {
        "w": "քեզ",
-       "start": 89.298,
-       "end": 89.478
+       "start": 91.734,
+       "end": 91.914
       }
      ],
      "size": 80
     },
     {
      "text": "դանդաղ վեր ու վար են",
-     "start": 89.558,
-     "end": 90.798,
+     "start": 91.994,
+     "end": 93.234,
      "words": [
       {
        "w": "դանդաղ",
-       "start": 89.558,
-       "end": 90.198
+       "start": 91.994,
+       "end": 92.634
       },
       {
        "w": "վեր",
-       "start": 90.238,
-       "end": 90.398
+       "start": 92.674,
+       "end": 92.834
       },
       {
        "w": "ու",
-       "start": 90.438,
-       "end": 90.458
+       "start": 92.874,
+       "end": 92.894
       },
       {
        "w": "վար",
-       "start": 90.498,
-       "end": 90.678
+       "start": 92.934,
+       "end": 93.114
       },
       {
        "w": "են",
-       "start": 90.718,
-       "end": 90.798
+       "start": 93.154,
+       "end": 93.234
       }
      ],
      "size": 80
     },
     {
      "text": "տանում։",
-     "start": 90.838,
-     "end": 91.138,
+     "start": 93.274,
+     "end": 93.574,
      "words": [
       {
        "w": "տանում։",
-       "start": 90.838,
-       "end": 91.138
+       "start": 93.274,
+       "end": 93.574
       }
      ],
      "size": 80
     },
     {
      "text": "Լաբորատոր փորձերում հենց",
-     "start": 91.618,
-     "end": 92.739,
+     "start": 94.054,
+     "end": 95.175,
      "words": [
       {
        "w": "Լաբորատոր",
-       "start": 91.618,
-       "end": 92.079
+       "start": 94.054,
+       "end": 94.515
       },
       {
        "w": "փորձերում",
-       "start": 92.139,
-       "end": 92.559
+       "start": 94.575,
+       "end": 94.995
       },
       {
        "w": "հենց",
-       "start": 92.599,
-       "end": 92.739
+       "start": 95.035,
+       "end": 95.175
       }
      ],
      "size": 80
     },
     {
      "text": "այդպիսի դանդաղ ճոճքն է",
-     "start": 92.859,
-     "end": 94.459,
+     "start": 95.295,
+     "end": 96.895,
      "words": [
       {
        "w": "այդպիսի",
-       "start": 92.859,
-       "end": 93.359
+       "start": 95.295,
+       "end": 95.795
       },
       {
        "w": "դանդաղ",
-       "start": 93.459,
-       "end": 93.899
+       "start": 95.895,
+       "end": 96.335
       },
       {
        "w": "ճոճքն",
-       "start": 93.979,
-       "end": 94.399
+       "start": 96.415,
+       "end": 96.835
       },
       {
        "w": "է",
-       "start": 94.439,
-       "end": 94.459
+       "start": 96.875,
+       "end": 96.895
       }
      ],
      "size": 80
     },
     {
      "text": "հատկապես ուժեղ սիրտ",
-     "start": 94.739,
-     "end": 96.24,
+     "start": 97.175,
+     "end": 98.676,
      "words": [
       {
        "w": "հատկապես",
-       "start": 94.739,
-       "end": 95.34
+       "start": 97.175,
+       "end": 97.776
       },
       {
        "w": "ուժեղ",
-       "start": 95.52,
-       "end": 95.9
+       "start": 97.956,
+       "end": 98.336
       },
       {
        "w": "սիրտ",
-       "start": 95.98,
-       "end": 96.24
+       "start": 98.416,
+       "end": 98.676
       }
      ],
      "size": 80
     },
     {
      "text": "խառնում։",
-     "start": 96.3,
-     "end": 96.64,
+     "start": 98.716,
+     "end": 99.096,
      "words": [
       {
        "w": "խառնում։",
-       "start": 96.3,
-       "end": 96.64
+       "start": 98.716,
+       "end": 99.096
       }
      ],
      "size": 80
     },
     {
      "text": "Սփայք Միլիգանի",
-     "start": 97.52,
-     "end": 98.26,
+     "start": 99.956,
+     "end": 100.696,
      "words": [
       {
        "w": "Սփայք",
-       "start": 97.52,
-       "end": 97.8
+       "start": 99.956,
+       "end": 100.236
       },
       {
        "w": "Միլիգանի",
-       "start": 97.86,
-       "end": 98.26
+       "start": 100.296,
+       "end": 100.696
       }
      ],
      "size": 80
     },
     {
      "text": "պատերազմական",
-     "start": 98.3,
-     "end": 98.961,
+     "start": 100.736,
+     "end": 101.397,
      "words": [
       {
        "w": "պատերազմական",
-       "start": 98.3,
-       "end": 98.961
+       "start": 100.736,
+       "end": 101.397
       }
      ],
      "size": 74
     },
     {
      "text": "հուշերում ծովախտից",
-     "start": 99.001,
-     "end": 99.941,
+     "start": 101.437,
+     "end": 102.377,
      "words": [
       {
        "w": "հուշերում",
-       "start": 99.001,
-       "end": 99.401
+       "start": 101.437,
+       "end": 101.837
       },
       {
        "w": "ծովախտից",
-       "start": 99.461,
-       "end": 99.941
+       "start": 101.897,
+       "end": 102.377
       }
      ],
      "size": 80
     },
     {
      "text": "տանջվող ուղեկիցը",
-     "start": 100.041,
-     "end": 100.961,
+     "start": 102.477,
+     "end": 103.397,
      "words": [
       {
        "w": "տանջվող",
-       "start": 100.041,
-       "end": 100.501
+       "start": 102.477,
+       "end": 102.937
       },
       {
        "w": "ուղեկիցը",
-       "start": 100.521,
-       "end": 100.961
+       "start": 102.957,
+       "end": 103.397
       }
      ],
      "size": 80
     },
     {
      "text": "հարցնում է՝",
-     "start": 101.021,
-     "end": 101.501,
+     "start": 103.457,
+     "end": 103.937,
      "words": [
       {
        "w": "հարցնում",
-       "start": 101.021,
-       "end": 101.441
+       "start": 103.457,
+       "end": 103.877
       },
       {
        "w": "է՝",
-       "start": 101.481,
-       "end": 101.501
+       "start": 103.917,
+       "end": 103.937
       }
      ],
      "size": 80
     },
     {
      "text": "սրա դեմ դեղ չկա՞։",
-     "start": 101.902,
-     "end": 102.842,
+     "start": 104.338,
+     "end": 105.278,
      "words": [
       {
        "w": "սրա",
-       "start": 101.902,
-       "end": 102.082
+       "start": 104.338,
+       "end": 104.518
       },
       {
        "w": "դեմ",
-       "start": 102.142,
-       "end": 102.282
+       "start": 104.578,
+       "end": 104.718
       },
       {
        "w": "դեղ",
-       "start": 102.342,
-       "end": 102.582
+       "start": 104.778,
+       "end": 105.018
       },
       {
        "w": "չկա՞։",
-       "start": 102.622,
-       "end": 102.842
+       "start": 105.058,
+       "end": 105.278
       }
      ],
      "size": 80
     },
     {
      "text": "Կա, պատասխանում է",
-     "start": 103.542,
-     "end": 104.662,
+     "start": 105.978,
+     "end": 107.098,
      "words": [
       {
        "w": "Կա,",
-       "start": 103.542,
-       "end": 103.642
+       "start": 105.978,
+       "end": 106.078
       },
       {
        "w": "պատասխանում",
-       "start": 104.062,
-       "end": 104.602
+       "start": 106.498,
+       "end": 107.038
       },
       {
        "w": "է",
-       "start": 104.642,
-       "end": 104.662
+       "start": 107.078,
+       "end": 107.098
       }
      ],
      "size": 74
     },
     {
      "text": "Միլիգանը՝ նստիր ծառի",
-     "start": 104.702,
-     "end": 106.563,
+     "start": 107.138,
+     "end": 108.999,
      "words": [
       {
        "w": "Միլիգանը՝",
-       "start": 104.702,
-       "end": 105.182
+       "start": 107.138,
+       "end": 107.618
       },
       {
        "w": "նստիր",
-       "start": 105.603,
-       "end": 105.983
+       "start": 108.039,
+       "end": 108.419
       },
       {
        "w": "ծառի",
-       "start": 106.243,
-       "end": 106.563
+       "start": 108.679,
+       "end": 108.999
       }
      ],
      "size": 80
     },
     {
      "text": "տակ։",
-     "start": 106.643,
-     "end": 106.863,
+     "start": 109.079,
+     "end": 109.299,
      "words": [
       {
        "w": "տակ։",
-       "start": 106.643,
-       "end": 106.863
+       "start": 109.079,
+       "end": 109.299
       }
      ],
      "size": 80
@@ -3114,387 +3180,387 @@
    "text": "Ծառ չկա՞։ Հեռախոսը դիր գրպանդ ու նայիր առջևի ճանապարհին կամ հորիզոնին։ Երբ աչքերդ տեսնում են այն, ինչ զգում է ականջդ, սրտխառնոցը կարող է թուլանալ, թեև դա ոչ բոլորին է օգնում։",
    "screen_small": "Griffin & Newman, 2004 · CDC Yellow Book, 2026",
    "visual": "First frame: the tree on its island. The sea flattens into the road, the island's tree becomes a roadside poplar that slides past, and the car from the first beats drives in; camera pushes to the same close view of the passenger (scale 1 -> 0.5 in 0.8 s, eased, no sound: we have been in this shot before), green face, phone in hand, the two chips «տեղում ենք» (teal) and «շարժվում ենք» (yellow) still arguing overhead. On «Հեռախոսը դիր գրպանդ» the phone drops into the jacket pocket and its teal pin pops off. On «առջևի ճանապարհին» the head lifts and turns to the windscreen: the view through it opens as a wide band (x 120-960, y 430-640) with the road curving ahead and the lake's flat line far away; the teal sight lines now run forward to the road. On «հորիզոնին» the far lake line gets a teal underline. The car takes the same bend as before: the road in the windscreen swings, and this time the eyes see the swing that the inner ear feels (the fluid in the lens and the road move in step). On «տեսնում են այն» the teal chip's words change to «շարժվում ենք». On «կարող է թուլանալ» the two chips stop jittering and settle side by side (they do not merge and get no check mark), the pink alarm lamp at the edge of the frame dims to half but stays on, and the green tint of the face fades by about half, mouth from 'worried' to 'flat'. On «ոչ բոլորին է օգնում» a small mint chip lands under the windscreen band, «կարող է օգնել», and a second, dashed copy of the passenger in the far corner of the seat stays as green as before. No sound in this beat. Source line at y 352.",
-   "start": 107.103,
-   "end": 118.765,
+   "start": 109.539,
+   "end": 121.202,
    "words": [
     {
      "w": "Ծառ",
-     "start": 107.123,
-     "end": 107.303
+     "start": 109.559,
+     "end": 109.739
     },
     {
      "w": "չկա՞։",
-     "start": 107.404,
-     "end": 107.604
+     "start": 109.84,
+     "end": 110.04
     },
     {
      "w": "Հեռախոսը",
-     "start": 108.365,
-     "end": 108.806
+     "start": 110.801,
+     "end": 111.242
     },
     {
      "w": "դիր",
-     "start": 108.846,
-     "end": 108.987
+     "start": 111.282,
+     "end": 111.423
     },
     {
      "w": "գրպանդ",
-     "start": 109.027,
-     "end": 109.467
+     "start": 111.463,
+     "end": 111.904
     },
     {
      "w": "ու",
-     "start": 109.608,
-     "end": 109.628
+     "start": 112.044,
+     "end": 112.064
     },
     {
      "w": "նայիր",
-     "start": 109.668,
-     "end": 109.928
+     "start": 112.104,
+     "end": 112.365
     },
     {
      "w": "առջևի",
-     "start": 109.988,
-     "end": 110.329
+     "start": 112.425,
+     "end": 112.765
     },
     {
      "w": "ճանապարհին",
-     "start": 110.349,
-     "end": 110.91
+     "start": 112.785,
+     "end": 113.347
     },
     {
      "w": "կամ",
-     "start": 110.97,
-     "end": 111.131
+     "start": 113.427,
+     "end": 113.567
     },
     {
      "w": "հորիզոնին։",
-     "start": 111.291,
-     "end": 111.792
+     "start": 113.727,
+     "end": 114.228
     },
     {
      "w": "Երբ",
-     "start": 112.433,
-     "end": 112.613
+     "start": 114.87,
+     "end": 115.05
     },
     {
      "w": "աչքերդ",
-     "start": 112.653,
-     "end": 113.014
+     "start": 115.09,
+     "end": 115.451
     },
     {
      "w": "տեսնում",
-     "start": 113.034,
-     "end": 113.335
+     "start": 115.471,
+     "end": 115.771
     },
     {
      "w": "են",
-     "start": 113.355,
-     "end": 113.435
+     "start": 115.791,
+     "end": 115.871
     },
     {
      "w": "այն,",
-     "start": 113.575,
-     "end": 113.715
+     "start": 115.992,
+     "end": 116.152
     },
     {
      "w": "ինչ",
-     "start": 113.776,
-     "end": 113.916
+     "start": 116.212,
+     "end": 116.352
     },
     {
      "w": "զգում",
-     "start": 113.976,
-     "end": 114.236
+     "start": 116.413,
+     "end": 116.673
     },
     {
      "w": "է",
-     "start": 114.297,
-     "end": 114.317
+     "start": 116.733,
+     "end": 116.753
     },
     {
      "w": "ականջդ,",
-     "start": 114.437,
-     "end": 114.878
+     "start": 116.873,
+     "end": 117.314
     },
     {
      "w": "սրտխառնոցը",
-     "start": 115.198,
-     "end": 115.779
+     "start": 117.635,
+     "end": 118.216
     },
     {
      "w": "կարող",
-     "start": 115.92,
-     "end": 116.26
+     "start": 118.356,
+     "end": 118.697
     },
     {
      "w": "է",
-     "start": 116.28,
-     "end": 116.3
+     "start": 118.717,
+     "end": 118.737
     },
     {
      "w": "թուլանալ,",
-     "start": 116.36,
-     "end": 116.801
+     "start": 118.797,
+     "end": 119.238
     },
     {
      "w": "թեև",
-     "start": 117.222,
-     "end": 117.443
+     "start": 119.659,
+     "end": 119.879
     },
     {
      "w": "դա",
-     "start": 117.483,
-     "end": 117.583
+     "start": 119.919,
+     "end": 120.02
     },
     {
      "w": "ոչ",
-     "start": 117.743,
-     "end": 117.923
+     "start": 120.18,
+     "end": 120.36
     },
     {
      "w": "բոլորին",
-     "start": 117.963,
-     "end": 118.304
+     "start": 120.4,
+     "end": 120.741
     },
     {
      "w": "է",
-     "start": 118.344,
-     "end": 118.364
+     "start": 120.781,
+     "end": 120.801
     },
     {
      "w": "օգնում։",
-     "start": 118.424,
-     "end": 118.665
+     "start": 120.861,
+     "end": 121.102
     }
    ],
    "pages": [
     {
      "text": "Ծառ չկա՞։",
-     "start": 107.123,
-     "end": 107.604,
+     "start": 109.559,
+     "end": 110.04,
      "words": [
       {
        "w": "Ծառ",
-       "start": 107.123,
-       "end": 107.303
+       "start": 109.559,
+       "end": 109.739
       },
       {
        "w": "չկա՞։",
-       "start": 107.404,
-       "end": 107.604
+       "start": 109.84,
+       "end": 110.04
       }
      ],
      "size": 80
     },
     {
      "text": "Հեռախոսը դիր գրպանդ",
-     "start": 108.365,
-     "end": 109.467,
+     "start": 110.801,
+     "end": 111.904,
      "words": [
       {
        "w": "Հեռախոսը",
-       "start": 108.365,
-       "end": 108.806
+       "start": 110.801,
+       "end": 111.242
       },
       {
        "w": "դիր",
-       "start": 108.846,
-       "end": 108.987
+       "start": 111.282,
+       "end": 111.423
       },
       {
        "w": "գրպանդ",
-       "start": 109.027,
-       "end": 109.467
+       "start": 111.463,
+       "end": 111.904
       }
      ],
      "size": 80
     },
     {
      "text": "ու նայիր առջևի ճանապարհին",
-     "start": 109.608,
-     "end": 110.91,
+     "start": 112.044,
+     "end": 113.347,
      "words": [
       {
        "w": "ու",
-       "start": 109.608,
-       "end": 109.628
+       "start": 112.044,
+       "end": 112.064
       },
       {
        "w": "նայիր",
-       "start": 109.668,
-       "end": 109.928
+       "start": 112.104,
+       "end": 112.365
       },
       {
        "w": "առջևի",
-       "start": 109.988,
-       "end": 110.329
+       "start": 112.425,
+       "end": 112.765
       },
       {
        "w": "ճանապարհին",
-       "start": 110.349,
-       "end": 110.91
+       "start": 112.785,
+       "end": 113.347
       }
      ],
      "size": 80
     },
     {
      "text": "կամ հորիզոնին։",
-     "start": 110.97,
-     "end": 111.792,
+     "start": 113.427,
+     "end": 114.228,
      "words": [
       {
        "w": "կամ",
-       "start": 110.97,
-       "end": 111.131
+       "start": 113.427,
+       "end": 113.567
       },
       {
        "w": "հորիզոնին։",
-       "start": 111.291,
-       "end": 111.792
+       "start": 113.727,
+       "end": 114.228
       }
      ],
      "size": 80
     },
     {
      "text": "Երբ աչքերդ տեսնում են",
-     "start": 112.433,
-     "end": 113.435,
+     "start": 114.87,
+     "end": 115.871,
      "words": [
       {
        "w": "Երբ",
-       "start": 112.433,
-       "end": 112.613
+       "start": 114.87,
+       "end": 115.05
       },
       {
        "w": "աչքերդ",
-       "start": 112.653,
-       "end": 113.014
+       "start": 115.09,
+       "end": 115.451
       },
       {
        "w": "տեսնում",
-       "start": 113.034,
-       "end": 113.335
+       "start": 115.471,
+       "end": 115.771
       },
       {
        "w": "են",
-       "start": 113.355,
-       "end": 113.435
+       "start": 115.791,
+       "end": 115.871
       }
      ],
      "size": 80
     },
     {
      "text": "այն, ինչ զգում է",
-     "start": 113.575,
-     "end": 114.317,
+     "start": 115.992,
+     "end": 116.753,
      "words": [
       {
        "w": "այն,",
-       "start": 113.575,
-       "end": 113.715
+       "start": 115.992,
+       "end": 116.152
       },
       {
        "w": "ինչ",
-       "start": 113.776,
-       "end": 113.916
+       "start": 116.212,
+       "end": 116.352
       },
       {
        "w": "զգում",
-       "start": 113.976,
-       "end": 114.236
+       "start": 116.413,
+       "end": 116.673
       },
       {
        "w": "է",
-       "start": 114.297,
-       "end": 114.317
+       "start": 116.733,
+       "end": 116.753
       }
      ],
      "size": 80
     },
     {
      "text": "ականջդ, սրտխառնոցը",
-     "start": 114.437,
-     "end": 115.779,
+     "start": 116.873,
+     "end": 118.216,
      "words": [
       {
        "w": "ականջդ,",
-       "start": 114.437,
-       "end": 114.878
+       "start": 116.873,
+       "end": 117.314
       },
       {
        "w": "սրտխառնոցը",
-       "start": 115.198,
-       "end": 115.779
+       "start": 117.635,
+       "end": 118.216
       }
      ],
      "size": 80
     },
     {
      "text": "կարող է թուլանալ,",
-     "start": 115.92,
-     "end": 116.801,
+     "start": 118.356,
+     "end": 119.238,
      "words": [
       {
        "w": "կարող",
-       "start": 115.92,
-       "end": 116.26
+       "start": 118.356,
+       "end": 118.697
       },
       {
        "w": "է",
-       "start": 116.28,
-       "end": 116.3
+       "start": 118.717,
+       "end": 118.737
       },
       {
        "w": "թուլանալ,",
-       "start": 116.36,
-       "end": 116.801
+       "start": 118.797,
+       "end": 119.238
       }
      ],
      "size": 80
     },
     {
      "text": "թեև դա ոչ բոլորին է",
-     "start": 117.222,
-     "end": 118.364,
+     "start": 119.659,
+     "end": 120.801,
      "words": [
       {
        "w": "թեև",
-       "start": 117.222,
-       "end": 117.443
+       "start": 119.659,
+       "end": 119.879
       },
       {
        "w": "դա",
-       "start": 117.483,
-       "end": 117.583
+       "start": 119.919,
+       "end": 120.02
       },
       {
        "w": "ոչ",
-       "start": 117.743,
-       "end": 117.923
+       "start": 120.18,
+       "end": 120.36
       },
       {
        "w": "բոլորին",
-       "start": 117.963,
-       "end": 118.304
+       "start": 120.4,
+       "end": 120.741
       },
       {
        "w": "է",
-       "start": 118.344,
-       "end": 118.364
+       "start": 120.781,
+       "end": 120.801
       }
      ],
      "size": 80
     },
     {
      "text": "օգնում։",
-     "start": 118.424,
-     "end": 118.665,
+     "start": 120.861,
+     "end": 121.102,
      "words": [
       {
        "w": "օգնում։",
-       "start": 118.424,
-       "end": 118.665
+       "start": 120.861,
+       "end": 121.102
       }
      ],
      "size": 80
@@ -3503,287 +3569,419 @@
   },
   {
    "key": "long_pointer",
-   "text": "Իսկ ինչպես կարող է մեկ փչացած տորթը երկար ժամանակով զզվեցնել տորթից և ինչու է աղանդերի համար հաճախ տեղ գտնվում, տե՛ս երկար տեսանյութում։",
+   "text": "Իսկ ինչպես կարող է երեխա ժամանակ կերած փչացած տորթը ստիպել երկար ժամանակ զզվել բոլոր տորթերից, և ինչու է քաղցրի համար հաճախ տեղ գտնվում, նույնիսկ երբ կուշտ ենք, տե՛ս նկարագրությունում տեղադրած երկար տեսանյութում։",
    "screen": "▶ երկար տեսանյութ",
    "visual": "First frame: the passenger looking ahead, the car driving on. Two quick pictures of what the long video has, each about 2.5 s, on white cards that slide over the car scene. Card 1 on «փչացած տորթը» (tag «օրինակ» in its corner: one possible case, not a rule): a slice of cake with a green stink line; a person takes a bite, the face turns green; a calendar leaf flips several times; the same kind of cake is offered again and the person leans away from it. Card 2 on «աղանդերի համար»: a round belly outline with a teal gauge filled to the brim, and a slice of gata that is still squeezed in at the top. On «տե՛ս երկար տեսանյութում» both cards shrink to the top and the pill «▶ երկար տեսանյութ» pops in at the centre (x 250-830, y 640-760: yellow rounded card, ink outline, the play triangle drawn as a shape, the words in 56 px), with a small card under it «Վեբինար 1 · «Ապուշ ուղեղը»» (30 px). The pill breathes (scale 1 -> 1.04 -> 1) through the 1 s pause.",
    "pause_after": 1,
-   "start": 118.885,
-   "end": 128.198,
+   "start": 121.322,
+   "end": 134.013,
    "words": [
     {
      "w": "Իսկ",
-     "start": 118.925,
-     "end": 119.105
+     "start": 121.342,
+     "end": 121.482
     },
     {
      "w": "ինչպես",
-     "start": 119.145,
-     "end": 119.526
+     "start": 121.522,
+     "end": 121.842
     },
     {
      "w": "կարող",
-     "start": 119.586,
-     "end": 119.866
+     "start": 121.903,
+     "end": 122.163
     },
     {
      "w": "է",
-     "start": 119.886,
-     "end": 119.906
+     "start": 122.163,
+     "end": 122.183
     },
     {
-     "w": "մեկ",
-     "start": 120.027,
-     "end": 120.207
+     "w": "երեխա",
+     "start": 122.243,
+     "end": 122.563
+    },
+    {
+     "w": "ժամանակ",
+     "start": 122.623,
+     "end": 122.963
+    },
+    {
+     "w": "կերած",
+     "start": 123.023,
+     "end": 123.244
     },
     {
      "w": "փչացած",
-     "start": 120.287,
-     "end": 120.808
+     "start": 123.324,
+     "end": 123.784
     },
     {
      "w": "տորթը",
-     "start": 120.908,
-     "end": 121.268
+     "start": 123.864,
+     "end": 124.124
+    },
+    {
+     "w": "ստիպել",
+     "start": 124.164,
+     "end": 124.485
     },
     {
      "w": "երկար",
-     "start": 121.449,
-     "end": 121.789
+     "start": 124.585,
+     "end": 124.985
     },
     {
-     "w": "ժամանակով",
-     "start": 121.849,
-     "end": 122.37
+     "w": "ժամանակ",
+     "start": 125.045,
+     "end": 125.386
     },
     {
-     "w": "զզվեցնել",
-     "start": 122.43,
-     "end": 123.051
+     "w": "զզվել",
+     "start": 125.486,
+     "end": 125.866
     },
     {
-     "w": "տորթից",
-     "start": 123.131,
-     "end": 123.531
+     "w": "բոլոր",
+     "start": 126.006,
+     "end": 126.406
+    },
+    {
+     "w": "տորթերից,",
+     "start": 126.446,
+     "end": 126.947
     },
     {
      "w": "և",
-     "start": 123.972,
-     "end": 124.052
+     "start": 127.427,
+     "end": 127.507
     },
     {
      "w": "ինչու",
-     "start": 124.092,
-     "end": 124.293
+     "start": 127.547,
+     "end": 127.708
     },
     {
      "w": "է",
-     "start": 124.373,
-     "end": 124.393
+     "start": 127.748,
+     "end": 127.768
     },
     {
-     "w": "աղանդերի",
-     "start": 124.553,
-     "end": 124.994
+     "w": "քաղցրի",
+     "start": 127.888,
+     "end": 128.328
     },
     {
      "w": "համար",
-     "start": 125.054,
-     "end": 125.294
+     "start": 128.388,
+     "end": 128.628
     },
     {
      "w": "հաճախ",
-     "start": 125.334,
-     "end": 125.695
+     "start": 128.668,
+     "end": 128.989
     },
     {
      "w": "տեղ",
-     "start": 125.735,
-     "end": 125.895
+     "start": 129.029,
+     "end": 129.209
     },
     {
      "w": "գտնվում,",
-     "start": 125.975,
-     "end": 126.375
+     "start": 129.249,
+     "end": 129.629
+    },
+    {
+     "w": "նույնիսկ",
+     "start": 129.929,
+     "end": 130.39
+    },
+    {
+     "w": "երբ",
+     "start": 130.41,
+     "end": 130.57
+    },
+    {
+     "w": "կուշտ",
+     "start": 130.63,
+     "end": 130.87
+    },
+    {
+     "w": "ենք,",
+     "start": 130.93,
+     "end": 131.05
     },
     {
      "w": "տե՛ս",
-     "start": 126.676,
-     "end": 126.876
+     "start": 131.371,
+     "end": 131.551
+    },
+    {
+     "w": "նկարագրությունում",
+     "start": 131.591,
+     "end": 132.312
+    },
+    {
+     "w": "տեղադրած",
+     "start": 132.352,
+     "end": 132.792
     },
     {
      "w": "երկար",
-     "start": 127.096,
-     "end": 127.477
+     "start": 132.952,
+     "end": 133.292
     },
     {
      "w": "տեսանյութում։",
-     "start": 127.537,
-     "end": 128.098
+     "start": 133.352,
+     "end": 133.873
     }
    ],
    "pages": [
     {
      "text": "Իսկ ինչպես կարող է",
-     "start": 118.925,
-     "end": 119.906,
+     "start": 121.342,
+     "end": 122.183,
      "words": [
       {
        "w": "Իսկ",
-       "start": 118.925,
-       "end": 119.105
+       "start": 121.342,
+       "end": 121.482
       },
       {
        "w": "ինչպես",
-       "start": 119.145,
-       "end": 119.526
+       "start": 121.522,
+       "end": 121.842
       },
       {
        "w": "կարող",
-       "start": 119.586,
-       "end": 119.866
+       "start": 121.903,
+       "end": 122.163
       },
       {
        "w": "է",
-       "start": 119.886,
-       "end": 119.906
+       "start": 122.163,
+       "end": 122.183
       }
      ],
      "size": 80
     },
     {
-     "text": "մեկ փչացած տորթը երկար",
-     "start": 120.027,
-     "end": 121.789,
+     "text": "երեխա ժամանակ",
+     "start": 122.243,
+     "end": 122.963,
      "words": [
       {
-       "w": "մեկ",
-       "start": 120.027,
-       "end": 120.207
+       "w": "երեխա",
+       "start": 122.243,
+       "end": 122.563
+      },
+      {
+       "w": "ժամանակ",
+       "start": 122.623,
+       "end": 122.963
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "կերած փչացած տորթը ստիպել",
+     "start": 123.023,
+     "end": 124.485,
+     "words": [
+      {
+       "w": "կերած",
+       "start": 123.023,
+       "end": 123.244
       },
       {
        "w": "փչացած",
-       "start": 120.287,
-       "end": 120.808
+       "start": 123.324,
+       "end": 123.784
       },
       {
        "w": "տորթը",
-       "start": 120.908,
-       "end": 121.268
+       "start": 123.864,
+       "end": 124.124
       },
+      {
+       "w": "ստիպել",
+       "start": 124.164,
+       "end": 124.485
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "երկար ժամանակ զզվել",
+     "start": 124.585,
+     "end": 125.866,
+     "words": [
       {
        "w": "երկար",
-       "start": 121.449,
-       "end": 121.789
+       "start": 124.585,
+       "end": 124.985
+      },
+      {
+       "w": "ժամանակ",
+       "start": 125.045,
+       "end": 125.386
+      },
+      {
+       "w": "զզվել",
+       "start": 125.486,
+       "end": 125.866
       }
      ],
      "size": 80
     },
     {
-     "text": "ժամանակով զզվեցնել",
-     "start": 121.849,
-     "end": 123.051,
+     "text": "բոլոր տորթերից,",
+     "start": 126.006,
+     "end": 126.947,
      "words": [
       {
-       "w": "ժամանակով",
-       "start": 121.849,
-       "end": 122.37
+       "w": "բոլոր",
+       "start": 126.006,
+       "end": 126.406
       },
       {
-       "w": "զզվեցնել",
-       "start": 122.43,
-       "end": 123.051
+       "w": "տորթերից,",
+       "start": 126.446,
+       "end": 126.947
       }
      ],
      "size": 80
     },
     {
-     "text": "տորթից և ինչու է",
-     "start": 123.131,
-     "end": 124.393,
+     "text": "և ինչու է քաղցրի",
+     "start": 127.427,
+     "end": 128.328,
      "words": [
-      {
-       "w": "տորթից",
-       "start": 123.131,
-       "end": 123.531
-      },
       {
        "w": "և",
-       "start": 123.972,
-       "end": 124.052
+       "start": 127.427,
+       "end": 127.507
       },
       {
        "w": "ինչու",
-       "start": 124.092,
-       "end": 124.293
+       "start": 127.547,
+       "end": 127.708
       },
       {
        "w": "է",
-       "start": 124.373,
-       "end": 124.393
+       "start": 127.748,
+       "end": 127.768
+      },
+      {
+       "w": "քաղցրի",
+       "start": 127.888,
+       "end": 128.328
       }
      ],
      "size": 80
     },
     {
-     "text": "աղանդերի համար հաճախ",
-     "start": 124.553,
-     "end": 125.695,
+     "text": "համար հաճախ տեղ գտնվում,",
+     "start": 128.388,
+     "end": 129.629,
      "words": [
       {
-       "w": "աղանդերի",
-       "start": 124.553,
-       "end": 124.994
-      },
-      {
        "w": "համար",
-       "start": 125.054,
-       "end": 125.294
+       "start": 128.388,
+       "end": 128.628
       },
       {
        "w": "հաճախ",
-       "start": 125.334,
-       "end": 125.695
-      }
-     ],
-     "size": 80
-    },
-    {
-     "text": "տեղ գտնվում,",
-     "start": 125.735,
-     "end": 126.375,
-     "words": [
+       "start": 128.668,
+       "end": 128.989
+      },
       {
        "w": "տեղ",
-       "start": 125.735,
-       "end": 125.895
+       "start": 129.029,
+       "end": 129.209
       },
       {
        "w": "գտնվում,",
-       "start": 125.975,
-       "end": 126.375
+       "start": 129.249,
+       "end": 129.629
       }
      ],
      "size": 80
     },
     {
-     "text": "տե՛ս երկար տեսանյութում։",
-     "start": 126.676,
-     "end": 128.098,
+     "text": "նույնիսկ երբ կուշտ ենք,",
+     "start": 129.929,
+     "end": 131.05,
+     "words": [
+      {
+       "w": "նույնիսկ",
+       "start": 129.929,
+       "end": 130.39
+      },
+      {
+       "w": "երբ",
+       "start": 130.41,
+       "end": 130.57
+      },
+      {
+       "w": "կուշտ",
+       "start": 130.63,
+       "end": 130.87
+      },
+      {
+       "w": "ենք,",
+       "start": 130.93,
+       "end": 131.05
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տե՛ս նկարագրությունում",
+     "start": 131.371,
+     "end": 132.312,
      "words": [
       {
        "w": "տե՛ս",
-       "start": 126.676,
-       "end": 126.876
+       "start": 131.371,
+       "end": 131.551
+      },
+      {
+       "w": "նկարագրությունում",
+       "start": 131.591,
+       "end": 132.312
+      }
+     ],
+     "size": 68
+    },
+    {
+     "text": "տեղադրած երկար",
+     "start": 132.352,
+     "end": 133.292,
+     "words": [
+      {
+       "w": "տեղադրած",
+       "start": 132.352,
+       "end": 132.792
       },
       {
        "w": "երկար",
-       "start": 127.096,
-       "end": 127.477
-      },
+       "start": 132.952,
+       "end": 133.292
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տեսանյութում։",
+     "start": 133.352,
+     "end": 133.873,
+     "words": [
       {
        "w": "տեսանյութում։",
-       "start": 127.537,
-       "end": 128.098
+       "start": 133.352,
+       "end": 133.873
       }
      ],
      "size": 80
@@ -3795,215 +3993,215 @@
    "text": "Հաջորդ անգամ, երբ ճանապարհին սիրտդ խառնի, հիշիր՝ սկիզբը ստամոքսդ չէ։ Հավանաբար վիճում են աչքերդ ու ականջդ։",
    "screen": "Սկիզբը ստամոքսդ չէ։ Հավանաբար վիճում են աչքերդ ու ականջդ",
    "visual": "First frame: the pill, which slides off to the top right. The car on the road as in frame 0, seen whole, the lake strip behind the hills, the passenger in the back seat looking forward. On «սկիզբը ստամոքսդ չէ» a small stomach character (peach bag with two dot eyes, 110 px) pops up beside the car, still a little green (it does feel the result), shrugs and points a short arm up at the passenger's head; a thin dashed line runs from the head's ear lens down to it. On «Հավանաբար» a mint chip «հավանաբար» lands beside the roof. On «վիճում են» the eye icon (teal) and the ear icon (yellow) appear over the car roof and bump into each other twice. On «աչքերդ ու ականջդ» the screen line writes in at y 185-340 in two lines: «Սկիզբը ստամոքսդ չէ։» and «Հավանաբար վիճում են աչքերդ ու ականջդ» (the second on the yellow highlighter, 56 px so it fits the width). Last frame holds still. After the end card starts (T.end_card + 0.2) the screen line crossfades back to the hook title with its chip «վարկած» and the thought bubble with the brain and the flask returns: the loop lands on frame 0.",
-   "start": 129.318,
-   "end": 136.54,
+   "start": 135.133,
+   "end": 142.355,
    "words": [
     {
      "w": "Հաջորդ",
-     "start": 129.398,
-     "end": 129.759
+     "start": 135.213,
+     "end": 135.574
     },
     {
      "w": "անգամ,",
-     "start": 129.799,
-     "end": 130.06
+     "start": 135.614,
+     "end": 135.875
     },
     {
      "w": "երբ",
-     "start": 130.12,
-     "end": 130.281
+     "start": 135.935,
+     "end": 136.096
     },
     {
      "w": "ճանապարհին",
-     "start": 130.321,
-     "end": 130.823
+     "start": 136.136,
+     "end": 136.638
     },
     {
      "w": "սիրտդ",
-     "start": 130.863,
-     "end": 131.204
+     "start": 136.678,
+     "end": 137.019
     },
     {
      "w": "խառնի,",
-     "start": 131.244,
-     "end": 131.565
+     "start": 137.059,
+     "end": 137.38
     },
     {
      "w": "հիշիր՝",
-     "start": 131.745,
-     "end": 132.086
+     "start": 137.56,
+     "end": 137.901
     },
     {
      "w": "սկիզբը",
-     "start": 132.448,
-     "end": 132.869
+     "start": 138.263,
+     "end": 138.684
     },
     {
      "w": "ստամոքսդ",
-     "start": 132.989,
-     "end": 133.571
+     "start": 138.804,
+     "end": 139.386
     },
     {
      "w": "չէ։",
-     "start": 133.611,
-     "end": 133.731
+     "start": 139.426,
+     "end": 139.546
     },
     {
      "w": "Հավանաբար",
-     "start": 134.113,
-     "end": 134.534
+     "start": 139.928,
+     "end": 140.349
     },
     {
      "w": "վիճում",
-     "start": 134.574,
-     "end": 134.895
+     "start": 140.389,
+     "end": 140.71
     },
     {
      "w": "են",
-     "start": 134.935,
-     "end": 135.015
+     "start": 140.75,
+     "end": 140.83
     },
     {
      "w": "աչքերդ",
-     "start": 135.176,
-     "end": 135.657
+     "start": 140.991,
+     "end": 141.472
     },
     {
      "w": "ու",
-     "start": 135.838,
-     "end": 135.858
+     "start": 141.653,
+     "end": 141.673
     },
     {
      "w": "ականջդ։",
-     "start": 135.938,
-     "end": 136.44
+     "start": 141.773,
+     "end": 142.255
     }
    ],
    "pages": [
     {
      "text": "Հաջորդ անգամ,",
-     "start": 129.398,
-     "end": 130.06,
+     "start": 135.213,
+     "end": 135.875,
      "words": [
       {
        "w": "Հաջորդ",
-       "start": 129.398,
-       "end": 129.759
+       "start": 135.213,
+       "end": 135.574
       },
       {
        "w": "անգամ,",
-       "start": 129.799,
-       "end": 130.06
+       "start": 135.614,
+       "end": 135.875
       }
      ],
      "size": 80
     },
     {
      "text": "երբ ճանապարհին",
-     "start": 130.12,
-     "end": 130.823,
+     "start": 135.935,
+     "end": 136.638,
      "words": [
       {
        "w": "երբ",
-       "start": 130.12,
-       "end": 130.281
+       "start": 135.935,
+       "end": 136.096
       },
       {
        "w": "ճանապարհին",
-       "start": 130.321,
-       "end": 130.823
+       "start": 136.136,
+       "end": 136.638
       }
      ],
      "size": 80
     },
     {
      "text": "սիրտդ խառնի,",
-     "start": 130.863,
-     "end": 131.565,
+     "start": 136.678,
+     "end": 137.38,
      "words": [
       {
        "w": "սիրտդ",
-       "start": 130.863,
-       "end": 131.204
+       "start": 136.678,
+       "end": 137.019
       },
       {
        "w": "խառնի,",
-       "start": 131.244,
-       "end": 131.565
+       "start": 137.059,
+       "end": 137.38
       }
      ],
      "size": 80
     },
     {
      "text": "հիշիր՝ սկիզբը ստամոքսդ չէ։",
-     "start": 131.745,
-     "end": 133.731,
+     "start": 137.56,
+     "end": 139.546,
      "words": [
       {
        "w": "հիշիր՝",
-       "start": 131.745,
-       "end": 132.086
+       "start": 137.56,
+       "end": 137.901
       },
       {
        "w": "սկիզբը",
-       "start": 132.448,
-       "end": 132.869
+       "start": 138.263,
+       "end": 138.684
       },
       {
        "w": "ստամոքսդ",
-       "start": 132.989,
-       "end": 133.571
+       "start": 138.804,
+       "end": 139.386
       },
       {
        "w": "չէ։",
-       "start": 133.611,
-       "end": 133.731
+       "start": 139.426,
+       "end": 139.546
       }
      ],
      "size": 80
     },
     {
      "text": "Հավանաբար վիճում են",
-     "start": 134.113,
-     "end": 135.015,
+     "start": 139.928,
+     "end": 140.83,
      "words": [
       {
        "w": "Հավանաբար",
-       "start": 134.113,
-       "end": 134.534
+       "start": 139.928,
+       "end": 140.349
       },
       {
        "w": "վիճում",
-       "start": 134.574,
-       "end": 134.895
+       "start": 140.389,
+       "end": 140.71
       },
       {
        "w": "են",
-       "start": 134.935,
-       "end": 135.015
+       "start": 140.75,
+       "end": 140.83
       }
      ],
      "size": 80
     },
     {
      "text": "աչքերդ ու ականջդ։",
-     "start": 135.176,
-     "end": 136.44,
+     "start": 140.991,
+     "end": 142.255,
      "words": [
       {
        "w": "աչքերդ",
-       "start": 135.176,
-       "end": 135.657
+       "start": 140.991,
+       "end": 141.472
       },
       {
        "w": "ու",
-       "start": 135.838,
-       "end": 135.858
+       "start": 141.653,
+       "end": 141.673
       },
       {
        "w": "ականջդ։",
-       "start": 135.938,
-       "end": 136.44
+       "start": 141.773,
+       "end": 142.255
       }
      ],
      "size": 80
@@ -4011,7 +4209,7 @@
    ]
   }
  ],
- "duration": 136.66,
+ "duration": 142.475,
  "warnings": {
   "short_pages": [
    {
@@ -4027,29 +4225,29 @@
   ]
  },
  "build": {
-  "id": "20261207-145321-8b05908f",
-  "script_sha": "f550cb997d6ce571bf1db2aa7cb09368137ae366ddbf4d9c6d0e2ccb95df0aa3",
-  "manifest_sha": "f1d452fb500b97e7d0a110f1eaad763b9854b1fc7e9d8d74ed20354ca51eee5e",
-  "audio_sha": "8b05908f3d51658baaf6a6b289487a5fc309217766bc41db74f1fdf359df1bc4",
+  "id": "20261208-015645-2e2e8512",
+  "script_sha": "5d21058318459d2789153321450fab9206d63616ba6b46cb48f84e21f8bc3003",
+  "manifest_sha": "26b05e7ebead4218ef34f21cae1186d5afb2fcf33cfe359b720995455aa7f375",
+  "audio_sha": "2e2e85121381d7f72984752e24bde30c1f8e4d8cc3a3ff93fde686ad97f0d348",
   "loudness": {
    "target_lufs": -17.0,
    "limit_dbfs": -1.0,
    "gains_db": {
     "hook": 0.9,
-    "eyes": 1.6,
+    "eyes": 3.7,
     "ear": 1.9,
-    "poison": 1.1,
+    "poison": 0.0,
     "doubt": -1.4,
-    "storm": 1.5,
+    "storm": 1.2,
     "sea": -0.3,
     "advice": 0.2,
-    "long_pointer": 0.8,
+    "long_pointer": 2.5,
     "takeaway": 1.9
    }
   },
   "aligned": {
    "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
-   "at": "2026-12-07T14:55:08"
+   "at": "2026-12-08T01:58:17"
   }
  }
 }
