@@ -1,16 +1,22 @@
 """Hypnic jerk Short (03_shorts/hypnic_jerk): the picture, timed from hypnic_jerk/build/timeline.json (DECISIONS
 #42, #44). Third of the Shorts from chapter 1 of Dean Burnett's "The Idiot Brain".
 
-Home base is a bed in side view with one sleeper, under an empty sky through which the same person falls (the fall
-happens in the head). From there: a loose crowd (it is common; no count), a slope from waking to sleep with a body
-whose muscle tone drains and a spark that makes it jerk, three cards for three explanations that are not equal (a
-night tree with an early ancestor, the control room with the brain, two lamps over an empty desk), a doctor's
-clipboard, and back to bed. Facts and their checks: hypnic_jerk/FACTS.md; what the fact-check changed: PLAN.md.
+Home base is a bed in side view with one sleeper, a whole person (class Bed: the head on a propped pillow, neck,
+shoulders, an arm on the blanket, the blanket following the body), who jolts awake under a night window. From there:
+a loose crowd (it is common; no count), a slope from waking to sleep with a body whose muscle tone drains and a
+spark that makes it jerk, three cards for three explanations that are not equal (a night tree with an early
+ancestor, the brain at its heart monitor over the sleeper, two lamps over an empty desk), a doctor's clipboard, and
+back to bed. Facts and their checks: hypnic_jerk/FACTS.md; what the fact-check changed: PLAN.md.
+
+v2 (2026-12-08, Hayk's review of v1): the sleeper is a whole person everywhere (v1 drew a head on a pillow next to a
+blanket); the hook is the jolt (no fall; the title is «Քնելիս հանկարծ ցնցվում ես»); the small scenes for bed, class
+and minibus, the deep-origin head section and Burnett's objection are gone with their sentences; the claim card
+shows the heart slowing, the muscles letting go, the brain misreading it and sending the signal.
 
 Colours: yellow = the jolt (the zigzag, the spark, the waking lamp), teal = the calm slide into sleep (the slope,
-muscle tone, the slider, the sleep lamp, «սովորաբար անվնաս»), mint = only a hypothesis or a hedge (the chips, the
-brush under «3 բացատրություն», the band «պատճառը դեռ հայտնի չէ»), pink = the open question and the brain, an ink
-card = the night scene, grey = a claim without evidence.
+muscle tone, the slider, the sleep lamp, the heart trace, «սովորաբար անվնաս»), mint = only a hypothesis or a hedge
+(the chips, the brush under «3 բացատրություն», the band «պատճառը դեռ հայտնի չէ»), pink = the open question, the
+brain and the heart it watches, an ink card = the night scene, grey = a claim without evidence.
 
 Shared pieces: brain_kit.py, characters.py (Person, Head, Brain).
 
@@ -31,17 +37,16 @@ from brain_kit import *  # noqa: E402,F403
 from characters import FACES, HAIR_STYLES, POSES, Brain, Head, Person  # noqa: E402
 
 # ---------------------------------------------------------------- words on screen (all in PLAN.md, linted)
-W_TITLE = ("Քնելիս հանկարծ", "ընկնում ես")
+W_TITLE = ("Քնելիս հանկարծ", "ցնցվում ես")
 W_FAMILIAR = "ծանո՞թ է"
 W_AWAKE, W_ASLEEP = "արթուն", "քուն"
 W_TERM = "հիպնիկ ցնցում"
 W_PASS = "անցում"
-W_UNKNOWN_PLACE = "ճշգրիտ տեղը հայտնի չէ"
-W_ZZZ = "զզզ"
+W_ZZZ, W_Z = "զզզ", "զ"
 W_SOMETIMES = "երբեմն"
 W_THREE = "3 բացատրություն"
 W_ILLUSTR = "նկարազարդում"
-W_UNTESTED, W_NO_PROOF, W_MODEL = "չստուգված վարկած", "ապացույց չգտանք", "ենթադրվող մոդել"
+W_UNTESTED, W_CLAIM, W_MODEL = "չստուգված վարկած", "տարածված պնդում", "ենթադրվող մոդել"
 W_WAKING = "արթնություն"
 W_CAUSE = "պատճառը դեռ հայտնի չէ"
 W_LINK, W_SOME = "հնարավոր կապ", "որոշ մարդկանց"
@@ -53,7 +58,7 @@ W_END = ("Քնելիս ցնցվում են շատ-շատերը։", "Իսկ թե 
 SRC_COMMON = "հաճախ նշվող գնահատական՝ մարդկանց 60-70%-ը · Chiaro et al., 2016"
 SRC_WHAT = "Sathe et al., 2015 · Chiaro et al., 2016՝ հիվանդների խումբ"
 SRC_TREE = "չստուգված վարկած · Coolidge & Wynn, 2006 · նկարազարդում"
-SRC_DYING = "տարածված պնդում · Դին Բըրնեթ, «Ապուշ ուղեղը»"
+SRC_DYING = "տարածված պնդում · Դին Բըրնեթ, «Ապուշ ուղեղը» · Shinar et al., 2006՝ սիրտը և մկանները"
 SRC_HANDOVER = "ենթադրություն · Sathe et al., 2015 · Grünberger et al., 2026"
 SRC_KNOWN = "Sathe et al., 2015՝ կլինիկական նկարագրություն"
 
@@ -109,29 +114,55 @@ def faller(height: float = 300) -> Person:
     return p
 
 
-# ---------------------------------------------------------------- the bed (home base)
+# ---------------------------------------------------------------- the bed and the sleeper (home base)
 BED = (120, 930, 992)   # x from, x to, the mattress top
+TORSO, THIGH, SHIN, UPPER, FORE, HEAD_PX = 200.0, 165.0, 160.0, 86.0, 76.0, 128.0   # the sleeper at full size
+
+
+def aim(deg: float) -> np.ndarray:
+    """A unit vector in Remotion px (y down): 0 points to the foot of the bed, -90 straight up, 90 down."""
+    a = np.radians(deg)
+    return np.array([np.cos(a), np.sin(a)])
+
+
+def blend(v: float, *steps) -> float:
+    """blend(a, (b, t), (c, s)): a moved towards b by t, then the result towards c by s."""
+    for target, t in steps:
+        v = v + (target - v) * t
+    return v
 
 
 class Bed(VGroup):
-    """A bed in side view with one sleeper: headboard at the left, a pillow, a head on it, a mint blanket over the
-    body. jolt (0..1) throws both arms and one leg out and lifts the blanket; sit (0..1) lifts the head off the
-    pillow; pull (0..1) draws the blanket up to the chin. face / look: the head's. rebuild() after changing them
-    (step() does it from the trackers). Drawn at full size around BED and then scaled / moved as one group with
-    place(scale, center)."""
+    """A bed in side view with one sleeper, drawn as a whole person: the head on a wedge of pillow, a neck, the
+    shoulders and chest in striped pyjamas, one arm lying on the blanket, and a mint blanket whose edge follows the
+    belly, the knees and the feet. Everything hangs on one skeleton (skel()), so the head can never leave the body.
 
-    def __init__(self, face: str = "sleep", hair: str = INK, z: float = 0.0):
+    Trackers: jolt (0..1) throws both arms and one leg out and lifts the blanket; sit (0..1) sits the sleeper up;
+    pull (0..1) draws the blanket up to the chin; limp (0..1) lets the arm slide off the bed and the head sink
+    (muscles letting go); tone (-1: plain striped pyjamas; 0..1: the pyjamas show muscle tone in teal, as the body
+    diagram does). face / look: the head's. rebuild() after changing them (live() does it every frame, and breathes).
+    frame=False: no bedstead, a pad on runners (the sleeper as a sledge); head_k: a bigger head for small copies.
+    Drawn at full size around BED and then scaled / moved as one group with place(scale, center)."""
+
+    def __init__(self, face: str = "sleep", hair: str = INK, z: float = 0.0, frame: bool = True, head_k: float = 1.0):
         super().__init__()
         self.jolt, self.sit, self.pull = ValueTracker(0.0), ValueTracker(0.0), ValueTracker(0.0)
+        self.limp, self.tone = ValueTracker(0.0), ValueTracker(-1.0)
         self.k, self.at, self.z = 1.0, None, z
-        self.hair = hair
+        self.hair, self.frame, self.head_k = hair, frame, head_k
         self.face, self.look = dict(FACES[face]), np.zeros(2)
+        self.t = 0.0
         self.rebuild()
 
     def live(self) -> "Bed":
-        """Rebuild every frame (while the trackers or the face change)."""
+        """Rebuild every frame (while the trackers or the face change); the sleeper breathes."""
         self.clear_updaters()
-        self.add_updater(lambda m: m.rebuild())
+
+        def upd(m, dt):
+            m.t += dt
+            m.rebuild()
+
+        self.add_updater(upd)
         return self
 
     def face_to(self, face: str | None = None, look: tuple | None = None, **kw) -> UpdateFromAlphaFunc:
@@ -161,51 +192,126 @@ class Bed(VGroup):
             return p
         return self.at + (p - self.base_center()) * self.k
 
+    def set_face(self, face: str, look: tuple = (0.0, 0.0)) -> "Bed":
+        """Change the sleeper's face at once."""
+        self.face, self.look = dict(FACES[face]), np.array(look, dtype=float)
+        return self.rebuild()
+
+    def skel(self) -> dict:
+        """The sleeper's joints at full size (Remotion px, y down)."""
+        x0, x1, y = BED
+        jt, st, pl, lp = (v.get_value() for v in (self.jolt, self.sit, self.pull, self.limp))
+        breath = 3.0 * np.sin(self.t * TAU / 3.6) * (1 - jt) * (1 - st)
+        th = 13 + 50 * st + 9 * jt - 2 * lp           # the torso's angle above the mattress
+        hip = np.array([x0 + 392.0, y - 42.0])
+        u = -aim(th)                                   # hip -> neck
+        front = np.array([-u[1], u[0]])                # the body's front: up when lying, towards the feet when sitting
+        neck = hip + u * TORSO
+        thh = min(90.0, th + (18 - 7 * lp) * (1 - st))   # the pillow props the head a little more than the back
+        hr = HEAD_PX * self.head_k / 2
+        hc = neck - aim(thh) * (hr + 12)
+        tilt = np.radians(90 - thh) * 0.5 + 0.1 * lp   # the head leans back onto the pillow (counterclockwise)
+        sn, sf = neck - u * 24 - front * 6, neck - u * 24 + front * 18
+        # the near arm: on the blanket, the hand on the belly -> up at the chin (pull) -> off the bed (limp) -> flung
+        ne = sn + aim(blend(th + 8, (th + 16, pl), (58, lp), (-66, jt))) * UPPER
+        nh = ne + aim(blend(th - 34, (th - 150, pl), (88, lp), (-88, jt))) * FORE
+        fe = sf + aim(blend(th + 2, (-122, jt))) * UPPER
+        fh = fe + aim(blend(th - 36, (-104, jt))) * FORE
+        # the legs: the far one stays under the blanket, the near one kicks out of it
+        fk = hip + aim(-6) * THIGH
+        ff = fk + aim(9) * SHIN
+        shin = blend(5, (-16, jt))
+        nk = hip + aim(blend(2, (-54, jt))) * THIGH
+        nf = nk + aim(shin) * SHIN
+        return dict(jt=jt, st=st, pl=pl, breath=breath, hip=hip, u=u, front=front, neck=neck, hc=hc, hr=hr, tilt=tilt,
+                    sn=sn, sf=sf, ne=ne, nh=nh, fe=fe, fh=fh, fk=fk, ff=ff, nk=nk, nf=nf, shin=shin)
+
+    def pt(self, name: str) -> np.ndarray:
+        """A place on the sleeper now (Manim point): head, neck, chest, belly, hand, feet."""
+        j = self.skel()
+        v = {"head": j["hc"], "neck": j["neck"], "chest": j["hip"] + j["u"] * TORSO * 0.75 + j["front"] * 4,
+             "belly": j["hip"] + np.array([20.0, -44.0]), "hand": j["nh"], "feet": j["ff"] + np.array([0.0, -34.0])}[name]
+        return self.spot(v[0], v[1])
+
+    def rp(self, name: str) -> tuple:
+        """pt(name) in Remotion px (for helpers that take pixel positions)."""
+        p = self.pt(name)
+        return (p[0] * PX + 540, 960 - p[1] * PX)
+
     def rebuild(self) -> "Bed":
         x0, x1, y = BED
-        jt, st, pl = self.jolt.get_value(), self.sit.get_value(), self.pull.get_value()
+        j = self.skel()
+        jt, st, pl = j["jt"], j["st"], j["pl"]
+        hip, u, front, hk = j["hip"], j["u"], j["front"], self.head_k
+        tn = self.tone.get_value()
+        pj = PYJAMA if tn < 0 else mix(PANEL, TEAL, 0.2 + 0.8 * tn)
+
+        def Q(v):
+            return P(v[0], v[1])
+
+        def hand(v):
+            return Circle(radius=px(14), fill_color=SKIN, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).move_to(Q(v))
+
         g = VGroup()
-        legs = VGroup(rrect(x0 + 20, y + 54, x0 + 44, y + 78, WOOD, INK, line_px=4, radius_px=5),
-                      rrect(x1 - 44, y + 54, x1 - 20, y + 78, WOOD, INK, line_px=4, radius_px=5))
-        head_b = rrect(x0 - 24, y - 150, x0 + 12, y + 62, WOOD, INK, radius_px=14)
-        foot_b = rrect(x1 - 12, y - 70, x1 + 24, y + 62, WOOD, INK, radius_px=14)
-        matt = rrect(x0, y, x1, y + 56, PANEL, INK, radius_px=16)
-        pillow = rrect(x0 + 22 + 14 * jt, y - 50, x0 + 176 + 14 * jt, y + 8, PANEL, INK, line_px=5, radius_px=26)
-        g.add(legs, head_b, foot_b, matt, pillow)
-        # arms and the kicked leg (under the blanket when calm)
-        sh = np.array(P(x0 + 214, y - 44))
-        arm_l = limb([sh, sh + px(70) * np.array([-0.5 * jt, 0.2 + 1.1 * jt, 0]),
-                      sh + px(70) * np.array([-0.5 * jt - 0.5 * jt, 0.2 + 2.1 * jt, 0])], PYJAMA, 20)
-        arm_r = limb([sh + RIGHT * px(40), sh + RIGHT * px(40) + px(70) * np.array([0.6 * jt, 0.2 + 1.0 * jt, 0]),
-                      sh + RIGHT * px(40) + px(70) * np.array([1.3 * jt, 0.2 + 1.9 * jt, 0])], PYJAMA, 20)
-        hands = VGroup(*[Circle(radius=px(13), fill_color=SKIN, fill_opacity=1, stroke_color=INK, stroke_width=sw(4))
-                         .move_to(a[0].get_end()) for a in (arm_l, arm_r)])
-        hip = np.array(P(x1 - 250, y - 30))
-        knee = hip + px(120) * np.array([0.75, 0.15 + 0.75 * jt, 0])
-        foot = knee + px(110) * np.array([0.9, 0.05 + 0.9 * jt, 0])
-        leg = limb([hip, knee, foot], PYJAMA, 26)
-        toe = Ellipse(width=px(46), height=px(26), fill_color=SKIN, fill_opacity=1, stroke_color=INK,
-                      stroke_width=sw(4)).rotate(0.6 * jt).move_to(foot + px(14) * np.array([0.8, 0.5, 0]))
-        show = 1.0 if jt > 0.08 else 0.0
-        limbs = VGroup(arm_l, arm_r, hands, leg, toe)
-        for sub in limbs.family_members_with_points():
-            sub.set_stroke(opacity=show)
-            if sub.get_fill_opacity() > 0:
-                sub.set_fill(opacity=show)
-        g.add(VGroup(leg, toe))
-        # the blanket: from the chest to the foot of the bed, lifted by the jolt
-        lift = 16 * jt
-        top = y - 74 - lift
-        bx0 = x0 + 196 - 40 * pl
-        blanket = poly([(bx0, y + 6), (bx0 + 10, top + 10), (bx0 + 60, top), (x1 - 150, top + 4), (x1 - 60, top - 22 - 2 * lift),
-                        (x1 - 18, top + 14), (x1 - 12, y + 6)], MINT, INK, radius_px=22)
-        fold = poly([(bx0 + 4, top + 34), (bx0 + 12, top + 8), (bx0 + 62, top - 2), (bx0 + 86, top + 2), (bx0 + 74, top + 36)],
-                    mix(MINT, PANEL, 0.55), INK, line_px=4, radius_px=12)
-        g.add(blanket, fold, VGroup(arm_l, arm_r, hands))
-        head = Head(128, hair=self.hair, style="messy")
+        # the bedstead (for the sledge: a pad on runners), the mattress, a wedge of pillow against the headboard
+        if self.frame:
+            g.add(rrect(x0 + 20, y + 54, x0 + 44, y + 78, WOOD, INK, line_px=4, radius_px=5),
+                  rrect(x1 - 44, y + 54, x1 - 20, y + 78, WOOD, INK, line_px=4, radius_px=5),
+                  rrect(x0 - 24, y - 204, x0 + 12, y + 62, WOOD, INK, radius_px=14),
+                  rrect(x1 - 12, y - 70, x1 + 24, y + 62, WOOD, INK, radius_px=14))
+        else:
+            g.add(curve([(x0 - 6, y + 80), (x1 - 40, y + 80), (x1 + 14, y + 62), (x1 + 26, y + 28)], INK, 10),
+                  curve([(x0 + 70, y + 52), (x0 + 70, y + 80)], INK, 9, smooth=False),
+                  curve([(x1 - 90, y + 52), (x1 - 90, y + 80)], INK, 9, smooth=False))
+        g.add(rrect(x0, y, x1, y + 56, PANEL, INK, radius_px=16))
+        g.add(poly([(x0 + 14, y + 2), (x0 + 12, y - 30 - 68 * hk), (x0 + 62, y - 34 - 80 * hk), (x0 + 268, y - 20),
+                    (x0 + 262, y + 2)], PANEL, INK, line_px=5, radius_px=24))
+        # the far arm (it shows when it is flung up), the torso in pyjamas, the neck
+        g.add(limb([Q(j["sf"]), Q(j["fe"]), Q(j["fh"])], pj, 22), hand(j["fh"]))
+        g.add(limb([Q(hip), Q(j["neck"] - u * 30)], pj, 78))
+        if tn < 0:
+            for f in (0.3, 0.44, 0.58, 0.72, 0.86):
+                c = hip + u * TORSO * f
+                g.add(Line(Q(c - front * 33), Q(c + front * 33), stroke_color=mix(TEAL, PANEL, 0.35), stroke_width=sw(7)))
+        g.add(limb([Q(j["neck"] - u * 26), Q(j["hc"])], SKIN, 30, line=4.5))
+        # the blanket: its top edge runs over the chest, the belly, the knees and the toes; the jolt lifts it
+        lift, br = 18 * jt, j["breath"]
+        f = min(0.93, 0.5 - 0.4 * st + 0.42 * pl)
+        b_top = hip + u * TORSO * f + front * (45 + 0.6 * br + 0.5 * lift)
+        top = [b_top, hip + u * TORSO * min(0.24, f * 0.5) + front * (48 + br + lift),
+               hip + np.array([14 + 22 * st, -47 - lift]),
+               (hip + j["fk"]) / 2 + np.array([0.0, -41 - 1.2 * lift]),
+               j["fk"] + np.array([0.0, -44 - 0.9 * lift]),
+               (j["fk"] + j["ff"]) / 2 + np.array([0.0, -36 - 0.6 * lift]),
+               j["ff"] + np.array([-16.0, -40 - 0.4 * lift]),
+               j["ff"] + np.array([8.0, -64 - 0.3 * lift]),
+               np.array([x1 - 20.0, y - 6.0])]
+        pts = [top[0]]
+        for q in top[1:]:   # sitting up, the edge lies on the lap: drop a point that crowds the one before it
+            if np.linalg.norm(q - pts[-1]) > 22:
+                pts.append(q)
+        bl = VMobject(fill_color=MINT, fill_opacity=1, stroke_color=INK, stroke_width=SW)
+        bl.set_points_smoothly([Q(q) for q in pts])
+        bl.add_points_as_corners([P(x1 - 12, y + 30), P(b_top[0] - 16, y + 30), Q(b_top)])
+        bl.joint_type = LineJointType.ROUND
+        d = (pts[1] - pts[0]) / np.linalg.norm(pts[1] - pts[0])
+        hem = Polygon(Q(b_top), Q(b_top + d * 40), P(b_top[0] + 26, y + 30), P(b_top[0] - 16, y + 30),
+                      fill_color=mix(MINT, PANEL, 0.55), fill_opacity=1, stroke_color=INK, stroke_width=sw(4.5))
+        hem.joint_type = LineJointType.ROUND
+        g.add(bl, hem)
+        # the near leg, kicked out of the blanket by the jolt (calm, it lies under the blanket's edge)
+        if jt > 0.08:
+            toes = Ellipse(width=px(52), height=px(28), fill_color=SKIN, fill_opacity=1, stroke_color=INK, stroke_width=sw(4))
+            toes.rotate(-np.radians(j["shin"] - 80)).move_to(Q(j["nf"] + aim(j["shin"] - 80) * 16))
+            g.add(limb([Q(hip + np.array([10.0, -6.0])), Q(j["nk"]), Q(j["nf"])], pj, 30), toes)
+        # the near arm on top of the blanket, and the head on its neck
+        g.add(limb([Q(j["sn"]), Q(j["ne"]), Q(j["nh"])], pj, 24), hand(j["nh"]))
+        head = Head(HEAD_PX * hk, hair=self.hair, style="messy")
         head.face, head.look = dict(self.face), self.look.copy()
         head.refresh()
-        head.move_to(P(x0 + 104, y - 68 - 46 * st - 10 * jt))
+        c = Q(j["hc"])
+        head.shift(c - head.submobjects[1].get_center())
+        head.rotate(j["tilt"], about_point=c)
         g.add(head)
         if self.at is not None:
             g.scale(self.k, about_point=self.base_center()).shift(self.at - self.base_center())
@@ -215,16 +321,6 @@ class Bed(VGroup):
         self.submobjects = list(g.submobjects)
         setz(self, self.z)
         return self
-
-    def set_face(self, face: str, look: tuple = (0.0, 0.0)) -> "Bed":
-        """Change the sleeper's face at once."""
-        self.face, self.look = dict(FACES[face]), np.array(look, dtype=float)
-        return self.rebuild()
-
-    def head_at(self) -> np.ndarray:
-        """Where the sleeper's head is now."""
-        x0, x1, y = BED
-        return self.spot(x0 + 104, y - 68 - 46 * self.sit.get_value() - 10 * self.jolt.get_value())
 
 
 def sleep_slider(x: float = 1006, y0: float = 700, y1: float = 960) -> dict:
@@ -246,7 +342,48 @@ def sleep_slider(x: float = 1006, y0: float = 700, y1: float = 960) -> dict:
     return {"v": v, "all": VGroup(track, done, knob, top, bot), "knob": knob}
 
 
-# ---------------------------------------------------------------- the crowd, three small scenes
+def jolt_line(bed: Bed, sit: float = 0.0, n: int = 7, amp: float = 22, width_px: float = 10) -> VGroup:
+    """The yellow zigzag through the sleeper, from the chest to the feet, where the body is at the top of the jolt."""
+    twin = Bed(frame=bed.frame, head_k=bed.head_k)
+    twin.jolt.set_value(1.0)
+    twin.sit.set_value(sit)
+    if bed.at is not None:
+        twin.k, twin.at = bed.k, bed.at
+    return jolt(twin.rp("chest"), twin.rp("feet"), n=n, amp=amp * bed.k, width_px=width_px * max(bed.k, 0.6))
+
+
+def night_window(x0: float = 130, y0: float = 440, x1: float = 330, y1: float = 620) -> VGroup:
+    """A window onto the night over the head of the bed: a dark pane, a thin moon, a few stars."""
+    w, h = x1 - x0, y1 - y0
+    frame = rrect(x0 - 14, y0 - 14, x1 + 14, y1 + 14, WOOD, INK, radius_px=16)
+    pane = rrect(x0, y0, x1, y1, INK, INK, line_px=4, radius_px=8)
+    stars = VGroup(*[Circle(radius=px(r), fill_color=PANEL, fill_opacity=0.85, stroke_width=0).move_to(P(x0 + fx * w, y0 + fy * h))
+                     for fx, fy, r in ((0.18, 0.22, 4), (0.34, 0.62, 3), (0.14, 0.8, 3), (0.8, 0.78, 4), (0.56, 0.16, 3))])
+    mx, my = x0 + 0.66 * w, y0 + 0.4 * h
+    moon = VGroup(Circle(radius=px(34), fill_color=YELLOW, fill_opacity=1, stroke_width=0).move_to(P(mx, my)),
+                  Circle(radius=px(31), fill_color=INK, fill_opacity=1, stroke_width=0).move_to(P(mx + 16, my - 10)))
+    bars = VGroup(curve([((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1)], WOOD, 8, smooth=False),
+                  curve([(x0, (y0 + y1) / 2), (x1, (y0 + y1) / 2)], WOOD, 8, smooth=False))
+    sill = rrect(x0 - 30, y1 + 12, x1 + 30, y1 + 34, WOOD, INK, line_px=5, radius_px=8)
+    return VGroup(frame, pane, stars, moon, bars, sill).set_z_index(-8)
+
+
+Z_RISE = ((352, 742, 40, 0.0), (430, 668, 56, 0.0), (522, 578, 74, 0.0))      # x, y, size, turn: sleep rising from the head
+Z_FLY = ((488, 668, 40, 0.7), (640, 560, 56, -0.6), (520, 470, 74, 0.4))       # knocked away by the jolt
+
+
+def z_letters(spots: tuple) -> VGroup:
+    return VGroup(*[lab(W_Z, size=s, color=DIM, weight=900, z=-2).rotate(r).move_to(P(x, y)) for x, y, s, r in spots])
+
+
+def jolt_marks() -> VGroup:
+    """Short strokes around the head, the hands and the kicked foot of the jolting sleeper (the bed at full size)."""
+    segs = [((204, 742), (166, 724)), ((222, 706), (192, 676)), ((444, 700), (474, 676)), ((420, 742), (458, 730)),
+            ((812, 730), (842, 704)), ((832, 772), (872, 762)), ((780, 716), (788, 678))]
+    return VGroup(*[curve([a, b], DIM, 7, smooth=False) for a, b in segs]).set_z_index(-3)
+
+
+# ---------------------------------------------------------------- the crowd
 def crowd_spots(n: int = 18, seed: int = 509) -> list:
     """Where the heads of a loose crowd stand (Remotion px, size): on purpose not a grid."""
     rng = np.random.default_rng(seed)
@@ -290,33 +427,7 @@ def beard_m(w: float = 80, color: str = INK) -> VMobject:
     return m
 
 
-def student_scene(center: tuple) -> dict:
-    """A student at a desk, the head propped on a hand: VGroup desk, Head, the arm, a pen."""
-    cx, cy = center
-    desk = VGroup(rrect(cx - 150, cy + 40, cx + 150, cy + 62, WOOD, INK, line_px=5, radius_px=8),
-                  rrect(cx - 128, cy + 62, cx - 108, cy + 128, WOOD, INK, line_px=4, radius_px=5),
-                  rrect(cx + 108, cy + 62, cx + 128, cy + 128, WOOD, INK, line_px=4, radius_px=5))
-    body = rrect(cx - 54, cy - 20, cx + 54, cy + 44, MINT, INK, line_px=5, radius_px=22)
-    head = Head(92, hair=DIM, style="short", face="sleep").move_to(P(cx, cy - 46))
-    book = rrect(cx + 50, cy + 22, cx + 124, cy + 40, PANEL, INK, line_px=4, radius_px=4)
-    pen = Line(P(cx - 96, cy + 34), P(cx - 60, cy + 6), stroke_color=PINK, stroke_width=sw(7))
-    pen.cap_style = CapStyleType.ROUND
-    return {"desk": desk, "body": body, "head": head, "book": book, "pen": pen, "c": center}
-
-
-def minibus_scene(center: tuple) -> dict:
-    """A minibus window with two passengers: the one by the glass dozes."""
-    cx, cy = center
-    shell = rrect(cx - 168, cy - 96, cx + 168, cy + 122, mix(YELLOW, PANEL, 0.5), INK, radius_px=30)
-    glass = rrect(cx - 140, cy - 72, cx + 140, cy + 44, PANEL, INK, line_px=5, radius_px=18)
-    stripe = curve([(cx - 164, cy + 78), (cx + 164, cy + 78)], INK, 5, smooth=False)
-    seat = rrect(cx + 86, cy - 34, cx + 122, cy + 44, DIM, INK, line_px=4, radius_px=10)
-    dozer = Head(88, hair=INK, style="bob", face="sleep").move_to(P(cx - 74, cy + 4)).rotate(0.3)
-    other = Head(84, hair=DIM, style="slick", face="flat", look=(1, 0.3)).move_to(P(cx + 24, cy + 2))
-    return {"shell": VGroup(shell, glass, stripe), "seat": seat, "dozer": dozer, "other": other, "c": center}
-
-
-# ---------------------------------------------------------------- the slope, the body, the head in section
+# ---------------------------------------------------------------- the slope and the body
 SLOPE = [(110, 492), (300, 492), (380, 520), (620, 900)]   # awake and level, the bend, down into sleep
 BODY_AT = (846, 900)   # the body figure's feet
 BODY_H = 400
@@ -326,15 +437,6 @@ def slope_path() -> VMobject:
     m = VMobject()
     m.set_points_smoothly([P(*q) for q in SLOPE])
     return m
-
-
-def sledge_m(size: float = 110) -> VGroup:
-    """The sleeper as a small sledge that rides the slope: a head and a blanket shape."""
-    s = px(size)
-    lump = RoundedRectangle(width=s * 1.2, height=s * 0.46, corner_radius=s * 0.2, fill_color=MINT, fill_opacity=1,
-                            stroke_color=INK, stroke_width=sw(5)).shift(RIGHT * s * 0.28 + DOWN * s * 0.12)
-    head = Head(size * 0.62, hair=INK, style="messy", face="sleep").move_to(LEFT * s * 0.36 + UP * s * 0.06)
-    return VGroup(lump, head)
 
 
 class BodyFig(VGroup):
@@ -402,23 +504,6 @@ class BodyFig(VGroup):
         return g
 
 
-def head_section(center: tuple = (330, 660), r: float = 150) -> dict:
-    """A head in section, schematic: the wrinkled outer layer (the cortex) dark, and under it three pale question
-    marks at three depths: where the signal is born is not known."""
-    c = np.array(P(*center))
-    R = px(r)
-    skull = Circle(radius=R, fill_color=PANEL, fill_opacity=1, stroke_color=INK, stroke_width=sw(7)).move_to(c)
-    cortex = AnnularSector(inner_radius=R * 0.74, outer_radius=R * 0.96, angle=PI * 1.16, start_angle=-PI * 0.08,
-                           fill_color=DIM, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).move_arc_center_to(c)
-    folds = VGroup(*[Line(c + R * 0.76 * np.array([np.cos(a), np.sin(a), 0]), c + R * 0.94 * np.array([np.cos(a + 0.1), np.sin(a + 0.1), 0]),
-                          stroke_color=INK, stroke_width=sw(3)) for a in np.linspace(0.05, PI * 0.98, 9)])
-    stem = RoundedRectangle(width=R * 0.3, height=R * 0.7, corner_radius=R * 0.12, fill_color=mix(FAINT, PANEL, 0.4),
-                            fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).move_to(c + DOWN * R * 0.62)
-    qs = VGroup(*[label("?", size=s, color=mix(YELLOW, DIM, 0.12), weight=900).move_to(c + np.array([px(dx), px(dy), 0]))
-                  for dx, dy, s in ((-36, -22, 64), (34, 26, 56), (2, 84, 50))])
-    return {"skull": skull, "inner": VGroup(stem, cortex, folds), "qs": qs, "c": c, "r": R}
-
-
 # ---------------------------------------------------------------- the three cards
 CARD_X, CARD_Y, CARD_W, CARD_H = (200, 540, 880), 712, 280, 380
 BIG = (150, 420, 930, 940)   # a card that has come forward
@@ -458,12 +543,13 @@ def card_face(i: int) -> VGroup:
         ape_ = Ellipse(width=px(56), height=px(70), fill_color=FUR, fill_opacity=1, stroke_color=BG, stroke_width=sw(3)).move_to(
             P(x + 4, y - 24))
         pic = VGroup(trunk, crown, branch, moon, ape_)
-    elif i == 1:  # the control room: a claim, drawn pale
+    elif i == 1:  # the brain at its heart monitor: a claim, drawn pale
         c = rrect(x - CARD_W / 2, y - CARD_H / 2, x + CARD_W / 2, y + CARD_H / 2, PALE, INK, radius_px=28)
         blob = Ellipse(width=px(120), height=px(92), fill_color=mix(PANEL, PINK, 0.5), fill_opacity=1, stroke_color=INK,
                        stroke_width=sw(4)).move_to(P(x - 40, y + 10))
         mon = rrect(x + 26, y - 60, x + 116, y + 10, INK, DIM, line_px=4, radius_px=8)
-        flat = curve([(x + 38, y - 24), (x + 104, y - 24)], TEAL, 4, smooth=False)
+        flat = curve([(x + 38, y - 24), (x + 62, y - 24), (x + 68, y - 46), (x + 75, y - 14), (x + 80, y - 24), (x + 104, y - 24)],
+                     TEAL, 4, smooth=False)
         btn = AnnularSector(inner_radius=0, outer_radius=px(24), angle=PI, start_angle=0, fill_color=YELLOW, fill_opacity=1,
                             stroke_color=INK, stroke_width=sw(4)).move_to(P(x + 40, y + 78))
         desk = rrect(x - 110, y + 90, x + 110, y + 124, PALE, DIM, line_px=4, radius_px=8)
@@ -482,11 +568,11 @@ def card_face(i: int) -> VGroup:
 
 
 def card_chip(i: int, size: float = 24) -> VGroup:
-    """What each card is: an untested hypothesis, a claim with no evidence found, a proposed model."""
+    """What each card is: an untested hypothesis, a widespread claim, a proposed model."""
     if i == 0:
         ch = chip(W_UNTESTED, MINT, INK, size=size, weight=900, line=INK, pad=(12, 8), radius=16)
     elif i == 1:
-        ch = chip(W_NO_PROOF, PANEL, DIM, size=size, weight=900, line=DIM, pad=(12, 8), radius=16)
+        ch = chip(W_CLAIM, PANEL, DIM, size=size, weight=900, line=DIM, pad=(12, 8), radius=16)
     else:
         ch = chip(W_MODEL, MINT, INK, size=size, weight=900, line=INK, pad=(12, 8), radius=16)
     return ch
@@ -587,54 +673,91 @@ def nest_m(center: tuple = (470, 452)) -> VGroup:
     return VGroup(chimp, twigs)
 
 
-# ---------------------------------------------------------------- card 2: the claim (the control room, pale)
+# ---------------------------------------------------------------- card 2: the claim (the brain at its heart monitor)
+CLAIM = (110, 404, 970, 1166)     # the claim's big card: taller than BIG, the sleeper's bed lies under the control room
+ROOM = (150, 452, 930, 776)       # the control room, drawn as a bubble over the sleeper's head
+ROOM_TAIL = [(436, 806, 17), (398, 846, 12), (366, 880, 8)]
+SCREEN = (612, 502, 880, 652)     # the monitor's glass
+BEAT = ((-14, 0), (-9, -9), (-5, 7), (0, -70), (5, 34), (10, 0))   # one heartbeat on the trace (px around its place)
+
+
+def heart_m(size: float = 40, color=PINK) -> VMobject:
+    """A small heart, `size` px wide."""
+    ts = np.linspace(0, TAU, 49)
+    pts = [np.array([16 * np.sin(t) ** 3, 13 * np.cos(t) - 5 * np.cos(2 * t) - 2 * np.cos(3 * t) - np.cos(4 * t), 0.0])
+           for t in ts]
+    m = VMobject(fill_color=color, fill_opacity=1, stroke_color=INK, stroke_width=sw(4))
+    m.set_points_as_corners(pts)
+    m.joint_type = LineJointType.ROUND
+    return m.scale(px(size) / m.width).move_to(ORIGIN)
+
+
+class Pulse:
+    """The sleeper's heartbeat. A beat comes every gap seconds (the gap grows as the heart slows); the monitor's
+    trace scrolls left and shows the beats of the last seconds; hearts swell on each beat. Schematic: no numbers.
+    step(dt) advances it; trace() and swell() draw from its state."""
+
+    SPEED = 150.0   # the trace scrolls this many px a second
+
+    def __init__(self, gap: float = 0.42):
+        self.gap = ValueTracker(gap)
+        self.t, self.next, self.beats = 0.0, 0.0, []
+        self.driver = Mobject()
+        self.driver.add_updater(lambda m, dt: self.step(dt))
+
+    def step(self, dt: float):
+        self.t += dt
+        if self.t - self.next > 3.0:   # a skipped stretch arrives as one long step
+            self.next = self.t
+        while self.next <= self.t:
+            self.beats.append(self.next)
+            self.next += self.gap.get_value()
+        self.beats = [b for b in self.beats if self.t - b < 2.4]
+
+    def swell(self) -> float:
+        """1 just before a beat, a quick swell right after it."""
+        if not self.beats:
+            return 1.0
+        return 1.0 + 0.38 * float(np.exp(-(self.t - self.beats[-1]) / 0.1))
+
+    def trace(self) -> VMobject:
+        x0, y0, x1, y1 = SCREEN
+        base = y0 + 0.66 * (y1 - y0)
+        pts = [(x0, base)]
+        for b in self.beats:
+            x = x1 - 12 - (self.t - b) * self.SPEED
+            if x - 14 > x0 + 2:
+                pts += [(x + dx, base + dy) for dx, dy in BEAT]
+        pts.sort(key=lambda q: q[0])
+        return curve(pts + [(x1, base)], TEAL, 6, smooth=False)
+
+
 def claim_set() -> dict:
-    x0, y0, x1, y1 = BIG
+    """The claim as one picture: the sleeper in bed, and over the head a bubble with the brain at a desk, watching
+    the heart on a monitor, a yellow button under its hand. Everything is drawn at rest; dying() runs it."""
+    x0, y0, x1, y1 = CLAIM
     card_ = rrect(x0, y0, x1, y1, PALE, INK, radius_px=36).set_z_index(-10)
-    floor = curve([(x0 + 10, 878), (x1 - 10, 878)], DIM, 5, smooth=False).set_z_index(-9.5)
-    mon = VGroup(rrect(580, 520, 860, 716, INK, DIM, line_px=7, radius_px=18),
-                 rrect(700, 716, 740, 760, PALE, DIM, line_px=5, radius_px=4)).set_z_index(-9)
-    wave = VMobject().set_z_index(-8.5)
-    amp, speed = ValueTracker(1.0), ValueTracker(1.0)
-    st = {"ph": 0.0}
-
-    def run(m, dt):
-        st["ph"] += dt * 7.0 * speed.get_value()
-        xs = np.linspace(602, 838, 34)
-        pts = [P(x, 618 - 54 * amp.get_value() * np.sin((x - 602) / 26.0 + st["ph"]) * np.exp(-((x - 720) / 150) ** 2))
-               for x in xs]
-        w = VMobject(stroke_color=TEAL, stroke_width=sw(7))
-        w.set_points_smoothly(pts)
-        redraw(m, w)
-
-    run(wave, 0.0)
-    wave.add_updater(run)
-    desk = VGroup(rrect(240, 760, 870, 800, PALE, DIM, line_px=6, radius_px=12),
-                  rrect(270, 800, 840, 880, PALE, DIM, line_px=6, radius_px=10)).set_z_index(-4)
-    button = VGroup(rrect(440, 744, 540, 764, DIM, INK, line_px=4, radius_px=6),
-                    AnnularSector(inner_radius=0, outer_radius=px(40), angle=PI, start_angle=0, fill_color=YELLOW, fill_opacity=1,
-                                  stroke_color=INK, stroke_width=sw(5)).move_to(P(490, 724))).set_z_index(-3.5)
-    cable = curve([(490, 800), (490, 850), (560, 880), (560, 936)], DIM, 6).set_z_index(-3.8)
-    switch = VGroup(rrect(196, 520, 256, 620, PANEL, DIM, line_px=5, radius_px=10),
-                    rrect(214, 566, 238, 606, TEAL, INK, line_px=4, radius_px=6)).set_z_index(-9)
-    sw_lab = lab(W_ASLEEP, size=30, color=TEAL, weight=900, z=-8).move_to(P(226, 648))
-    brain = Brain(width_px=250, legs=False, z=-6, pose="stand", face="smile", look=(1, 0.3)).place(P(400, 668 + 208 * 250 / 300))
-    return {"card": card_, "floor": floor, "mon": mon, "wave": wave, "amp": amp, "speed": speed, "desk": desk,
-            "button": button, "cable": cable, "switch": switch, "sw_lab": sw_lab, "brain": brain}
-
-
-def doubt_book(w: float = 120) -> VGroup:
-    """Burnett's book with one eyebrow raised over it."""
-    s = px(w)
-    cover = RoundedRectangle(width=s, height=s * 1.3, corner_radius=s * 0.07, fill_color=INK, fill_opacity=1, stroke_color=INK,
-                             stroke_width=sw(5))
-    blob = Ellipse(width=s * 0.56, height=s * 0.42, fill_color=mix(PANEL, PINK, 0.5), fill_opacity=1, stroke_color=PANEL,
-                   stroke_width=sw(3)).shift(UP * s * 0.1)
-    eyes = VGroup(*[Circle(radius=s * 0.04, fill_color=INK, fill_opacity=1, stroke_width=0).shift(
-        RIGHT * dx * s + UP * s * 0.1) for dx in (-0.1, 0.1)])
-    brow = Line(LEFT * s * 0.2 + UP * s * 0.82, RIGHT * s * 0.16 + UP * s * 0.96, stroke_color=INK, stroke_width=sw(7))
-    brow.cap_style = CapStyleType.ROUND
-    return VGroup(cover, blob, eyes, brow)
+    floor = curve([(x0 + 12, 1130), (x1 - 12, 1130)], DIM, 5, smooth=False).set_z_index(-9.8)
+    room = setz(thought_bubble(*ROOM, tail=ROOM_TAIL), -9.6)
+    mon = VGroup(rrect(SCREEN[0] - 20, SCREEN[1] - 20, SCREEN[2] + 20, SCREEN[3] + 20, INK, DIM, line_px=7, radius_px=18),
+                 rrect(726, SCREEN[3] + 20, 766, 706, PALE, DIM, line_px=5, radius_px=4)).set_z_index(-9)
+    pulse = Pulse()
+    trace = pulse.trace().set_z_index(-8.5)
+    m_heart = heart_m(34).move_to(P(SCREEN[0] + 34, SCREEN[1] + 32)).set_z_index(-8.4)
+    desk = rrect(196, 704, 892, 750, PALE, DIM, line_px=6, radius_px=12).set_z_index(-4)
+    button = VGroup(rrect(430, 692, 530, 710, DIM, INK, line_px=4, radius_px=6),
+                    AnnularSector(inner_radius=0, outer_radius=px(38), angle=PI, start_angle=0, fill_color=YELLOW, fill_opacity=1,
+                                  stroke_color=INK, stroke_width=sw(5)).move_to(P(480, 674))).set_z_index(-3.5)
+    brain = Brain(width_px=220, legs=False, z=-6, pose="stand", face="smile", look=(1, 0.2)).place(P(305, 628 + 208 * 220 / 300))
+    bed = Bed(face="sleep", z=-4).place(0.8, P(540, 1034))
+    bed.tone.set_value(1.0)
+    bed.rebuild()
+    c_heart = heart_m(40).move_to(bed.pt("chest")).set_z_index(-3.4)
+    # the signal's way: from the button down through the desk and along the bubble's tail into the sleeper's head
+    way = VMobject()
+    way.set_points_smoothly([P(480, 700), P(476, 760), *[P(x, y) for x, y, _ in ROOM_TAIL], bed.pt("head")])
+    return {"card": card_, "floor": floor, "room": room, "mon": mon, "pulse": pulse, "trace": trace, "m_heart": m_heart,
+            "desk": desk, "button": button, "brain": brain, "bed": bed, "c_heart": c_heart, "way": way}
 
 
 # ---------------------------------------------------------------- card 3: two lamps over an empty desk (a model)
@@ -666,7 +789,7 @@ def model_set() -> dict:
                   *[Circle(radius=px(9), fill_color=c, fill_opacity=1, stroke_color=INK, stroke_width=sw(3)).move_to(P(x, 738))
                     for x, c in ((290, YELLOW), (322, PANEL), (760, TEAL), (792, PANEL))]).set_z_index(-5)
     cable = curve([(540, 820), (540, 846), (470, 858), (470, 876)], DIM, 6).set_z_index(-5.5)
-    bed = Bed(z=-4).place(0.3, P(560, 902))
+    bed = Bed(z=-4, head_k=1.25).place(0.3, P(560, 902))
     return {"card": card_, "lamps": lamps, "lv": lv, "l_wake": l_wake, "l_sleep": l_sleep, "desk": desk, "cable": cable,
             "bed": bed}
 
@@ -751,97 +874,73 @@ def fill_to(m: Mobject, a0: float, a1: float, **kw) -> UpdateFromAlphaFunc:
 
 
 ZB = 20.0                                 # a card that has come forward: its layers lie this much higher
-FALL_AT, FALL_ROT = (560, 820), -0.5      # the falling figure where it hangs in the sky
-BED_SMALL = (0.44, (214, 1070))           # the bed in the bottom strip
+BED_SMALL = (0.66, (540, 1064))           # the bed under the crowd
 
 
 # ================================================================ the scene
 class HypnicJerk(KitScene):
     SHORT = "hypnic_jerk"
 
-    # ---------------------------------------------------------------- hook: falling asleep, and falling
+    # ---------------------------------------------------------------- hook: sleep is taking you, and the jolt
     def hook_frame(self) -> dict:
+        """Frame 0 (the thumbnail, and where the loop lands): the title, and the sleeper at the top of the jolt."""
         ttl = two_lines(*W_TITLE, size1=76, size2=92, y1=204, y2=292)
         fam = chip(W_FAMILIAR, MINT, INK, size=34, weight=900, line=INK).rotate(-4 * DEGREES).move_to(P(904, 364))
         bed = Bed(face="surprised", z=-4)
         bed.jolt.set_value(1.0)
+        bed.sit.set_value(0.22)
+        bed.look = np.array([0.5, 0.4])
         bed.rebuild()
-        zz = setz(jolt((320, 946), (850, 930), n=7, amp=22), -3)
-        man = faller(360)
-        man.rot = FALL_ROT
-        man.place(P(*FALL_AT))
-        cliff = VGroup(rrect(-60, 404, 262, 466, PANEL, INK, radius_px=18),
-                       poly([(-60, 398), (150, 398), (190, 440), (-60, 440)], MINT, INK, line_px=5, radius_px=10)).set_z_index(3)
-        strokes = VGroup(*[curve([(x, 470 + 14 * i), (x - 30, 418 + 14 * i)], DIM, 6, smooth=False)
-                           for i, x in enumerate((640, 720, 800))]).set_z_index(3)
-        path = DashedVMobject(ArcBetweenPoints(P(262, 432), P(590, 560), angle=-0.7, stroke_color=DIM, stroke_width=sw(5)),
-                              num_dashes=12).set_z_index(2)
-        link = DashedLine(P(520, 800), P(300, 880), dash_length=px(10), stroke_color=DIM, stroke_width=sw(4)).set_z_index(2)
-        return {"ttl": ttl, "fam": fam, "bed": bed, "zz": zz, "man": man, "cliff": cliff, "strokes": strokes, "path": path,
-                "link": link}
+        zz = setz(jolt_line(bed, sit=0.22), -3)
+        return {"ttl": ttl, "fam": fam, "win": night_window(), "bed": bed, "zz": zz, "marks": jolt_marks(),
+                "zs": z_letters(Z_FLY)}
 
     def hook(self):
         T = self.T
         h = self.hook_frame()
         self.h0 = h
-        bed, man = h["bed"], h["man"]
-        air = VGroup(h["cliff"], h["strokes"], h["path"], h["link"])
-        self.add(h["ttl"], h["fam"], bed, h["zz"], air, man)
+        bed = h["bed"]
+        self.add(h["ttl"], h["fam"], h["win"], bed, h["zz"], h["marks"], h["zs"])
         self.wait(1 / config.frame_rate)
         bed.live()
-        # sleep is just taking you: the bed alone, the eyes shut, the slider glides from awake toward sleep
+        # sleep is just taking you: the body settles, the eyes shut, the slider glides from awake toward sleep
         sl = sleep_slider()
-        self.play(FadeOut(air), FadeOut(h["zz"]), man.fade_to(0.0, run_time=0.45), bed.jolt.animate.set_value(0.0),
-                  bed.face_to("sleep", run_time=0.45), FadeIn(sl["all"]), run_time=0.45)
-        self.play_at(T.word("hook", "նոր"), sl["v"].animate.set_value(0.8), run_time=1.1,
-                     rate_func=rate_functions.ease_in_out_sine)
-        # and suddenly you fall: the edge of the mattress as a cliff, the same person tumbling through the sky
-        man.rot = 0.25
-        man.place(P(250, 404))
-        self.play_at(T.word("hook", "հանկարծ") + 0.1, FadeIn(h["cliff"], shift=RIGHT * px(120)), man.fade_to(1.0, run_time=0.3),
-                     run_time=0.3)
-        self.play_at(T.word("hook", "ընկնում") - 0.1, man.turn_to(FALL_ROT, P(*FALL_AT), run_time=0.65,
-                                                                 rate_func=rate_functions.ease_in_quad),
-                     FadeIn(h["path"], run_time=0.65), run_time=0.65, sfx="whoosh", sfx_when="mid")
-        self.play(FadeIn(h["strokes"], shift=DOWN * px(30)), FadeIn(h["link"]), man.turn_to(FALL_ROT - 0.12, run_time=0.3),
-                  run_time=0.3)
-        hang = self.now
-
-        def sway(m, dt):
-            m.rot = FALL_ROT - 0.12 + 0.1 * np.sin((self.now - hang) * 5.0)
-            m.anchor = np.array(P(FALL_AT[0], FALL_AT[1] + 10 * np.sin((self.now - hang) * 3.3)))
-            m.t += dt
-            m.refresh()
-
-        man.add_updater(sway)
-        # the whole body jerks: the yellow zigzag, both arms and a leg at once
-        self.sfx("thud", at=T.word("hook", "ցնցվում"))
-        self.play_at(T.word("hook", "ցնցվում"), Create(h["zz"]), bed.jolt.animate.set_value(1.0), run_time=0.15)
-        # and you wake: the eyes snap open, the fall is gone in a puff
-        puff = VGroup(*[Circle(radius=px(26), fill_color=PANEL, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).move_to(
-            man.body_point(0, 0.5) + px(40) * np.array([np.cos(a), np.sin(a), 0])) for a in np.linspace(0, TAU, 6, endpoint=False)])
-        puff.set_z_index(5)
-        man.clear_updaters()
-        self.play_at(T.word("hook", "արթնանում") - 0.05, bed.face_to("surprised", look=(0.6, 0.6), run_time=0.2),
-                     man.fade_to(0.0, run_time=0.2), FadeIn(puff, scale=0.4, run_time=0.2),
-                     FadeOut(VGroup(h["cliff"], h["strokes"], h["path"], h["link"]), run_time=0.2), run_time=0.2)
-        self.play(puff.animate.scale(1.7).set_opacity(0), sl["v"].animate.set_value(0.0), run_time=0.4)
-        self.drop(puff, man)
+        self.play(FadeOut(VGroup(h["zz"], h["marks"], h["zs"])), bed.jolt.animate.set_value(0.0), bed.sit.animate.set_value(0.0),
+                  bed.face_to("sleep", look=(0, 0), run_time=0.4), FadeIn(sl["all"]), run_time=0.4)
+        zs = z_letters(Z_RISE)
+        self.play_at(T.word("hook", "նոր"), sl["v"].animate(rate_func=rate_functions.ease_in_out_sine).set_value(0.85),
+                     LaggedStart(*[FadeIn(z, shift=UP * px(46) + RIGHT * px(24)) for z in zs], lag_ratio=0.5), run_time=1.5)
+        # with the whole body: a yellow charge runs from the chest to the feet ...
+        zz = setz(jolt(bed.rp("chest"), bed.rp("feet"), n=7, amp=20), -3)
+        self.play_at(T.word("hook", "ամբողջ") + 0.05, Create(zz), run_time=0.75, rate_func=linear)
+        # ... and you jerk: both arms and a leg at once, the blanket jumps, the sleep is knocked away
+        t_j = T.word("hook", "ցնցվում")
+        self.sfx("thud", at=t_j)
+        marks = jolt_marks()
+        self.play_at(t_j, Transform(zz, setz(jolt_line(bed, sit=0.22), -3)), bed.jolt.animate.set_value(1.0),
+                     bed.sit.animate.set_value(0.22), bed.face_to("ouch", run_time=0.15), FadeIn(marks, scale=0.7),
+                     *[z.animate.move_to(P(x, y)).rotate(r) for z, (x, y, _, r) in zip(zs, Z_FLY)], run_time=0.15)
+        self.play(bed.jolt.animate(rate_func=there_and_back).set_value(0.8), run_time=0.3)
+        # and you wake: the eyes snap open, the slider jumps back to awake
+        self.play_at(T.word("hook", "արթնանում") - 0.05, bed.face_to("surprised", look=(0.5, 0.4), run_time=0.2),
+                     sl["v"].animate(rate_func=rate_functions.ease_out_back).set_value(0.0), FadeOut(zs, shift=UP * px(30)),
+                     FadeOut(marks), run_time=0.2)
         self.slider = sl
+        self.hook_zz = zz
 
     # ---------------------------------------------------------------- common: it has a name, and you are not alone
     def common(self):
         T, h = self.T, self.h0
         bed = h["bed"]
-        self.play_at(T.start("common") + 0.03, FadeOut(VGroup(h["ttl"], h["fam"], h["zz"], self.slider["all"])),
-                     bed.sit.animate.set_value(1.0), bed.jolt.animate.set_value(0.3), bed.face_to("worried", look=(-1, 0), run_time=0.4),
+        self.play_at(T.start("common") + 0.03, FadeOut(VGroup(h["ttl"], h["fam"], self.hook_zz, self.slider["all"])),
+                     bed.sit.animate.set_value(1.0), bed.jolt.animate.set_value(0.0), bed.face_to("worried", look=(-1, 0), run_time=0.4),
                      run_time=0.4)
         self.drop(self.slider["all"])
         self.play(bed.face_to("worried", look=(1, 0), run_time=0.35), run_time=0.35)
         term = lab(W_TERM, size=76, weight=900).move_to(P(540, 236))
         under = setz(jolt((380, 312), (700, 312), n=7, amp=11, width_px=8), Z_TEXT - 1)
         self.play_at(T.word("common", "հիպնիկ") - 0.1, Write(term), Create(under), run_time=0.6)
-        # the bed goes small to the corner; a loose crowd comes in (no count)
+        # the bed goes small to the bottom; a loose crowd comes in over it (no count)
         spots = crowd_spots(18)
         heads = crowd_heads(spots)
         k0, a0 = 1.0, bed.base_center()
@@ -850,9 +949,8 @@ class HypnicJerk(KitScene):
         def shrink(m, a):
             m.place(k0 + (k1 - k0) * a, a0 + (a1 - a0) * a)
 
-        self.play_at(T.word("common", "մենակ") - 0.3, UpdateFromAlphaFunc(bed, shrink), bed.jolt.animate.set_value(0.0),
-                     bed.sit.animate.set_value(0.0), run_time=0.5)
-        bed.set_face("flat", (1, 0.6))
+        self.play_at(T.word("common", "մենակ") - 0.3, UpdateFromAlphaFunc(bed, shrink), bed.sit.animate.set_value(0.8),
+                     bed.face_to("flat", look=(0.3, 1), run_time=0.5), FadeOut(h["win"]), run_time=0.5)
         self.play(LaggedStart(*[FadeIn(hd, scale=0.3) for hd in heads], lag_ratio=0.06), run_time=0.8)
         # very common: small zigzags flash over many of them, in a wave from the left
         src = src_line(SRC_COMMON, size=24)
@@ -864,7 +962,7 @@ class HypnicJerk(KitScene):
             flashes.append(Succession(Create(z, run_time=0.14), FadeOut(z, run_time=0.3)))
         self.play_at(T.word("common", "շատ") - 0.05, LaggedStart(*flashes, lag_ratio=0.16),
                      LaggedStart(*[heads[i].face_to("surprised", run_time=0.3) for i in many], lag_ratio=0.16), FadeIn(src),
-                     run_time=1.35)
+                     bed.face_to("smile", look=(0.3, 1), run_time=1.35), run_time=1.35)
         # at every age: a child's bow, grey hair and glasses, a beard
         kid, old, man_ = heads[2], heads[9], heads[14]
         old.hair_color = FAINT
@@ -875,34 +973,7 @@ class HypnicJerk(KitScene):
         self.play_at(T.word("common", "բոլոր") - 0.05, LaggedStart(*[FadeIn(e, scale=0.3) for e in extras], lag_ratio=0.3),
                      old.face_to("smile", run_time=0.7), run_time=0.8)
         crowd = VGroup(*heads, extras)
-        self.play_at(T.word("common", "տարիքներում՝") + 0.45, crowd.animate.scale(0.84, about_point=P(540, 420)), run_time=0.4)
-        # in bed, in class, on the minibus: three small scenes, the same jolt in each
-        z1 = setz(jolt((60, 962), (350, 962), n=6, amp=12, width_px=8), 6)
-        self.play_at(T.word("common", "անկողնում") - 0.05, Create(z1, run_time=0.15), bed.jolt.animate.set_value(1.0),
-                     run_time=0.15)
-        bed.set_face("surprised")
-        st = student_scene((540, 1010))
-        s_all = VGroup(st["desk"], st["body"], st["head"], st["book"], st["pen"])
-        setz(s_all, -2)
-        self.play(FadeOut(z1), FadeIn(s_all, shift=UP * px(30)), run_time=0.3)
-        z2 = setz(jolt((430, 900), (650, 900), n=6, amp=12, width_px=8), 6)
-        self.play_at(T.word("common", "դասին") - 0.05, Create(z2, run_time=0.15),
-                     st["head"].animate(rate_func=rate_functions.ease_out_back).shift(UP * px(34)),
-                     st["pen"].animate(path_arc=-1.4).shift(LEFT * px(96) + UP * px(150)).rotate(2.4), run_time=0.22)
-        st["head"].face = dict(FACES["surprised"])
-        st["head"].refresh()
-        mb = minibus_scene((868, 1040))
-        m_all = VGroup(mb["shell"], mb["seat"], mb["other"], mb["dozer"])
-        setz(m_all, -2)
-        self.play(FadeOut(z2), FadeIn(m_all, shift=UP * px(30)), run_time=0.3)
-        z3 = setz(jolt((740, 930), (1000, 930), n=6, amp=12, width_px=8), 6)
-        self.play_at(T.word("common", "երթուղայինում") - 0.05, Create(z3, run_time=0.15),
-                     mb["dozer"].animate(rate_func=rate_functions.ease_out_back).rotate(-0.3).shift(UP * px(20) + RIGHT * px(14)),
-                     run_time=0.22)
-        mb["dozer"].face = dict(FACES["surprised"])
-        mb["dozer"].refresh()
-        self.play(FadeOut(z3), mb["other"].face_to("flat", look=(1, 0.8), run_time=0.3), run_time=0.3)
-        self.common_bits = [term, under, src, crowd, s_all, m_all, bed]
+        self.common_bits = [term, under, src, crowd, bed]
 
     # ---------------------------------------------------------------- what: muscles let go, a short signal, a jerk
     def what(self):
@@ -912,29 +983,36 @@ class HypnicJerk(KitScene):
         line.cap_style = CapStyleType.ROUND
         l_awake = lab(W_AWAKE, size=36, weight=900).move_to(P(176, 546))
         l_sleep = lab(W_ASLEEP, size=36, color=TEAL, weight=900).move_to(P(706, 904))
-        sled = sledge_m(118)
-        setz(sled, -4)
-        pos = ValueTracker(0.04)
+        # the sleeper rides the slope like a sledge: the whole person on a pad with runners
+        sled = Bed(frame=False, head_k=1.5, z=-4)
+        pos = ValueTracker(0.1)
         hop = ValueTracker(0.0)
-        sled.add_updater(lambda m: m.move_to(path.point_from_proportion(pos.get_value()) + UP * px(44 + hop.get_value())))
-        sled.update()
+
+        def ride(m, dt):
+            m.t += dt
+            m.place(0.27, path.point_from_proportion(pos.get_value()) + UP * px(36 + hop.get_value()))
+
+        ride(sled, 0.0)
         body = BodyFig(z=-5)
         body.add_updater(lambda m: m.rebuild())
         src = src_line(SRC_WHAT, size=24)
-        self.play_at(T.start("what") + 0.03, FadeOut(VGroup(*self.common_bits[:6])), FadeOut(self.common_bits[6]), run_time=0.4)
-        self.drop(*self.common_bits)
+        old = self.common_bits
+        old[-1].clear_updaters()
+        self.play_at(T.start("what") + 0.03, FadeOut(VGroup(*old)), run_time=0.4)
+        self.drop(*old)
         self.play(Create(line), FadeIn(l_awake), FadeIn(sled, scale=0.4), run_time=0.6)
+        sled.add_updater(ride)
         self.play(FadeIn(l_sleep), FadeIn(body, shift=UP * px(30)), FadeIn(src), run_time=0.4)
         # falling asleep, the muscles let go little by little: the sledge glides, the body's teal drains
-        self.play_at(T.word("what", "մկաններդ") - 0.1, pos.animate.set_value(0.34), body.tone.animate.set_value(0.45),
+        self.play_at(T.word("what", "մկաններդ") - 0.1, pos.animate.set_value(0.36), body.tone.animate.set_value(0.45),
                      run_time=1.9, rate_func=rate_functions.ease_in_out_sine)
         # just at the passage from waking to sleep
-        band = VGroup(DashedLine(P(290, 430), P(290, 620), dash_length=px(12), stroke_color=DIM, stroke_width=sw(5)),
-                      DashedLine(P(420, 430), P(420, 620), dash_length=px(12), stroke_color=DIM, stroke_width=sw(5)),
-                      rrect(290, 430, 420, 620, YELLOW, None, radius_px=0, opacity=0.18)).set_z_index(-7)
-        l_pass = lab(W_PASS, size=34, weight=900).move_to(P(356, 400))
+        band = VGroup(DashedLine(P(290, 420), P(290, 620), dash_length=px(12), stroke_color=DIM, stroke_width=sw(5)),
+                      DashedLine(P(420, 420), P(420, 620), dash_length=px(12), stroke_color=DIM, stroke_width=sw(5)),
+                      rrect(290, 420, 420, 620, YELLOW, None, radius_px=0, opacity=0.18)).set_z_index(-7)
+        l_pass = lab(W_PASS, size=34, weight=900).move_to(P(356, 392))
         self.play_at(T.word("what", "արթնությունից") - 0.1, FadeIn(band), FadeIn(l_pass, shift=DOWN * px(12)), run_time=0.4)
-        self.play_at(T.word("what", "անցնելու") - 0.1, pos.animate.set_value(0.46), run_time=0.7)
+        self.play_at(T.word("what", "անցնելու") - 0.1, pos.animate.set_value(0.47), run_time=0.7)
         # a short signal reaches them: a spark in the head (where in it, the picture does not say), down into the limbs
         haze = Circle(radius=px(BODY_H * 0.085), fill_color=DIM, fill_opacity=0.0, stroke_width=0).move_to(body.head_c).set_z_index(-4.6)
         spark = Circle(radius=px(13), fill_color=YELLOW, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).move_to(
@@ -943,44 +1021,33 @@ class HypnicJerk(KitScene):
         rays = setz(body.spark_lines(), -4.5)
         self.play_at(T.word("what", "ազդանշան") + 0.1, LaggedStart(Create(rays[0]), AnimationGroup(*[Create(r) for r in rays[1:]]),
                                                                   lag_ratio=0.5), run_time=0.3)
-        # and they contract: the limbs snap wide and back; the sledge hops and lands higher, awake again
+        # and they contract: the limbs snap wide and back; the sleeper on the sledge jerks, hops and lands higher, awake
         self.sfx("thud", at=T.word("what", "կծկվում"))
         self.play_at(T.word("what", "կծկվում"), body.snap.animate(rate_func=there_and_back).set_value(1.0),
                      body.flash.animate(rate_func=there_and_back).set_value(1.0), FadeOut(rays), FadeOut(spark),
-                     hop.animate(rate_func=there_and_back).set_value(56.0), pos.animate.set_value(0.36), run_time=0.5)
-        sled[1].face = dict(FACES["surprised"])
-        sled[1].refresh()
+                     sled.jolt.animate(rate_func=there_and_back).set_value(1.0),
+                     hop.animate(rate_func=there_and_back).set_value(56.0), pos.animate.set_value(0.38), run_time=0.5)
+        sled.set_face("surprised")
         self.play(body.tone.animate.set_value(0.8), run_time=0.5)
-        # recordings of one study hint that it may be born deeper than the cortex, but the exact place is not known
-        dim = veil(660, 600, P(360, 690), opacity=0.7, z=-3.5)
-        hs = head_section((330, 668), 150)
-        setz(VGroup(hs["skull"], hs["inner"], hs["qs"]), -3)
-        tie = Line(hs["c"] + RIGHT * hs["r"], body.head_c + LEFT * px(40), stroke_color=INK, stroke_width=sw(4)).set_z_index(-3.2)
-        self.play_at(T.word("what", "հետազոտության") - 0.1, FadeIn(dim), FadeIn(hs["skull"], scale=0.5), Create(tie),
-                     FadeOut(VGroup(l_pass, haze, l_awake)), run_time=0.5)
-        self.play_at(T.word("what", "հուշում"), FadeIn(hs["inner"]), run_time=0.5)
-        self.play_at(T.word("what", "կեղևից") - 0.05, pop(hs["inner"][1], 1.06), run_time=0.45)
-        self.play_at(T.word("what", "խորը,") - 0.05, LaggedStart(*[FadeIn(q, scale=0.3) for q in hs["qs"]], lag_ratio=0.3),
-                     run_time=0.5)
-        unk = chip(W_UNKNOWN_PLACE, MINT, INK, size=34, weight=900, line=INK).rotate(-3 * DEGREES).move_to(P(336, 872))
-        self.play_at(T.word("what", "ճշգրիտ") - 0.05, FadeIn(unk, shift=DOWN * px(36), scale=1.4), run_time=0.4)
-        self.play_at(T.word("what", "հայտնի") - 0.05, LaggedStart(*[pop(q, 1.3) for q in hs["qs"]], lag_ratio=0.25), run_time=0.7)
         # it can also be in one part of the body only, and it does not always wake you
         small = BodyFig(feet=(214, 900), height=250, only="leg", z=-5)
         small.add_updater(lambda m: m.rebuild())
+        self.at(T.word("what", "Ցնցումը") - 0.1)
         sled.clear_updaters()
-        self.play_at(T.word("what", "Ցնցումը") - 0.1, FadeOut(VGroup(dim, hs["skull"], hs["inner"], hs["qs"], tie, unk, line,
-                                                                      l_sleep, band)), FadeOut(sled), run_time=0.4)
+        self.play(FadeOut(VGroup(line, l_awake, l_sleep, band, l_pass, haze)), FadeOut(sled), run_time=0.4)
+        self.drop(sled)
         self.play(FadeIn(small, shift=UP * px(30)), run_time=0.35)
         self.play_at(T.word("what", "միայն") - 0.05, small.snap.animate(rate_func=there_and_back).set_value(1.0),
                      small.flash.animate(rate_func=there_and_back).set_value(1.0), run_time=0.45)
         self.play(small.snap.animate(rate_func=there_and_back).set_value(0.8),
                   small.flash.animate(rate_func=there_and_back).set_value(1.0), run_time=0.4)
-        dozer = sledge_m(150).move_to(P(520, 820))
-        setz(dozer, -4)
-        zzz = lab(W_ZZZ, size=40, color=DIM, weight=850).move_to(P(470, 730))
+        # ... the sleeper sleeps on: a small jerk of the leg under the blanket, the eyes stay shut
+        dozer = Bed(frame=False, head_k=1.3, z=-4).place(0.36, P(520, 846))
+        zzz = lab(W_ZZZ, size=40, color=DIM, weight=850).move_to(P(488, 728))
         self.play_at(T.word("what", "միշտ") - 0.1, FadeIn(dozer, shift=UP * px(20)), run_time=0.35)
-        self.play_at(T.word("what", "արթնացնում") - 0.1, FadeIn(zzz, shift=UP * px(20)), run_time=0.4)
+        dozer.live()
+        self.play_at(T.word("what", "արթնացնում") - 0.1, FadeIn(zzz, shift=UP * px(20)),
+                     dozer.jolt.animate(rate_func=there_and_back).set_value(0.3), run_time=0.4)
         self.play(zzz.animate(rate_func=there_and_back).shift(UP * px(16)), run_time=0.5)
         # sometimes: a feeling of falling, a flash of light, a loud noise
         some = chip(W_SOMETIMES, MINT, INK, size=38, weight=900, line=INK).rotate(-4 * DEGREES).move_to(P(170, 474))
@@ -1012,6 +1079,7 @@ class HypnicJerk(KitScene):
         self.play(bang.animate(rate_func=there_and_back).scale(1.25), run_time=0.35)
         body.clear_updaters()
         small.clear_updaters()
+        dozer.clear_updaters()
         self.what_bits = [body, small, dozer, zzz, some, g1, g2, g3, src]
 
     # ---------------------------------------------------------------- why: we do not know; three explanations
@@ -1117,7 +1185,7 @@ class HypnicJerk(KitScene):
 
         self.cut(T.start("dying") - 0.74, back, zoom=0.5, settle=0.84, sfx=None, what="back to the cards")
 
-    # ---------------------------------------------------------------- dying: a popular claim; no evidence found
+    # ---------------------------------------------------------------- dying: a widespread claim (heart, muscles, the brain's alarm)
     def come_forward(self, i: int, t: float, parts: list, people: list):
         """Card i turns face up and its picture comes forward as a big card; the small cards wait behind a veil."""
         self.flip(i, t, run=0.3)
@@ -1146,54 +1214,74 @@ class HypnicJerk(KitScene):
     def dying(self):
         T = self.T
         c = claim_set()
-        br = c["brain"]
-        parts = [c["card"], c["floor"], c["mon"], c["wave"], c["desk"], c["button"], c["cable"], c["switch"], c["sw_lab"]]
-        src = src_line(SRC_DYING)
+        br, bed, pulse = c["brain"], c["bed"], c["pulse"]
+        parts = [c["card"], c["floor"], c["room"], c["mon"], c["trace"], c["m_heart"], c["desk"], c["button"], bed, c["c_heart"]]
+        src = src_line(SRC_DYING, size=24)
+        if src.width > px(1040):
+            raise ValueError(f"the claim's source line is {src.width * PX:.0f} px wide")
         v = self.come_forward(1, T.word("dying", "Երկրորդը") + 0.05, parts, [br])
+        # from here the picture lives: the brain breathes, the sleeper breathes, the heart beats on the monitor
         br.idle()
-        self.play_at(T.word("dying", "տարածված"), FadeIn(src), br.face_to("smile", look=(1, 0.5), run_time=0.4), run_time=0.4)
-        # the brain mistakes falling asleep ... : the lively wave on the monitor slows and flattens
-        self.play_at(T.word("dying", "ուղեղը") - 0.1, c["speed"].animate.set_value(0.12), c["amp"].animate.set_value(0.05),
-                     br.face_to("worried", look=(1, 0.5), run_time=1.2), run_time=1.2)
-        # ... for dying: it jumps
-        sk = VGroup(skull(30), label("?", size=64, color=PINK, weight=900).shift(RIGHT * px(52) + UP * px(6))).move_to(P(726, 474))
-        setz(sk, -7 + ZB)
-        self.play_at(T.word("dying", "մեռնելու") - 0.05, br.hop(46.0, run_time=0.4), br.face_to("surprised", look=(1, 0.5), run_time=0.4),
-                     FadeIn(sk, scale=0.3), run_time=0.4)
-        # and tries to wake you: it slams the yellow button; the jolt leaves through the cable
-        top = c["button"][1].get_top() + DOWN * px(6)
-        br.hold["r"] = top
-        zap = setz(jolt((0, 0), (60, 0), n=4, amp=10, width_px=8), -3.2 + ZB).move_to(c["cable"].get_start())
-        self.play_at(T.word("dying", "արթնացնել") - 0.2, br.pose_to("press", face="ouch", look=(0.3, -1), run_time=0.2),
+        bed.live()
+        self.add(pulse.driver)
+        c["trace"].add_updater(lambda m: redraw(m, pulse.trace()))
+        at_m = c["m_heart"].get_center()
+        c["m_heart"].add_updater(lambda m: redraw(m, heart_m(34 * pulse.swell()).move_to(at_m)))
+        c["c_heart"].add_updater(lambda m: redraw(m, heart_m(34 * pulse.swell()).move_to(bed.pt("chest"))))
+        # a widespread claim: the grey tag lands on the card's corner and stays
+        tagc = chip(W_CLAIM, PANEL, DIM, size=36, weight=900, line=DIM).rotate(-5 * DEGREES).move_to(P(770, 430))
+        self.play_at(T.word("dying", "պնդում") - 0.25, FadeIn(tagc, shift=DOWN * px(40), scale=1.5), FadeIn(src), run_time=0.4)
+        # falling asleep, the heart slows: a ring marks the two hearts, then the beats on the monitor come further apart
+        rings = VGroup(*[Circle(radius=px(30), stroke_color=PINK, stroke_width=sw(6), fill_opacity=0).move_to(m.get_center())
+                         for m in (c["c_heart"], c["m_heart"])]).set_z_index(-3 + ZB)
+        self.play_at(T.word("dying", "սրտի") - 0.1, FadeIn(rings, scale=0.5), br.face_to("smile", look=(1, 0.3), run_time=0.25),
+                     run_time=0.25)
+        self.play(rings.animate.scale(1.9).set_stroke(opacity=0), run_time=0.3)
+        self.drop(rings)
+        self.play_at(T.word("dying", "դանդաղում") - 0.15, pulse.gap.animate.set_value(1.15),
+                     br.face_to("flat", look=(1, 0.3), run_time=1.0), run_time=1.0)
+        # the muscles let go: the teal drains from the pyjamas, the arm slides off the bed, the head sinks
+        self.play_at(T.word("dying", "մկանները") - 0.1, bed.tone.animate.set_value(0.05), bed.limp.animate.set_value(1.0),
+                     br.face_to("flat", look=(-0.2, -1), run_time=1.1), run_time=1.1, rate_func=rate_functions.ease_in_out_sine)
+        # the brain takes this for dying: a question mark, then a skull, and it jumps
+        qm = lab("?", size=72, color=PINK, weight=900, z=-5 + ZB).move_to(P(548, 512))
+        sk = setz(skull(30), -5 + ZB).move_to(P(490, 520))
+        self.play_at(T.word("dying", "ուղեղը") - 0.05, br.pose_to("think", face="worried", look=(-0.2, -1), run_time=0.4), run_time=0.4)
+        self.play_at(T.word("dying", "շփոթում") - 0.05, FadeIn(qm, scale=0.3), br.face_to("worried", look=(1, -0.2), run_time=0.3),
+                     run_time=0.3, rate_func=rate_functions.ease_out_back)
+        self.play_at(T.word("dying", "մեռնելու") - 0.05, FadeIn(sk, scale=0.3),
+                     br.pose_to("panic", face="surprised", look=(0.2, -1), run_time=0.2), run_time=0.2, sfx="pop")
+        self.play(br.hop(40.0, run_time=0.3), run_time=0.3)
+        # and sends a signal to wake you: it slams the yellow button, a spark runs down into the sleeper
+        br.hold["r"] = c["button"][1].get_top() + DOWN * px(6)
+        spark = Circle(radius=px(15), fill_color=YELLOW, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).move_to(
+            c["way"].get_start()).set_z_index(-3 + ZB)
+        self.play_at(T.word("dying", "ազդանշան") - 0.05, br.pose_to("press", face="ouch", look=(0.3, -1), run_time=0.2),
                      c["button"][1].animate.stretch(0.6, 1, about_edge=DOWN), run_time=0.2)
-        self.play(MoveAlongPath(zap, c["cable"]), c["button"][1].animate.stretch(1 / 0.6, 1, about_edge=DOWN), run_time=0.45)
-        self.play(FadeOut(zap, shift=DOWN * px(30)), run_time=0.2)
+        self.play(FadeIn(spark, scale=0.2), c["button"][1].animate.stretch(1 / 0.6, 1, about_edge=DOWN), run_time=0.2)
+        t_go, t_hit = T.word("dying", "ուղարկում") - 0.03, T.word("dying", "արթնացնելու")
+        self.play_at(t_go, MoveAlongPath(spark, c["way"]), run_time=t_hit - t_go - 0.02, rate_func=rate_functions.ease_in_quad)
+        # the body jolts awake: the zigzag, both arms and a leg, the eyes open; the heart races
+        zz = setz(jolt_line(bed, n=6, amp=20, width_px=10), -3 + ZB)
+        self.sfx("thud", at=t_hit)
+        self.play_at(t_hit, FadeOut(spark, scale=2.5), Create(zz), bed.jolt.animate.set_value(1.0), bed.limp.animate.set_value(0.0),
+                     bed.tone.animate.set_value(1.0), bed.face_to("surprised", look=(0.4, 0.5), run_time=0.15),
+                     pulse.gap.animate.set_value(0.3), run_time=0.15)
         br.hold["r"] = None
-        self.play(br.pose_to("stand", face="smile", look=(0, 0), run_time=0.4), run_time=0.4)
-        # we found no scientific evidence for it
-        none = chip(W_NO_PROOF, PANEL, DIM, size=36, weight=900, line=DIM).rotate(-5 * DEGREES).move_to(P(770, 452))
-        self.play_at(T.word("dying", "չգտանք") - 0.3, FadeIn(none, shift=DOWN * px(40), scale=1.5), FadeOut(sk), run_time=0.4)
-        # Burnett doubts it too: it is the brain itself that starts sleep (its own hand on the switch)
-        book = setz(doubt_book(120), -2 + ZB).move_to(P(238, 800))
-        self.play_at(T.word("dying", "Դին") - 0.1, FadeIn(book, shift=RIGHT * px(90)), run_time=0.4)
-        self.play_at(T.word("dying", "կասկածում՝") - 0.05, book[3].animate(rate_func=there_and_back).shift(UP * px(14)), run_time=0.5)
-        knob = c["switch"][1]
-        br.hold["l"] = lambda: knob.get_center()
-        ring = Circle(radius=px(52), stroke_color=TEAL, stroke_width=sw(8), fill_opacity=0).move_to(knob).set_z_index(-7 + ZB)
-        self.play_at(T.word("dying", "քունը") - 0.2, br.pose_to("point_l", face="surprised", look=(-1, 0.4), run_time=0.4),
-                     Create(ring), pop(c["sw_lab"], 1.2), run_time=0.4)
-        self.play_at(T.word("dying", "սկսում") - 0.05, br.face_to("think", look=(0.8, -0.8), run_time=0.3), run_time=0.3)
-        br.hold["l"] = None
-        gq = lab("?", size=150, color=DIM, weight=900, z=-1 + ZB).move_to(P(650, 640))
-        self.play(br.pose_to("shrug", face="flat", look=(0, 0), run_time=0.35), FadeIn(gq, scale=0.3), run_time=0.35)
-        self.claim = {"v": v, "parts": parts + [none, book, ring, gq], "people": [br], "src": src}
+        self.play(br.pose_to("stand", face="smile", look=(-0.2, -1), run_time=0.35), FadeOut(VGroup(sk, qm)), FadeOut(zz),
+                  bed.jolt.animate.set_value(0.3), bed.sit.animate.set_value(0.3), run_time=0.35)
+        self.claim = {"v": v, "parts": parts + [tagc, src], "people": [br], "set": c}
 
     # ---------------------------------------------------------------- handover: an unstable moment (a model)
     def handover(self):
         T = self.T
         cl = self.claim
         chip1 = self.put_chip(1)
-        self.go_back(T.word("handover", "Երրորդն") - 0.02, cl["v"], cl["parts"] + [cl["src"]], cl["people"], run=0.35)
+        self.at(T.word("handover", "Երրորդն") - 0.02)
+        for m in (cl["set"]["bed"], cl["set"]["trace"], cl["set"]["m_heart"], cl["set"]["c_heart"]):
+            m.clear_updaters()   # a drawing that redraws itself every frame would not fade
+        self.remove(cl["set"]["pulse"].driver)
+        self.go_back(self.now, cl["v"], cl["parts"], cl["people"], run=0.35)
         self.add(chip1)
         m = model_set()
         bed = m["bed"]
@@ -1228,7 +1316,9 @@ class HypnicJerk(KitScene):
         bed.set_face("surprised")
         # this too is unproven: the three stand side by side, each with its own frame and chip; the cause is not known
         chip2 = self.put_chip(2)
-        self.go_back(T.word("handover", "Սա") - 0.05, v, parts + [mod, src, halo], [], run=0.3)
+        self.at(T.word("handover", "Սա") - 0.05)
+        bed.clear_updaters()   # a drawing that redraws itself every frame would not fade
+        self.go_back(self.now, v, parts + [mod, src, halo], [], run=0.3)
         self.add(chip2)
         self.play(LaggedStart(*[pop(c, 1.15) for c in self.cards["chips"]], lag_ratio=0.2), run_time=0.3)
         band = VGroup(rrect(56, 922, 1024, 1004, MINT, INK, radius_px=30),
@@ -1372,34 +1462,40 @@ class HypnicJerk(KitScene):
         T = self.T
         m1, m2, pill = self.pointer_bits
         h = self.hook_frame()
-        bed, man = h["bed"], h["man"]
+        bed = h["bed"]
         bed.jolt.set_value(0.0)
+        bed.sit.set_value(0.0)
         bed.set_face("sleep")
         sl = sleep_slider()
         sl["v"].set_value(0.2)
         self.play_at(T.start("takeaway") + 0.02, pill.animate.shift(RIGHT * px(700) + UP * px(420)).set_opacity(0),
-                     FadeOut(m1, shift=UP * px(60)), FadeOut(m2, shift=UP * px(60)), FadeIn(bed), FadeIn(sl["all"]),
-                     run_time=0.45)
+                     FadeOut(m1, shift=UP * px(60)), FadeOut(m2, shift=UP * px(60)), FadeIn(bed), FadeIn(h["win"]),
+                     FadeIn(sl["all"]), run_time=0.45)
         self.drop(pill)
         bed.live()
-        # tonight too you may "fall": the fall once more, the jolt once more
-        man.alpha = 0.0
-        man.rot = 0.25
-        man.place(P(250, 404))
-        self.add(man)
-        self.play_at(T.word("takeaway", "գուցե") - 0.3, FadeIn(h["cliff"], shift=RIGHT * px(120)), man.fade_to(1.0, run_time=0.3),
-                     sl["v"].animate.set_value(0.85), run_time=0.3)
-        self.play_at(T.word("takeaway", "ընկնես") - 0.15, man.turn_to(FALL_ROT, P(*FALL_AT), run_time=0.5,
-                                                                    rate_func=rate_functions.ease_in_quad), run_time=0.5)
-        zz = h["zz"]
-        self.play(Create(zz, run_time=0.14), bed.jolt.animate.set_value(1.0), run_time=0.15)
-        bed.face, bed.look = dict(FACES["surprised"]), np.array([0.5, 0.5])
+        # tonight too you may "fall": the feeling of falling, in a bubble over the head; then the jolt once more
+        bub = setz(thought_bubble(400, 440, 640, 690, tail=[(372, 722, 16), (326, 754, 10)]), 2)
+        tiny = faller(190)
+        tiny.z = 3.0
+        tiny.rot = 0.3
+        tiny.place(P(506, 636))
+        tiny.alpha = 0.0
+        tiny.refresh()
+        self.add(tiny)
+        self.play_at(T.word("takeaway", "գուցե") - 0.3, sl["v"].animate.set_value(0.85), run_time=0.3)
+        self.play_at(T.word("takeaway", "ընկնես") - 0.2, FadeIn(bub, scale=0.4), tiny.fade_to(1.0, run_time=0.3), run_time=0.3)
+        self.play(tiny.turn_to(-0.5, P(520, 650), run_time=0.3, rate_func=rate_functions.ease_in_quad), run_time=0.3)
+        zz = setz(jolt_line(bed, sit=0.22), -3)
+        self.play(Create(zz, run_time=0.14), bed.jolt.animate.set_value(1.0), bed.sit.animate.set_value(0.22),
+                  FadeOut(bub, scale=1.3), tiny.fade_to(0.0, run_time=0.15), run_time=0.15)
+        self.drop(tiny)
+        bed.face, bed.look = dict(FACES["surprised"]), np.array([0.5, 0.4])
         # do not be afraid: the face after it is a smile, a hand waves it off
-        self.play_at(T.word("takeaway", "Մի") - 0.1, FadeOut(zz), FadeOut(h["cliff"]), man.fade_to(0.0, run_time=0.3),
-                     bed.face_to("grin", look=(0.4, 0.6), run_time=0.3), bed.jolt.animate.set_value(0.5), run_time=0.3)
-        self.drop(man)
+        self.play_at(T.word("takeaway", "Մի") - 0.1, FadeOut(zz), bed.face_to("grin", look=(0.4, 0.6), run_time=0.3),
+                     bed.jolt.animate.set_value(0.5), bed.sit.animate.set_value(0.1), run_time=0.3)
         self.play(bed.jolt.animate(rate_func=there_and_back).set_value(0.85), run_time=0.25)
-        self.play(bed.jolt.animate.set_value(0.0), bed.face_to("smile", look=(0, 0), run_time=0.25), run_time=0.25)
+        self.play(bed.jolt.animate.set_value(0.0), bed.sit.animate.set_value(0.0), bed.face_to("smile", look=(0, 0), run_time=0.25),
+                  run_time=0.25)
         # falling asleep, very many people jerk: the loose crowd again, small (still no count)
         rng = np.random.default_rng(509)
         spots = [(466 + 88 * (i % 5) + rng.uniform(-14, 14) + (30 if (i // 5) % 2 else 0), 452 + 88 * (i // 5) + rng.uniform(-10, 10),
@@ -1432,14 +1528,10 @@ class HypnicJerk(KitScene):
         self.play(bed.pull.animate.set_value(1.0), bed.face_to("sleep", run_time=0.4), sl["v"].animate.set_value(1.0), run_time=0.4)
         # back to the first frame for the loop, while Remotion plays the end card over it
         first = self.hook_frame()
-        man2 = first["man"]
-        man2.alpha = 0.0
-        man2.refresh()
-        self.add(man2)
-        air = VGroup(first["cliff"], first["strokes"], first["path"], first["link"])
-        self.play_at(T.end_card + 0.2, FadeOut(VGroup(end, why, minis, *heads, sl["all"])), FadeIn(VGroup(first["ttl"], first["fam"])),
-                     FadeIn(air), man2.fade_to(1.0, run_time=0.8), FadeIn(first["zz"]), bed.pull.animate.set_value(0.0),
-                     bed.jolt.animate.set_value(1.0), bed.face_to("surprised", run_time=0.8), run_time=0.8)
+        self.play_at(T.end_card + 0.2, FadeOut(VGroup(end, why, minis, *heads, sl["all"])),
+                     FadeIn(VGroup(first["ttl"], first["fam"], first["zz"], first["marks"], first["zs"])),
+                     bed.pull.animate.set_value(0.0), bed.jolt.animate.set_value(1.0), bed.sit.animate.set_value(0.22),
+                     bed.face_to("surprised", look=(0.5, 0.4), run_time=0.8), run_time=0.8)
 
     BEATS = ["hook", "common", "what", "why", "tree", "dying", "handover", "known", "long_pointer", "takeaway"]
 

@@ -8,8 +8,8 @@ the one photograph is Fuseli's painting "The Nightmare" (1781, public domain, sl
 Facts and their checks: sleep_paralysis/FACTS.md and PLAN.md.
 
 Colours (one meaning each): yellow = awake, conscious (the lamp on the head, the consciousness track) and the
-highlighter; teal = muscles on; grey = muscles off (the body, the padlocks, the track); pink = fear and the presence
-(the shadow's eyes, the mist, the heartbeat, the band of the paralysis, the students' bar). The ink card is the night,
+highlighter; teal = muscles on; grey = muscles off (the body, the padlocks, the track); pink = fear
+(the shadow's eyes, the heartbeat, the band of the paralysis, the students' bar). The ink card is the night,
 the white card of the doctor beat the morning.
 
 Camera: pushes onto the bed for the acting moments; a cream strip that follows the camera keeps the caption band
@@ -575,10 +575,9 @@ def padlock(size: float = 62, opened: bool = False) -> VGroup:
     return VGroup(shackle, body, hole)
 
 
-def shadow_figure(room: Room, grow: float = 0.0, squat: float = 0.0, eyes: float = 1.0) -> VGroup:
-    """The tall dark shape by the chair, two pink dots for eyes (room px). grow: 0-1 adds 60 px of height;
-    squat: 1 = only a low heap on the chair (the coat's own shadow)."""
-    top = 506 - 60 * grow + 250 * squat
+def shadow_figure(room: Room, grow: float = 0.0) -> VGroup:
+    """The tall dark shape by the chair, two pink dots for eyes (room px). grow: 0-1 adds 60 px of height."""
+    top = 506 - 60 * grow
     base = 894
     h = base - top
     prof = [(0.0, 10), (0.035, 28), (0.09, 41), (0.16, 44), (0.225, 37), (0.29, 60), (0.42, 66), (0.62, 70),
@@ -589,7 +588,7 @@ def shadow_figure(room: Room, grow: float = 0.0, squat: float = 0.0, eyes: float
     pts = [room.R(x, y) for x, y in left + [(CHAIR_X - 36, base + 2), (CHAIR_X + 36, base + 2)] + right]
     body.set_points_smoothly(pts + pts[:1])
     ey = top + 0.125 * h
-    es = VGroup(*[Circle(radius=px(6.5 * room.k), fill_color=PINK, fill_opacity=eyes, stroke_width=0).move_to(
+    es = VGroup(*[Circle(radius=px(6.5 * room.k), fill_color=PINK, fill_opacity=1, stroke_width=0).move_to(
         room.R(CHAIR_X + sx * 15, ey)) for sx in (-1, 1)])
     return VGroup(body, es)
 
@@ -790,30 +789,6 @@ def dream(ph: float, at: tuple, w: float = 400, k: float = 1.0) -> VGroup:
     return g
 
 
-def open_book(w: float = 420, h: float = 190) -> VGroup:
-    """An old open book (px, centred on ORIGIN): two cream pages with lines of text."""
-    W_, H_ = px(w), px(h)
-    cover = RoundedRectangle(width=W_ + px(20), height=H_ + px(16), corner_radius=px(12), fill_color=mix(FAINT, DIM, 0.5),
-                             fill_opacity=1, stroke_color=INK, stroke_width=sw(5)).shift(DOWN * px(6))
-    pages = VGroup()
-    for sx in (-1, 1):
-        pg = VMobject(fill_color=BG, fill_opacity=1, stroke_color=INK, stroke_width=sw(4))
-        pg.set_points_smoothly([np.array([0, H_ / 2 - px(8), 0]), np.array([sx * W_ * 0.25, H_ / 2 + px(4), 0]),
-                                np.array([sx * W_ / 2, H_ / 2 - px(4), 0]), np.array([sx * W_ / 2, -H_ / 2, 0]),
-                                np.array([sx * W_ * 0.25, -H_ / 2 + px(8), 0]), np.array([0, -H_ / 2 - px(4), 0]),
-                                np.array([0, H_ / 2 - px(8), 0])])
-        pages.add(pg)
-    lines = VGroup()
-    for sx in (-1, 1):
-        for i in range(5):
-            x0, x1 = sx * px(26), sx * (W_ / 2 - px(26) - (px(46) if i == 4 else 0))
-            y = H_ / 2 - px(40 + 28 * i)
-            lines.add(Line(np.array([x0, y, 0]), np.array([x1, y, 0]), stroke_color=mix(FAINT, DIM, 0.45),
-                           stroke_width=sw(6)))
-    spine = Line(np.array([0, H_ / 2 - px(6), 0]), np.array([0, -H_ / 2 - px(2), 0]), stroke_color=INK, stroke_width=sw(4))
-    return VGroup(cover, pages, lines, spine)
-
-
 def bulb_icon(size: float = 46, lit: float = 1.0) -> VGroup:
     """The lamp of consciousness, as on the sleeper's head."""
     r = px(size / 2)
@@ -900,41 +875,6 @@ def tiny_sleeper(roll: float) -> VGroup:
     return g
 
 
-def mini_bed(shadow: bool = False) -> VGroup:
-    """A small bed with a sleeper (centred on ORIGIN, about 230 px wide); shadow: a dark figure stands by it."""
-    def q(x, y):
-        return np.array([px(x), px(y), 0.0])
-
-    g = VGroup()
-    wood = WOOD_D
-    g.add(RoundedRectangle(width=px(16), height=px(96), corner_radius=px(6), fill_color=wood, fill_opacity=1, stroke_color=INK,
-                           stroke_width=sw(4)).move_to(q(-104, -8)))
-    g.add(RoundedRectangle(width=px(196), height=px(26), corner_radius=px(8), fill_color=PANEL, fill_opacity=1, stroke_color=INK,
-                           stroke_width=sw(4)).move_to(q(-2, -32)))
-    g.add(Rectangle(width=px(196), height=px(10), fill_color=wood, fill_opacity=1, stroke_color=INK, stroke_width=sw(3)).move_to(
-        q(-2, -50)))
-    g.add(RoundedRectangle(width=px(46), height=px(24), corner_radius=px(10), fill_color=PANEL, fill_opacity=1, stroke_color=INK,
-                           stroke_width=sw(3.5)).rotate(0.2).move_to(q(-76, -8)))
-    body = VMobject(fill_color=MINT, fill_opacity=1, stroke_color=INK, stroke_width=sw(4))
-    body.set_points_smoothly([q(-46, -20), q(-30, 2), q(10, 0), q(60, -6), q(90, 0), q(96, -20)])
-    body.add_line_to(q(-46, -20))
-    g.add(body)
-    g.add(Circle(radius=px(19), fill_color=SKIN, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).move_to(q(-62, 8)))
-    g.add(*[Circle(radius=px(3), fill_color=INK, fill_opacity=1, stroke_width=0).move_to(q(-62 + sx * 7, 10)) for sx in (-1, 1)])
-    hair = Sector(radius=px(21), start_angle=PI * 0.2, angle=PI * 0.8, fill_color=mix(INK, DIM, 0.12), fill_opacity=1,
-                  stroke_width=0).shift(q(-62, 8))
-    g.add(hair)
-    if shadow:
-        fig = VMobject(fill_color=SHADE, fill_opacity=0.97, stroke_width=0)
-        pts = [q(x, y) for x, y in ((112, -54), (114, 0), (120, 44), (128, 62), (140, 70), (152, 62), (160, 44), (166, 0),
-                                    (168, -54))]
-        fig.set_points_smoothly(pts)
-        fig.add_line_to(pts[0])
-        g.add(fig)
-        g.add(*[Circle(radius=px(4), fill_color=PINK, fill_opacity=1, stroke_width=0).move_to(q(140 + sx * 8, 50)) for sx in (-1, 1)])
-    return g
-
-
 class Doctor(Person):
     """A Person in a white coat with a stethoscope (drawn over the suit)."""
 
@@ -983,7 +923,6 @@ SRC = {
     "khipilik": "Հ. Գալստյան, 2021 · Հենրի Ֆյուզելի, «Մղձավանջ», 1781",
     "switch": "Brooks & Peever, 2012 · REM քուն",
     "mismatch": "Sharpless & Barber, 2011 · NHS",
-    "presence": "Cheyne et al., 1999՝ վարկած · Ղ. Ալիշան՝ ըստ Հ. Գալստյանի, 2021",
     "numbers": "Sharpless & Barber, 2011 · 35 հետազոտություն",
     "doctor": "NHS, 2026",
 }
@@ -1450,128 +1389,20 @@ class SleepParalysis(ShortScene):
         self.track_stuff = VGroup(ln["top"], ln["bot"], ln["l_top"], ln["l_bot"], ln["wake"], ln["l_wake"], frames, name, unit)
         self.track_live = [top_fill, bot_fill, play, ic_top, ic_bot, band, brk, watch]
 
-    # ---------------------------------------------------------------- presence
-    def presence(self):
-        T = self.T
-        sl, room = self.sl, self.room
-        # and the someone? down into the bedroom again: awake, locked
-        for m in self.track_live:
-            m.clear_updaters()
-        tracks = VGroup(self.track_stuff, *self.track_live)
-        self.play_at(T.start("presence") + 0.02, FadeOut(tracks, shift=UP * px(80)),
-                     room.to(k=1.0, c=P(*HOME), rocker=0.0, sw_a=0.0, also=(sl,), run_time=0.8),
-                     sl.to(tone=-1.0, fing=0.0, face="afraid", lx=1.0, ly=0.1, run_time=0.8), self.set_source("presence"),
-                     run_time=0.8, sfx="whoosh", sfx_when="mid")
-        self.pads = self.locks()
-        self.tag.set_opacity(1)
-        self.play(FadeIn(self.pads), FadeIn(self.tag), run_time=0.3)
-        # not everybody senses it: three beds, a shadow by one of them
-        beds = VGroup(*[mini_bed(shadow=(i == 2)).move_to(P(250 + 290 * i, 1078)) for i in range(3)])
-        self.play_at(T.word("presence", "Ոչ"), LaggedStart(*[FadeIn(b_, shift=UP * px(20)) for b_ in beds], lag_ratio=0.2),
-                     run_time=0.7)
-        q = label("?", size=170, weight=900, color=PINK).move_to(room.R(590, 540))
-        self.play_at(T.word("presence", "պատճառը"), FadeIn(q, scale=0.3), run_time=0.4, rate_func=rate_functions.ease_out_back)
-        # one of the explanations: dream pictures mix with the real room
-        maybe = pill("հնարավոր բացատրություն", MINT, INK, size=30, weight=850, line=INK, pad=(30, 20))
-        maybe.move_to(P(X1 - 8, Y0 + 2), aligned_edge=RIGHT).set_z_index(3)
-        b = self.bubble()
-        pic = self.start_dream()
-        self.play_at(T.word("presence", "Բացատրություններից") - 0.1, FadeOut(q), FadeOut(beds, shift=DOWN * px(20)),
-                     FadeIn(maybe, scale=0.6), FadeIn(b["tail"], scale=0.3), GrowFromPoint(b["cloud"], sl.pt("badge")),
-                     sl.to(lx=0.0, ly=0.9, run_time=0.45), run_time=0.45)
-        self.add(pic)
-        puffs = b["cloud"][0]
-        cx, cy = BUBBLE_C
-        torn = VGroup(*[p for p in puffs if (p.get_center()[0] > P(cx + 140, 0)[0])])
-        self.play_at(T.word("presence", "երազի"), FadeOut(torn, shift=RIGHT * px(30)), run_time=0.35)
-        rng = np.random.default_rng(509)
-        start = P(cx + BUBBLE_WH[0] / 2 - 20, cy)
-        blobs, moves = VGroup(), []
-        for i in range(18):
-            if i % 5 == 4:  # some settle on the curtain
-                tx, ty = rng.uniform(610, 660), rng.uniform(450, 660)
-            else:  # most gather over the chair and the coat
-                tx, ty = rng.uniform(850, 992), rng.uniform(560, 860)
-            bl = Circle(radius=px(rng.uniform(22, 48)), fill_color=PINK, fill_opacity=rng.uniform(0.14, 0.26),
-                        stroke_width=0).move_to(start).set_z_index(1)
-            blobs.add(bl)
-            moves.append(Succession(FadeIn(bl, scale=0.3, run_time=0.15),
-                                    bl.animate(path_arc=rng.uniform(-0.9, -0.2), rate_func=rate_functions.ease_out_sine,
-                                               run_time=1.3).move_to(P(tx, ty))))
-        self.dream_speed = 4.0
-        t_mix = T.word("presence", "պատկերները")
-        t_search = T.word("presence", "անշարժ")
-        self.play_at(t_mix, LaggedStart(*moves, lag_ratio=0.1), run_time=max(1.2, t_search - t_mix - 0.15))
-        self.blobs = blobs
-        # the helpless brain looks for danger: a search beam from the head stops on the chair
-        hc = np.array([243.0, 706.0])
-        ang = ValueTracker(-128.0)
-
-        def edge(a_deg):
-            a = np.radians(a_deg)
-            d = np.array([np.cos(a), np.sin(a)])
-            ts = []
-            for lim, i in ((X1 - 8, 0), (X0 + 8, 0), (Y0 + 8, 1), (FLOOR - 2, 1)):
-                if abs(d[i]) > 1e-6:
-                    t_ = (lim - hc[i]) / d[i]
-                    if t_ > 0:
-                        ts.append(t_)
-            p = hc + d * min(ts)
-            return room.R(p[0], p[1])
-
-        def beam():
-            a = ang.get_value()
-            return VGroup(Polygon(room.R(*hc), edge(a - 7), edge(a + 7), fill_color=PINK, fill_opacity=0.24, stroke_width=0),
-                          Line(room.R(*hc), edge(a), stroke_color=PINK, stroke_width=sw(3.5), stroke_opacity=0.8))
-
-        bm = always_redraw(beam)
-        self.at(t_search)
-        self.stop_dream(pic)
-        self.play(FadeOut(VGroup(b["cloud"], b["tail"], pic)), sl.to(lx=-0.6, ly=1.0, run_time=0.4), run_time=0.4)
-        t_look = T.word("presence", "վտանգ")
-        self.at(t_look - 1.05)
-        self.add(bm)
-        self.play(ang.animate.set_value(-6.0), sl.to(lx=1.0, ly=0.1, run_time=1.0), run_time=1.0,
-                  rate_func=rate_functions.ease_in_out_sine)
-        # there the shadow takes a shape (one form a presence can take)
-        self.shadow = shadow_figure(room, squat=1.0, eyes=0.0).set_z_index(-4)
-        tall = shadow_figure(room, grow=1.0, eyes=0.0).set_z_index(-4)
-        self.heart.a = 0.0
-        self.heart.target = 2.6
-        self.play(FadeIn(self.shadow), run_time=0.2)
-        self.play(Transform(self.shadow, tall), blobs.animate.set_opacity(0.3), sl.to(face="afraid", run_time=0.9),
-                  self.heart.fade(0.0, 1.0), run_time=0.8, rate_func=rate_functions.ease_in_out_sine)
-        bm.clear_updaters()
-        eyes = VGroup(*[Circle(radius=px(6.5), fill_color=PINK, fill_opacity=1, stroke_width=0).move_to(e.get_center())
-                        for e in tall[1]])
-        self.play(FadeIn(eyes, scale=2.5), FadeOut(bm), run_time=0.3)
-        # Alishan: also among the illnesses
-        book = open_book(360, 150).move_to(P(300, 506))
-        ribbon = pill("Ղևոնդ Ալիշան", MINT, INK, size=32, weight=850, line=INK, pad=(30, 18)).move_to(P(300, 424))
-        bk = VGroup(book, ribbon).set_z_index(2)
-        self.play_at(T.word("presence", "Ղևոնդ"), FadeIn(bk, shift=RIGHT * px(120)), run_time=0.5,
-                     rate_func=rate_functions.ease_out_cubic)
-        also = pill("նաև հիվանդություն", PANEL, INK, size=36, weight=850, line=INK).move_to(P(700, 468)).set_z_index(3)
-        self.play_at(T.word("presence", "հիվանդությունների"), FadeIn(also, scale=0.6), run_time=0.4,
-                     rate_func=rate_functions.ease_out_back)
-        quote = pill("«երազախառն կարծում է»", YELLOW, INK, size=40, weight=900, line=INK).move_to(P(602, 606)).set_z_index(3)
-        self.play_at(T.word("presence", "երազախառն") - 0.1, FadeIn(quote, scale=0.3, target_position=book.get_center() + RIGHT * px(80)),
-                     run_time=0.5, rate_func=rate_functions.ease_out_cubic)
-        # the figure goes back to what it was made of: a chair, a coat, thinning mist
-        self.heart.target = 1.0
-        self.play_at(T.word("presence", "թե") - 0.05, FadeOut(self.shadow), FadeOut(eyes), blobs.animate.set_opacity(0.07),
-                     sl.to(face="uneasy", lx=0.0, ly=0.0, run_time=1.2), self.heart.fade(1.0, 0.0), run_time=1.2)
-        self.presence_stuff = VGroup(bk, also, quote, blobs, maybe)
-
     # ---------------------------------------------------------------- numbers
     def numbers(self):
         T = self.T
         sl, room = self.sl, self.room
-        self.play_at(T.start("numbers") + 0.02, FadeOut(self.presence_stuff), FadeOut(self.pads), FadeOut(self.tag),
-                     room.to(c=P(HOME[0] - 1120, HOME[1]), also=(sl,), run_time=0.55, rate_func=rate_functions.ease_in_sine),
+        # (v2: the `presence` beat is gone, Hayk's review of 2026-12-08; this beat now follows `mismatch` directly)
+        # the strip with the two tracks and the small bedroom slide away to the left
+        for m in self.track_live:
+            m.clear_updaters()
+        tracks = VGroup(self.track_stuff, *self.track_live)
+        self.play_at(T.start("numbers") + 0.02, FadeOut(tracks, shift=LEFT * px(300)),
+                     room.to(c=P(MINI_C[0] - 1120, MINI_C[1]), also=(sl,), run_time=0.55, rate_func=rate_functions.ease_in_sine),
                      self.set_source("numbers"), run_time=0.55)
         sl.idle(False)
-        self.drop(room.shell, sl)
+        self.drop(room.shell, sl, self.tag)
         base, per = 800, 10.0
         ax_x = 150
         axis = VGroup(Line(P(ax_x, base), P(990, base), stroke_color=INK, stroke_width=sw(5)))
@@ -1870,7 +1701,7 @@ class SleepParalysis(ShortScene):
                      sl.to(open=1.0, turn=0.0, tone=0.0, awake=1.0, face="uneasy", breath=1.0, run_time=0.8),
                      self.heart.fade(0.0, 1.0), run_time=0.8)
 
-    BEATS = ["hook", "khipilik", "switch", "mismatch", "presence", "numbers", "doctor", "long_pointer", "takeaway"]
+    BEATS = ["hook", "khipilik", "switch", "mismatch", "numbers", "doctor", "long_pointer", "takeaway"]
 
     def construct(self):
         self.run_beats(self.BEATS)

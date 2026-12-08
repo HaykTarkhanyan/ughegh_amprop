@@ -32,7 +32,8 @@ from characters import FACES, PALE_SKIN, POSES, SICK_SKIN, Brain, Head, Person  
 # ---------------------------------------------------------------- words on screen (all in PLAN.md, linted)
 W_TITLE = ("Ուղեղդ կարծում է", "քեզ թունավորել են")
 W_HYP = "վարկած"
-W_STILL, W_MOVING = "տեղում ենք", "շարժվում ենք"
+W_STILL, W_MOVING = "մենք անշարժ ենք", "շարժվում ենք"   # (v2: Hayk's wording, as the voice says it)
+W_SCHEMA = "սխեմա"
 W_CONFLICT = "զգայարանների հակասություն"
 W_BOOK = ("հին", "կանոններ")
 W_POISON = "թո՞ւյն"
@@ -62,8 +63,11 @@ SRC_ADVICE = "Griffin & Newman, 2004 · CDC Yellow Book, 2026"
 
 SEA = mix(MINT, DIM, 0.22)        # the sea: the lake's mint, greyer
 SEA_DARK = mix(MINT, DIM, 0.5)    # in the storm
-FLUID = mix(YELLOW, PANEL, 0.25)  # the inner ear's fluid
+FLUID_PALE = mix(YELLOW, PANEL, 0.6)  # the inner ear's fluid (the stretch that is seen to travel is plain YELLOW)
 POISON = mix(MINT, TEAL, 0.18)
+GROUND = mix(HEAD, PANEL, 0.5)       # the roadside in the small view of the car from above
+LIGHT_OFF = mix(PINK, INK, 0.5)      # a brake light that is not lit
+BED = mix(YELLOW, INK, 0.3)         # the bed the inner ear's pebbles lie on
 
 
 # ---------------------------------------------------------------- small drawings
@@ -204,8 +208,9 @@ def hyp_chip(size: float = 40, tilt_deg: float = -4) -> VGroup:
         tilt_deg * DEGREES)
 
 
-def sense_chip(kind: str, words: str | None = None, size: float = 40) -> VGroup:
-    """What a sense reports: teal with the eye, yellow with the inner ear."""
+def sense_chip(kind: str, words: str | None = None, size: float = 36) -> VGroup:
+    """What a sense reports: teal with the eye, yellow with the inner ear. (36 px: «մենք անշարժ ենք» is 450 px
+    wide with its icon, and the two chips stand side by side over the panel.)"""
     if kind == "eye":
         return chip(words or W_STILL, TEAL, PANEL, size=size, line=INK, icon=eye_icon(size * 1.5, INK, PANEL, 4))
     return chip(words or W_MOVING, YELLOW, INK, size=size, line=INK, icon=ear_icon(size * 1.15, PANEL, 6))
@@ -310,8 +315,13 @@ SRC_Y_CLOSE = 228                           # in the close shot the source line 
 SILL_Y = 764
 HEAD_C = (430, 640)                         # the passenger's head in the close shot
 P_CLOSE_H = 850                             # Person height: a head about 170 px across
-CHIP_L, CHIP_R = (262, 302), (806, 302)     # the two reports, over the top corners of the panel
+CHIP_L, CHIP_R = (270, 302), (806, 302)     # the two reports, over the top corners of the panel (x 45-495, 626-986)
 POSE_PHONE = dict(POSES["phone"], la=0.3, le=-1.5, ra=0.3, re=-1.5)   # the phone low, in front of the belly
+# the ear beat (v2): the back seat slides this far to the left and a schematic card opens beside it
+EAR_SLIDE = 230
+EAR_CARD = (404, 356, 1044, 1150)
+EAR_VIEW = (424, 376, 1024, 650)            # the car from above on its road, in the card's upper part
+EAR_ORGAN = (724, 867, 1.72)                # the inner ear under it: centre x, y and scale (543 x 409 px)
 
 
 def panel_mask(x0=PX0, y0=PY0, x1=PX1, y1=PY1, radius: float = 50) -> tuple:
@@ -328,68 +338,258 @@ def seat_back(x0: float, x1: float, top: float, bottom: float = PY1 + 16) -> Pol
                 DIM, INK, line_px=5, radius_px=34)
 
 
+class EarOrgan(VGroup):
+    """The inner ear as a schematic (v2: bigger and plainer than the first lens): three canals, round arches of
+    tube full of fluid, standing on a sac that holds a few pebbles on a flat bed. Coordinates are ear units (px at
+    scale 1, y down) around `center`; the drawing is about 316 units wide and 238 high, its middle 20 units under
+    the centre. flow: how far the fluid has swung along the canals (-1..1: a darker stretch of fluid and the bubbles
+    travel; the fluid lags when the head turns), slide / jump: the pebbles pushed sideways / thrown up (units).
+    step() puts the fluid, the bubbles and the pebbles where they belong."""
+
+    ARCHES = ((-82, 52, 40, 88, 40), (0, 34, 38, 122, 0), (82, 52, 40, 88, -40))  # base x, y, half width, height, lean
+    PEBBLES = ((-54, 12), (-27, 15), (2, 11.5), (28, 14), (55, 12.5))             # x on the bed, radius
+    BED_Y = 112.0
+
+    def __init__(self, center: tuple, s: float = 1.0, z: float = 6):
+        super().__init__()
+        self.c, self.s = np.array(P(*center)), float(s)
+        self.flow, self.slide, self.jump = ValueTracker(0.0), ValueTracker(0.0), ValueTracker(0.0)
+        self.guides = [self._arch(*a) for a in self.ARCHES]
+        fluid_w = 14 * s
+        wall_w = fluid_w + max(8.5 * s, 8.0)
+        walls = VGroup(*[g.copy().set_stroke(INK, width=sw(wall_w)) for g in self.guides])
+        self.sac = Ellipse(width=px(230 * s), height=px(106 * s), fill_color=FLUID_PALE, fill_opacity=1,
+                           stroke_color=INK, stroke_width=sw(max(4.6 * s, 4.0))).move_to(self.L(0, 84))
+        fluid = VGroup(*[g.copy().set_stroke(FLUID_PALE, width=sw(fluid_w)) for g in self.guides])
+        self.slugs = VGroup(*[VMobject() for _ in self.guides])
+        for m in self.slugs:
+            m.cap_style = CapStyleType.ROUND
+        self.bubbles = VGroup(*[VGroup(*[Circle(radius=px(5.2 * s), fill_color=PANEL, fill_opacity=1, stroke_color=INK,
+                                                stroke_width=sw(2.4 * s)) for _ in range(4)]) for _ in self.guides])
+        # a flat bed, not a pink smile under a row of white teeth: ochre, and the pebbles of different sizes
+        self.bed = Line(self.L(-78, self.BED_Y + 5), self.L(78, self.BED_Y + 5), stroke_color=BED,
+                        stroke_width=sw(10 * s))
+        self.bed.cap_style = CapStyleType.ROUND
+        self.pebbles = VGroup(*[Circle(radius=px(r * s), fill_color=PANEL, fill_opacity=1, stroke_color=INK,
+                                       stroke_width=sw(max(3.2 * s, 2.4))) for _, r in self.PEBBLES])
+        self.add(walls, self.sac, fluid, self.slugs, self.bubbles, self.bed, self.pebbles)
+        self.set_z_index(z)
+        self._key = None
+        self.step()
+
+    def L(self, x: float, y: float) -> np.ndarray:
+        """Ear units (y down) -> Manim point."""
+        return self.c + np.array([px(x * self.s), -px(y * self.s), 0.0])
+
+    def _arch(self, bx: float, by: float, half: float, height: float, lean: float) -> VMobject:
+        """The middle line of one canal: half an ellipse standing on (bx, by), leaning `lean` degrees to the left,
+        its two legs running on into the sac."""
+        ts = np.linspace(PI, 0, 23)
+        local = [(-half, -24.0)] + [(half * np.cos(t), height * np.sin(t)) for t in ts] + [(half, -24.0)]
+        a = lean * DEGREES
+        m = VMobject(fill_opacity=0)
+        m.set_points_smoothly([self.L(bx + x * np.cos(a) - y * np.sin(a), by - (x * np.sin(a) + y * np.cos(a)))
+                               for x, y in local])
+        return m
+
+    def step(self, dt: float = 0.0):
+        fl, sl, jp = self.flow.get_value(), self.slide.get_value(), self.jump.get_value()
+        key = (round(fl, 4), self.s, float(self.c[0]), float(self.c[1]))
+        if key != self._key:  # the fluid moved (or the whole organ did)
+            self._key = key
+            mid = 0.5 + 0.27 * float(np.clip(fl, -1.2, 1.2))
+            for g, slug, row in zip(self.guides, self.slugs, self.bubbles):
+                part = g.get_subcurve(max(0.02, mid - 0.17), min(0.98, mid + 0.17))
+                part.set_stroke(YELLOW, width=sw(14 * self.s)).set_fill(opacity=0)
+                redraw(slug, part)
+                for j, b in enumerate(row):
+                    b.move_to(g.point_from_proportion((0.14 + 0.24 * j + 0.2 * fl) % 1.0))
+        for i, (p, (x, r)) in enumerate(zip(self.pebbles, self.PEBBLES)):
+            p.move_to(self.L(x + sl, self.BED_Y - r - jp * (1.0 + 0.25 * ((i * 7) % 3))))
+
+    def moved(self, by: np.ndarray, k: float = 1.0, about: np.ndarray | None = None):
+        """The drawing was shifted by `by` (and then scaled k times about a point) from outside: take the canals'
+        middle lines and the frame of reference along."""
+        for g in self.guides:
+            g.shift(by)
+        self.c = self.c + by
+        if k != 1.0:
+            for g in self.guides:
+                g.scale(k, about_point=about)
+            self.c = about + (self.c - about) * k
+            self.s *= k
+        self._key = None
+
+
 class EarLens(VGroup):
-    """A round lens on the inner ear: three loops (canals) with yellow fluid on a sac that holds five pebbles on a
-    cushion. flow: how far the fluid has swung along the loops (it lags when the head turns), slide / jump: the
-    pebbles pushed sideways / thrown up (px at radius 180). step() puts the bubbles and pebbles where they belong."""
+    """A round lens on the inner ear: the organ of EarOrgan, small. flow / slide / jump are the organ's (slide and
+    jump about px at radius 180); step() puts the fluid and the pebbles where they belong."""
 
     def __init__(self, center: tuple = (800, 610), radius: float = 180, rim: str = INK):
         super().__init__()
         self.c, self.s = np.array(P(*center)), radius / 180.0
-        self.flow, self.slide, self.jump = ValueTracker(0.0), ValueTracker(0.0), ValueTracker(0.0)
-        s = self.s
         self.disc = Circle(radius=px(radius), fill_color=PANEL, fill_opacity=1, stroke_color=rim,
                            stroke_width=sw(8)).move_to(self.c)
-        self.loops, tubes = [], VGroup()
-        for cx, cy, w, h, ang in ((-52, -52, 150, 98, 38), (50, -62, 140, 92, -34), (0, -6, 196, 64, 0)):
-            e = Ellipse(width=px(w * s), height=px(h * s)).rotate(ang * DEGREES).move_to(self.L(cx, cy))
-            self.loops.append(e)
-            tubes.add(e.copy().set_stroke(INK, width=sw(25 * s)).set_fill(opacity=0),
-                      e.copy().set_stroke(FLUID, width=sw(15 * s)).set_fill(opacity=0))
-        self.sac = Ellipse(width=px(206 * s), height=px(112 * s), fill_color=FLUID, fill_opacity=1, stroke_color=INK,
-                           stroke_width=sw(5 * s)).move_to(self.L(0, 78))
-        self.cushion = ArcBetweenPoints(self.L(-74, 100), self.L(74, 100), angle=0.5, stroke_color=PINK,
-                                        stroke_width=sw(12 * s))
-        self.cushion.cap_style = CapStyleType.ROUND
-        self.bubbles = VGroup(*[Circle(radius=px(5.5 * s), fill_color=PANEL, fill_opacity=1, stroke_color=INK,
-                                       stroke_width=sw(2.5 * s)) for _ in range(6)])
-        self.pebbles = VGroup(*[Circle(radius=px(10 * s), fill_color=PANEL, fill_opacity=1, stroke_color=INK,
-                                       stroke_width=sw(3.5 * s)) for _ in range(5)])
-        self.add(self.disc, tubes, self.sac, self.cushion, self.bubbles, self.pebbles)
+        k = 0.93 * self.s
+        self.organ = EarOrgan((center[0], center[1] - 20 * k), k)
+        self.flow, self.slide, self.jump = self.organ.flow, self.organ.slide, self.organ.jump
+        self.add(self.disc, self.organ)
         self.set_z_index(6)
-        self.step()
-
-    def L(self, x: float, y: float) -> np.ndarray:
-        """Lens coordinates (px at radius 180, y down) -> Manim point."""
-        return self.c + np.array([px(x * self.s), -px(y * self.s), 0.0])
 
     def step(self, dt: float = 0.0):
-        fl, sl, jp = self.flow.get_value(), self.slide.get_value(), self.jump.get_value()
-        for i, b in enumerate(self.bubbles):
-            loop = self.loops[i // 2]
-            b.move_to(loop.point_from_proportion((0.12 + 0.5 * (i % 2) + 0.16 * fl * (1 if i // 2 != 1 else -1)) % 1.0))
-        for i, p in enumerate(self.pebbles):
-            x = (i - 2) * 25 + sl
-            y = 84 + 0.0026 * x * x - jp * (1.0 + 0.25 * ((i * 7) % 3))
-            p.move_to(self.L(x, y))
+        self.organ.step(dt)
 
     def move_lens(self, center: tuple, radius: float | None = None):
         """Put the whole lens somewhere else (and resize it)."""
         new_c = np.array(P(*center))
         k = (radius / 180.0) / self.s if radius else 1.0
-        self.shift(new_c - self.c)
-        for e in self.loops:
-            e.shift(new_c - self.c)
+        by = new_c - self.c
+        self.shift(by)
+        self.organ.moved(by)
         self.c = new_c
         if k != 1.0:
             self.scale(k, about_point=self.c)
-            for e in self.loops:
-                e.scale(k, about_point=self.c)
+            self.organ.moved(ORIGIN, k, self.c)
             self.s *= k
             for sub in self.family_members_with_points():
                 if sub.get_stroke_width() > 0:
                     sub.set_stroke(width=sub.get_stroke_width() * k)
+        self.organ.step()
         return self
+
+
+class RoadView(VGroup):
+    """The car seen from above on its road, driving to the right, in a small window (v2, the ear beat). The road
+    runs under the car: a bend comes and the car follows it, the brake lights come on and the road slows, a pothole
+    comes down the lane and the car is thrown up. show(run, brake, hop) redraws the moving parts: run = how far the
+    road has run (px), brake and hop 0..1. bend_run / hole_run: the value of run at which the middle of the bend /
+    the pothole is under the car."""
+
+    A, W = 50.0, 230.0   # the bend: the road swings A px up and back over 2 W px
+    HALF = 92.0          # half the road's width
+    LANE = 64.0          # the lane marks, this far from the middle
+    DASH = 92.0          # a dash and a gap
+
+    def __init__(self, x0: float, y0: float, x1: float, y1: float, bend_run: float = 1e9, hole_run: float = 1e9,
+                 z: float = 6.1):
+        super().__init__()
+        self.box = (x0, y0, x1, y1)
+        self.xcar, self.yc = x0 + 205.0, y1 - 14.0 - self.HALF
+        self.bend_run, self.hole_run = bend_run, hole_run
+        ground = rrect(x0, y0, x1, y1, GROUND, None, radius_px=0)
+        self.road = VMobject(fill_color=FAINT, fill_opacity=1, stroke_color=INK, stroke_width=sw(4))
+        self.road.joint_type = LineJointType.ROUND
+        self.marks = VGroup(*[VMobject(fill_color=PANEL, fill_opacity=1, stroke_width=0) for _ in range(16)])
+        self.hole = VMobject(fill_color=INK, fill_opacity=0, stroke_width=0)
+        self.hole.set_points_as_corners([P(x0, y0), P(x0 + 2, y0), P(x0 + 2, y0 + 2), P(x0, y0)])
+        self.car0 = self._car()
+        self.car = self.car0.copy()
+        cover = Cutout(rrect(x0 - 16, y0 - 16, x1 + 16, y1 + 16, None, None, radius_px=0),
+                       rrect(x0, y0, x1, y1, None, None, radius_px=18), fill_color=PANEL, fill_opacity=1, stroke_width=0)
+        frame = rrect(x0, y0, x1, y1, None, INK, line_px=5, radius_px=18)
+        self.add(ground, self.road, self.marks, self.hole, self.car, cover, frame)
+        self.set_z_index(z)
+        self.show(0.0)
+
+    def offset(self, xw: float) -> float:
+        """How far (screen px, down) the road lies from its straight line at road position xw."""
+        q = (xw - self.xcar - self.bend_run) / self.W
+        return -self.A * float(np.cos(PI * q / 2) ** 2) if abs(q) < 1.0 else 0.0
+
+    def heading(self, run: float) -> float:
+        """The car's heading (radians, counterclockwise) when the road has run this far: along the road."""
+        q = (run - self.bend_run) / self.W
+        return float(np.arctan(-self.A * PI / (2 * self.W) * np.sin(PI * q))) if abs(q) < 1.0 else 0.0
+
+    @property
+    def max_heading(self) -> float:
+        return float(np.arctan(self.A * PI / (2 * self.W)))
+
+    def _car(self) -> VGroup:
+        """The car from above, heading right, its middle on (xcar, yc): VGroup(shadow, skid marks, wheels and
+        mirrors, body, roof, glass, lamps, glow, brake lights, rays)."""
+        cx, cy = self.xcar, self.yc
+
+        def R(xa, ya, xb, yb, fill, line=INK, lp=4.5, r=10):  # x forward, y to the car's left (up on screen)
+            return rrect(cx + xa, cy - yb, cx + xb, cy - ya, fill, line, line_px=lp, radius_px=r)
+
+        def G(pts, fill, lp=3.5, r=6):
+            return poly([(cx + x, cy - y) for x, y in pts], fill, INK, line_px=lp, radius_px=r)
+
+        shadow = rrect(cx - 110, cy - 48, cx + 110, cy + 48, INK, None, radius_px=32, opacity=0.16).shift(
+            RIGHT * px(5) + DOWN * px(7))
+        skid = VGroup(*[Line(P(cx - 116, cy - sy * 40), P(cx - 196, cy - sy * 40), stroke_color=INK, stroke_width=sw(9),
+                             stroke_opacity=0.0) for sy in (-1, 1)])
+        wheels = VGroup(*[R(sx * 66 - 22, sy * 47 - 9, sx * 66 + 22, sy * 47 + 9, INK, None, r=6)
+                          for sx in (-1, 1) for sy in (-1, 1)],
+                        *[R(31, sy * 54 - 8, 45, sy * 54 + 8, MINT, lp=3, r=4) for sy in (-1, 1)])
+        body = R(-110, -48, 110, 48, MINT, r=32)
+        roof = R(-48, -37, 28, 37, mix(MINT, PANEL, 0.45), lp=3.5, r=12)
+        glass = VGroup(G([(30, 37), (66, 30), (66, -30), (30, -37)], PANEL),
+                       G([(-76, 30), (-50, 37), (-50, -37), (-76, -30)], PANEL),
+                       Circle(radius=px(9), fill_color=DIM, fill_opacity=1, stroke_width=0).move_to(P(cx + 47, cy - 15)),
+                       Circle(radius=px(9), fill_color=INK, fill_opacity=1, stroke_width=0).move_to(P(cx - 63, cy + 13)))
+        lamps = VGroup(*[Ellipse(width=px(12), height=px(24), fill_color=YELLOW, fill_opacity=1, stroke_color=INK,
+                                 stroke_width=sw(3)).move_to(P(cx + 103, cy - sy * 29)) for sy in (-1, 1)])
+        glow = VGroup(*[Circle(radius=px(26), fill_color=PINK, fill_opacity=0.0, stroke_width=0).move_to(
+            P(cx - 108, cy - sy * 29)) for sy in (-1, 1)])
+        lights = VGroup(*[R(-113, sy * 29 - 13, -100, sy * 29 + 13, LIGHT_OFF, lp=3, r=5) for sy in (-1, 1)])
+        rays = VGroup()
+        for sy in (-1, 1):
+            for ang in (-0.65, 0.0, 0.65):
+                d = np.array([-np.cos(ang), np.sin(ang), 0.0])
+                c = P(cx - 110, cy - sy * 29)
+                ln = Line(c + d * px(20), c + d * px(40), stroke_color=PINK, stroke_width=sw(5.5), stroke_opacity=0.0)
+                ln.cap_style = CapStyleType.ROUND
+                rays.add(ln)
+        return VGroup(shadow, skid, wheels, body, roof, glass, lamps, glow, lights, rays)
+
+    def show(self, run: float, brake: float = 0.0, hop: float = 0.0):
+        x0, y0, x1, y1 = self.box
+        # the road
+        xs = np.linspace(x0, x1, 31)
+        off = [self.offset(x + run) for x in xs]
+        loop = ([P(x, self.yc - self.HALF + o) for x, o in zip(xs, off)]
+                + [P(x, self.yc + self.HALF + o) for x, o in zip(xs[::-1], off[::-1])])
+        self.road.set_points_as_corners(loop + loop[:1])
+        # the lane marks run to the left with the road
+        k0 = np.floor((x0 + run) / self.DASH)
+        i = 0
+        for side in (-1, 1):
+            for j in range(8):
+                xa = (k0 + j) * self.DASH - run
+                a, b = max(xa, x0), min(xa + self.DASH * 0.5, x1)
+                d = self.marks[i]
+                i += 1
+                if b - a < 2.0:
+                    d.set_fill(PANEL, opacity=0.0)
+                    continue
+                ya, yb = (self.yc + side * self.LANE + self.offset(x + run) for x in (a, b))
+                q = [P(a, ya - 4), P(b, yb - 4), P(b, yb + 4), P(a, ya + 4)]
+                d.set_points_as_corners(q + q[:1])
+                d.set_fill(PANEL, opacity=1.0)
+        # the pothole, in the path of the right-hand wheels (cut off at the window's edges)
+        hx = self.xcar + 60.0 + self.hole_run - run
+        if x0 - 36 < hx < x1 + 36:
+            hy = self.yc + 30 + self.offset(hx + run)
+            pts = [P(float(np.clip(hx + 36 * np.cos(a), x0, x1)), hy + 22 * np.sin(a))
+                   for a in np.linspace(0, TAU, 29)[:-1]]
+            self.hole.set_points_as_corners(pts + pts[:1])
+            self.hole.set_fill(INK, opacity=1.0)
+        else:
+            self.hole.set_fill(INK, opacity=0.0)
+        # the car: follows the road, noses forward when it brakes, is thrown up by the hole (bigger, its shadow away)
+        g = self.car0.copy()
+        g[8].set_fill(mix(LIGHT_OFF, PINK, brake), opacity=1)
+        g[7].set_fill(PINK, opacity=0.4 * brake)
+        g[9].set_stroke(PINK, opacity=brake)
+        g[1].set_stroke(INK, opacity=0.4 * brake)
+        mid = P(self.xcar, self.yc)
+        VGroup(*g[1:]).scale(1.0 + 0.13 * hop, about_point=mid)
+        g[0].shift((RIGHT + DOWN) * px(16 * hop))
+        g.rotate(self.heading(run) + 0.07 * hop, about_point=mid)
+        g.shift(UP * px(-self.offset(self.xcar + run)) + RIGHT * px(12 * brake))
+        redraw(self.car, g)
 
 
 # ---------------------------------------------------------------- the two car shots as sets
@@ -529,7 +729,7 @@ def screen_m(kind: str, center: tuple, w: float = 388, h: float = 220) -> VGroup
     eye = kind == "eye"
     bezel = rrect(cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, TEAL if eye else YELLOW, INK, line_px=8, radius_px=24)
     icon = (eye_icon(100, INK, PANEL, 5) if eye else ear_icon(78, PANEL, 8)).move_to(P(cx, cy - 42))
-    words = label(W_STILL if eye else W_MOVING, size=40, color=PANEL if eye else INK, weight=850).move_to(P(cx, cy + 58))
+    words = label(W_STILL if eye else W_MOVING, size=34, color=PANEL if eye else INK, weight=850).move_to(P(cx, cy + 58))
     return VGroup(bezel, icon, words)
 
 
@@ -1224,6 +1424,20 @@ def cake_slice(w: float = 150, top: str = PINK) -> VGroup:
     return VGroup(body, layers, icing, cherry)
 
 
+def party_hat(h: float = 90) -> VGroup:
+    """A paper party hat (v2: the eater of the bad cake is a child at a party): a pink cone with two white stripes
+    and a yellow pompom. Its base's middle is at the origin."""
+    H = px(h)
+    cone = Polygon(np.array([-0.36 * H, 0, 0]), np.array([0.36 * H, 0, 0]), np.array([0, H, 0]), fill_color=PINK,
+                   fill_opacity=1, stroke_color=INK, stroke_width=sw(4.5))
+    cone.round_corners(radius=H * 0.05)
+    stripes = VGroup(*[Line(np.array([-0.3 * H * (1 - f), f * H, 0]), np.array([0.3 * H * (1 - f), f * H, 0]),
+                            stroke_color=PANEL, stroke_width=sw(7)) for f in (0.26, 0.54)])
+    pom = Circle(radius=H * 0.13, fill_color=YELLOW, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).move_to(
+        np.array([0, H, 0]))
+    return VGroup(cone, stripes, pom)
+
+
 def stink(h: float = 90, n: int = 3) -> VGroup:
     """Wavy lines rising from something that has gone off."""
     g = VGroup()
@@ -1301,6 +1515,23 @@ def ease(t: float) -> float:
 def bump(t: float) -> float:
     """0 -> 1 -> 0, quick up, softer down (a jolt)."""
     return np.sin(PI * t ** 0.7)
+
+
+def bell(u: float) -> float:
+    """0 -> 1 -> 0 on 0..1, smooth at both ends; 0 outside."""
+    return float(np.sin(PI * u) ** 2) if 0.0 < u < 1.0 else 0.0
+
+
+def jolt(u: float) -> float:
+    """bump() on 0..1; 0 outside."""
+    return float(bump(u)) if 0.0 < u < 1.0 else 0.0
+
+
+def swing(u: float, damp: float = 1.0) -> float:
+    """A slosh on 0..1: out (1 near u = 0.2), back past the middle (about -0.36 near u = 0.73), rest. 0 outside."""
+    if u <= 0.0 or u >= 1.0:
+        return 0.0
+    return float(np.exp(-damp * u) * np.sin(TAU * u) * np.sqrt(1.0 - u) / 0.69)
 
 
 # ================================================================ the scene
@@ -1420,7 +1651,7 @@ class MotionSickness(KitScene):
         note.move_to(cp.head_point(0, -4))
         self.play_at(T.word("eyes", "ուղեղիդ"), FadeIn(note, scale=0.3), run_time=0.25)
         self.play(note.animate(path_arc=-1.0).move_to(cp.head_point(-60, 92)), run_time=0.5)
-        self.play_at(T.word("eyes", "տեղում"), GrowFromPoint(chip_l, note.get_center()), FadeOut(note, scale=0.3),
+        self.play_at(T.word("eyes", "մենք"), GrowFromPoint(chip_l, note.get_center()), FadeOut(note, scale=0.3),
                      run_time=0.5, rate_func=rate_functions.ease_out_back)
         self.chip_l = chip_l
         self.eye_bits = {"sight": sight, "g": g, "ring": ring, "pin": pin, "hold": hold, "seat_ring": seat_ring,
@@ -1428,52 +1659,126 @@ class MotionSickness(KitScene):
 
     # ---------------------------------------------------------------- ear: every turn, braking, pothole
     def ear(self):
+        """v2 (Hayk: "make the inner ear part a bit clearer and better animated"): the back seat makes room and a
+        schematic card opens from the ear. On top the car seen from above: the road bends, the car brakes, a pothole
+        comes down the lane. Under it the inner ear, big: the fluid in the canals swings with the bend, the pebbles
+        in the sac slide when the car brakes and jump over the hole. Each of the three sends a signal to the head;
+        together they become the report «շարժվում ենք»."""
         T, c = self.T, self.c
         cp = c["person"]
-        lens = EarLens((800, 614), 178)
-        nerve = Line(lens.disc.get_left(), cp.head_point(40, 0), stroke_color=INK, stroke_width=sw(5)).set_z_index(5.5)
+        t1, t2, t3 = T.word("ear", "շրջադարձ"), T.word("ear", "արգելակում"), T.word("ear", "փոս")
 
-        def wire(dt):
-            nerve.put_start_and_end_on(lens.disc.get_left(), cp.head_point(40, 0))
+        def brake_at(t: float) -> float:  # quick on, held, released
+            u = (t - t2) / 0.85
+            return float(np.clip(min(u / 0.16, (1.0 - u) / 0.35), 0.0, 1.0)) if 0.0 < u < 1.0 else 0.0
 
-        self.play_at(T.word("ear", "ներքին"), GrowFromPoint(lens, cp.head_point(40, 0)), Create(nerve), run_time=0.6)
-        c["rig"].followers.extend([lens.step, wire])
-        self.lens, self.nerve = lens, nerve
-        pulses = []
+        # how far the road has run at every moment of the beat (it slows to a quarter while the car brakes)
+        grid = np.arange(T.start("ear") - 3.0, T.start("poison") + 5.0, 0.004)
+        runs = np.cumsum([520.0 * (1.0 - 0.75 * brake_at(t)) for t in grid]) * 0.004
+
+        def run_at(t: float) -> float:
+            return float(np.interp(t, grid, runs))
+
+        x0, y0, x1, y1 = EAR_CARD
+        card_bg = rrect(x0, y0, x1, y1, PANEL, INK, radius_px=40).set_z_index(6)
+        view = RoadView(*EAR_VIEW, bend_run=run_at(t1 + 0.46), hole_run=run_at(t3))
+        view.show(run_at(self.now))
+        organ = EarOrgan(EAR_ORGAN[:2], EAR_ORGAN[2], z=6.3)
+        sch = tag(W_SCHEMA, size=26).move_to(P(EAR_VIEW[2] - 84, EAR_VIEW[1] + 36))
+        for sub in sch.family_members_with_points():
+            sub.set_z_index(6.5)
+        slide = ValueTracker(0.0)
+
+        def turn_now(lag: float = 0.0) -> float:
+            """The bend at this moment, -1..1 (1: the car turns left as hard as it gets)."""
+            return view.heading(run_at(self.now - lag)) / view.max_heading
+
+        def seat(t):  # the back seat: slides aside, leans in the bend, tips forward when braking, hops over the hole
+            now = self.now
+            return (24.0 * jolt((now - t2) / 0.8) - slide.get_value(), -20.0 * jolt((now - t3) / 0.5),
+                    0.085 * turn_now())
+
+        c["rig"].fn = seat
+        # the nerve leaves the sac and runs out of the card; a thin line ties the card to the passenger's ear
+        s_pt, b_pt = organ.L(-104, 92), np.array(P(x0 + 3, EAR_ORGAN[1] + 150))
+        stub = VGroup(*[Line(s_pt, b_pt, stroke_color=col, stroke_width=sw(w)) for col, w in ((INK, 14), (YELLOW, 6.5))])
+        stub.set_z_index(6.2)
+        link = Line(cp.head_point(40, 0), P(x0, 676), stroke_color=INK, stroke_width=sw(5)).set_z_index(5.5)
+        ear_pt = cp.head_point(40, 0)
+        gone = VGroup(c["lamp"], self.eye_bits["seat_pin"])  # (they would show over or beside the card)
+        remember(gone)
+        self.play_at(T.word("ear", "ներքին") - 0.15,
+                     slide.animate(rate_func=rate_functions.ease_in_out_sine).set_value(EAR_SLIDE),
+                     UpdateFromAlphaFunc(gone, lambda m, a: set_alpha(m, 1.0 - a)),
+                     GrowFromPoint(card_bg, ear_pt), run_time=0.5)
+        link.put_start_and_end_on(cp.head_point(40, 0), P(x0, 676))
+        view.show(run_at(self.now + 0.3))
+        inside = VGroup(view, organ, stub, sch)
+        self.play(FadeIn(inside, scale=0.92), Create(link), run_time=0.3)
+        self.remove(inside)
+        self.add(view, organ, stub, sch)
+        pulses: list = []  # [dot, where it is parked at the ear (None: free)]
+
+        def park(n: int) -> tuple:  # beside the ear, off the face
+            return 52 + 3 * n, -8 + 15 * n
+
+        def drive(dt):
+            now = self.now
+            brake, hop = brake_at(now), jolt((now - t3) / 0.5)
+            view.show(run_at(now), brake, hop)
+            # the organ answers changes of motion only: the fluid lags in the bend and sloshes back, the pebbles
+            # slide forward when the car brakes and jump over the hole; in between everything rests
+            organ.flow.set_value(0.95 * turn_now(0.05) + 0.3 * swing((now - t1 - 0.95) / 0.7)
+                                 + 0.3 * swing((now - t2) / 0.9) + 0.25 * swing((now - t3) / 0.8))
+            organ.slide.set_value(30.0 * swing((now - t2 - 0.03) / 1.15))
+            organ.jump.set_value(24.0 * hop + 8.0 * jolt((now - t3 - 0.5) / 0.3))
+            organ.step()
+            c["drive"].set_value(1.0 - 0.75 * brake)
+            turn = turn_now()
+            cp.pose = dict(POSE_PHONE, lean=-0.07 * turn, tilt=-0.08 * turn)
+            link.put_start_and_end_on(cp.head_point(40, 0), P(x0, 676))
+            for d, n in pulses:
+                if n is not None:
+                    d.move_to(cp.head_point(*park(n)))
+
+        c["rig"].followers.append(drive)
 
         def pulse(n: int) -> Animation:
-            d = Circle(radius=px(13), fill_color=YELLOW, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).set_z_index(7)
-            d.move_to(lens.disc.get_left())
-            pulses.append(d)
-            return d.animate(run_time=0.4, rate_func=rate_functions.ease_in_out_sine).move_to(
-                cp.head_point(30 - 14 * n, 4 + 10 * n))
+            """A signal: out of the sac along the nerve, then up to the ear."""
+            d = Circle(radius=px(14), fill_color=YELLOW, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).set_z_index(7)
+            d.move_to(s_pt)
+            rec = [d, None]
+            pulses.append(rec)
 
-        # a turn: the whole view leans, the body sways, the fluid in the loops lags behind
-        self.sfx("pluck1", at=T.word("ear", "շրջադարձ"))
-        self.play_at(T.word("ear", "շրջադարձ"), pulse(0),
-                     c["lean"].animate(rate_func=there_and_back, run_time=0.95).set_value(0.1),
-                     lens.flow.animate(rate_func=there_and_back, run_time=0.95).set_value(1.0),
-                     cp.pose_to(dict(POSE_PHONE, lean=-0.07, tilt=-0.08), run_time=0.45, rate_func=there_and_back))
-        # braking: everything tips forward, the pebbles slide on their cushion
-        self.sfx("pluck2", at=T.word("ear", "արգելակում"))
-        self.play_at(T.word("ear", "արգելակում"), pulse(1),
-                     c["tip"].animate(rate_func=bump, run_time=0.8).set_value(26.0),
-                     c["drive"].animate(rate_func=there_and_back, run_time=0.8).set_value(0.25),
-                     lens.slide.animate(rate_func=bump, run_time=0.8).set_value(26.0))
-        # a pothole: a hop; the pebbles jump
-        self.sfx("pluck3", at=T.word("ear", "փոս"))
-        self.play_at(T.word("ear", "փոս"), pulse(2),
-                     c["hop"].animate(rate_func=bump, run_time=0.5).set_value(20.0),
-                     lens.jump.animate(rate_func=bump, run_time=0.5).set_value(20.0))
+            def fly(m, a):
+                e = cp.head_point(*park(n))
+                if a < 0.3:
+                    m.move_to(s_pt + (b_pt - s_pt) * (a / 0.3))
+                else:
+                    u = ease((a - 0.3) / 0.7)
+                    ctrl = (b_pt + e) / 2 + LEFT * px(70) + DOWN * px(20)
+                    m.move_to((1 - u) ** 2 * b_pt + 2 * u * (1 - u) * ctrl + u ** 2 * e)
+                if a >= 1.0:
+                    rec[1] = n
+
+            return UpdateFromAlphaFunc(d, fly, run_time=0.45, rate_func=linear)
+
+        for n, (t, name) in enumerate(((t1, "pluck1"), (t2, "pluck2"), (t3, "pluck3"))):
+            self.sfx(name, at=t)
+            self.play_at(t + 0.14, pulse(n))
         # the three signals gather over the head and become the report: we are moving
         chip_r = sense_chip("ear").move_to(P(*CHIP_R))
+        self.at(T.word("ear", "հակառակը"), "the signals gather")
+        for rec in pulses:
+            rec[1] = None
+        dots = [rec[0] for rec in pulses]
         spots = [cp.head_point(-20 + 34 * i, 96) for i in range(3)]
-        self.play_at(T.word("ear", "հակառակը"), LaggedStart(*[d.animate.move_to(q) for d, q in zip(pulses, spots)],
-                                                             lag_ratio=0.2), run_time=0.6)
-        self.play_at(T.word("ear", "շարժվում"), *[d.animate.move_to(chip_r).set_opacity(0) for d in pulses],
+        self.play(LaggedStart(*[d.animate.move_to(q) for d, q in zip(dots, spots)], lag_ratio=0.2), run_time=0.6)
+        self.play_at(T.word("ear", "շարժվում"), *[d.animate.move_to(chip_r).set_opacity(0) for d in dots],
                      GrowFromPoint(chip_r, cp.head_point(10, 96)), run_time=0.5)
-        self.remove(*pulses)
+        self.remove(*dots)
         self.chip_r = chip_r
+        self.ear_bits = [card_bg, view, organ, stub, link, sch]
         # two reports at once: they push at each other
         self.play(self.chip_l.animate(rate_func=wiggle).shift(RIGHT * px(26)),
                   chip_r.animate(rate_func=wiggle).shift(LEFT * px(26)), cp.face_to("worried", look=(0, -1), run_time=0.5),
@@ -1488,7 +1793,7 @@ class MotionSickness(KitScene):
         e = self.eye_bits
 
         def swap():
-            close_drop(self, c, e["sight"], e["ring"], e["pin"], e["seat_ring"], e["seat_pin"], self.lens, self.nerve,
+            close_drop(self, c, e["sight"], e["ring"], e["pin"], e["seat_ring"], e["seat_pin"], *self.ear_bits,
                        self.chip_l, self.chip_r)
             room_add(self, r)
 
@@ -1587,13 +1892,15 @@ class MotionSickness(KitScene):
                      br.pose_to("point_l", face="worried", look=(-1, 0.1), run_time=0.5), run_time=0.5)
         br.hold["l"] = lambda: lever[1].get_center()
         lamp = r["lamp"]
-        self.play_at(T.word("poison", "փորձում") - 0.2, ang.animate.set_value(0.0),
+        self.play_at(T.word("poison", "լուծում") - 0.2, ang.animate.set_value(0.0),
                      br.face_to("flat", look=(-1, -0.2), run_time=0.4), pop(r["lever_tag"], 1.12),
                      UpdateFromAlphaFunc(lamp, lambda m, a: lamp_set(m, a)), run_time=0.4)
         lamp.add_updater(lambda m, dt: lamp_set(m, 0.75 + 0.25 * np.sin(self.now * 9)))
         flash = rrect(ROOM[0], ROOM[1], ROOM[2], ROOM[3], PINK, None, radius_px=70, opacity=0.0).set_z_index(-9.8)
         self.add(flash)
         flash.add_updater(lambda m: m.set_fill(PINK, opacity=0.1 + 0.08 * np.sin(self.now * 9)))
+        # (v2: the voice now names the way out, «արագ այն օրգանիզմից դուրս հանել»: the lever's label answers it)
+        self.play_at(T.word("poison", "օրգանիզմից"), pop(r["lever_tag"], 1.14), run_time=0.45)
         self.room_bits = [big, hyp, word, src, flash]
 
     # ---------------------------------------------------------------- doubt: is the poison part proven? no
@@ -1878,7 +2185,7 @@ class MotionSickness(KitScene):
         lens = EarLens((842, 610), 150, rim=YELLOW)
         lens.disc.set_stroke(width=sw(11))
         self.play_at(T.word("sea", "ալիքները"), cb["amp"].animate(run_time=1.6).set_value(86.0),
-                     cb["side"].animate(run_time=0.6).set_value(0.0), chip_l.animate(run_time=0.6).shift(LEFT * px(210)),
+                     cb["side"].animate(run_time=0.6).set_value(0.0), chip_l.animate(run_time=0.6).shift(LEFT * px(180)),
                      FadeIn(lens, scale=0.6, run_time=0.6))
 
         def feel(dt):
@@ -2065,6 +2372,10 @@ class MotionSickness(KitScene):
 
     # ---------------------------------------------------------------- the pointer to the long video
     def long_pointer(self):
+        """v2: the line now says the cake was eaten as a child, the disgust is for all cakes, and there is room for
+        something sweet even when we are full. Card 1: a child in a party hat eats the cake that had gone off; the
+        calendar runs, the child grows up and turns away from three different cakes. Card 2: the gauge in the belly
+        is at the brim and the gata still gets in."""
         T, c = self.T, self.c
         w = wide_set()
         wp = w["person"]
@@ -2088,46 +2399,59 @@ class MotionSickness(KitScene):
         def card_bg():
             return rrect(*frame, PANEL, INK, radius_px=40).set_z_index(Z)
 
-        # card 1 (one possible case): a cake that had gone off, and the same cake much later
+        # card 1 (one possible case): a child at a party and a cake that had gone off
         c1 = card_bg()
         ex = tag(W_EXAMPLE, size=28).move_to(P(196, 448))
         for sub in ex.family_members_with_points():
             sub.set_z_index(Z + 2)
-        eater = Head(210, hair=INK, style="bob", face="smile", look=(1, -0.3)).move_to(P(320, 668)).set_z_index(Z + 1)
+        eater = Head(150, hair=INK, style="bob", face="smile", look=(1, -0.3)).move_to(P(310, 716)).set_z_index(Z + 1)
+        hat = party_hat(92).rotate(-0.16).set_z_index(Z + 1.5)
+        hat.move_to(eater.get_top() + UP * px(26) + RIGHT * px(10))
         cake = cake_slice(170).move_to(P(640, 720)).set_z_index(Z + 1)
         smell = stink(96).move_to(P(640, 588)).set_z_index(Z + 1)
-        g1 = VGroup(c1, ex, cake, smell)
-        t1 = T.word("long_pointer", "փչացած")
-        self.play_at(t1 - 0.3, FadeIn(g1, shift=LEFT * px(160)), FadeIn(eater, shift=LEFT * px(160)), run_time=0.35)
+        g1 = VGroup(c1, ex, cake, smell, hat)
+        self.play_at(T.word("long_pointer", "երեխա") - 0.15, FadeIn(g1, shift=LEFT * px(160)),
+                     FadeIn(eater, shift=LEFT * px(160)), run_time=0.35)
         self.play(Wiggle(smell, scale_value=1.15, rotation_angle=0.02 * TAU, n_wiggles=3), run_time=0.4)
-        bite_at = eater.get_center() + DOWN * px(34) + RIGHT * px(40)
-        self.play_at(T.word("long_pointer", "տորթը") - 0.2, cake.animate.scale(0.42).move_to(bite_at), FadeOut(smell),
+        bite_at = eater.get_center() + DOWN * px(24) + RIGHT * px(30)
+        self.play_at(T.word("long_pointer", "կերած") - 0.1, cake.animate.scale(0.36).move_to(bite_at), FadeOut(smell),
                      eater.face_to("talk", look=(0.6, -0.6), run_time=0.3), run_time=0.3)
-        self.play(FadeOut(cake, scale=0.3), eater.skin_to(SICK_SKIN, face="sick", run_time=0.3), run_time=0.3)
+        self.play_at(T.word("long_pointer", "փչացած"), FadeOut(cake, scale=0.3),
+                     eater.skin_to(SICK_SKIN, face="sick", run_time=0.35), run_time=0.35)
+        # a long time: the calendar runs, the hat goes, the child grows up
         cal = calendar_m(120).move_to(P(700, 560)).set_z_index(Z + 1)
-        t_long = T.word("long_pointer", "երկար")
-        self.play_at(t_long - 0.1, FadeIn(cal, scale=0.5), run_time=0.2)
+        self.play_at(T.word("long_pointer", "երկար") - 0.1, FadeIn(cal, scale=0.5), FadeOut(hat, shift=UP * px(50)),
+                     eater.skin_to(SKIN, face="flat", look=(1, 0), run_time=0.2), run_time=0.2)
         for _ in range(3):
             leaf = cal[2].copy().set_z_index(Z + 2)
             self.add(leaf)
             self.play(leaf.animate(rate_func=rate_functions.ease_in_quad).stretch(0.05, 1, about_edge=UP).set_opacity(0.3),
-                      run_time=0.2)
+                      eater.animate(rate_func=linear).scale(1.4 ** (1 / 3), about_edge=DOWN), run_time=0.2)
             self.remove(leaf)
-        cake2 = cake_slice(170).move_to(P(1000, 730)).set_z_index(Z + 1)
-        plate = Ellipse(width=px(230), height=px(34), fill_color=PANEL, fill_opacity=1, stroke_color=INK,
-                        stroke_width=sw(5)).move_to(cake2.get_bottom() + DOWN * px(8)).set_z_index(Z + 0.9)
-        offer = VGroup(plate, cake2)
-        self.play_at(T.word("long_pointer", "զզվեցնել") - 0.1, eater.skin_to(SKIN, face="flat", run_time=0.3), FadeOut(cal),
-                     run_time=0.3)
-        self.play(offer.animate(rate_func=rate_functions.ease_out_cubic).shift(LEFT * px(330)), run_time=0.4)
-        self.play(eater.animate.shift(LEFT * px(70)).rotate(0.16), run_time=0.3)
-        self.play(eater.skin_to(mix(SKIN, SICK_SKIN, 0.6), face="sick", look=(-1, 0.2), run_time=0.3), run_time=0.3)
-        mini1 = VGroup(c1, ex, offer, eater)
+        # and now every cake is one too many: three different ones, and the grown-up leans away from all of them
+        offers = VGroup()
+        for x, top in ((566, PINK), (716, mix(SKIN, INK, 0.5)), (866, PANEL)):
+            slice_ = cake_slice(128, top=top).move_to(P(x + 330, 736))
+            plate = Ellipse(width=px(152), height=px(26), fill_color=PANEL, fill_opacity=1, stroke_color=INK,
+                            stroke_width=sw(5)).move_to(slice_.get_bottom() + DOWN * px(6))
+            offers.add(VGroup(plate, slice_))
+        offers.set_z_index(Z + 1)
+        for o in offers:
+            o[0].set_z_index(Z + 0.9)
+        self.play_at(T.word("long_pointer", "զզվել") - 0.1, FadeOut(cal),
+                     LaggedStart(*[o.animate(rate_func=rate_functions.ease_out_cubic).shift(LEFT * px(330)) for o in offers],
+                                 lag_ratio=0.25), run_time=0.5)
+        self.play_at(T.word("long_pointer", "բոլոր") - 0.05,
+                     eater.skin_to(mix(SKIN, SICK_SKIN, 0.6), face="sick", look=(-1, 0.2), run_time=0.3), run_time=0.3)
+        self.play(eater.animate.shift(LEFT * px(56)).rotate(0.16), run_time=0.3)
+        self.play_at(T.word("long_pointer", "տորթերից") + 0.1, LaggedStart(*[pop(o, 1.12) for o in offers], lag_ratio=0.3),
+                     run_time=0.5)
+        mini1 = VGroup(c1, ex, offers, eater)
         # card 2: a full belly, and the gata that is squeezed in all the same
         c2 = card_bg().set_z_index(Z + 4)
         belly = belly_m(176, 1.0).move_to(P(450, 690)).set_z_index(Z + 5)
-        gata = gata_slice(190).rotate(PI).move_to(P(760, 500)).set_z_index(Z + 5.5)
-        t2 = T.word("long_pointer", "աղանդերի")
+        gata = gata_slice(190).move_to(P(760, 500)).set_z_index(Z + 5.5)  # (tip down: tip up it read as a party hat)
+        t2 = T.word("long_pointer", "քաղցրի")
         self.play_at(t2 - 0.3, mini1.animate.scale(0.42).move_to(P(290, 290)),
                      FadeIn(VGroup(c2, belly), shift=LEFT * px(160)), run_time=0.35)
         self.play(FadeIn(gata, shift=DOWN * px(60)), belly[3].animate(rate_func=there_and_back).set_fill(mix(TEAL, PANEL, 0.3)),
@@ -2135,6 +2459,8 @@ class MotionSickness(KitScene):
         self.play_at(T.word("long_pointer", "հաճախ"), gata.animate(rate_func=rate_functions.ease_in_out_sine).move_to(
             belly[0][2].get_top() + UP * px(70)), run_time=0.45)
         self.play(belly.animate(rate_func=there_and_back).scale(1.06), gata.animate.shift(DOWN * px(92)), run_time=0.4)
+        # even when we are full: the gauge is at the brim
+        self.play_at(T.word("long_pointer", "կուշտ") - 0.05, pop(VGroup(belly[2], belly[3]), 1.16), run_time=0.5)
         mini2 = VGroup(c2, belly, gata)
         # see the long video
         pill = play_pill(W_PILL, W_PILL_SUB, center=(540, 690))
