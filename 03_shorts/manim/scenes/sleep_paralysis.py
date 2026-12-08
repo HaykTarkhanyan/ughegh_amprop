@@ -1377,12 +1377,31 @@ class SleepParalysis(ShortScene):
         unit2 = label("րոպեներ", size=32, weight=850).move_to(P(686, LANE1[0] - 44), aligned_edge=LEFT)
         self.play_at(t_min, head.animate.set_value(WAKE_X + 330), mins.animate(rate_func=linear).set_value(40 + 60 * 5),
                      Transform(unit, unit2), run_time=0.9, rate_func=rate_functions.ease_in_out_sine)
+        # v2 (Hayk, Q41): helpless and still, fear switches on, and fear can bring hallucinations: the sense of someone in
+        # the room. A shadow takes shape by the bed of the small bedroom, its eyes light on «ինչ-որ», it goes when the
+        # muscles come back on.
+        # the group goes in once, invisible, and only its opacity is animated: FadeIn of the parts one by one and a
+        # FadeOut of the group left the parts on screen (Manim restores them; v2 try, 2026-12-08)
+        ghost = shadow_figure(room).set_z_index(-4)
+        body_g, eyes_g = ghost[0], ghost[1]
+        body_g.set_fill(opacity=0.0)
+        eyes_g.set_fill(opacity=0.0)
+        self.add(ghost)
+        self.play_at(T.word("mismatch", "վախ", 0), sl.to(face="afraid", lx=0.7, ly=0.1, run_time=0.3))
+        self.play_at(T.word("mismatch", "հալյուցինացիաներ") - 0.1,
+                     UpdateFromAlphaFunc(body_g, lambda m, a: m.set_fill(opacity=0.97 * a)), run_time=0.8,
+                     rate_func=rate_functions.ease_out_sine)
+        self.play_at(T.word("mismatch", "ինչ-որ"), UpdateFromAlphaFunc(eyes_g, lambda m, a: m.set_fill(opacity=a)), run_time=0.35,
+                     sfx="pluck2")
         # the pause: the gap closes: the muscles come on, the locks open
         bot_x.set_value(WAKE_X + 330)
         opened = self.locks(opened=True)
         self.play_at(T.speech_end("mismatch") + 0.05, head.animate(rate_func=linear, run_time=0.7).set_value(TX1 - 60),
                      room.to(rocker=1.0, run_time=0.2), sl.to(tone=1.0, face="smile", fing=1.0, lx=0.0, ly=0.0, run_time=0.5),
-                     *[Transform(a, b_, run_time=0.4) for a, b_ in zip(mini_pads, opened)])
+                     *[Transform(a, b_, run_time=0.4) for a, b_ in zip(mini_pads, opened)],
+                     UpdateFromAlphaFunc(ghost, lambda m, a: (m[0].set_fill(opacity=0.97 * (1 - a)), m[1].set_fill(opacity=1 - a)),
+                                         run_time=0.5))
+        self.drop(ghost)
         self.play(mini_pads.animate.shift(DOWN * px(30)).set_opacity(0), run_time=0.25)
         self.drop(mini_pads)
         watch.clear_updaters()

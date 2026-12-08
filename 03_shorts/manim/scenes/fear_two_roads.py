@@ -1512,80 +1512,118 @@ class FearTwoRoads(ShortScene):
 
     # ---------------------------------------------------------------- why: the two errors cost differently
     def why(self):
+        """v2 (Hayk, Q36, 2026-12-08): the two prices, then the story from webinar 1: two people thousands of years ago, a
+        rustle in the bush; one thinks 'lion' and runs, the other goes to check; usually it is the wind, but on the day it
+        is a lion only the first comes home, and his genes are ours. So, probably, we see danger and faces where there are
+        none: two dots and a curve are a face."""
         T = self.T
         gz = 16
-        lx, rx, base = 300, 780, 900
-        g_l = VGroup(*gown(1.0, at=(lx - 10, 500), k=0.62)).set_z_index(gz)
-        g_r = bush(1.25).move_to(P(rx - 60, 640)).set_z_index(gz)
-        h_l = label("իզուր վախեցա", size=40, weight=900).move_to(P(lx, 462)).set_z_index(gz)
-        h_r = label("չնկատեցի", size=40, weight=900).move_to(P(rx - 30, 462)).set_z_index(gz)
-        drawn = pill("նկարազարդում", PANEL, DIM, size=26, weight=750, line=DIM, pad=(26, 16)).move_to(P(rx - 90, 786)).set_z_index(gz)
+        from brain_kit import thought_bubble  # only here: the rest of this scene predates brain_kit
+        lion_svg = Path(__file__).resolve().parents[2] / "fear_two_roads" / "assets" / "openmoji" / "1F981.svg"
         ask = label("Ինչո՞ւ", size=150, weight=900).move_to(P(540, 660)).set_z_index(gz)
         self.play_at(T.start("why") + 0.02, FadeOut(self.lab2, shift=LEFT * px(300)), self.set_source("why"), FadeIn(ask, scale=0.5),
                      run_time=0.5)
         maybe = pill("հնարավոր բացատրություն", MINT, INK, size=30, weight=850, line=INK, pad=(28, 18)).move_to(P(540, 402)).set_z_index(gz)
         self.play_at(T.word("why", "Հնարավոր") - 0.1, FadeOut(ask, shift=UP * px(60)), FadeIn(maybe, scale=0.6), run_time=0.35)
-        self.play_at(T.word("why", "երկու") - 0.2, FadeIn(VGroup(g_l, h_l), shift=UP * px(30)), FadeIn(VGroup(g_r, h_r, drawn), shift=UP * px(30)),
-                     run_time=0.5)
-        tags = VGroup(price_tag().move_to(P(lx, base - 20)), price_tag().move_to(P(rx + 150, base - 20))).set_z_index(gz)
+        # two mistakes, two prices: a small one and a huge one
+        tags = VGroup(price_tag().move_to(P(330, 600)), price_tag().move_to(P(750, 600))).set_z_index(gz)
+        cheap = Rectangle(width=px(70), height=px(40), fill_color=PINK, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).move_to(
+            P(330, 880)).set_z_index(gz)
+        dear = Rectangle(width=px(70), height=px(210), fill_color=PINK, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).move_to(
+            P(750, 795)).set_z_index(gz)
         self.play_at(T.word("why", "գինը") - 0.25, LaggedStart(*[FadeIn(t_, shift=DOWN * px(40)) for t_ in tags], lag_ratio=0.3), run_time=0.6)
-        self.play_at(T.word("why", "Խալաթից"), Wiggle(g_l, scale_value=1.06, rotation_angle=0.012 * TAU), run_time=0.7)
-        # a little peace against everything
-        small = Rectangle(width=px(70), height=px(40), fill_color=PINK, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).move_to(
-            P(lx, base + 30 - 20)).set_z_index(gz + 1)
-        self.play_at(T.word("why", "մի", 0) - 0.05, GrowFromEdge(small, DOWN), run_time=0.4)
-        self.play_at(T.word("why", "իսկական"), Wiggle(g_r, scale_value=1.08, rotation_angle=0.012 * TAU), run_time=0.7)
-        hgt = ValueTracker(10.0)
-        bigbar = always_redraw(lambda: Rectangle(width=px(70), height=px(hgt.get_value()), fill_color=PINK, fill_opacity=1, stroke_color=INK,
-                                                 stroke_width=sw(4)).move_to(P(rx + 150, base + 30 - hgt.get_value() / 2)).set_z_index(gz + 1))
-        t_all = T.word("why", "ամեն", 0)
-        self.at(t_all - 0.4)
-        self.add(bigbar)
-        self.sfx("thud", at=t_all + 0.35)
-        self.play(hgt.animate.set_value(1100.0), run_time=0.9, rate_func=rate_functions.ease_in_sine)
-        bigbar.clear_updaters()
-        cols = VGroup(g_l, g_r, h_l, h_r, drawn, tags, small, bigbar)
-        # a smoke detector is built the same way
-        kit = self.kitchen()
-        det_c = P(690, 452)
-        det0 = detector(0.0).move_to(det_c).set_z_index(gz + 1)
-        cook = Big(height_px=330, outfit="casual", extras=("towel",), pose="stand", face="flat", z=float(gz + 1))
-        cook.place(P(300, 904))
-        self.play_at(T.word("why", "Ծխի") - 0.3, FadeOut(cols, shift=UP * px(80)), FadeIn(kit, shift=UP * px(80)), FadeIn(det0, shift=UP * px(80)),
-                     run_time=0.5)
-        self.add(cook)
-        cook.idle()
-        puff = Circle(radius=px(20), fill_color=DIM, fill_opacity=0.45, stroke_width=0).move_to(P(560, 600)).set_z_index(gz + 1)
-        self.play(puff.animate(rate_func=rate_functions.ease_out_sine).move_to(det_c + DOWN * px(30)).scale(1.6), run_time=1.1)
-        self.play(FadeOut(puff, scale=1.5), run_time=0.25)
-        wave = dict(cook.pose)
-        wave.update(ra=2.5, re=0.4)
-        wave2 = dict(cook.pose)
-        wave2.update(ra=2.1, re=-0.3)
-        loud = detector(1.0).move_to(det_c).set_z_index(gz + 1)
-        t_many = T.word("why", "շատ")
-        t_once = T.word("why", "մեկ", 1)
-        marks = tally(10, (806, 600)).set_z_index(gz + 1)
-        n = 5
-        each = max(0.3, (t_once - 0.25 - t_many) / n)
-        self.play_at(t_many - 0.15, Transform(det0, loud), run_time=0.1)
-        for i in range(n):
-            arcs = sound_arcs(det_c + DOWN * px(26), direction=-PI / 2, n=2, color=PINK).set_z_index(gz + 1)
-            self.play(FadeIn(arcs, shift=DOWN * px(14), run_time=each * 0.5),
-                      cook.pose_to(wave if i % 2 == 0 else wave2, face="worried" if i < 2 else "flat", run_time=each * 0.5),
-                      Create(VGroup(*marks[2 * i:2 * i + 2]), run_time=each * 0.5))
-            self.play(FadeOut(arcs), run_time=each * 0.5)
-        # ... better many false alarms than one silence
-        c_ = card(380, 300, radius_px=20)
-        edge_ = DashedVMobject(c_.copy().set_fill(opacity=0).set_stroke(DIM, width=sw(5)), num_dashes=40)
-        ins = VGroup(c_.set_stroke(opacity=0), edge_, flames(1.3).shift(DOWN * px(110)), detector(0.0, 34).shift(UP * px(104)))
-        ins.move_to(P(770, 760)).set_z_index(gz + 2)
-        xx = cross_mark(150, PINK, 18).move_to(ins).set_z_index(gz + 3)
-        quiet = detector(0.0).move_to(det_c).set_z_index(gz + 1)
-        self.play_at(t_once - 0.15, FadeIn(ins, scale=0.7), Transform(det0, quiet), cook.pose_to("shrug", face="flat", run_time=0.4), run_time=0.4)
-        self.play_at(T.word("why", "լռի"), Create(xx[0]), Create(xx[1]), run_time=0.3)
-        self.why_stuff = VGroup(kit, det0, marks, ins, xx, maybe)
-        self.cook = cook
+        self.play_at(T.word("why", "տարբեր") - 0.1, GrowFromEdge(cheap, DOWN), GrowFromEdge(dear, DOWN), run_time=0.6, sfx="thud", sfx_when="end")
+        # thousands of years ago: grass, a bush, two people
+        ground = Line(P(80, 960), P(1000, 960), stroke_color=INK, stroke_width=sw(5))
+        grass = VGroup(*[stroke_path([P(x, 960), P(x + 9, 932), P(x + 18, 960)], mix(TEAL, BG, 0.25), sw(5)) for x in range(100, 990, 64)])
+        land = VGroup(ground, grass).set_z_index(gz)
+        full = bush(1.15).move_to(P(800, 846)).set_z_index(gz + 1)
+        tail, leaves, eyes = full[0], full[1], full[2]
+        tail.remove(*tail[2:])  # a lion's tail, not the book's tiger: no stripes, a tuft at the end
+        tail.add(Circle(radius=px(17), fill_color=mix(YELLOW, INK, 0.3), fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).move_to(
+            tail[1].get_end()))
+        self.play_at(T.word("why", "Պատկերացրու") - 0.15, FadeOut(VGroup(tags, cheap, dear), shift=UP * px(60)), FadeIn(land),
+                     FadeIn(leaves, scale=0.8), run_time=0.5)
+        a = Big(height_px=290, outfit="casual", torso="#C9A46B", pose="stand", face="flat", z=float(gz + 2)).place(P(200, 960))
+        b = Big(height_px=290, outfit="casual", torso=MINT, hair=DIM, pose="stand", face="flat", z=float(gz + 2)).place(P(400, 960))
+        for g in (a, b):
+            g.alpha = 0.0
+            g.refresh()
+        self.add(a, b)
+        self.play_at(T.word("why", "երկու", 1) - 0.1, a.fade_to(1.0), b.fade_to(1.0), run_time=0.4)
+        a.idle()
+        b.idle()
+        when = pill("հազարավոր տարիներ առաջ", PANEL, INK, size=30, weight=850, line=INK, pad=(28, 18)).move_to(P(600, 470)).set_z_index(gz)
+        self.play_at(T.word("why", "հազարավոր") - 0.1, FadeIn(when, scale=0.6), run_time=0.35)
+        # something rustles in the bush
+        arcs = sound_arcs(P(800, 720), direction=PI / 2, n=2, color=INK).set_z_index(gz + 1)
+        self.play_at(T.word("why", "խշխշում") - 0.1, Wiggle(leaves, scale_value=1.06, rotation_angle=0.02 * TAU),
+                     FadeIn(arcs, shift=UP * px(14)), run_time=0.7, sfx="swish")
+        self.play(FadeOut(arcs), run_time=0.2)
+        # one decides it's a lion and runs
+        bub = thought_bubble(50, 440, 330, 590, tail=[(190, 606, 10), (204, 630, 7)], radius_px=40).set_z_index(gz + 3)
+        lion = icon(lion_svg, 110).move_to(P(190, 515)).set_z_index(gz + 4)
+        self.play_at(T.word("why", "Մեկը") - 0.1, a.face_to("worried", look=(1, 0)), run_time=0.3)
+        self.play_at(T.word("why", "առյուծ", 0) - 0.15, FadeIn(VGroup(bub, lion), scale=0.4), run_time=0.35)
+        self.play_at(T.word("why", "փախչում") - 0.1, FadeOut(VGroup(bub, lion)), a.walk_to(P(-160, 960), steps=4), run_time=0.8)
+        # the other goes to check
+        self.play_at(T.word("why", "Մյուսը") - 0.05, b.face_to("think", look=(1, 0)), run_time=0.3)
+        self.play_at(T.word("why", "ստուգելու") - 0.3, b.walk_to(P(610, 960), steps=3), run_time=0.9)
+        # it was the wind; the first one comes back, scared for nothing
+        wind = VGroup(*[stroke_path([P(560, y), P(700, y - 14), P(860, y + 6), P(1000, y - 10)], mix(INK, BG, 0.45), sw(5), smooth=True)
+                        for y in (760, 810, 860)]).set_z_index(gz + 2)
+        self.play_at(T.word("why", "քամին") - 0.15, LaggedStart(*[Create(w) for w in wind], lag_ratio=0.2),
+                     Wiggle(leaves, scale_value=1.04, rotation_angle=0.015 * TAU), b.face_to("smile", look=(0.3, 0)), run_time=0.7)
+        self.play_at(T.word("why", "իզուր") - 0.6, a.walk_to(P(200, 960), steps=3), FadeOut(wind, run_time=0.3), run_time=0.7)
+        self.play(a.face_to("flat", look=(1, 0)), run_time=0.25)
+        # but on the day it really is a lion, the second one does not come back
+        self.play_at(T.word("why", "Բայց") - 0.1, b.walk_to(P(640, 960), steps=1), run_time=0.4)
+        self.play_at(T.word("why", "առյուծ", 1) - 0.1, FadeIn(eyes, scale=0.4), FadeIn(tail, shift=LEFT * px(20)),
+                     b.face_to("worried", look=(1, 0.3)), run_time=0.35, sfx="thud")
+        gone = cross_mark(90, PINK, 14).move_to(P(640, 800)).set_z_index(gz + 4)
+        self.play_at(T.word("why", "վերադառնում") - 0.3, b.fade_to(0.0), Create(gone[0]), Create(gone[1]), run_time=0.5)
+        # and the genes go on with the first one
+        kids = [Big(height_px=h, outfit="casual", torso=t, pose="stand", face="smile", z=float(gz + 2)).place(P(x, 960))
+                for h, t, x in ((200, "#C9A46B", 330), (170, MINT, 430), (150, "#C9A46B", 520))]
+        for g in kids:
+            g.alpha = 0.0
+            g.refresh()
+        self.add(*kids)
+        arrow = Arrow(P(270, 640), P(560, 640), buff=0, stroke_color=TEAL, stroke_width=sw(8),
+                      max_tip_length_to_length_ratio=0.12).set_z_index(gz + 3)
+        self.play_at(T.word("why", "գեները") - 0.1, a.face_to("smile"), GrowArrow(arrow), run_time=0.45)
+        self.play_at(T.word("why", "սերունդներին") - 0.1, LaggedStart(*[g.fade_to(1.0) for g in kids], lag_ratio=0.3), run_time=0.8)
+        for g in kids:
+            g.idle()
+        # so, probably, we see danger and faces where there are none
+        self.play_at(T.word("why", "Դրա") - 0.1, FadeOut(VGroup(land, leaves, eyes, tail, gone, arrow, when)),
+                     *[g.fade_to(0.0) for g in kids], run_time=0.5)
+        for g in (b, *kids):
+            g.idle(False)
+        self.drop(b, *kids)
+
+        def socket() -> VGroup:
+            plate = RoundedRectangle(width=px(190), height=px(190), corner_radius=px(36), fill_color=PANEL, fill_opacity=1,
+                                     stroke_color=INK, stroke_width=sw(5))
+            slots = [RoundedRectangle(width=px(20), height=px(52), corner_radius=px(8), fill_color=INK, fill_opacity=1,
+                                      stroke_width=0).shift(RIGHT * px(dx) + UP * px(22)) for dx in (-38, 38)]
+            hole = Circle(radius=px(15), fill_color=INK, fill_opacity=1, stroke_width=0).shift(DOWN * px(48))
+            return VGroup(plate, *slots, hole)
+
+        sock = socket().move_to(P(800, 600)).set_z_index(gz + 2)
+        self.play_at(T.word("why", "դեմք", 0) - 0.1, FadeIn(sock, scale=0.6), a.face_to("worried", look=(1, 0.2)), run_time=0.4)
+        self.play_at(T.word("why", "չկան") - 0.1, Wiggle(sock, scale_value=1.05, rotation_angle=0.01 * TAU), run_time=0.5)
+        # two dots and a curve are already a face for us
+        dots = VGroup(*[Dot(P(x, 820), radius=px(14), color=INK) for x in (740, 860)]).set_z_index(gz + 2)
+        curve = ArcBetweenPoints(P(730, 890), P(870, 890), angle=0.9, stroke_color=INK, stroke_width=sw(9)).set_z_index(gz + 2)
+        ring = Circle(radius=px(120), stroke_color=INK, stroke_width=sw(6)).move_to(P(800, 850)).set_z_index(gz + 2)
+        self.play_at(T.word("why", "կետն") - 0.1, LaggedStart(*[FadeIn(d, scale=0.3) for d in dots], lag_ratio=0.4), run_time=0.5)
+        self.play_at(T.word("why", "կոր") - 0.05, Create(curve), run_time=0.45)
+        self.play_at(T.word("why", "դեմք", 1) - 0.1, Create(ring), a.face_to("grin", look=(1, 0.2)), run_time=0.4,
+                     sfx="ding", sfx_when="end")
+        self.play(pop(VGroup(dots, curve, ring), 1.12), run_time=0.25)  # ends before the doubt beat starts
+        self.why_stuff = VGroup(maybe, sock, dots, curve, ring)
+        self.cook = a  # the doubt beat fades this person out, as it did the v1 cook
 
     def kitchen(self) -> VGroup:
         g = VGroup(RoundedRectangle(width=px(X1 - X0), height=px(Y1 - Y0 - 30), corner_radius=px(30), fill_color=PANEL, fill_opacity=1,
@@ -1639,7 +1677,31 @@ class FearTwoRoads(ShortScene):
         self.play_at(T.word("doubt", "կարող") - 0.1, Create(gap), FadeIn(may, scale=0.5), run_time=0.5)
         self.play_at(T.word("doubt", "գիտակցաբար") - 0.1, FadeIn(know, shift=DOWN * px(30)), run_time=0.35, rate_func=rate_functions.ease_out_back)
         self.play_at(T.word("doubt", "կգնահատես") + 0.2, FadeIn(feel, shift=DOWN * px(20)), run_time=0.3)
-        self.doubt_stuff = VGroup(web, dimv, big, may)
+        # v2 (Hayk, Q37): the popped balloon is the startle reflex, a short circuit in the brainstem (DAVIS82: about 8 ms in
+        # rats), even faster than the amygdala road; its own short path, above the dimmed strip
+        bz = 10
+        # its own card above the flags (on the dimmed map the labels collided: v2 try, 2026-12-08)
+        inset = RoundedRectangle(width=px(900), height=px(240), corner_radius=px(24), fill_color=PANEL, fill_opacity=1, stroke_color=INK,
+                                 stroke_width=sw(5)).move_to(P(560, 492)).set_z_index(bz - 1)
+        body_b = Ellipse(width=px(100), height=px(130), fill_color=PINK, fill_opacity=1, stroke_color=INK, stroke_width=sw(5)).move_to(P(250, 455))
+        knot = Polygon(P(240, 532), P(260, 532), P(250, 518), fill_color=PINK, fill_opacity=1, stroke_color=INK, stroke_width=sw(4))
+        string = stroke_path([P(250, 532), P(243, 558), P(257, 582), P(250, 604)], INK, sw(4), smooth=True)
+        balloon = VGroup(body_b, knot, string).set_z_index(bz)
+        burst = VGroup(*[Line(P(250 + 62 * np.cos(a_), 455 + 62 * np.sin(a_)), P(250 + 104 * np.cos(a_), 455 + 104 * np.sin(a_)),
+                              stroke_color=INK, stroke_width=sw(7)) for a_ in np.linspace(0, TAU, 9)[:-1]]).set_z_index(bz)
+        head_p = profile_head(200).move_to(P(640, 492)).set_z_index(bz)
+        reflex = stroke_path([P(632, 505), P(650, 560), P(648, 600)], TEAL, sw(12), smooth=True).set_z_index(bz + 1)
+        stem = pill("ուղեղի բուն", MINT, INK, size=30, weight=850, line=INK, pad=(26, 16)).move_to(P(850, 575)).set_z_index(bz + 1)
+        ms = VGroup(label("8 մվ", size=64, weight=900, color=PINK).move_to(P(860, 430)),
+                    label("առնետներ", size=30, weight=750, color=DIM).move_to(P(860, 482))).set_z_index(bz + 1)
+        self.play_at(T.word("doubt", "Օրինակ") - 0.1, FadeIn(inset, scale=0.9), FadeIn(balloon, scale=0.5), FadeIn(head_p, shift=LEFT * px(30)),
+                     run_time=0.4)
+        self.play_at(T.word("doubt", "պայթած") - 0.05, FadeOut(VGroup(body_b, knot), scale=1.4), FadeOut(string), FadeIn(burst, scale=0.6),
+                     run_time=0.25, sfx="pop")
+        self.play_at(T.word("doubt", "թռչելն") - 0.05, Create(reflex), FadeOut(burst), run_time=0.45)
+        self.play_at(T.word("doubt", "բնի") - 0.1, FadeIn(stem, scale=0.6), run_time=0.35)
+        self.play_at(T.word("doubt", "8") - 0.1, FadeIn(ms, scale=0.6), run_time=0.4, rate_func=rate_functions.ease_out_back)
+        self.doubt_stuff = VGroup(web, dimv, big, may, inset, head_p, reflex, stem, ms)
 
     # ---------------------------------------------------------------- long_pointer
     def long_pointer(self):

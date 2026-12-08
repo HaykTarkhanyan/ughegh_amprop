@@ -1,0 +1,16 @@
+[
+ {
+  "title": "OpenMoji emoji (colour SVG)",
+  "page_url": "https://openmoji.org/",
+  "author": "OpenMoji (HfG Schwäbisch Gmünd)",
+  "credit": "OpenMoji, https://openmoji.org/",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "description": "Icon: lion face (1F981), for the why beat's ancestor story; downloaded 2026-12-08 from openmoji.org/data/color/svg",
+  "date": "2026-12-08",
+  "changes": "black outlines recoloured to the paper look's ink (#2E2933) at a fixed line width (03_shorts/manim/paper.py icon())",
+  "files": [
+   "openmoji/1F981.svg"
+  ]
+ }
+]

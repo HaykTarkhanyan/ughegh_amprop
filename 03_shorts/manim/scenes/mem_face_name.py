@@ -31,7 +31,8 @@ from characters import FACES, POSES, Brain, Head, Person  # noqa: E402
 
 # ---------------------------------------------------------------- words on screen (all in PLAN.md, linted)
 W_TITLE = ("Դեմքը ծանոթ է", "անունը չկա")
-W_STREET = "Հյուսիսային պողոտա"
+W_STREET = "Արտաշնոց"  # v2 (Hayk): «Արտաշնոցի մոտ», with a shawarma place
+W_SHAWARMA = "Շաուրմա"
 W_HI = "բարև՜"
 W_RECOG, W_RECALL = "ճանաչել", "վերհիշել"
 W_TWO = "ճանաչել կամ վերհիշել"
@@ -39,10 +40,10 @@ W_FILE = ("Այս ֆայլն արդեն", "գոյություն ունի")
 W_OPEN = "Բացել"
 W_24 = "24 մարդ"
 W_40 = "40 դեմք՝ անուններով"
-W_SEEN = "տեսե՞լ ես"
-W_CORRECT = "ճիշտ պատասխաններ «տեսե՞լ ես» հարցին"
-W_FACES_BAR, W_NAMES_BAR = "դեմքեր՝ նույն լուսանկարը", "անուններ՝ նույն գրությունը"
-W_OTHER_COND = "ուրիշ լուսանկարով՝ 64%, այլ գրությամբ՝ 83%"
+W_SEEN = "ծանո՞թ է"  # v2 (Hayk): «ծանո՞թ է» instead of «տեսե՞լ ես»
+W_CORRECT = "ճիշտ պատասխաններ «ծանո՞թ է» հարցին"
+W_FACES_BAR, W_NAMES_BAR = "դեմքեր՝ նույն լուսանկարը", "անուններ՝ նույն անունը"  # v2: no «գրություն» (Hayk)
+W_OTHER_COND = "ուրիշ լուսանկարով՝ 64%, այլ տառերով՝ 83%"
 W_16 = "16 դեմք"
 W_V1, W_V2 = "տարբերակ 1", "տարբերակ 2"
 W_MR_BAKER, W_BAKER = "պարոն Բեյքեր", "հացթուխ"
@@ -62,7 +63,7 @@ W_END = ("Դեմքը պետք է միայն ճանաչել,", "անունը՝ ի
 SRC_TWO = "Դին Բըրնեթ, «Ապուշ ուղեղը»"
 SRC_FAIR = "Burton, Jenkins & Robertson, 2019 · փորձ 1՝ 24 մարդ"
 SRC_BAKER = "McWeeny, Young, Hay & Ellis, 1987 · 16 դեմք"
-SRC_MEANING = "Cohen, 1990 · հնարավոր բացատրություն"
+SRC_MEANING = "Cohen, 1990 · Դին Բըրնեթ, «Ապուշ ուղեղը»"
 SRC_TONGUE = "Brown, 1991 · Դին Բըրնեթ, «Ապուշ ուղեղը»՝ մոդել"
 SRC_ADVICE = "Morris & Fritz, 2000, 2002"
 
@@ -202,10 +203,13 @@ def street_set() -> dict:
     plate = VGroup(RoundedRectangle(width=words.width + px(40), height=px(62), corner_radius=px(12), fill_color=PANEL,
                                     fill_opacity=1, stroke_color=INK, stroke_width=sw(5)), words)
     plate.move_to(P(596 + 26, 536), aligned_edge=LEFT).set_z_index(-9.5)
-    brolly = VGroup(curve([(1000, 800), (1000, FLOOR_Y)], INK, 7, smooth=False),
-                    poly([(880, 800), (1100, 800), (1000, 720)], mix(PINK, PANEL, 0.6), INK, radius_px=8),
-                    rrect(930, 1010, 1070, 1026, WOOD, INK, line_px=4, radius_px=6),
-                    curve([(960, 1026), (960, FLOOR_Y)], INK, 5, smooth=False)).set_z_index(-10)
+    # v2 (Hayk): a shawarma kiosk at the right edge: a sign, a glass front with the turning spit, a wooden counter
+    sign_w = label(W_SHAWARMA, size=30, weight=900).move_to(P(965, 770))
+    brolly = VGroup(rrect(870, 880, 1060, FLOOR_Y, WOOD, INK, line_px=4, radius_px=8),
+                    rrect(870, 800, 1060, 880, mix(PANEL, MINT, 0.4), INK, line_px=4, radius_px=8),
+                    curve([(945, 806), (945, 876)], INK, 4, smooth=False),
+                    poly([(921, 816), (969, 816), (958, 868), (932, 868)], mix(WOOD, PINK, 0.45), INK, line_px=3, radius_px=4),
+                    rrect(858, 742, 1072, 798, mix(YELLOW, PANEL, 0.35), INK, radius_px=10), sign_w).set_z_index(-10)
     return {"back": back, "pave": pave, "lamp": lamp, "plate": plate, "brolly": brolly}
 
 
@@ -441,6 +445,29 @@ def gauge_m(v: float = 0.2, hot: float = 0.0) -> VGroup:
     return VGroup(tube, fill)
 
 
+NAME_HOUSE = (92, 560, 250, 780)  # x0, y0 (the wall's top; the roof rises above it), x1, y1: where the gauge stood
+
+
+def house_m(box: tuple, glow: float = 0.0) -> VGroup:
+    """v2 (Hayk's webinar metaphor, Q40): a small house; glow 0..1 warms the walls from dark to yellow and lights the
+    window. Used for the name's house, which the neighbouring hints light up."""
+    x0, y0, x1, y1 = box
+    body = rrect(x0, y0, x1, y1, mix(mix(INK, PANEL, 0.55), YELLOW, glow), INK, radius_px=10)
+    roof = poly([(x0 - 16, y0 + 2), (x1 + 16, y0 + 2), ((x0 + x1) / 2, y0 - (x1 - x0) * 0.42)], mix(PINK, INK, 0.25), INK,
+                line_px=5, radius_px=6)
+    wx, wy = (x0 + x1) / 2, (y0 + y1) / 2 - 12
+    window = rrect(wx - 30, wy - 30, wx + 30, wy + 30, mix(INK, YELLOW, glow), INK, line_px=4, radius_px=6)
+    return VGroup(body, roof, window)
+
+
+def hint_roof(center: tuple, w: float = 190, h: float = 170) -> VMobject:
+    """A roof over a hint card, so the hints read as the neighbouring houses."""
+    x, y = center
+    top = y - h / 2
+    return poly([(x - w / 2 - 14, top + 2), (x + w / 2 + 14, top + 2), (x, top - 66)], mix(PINK, INK, 0.25), INK, line_px=5,
+                radius_px=6)
+
+
 def gauge_marks() -> dict:
     x0, y0, x1, y1 = GAUGE
     ty = y1 - 10 - (y1 - y0 - 20) * THRESH
@@ -582,7 +609,8 @@ class MemFaceName(KitScene):
         him.pose = dict(POSES["stand"])
         him.place(P(1010, FLOOR_Y))
         self.play(him.fade_to(1.0, run_time=0.14), run_time=0.14)
-        self.play(him.walk_to(P(HIM_X, FLOOR_Y), steps=3, run_time=1.0), run_time=1.0)
+        # 0.8 s: with «Արտաշնոցի մոտ» the smile comes at 1.16 s (v2 voice); 1.0 s made the wave 0.17 s late
+        self.play(him.walk_to(P(HIM_X, FLOOR_Y), steps=3, run_time=0.8), run_time=0.8)
         him.idle(blink=True)
         self.play_at(T.word("hook", "ժպտում") - 0.02, him.pose_to("wave", face="grin", look=(-1, 0), run_time=0.35),
                      you.face_to("smile", look=(1, 0), run_time=0.35), run_time=0.35)
@@ -730,7 +758,7 @@ class MemFaceName(KitScene):
         for i, (ok1, ok2) in enumerate(((True, True), (False, True), (True, False))):
             m1 = (check_mark(54, TEAL, 11) if ok1 else cross_mark(46, PINK, 11)).move_to(P(mx - 160, my + 166)).set_z_index(-4)
             m2 = (check_mark(54, TEAL, 11) if ok2 else cross_mark(46, PINK, 11)).move_to(P(mx + 150, my + 166)).set_z_index(-4)
-            self.play_at(T.word("fair_test", "տեսե՞լ") - 0.1 + 0.52 * i, *([FadeOut(VGroup(*marks[-2:]))] if marks else []),
+            self.play_at(T.word("fair_test", "ծանո՞թ") - 0.1 + 0.52 * i, *([FadeOut(VGroup(*marks[-2:]))] if marks else []),
                          pop(face[1], 1.1), pop(name, 1.06), FadeIn(m1, scale=0.4), FadeIn(m2, scale=0.4), run_time=0.3)
             marks += [m1, m2]
         # correct answers to the same question: 73% for faces, 85% for names
@@ -809,8 +837,9 @@ class MemFaceName(KitScene):
         self.play_at(T.word("baker", "Անգլերեն") - 0.1, FadeOut(c16), Transform(en1, big1), Transform(en2, big2), run_time=0.6)
         for m in (en1, en2):
             m.set_z_index(Z_TEXT)
-        self.play_at(T.word("baker", "նույն") - 0.05, en2[0].animate(rate_func=there_and_back).set_opacity(0), run_time=0.45)
-        self.play(en1[0].animate(rate_func=there_and_back).set_opacity(0), run_time=0.45)
+        # 0.25 s each: the v2 voice leaves 0.53 s between «նույն» and «մոտավորապես» (0.45 s each was 0.37 s late)
+        self.play_at(T.word("baker", "նույն") - 0.05, en2[0].animate(rate_func=there_and_back).set_opacity(0), run_time=0.25)
+        self.play(en1[0].animate(rate_func=there_and_back).set_opacity(0), run_time=0.25)
         line = lab(W_EN_LINE, size=80, weight=900).move_to(P(540, 250))
         self.play_at(T.word("baker", "մոտավորապես") - 0.25, FadeOut(en1, shift=LEFT * px(120)), FadeOut(en2, shift=RIGHT * px(120)),
                      FadeIn(line, scale=0.8), run_time=0.35)
@@ -905,7 +934,66 @@ class MemFaceName(KitScene):
         self.play_at(T.word("meaning", "այդ") - 0.1, Create(th1), run_time=0.35)
         self.play(Create(th2), FadeIn(faded, scale=0.5), run_time=0.4)
         self.play_at(T.word("meaning", "քիչ") - 0.1, badge.animate(rate_func=wiggle).rotate(0.16), run_time=0.7, sfx="swish", sfx_when="start")
-        self.mean_bits = [webg, lg, faded, th1, th2, maybe, src]
+        # v2 (Hayk, Q38): the same goes for faces and names. A face is a rich picture with many features (and people are
+        # born face experts); a name is only a string of letters.
+        face = setz(Head(250, hair=INK, style="short"), -5).move_to(P(300, 660))
+        tiles = VGroup()
+        for i, ch in enumerate(W_NAME):
+            x = 640 + 66 * i
+            tiles.add(VGroup(rrect(x - 28, 626, x + 28, 696, PANEL, INK, line_px=4, radius_px=10),
+                             lab(ch, size=40, weight=900).move_to(P(x, 661))))
+        tiles.set_z_index(-5)
+        # the face and the name arrive together on «Նույնն» (alone, the face left the frame empty for ~1.5 s: v2 try)
+        self.play_at(T.word("meaning", "Նույնն") - 0.1, FadeOut(VGroup(webg, lg, faded, th1, th2)), FadeIn(face, scale=0.6),
+                     LaggedStart(*[FadeIn(t_, shift=DOWN * px(20)) for t_ in tiles], lag_ratio=0.1), run_time=0.6)
+        fc = face.get_center()
+        feats = VGroup()
+        for a_ in np.linspace(0, TAU, 7)[:-1] + 0.3:
+            out = fc + px(185) * np.array([np.cos(a_), np.sin(a_), 0.0])
+            edge = fc + px(118) * np.array([np.cos(a_), np.sin(a_), 0.0])
+            feats.add(VGroup(Line(edge, out, stroke_color=TEAL, stroke_width=sw(4)),
+                             Circle(radius=px(13), fill_color=TEAL, fill_opacity=1, stroke_width=0).move_to(out)))
+        feats.set_z_index(-5)
+        self.play_at(T.word("meaning", "Դեմքը") - 0.1, pop(face, 1.08), run_time=0.4)
+        self.play_at(T.word("meaning", "մանրամասներով") - 0.2,
+                     LaggedStart(*[GrowFromPoint(f_, fc) for f_ in feats], lag_ratio=0.15), run_time=0.9)
+        ok = check_mark(70, TEAL, 12).move_to(P(300, 900)).set_z_index(-5)
+        self.play_at(T.word("meaning", "վարպետ") - 0.1, Create(ok), pop(face, 1.06), run_time=0.45, sfx="ding", sfx_when="end")
+        self.play_at(T.word("meaning", "տառերի") - 0.1, LaggedStart(*[pop(t_, 1.25) for t_ in tiles], lag_ratio=0.12), run_time=0.7)
+        # on meeting someone the name comes first, then the job, where they are from, what they do: and these push it out
+        box = rrect(240, 560, 840, 780, mix(PANEL, MINT, 0.25), INK, radius_px=26).set_z_index(-6)
+        slots = (340, 540, 740)
+        name_b = setz(badge_m(190, 66, text=W_NAME, fill=YELLOW, size=34), -5).move_to(P(1180, 670))
+
+        def item(kind: str) -> VGroup:
+            """A card with a small picture: the job (a briefcase), where from (a house), what they do (a ball). Built in
+            screen px around (80, 60), then moved as one."""
+            card_ = rrect(0, 0, 160, 120, PANEL, INK, radius_px=18)
+            if kind == "job":
+                g = VGroup(rrect(34, 40, 126, 98, WOOD, INK, line_px=4, radius_px=8), rrect(62, 24, 98, 40, None, INK, line_px=4, radius_px=6))
+            elif kind == "home":
+                g = house_m((44, 52, 116, 102), 0.6)
+            else:
+                g = VGroup(Circle(radius=px(36), fill_color=mix(PINK, PANEL, 0.3), fill_opacity=1, stroke_color=INK, stroke_width=sw(4)),
+                           Arc(radius=px(36), start_angle=0.6, angle=2.0, stroke_color=INK, stroke_width=sw(4)))
+            g.move_to(card_.get_center())
+            return VGroup(card_, g).set_z_index(-5)
+
+        items = [item(kd) for kd in ("job", "home", "hobby")]
+        for it in items:
+            it.move_to(P(1200, 670))
+        self.play_at(T.word("meaning", "ծանոթանալիս") - 0.1, FadeOut(VGroup(face, feats, ok, tiles)), FadeIn(box, scale=0.8), run_time=0.45)
+        self.play_at(T.word("meaning", "անունը", 1) - 0.1, name_b.animate.move_to(P(slots[0], 670)), run_time=0.45)
+        for it, word, x in zip(items[:2], ("մասնագիտությունը", "որտեղից"), slots[1:]):
+            self.play_at(T.word("meaning", word) - 0.1, it.animate.move_to(P(x, 670)), run_time=0.4, sfx="pop", sfx_when="end")
+        # the third comes in: everything moves along, the name is pushed out of the box
+        self.play_at(T.word("meaning", "զբաղվում") - 0.15, items[2].animate.move_to(P(slots[2], 670)),
+                     items[0].animate.move_to(P(slots[0], 670)), items[1].animate.move_to(P(slots[1], 670)),
+                     name_b.animate.move_to(P(140, 670)), run_time=0.5)
+        self.play_at(T.word("meaning", "հետաքրքիր") - 0.1, *[pop(it, 1.1) for it in items], run_time=0.45)
+        self.play_at(T.word("meaning", "դուրս") - 0.1, name_b.animate.shift(DOWN * px(260)).set_opacity(0), run_time=0.6,
+                     sfx="swish", sfx_when="start")
+        self.mean_bits = [box, *items, maybe, src]
 
     # ---------------------------------------------------------------- tongue: the name warms up and comes
     def tongue(self):
@@ -931,33 +1019,31 @@ class MemFaceName(KitScene):
         # the name sits on the tip of the tongue: the badge at the mouth, quivering
         mouth = you.head_point(52, -34)
         badge = badge_m(190, 66, dots_=True).move_to(mouth + RIGHT * px(70)).set_z_index(6)
-        self.play_at(T.word("tongue", "լեզվիդ") - 0.1, FadeIn(badge, scale=0.3), run_time=0.3, rate_func=rate_functions.ease_out_back)
+        self.play_at(T.word("tongue", "լեզվիդ") - 0.1, FadeIn(badge, scale=0.3), FadeIn(src), run_time=0.3,
+                     rate_func=rate_functions.ease_out_back)
         self.play(badge.animate(rate_func=wiggle).rotate(0.1), him.pose_to(dict(POSES["present"], re=0.8), run_time=0.6), run_time=0.6)
-        # very common: about once a week on average
-        cal = calendar4()
-        self.play_at(T.word("tongue", "տարածված") - 0.1, FadeIn(cal["card"], scale=0.7), FadeIn(cal["cells"], scale=0.7), FadeIn(src), run_time=0.4)
-        self.play_at(T.word("tongue", "հետազոտությունների") - 0.05, LaggedStart(*[FadeIn(m, scale=0.3) for m in cal["hits"]], lag_ratio=0.4),
-                     run_time=1.0)
-        self.play_at(T.word("tongue", "միջինում") - 0.1, FadeIn(cal["words"], shift=UP * px(12)), run_time=0.35)
-        # a model: hints can warm the memory up; a gauge with a threshold
-        v, hot = ValueTracker(0.03), ValueTracker(0.0)
-        g = setz(gauge_m(0.03), -4)
-        g.add_updater(lambda m: redraw(m, gauge_m(v.get_value(), hot.get_value())))
-        gm = gauge_marks()
-        self.play_at(T.word("tongue", "նկարագրած") - 0.3, FadeOut(VGroup(cal["card"], cal["cells"], cal["hits"], cal["words"])),
-                     FadeIn(g, shift=UP * px(80)), run_time=0.4)
-        self.play_at(T.word("tongue", "մոդելով՝") - 0.1, FadeIn(gm["foot"], shift=UP * px(10)), Create(gm["line"]), FadeIn(gm["words"]),
-                     v.animate.set_value(0.2), run_time=0.5)
-        self.play_at(T.word("tongue", "տաքացնել") - 0.1, hot.animate(rate_func=there_and_back).set_value(0.5), run_time=0.6)
-        hints = [hint_card(kd, (x, 560)) for kd, x in (("cafe", 372), ("who", 584), ("letter", 796))]
-        for hc, word, to, s in zip(hints, ("որտեղ", "ում", "առաջին"), (0.25, 0.5, 0.8), ("pluck1", "pluck2", "pluck3")):
-            self.play_at(T.word("tongue", word) - 0.1, FadeIn(hc, scale=0.4), v.animate.set_value(to), run_time=0.4,
-                         rate_func=rate_functions.ease_out_back, sfx=s, sfx_when="mid")
+        # v2: a model (Burnett's, drawn as Hayk's webinar picture): each hint is a house that lights up, and the light of
+        # the neighbours warms the dark house of the name
+        v = ValueTracker(0.03)
+        g = setz(house_m(NAME_HOUSE, 0.03), -4)
+        g.add_updater(lambda m: redraw(m, setz(house_m(NAME_HOUSE, v.get_value()), -4)))
+        foot = tag(W_MODEL, size=28).move_to(P((NAME_HOUSE[0] + NAME_HOUSE[2]) / 2, NAME_HOUSE[3] + 46))
+        self.play_at(T.word("tongue", "նկարագրած") - 0.3, FadeIn(g, shift=UP * px(80)), run_time=0.4)
+        self.play_at(T.word("tongue", "մոդելով՝") - 0.1, FadeIn(foot, shift=UP * px(10)), v.animate.set_value(0.1), run_time=0.5)
+        self.play_at(T.word("tongue", "տաքացնել") - 0.1, v.animate(rate_func=there_and_back).set_value(0.3), run_time=0.6)
+        spots = (372, 584, 796)
+        hints = [hint_card(kd, (x, 560)) for kd, x in zip(("cafe", "who", "letter"), spots)]
+        roofs = VGroup(*[hint_roof((x, 560)).set_z_index(-5) for x in spots])
+        halos = VGroup(*[rrect(x - 112, 470, x + 112, 662, mix(YELLOW, PANEL, 0.35), None, radius_px=30).set_z_index(-6)
+                         for x in spots])
+        for i, (hc, word, to, snd) in enumerate(zip(hints, ("որտեղ", "ում", "առաջին"), (0.3, 0.55, 0.78), ("pluck1", "pluck2", "pluck3"))):
+            self.play_at(T.word("tongue", word) - 0.1, FadeIn(hc, scale=0.4), FadeIn(roofs[i], scale=0.4), FadeIn(halos[i], scale=0.8),
+                         v.animate.set_value(to), run_time=0.4, rate_func=rate_functions.ease_out_back, sfx=snd, sfx_when="mid")
         first = badge_m(190, 66, text=W_B, fill=PANEL, size=40).move_to(badge).set_z_index(6)
         self.play(FadeOut(badge), FadeIn(first), run_time=0.25)
-        # warm enough: the fill crosses the line, the gauge flashes, the name comes
-        self.play_at(T.word("tongue", "բավականաչափ") - 0.1, v.animate.set_value(0.95), hot.animate.set_value(1.0), run_time=0.9)
-        self.play(g.animate(rate_func=there_and_back).scale(1.05), you.face_to("surprised", look=(1, 0), run_time=0.35), run_time=0.35)
+        # bright enough: the name's house lights up, the name comes
+        self.play_at(T.word("tongue", "բավականաչափ") - 0.1, v.animate.set_value(1.0), run_time=0.9)
+        self.play(g.animate(rate_func=there_and_back).scale(1.06), you.face_to("surprised", look=(1, 0), run_time=0.35), run_time=0.35)
         named = badge_m(230, 72, text=W_NAME, fill=YELLOW, size=42).move_to(first).set_z_index(6)
         self.play_at(T.word("tongue", "անունը") - 0.1, FadeOut(first), FadeIn(named, scale=0.6), run_time=0.3, sfx="ding", sfx_when="end")
         call = say_m(W_NAME_CALL, (560, 700), (470, 890), size=60, fill=mix(YELLOW, PANEL, 0.25)).set_z_index(7)
@@ -965,6 +1051,8 @@ class MemFaceName(KitScene):
         self.play_at(T.word("tongue", "Բաբկե՛ն") - 0.12, FadeOut(named, scale=1.4), FadeIn(call, scale=0.4), FadeOut(VGroup(*hints)),
                      you.pose_to("cheer", face="grin", look=(1, 0), run_time=0.35), him.pose_to(POSE_OPEN, face="grin", look=(-1, 0), run_time=0.35),
                      run_time=0.35)
+        # advice fades gm's parts: the roofs, the halos and the model tag
+        gm = {"line": roofs, "words": halos, "foot": foot}
         self.tg = {"st": st, "you": you, "him": him, "call": call, "g": g, "gm": gm, "src": src, "ledge": ledge}
 
     # ---------------------------------------------------------------- advice: use the name, recall it a little later

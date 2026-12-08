@@ -6,183 +6,193 @@
  "narrator": "gemini-tts",
  "voice": "Sadaltager",
  "model": "gemini-3.8-flash-tts",
- "audio": "narration_20261207-154018-86faafcf.wav",
+ "audio": "narration_20261208-112620-2b4851ec.wav",
  "beats": [
   {
    "key": "hook",
-   "text": "Հյուսիսային պողոտայում մեկը ժպտում է քեզ՝ բարև՜։ Դեմքը հաստատ ծանոթ է, անունը չկա։",
+   "text": "Արտաշնոցի մոտ մեկը ժպտում է քեզ՝ բարև՜։ Դեմքը հաստատ ծանոթ է, անունը՝ գաղափար չունես։",
    "visual": "Frame 0 (thumbnail): hook title at y 185-340, line 1 «Դեմքը ծանոթ է» (ink), line 2 «անունը չկա» on a yellow highlighter bar. Main zone y 400-1150: a pedestrian street seen from the side, pavement line at y 1120 with a few paving joints; behind it two flat facades with arched windows and a round street lamp, a café umbrella at the right edge, a small street sign «Հյուսիսային պողոտա» on the lamp post (the local anchor; drawn schematic, no real shop names). Two people face each other in the middle: on the left 'you' (Person, casual, about 400 px tall, pose 'stand', face 'flat'), on the right the acquaintance (Person with a yellow top and a small moustache, about 400 px, one arm up waving, face 'grin'). Over 'you' a thought bubble (white card, x 80-560, y 410-650): the acquaintance's head (a Head 120 px, the same moustache) with a teal check stamp beside it, and under it a name badge (white card with a pin, 200 x 70) that is empty except for three pink dots. Moves: the acquaintance walks in from the right during the first second and waves; on «բարև՜» a speech bubble with «բարև՜» pops from them; on «հաստատ ծանոթ է» the teal check stamps onto the head in the bubble (it lands with a small squash); on «անունը չկա» the three pink dots on the badge blink in turn and 'you' goes to face 'worried' with a stiff smile, one hand half raised. Teal is 'I have seen this' (recognition), yellow is the name, pink is the blank. No camera move, no sound.",
    "start": 0.0,
-   "end": 6.98,
+   "end": 8.061,
    "words": [
     {
-     "w": "Հյուսիսային",
-     "start": 0.02,
-     "end": 0.562
+     "w": "Արտաշնոցի",
+     "start": 0.06,
+     "end": 0.582
     },
     {
-     "w": "պողոտայում",
-     "start": 0.602,
-     "end": 1.083
+     "w": "մոտ",
+     "start": 0.642,
+     "end": 0.782
     },
     {
      "w": "մեկը",
-     "start": 1.143,
-     "end": 1.364
+     "start": 0.842,
+     "end": 1.063
     },
     {
      "w": "ժպտում",
-     "start": 1.424,
-     "end": 1.765
+     "start": 1.163,
+     "end": 1.504
     },
     {
      "w": "է",
-     "start": 1.805,
-     "end": 1.825
+     "start": 1.524,
+     "end": 1.544
     },
     {
      "w": "քեզ՝",
-     "start": 1.885,
-     "end": 2.086
+     "start": 1.624,
+     "end": 1.825
     },
     {
      "w": "բարև՜։",
-     "start": 2.688,
-     "end": 3.289
+     "start": 2.246,
+     "end": 2.547
     },
     {
      "w": "Դեմքը",
-     "start": 4.373,
-     "end": 4.693
+     "start": 3.85,
+     "end": 4.171
     },
     {
      "w": "հաստատ",
-     "start": 4.754,
-     "end": 5.195
+     "start": 4.291,
+     "end": 4.813
     },
     {
      "w": "ծանոթ",
-     "start": 5.215,
-     "end": 5.556
+     "start": 4.893,
+     "end": 5.254
     },
     {
      "w": "է,",
-     "start": 5.616,
-     "end": 5.636
+     "start": 5.334,
+     "end": 5.354
     },
     {
-     "w": "անունը",
-     "start": 6.198,
-     "end": 6.519
+     "w": "անունը՝",
+     "start": 6.036,
+     "end": 6.337
     },
     {
-     "w": "չկա։",
-     "start": 6.599,
-     "end": 6.86
+     "w": "գաղափար",
+     "start": 7.018,
+     "end": 7.54
+    },
+    {
+     "w": "չունես։",
+     "start": 7.6,
+     "end": 7.941
     }
    ],
    "pages": [
     {
-     "text": "Հյուսիսային պողոտայում",
-     "start": 0.02,
-     "end": 1.083,
+     "text": "Արտաշնոցի մոտ մեկը ժպտում է",
+     "start": 0.06,
+     "end": 1.544,
      "words": [
       {
-       "w": "Հյուսիսային",
-       "start": 0.02,
-       "end": 0.562
+       "w": "Արտաշնոցի",
+       "start": 0.06,
+       "end": 0.582
       },
       {
-       "w": "պողոտայում",
-       "start": 0.602,
-       "end": 1.083
-      }
-     ],
-     "size": 80
-    },
-    {
-     "text": "մեկը ժպտում է քեզ՝",
-     "start": 1.143,
-     "end": 2.086,
-     "words": [
+       "w": "մոտ",
+       "start": 0.642,
+       "end": 0.782
+      },
       {
        "w": "մեկը",
-       "start": 1.143,
-       "end": 1.364
+       "start": 0.842,
+       "end": 1.063
       },
       {
        "w": "ժպտում",
-       "start": 1.424,
-       "end": 1.765
+       "start": 1.163,
+       "end": 1.504
       },
       {
        "w": "է",
-       "start": 1.805,
-       "end": 1.825
-      },
-      {
-       "w": "քեզ՝",
-       "start": 1.885,
-       "end": 2.086
+       "start": 1.524,
+       "end": 1.544
       }
      ],
      "size": 80
     },
     {
-     "text": "բարև՜։",
-     "start": 2.688,
-     "end": 3.289,
+     "text": "քեզ՝ բարև՜։",
+     "start": 1.624,
+     "end": 2.547,
      "words": [
       {
+       "w": "քեզ՝",
+       "start": 1.624,
+       "end": 1.825
+      },
+      {
        "w": "բարև՜։",
-       "start": 2.688,
-       "end": 3.289
+       "start": 2.246,
+       "end": 2.547
       }
      ],
      "size": 80
     },
     {
      "text": "Դեմքը հաստատ ծանոթ է,",
-     "start": 4.373,
-     "end": 5.636,
+     "start": 3.85,
+     "end": 5.354,
      "words": [
       {
        "w": "Դեմքը",
-       "start": 4.373,
-       "end": 4.693
+       "start": 3.85,
+       "end": 4.171
       },
       {
        "w": "հաստատ",
-       "start": 4.754,
-       "end": 5.195
+       "start": 4.291,
+       "end": 4.813
       },
       {
        "w": "ծանոթ",
-       "start": 5.215,
-       "end": 5.556
+       "start": 4.893,
+       "end": 5.254
       },
       {
        "w": "է,",
-       "start": 5.616,
-       "end": 5.636
+       "start": 5.334,
+       "end": 5.354
       }
      ],
      "size": 80
     },
     {
-     "text": "անունը չկա։",
-     "start": 6.198,
-     "end": 6.86,
+     "text": "անունը՝ գաղափար",
+     "start": 6.036,
+     "end": 7.54,
      "words": [
       {
-       "w": "անունը",
-       "start": 6.198,
-       "end": 6.519
+       "w": "անունը՝",
+       "start": 6.036,
+       "end": 6.337
       },
       {
-       "w": "չկա։",
-       "start": 6.599,
-       "end": 6.86
+       "w": "գաղափար",
+       "start": 7.018,
+       "end": 7.54
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "չունես։",
+     "start": 7.6,
+     "end": 7.941,
+     "words": [
+      {
+       "w": "չունես։",
+       "start": 7.6,
+       "end": 7.941
       }
      ],
      "size": 80
@@ -191,695 +201,705 @@
   },
   {
    "key": "two_questions",
-   "text": "Թվում է՝ դեմքեր լավ ես հիշում, անուններ՝ վատ։ Բայց հիշողությանդ երկու տարբեր հարց ես տալիս։ Դեմքը քո առջև է, ու հարցը հեշտ է՝ տեսե՞լ եմ սրան։ Իսկ անունը պիտի ինքդ գտնես՝ ունենալով միայն դեմքը։ Դին Բըրնեթը դա համեմատում է համակարգչի հաղորդագրության հետ՝ «Այս ֆայլն արդեն գոյություն ունի»։ Իսկ թե ինչ կա ֆայլում, չի ասում։",
+   "text": "Թվում է՝ դեմքեր լավ ես հիշում, անուններ՝ վատ։ Բայց հիշողությանդ երկու տարբեր հարց ես տալիս։ Դեմքը քո առջև է, ու հարցը հեշտ է՝ տեսե՞լ եմ էս մարդուն։ Իսկ անունը պիտի ինքդ գտնես՝ ունենալով միայն դեմքը։ Դին Բըրնեթը դա համեմատում է համակարգչի հաղորդագրության հետ՝ «Այս ֆայլն արդեն գոյություն ունի»։ Իսկ թե ինչ կա ֆայլում, չի ասում։",
    "screen": "ճանաչել կամ վերհիշել",
    "screen_small": "Դին Բըրնեթ, «Ապուշ ուղեղը»",
    "visual": "First frame: the two people on the street, the bubble with the stamped head and the empty badge. On «երկու տարբեր հարց» the camera pushes into the head of 'you' (frame scale 1 -> 0.25 in 0.6 s, sfx whoosh mid) and at the peak match-cuts to the archive inside the head: a round cream room (porthole card, x 90-990, y 400-1150) with a desk in the middle and the brain character behind it (the channel mascot redrawn in the paper look: pink body with a few fold lines, dot eyes, a mouth, stick arms, 260 px wide). The desk has two trays. On «Դեմքը քո առջև է» a photo of the acquaintance's face slides into the left tray (label «ճանաչել» over it, teal); behind the brain a wall of small portraits (a 6 x 3 grid of Heads, 70 px each, all different) lights up; the brain holds the photo up, one portrait on the wall glows teal, and on «տեսե՞լ եմ սրան» the brain bangs a teal check stamp on the photo (sfx thud). The whole thing takes one second: it is easy. On «Իսկ անունը» the empty badge with the three pink dots slides into the right tray (label «վերհիշել» over it, yellow). On «ինքդ գտնես» the portrait wall slides away and a wall of identical unlabelled drawers takes its place (a 7 x 5 grid, each 110 x 70); the brain props the stamped photo against the desk lamp, its only clue, and pulls drawers open one after another, faster and faster, glancing back at the photo each time; the opened drawers hold badges of other people, not this one; face 'worried'. The screen line «ճանաչել կամ վերհիշել» writes in at y 185-340. On «համակարգչի հաղորդագրության» a computer dialog window drops in front of the drawers (white card with a title bar, x 190-890, y 560-860): an icon of the acquaintance's face, the words «Այս ֆայլն արդեն գոյություն ունի» (44 px) and one greyed-out button «Բացել». The source line shows at y 352. On «չի ասում» the brain presses the grey button twice; it only wobbles.",
-   "start": 7.1,
-   "end": 28.807,
+   "start": 8.181,
+   "end": 29.123,
    "words": [
     {
      "w": "Թվում",
-     "start": 7.12,
-     "end": 7.32
+     "start": 8.181,
+     "end": 8.401
     },
     {
      "w": "է՝",
-     "start": 7.36,
-     "end": 7.38
+     "start": 8.441,
+     "end": 8.461
     },
     {
      "w": "դեմքեր",
-     "start": 7.44,
-     "end": 7.78
+     "start": 8.561,
+     "end": 8.922
     },
     {
      "w": "լավ",
-     "start": 7.82,
-     "end": 7.98
+     "start": 9.002,
+     "end": 9.162
     },
     {
      "w": "ես",
-     "start": 8.02,
-     "end": 8.12
+     "start": 9.202,
+     "end": 9.302
     },
     {
      "w": "հիշում,",
-     "start": 8.14,
-     "end": 8.42
+     "start": 9.322,
+     "end": 9.602
     },
     {
      "w": "անուններ՝",
-     "start": 8.821,
-     "end": 9.261
+     "start": 9.743,
+     "end": 10.143
     },
     {
      "w": "վատ։",
-     "start": 9.341,
-     "end": 9.501
+     "start": 10.243,
+     "end": 10.403
     },
     {
      "w": "Բայց",
-     "start": 10.161,
-     "end": 10.341
+     "start": 10.884,
+     "end": 11.044
     },
     {
      "w": "հիշողությանդ",
-     "start": 10.381,
-     "end": 11.041
+     "start": 11.084,
+     "end": 11.665
     },
     {
      "w": "երկու",
-     "start": 11.081,
-     "end": 11.341
+     "start": 11.765,
+     "end": 12.065
     },
     {
      "w": "տարբեր",
-     "start": 11.381,
-     "end": 11.701
+     "start": 12.165,
+     "end": 12.506
     },
     {
      "w": "հարց",
-     "start": 11.741,
-     "end": 11.922
+     "start": 12.566,
+     "end": 12.766
     },
     {
      "w": "ես",
-     "start": 11.982,
-     "end": 12.062
+     "start": 12.826,
+     "end": 12.926
     },
     {
      "w": "տալիս։",
-     "start": 12.102,
-     "end": 12.382
+     "start": 12.966,
+     "end": 13.226
     },
     {
      "w": "Դեմքը",
-     "start": 12.762,
-     "end": 13.042
+     "start": 13.667,
+     "end": 13.947
     },
     {
      "w": "քո",
-     "start": 13.102,
-     "end": 13.182
+     "start": 14.007,
+     "end": 14.087
     },
     {
      "w": "առջև",
-     "start": 13.302,
-     "end": 13.662
+     "start": 14.147,
+     "end": 14.428
     },
     {
      "w": "է,",
-     "start": 13.702,
-     "end": 13.722
+     "start": 14.488,
+     "end": 14.508
     },
     {
      "w": "ու",
-     "start": 14.142,
-     "end": 14.162
+     "start": 14.908,
+     "end": 14.928
     },
     {
      "w": "հարցը",
-     "start": 14.242,
-     "end": 14.562
+     "start": 15.008,
+     "end": 15.309
     },
     {
      "w": "հեշտ",
-     "start": 14.602,
-     "end": 14.822
+     "start": 15.349,
+     "end": 15.549
     },
     {
      "w": "է՝",
-     "start": 14.883,
-     "end": 14.903
+     "start": 15.609,
+     "end": 15.629
     },
     {
      "w": "տեսե՞լ",
-     "start": 15.183,
-     "end": 15.523
+     "start": 15.929,
+     "end": 16.25
     },
     {
      "w": "եմ",
-     "start": 15.543,
-     "end": 15.623
+     "start": 16.29,
+     "end": 16.39
     },
     {
-     "w": "սրան։",
-     "start": 15.703,
-     "end": 15.943
+     "w": "էս",
+     "start": 16.43,
+     "end": 16.53
+    },
+    {
+     "w": "մարդուն։",
+     "start": 16.61,
+     "end": 16.99
     },
     {
      "w": "Իսկ",
-     "start": 16.603,
-     "end": 16.783
+     "start": 17.631,
+     "end": 17.771
     },
     {
      "w": "անունը",
-     "start": 16.843,
-     "end": 17.083
+     "start": 17.851,
+     "end": 18.111
     },
     {
      "w": "պիտի",
-     "start": 17.103,
-     "end": 17.303
+     "start": 18.172,
+     "end": 18.372
     },
     {
      "w": "ինքդ",
-     "start": 17.523,
-     "end": 17.863
+     "start": 18.592,
+     "end": 18.852
     },
     {
      "w": "գտնես՝",
-     "start": 17.943,
-     "end": 18.304
+     "start": 18.912,
+     "end": 19.233
     },
     {
      "w": "ունենալով",
-     "start": 18.584,
-     "end": 19.024
+     "start": 19.293,
+     "end": 19.713
     },
     {
      "w": "միայն",
-     "start": 19.104,
-     "end": 19.444
+     "start": 19.773,
+     "end": 20.094
     },
     {
      "w": "դեմքը։",
-     "start": 19.524,
-     "end": 19.864
+     "start": 20.154,
+     "end": 20.474
     },
     {
      "w": "Դին",
-     "start": 20.964,
-     "end": 21.125
+     "start": 21.695,
+     "end": 21.835
     },
     {
      "w": "Բըրնեթը",
-     "start": 21.205,
-     "end": 21.565
+     "start": 21.895,
+     "end": 22.296
     },
     {
      "w": "դա",
-     "start": 21.625,
-     "end": 21.705
+     "start": 22.356,
+     "end": 22.436
     },
     {
      "w": "համեմատում",
-     "start": 21.765,
-     "end": 22.225
+     "start": 22.496,
+     "end": 22.957
     },
     {
      "w": "է",
-     "start": 22.265,
-     "end": 22.285
+     "start": 22.977,
+     "end": 22.997
     },
     {
      "w": "համակարգչի",
-     "start": 22.565,
-     "end": 23.125
+     "start": 23.057,
+     "end": 23.597
     },
     {
      "w": "հաղորդագրության",
-     "start": 23.185,
-     "end": 23.905
+     "start": 23.657,
+     "end": 24.398
     },
     {
      "w": "հետ՝",
-     "start": 23.945,
-     "end": 24.065
+     "start": 24.438,
+     "end": 24.558
     },
     {
      "w": "«Այս",
-     "start": 24.486,
-     "end": 24.646
+     "start": 25.059,
+     "end": 25.199
     },
     {
      "w": "ֆայլն",
-     "start": 24.766,
-     "end": 25.066
+     "start": 25.279,
+     "end": 25.539
     },
     {
      "w": "արդեն",
-     "start": 25.126,
-     "end": 25.406
+     "start": 25.579,
+     "end": 25.88
     },
     {
      "w": "գոյություն",
-     "start": 25.466,
-     "end": 25.906
+     "start": 25.92,
+     "end": 26.3
     },
     {
      "w": "ունի»։",
-     "start": 26.046,
-     "end": 26.206
+     "start": 26.34,
+     "end": 26.48
     },
     {
      "w": "Իսկ",
-     "start": 26.746,
-     "end": 26.886
+     "start": 27.341,
+     "end": 27.481
     },
     {
      "w": "թե",
-     "start": 26.926,
-     "end": 26.986
+     "start": 27.521,
+     "end": 27.581
     },
     {
      "w": "ինչ",
-     "start": 27.146,
-     "end": 27.307
+     "start": 27.621,
+     "end": 27.742
     },
     {
      "w": "կա",
-     "start": 27.367,
-     "end": 27.427
+     "start": 27.782,
+     "end": 27.862
     },
     {
      "w": "ֆայլում,",
-     "start": 27.547,
-     "end": 27.887
+     "start": 27.942,
+     "end": 28.302
     },
     {
      "w": "չի",
-     "start": 28.267,
-     "end": 28.367
+     "start": 28.582,
+     "end": 28.703
     },
     {
      "w": "ասում։",
-     "start": 28.447,
-     "end": 28.687
+     "start": 28.783,
+     "end": 29.043
     }
    ],
    "pages": [
     {
      "text": "Թվում է՝ դեմքեր լավ ես հիշում,",
-     "start": 7.12,
-     "end": 8.42,
+     "start": 8.181,
+     "end": 9.602,
      "words": [
       {
        "w": "Թվում",
-       "start": 7.12,
-       "end": 7.32
+       "start": 8.181,
+       "end": 8.401
       },
       {
        "w": "է՝",
-       "start": 7.36,
-       "end": 7.38
+       "start": 8.441,
+       "end": 8.461
       },
       {
        "w": "դեմքեր",
-       "start": 7.44,
-       "end": 7.78
+       "start": 8.561,
+       "end": 8.922
       },
       {
        "w": "լավ",
-       "start": 7.82,
-       "end": 7.98
+       "start": 9.002,
+       "end": 9.162
       },
       {
        "w": "ես",
-       "start": 8.02,
-       "end": 8.12
+       "start": 9.202,
+       "end": 9.302
       },
       {
        "w": "հիշում,",
-       "start": 8.14,
-       "end": 8.42
+       "start": 9.322,
+       "end": 9.602
       }
      ],
      "size": 80
     },
     {
      "text": "անուններ՝ վատ։",
-     "start": 8.821,
-     "end": 9.501,
+     "start": 9.743,
+     "end": 10.403,
      "words": [
       {
        "w": "անուններ՝",
-       "start": 8.821,
-       "end": 9.261
+       "start": 9.743,
+       "end": 10.143
       },
       {
        "w": "վատ։",
-       "start": 9.341,
-       "end": 9.501
+       "start": 10.243,
+       "end": 10.403
       }
      ],
      "size": 80
     },
     {
      "text": "Բայց հիշողությանդ",
-     "start": 10.161,
-     "end": 11.041,
+     "start": 10.884,
+     "end": 11.665,
      "words": [
       {
        "w": "Բայց",
-       "start": 10.161,
-       "end": 10.341
+       "start": 10.884,
+       "end": 11.044
       },
       {
        "w": "հիշողությանդ",
-       "start": 10.381,
-       "end": 11.041
+       "start": 11.084,
+       "end": 11.665
       }
      ],
      "size": 80
     },
     {
      "text": "երկու տարբեր հարց ես",
-     "start": 11.081,
-     "end": 12.062,
+     "start": 11.765,
+     "end": 12.926,
      "words": [
       {
        "w": "երկու",
-       "start": 11.081,
-       "end": 11.341
+       "start": 11.765,
+       "end": 12.065
       },
       {
        "w": "տարբեր",
-       "start": 11.381,
-       "end": 11.701
+       "start": 12.165,
+       "end": 12.506
       },
       {
        "w": "հարց",
-       "start": 11.741,
-       "end": 11.922
+       "start": 12.566,
+       "end": 12.766
       },
       {
        "w": "ես",
-       "start": 11.982,
-       "end": 12.062
+       "start": 12.826,
+       "end": 12.926
       }
      ],
      "size": 80
     },
     {
      "text": "տալիս։",
-     "start": 12.102,
-     "end": 12.382,
+     "start": 12.966,
+     "end": 13.226,
      "words": [
       {
        "w": "տալիս։",
-       "start": 12.102,
-       "end": 12.382
+       "start": 12.966,
+       "end": 13.226
       }
      ],
      "size": 80
     },
     {
      "text": "Դեմքը քո առջև է,",
-     "start": 12.762,
-     "end": 13.722,
+     "start": 13.667,
+     "end": 14.508,
      "words": [
       {
        "w": "Դեմքը",
-       "start": 12.762,
-       "end": 13.042
+       "start": 13.667,
+       "end": 13.947
       },
       {
        "w": "քո",
-       "start": 13.102,
-       "end": 13.182
+       "start": 14.007,
+       "end": 14.087
       },
       {
        "w": "առջև",
-       "start": 13.302,
-       "end": 13.662
+       "start": 14.147,
+       "end": 14.428
       },
       {
        "w": "է,",
-       "start": 13.702,
-       "end": 13.722
+       "start": 14.488,
+       "end": 14.508
       }
      ],
      "size": 80
     },
     {
      "text": "ու հարցը հեշտ է՝",
-     "start": 14.142,
-     "end": 14.903,
+     "start": 14.908,
+     "end": 15.629,
      "words": [
       {
        "w": "ու",
-       "start": 14.142,
-       "end": 14.162
+       "start": 14.908,
+       "end": 14.928
       },
       {
        "w": "հարցը",
-       "start": 14.242,
-       "end": 14.562
+       "start": 15.008,
+       "end": 15.309
       },
       {
        "w": "հեշտ",
-       "start": 14.602,
-       "end": 14.822
+       "start": 15.349,
+       "end": 15.549
       },
       {
        "w": "է՝",
-       "start": 14.883,
-       "end": 14.903
+       "start": 15.609,
+       "end": 15.629
       }
      ],
      "size": 80
     },
     {
-     "text": "տեսե՞լ եմ սրան։",
-     "start": 15.183,
-     "end": 15.943,
+     "text": "տեսե՞լ եմ էս մարդուն։",
+     "start": 15.929,
+     "end": 16.99,
      "words": [
       {
        "w": "տեսե՞լ",
-       "start": 15.183,
-       "end": 15.523
+       "start": 15.929,
+       "end": 16.25
       },
       {
        "w": "եմ",
-       "start": 15.543,
-       "end": 15.623
+       "start": 16.29,
+       "end": 16.39
       },
       {
-       "w": "սրան։",
-       "start": 15.703,
-       "end": 15.943
+       "w": "էս",
+       "start": 16.43,
+       "end": 16.53
+      },
+      {
+       "w": "մարդուն։",
+       "start": 16.61,
+       "end": 16.99
       }
      ],
      "size": 80
     },
     {
      "text": "Իսկ անունը պիտի ինքդ",
-     "start": 16.603,
-     "end": 17.863,
+     "start": 17.631,
+     "end": 18.852,
      "words": [
       {
        "w": "Իսկ",
-       "start": 16.603,
-       "end": 16.783
+       "start": 17.631,
+       "end": 17.771
       },
       {
        "w": "անունը",
-       "start": 16.843,
-       "end": 17.083
+       "start": 17.851,
+       "end": 18.111
       },
       {
        "w": "պիտի",
-       "start": 17.103,
-       "end": 17.303
+       "start": 18.172,
+       "end": 18.372
       },
       {
        "w": "ինքդ",
-       "start": 17.523,
-       "end": 17.863
+       "start": 18.592,
+       "end": 18.852
       }
      ],
      "size": 80
     },
     {
      "text": "գտնես՝ ունենալով միայն",
-     "start": 17.943,
-     "end": 19.444,
+     "start": 18.912,
+     "end": 20.094,
      "words": [
       {
        "w": "գտնես՝",
-       "start": 17.943,
-       "end": 18.304
+       "start": 18.912,
+       "end": 19.233
       },
       {
        "w": "ունենալով",
-       "start": 18.584,
-       "end": 19.024
+       "start": 19.293,
+       "end": 19.713
       },
       {
        "w": "միայն",
-       "start": 19.104,
-       "end": 19.444
+       "start": 19.773,
+       "end": 20.094
       }
      ],
      "size": 80
     },
     {
      "text": "դեմքը։",
-     "start": 19.524,
-     "end": 19.864,
+     "start": 20.154,
+     "end": 20.474,
      "words": [
       {
        "w": "դեմքը։",
-       "start": 19.524,
-       "end": 19.864
+       "start": 20.154,
+       "end": 20.474
       }
      ],
      "size": 80
     },
     {
      "text": "Դին Բըրնեթը դա",
-     "start": 20.964,
-     "end": 21.705,
+     "start": 21.695,
+     "end": 22.436,
      "words": [
       {
        "w": "Դին",
-       "start": 20.964,
-       "end": 21.125
+       "start": 21.695,
+       "end": 21.835
       },
       {
        "w": "Բըրնեթը",
-       "start": 21.205,
-       "end": 21.565
+       "start": 21.895,
+       "end": 22.296
       },
       {
        "w": "դա",
-       "start": 21.625,
-       "end": 21.705
+       "start": 22.356,
+       "end": 22.436
       }
      ],
      "size": 80
     },
     {
      "text": "համեմատում է համակարգչի",
-     "start": 21.765,
-     "end": 23.125,
+     "start": 22.496,
+     "end": 23.597,
      "words": [
       {
        "w": "համեմատում",
-       "start": 21.765,
-       "end": 22.225
+       "start": 22.496,
+       "end": 22.957
       },
       {
        "w": "է",
-       "start": 22.265,
-       "end": 22.285
+       "start": 22.977,
+       "end": 22.997
       },
       {
        "w": "համակարգչի",
-       "start": 22.565,
-       "end": 23.125
+       "start": 23.057,
+       "end": 23.597
       }
      ],
      "size": 80
     },
     {
      "text": "հաղորդագրության",
-     "start": 23.185,
-     "end": 23.905,
+     "start": 23.657,
+     "end": 24.398,
      "words": [
       {
        "w": "հաղորդագրության",
-       "start": 23.185,
-       "end": 23.905
+       "start": 23.657,
+       "end": 24.398
       }
      ],
      "size": 70
     },
     {
      "text": "հետ՝ «Այս ֆայլն արդեն",
-     "start": 23.945,
-     "end": 25.406,
+     "start": 24.438,
+     "end": 25.88,
      "words": [
       {
        "w": "հետ՝",
-       "start": 23.945,
-       "end": 24.065
+       "start": 24.438,
+       "end": 24.558
       },
       {
        "w": "«Այս",
-       "start": 24.486,
-       "end": 24.646
+       "start": 25.059,
+       "end": 25.199
       },
       {
        "w": "ֆայլն",
-       "start": 24.766,
-       "end": 25.066
+       "start": 25.279,
+       "end": 25.539
       },
       {
        "w": "արդեն",
-       "start": 25.126,
-       "end": 25.406
+       "start": 25.579,
+       "end": 25.88
       }
      ],
      "size": 80
     },
     {
      "text": "գոյություն ունի»։",
-     "start": 25.466,
-     "end": 26.206,
+     "start": 25.92,
+     "end": 26.48,
      "words": [
       {
        "w": "գոյություն",
-       "start": 25.466,
-       "end": 25.906
+       "start": 25.92,
+       "end": 26.3
       },
       {
        "w": "ունի»։",
-       "start": 26.046,
-       "end": 26.206
+       "start": 26.34,
+       "end": 26.48
       }
      ],
      "size": 80
     },
     {
      "text": "Իսկ թե ինչ կա",
-     "start": 26.746,
-     "end": 27.427,
+     "start": 27.341,
+     "end": 27.862,
      "words": [
       {
        "w": "Իսկ",
-       "start": 26.746,
-       "end": 26.886
+       "start": 27.341,
+       "end": 27.481
       },
       {
        "w": "թե",
-       "start": 26.926,
-       "end": 26.986
+       "start": 27.521,
+       "end": 27.581
       },
       {
        "w": "ինչ",
-       "start": 27.146,
-       "end": 27.307
+       "start": 27.621,
+       "end": 27.742
       },
       {
        "w": "կա",
-       "start": 27.367,
-       "end": 27.427
+       "start": 27.782,
+       "end": 27.862
       }
      ],
      "size": 80
     },
     {
      "text": "ֆայլում, չի ասում։",
-     "start": 27.547,
-     "end": 28.687,
+     "start": 27.942,
+     "end": 29.043,
      "words": [
       {
        "w": "ֆայլում,",
-       "start": 27.547,
-       "end": 27.887
+       "start": 27.942,
+       "end": 28.302
       },
       {
        "w": "չի",
-       "start": 28.267,
-       "end": 28.367
+       "start": 28.582,
+       "end": 28.703
       },
       {
        "w": "ասում։",
-       "start": 28.447,
-       "end": 28.687
+       "start": 28.783,
+       "end": 29.043
       }
      ],
      "size": 80
@@ -888,671 +908,633 @@
   },
   {
    "key": "fair_test",
-   "text": "Բրիտանացի հոգեբանները մի փոքր փորձում հավասարեցրին հարցը։ 24 մարդ սովորեց 40 անծանոթ դեմք՝ իրենց անուններով, իսկ հետո և՛ դեմքերի, և՛ անունների մասին նույն հարցը ստացավ՝ տեսե՞լ ես սա, թե՞ ոչ։ Նույն լուսանկարով դեմքերի դեպքում ճիշտ պատասխանները 73 տոկոս էին, նույն ձևով գրված անունների դեպքում՝ 85 տոկոս։ Այս փորձում անունները հաղթեցին։",
+   "text": "Բրիտանացի հոգեբանները մի փոքր փորձում հավասարեցրին հարցը։ 24 մարդ սովորեց 40 անծանոթ դեմք՝ իրենց անուններով, իսկ հետո և՛ դեմքերի, և՛ անունների մասին նույն հարցը ստացավ՝ ծանո՞թ է, թե՞ ոչ։ Նույն լուսանկարով դեմքերի դեպքում ճիշտ պատասխանները 73 տոկոս էին, նույն անունների դեպքում՝ 85 տոկոս։ Այս փորձում անունները հաղթեցին։",
    "screen_small": "Burton, Jenkins & Robertson, 2019 · փորձ 1՝ 24 մարդ",
    "visual": "First frame: the dialog window with its dead button. On «հավասարեցրին հարցը» the camera pulls back out of the head (0.25 -> 1, sfx whoosh mid) into a laboratory: a participant (Person, casual, about 380 px, seen from the side, x 200) sits at a desk with a monitor (x 420-900, y 480-860); over the monitor a small pair of scales tips level and a counter «24 մարդ» sits in the corner. Source line at y 352. On «40 անծանոթ դեմք» cards flick across the monitor one after another, each a Head on the left and a yellow name strip on the right (the strips carry only grey lines, no real names), while a second counter runs 1 -> 40 with the label «40 դեմք՝ անուններով». On «նույն հարցը» the monitor splits into two columns: left a single face, right a single name strip, and over both the same question card «տեսե՞լ ես» with two buttons drawn as a check and a cross. The participant taps; cards stream down both columns, some seen before and some new, each getting a check or a cross. A heading writes in over the chart area: «ճիշտ պատասխաններ «տեսե՞լ ես» հարցին». On «73 տոկոս» a bar grows upward beside the left column (grey-teal fill, x 470-600, baseline y 1080) while its number ticks up and stops at «73%» (64 px) with the label «դեմքեր՝ նույն լուսանկարը». On «85 տոկոս» a second bar grows beside the right column (yellow fill, x 720-850), passes the first one's height and stops at «85%» with the label «անուններ՝ նույն գրությունը» (sfx chime as it lands, ringing into the pause). On «Այս փորձում» a thin dashed line runs from the top of the faces bar across to the names bar, showing the gap, and a small line of text writes in under the two bars with the experiment's other condition: «ուրիշ լուսանկարով՝ 64%, այլ գրությամբ՝ 83%». The participant looks from one bar to the other, face 'surprised'. In the 1 s pause the two labelled bars and the small line hold.",
    "pause_after": 1,
-   "start": 28.927,
-   "end": 51.615,
+   "start": 29.243,
+   "end": 53.864,
    "words": [
     {
      "w": "Բրիտանացի",
-     "start": 28.987,
-     "end": 29.507
+     "start": 29.263,
+     "end": 29.803
     },
     {
      "w": "հոգեբանները",
-     "start": 29.547,
-     "end": 30.127
+     "start": 29.884,
+     "end": 30.484
     },
     {
      "w": "մի",
-     "start": 30.187,
-     "end": 30.247
+     "start": 30.604,
+     "end": 30.664
     },
     {
      "w": "փոքր",
-     "start": 30.327,
-     "end": 30.608
+     "start": 30.764,
+     "end": 31.065
     },
     {
      "w": "փորձում",
-     "start": 30.668,
-     "end": 31.028
+     "start": 31.125,
+     "end": 31.485
     },
     {
      "w": "հավասարեցրին",
-     "start": 31.088,
-     "end": 31.828
+     "start": 31.605,
+     "end": 32.406
     },
     {
      "w": "հարցը։",
-     "start": 31.848,
-     "end": 32.148
+     "start": 32.446,
+     "end": 32.746
     },
     {
      "w": "24",
-     "start": 32.728,
-     "end": 33.168
+     "start": 33.727,
+     "end": 34.207
     },
     {
      "w": "մարդ",
-     "start": 33.229,
-     "end": 33.389
+     "start": 34.287,
+     "end": 34.487
     },
     {
      "w": "սովորեց",
-     "start": 33.409,
-     "end": 33.769
+     "start": 34.548,
+     "end": 34.928
     },
     {
      "w": "40",
-     "start": 33.849,
-     "end": 34.389
+     "start": 35.008,
+     "end": 35.488
     },
     {
      "w": "անծանոթ",
-     "start": 34.529,
-     "end": 34.969
+     "start": 35.628,
+     "end": 36.069
     },
     {
      "w": "դեմք՝",
-     "start": 35.069,
-     "end": 35.309
+     "start": 36.129,
+     "end": 36.369
     },
     {
      "w": "իրենց",
-     "start": 35.409,
-     "end": 35.629
+     "start": 36.649,
+     "end": 36.91
     },
     {
      "w": "անուններով,",
-     "start": 35.749,
-     "end": 36.23
-    },
-    {
-     "w": "իսկ",
-     "start": 36.73,
-     "end": 36.85
-    },
-    {
-     "w": "հետո",
-     "start": 36.89,
-     "end": 37.05
-    },
-    {
-     "w": "և՛",
-     "start": 37.35,
+     "start": 36.99,
      "end": 37.47
     },
     {
-     "w": "դեմքերի,",
-     "start": 37.51,
-     "end": 37.91
+     "w": "իսկ",
+     "start": 38.051,
+     "end": 38.171
+    },
+    {
+     "w": "հետո",
+     "start": 38.211,
+     "end": 38.371
     },
     {
      "w": "և՛",
-     "start": 38.05,
-     "end": 38.15
+     "start": 38.571,
+     "end": 38.651
+    },
+    {
+     "w": "դեմքերի,",
+     "start": 38.691,
+     "end": 39.111
+    },
+    {
+     "w": "և՛",
+     "start": 39.332,
+     "end": 39.412
     },
     {
      "w": "անունների",
-     "start": 38.25,
-     "end": 38.67
+     "start": 39.552,
+     "end": 39.992
     },
     {
      "w": "մասին",
-     "start": 38.71,
-     "end": 39.011
+     "start": 40.052,
+     "end": 40.352
     },
     {
      "w": "նույն",
-     "start": 39.071,
-     "end": 39.251
+     "start": 40.673,
+     "end": 40.873
     },
     {
      "w": "հարցը",
-     "start": 39.271,
-     "end": 39.551
+     "start": 40.913,
+     "end": 41.213
     },
     {
      "w": "ստացավ՝",
-     "start": 39.591,
-     "end": 39.971
+     "start": 41.253,
+     "end": 41.654
     },
     {
-     "w": "տեսե՞լ",
-     "start": 40.351,
-     "end": 40.691
+     "w": "ծանո՞թ",
+     "start": 41.934,
+     "end": 42.274
     },
     {
-     "w": "ես",
-     "start": 40.711,
-     "end": 40.811
-    },
-    {
-     "w": "սա,",
-     "start": 40.871,
-     "end": 40.971
+     "w": "է,",
+     "start": 42.334,
+     "end": 42.354
     },
     {
      "w": "թե՞",
-     "start": 41.111,
-     "end": 41.211
+     "start": 42.574,
+     "end": 42.674
     },
     {
      "w": "ոչ։",
-     "start": 41.251,
-     "end": 41.431
+     "start": 42.714,
+     "end": 42.895
     },
     {
      "w": "Նույն",
-     "start": 42.092,
-     "end": 42.272
+     "start": 43.855,
+     "end": 44.036
     },
     {
      "w": "լուսանկարով",
-     "start": 42.312,
-     "end": 42.892
+     "start": 44.076,
+     "end": 44.676
     },
     {
      "w": "դեմքերի",
-     "start": 42.932,
-     "end": 43.292
+     "start": 44.716,
+     "end": 45.137
     },
     {
      "w": "դեպքում",
-     "start": 43.332,
-     "end": 43.652
+     "start": 45.177,
+     "end": 45.557
     },
     {
      "w": "ճիշտ",
-     "start": 43.712,
-     "end": 43.972
+     "start": 45.717,
+     "end": 45.977
     },
     {
      "w": "պատասխանները",
-     "start": 44.012,
-     "end": 44.633
+     "start": 46.017,
+     "end": 46.718
     },
     {
      "w": "73",
-     "start": 44.733,
-     "end": 45.433
+     "start": 46.938,
+     "end": 47.679
     },
     {
      "w": "տոկոս",
-     "start": 45.473,
-     "end": 45.773
+     "start": 47.739,
+     "end": 48.019
     },
     {
      "w": "էին,",
-     "start": 45.833,
-     "end": 45.973
+     "start": 48.079,
+     "end": 48.239
     },
     {
      "w": "նույն",
-     "start": 46.433,
-     "end": 46.653
-    },
-    {
-     "w": "ձևով",
-     "start": 46.673,
-     "end": 46.973
-    },
-    {
-     "w": "գրված",
-     "start": 47.013,
-     "end": 47.353
+     "start": 48.76,
+     "end": 48.96
     },
     {
      "w": "անունների",
-     "start": 47.474,
-     "end": 47.914
+     "start": 49.12,
+     "end": 49.58
     },
     {
      "w": "դեպքում՝",
-     "start": 47.954,
-     "end": 48.294
+     "start": 49.62,
+     "end": 49.961
     },
     {
      "w": "85",
-     "start": 48.594,
-     "end": 49.074
+     "start": 50.321,
+     "end": 50.801
     },
     {
      "w": "տոկոս։",
-     "start": 49.114,
-     "end": 49.414
+     "start": 50.841,
+     "end": 51.142
     },
     {
      "w": "Այս",
-     "start": 49.774,
-     "end": 49.914
+     "start": 51.802,
+     "end": 51.962
     },
     {
      "w": "փորձում",
-     "start": 49.954,
-     "end": 50.335
+     "start": 52.022,
+     "end": 52.403
     },
     {
      "w": "անունները",
-     "start": 50.595,
-     "end": 51.015
+     "start": 52.643,
+     "end": 53.123
     },
     {
      "w": "հաղթեցին։",
-     "start": 51.035,
-     "end": 51.535
+     "start": 53.203,
+     "end": 53.744
     }
    ],
    "pages": [
     {
      "text": "Բրիտանացի հոգեբանները մի",
-     "start": 28.987,
-     "end": 30.247,
+     "start": 29.263,
+     "end": 30.664,
      "words": [
       {
        "w": "Բրիտանացի",
-       "start": 28.987,
-       "end": 29.507
+       "start": 29.263,
+       "end": 29.803
       },
       {
        "w": "հոգեբանները",
-       "start": 29.547,
-       "end": 30.127
+       "start": 29.884,
+       "end": 30.484
       },
       {
        "w": "մի",
-       "start": 30.187,
-       "end": 30.247
+       "start": 30.604,
+       "end": 30.664
       }
      ],
      "size": 80
     },
     {
      "text": "փոքր փորձում հավասարեցրին",
-     "start": 30.327,
-     "end": 31.828,
+     "start": 30.764,
+     "end": 32.406,
      "words": [
       {
        "w": "փոքր",
-       "start": 30.327,
-       "end": 30.608
+       "start": 30.764,
+       "end": 31.065
       },
       {
        "w": "փորձում",
-       "start": 30.668,
-       "end": 31.028
+       "start": 31.125,
+       "end": 31.485
       },
       {
        "w": "հավասարեցրին",
-       "start": 31.088,
-       "end": 31.828
+       "start": 31.605,
+       "end": 32.406
       }
      ],
      "size": 80
     },
     {
      "text": "հարցը։",
-     "start": 31.848,
-     "end": 32.148,
+     "start": 32.446,
+     "end": 32.746,
      "words": [
       {
        "w": "հարցը։",
-       "start": 31.848,
-       "end": 32.148
+       "start": 32.446,
+       "end": 32.746
       }
      ],
      "size": 80
     },
     {
      "text": "24 մարդ սովորեց 40",
-     "start": 32.728,
-     "end": 34.389,
+     "start": 33.727,
+     "end": 35.488,
      "words": [
       {
        "w": "24",
-       "start": 32.728,
-       "end": 33.168
+       "start": 33.727,
+       "end": 34.207
       },
       {
        "w": "մարդ",
-       "start": 33.229,
-       "end": 33.389
+       "start": 34.287,
+       "end": 34.487
       },
       {
        "w": "սովորեց",
-       "start": 33.409,
-       "end": 33.769
+       "start": 34.548,
+       "end": 34.928
       },
       {
        "w": "40",
-       "start": 33.849,
-       "end": 34.389
+       "start": 35.008,
+       "end": 35.488
       }
      ],
      "size": 80
     },
     {
      "text": "անծանոթ դեմք՝",
-     "start": 34.529,
-     "end": 35.309,
+     "start": 35.628,
+     "end": 36.369,
      "words": [
       {
        "w": "անծանոթ",
-       "start": 34.529,
-       "end": 34.969
+       "start": 35.628,
+       "end": 36.069
       },
       {
        "w": "դեմք՝",
-       "start": 35.069,
-       "end": 35.309
+       "start": 36.129,
+       "end": 36.369
       }
      ],
      "size": 80
     },
     {
      "text": "իրենց անուններով,",
-     "start": 35.409,
-     "end": 36.23,
+     "start": 36.649,
+     "end": 37.47,
      "words": [
       {
        "w": "իրենց",
-       "start": 35.409,
-       "end": 35.629
+       "start": 36.649,
+       "end": 36.91
       },
       {
        "w": "անուններով,",
-       "start": 35.749,
-       "end": 36.23
+       "start": 36.99,
+       "end": 37.47
       }
      ],
      "size": 80
     },
     {
      "text": "իսկ հետո և՛ դեմքերի,",
-     "start": 36.73,
-     "end": 37.91,
+     "start": 38.051,
+     "end": 39.111,
      "words": [
       {
        "w": "իսկ",
-       "start": 36.73,
-       "end": 36.85
+       "start": 38.051,
+       "end": 38.171
       },
       {
        "w": "հետո",
-       "start": 36.89,
-       "end": 37.05
+       "start": 38.211,
+       "end": 38.371
       },
       {
        "w": "և՛",
-       "start": 37.35,
-       "end": 37.47
+       "start": 38.571,
+       "end": 38.651
       },
       {
        "w": "դեմքերի,",
-       "start": 37.51,
-       "end": 37.91
+       "start": 38.691,
+       "end": 39.111
       }
      ],
      "size": 80
     },
     {
      "text": "և՛ անունների մասին նույն",
-     "start": 38.05,
-     "end": 39.251,
+     "start": 39.332,
+     "end": 40.873,
      "words": [
       {
        "w": "և՛",
-       "start": 38.05,
-       "end": 38.15
+       "start": 39.332,
+       "end": 39.412
       },
       {
        "w": "անունների",
-       "start": 38.25,
-       "end": 38.67
+       "start": 39.552,
+       "end": 39.992
       },
       {
        "w": "մասին",
-       "start": 38.71,
-       "end": 39.011
+       "start": 40.052,
+       "end": 40.352
       },
       {
        "w": "նույն",
-       "start": 39.071,
-       "end": 39.251
+       "start": 40.673,
+       "end": 40.873
       }
      ],
      "size": 80
     },
     {
      "text": "հարցը ստացավ՝",
-     "start": 39.271,
-     "end": 39.971,
+     "start": 40.913,
+     "end": 41.654,
      "words": [
       {
        "w": "հարցը",
-       "start": 39.271,
-       "end": 39.551
+       "start": 40.913,
+       "end": 41.213
       },
       {
        "w": "ստացավ՝",
-       "start": 39.591,
-       "end": 39.971
+       "start": 41.253,
+       "end": 41.654
       }
      ],
      "size": 80
     },
     {
-     "text": "տեսե՞լ ես սա,",
-     "start": 40.351,
-     "end": 40.971,
+     "text": "ծանո՞թ է,",
+     "start": 41.934,
+     "end": 42.354,
      "words": [
       {
-       "w": "տեսե՞լ",
-       "start": 40.351,
-       "end": 40.691
+       "w": "ծանո՞թ",
+       "start": 41.934,
+       "end": 42.274
       },
       {
-       "w": "ես",
-       "start": 40.711,
-       "end": 40.811
-      },
-      {
-       "w": "սա,",
-       "start": 40.871,
-       "end": 40.971
+       "w": "է,",
+       "start": 42.334,
+       "end": 42.354
       }
      ],
      "size": 80
     },
     {
      "text": "թե՞ ոչ։",
-     "start": 41.111,
-     "end": 41.431,
+     "start": 42.574,
+     "end": 42.895,
      "words": [
       {
        "w": "թե՞",
-       "start": 41.111,
-       "end": 41.211
+       "start": 42.574,
+       "end": 42.674
       },
       {
        "w": "ոչ։",
-       "start": 41.251,
-       "end": 41.431
+       "start": 42.714,
+       "end": 42.895
       }
      ],
      "size": 80
     },
     {
      "text": "Նույն լուսանկարով",
-     "start": 42.092,
-     "end": 42.892,
+     "start": 43.855,
+     "end": 44.676,
      "words": [
       {
        "w": "Նույն",
-       "start": 42.092,
-       "end": 42.272
+       "start": 43.855,
+       "end": 44.036
       },
       {
        "w": "լուսանկարով",
-       "start": 42.312,
-       "end": 42.892
+       "start": 44.076,
+       "end": 44.676
       }
      ],
      "size": 80
     },
     {
      "text": "դեմքերի դեպքում ճիշտ",
-     "start": 42.932,
-     "end": 43.972,
+     "start": 44.716,
+     "end": 45.977,
      "words": [
       {
        "w": "դեմքերի",
-       "start": 42.932,
-       "end": 43.292
+       "start": 44.716,
+       "end": 45.137
       },
       {
        "w": "դեպքում",
-       "start": 43.332,
-       "end": 43.652
+       "start": 45.177,
+       "end": 45.557
       },
       {
        "w": "ճիշտ",
-       "start": 43.712,
-       "end": 43.972
+       "start": 45.717,
+       "end": 45.977
       }
      ],
      "size": 80
     },
     {
      "text": "պատասխանները",
-     "start": 44.012,
-     "end": 44.633,
+     "start": 46.017,
+     "end": 46.718,
      "words": [
       {
        "w": "պատասխանները",
-       "start": 44.012,
-       "end": 44.633
+       "start": 46.017,
+       "end": 46.718
       }
      ],
      "size": 74
     },
     {
      "text": "73 տոկոս էին,",
-     "start": 44.733,
-     "end": 45.973,
+     "start": 46.938,
+     "end": 48.239,
      "words": [
       {
        "w": "73",
-       "start": 44.733,
-       "end": 45.433
+       "start": 46.938,
+       "end": 47.679
       },
       {
        "w": "տոկոս",
-       "start": 45.473,
-       "end": 45.773
+       "start": 47.739,
+       "end": 48.019
       },
       {
        "w": "էին,",
-       "start": 45.833,
-       "end": 45.973
+       "start": 48.079,
+       "end": 48.239
       }
      ],
      "size": 80
     },
     {
-     "text": "նույն ձևով գրված",
-     "start": 46.433,
-     "end": 47.353,
+     "text": "նույն անունների դեպքում՝",
+     "start": 48.76,
+     "end": 49.961,
      "words": [
       {
        "w": "նույն",
-       "start": 46.433,
-       "end": 46.653
+       "start": 48.76,
+       "end": 48.96
       },
-      {
-       "w": "ձևով",
-       "start": 46.673,
-       "end": 46.973
-      },
-      {
-       "w": "գրված",
-       "start": 47.013,
-       "end": 47.353
-      }
-     ],
-     "size": 80
-    },
-    {
-     "text": "անունների դեպքում՝",
-     "start": 47.474,
-     "end": 48.294,
-     "words": [
       {
        "w": "անունների",
-       "start": 47.474,
-       "end": 47.914
+       "start": 49.12,
+       "end": 49.58
       },
       {
        "w": "դեպքում՝",
-       "start": 47.954,
-       "end": 48.294
+       "start": 49.62,
+       "end": 49.961
       }
      ],
      "size": 80
     },
     {
      "text": "85 տոկոս։",
-     "start": 48.594,
-     "end": 49.414,
+     "start": 50.321,
+     "end": 51.142,
      "words": [
       {
        "w": "85",
-       "start": 48.594,
-       "end": 49.074
+       "start": 50.321,
+       "end": 50.801
       },
       {
        "w": "տոկոս։",
-       "start": 49.114,
-       "end": 49.414
+       "start": 50.841,
+       "end": 51.142
       }
      ],
      "size": 80
     },
     {
      "text": "Այս փորձում անունները",
-     "start": 49.774,
-     "end": 51.015,
+     "start": 51.802,
+     "end": 53.123,
      "words": [
       {
        "w": "Այս",
-       "start": 49.774,
-       "end": 49.914
+       "start": 51.802,
+       "end": 51.962
       },
       {
        "w": "փորձում",
-       "start": 49.954,
-       "end": 50.335
+       "start": 52.022,
+       "end": 52.403
       },
       {
        "w": "անունները",
-       "start": 50.595,
-       "end": 51.015
+       "start": 52.643,
+       "end": 53.123
       }
      ],
      "size": 80
     },
     {
      "text": "հաղթեցին։",
-     "start": 51.035,
-     "end": 51.535,
+     "start": 53.203,
+     "end": 53.744,
      "words": [
       {
        "w": "հաղթեցին։",
-       "start": 51.035,
-       "end": 51.535
+       "start": 53.203,
+       "end": 53.744
       }
      ],
      "size": 80
@@ -1561,617 +1543,617 @@
   },
   {
    "key": "baker",
-   "text": "Բայց անունը գտնելն իսկապես դժվար է։ Մի դասական փորձում մարդիկ սովորում էին անծանոթ մարդկանց ազգանուններն ու մասնագիտությունները։ Նույն բառը փորձի մի տարբերակում ազգանուն էր՝ Բեյքեր, մյուսում մասնագիտություն՝ հացթուխ։ Անգլերեն դա նույն բառն է, մոտավորապես ինչպես հայերեն Դարբինյանն ու դարբինը։ Որպես մասնագիտություն այն շատ ավելի հեշտ էին հիշում։",
+   "text": "Բայց անունը հիշելն իսկապես դժվար է։ Մի դասական փորձում մարդիկ սովորում էին անծանոթ մարդկանց ազգանուններն ու մասնագիտությունները։ Նույն բառը փորձի մի տարբերակում ազգանուն էր՝ Բեյքեր, մյուսում մասնագիտություն՝ հացթուխ։ Անգլերեն դա նույն բառն է, մոտավորապես ինչպես հայերեն Դարբինյանն ու դարբինը։ Որպես մասնագիտություն այն շատ ավելի հեշտ էին հիշում։",
    "screen": "Baker / baker",
    "screen_small": "McWeeny, Young, Hay & Ellis, 1987 · 16 դեմք",
    "visual": "The showcase, part 1. First frame: the two bars. The bars sink away and the monitor's frame grows to fill the main zone, so we are now looking at the experiment's cards themselves. On «անծանոթ մարդկանց» one card stands in the centre (white, 360 x 460): a Head (200 px, neutral, no moustache: a stranger) with two empty label slots under it, one for a surname and one for an occupation; a small counter «16 դեմք» in the corner and the source line at y 352. On «փորձի մի տարբերակում» the frame splits down the middle into two versions of the experiment, each with its own participant seen from behind at the bottom (two different Persons, about 240 px, labels «տարբերակ 1» and «տարբերակ 2»): the same stranger's card appears in both halves (centres x 290 and x 790). On «ազգանուն էր՝ Բեյքեր» the card in the left version gets a yellow name badge «պարոն Բեյքեր» in its surname slot and the English word «Baker» appears small over it. On «մյուսում մասնագիտություն՝ հացթուխ» the card in the right version gets a teal strip «հացթուխ» in its occupation slot and the English word «baker» appears over it. No participant sees both. The screen line «Baker / baker» sits at y 185-340: the two English words drift to the middle and lie on top of each other, letter on letter, to show they are the same word (only the capital B blinks). On «Դարբինյանն ու դարբինը» a small footnote card slides in under the two halves with «Դարբինյան» and «դարբին» side by side and a tiny anvil between them (our Armenian parallel, 34 px). On «շատ ավելի հեշտ էին հիշում» both labels flip face down (the recall test) and two tally bars grow over the two halves, without numbers and with the tag «սխեմա»: a long teal one over the right half, label «ավելի հաճախ հիշեցին», a clearly shorter yellow one over the left half, label «ավելի հազվադեպ» (sfx ding on the long one). It is a difference between groups: neither bar is empty, neither is full. The abstract gives no numbers, so none are shown.",
-   "start": 52.735,
-   "end": 75.521,
+   "start": 54.984,
+   "end": 77.0,
    "words": [
     {
      "w": "Բայց",
-     "start": 52.795,
-     "end": 52.995
+     "start": 55.044,
+     "end": 55.284
     },
     {
      "w": "անունը",
-     "start": 53.195,
-     "end": 53.535
+     "start": 55.524,
+     "end": 55.865
     },
     {
-     "w": "գտնելն",
-     "start": 53.615,
-     "end": 54.055
+     "w": "հիշելն",
+     "start": 55.905,
+     "end": 56.325
     },
     {
      "w": "իսկապես",
-     "start": 54.095,
-     "end": 54.595
+     "start": 56.365,
+     "end": 56.865
     },
     {
      "w": "դժվար",
-     "start": 54.656,
-     "end": 55.036
+     "start": 56.925,
+     "end": 57.266
     },
     {
      "w": "է։",
-     "start": 55.096,
-     "end": 55.116
+     "start": 57.326,
+     "end": 57.346
     },
     {
      "w": "Մի",
-     "start": 55.556,
-     "end": 55.616
+     "start": 57.986,
+     "end": 58.046
     },
     {
      "w": "դասական",
-     "start": 55.716,
-     "end": 56.176
+     "start": 58.106,
+     "end": 58.547
     },
     {
      "w": "փորձում",
-     "start": 56.216,
-     "end": 56.596
+     "start": 58.607,
+     "end": 58.987
     },
     {
      "w": "մարդիկ",
-     "start": 56.656,
-     "end": 56.996
+     "start": 59.047,
+     "end": 59.387
     },
     {
      "w": "սովորում",
-     "start": 57.056,
-     "end": 57.416
+     "start": 59.447,
+     "end": 59.787
     },
     {
      "w": "էին",
-     "start": 57.456,
-     "end": 57.616
+     "start": 59.808,
+     "end": 59.948
     },
     {
      "w": "անծանոթ",
-     "start": 57.796,
-     "end": 58.236
+     "start": 60.108,
+     "end": 60.508
     },
     {
      "w": "մարդկանց",
-     "start": 58.296,
-     "end": 58.717
+     "start": 60.588,
+     "end": 60.968
     },
     {
      "w": "ազգանուններն",
-     "start": 58.797,
-     "end": 59.397
+     "start": 61.108,
+     "end": 61.729
     },
     {
      "w": "ու",
-     "start": 59.417,
-     "end": 59.437
+     "start": 61.749,
+     "end": 61.769
     },
     {
      "w": "մասնագիտությունները։",
-     "start": 59.497,
-     "end": 60.397
+     "start": 61.849,
+     "end": 62.77
     },
     {
      "w": "Նույն",
-     "start": 60.977,
-     "end": 61.197
+     "start": 63.47,
+     "end": 63.71
     },
     {
      "w": "բառը",
-     "start": 61.237,
-     "end": 61.457
+     "start": 63.79,
+     "end": 64.071
     },
     {
      "w": "փորձի",
-     "start": 61.517,
-     "end": 61.817
+     "start": 64.211,
+     "end": 64.511
     },
     {
      "w": "մի",
-     "start": 61.877,
-     "end": 61.937
+     "start": 64.591,
+     "end": 64.651
     },
     {
      "w": "տարբերակում",
-     "start": 61.997,
-     "end": 62.558
+     "start": 64.711,
+     "end": 65.251
     },
     {
      "w": "ազգանուն",
-     "start": 62.698,
-     "end": 63.178
+     "start": 65.372,
+     "end": 65.892
     },
     {
      "w": "էր՝",
-     "start": 63.198,
-     "end": 63.318
+     "start": 65.932,
+     "end": 66.052
     },
     {
      "w": "Բեյքեր,",
-     "start": 63.618,
-     "end": 64.058
+     "start": 66.312,
+     "end": 66.753
     },
     {
      "w": "մյուսում",
-     "start": 64.318,
-     "end": 64.658
+     "start": 67.133,
+     "end": 67.453
     },
     {
      "w": "մասնագիտություն՝",
-     "start": 64.858,
-     "end": 65.598
+     "start": 67.593,
+     "end": 68.294
     },
     {
      "w": "հացթուխ։",
-     "start": 65.818,
-     "end": 66.299
+     "start": 68.454,
+     "end": 68.914
     },
     {
      "w": "Անգլերեն",
-     "start": 66.779,
-     "end": 67.159
+     "start": 69.475,
+     "end": 69.835
     },
     {
      "w": "դա",
-     "start": 67.179,
-     "end": 67.259
+     "start": 69.875,
+     "end": 69.935
     },
     {
      "w": "նույն",
-     "start": 67.299,
-     "end": 67.479
+     "start": 70.015,
+     "end": 70.215
     },
     {
      "w": "բառն",
-     "start": 67.499,
-     "end": 67.739
+     "start": 70.275,
+     "end": 70.555
     },
     {
      "w": "է,",
-     "start": 67.759,
-     "end": 67.779
+     "start": 70.595,
+     "end": 70.615
     },
     {
      "w": "մոտավորապես",
-     "start": 68.559,
-     "end": 69.139
+     "start": 70.755,
+     "end": 71.256
     },
     {
      "w": "ինչպես",
-     "start": 69.179,
-     "end": 69.479
+     "start": 71.296,
+     "end": 71.576
     },
     {
      "w": "հայերեն",
-     "start": 69.519,
-     "end": 69.9
+     "start": 71.616,
+     "end": 71.936
     },
     {
      "w": "Դարբինյանն",
-     "start": 70.16,
-     "end": 70.84
+     "start": 72.076,
+     "end": 72.677
     },
     {
      "w": "ու",
-     "start": 70.88,
-     "end": 70.9
+     "start": 72.717,
+     "end": 72.737
     },
     {
      "w": "դարբինը։",
-     "start": 71.02,
-     "end": 71.46
+     "start": 72.797,
+     "end": 73.217
     },
     {
      "w": "Որպես",
-     "start": 72.28,
-     "end": 72.58
+     "start": 73.898,
+     "end": 74.218
     },
     {
      "w": "մասնագիտություն",
-     "start": 72.66,
-     "end": 73.5
+     "start": 74.278,
+     "end": 75.119
     },
     {
      "w": "այն",
-     "start": 73.661,
-     "end": 73.801
+     "start": 75.259,
+     "end": 75.419
     },
     {
      "w": "շատ",
-     "start": 73.981,
-     "end": 74.221
+     "start": 75.579,
+     "end": 75.839
     },
     {
      "w": "ավելի",
-     "start": 74.281,
-     "end": 74.541
+     "start": 75.899,
+     "end": 76.139
     },
     {
      "w": "հեշտ",
-     "start": 74.621,
-     "end": 74.861
+     "start": 76.179,
+     "end": 76.4
     },
     {
      "w": "էին",
-     "start": 74.901,
-     "end": 75.061
+     "start": 76.44,
+     "end": 76.6
     },
     {
      "w": "հիշում։",
-     "start": 75.101,
-     "end": 75.401
+     "start": 76.64,
+     "end": 76.92
     }
    ],
    "pages": [
     {
-     "text": "Բայց անունը գտնելն",
-     "start": 52.795,
-     "end": 54.055,
+     "text": "Բայց անունը հիշելն իսկապես",
+     "start": 55.044,
+     "end": 56.865,
      "words": [
       {
        "w": "Բայց",
-       "start": 52.795,
-       "end": 52.995
+       "start": 55.044,
+       "end": 55.284
       },
       {
        "w": "անունը",
-       "start": 53.195,
-       "end": 53.535
+       "start": 55.524,
+       "end": 55.865
       },
       {
-       "w": "գտնելն",
-       "start": 53.615,
-       "end": 54.055
+       "w": "հիշելն",
+       "start": 55.905,
+       "end": 56.325
+      },
+      {
+       "w": "իսկապես",
+       "start": 56.365,
+       "end": 56.865
       }
      ],
      "size": 80
     },
     {
-     "text": "իսկապես դժվար է։",
-     "start": 54.095,
-     "end": 55.116,
+     "text": "դժվար է։",
+     "start": 56.925,
+     "end": 57.346,
      "words": [
       {
-       "w": "իսկապես",
-       "start": 54.095,
-       "end": 54.595
-      },
-      {
        "w": "դժվար",
-       "start": 54.656,
-       "end": 55.036
+       "start": 56.925,
+       "end": 57.266
       },
       {
        "w": "է։",
-       "start": 55.096,
-       "end": 55.116
+       "start": 57.326,
+       "end": 57.346
       }
      ],
      "size": 80
     },
     {
      "text": "Մի դասական փորձում",
-     "start": 55.556,
-     "end": 56.596,
+     "start": 57.986,
+     "end": 58.987,
      "words": [
       {
        "w": "Մի",
-       "start": 55.556,
-       "end": 55.616
+       "start": 57.986,
+       "end": 58.046
       },
       {
        "w": "դասական",
-       "start": 55.716,
-       "end": 56.176
+       "start": 58.106,
+       "end": 58.547
       },
       {
        "w": "փորձում",
-       "start": 56.216,
-       "end": 56.596
+       "start": 58.607,
+       "end": 58.987
       }
      ],
      "size": 80
     },
     {
      "text": "մարդիկ սովորում էին",
-     "start": 56.656,
-     "end": 57.616,
+     "start": 59.047,
+     "end": 59.948,
      "words": [
       {
        "w": "մարդիկ",
-       "start": 56.656,
-       "end": 56.996
+       "start": 59.047,
+       "end": 59.387
       },
       {
        "w": "սովորում",
-       "start": 57.056,
-       "end": 57.416
+       "start": 59.447,
+       "end": 59.787
       },
       {
        "w": "էին",
-       "start": 57.456,
-       "end": 57.616
+       "start": 59.808,
+       "end": 59.948
       }
      ],
      "size": 80
     },
     {
      "text": "անծանոթ մարդկանց",
-     "start": 57.796,
-     "end": 58.717,
+     "start": 60.108,
+     "end": 60.968,
      "words": [
       {
        "w": "անծանոթ",
-       "start": 57.796,
-       "end": 58.236
+       "start": 60.108,
+       "end": 60.508
       },
       {
        "w": "մարդկանց",
-       "start": 58.296,
-       "end": 58.717
+       "start": 60.588,
+       "end": 60.968
       }
      ],
      "size": 80
     },
     {
      "text": "ազգանուններն",
-     "start": 58.797,
-     "end": 59.397,
+     "start": 61.108,
+     "end": 61.729,
      "words": [
       {
        "w": "ազգանուններն",
-       "start": 58.797,
-       "end": 59.397
+       "start": 61.108,
+       "end": 61.729
       }
      ],
      "size": 80
     },
     {
      "text": "ու մասնագիտությունները։",
-     "start": 59.417,
-     "end": 60.397,
+     "start": 61.749,
+     "end": 62.77,
      "words": [
       {
        "w": "ու",
-       "start": 59.417,
-       "end": 59.437
+       "start": 61.749,
+       "end": 61.769
       },
       {
        "w": "մասնագիտությունները։",
-       "start": 59.497,
-       "end": 60.397
+       "start": 61.849,
+       "end": 62.77
       }
      ],
      "size": 56
     },
     {
      "text": "Նույն բառը փորձի մի",
-     "start": 60.977,
-     "end": 61.937,
+     "start": 63.47,
+     "end": 64.651,
      "words": [
       {
        "w": "Նույն",
-       "start": 60.977,
-       "end": 61.197
+       "start": 63.47,
+       "end": 63.71
       },
       {
        "w": "բառը",
-       "start": 61.237,
-       "end": 61.457
+       "start": 63.79,
+       "end": 64.071
       },
       {
        "w": "փորձի",
-       "start": 61.517,
-       "end": 61.817
+       "start": 64.211,
+       "end": 64.511
       },
       {
        "w": "մի",
-       "start": 61.877,
-       "end": 61.937
+       "start": 64.591,
+       "end": 64.651
       }
      ],
      "size": 80
     },
     {
      "text": "տարբերակում ազգանուն էր՝",
-     "start": 61.997,
-     "end": 63.318,
+     "start": 64.711,
+     "end": 66.052,
      "words": [
       {
        "w": "տարբերակում",
-       "start": 61.997,
-       "end": 62.558
+       "start": 64.711,
+       "end": 65.251
       },
       {
        "w": "ազգանուն",
-       "start": 62.698,
-       "end": 63.178
+       "start": 65.372,
+       "end": 65.892
       },
       {
        "w": "էր՝",
-       "start": 63.198,
-       "end": 63.318
+       "start": 65.932,
+       "end": 66.052
       }
      ],
      "size": 80
     },
     {
      "text": "Բեյքեր, մյուսում",
-     "start": 63.618,
-     "end": 64.658,
+     "start": 66.312,
+     "end": 67.453,
      "words": [
       {
        "w": "Բեյքեր,",
-       "start": 63.618,
-       "end": 64.058
+       "start": 66.312,
+       "end": 66.753
       },
       {
        "w": "մյուսում",
-       "start": 64.318,
-       "end": 64.658
+       "start": 67.133,
+       "end": 67.453
       }
      ],
      "size": 80
     },
     {
      "text": "մասնագիտություն՝",
-     "start": 64.858,
-     "end": 65.598,
+     "start": 67.593,
+     "end": 68.294,
      "words": [
       {
        "w": "մասնագիտություն՝",
-       "start": 64.858,
-       "end": 65.598
+       "start": 67.593,
+       "end": 68.294
       }
      ],
      "size": 70
     },
     {
      "text": "հացթուխ։",
-     "start": 65.818,
-     "end": 66.299,
+     "start": 68.454,
+     "end": 68.914,
      "words": [
       {
        "w": "հացթուխ։",
-       "start": 65.818,
-       "end": 66.299
+       "start": 68.454,
+       "end": 68.914
       }
      ],
      "size": 80
     },
     {
      "text": "Անգլերեն դա նույն բառն է,",
-     "start": 66.779,
-     "end": 67.779,
+     "start": 69.475,
+     "end": 70.615,
      "words": [
       {
        "w": "Անգլերեն",
-       "start": 66.779,
-       "end": 67.159
+       "start": 69.475,
+       "end": 69.835
       },
       {
        "w": "դա",
-       "start": 67.179,
-       "end": 67.259
+       "start": 69.875,
+       "end": 69.935
       },
       {
        "w": "նույն",
-       "start": 67.299,
-       "end": 67.479
+       "start": 70.015,
+       "end": 70.215
       },
       {
        "w": "բառն",
-       "start": 67.499,
-       "end": 67.739
+       "start": 70.275,
+       "end": 70.555
       },
       {
        "w": "է,",
-       "start": 67.759,
-       "end": 67.779
+       "start": 70.595,
+       "end": 70.615
       }
      ],
      "size": 80
     },
     {
      "text": "մոտավորապես ինչպես հայերեն",
-     "start": 68.559,
-     "end": 69.9,
+     "start": 70.755,
+     "end": 71.936,
      "words": [
       {
        "w": "մոտավորապես",
-       "start": 68.559,
-       "end": 69.139
+       "start": 70.755,
+       "end": 71.256
       },
       {
        "w": "ինչպես",
-       "start": 69.179,
-       "end": 69.479
+       "start": 71.296,
+       "end": 71.576
       },
       {
        "w": "հայերեն",
-       "start": 69.519,
-       "end": 69.9
+       "start": 71.616,
+       "end": 71.936
       }
      ],
      "size": 80
     },
     {
      "text": "Դարբինյանն ու դարբինը։",
-     "start": 70.16,
-     "end": 71.46,
+     "start": 72.076,
+     "end": 73.217,
      "words": [
       {
        "w": "Դարբինյանն",
-       "start": 70.16,
-       "end": 70.84
+       "start": 72.076,
+       "end": 72.677
       },
       {
        "w": "ու",
-       "start": 70.88,
-       "end": 70.9
+       "start": 72.717,
+       "end": 72.737
       },
       {
        "w": "դարբինը։",
-       "start": 71.02,
-       "end": 71.46
+       "start": 72.797,
+       "end": 73.217
       }
      ],
      "size": 80
     },
     {
      "text": "Որպես մասնագիտություն",
-     "start": 72.28,
-     "end": 73.5,
+     "start": 73.898,
+     "end": 75.119,
      "words": [
       {
        "w": "Որպես",
-       "start": 72.28,
-       "end": 72.58
+       "start": 73.898,
+       "end": 74.218
       },
       {
        "w": "մասնագիտություն",
-       "start": 72.66,
-       "end": 73.5
+       "start": 74.278,
+       "end": 75.119
       }
      ],
      "size": 72
     },
     {
      "text": "այն շատ ավելի հեշտ էին հիշում։",
-     "start": 73.661,
-     "end": 75.401,
+     "start": 75.259,
+     "end": 76.92,
      "words": [
       {
        "w": "այն",
-       "start": 73.661,
-       "end": 73.801
+       "start": 75.259,
+       "end": 75.419
       },
       {
        "w": "շատ",
-       "start": 73.981,
-       "end": 74.221
+       "start": 75.579,
+       "end": 75.839
       },
       {
        "w": "ավելի",
-       "start": 74.281,
-       "end": 74.541
+       "start": 75.899,
+       "end": 76.139
       },
       {
        "w": "հեշտ",
-       "start": 74.621,
-       "end": 74.861
+       "start": 76.179,
+       "end": 76.4
       },
       {
        "w": "էին",
-       "start": 74.901,
-       "end": 75.061
+       "start": 76.44,
+       "end": 76.6
       },
       {
        "w": "հիշում։",
-       "start": 75.101,
-       "end": 75.401
+       "start": 76.64,
+       "end": 76.92
       }
      ],
      "size": 80
@@ -2180,418 +2162,1168 @@
   },
   {
    "key": "meaning",
-   "text": "Ինչո՞ւ։ Հնարավոր պատճառներից մեկը՝ հացթուխը պատկեր ունի՝ ալյուր, վառարան, տաք հաց։ Այն կապվում է բազմաթիվ բաների հետ, որ արդեն գիտես։ Իսկ ազգանունը հենց այդ մարդու մասին շատ ավելի քիչ բան է հուշում։",
+   "text": "Ինչո՞ւ։ Հնարավոր պատճառներից մեկը՝ հացթուխը պատկեր ունի՝ ալյուր, վառարան, տաք հաց։ Այն կապվում է բազմաթիվ բաների հետ, որ արդեն գիտես։ Իսկ ազգանունը հենց այդ մարդու մասին շատ ավելի քիչ բան է հուշում։ Նույնն է դեմքի ու անվան դեպքում։ Դեմքը հարուստ պատկեր է՝ շատ մանրամասներով, և մարդն ի ծնե դեմքեր ճանաչելու վարպետ է, իսկ անունը պարզապես տառերի շարան է։ Ու ծանոթանալիս անունը սովորաբար առաջինն ես լսում, իսկ հետո գալիս են մասնագիտությունը, որտեղից է, ինչով է զբաղվում, և այս ամենն ավելի հետաքրքիր ու օգտակար ինֆորմացիա է, որը կարող է հիշողությունից անունը դուրս մղել։",
    "screen_small": "Cohen, 1990 · հնարավոր բացատրություն",
    "visual": "The showcase, part 2: the two cards become a possible explanation, tagged «հնարավոր բացատրություն» beside the source line at y 352 for the whole beat. First frame: the two halves with their tally bars. The bars and the two participants fade and the two cards stay. On «հացթուխը պատկեր ունի» the camera pushes in a little on the right card (scale 1 -> 0.8, eased, no sound) and the face on it gets a baker's hat. On «ալյուր», «վառարան» and «տաք հաց» three drawings pop out around the card, one on each word: a flour sack with a puff of white, an oven with a glowing mouth, a round loaf with steam lines (no sound: the plucks are kept for the gauge later); each is tied to the strip «հացթուխ» by a teal line that draws itself. On «կապվում է բազմաթիվ բաների հետ» more lines shoot out to small things at the edge of the frame (a rolling pin, an apron, a shop door, the smell lines of bread), until the strip sits in the middle of a web of eight teal lines, each a hook to pull it back by. On «Իսկ ազգանունը» the camera slides left to the other card: the yellow badge «պարոն Բեյքեր» hangs from the face by two thin grey threads, one of them to a small faded loaf (the word is the same, after all), and little else around it. On «շատ ավելի քիչ բան է հուշում» the two cards stand side by side for comparison, eight lines against two; the badge sways on its threads (sfx swish, soft) but stays attached: fewer hooks, not none.",
-   "start": 75.641,
-   "end": 90.632,
+   "start": 77.12,
+   "end": 114.064,
    "words": [
     {
      "w": "Ինչո՞ւ։",
-     "start": 75.681,
-     "end": 75.941
+     "start": 77.2,
+     "end": 77.5
     },
     {
      "w": "Հնարավոր",
-     "start": 76.582,
-     "end": 77.002
+     "start": 78.221,
+     "end": 78.641
     },
     {
      "w": "պատճառներից",
-     "start": 77.082,
-     "end": 77.703
+     "start": 78.701,
+     "end": 79.341
     },
     {
      "w": "մեկը՝",
-     "start": 77.783,
-     "end": 78.023
+     "start": 79.442,
+     "end": 79.662
     },
     {
      "w": "հացթուխը",
-     "start": 78.403,
-     "end": 79.023
+     "start": 79.822,
+     "end": 80.342
     },
     {
      "w": "պատկեր",
-     "start": 79.224,
-     "end": 79.624
+     "start": 80.482,
+     "end": 80.882
     },
     {
      "w": "ունի՝",
-     "start": 79.664,
-     "end": 79.824
+     "start": 80.922,
+     "end": 81.063
     },
     {
      "w": "ալյուր,",
-     "start": 80.284,
-     "end": 80.605
+     "start": 81.503,
+     "end": 81.883
     },
     {
      "w": "վառարան,",
-     "start": 80.965,
-     "end": 81.465
+     "start": 82.183,
+     "end": 82.704
     },
     {
      "w": "տաք",
-     "start": 81.846,
-     "end": 82.066
+     "start": 83.004,
+     "end": 83.244
     },
     {
      "w": "հաց։",
-     "start": 82.146,
-     "end": 82.326
+     "start": 83.344,
+     "end": 83.544
     },
     {
      "w": "Այն",
-     "start": 83.187,
-     "end": 83.307
+     "start": 84.145,
+     "end": 84.265
     },
     {
      "w": "կապվում",
-     "start": 83.367,
-     "end": 83.707
+     "start": 84.305,
+     "end": 84.645
     },
     {
      "w": "է",
-     "start": 83.747,
-     "end": 83.767
+     "start": 84.685,
+     "end": 84.705
     },
     {
      "w": "բազմաթիվ",
-     "start": 83.867,
-     "end": 84.427
+     "start": 84.785,
+     "end": 85.325
     },
     {
      "w": "բաների",
-     "start": 84.487,
-     "end": 84.788
+     "start": 85.405,
+     "end": 85.726
     },
     {
      "w": "հետ,",
-     "start": 84.848,
-     "end": 85.008
+     "start": 85.766,
+     "end": 85.906
     },
     {
      "w": "որ",
-     "start": 85.208,
-     "end": 85.328
+     "start": 85.946,
+     "end": 86.066
     },
     {
      "w": "արդեն",
-     "start": 85.368,
-     "end": 85.628
+     "start": 86.186,
+     "end": 86.466
     },
     {
      "w": "գիտես։",
-     "start": 85.688,
-     "end": 86.009
+     "start": 86.506,
+     "end": 86.806
     },
     {
      "w": "Իսկ",
-     "start": 86.709,
-     "end": 86.889
+     "start": 87.387,
+     "end": 87.547
     },
     {
      "w": "ազգանունը",
-     "start": 87.009,
-     "end": 87.53
+     "start": 87.607,
+     "end": 88.067
     },
     {
      "w": "հենց",
-     "start": 87.79,
-     "end": 87.99
+     "start": 88.127,
+     "end": 88.287
     },
     {
      "w": "այդ",
-     "start": 88.07,
-     "end": 88.19
+     "start": 88.347,
+     "end": 88.487
     },
     {
      "w": "մարդու",
-     "start": 88.25,
-     "end": 88.53
+     "start": 88.547,
+     "end": 88.808
     },
     {
      "w": "մասին",
-     "start": 88.591,
-     "end": 88.911
+     "start": 88.848,
+     "end": 89.188
     },
     {
      "w": "շատ",
-     "start": 89.111,
-     "end": 89.291
+     "start": 89.268,
+     "end": 89.468
     },
     {
      "w": "ավելի",
-     "start": 89.351,
-     "end": 89.571
+     "start": 89.548,
+     "end": 89.768
     },
     {
      "w": "քիչ",
-     "start": 89.631,
-     "end": 89.871
+     "start": 89.808,
+     "end": 90.008
     },
     {
      "w": "բան",
-     "start": 89.931,
-     "end": 90.072
+     "start": 90.048,
+     "end": 90.209
     },
     {
      "w": "է",
-     "start": 90.112,
-     "end": 90.132
+     "start": 90.249,
+     "end": 90.269
     },
     {
      "w": "հուշում։",
-     "start": 90.192,
-     "end": 90.512
+     "start": 90.309,
+     "end": 90.589
+    },
+    {
+     "w": "Նույնն",
+     "start": 91.389,
+     "end": 91.589
+    },
+    {
+     "w": "է",
+     "start": 91.629,
+     "end": 91.649
+    },
+    {
+     "w": "դեմքի",
+     "start": 91.709,
+     "end": 92.05
+    },
+    {
+     "w": "ու",
+     "start": 92.15,
+     "end": 92.17
+    },
+    {
+     "w": "անվան",
+     "start": 92.27,
+     "end": 92.57
+    },
+    {
+     "w": "դեպքում։",
+     "start": 92.59,
+     "end": 92.93
+    },
+    {
+     "w": "Դեմքը",
+     "start": 93.311,
+     "end": 93.611
+    },
+    {
+     "w": "հարուստ",
+     "start": 93.691,
+     "end": 94.011
+    },
+    {
+     "w": "պատկեր",
+     "start": 94.071,
+     "end": 94.431
+    },
+    {
+     "w": "է՝",
+     "start": 94.471,
+     "end": 94.491
+    },
+    {
+     "w": "շատ",
+     "start": 94.631,
+     "end": 94.872
+    },
+    {
+     "w": "մանրամասներով,",
+     "start": 94.932,
+     "end": 95.672
+    },
+    {
+     "w": "և",
+     "start": 96.072,
+     "end": 96.132
+    },
+    {
+     "w": "մարդն",
+     "start": 96.172,
+     "end": 96.433
+    },
+    {
+     "w": "ի",
+     "start": 96.453,
+     "end": 96.473
+    },
+    {
+     "w": "ծնե",
+     "start": 96.533,
+     "end": 96.753
+    },
+    {
+     "w": "դեմքեր",
+     "start": 96.833,
+     "end": 97.133
+    },
+    {
+     "w": "ճանաչելու",
+     "start": 97.153,
+     "end": 97.633
+    },
+    {
+     "w": "վարպետ",
+     "start": 97.693,
+     "end": 98.094
+    },
+    {
+     "w": "է,",
+     "start": 98.134,
+     "end": 98.154
+    },
+    {
+     "w": "իսկ",
+     "start": 98.554,
+     "end": 98.694
+    },
+    {
+     "w": "անունը",
+     "start": 98.754,
+     "end": 98.994
+    },
+    {
+     "w": "պարզապես",
+     "start": 99.094,
+     "end": 99.575
+    },
+    {
+     "w": "տառերի",
+     "start": 99.675,
+     "end": 100.035
+    },
+    {
+     "w": "շարան",
+     "start": 100.155,
+     "end": 100.515
+    },
+    {
+     "w": "է։",
+     "start": 100.575,
+     "end": 100.595
+    },
+    {
+     "w": "Ու",
+     "start": 101.316,
+     "end": 101.336
+    },
+    {
+     "w": "ծանոթանալիս",
+     "start": 101.436,
+     "end": 102.136
+    },
+    {
+     "w": "անունը",
+     "start": 102.256,
+     "end": 102.516
+    },
+    {
+     "w": "սովորաբար",
+     "start": 102.577,
+     "end": 103.037
+    },
+    {
+     "w": "առաջինն",
+     "start": 103.197,
+     "end": 103.657
+    },
+    {
+     "w": "ես",
+     "start": 103.677,
+     "end": 103.777
+    },
+    {
+     "w": "լսում,",
+     "start": 103.817,
+     "end": 104.098
+    },
+    {
+     "w": "իսկ",
+     "start": 104.358,
+     "end": 104.478
+    },
+    {
+     "w": "հետո",
+     "start": 104.518,
+     "end": 104.658
+    },
+    {
+     "w": "գալիս",
+     "start": 104.718,
+     "end": 105.018
+    },
+    {
+     "w": "են",
+     "start": 105.038,
+     "end": 105.118
+    },
+    {
+     "w": "մասնագիտությունը,",
+     "start": 105.358,
+     "end": 106.259
+    },
+    {
+     "w": "որտեղից",
+     "start": 106.439,
+     "end": 107.039
+    },
+    {
+     "w": "է,",
+     "start": 107.14,
+     "end": 107.16
+    },
+    {
+     "w": "ինչով",
+     "start": 107.3,
+     "end": 107.64
+    },
+    {
+     "w": "է",
+     "start": 107.68,
+     "end": 107.7
+    },
+    {
+     "w": "զբաղվում,",
+     "start": 107.76,
+     "end": 108.22
+    },
+    {
+     "w": "և",
+     "start": 108.54,
+     "end": 108.62
+    },
+    {
+     "w": "այս",
+     "start": 108.64,
+     "end": 108.761
+    },
+    {
+     "w": "ամենն",
+     "start": 108.801,
+     "end": 109.061
+    },
+    {
+     "w": "ավելի",
+     "start": 109.101,
+     "end": 109.341
+    },
+    {
+     "w": "հետաքրքիր",
+     "start": 109.401,
+     "end": 109.981
+    },
+    {
+     "w": "ու",
+     "start": 110.041,
+     "end": 110.061
+    },
+    {
+     "w": "օգտակար",
+     "start": 110.181,
+     "end": 110.642
+    },
+    {
+     "w": "ինֆորմացիա",
+     "start": 110.682,
+     "end": 111.202
+    },
+    {
+     "w": "է,",
+     "start": 111.282,
+     "end": 111.302
+    },
+    {
+     "w": "որը",
+     "start": 111.342,
+     "end": 111.502
+    },
+    {
+     "w": "կարող",
+     "start": 111.602,
+     "end": 111.903
+    },
+    {
+     "w": "է",
+     "start": 111.923,
+     "end": 111.943
+    },
+    {
+     "w": "հիշողությունից",
+     "start": 112.203,
+     "end": 112.843
+    },
+    {
+     "w": "անունը",
+     "start": 112.983,
+     "end": 113.283
+    },
+    {
+     "w": "դուրս",
+     "start": 113.464,
+     "end": 113.664
+    },
+    {
+     "w": "մղել։",
+     "start": 113.724,
+     "end": 113.964
     }
    ],
    "pages": [
     {
      "text": "Ինչո՞ւ։",
-     "start": 75.681,
-     "end": 75.941,
+     "start": 77.2,
+     "end": 77.5,
      "words": [
       {
        "w": "Ինչո՞ւ։",
-       "start": 75.681,
-       "end": 75.941
+       "start": 77.2,
+       "end": 77.5
       }
      ],
      "size": 80
     },
     {
      "text": "Հնարավոր պատճառներից",
-     "start": 76.582,
-     "end": 77.703,
+     "start": 78.221,
+     "end": 79.341,
      "words": [
       {
        "w": "Հնարավոր",
-       "start": 76.582,
-       "end": 77.002
+       "start": 78.221,
+       "end": 78.641
       },
       {
        "w": "պատճառներից",
-       "start": 77.082,
-       "end": 77.703
+       "start": 78.701,
+       "end": 79.341
       }
      ],
      "size": 80
     },
     {
      "text": "մեկը՝ հացթուխը պատկեր ունի՝",
-     "start": 77.783,
-     "end": 79.824,
+     "start": 79.442,
+     "end": 81.063,
      "words": [
       {
        "w": "մեկը՝",
-       "start": 77.783,
-       "end": 78.023
+       "start": 79.442,
+       "end": 79.662
       },
       {
        "w": "հացթուխը",
-       "start": 78.403,
-       "end": 79.023
+       "start": 79.822,
+       "end": 80.342
       },
       {
        "w": "պատկեր",
-       "start": 79.224,
-       "end": 79.624
+       "start": 80.482,
+       "end": 80.882
       },
       {
        "w": "ունի՝",
-       "start": 79.664,
-       "end": 79.824
+       "start": 80.922,
+       "end": 81.063
       }
      ],
      "size": 80
     },
     {
      "text": "ալյուր, վառարան,",
-     "start": 80.284,
-     "end": 81.465,
+     "start": 81.503,
+     "end": 82.704,
      "words": [
       {
        "w": "ալյուր,",
-       "start": 80.284,
-       "end": 80.605
+       "start": 81.503,
+       "end": 81.883
       },
       {
        "w": "վառարան,",
-       "start": 80.965,
-       "end": 81.465
+       "start": 82.183,
+       "end": 82.704
       }
      ],
      "size": 80
     },
     {
      "text": "տաք հաց։",
-     "start": 81.846,
-     "end": 82.326,
+     "start": 83.004,
+     "end": 83.544,
      "words": [
       {
        "w": "տաք",
-       "start": 81.846,
-       "end": 82.066
+       "start": 83.004,
+       "end": 83.244
       },
       {
        "w": "հաց։",
-       "start": 82.146,
-       "end": 82.326
+       "start": 83.344,
+       "end": 83.544
       }
      ],
      "size": 80
     },
     {
      "text": "Այն կապվում է բազմաթիվ",
-     "start": 83.187,
-     "end": 84.427,
+     "start": 84.145,
+     "end": 85.325,
      "words": [
       {
        "w": "Այն",
-       "start": 83.187,
-       "end": 83.307
+       "start": 84.145,
+       "end": 84.265
       },
       {
        "w": "կապվում",
-       "start": 83.367,
-       "end": 83.707
+       "start": 84.305,
+       "end": 84.645
       },
       {
        "w": "է",
-       "start": 83.747,
-       "end": 83.767
+       "start": 84.685,
+       "end": 84.705
       },
       {
        "w": "բազմաթիվ",
-       "start": 83.867,
-       "end": 84.427
+       "start": 84.785,
+       "end": 85.325
       }
      ],
      "size": 80
     },
     {
-     "text": "բաների հետ,",
-     "start": 84.487,
-     "end": 85.008,
+     "text": "բաների հետ, որ արդեն գիտես։",
+     "start": 85.405,
+     "end": 86.806,
      "words": [
       {
        "w": "բաների",
-       "start": 84.487,
-       "end": 84.788
+       "start": 85.405,
+       "end": 85.726
       },
       {
        "w": "հետ,",
-       "start": 84.848,
-       "end": 85.008
-      }
-     ],
-     "size": 80
-    },
-    {
-     "text": "որ արդեն գիտես։",
-     "start": 85.208,
-     "end": 86.009,
-     "words": [
+       "start": 85.766,
+       "end": 85.906
+      },
       {
        "w": "որ",
-       "start": 85.208,
-       "end": 85.328
+       "start": 85.946,
+       "end": 86.066
       },
       {
        "w": "արդեն",
-       "start": 85.368,
-       "end": 85.628
+       "start": 86.186,
+       "end": 86.466
       },
       {
        "w": "գիտես։",
-       "start": 85.688,
-       "end": 86.009
+       "start": 86.506,
+       "end": 86.806
       }
      ],
      "size": 80
     },
     {
      "text": "Իսկ ազգանունը հենց այդ",
-     "start": 86.709,
-     "end": 88.19,
+     "start": 87.387,
+     "end": 88.487,
      "words": [
       {
        "w": "Իսկ",
-       "start": 86.709,
-       "end": 86.889
+       "start": 87.387,
+       "end": 87.547
       },
       {
        "w": "ազգանունը",
-       "start": 87.009,
-       "end": 87.53
+       "start": 87.607,
+       "end": 88.067
       },
       {
        "w": "հենց",
-       "start": 87.79,
-       "end": 87.99
+       "start": 88.127,
+       "end": 88.287
       },
       {
        "w": "այդ",
-       "start": 88.07,
-       "end": 88.19
+       "start": 88.347,
+       "end": 88.487
       }
      ],
      "size": 80
     },
     {
      "text": "մարդու մասին շատ ավելի",
-     "start": 88.25,
-     "end": 89.571,
+     "start": 88.547,
+     "end": 89.768,
      "words": [
       {
        "w": "մարդու",
-       "start": 88.25,
-       "end": 88.53
+       "start": 88.547,
+       "end": 88.808
       },
       {
        "w": "մասին",
-       "start": 88.591,
-       "end": 88.911
+       "start": 88.848,
+       "end": 89.188
       },
       {
        "w": "շատ",
-       "start": 89.111,
-       "end": 89.291
+       "start": 89.268,
+       "end": 89.468
       },
       {
        "w": "ավելի",
-       "start": 89.351,
-       "end": 89.571
+       "start": 89.548,
+       "end": 89.768
       }
      ],
      "size": 80
     },
     {
      "text": "քիչ բան է հուշում։",
-     "start": 89.631,
-     "end": 90.512,
+     "start": 89.808,
+     "end": 90.589,
      "words": [
       {
        "w": "քիչ",
-       "start": 89.631,
-       "end": 89.871
+       "start": 89.808,
+       "end": 90.008
       },
       {
        "w": "բան",
-       "start": 89.931,
-       "end": 90.072
+       "start": 90.048,
+       "end": 90.209
       },
       {
        "w": "է",
-       "start": 90.112,
-       "end": 90.132
+       "start": 90.249,
+       "end": 90.269
       },
       {
        "w": "հուշում։",
-       "start": 90.192,
-       "end": 90.512
+       "start": 90.309,
+       "end": 90.589
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Նույնն է դեմքի ու անվան",
+     "start": 91.389,
+     "end": 92.57,
+     "words": [
+      {
+       "w": "Նույնն",
+       "start": 91.389,
+       "end": 91.589
+      },
+      {
+       "w": "է",
+       "start": 91.629,
+       "end": 91.649
+      },
+      {
+       "w": "դեմքի",
+       "start": 91.709,
+       "end": 92.05
+      },
+      {
+       "w": "ու",
+       "start": 92.15,
+       "end": 92.17
+      },
+      {
+       "w": "անվան",
+       "start": 92.27,
+       "end": 92.57
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դեպքում։",
+     "start": 92.59,
+     "end": 92.93,
+     "words": [
+      {
+       "w": "դեպքում։",
+       "start": 92.59,
+       "end": 92.93
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Դեմքը հարուստ պատկեր է՝",
+     "start": 93.311,
+     "end": 94.491,
+     "words": [
+      {
+       "w": "Դեմքը",
+       "start": 93.311,
+       "end": 93.611
+      },
+      {
+       "w": "հարուստ",
+       "start": 93.691,
+       "end": 94.011
+      },
+      {
+       "w": "պատկեր",
+       "start": 94.071,
+       "end": 94.431
+      },
+      {
+       "w": "է՝",
+       "start": 94.471,
+       "end": 94.491
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "շատ մանրամասներով,",
+     "start": 94.631,
+     "end": 95.672,
+     "words": [
+      {
+       "w": "շատ",
+       "start": 94.631,
+       "end": 94.872
+      },
+      {
+       "w": "մանրամասներով,",
+       "start": 94.932,
+       "end": 95.672
+      }
+     ],
+     "size": 74
+    },
+    {
+     "text": "և մարդն ի ծնե",
+     "start": 96.072,
+     "end": 96.753,
+     "words": [
+      {
+       "w": "և",
+       "start": 96.072,
+       "end": 96.132
+      },
+      {
+       "w": "մարդն",
+       "start": 96.172,
+       "end": 96.433
+      },
+      {
+       "w": "ի",
+       "start": 96.453,
+       "end": 96.473
+      },
+      {
+       "w": "ծնե",
+       "start": 96.533,
+       "end": 96.753
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "դեմքեր ճանաչելու",
+     "start": 96.833,
+     "end": 97.633,
+     "words": [
+      {
+       "w": "դեմքեր",
+       "start": 96.833,
+       "end": 97.133
+      },
+      {
+       "w": "ճանաչելու",
+       "start": 97.153,
+       "end": 97.633
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "վարպետ է,",
+     "start": 97.693,
+     "end": 98.154,
+     "words": [
+      {
+       "w": "վարպետ",
+       "start": 97.693,
+       "end": 98.094
+      },
+      {
+       "w": "է,",
+       "start": 98.134,
+       "end": 98.154
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իսկ անունը պարզապես",
+     "start": 98.554,
+     "end": 99.575,
+     "words": [
+      {
+       "w": "իսկ",
+       "start": 98.554,
+       "end": 98.694
+      },
+      {
+       "w": "անունը",
+       "start": 98.754,
+       "end": 98.994
+      },
+      {
+       "w": "պարզապես",
+       "start": 99.094,
+       "end": 99.575
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "տառերի շարան է։",
+     "start": 99.675,
+     "end": 100.595,
+     "words": [
+      {
+       "w": "տառերի",
+       "start": 99.675,
+       "end": 100.035
+      },
+      {
+       "w": "շարան",
+       "start": 100.155,
+       "end": 100.515
+      },
+      {
+       "w": "է։",
+       "start": 100.575,
+       "end": 100.595
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Ու ծանոթանալիս",
+     "start": 101.316,
+     "end": 102.136,
+     "words": [
+      {
+       "w": "Ու",
+       "start": 101.316,
+       "end": 101.336
+      },
+      {
+       "w": "ծանոթանալիս",
+       "start": 101.436,
+       "end": 102.136
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "անունը սովորաբար",
+     "start": 102.256,
+     "end": 103.037,
+     "words": [
+      {
+       "w": "անունը",
+       "start": 102.256,
+       "end": 102.516
+      },
+      {
+       "w": "սովորաբար",
+       "start": 102.577,
+       "end": 103.037
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "առաջինն ես լսում,",
+     "start": 103.197,
+     "end": 104.098,
+     "words": [
+      {
+       "w": "առաջինն",
+       "start": 103.197,
+       "end": 103.657
+      },
+      {
+       "w": "ես",
+       "start": 103.677,
+       "end": 103.777
+      },
+      {
+       "w": "լսում,",
+       "start": 103.817,
+       "end": 104.098
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "իսկ հետո գալիս են",
+     "start": 104.358,
+     "end": 105.118,
+     "words": [
+      {
+       "w": "իսկ",
+       "start": 104.358,
+       "end": 104.478
+      },
+      {
+       "w": "հետո",
+       "start": 104.518,
+       "end": 104.658
+      },
+      {
+       "w": "գալիս",
+       "start": 104.718,
+       "end": 105.018
+      },
+      {
+       "w": "են",
+       "start": 105.038,
+       "end": 105.118
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "մասնագիտությունը,",
+     "start": 105.358,
+     "end": 106.259,
+     "words": [
+      {
+       "w": "մասնագիտությունը,",
+       "start": 105.358,
+       "end": 106.259
+      }
+     ],
+     "size": 66
+    },
+    {
+     "text": "որտեղից է,",
+     "start": 106.439,
+     "end": 107.16,
+     "words": [
+      {
+       "w": "որտեղից",
+       "start": 106.439,
+       "end": 107.039
+      },
+      {
+       "w": "է,",
+       "start": 107.14,
+       "end": 107.16
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ինչով է զբաղվում,",
+     "start": 107.3,
+     "end": 108.22,
+     "words": [
+      {
+       "w": "ինչով",
+       "start": 107.3,
+       "end": 107.64
+      },
+      {
+       "w": "է",
+       "start": 107.68,
+       "end": 107.7
+      },
+      {
+       "w": "զբաղվում,",
+       "start": 107.76,
+       "end": 108.22
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "և այս ամենն ավելի",
+     "start": 108.54,
+     "end": 109.341,
+     "words": [
+      {
+       "w": "և",
+       "start": 108.54,
+       "end": 108.62
+      },
+      {
+       "w": "այս",
+       "start": 108.64,
+       "end": 108.761
+      },
+      {
+       "w": "ամենն",
+       "start": 108.801,
+       "end": 109.061
+      },
+      {
+       "w": "ավելի",
+       "start": 109.101,
+       "end": 109.341
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "հետաքրքիր ու օգտակար",
+     "start": 109.401,
+     "end": 110.642,
+     "words": [
+      {
+       "w": "հետաքրքիր",
+       "start": 109.401,
+       "end": 109.981
+      },
+      {
+       "w": "ու",
+       "start": 110.041,
+       "end": 110.061
+      },
+      {
+       "w": "օգտակար",
+       "start": 110.181,
+       "end": 110.642
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ինֆորմացիա է,",
+     "start": 110.682,
+     "end": 111.302,
+     "words": [
+      {
+       "w": "ինֆորմացիա",
+       "start": 110.682,
+       "end": 111.202
+      },
+      {
+       "w": "է,",
+       "start": 111.282,
+       "end": 111.302
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "որը կարող է հիշողությունից",
+     "start": 111.342,
+     "end": 112.843,
+     "words": [
+      {
+       "w": "որը",
+       "start": 111.342,
+       "end": 111.502
+      },
+      {
+       "w": "կարող",
+       "start": 111.602,
+       "end": 111.903
+      },
+      {
+       "w": "է",
+       "start": 111.923,
+       "end": 111.943
+      },
+      {
+       "w": "հիշողությունից",
+       "start": 112.203,
+       "end": 112.843
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "անունը դուրս մղել։",
+     "start": 112.983,
+     "end": 113.964,
+     "words": [
+      {
+       "w": "անունը",
+       "start": 112.983,
+       "end": 113.283
+      },
+      {
+       "w": "դուրս",
+       "start": 113.464,
+       "end": 113.664
+      },
+      {
+       "w": "մղել։",
+       "start": 113.724,
+       "end": 113.964
       }
      ],
      "size": 80
@@ -2600,558 +3332,416 @@
   },
   {
    "key": "tongue",
-   "text": "Հենց անուններն են հաճախ մնում լեզվիդ ծայրին։ Դա շատ տարածված է՝ հետազոտությունների գնահատմամբ միջինում մոտ շաբաթը մեկ անգամ։ Բըրնեթի նկարագրած մոդելով՝ հուշումները կարող են «տաքացնել» հիշողությունը՝ որտեղ եք հանդիպել, ում հետ էր, առաջին տառը։ Երբ բավականաչափ տաքանում է, անունը գալիս է՝ Բաբկե՛ն։",
+   "text": "Հենց անուններն են հաճախ մնում լեզվիդ ծայրին։ Բըրնեթի նկարագրած մոդելով՝ հուշումները կարող են «տաքացնել» հիշողությունը՝ որտեղ եք հանդիպել, ում հետ էր, առաջին տառը։ Երբ բավականաչափ տաքանում է, անունը գալիս է՝ Բաբկե՛ն։",
    "screen_small": "Brown, 1991 · Դին Բըրնեթ, «Ապուշ ուղեղը»՝ մոդել",
    "visual": "First frame: the two cards side by side. The camera pulls back (eased, no sound) and the stranger's face grows the moustache again: we are back on the street, in a closer framing than the hook (both people from the waist up, about 520 px of them showing), the acquaintance still talking (mouth 'talk', hands moving), 'you' nodding with the stiff smile. On «լեզվիդ ծայրին» the empty badge appears right at the mouth of 'you', quivering, as if stuck on the tip of the tongue. On «շատ տարածված է» a small calendar of four weeks pops at the top right with three or four boxes marked pink at irregular places, and the label «միջինում մոտ շաբաթը մեկ» (an average, not an appointment); the source line shows. On «նկարագրած մոդելով» a tall gauge rises on the left side of the frame (a tube x 90-170, y 440-1080, with a dashed pink line near the top labelled «շեմ» and a tag «մոդել» at its foot), the fill at one fifth. On «որտեղ եք հանդիպել» a hint card pops beside the gauge (a café table) and the fill barely moves (sfx pluck1); on «ում հետ էր» a second card (a third person's silhouette) and the fill climbs a clear step (sfx pluck2); on «առաջին տառը» a third card with a big yellow «Բ...» and the fill jumps to just under the dashed line (sfx pluck3): hints do not help by equal amounts. The badge at the mouth now shows the yellow «Բ» followed by dots. On «բավականաչափ տաքանում է» the fill crosses the dashed line and the whole gauge flashes yellow. On «Բաբկե՛ն» the badge fills with «Բաբկեն» in yellow (sfx ding), flies from the mouth of 'you' as a speech bubble «Բաբկե՛ն», and both people go to face 'grin'; the acquaintance (now Babken for the rest of the video) opens his arms.",
-   "start": 90.752,
-   "end": 112.347,
+   "start": 114.184,
+   "end": 130.357,
    "words": [
     {
      "w": "Հենց",
-     "start": 90.772,
-     "end": 90.972
+     "start": 114.244,
+     "end": 114.424
     },
     {
      "w": "անուններն",
-     "start": 91.112,
-     "end": 91.673
+     "start": 114.524,
+     "end": 114.985
     },
     {
      "w": "են",
-     "start": 91.713,
-     "end": 91.813
+     "start": 115.025,
+     "end": 115.105
     },
     {
      "w": "հաճախ",
-     "start": 91.873,
-     "end": 92.213
+     "start": 115.145,
+     "end": 115.465
     },
     {
      "w": "մնում",
-     "start": 92.233,
-     "end": 92.453
+     "start": 115.485,
+     "end": 115.725
     },
     {
      "w": "լեզվիդ",
-     "start": 92.513,
-     "end": 92.873
+     "start": 115.765,
+     "end": 116.126
     },
     {
      "w": "ծայրին։",
-     "start": 92.893,
-     "end": 93.294
-    },
-    {
-     "w": "Դա",
-     "start": 93.554,
-     "end": 93.634
-    },
-    {
-     "w": "շատ",
-     "start": 93.754,
-     "end": 93.934
-    },
-    {
-     "w": "տարածված",
-     "start": 93.974,
-     "end": 94.515
-    },
-    {
-     "w": "է՝",
-     "start": 94.555,
-     "end": 94.575
-    },
-    {
-     "w": "հետազոտությունների",
-     "start": 95.055,
-     "end": 95.876
-    },
-    {
-     "w": "գնահատմամբ",
-     "start": 95.916,
-     "end": 96.476
-    },
-    {
-     "w": "միջինում",
-     "start": 96.576,
-     "end": 96.996
-    },
-    {
-     "w": "մոտ",
-     "start": 97.116,
-     "end": 97.317
-    },
-    {
-     "w": "շաբաթը",
-     "start": 97.657,
-     "end": 98.117
-    },
-    {
-     "w": "մեկ",
-     "start": 98.197,
-     "end": 98.377
-    },
-    {
-     "w": "անգամ։",
-     "start": 98.437,
-     "end": 98.758
+     "start": 116.166,
+     "end": 116.586
     },
     {
      "w": "Բըրնեթի",
-     "start": 99.578,
-     "end": 99.938
+     "start": 117.387,
+     "end": 117.747
     },
     {
      "w": "նկարագրած",
-     "start": 99.978,
-     "end": 100.559
+     "start": 117.807,
+     "end": 118.347
     },
     {
      "w": "մոդելով՝",
-     "start": 100.619,
-     "end": 101.019
+     "start": 118.407,
+     "end": 118.828
     },
     {
      "w": "հուշումները",
-     "start": 101.399,
-     "end": 101.98
+     "start": 119.288,
+     "end": 119.789
     },
     {
      "w": "կարող",
-     "start": 102.04,
-     "end": 102.3
+     "start": 119.829,
+     "end": 120.069
     },
     {
      "w": "են",
-     "start": 102.32,
-     "end": 102.4
+     "start": 120.089,
+     "end": 120.169
     },
     {
      "w": "«տաքացնել»",
-     "start": 102.68,
-     "end": 103.401
+     "start": 120.349,
+     "end": 121.009
     },
     {
      "w": "հիշողությունը՝",
-     "start": 103.541,
-     "end": 104.241
+     "start": 121.05,
+     "end": 121.75
     },
     {
      "w": "որտեղ",
-     "start": 104.742,
-     "end": 105.142
+     "start": 122.531,
+     "end": 122.891
     },
     {
      "w": "եք",
-     "start": 105.142,
-     "end": 105.242
+     "start": 122.891,
+     "end": 122.991
     },
     {
      "w": "հանդիպել,",
-     "start": 105.282,
-     "end": 105.762
+     "start": 123.031,
+     "end": 123.612
     },
     {
      "w": "ում",
-     "start": 105.983,
-     "end": 106.103
+     "start": 124.052,
+     "end": 124.152
     },
     {
      "w": "հետ",
-     "start": 106.183,
-     "end": 106.383
+     "start": 124.252,
+     "end": 124.432
     },
     {
      "w": "էր,",
-     "start": 106.443,
-     "end": 106.563
+     "start": 124.492,
+     "end": 124.612
     },
     {
      "w": "առաջին",
-     "start": 106.903,
-     "end": 107.283
+     "start": 125.173,
+     "end": 125.593
     },
     {
      "w": "տառը։",
-     "start": 107.364,
-     "end": 107.684
+     "start": 125.673,
+     "end": 125.993
     },
     {
      "w": "Երբ",
-     "start": 108.324,
-     "end": 108.544
+     "start": 126.794,
+     "end": 126.974
     },
     {
      "w": "բավականաչափ",
-     "start": 108.684,
-     "end": 109.365
+     "start": 127.034,
+     "end": 127.715
     },
     {
      "w": "տաքանում",
-     "start": 109.425,
-     "end": 109.845
+     "start": 127.755,
+     "end": 128.195
     },
     {
      "w": "է,",
-     "start": 109.905,
-     "end": 109.925
+     "start": 128.235,
+     "end": 128.255
     },
     {
      "w": "անունը",
-     "start": 110.406,
-     "end": 110.766
+     "start": 128.616,
+     "end": 128.876
     },
     {
      "w": "գալիս",
-     "start": 110.846,
-     "end": 111.226
+     "start": 128.936,
+     "end": 129.216
     },
     {
      "w": "է՝",
-     "start": 111.306,
-     "end": 111.326
+     "start": 129.276,
+     "end": 129.296
     },
     {
      "w": "Բաբկե՛ն։",
-     "start": 111.767,
-     "end": 112.187
+     "start": 129.797,
+     "end": 130.237
     }
    ],
    "pages": [
     {
      "text": "Հենց անուններն են հաճախ",
-     "start": 90.772,
-     "end": 92.213,
+     "start": 114.244,
+     "end": 115.465,
      "words": [
       {
        "w": "Հենց",
-       "start": 90.772,
-       "end": 90.972
+       "start": 114.244,
+       "end": 114.424
       },
       {
        "w": "անուններն",
-       "start": 91.112,
-       "end": 91.673
+       "start": 114.524,
+       "end": 114.985
       },
       {
        "w": "են",
-       "start": 91.713,
-       "end": 91.813
+       "start": 115.025,
+       "end": 115.105
       },
       {
        "w": "հաճախ",
-       "start": 91.873,
-       "end": 92.213
+       "start": 115.145,
+       "end": 115.465
       }
      ],
      "size": 80
     },
     {
      "text": "մնում լեզվիդ ծայրին։",
-     "start": 92.233,
-     "end": 93.294,
+     "start": 115.485,
+     "end": 116.586,
      "words": [
       {
        "w": "մնում",
-       "start": 92.233,
-       "end": 92.453
+       "start": 115.485,
+       "end": 115.725
       },
       {
        "w": "լեզվիդ",
-       "start": 92.513,
-       "end": 92.873
+       "start": 115.765,
+       "end": 116.126
       },
       {
        "w": "ծայրին։",
-       "start": 92.893,
-       "end": 93.294
-      }
-     ],
-     "size": 80
-    },
-    {
-     "text": "Դա շատ տարածված է՝",
-     "start": 93.554,
-     "end": 94.575,
-     "words": [
-      {
-       "w": "Դա",
-       "start": 93.554,
-       "end": 93.634
-      },
-      {
-       "w": "շատ",
-       "start": 93.754,
-       "end": 93.934
-      },
-      {
-       "w": "տարածված",
-       "start": 93.974,
-       "end": 94.515
-      },
-      {
-       "w": "է՝",
-       "start": 94.555,
-       "end": 94.575
-      }
-     ],
-     "size": 80
-    },
-    {
-     "text": "հետազոտությունների",
-     "start": 95.055,
-     "end": 95.876,
-     "words": [
-      {
-       "w": "հետազոտությունների",
-       "start": 95.055,
-       "end": 95.876
-      }
-     ],
-     "size": 60
-    },
-    {
-     "text": "գնահատմամբ միջինում մոտ",
-     "start": 95.916,
-     "end": 97.317,
-     "words": [
-      {
-       "w": "գնահատմամբ",
-       "start": 95.916,
-       "end": 96.476
-      },
-      {
-       "w": "միջինում",
-       "start": 96.576,
-       "end": 96.996
-      },
-      {
-       "w": "մոտ",
-       "start": 97.116,
-       "end": 97.317
-      }
-     ],
-     "size": 80
-    },
-    {
-     "text": "շաբաթը մեկ անգամ։",
-     "start": 97.657,
-     "end": 98.758,
-     "words": [
-      {
-       "w": "շաբաթը",
-       "start": 97.657,
-       "end": 98.117
-      },
-      {
-       "w": "մեկ",
-       "start": 98.197,
-       "end": 98.377
-      },
-      {
-       "w": "անգամ։",
-       "start": 98.437,
-       "end": 98.758
+       "start": 116.166,
+       "end": 116.586
       }
      ],
      "size": 80
     },
     {
      "text": "Բըրնեթի նկարագրած",
-     "start": 99.578,
-     "end": 100.559,
+     "start": 117.387,
+     "end": 118.347,
      "words": [
       {
        "w": "Բըրնեթի",
-       "start": 99.578,
-       "end": 99.938
+       "start": 117.387,
+       "end": 117.747
       },
       {
        "w": "նկարագրած",
-       "start": 99.978,
-       "end": 100.559
+       "start": 117.807,
+       "end": 118.347
       }
      ],
      "size": 80
     },
     {
      "text": "մոդելով՝ հուշումները",
-     "start": 100.619,
-     "end": 101.98,
+     "start": 118.407,
+     "end": 119.789,
      "words": [
       {
        "w": "մոդելով՝",
-       "start": 100.619,
-       "end": 101.019
+       "start": 118.407,
+       "end": 118.828
       },
       {
        "w": "հուշումները",
-       "start": 101.399,
-       "end": 101.98
+       "start": 119.288,
+       "end": 119.789
       }
      ],
      "size": 80
     },
     {
      "text": "կարող են «տաքացնել»",
-     "start": 102.04,
-     "end": 103.401,
+     "start": 119.829,
+     "end": 121.009,
      "words": [
       {
        "w": "կարող",
-       "start": 102.04,
-       "end": 102.3
+       "start": 119.829,
+       "end": 120.069
       },
       {
        "w": "են",
-       "start": 102.32,
-       "end": 102.4
+       "start": 120.089,
+       "end": 120.169
       },
       {
        "w": "«տաքացնել»",
-       "start": 102.68,
-       "end": 103.401
+       "start": 120.349,
+       "end": 121.009
       }
      ],
      "size": 80
     },
     {
      "text": "հիշողությունը՝ որտեղ եք",
-     "start": 103.541,
-     "end": 105.242,
+     "start": 121.05,
+     "end": 122.991,
      "words": [
       {
        "w": "հիշողությունը՝",
-       "start": 103.541,
-       "end": 104.241
+       "start": 121.05,
+       "end": 121.75
       },
       {
        "w": "որտեղ",
-       "start": 104.742,
-       "end": 105.142
+       "start": 122.531,
+       "end": 122.891
       },
       {
        "w": "եք",
-       "start": 105.142,
-       "end": 105.242
+       "start": 122.891,
+       "end": 122.991
       }
      ],
      "size": 80
     },
     {
      "text": "հանդիպել, ում հետ էր,",
-     "start": 105.282,
-     "end": 106.563,
+     "start": 123.031,
+     "end": 124.612,
      "words": [
       {
        "w": "հանդիպել,",
-       "start": 105.282,
-       "end": 105.762
+       "start": 123.031,
+       "end": 123.612
       },
       {
        "w": "ում",
-       "start": 105.983,
-       "end": 106.103
+       "start": 124.052,
+       "end": 124.152
       },
       {
        "w": "հետ",
-       "start": 106.183,
-       "end": 106.383
+       "start": 124.252,
+       "end": 124.432
       },
       {
        "w": "էր,",
-       "start": 106.443,
-       "end": 106.563
+       "start": 124.492,
+       "end": 124.612
       }
      ],
      "size": 80
     },
     {
      "text": "առաջին տառը։",
-     "start": 106.903,
-     "end": 107.684,
+     "start": 125.173,
+     "end": 125.993,
      "words": [
       {
        "w": "առաջին",
-       "start": 106.903,
-       "end": 107.283
+       "start": 125.173,
+       "end": 125.593
       },
       {
        "w": "տառը։",
-       "start": 107.364,
-       "end": 107.684
+       "start": 125.673,
+       "end": 125.993
       }
      ],
      "size": 80
     },
     {
      "text": "Երբ բավականաչափ",
-     "start": 108.324,
-     "end": 109.365,
+     "start": 126.794,
+     "end": 127.715,
      "words": [
       {
        "w": "Երբ",
-       "start": 108.324,
-       "end": 108.544
+       "start": 126.794,
+       "end": 126.974
       },
       {
        "w": "բավականաչափ",
-       "start": 108.684,
-       "end": 109.365
+       "start": 127.034,
+       "end": 127.715
       }
      ],
      "size": 80
     },
     {
      "text": "տաքանում է,",
-     "start": 109.425,
-     "end": 109.925,
+     "start": 127.755,
+     "end": 128.255,
      "words": [
       {
        "w": "տաքանում",
-       "start": 109.425,
-       "end": 109.845
+       "start": 127.755,
+       "end": 128.195
       },
       {
        "w": "է,",
-       "start": 109.905,
-       "end": 109.925
+       "start": 128.235,
+       "end": 128.255
       }
      ],
      "size": 80
     },
     {
      "text": "անունը գալիս է՝",
-     "start": 110.406,
-     "end": 111.326,
+     "start": 128.616,
+     "end": 129.296,
      "words": [
       {
        "w": "անունը",
-       "start": 110.406,
-       "end": 110.766
+       "start": 128.616,
+       "end": 128.876
       },
       {
        "w": "գալիս",
-       "start": 110.846,
-       "end": 111.226
+       "start": 128.936,
+       "end": 129.216
       },
       {
        "w": "է՝",
-       "start": 111.306,
-       "end": 111.326
+       "start": 129.276,
+       "end": 129.296
       }
      ],
      "size": 80
     },
     {
      "text": "Բաբկե՛ն։",
-     "start": 111.767,
-     "end": 112.187,
+     "start": 129.797,
+     "end": 130.237,
      "words": [
       {
        "w": "Բաբկե՛ն։",
-       "start": 111.767,
-       "end": 112.187
+       "start": 129.797,
+       "end": 130.237
       }
      ],
      "size": 80
@@ -3163,417 +3753,417 @@
    "text": "Ուրեմն նոր ծանոթի անունն օգտագործիր՝ «Ուրախ եմ, Բաբկեն», իսկ քիչ անց փորձիր նորից մտաբերել։ Խմբային փորձերում մարդիկ շատ ավելի լավ էին սովորում իրար անունները, երբ ստիպված էին լինում դրանք մի քանի անգամ մտաբերել։",
    "screen_small": "Morris & Fritz, 2000, 2002",
    "visual": "First frame: the two friends on the street. The scene rewinds like a tape (the people slide backwards for half a second) to the first meeting: the same two people at a party, a string of small flags overhead, a handshake. On «անունն օգտագործիր» Babken's speech bubble shows the yellow badge «Բաբկեն»; on «Ուրախ եմ, Բաբկեն» 'you' answers with a speech bubble that carries the same yellow badge inside the words «Ուրախ եմ, Բաբկեն»: the badge has gone into the head and come straight back out. On «քիչ անց փորձիր նորից մտաբերել» a small clock chip sweeps its hand a short arc, Babken has moved to the far side of the room, and 'you' looks across at him: the badge comes up in the thought bubble dim, then turns bright yellow (it took a moment's effort: that is the point). On «Խմբային փորձերում» a ring of six small Heads appears along the bottom (a group learning each other's names, tag «սխեմա»), each with a badge; on «մի քանի անգամ մտաբերել» the badges flip face down and one head after another has to name the others: each named badge flips back up brighter (no sound), and a teal check lands over the ring when the round is done (sfx ding). The source line shows at y 352.",
-   "start": 112.467,
-   "end": 127.352,
+   "start": 130.477,
+   "end": 145.361,
    "words": [
     {
      "w": "Ուրեմն",
-     "start": 112.507,
-     "end": 112.807
+     "start": 130.517,
+     "end": 130.818
     },
     {
      "w": "նոր",
-     "start": 113.247,
-     "end": 113.427
+     "start": 131.258,
+     "end": 131.439
     },
     {
      "w": "ծանոթի",
-     "start": 113.487,
-     "end": 113.887
+     "start": 131.499,
+     "end": 131.899
     },
     {
      "w": "անունն",
-     "start": 114.028,
-     "end": 114.328
+     "start": 132.04,
+     "end": 132.34
     },
     {
      "w": "օգտագործիր՝",
-     "start": 114.388,
-     "end": 115.068
+     "start": 132.4,
+     "end": 133.081
     },
     {
      "w": "«Ուրախ",
-     "start": 115.828,
-     "end": 116.068
+     "start": 133.842,
+     "end": 134.083
     },
     {
      "w": "եմ,",
-     "start": 116.108,
-     "end": 116.208
+     "start": 134.123,
+     "end": 134.203
     },
     {
      "w": "Բաբկեն»,",
-     "start": 116.408,
-     "end": 116.788
+     "start": 134.423,
+     "end": 134.804
     },
     {
      "w": "իսկ",
-     "start": 117.429,
-     "end": 117.609
+     "start": 135.445,
+     "end": 135.625
     },
     {
      "w": "քիչ",
-     "start": 117.629,
-     "end": 117.789
+     "start": 135.645,
+     "end": 135.806
     },
     {
      "w": "անց",
-     "start": 117.849,
-     "end": 117.989
+     "start": 135.866,
+     "end": 136.006
     },
     {
      "w": "փորձիր",
-     "start": 118.169,
-     "end": 118.549
+     "start": 136.186,
+     "end": 136.567
     },
     {
      "w": "նորից",
-     "start": 118.669,
-     "end": 118.949
+     "start": 136.687,
+     "end": 136.967
     },
     {
      "w": "մտաբերել։",
-     "start": 119.029,
-     "end": 119.589
+     "start": 137.048,
+     "end": 137.608
     },
     {
      "w": "Խմբային",
-     "start": 120.33,
-     "end": 120.69
+     "start": 138.35,
+     "end": 138.71
     },
     {
      "w": "փորձերում",
-     "start": 120.71,
-     "end": 121.11
+     "start": 138.73,
+     "end": 139.131
     },
     {
      "w": "մարդիկ",
-     "start": 121.15,
-     "end": 121.49
+     "start": 139.171,
+     "end": 139.512
     },
     {
      "w": "շատ",
-     "start": 121.57,
-     "end": 121.83
+     "start": 139.592,
+     "end": 139.832
     },
     {
      "w": "ավելի",
-     "start": 121.89,
-     "end": 122.11
+     "start": 139.912,
+     "end": 140.133
     },
     {
      "w": "լավ",
-     "start": 122.19,
-     "end": 122.37
+     "start": 140.213,
+     "end": 140.393
     },
     {
      "w": "էին",
-     "start": 122.39,
-     "end": 122.55
+     "start": 140.413,
+     "end": 140.573
     },
     {
      "w": "սովորում",
-     "start": 122.61,
-     "end": 122.991
+     "start": 140.633,
+     "end": 141.014
     },
     {
      "w": "իրար",
-     "start": 123.031,
-     "end": 123.251
+     "start": 141.054,
+     "end": 141.274
     },
     {
      "w": "անունները,",
-     "start": 123.291,
-     "end": 123.771
+     "start": 141.314,
+     "end": 141.795
     },
     {
      "w": "երբ",
-     "start": 124.071,
-     "end": 124.231
+     "start": 142.096,
+     "end": 142.256
     },
     {
      "w": "ստիպված",
-     "start": 124.291,
-     "end": 124.771
+     "start": 142.316,
+     "end": 142.797
     },
     {
      "w": "էին",
-     "start": 124.811,
-     "end": 124.951
+     "start": 142.837,
+     "end": 142.977
     },
     {
      "w": "լինում",
-     "start": 124.991,
-     "end": 125.211
+     "start": 143.017,
+     "end": 143.238
     },
     {
      "w": "դրանք",
-     "start": 125.251,
-     "end": 125.511
+     "start": 143.278,
+     "end": 143.538
     },
     {
      "w": "մի",
-     "start": 125.751,
-     "end": 125.851
+     "start": 143.778,
+     "end": 143.879
     },
     {
      "w": "քանի",
-     "start": 125.932,
-     "end": 126.172
+     "start": 143.959,
+     "end": 144.199
     },
     {
      "w": "անգամ",
-     "start": 126.252,
-     "end": 126.572
+     "start": 144.279,
+     "end": 144.6
     },
     {
      "w": "մտաբերել։",
-     "start": 126.632,
-     "end": 127.192
+     "start": 144.66,
+     "end": 145.221
     }
    ],
    "pages": [
     {
      "text": "Ուրեմն նոր ծանոթի անունն",
-     "start": 112.507,
-     "end": 114.328,
+     "start": 130.517,
+     "end": 132.34,
      "words": [
       {
        "w": "Ուրեմն",
-       "start": 112.507,
-       "end": 112.807
+       "start": 130.517,
+       "end": 130.818
       },
       {
        "w": "նոր",
-       "start": 113.247,
-       "end": 113.427
+       "start": 131.258,
+       "end": 131.439
       },
       {
        "w": "ծանոթի",
-       "start": 113.487,
-       "end": 113.887
+       "start": 131.499,
+       "end": 131.899
       },
       {
        "w": "անունն",
-       "start": 114.028,
-       "end": 114.328
+       "start": 132.04,
+       "end": 132.34
       }
      ],
      "size": 80
     },
     {
      "text": "օգտագործիր՝ «Ուրախ եմ,",
-     "start": 114.388,
-     "end": 116.208,
+     "start": 132.4,
+     "end": 134.203,
      "words": [
       {
        "w": "օգտագործիր՝",
-       "start": 114.388,
-       "end": 115.068
+       "start": 132.4,
+       "end": 133.081
       },
       {
        "w": "«Ուրախ",
-       "start": 115.828,
-       "end": 116.068
+       "start": 133.842,
+       "end": 134.083
       },
       {
        "w": "եմ,",
-       "start": 116.108,
-       "end": 116.208
+       "start": 134.123,
+       "end": 134.203
       }
      ],
      "size": 80
     },
     {
      "text": "Բաբկեն», իսկ քիչ անց",
-     "start": 116.408,
-     "end": 117.989,
+     "start": 134.423,
+     "end": 136.006,
      "words": [
       {
        "w": "Բաբկեն»,",
-       "start": 116.408,
-       "end": 116.788
+       "start": 134.423,
+       "end": 134.804
       },
       {
        "w": "իսկ",
-       "start": 117.429,
-       "end": 117.609
+       "start": 135.445,
+       "end": 135.625
       },
       {
        "w": "քիչ",
-       "start": 117.629,
-       "end": 117.789
+       "start": 135.645,
+       "end": 135.806
       },
       {
        "w": "անց",
-       "start": 117.849,
-       "end": 117.989
+       "start": 135.866,
+       "end": 136.006
       }
      ],
      "size": 80
     },
     {
      "text": "փորձիր նորից մտաբերել։",
-     "start": 118.169,
-     "end": 119.589,
+     "start": 136.186,
+     "end": 137.608,
      "words": [
       {
        "w": "փորձիր",
-       "start": 118.169,
-       "end": 118.549
+       "start": 136.186,
+       "end": 136.567
       },
       {
        "w": "նորից",
-       "start": 118.669,
-       "end": 118.949
+       "start": 136.687,
+       "end": 136.967
       },
       {
        "w": "մտաբերել։",
-       "start": 119.029,
-       "end": 119.589
+       "start": 137.048,
+       "end": 137.608
       }
      ],
      "size": 80
     },
     {
      "text": "Խմբային փորձերում",
-     "start": 120.33,
-     "end": 121.11,
+     "start": 138.35,
+     "end": 139.131,
      "words": [
       {
        "w": "Խմբային",
-       "start": 120.33,
-       "end": 120.69
+       "start": 138.35,
+       "end": 138.71
       },
       {
        "w": "փորձերում",
-       "start": 120.71,
-       "end": 121.11
+       "start": 138.73,
+       "end": 139.131
       }
      ],
      "size": 80
     },
     {
      "text": "մարդիկ շատ ավելի լավ էին",
-     "start": 121.15,
-     "end": 122.55,
+     "start": 139.171,
+     "end": 140.573,
      "words": [
       {
        "w": "մարդիկ",
-       "start": 121.15,
-       "end": 121.49
+       "start": 139.171,
+       "end": 139.512
       },
       {
        "w": "շատ",
-       "start": 121.57,
-       "end": 121.83
+       "start": 139.592,
+       "end": 139.832
       },
       {
        "w": "ավելի",
-       "start": 121.89,
-       "end": 122.11
+       "start": 139.912,
+       "end": 140.133
       },
       {
        "w": "լավ",
-       "start": 122.19,
-       "end": 122.37
+       "start": 140.213,
+       "end": 140.393
       },
       {
        "w": "էին",
-       "start": 122.39,
-       "end": 122.55
+       "start": 140.413,
+       "end": 140.573
       }
      ],
      "size": 80
     },
     {
      "text": "սովորում իրար անունները,",
-     "start": 122.61,
-     "end": 123.771,
+     "start": 140.633,
+     "end": 141.795,
      "words": [
       {
        "w": "սովորում",
-       "start": 122.61,
-       "end": 122.991
+       "start": 140.633,
+       "end": 141.014
       },
       {
        "w": "իրար",
-       "start": 123.031,
-       "end": 123.251
+       "start": 141.054,
+       "end": 141.274
       },
       {
        "w": "անունները,",
-       "start": 123.291,
-       "end": 123.771
+       "start": 141.314,
+       "end": 141.795
       }
      ],
      "size": 80
     },
     {
      "text": "երբ ստիպված էին լինում",
-     "start": 124.071,
-     "end": 125.211,
+     "start": 142.096,
+     "end": 143.238,
      "words": [
       {
        "w": "երբ",
-       "start": 124.071,
-       "end": 124.231
+       "start": 142.096,
+       "end": 142.256
       },
       {
        "w": "ստիպված",
-       "start": 124.291,
-       "end": 124.771
+       "start": 142.316,
+       "end": 142.797
       },
       {
        "w": "էին",
-       "start": 124.811,
-       "end": 124.951
+       "start": 142.837,
+       "end": 142.977
       },
       {
        "w": "լինում",
-       "start": 124.991,
-       "end": 125.211
+       "start": 143.017,
+       "end": 143.238
       }
      ],
      "size": 80
     },
     {
      "text": "դրանք մի քանի անգամ",
-     "start": 125.251,
-     "end": 126.572,
+     "start": 143.278,
+     "end": 144.6,
      "words": [
       {
        "w": "դրանք",
-       "start": 125.251,
-       "end": 125.511
+       "start": 143.278,
+       "end": 143.538
       },
       {
        "w": "մի",
-       "start": 125.751,
-       "end": 125.851
+       "start": 143.778,
+       "end": 143.879
       },
       {
        "w": "քանի",
-       "start": 125.932,
-       "end": 126.172
+       "start": 143.959,
+       "end": 144.199
       },
       {
        "w": "անգամ",
-       "start": 126.252,
-       "end": 126.572
+       "start": 144.279,
+       "end": 144.6
       }
      ],
      "size": 80
     },
     {
      "text": "մտաբերել։",
-     "start": 126.632,
-     "end": 127.192,
+     "start": 144.66,
+     "end": 145.221,
      "words": [
       {
        "w": "մտաբերել։",
-       "start": 126.632,
-       "end": 127.192
+       "start": 144.66,
+       "end": 145.221
       }
      ],
      "size": 80
@@ -3582,277 +4172,313 @@
   },
   {
    "key": "long_pointer",
-   "text": "Իսկ ինչու ես վստահ «հիշում» մի բառ, որը ցուցակում չկար, և ինչու ենք մոռանում այն, ինչ հաստատ գիտեինք, տե՛ս երկար տեսանյութում։",
+   "text": "Իսկ ինչու ես վստահ «հիշում» մի բառ, որը ցուցակում չկար, և ինչու ենք մոռանում այն, ինչ հաստատ գիտեինք, տե՛ս նկարագրությունում տեղադրած երկար տեսանյութում։",
    "screen": "▶ երկար տեսանյութ",
    "visual": "First frame: the party with the row of badges. Two quick pictures of what the long video has, each about 3 s, on white cards that slide over the scene. Card 1 on «մի բառ, որը ցուցակում չկար»: a list of grey word lines on a sheet; a pink word strip that was never on the sheet slides into a gap in the list and a hand ticks it as 'seen'; a small pink question mark over the tick. Card 2 on «ինչու ենք մոռանում»: a pair of gloves lying behind a chest of drawers while a person with cold, teal-tinted hands searches the drawers. On «տե՛ս երկար տեսանյութում» both cards shrink to the top and the pill «▶ երկար տեսանյութ» pops in at the centre (x 250-830, y 640-760: yellow rounded card, ink outline, the play triangle drawn as a shape, the words in 56 px), with a small card under it «#2 Հիշողություն · «Ապուշ ուղեղը»» (30 px). The pill breathes (scale 1 -> 1.04 -> 1) through the 1 s pause.",
    "pause_after": 1,
-   "start": 127.472,
-   "end": 135.707,
+   "start": 145.481,
+   "end": 154.72,
    "words": [
     {
      "w": "Իսկ",
-     "start": 127.492,
-     "end": 127.632
+     "start": 145.501,
+     "end": 145.661
     },
     {
      "w": "ինչու",
-     "start": 127.672,
-     "end": 127.853
+     "start": 145.701,
+     "end": 145.902
     },
     {
      "w": "ես",
-     "start": 127.893,
-     "end": 127.973
+     "start": 145.982,
+     "end": 146.062
     },
     {
      "w": "վստահ",
-     "start": 128.033,
-     "end": 128.374
+     "start": 146.162,
+     "end": 146.523
     },
     {
      "w": "«հիշում»",
-     "start": 128.474,
-     "end": 128.895
+     "start": 146.583,
+     "end": 147.044
     },
     {
      "w": "մի",
-     "start": 128.975,
-     "end": 129.055
+     "start": 147.104,
+     "end": 147.205
     },
     {
      "w": "բառ,",
-     "start": 129.155,
-     "end": 129.355
+     "start": 147.305,
+     "end": 147.505
     },
     {
      "w": "որը",
-     "start": 129.436,
-     "end": 129.656
+     "start": 147.585,
+     "end": 147.766
     },
     {
      "w": "ցուցակում",
-     "start": 129.716,
-     "end": 130.137
+     "start": 147.806,
+     "end": 148.247
     },
     {
      "w": "չկար,",
-     "start": 130.197,
-     "end": 130.558
+     "start": 148.327,
+     "end": 148.648
     },
     {
      "w": "և",
-     "start": 131.199,
-     "end": 131.259
+     "start": 148.948,
+     "end": 149.028
     },
     {
      "w": "ինչու",
-     "start": 131.299,
-     "end": 131.459
+     "start": 149.068,
+     "end": 149.249
     },
     {
      "w": "ենք",
-     "start": 131.499,
-     "end": 131.62
+     "start": 149.289,
+     "end": 149.389
     },
     {
      "w": "մոռանում",
-     "start": 131.7,
-     "end": 132.12
+     "start": 149.469,
+     "end": 149.85
     },
     {
      "w": "այն,",
-     "start": 132.321,
-     "end": 132.481
+     "start": 149.95,
+     "end": 150.07
     },
     {
      "w": "ինչ",
-     "start": 132.561,
-     "end": 132.681
+     "start": 150.131,
+     "end": 150.271
     },
     {
      "w": "հաստատ",
-     "start": 132.742,
-     "end": 133.122
+     "start": 150.491,
+     "end": 150.892
     },
     {
      "w": "գիտեինք,",
-     "start": 133.202,
-     "end": 133.763
+     "start": 150.952,
+     "end": 151.413
     },
     {
      "w": "տե՛ս",
-     "start": 134.084,
-     "end": 134.304
+     "start": 151.934,
+     "end": 152.135
+    },
+    {
+     "w": "նկարագրությունում",
+     "start": 152.195,
+     "end": 152.916
+    },
+    {
+     "w": "տեղադրած",
+     "start": 152.956,
+     "end": 153.437
     },
     {
      "w": "երկար",
-     "start": 134.545,
-     "end": 134.926
+     "start": 153.718,
+     "end": 154.059
     },
     {
      "w": "տեսանյութում։",
-     "start": 134.986,
-     "end": 135.527
+     "start": 154.099,
+     "end": 154.64
     }
    ],
    "pages": [
     {
      "text": "Իսկ ինչու ես վստահ",
-     "start": 127.492,
-     "end": 128.374,
+     "start": 145.501,
+     "end": 146.523,
      "words": [
       {
        "w": "Իսկ",
-       "start": 127.492,
-       "end": 127.632
+       "start": 145.501,
+       "end": 145.661
       },
       {
        "w": "ինչու",
-       "start": 127.672,
-       "end": 127.853
+       "start": 145.701,
+       "end": 145.902
       },
       {
        "w": "ես",
-       "start": 127.893,
-       "end": 127.973
+       "start": 145.982,
+       "end": 146.062
       },
       {
        "w": "վստահ",
-       "start": 128.033,
-       "end": 128.374
+       "start": 146.162,
+       "end": 146.523
       }
      ],
      "size": 80
     },
     {
      "text": "«հիշում» մի բառ,",
-     "start": 128.474,
-     "end": 129.355,
+     "start": 146.583,
+     "end": 147.505,
      "words": [
       {
        "w": "«հիշում»",
-       "start": 128.474,
-       "end": 128.895
+       "start": 146.583,
+       "end": 147.044
       },
       {
        "w": "մի",
-       "start": 128.975,
-       "end": 129.055
+       "start": 147.104,
+       "end": 147.205
       },
       {
        "w": "բառ,",
-       "start": 129.155,
-       "end": 129.355
+       "start": 147.305,
+       "end": 147.505
       }
      ],
      "size": 80
     },
     {
      "text": "որը ցուցակում չկար,",
-     "start": 129.436,
-     "end": 130.558,
+     "start": 147.585,
+     "end": 148.648,
      "words": [
       {
        "w": "որը",
-       "start": 129.436,
-       "end": 129.656
+       "start": 147.585,
+       "end": 147.766
       },
       {
        "w": "ցուցակում",
-       "start": 129.716,
-       "end": 130.137
+       "start": 147.806,
+       "end": 148.247
       },
       {
        "w": "չկար,",
-       "start": 130.197,
-       "end": 130.558
+       "start": 148.327,
+       "end": 148.648
       }
      ],
      "size": 80
     },
     {
      "text": "և ինչու ենք մոռանում",
-     "start": 131.199,
-     "end": 132.12,
+     "start": 148.948,
+     "end": 149.85,
      "words": [
       {
        "w": "և",
-       "start": 131.199,
-       "end": 131.259
+       "start": 148.948,
+       "end": 149.028
       },
       {
        "w": "ինչու",
-       "start": 131.299,
-       "end": 131.459
+       "start": 149.068,
+       "end": 149.249
       },
       {
        "w": "ենք",
-       "start": 131.499,
-       "end": 131.62
+       "start": 149.289,
+       "end": 149.389
       },
       {
        "w": "մոռանում",
-       "start": 131.7,
-       "end": 132.12
+       "start": 149.469,
+       "end": 149.85
       }
      ],
      "size": 80
     },
     {
      "text": "այն, ինչ հաստատ",
-     "start": 132.321,
-     "end": 133.122,
+     "start": 149.95,
+     "end": 150.892,
      "words": [
       {
        "w": "այն,",
-       "start": 132.321,
-       "end": 132.481
+       "start": 149.95,
+       "end": 150.07
       },
       {
        "w": "ինչ",
-       "start": 132.561,
-       "end": 132.681
+       "start": 150.131,
+       "end": 150.271
       },
       {
        "w": "հաստատ",
-       "start": 132.742,
-       "end": 133.122
+       "start": 150.491,
+       "end": 150.892
       }
      ],
      "size": 80
     },
     {
-     "text": "գիտեինք, տե՛ս երկար",
-     "start": 133.202,
-     "end": 134.926,
+     "text": "գիտեինք, տե՛ս",
+     "start": 150.952,
+     "end": 152.135,
      "words": [
       {
        "w": "գիտեինք,",
-       "start": 133.202,
-       "end": 133.763
+       "start": 150.952,
+       "end": 151.413
       },
       {
        "w": "տե՛ս",
-       "start": 134.084,
-       "end": 134.304
+       "start": 151.934,
+       "end": 152.135
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "նկարագրությունում",
+     "start": 152.195,
+     "end": 152.916,
+     "words": [
+      {
+       "w": "նկարագրությունում",
+       "start": 152.195,
+       "end": 152.916
+      }
+     ],
+     "size": 68
+    },
+    {
+     "text": "տեղադրած երկար",
+     "start": 152.956,
+     "end": 154.059,
+     "words": [
+      {
+       "w": "տեղադրած",
+       "start": 152.956,
+       "end": 153.437
       },
       {
        "w": "երկար",
-       "start": 134.545,
-       "end": 134.926
+       "start": 153.718,
+       "end": 154.059
       }
      ],
      "size": 80
     },
     {
      "text": "տեսանյութում։",
-     "start": 134.986,
-     "end": 135.527,
+     "start": 154.099,
+     "end": 154.64,
      "words": [
       {
        "w": "տեսանյութում։",
-       "start": 134.986,
-       "end": 135.527
+       "start": 154.099,
+       "end": 154.64
       }
      ],
      "size": 80
@@ -3861,218 +4487,228 @@
   },
   {
    "key": "takeaway",
-   "text": "Հաջորդ անգամ, երբ անունը չգա, մի ամաչիր։ Դեմքը պետք է միայն ճանաչել, իսկ անունը՝ ինքդ գտնել։",
+   "text": "Հաջորդ անգամ, երբ անունը մտքիդ չգա, մի ամաչիր։ Դեմքը պետք է միայն ճանաչել, իսկ անունը՝ ինքդ գտնել։",
    "screen": "Դեմքը պետք է միայն ճանաչել, անունը՝ ինքդ գտնել",
    "visual": "First frame: the pill, which slides off to the top right. The street as in frame 0: the two people facing each other, the thought bubble over 'you' with the stamped head and the empty badge. On «մի ամաչիր» the stiff smile of 'you' relaxes to 'smile'. On «միայն ճանաչել» the teal check on the head in the bubble pulses once and a small teal word «ճանաչել» sits under it. On «ինքդ գտնել» the wall of drawers flickers for a moment behind the badge, and a small yellow word «վերհիշել» sits under the badge. The screen line writes in at y 185-340 in two lines (60 px): «Դեմքը պետք է միայն ճանաչել,» and «անունը՝ ինքդ գտնել» (the second on the yellow highlighter). Last frame holds still. After the end card starts (T.end_card + 0.2) the screen line crossfades back to the hook title and the two small words fade: the loop lands on frame 0.",
-   "start": 136.827,
-   "end": 143.551,
+   "start": 155.84,
+   "end": 162.772,
    "words": [
     {
      "w": "Հաջորդ",
-     "start": 136.847,
-     "end": 137.168
+     "start": 155.88,
+     "end": 156.281
     },
     {
      "w": "անգամ,",
-     "start": 137.208,
-     "end": 137.489
+     "start": 156.321,
+     "end": 156.621
     },
     {
      "w": "երբ",
-     "start": 137.57,
-     "end": 137.77
+     "start": 156.701,
+     "end": 156.882
     },
     {
      "w": "անունը",
-     "start": 137.991,
-     "end": 138.272
+     "start": 156.982,
+     "end": 157.242
+    },
+    {
+     "w": "մտքիդ",
+     "start": 157.303,
+     "end": 157.623
     },
     {
      "w": "չգա,",
-     "start": 138.332,
-     "end": 138.613
+     "start": 157.663,
+     "end": 157.904
     },
     {
      "w": "մի",
-     "start": 138.894,
-     "end": 138.975
+     "start": 158.164,
+     "end": 158.244
     },
     {
      "w": "ամաչիր։",
-     "start": 139.055,
-     "end": 139.456
+     "start": 158.364,
+     "end": 158.785
     },
     {
      "w": "Դեմքը",
-     "start": 140.079,
-     "end": 140.4
+     "start": 159.386,
+     "end": 159.667
     },
     {
      "w": "պետք",
-     "start": 140.44,
-     "end": 140.661
+     "start": 159.747,
+     "end": 159.947
     },
     {
      "w": "է",
-     "start": 140.701,
-     "end": 140.721
+     "start": 160.007,
+     "end": 160.027
     },
     {
      "w": "միայն",
-     "start": 140.781,
-     "end": 141.042
+     "start": 160.087,
+     "end": 160.348
     },
     {
      "w": "ճանաչել,",
-     "start": 141.062,
-     "end": 141.624
+     "start": 160.348,
+     "end": 160.869
     },
     {
      "w": "իսկ",
-     "start": 141.965,
-     "end": 142.126
+     "start": 161.149,
+     "end": 161.33
     },
     {
      "w": "անունը՝",
-     "start": 142.246,
-     "end": 142.588
+     "start": 161.39,
+     "end": 161.69
     },
     {
      "w": "ինքդ",
-     "start": 142.748,
-     "end": 143.029
+     "start": 161.991,
+     "end": 162.231
     },
     {
      "w": "գտնել։",
-     "start": 143.089,
-     "end": 143.431
+     "start": 162.311,
+     "end": 162.652
     }
    ],
    "pages": [
     {
      "text": "Հաջորդ անգամ,",
-     "start": 136.847,
-     "end": 137.489,
+     "start": 155.88,
+     "end": 156.621,
      "words": [
       {
        "w": "Հաջորդ",
-       "start": 136.847,
-       "end": 137.168
+       "start": 155.88,
+       "end": 156.281
       },
       {
        "w": "անգամ,",
-       "start": 137.208,
-       "end": 137.489
+       "start": 156.321,
+       "end": 156.621
       }
      ],
      "size": 80
     },
     {
-     "text": "երբ անունը չգա,",
-     "start": 137.57,
-     "end": 138.613,
+     "text": "երբ անունը մտքիդ չգա,",
+     "start": 156.701,
+     "end": 157.904,
      "words": [
       {
        "w": "երբ",
-       "start": 137.57,
-       "end": 137.77
+       "start": 156.701,
+       "end": 156.882
       },
       {
        "w": "անունը",
-       "start": 137.991,
-       "end": 138.272
+       "start": 156.982,
+       "end": 157.242
+      },
+      {
+       "w": "մտքիդ",
+       "start": 157.303,
+       "end": 157.623
       },
       {
        "w": "չգա,",
-       "start": 138.332,
-       "end": 138.613
+       "start": 157.663,
+       "end": 157.904
       }
      ],
      "size": 80
     },
     {
      "text": "մի ամաչիր։",
-     "start": 138.894,
-     "end": 139.456,
+     "start": 158.164,
+     "end": 158.785,
      "words": [
       {
        "w": "մի",
-       "start": 138.894,
-       "end": 138.975
+       "start": 158.164,
+       "end": 158.244
       },
       {
        "w": "ամաչիր։",
-       "start": 139.055,
-       "end": 139.456
+       "start": 158.364,
+       "end": 158.785
       }
      ],
      "size": 80
     },
     {
      "text": "Դեմքը պետք է միայն",
-     "start": 140.079,
-     "end": 141.042,
+     "start": 159.386,
+     "end": 160.348,
      "words": [
       {
        "w": "Դեմքը",
-       "start": 140.079,
-       "end": 140.4
+       "start": 159.386,
+       "end": 159.667
       },
       {
        "w": "պետք",
-       "start": 140.44,
-       "end": 140.661
+       "start": 159.747,
+       "end": 159.947
       },
       {
        "w": "է",
-       "start": 140.701,
-       "end": 140.721
+       "start": 160.007,
+       "end": 160.027
       },
       {
        "w": "միայն",
-       "start": 140.781,
-       "end": 141.042
+       "start": 160.087,
+       "end": 160.348
       }
      ],
      "size": 80
     },
     {
      "text": "ճանաչել, իսկ անունը՝",
-     "start": 141.062,
-     "end": 142.588,
+     "start": 160.348,
+     "end": 161.69,
      "words": [
       {
        "w": "ճանաչել,",
-       "start": 141.062,
-       "end": 141.624
+       "start": 160.348,
+       "end": 160.869
       },
       {
        "w": "իսկ",
-       "start": 141.965,
-       "end": 142.126
+       "start": 161.149,
+       "end": 161.33
       },
       {
        "w": "անունը՝",
-       "start": 142.246,
-       "end": 142.588
+       "start": 161.39,
+       "end": 161.69
       }
      ],
      "size": 80
     },
     {
      "text": "ինքդ գտնել։",
-     "start": 142.748,
-     "end": 143.431,
+     "start": 161.991,
+     "end": 162.652,
      "words": [
       {
        "w": "ինքդ",
-       "start": 142.748,
-       "end": 143.029
+       "start": 161.991,
+       "end": 162.231
       },
       {
        "w": "գտնել։",
-       "start": 143.089,
-       "end": 143.431
+       "start": 162.311,
+       "end": 162.652
       }
      ],
      "size": 80
@@ -4080,33 +4716,39 @@
    ]
   }
  ],
- "duration": 143.671,
+ "duration": 162.892,
  "warnings": {
-  "short_pages": []
+  "short_pages": [
+   {
+    "beat": "hook",
+    "text": "չունես։",
+    "shown_s": 0.581
+   }
+  ]
  },
  "build": {
-  "id": "20261207-154018-86faafcf",
-  "script_sha": "f4683b2f64ac48dbbe221e1adc59ef4915d13d7a1591d73eb2263e485d63f499",
-  "manifest_sha": "b8a5bba8e17d7fe931a5a18250dc879c9d9e05dbb867c596d11073f29f5c2048",
-  "audio_sha": "86faafcfbab24aba24f6e2913e49ce026ee214646ad453358baffcaa37672a12",
+  "id": "20261208-112620-2b4851ec",
+  "script_sha": "75c7b3b94d69add0549367325492c8aecc45bf8c09f0f243abb41e3a200b6247",
+  "manifest_sha": "5d7d5d83bf6291e625c07275ed18e139fd23846e431f1c71bf0789d320597679",
+  "audio_sha": "2b4851ecbfd0cd4e4fece534cb6d7300192e4542dded5b2052470323a0d901c3",
   "loudness": {
    "target_lufs": -17.0,
    "limit_dbfs": -1.0,
    "gains_db": {
-    "hook": 0.8,
-    "two_questions": 2.1,
-    "fair_test": 1.0,
-    "baker": 1.0,
-    "meaning": 0.0,
-    "tongue": -0.4,
+    "hook": 1.8,
+    "two_questions": 2.6,
+    "fair_test": 1.1,
+    "baker": -0.6,
+    "meaning": -1.2,
+    "tongue": 0.6,
     "advice": 0.4,
-    "long_pointer": -1.2,
-    "takeaway": 1.9
+    "long_pointer": 0.6,
+    "takeaway": 0.4
    }
   },
   "aligned": {
    "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
-   "at": "2026-12-07T15:41:33"
+   "at": "2026-12-08T11:27:42"
   }
  }
 }
