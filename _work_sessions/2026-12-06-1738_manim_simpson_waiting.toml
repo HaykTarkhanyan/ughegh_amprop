@@ -103,3 +103,24 @@ next = [
 ]
 commits = ["d6da89f..73e633f"]
 notes = "Agents this round: F1 ~635k tokens for its last stretch, F2 806k (ran out of context after two Shorts), F3 765k. The heredoc-with-backslashes rule bit once more (redone as a file). Python's subprocess 'bash' is WSL's bash (exit 127), so frame sheets are called from Git Bash."
+
+[[later]]
+when = "2026-12-07 20:30 - 2026-12-08 02:40"
+done = [
+  "Thesis session took the trial project's 16 CPUs (smoke test 19:31, long run from 23:30, until ~21:00 Tue 8 Dec); told it I don't need them",
+  "Render-time answer: Manim 30 fps preview ~10 min average on the laptop (3.8-14.8), 15 fps try ~5, Remotion half-res draft 2-5; finals estimated 40-65 min per Short (never measured)",
+  "Unrendered inventory: bulls_cows and diminishing_returns rendered for the first time; Q31 'voice + draft all 8': anchoring_wheel, areni_shoe, dmanisi, ikea_effect, leap_years, luggage_wheels, mashtots, regression voiced (61 clips, ~$0.17), registered (moved out of _parked_compositions), drafted; fixes: Regression unused SUM (tsc), luggage wheels cue «երկու» nth 1, IKEA cue «կվճարեր»; the first batch run was garbled by a while-read loop feeding npx's stdin (learning recorded)",
+  "Gemini spend page opened (aistudio.google.com/spend)",
+  "Analytics: TikTok saves selector is favorite-count now; Instagram allowed again after verification (one load of the Reels tab; PUBLISHING.md); 3,306 views across 4 platforms for 3 videos; Instagram labels the survivorship reel 'AI content'",
+  "Hayk's review round 1: carsickness 6 comments (5 wording edits applied, re-voiced; inner ear redraw with the v2 animator), sleep paralysis presence beat removed (timeline rebuilt), hypnic jerk 6 comments (3 cuts, dying beat without Burnett: Q33 claim only, heart slows and muscles relax per Shinar et al. 2006, not breathing; Q34 title «Քնելիս հանկարծ ցնցվում ես»); room for dessert approved as is",
+  "Two Fable animators running at 02:40: (1) carsickness v2 then sleep paralysis v2, (2) hypnic jerk v2",
+  "Webinar 1 and 2 transcripts saved (01_idiot_brain/qa/transcripts); Q35: compare them with the scripts tomorrow",
+]
+pending = [
+  "Check and commit the three v2 drafts (carsickness, sleep paralysis, hypnic jerk) and their review pages; mark the inner-ear comment done after checking",
+  "Tomorrow, with Hayk: confirm changes from his comments on fear (lion-in-the-bushes evolution story, face pareidolia, popping balloon), face-and-name (9 comments: Artashnots + shawarma, wording, the name-pushed-out-by-later-facts direction, remove the weekly line), fair share (wording, remove the 115->103 fix passage, Nixon/fish pointer becomes its own video); read the two webinar transcripts against the 9 scripts",
+  "25 review pages total; Q26 labels, Q28 doorway, Q30 Baker participants still open; «Քունդ» pronunciation to be judged by ear on the hypnic v2",
+]
+next = ["Queued for the aziz briefing (continue_tomorrow): reopen this session in the morning"]
+commits = ["5af54cb..eb35638"]
+notes = "Opus considered weak today: animation and important checks went to Fable; facts checked against sources (PubMed abstract for the sleep-onset claim). Voice spend 7-8 Dec about $0.62."
