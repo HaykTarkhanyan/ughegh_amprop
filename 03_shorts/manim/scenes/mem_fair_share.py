@@ -1513,7 +1513,10 @@ class MemFairShare(KitScene):
         g1 = Group(c1, man, stand, tape, tag_)
         self.play_at(T.start("long_pointer") + 0.05, FadeIn(veil_), FadeIn(g1, shift=LEFT * px(200)), run_time=0.45,
                      rate_func=rate_functions.ease_out_cubic)
-        self.drop(*self.table2, self.src)
+        # v2 (Hayk, 2026-12-08: "remove this"): the fix beat is gone, so the pointer follows `why` and clears its picture
+        for st in self.strips:
+            st.detach(self)
+        self.drop(*self.head_all)
         self.src = None
         bub = thought_bubble(410, 458, 704, 640, tail=[(330, 632, 9), (366, 604, 13)], radius_px=50).set_z_index(23)
         tidy = VGroup(Head(58, hair=DIM, style="slick").move_to(P(500, 528)), Head(58, hair=INK, style="short").move_to(P(614, 528)),
@@ -1606,7 +1609,7 @@ class MemFairShare(KitScene):
         self.play_at(T.end_card + 0.2, FadeOut(VGroup(b0, b2, b3, qm, l1, l2, l3, hl)), FadeIn(s["ttl"]),
                      *[g.act(pose=POSE_AWE, face="surprised", look=self.look_at(g, (900, 470))) for g in studs], run_time=0.7)
 
-    BEATS = ["hook", "students", "couples", "not_bragging", "why", "fix", "long_pointer", "takeaway"]
+    BEATS = ["hook", "students", "couples", "not_bragging", "why", "long_pointer", "takeaway"]
 
     def construct(self):
         self.run_beats(self.BEATS)
