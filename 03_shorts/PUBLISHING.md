@@ -250,8 +250,10 @@ which `ugheghamprop` satisfies.
   - Facebook: by hand from facebook.com/reels/create at 12:39 after switching the browser from Hayk's profile to the
     Page (the composer had opened as the personal profile: check the avatar first); caption = `texts/facebook.txt`,
     AI label on, copyright check passed. https://www.facebook.com/reel/3406566519686483/
-  - Instagram and TikTok: Hayk, from `render/out/handoff/motion_sickness/` (captions end with «Երկար տեսանյութը մեր
-    YouTube ալիքում է։», the new `publish.py` line where links are not clickable).
+  - Instagram and TikTok: uploaded by Hayk at about 12:48 from `render/out/handoff/motion_sickness/` (captions end with
+    «Երկար տեսանյութը մեր YouTube ալիքում է։», the new `publish.py` line where links are not clickable):
+    https://www.instagram.com/p/Dgr7jpLh7p5/ , https://www.tiktok.com/@ugheghamprop/video/7716898130297490721 .
+    All four links are in `motion_sickness/published.json`: the carsickness Short is on every platform.
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 
