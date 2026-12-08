@@ -133,3 +133,9 @@ the script changed. What changed in the evidence or in how it is used:
   Sathe et al. (PMC4481805) is a case report whose introduction quotes the clinical classification. The script's
   list of triggers comes from the latter, and the source line now says «կլինիկական նկարագրություն».
 - **Kept:** the hook's wording (a familiar scene; tagged «ծանո՞թ է») and the pointer's line about sleep's purpose.
+
+## Added 2026-12-08 (Hayk's review, Q33)
+
+- The dying beat now states, without the Burnett objection: at sleep onset the heart slows and the muscles relax, the brain mistakes this for dying and sends a signal to wake you (Hayk chose 'claim only'; the line opens with «տարածված պնդում» and the claim itself still has no scientific source, row 10).
+- Physiology behind the first half: Shinar, Akselrod, Dagan & Baharav, 2006, Autonomic Neuroscience 130:17-27 (doi 10.1016/j.autneu.2006.04.006, PMID 16759916): "a significant increase in RR interval during sleep onset" (the heart slows) and "EMG amplitude and its variability decreased with sleep onset" (muscles relax), but "respiratory rate did not change, yet respiration became more stable", so the line does not say breathing slows.
+- Removed at Hayk's request: the deep-origin recordings sentence (what), «անկողնում, դասին, երթուղայինում» (common), «ընկնում ես» in the hook; the frame-0 title becomes «Քնելիս հանկարծ ցնցվում ես» (Q34).

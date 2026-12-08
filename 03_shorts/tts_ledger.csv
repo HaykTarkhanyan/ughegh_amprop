@@ -530,3 +530,7 @@ datetime,model,voice,chars,tokens_in,tokens_audio,audio_s,usd_est,out
 2026-12-08T01:56:29,gemini-3.8-flash-tts,Sadaltager,295,153,542,21.6,0.00495,poison.wav
 2026-12-08T01:56:37,gemini-3.8-flash-tts,Sadaltager,409,238,703,28.1,0.00645,storm.wav
 2026-12-08T01:56:42,gemini-3.8-flash-tts,Sadaltager,212,109,323,12.9,0.00296,long_pointer.wav
+2026-12-08T02:17:45,gemini-3.8-flash-tts,Sadaltager,70,37,110,4.4,0.00101,hook.wav
+2026-12-08T02:17:49,gemini-3.8-flash-tts,Sadaltager,96,50,159,6.3,0.00146,common.wav
+2026-12-08T02:17:56,gemini-3.8-flash-tts,Sadaltager,318,164,519,20.7,0.00475,what.wav
+2026-12-08T02:18:00,gemini-3.8-flash-tts,Sadaltager,165,84,256,10.2,0.00235,dying.wav
