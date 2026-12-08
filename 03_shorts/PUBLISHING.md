@@ -241,6 +241,18 @@ which `ugheghamprop` satisfies.
     https://www.tiktok.com/@ugheghamprop/video/7716228668204387606 . All four links are in
     `pilot_survivorship/published.json`: survivorship is on every platform.
 
+- **Carsickness Short «Ինչո՞ւ է ճանապարհին սիրտդ խառնում» (2026-12-08, Idiot Brain chapter 1):** final render
+  `render/out/final/MotionSickness.mp4` (1080x1920, 146.7 s, crf 16; 15 min on the laptop with nothing else running:
+  Manim 7.3 + Remotion 7.6). Texts in `motion_sickness/publish.json` (Q43/Q47 title, Q48 caption, Q49).
+  - YouTube: API upload as private at 12:34, public at 12:43 in Studio after processing (no notices); Related video =
+    webinar 1 «#1 Մարմնի կառավարում | Ապուշ ուղեղը» (same channel, set in Studio's edit page).
+    https://youtube.com/shorts/eaxxjuX892k
+  - Facebook: by hand from facebook.com/reels/create at 12:39 after switching the browser from Hayk's profile to the
+    Page (the composer had opened as the personal profile: check the avatar first); caption = `texts/facebook.txt`,
+    AI label on, copyright check passed. https://www.facebook.com/reel/3406566519686483/
+  - Instagram and TikTok: Hayk, from `render/out/handoff/motion_sickness/` (captions end with «Երկար տեսանյութը մեր
+    YouTube ալիքում է։», the new `publish.py` line where links are not clickable).
+
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 
 1. A dedicated channel email with two-step login (its address and passwords go into `key_info.toml`, never into this
