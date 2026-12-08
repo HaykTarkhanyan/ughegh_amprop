@@ -534,3 +534,12 @@ datetime,model,voice,chars,tokens_in,tokens_audio,audio_s,usd_est,out
 2026-12-08T02:17:49,gemini-3.8-flash-tts,Sadaltager,96,50,159,6.3,0.00146,common.wav
 2026-12-08T02:17:56,gemini-3.8-flash-tts,Sadaltager,318,164,519,20.7,0.00475,what.wav
 2026-12-08T02:18:00,gemini-3.8-flash-tts,Sadaltager,165,84,256,10.2,0.00235,dying.wav
+2026-12-08T09:41:45,gemini-3.8-flash-tts,Sadaltager,85,55,206,8.2,0.00188,hook.wav
+2026-12-08T09:41:52,gemini-3.8-flash-tts,Sadaltager,326,189,528,21.1,0.00485,two_questions.wav
+2026-12-08T09:41:59,gemini-3.8-flash-tts,Sadaltager,319,180,620,24.8,0.00567,fair_test.wav
+2026-12-08T09:42:06,gemini-3.8-flash-tts,Sadaltager,345,178,556,22.2,0.00509,baker.wav
+2026-12-08T09:42:12,gemini-3.8-flash-tts,Sadaltager,215,118,410,16.4,0.00375,tongue.wav
+2026-12-08T09:42:16,gemini-3.8-flash-tts,Sadaltager,153,80,235,9.4,0.00216,long_pointer.wav
+2026-12-08T09:42:20,gemini-3.8-flash-tts,Sadaltager,98,62,178,7.1,0.00163,takeaway.wav
+2026-12-08T09:42:25,gemini-3.8-flash-tts,Sadaltager,234,124,363,14.5,0.00333,not_bragging.wav
+2026-12-08T09:42:35,gemini-3.8-flash-tts,Sadaltager,448,251,806,32.2,0.00738,why.wav

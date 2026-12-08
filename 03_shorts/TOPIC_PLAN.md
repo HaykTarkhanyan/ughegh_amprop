@@ -169,6 +169,13 @@ L4 (Mashtots's left-to-right alphabet, likely Greek influence), A5 (Komitas on t
 - **W20. Why we see in red, green and blue.** Three cone types; screens fool the eye with three colours. Showcase:
   zooming into a phone screen. To verify: none (standard).
 
+## Requested by Hayk on review pages
+
+- **R1. Memory that grows with time: John Dean's testimony against the Nixon tapes, and the fish that gets bigger
+  every year** (2026-12-08, on the fair-share v1 page: "lets make a full video on this actually"). Now only a teaser
+  line in `mem_fair_share`'s pointer. Sources to start from: Neisser 1981, "John Dean's memory: a case study"
+  (Cognition, doi 10.1016/0010-0277(81)90011-1, checked on OpenAlex), and the chapter-2 notes in `01_idiot_brain/02_the_gift_of_memory.md`.
+
 ## How to pick
 
 Answer with IDs. A good next batch is 4-6 topics that alternate the strands and each have a showcase that can be
