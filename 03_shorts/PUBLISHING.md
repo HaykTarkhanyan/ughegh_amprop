@@ -338,6 +338,11 @@ question with plots ... make it reusable". The steps, every time:
      channel. Not proven as the cause (the account was a day old and had posted twice through the API), but a second
      lock can mean a permanent ban with no appeal. Hayk reads the reel views in the app, or the Meta app gets
      `instagram_manage_insights` so the API gives them.
+     **Since 2026-12-08 allowed again, lightly** (Hayk, after the account was verified: "for insta - u can check it
+     as well now we verified"): one load of the profile's Reels tab, https://www.instagram.com/ugheghamprop/reels/ ,
+     where each thumbnail link (`a[href*="/reel/"]`) carries the view count as its text; no scrolling while every
+     reel fits on screen, no clicking through reels, no repeated reads in one session. The reel viewer itself
+     (`/reel/<id>/`) shows likes but no views. Seen on 8 Dec: Instagram labels the survivorship reel «AI content».
 2. Put them in `03_shorts/analytics/manual_<YYYY-MM-DD-HHMM>.json` (`{"<short>": {"tiktok": {"views": .., "likes": ..},
    "instagram": {"views": ..}}}`), then `python tools/analytics_report.py collect --manual <that file>`: YouTube and
    Facebook come from the APIs, everything goes into `analytics/snapshots/<time>.json` (the record, committed).
