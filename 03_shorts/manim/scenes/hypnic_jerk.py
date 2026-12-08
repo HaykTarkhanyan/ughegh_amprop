@@ -58,7 +58,8 @@ W_END = ("Քնելիս ցնցվում են շատ-շատերը։", "Իսկ թե 
 SRC_COMMON = "հաճախ նշվող գնահատական՝ մարդկանց 60-70%-ը · Chiaro et al., 2016"
 SRC_WHAT = "Sathe et al., 2015 · Chiaro et al., 2016՝ հիվանդների խումբ"
 SRC_TREE = "չստուգված վարկած · Coolidge & Wynn, 2006 · նկարազարդում"
-SRC_DYING = "տարածված պնդում · Դին Բըրնեթ, «Ապուշ ուղեղը» · Shinar et al., 2006՝ սիրտը և մկանները"
+# the "՝ սիրտը և մկանները" suffix made the line 1112 px wide (limit 1040); the source names suffice
+SRC_DYING = "տարածված պնդում · Դին Բըրնեթ, «Ապուշ ուղեղը» · Shinar et al., 2006"
 SRC_HANDOVER = "ենթադրություն · Sathe et al., 2015 · Grünberger et al., 2026"
 SRC_KNOWN = "Sathe et al., 2015՝ կլինիկական նկարագրություն"
 
