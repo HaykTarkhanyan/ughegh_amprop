@@ -144,3 +144,20 @@ pending = [
 next = ["Hayk's comments on the v2 pages; then finals (GCP after the thesis run, or the laptop)"]
 commits = ["270c6a1..b2e9b47"]
 notes = "Mistakes today: claimed a timeline rebuild succeeded because '| tail | cut' hid the exit code (learning 2026-12-08-1120); forgot to re-voice face-name's meaning beat after Q38; drafted from the book before reading the transcripts. Voice spend today ~$0.09."
+
+[[later]]
+when = "2026-12-08 12:10 - 12:55"
+done = [
+  "Carsickness Short published on all four platforms (Hayk: 'i like the motion sickness vid, lets publish it'): YouTube https://youtube.com/shorts/eaxxjuX892k (API upload private 12:34, public 12:43 in Studio, Related video = webinar 1), Facebook https://www.facebook.com/reel/3406566519686483/ (by me through facebook.com/reels/create, not the API, after switching the browser from Hayk's profile to the Page; AI label on), Instagram https://www.instagram.com/p/Dgr7jpLh7p5/ and TikTok https://www.tiktok.com/@ugheghamprop/video/7716898130297490721 (Hayk's uploads from the hand-off folder); all in motion_sickness/published.json and PUBLISHING.md",
+  "Texts iterated with Hayk: Q43/Q47 title «Ինչո՞ւ է ճանապարհին սիրտդ խառնում», Q48 caption 'phone in the car', five sources and four hashtags kept, Q49 «Երկար տեսանյութը մեր YouTube ալիքում է։» on Instagram and TikTok (new publish.py LONG_ON_YOUTUBE line; 13 tests pass); webinar 1 record idiot_brain_ep1/published.json for the long-video link",
+  "Final render on the laptop (Q42: no GCP, the thesis run holds the quota): 1080x1920, 146.7 s, crf 16, 15 min (Manim 7.3 + Remotion 7.6), far under my 50-60 min estimate; explained drafts vs finals (540x960 jpeg crf 23 veryfast vs 1080x1920 png crf 16 slow) and the VM estimate (~20-25 min, unavailable until ~21:00)",
+  "publish.py check: YouTube, Meta Page and Instagram tokens OK",
+]
+pending = [
+  "Hayk reviews the other five v2 pages (hypnic jerk, fair share, sleep paralysis, fear, face and name) and their open points",
+  "Carsickness views in the next analytics snapshot; the YouTube token (Testing) expires about 12 Dec: rerun publish.py auth youtube when check fails",
+  "The Playwright browser is left acting as the Facebook Page",
+]
+next = ["Next Short to publish after Hayk's review; finals on the laptop take ~15 min each when nothing else renders"]
+commits = ["b0d7bed..7df1d55"]
+notes = "My render-time estimate for the final was 3-4x too high (I assumed the contended-laptop times from earlier in the day). Facebook's reel composer opened as Hayk's personal profile: always check the avatar or the Page's 'Switch' prompt before posting."
