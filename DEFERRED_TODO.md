@@ -2,6 +2,11 @@
 
 Topics cut from current work so they do not get lost. Newest at the top.
 
+## Idiot Brain chapter 3 Short ideas not scripted (2026-12-08, DECISIONS.md #49)
+- Why a phobia does not fade on its own: Pavlov's extinction vs the panic that "proves" the danger and avoidance that hides the evidence; what helps (step-by-step exposure with a specialist) is outside the book. Review to read: Zlomke and Davis 2008 (80-90% improve after one-session treatment, from a secondary source).
+- One bad comment beats ten good ones (book section 4): needs one clean experiment first; the book's hormone timing is shaky.
+- The uncanny valley (book footnote): Mathur and Reichling 2016, 80 real robot faces, liking drops just before fully human.
+
 ## Slide review 2026-10-26: findings not fixed (cosmetic or Hayk's call)
 Two reviewer agents looked at every frame of all eight decks; the confirmed layout, wording, spelling and fact fixes went in the same day. Left open (frame = footer number):
 - Hayk's call: webinar 4 frame 14 myth verdict «ՓԱՍՏ» for «միջին IQ-ն միշտ 100 է» (reviewer suggests «ՄԱՍԱՄԲ»); webinar 8 help line (reviewer raised it again; Hayk decided "book only" on 2026-10-21, DECISIONS.md #9); webinar 1 banner still shows the «հիշողություն» chip (webinar 1 is already presented).

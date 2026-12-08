@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 49. Chapter 3 (fear) of "The Idiot Brain": five Shorts, no long-video link
+
+- **Date / status:** 2026-12-08, active
+- **Decision:** Chapter 3 becomes five Shorts: `toast_spotlight` (social anxiety; Gilovich et al. 2000, the spotlight effect), `monkey_snakes` (Mineka and Cook: fear learned by watching, snakes yes, flowers no), `haunted_house` (why we enjoy fear; Andersen et al. 2020, the haunted-house field study), `pigeon_superstition` (Skinner 1948, Ono 1987, everyday superstitions in Armenia), `mars_face` (the 1976 face on Mars; Liu et al. 2014, faces seen in pure noise). They get no long-video pointer beat, no long-video line in the descriptions and no YouTube Related video.
+- **Why:** Hayk, after a list of eight: "dont ask do whichever ones u think are good" (Q50, Q51). The five each have one clean outside experiment, which the chapter mostly lacks (Burnett's reasoning plus small footnote studies). Q52 "No long link at all": chapter 3 has no webinar recording on YouTube. Q53 "for now only you, and do parallel agents": five Opus agents write the scripts (no Fable, whose weekly limit is at 99%; no Codex check, whose limit is used up).
+- **Alternatives rejected:** why phobias do not fade (overlaps `monkey_snakes`; its exposure-therapy ending goes beyond the book, which the deck left out on purpose, frame 62); criticism outweighs praise (no clean experiment; the book's cortisol 1-2 h vs oxytocin 5 min contrast is shaky); the uncanny valley (only a footnote in the book); conspiracy theories and the locus of control (newer work half-contradicts the book, deck frame 26); the Lindeman fMRI study (12 vs 11 people, the region misnamed in the book); DRD4 (meta-analysis found nothing). Related video = webinar 1 (my recommendation; Hayk chose no link).
+- **What would change this:** a webinar 3 recording on YouTube (then pointer beats and links as in chapters 1 and 2); Hayk's script review dropping or swapping a topic.
+
 ## 48. The trial project's CPU quota goes to the thesis runs for about two days; the render box is deleted
 
 - **Date / status:** 2026-12-07, active (pauses #47; the box code stays)
