@@ -1,0 +1,40 @@
+{
+ "approved": "Hayk, 2026-12-08: Q43/Q47 title «Ինչո՞ւ է ճանապարհին սիրտդ խառնում»; Q48 caption 'phone in the car'; hashtags and the five sources shown in full (Q46) and kept; Q49 the YouTube line on Instagram and TikTok; Q44 publish now; Q45 YouTube (API) and Facebook by Claude, Instagram and TikTok by Hayk",
+ "video": "render/out/final/MotionSickness.mp4",
+ "title": "Ինչո՞ւ է ճանապարհին սիրտդ խառնում",
+ "caption": "Մեքենայում հեռախոսի մեջ ես, ու սիրտդ խառնում է։ Մի վարկածով՝ ուղեղդ կարծում է, թե քեզ թունավորել են։ Ինչու, և ինչն է օգնում՝ տեսանյութում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#ծովախտ",
+  "#ապուշուղեղը",
+  "#motionsickness"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "long_video": "idiot_brain_ep1",
+ "links": [
+  [
+   "Թունավորման վարկածը (Treisman, Science, 1977)",
+   "https://doi.org/10.1126/science.301659"
+  ],
+  [
+   "Վարկածի քննադատությունը (Oman, 2012)",
+   "https://pubmed.ncbi.nlm.nih.gov/23000611/"
+  ],
+  [
+   "Փոթորկի փորձը՝ 20 և 10 մարդ (Kennedy et al., 1968)",
+   "https://doi.org/10.3109/00016486809126317"
+  ],
+  [
+   "Տեսադաշտը մեքենայում (Griffin & Newman, 2004)",
+   "https://pubmed.ncbi.nlm.nih.gov/15460624/"
+  ],
+  [
+   "Ծովախտ (CDC Yellow Book, 2026)",
+   "https://www.cdc.gov/yellow-book/hcp/travel-air-sea/motion-sickness.html"
+  ]
+ ],
+ "notes": []
+}

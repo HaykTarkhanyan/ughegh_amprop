@@ -74,6 +74,7 @@ YT_TITLE_MAX = 100
 PLATFORMS = ("youtube", "facebook", "instagram")
 LONG_LINK = "Երկար տեսանյութը՝"      # Shorts point to their long video (DECISIONS #27)
 LONG_ON_PAGE = "Երկար տեսանյութը մեր էջում է։"   # Instagram / TikTok: caption links are not clickable (Q47)
+LONG_ON_YOUTUBE = "Երկար տեսանյութը մեր YouTube ալիքում է։"  # Hayk, Q49 (2026-12-08): where links are not clickable and the long video is only on YouTube
 CLICKABLE = ("youtube", "facebook")   # platforms where a link in the text works
 CREDITS_HEAD = "Նկարներ՝"
 LINKS_HEAD = "Աղբյուրներ ու ավելին (անգլերեն)՝"   # YouTube and Facebook only: links are not clickable on IG
@@ -178,6 +179,8 @@ def long_line(long_short, platform):
             return f"{LONG_LINK} {own['url']}"
     elif pub.get(platform):
         return LONG_ON_PAGE
+    elif pub.get("youtube"):
+        return LONG_ON_YOUTUBE
     log.warning(f"long video {long_short} is not on {platform} yet; the pointer to it is left out")
     return None
 
