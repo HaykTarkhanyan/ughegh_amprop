@@ -124,3 +124,23 @@ pending = [
 next = ["Queued for the aziz briefing (continue_tomorrow): reopen this session in the morning"]
 commits = ["5af54cb..eb35638"]
 notes = "Opus considered weak today: animation and important checks went to Fable; facts checked against sources (PubMed abstract for the sleep-onset claim). Voice spend 7-8 Dec about $0.62."
+
+[[later]]
+when = "2026-12-08 09:39 - 12:10"
+done = [
+  "Resumed the paused v2 jobs myself on the laptop (Hayk: no Fable, its limit is nearly used up; no GCP: the thesis long run holds the 16 CPUs until ~21:00, Q42 stay on the laptop)",
+  "Read both webinar transcripts in full (01_idiot_brain/qa/transcripts); they confirmed most changes and fed Q36, Q37, Q40, Q41; Hayk asked 'Did you read video transcripts?' before I had: I said so and read them",
+  "Round 2 decisions: Q36 fear why = the ancestors/lion/genes story + faces from two dots and a curve (Hayk's wording), Q37 balloon as the startle reflex (brainstem, ~8 ms in rats; book and webinar said amygdala), Q38 face-name addition (Hayk's wording), Q40 houses lighting up for the tip of the tongue, Q41 one presence sentence in sleep paralysis; Q39 skipped (not a yes); face-name and fair-share wording edits; fair share's 115->103 beat removed; Nixon/fish as topic R1",
+  "Six v2 drafts rendered, frame-checked, committed, review pages open: carsickness, hypnic jerk, fair share (121 s), sleep paralysis (125 s), fear (175 s), face and name (167 s); all 0 late cues at 30 fps",
+  "Scene fixes: hypnic source line too wide (1112 px > 1040, suffix dropped); fear why beat rewritten and a balloon card (first try collided with the map labels); sleep paralysis shadow driven by opacity (FadeIn of parts + FadeOut of the group left it on screen); face-name caption word «առանձնահատկություններով» -> «մանրամասներով», two timings refitted to new voice takes, face and tiles together on «Նույնն»",
+  "Analytics earlier today: TikTok saves selector favorite-count; Instagram read again after verification (one Reels-tab load); 3,306 views; survivorship reel labelled 'AI content'",
+  "All round-2 comments answered in their threads",
+]
+pending = [
+  "Hayk reviews the six v2 pages; open points on them: carsickness inner ear may read as a crown (add the cochlea?), «Քունդ» take, face-name frame-0 title «անունը չկա» vs the new narration, roofs/glow linger ~1.5 s on «Բաբկե՛ն», fair share title lingers ~0.4 s over the pointer",
+  "Q26 labels, Q28 doorway, Q30 Baker participants still open from yesterday",
+  "Parked: mem_blackout alcohol video, R1 Nixon/fish video, map_projection, Q12-Q14",
+]
+next = ["Hayk's comments on the v2 pages; then finals (GCP after the thesis run, or the laptop)"]
+commits = ["270c6a1..b2e9b47"]
+notes = "Mistakes today: claimed a timeline rebuild succeeded because '| tail | cut' hid the exit code (learning 2026-12-08-1120); forgot to re-voice face-name's meaning beat after Q38; drafted from the book before reading the transcripts. Voice spend today ~$0.09."
