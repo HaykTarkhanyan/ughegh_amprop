@@ -331,7 +331,8 @@ question with plots ... make it reusable". The steps, every time:
 
 1. Read the numbers that have no API, in the Playwright browser (logged-out pages work):
    - TikTok profile https://www.tiktok.com/@ugheghamprop : each post's views (`[data-e2e="video-views"]`); each video
-     page: likes, comments, saves (`[data-e2e="like-count"]`, `comment-count`, `undefined-count`).
+     page: likes, comments, saves, shares (`[data-e2e="like-count"]`, `comment-count`, `favorite-count`, `share-count`;
+     saves were `undefined-count` until 8 Dec 2026; a share count of 0 shows as the word "Share").
    - Instagram: **never with Playwright.** The account was locked ("Confirm you're human", email at 01:22 on 6 Dec)
      about 25 minutes after the first automated read of its Reels grid, in a Playwright browser logged in as the
      channel. Not proven as the cause (the account was a day old and had posted twice through the API), but a second
