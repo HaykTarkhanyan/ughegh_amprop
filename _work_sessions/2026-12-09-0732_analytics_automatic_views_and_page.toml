@@ -1,0 +1,34 @@
+title = "Analytics: every platform read automatically (TikTok page, Instagram insights), analytics page redesigned"
+date = "2026-12-09"
+time = "07:32"
+areas = ["03_shorts/tools", "03_shorts/analytics", "03_shorts/PUBLISHING.md", "DECISIONS.md"]
+
+done = [
+  "Hayk: 'if the videos are public cant we have some code that reads the view counts? so we dont worry about staff'. YouTube and Facebook were already API; TikTok now read from each video's public page over plain HTTP (__UNIVERSAL_DATA_FOR_REHYDRATION__ JSON, no login; 4 of 4 videos worked) - DECISIONS #50",
+  "Fixed collect crashing since 8 Dec: idiot_brain_ep1/published.json (webinar 1) has a YouTube URL but no id; the id is now parsed from the URL, the posting time taken from the API",
+  "Q2 (schedule): Hayk chose no schedule; readings exist only when someone runs collect",
+  "Hayk: 'improve the ui ux of the analytics mini dashboard': report.html rebuilt - platform tiles with change since the newest snapshot >= 3 h older, a row per video (newest first, links to posts, likes), stacked views per video, growth since posting as small multiples (x = days since posting), likes per 100 views only for 50+ views, sidebar marks the current section; removed the per-hour and 17-line time charts; points of a deleted earlier copy (survivorship Facebook API reel) no longer drawn",
+  "Instagram: Q1 'You click, I guide', then 'you do with pw'. In Playwright: added instagram_manage_insights to the app's Instagram use case (Ready for testing, Standard Access), new token via Explorer (same Page/business/IG picks), extended in the Debugger (password re-entry pasted from key_info), swapped with tools/non_essential/swap_meta_token.py after checks; publish.py check still passes - DECISIONS #51",
+  "collect now reads Instagram views, saves, shares, average watch time; snapshot 2026-12-09-0807 has views for every post on every platform (IG: carsickness 131 / 20.3 s avg watch, survivorship 156, zero-knowledge 128 and 132)",
+  "Side finding: the survivorship Facebook Reel re-posted by hand on 7 Dec is at 269 views vs 4 in ~20 h for the deleted API copy",
+]
+pending = [
+  "The short-lived user token from the Debugger was printed in this session's tool output (the Debug button put it in the URL); it expires at 10:00 on 9 Dec. Long-lived and Page tokens were not exposed",
+  "Hayk's comments on the redesigned analytics page (report.comments.json via html-review)",
+]
+next = [
+  "Run collect about 24 h and 7 days after each new post (no schedule), for the posting-time comparison in PUBLISHING.md",
+  "Optional: store Instagram reach and total watch time too; YouTube watch time needs the yt-analytics.readonly scope; Facebook watch time needs read_insights",
+]
+files = [
+  "03_shorts/tools/analytics_report.py",
+  "03_shorts/tools/non_essential/swap_meta_token.py",
+  "03_shorts/tools/non_essential/README.md",
+  "03_shorts/PUBLISHING.md",
+  "03_shorts/analytics/snapshots/2026-12-09-0735.json",
+  "03_shorts/analytics/snapshots/2026-12-09-0807.json",
+  "DECISIONS.md",
+  "_learnings/2026-12-09-0810_token_debugger_puts_token_in_url.md",
+]
+commits = ["52558de TikTok automatic + webinar id fix (#50)", "1883c50 analytics page redesign", "685c663 Instagram insights (#51)"]
+notes = "DECISIONS.md carries another session's uncommitted entries #16-#18; only #50 and #51 were staged (index built from HEAD + the new entry). 53 Playwright artifacts deleted by exact name (15 held tokens). The old api_keys.env is kept as api_keys.env.bak_20261209-0805 in 00_notes/.secrets."
