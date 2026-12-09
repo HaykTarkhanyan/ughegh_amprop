@@ -279,12 +279,12 @@ def report():
         tiles.append(tile(NAMES[p], COLOURS[p], f"{sum(views(k, q) for k, q in got):,}",
                           sum(d for d in dd if d is not None) if base else None, foot))
 
-    # ---- the videos table: one row per video, one column per platform, each column heat-scaled around its median
-    colvals = {p: [views(k, p) for k in keys if views(k, p) is not None] for p in PLATFORMS}
-    colvals["all"] = [sum(views(k, p) or 0 for p in PLATFORMS) for k in keys]
+    # ---- the videos table: one row per video, one column per platform; each ROW heat-scaled around its own median
+    # (Hayk, 2026-12-09: "color coding per video pls, otherwise one viral video ruins the scale")
+    rowvals = {k: [views(k, p) for p in PLATFORMS if views(k, p) is not None] for k in keys}
 
     def heat(v, vals):
-        """Diverging background: green above the column's median, red below, white at it; alpha at most 0.4."""
+        """Diverging background: green above the row's median, red below, white at it; alpha at most 0.4."""
         if v is None or len(vals) < 2:
             return ""
         med, lo, hi = statistics.median(vals), min(vals), max(vals)
@@ -306,7 +306,7 @@ def report():
         num = (f'<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{v:,}</a>' if v is not None
                else f'<a class="q" href="{html.escape(e["url"])}" target="_blank" rel="noopener">?</a>')
         likes = "" if e.get("likes") is None else f'<div class="sub">{e["likes"]} like{"" if e["likes"] == 1 else "s"}</div>'
-        return f'<td class="n" title="{html.escape(tip)}"{heat(v, colvals[p])}>{num} {dspan(delta(k, p))}{likes}</td>'
+        return f'<td class="n" title="{html.escape(tip)}"{heat(v, rowvals[k])}>{num} {dspan(delta(k, p))}{likes}</td>'
 
     rows = []
     for k in keys:
@@ -319,12 +319,13 @@ def report():
         rows.append(f'<tr><td><b>{html.escape(name)}</b> <span class="badge {kind.lower()}">{kind}</span>'
                     f'<div class="sub">posted {local(t0)} · {age((now - t0).total_seconds() / 3600)}</div></td>'
                     + "".join(vcell(k, p) for p in PLATFORMS)
-                    + f'<td class="n tot"{heat(tot, colvals["all"])}>{tot:,} {dspan(sum(tot_d) if tot_d else None)}</td></tr>')
+                    + f'<td class="n tot">{tot:,} {dspan(sum(tot_d) if tot_d else None)}</td></tr>')
     cols = '<colgroup><col style="width:30%">' + '<col style="width:13%">' * 4 + '<col style="width:18%"></colgroup>'
     heads = "".join(f'<th class="n"><span class="dot" style="background:{COLOURS[p]}"></span>{NAMES[p]}</th>' for p in PLATFORMS)
     videos_table = (f'<table class="vt">{cols}<tr><th>Video</th>{heads}<th class="n">All platforms</th></tr>{"".join(rows)}</table>'
-                    f'<p class="note">Newest first. Cell colour compares each post with its column: green above the median '
-                    f'of that column, red below it, white at it. The small pill = views gained {since or "(no older snapshot yet)"}. '
+                    f'<p class="note">Newest first. Cell colour compares the platforms within each video: green above that '
+                    f'video\'s own median, red below it, white at it (so a viral video does not wash out the others). '
+                    f'The small pill = views gained {since or "(no older snapshot yet)"}. '
                     f'Click a number to open the post; '
                     f'hover it for comments, saves, shares and where the number came from. ? = not measured.</p>')
 
