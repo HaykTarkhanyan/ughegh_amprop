@@ -32,8 +32,10 @@ W_HYP = "վարկած"
 W_OLD = "շատ հին ռեֆլեքս"
 W_CHANGES = ("նոր կադր", "հանկարծակի ձայն", "շարժում")
 W_WHAT = "սա ի՞նչ է"
-W_FEATS = ("վառ գույներ", "մեծ դեմքեր ու աչքեր", "պարզ երաժշտություն", "անընդհատ շարժում", "հաճախակի կադրափոխություն")
+W_FEATS = ("վառ գույներ", "մեծ դեմքեր ու աչքեր", "պարզ երաժշտություն", "անընդհատ շարժում", "կադրերի հաճախակի փոփոխություն")
 W_SIGNAL = "նոր ազդանշան"
+W_LOOK = "որքան երկար են նայում"
+W_HARDER = "այնքան ավելի դժվար է կտրվելը"
 W_SAME = ("նույն երգերը", "նույն կերպարները", "նույն կառուցվածքը")
 W_PREDICT = "կանխատեսելին հաճելի է"
 W_HYPNO = "հիպնոսացված"
@@ -63,8 +65,13 @@ W_WHAT_TO_DO = "Ի՞նչ անել"
 W_TIP1 = ("ավելի դանդաղ", "պատմություն ունեցող")
 W_TIP2 = "ավտոմատ միացում"
 W_TIP3 = "դիտել երեխայի հետ"
+W_EXAMPLE = "օրինակ"
+W_REC1 = "հին սովետական կամ հայկական մուլտֆիլմներ"
+W_REC2 = "Ֆիքսիկներ"
+W_NO_ARM = "հայերենով չկա"
 W_END = ("Ուղեղն արձագանքում է նորին", "և վայելում ծանոթը")
 SRC_1981 = "Anderson et al., 1981: նախադպրոցականներ"
+SRC_CONTROL = "Rueda, Posner & Rothbart, 2005 · Anderson et al., 1987"
 SRC_2011 = "Lillard & Peterson, Pediatrics, 2011"
 SRC_2020 = "Li et al., Frontiers in Psychology, 2020"
 SRC_WHO = "WHO, 2019"
@@ -551,11 +558,21 @@ def room_set() -> dict:
 ROOM_ORDER = ("wall", "floor", "skirt", "window", "cabinet", "tv", "sofa", "ball", "veil", "halo", "beam")
 
 
+# Sound effects: series levels (render/src/series/sfx.tsx GAIN) raised by about 4 dB for this Short (Hayk, 2026-12-09:
+# "background voice effects can be a bit louder"); a cue's own gain overrides the series level there.
+SFX_BASE = {"pop": 0.18, "pluck": 0.2, "pluck1": 0.2, "pluck2": 0.2, "pluck3": 0.2, "pluck4": 0.22, "tick": 0.15, "click": 0.2,
+            "ding": 0.3, "chime": 0.3, "swish": 0.12, "thud": 0.2, "whoosh": 0.1}
+SFX_BOOST = 1.6
+
+
 # ---------------------------------------------------------------- the scene
 class KidsTv(KitScene):
     SHORT = "kids_tv"
-    BEATS = ["hook", "reflex", "features", "repetition", "not_hypnosis", "combo", "study", "caveat", "guidelines",
-             "tips", "takeaway"]
+    BEATS = ["hook", "reflex", "features", "control", "repetition", "not_hypnosis", "combo", "study", "caveat",
+             "guidelines", "tips", "takeaway"]
+
+    def sfx(self, name: str, at: float | None = None, gain: float | None = None):
+        super().sfx(name, at=at, gain=round(SFX_BASE[name] * SFX_BOOST, 3) if gain is None else gain)
 
     def construct(self):
         self._dummy = Mobject()
@@ -725,7 +742,7 @@ class KidsTv(KitScene):
             self.add(self.lamp)
 
         self.cut(T.word(k, "էկրանները") - 0.25, back_home, zoom=0.5, settle=0.86, sfx=None, what="back to the room")
-        for word in ("կարող", "օգտագործել"):
+        for word in ("կարող", "չարաշահել"):
             self.at(T.word(k, word), "tv cut")
             self.tv.cut()
             self.play(fire(self.lamp), run_time=0.45)
@@ -757,9 +774,9 @@ class KidsTv(KitScene):
                        extra=(grow("notes", rate_functions.ease_in_out_sine),))
         self.chip_swap(T.word(k, "անընդհատ"), W_FEATS[3], what="motion", run_time=0.5,
                        extra=(grow("bounce", rate_functions.ease_in_out_sine),))
-        self.chip_swap(T.word(k, "հաճախակի"), W_FEATS[4], size=38, what="cuts")
+        self.chip_swap(T.word(k, "կադրերի"), W_FEATS[4], size=38, what="cuts")
         self.play(GrowFromCenter(self.blamp), run_time=0.25)
-        t0 = T.word(k, "կադրափոխություն")
+        t0 = T.word(k, "փոփոխություն")
         for i in range(4):
             self.at(t0 + i * 0.25, "cut")
             big.cut()
@@ -790,6 +807,44 @@ class KidsTv(KitScene):
             spikes.add(sp)
         self.spikes = spikes
 
+    # ---- 3b. control: very young children cannot yet pull their attention away on their own
+    def control(self):
+        T = self.T
+        k = "control"
+        r = self.room
+        self.play_at(T.start(k), FadeOut(self.strip), FadeOut(self.spikes), run_time=0.3, what="strip out")
+        self.drop(self.strip, self.spikes)
+        src = chip(SRC_CONTROL, PANEL, DIM, size=24, weight=650, line=None, pad=(18, 8)).move_to(P(540, 206))
+        ball = r["ball"]
+        ball.move_to(P(1180, 1122))
+        self.play_at(T.word(k, "երեխաների"), FadeIn(src),
+                     ball.animate(rate_func=rate_functions.ease_out_cubic).move_to(P(985, 1122)).rotate(2.4 * PI),
+                     run_time=1.0, what="ball comes")
+        # twice she starts to turn to the ball; each time a cut fires the alert and pulls her eyes back
+        for turn, back in (("գիտակցաբար", "զբաղվելու"), ("հաջորդում", "ինքնուրույն")):
+            self.play_at(T.word(k, turn), self.kid.to(face="smile", look=(0.75, -0.65)), run_time=0.45,
+                         what="turns away")
+            self.at(T.word(k, back), "pulled back")
+            self.tv.cut()
+            self.play(fire(self.lamp, run_time=0.35), self.kid.to(face=GLUED, look=(-1.0, -0.05)), run_time=0.35)
+        # the longer she looks, the harder it gets: a growing bar, the ball's pull fading
+        card_ = rrect(140, 236, 940, 366, PANEL, INK, radius_px=26).set_z_index(Z_TEXT - 2)
+        look_l = lab(W_LOOK, size=36, weight=850).move_to(P(540, 276)).set_z_index(Z_TEXT)
+        frame_ = rrect(200, 312, 880, 344, PANEL, INK, radius_px=16).set_z_index(Z_TEXT - 1)
+        fill0 = rrect(203, 315, 213, 341, TEAL, None, radius_px=13).set_z_index(Z_TEXT)
+        pull = DashedVMobject(ArcBetweenPoints(P(975, 1078), P(895, 735), angle=0.5, stroke_color=PINK,
+                                               stroke_width=sw(7)), num_dashes=14).set_z_index(9)
+        self.play_at(T.word(k, "որքան"), FadeIn(card_), FadeIn(look_l), FadeIn(frame_), FadeIn(fill0), Create(pull),
+                     run_time=0.4, what="looking bar")
+        t_end = T.word(k, "կտրվելը")
+        grow_to = rrect(203, 315, 877, 341, TEAL, None, radius_px=13).set_z_index(Z_TEXT)
+        self.play(Transform(fill0, grow_to, rate_func=rate_functions.linear),
+                  pull.animate(rate_func=rate_functions.linear).set_stroke(opacity=0.12),
+                  self.kid.to("lean", glow=1.0), run_time=max(0.6, t_end - self.now - 0.1))
+        harder = chip(W_HARDER, PINK, PANEL, size=34, line=INK).move_to(P(540, 430))
+        self.play_at(t_end, FadeIn(harder, scale=0.85), run_time=0.35, what="harder")
+        self.ctrl = VGroup(card_, src, look_l, frame_, fill0, pull, harder)
+
     # ---- 4. repetition: the same song, three times; the child guesses the chorus
     def repetition(self):
         T = self.T
@@ -798,7 +853,7 @@ class KidsTv(KitScene):
 
         def to_cards():
             self.drop_room()
-            self.drop(self.strip, self.spikes)
+            self.drop(self.strip, self.spikes, self.ctrl)
             self.cards = VGroup(*[rrect(a, 310, b, 570, PANEL, INK, radius_px=24) for a, b in xs])
             self.kid2 = Toddler(600, face="smile", look=(-0.6, 0.5), legs="none").place(P(540, 1190))
             self.kid2.idle()
@@ -830,7 +885,11 @@ class KidsTv(KitScene):
         head = Line(P(82, 330), P(82, 550), stroke_color=PINK, stroke_width=sw(6)).set_z_index(3)
         self.chip_swap(T.word(k, "Փոքր"), W_PREDICT, y=240, fill=MINT, what="predictable", run_time=0.25,
                        extra=(FadeIn(head),))
-        plan = ((0, 44.15, 45.65, -0.7, None), (1, 46.55, 48.25, 0.0, None), (2, 48.9, 50.6, 0.7, "ding"))
+        e0 = T.word(k, "կանխատեսելին") + 0.45
+        e1 = T.word(k, "կրկնությամբ") + 0.35
+        e2 = T.word(k, "թե")
+        plan = ((0, T.word(k, "Փոքր") + 0.25, e0, -0.7, None), (1, e0 + 0.9, e1, 0.0, None),
+                (2, e1 + 0.65, e2, 0.7, "ding"))
         for i, s, e, lookx, sfx in plan:
             a, b = xs[i]
             head.move_to(P(a + 22, 440))
@@ -1160,15 +1219,23 @@ class KidsTv(KitScene):
                      run_time=0.5, what="tip 1")
         tg = toggle_m(540, 530, 1.0)
         t2 = fit(W_TIP2, 30).move_to(P(540, 690))
-        self.play_at(T.word(k, "անջատել") - 0.5, FadeIn(cards[1], shift=UP * px(16)), FadeIn(tg), FadeIn(t2),
-                     run_time=0.45, what="tip 2")
+        rec_tag = tag(W_EXAMPLE).move_to(P(540, 830))
+        rec1 = chip(W_REC1, PANEL, INK, size=32).move_to(P(540, 900))
+        rec2 = chip(W_REC2, MINT, INK, size=40).move_to(P(450, 1000))
+        no_arm = tag(W_NO_ARM).move_to(P(450 + rec2.width * PX / 2 + 150, 1000))
+        self.play_at(T.word(k, "Օրինակ"), FadeIn(rec_tag), run_time=0.3, what="example")
+        self.play_at(T.word(k, "սովետական"), FadeIn(rec1, shift=UP * px(12)), run_time=0.4, what="old cartoons")
+        self.play_at(T.word(k, "Ֆիքսիկներն"), FadeIn(rec2, shift=UP * px(12)), run_time=0.4, what="Fixiki")
+        self.play_at(T.word(k, "չկա"), FadeIn(no_arm, scale=0.85), run_time=0.3, what="not in Armenian")
+        self.play_at(T.word(k, "Անջատել") - 0.3, FadeIn(cards[1], shift=UP * px(16)), FadeIn(tg), FadeIn(t2),
+                     run_time=0.3, what="tip 2")
         st = {"on": 1.0}
 
         def flip(m, a):
             st["on"] = 1.0 - a
             m.become(toggle_m(540, 530, st["on"]))
 
-        self.play_at(T.word(k, "անջատել") + 0.05, UpdateFromAlphaFunc(tg, flip), run_time=0.4, what="autoplay off",
+        self.play_at(T.word(k, "Անջատել") + 0.05, UpdateFromAlphaFunc(tg, flip), run_time=0.4, what="autoplay off",
                      sfx="swish")
         mini_tv = VGroup(tv_m(800, 430, 940, 520, legs=False), rrect(800, 430, 940, 520, SKY, None, radius_px=6))
         ph = Head(110, hair=INK, style="short", face="talk").move_to(P(810, 610))
@@ -1176,7 +1243,7 @@ class KidsTv(KitScene):
         t3 = fit(W_TIP3, 30).move_to(P(884, 700))
         self.play_at(T.word(k, "դիտել"), FadeIn(cards[2], shift=UP * px(16)), FadeIn(mini_tv), FadeIn(ph), FadeIn(kh),
                      FadeIn(t3), run_time=0.45, what="tip 3")
-        tipset = VGroup(ttl, bar, cards, calm_tv, t1, tg, t2, mini_tv, ph, kh, t3)
+        tipset = VGroup(ttl, bar, cards, calm_tv, t1, tg, t2, mini_tv, ph, kh, t3, rec_tag, rec1, rec2, no_arm)
 
         def to_room():
             self.drop(tipset, calm)
