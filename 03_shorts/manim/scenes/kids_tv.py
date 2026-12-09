@@ -836,11 +836,11 @@ class KidsTv(KitScene):
                                                stroke_width=sw(7)), num_dashes=14).set_z_index(9)
         self.play_at(T.word(k, "որքան"), FadeIn(card_), FadeIn(look_l), FadeIn(frame_), FadeIn(fill0), Create(pull),
                      run_time=0.4, what="looking bar")
-        t_end = T.word(k, "կտրվելը")
+        t_end = T.word(k, "այնքան")   # the chip comes on «այնքան», so it stays readable to the end of the beat
         grow_to = rrect(203, 315, 877, 341, TEAL, None, radius_px=13).set_z_index(Z_TEXT)
         self.play(Transform(fill0, grow_to, rate_func=rate_functions.linear),
                   pull.animate(rate_func=rate_functions.linear).set_stroke(opacity=0.12),
-                  self.kid.to("lean", glow=1.0), run_time=max(0.6, t_end - self.now - 0.1))
+                  self.kid.to("lean", glow=1.0), run_time=max(0.6, t_end - self.now - 0.05))
         harder = chip(W_HARDER, PINK, PANEL, size=34, line=INK).move_to(P(540, 430))
         self.play_at(t_end, FadeIn(harder, scale=0.85), run_time=0.35, what="harder")
         self.ctrl = VGroup(card_, src, look_l, frame_, fill0, pull, harder)

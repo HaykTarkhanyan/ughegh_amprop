@@ -289,60 +289,74 @@
  ],
  "kids_tv": [
   {
-   "t": 10.29,
-   "name": "whoosh"
+   "t": 10.523,
+   "name": "whoosh",
+   "gain": 0.16
   },
   {
-   "t": 13.1,
-   "name": "pluck1"
+   "t": 13.433,
+   "name": "pluck1",
+   "gain": 0.32
   },
   {
-   "t": 13.867,
-   "name": "pluck2"
+   "t": 14.2,
+   "name": "pluck2",
+   "gain": 0.32
   },
   {
-   "t": 15.033,
-   "name": "pluck3"
+   "t": 15.3,
+   "name": "pluck3",
+   "gain": 0.32
   },
   {
-   "t": 24.79,
-   "name": "whoosh"
+   "t": 25.657,
+   "name": "whoosh",
+   "gain": 0.16
   },
   {
-   "t": 50.9,
-   "name": "ding"
+   "t": 66.7,
+   "name": "ding",
+   "gain": 0.48
   },
   {
-   "t": 53.9,
-   "name": "thud"
+   "t": 69.7,
+   "name": "thud",
+   "gain": 0.32
   },
   {
-   "t": 64.8,
-   "name": "chime"
+   "t": 80.6,
+   "name": "chime",
+   "gain": 0.48
   },
   {
-   "t": 90.267,
-   "name": "ding"
+   "t": 106.067,
+   "name": "ding",
+   "gain": 0.48
   },
   {
-   "t": 101.8,
-   "name": "ding"
+   "t": 117.567,
+   "name": "ding",
+   "gain": 0.48
   },
   {
-   "t": 116.7,
-   "name": "thud"
+   "t": 132.467,
+   "name": "thud",
+   "gain": 0.32
   },
   {
-   "t": 127.833,
-   "name": "swish"
+   "t": 143.633,
+   "name": "swish",
+   "gain": 0.192
   },
   {
-   "t": 133.933,
-   "name": "swish"
+   "t": 158.367,
+   "name": "swish",
+   "gain": 0.192
   },
   {
-   "t": 139.39,
-   "name": "whoosh"
+   "t": 164.09,
+   "name": "whoosh",
+   "gain": 0.16
   }
  ],
  "london_bombs": [
