@@ -13,6 +13,7 @@ Run:  uv run 01_idiot_brain/slides/common/non_essential/frame_sheets.py webinar0
       uv run 01_idiot_brain/slides/common/non_essential/frame_sheets.py webinar02 --frames 30-45
       uv run 01_idiot_brain/slides/common/non_essential/frame_sheets.py webinar02 --frames 7,12,40 --dpi 110
       uv run 01_idiot_brain/slides/common/non_essential/frame_sheets.py webinar02 --job parts_02-03
+      uv run 01_idiot_brain/slides/common/non_essential/frame_sheets.py webinar01 --slides 02_power_of_habit/slides
 Out:  <deck>/build/sheets/<job>_<first>-<last>.png (build/ is gitignored); the paths are printed.
 Needs pdftoppm (poppler) on PATH and a build with its .nav file (build_deck.py makes both).
 """
@@ -59,9 +60,10 @@ def main():
     p.add_argument("--job", help="build job name (default <deck>; parts builds are parts_<ids>)")
     p.add_argument("--frames", default="all", help="'all', a range '5-20' or a list '3,7,12'")
     p.add_argument("--dpi", type=int, default=70)
+    p.add_argument("--slides", help="folder holding another book's decks, e.g. 02_power_of_habit/slides")
     args = p.parse_args()
     t0 = time.time()
-    build = SLIDES / args.deck / "build"
+    build = (Path(args.slides).resolve() if args.slides else SLIDES) / args.deck / "build"
     job = args.job or args.deck
     pdf, nav = build / f"{job}.pdf", build / f"{job}.nav"
     last_pages = [int(b) for _, b in re.findall(r"\\beamer@framepages \{(\d+)\}\{(\d+)\}", nav.read_text(encoding="utf-8"))]

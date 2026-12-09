@@ -6,16 +6,20 @@
 
 Run:  uv run 01_idiot_brain/banner/build_banner.py                (webinar 1, ~20 s: four headless Edge renders)
       uv run 01_idiot_brain/banner/build_banner.py --webinar 2    (~4 s: two renders, v2 look only; any of 2-8)
+      uv run 01_idiot_brain/banner/build_banner.py --thumbnails   (YouTube thumbnails of all 8 webinars, ~1-2 min;
+                                                                   add --webinar N for one, ~10-30 s; see THUMBS)
 Out:  webinar 1:  01_idiot_brain/banner/out/<version>/...   (both versions; the slides' title_banner.pdf comes from v2_glazz)
       webinar N:  01_idiot_brain/banner/out/webinar0N/...   (v2_glazz, the look chosen in DECISIONS.md #5)
-      banner_1920x1080.{svg,png}  - post / YouTube thumbnail (16:9)
+      banner_1920x1080.{svg,png}  - post (16:9)
       banner_1600x640.{svg,png}   - Discord event cover (2.5:1)
+      thumbnails/webinar0N_thumbnail.{svg,png}  - YouTube thumbnail, 1920x1080, no date/time/place
 Versions differ only in the title look (VERSIONS below). Edit WEBINARS to change the wording.
 Fonts: assets/fonts (fonter.am), emoji: assets/emoji (Twemoji 15.1.0).
 """
 import argparse
 import base64
 import logging
+import math
 import struct
 import subprocess
 import tempfile
@@ -70,8 +74,9 @@ WEBINARS = {
         "chips": [("door", "մոռացկոտություն"), ("eyes", "դեմք ու անուն"), ("wine", "ալկոհոլ"),
                   ("magnifier", "կեղծ հիշողություն")],
         "credit": "Դին Բըրնեթի «The Idiot Brain» գրքի հիման վրա",
-        "date": "Ուրբաթ, հոկտեմբերի 30",
-        "time": "18:30",
+        # was Friday 30 Oct, 18:30; postponed, and Hayk (2026-11-12): no date at all, since this banner is
+        # also the deck's title slide (show_date=False drops the date and time, not even NO_DATE)
+        "date": None, "time": None, "show_date": False,
         "place": "Zoom",
         "window_title": "ուղեղ.exe",
         "error": ["Ֆայլը", "չի գտնվել"],
@@ -169,6 +174,28 @@ TEXT = WEBINARS[1]  # replaced in main() by --webinar
 
 PLUM, PINK, CREAM, WHITE = "#4A2340", "#F7A8C4", "#FFF6EC", "#FFFDF9"
 PEACH, LAVENDER, MINT, BUTTER, BLUSH = "#FFD9C2", "#D9C8F5", "#B5E8D5", "#FFE8A3", "#FF8FA8"
+
+# YouTube thumbnails (--thumbnails): no date, time or place. Topic = the chapter name the decks use, the speech
+# bubble = the banner popup's line (bubble=None), the mascot mood comes from slides/common/art (build_art.py).
+# props = 3 emoji from assets/emoji (at PROPS_AT unless props_at is given). hero="series": the big text is the
+# series name and the topic goes in a chip under it. Webinar 8 stays gentle: a calm mood and the popup's "not a
+# weakness" line.
+PROPS_AT = [(800, 860, 180, -12), (1780, 430, 130, 16), (96, 880, 150, -8)]
+THUMBS = {
+    # Hayk's pick from four takes (2026-10-27): the series name big, the bubble from the deck's brain-thoughts frame
+    1: dict(hero="series", topic=["Մարմնի", "կառավարում"], mood="sick", bg=PEACH, bubble=["Թույն է։", "Փսխե՛լ"],
+            props=["rollercoaster", "doughnut", "zzz"], props_at=[(870, 820, 170, -12), (1780, 430, 130, 16),
+                                                                  (700, 160, 140, -8)]),
+    2: dict(topic=["Հիշողություն"], mood="confused", bg=LAVENDER, props=["floppy", "puzzle", "question"]),
+    3: dict(topic=["Վախ"], mood="scared", bg=PLUM, props=["ghost", "pumpkin", "snake"]),  # dark emoji vanish on plum
+    4: dict(topic=["Խելք"], mood="smug", bg=BUTTER, props=["graduation", "exploding", "chess"]),
+    5: dict(topic=["Ընկալում"], mood="panic", bg=MINT, props=["eye", "ear", "nose"]),
+    6: dict(topic=["Անհատա-", "կանություն"], mood="angry", bg=PEACH, props=["masks", "volcano", "joker"]),
+    7: dict(topic=["Ուրիշ", "մարդիկ"], mood="happy", bg=LAVENDER, props=["hug", "handshake", "clapping"]),
+    8: dict(topic=["Երբ ուղեղը", "փչանում է"], mood="thinking", bg=MINT, props=["sunbehindcloud", "rainbow", "lotus"],
+            bubble=["Սա թուլություն չէ"]),
+}
+YOUTUBE_MAX_BYTES = 2 * 1024 * 1024  # the upload limit from the YouTube mobile app (desktop allows more)
 
 FONTS = {
     ("Bubble", 400): "MyBubbleFont-Regular.ttf",
@@ -279,12 +306,12 @@ def outline(width):
     return f'stroke="{PLUM}" stroke-width="{width:.1f}" paint-order="stroke" stroke-linejoin="round"' if width else ""
 
 
-def title(x, top, style, size):
+def title(x, top, style, size, lines=None):
     """Two-line title with a hard offset shadow, letters starting exactly at `top`; returns (svg, y where the ink ends)."""
     family = style["family"]
     m = METRICS[(family, 400)]
     out, y = [], top
-    for s in TEXT["title"]:
+    for s in lines or TEXT["title"]:
         rise, drop = m.ink(s, size)
         base = y + rise
         out.append(text(x + size * 0.05, base + size * 0.05, s, family, 400, size, fill=style["shadow"],
@@ -296,9 +323,11 @@ def title(x, top, style, size):
 
 def date_row(x, y, icon, size, gap=40):
     parts = []
-    items = [("spiral_calendar", TEXT["date"] or NO_DATE)]
-    if TEXT["date"]:
-        items.append(("clock_630", TEXT["time"]))
+    items = []
+    if TEXT.get("show_date", True):
+        items.append(("spiral_calendar", TEXT["date"] or NO_DATE))
+        if TEXT["date"]:
+            items.append(("clock_630", TEXT["time"]))
     items.append(("laptop", TEXT["place"]))
     for name, s in items:
         parts.append(emoji(name, x, y - icon * 0.82, icon))
@@ -403,6 +432,77 @@ def cover(style):
     return W, H, "\n".join(body)
 
 
+def sunburst(cx, cy, fill, opacity, n=18, r=2200):
+    """Comic rays behind the mascot: n wedges, each half a step wide."""
+    step = 2 * math.pi / n
+    wedges = []
+    for k in range(n):
+        a0, a1 = k * step, k * step + step / 2
+        wedges.append(f"M{cx},{cy} L{cx + r * math.cos(a0):.0f},{cy + r * math.sin(a0):.0f} "
+                      f"L{cx + r * math.cos(a1):.0f},{cy + r * math.sin(a1):.0f} Z")
+    return f'<path d="{" ".join(wedges)}" fill="{fill}" opacity="{opacity}"/>'
+
+
+def speech_bubble(x, y, lines, w, tip, size_max=76):
+    """White comic bubble with a hard plum shadow and a tail ending at `tip`; text centred, one size for all lines."""
+    size = min(fit(s, "Mardoto", 900, size_max, w - 90) for s in lines)
+    h = 70 + size * 1.12 * len(lines)
+    r, tx = 44, min(max(tip[0] - 70, x + 80), x + w - 180)  # tail base on the bottom edge, under the tip
+    d = (f"M{x + r},{y} H{x + w - r} A{r},{r} 0 0 1 {x + w},{y + r} V{y + h - r} A{r},{r} 0 0 1 {x + w - r},{y + h} "
+         f"H{tx + 110} L{tip[0]},{tip[1]} L{tx},{y + h} H{x + r} A{r},{r} 0 0 1 {x},{y + h - r} V{y + r} "
+         f"A{r},{r} 0 0 1 {x + r},{y} Z")
+    out = [f'<path d="{d}" fill="{PLUM}" transform="translate(10 10)"/>',
+           f'<path d="{d}" fill="{WHITE}" stroke="{PLUM}" stroke-width="8" stroke-linejoin="round"/>']
+    base = y + 35 + size * 0.86
+    for s in lines:
+        out.append(text(x + w / 2, base, s, weight=900, size=size, anchor="middle"))
+        base += size * 1.12
+    return "\n".join(out)
+
+
+def thumbnail(n):
+    """YouTube thumbnail, 1920x1080: episode sticker, big topic, the mascot in a mood saying the popup line.
+    The bottom-right corner stays free of text: YouTube covers it with the video length."""
+    W, H = 1920, 1080
+    t = THUMBS[n]
+    dark = t["bg"] == PLUM
+    mood_svg = HERE.parent / "slides" / "common" / "art" / f"mascot_{t['mood']}.svg"
+    if not mood_svg.exists():
+        raise FileNotFoundError(f"{mood_svg} is missing; run slides/common/build_art.py first")
+    mx, my, mw = 1000, 300, 860  # mascot box; the art is 420x400
+    body = [f'<rect width="{W}" height="{H}" fill="{t["bg"]}"/>',
+            sunburst(mx + mw / 2, my + 360, CREAM if dark else WHITE, 0.10 if dark else 0.45)]
+    # episode sticker and series name, top left
+    body.append(f'<g transform="rotate(-6 200 170)">'
+                f'<circle cx="210" cy="180" r="104" fill="{PLUM}"/>'
+                f'<circle cx="200" cy="170" r="104" fill="{BLUSH}" stroke="{PLUM}" stroke-width="9"/>'
+                + text(200, 170 + 46, f"#{n}", weight=900, size=fit(f"#{n}", "Mardoto", 900, 128, 160),
+                       fill=WHITE, anchor="middle", extra=outline(10)) + "</g>")
+    series = t.get("hero") == "series"
+    if not series:
+        body.append(pill(336, 112, 106, "Ապուշ ուղեղը", WHITE, 60, weight=900, shadow=8, stroke=6)[0])
+    # big text (the topic, or the series name): Glazz, as big as the longest line allows, centred in the left column
+    style = dict(family="Glazz", fill=CREAM if dark else PLUM, stroke=0, shadow=BLUSH if dark else WHITE, shadow_stroke=0)
+    lines = TEXT["title"] if series else t["topic"]
+    top, bottom = (280, 860) if series else (320, 960)  # a series hero leaves room for the topic chip under it
+    tsize = min(fit(s, "Glazz", 400, 300, 880) for s in lines)
+    block = title(96, 0, style, tsize, lines=lines)[1]
+    svg, end = title(96, top + (bottom - top - block) / 2, style, tsize, lines=lines)
+    body.append(svg)
+    if series:
+        body.append(pill(104, end + 56, 100, " ".join(t["topic"]), WHITE, 54, weight=900, shadow=8, stroke=6)[0])
+        end += 56 + 100
+    if end > H - 60:
+        raise ValueError(f"thumbnail {n}: the text ends at y={end:.0f}, past the bottom; shorten or split it")
+    body.append(f'<image href="data:image/svg+xml;base64,{b64(mood_svg)}" x="{mx}" y="{my}" width="{mw}" '
+                f'height="{mw * 400 / 420:.0f}" transform="rotate(-4 {mx + mw / 2} {my + 400})"/>')
+    body.append(f'<g transform="rotate(-3 1400 190)">'
+                + speech_bubble(985, 60, t.get("bubble") or WEBINARS[n]["error"], 830, (1330, 395)) + "</g>")
+    for name, (x, y, size, rot) in zip(t["props"], t.get("props_at", PROPS_AT), strict=True):
+        body.append(emoji(name, x, y, size, rot))
+    return W, H, "\n".join(body)
+
+
 def svg_doc(W, H, body, title_family):
     """Embed Mardoto plus this version's title font only, so each SVG carries no unused font."""
     css = "".join(face for (fam, _), face in FONT_FACES.items() if fam in ("Mardoto", title_family))
@@ -427,10 +527,26 @@ def render(svg_path, png_path, W, H):
 def main():
     global TEXT
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--webinar", type=int, default=1, choices=sorted(WEBINARS))
-    n = p.parse_args().webinar
-    TEXT = WEBINARS[n]
+    p.add_argument("--webinar", type=int, choices=sorted(WEBINARS), help="default 1; with --thumbnails, only that one")
+    p.add_argument("--thumbnails", action="store_true", help="build YouTube thumbnails (all webinars) instead")
+    args = p.parse_args()
     t0 = time.time()
+    if args.thumbnails:
+        out = OUT / "thumbnails"
+        out.mkdir(parents=True, exist_ok=True)
+        for n in [args.webinar] if args.webinar else sorted(THUMBS):
+            TEXT = WEBINARS[n]
+            W, H, body = thumbnail(n)
+            svg, png = out / f"webinar{n:02d}_thumbnail.svg", out / f"webinar{n:02d}_thumbnail.png"
+            svg.write_text(svg_doc(W, H, body, "Glazz"), encoding="utf-8")
+            render(svg, png, W, H)
+            if png.stat().st_size > YOUTUBE_MAX_BYTES:
+                raise ValueError(f"{png.name}: {png.stat().st_size / 1024:.0f} KB, over YouTube's 2 MB limit")
+            log.info(f"thumbnail {n}/{len(THUMBS)}: png {png.stat().st_size / 1024:.0f} KB, {time.time() - t0:.0f} s")
+        log.info(f"done in {time.time() - t0:.1f} s")
+        return
+    n = args.webinar or 1
+    TEXT = WEBINARS[n]
     # webinar 1 keeps both looks and its old paths; later webinars get the chosen v2 look only
     versions = VERSIONS if n == 1 else {"v2_glazz": VERSIONS["v2_glazz"]}
     for version, style in versions.items():

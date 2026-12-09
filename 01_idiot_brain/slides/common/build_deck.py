@@ -17,6 +17,7 @@ Run from anywhere; <deck> is a folder under slides/ (its main file is <deck>/<de
       frames that use [remember picture] (title, openers, \source lines), whose positions come from the previous pass
   python 01_idiot_brain/slides/common/build_deck.py webinar02 --full         latexmk until stable (~10-17 min for ~100 frames)
   python 01_idiot_brain/slides/common/build_deck.py webinar02 --wait         wait up to ~9 min for the deck's current build, print its result
+  python 01_idiot_brain/slides/common/build_deck.py webinar01 --slides 02_power_of_habit/slides   another book's deck, same queue
 Times exclude waiting for the lock. Start builds in the background, then call --wait:
 exit 0 = built clean, 1 = failed or has problems (see the printed result), 2 = usage error, 3 = still queued/running.
 Out: <deck>/build/<job>.pdf (+ .log/.nav), <deck>/build/status.json, logs/build_deck_<deck>.log
@@ -147,7 +148,7 @@ def pdf_pages(pdf):
 
 
 def build(args):
-    deck_dir = SLIDES / args.deck
+    deck_dir = args.slides_dir / args.deck
     main_tex = args.tex or f"{args.deck}.tex"
     if not (deck_dir / main_tex).exists():
         sys.exit(f"ERROR: {deck_dir / main_tex} does not exist")
@@ -167,7 +168,7 @@ def build(args):
     status = {"deck": args.deck, "job": job, "mode": mode if args.full else f"{args.passes} pass(es)", "state": "queued", "pid": os.getpid(), "queued_at": now()}
     write_json(status_path, status)
     t_queue = time.time()
-    fd = acquire_lock(args.deck, status_path, status)
+    fd = acquire_lock(args.label, status_path, status)
     try:
         waited = time.time() - t_queue
         status.update(state="running", started_at=now(), waited_s=round(waited))
@@ -210,7 +211,7 @@ def build(args):
 
 
 def wait(args):
-    status_path = SLIDES / args.deck / "build" / "status.json"
+    status_path = args.slides_dir / args.deck / "build" / "status.json"
     if not status_path.exists():
         sys.exit(f"ERROR: no build has been started for {args.deck} ({status_path} missing)")
     t0 = time.time()
@@ -241,8 +242,13 @@ def main():
     p.add_argument("--passes", type=int, default=1, help="LuaLaTeX passes (default 1; 2 after adding frames with remember picture)")
     p.add_argument("--full", action="store_true", help="latexmk until stable instead of one pass")
     p.add_argument("--wait", action="store_true", help="wait for the deck's current build and print its result")
+    p.add_argument("--slides", help="folder holding the decks of another book, e.g. 02_power_of_habit/slides "
+                                    "(default: Idiot Brain's slides/); it shares this machine-wide build queue")
     args = p.parse_args()
-    setup_logging(args.deck)
+    args.slides_dir = Path(args.slides).resolve() if args.slides else SLIDES
+    # another book's webinar01 must not share Idiot Brain's log file or lock-holder name
+    args.label = args.deck if args.slides_dir == SLIDES else f"{args.slides_dir.parent.name}_{args.deck}"
+    setup_logging(args.label)
     sys.exit(wait(args) if args.wait else build(args))
 
 
