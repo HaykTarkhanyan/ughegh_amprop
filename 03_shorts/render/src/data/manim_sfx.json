@@ -765,6 +765,52 @@
    "name": "ding"
   }
  ],
+ "noise_cancelling": [
+  {
+   "t": 13.85,
+   "name": "whoosh"
+  },
+  {
+   "t": 41.733,
+   "name": "chime"
+  },
+  {
+   "t": 43.883,
+   "name": "whoosh"
+  },
+  {
+   "t": 62.3,
+   "name": "ding"
+  },
+  {
+   "t": 72.767,
+   "name": "swish"
+  },
+  {
+   "t": 78.4,
+   "name": "ding"
+  },
+  {
+   "t": 84.2,
+   "name": "ding"
+  },
+  {
+   "t": 85.417,
+   "name": "whoosh"
+  },
+  {
+   "t": 99.317,
+   "name": "whoosh"
+  },
+  {
+   "t": 103.188,
+   "name": "swish"
+  },
+  {
+   "t": 116.7,
+   "name": "ding"
+  }
+ ],
  "qwerty": [
   {
    "t": 6.3,

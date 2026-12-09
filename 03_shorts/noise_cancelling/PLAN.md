@@ -21,7 +21,7 @@ perfect silence: in one study two models cut the noise by up to 20 dB (a hundred
 
 <!-- script:start -->
 
-8 beats, 1,891 characters (1,903 with numbers spelled out): ~131 s of speech, ~2:13 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+8 beats, 1,895 characters (1,903 with numbers spelled out): ~131 s of speech, ~2:13 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Լռությունը կարելի է ստեղծել ձայնով։ Աղմուկը չեզոքացնող ականջակալներն ականջիդ մեջ ևս մի ձայն են հնչեցնում, և ինքնաթիռի դղրդյունը կտրուկ թուլանում է։ Ինչպե՞ս կարող է ավելի շատ ձայնից ավելի քիչ ձայն ստացվել։
 
@@ -35,7 +35,7 @@ perfect silence: in one study two models cut the noise by up to 20 dB (a hundred
 
 **6. minibus.** Դրա համար էլ երևանյան մարշրուտկայում ականջակալը շարժիչի դղրդյունը լավ է մարում, իսկ ուղևորների զրույցն ու վարորդի ռադիոն ավելի շատ են անցնում։ Խոսքն արագ է փոխվում և շատ բարձր ձայներ ունի։ Բարձր ձայների դեմ ականջակալն ուրիշ զենք ունի՝ փափուկ բարձիկները, որոնք ուղղակի փակում են ձայնի ճանապարհը։ Ցածրի դեմ՝ էլեկտրոնիկան, բարձրի դեմ՝ բարձիկը։
 
-**7. real.** Իսկ կատարյալ լռություն լինո՞ւմ է։ Ոչ։ Մի հետազոտությունում վաճառվող 2 մոդել աղմուկը թուլացրին մինչև 20 դեցիբելով, ամենից շատ՝ ցածր ձայներում։ Դա շատ է՝ ձայնի հզորությունը մինչև 100 անգամ պակաս, բայց զրո չէ։
+**7. real.** Իսկ կատարյալ լռություն լինո՞ւմ է։ Ոչ։ Մի հետազոտությունում վաճառվող երկու մոդել աղմուկը թուլացրին մինչև 20 դեցիբելով, ամենից շատ՝ ցածր ձայներում։ Դա շատ է՝ ձայնի հզորությունը մինչև 100 անգամ պակաս, բայց զրո չէ։
 
 **8. takeaway.** Հաջորդ անգամ, երբ ականջակալները միացնես, և աշխարհը լռի, իմացիր՝ այդ լռությունը երկու ձայն է, որոնք իրար ջնջում են։
 
@@ -138,3 +138,14 @@ lines.
   (ear cushions), «չիպ», «դղրդյուն» (engine rumble). Any you would say differently?
 - **NC4, the decibel beat** (`real`): keep it (honest, a real number), or cut it if the video feels long?
 - **NC5, the Bose story** (a 1978 flight, the 1986 Voyager prototypes): description only, as now, or worth a line?
+
+## Checks before Hayk's review (2026-12-09)
+
+- **Voice:** the Gemini first-viewer review (`review/gemini_review.json`, $0.021) heard «քսան մոդել» for «2 մոդել» in
+  `real`; the transcription check (`review/transcribe_check.json`, $0.007) heard the same. The script now says
+  «երկու մոդել» in words (two numbers in one sentence: `_learnings/2026-12-09-1924_tts_read_2_as_20_before_20.md`);
+  the re-voiced clip was transcribed again and says «երկու». Every other clip matched the script word for word.
+- **Small labels** in `precision` (Gemini, medium): the formula lines went from 28 to 33 px, the chips to 36-38 px.
+- **Not changed:** "«Byun et al., 2026» is a future year" (Gemini's knowledge ends earlier; the paper is from March
+  2026); "the opposite beat drags for 16 s" (the waves flip, merge and flatten in it; left for Hayk's judgement).
+- **Hook:** Gemini: "Effective, would keep watching"; nothing confusing listed.

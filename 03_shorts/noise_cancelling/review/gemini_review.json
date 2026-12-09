@@ -1,0 +1,74 @@
+{
+  "model": "gemini-3.8-flash",
+  "video": "render\\out\\drafts\\noise_cancelling\\NoiseCancelling_v1_draft.mp4",
+  "usage": {
+    "promptTokenCount": 13999,
+    "candidatesTokenCount": 675,
+    "totalTokenCount": 16902,
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 12462
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 1537
+      }
+    ],
+    "thoughtsTokenCount": 2228,
+    "serviceTier": "standard"
+  },
+  "usd_est": 0.0214,
+  "review": {
+    "pronunciation": [],
+    "sync": [
+      {
+        "time": "01:53",
+        "problem": "The caption reads «Վաճառվող 2 մոդել» while the speaker says «քսան մոդել» (20 models). The number '2' is highlighted while saying 20."
+      }
+    ],
+    "visual": [
+      {
+        "time": "01:14",
+        "problem": "Formulas and labels inside the wave comparison diagram («343 մ/վ ÷ 100 Հց...», «մնացած ալիքի բարձրությունը՝ 2%») are very small and difficult to read on a mobile screen.",
+        "severity": "medium"
+      },
+      {
+        "time": "01:52",
+        "problem": "The citation tag under the title bubble reads «Byun et al., 2026», displaying an impossible/future publication year.",
+        "severity": "low"
+      }
+    ],
+    "hook": {
+      "verdict": "Effective",
+      "would_keep_watching": true,
+      "why": "The opening statement «Լռությունը կարելի է ստեղծել ձայնով» paired with the visual equation «ձայն + ձայն = լռություն» creates an immediate counterintuitive curiosity hook."
+    },
+    "pacing": [
+      {
+        "time": "00:27",
+        "problem": "The particle animation in the tube demonstrating phase inversion stretches over 16 seconds without significant visual variation, causing pacing to drag."
+      }
+    ],
+    "clarity": {
+      "understood": true,
+      "summary_of_what_a_viewer_learns": "Active noise cancellation works through destructive interference by generating an inverted sound wave matching external noise, which works best on long, low-frequency sound waves while passive ear pads block high-frequency sounds.",
+      "confusing_parts": []
+    },
+    "facts": [],
+    "top_3_fixes": [
+      {
+        "change": "Fix the caption typo at 01:53 from «2 մոդել» to «20 մոդել» to match the spoken audio («քսան մոդել»).",
+        "importance": "High — directly resolves a visible discrepancy between text and speech."
+      },
+      {
+        "change": "Increase the font size of the calculation notes and labels at 01:14–01:24.",
+        "importance": "Medium — improves legibility on smartphone screens where tiny labels are easily lost."
+      },
+      {
+        "change": "Correct the citation year at 01:52 from «Byun et al., 2026» to the actual publication year.",
+        "importance": "Low — eliminates a noticeable typo that damages scientific credibility."
+      }
+    ]
+  }
+}

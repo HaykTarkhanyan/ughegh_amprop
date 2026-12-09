@@ -555,6 +555,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "noise_cancelling",
+  "title": "How noise-cancelling headphones make silence out of sound",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 133,
+  "script_sha": "4af498d5babb",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "own_voice",
   "title": "Why your own voice sounds strange on a recording",
   "strand": "why is it so",
