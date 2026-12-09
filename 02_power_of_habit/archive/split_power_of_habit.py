@@ -63,6 +63,8 @@ URLS = [
     "http://www2.gsu.edu/~psyjge/Rsrc/PG_IPV_Veterans.pdf",
 ]
 TRAILING = "?!.,;:’”) "  # a note marker goes after these when they follow the key phrase
+# the PDF's body font prints "&" as "…" in two company names (found 2026-10-27); (wrong, right, count in the book)
+AMPERSANDS = [("Procter…Gamble", "Procter & Gamble", 9), ("McKinsey…Company", "McKinsey & Company", 1)]
 
 stats = Counter()
 review = []  # worth a human look: unlinked or loosely linked notes, paragraphs restarting flush after a figure
@@ -361,6 +363,9 @@ def main(pdf, out):
             text = link_notes(text, notes, name).rstrip() + "\n\n## Notes\n\n" + "\n\n".join(
                 f"[^{n}]: **{k}** {v}" for n, (k, v) in enumerate(notes, 1))
         text = text.rstrip() + "\n"
+        for wrong, right, _ in AMPERSANDS:
+            stats["ampersand " + right] += text.count(wrong)
+            text = text.replace(wrong, right)
         (out / name).write_text(text, encoding="utf-8")
 
         body = text.split("\n## Notes\n")[0]
@@ -376,6 +381,8 @@ def main(pdf, out):
     log.info(f"endnotes: {sum(len(v) for v in endnotes.values())}")
     seq_check("endnotes vs pdftotext", got_notes, raw)
     assert stats["urls_fixed"] == len(URLS), f"fixed {stats['urls_fixed']} of {len(URLS)} URLs"
+    for _, right, n in AMPERSANDS:
+        assert stats["ampersand " + right] == n, f"{right}: fixed {stats['ampersand ' + right]}, expected {n}"
     log.info(dict(stats))
     log.info(f"review ({len(review)}):")
     for r in review:

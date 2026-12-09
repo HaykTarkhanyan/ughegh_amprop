@@ -1,0 +1,91 @@
+% The Power of Habit, webinar 8: chapter 8 (Saddleback Church and the Montgomery Bus Boycott: how movements happen)
+% Build (from the repo root):
+%     python 01_idiot_brain/slides/common/build_deck.py webinar08 --slides 02_power_of_habit/slides            one pass
+%     python 01_idiot_brain/slides/common/build_deck.py webinar08 --slides 02_power_of_habit/slides --passes 2 after adding openers
+%     python 01_idiot_brain/slides/common/build_deck.py webinar08 --slides 02_power_of_habit/slides --parts 01,02  only those parts
+% Needs the art first: uv run 02_power_of_habit/slides/common/build_art.py
+% Spec: slides/DECK_BRIEF.md. Parts: opening; section I (Rosa Parks, strong ties); section II (weak ties, Granovetter,
+% Freedom Summer, the first day of the boycott); section III (Rick Warren and Saddleback, then the boycott's new habits
+% and its end); wrap-up; appendix after the Questions frame. Speaker notes: NOTES.md.
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{../common/preamble.tex}
+\title[Վեբինար \#8]{Սովորության ուժը}
+
+% ---------------------------------------------------------------------
+% Deck-only macros. Nothing here uses the loop colours: the movement's three steps,
+% the bus and the stamps are not cue, routine or reward.
+% ---------------------------------------------------------------------
+\tikzset{
+  mvbox/.style={draw=ink, line width=0.9pt, rounded corners=3mm, text width=3.6cm, align=center, inner sep=2.4mm,
+    font=\small, text=ink, fill=cardwhite, minimum height=2.2cm},
+  mvon/.style={mvbox, fill=ink, text=cardwhite},
+  mvoff/.style={mvbox},
+  mvdim/.style={mvbox, draw=line, text=softgray, fill=paper},
+  mvarrow/.style={line width=1.6pt, ink!45, -{Stealth[length=3.2mm, width=2.8mm]}},
+  grp/.style={draw=ink, line width=0.6pt, fill=cardwhite, rounded corners=1.5mm, align=center, font=\scriptsize,
+    text=ink, inner sep=2pt, text width=2.7cm},
+  dot/.style={circle, fill=ink!45, inner sep=0, minimum size=2.2mm},
+  seat/.style={draw=ink, line width=0.6pt, rounded corners=0.8mm, minimum width=0.5cm, minimum height=0.42cm, inner sep=0},
+}
+
+% \movementsteps{<active 0-3>}: the chapter's three steps (0 = all equal, n = step n dark, the others dimmed).
+% \movementsteps*{0} reveals the steps one per slide.
+\newcommand{\mvset}[2]{% step, active
+  \ifnum#2=0 \tikzset{mvs#1/.style={mvoff}}\else\ifnum#2=#1 \tikzset{mvs#1/.style={mvon}}\else
+  \tikzset{mvs#1/.style={mvdim}}\fi\fi}
+\NewDocumentCommand{\movementsteps}{s m}{%
+  \begin{tikzpicture}
+    \IfBooleanTF{#1}{\tikzset{mvreveal/.style={visible on=<##1->}}}{\tikzset{mvreveal/.style={}}}%
+    \mvset{1}{#2}\mvset{2}{#2}\mvset{3}{#2}%
+    \node[mvs1, mvreveal=1] (m1) at (0,0)
+      {\emoji{holdinghands}\\[0.5mm]{\blackfont 1. Սկսվում է}\\ընկերներից\\[0.5mm]{\footnotesize ուժեղ կապեր (strong ties)}};
+    \node[mvs2, mvreveal=2] (m2) at (4.8,0)
+      {\emoji{people}\\[0.5mm]{\blackfont 2. Մեծանում է}\\համայնքում\\[0.5mm]{\footnotesize թույլ կապեր (weak ties)}};
+    \node[mvs3, mvreveal=3] (m3) at (9.6,0)
+      {\emoji{repeat}\\[0.5mm]{\blackfont 3. Դիմանում է}\\նոր սովորություններով\\[0.5mm]{\footnotesize նոր ինքնություն}};
+    \draw[mvarrow, mvreveal=2] (m1) -- (m2);
+    \draw[mvarrow, mvreveal=3] (m2) -- (m3);
+  \end{tikzpicture}}
+
+% \busplan{1}: the Cleveland Avenue bus under the 1955 law (front rows white only, middle rows either, back rows Black),
+% with Rosa Parks's seat; \busplan{2}: the same bus on 21 December 1956, every seat open, King in the front row.
+\newcommand{\busplan}[1]{%
+  \begin{tikzpicture}
+    \draw[ink, line width=1.3pt, fill=cardwhite, rounded corners=4mm] (-1.0,-0.3) rectangle (8.1,2.1);
+    \draw[ink!45, line width=0.8pt] (-0.55,0.15) rectangle (-0.15,1.65);
+    \node[font=\blackfont\tiny, text=softgray, rotate=90] at (-0.75,0.9) {վարորդ};
+    \foreach \i [evaluate=\i as \xx using (\i-1)*0.72+0.35] in {1,...,11}{%
+      \ifnum#1=1
+        \ifnum\i<5 \def\seatcol{ink!10}\else\ifnum\i<7 \def\seatcol{cardwhite}\else\def\seatcol{ink!40}\fi\fi
+      \else\def\seatcol{cardwhite}\fi
+      \node[seat, fill=\seatcol] at (\xx,1.5) {};
+      \node[seat, fill=\seatcol] at (\xx,0.3) {};}
+    \ifnum#1=1
+      \fill[ink] (0.35+4*0.72,1.5) circle (1.6mm);
+      \node[font=\blackfont\scriptsize, text=ink, anchor=south] at (0.35+4*0.72,1.75) {Ռոզա};
+      \draw[decorate, decoration={brace, amplitude=4pt, mirror}, line width=0.8pt, ink] (0.1,-0.45) -- (2.8,-0.45);
+      \node[font=\scriptsize, text=ink, anchor=north, align=center] at (1.45,-0.62) {միայն\\սպիտակամորթներ};
+      \draw[decorate, decoration={brace, amplitude=4pt, mirror}, line width=0.8pt, ink] (2.95,-0.45) -- (4.23,-0.45);
+      \node[font=\scriptsize, text=ink, anchor=north, align=center] at (3.59,-0.62) {ցանկացածը};
+      \draw[decorate, decoration={brace, amplitude=4pt, mirror}, line width=0.8pt, ink] (4.38,-0.45) -- (7.8,-0.45);
+      \node[font=\scriptsize, text=ink, anchor=north, align=center] at (6.09,-0.62) {սևամորթներ};
+    \else
+      \fill[ink] (0.35,1.5) circle (1.6mm);
+      \node[font=\blackfont\scriptsize, text=ink, anchor=south] at (0.35,1.75) {Քինգ};
+      \draw[decorate, decoration={brace, amplitude=4pt, mirror}, line width=0.8pt, ink] (0.1,-0.45) -- (7.8,-0.45);
+      \node[font=\scriptsize, text=ink, anchor=north] at (3.95,-0.62) {բոլոր տեղերը՝ բոլորի համար};
+    \fi
+  \end{tikzpicture}}
+
+% \stamp{<text>}: a rotated ink stamp for the guesses that turned out wrong (ink, not red: red means the cue)
+\newcommand{\stamp}[1]{\tikz\node[draw=ink, text=ink, line width=2pt, rounded corners=2mm, rotate=-8,
+  font=\blackfont\Large, inner sep=4pt, fill=cardwhite] {#1};}
+
+\begin{document}
+\input{parts/00_opening}
+\input{parts/01_parks}
+\input{parts/02_weak_ties}
+\input{parts/03_saddleback}
+\input{parts/04_wrapup}
+\input{parts/05_appendix}
+\end{document}

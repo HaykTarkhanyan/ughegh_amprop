@@ -1,0 +1,59 @@
+% The Power of Habit, webinar 3: chapter 3 (The Golden Rule of Habit Change)
+% Build (from the repo root, never with lualatex directly: one machine-wide build queue):
+%     python 01_idiot_brain/slides/common/build_deck.py webinar03 --slides 02_power_of_habit/slides             one pass
+%     python 01_idiot_brain/slides/common/build_deck.py webinar03 --slides 02_power_of_habit/slides --parts 01   one part file
+%     python 01_idiot_brain/slides/common/build_deck.py webinar03 --slides 02_power_of_habit/slides --passes 2  after adding openers
+% Needs the art first: uv run 02_power_of_habit/slides/common/build_art.py
+% Content: Tony Dungy and the Bucs (I), AA, deep brain stimulation, Mandy's nail biting (II), the Bucs under
+% pressure (III), John and belief (IV), the Colts and the Super Bowl (V). Speaker notes: NOTES.md.
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{../common/preamble.tex}
+\title[Վեբինար \#3]{Սովորության ուժը}
+
+% ---------------------------------------------------------------------
+% Deck-only helpers (styles with #1 must live here, not in a frame body)
+% ---------------------------------------------------------------------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% The golden rule of habit change, after the book's "old loop -> new loop" figures:
+% \goldenrule[<slide of the swap>]{<cue>}{<old routine>}{<new routine>}{<reward>}{<craving, centre>}
+% Cue left, reward right, the old routine on top, the new one below. On the swap slide the old routine
+% fades and is struck through, the new routine and its arrows appear, and cue and reward get "նույնը".
+\NewDocumentCommand{\goldenrule}{O{2} m m m m m}{%
+  \begin{tikzpicture}[
+      part/.style={draw=##1, fill=##1tint, line width=1.4pt, rounded corners=3mm, text width=2.9cm,
+        align=center, inner sep=2mm, font=\small, text=ink, minimum height=1.05cm},
+      newpart/.style={part=##1, text width=3.5cm},
+      tag/.style={fill=##1, rounded corners=1.5mm, inner xsep=1.8mm, inner ysep=0.7mm, font=\blackfont\scriptsize},
+      flowarrow/.style={line width=1.5pt, ink!45, -{Stealth[length=3mm, width=2.6mm]}}]
+    \node[part=cue] (c) at (-4.55,0) {#2};
+    \node[part=reward] (w) at (4.55,0) {#5};
+    % the routines grow away from the centre line, so long texts never cover the craving label
+    \node[newpart=routine, anchor=south, alt=<#1->{opacity=0.3, text opacity=0.45}{}] (o) at (0,0.5) {#3};
+    \node[newpart=routine, anchor=north, visible on=<#1->] (n) at (0,-0.72) {#4};
+    \node[tag=cue, text=cardwhite] at (c.north) {\cueword};
+    \node[tag=reward, text=ink] at (w.north) {\rewardword};
+    \node[tag=routine, text=cardwhite, alt=<#1->{opacity=0.3, text opacity=0.6}{}] at (o.north) {\routineword\ (հին)};
+    \node[tag=routine, text=cardwhite, visible on=<#1->] at (n.north) {\routineword\ (նոր)};
+    \draw[flowarrow, alt=<#1->{opacity=0.25}{}] (c.north east) to[bend left=18] (o.west);
+    \draw[flowarrow, alt=<#1->{opacity=0.25}{}] (o.east) to[bend left=18] (w.north west);
+    \draw[flowarrow, visible on=<#1->] (c.south east) to[bend right=18] (n.west);
+    \draw[flowarrow, visible on=<#1->] (n.east) to[bend right=18] (w.south west);
+    \draw[ink, line width=1.8pt, line cap=round, visible on=<#1->] ([xshift=3mm, yshift=1.5mm]o.south west)
+      -- ([xshift=-3mm, yshift=-1.5mm]o.north east);
+    \node[font=\mediumfont\scriptsize, text=softgray, align=center, text width=3cm] at (0,0) {#6};
+    \node[font=\blackfont\scriptsize, text=ink, visible on=<#1->, anchor=north] at ([yshift=-1mm]c.south) {նույնը};
+    \node[font=\blackfont\scriptsize, text=ink, visible on=<#1->, anchor=north] at ([yshift=-1mm]w.south) {նույնը};
+  \end{tikzpicture}}
+
+\begin{document}
+\input{parts/00_opening}
+\input{parts/01_dungy}
+\input{parts/02_aa_mandy}
+\breakframe{5}
+\input{parts/03_pressure}
+\input{parts/04_belief}
+\input{parts/05_colts}
+\input{parts/06_wrapup}
+\input{parts/07_appendix}
+\end{document}

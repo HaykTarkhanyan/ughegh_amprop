@@ -1,0 +1,484 @@
+% Chapter 4, section III: structures (infant mortality and teacher training, food journals, Alcoa's email network);
+% culture (the nun, Bob Barton's firing, Alcoa's vocabulary, West Point and grit, the musketeers);
+% O'Neill after Alcoa, other companies, Alcoa's safety record, the parking spaces.
+% Infant mortality is written plainly: no memes or jokes near it.
+
+\topicopener{seedling}{Կառույցներ}{Կառույցներ, որտեղ ծաղկում են սովորություններ}{Երկրորդ ու երրորդ հատկանիշները. կառույցներ ու մշակույթ}{thinking}
+
+\begin{frame}{Ինչո՞ւ էին մահանում նորածինները}
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      \begin{itemize}\small
+        \item Երբ Օ'Նիլը դեռ երիտասարդ պաշտոնյա էր, առողջապահության գլխավոր խնդիրներից մեկը \textbf{մանկական մահացությունն} էր (infant mortality)՝ մինչև մեկ տարեկան երեխաների մահը
+        \item<2-> ԱՄՆ-ն աշխարհի ամենահարուստ երկրներից էր, բայց նորածիններ ավելի շատ էին մահանում, քան Եվրոպայի մեծ մասում ու Հարավային Ամերիկայի որոշ մասերում։ Հատկապես գյուղական շրջաններում
+        \item<3-> Օ'Նիլին հանձնարարեցին պարզել՝ ինչու։ Ամեն պատասխանից հետո նա նոր հարց էր տալիս, որ հասնի \textbf{արմատական պատճառներին}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \centering
+      \bigemoji[1.6cm]{magnifier}\par\medskip
+      \onslide<3->{{\small Իր անվերջ «իսկ ինչո՞ւ»-ներով նա հոգնեցնում էր բոլորին։}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Պատճառների շղթան}
+  \begin{center}
+  \begin{tikzpicture}[box/.style={flow=3.15cm, font=\footnotesize, fill=mist, minimum height=1.05cm},
+      why/.style={font=\tiny, text=softgray, inner sep=1pt}, arr/.style={line width=1.2pt, ink!45, -{Stealth}}]
+    \node[box] (a) at (0,0) {նորածինները մահանում են};
+    \node[box, visible on=<2->] (b) at (4.4,0) {շատ են վաղաժամ ծնունդները};
+    \node[box, visible on=<3->] (c) at (8.8,0) {մայրերը թերսնված են հղիության ժամանակ};
+    \node[box, visible on=<4->] (d) at (8.8,-1.75) {պետք է լավ սնվել դեռ մինչև հղիությունը};
+    \node[box, visible on=<5->] (e) at (4.4,-1.75) {պետք է սննդի մասին սովորեցնել ավագ դպրոցում};
+    \node[box, visible on=<7->, fill=ink, text=cardwhite, font=\blackfont\footnotesize] (f) at (0,-1.75)
+      {գյուղերի ուսուցիչները բավարար կենսաբանություն չգիտեն};
+    \draw[arr, visible on=<2->] (a) -- node[why, above] {ինչո՞ւ} (b);
+    \draw[arr, visible on=<3->] (b) -- node[why, above] {ինչո՞ւ} (c);
+    \draw[arr, visible on=<4->] (c) -- (d);
+    \draw[arr, visible on=<5->] (d) -- (e);
+    \draw[arr, visible on=<7->] (e) -- (f);
+  \end{tikzpicture}
+  \end{center}
+  \onslide<6->{%
+  \begin{poll}[fontupper=\footnotesize]
+    Պետք է դպրոցական ծրագրեր ստեղծել։ Բայց Օ'Նիլը խոչընդոտ գտավ։ Ի՞նչ էր այն, ըստ քեզ։ Գրիր չաթում։
+  \end{poll}}
+\end{frame}
+
+\begin{frame}{Ուսուցիչների պատրաստումը}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \begin{itemize}\small
+        \item Կառավարությունը փոխեց, թե ինչպես են քոլեջներում պատրաստում ուսուցիչներին, որ նրանք կենսաբանություն իմանան
+        \item<2-> Ոչ մի բժիշկ չէր առաջարկի ուսուցիչների պատրաստումը փոխել։ Չէին էլ իմանա, որ կապ կա
+        \item<3-> Ուսանողները սովորում են կենսաբանություն, դեռահասներին սովորեցնում են սննդի մասին, նրանք ավելի առողջ են սնվում, ու տարիներ անց ավելի ուժեղ երեխաներ են ծնվում
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \onslide<4->{%
+      \centering
+      \begin{tikzpicture}[val/.style={font=\blackfont\footnotesize, text=ink, anchor=south},
+          lab/.style={font=\scriptsize, text=ink, anchor=north, text width=2.1cm, align=center}]
+        \fill[ink!30] (0,0) rectangle (1.3,2.5);  \node[val] at (0.65,2.5) {100\%};
+        \fill[ink] (2.1,0) rectangle (3.4,0.8);   \node[val] at (2.75,0.8) {32\%};
+        \draw[ink, line width=0.8pt] (-0.2,0) -- (3.6,0);
+        \node[lab] at (0.65,-0.1) {երբ Օ'Նիլը սկսեց};
+        \node[lab] at (2.75,-0.1) {2012-ին};
+      \end{tikzpicture}\par
+      {\scriptsize ԱՄՆ-ի մանկական մահացությունը, 68\%-ով ցածր}\par\smallskip
+      {\scriptsize\mediumfont Օ'Նիլ. «Ճիշտ է, բայց ես այդ հաջողությունը ինձ չէի վերագրի»։}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Երկրորդ հատկանիշը. կառույցներ}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{card}[colback=mist]
+        Առանցքային սովորությունները ստեղծում են \textbf{կառույցներ}, որոնցում ուրիշ սովորություններ են ծաղկում։
+      \end{card}
+      \medskip
+      \begin{itemize}\small
+        \item<2-> Ուսուցիչների ծրագիրը փոխելը շղթայական ռեակցիա սկսեց, որը հասավ գյուղերի աղջիկներին ու նրանց երեխաներին
+        \item<3-> Իսկ Օ'Նիլի սովորությունը՝ հարցնել, մինչև գտնես արմատական պատճառը, փոխեց, թե ինչպես է կառավարությունը մտածում նման խնդիրների մասին
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \centering
+      \mascot[3cm]{thinking}\par\medskip
+      \onslide<4->{{\small\mediumfont Նույնը կարող է լինել մեկ մարդու կյանքում}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\topic{notebook}{Սննդի օրագիր}
+
+\begin{frame}{Նիհարելու հին ձևը}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{itemize}\small
+        \item Մոտ քսան տարի առաջ համարում էին, որ նիհարելու լավագույն ձևը կյանքը \textbf{արմատապես} փոխելն է
+        \item<2-> Բժիշկները տալիս էին խիստ դիետա, ուղարկում մարզասրահ ու խորհրդատվության, երբեմն ամեն օր, խորհուրդ տալիս վերելակի փոխարեն աստիճաններով բարձրանալ
+        \item<3-> Երկար ժամանակ հետևելիս պարզվեց՝ չի աշխատում։ Մի քանի շաբաթ աստիճաններով, հետո՝ չափազանց դժվար։ Սկզբնական ոգևորությունից հետո՝ նույն սնունդն ու հեռուստացույցը
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \centering
+      \begin{tikzpicture}[blk/.style={draw=ink, line width=0.8pt, fill=mist, rounded corners=1mm, minimum width=3.4cm,
+          minimum height=0.62cm, font=\footnotesize, text=ink}]
+        \node[blk] at (0,0) {խիստ դիետա};
+        \node[blk] at (0,0.66) {մարզասրահ};
+        \node[blk, visible on=<-2>] at (0,1.32) {ամենօրյա խորհրդատվություն};
+        \node[blk, visible on=<-2>] at (0,1.98) {աստիճաններ, ոչ վերելակ};
+        \node[blk, visible on=<3->, rotate=-8] at (0.35,1.36) {ամենօրյա խորհրդատվություն};
+        \node[blk, visible on=<3->, rotate=-30] at (1.35,2.35) {աստիճաններ, ոչ վերելակ};
+        \draw[ink, line width=1pt] (-2,-0.32) -- (2.6,-0.32);
+      \end{tikzpicture}\par\medskip
+      \onslide<3->{{\small\mediumfont Միանգամից այդքան փոփոխություն կուտակելով՝ ոչ մեկը չէր ամրանում։}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Սննդի օրագիր (food journal)}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{itemize}\small
+        \item 2009. Առողջության ազգային ինստիտուտների (NIH) ֆինանսավորած հետազոտություն, 1600 մարդ՝ ճարպակալումով (obesity)
+        \item<2-> Խնդրեցին մի բան. շաբաթը \textbf{գոնե մեկ օր} գրել ամեն ինչ, ինչ կերել են
+        \item<3-> Սկզբում դժվար էր. մոռանում էին օրագիրը, խորտիկները չէին գրում։ Աստիճանաբար սկսեցին գրել շաբաթը մեկ անգամ, հետո ավելի հաճախ, շատերը՝ ամեն օր։ Դարձավ \textbf{սովորություն}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      \begin{tikzpicture}[ln/.style={anchor=west, font=\footnotesize, text=ink, inner sep=1pt}]
+        \draw[ink, line width=1pt, fill=cardwhite, rounded corners=1.5mm] (0,0) rectangle (5.4,3.6);
+        \foreach \y in {0.6,1.25,1.9,2.55} \draw[draw=line, line width=0.6pt] (0.3,\y) -- (5.1,\y);
+        \node[anchor=west, font=\blackfont\footnotesize, text=ink] at (0.3,3.15) {\emoji{notebook}\ Իմ օրագիրը};
+        \node[ln] at (0.3,2.25) {երկուշաբթի};      \node[ln] (t1) at (2.55,2.25) {10:00};  \node[ln] at (3.6,2.25) {թխվածք};
+        \node[ln] at (0.3,1.6) {երեքշաբթի};        \node[ln] (t2) at (2.55,1.6) {10:00};   \node[ln] at (3.6,1.6) {կոնֆետ};
+        \node[ln] at (0.3,0.95) {չորեքշաբթի};      \node[ln] (t3) at (2.55,0.95) {10:00};  \node[ln] at (3.6,0.95) {թխվածք};
+        \draw[ink, line width=1.2pt, visible on=<4->] ([xshift=-1mm, yshift=1.5mm]t1.north west) rectangle ([xshift=1mm, yshift=-1.5mm]t3.south east);
+        \node[visible on=<4->, anchor=north, font=\blackfont\footnotesize, text=ink] at (2.9,-0.15) {նույն ժամին ամեն օր};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Հետո անսպասելին եղավ}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      {\small Մարդիկ սկսեցին նայել իրենց գրառումներին ու գտնել օրինաչափություններ, որոնց մասին չէին էլ կասկածում.}\par\smallskip
+      \begin{itemize}\small
+        \item<2-> Ոմանք նկատեցին, որ միշտ ժամը 10-ին են խորտիկ ուտում, ու սեղանին խնձոր կամ բանան դրեցին
+        \item<3-> Ուրիշները օրագրով նախօրոք պլանավորում էին ճաշացանկը ու ընթրիքին ուտում էին իրենց գրած առողջ ճաշը, ոչ թե սառնարանի պատահական սնունդը
+      \end{itemize}
+      \onslide<4->{{\small\mediumfont Հետազոտողները սրանցից ոչ մեկը չէին առաջարկել։ Միայն խնդրել էին գրել։}}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \centering
+      \only<2>{\bigemoji[1.5cm]{clock}}\only<3->{\bigemoji[1.5cm]{forkknife}}\par\medskip
+      \onslide<4->{%
+      \begin{card}[colback=mist, fontupper=\footnotesize\mediumfont]
+        «Մի որոշ ժամանակ անց օրագիրը մտավ գլխիս մեջ։ Սկսեցի ուտելու մասին այլ կերպ մտածել։ Այն ինձ համակարգ տվեց՝ սննդի մասին մտածելու առանց ընկճվելու»։\par\smallskip
+        {\rmfamily մասնակիցներից մեկը}
+      \end{card}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Կրկնակի}
+  \begin{columns}[c]
+    \begin{column}{0.4\textwidth}
+      \centering
+      {\small Վեց ամիս անց ամեն օր գրողները \textbf{երկու անգամ} ավելի շատ էին նիհարել, քան մյուսները}\par\medskip
+      \begin{tikzpicture}[val/.style={font=\blackfont\footnotesize, text=ink, anchor=south},
+          lab/.style={font=\scriptsize, text=ink, anchor=north, text width=2cm, align=center}]
+        \fill[ink!30] (0,0) rectangle (1.3,1.3);  \node[val] at (0.65,1.3) {1};
+        \fill[ink] (2.1,0) rectangle (3.4,2.6);   \node[val] at (2.75,2.6) {×2};
+        \draw[ink, line width=0.8pt] (-0.2,0) -- (3.6,0);
+        \node[lab] at (0.65,-0.1) {մյուսները};
+        \node[lab] at (2.75,-0.1) {ամեն օր գրողները};
+      \end{tikzpicture}\par
+      {\scriptsize կորցրած քաշը, ըստ գրքի}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \onslide<2->{%
+      \begin{scienceupdate}[fontupper=\footnotesize]
+        Հետազոտությունը հրապարակվել է 2008-ին (Hollis և ուրիշներ, մոտ 1700 մասնակից)։ Օրագիրը մեծ ծրագրի մի մասն էր. շաբաթական խմբային հանդիպումներ, DASH սննդակարգ, օրական 30 րոպե շարժում։ «Կրկնակին» համեմատում է ամեն օր գրողներին ու բոլորովին չգրողներին նույն ծրագրի ներսում։ Սա կապ է, ոչ թե ապացույց, որ քաշը կորցրել են հենց օրագրի շնորհիվ։
+      \end{scienceupdate}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\topic{email}{Alcoa-ի էլփոստը}
+
+\begin{frame}{Անվտանգության ցանցը}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \begin{itemize}\small
+        \item Օ'Նիլն անսովոր քայլ արեց. հրամայեց աշխարհով մեկ Alcoa-ի բոլոր գրասենյակները միացնել \textbf{էլեկտրոնային ցանցով}։ Այն ժամանակ մեծ ցանցերը սովորաբար չէին հասնում աշխատողների համակարգիչներին
+        \item<2-> Պատճառաբանությունը՝ անվտանգության տվյալների համակարգ, որով ղեկավարներն իրական ժամանակում կկիսվեն առաջարկներով
+        \item<3-> Արդյունքում Alcoa-ն ունեցավ իսկապես համաշխարհային կորպորատիվ էլփոստի առաջին համակարգերից մեկը։ Օ'Նիլն ամեն առավոտ մտնում էր ցանց ու գրում բոլորին, որ նրանք էլ մտնեն
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \centering
+      \bigemoji[1.3cm]{computer}\ \bigemoji[1.3cm]{world}\par\medskip
+      \onslide<4->{%
+      \begin{scienceupdate}[fontupper=\scriptsize]
+        Գրքում գրված է «1980-ականների սկզբին», բայց Օ'Նիլն Alcoa եկավ 1987-ին։ Ցանցը կառուցվել է 1980-ականների վերջին։
+      \end{scienceupdate}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Ամեն ինչի մասին}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \begin{itemize}\small
+        \item Սկզբում ցանցով քննարկում էին միայն անվտանգությունը։ Հետո՝ տեղական շուկաները, վաճառքի պլանները, բիզնես խնդիրները
+        \item<2-> Բարձրաստիճան ղեկավարները ամեն ուրբաթ զեկույց էին ուղարկում, որ ընկերությունում ցանկացածը կարող էր կարդալ
+        \item<3-> Բրազիլիայում մի մենեջեր Նյու Յորքի գործընկերոջն ուղարկեց պողպատի գների փոփոխությունները։ Նա այդ տվյալներով Ուոլ Սթրիթում արագ շահույթ բերեց ընկերությանը
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \centering
+      \begin{tikzpicture}[pt/.style={draw=ink, line width=0.8pt, fill=mist, rounded corners=1.5mm, font=\footnotesize, text=ink, inner sep=3pt}]
+        \node[pt] (br) at (0,0) {Բրազիլիա};
+        \node[pt, visible on=<3->] (ny) at (2.6,1.6) {Նյու Յորք};
+        \draw[ink!45, line width=1.2pt, -{Stealth}, visible on=<3->] (br) to[bend left=20] node[midway, left=2mm, font=\scriptsize, text=ink] {պողպատի գներ} (ny);
+        \node[visible on=<3->] at (2.6,2.5) {\bigemoji[0.8cm]{moneybag}};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% meme 4 (Trade Offer, second use)
+\begin{frame}{Alcoa-ի ցանցում}
+  \relax{\centering
+  \begin{meme}[4.7cm]{trade_offer.jpg}
+    \memecap[font=\blackfont\footnotesize]{0.5}{0.925}{\emoji[1em]{warning}\ ԳՈՐԾԱՐՔ\ \emoji[1em]{warning}}
+    \memecap[anchor=north, text width=2.05cm, font=\blackfont\scriptsize]{0.245}{0.835}{Ես ստանում եմ՝ վթարի մասին քո զեկույցը}
+    \memecap[anchor=north, text width=2.05cm, font=\blackfont\scriptsize]{0.755}{0.835}{Դու ստանում ես՝ պողպատի գները Բրազիլիայից}
+  \end{meme}\par}
+\end{frame}
+
+\begin{frame}{«Գաղտնի զենք»}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \begin{card}[colback=mist, fontupper=\small\mediumfont]
+        «Ուղարկում էի վթարի հաշվետվությունս ու գիտեի, որ բոլորը կարդում են։ Մտածեցի՝ ինչո՞ւ չուղարկել նաև գները կամ տեղեկությունները մրցակիցների մասին։ Կարծես գաղտնի զենք էինք գտել։ Մրցակիցները չէին հասկանում, թե ինչպես ենք դա անում»։\par\smallskip
+        {\footnotesize\rmfamily Alcoa-ի մենեջերներից մեկը}
+      \end{card}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \onslide<2->{{\small Երբ ինտերնետը ծաղկեց, Alcoa-ն արդեն պատրաստ էր։}}\par\medskip
+      \onslide<3->{%
+      \begin{card}[fontupper=\small]
+        Առանցքային սովորությունը՝ անվտանգությունը, \textbf{հարթակ} ստեղծեց ուրիշ սովորության համար՝ էլփոստի, մրցակիցներից տարիներ առաջ։
+      \end{card}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- culture: the nun and Bob Barton, Alcoa's vocabulary, West Point ---
+\topic{people}{Մշակույթ}
+
+\begin{frame}{1996. միանձնուհին}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{itemize}\small
+        \item Օ'Նիլը Alcoa-ում գրեթե տասը տարի է, բաժնետոմսերն աճել են 200\%-ից ավելի։ Բոլորն ընդունում են նրա հաջողությունը
+        \item<2-> Բաժնետերերի ժողովում բենեդիկտյան միանձնուհի քույր Մերի Մարգարետը մեղադրում է նրան ստի մեջ. Մեքսիկայի Սյուդադ Ակունյայի գործարանում աշխատողները գոլորշիներից հիվանդանում են
+        \item<3-> «Սուտ է», ասում է Օ'Նիլն ու ցույց տալիս գործարանի բարձր գնահատականները։ Գործարանը ղեկավարում է Ռոբերտ Բարտոնը՝ ամենափորձառու մենեջերներից մեկը
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \onslide<4->{%
+      \begin{card}[colback=mist, fontupper=\small]
+        Ժողովից հետո Օ'Նիլը միանձնուհուն իր մոտ հրավիրեց։ Նրա միաբանությունն ուներ Alcoa-ի 50 բաժնետոմս։\par\smallskip
+        Եղե՞լ եք գործարանում, հարցրեց Օ'Նիլը։ Ոչ։\par\smallskip
+        Համենայն դեպս նա Մեքսիկա ուղարկեց անձնակազմի ղեկավարին ու գլխավոր իրավաբանին։
+      \end{card}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Բարտոնը գիտե՞ր}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{itemize}\small
+        \item Գործարանի փաստաթղթերում գտան մի դեպք, որի մասին կենտրոնական գրասենյակ չէին հայտնել. մի շենքում գոլորշիներ էին կուտակվել
+        \item<2-> Համեմատաբար փոքր դեպք էր. Բարտոնը օդափոխիչներ էր դրել, հիվանդացածները մեկ-երկու օրում լրիվ ապաքինվել էին։ \textbf{Բայց Բարտոնը չէր հայտնել}
+        \item<3-> «Բոբ Բարտոնը գիտե՞ր, որ մարդիկ հիվանդացել են», հարցրեց Օ'Նիլը։ «Նրա հետ չենք հանդիպել։ Բայց, այո, ակնհայտ է, որ գիտեր»
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \onslide<4->{%
+      \begin{poll}[fontupper=\small]
+        Իսկ դու ի՞նչ կանեիր։ Ձեռք բարձրացրու կամ գրիր համարը։\par\smallskip
+        1. նկատողություն\par
+        2. զրկել պարգևավճարից\par
+        3. ազատել աշխատանքից
+      \end{poll}}\par\medskip
+      \onslide<5->{{\blackfont Երկու օր անց Բարտոնին ազատեցին։}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{«Բարտոնն ինքն իրեն ազատեց»}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}\small
+        \item Դրսից շատերը ցնցված էին. Բարտոնին համարում էին ընկերության ամենաարժեքավոր ղեկավարներից մեկը, ու նրա հեռանալը հարված էր կարևոր համատեղ նախագծերին
+        \item<2-> Իսկ Alcoa-ի ներսում ոչ ոք չզարմացավ։ Սա Օ'Նիլի կառուցած մշակույթի անխուսափելի շարունակությունն էր
+      \end{itemize}
+      \onslide<3->{{\mediumfont «Բարտոնն ինքն իրեն ազատեց։ Այստեղ ընտրություն անգամ չկար»։} {\footnotesize գործընկերներից մեկը}}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \onslide<4->{%
+      \begin{card}[colback=mist, fontupper=\small\mediumfont]
+        «Ուրիշ ընկերությունում գուցե դժվար լիներ ազատել այդքան տարի աշխատած մարդուն։ Ինձ համար դժվար չէր։ Նա չհայտնեց դեպքի մասին, ու ոչ ոք չկարողացավ դրանից սովորել։ Սովորելու հնարավորությունը չկիսելը \textbf{ամենածանր մեղքն} է»։\par\smallskip
+        {\footnotesize\rmfamily Օ'Նիլ}
+      \end{card}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Երրորդ հատկանիշը. մշակույթ}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{card}[colback=mist]
+        Առանցքային սովորությունները ստեղծում են \textbf{մշակույթ}, որում նոր արժեքներն արմատավորվում են։
+      \end{card}
+      \medskip
+      \begin{itemize}\small
+        \item<2-> Դժվար որոշումները, օրինակ՝ բարձրաստիճան ղեկավարին ազատելը, դառնում են ավելի հեշտ. երբ մարդը խախտում է մշակույթը, պարզ է, որ պետք է գնա
+        \item<3-> Մշակույթը հաճախ ունի իր \textbf{բառապաշարը}, որի օգտագործումն ինքնին սովորություն է դառնում
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \centering
+      \onslide<3->{%
+      \begin{tikzpicture}[case/.style={draw=ink, line width=1pt, fill=cardwhite, rounded corners=2mm, minimum width=4.2cm,
+          minimum height=0.95cm, font=\mediumfont\small, text=ink}]
+        \node[case] (s1) at (0,1.3) {Safety Philosophies};
+        \node[case] (s2) at (0,0) {Core Programs};
+        \draw[ink, line width=1.2pt, rounded corners=1mm] ([xshift=-5mm]s1.north) -- ++(0,0.25) -- ++(1,0) -- ++(0,-0.25);
+        \draw[ink, line width=1.2pt, rounded corners=1mm] ([xshift=-5mm]s2.north) -- ++(0,0.25) -- ++(1,0) -- ++(0,-0.25);
+      \end{tikzpicture}\par\medskip
+      {\small Բառեր-ճամպրուկներ, որոնց մեջ «դրված են» ամբողջ խոսակցություններ առաջնահերթությունների, նպատակների ու մտածելակերպի մասին}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Վեսթ Փոյնթ. տոկունություն (grit)}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      {\small Մշակույթներ կան ամեն կազմակերպությունում, ղեկավարներն այդ մասին գիտեն, թե ոչ։ Վեսթ Փոյնթի ռազմական ակադեմիայի նորեկ կուրսանտների մոտ չափեցին}\par\smallskip
+      \chip[mist]{graduation}{գնահատականները}\ \chip[mist]{muscle}{ֆիզիկական պատրաստվածությունը}\par\smallskip
+      \chip[mist]{medal}{ռազմական ունակությունները}\ \chip[mist]{lock}{ինքնակարգապահությունը}\par\smallskip
+      \onslide<2->{{\small Ու համեմատեցին՝ ով է դուրս մնում, ով ավարտում։ Այդ ամենից ավելի կարևոր էր մի հատկություն, որը կոչեցին \textbf{տոկունություն (grit)}։}}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \onslide<3->{%
+      \begin{card}[colback=mist, fontupper=\small\mediumfont]
+        Տոկունություն՝ «համառորեն աշխատել դժվարությունների վրա՝ տարիներով պահպանելով ջանքն ու հետաքրքրությունը, չնայած ձախողումներին, դժբախտություններին ու առաջընթացի կանգերին»
+      \end{card}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Տոկունությունն այսօր}
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      \begin{scienceupdate}[fontupper=\scriptsize]
+        \textbf{Ինչ չափեցին}. 2007-ի հետազոտությունը (Duckworth և ուրիշներ) կանխատեսում էր, թե ով կանցնի առաջին ամառը՝ «Beast Barracks» հավաքը, ոչ թե ով կավարտի ակադեմիան։ 2019-ին 10 000-ից ավելի կուրսանտի տվյալներով տոկունությունն ու ֆիզիկական պատրաստվածությունը կանխատեսեցին նաև ավարտելը, իսկ գնահատականները՝ ճանաչողական ունակությունները (Duckworth և ուրիշներ, 2019)։\par\smallskip
+        \onslide<2->{\textbf{Որքան է ազդեցությունը}. Ըստ մետավերլուծության (Credé և ուրիշներ, 2017)՝ տոկունության կապն արդյունքների հետ համեստ է ու շատ է համընկնում բարեխղճության (conscientiousness) հետ։}
+      \end{scienceupdate}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \centering
+      \mascot[3cm]{thinking}\par\medskip
+      {\small\mediumfont Կարևոր է, բայց ոչ հրաշք}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{«Մուշկետներները»}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{card}[colback=mist, fontupper=\footnotesize\mediumfont]
+        «Առաջին ամառը կոչում են „Beast Barracks“, որովհետև ուզում են քեզ ջարդել։ Շատերը դուրս են գալիս դեռ ուսումնական տարին չսկսած։ Բայց առաջին օրերին ես մի խումբ տղաների գտա, ու մենք ամեն առավոտ հավաքվում ենք՝ համոզվելու, որ բոլորը լավ են։ Եթե անհանգիստ եմ կամ տխուր, գիտեմ, որ նրանք ինձ ոտքի կկանգնեցնեն։ Ինն ենք ու մեզ անվանում ենք մուշկետներ։ Առանց նրանց մեկ ամիս էլ չէի դիմանա»։\par\smallskip
+        {\rmfamily Վեսթ Փոյնթի կուրսանտներից մեկը}
+      \end{card}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \onslide<2->{{\footnotesize Կարգապահությունը տանում է միայն մինչև մի կետ։ Պետք է առանցքային սովորություն, որ մշակույթ է ստեղծում, օրինակ՝ ամենօրյա հանդիպում ընկերների հետ։}}\par\medskip
+      \onslide<3->{%
+      \begin{card}[fontupper=\footnotesize\mediumfont]
+        Առանցքային սովորությունները ստեղծում են մշակույթ, որը հիշեցնում է մեր արժեքները դժվար որոշման կամ անորոշության պահին, երբ դրանք հեշտ է մոռանալ։
+      \end{card}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% --- the legacy ---
+\topic{factory}{Ժառանգությունը}
+
+\begin{frame}{Alcoa-ից հետո}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \begin{itemize}\small
+        \item 2000-ին Օ'Նիլը թոշակի գնաց ու նախագահ Ջորջ Բուշի խնդրանքով դարձավ ֆինանսների նախարար
+        \item<2-> Այնտեղ նույնքան հաջող չէր. նա դեմ էր Բուշի հարկային կրճատումներին, ու 2002-ի վերջին նրան խնդրեցին հրաժարական տալ։ «Ինչ ես ճիշտ էի համարում, Սպիտակ տունը հակառակն էր ուզում։ Դա լավ չէ ֆինանսների նախարարի համար, ու ինձ ազատեցին»
+        \item<3-> Հետո սովորեցնում էր հիվանդանոցներին կենտրոնանալ աշխատողների անվտանգության ու առանցքային սովորությունների վրա՝ բժշկական սխալները պակասեցնելու համար
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \onslide<4->{%
+      \begin{card}[colback=mist, fontupper=\small]
+        \emoji{candle}\ Փոլ Օ'Նիլը մահացավ 2020-ի ապրիլին, 84 տարեկանում։ Գիրքը գրվել է նրա կենդանության օրոք։
+      \end{card}}
+    \end{column}
+  \end{columns}
+  \onslide<4->{\source{AP, 2020-ի ապրիլի 18}}
+\end{frame}
+
+\begin{frame}{Ուրիշ ընկերություններ}
+  \relax Ամերիկյան ընկերություններն ընդունեցին գաղափարը. աշխատավայրը վերափոխել առանցքային սովորություններով։\par\medskip
+  \begin{columns}[t]
+    \begin{column}{0.31\textwidth}
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        {\blackfont \emoji{computer}\ IBM}\par\smallskip
+        Լու Գերստները վերակառուցեց ընկերությունը՝ սկսելով մեկ առանցքային սովորությունից. հետազոտության ու վաճառքի ռուտիններից
+      \end{card}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \onslide<2->{%
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        {\blackfont \emoji{clipboard}\ McKinsey}\par\smallskip
+        Անընդհատ բարելավման մշակույթը. ամեն նախագծի հիմքում լայն ներքին քննադատությունն է
+      \end{card}}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \onslide<3->{%
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        {\blackfont \emoji{scale}\ Goldman Sachs}\par\smallskip
+        Ռիսկի գնահատման առանցքային սովորությունը յուրաքանչյուր որոշման հիմքում է
+      \end{card}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Alcoa-ն՝ առանց Օ'Նիլի}
+  \begin{columns}[c]
+    \begin{column}{0.44\textwidth}
+      \centering
+      \bignumber{82\%}{Alcoa-ի վայրերի, որտեղ 2010-ին ոչ մի աշխատանքային օր չկորավ վնասվածքի պատճառով}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}\small
+        \item Առանց Օ'Նիլի էլ վնասվածքների մակարդակը շարունակեց իջնել. 82\%-ը մոտ է բոլոր ժամանակների ռեկորդին
+        \item<2-> Միջին հաշվով ավելի հավանական է վնասվել ծրագրային ընկերությունում, կինոստուդիայի համար մուլտֆիլմ նկարելիս կամ որպես հաշվապահ հարկային հաշվարկներ անելիս, քան Alcoa-ում հալած ալյումինի հետ աշխատելիս
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Ավտոկայանատեղին}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{card}[colback=mist, fontupper=\small\mediumfont]
+        «Երբ գործարանի տնօրեն դարձա, առաջին օրը կայանատեղիում տեսա, որ դռներին ամենամոտ տեղերի վրա պաշտոններ են գրված։ Կարևոր մարդիկ ամենալավ տեղերն էին ստանում։ Առաջին բանը, որ արեցի, ասացի՝ ներկեք բոլոր անունները։ Ուզում էի, որ ով ամենաշուտը գա, ամենալավ տեղը ստանա»։\par\smallskip
+        {\footnotesize\rmfamily Ջեֆ Շոքի}
+      \end{card}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \onslide<2->{%
+      {\blackfont\large Ամեն մարդ կարևոր է}\par\medskip
+      {\small «Դա Փոլի անվտանգության գործի շարունակությունն էր։ Գործարանը կարծես էլեկտրականացավ։ Շուտով բոլորը գալիս էին ավելի վաղ»։}}
+    \end{column}
+  \end{columns}
+\end{frame}

@@ -1,0 +1,99 @@
+% The Power of Habit, webinar 2: chapter 2 (The Craving Brain): Pepsodent, Febreze, Wolfram Schultz's monkey Julio,
+% the Febreze relaunch and the real Pepsodent loop. Speaker notes: NOTES.md. Spec: ../DECK_BRIEF.md.
+% Build (from the repo root):
+%     python 01_idiot_brain/slides/common/build_deck.py webinar02 --slides 02_power_of_habit/slides            one pass
+%     python 01_idiot_brain/slides/common/build_deck.py webinar02 --slides 02_power_of_habit/slides --parts 03  one part file
+%     python 01_idiot_brain/slides/common/build_deck.py webinar02 --slides 02_power_of_habit/slides --passes 2 after adding openers
+% Needs the art first: uv run 02_power_of_habit/slides/common/build_art.py
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{../common/preamble.tex}
+\title[Վեբինար \#2]{Սովորության ուժը}
+
+% ---------------------------------------------------------------------
+% Deck-only macros
+% ---------------------------------------------------------------------
+\usetikzlibrary{decorations.pathmorphing} % the smell waves in the Cinnabon frame
+
+% \cravingloop[*][<box width>]<<overlay>>{<cue>}{<routine>}{<reward>}{<craving text>}
+% The habit loop with the craving ring in the middle, as in the book's figures for this chapter. The ring is grey:
+% craving is not one of the three loop parts, so it does not take red, blue or orange.
+% Starred: one part per slide (cue, routine, reward, arrow back, craving). Unstarred: the loop at once, the ring
+% from <overlay> on (default 1).
+\NewDocumentCommand{\cravingloop}{s O{3.3cm} D<>{1} m m m m}{%
+  \begin{tikzpicture}[
+      part/.style={draw=##1, fill=##1tint, line width=1.4pt, rounded corners=3mm, text width=#2, align=center,
+        inner sep=2.5mm, font=\small, text=ink},
+      tag/.style={fill=##1, rounded corners=1.5mm, inner xsep=2mm, inner ysep=1mm, font=\blackfont\small},
+      flowarrow/.style={line width=1.6pt, ink!45, -{Stealth[length=3.2mm, width=2.8mm]}},
+      ringarrow/.style={line width=2.6pt, ink!22, -{Stealth[length=2.8mm, width=3.8mm]}}]
+    \IfBooleanTF{#1}
+      {\tikzset{loopreveal/.style={visible on=<##1->}, cravereveal/.style={visible on=<5->}}}%
+      {\tikzset{loopreveal/.style={}, cravereveal/.style={visible on=<#3->}}}%
+    \node[part=cue, loopreveal=1] (c) at (-4.2,-0.5) {#4};
+    \node[part=routine, loopreveal=2] (r) at (0,1.5) {#5};
+    \node[part=reward, loopreveal=3] (w) at (4.2,-0.5) {#6};
+    \node[tag=cue, text=cardwhite, loopreveal=1] at (c.north) {\cueword};
+    \node[tag=routine, text=cardwhite, loopreveal=2] at (r.north) {\routineword};
+    \node[tag=reward, text=ink, loopreveal=3] at (w.north) {\rewardword};
+    \draw[flowarrow, loopreveal=2] (c.north east) to[bend left=22] (r.west);
+    \draw[flowarrow, loopreveal=3] (r.east) to[bend left=22] (w.north west);
+    \draw[flowarrow, loopreveal=4] (w.south) to[bend left=28] (c.south);
+    \coordinate (ring) at (0,-0.68);
+    \draw[ringarrow, cravereveal] ($(ring)+(95:1.12)$) arc[start angle=95, end angle=-70, radius=1.12];
+    \draw[ringarrow, cravereveal] ($(ring)+(-85:1.12)$) arc[start angle=-85, end angle=-250, radius=1.12];
+    \node[cravereveal, text width=1.9cm, align=center, font=\blackfont\scriptsize, text=ink, inner sep=0]
+      at (ring) {#7};
+  \end{tikzpicture}}
+
+% Julio's neuron, after the book's graphs (40 bars):
+%   \juliotrace{<heights macro>}{<first coloured bar>}{<last coloured bar>}{<colour>} inside a tikzpicture[x=1.25mm, y=1.6cm],
+%   then \juliolabels for the axis and the moments: shape on screen (cue), lever (routine), juice (reward).
+%   The heights come as a macro (\juliofirst...): \foreach takes "in \macro", while "in {\macro}" is one item.
+\newcommand{\juliotrace}[4]{%
+  \foreach \h [count=\i] in #1{%
+    \ifnum\i<#2\relax\def\barcol{ink!30}\else\ifnum\i>#3\relax\def\barcol{ink!30}\else\def\barcol{#4}\fi\fi
+    \fill[fill=\barcol] (\i,0) rectangle ++(0.72,\h);}}
+\newcommand{\juliolabels}{%
+  \draw[ink, line width=0.8pt] (0.5,0) -- (41.2,0);
+  \foreach \x/\t/\col in {6/ձև/cue, 15/լծակ/routine, 26/հյութ/reward!80!ink}{%
+    \draw[\col, line width=1pt] (\x+0.36,0) -- (\x+0.36,-0.1);
+    \node[font=\blackfont\scriptsize, text=\col, anchor=north, inner sep=1pt] at (\x+0.36,-0.1) {\t};}}
+% the same baseline in all three graphs; only the spike or the dip moves
+\newcommand{\juliofirst}{0.32,0.35,0.25,0.24,0.24,0.3,0.3,0.32,0.31,0.26,0.26,0.35,0.3,0.22,0.26,0.25,0.28,0.26,0.22,0.24,%
+  0.29,0.29,0.28,0.29,0.31,0.62,1,0.86,0.48,0.24,0.23,0.24,0.26,0.32,0.35,0.27,0.32,0.27,0.25,0.25}
+\newcommand{\juliolearned}{0.32,0.35,0.25,0.24,0.24,0.62,1,0.86,0.48,0.26,0.26,0.35,0.3,0.22,0.26,0.25,0.28,0.26,0.22,0.24,%
+  0.29,0.29,0.28,0.29,0.31,0.33,0.36,0.25,0.3,0.24,0.23,0.24,0.26,0.32,0.35,0.27,0.32,0.27,0.25,0.25}
+\newcommand{\juliomissed}{0.32,0.35,0.25,0.24,0.24,0.62,1,0.86,0.48,0.26,0.26,0.35,0.3,0.22,0.26,0.25,0.28,0.26,0.22,0.24,%
+  0.29,0.29,0.28,0.29,0.31,0.05,0.03,0.04,0.07,0.24,0.23,0.24,0.26,0.32,0.35,0.27,0.32,0.27,0.25,0.25}
+
+% A quote by someone in the chapter (bookquote is for Duhigg's own words): \begin{quotecard}[<options>]{<who>} ... \end{quotecard}
+\newtcolorbox{quotecard}[2][]{flat, colback=mist, fontupper=\mediumfont, left=4mm,
+  borderline west={1.4mm}{0pt}{ink!45}, after upper={\par\smallskip{\footnotesize\rmfamily #2}}, #1}
+% Craving is not a loop part, so its box is ink like the others
+\newtcolorbox{cravingbox}[1][]{tagged=cardwhite, title={\emoji[1em]{magnet}\ Տենչանք}, #1}
+
+% Workaround for the shared preamble (reported, not fixed there): its \questionsframe puts the 40 pt «Հարցե՞ր» so far
+% right that the last letter runs under the Telegram QR box. Same frame, mascot and text moved 1.2 cm left.
+\renewcommand{\questionsframe}{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture, overlay]
+      \node at ([xshift=-5.4cm]current page.center) {\mascot[3.6cm]{thinking}};
+      \node[anchor=west, inner sep=0, text=ink, font=\blackfont\fontsize{40}{44}\selectfont] (q)
+        at ([xshift=-2.4cm, yshift=5mm]current page.center) {Հարցե՞ր};
+      \node[anchor=north west, inner sep=0, text width=6cm, text=ink, font=\mediumfont]
+        at ([yshift=-5mm]q.south west) {Գրիր չաթում կամ միացրու խոսափողդ};
+      \telegramqrbox
+    \end{tikzpicture}
+  \end{frame}}
+
+\begin{document}
+\input{parts/00_opening}
+\input{parts/01_pepsodent}
+\input{parts/02_febreze}
+\breakframe{5}
+\input{parts/03_julio}
+\input{parts/04_febreze_relaunch}
+\input{parts/05_real_secret}
+\input{parts/06_wrapup}
+\input{parts/07_appendix}
+\end{document}

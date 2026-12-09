@@ -72,7 +72,7 @@ It’s quite a boast. However, it turns out that Hopkins’s two rules aren’t 
 
 ## II.
 
-The scientists and marketing executives at Procter…Gamble were gathered around a beat-up table in a small, windowless room, reading the transcript of an interview with a woman who owned nine cats, when one of them finally said what everyone was thinking.
+The scientists and marketing executives at Procter & Gamble were gathered around a beat-up table in a small, windowless room, reading the transcript of an interview with a woman who owned nine cats, when one of them finally said what everyone was thinking.
 
 “If we get fired, what exactly happens?” she asked. “Do security guards show up and walk us out, or do we get some kind of warning beforehand?”
 
@@ -388,7 +388,7 @@ And when they get home, after they clean the kitchen or tidy their bedrooms, som
 
 [^16]: **Its revenues topped $35 billion** Peter Sander and John Slatter, The 100 Best Stocks You Can Buy (Avon, Mass.: Adams Business, 2009), 294.
 
-[^17]: **They decided to call it Febreze** The history of Febreze comes from interviews and articles, including “Procter…Gamble—Jager’s Gamble,” The Economist, October 28, 1999; Christine Bittar, “P&G’s Monumental Repackaging Project,” Brandweek, March 2000, 40–52; Jack Neff, “Does P&G Still Matter?” Advertising Age 71 (2000): 48– 56; Roderick E. White and Ken Mark, “Procter…Gamble Canada: The Febreze Decision,” Ivey School of Business, London, Ontario, 2001. Procter…Gamble was asked to comment on the reporting contained in this chapter, and in a statement said: “P&G is committed to ensuring the confidentiality of information shared with us by our consumers. Therefore, we are unable to confirm or correct information that you have received from sources outside of P&G.”
+[^17]: **They decided to call it Febreze** The history of Febreze comes from interviews and articles, including “Procter & Gamble—Jager’s Gamble,” The Economist, October 28, 1999; Christine Bittar, “P&G’s Monumental Repackaging Project,” Brandweek, March 2000, 40–52; Jack Neff, “Does P&G Still Matter?” Advertising Age 71 (2000): 48– 56; Roderick E. White and Ken Mark, “Procter & Gamble Canada: The Febreze Decision,” Ivey School of Business, London, Ontario, 2001. Procter & Gamble was asked to comment on the reporting contained in this chapter, and in a statement said: “P&G is committed to ensuring the confidentiality of information shared with us by our consumers. Therefore, we are unable to confirm or correct information that you have received from sources outside of P&G.”
 
 [^18]: **The second ad featured a woman** Christine Bittar, “Freshbreeze at P&G,” Brandweek, October 1999.
 

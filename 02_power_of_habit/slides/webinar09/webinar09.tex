@@ -1,0 +1,53 @@
+% The Power of Habit, webinar 9 (the last one): chapter 9 (The Neurology of Free Will), the afterword and the
+% appendix "A Reader's Guide to Using These Ideas" (the 4-step framework is the practical finale), then a goodbye.
+% Build (from the repo root):
+%     python 01_idiot_brain/slides/common/build_deck.py webinar09 --slides 02_power_of_habit/slides            one pass
+%     python 01_idiot_brain/slides/common/build_deck.py webinar09 --slides 02_power_of_habit/slides --passes 2 after adding openers
+% Spec: 02_power_of_habit/slides/DECK_BRIEF.md. Speaker notes: NOTES.md.
+% The chapter's two stories (a killing during a sleep terror, a gambling addiction) are written plainly: no memes
+% or jokes in parts 01-04; the three memes are in the afterword and the appendix.
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{../common/preamble.tex}
+\title[Վեբինար \#9]{Սովորության ուժը}
+
+% --- deck-only macros --------------------------------------------------------------------------------------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% The appendix's 4 steps as a row: \stepmap{<n>} highlights step n (0 = all). Each step has the colour of the
+% loop part it is about: 1 routine, 2 reward, 3 cue; step 4 (the plan) uses the whole loop, so it is ink.
+\newcommand{\stepmap}[1]{%
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    \foreach \n/\col/\txt/\tcol in {1/routine/Գտիր\\ գործողությունը/cardwhite, 2/reward/Փորձարկիր\\ պարգևները/ink,
+                                    3/cue/Առանձնացրու\\ ազդակը/cardwhite, 4/ink/Կազմիր\\ պլան/cardwhite}{
+      \ifnum#1=0 \def\on{1}\else\ifnum#1=\n \def\on{1}\else\def\on{0}\fi\fi
+      \ifnum\on=1
+        \node[fill=\col, draw=\col, text=\tcol, rounded corners=2.5mm, minimum width=2.75cm, minimum height=1.15cm,
+              align=center, font=\blackfont\footnotesize, inner sep=1.5mm] (s\n) at (\n*3.2,0) {\n. \txt};
+      \else
+        \node[fill=cardwhite, draw=line, text=softgray, rounded corners=2.5mm, minimum width=2.75cm,
+              minimum height=1.15cm, align=center, font=\mediumfont\footnotesize, inner sep=1.5mm] (s\n) at (\n*3.2,0)
+              {\n. \txt};
+      \fi}
+    \foreach \a/\b in {1/2, 2/3, 3/4}
+      \draw[ink!45, line width=1.2pt, -{Stealth[length=2.4mm, width=2.2mm]}] (s\a.east) -- (s\b.west);
+  \end{tikzpicture}}
+
+% A yellow-note card for the "three words" trick (the book's figure on p. 315): \notecard{<handwritten words>}
+\newcommand{\notecard}[1]{%
+  \begin{tikzpicture}
+    \fill[mist, rounded corners=1mm] (0,0) rectangle (2.5,1.9);
+    \foreach \y in {0.35,0.7,1.05,1.4} \draw[cardwhite, line width=1.2pt] (0.05,\y) -- (2.45,\y);
+    \node[font=\handfont\large, text=ink, align=center, text width=2.3cm] at (1.25,0.95) {#1};
+  \end{tikzpicture}}
+
+\begin{document}
+\input{parts/00_opening}
+\input{parts/01_bachmann}
+\input{parts/02_thomas}
+\input{parts/03_harrahs}
+\input{parts/04_responsibility}
+\input{parts/05_afterword}
+\input{parts/06_guide}
+\input{parts/07_wrapup}
+\input{parts/08_appendix}
+\end{document}

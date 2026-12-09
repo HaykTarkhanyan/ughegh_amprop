@@ -1,0 +1,71 @@
+% The Power of Habit, webinar 4: chapter 4 (Keystone Habits, or The Ballad of Paul O'Neill)
+% Build (from the repo root):
+%     python 01_idiot_brain/slides/common/build_deck.py webinar04 --slides 02_power_of_habit/slides              one pass
+%     python 01_idiot_brain/slides/common/build_deck.py webinar04 --slides 02_power_of_habit/slides --parts 01   one part file
+%     python 01_idiot_brain/slides/common/build_deck.py webinar04 --slides 02_power_of_habit/slides --passes 2   after adding openers
+% Needs the art first: uv run 02_power_of_habit/slides/common/build_art.py
+% Parts: 00 opening, 01 section I (Alcoa, the keystone idea), 02 section II (Phelps, small wins, the Arizona death),
+% 03 section III (structures: infant mortality, food journals, email; culture: Barton, West Point; the legacy),
+% 04 wrap-up, 05 appendix (after the Questions frame, not presented). Speaker notes: NOTES.md.
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{../common/preamble.tex}
+\title[Վեբինար \#4]{Սովորության ուժը}
+
+% ---------------------------------------------------------------------
+% Deck-only macros
+% ---------------------------------------------------------------------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% The book's organisational loops (pp. 124, 128) have a craving in the middle.
+% \cravingloop[*][<part width>]{<cue>}{<routine>}{<reward>}{<craving>}: the preamble's \habitloop plus a grey
+% ring with the craving; with *, cue, routine, reward, the arrow back and then the craving appear one per slide.
+\NewDocumentCommand{\cravingloop}{s O{3.3cm} m m m m}{%
+  \begin{tikzpicture}[
+      part/.style={draw=##1, fill=##1tint, line width=1.4pt, rounded corners=3mm, text width=#2, align=center,
+        inner sep=2.5mm, font=\small, text=ink},
+      tag/.style={fill=##1, rounded corners=1.5mm, inner xsep=2mm, inner ysep=1mm, font=\blackfont\small},
+      flowarrow/.style={line width=1.6pt, ink!45, -{Stealth[length=3.2mm, width=2.8mm]}},
+      ringarrow/.style={line width=1.8mm, ink!14, -{Triangle[length=2.6mm, width=4.4mm]}}]
+    \IfBooleanTF{#1}{\tikzset{loopreveal/.style={visible on=<##1->}}}{\tikzset{loopreveal/.style={}}}%
+    \node[part=cue, loopreveal=1] (c) at (-4.2,-0.5) {#3};
+    \node[part=routine, loopreveal=2] (r) at (0,1.5) {#4};
+    \node[part=reward, loopreveal=3] (w) at (4.2,-0.5) {#5};
+    \node[tag=cue, text=cardwhite, loopreveal=1] at (c.north) {\cueword};
+    \node[tag=routine, text=cardwhite, loopreveal=2] at (r.north) {\routineword};
+    \node[tag=reward, text=ink, loopreveal=3] at (w.north) {\rewardword};
+    \draw[flowarrow, loopreveal=2] (c.north east) to[bend left=22] (r.west);
+    \draw[flowarrow, loopreveal=3] (r.east) to[bend left=22] (w.north west);
+    \draw[flowarrow, loopreveal=4] (w.south) to[bend left=28] (c.south);
+    \draw[ringarrow, loopreveal=5] (0,-0.55) ++(160:1.35cm and 0.72cm)
+      arc[start angle=160, end angle=25, x radius=1.35cm, y radius=0.72cm];
+    \draw[ringarrow, loopreveal=5] (0,-0.55) ++(-20:1.35cm and 0.72cm)
+      arc[start angle=-20, end angle=-155, x radius=1.35cm, y radius=0.72cm];
+    \node[loopreveal=5, font=\blackfont\scriptsize, text=softgray, align=center, text width=2.45cm, inner sep=0]
+      at (0,-0.55) {#6};
+  \end{tikzpicture}}
+
+% A stone arch with its keystone in ink: \keystonearch[<scale>]
+\newcommand{\keystonearch}[1][1]{%
+  \begin{tikzpicture}[scale=#1]
+    \fill[mist, draw=ink, line width=0.8pt] (-2.3,-1.7) rectangle (-1.6,0);
+    \fill[mist, draw=ink, line width=0.8pt] (1.6,-1.7) rectangle (2.3,0);
+    \foreach \a in {0,20,...,160}{%
+      \pgfmathsetmacro\b{\a+20}%
+      \ifnum\a=80
+        \filldraw[fill=ink, draw=ink, line width=0.8pt] (\a:1.55) -- (\a:2.5)
+          arc[start angle=\a, end angle=\b, radius=2.5] -- (\b:1.55) arc[start angle=\b, end angle=\a, radius=1.55] -- cycle;
+      \else
+        \filldraw[fill=mist, draw=ink, line width=0.8pt] (\a:1.6) -- (\a:2.3)
+          arc[start angle=\a, end angle=\b, radius=2.3] -- (\b:1.6) arc[start angle=\b, end angle=\a, radius=1.6] -- cycle;
+      \fi}
+    \draw[ink, line width=1pt] (-2.7,-1.7) -- (2.7,-1.7);
+  \end{tikzpicture}}
+
+\begin{document}
+\input{parts/00_opening}
+\input{parts/01_alcoa}
+\input{parts/02_small_wins}
+\input{parts/03_structures_culture}
+\input{parts/04_wrapup}
+\input{parts/05_appendix}
+\end{document}

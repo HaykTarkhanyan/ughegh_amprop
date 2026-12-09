@@ -1,0 +1,74 @@
+% The Power of Habit, webinar 5: chapter 5 (Starbucks and the Habit of Success)
+% Build (from the repo root):
+%     python 01_idiot_brain/slides/common/build_deck.py webinar05 --slides 02_power_of_habit/slides            one pass
+%     python 01_idiot_brain/slides/common/build_deck.py webinar05 --slides 02_power_of_habit/slides --passes 2 after adding openers
+% Needs the art first: uv run 02_power_of_habit/slides/common/build_art.py
+% Content: Travis Leach, willpower as a keystone habit, the marshmallow test, the cookies and radishes and the
+% "muscle" model (with the ego-depletion replications), willpower training, the Scottish hip patients and
+% inflection points, LATTE, Howard Schultz and autonomy, the end of Travis's story; wrap-up, appendix.
+% Speaker notes: NOTES.md. Spec: ../DECK_BRIEF.md.
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{../common/preamble.tex}
+\title[Վեբինար \#5]{Սովորության ուժը}
+
+% ---------------------------------------------------------------------
+% Deck-only macros
+% ---------------------------------------------------------------------
+% \habitloopc[<width>]{<cue>}{<routine>}{<reward>}{<craving>}: \habitloop with the craving in the middle, as in the
+% book's figures (grey: the craving is not one of the three parts). The starred form reveals one part per slide
+% like \habitloop*, then the craving on slide 5.
+\NewDocumentCommand{\habitloopc}{s O{3.3cm} m m m m}{%
+  \begin{tikzpicture}[
+      part/.style={draw=##1, fill=##1tint, line width=1.4pt, rounded corners=3mm, text width=#2, align=center,
+        inner sep=2.5mm, font=\small, text=ink},
+      tag/.style={fill=##1, rounded corners=1.5mm, inner xsep=2mm, inner ysep=1mm, font=\blackfont\small},
+      flowarrow/.style={line width=1.6pt, ink!45, -{Stealth[length=3.2mm, width=2.8mm]}}]
+    \IfBooleanTF{#1}{\tikzset{loopreveal/.style={visible on=<##1->}}}{\tikzset{loopreveal/.style={}}}%
+    \node[part=cue, loopreveal=1] (c) at (-4.2,-0.5) {#3};
+    \node[part=routine, loopreveal=2] (r) at (0,1.5) {#4};
+    \node[part=reward, loopreveal=3] (w) at (4.2,-0.5) {#5};
+    \node[tag=cue, text=cardwhite, loopreveal=1] at (c.north) {\cueword};
+    \node[tag=routine, text=cardwhite, loopreveal=2] at (r.north) {\routineword};
+    \node[tag=reward, text=ink, loopreveal=3] at (w.north) {\rewardword};
+    \draw[flowarrow, loopreveal=2] (c.north east) to[bend left=22] (r.west);
+    \draw[flowarrow, loopreveal=3] (r.east) to[bend left=22] (w.north west);
+    \draw[flowarrow, loopreveal=4] (w.south) to[bend left=28] (c.south);
+    \node[loopreveal=5, fill=mist, draw=line, line width=0.8pt, rounded corners=2.5mm, text width=2.6cm, align=center,
+          inner sep=2mm, font=\mediumfont\scriptsize, text=ink] at (0,-0.6) {#6};
+  \end{tikzpicture}}
+
+% table column for the appendix: ragged-right paragraph of a given width
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% A quote from someone in the book (bookquote's header says "Duhigg writes", which is only right for his own lines)
+\newtcolorbox{quotecard}[1][]{flat, fontupper=\mediumfont, left=4mm, borderline west={1.4mm}{0pt}{ink}, #1}
+
+% A radish and a marshmallow (no emoji exists for either), as pics for TikZ pictures
+% (\pic[scale=2] at (x,y) {radish};) and as inline macros (\radish[<scale>], \marshmallow[<scale>]).
+\tikzset{
+  radish/.pic={
+    \fill[green!45!black!70] (0,0.32) .. controls (-0.32,0.75) and (-0.42,0.55) .. (-0.12,0.3) -- cycle;
+    \fill[green!55!black!60] (0,0.32) .. controls (0.3,0.82) and (0.45,0.6) .. (0.12,0.3) -- cycle;
+    \draw[ink!70, line width=0.7pt] (0,-0.34) -- (0,-0.58);
+    \fill[magenta!55!pink, draw=ink, line width=0.7pt] (0,0) circle (0.34);
+    \fill[cardwhite, opacity=0.8] (-0.12,0.12) circle (0.07);},
+  marshmallow/.pic={
+    \fill[cardwhite] (-0.3,-0.25) rectangle (0.3,0.25);
+    \fill[cardwhite] (0,-0.25) ellipse (0.3 and 0.1);
+    \draw[ink, line width=0.8pt] (-0.3,0.25) -- (-0.3,-0.25) arc[start angle=180, end angle=360, x radius=0.3, y radius=0.1]
+      -- (0.3,0.25);
+    \fill[ink!6!cardwhite, draw=ink, line width=0.8pt] (0,0.25) ellipse (0.3 and 0.1);},
+}
+\newcommand{\radish}[1][1]{\tikz[scale=#1, baseline=-0.6ex]\pic{radish};}
+\newcommand{\marshmallow}[1][1]{\tikz[scale=#1, baseline=-0.4ex]\pic{marshmallow};}
+
+\begin{document}
+\input{parts/00_opening}
+\input{parts/01_travis}
+\input{parts/02_cookies_and_radishes}
+\input{parts/03_inflection_points}
+\input{parts/04_schultz_and_autonomy}
+\input{parts/05_travis_ending}
+\input{parts/06_wrapup}
+\input{parts/07_appendix}
+\end{document}

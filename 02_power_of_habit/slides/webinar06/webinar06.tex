@@ -1,0 +1,88 @@
+% The Power of Habit, webinar 6: chapter 6 (The Power of a Crisis)
+% Build (from the repo root):
+%     python 01_idiot_brain/slides/common/build_deck.py webinar06 --slides 02_power_of_habit/slides            one pass
+%     python 01_idiot_brain/slides/common/build_deck.py webinar06 --slides 02_power_of_habit/slides --passes 2 after adding openers
+%     python 01_idiot_brain/slides/common/build_deck.py webinar06 --slides 02_power_of_habit/slides --parts 01,02  part files only
+% Needs the art first: uv run 02_power_of_habit/slides/common/build_art.py
+% Content: the opening; the chapter's four sections (I Rhode Island Hospital, II Nelson and Winter's routines and
+% truces, III the King's Cross fire, IV crises as openings); wrap-up; appendix. Speaker notes: NOTES.md.
+% The wrong-side surgery and the fire (31 deaths) are written plainly: no memes or jokes near them.
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{../common/preamble.tex}
+\title[Վեբինար \#6]{Սովորության ուժը}
+
+% ---------------------------------------------------------------------
+% Deck-only drawings (macros, so the frames that reuse them stay short)
+% ---------------------------------------------------------------------
+
+% A head seen from above, nose up: patient's left is on the left. \headscheme{<extra TikZ code>}
+\newcommand{\headscheme}[1]{%
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    \draw[ink, line width=1pt, fill=cardwhite] (-0.3,1.7) .. controls (-0.12,2.42) and (0.12,2.42) .. (0.3,1.7);
+    \draw[ink, line width=1pt, fill=cardwhite] (-1.52,0.25) .. controls (-1.85,0.15) and (-1.85,-0.35) .. (-1.5,-0.42);
+    \draw[ink, line width=1pt, fill=cardwhite] (1.52,0.25) .. controls (1.85,0.15) and (1.85,-0.35) .. (1.5,-0.42);
+    \draw[ink, line width=1.2pt, fill=cardwhite] (0,0) ellipse (1.55cm and 1.8cm);
+    \fill[mist, draw=ink!60, line width=0.8pt] (0,0) ellipse (1.25cm and 1.5cm);
+    \draw[ink!40, line width=0.8pt, dashed] (0,1.5) -- (0,-1.5);
+    \node[font=\blackfont\footnotesize, text=ink] at (-2.35,0) {ձախ};
+    \node[font=\blackfont\footnotesize, text=ink] at (2.3,0) {աջ};
+    \node[font=\scriptsize, text=softgray] at (0,2.6) {քիթը՝ այստեղ};
+    #1
+  \end{tikzpicture}}
+% the hematoma: a crescent between the skull and the left side of the brain
+\newcommand{\hematoma}{%
+  \begin{scope}
+    \clip (-2,-2) rectangle (0,2);
+    \clip (0,0) ellipse (1.25cm and 1.5cm);
+    \fill[ink!75, even odd rule] (-2,-2) rectangle (2,2) (0.38,0) ellipse (1.25cm and 1.5cm);
+  \end{scope}}
+
+% The London Underground's Four Barons and the walls between them. \baronsdiagram{<extra TikZ code>}
+\newcommand{\baronsdiagram}[1]{%
+  \begin{tikzpicture}[x=1cm, y=1cm,
+      baron/.style={draw=ink, line width=0.8pt, fill=mist, rounded corners=2mm, align=center,
+        font=\mediumfont\scriptsize, text=ink, text width=2.3cm, minimum height=1.25cm, inner sep=2pt}]
+    \node[baron] at (-1.95,1.05) {\emoji{house}\\ քաղաքացիական\\ ինժեներիա};
+    \node[baron] at (1.95,1.05) {\emoji{bell}\\ ազդանշաններ};
+    \node[baron] at (-1.95,-1.05) {\emoji{lightning}\\ էլեկտրական\\ ինժեներիա};
+    \node[baron] at (1.95,-1.05) {\emoji{gear}\\ մեխանիկական\\ ինժեներիա};
+    \draw[ink, line width=2.4pt, line cap=round] (0,-1.85) -- (0,1.85);
+    \draw[ink, line width=2.4pt, line cap=round] (-3.3,0) -- (3.3,0);
+    #1
+  \end{tikzpicture}}
+
+% King's Cross in cross-section: street, ticket hall, the Piccadilly escalator shaft (30 degrees), the platform.
+% \kxsection{<extra TikZ code>}; the shaft's floor runs (0,-0.13) -> (3,1.6), its ceiling (0,0.67) -> (3,2.4);
+% the hall is (3,1.6)-(7,2.75), the platform tunnel (-2.65,-1.2)-(0,0.85). Units shrink the drawing, not the text.
+\newcommand{\kxsection}[1]{%
+  \begin{tikzpicture}[x=0.76cm, y=0.76cm]
+    \fill[mist] (-2.8,-1.5) rectangle (7.2,3.15);
+    \draw[ink, line width=1pt] (-2.8,3.15) -- (7.2,3.15);
+    \node[font=\scriptsize, text=softgray, anchor=south west] at (-2.8,3.18) {փողոց};
+    \fill[cardwhite, draw=ink, line width=1pt] (3,1.6) rectangle (7,2.75);
+    \node[font=\blackfont\scriptsize, text=ink, align=center] at (5.55,2.18) {տոմսարկղերի\\ սրահ};
+    \fill[cardwhite, draw=ink, line width=1pt] (0,-0.13) -- (3,1.6) -- (3,2.4) -- (0,0.67) -- cycle;
+    \draw[cardwhite, line width=1.6pt] (3,1.64) -- (3,2.36);
+    \foreach \t in {0.05,0.1,...,0.96}
+      \draw[ink!45, line width=0.6pt] ($(0,-0.13)!\t!(3,1.6)$) -- ++(0,0.14);
+    \node[font=\scriptsize, text=ink, rotate=30, anchor=north, inner sep=2pt] at (1.6,0.8) {շարժասանդուղք};
+    \fill[cardwhite, draw=ink, line width=1pt, rounded corners=3mm] (-2.65,-1.2) rectangle (0,0.85);
+    \node at (-1.32,0.1) {\bigemoji[0.65cm]{metro}};
+    \node[font=\blackfont\scriptsize, text=ink] at (-1.32,-0.8) {կառամատույց};
+    #1
+  \end{tikzpicture}}
+
+% One line of a timeline: \tlrow{<time, may be empty>}{<what happened>}
+\newcommand{\tlrow}[2]{%
+  \noindent\makebox[2.1cm][l]{\ifx\relax#1\relax\hspace{4mm}\tikz[baseline=-0.6ex]\fill[ink!45] (0,0) circle (1mm);\else\pohpill[mist]{}{#1}\fi}%
+  \parbox[t]{0.78\textwidth}{\raggedright\small #2}\par\medskip}
+
+\begin{document}
+\input{parts/00_opening}
+\input{parts/01_rhode_island}
+\input{parts/02_truces}
+\input{parts/03_kings_cross}
+\input{parts/04_crisis}
+\input{parts/05_wrapup}
+\input{parts/06_appendix}
+\end{document}

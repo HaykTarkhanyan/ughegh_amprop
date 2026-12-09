@@ -1,0 +1,542 @@
+% Chapter 8, section II: weak ties (the phone call, Granovetter's job study), peer pressure, Freedom Summer (McAdam),
+% then back to Montgomery: Nixon and King, the Sunday sermons and the newspaper, the empty buses, the first five days.
+% Memes only in the Granovetter and peer-pressure frames, far from the Freedom Summer killings and Montgomery.
+
+\topicopener{handshake}{Թույլ կապեր}{Ծանոթի ծանոթը}{Ինչո՞ւ են կիսածանոթները երբեմն ավելի ուժեղ, քան մտերիմ ընկերները}{thinking}
+
+\begin{frame}{Պատկերացրու. մի զանգ}
+  \relax{\small Դու հաջողակ ղեկավար ես լավ ընկերությունում։ Տարիներով համբավ ու ծանոթների ցանց ես կառուցել. եկեղեցի, մարզասրահ, գոլֆ ակումբ, շրջանավարտների միություն։}\par\smallskip
+  \onslide<2->{Զանգում է ուրիշ ընկերության մի ղեկավար. աշխատանք է փնտրում։ «Կխոսե՞ս իմ մասին քո ղեկավարի հետ»։}\par\medskip
+  \begin{columns}[t]
+    \begin{column}{0.31\textwidth}
+      \onslide<3->{%
+      \begin{card}[colback=mist]
+        \centering\bigemoji[0.8cm]{question}\par\smallskip
+        \textbf{Անծանոթ է}\par
+        Հեշտ որոշում՝ ոչ։ Ինչո՞ւ վտանգել համբավդ
+      \end{card}}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \onslide<4->{%
+      \begin{card}[colback=mist]
+        \centering\bigemoji[0.8cm]{holdinghands}\par\smallskip
+        \textbf{Մտերիմ ընկեր է}\par
+        Նույնքան հեշտ՝ իհարկե
+      \end{card}}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \onslide<5->{%
+      \begin{poll}
+        \textbf{Ծանոթիդ ծանոթն է}։ Կերաշխավորե՞ս։ Եթե այո, ձեռքդ բարձրացրու
+      \end{poll}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Գրանովետերի 282 տղամարդը}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \begin{itemize}\small
+        \item 1960-ականների վերջին Հարվարդի ասպիրանտ Մարկ Գրանովետերը պարզեց, թե ինչպես են 282 տղամարդ գտել իրենց աշխատանքը ու ով է օգնել
+        \item<2-> Ինչպես սպասվում էր. անծանոթները մերժում էին, ընկերներն օգնում էին
+      \end{itemize}
+      \medskip
+      \onslide<3->{%
+      \begin{poll}
+        Ո՞վ էր ավելի հաճախ օգնում։ Գրիր տառը չաթում.\par
+        \textbf{Ա.} մտերիմ ընկերները \quad \textbf{Բ.} կիսածանոթները
+      \end{poll}}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \onslide<4->{%
+      \begin{card}
+        Զարմանալիորեն հաճախ՝ \textbf{կիսածանոթները}. ընկերների ընկերները, որոնք ո՛չ անծանոթ են, ո՛չ մտերիմ։\par\smallskip
+        Գրանովետերը նրանց անվանեց \textbf{թույլ կապեր (weak ties)}։
+      \end{card}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Աշխատանքը գալիս է ծանոթներից}
+  \begin{columns}[c]
+    \begin{column}{0.44\textwidth}
+      \centering
+      {\blackfont\small Ծանոթի միջոցով աշխատանք գտածները.\\ որքա՞ն հաճախ էին տեսնում օգնողին}\par\medskip
+      \begin{tikzpicture}[y=0.042cm]
+        \foreach \x/\v/\l/\c in {0/16.7/հաճախ/ink!35, 1.75/55.6/երբեմն/ink, 3.5/27.8/հազվադեպ/ink}{
+          \fill[\c] (\x,0) rectangle ++(1.2,\v);
+          \node[font=\blackfont\small, text=ink, anchor=south] at (\x+0.6,\v) {\v\%};
+          \node[font=\scriptsize, text=ink, anchor=north] at (\x+0.6,-1) {\l};}
+        \draw[ink, line width=0.8pt] (-0.2,0) -- (4.9,0);
+        \draw[decorate, decoration={brace, amplitude=5pt, mirror}, line width=0.8pt, ink] (1.75,-13) -- (4.7,-13);
+        \node[font=\blackfont\scriptsize, text=ink, anchor=north] at (3.22,-18) {թույլ կապեր՝ 83\%};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}\small
+        \item Մտերիմների հետ անընդհատ խոսում ես, նույն բաներն ես կարդում։ Երբ նրանք նոր հնարավորության մասին լսեն, դու էլ արդեն գիտես
+        \item<2-> Իսկ ծանոթները, որոնց վեց ամիսը մեկ ես հանդիպում, պատմում են աշխատանքների մասին, որոնց մասին այլապես \textbf{չէիր էլ լսի}
+        \item<3-> Թույլ կապերը մուտք են տալիս ցանցեր, որոնց մաս չես կազմում
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \source{Granovetter, «The Strength of Weak Ties», Am. J. Sociol., 1973 (54 մարդ)}
+\end{frame}
+
+\begin{frame}{Առանց թույլ կապերի}
+  \begin{columns}[c]
+    \begin{column}{0.64\textwidth}
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        «Քիչ թույլ կապեր ունեցողները զրկված են սոցիալական համակարգի հեռավոր մասերից եկող տեղեկություններից ու փակված են մնում իրենց մտերիմների գավառական լուրերի ու կարծիքների մեջ»։\par\smallskip
+        \onslide<2->{«Այդպիսի մարդկանց դժվար է ներգրավել որևէ քաղաքական շարժման մեջ… Առանց թույլ կապերի ստեղծված թափը փոքր խմբից դուրս չի գալիս։ Բնակչության մեծ մասին այն չի էլ դիպչում»։}\par\smallskip
+        {\scriptsize Մարկ Գրանովետեր}
+      \end{card}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \onslide<3->{%
+      \mediumfont Նույն օրինաչափությունը սոցիոլոգները տեսնում են, երբ ուսումնասիրում են, թե ինչպես են տարածվում կարծիքները, բամբասանքներն ու քաղաքական շարժումները}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Մտերիմների շրջանակում}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \begin{meme}[6.3cm]{sad_pablo_escobar.jpg}
+        \memecap[text width=2.3cm]{0.83}{0.82}{Սպասում եմ, որ մտերիմներս աշխատանք առաջարկեն}
+        \memecap[text width=2.2cm]{0.26}{0.08}{իրենք էլ բան չգիտեն}
+        \memecap[text width=2.4cm]{0.73}{0.42}{տեղն արդեն տվել են ծանոթի ծանոթին}
+      \end{meme}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \centering
+      \mascot[3cm]{sad}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Իսկ դո՞ւ}
+  \begin{columns}[c]
+    \begin{column}{0.44\textwidth}
+      \begin{chatbox}
+        Ինչպե՞ս իմացար քո վերջին աշխատանքի, պրակտիկայի, դասընթացի կամ այս վեբինարի մասին։\par\smallskip
+        Գրիր չաթում մեկ բառ. \textbf{մտերիմից} թե \textbf{ծանոթից}
+      \end{chatbox}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      \onslide<2->{%
+      \begin{scienceupdate}[fontupper=\footnotesize]
+        2022-ին գաղափարը ստուգեցին փորձով. LinkedIn-ը 5 տարի պատահականորեն փոխում էր, թե ում է առաջարկում որպես նոր կապ 20 միլիոն մարդու։\par\smallskip
+        Թույլ կապերն իսկապես ավելի շատ էին օգնում, բայց \textbf{մինչև որոշակի սահման}. ամենաշատը՝ միջին թուլության կապերը։
+      \end{scienceupdate}}
+    \end{column}
+  \end{columns}
+  \onslide<2->{\source{Rajkumar et al., Science, 2022}}
+\end{frame}
+
+\begin{frame}{Շրջապատի ճնշում (peer pressure)}
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      \begin{itemize}\small
+        \item Հազարավոր մարդկանց դժվար է համոզել զոհողության. ավտոբուսի փոխարեն ոտքով գնալ աշխատանքի, բանտ նստել, կամ գոնե հրաժարվել սուրճից, որովհետև վաճառողը չի աջակցում օրգանական գյուղատնտեսությանը
+        \item<2-> Մեծ մասը դրան պատրաստ չէ, եթե վիրավորվածը մտերիմ ընկեր չէ
+        \item<3-> Ակտիվիստները դարերով օգտագործել են մի գործիք. պարտավորության զգացումը, որ համայնքն ինքն իր վրա է դնում
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \centering
+      \bigemoji[1.2cm]{coffee}\ \bigemoji[1.2cm]{shoe}\par\medskip
+      \onslide<4->{{\blackfont\large Այլ կերպ ասած՝\\ շրջապատի ճնշումը}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Ինչպես է աշխատում ճնշումը}
+  \relax{\small Շրջապատի ճնշումը տասնյակ անհատական սովորություններ են, որոնք բոլորին նույն ուղղությամբ են տանում։ Այն \textbf{տարածվում է թույլ կապերով} ու ուժ է առնում \textbf{համայնքի սպասումներից}։}\par\medskip
+  \begin{center}
+  \begin{tikzpicture}[st/.style={flow=2.75cm, font=\footnotesize, fill=mist}, ar/.style={line width=1.2pt, ink!45, -{Stealth}}]
+    \node[st, visible on=<2->] (a) at (0,0) {\emoji{phone}\ չօգնեցիր զանգողին};
+    \node[st, visible on=<3->] (b) at (3.55,0) {նա բողոքում է իր թենիսի ընկերոջը};
+    \node[st, visible on=<4->] (c) at (7.1,0) {նա պատմում է մեկին, ում ուզում էիր հաճախորդ դարձնել};
+    \node[st, visible on=<5->, fill=ink, text=cardwhite] (d) at (10.65,0) {նա քեզ չի զանգում. դու «թիմային խաղացող» չես};
+    \draw[ar, visible on=<3->] (a) -- (b);
+    \draw[ar, visible on=<4->] (b) -- (c);
+    \draw[ar, visible on=<5->] (c) -- (d);
+  \end{tikzpicture}
+  \end{center}
+  \medskip
+  \onslide<6->{{\small Անտեսում ես համայնքի սպասումները ու կորցնում ես տեղդ ու այն առավելությունները, որոնց համար միացել էիր ակումբին կամ եկեղեցուն։}}\par\smallskip
+  \onslide<7->{\textbf{Խաղահրապարակում շրջապատի ճնշումը վտանգավոր է։ Մեծերի կյանքում այդպես են գործ անում ու ինքնակազմակերպվում համայնքները։}}
+\end{frame}
+
+\begin{frame}{Մեծերի աշխարհը}
+  \begin{columns}[c]
+    \begin{column}{0.66\textwidth}
+      \centering
+      \begin{meme}[8.2cm]{always_has_been.png}
+        \memecap[text width=4cm]{0.31}{0.88}{Սպասի, մեծերի աշխարհն էլ շրջապատի ճնշմա՞մբ է աշխատում}
+        \memecap{0.28}{0.42}{բիզնես, ակումբներ, համայնքներ}
+        \memecap[font=\blackfont\large]{0.8}{0.9}{Միշտ էլ}
+      \end{meme}
+    \end{column}
+    \begin{column}{0.3\textwidth}
+      \centering
+      \mascot[2.8cm]{surprised}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Երբ ուժեղն ու թույլը միանում են}
+  \begin{center}
+  \begin{tikzpicture}[st/.style={flow=4.2cm, fill=mist, font=\small}, ar/.style={line width=1.6pt, ink!45, -{Stealth[length=3mm]}}]
+    \node[st] (s) at (0,0.9) {\emoji{holdinghands}\ \textbf{ընկերություն}\\ {\footnotesize ուժեղ կապեր}};
+    \node[st, visible on=<2->] (w) at (0,-0.9) {\emoji{people}\ \textbf{շրջապատի ճնշում}\\ {\footnotesize թույլ կապեր}};
+    \node[flow=3.4cm, fill=ink, text=cardwhite, font=\blackfont, visible on=<3->] (m) at (6.2,0) {\emoji{lightning}\ անհավանական\\ թափ};
+    \draw[ar, visible on=<3->] (s.east) -- (m);
+    \draw[ar, visible on=<3->] (w.east) -- (m);
+  \end{tikzpicture}
+  \end{center}
+  \medskip
+  \onslide<2->{Միայն ճնշումը չի կարող երկար պահել շարժումը։}
+  \onslide<3->{Բայց երբ ուժեղ ու թույլ կապերը միանում են, սկսվում է լայն հասարակական փոփոխություն։}\par\medskip
+  \onslide<4->{{\mediumfont Ինչպես է դա աշխատում, լավ երևում է ինը տարի անց՝ Միսիսիպիում։}}
+\end{frame}
+
+\topic{graduation}{Ազատության ամառ}
+
+\begin{frame}{«Ազատության ամառ», 1964}
+  \begin{columns}[c]
+    \begin{column}{0.64\textwidth}
+      \begin{itemize}\small
+        \item Ամբողջ երկրից ուսանողներ, շատերը՝ սպիտակամորթներ Հարվարդից ու Յեյլից, դիմեցին «Միսիսիպիի ամառային նախագծին». 10 շաբաթ հարավում սևամորթ ընտրողներ գրանցել
+        \item<2-> Նախագիծը հայտնի դարձավ որպես «Ազատության ամառ» (Freedom Summer)։ Թերթերն ու ամսագրերը բռնություն էին կանխատեսում
+        \item<3-> Կանխատեսումը ողբերգականորեն ճիշտ դուրս եկավ. մեկնարկից մեկ շաբաթ անց սպիտակամորթ ծայրահեղականները Միսիսիպիում սպանեցին երեք իրավապաշտպանի
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \onslide<4->{%
+      {\blackfont\fontsize{30}{32}\selectfont 1000+}\par
+      {\small ընդունված դիմորդ}\par\bigskip
+      {\blackfont\fontsize{30}{32}\selectfont 300+}\par
+      {\small հունիսին մնացին տանը}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Ինչո՞ւ մեկը գնաց, իսկ մյուսը՝ ոչ}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{itemize}\small
+        \item 1980-ականներին սոցիոլոգ Դագ Մակադամը որոշեց պարզել, թե ինչով էին տարբերվում գնացողները մնացողներից
+        \item<2-> Նա կարդաց 720 դիմում՝ ամեն մեկը 5 էջ. կենսագրություն, ինչո՞ւ ես ուզում գնալ, ում տեղեկացնել, եթե ձերբակալվես, շարադրություններ, երաշխավորություններ։ Դիմելը թեթև որոշում չէր
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \onslide<3->{%
+      \begin{poll}
+        Ինչո՞վ էին տարբերվում գնացողները։ Գրիր տառը չաթում։\par\smallskip
+        \textbf{Ա.} այլ դրդապատճառներով\par
+        \textbf{Բ.} ավելի քիչ պարտավորություններով (ընտանիք, աշխատանք)\par
+        \textbf{Գ.} այլ շրջապատով
+      \end{poll}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Վարկած 1. դրդապատճառները}
+  \begin{columns}[t]
+    \begin{column}{0.47\textwidth}
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        {\blackfont Իրենց համար}\par\smallskip
+        «ինքս ինձ փորձել», «լինել այնտեղ, որտեղ ամեն ինչ կատարվում է», «ճանաչել հարավի կյանքը»
+      \end{card}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        {\blackfont Ուրիշների համար}\par\smallskip
+        «բարելավել սևամորթների վիճակը», «օգնել ժողովրդավարությանը», «ցույց տալ ոչ բռնի պայքարի ուժը»
+      \end{card}
+    \end{column}
+  \end{columns}
+  \medskip
+  \onslide<2->{{\small Վարկածը. եսասերները վտանգը տեսնելով տանը կմնան, իսկ ուրիշների համար գնացողները կնստեն ավտոբուս։}}\par\medskip
+  \begin{columns}[c]
+    \begin{column}{0.3\textwidth}
+      \centering\onslide<3->{\stamp{Սխալ է}}
+    \end{column}
+    \begin{column}{0.66\textwidth}
+      \onslide<3->{{\small Եսասերներն ու անձնուրացները գնացին հավասար թվով։ Դրդապատճառները նրանց «էական ոչնչով» չէին տարբերում։}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Վարկած 2. պարտավորությունները}
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      Գուցե մնացողներին պահում էին ամուսինները կամ ընկերուհիները։ Կամ աշխատանք էին գտել ու չէին կարող երկու ամիս առանց աշխատավարձի մնալ։\par\bigskip
+      \onslide<2->{«Ամուսնացած լինելը կամ լրիվ դրույքով աշխատանքը նույնիսկ \textbf{մեծացնում} էր հարավ գնալու հավանականությունը», եզրակացրեց Մակադամը։}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \centering
+      \bigemoji[1.2cm]{ring}\ \bigemoji[1.2cm]{worker}\par\bigskip
+      \onslide<2->{\stamp{Նորից սխալ է}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Վարկած 3. շրջապատը}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{itemize}\small
+        \item Ամեն դիմորդ նշել էր, թե որ կազմակերպությունների անդամ է, ու առնվազն 10 մարդու, ում ուզում է տեղեկացնել ամառվա մասին
+        \item<2-> Այդ ցուցակներով Մակադամը գծեց ամեն մեկի սոցիալական ցանցը ու տեսավ, թե ում ընկերներն էլ էին դիմել
+        \item<3-> Պատասխանը. \textbf{սոցիալական սովորությունները}, ավելի ճիշտ՝ ուժեղ ու թույլ կապերը միասին
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \onslide<4->{%
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        Գնացողների համայնքում և՛ մտերիմները, և՛ ծանոթները \textbf{սպասում էին}, որ նրանք կգնան։\par\smallskip
+        Մնացողներն էլ համայնքներ ունեին, բայց այնտեղ սպասումները չէին ստիպում գնալ Միսիսիպի։
+      \end{card}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Պատկերացրու, որ դիմել ես}
+  \relax{\footnotesize Մակադամը Դուհիգին պատմեց, թե ինչպես էր դա զգացվում.}\par\smallskip
+  \begin{columns}[t]
+    \begin{column}{0.31\textwidth}
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        \centering\bigemoji[0.8cm]{memo}\par\smallskip\raggedright
+        Դիմումը լրացնում ես հինգ մտերիմ ընկերներիդ հետ։ Բոլորդ ոգևորված եք։
+      \end{card}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \onslide<2->{%
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        \centering\bigemoji[0.8cm]{newspaper}\par\smallskip\raggedright
+        Վեց ամիս անց ամսագրերը բռնություն են կանխատեսում, ծնողներդ ասում են՝ մնա տանը։
+      \end{card}}
+    \end{column}
+    \begin{column}{0.31\textwidth}
+      \onslide<3->{%
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        \centering\bigemoji[0.8cm]{car}\par\smallskip\raggedright
+        Եկեղեցական խմբիդ մարդիկ. «Մեքենաներ ենք կազմակերպում, ե՞րբ գանք քո հետևից»։
+      \end{card}}
+    \end{column}
+  \end{columns}
+  \medskip
+  \onslide<4->{{\small «Նրանք քո ամենամտերիմները չեն, բայց կարևոր են քո համայնքում ու գիտեն, որ ասել ես՝ գնալու եմ։ \textbf{Հաջողություն հրաժարվելու հարցում}։ Կկորցնես այն մարդկանց հարգանքը, որոնց կարծիքը քեզ համար կարևոր է»։}}
+\end{frame}
+
+\begin{frame}{Ճնշումը՝ որպես օղակ}
+  \begin{center}
+    \scalebox{0.86}{\habitloop*{ծանոթները հարցնում են՝ «ե՞րբ գանք քո հետևից»}{անում ես այն, ինչ խումբն է սպասում. նստում ես ավտոբուսը}{պահում ես հարգանքն ու տեղդ խմբում}}
+  \end{center}
+  \onslide<5->{{\footnotesize Դուհիգն այստեղ օղակ չի նկարում. սխեման մերն է։ Բայց միտքը գրքինն է. համայնքի սպասումները դառնում են վարք, որն այլևս ընտրություն չի թվում։}}
+\end{frame}
+
+\begin{frame}{Հավատ ու կազմակերպություն}
+  \begin{columns}[t]
+    \begin{column}{0.47\textwidth}
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        Կրոնական դրդապատճառ («քրիստոնեական պարտք»)\par\smallskip
+        {\blackfont $\rightarrow$ ոմանք գնացին, ոմանք՝ ոչ}
+      \end{card}
+      \onslide<3->{%
+      \begin{scienceupdate}[fontupper=\scriptsize]
+        Մակադամն ինքը, գրքի ծանոթագրությունում, մեղմացնում է. խումբը հրաժարվելը «անհնար» չէր դարձնում, այլ աջակցում էր ինքնության (քրիստոնյա) ու մասնակցության կապը։
+      \end{scienceupdate}}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \onslide<2->{%
+      \begin{card}[fontupper=\footnotesize]
+        Կրոնական դրդապատճառ \textbf{ու} կրոնական կազմակերպության անդամություն\par\smallskip
+        {\blackfont $\rightarrow$ գնացին բոլորը, առանց բացառության}\par\smallskip
+        Դուհիգի խոսքով՝ համայնքի առջև հրաժարվելն անհնար էր
+      \end{card}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Իսկ ովքե՞ր մնացին տանը}
+  \begin{columns}[t]
+    \begin{column}{0.47\textwidth}
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        {\blackfont Գնացին}\par\smallskip
+        Ակումբներ, եկեղեցական ու քաղաքական խմբեր, որտեղ բոլորը սպասում էին, որ կնստես ավտոբուսը
+      \end{card}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \onslide<2->{%
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        {\blackfont Մնացին տանը}\par\smallskip
+        Նույնպես խմբեր. ուսանողական թերթ, ինքնակառավարում, գիտական խմբեր, եղբայրություններ։ Բայց այնտեղ կարելի էր հրաժարվել ու գրեթե ոչինչ չկորցնել
+      \end{card}}
+    \end{column}
+  \end{columns}
+  \medskip
+  \onslide<3->{{\small Կասկածում էին գրեթե բոլորը։ Ոմանց համայնքի սպասումները ստիպում էին գնալ, ու նրանք գնեցին տոմսը։ Մյուսները, որոնց համար նույնպես կարևոր էին քաղաքացիական իրավունքները, մտածեցին՝ \textbf{թերևս պարզապես տանը մնամ}։}}
+\end{frame}
+
+\topic{bus}{Մոնթգոմերի}
+
+\begin{frame}{Առավոտյան ժամը 5-ին}
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      \begin{itemize}\small
+        \item Գրավը վճարելու հաջորդ առավոտ, ժամը 5-ն անց, Նիքսոնը զանգեց Դեքսթեր ավենյուի բապտիստական եկեղեցու նոր պաստոր Մարտին Լյութեր Քինգին։ Առանց բարևի պատմեց ձերբակալության ու երկուշաբթիի բոյկոտի մասին
+        \item<2-> Քինգը 26 տարեկան էր, Մոնթգոմերիում էր ընդամենը մեկ տարի, աղջիկը երկու շաբաթական էր։ Նիքսոնը խնդրում էր աջակցություն ու եկեղեցին՝ երեկոյան հավաքի համար
+        \item<3-> Քինգը զգուշանում էր. «Եղբայր Նիքսոն, թույլ տուր մտածեմ, հետո նորից զանգիր»
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \centering
+      \bigemoji[1.4cm]{phone}\par\medskip
+      \bigemoji[1.4cm]{church}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{18 հոգի}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{itemize}
+        \item Նիքսոնը զանգեց Քինգի ամենամտերիմ ընկերներից մեկին՝ Ռալֆ Աբերնաթիին, ու խնդրեց համոզել նրան
+        \item<2-> Մի քանի ժամ անց Քինգը. «Համաձայն եմ»
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \onslide<3->{%
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        «Ուրախ եմ, որ այդպես ես ասում, որովհետև ես արդեն 18 հոգու ասել եմ, որ այսօր երեկոյան հավաքվեն քո եկեղեցում։ Մի տեսակ վատ կլիներ առանց քեզ հավաքվել»։\par\smallskip
+        {\scriptsize Է. Դ. Նիքսոն}
+      \end{card}}
+      \onslide<4->{{\footnotesize Շուտով Քինգին ընտրեցին բոյկոտը համակարգող նոր կազմակերպության նախագահ։}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Կիրակի. եկեղեցիներն ու թերթը}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{itemize}\small
+        \item Կիրակի սևամորթ պաստորները համայնքներին հայտնեցին, որ բոլոր սևամորթ եկեղեցիները համաձայնել են մեկօրյա բողոքին։ Մի կողմ մնալն ամոթ կլիներ
+        \item<2-> Նույն օրը «Advertiser» թերթը գրեց «սևամորթների „գաղտնի“ հանդիպման» մասին։ Թռուցիկները լրագրողին տվել էին սպիտակամորթ կանայք, որոնք դրանք վերցրել էին իրենց սպասուհիներից
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \onslide<3->{%
+      \begin{tcolorbox}[enhanced, colback=cardwhite, colframe=ink, boxrule=0.6pt, arc=0.5mm, fontupper=\footnotesize,
+          halign=left, left=3mm, right=3mm, top=2mm, bottom=2mm, drop shadow={ink!25}]
+        {\blackfont\small \emoji{newspaper}\ «Advertiser»}\par\smallskip
+        Սևամորթ թաղամասերը «ողողված են հազարավոր թռուցիկներով»։ Սպասվում է, որ կմասնակցի ամեն սևամորթ։
+      \end{tcolorbox}}
+      \onslide<4->{{\footnotesize Համաձայնել էին միայն Պարքսի ընկերները, պաստորներն ու կազմակերպիչները։ Բայց թերթը կարդալով՝ սևամորթներն էլ որոշեցին, որ \textbf{բոլորն արդեն մասնակցում են}։}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Կա՛մ բոյկոտի հետ ես, կա՛մ դեմ}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{itemize}\small
+        \item Շատերը Ռոզային ճանաչում էին ու միանում էին հանուն նրա
+        \item<2-> Մյուսները նրան չէին ճանաչում, բայց զգում էին, որ համայնքը նրա կողքին է, ու երկուշաբթի ավտոբուսում երևալը վատ կլինի
+        \item<3-> Եկեղեցիներում բաժանում էին. «Եթե աշխատում ես, տաքսի նստիր, մեքենան կիսիր կամ ոտքով գնա»
+        \item<4-> Կազմակերպիչները համոզեցին (կամ ստիպեցին) սևամորթ տաքսիստներին երկուշաբթի տանել 10 ցենտով, ավտոբուսի գնով
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \fill[ink!8, visible on=<2->] (0,0) circle (2.4cm);
+        \fill[ink!18, visible on=<2->] (0,0) circle (1.65cm);
+        \fill[ink] (0,0) circle (0.9cm);
+        \node[text=cardwhite, font=\blackfont\scriptsize, align=center] at (0,0) {Ռոզայի\\ընկերները};
+        \node[font=\blackfont\scriptsize, text=ink, visible on=<2->] at (0,1.28) {եկեղեցիներ};
+        \node[font=\blackfont\scriptsize, text=ink, visible on=<2->] at (0,2.02) {ամբողջ համայնքը};
+        \node[font=\scriptsize, text=softgray, visible on=<2->] at (0,-2.7) {թույլ կապերը բոլորին միասին էին քաշում};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Երկուշաբթի առավոտ}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{itemize}\small
+        \item Քինգն արթնացավ լուսաբացից առաջ։ Կինը՝ Կորետան, նստեց պատուհանի մոտ ու սպասեց առաջին ավտոբուսին
+        \item<2-> Այդ գիծը սովորաբար լիքն էր աշխատանքի գնացող սպասուհիներով։ Կորետան բացականչեց. ավտոբուսը \textbf{դատարկ} էր։ Հաջորդը նույնպես։ Ու դրանից հետո եկածը
+        \item<3-> Քինգը մեքենայով շրջեց մյուս երթուղիները
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \centering
+      \onslide<4->{%
+      {\blackfont\fontsize{48}{50}\selectfont 8}\par\smallskip
+      {\mediumfont\small սևամորթ ուղևոր մեկ ժամում}\par\bigskip
+      {\footnotesize Մեկ շաբաթ առաջ նա կտեսներ հարյուրավորների}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{«Հրաշք էր տեղի ունեցել»}
+  \begin{columns}[c]
+    \begin{column}{0.64\textwidth}
+      \begin{card}[colback=mist]
+        «Ես ցնծում էի։ Հրաշք էր տեղի ունեցել… Տղամարդիկ ջորիներով էին գնում աշխատանքի, ու Մոնթգոմերիի փողոցներով մեկից ավելի ձիասայլ էր անցնում… Կանգառներում դիտողներ էին հավաքվել։ Սկզբում լուռ էին կանգնած, բայց օրվա ընթացքում սկսեցին ուրախությամբ դիմավորել դատարկ ավտոբուսները, ծիծաղել ու կատակել։ Աղմկոտ պատանիները երգում էին. „Այսօր ուղևորներ չկան“»։\par\smallskip
+        {\scriptsize Մարտին Լյութեր Քինգ}
+      \end{card}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \centering
+      \bigemoji[1.5cm]{bus}\par\medskip
+      \bigemoji[1.2cm]{shoe}\ \bigemoji[1.2cm]{taxi}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Հինգ օր}
+  \begin{center}
+  \begin{tikzpicture}[dy/.style={font=\blackfont\small, text=ink, anchor=south west}, ev/.style={font=\scriptsize, text=ink,
+      text width=3.05cm, align=left, anchor=north west}]
+    \draw[ink!45, line width=1.2pt] (-0.3,0) -- (13.6,0);
+    \foreach \x/\d/\t [count=\k] in {
+      0.0/Հինգշաբթի/{Ձերբակալություն։ Ընկերների զանգեր, գրավ։ Կեսգիշերին՝ թռուցիկ},
+      3.5/Ուրբաթ/{Առավոտյան 5-ին Նիքսոնը զանգում է Քինգին։ Երեկոյան՝ հավաք նրա եկեղեցում},
+      7.0/Կիրակի/{Քարոզներ բոլոր սևամորթ եկեղեցիներում։ Թերթի հոդվածը},
+      10.5/Երկուշաբթի/{Դատարկ ավտոբուսներ։ Կեսօրից հետո Պարքսին մեղավոր են ճանաչում. դատարանի մոտ 500-ից ավելի մարդ է}}{
+      \fill[ink, visible on=<\k->] (\x,0) circle (1.2mm);
+      \node[dy, visible on=<\k->] at ([xshift=-1.5mm]\x,0.15) {\d};
+      \node[ev, visible on=<\k->] at ([xshift=-1.5mm]\x,-0.25) {\t};}
+  \end{tikzpicture}
+  \end{center}
+  \vfill
+  \onslide<5->{Մոնթգոմերիի պատմության ամենամեծ սևամորթ քաղաքական ակտիվությունը, ու ամեն ինչ եղավ հինգ օրում։ Սկսվեց Պարքսի մտերիմներից, բայց ուժը, ինչպես հետո ասում էին Քինգն ու մյուսները, համայնքի \textbf{պարտավորության զգացումից} էր. թույլ կապերի սովորություններից։}
+\end{frame}
+
+\begin{frame}{Բայց մեկ օրը դեռ շարժում չէ}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \begin{itemize}\small
+        \item Տասնյակ հազարավոր մարդիկ չէին հրաժարվի ավտոբուսներից առանց սոցիալական սովորությունների
+        \item<2-> «Երբեմնի քնած ու անտարբեր սևամորթ համայնքն այժմ լիովին արթնացել էր», գրել է Քինգը
+        \item<3-> Բայց այս սովորությունները բավական չէին, որ մեկօրյա բոյկոտը դառնար տարվա շարժում։ Մի քանի շաբաթ անց Քինգը անհանգստանում էր, որ մարդկանց վճռականությունը թուլանում է
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \centering
+      \onslide<4->{%
+      \resizebox{\linewidth}{!}{\movementsteps{3}}\par\medskip
+      {\small Պետք էր երրորդ քայլը. նոր սովորություններ։ Բայց նախ՝ մի պաստոր Կալիֆոռնիայից}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\breakframe{5}

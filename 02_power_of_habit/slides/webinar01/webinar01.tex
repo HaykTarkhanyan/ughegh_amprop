@@ -1,0 +1,19 @@
+% The Power of Habit, webinar 1: prologue + chapter 1 (The Habit Loop)
+% Build (from the repo root):
+%     python 01_idiot_brain/slides/common/build_deck.py webinar01 --slides 02_power_of_habit/slides            one pass
+%     python 01_idiot_brain/slides/common/build_deck.py webinar01 --slides 02_power_of_habit/slides --passes 2 after adding openers
+% Needs the art first: uv run 02_power_of_habit/slides/common/build_art.py
+% First review piece (2026-10-27): the opening, the whole prologue, and chapter 1's opener plus its section II
+% (the MIT maze and the habit loop). Completed the same day: chapter 1 sections I (Eugene Pauly), the rest of II,
+% III and IV, the wrap-up (teaser: chapter 2), the appendix, and NOTES.md for the whole deck.
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{../common/preamble.tex}
+\title[Վեբինար \#1]{Սովորության ուժը}
+
+\begin{document}
+\input{parts/00_opening}
+\input{parts/01_prologue}
+\input{parts/02_habit_loop}
+\input{parts/03_wrapup}
+\input{parts/04_appendix}
+\end{document}

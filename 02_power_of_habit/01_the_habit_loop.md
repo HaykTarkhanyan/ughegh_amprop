@@ -226,7 +226,7 @@ Squire’s experiments with Eugene[^22] revolutionized the scientific community�
 
 * * *
 
-Since Squire’s first paper on Eugene’s habits was published, the science of habit formation has exploded into a major field of study. Researchers at Duke, Harvard, UCLA, Yale, USC, Princeton, the University of Pennsylvania, and at schools in the United Kingdom, Germany, and the Netherlands, as well as corporate scientists working for Procter…Gamble, Microsoft, Google, and hundreds of other companies are focused on understanding the neurology and psychology of habits, their strengths and weaknesses, and why they emerge and how they can be changed.
+Since Squire’s first paper on Eugene’s habits was published, the science of habit formation has exploded into a major field of study. Researchers at Duke, Harvard, UCLA, Yale, USC, Princeton, the University of Pennsylvania, and at schools in the United Kingdom, Germany, and the Netherlands, as well as corporate scientists working for Procter & Gamble, Microsoft, Google, and hundreds of other companies are focused on understanding the neurology and psychology of habits, their strengths and weaknesses, and why they emerge and how they can be changed.
 
 Researchers have learned that cues can be almost anything, from a visual trigger such as a candy bar or a television commercial to a certain place, a time of day, an emotion, a sequence of thoughts, or the company of particular people. Routines can be incredibly complex or fantastically simple (some habits, such as those related to emotions, are measured in milliseconds). Rewards can range from food or drugs that cause physical sensations, to emotional payoffs, such as the feelings of pride that accompany praise or self-congratulation.
 

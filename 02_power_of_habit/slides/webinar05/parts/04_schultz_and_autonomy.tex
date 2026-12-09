@@ -1,0 +1,247 @@
+% Chapter 5, section IV: Howard Schultz (Brooklyn, the schoolyard, Xerox, buying Starbucks, the growth, his mother's
+% questions), the stumble and his return in 2008, Muraven's kind/rude cookie study, the Ohio plant, Starbucks gives
+% partners a say. Meme: Batman Slapping Robin (the rude researcher).
+
+\topicopener{trophy}{Հովարդ Շուլց}{Բրուքլինից՝ մասնավոր ինքնաթիռ}{Starbucks-ի կառուցողը, նրա մայրն ու վերահսկողության զգացումը}{determined}
+
+\begin{frame}{Բրուքլին}
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      \begin{itemize}
+        \item Շուլցը մեծացել է Բրուքլինում՝ սոցիալական բնակարանում, երկու սենյակում՝ ծնողների ու երկու քույր-եղբոր հետ
+        \item<2-> Յոթ տարեկանում հայրը կոտրեց կոճն ու կորցրեց աշխատանքը (տակդիրներ տեղափոխող բեռնատարի վարորդ էր)։ Դա բավական էր, որ ընտանիքը ճգնաժամի մեջ ընկնի
+        \item<3-> «Հայրս այդպես էլ իր ճանապարհը չգտավ։ Տեսնում էի, թե ինչպես է նրա ինքնագնահատականը ջախջախվում»
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \centering
+      \bigemoji[1.6cm]{house}\par\medskip
+      \onslide<2->{\bigemoji[1.3cm]{bandage}\ \bigemoji[1.3cm]{chartdown}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{«Դու չես հանձնվում»}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \begin{itemize}
+        \item Դպրոցի ասֆալտապատ բակում խաղում էին ֆուտբոլ, բասկետբոլ ու ամեն ինչ, ինչ կարողանում էին հորինել։ Եթե թիմդ պարտվում էր, հաջորդ խաղին մեկ ժամ էիր սպասում
+        \item<2-> Ուստի Շուլցը հետևում էր, որ իր թիմը միշտ հաղթի, ինչ գնով էլ լիներ
+        \item<3-> Տուն էր գալիս արնոտ արմունկներով ու ծնկներով։ Մայրը թաց կտորով մաքրում էր վերքերն ու ասում.
+      \end{itemize}
+      \onslide<3->{\begin{center}{\blackfont\Large «Դու չես հանձնվում»}\end{center}}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \centering
+      \bigemoji[1.5cm]{football}\par\medskip
+      \onslide<3->{\mascot[2.6cm]{determined}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Ճանապարհը դեպի Starbucks}
+  \begin{center}
+  \begin{tikzpicture}[stop/.style={flow=2.4cm, fill=mist, font=\footnotesize, minimum height=2.2cm}]
+    \foreach \t [count=\i, remember=\i as \lasti (initially 0)] in {
+        {Ֆուտբոլային կրթաթոշակ. ծնոտը կոտրեց, ոչ մի խաղ չխաղաց},
+        {Xerox-ի վաճառող Նյու Յորքում. դռնեդուռ, հարկ առ հարկ},
+        {Նկատեց, որ Սիեթլի մի փոքր խանութ շատ սուրճի ձագարներ է պատվիրում},
+        {Թռավ Սիեթլ ու սիրահարվեց ընկերությանը},
+        {1987. փող հավաքեց ծանոթներից ու գնեց Starbucks-ը (6 սրճարան)}}{
+      \node[stop, visible on=<\i->] (s\i) at (\i*2.85,0) {\t};
+      \ifnum\i>1 \draw[ink!45, line width=1.2pt, -{Stealth}, visible on=<\i->] (s\lasti) -- (s\i);\fi}
+    \foreach \e [count=\i] in {football, computer, coffee, sparkles, moneybag}
+      \node[visible on=<\i->] at (\i*2.85,1.75) {\bigemoji[0.8cm]{\e}};
+  \end{tikzpicture}
+  \end{center}
+\end{frame}
+
+% store counts: the book (1987, +3 years, +6 years, 2012) and Starbucks's FY2025 10-K (as of 2025-09-28)
+\begin{frame}{Աճը}
+  \begin{center}
+  % x unit = 1000 stores (pgfmath cannot take 40990 as a coordinate)
+  \begin{tikzpicture}[x=0.22cm, lbl/.style={anchor=east, font=\small, text=ink},
+                      val/.style={anchor=west, font=\blackfont\small, text=ink}]
+    \foreach \n/\y/\t/\v/\s in {0.006/0/1987/6/1, 0.084/-0.75/{3 տարի անց}/84/2, 1/-1.5/{6 տարի անց}/{1000-ից ավելի}/3,
+                               17/-2.25/{2012 (գիրքը)}/{17~000, 50+ երկիր}/4}{
+      \node[lbl, visible on=<\s->] at (-0.3,\y) {\t};
+      \fill[ink, visible on=<\s->] (0,\y-0.25) rectangle (\n,\y+0.25);
+      \node[val, visible on=<\s->] at (\n+0.3,\y) {\v};}
+    \node[lbl, visible on=<5->] at (-0.3,-3.0) {2025};
+    \fill[softgray, visible on=<5->] (0,-3.25) rectangle (40.99,-2.75);
+    \node[val, visible on=<5->, anchor=east, text=cardwhite] at (40.7,-3.0) {40~990, 89 երկիր};
+    \draw[ink, line width=0.8pt] (0,0.45) -- (0,-3.45);
+  \end{tikzpicture}
+  \end{center}
+  \smallskip
+  \onslide<4->{{\small Շուլցը համարվում է 20-րդ դարի լավագույն գործադիր տնօրեններից մեկը, իսկ նրա կարողությունը՝ ավելի քան 1 միլիարդ դոլար (2012)։}}
+  \onslide<5->{\source{2025-ի թիվը՝ Starbucks, Form 10-K, 2025 ֆինանսական տարի}}
+\end{frame}
+
+\begin{frame}{Ինչո՞ւ հենց նա}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \relax{\small Բակի ընկերներից ոմանք այսօր ոստիկաններ ու հրշեջներ են, ոմանք՝ բանտում։ Որտեղի՞ց Շուլցին կամքի ուժ։}\par\medskip
+      \onslide<2->{%
+      \begin{quotecard}[fontupper=\mediumfont\small]
+        «Չգիտեմ։ Մայրս ասում էր՝ ընտանիքում առաջինը դու կգնաս քոլեջ։ Ու փոքր հարցեր էր տալիս. „Այսօր ինչպե՞ս ես պարապելու։ Վաղն ի՞նչ ես անելու։ Որտեղի՞ց գիտես, որ պատրաստ ես քննությանը“։ Դա ինձ սովորեցրեց \textbf{նպատակներ դնել}»։
+      \end{quotecard}}
+      \onslide<3->{{\footnotesize «Եթե մարդկանց ասես, որ ունեն այն, ինչ պետք է հաջողության համար, քեզ ճիշտ դուրս կբերեն»։}}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \centering
+      \bigemoji[1.5cm]{question}\par\medskip
+      \onslide<4->{%
+      \begin{card}[colback=mist, fontupper=\scriptsize]
+        Գրքի ծանոթագրությունում Starbucks-ի խոսնակը գրում է, որ Շուլցի պատմության մանրամասների «զգալի մասը ճիշտ չէ կամ հնարավոր չէ ստուգել», բայց չի ասում՝ որ մասը։
+      \end{card}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Անկում ու վերադարձ}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{card}[colback=mist]
+        \emoji{chartdown}\ {\blackfont 2000. Շուլցը հեռանում է}\par\smallskip
+        {\small Ուժասպառ՝ ամենօրյա ղեկավարումը տալիս է ուրիշներին։ Ղեկավարները զբաղված են արագ ընդլայնմամբ ու չեն լսում դժգոհությունները։ Աշխատակիցները դժգոհ են։ Մարդիկ Starbucks-ը կապում են գաղջ սուրճի ու դատարկ ժպիտների հետ։}
+      \end{card}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \onslide<2->{%
+      \begin{card}
+        \emoji{chartup}\ {\blackfont 2008. Շուլցը վերադառնում է}\par\smallskip
+        {\small Վերակառուցում է ուսուցման ծրագիրը, այդ թվում՝ աշխատակիցների (Starbucks-ում նրանց «գործընկերներ» են անվանում) կամքի ուժն ու ինքնավստահությունն ամրացնելու համար։}\par\smallskip
+        {\mediumfont\small «Պետք էր նորից վաստակել հաճախորդների ու գործընկերների վստահությունը»։}
+      \end{card}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\topic{handshake}{Ինքնավարություն}
+
+\begin{frame}{Ինչո՞ւ ոմանց մոտ չի ստացվում}
+  \relax{\small Ոմանք, Թրևիսի պես, հեշտությամբ էին կամքի ուժի սովորություններ ձեռք բերում, ուրիշները՝ ոչ, որքան էլ սովորեցնեին։ Մուրավենը, արդեն Ալբանիի համալսարանի պրոֆեսոր, նոր փորձ դրեց. ուսանողներին խնդրեցին չուտել տաք թխվածքաբլիթները։}\par\medskip
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \onslide<2->{%
+      \begin{card}[fontupper=\footnotesize]
+        \emoji{smile}\ {\blackfont Կեսին՝ բարյացակամ}\par\smallskip
+        «Խնդրում ենք, թխվածքաբլիթները մի կերեք։ Լա՞վ»։ Բացատրեցին փորձի նպատակը, շնորհակալություն հայտնեցին ու խնդրեցին առաջարկներ, թե ինչպես լավացնել փորձը։
+      \end{card}}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \onslide<3->{%
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        \emoji{angry}\ {\blackfont Մյուս կեսին՝ հրամանով}\par\smallskip
+        «Թխվածքաբլիթները չե՛ք ուտում»։ Ոչ բացատրություն, ոչ շնորհակալություն, ոչ հետաքրքրություն նրանց կարծիքի նկատմամբ։ «Սկսում ենք»։
+      \end{card}}
+    \end{column}
+  \end{columns}
+  \smallskip
+  \onslide<4->{{\small Հինգ րոպե։ Երկու խմբից էլ \textbf{ոչ ոք} թխվածքաբլիթ չկերավ։}}
+\end{frame}
+
+\begin{frame}{Վեց, հետո չորս}
+  \relax{\small Հետո՝ համակարգչային թեստ. թվերն էկրանին հայտնվում են մեկ-մեկ, ամեն մեկը 500 միլիվայրկյան։ Սեղմիր բացատն ամեն անգամ, երբ «6»-ից հետո գալիս է «4»։ Ու այդպես 12 րոպե։}
+  \begin{center}
+  \begin{tikzpicture}[d/.style={draw=ink, line width=0.8pt, fill=cardwhite, rounded corners=1.2mm, minimum size=0.9cm,
+                                font=\blackfont\Large, text=ink}]
+    \foreach \n [count=\i] in {3, 8, 6, 4, 1, 7, 6, 2, 9, 6, 4, 5}
+      \node[d] (n\i) at (\i*1.05,0) {\n};
+    \foreach \a/\b in {3/4, 10/11}
+      \draw[ink, line width=2pt, rounded corners=2mm] ([shift={(-0.12,-0.12)}]n\a.south west) rectangle ([shift={(0.12,0.12)}]n\b.north east);
+    \node[font=\scriptsize, text=softgray] at (1.05*7,-0.85) {«6», բայց հետո «2». չսեղմել};
+  \end{tikzpicture}
+  \end{center}
+  \only<2>{%
+  \begin{poll}
+    Ո՞ր խումբն ավելի լավ արդյունք ցույց տվեց. բարյացակա՞մ վերաբերմունքի, թե՞ հրամանի։ Գրիր չաթում։
+  \end{poll}}%
+  \only<3->{%
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{card}[fontupper=\footnotesize]
+        \emoji{smile}\ {\blackfont Բարյացակամ խումբը} ամբողջ 12 րոպե կենտրոնացած էր ու անմիջապես սեղմում էր։
+      \end{card}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{card}[colback=mist, fontupper=\footnotesize]
+        \emoji{angry}\ {\blackfont Հրամանի խումբը} անընդհատ մոռանում էր սեղմել։ «Հոգնած եմ, չեմ կարողանում կենտրոնանալ»։
+      \end{card}
+    \end{column}
+  \end{columns}}
+\end{frame}
+
+\begin{frame}{Մարդ, ոչ թե պտուտակ}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \relax{\small Մուրավենի բացատրությունը. տարբերությունը \textbf{վերահսկողության զգացումն} էր։}\par\smallskip
+      \begin{quotecard}[fontupper=\mediumfont\small]
+        «Եթե մարդը զգում է, որ դա անում է իր ընտրությամբ կամ որովհետև դա օգնում է ուրիշին, ինքնատիրապետումը շատ ավելի քիչ է հյուծում։ Իսկ եթե զգում է, որ ուղղակի հրամաններ է կատարում, կամքի մկաններն ավելի արագ են հոգնում»։
+      \end{quotecard}
+      \onslide<2->{{\small Երկու խումբն էլ թխվածքաբլիթները չկերան։ Բայց երբ ուսանողներին վերաբերվում էին որպես պտուտակների, դա շատ ավելի մեծ ջանք էր պահանջում։}}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \centering
+      \onslide<3->{%
+      \begin{meme}[4.4cm]{batman_slapping_robin.jpg}
+        \memecap[text width=1.75cm, font=\blackfont\scriptsize]{0.26}{0.87}{Չե՛ք ուտում։ Սկսում ենք…}
+        \memecap[text width=1.75cm, font=\blackfont\scriptsize]{0.75}{0.87}{Նախ՝ «խնդրում եմ»}
+      \end{meme}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Օհայոյի գործարանը}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{itemize}
+        \item 2010. հավաքման գծի բանվորներին թույլ տվեցին փոքր որոշումներ կայացնել. իրենք նախագծեցին համազգեստը, որոշեցին հերթափոխերը
+        \item<2-> Ուրիշ ոչինչ չփոխվեց. ոչ աշխատանքի գործընթացները, ոչ աշխատավարձը
+        \item<3-> Երկու ամսում արտադրողականությունը բարձրացավ, ընդմիջումները կարճացան, սխալները պակասեցին
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \centering
+      \onslide<3->{\scalebox{0.9}{\bignumber{+20\%}{արտադրողականություն երկու ամսում}}}\par\medskip
+      \onslide<4->{%
+      \begin{card}[colback=mist, fontupper=\scriptsize]
+        Գրքի ծանոթագրությունից. հետազոտությունը հրապարակված չէր, իսկ հեղինակները խնդրել էին իրենց անունները չնշել։
+      \end{card}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Որոշում են աշխատակիցները}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \begin{itemize}\small
+        \item Աշխատակիցներն իրենք են որոշում, թե ինչպես դասավորել էսպրեսոյի մեքենաներն ու դրամարկղերը, ինչպես ողջունել հաճախորդներին, որտեղ դնել ապրանքները
+        \item<2-> Սովորական է, որ կառավարիչը ժամերով քննարկի աշխատակիցների հետ, թե որտեղ դնել բլենդերը
+        \item<4-> Արդյունքում կադրերի հոսունությունը նվազեց, հաճախորդների գոհունակությունն աճեց, իսկ Շուլցի վերադարձից հետո տարեկան հասույթն աճեց ավելի քան 1.2 միլիարդ դոլարով
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \onslide<3->{%
+      \begin{quotecard}[fontupper=\mediumfont\footnotesize]
+        «Մենք սկսեցինք խնդրել, որ գործընկերներն օգտագործեն իրենց խելքն ու ստեղծագործականությունը, փոխանակ ասելու՝ „հանիր սուրճը տուփից, բաժակը դիր այստեղ, հետևիր այս կանոնին“։ Մարդիկ ուզում են իրենք տնօրինել իրենց կյանքը»։ {\scriptsize\rmfamily Քրիս Էնգսկով, Starbucks-ի փոխնախագահ}
+      \end{quotecard}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Իսկ գիտությո՞ւնը}
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      \begin{scienceupdate}
+        Բարյացակամ ու կոպիտ հետազոտողի փորձը (Muraven, Gagné \& Rosman, 2008) նույն «կամքի սպառման» մեթոդով է, որի հիմնական էֆեկտը մեծ կրկնություններում գրեթե զրո ստացվեց։ Դրա արդյունքին էլ պետք է զգուշությամբ վերաբերվել։\par\smallskip
+        Օհայոյի հետազոտությունը, ինչպես գիրքն է ասում, հրապարակված չէ։ Այնպես որ «վերահսկողության զգացումը պահպանում է կամքի ուժը» միտքը հետաքրքիր վարկած է, ոչ թե ապացուցված օրենք։
+      \end{scienceupdate}
+    \end{column}
+    \begin{column}{0.34\textwidth}
+      \centering
+      \mascot[2.8cm]{thinking}
+    \end{column}
+  \end{columns}
+\end{frame}

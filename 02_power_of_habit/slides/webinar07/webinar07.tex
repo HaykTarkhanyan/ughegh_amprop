@@ -1,0 +1,37 @@
+% The Power of Habit, webinar 7: chapter 7 (How Target Knows What You Want Before You Do)
+% Build (from the repo root):
+%     python 01_idiot_brain/slides/common/build_deck.py webinar07 --slides 02_power_of_habit/slides            one pass
+%     python 01_idiot_brain/slides/common/build_deck.py webinar07 --slides 02_power_of_habit/slides --passes 2 after adding openers
+% Needs the art first: uv run 02_power_of_habit/slides/common/build_art.py
+% Content: the opening, the chapter's four sections (I. Andrew Pole, the Guest ID and the pregnancy predictor;
+% II. "Hey Ya!" and sticky songs; III. the Committee on Food Habits, the playlist sandwich and Target's camouflaged
+% mailers; IV. the YMCA and the last talk with Pole), the wrap-up and the appendix. Speaker notes: NOTES.md.
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{../common/preamble.tex}
+\title[Վեբինար \#7]{Սովորության ուժը}
+
+% deck-only TikZ styles (outside frame bodies, so #1 is safe here)
+\tikzset{
+  gidbox/.style={draw=ink, line width=0.8pt, fill=cardwhite, rounded corners=1.5mm, align=center,
+    font=\scriptsize, text=ink, inner sep=2.5pt, text width=#1},
+  gidbox/.default=2.1cm,
+  coupon/.style={draw=ink, line width=0.7pt, dashed, fill=cardwhite, rounded corners=1.5mm, align=center,
+    font=\scriptsize, text=ink, inner sep=3pt, minimum height=1.25cm, text width=#1},
+  coupon/.default=1.9cm,
+}
+% a smaller \bignumber for narrow columns: \midnumber{<number>}{<what it counts>}
+\newcommand{\midnumber}[2]{%
+  \begin{tikzpicture}
+    \node[font=\blackfont\fontsize{30}{32}\selectfont, text=ink, inner sep=0] (n) {#1};
+    \node[below=2mm of n, text width=4.3cm, align=center, font=\mediumfont\footnotesize, text=ink] {#2};
+  \end{tikzpicture}}
+
+\begin{document}
+\input{parts/00_opening}
+\input{parts/01_target}
+\input{parts/02_hey_ya}
+\input{parts/03_familiar}
+\input{parts/04_ymca}
+\input{parts/05_wrapup}
+\input{parts/06_appendix}
+\end{document}

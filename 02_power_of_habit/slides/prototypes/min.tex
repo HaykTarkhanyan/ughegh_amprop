@@ -1,0 +1,14 @@
+% Smoke test of common/preamble.tex: one ordinary frame plus the shared full-page frames (~10 s)
+% Build: python 01_idiot_brain/slides/common/build_deck.py prototypes --tex min.tex --slides 02_power_of_habit/slides --passes 2
+\documentclass[aspectratio=169,11pt]{beamer}
+\input{../common/preamble.tex}
+\title[Prototype]{Սովորության ուժը}
+\begin{document}
+\begin{frame}{Test}
+  Բարև \emoji{coffee}\ \emoji{slotmachine}\ \emoji{holdinghands}\ \emoji{healthworker}
+  \par\medskip
+  \mascot[1.6cm]{sad}\mascot[1.6cm]{scared}\mascot[1.6cm]{sleepy}\mascot[1.6cm]{confused}\mascot[1.6cm]{angry}
+\end{frame}
+\breakframe{5}
+\questionsframe
+\end{document}
