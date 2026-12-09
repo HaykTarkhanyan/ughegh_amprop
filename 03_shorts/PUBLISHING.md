@@ -343,10 +343,12 @@ tested on 2026-12-04 (DECISIONS #30, option C).
 Hayk: "check analytics of the videos on the 4 platforms ... create a template page which ull use to answer to this
 question with plots ... make it reusable". The steps, every time:
 
-1. Read the numbers that have no API, in the Playwright browser (logged-out pages work):
-   - TikTok profile https://www.tiktok.com/@ugheghamprop : each post's views (`[data-e2e="video-views"]`); each video
-     page: likes, comments, saves, shares (`[data-e2e="like-count"]`, `comment-count`, `favorite-count`, `share-count`;
-     saves were `undefined-count` until 8 Dec 2026; a share count of 0 shows as the word "Share").
+1. YouTube, Facebook and TikTok need nothing by hand (since 2026-12-09, DECISIONS #50): `collect` reads YouTube and
+   Facebook from the APIs and each TikTok video's public page over plain HTTP (no login, no browser; the page embeds
+   views, likes, comments, saves and shares as JSON). If TikTok changes the page, `collect` stops with an error
+   instead of writing 0; then read the numbers by hand (profile grid `[data-e2e="video-views"]`, video page
+   `like-count`, `comment-count`, `favorite-count`, `share-count`) and pass them with `--manual`.
+   Only Instagram views are still read by hand, until the token has `instagram_manage_insights`:
    - Instagram: **never with Playwright.** The account was locked ("Confirm you're human", email at 01:22 on 6 Dec)
      about 25 minutes after the first automated read of its Reels grid, in a Playwright browser logged in as the
      channel. Not proven as the cause (the account was a day old and had posted twice through the API), but a second
@@ -357,9 +359,10 @@ question with plots ... make it reusable". The steps, every time:
      where each thumbnail link (`a[href*="/reel/"]`) carries the view count as its text; no scrolling while every
      reel fits on screen, no clicking through reels, no repeated reads in one session. The reel viewer itself
      (`/reel/<id>/`) shows likes but no views. Seen on 8 Dec: Instagram labels the survivorship reel «AI content».
-2. Put them in `03_shorts/analytics/manual_<YYYY-MM-DD-HHMM>.json` (`{"<short>": {"tiktok": {"views": .., "likes": ..},
-   "instagram": {"views": ..}}}`), then `python tools/analytics_report.py collect --manual <that file>`: YouTube and
-   Facebook come from the APIs, everything goes into `analytics/snapshots/<time>.json` (the record, committed).
+2. Put them in `03_shorts/analytics/manual_<YYYY-MM-DD-HHMM>.json` (`{"<short>": {"instagram": {"views": ..}}}`),
+   then `python tools/analytics_report.py collect --manual <that file>` (without `--manual` the Instagram views stay
+   empty and everything else is still read); everything goes into `analytics/snapshots/<time>.json` (the record,
+   committed).
 3. `python tools/analytics_report.py report`, open `analytics/report.html` with html-review: totals, views per video
    and platform, views per hour since posting, likes per 100 views, views over time across all snapshots, the table.
 

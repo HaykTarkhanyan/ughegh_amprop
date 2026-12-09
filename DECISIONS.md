@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 50. TikTok counts are read from the public video page over plain HTTP, not by hand in a browser
+
+- **Date / status:** 2026-12-09, active
+- **Decision:** `tools/analytics_report.py collect` reads each TikTok video's views, likes, comments, saves and shares from its public page with `requests`, logged out, one page a second: the page embeds them as JSON (`__UNIVERSAL_DATA_FOR_REHYDRATION__`, `webapp.video-detail.itemInfo.itemStruct.stats`). If the JSON is missing, `collect` stops with an error instead of recording 0. `--manual` is now only for Instagram views.
+- **Why:** Hayk: "if the videos are public cant we have some code that reads the view counts? so we dont worry about staff". Tested on 9 Dec on all 4 TikTok videos: HTTP 200 and the counts present every time, 0.5-0.7 s a page, in line with the earlier hand reads (zero-knowledge 133 and 148 now, 133 and 147 on 7 Dec). The JSON was first noticed on 6 Dec (session log of that day). No login is involved, so the worst case is a block or check page for the laptop's IP, not a problem for the channel's account.
+- **Alternatives rejected:** reading the profile and video pages in Playwright (the old step: needs a browser and someone running it, and a busy Playwright browser held it up on 6 Dec); TikTok's own APIs (no usable one for this, PUBLISHING.md); paid scraping services (cost, and the same page reading underneath).
+- **What would change this:** TikTok serving a check page or changing the JSON (then `collect` fails loudly and the numbers are read by hand again, PUBLISHING.md "Analytics"); TikTok's terms forbid automated access in general, so any sign of the IP being blocked means stopping this.
+
 ## 49. Chapter 3 (fear) of "The Idiot Brain": five Shorts, no long-video link
 
 - **Date / status:** 2026-12-08, active

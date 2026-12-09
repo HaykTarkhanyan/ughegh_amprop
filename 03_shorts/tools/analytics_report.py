@@ -9,11 +9,12 @@ collect  Reads every <short>/published.json and saves analytics/snapshots/<YYYY-
            Facebook   views, likes, comments        Graph API, the reel or video id from the URL (publish.py's Page token)
            Instagram  likes, comments               Graph API; views are not given without the instagram_manage_insights
                                                     permission, so they come from --manual (the profile's Reels grid)
-           TikTok     everything                    no usable API (PUBLISHING.md): from --manual
-         --manual FILE: {"<short>": {"<platform>": {"views": 82, "likes": 3, "comments": 0, "saves": 1}}} for the
-         numbers read from the pages (TikTok: Claude reads them with Playwright, the profile grid shows views, a video
-         page its likes / comments / saves. Instagram: Hayk reads the views in the app, never Playwright: the account
-         was locked about 25 min after an automated read on 6 Dec, see PUBLISHING.md "Analytics").
+           TikTok     views, likes, comments,       the public video page over plain HTTP, no login, no browser: it embeds
+                      saves, shares                 the counts as JSON (__UNIVERSAL_DATA_FOR_REHYDRATION__; DECISIONS #50)
+         --manual FILE: {"<short>": {"<platform>": {"views": 82, "likes": 3, "comments": 0, "saves": 1}}} for numbers
+         typed in by hand; they override the automatic ones. Now only Instagram views need it (Hayk reads them in the
+         app, or one light load of the Reels grid, PUBLISHING.md "Analytics"), until the token has
+         instagram_manage_insights.
          --skip PLATFORM=REASON (repeatable): leave out a platform whose API or page cannot be reached; the snapshot
          keeps its entries with no numbers and the reason (added 2026-12-06: the Instagram account was held at a
          "confirm you're human" check and the Graph API no longer found it).
@@ -24,7 +25,7 @@ report  analytics/report.html from all snapshots plus the early hand counts in v
 Usage (from 03_shorts/):
     python tools/analytics_report.py collect --manual analytics/manual.json
     python tools/analytics_report.py report
-Runtime: collect ~3-5 s (API calls), report ~2 s.
+Runtime: collect ~3-5 s for the API calls plus ~1.5 s per TikTok video (8 s with four), report ~2 s.
 """
 import argparse
 import html
@@ -59,6 +60,40 @@ def published_videos():
     return out
 
 
+TIKTOK_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                                "Chrome/131.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"}
+
+
+def tiktok_stats(url):
+    """Counts from a public TikTok video page: the page embeds them as JSON, so no login and no browser are needed.
+    Raises if TikTok changes the page, rather than recording a wrong 0."""
+    import requests
+
+    r = requests.get(url, headers=TIKTOK_HEADERS, timeout=20)
+    r.raise_for_status()
+    m = re.search(r'<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', r.text, re.S)
+    if not m:
+        raise SystemExit(f"TikTok {url}: no __UNIVERSAL_DATA_FOR_REHYDRATION__ in the page (HTTP {r.status_code}, "
+                         f"{len(r.text)} chars): the page changed or TikTok served a check page")
+    item = json.loads(m.group(1))["__DEFAULT_SCOPE__"].get("webapp.video-detail", {}).get("itemInfo", {}).get("itemStruct")
+    if not item or "stats" not in item:
+        raise SystemExit(f"TikTok {url}: the page has no video stats (deleted, private, or the JSON layout changed)")
+    st = item["stats"]
+    return {"views": int(st["playCount"]), "likes": int(st["diggCount"]), "comments": int(st["commentCount"]),
+            "saves": int(st["collectCount"]), "shares": int(st["shareCount"])}
+
+
+def yt_id(info):
+    """The YouTube video id: publish.py records it as "id"; records added by hand (the webinar-1 long video) only
+    have the URL."""
+    if info.get("id"):
+        return info["id"]
+    m = re.search(r"(?:v=|youtu\.be/|/shorts/|/live/)([\w-]{11})", info.get("url", ""))
+    if not m:
+        raise SystemExit(f"no YouTube video id in {info}")
+    return m.group(1)
+
+
 def parse_time(s):
     t = datetime.fromisoformat(s.replace("Z", "+00:00"))
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
@@ -75,7 +110,7 @@ def collect(manual_path, skip):
         if key not in videos:
             raise SystemExit(f"--manual names {key!r}, which has no published.json")
     snap = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "videos": {}}
-    yt_ids = {k: v["youtube"]["id"] for k, v in videos.items() if "youtube" in v}
+    yt_ids = {k: yt_id(v["youtube"]) for k, v in videos.items() if "youtube" in v}
     yt_stats = {}
     if yt_ids and "youtube" not in skip:
         r = P.yt_service().videos().list(part="statistics,snippet", id=",".join(yt_ids.values())).execute()
@@ -92,9 +127,10 @@ def collect(manual_path, skip):
             if p in skip:
                 e.update(unavailable=skip[p], source=f"unavailable: {skip[p]}")
             elif p == "youtube":
-                it = yt_stats.get(info["id"])
+                it = yt_stats.get(yt_id(info))
                 if it is None:
-                    raise SystemExit(f"{key}: YouTube video {info['id']} not returned by the API")
+                    raise SystemExit(f"{key}: YouTube video {yt_id(info)} not returned by the API")
+                e["posted_at"] = e["posted_at"] or it["snippet"]["publishedAt"]  # records made by hand have no "at"
                 st = it["statistics"]
                 e.update(views=int(st.get("viewCount", 0)), likes=int(st.get("likeCount", 0)), comments=int(st.get("commentCount", 0)),
                          title=it["snippet"]["title"], source="YouTube Data API")
@@ -110,13 +146,16 @@ def collect(manual_path, skip):
                 if m is None:
                     raise SystemExit(f"{key}: Instagram reel {code} not in the account's media list")
                 e.update(likes=m.get("like_count"), comments=m.get("comments_count"), source="Graph API")
+            elif p == "tiktok":
+                e.update(tiktok_stats(info["url"]), source="TikTok public page (HTTP, no login)")
+                time.sleep(1)  # a pause between page loads, so a handful of videos never looks like a burst
             man = manual.get(key, {}).get(p)
             if man:
                 for k, v in man.items():
                     if k not in METRICS:
                         raise SystemExit(f"--manual {key}/{p}: unknown metric {k!r}")
                     e[k] = v
-                e["source"] = (e.get("source", "") + " + page (Playwright)").lstrip(" +")
+                e["source"] = (e.get("source", "") + " + typed in (--manual)").lstrip(" +")
             row[p] = e
         snap["videos"][key] = row
     SNAPS.mkdir(parents=True, exist_ok=True)
@@ -269,7 +308,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
-    c.add_argument("--manual", help="JSON with the numbers read from the pages (TikTok, Instagram views)")
+    c.add_argument("--manual", help="JSON with numbers typed in by hand (now only Instagram views); they override the automatic ones")
     c.add_argument("--skip", action="append", default=[], metavar="PLATFORM=REASON",
                    help="leave out a platform that cannot be reached; the snapshot records the reason")
     sub.add_parser("report")
