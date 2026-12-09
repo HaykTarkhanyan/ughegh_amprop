@@ -246,6 +246,17 @@ which `ugheghamprop` satisfies.
     https://www.tiktok.com/@ugheghamprop/video/7716228668204387606 . All four links are in
     `pilot_survivorship/published.json`: survivorship is on every platform.
 
+- **Kids' TV Short «Ինչո՞ւ է երեխան «անջատվում» մուլտֆիլմ նայելիս» (2026-12-09, not from a book, no long video):**
+  final `render/out/final/KidsTv.mp4` (1080x1920, 179.1 s; YouTube rounds it to 3:00 and still files it as a Short),
+  rendered on GCP (Manim on the render box in 295 s, Remotion on a second VM in 467 s). Texts in `kids_tv/publish.json`
+  (title in Hayk's wording, the rest approved as drafted).
+  - YouTube: API upload as private at 16:22, public at 16:29 in Studio after processing: https://youtube.com/shorts/qWFYf_1B6fI
+  - Facebook: by hand at facebook.com/reels/create acting as the Page, AI label on, "Your reel is safe to publish":
+    https://www.facebook.com/reel/1857237085492491/
+  - Instagram and TikTok: uploaded by Hayk from `render/out/handoff/kids_tv/tiktok/` (upload pages and folder opened,
+    caption on his clipboard, the new hand-off rule): https://www.instagram.com/p/Dgu6czEBInj/ ,
+    https://www.tiktok.com/@ugheghamprop/video/7717328435697224982 . All four in `kids_tv/published.json`.
+
 - **Carsickness Short «Ինչո՞ւ է ճանապարհին սիրտդ խառնում» (2026-12-08, Idiot Brain chapter 1):** final render
   `render/out/final/MotionSickness.mp4` (1080x1920, 146.7 s, crf 16; 15 min on the laptop with nothing else running:
   Manim 7.3 + Remotion 7.6). Texts in `motion_sickness/publish.json` (Q43/Q47 title, Q48 caption, Q49).
