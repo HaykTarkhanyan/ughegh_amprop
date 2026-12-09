@@ -1,0 +1,43 @@
+{
+ "approved": "Hayk, 2026-12-09: title «Ինչո՞ւ է երեխան «անջատվում» մուլտֆիլմ նայելիս» (his wording); 'the rest is good': caption, hashtags, the six sources, AI label, not made for kids, no long video",
+ "video": "render/out/final/KidsTv.mp4",
+ "title": "Ինչո՞ւ է երեխան «անջատվում» մուլտֆիլմ նայելիս",
+ "caption": "Միացնում ես մուլտֆիլմը, և երեխան կարծես անջատվում է աշխարհից։ Դա հիպնոս չէ։ Ուղեղը, հավանաբար, արձագանքում է ամեն նոր կադրին, իսկ փոքրերը դեռ չեն կարողանում ինքնուրույն կտրվել էկրանից։ Ինչու, և ինչ անել՝ տեսանյութում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#երեխաներ",
+  "#ծնողներ",
+  "#cocomelon"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Ուշադրությունը կախված է հասկանալուց (Anderson et al., 1981)",
+   "https://doi.org/10.2307/1129224"
+  ],
+  [
+   "Արագ մուլտֆիլմի 9 րոպեն (Lillard & Peterson, Pediatrics, 2011)",
+   "https://doi.org/10.1542/peds.2010-1919"
+  ],
+  [
+   "Միայն ֆանտաստիկ իրադարձությունները (Li et al., 2020)",
+   "https://doi.org/10.3389/fpsyg.2020.583174"
+  ],
+  [
+   "Ուշադրության կառավարման զարգացումը (Rueda, Posner & Rothbart, 2005)",
+   "https://doi.org/10.1207/s15326942dn2802_2"
+  ],
+  [
+   "Որքան երկար են նայում, այնքան դժվար է կտրվելը (Anderson, Choi & Lorch, 1987)",
+   "https://doi.org/10.2307/1130217"
+  ],
+  [
+   "ԱՀԿ-ի ուղեցույցը (WHO, 2019)",
+   "https://www.who.int/news-room/detail/24-04-2019-to-grow-up-healthy-children-need-to-sit-less-and-play-more"
+  ]
+ ],
+ "notes": []
+}
