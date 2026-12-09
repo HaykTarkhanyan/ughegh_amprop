@@ -1219,13 +1219,18 @@ class KidsTv(KitScene):
                      run_time=0.5, what="tip 1")
         tg = toggle_m(540, 530, 1.0)
         t2 = fit(W_TIP2, 30).move_to(P(540, 690))
-        rec_tag = tag(W_EXAMPLE).move_to(P(540, 830))
-        rec1 = chip(W_REC1, PANEL, INK, size=32).move_to(P(540, 900))
-        rec2 = chip(W_REC2, MINT, INK, size=40).move_to(P(450, 1000))
-        no_arm = tag(W_NO_ARM).move_to(P(450 + rec2.width * PX / 2 + 150, 1000))
+        rec_tag = tag(W_EXAMPLE).move_to(P(540, 808))
+        rec1 = chip(W_REC1, PANEL, INK, size=32).move_to(P(540, 864))
+        rec2 = chip(W_REC2, MINT, INK, size=40).move_to(P(310, 990))
+        no_arm = tag(W_NO_ARM).move_to(P(310, 1064))
+        # the show itself (picture provided by Hayk, 2026-12-09; kids_tv/assets/credits.json)
+        fixiki = ImageMobject(str(SHORTS / self.SHORT / "assets" / "fixiki.png")).set_height(px(236)).move_to(P(770, 1024))
+        fixiki.set_z_index(Z_TEXT - 2)
+        fixiki_frame = rrect(652, 906, 888, 1142, None, INK, radius_px=14).set_z_index(Z_TEXT - 1)
         self.play_at(T.word(k, "Օրինակ"), FadeIn(rec_tag), run_time=0.3, what="example")
         self.play_at(T.word(k, "սովետական"), FadeIn(rec1, shift=UP * px(12)), run_time=0.4, what="old cartoons")
-        self.play_at(T.word(k, "Ֆիքսիկներն"), FadeIn(rec2, shift=UP * px(12)), run_time=0.4, what="Fixiki")
+        self.play_at(T.word(k, "Ֆիքսիկներն"), FadeIn(rec2, shift=UP * px(12)),
+                     FadeIn(Group(fixiki, fixiki_frame), scale=0.8), run_time=0.45, what="Fixiki")
         self.play_at(T.word(k, "չկա"), FadeIn(no_arm, scale=0.85), run_time=0.3, what="not in Armenian")
         self.play_at(T.word(k, "Անջատել") - 0.3, FadeIn(cards[1], shift=UP * px(16)), FadeIn(tg), FadeIn(t2),
                      run_time=0.3, what="tip 2")
@@ -1246,7 +1251,7 @@ class KidsTv(KitScene):
         tipset = VGroup(ttl, bar, cards, calm_tv, t1, tg, t2, mini_tv, ph, kh, t3, rec_tag, rec1, rec2, no_arm)
 
         def to_room():
-            self.drop(tipset, calm)
+            self.drop(tipset, calm, fixiki, fixiki_frame)
             self.add_room(level=0.32, period=1.6, shot=2)
             self.kid.place(P(880, KID_SEAT[1]))
             self.kid.look = np.array([-1.0, 0.0])
