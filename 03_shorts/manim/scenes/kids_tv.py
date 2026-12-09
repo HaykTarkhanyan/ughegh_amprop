@@ -106,17 +106,21 @@ def creature_m(c: np.ndarray, R: float, eyes: float = 1.0, wink: float = 0.0, lw
     g.add(Circle(radius=R, fill_color=ORANGE, fill_opacity=1, stroke_color=INK, stroke_width=sw(lw)).move_to(c))
     for sx in (-1, 1):
         ec = c + np.array([sx * 0.36 * R, 0.14 * R, 0])
-        if sx > 0 and wink > 0.5:
-            shut = ArcBetweenPoints(ec + LEFT * 0.24 * R, ec + RIGHT * 0.24 * R, angle=0.9 * PI / 2,
-                                    stroke_color=INK, stroke_width=sw(lw * 1.1))
-            g.add(shut)
-            continue
-        g.add(Ellipse(width=0.6 * R * eyes, height=0.78 * R * eyes, fill_color=PANEL, fill_opacity=1,
-                      stroke_color=INK, stroke_width=sw(lw)).move_to(ec))
-        g.add(Circle(radius=0.18 * R * eyes, fill_color=INK, fill_opacity=1, stroke_width=0).move_to(
-            ec + np.array([-sx * 0.04 * R, -0.06 * R, 0])))
-        g.add(Circle(radius=0.06 * R * eyes, fill_color=PANEL, fill_opacity=1, stroke_width=0).move_to(
-            ec + np.array([-sx * 0.04 * R + 0.06 * R, 0.02 * R, 0])))
+        shut = sx > 0 and wink > 0.5
+        open_eye = VGroup(
+            Ellipse(width=0.6 * R * eyes, height=0.78 * R * eyes, fill_color=PANEL, fill_opacity=1,
+                    stroke_color=INK, stroke_width=sw(lw)).move_to(ec),
+            Circle(radius=0.18 * R * eyes, fill_color=INK, fill_opacity=1, stroke_width=0).move_to(
+                ec + np.array([-sx * 0.04 * R, -0.06 * R, 0])),
+            Circle(radius=0.06 * R * eyes, fill_color=PANEL, fill_opacity=1, stroke_width=0).move_to(
+                ec + np.array([-sx * 0.04 * R + 0.06 * R, 0.02 * R, 0])))
+        arc = ArcBetweenPoints(ec + LEFT * 0.24 * R, ec + RIGHT * 0.24 * R, angle=0.9 * PI / 2,
+                               stroke_color=INK, stroke_width=sw(lw * 1.1))
+        if shut:
+            open_eye.set_opacity(0)
+        else:
+            arc.set_stroke(opacity=0)
+        g.add(open_eye, arc)
     g.add(ArcBetweenPoints(c + np.array([-0.3 * R, -0.4 * R, 0]), c + np.array([0.3 * R, -0.4 * R, 0]),
                            angle=PI / 2.2, stroke_color=INK, stroke_width=sw(lw * 1.1)))
     return g
@@ -199,7 +203,8 @@ class Show(VGroup):
             cxs = x0 + w * (0.25 + 0.08 * np.sin(self.t * 0.25))
             g.add(cloud(w * 0.28, PANEL).move_to(P(cxs, y0 + h * 0.2)))
             return g
-        if self.blocks > 0.01:
+        blocks_g = VGroup()
+        if True:
             for i in range(3):
                 bw, bh = rng.uniform(0.11, 0.2) * w, rng.uniform(0.14, 0.32) * h
                 bx = rng.uniform(x0 + bw / 2 + 8, x1 - bw / 2 - 8)
@@ -208,26 +213,33 @@ class Show(VGroup):
                     ci = (self.shot + i + 5) % 7
                 col = SHOW_COLS[ci]
                 b = rrect(bx - bw / 2, gy - bh, bx + bw / 2, gy, col, INK, line_px=lw, radius_px=6)
-                g.add(b.scale(self.blocks, about_point=P(bx, gy)))
+                blocks_g.add(b.scale(max(self.blocks, 0.02), about_point=P(bx, gy)))
             sx_ = x0 + w * (0.12 if self.shot % 2 else 0.88)
-            g.add(star_m(P(sx_, y0 + h * 0.16), px(h * 0.08) * self.blocks, PANEL if bg_i == 0 else YELLOW, lw))
-        if self.creature > 0.01:
-            cx = x0 + w * (0.32, 0.5, 0.68)[self.shot % 3]
-            R = px(h * 0.19) * self.creature
-            hop = abs(np.sin(self.t * PI * 2.6)) * h * 0.07 * self.bounce
-            c = P(cx, gy - h * 0.19 * self.creature - hop + h * 0.02)
-            g.add(creature_m(c, R, self.eyes, self.wink, lw))
-        if self.notes > 0.01:
-            for i in range(2):
-                nx = x0 + w * (0.16 + 0.42 * i)
-                ny = y0 + h * (0.22 + 0.05 * np.sin(self.t * 3.0 + i * 2.0))
-                n = note_m(P(nx, ny), px(h * 0.14), INK).set_opacity(self.notes)
-                g.add(n)
-        if self.stars:
-            for i in range(self.stars):
-                ang = i * TAU / max(1, self.stars) + 0.3
-                c = P(x0 + w * 0.5 + np.cos(ang) * w * 0.32, y0 + h * 0.35 + np.sin(ang) * h * 0.18)
-                g.add(star_m(c, px(h * 0.07), YELLOW, lw))
+            blocks_g.add(star_m(P(sx_, y0 + h * 0.16), px(h * 0.08) * max(self.blocks, 0.02),
+                                PANEL if bg_i == 0 else YELLOW, lw))
+        if self.blocks <= 0.01:
+            blocks_g.set_opacity(0)
+        g.add(blocks_g)
+        cx = x0 + w * (0.32, 0.5, 0.68)[self.shot % 3]
+        cr = max(self.creature, 0.02)
+        R = px(h * 0.19) * cr
+        hop = abs(np.sin(self.t * PI * 2.6)) * h * 0.07 * self.bounce
+        c = P(cx, gy - h * 0.19 * cr - hop + h * 0.02)
+        crea = creature_m(c, R, self.eyes, self.wink, lw)
+        if self.creature <= 0.01:
+            crea.set_opacity(0)
+        g.add(crea)
+        for i in range(2):
+            nx = x0 + w * (0.16 + 0.42 * i)
+            ny = y0 + h * (0.22 + 0.05 * np.sin(self.t * 3.0 + i * 2.0))
+            g.add(note_m(P(nx, ny), px(h * 0.14), INK).set_opacity(self.notes))
+        for i in range(5):
+            ang = i * TAU / max(1, self.stars) + 0.3
+            c = P(x0 + w * 0.5 + np.cos(ang) * w * 0.32, y0 + h * 0.35 + np.sin(ang) * h * 0.18)
+            st = star_m(c, px(h * 0.07), YELLOW, lw)
+            if i >= self.stars:
+                st.set_opacity(0)
+            g.add(st)
         return g
 
 
@@ -364,7 +376,7 @@ class Toddler(VGroup):
         if p["tilt"]:
             h.rotate(p["tilt"], about_point=hc)
         g.add(h)
-        if self.spiral > 0.01:  # hypnosis spirals over the eyes
+        if True:  # hypnosis spirals over the eyes, always built (opacity = spiral) so the structure never changes
             for sx in (-1, 1):
                 ec = hc + np.array([px(sx * 14 * 210 * k / 80.0), px(3 * 210 * k / 80.0), 0])
                 sp = VMobject(stroke_color=INK, stroke_width=sw(4 * k))
