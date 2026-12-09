@@ -287,6 +287,64 @@
    "name": "ding"
   }
  ],
+ "kids_tv": [
+  {
+   "t": 10.29,
+   "name": "whoosh"
+  },
+  {
+   "t": 13.1,
+   "name": "pluck1"
+  },
+  {
+   "t": 13.867,
+   "name": "pluck2"
+  },
+  {
+   "t": 15.033,
+   "name": "pluck3"
+  },
+  {
+   "t": 24.79,
+   "name": "whoosh"
+  },
+  {
+   "t": 50.9,
+   "name": "ding"
+  },
+  {
+   "t": 53.9,
+   "name": "thud"
+  },
+  {
+   "t": 64.8,
+   "name": "chime"
+  },
+  {
+   "t": 90.267,
+   "name": "ding"
+  },
+  {
+   "t": 101.8,
+   "name": "ding"
+  },
+  {
+   "t": 116.7,
+   "name": "thud"
+  },
+  {
+   "t": 127.833,
+   "name": "swish"
+  },
+  {
+   "t": 133.933,
+   "name": "swish"
+  },
+  {
+   "t": 139.39,
+   "name": "whoosh"
+  }
+ ],
  "london_bombs": [
   {
    "t": 1.201,
