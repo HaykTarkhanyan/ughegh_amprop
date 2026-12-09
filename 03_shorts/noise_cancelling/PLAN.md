@@ -21,21 +21,21 @@ perfect silence: in one study two models cut the noise by up to 20 dB (a hundred
 
 <!-- script:start -->
 
-8 beats, 1,895 characters (1,903 with numbers spelled out): ~131 s of speech, ~2:13 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+8 beats, 2,004 characters (2,012 with numbers spelled out): ~138 s of speech, ~2:21 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Լռությունը կարելի է ստեղծել ձայնով։ Աղմուկը չեզոքացնող ականջակալներն ականջիդ մեջ ևս մի ձայն են հնչեցնում, և ինքնաթիռի դղրդյունը կտրուկ թուլանում է։ Ինչպե՞ս կարող է ավելի շատ ձայնից ավելի քիչ ձայն ստացվել։
 
-**2. wave.** Ձայնն օդի ճնշման ալիք է։ Ինքնաթիռի շարժիչն օդը մերթ սեղմում է, մերթ նոսրացնում, և այդ ալիքները հասնում են քո թմբկաթաղանթին ու նրան առաջ ու հետ են շարժում։ Այդ շարժումն էլ լսում ես որպես ձայն։
+**2. wave.** Ձայնն օդի ճնշման ալիք է։ Ինքնաթիռի շարժիչն օդը սեղմում է ու նոսրացնում, նորից ու նորից, և այդ ալիքները հասնում են քո թմբկաթաղանթին ու նրան առաջ ու հետ են շարժում։ Այդ շարժումն էլ լսում ես որպես ձայն։
 
 **3. opposite.** Հիմա պատկերացրու երկրորդ ձայն, որն օդը նոսրացնում է հենց այն պահին, երբ աղմուկը սեղմում է, և սեղմում է, երբ աղմուկը նոսրացնում է։ Նույն ալիքն է, միայն գլխիվայր շրջված։ Իդեալական դեպքում երկուսը միասին իրար ջնջում են, և թմբկաթաղանթը մնում է անշարժ։
 
 **4. chain.** Ականջակալն այդ շրջված ալիքը պատրաստում է ամեն պահի։ Դրսի փոքրիկ խոսափողը լսում է աղմուկը, չիպը հաշվում է, թե ինչպիսին այն կլինի ականջիդ մոտ, և բարձրախոսը հնչեցնում է հակառակ ալիքը քո երաժշտության հետ միասին։ Իսկ ներսի երկրորդ խոսափողը լսում է, թե ինչ է մնացել, և չիպն ուղղում է սխալը։
 
-**5. precision.** Բայց ամեն ինչ կախված է ճշգրտությունից։ Եթե շրջված ալիքը մի փոքր ուշանա կամ աղմուկին հանդիպի մի քիչ այլ տեղում, աղմուկի մի մասը կմնա։ Ցածր դղրդյունի ալիքները երկար են՝ մետրերով, և 1 սանտիմետր սխալը նրանց համար չնչին է։ Իսկ բարձր ձայների ալիքները սանտիմետրերով են, և նույն սխալից աղմուկի զգալի մասը մնում է։
+**5. precision.** Բայց ամեն ինչ կախված է ճշգրտությունից։ Եթե շրջված ալիքը մի փոքր ուշանա կամ աղմուկին հանդիպի մի քիչ այլ տեղում, աղմուկի մի մասը կմնա։ Դղրդյունը ցածր հաճախության ձայն է՝ օդը տատանվում է դանդաղ, և նրա ալիքները երկար են՝ մետրերով։ 1 սանտիմետր սխալը նրանց համար չնչին է։ Իսկ բարձր հաճախության ձայների ալիքները սանտիմետրերով են, և նույն սխալից աղմուկի զգալի մասը մնում է։
 
-**6. minibus.** Դրա համար էլ երևանյան մարշրուտկայում ականջակալը շարժիչի դղրդյունը լավ է մարում, իսկ ուղևորների զրույցն ու վարորդի ռադիոն ավելի շատ են անցնում։ Խոսքն արագ է փոխվում և շատ բարձր ձայներ ունի։ Բարձր ձայների դեմ ականջակալն ուրիշ զենք ունի՝ փափուկ բարձիկները, որոնք ուղղակի փակում են ձայնի ճանապարհը։ Ցածրի դեմ՝ էլեկտրոնիկան, բարձրի դեմ՝ բարձիկը։
+**6. minibus.** Դրա համար էլ երևանյան մարշրուտկայում ականջակալը շարժիչի դղրդյունը լավ է մարում, իսկ ուղևորների զրույցն ու վարորդի ռադիոն ավելի շատ են թափանցում։ Խոսքն արագ է փոխվում, և նրանում շատ են բարձր հաճախության ձայները։ Դրանց դեմ ականջակալն ուրիշ զենք ունի՝ փափուկ բարձիկները, որոնք ուղղակի փակում են ձայնի ճանապարհը։ Ցածր հաճախությունների դեմ՝ էլեկտրոնիկան, բարձրերի դեմ՝ բարձիկը։
 
-**7. real.** Իսկ կատարյալ լռություն լինո՞ւմ է։ Ոչ։ Մի հետազոտությունում վաճառվող երկու մոդել աղմուկը թուլացրին մինչև 20 դեցիբելով, ամենից շատ՝ ցածր ձայներում։ Դա շատ է՝ ձայնի հզորությունը մինչև 100 անգամ պակաս, բայց զրո չէ։
+**7. real.** Իսկ կատարյալ լռություն լինո՞ւմ է։ Ոչ։ Մի հետազոտությունում վաճառվող երկու մոդել աղմուկը թուլացրին մինչև 20 դեցիբելով, ամենից շատ՝ ցածր հաճախություններում։ Դա շատ է՝ ձայնի հզորությունը մինչև 100 անգամ պակաս, բայց զրո չէ։
 
 **8. takeaway.** Հաջորդ անգամ, երբ ականջակալները միացնես, և աշխարհը լռի, իմացիր՝ այդ լռությունը երկու ձայն է, որոնք իրար ջնջում են։
 
@@ -155,5 +155,26 @@ lines.
 - **NC1:** keep «աղմուկը չեզոքացնող ականջակալներ» (ARMENIAN_DECISIONS U6).
 - **NC2:** keep «մարշրուտկա» (U7).
 - **NC4:** keep the decibel beat.
-- **NC5:** open: Hayk asked why the Bose story is interesting; answered in the session, his call pending.
+- **NC5:** leave the Bose story out entirely (not in the video, not in the description).
 - **NC3** (terms) and the video itself: on the review page.
+
+## After Hayk's review of draft v1 (2026-12-09)
+
+- **0:21:** «նոսրացում» sat on the canal wall's line: the riding labels now sit in the gap above the wall with a small
+  pointer, and both fade when «թմբկաթաղանթ» appears.
+- **«մերթ ... մերթ»** (Hayk: "whats even mert"): now «սեղմում է ու նոսրացնում, նորից ու նորից» (W1; style guide A91).
+- **0:48:** the ear was an ellipse with a black oval that read as an eye: now a drawn ear (rim, fold, the canal's
+  opening in skin shade), also in the cushion close-up.
+- **1:01:** the leftover wire crossed «խոսափող»: the label moved beside the inner microphone, the wire runs below it.
+- **1:34:** «անցնում» -> «թափանցում».
+- **From 1:34, slow and frozen:** a real bug. The arcs, squiggles and notes were rebuilt as new submobjects every
+  frame; manim lists the moving mobjects once per play(), so during a long wait (94-99 s, 102-105 s) the old pieces
+  stood still. They now keep their submobjects and take the new shape with become() (`sync_parts`).
+- **Pitch, not volume** (Hayk: "bardzr cacr its like its about volume not frequency"): «Դղրդյունը ցածր հաճախության ձայն
+  է՝ օդը տատանվում է դանդաղ», «բարձր հաճախության ձայների», «նրանում շատ են բարձր հաճախության ձայները», «Ցածր
+  հաճախությունների դեմ՝ էլեկտրոնիկան, բարձրերի դեմ՝ բարձիկը», «ցածր հաճախություններում»; chips «ցածր / բարձր
+  հաճախություն» (W2; style guide A90).
+- **Stills found by the same check** (freezedetect on the new picture): the wave panels held still for up to 5 s
+  and the grid for about 3 s, as designed but likely to read as "frozen" too. The panel waves now sway slowly (55 px,
+  0.9 rad/s; the 1 cm brackets ride the crest; the leftovers do not change, since all three curves move together),
+  the 100 squares buzz each on its own beat, and the last square breathes.

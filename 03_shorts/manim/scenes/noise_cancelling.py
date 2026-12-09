@@ -39,14 +39,14 @@ SRC_LUEG = "Paul Lueg, 1936 (ԱՄՆ արտոնագիր)"
 W_MIC, W_CHIP, W_SPK = "խոսափող", "չիպ", "բարձրախոս"
 W_PRECISION = "ճշգրտություն"
 W_SIM = "մոդելավորում"
-W_LOW, W_HIGH = "ցածր դղրդյուն", "բարձր ձայն"
+W_LOW, W_HIGH = "ցածր հաճախություն", "բարձր հաճախություն"
 W_CALC_LOW = "343 մ/վ ÷ 100 Հց = մոտ 3,4 մ"
 W_CALC_HIGH = "343 մ/վ ÷ 3000 Հց = մոտ 11 սմ"
 W_CM = "1 սմ"
 W_LEFT_LOW = "մնացած ալիքի բարձրությունը՝ 2%"
 W_LEFT_HIGH = "մնացած ալիքի բարձրությունը՝ 54%"
 W_CUSHION = "բարձիկ"
-W_END_MB = ("ցածրի դեմ՝ էլեկտրոնիկա,", "բարձրի դեմ՝ բարձիկ")
+W_END_MB = ("ցածր հաճախությունների դեմ՝ էլեկտրոնիկա,", "բարձրերի դեմ՝ բարձիկ")
 W_POWER = "աղմուկի հզորությունը"
 W_DB1, W_DB2 = "20 դԲ = 10 դԲ + 10 դԲ", "10 × 10 = 100 անգամ"
 SRC_BYUN = "Byun et al., 2026"
@@ -135,6 +135,32 @@ def smooth01(x):
     return x * x * (3 - 2 * x)
 
 
+def sync_parts(group: VGroup, parts: list, z: float):
+    """Redraw a group from freshly built parts while keeping its submobjects (each takes the new shape with become()).
+    Swapping in new submobjects instead froze them during long waits: manim lists the moving mobjects once per play()
+    and keeps drawing that list, so parts added later by an updater were never drawn and the listed ones stood still
+    (seen in the minibus beat, 94-99 s of draft v1). The parts must keep their count and point structure."""
+    if len(group.submobjects) != len(parts):
+        group.submobjects = list(parts)
+    else:
+        for old, new in zip(group.submobjects, parts):
+            old.become(new)
+    group.set_z_index(z)
+
+
+def ear_m(cx: float, cy: float, s: float = 1.0) -> VGroup:
+    """A side-view ear (Remotion px centre, s = scale of a ~180 px tall ear): rim, inner fold, the canal's opening."""
+    pts = [(0, -90), (30, -78), (42, -50), (42, -10), (30, 35), (14, 78), (-6, 90), (-20, 72), (-22, 30), (-24, -20),
+           (-24, -60), (-14, -84), (0, -90)]
+    rim = VMobject(fill_color=mix(SKIN, DEEP, 0.18), fill_opacity=1, stroke_color=INK, stroke_width=sw(5))
+    rim.set_points_smoothly([P(cx + s * x, cy + s * y) for x, y in pts])
+    fold = VMobject(stroke_color=mix(SKIN, INK, 0.55), stroke_width=sw(4.5))
+    fold.set_points_smoothly([P(cx + s * x, cy + s * y) for x, y in ((-8, -62), (16, -52), (24, -18), (16, 22), (2, 40))])
+    hole = Ellipse(width=px(16 * s), height=px(24 * s), fill_color=DEEP, fill_opacity=1, stroke_width=0
+                   ).move_to(P(cx - 6 * s, cy + 4 * s))
+    return VGroup(rim, fold, hole)
+
+
 class Rings(VGroup):
     """Arcs that leave a centre and grow (a sound spreading), redrawn every frame from the scene state.
     fade(p) gives each arc's opacity factor at progress p (0 = born, 1 = gone)."""
@@ -161,8 +187,7 @@ class Rings(VGroup):
             arc = Arc(radius=px(r), start_angle=self.dir - self.spread / 2, angle=self.spread, arc_center=P(*self.c),
                       stroke_color=self.col, stroke_width=sw(self.w), stroke_opacity=max(0.0, a))
             arcs.append(arc)
-        self.submobjects = arcs
-        self.set_z_index(self.z)
+        sync_parts(self, arcs, self.z)
         return self
 
 
@@ -383,18 +408,22 @@ class NoiseCancelling(KitScene):
 
     EAR_ORDER = ["canal", "axis", "dots", "plate", "drum", "pink", "teal", "sum"]
 
-    def crest_label(self, text: str, which: str, x_start: float, y: float, color: str) -> VGroup:
-        """A label that rides a compression (which='max') or a rarefaction ('min') of the travelling wave."""
+    def crest_label(self, text: str, which: str, x_start: float, y: float, color: str, at: float) -> VGroup:
+        """A label that rides a compression (which='max') or a rarefaction ('min') of the travelling wave, near
+        x_start at time `at` (when it is shown)."""
         st = self.st
         off = PI if which == "max" else 0.0
         lam = st["lam"]
-        n = np.round((x_start * TAU / lam - off - self.phase()) / TAU)
-        g = VGroup(lab(text, 44, color, 850), Line(UP * px(24), DOWN * px(24), stroke_color=color, stroke_width=sw(5)))
-        g[1].next_to(g[0], DOWN, buff=px(6))
+        phase_at = TAU * st["v"] * (st["t"] + at - self.now) / lam
+        n = np.round((x_start * TAU / lam - off - phase_at) / TAU)
+        tri = Polygon(LEFT * px(10), RIGHT * px(10), DOWN * px(12), fill_color=color, fill_opacity=1, stroke_width=0)
+        g = VGroup(lab(text, 44, color, 850), tri)
+        g[1].next_to(g[0], DOWN, buff=px(5))
 
         def upd(m):
             x = (off + self.phase() + n * TAU) * lam / TAU
             m.move_to(P(x, y))
+            m.set_opacity(1 - smooth01((x - 780) / 90))  # gone before it reaches the eardrum's side
 
         upd(g)
         g.add_updater(upd)
@@ -413,17 +442,16 @@ class NoiseCancelling(KitScene):
 
         self.cut(T.start(k), swap, focus=ear, zoom=3.2, settle=1.25, run_out=0.4, run_in=0.45, what="into the ear")
         self.chip_swap(T.word(k, "ալիք"), W_PRESSURE, what="pressure wave")
-        sq = self.crest_label(W_SQUEEZE, "max", 260, 708, INK)
+        sq = self.crest_label(W_SQUEEZE, "max", 460, 646, INK, at=T.word(k, "սեղմում"))  # 450 px from «նոսրացում»
         self.show(T.word(k, "սեղմում"), sq, what="squeeze label")
-        th = self.crest_label(W_THIN, "min", 170, 708, INK)
+        th = self.crest_label(W_THIN, "min", 120, 646, INK, at=T.word(k, "նոսրացնում"))
         self.show(T.word(k, "նոսրացնում"), th, what="thin label")
         drum_l = VGroup(lab(W_DRUM, 42, INK, 850).move_to(P(820, 626)),
                         Line(P(940, 652), P(966, 728), stroke_color=INK, stroke_width=sw(5))).set_z_index(Z_TEXT)
-        self.play_at(T.word(k, "թմբկաթաղանթին"), FadeIn(drum_l), FadeOut(sq), run_time=0.4, what="drum label")
-        self.drop(sq)
-        self.ramp(T.word(k, "առաջ"), drum_pink=1.0, run_time=1.0, rate_func=there_and_back, what="drum moves",
-                  extra=(FadeOut(th),))
-        self.drop(th)
+        self.play_at(T.word(k, "թմբկաթաղանթին"), FadeIn(drum_l), FadeOut(sq), FadeOut(th), run_time=0.4,
+                     what="drum label")
+        self.drop(sq, th)
+        self.ramp(T.word(k, "առաջ"), drum_pink=1.0, run_time=1.0, rate_func=there_and_back, what="drum moves")
         self.drum_l = drum_l
 
     # ---- 3. opposite: the same wave upside down; ideally the two cancel and the eardrum stands still
@@ -445,15 +473,13 @@ class NoiseCancelling(KitScene):
         def place_guides(m):
             lam = st["lam"]
             xs = [(PI + self.phase() + n * TAU) * lam / TAU for n in range(-6, 8)]
-            xs = [x for x in xs if 90 < x < 940]
             parts = []
             for x in xs:
-                ln = DashedLine(P(x, st["p_axis"] - st["p_amp"] - 6), P(x, st["t_axis"] + st["t_amp"] + 6),
-                                dash_length=px(12), stroke_color=DIM, stroke_width=sw(4),
-                                stroke_opacity=st["guide"])
+                ln = DashedVMobject(Line(P(x, st["p_axis"] - st["p_amp"] - 6), P(x, st["t_axis"] + st["t_amp"] + 6),
+                                         stroke_color=DIM, stroke_width=sw(4)), num_dashes=8)
+                ln.set_stroke(opacity=st["guide"] if 90 < x < 940 else 0.0)
                 parts.append(ln)
-            m.submobjects = parts
-            m.set_z_index(1)
+            sync_parts(m, parts, 1)
 
         place_guides(guides)
         guides.add_updater(place_guides)
@@ -476,10 +502,7 @@ class NoiseCancelling(KitScene):
         g = {}
         g["head"] = VGroup(rrect(806, 400, 1170, 1180, SKIN, INK, radius_px=90),
                            rrect(806, 400, 1170, 500, HAIR, INK, radius_px=60),
-                           Ellipse(width=px(74), height=px(170), fill_color=mix(SKIN, DEEP, 0.3), fill_opacity=1,
-                                   stroke_color=INK, stroke_width=sw(5)).move_to(P(846, 800)),
-                           Ellipse(width=px(20), height=px(44), fill_color=INK, fill_opacity=1, stroke_width=0
-                                   ).move_to(P(834, 800))).set_z_index(-4)
+                           ear_m(852, 800, 1.0)).set_z_index(-4)
         g["shell"] = VGroup(rrect(300, 470, 800, 1130, PLASTIC, INK, radius_px=120),
                             rrect(400, 560, 812, 1040, AIR, None, radius_px=60)).set_z_index(-6)
         g["cushions"] = VGroup(rrect(762, 466, 840, 572, CUSHION, INK, radius_px=36),
@@ -521,8 +544,7 @@ class NoiseCancelling(KitScene):
                 y = 690 - 40 * np.sin(pr * TAU + i) - 30 * i
                 a = st["notes"] * smooth01(pr / 0.15) * (1 - smooth01((pr - 0.75) / 0.25))
                 parts.append(note_m(P(x, y), px(54), YELLOW).set_opacity(a))
-            m.submobjects = parts
-            m.set_z_index(3)
+            sync_parts(m, parts, 3)
 
         place_notes(notes)
         notes.add_updater(place_notes)
@@ -563,14 +585,14 @@ class NoiseCancelling(KitScene):
         self.ramp(T.word(k, "հաշվում"), chip_on=1.0, run_time=0.3, what="chip thinks")
         w2 = self.signal(T.word(k, "բարձրախոսը") - 0.2, [(500, 540), (500, 640), (452, 700)], TEAL, run_time=0.6,
                          what="to the speaker")
-        l_spk = lab(W_SPK, 34, INK, 850).move_to(P(560, 960))
-        arrow = Line(P(520, 935), P(462, 880), stroke_color=INK, stroke_width=sw(4)).set_z_index(Z_TEXT)
+        l_spk = lab(W_SPK, 34, INK, 850).move_to(P(560, 945))
+        arrow = Line(P(520, 922), P(462, 880), stroke_color=INK, stroke_width=sw(4)).set_z_index(Z_TEXT)
         self.ramp(T.word(k, "հնչեցնում"), lvl=0.8, spk=1.0, run_time=1.2, what="teal in",
                   extra=(FadeIn(l_spk), FadeIn(arrow)))
         self.ramp(T.word(k, "երաժշտության"), notes=1.0, run_time=0.6, what="music")
-        l_in = lab(W_MIC, 34, INK, 850).move_to(P(640, 1085))
+        l_in = lab(W_MIC, 34, INK, 850).move_to(P(745, 1008), aligned_edge=RIGHT)
         self.play_at(T.word(k, "ներսի"), FadeIn(l_in), pop(self.cup["mic_in"], 1.6), run_time=0.5, what="inner mic")
-        w3 = self.signal(T.word(k, "ինչ", nth=1), [(756, 1016), (700, 1086), (350, 1086), (350, 515), (446, 515)], INK,
+        w3 = self.signal(T.word(k, "ինչ", nth=1), [(770, 1024), (770, 1092), (350, 1092), (350, 515), (446, 515)], INK,
                          run_time=1.1, what="leftover to the chip")
         self.ramp(T.word(k, "ուղղում"), lvl=0.985, run_time=0.8, what="corrected", sfx="ding", sfx_when="end")
         self.cup_extra = (l_out, l_chip, l_spk, arrow, l_in, w1, w2, w3)
@@ -583,25 +605,29 @@ class NoiseCancelling(KitScene):
                   pb_alpha=0.0, pb_d=0.0)
         X0, X1 = 90, 990
 
+        def sway():  # a slow back-and-forth of every wave in the panels (px), so the panels never stand still
+            return 55.0 * np.sin(0.9 * st["t"])
+
         def a_pink(x):
-            return st["pa_axis"] - st["pa_amp"] * sine(x - X0, st["pa_lam"])
+            return st["pa_axis"] - st["pa_amp"] * sine(x - X0 - sway(), st["pa_lam"])
 
         def a_teal(x):
-            return st["pa_axis"] + st["pa_amp"] * sine(x - X0 - st["pa_d"], st["pa_lam"])
+            return st["pa_axis"] + st["pa_amp"] * sine(x - X0 - st["pa_d"] - sway(), st["pa_lam"])
 
         def a_sum(x):
-            return st["pa_axis"] - st["pa_amp"] * (sine(x - X0, st["pa_lam"]) - sine(x - X0 - st["pa_d"], st["pa_lam"]))
+            return st["pa_axis"] - st["pa_amp"] * (sine(x - X0 - sway(), st["pa_lam"])
+                                                   - sine(x - X0 - st["pa_d"] - sway(), st["pa_lam"]))
 
         AX_B, AMP_B, LAM_B = 905.0, 74.0, 900.0
 
         def b_pink(x):
-            return AX_B - AMP_B * sine(x - X0, LAM_B)
+            return AX_B - AMP_B * sine(x - X0 - sway(), LAM_B)
 
         def b_teal(x):
-            return AX_B + AMP_B * sine(x - X0 - st["pb_d"], LAM_B)
+            return AX_B + AMP_B * sine(x - X0 - st["pb_d"] - sway(), LAM_B)
 
         def b_sum(x):
-            return AX_B - AMP_B * (sine(x - X0, LAM_B) - sine(x - X0 - st["pb_d"], LAM_B))
+            return AX_B - AMP_B * (sine(x - X0 - sway(), LAM_B) - sine(x - X0 - st["pb_d"] - sway(), LAM_B))
 
         def swap():
             self.drop(*[self.cup[key] for key in self.CUP_ORDER], *self.cup_extra)
@@ -626,12 +652,16 @@ class NoiseCancelling(KitScene):
         self.ramp(T.word(k, "տեղում"), pa_d=25.0, run_time=0.5, what="wobble", rate_func=there_and_back)
         self.play_at(T.word(k, "կմնա"), Indicate(self.pa[2], color=INK, scale_factor=1.04), run_time=0.6, what="left")
         # split: the panel becomes the low wave (one wavelength across), the high wave grows under it
-        lowc = chip(W_LOW, PANEL, INK, size=38).move_to(P(70, 400), aligned_edge=LEFT)
-        calc_l = lab(W_CALC_LOW, 33, INK, 750).move_to(P(1010, 400), aligned_edge=RIGHT)
-        highc = chip(W_HIGH, PANEL, INK, size=38).move_to(P(70, 760), aligned_edge=LEFT)
-        calc_h = lab(W_CALC_HIGH, 33, INK, 750).move_to(P(1010, 760), aligned_edge=RIGHT)
-        self.clear_slot(T.word(k, "Ցածր") - 0.3)
-        self.ramp(T.word(k, "Ցածր"), pa_axis=555.0, pa_amp=74.0, pa_lam=900.0, pa_d=0.0, run_time=0.8,
+        lowc = chip(W_LOW, PANEL, INK, size=34).move_to(P(60, 400), aligned_edge=LEFT)
+        calc_l = lab(W_CALC_LOW, 30, INK, 750).move_to(P(1020, 400), aligned_edge=RIGHT)
+        highc = chip(W_HIGH, PANEL, INK, size=34).move_to(P(60, 760), aligned_edge=LEFT)
+        calc_h = lab(W_CALC_HIGH, 30, INK, 750).move_to(P(1020, 760), aligned_edge=RIGHT)
+        for a, b in ((lowc, calc_l), (highc, calc_h)):  # a chip and its formula must not touch
+            gap = (b.get_left()[0] - a.get_right()[0]) * PX
+            if gap < 24:
+                raise ValueError(f"chip and formula only {gap:.0f} px apart")
+        self.clear_slot(T.word(k, "Դղրդյունը") - 0.3)
+        self.ramp(T.word(k, "Դղրդյունը"), pa_axis=555.0, pa_amp=74.0, pa_lam=900.0, pa_d=0.0, run_time=0.8,
                   what="to the top panel", extra=(FadeIn(lowc), FadeIn(calc_l)), sfx="swish", sfx_when="start")
         self.ramp(T.word(k, "մետրերով"), pb_alpha=1.0, run_time=0.6, what="high panel", extra=(FadeIn(highc), FadeIn(calc_h)))
         # the 1 cm brackets, drawn to scale: 900 px / 343 cm and 900 px / 11.43 cm
@@ -648,6 +678,9 @@ class NoiseCancelling(KitScene):
 
         br_low = bracket(xc, d_low, 555 - 74 - 24)
         br_high = bracket(xc, d_high, AX_B - AMP_B - 24)
+        for br in (br_low, br_high):  # the brackets ride the crest as the waves sway
+            br.base = br.get_center().copy()
+            br.add_updater(lambda m: m.move_to(m.base + RIGHT * px(sway())))
         self.show(T.word(k, "սանտիմետր"), br_low, br_high, run_time=0.4, what="brackets")
         self.ramp(T.word(k, "սխալը"), pa_d=d_low, run_time=0.6, what="low shifts 1 cm")
         left_low = chip(W_LEFT_LOW, PANEL, INK, size=36).move_to(P(540, 668))
@@ -715,8 +748,7 @@ class NoiseCancelling(KitScene):
                     s = VMobject(stroke_color=PINK, stroke_width=sw(6), stroke_opacity=a)
                     s.set_points_as_corners(pts)
                     parts.append(s)
-            m.submobjects = parts
-            m.set_z_index(-4)
+            sync_parts(m, parts, -4)
 
         sq = VGroup()
         squiggles(sq)
@@ -730,8 +762,7 @@ class NoiseCancelling(KitScene):
                 pr = (st["t"] * 0.5 + i / 2) % 1.0
                 a = st["radio"] * smooth01(pr / 0.2) * (1 - smooth01((pr - 0.6) / 0.4))
                 parts.append(note_m(P(975 - 30 * pr, 740 - 70 * pr - 20 * i), px(40), YELLOW).set_opacity(a))
-            m.submobjects = parts
-            m.set_z_index(-4)
+            sync_parts(m, parts, -4)
 
         place_notes(notes)
         notes.add_updater(place_notes)
@@ -747,8 +778,7 @@ class NoiseCancelling(KitScene):
         st.update(bounce=0.0, teal3=0.0, long3=0.0)
         g = {}
         g["head"] = VGroup(rrect(900, 420, 1170, 1180, SKIN, INK, radius_px=90),
-                           Ellipse(width=px(90), height=px(200), fill_color=mix(SKIN, DEEP, 0.3), fill_opacity=1,
-                                   stroke_color=INK, stroke_width=sw(5)).move_to(P(950, 820))).set_z_index(-6)
+                           ear_m(952, 820, 1.15)).set_z_index(-6)
         stitches = VGroup(*[DashedLine(P(622, y), P(708, y), dash_length=px(12), stroke_color=mix(CUSHION, INK, 0.45),
                                        stroke_width=sw(4)) for y in (600, 760, 920, 1060)])
         g["wall"] = VGroup(rrect(600, 480, 730, 1150, CUSHION, INK, radius_px=60), stitches).set_z_index(-3)
@@ -789,8 +819,7 @@ class NoiseCancelling(KitScene):
                 s = VMobject(stroke_color=PINK, stroke_width=sw(7), stroke_opacity=a)
                 s.set_points_as_corners(pts)
                 parts.append(s)
-            m.submobjects = parts
-            m.set_z_index(2)
+            sync_parts(m, parts, 2)
 
         sq = VGroup()
         squig(sq)
@@ -818,7 +847,7 @@ class NoiseCancelling(KitScene):
         self.ramp(T.word(k, "ուղևորների"), chat=1.0, run_time=0.5, what="chat",
                   extra=(self.bus["bubbles"].animate.set_opacity(1),))
         self.ramp(T.word(k, "ռադիոն"), radio=1.0, run_time=0.5, what="radio")
-        self.play_at(T.word(k, "անցնում"), me.face_to("flat"), run_time=0.4, what="hm")
+        self.play_at(T.word(k, "թափանցում"), me.face_to("flat"), run_time=0.4, what="hm")
 
         def to_wall():
             self.drop(*[self.bus[key] for key in self.BUS_ORDER])
@@ -831,11 +860,11 @@ class NoiseCancelling(KitScene):
         self.ramp(T.word(k, "փափուկ"), bounce=1.0, run_time=0.4, what="squiggles")
         self.play_at(T.word(k, "բարձիկները"), pop(self.wall["wall"], 1.04), run_time=0.5, what="cushion")
         self.sfx("swish", at=T.word(k, "փակում"))
-        end = two_lines(*W_END_MB, size1=60, size2=60, y1=226, y2=312)
+        end = two_lines(*W_END_MB, size1=56, size2=60, y1=226, y2=312, fit=1000)
         end[0].set_color(INK)
-        self.ramp(T.word(k, "Ցածրի"), long3=1.0, run_time=0.4, what="long wave", extra=(FadeIn(end[0]),))
+        self.ramp(T.word(k, "Ցածր"), long3=1.0, run_time=0.4, what="long wave", extra=(FadeIn(end[0]),))
         self.ramp(T.word(k, "էլեկտրոնիկան"), teal3=1.0, run_time=0.8, what="teal meets it")
-        self.play_at(T.word(k, "բարձրի"), FadeIn(end[1]), FadeIn(end[2]), pop(self.wall["wall"], 1.05), run_time=0.5,
+        self.play_at(T.word(k, "բարձրերի"), FadeIn(end[1]), FadeIn(end[2]), pop(self.wall["wall"], 1.05), run_time=0.5,
                      what="cushion line")
         self.mb_end = end
 
@@ -849,6 +878,9 @@ class NoiseCancelling(KitScene):
             self.sq = VGroup(*[RoundedRectangle(width=px(45), height=px(45), corner_radius=px(9), fill_color=PINK,
                                                 fill_opacity=1, stroke_color=INK, stroke_width=sw(4)).move_to(p)
                                for p in pos]).set_z_index(1)
+            for i, m in enumerate(self.sq):  # the noise buzzes: every square breathes on its own beat
+                m.base_w = m.width
+                m.add_updater(lambda m, i=i: setattr(m, "width", m.base_w * (1 + 0.06 * np.sin(self.st["t"] * 7 + i * 1.7))))
             self.add(self.sq)
             self.slot = chip(W_POWER, PANEL, INK, size=40).move_to(P(540, 262))
             self.add(self.slot)
@@ -856,9 +888,15 @@ class NoiseCancelling(KitScene):
         self.soft_cut(T.start(k), swap, y0=180, what="to the grid")
         src = src_line(SRC_BYUN)
         self.show(T.word(k, "հետազոտությունում"), src, what="source")
+        st = self.st
         keep = 44
         gone = [m for i, m in enumerate(self.sq) if i != keep]
         order = sorted(gone, key=lambda m: -np.linalg.norm(m.get_center() - self.sq[keep].get_center()))
+        for m in gone:
+            m.clear_updaters()
+        last_ = self.sq[keep]
+        last_.clear_updaters()
+        last_.add_updater(lambda m: setattr(m, "width", m.base_w * (1 + 0.1 * np.sin(st["t"] * 3.2))))
         self.play_at(T.word(k, "20"), LaggedStart(*[FadeOut(m, scale=0.6) for m in order], lag_ratio=0.012),
                      run_time=1.6, what="99 go", sfx="ding", sfx_when="end")
         self.drop(*gone)

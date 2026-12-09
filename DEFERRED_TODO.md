@@ -3,6 +3,10 @@
 Topics cut from current work so they do not get lost. Newest at the top.
 
 ## Shorts and analytics, 2026-12-09: left open
+- Manim freeze check (learning 2026-12-09-1956): fear_two_roads, hypnic_jerk, mem_crash_word, mem_fair_share and
+  sleep_paralysis swap in new submobjects inside updaters, the pattern that froze noise_cancelling's minibus. Their
+  previews show holds of 2.5-3.8 s (freezedetect); check whether something should move there, and switch to `become()`
+  (`sync_parts` in scenes/noise_cancelling.py) where it should.
 - kids_tv wording, asked but not answered: U-gg (how «Քոքոմելոն» and «Սեզամ Սթրիթ» are spelled and spoken),
   «ինքնատիրապետում», «կպչել»; Claude's own «շեղելու ուշադրությունը» in the control beat. The video is published, so
   this matters for later Shorts that use the same words.

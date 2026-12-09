@@ -7,7 +7,7 @@
  },
  {
   "key": "wave",
-  "text": "Ձայնն օդի ճնշման ալիք է։ Ինքնաթիռի շարժիչն օդը մերթ սեղմում է, մերթ նոսրացնում, և այդ ալիքները հասնում են քո թմբկաթաղանթին ու նրան առաջ ու հետ են շարժում։ Այդ շարժումն էլ լսում ես որպես ձայն։",
+  "text": "Ձայնն օդի ճնշման ալիք է։ Ինքնաթիռի շարժիչն օդը սեղմում է ու նոսրացնում, նորից ու նորից, և այդ ալիքները հասնում են քո թմբկաթաղանթին ու նրան առաջ ու հետ են շարժում։ Այդ շարժումն էլ լսում ես որպես ձայն։",
   "visual": "Push-in to the passenger's ear (whoosh): a wide band of air drawn as rows of small dots ends at an eardrum (a thin membrane in an ear canal) on the right. Dots crowd together and spread apart in bands that travel right (a longitudinal wave); the pink pressure curve is drawn above the band, peaks over the crowded bands. Labels on their words: 'սեղմում' over a crowded band, 'նոսրացում' over a sparse one, 'թմբկաթաղանթ' at the membrane. The membrane bulges in and out in step with the wave."
  },
  {
@@ -24,19 +24,19 @@
  },
  {
   "key": "precision",
-  "text": "Բայց ամեն ինչ կախված է ճշգրտությունից։ Եթե շրջված ալիքը մի փոքր ուշանա կամ աղմուկին հանդիպի մի քիչ այլ տեղում, աղմուկի մի մասը կմնա։ Ցածր դղրդյունի ալիքները երկար են՝ մետրերով, և 1 սանտիմետր սխալը նրանց համար չնչին է։ Իսկ բարձր ձայների ալիքները սանտիմետրերով են, և նույն սխալից աղմուկի զգալի մասը մնում է։",
-  "visual": "The showcase, computed (tag 'մոդելավորում'). One panel: pink wave, teal wave and their ink sum; on 'ուշանա' the teal slides a little to the right and the ink sum grows from flat into a small wave. Then the panel splits into two: top 'ցածր դղրդյուն' with about one wavelength across ('343 մ/վ ÷ 100 Հց = մոտ 3,4 մ'), bottom 'բարձր ձայն' with one wavelength across ('343 մ/վ ÷ 3000 Հց = մոտ 11 սմ'). A bracket '1 սմ' is drawn to scale in each: a hairline on top, a fat bracket below. The teal waves shift by exactly that 1 cm: top sum stays almost flat, chip 'մնացած ալիքի բարձրությունը՝ 2%' (ding); bottom sum grows to about half height, chip 'մնացած ալիքի բարձրությունը՝ 54%' (ding)."
+  "text": "Բայց ամեն ինչ կախված է ճշգրտությունից։ Եթե շրջված ալիքը մի փոքր ուշանա կամ աղմուկին հանդիպի մի քիչ այլ տեղում, աղմուկի մի մասը կմնա։ Դղրդյունը ցածր հաճախության ձայն է՝ օդը տատանվում է դանդաղ, և նրա ալիքները երկար են՝ մետրերով։ 1 սանտիմետր սխալը նրանց համար չնչին է։ Իսկ բարձր հաճախության ձայների ալիքները սանտիմետրերով են, և նույն սխալից աղմուկի զգալի մասը մնում է։",
+  "visual": "The showcase, computed (tag 'մոդելավորում'). One panel: pink wave, teal wave and their ink sum; on 'ուշանա' the teal slides a little to the right and the ink sum grows from flat into a small wave. Then the panel splits into two: top 'ցածր հաճախություն' with about one wavelength across ('343 մ/վ ÷ 100 Հց = մոտ 3,4 մ'), bottom 'բարձր հաճախություն' with one wavelength across ('343 մ/վ ÷ 3000 Հց = մոտ 11 սմ'). A bracket '1 սմ' is drawn to scale in each: a hairline on top, a fat bracket below. The teal waves shift by exactly that 1 cm: top sum stays almost flat, chip 'մնացած ալիքի բարձրությունը՝ 2%' (ding); bottom sum grows to about half height, chip 'մնացած ալիքի բարձրությունը՝ 54%' (ding)."
  },
  {
   "key": "minibus",
-  "screen": "ցածրի դեմ՝ էլեկտրոնիկա, բարձրի դեմ՝ բարձիկ",
-  "text": "Դրա համար էլ երևանյան մարշրուտկայում ականջակալը շարժիչի դղրդյունը լավ է մարում, իսկ ուղևորների զրույցն ու վարորդի ռադիոն ավելի շատ են անցնում։ Խոսքն արագ է փոխվում և շատ բարձր ձայներ ունի։ Բարձր ձայների դեմ ականջակալն ուրիշ զենք ունի՝ փափուկ բարձիկները, որոնք ուղղակի փակում են ձայնի ճանապարհը։ Ցածրի դեմ՝ էլեկտրոնիկան, բարձրի դեմ՝ բարձիկը։",
+  "screen": "ցածր հաճախությունների դեմ՝ էլեկտրոնիկա, բարձրերի դեմ՝ բարձիկ",
+  "text": "Դրա համար էլ երևանյան մարշրուտկայում ականջակալը շարժիչի դղրդյունը լավ է մարում, իսկ ուղևորների զրույցն ու վարորդի ռադիոն ավելի շատ են թափանցում։ Խոսքն արագ է փոխվում, և նրանում շատ են բարձր հաճախության ձայները։ Դրանց դեմ ականջակալն ուրիշ զենք ունի՝ փափուկ բարձիկները, որոնք ուղղակի փակում են ձայնի ճանապարհը։ Ցածր հաճախությունների դեմ՝ էլեկտրոնիկան, բարձրերի դեմ՝ բարձիկը։",
   "visual": "A drawn Yerevan minibus (side view, windows) with the passenger and headphones inside, two chatting passengers and a driver with a small radio. Long slow pink waves come from the engine at the front and fade before the passenger's head; short fast pink squiggles from the chat bubbles and the radio's notes reach the head smaller but still there. On 'բարձիկները' close-up of the cup: short squiggles bounce off the cushion, a long wave goes through the cushion and is met by teal. The screen line at the end, with 'էլեկտրոնիկա' in teal and 'բարձիկ' on the cushion's colour."
  },
  {
   "key": "real",
   "screen_small": "Byun et al., 2026",
-  "text": "Իսկ կատարյալ լռություն լինո՞ւմ է։ Ոչ։ Մի հետազոտությունում վաճառվող երկու մոդել աղմուկը թուլացրին մինչև 20 դեցիբելով, ամենից շատ՝ ցածր ձայներում։ Դա շատ է՝ ձայնի հզորությունը մինչև 100 անգամ պակաս, բայց զրո չէ։",
+  "text": "Իսկ կատարյալ լռություն լինո՞ւմ է։ Ոչ։ Մի հետազոտությունում վաճառվող երկու մոդել աղմուկը թուլացրին մինչև 20 դեցիբելով, ամենից շատ՝ ցածր հաճախություններում։ Դա շատ է՝ ձայնի հզորությունը մինչև 100 անգամ պակաս, բայց զրո չէ։",
   "visual": "Two headphones on a test head (schematic). A grid of 100 pink squares (the noise power); on '20 դեցիբելով' 99 of them fade away, one stays (ding); calculation on screen '20 դԲ = 10 դԲ + 10 դԲ' / '10 × 10 = 100 անգամ'. On 'զրո չէ' the last square pulses. Source line at the top."
  },
  {

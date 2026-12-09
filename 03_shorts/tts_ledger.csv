@@ -573,3 +573,7 @@ datetime,model,voice,chars,tokens_in,tokens_audio,audio_s,usd_est,out
 2026-12-09T18:50:43,gemini-3.8-flash-tts,Sadaltager,206,120,388,15.5,0.00355,real.wav
 2026-12-09T18:50:47,gemini-3.8-flash-tts,Sadaltager,114,60,204,8.2,0.00187,takeaway.wav
 2026-12-09T19:23:20,gemini-3.8-flash-tts,Sadaltager,210,121,367,14.7,0.00336,real.wav
+2026-12-09T19:49:10,gemini-3.8-flash-tts,Sadaltager,199,114,348,13.9,0.00319,wave.wav
+2026-12-09T19:49:18,gemini-3.8-flash-tts,Sadaltager,365,208,679,27.2,0.00622,precision.wav
+2026-12-09T19:49:25,gemini-3.8-flash-tts,Sadaltager,372,205,590,23.6,0.00541,minibus.wav
+2026-12-09T19:49:31,gemini-3.8-flash-tts,Sadaltager,219,123,384,15.3,0.00352,real.wav

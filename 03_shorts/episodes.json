@@ -560,8 +560,8 @@
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 8,
-  "planned_s": 133,
-  "script_sha": "4af498d5babb",
+  "planned_s": 141,
+  "script_sha": "d4fb55bddc1b",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
