@@ -34,6 +34,7 @@ import argparse
 import html
 import json
 import re
+import statistics
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -180,6 +181,7 @@ LABEL_OVERRIDES = {
     "idiot_brain_ep1": "Webinar 1: body control (Long)",
     "motion_sickness": "Carsickness (Short)",
 }
+HIDDEN = {"idiot_brain_ep1"}   # collected (the Shorts' long-video link reads it) but not shown (Hayk, 2026-12-09)
 GROWTH_WINDOW_H = 6       # growth speed: views gained since the newest point at least this many hours older
 PLATEAU_PER_H = 0.5       # under this many views an hour (or under 5% of the average since posting): plateaued
 BASELINE_MIN_HOURS = 3    # changes are shown against the newest snapshot at least this much older than the last one
@@ -228,7 +230,8 @@ def report():
         ts = [parse_time(e["posted_at"]) for e in row.values() if e.get("posted_at")]
         return min(ts) if ts else now
 
-    keys = sorted(last["videos"], key=lambda k: first_posted(last["videos"][k]), reverse=True)   # newest first
+    keys = sorted((k for k in last["videos"] if k not in HIDDEN), key=lambda k: first_posted(last["videos"][k]),
+                  reverse=True)   # newest first
     label = {k: short_label(k) for k in keys}
 
     def views(k, p, s=last):
@@ -276,7 +279,23 @@ def report():
         tiles.append(tile(NAMES[p], COLOURS[p], f"{sum(views(k, q) for k, q in got):,}",
                           sum(d for d in dd if d is not None) if base else None, foot))
 
-    # ---- the videos table: one row per video, one column per platform
+    # ---- the videos table: one row per video, one column per platform, each column heat-scaled around its median
+    colvals = {p: [views(k, p) for k in keys if views(k, p) is not None] for p in PLATFORMS}
+    colvals["all"] = [sum(views(k, p) or 0 for p in PLATFORMS) for k in keys]
+
+    def heat(v, vals):
+        """Diverging background: green above the column's median, red below, white at it; alpha at most 0.4."""
+        if v is None or len(vals) < 2:
+            return ""
+        med, lo, hi = statistics.median(vals), min(vals), max(vals)
+        if v > med and hi > med:
+            rgb, a = "10,125,50", 0.4 * (v - med) / (hi - med)
+        elif v < med and med > lo:
+            rgb, a = "217,0,18", 0.4 * (med - v) / (med - lo)
+        else:
+            return ""
+        return f' style="background:rgba({rgb},{a:.2f})"'
+
     def vcell(k, p):
         e = last["videos"][k].get(p)
         if not e:
@@ -287,7 +306,7 @@ def report():
         num = (f'<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{v:,}</a>' if v is not None
                else f'<a class="q" href="{html.escape(e["url"])}" target="_blank" rel="noopener">?</a>')
         likes = "" if e.get("likes") is None else f'<div class="sub">{e["likes"]} like{"" if e["likes"] == 1 else "s"}</div>'
-        return f'<td class="n" title="{html.escape(tip)}">{num} {dspan(delta(k, p))}{likes}</td>'
+        return f'<td class="n" title="{html.escape(tip)}"{heat(v, colvals[p])}>{num} {dspan(delta(k, p))}{likes}</td>'
 
     rows = []
     for k in keys:
@@ -300,11 +319,13 @@ def report():
         rows.append(f'<tr><td><b>{html.escape(name)}</b> <span class="badge {kind.lower()}">{kind}</span>'
                     f'<div class="sub">posted {local(t0)} · {age((now - t0).total_seconds() / 3600)}</div></td>'
                     + "".join(vcell(k, p) for p in PLATFORMS)
-                    + f'<td class="n tot">{tot:,} {dspan(sum(tot_d) if tot_d else None)}</td></tr>')
+                    + f'<td class="n tot"{heat(tot, colvals["all"])}>{tot:,} {dspan(sum(tot_d) if tot_d else None)}</td></tr>')
     cols = '<colgroup><col style="width:30%">' + '<col style="width:13%">' * 4 + '<col style="width:18%"></colgroup>'
     heads = "".join(f'<th class="n"><span class="dot" style="background:{COLOURS[p]}"></span>{NAMES[p]}</th>' for p in PLATFORMS)
     videos_table = (f'<table class="vt">{cols}<tr><th>Video</th>{heads}<th class="n">All platforms</th></tr>{"".join(rows)}</table>'
-                    f'<p class="note">Newest first. Green = views gained {since or "(no older snapshot yet)"}. Click a number to open the post; '
+                    f'<p class="note">Newest first. Cell colour compares each post with its column: green above the median '
+                    f'of that column, red below it, white at it. The small pill = views gained {since or "(no older snapshot yet)"}. '
+                    f'Click a number to open the post; '
                     f'hover it for comments, saves, shares and where the number came from. ? = not measured.</p>')
 
     figs, first = [], True
