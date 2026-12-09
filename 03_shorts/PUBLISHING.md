@@ -38,7 +38,12 @@ sits in a business portfolio). Token from the Graph API Explorer through the Fac
 "current Pages only" with only «Ուղեղ Ամպրոպ» (1558681767321520) ticked, not the old «Ուղեղամպրոպ» Page or the
 faculty Page; the one business; Instagram @ugheghamprop (17841456636077115). The Access Token Debugger's "Extend"
 gave a long-lived user token (until 2027-02-03), and `/me/accounts` the Page token: type PAGE, **never expires**,
-data access until 2027-03-05 (it may stop working then; `check` will show it). `META_PAGE_ID`, `META_PAGE_TOKEN`,
+data access until 2027-03-05 (it may stop working then; `check` will show it). **2026-12-09:** `instagram_manage_insights`
+added (app dashboard > Use cases > "Manage messaging & content on Instagram" > Customize > Add: "Ready for testing",
+Standard Access) and a new token made the same way (Explorer > Generate, same Page / business / Instagram picks;
+the Debugger's Extend asked for the password again): user token "expires never", Page token never expires;
+saved with `tools/non_essential/swap_meta_token.py`, which checks scopes, `/me/accounts` and one insights call first. Careful: the Debugger's
+"Debug" button puts the token into the page URL. `META_PAGE_ID`, `META_PAGE_TOKEN`,
 `META_IG_USER_ID` are in `api_keys.env`; `publish.py check`: "Meta Page token OK", "Instagram account OK:
 @ugheghamprop". **Live since 2026-12-05 19:43 CET** (Q52): in Development mode, posts an app makes are visible only
 to people with a role on the app (Meta docs), and Live needed only a privacy policy URL:
@@ -343,12 +348,14 @@ tested on 2026-12-04 (DECISIONS #30, option C).
 Hayk: "check analytics of the videos on the 4 platforms ... create a template page which ull use to answer to this
 question with plots ... make it reusable". The steps, every time:
 
-1. YouTube, Facebook and TikTok need nothing by hand (since 2026-12-09, DECISIONS #50): `collect` reads YouTube and
-   Facebook from the APIs and each TikTok video's public page over plain HTTP (no login, no browser; the page embeds
-   views, likes, comments, saves and shares as JSON). If TikTok changes the page, `collect` stops with an error
-   instead of writing 0; then read the numbers by hand (profile grid `[data-e2e="video-views"]`, video page
-   `like-count`, `comment-count`, `favorite-count`, `share-count`) and pass them with `--manual`.
-   Only Instagram views are still read by hand, until the token has `instagram_manage_insights`:
+1. Nothing is read by hand any more (since 2026-12-09, DECISIONS #50 and #51): `python tools/analytics_report.py
+   collect` reads YouTube and Facebook from the APIs, Instagram from the Graph API's media insights (views, saves,
+   shares, average watch time) and each TikTok video's public page over plain HTTP (no login, no browser; the page
+   embeds views, likes, comments, saves and shares as JSON). Everything goes into `analytics/snapshots/<time>.json`
+   (the record, committed). If a source stops answering, `collect` stops with an error instead of writing 0; then
+   read that platform by hand and pass it with `--manual` (step 2). TikTok by hand: profile grid
+   `[data-e2e="video-views"]`, video page `like-count`, `comment-count`, `favorite-count`, `share-count`.
+   Instagram by hand, only if the API fails:
    - Instagram: **never with Playwright.** The account was locked ("Confirm you're human", email at 01:22 on 6 Dec)
      about 25 minutes after the first automated read of its Reels grid, in a Playwright browser logged in as the
      channel. Not proven as the cause (the account was a day old and had posted twice through the API), but a second
@@ -359,17 +366,17 @@ question with plots ... make it reusable". The steps, every time:
      where each thumbnail link (`a[href*="/reel/"]`) carries the view count as its text; no scrolling while every
      reel fits on screen, no clicking through reels, no repeated reads in one session. The reel viewer itself
      (`/reel/<id>/`) shows likes but no views. Seen on 8 Dec: Instagram labels the survivorship reel «AI content».
-2. Put them in `03_shorts/analytics/manual_<YYYY-MM-DD-HHMM>.json` (`{"<short>": {"instagram": {"views": ..}}}`),
-   then `python tools/analytics_report.py collect --manual <that file>` (without `--manual` the Instagram views stay
-   empty and everything else is still read); everything goes into `analytics/snapshots/<time>.json` (the record,
-   committed).
+2. Only when step 1 could not read a platform: put its numbers in `03_shorts/analytics/manual_<YYYY-MM-DD-HHMM>.json`
+   (`{"<short>": {"<platform>": {"views": ..}}}`), then `collect --manual <that file>` (the file's numbers override
+   the automatic ones; `--skip PLATFORM=REASON` leaves out a platform that cannot be reached).
 3. `python tools/analytics_report.py report`, open `analytics/report.html` with html-review: per-platform tiles with
    the change since the last snapshot at least 3 h older, a row per video (newest first, numbers link to the posts),
    views per video stacked by platform, growth since posting (one panel per video), likes per 100 views (posts with
    50+ views), the full table.
 
-Not measured yet: Instagram views (needs `instagram_manage_insights`), YouTube watch time and retention (needs the
-`yt-analytics.readonly` scope), Facebook watch time (`read_insights`), TikTok watch time (only in TikTok Studio).
+Not measured yet: YouTube watch time and retention (needs the `yt-analytics.readonly` scope), Facebook watch time
+(`read_insights`), TikTok watch time (only in TikTok Studio). Instagram reach and total watch time are offered by the
+API but not stored.
 
 ## Money and links (research, 2026-11-27)
 

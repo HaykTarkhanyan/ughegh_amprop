@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 51. Instagram numbers come from the Graph API's media insights: `instagram_manage_insights` added to the Meta app and token
+
+- **Date / status:** 2026-12-09, active (Instagram is no longer read by hand; with #50 every platform is automatic)
+- **Decision:** The Meta app's Instagram use case gets `instagram_manage_insights` (Standard Access, "Ready for testing", no App Review), and `META_PAGE_TOKEN` is a new Page token that carries it. `analytics_report.py collect` reads each reel's `views`, `saved`, `shares` and `ig_reels_avg_watch_time` from `/{media-id}/insights`; likes and comments still come from the media list.
+- **Why:** Hayk asked for code that reads the view counts "so we dont worry about staff", then "You click, I guide" (Q1), then "you do with pw": Claude added the permission in the app dashboard and made the token in the Playwright browser (already logged in as Hayk's personal profile, the app's admin); the Debugger's Extend asked for the password again (pasted from key_info). Before the swap the API refused insights with "(#10) Application does not have permission for this action". After it: all 4 reels answered (carsickness 131 views, 20.3 s average watch; survivorship 156; zero-knowledge 128 and 132). Meta's docs: Standard Access covers people with a role on the app. Reading the profile's Reels grid by hand or in a browser was the alternative, and an automated read of that grid came about 25 minutes before the account lock of 6 Dec.
+- **Alternatives rejected:** reading the Reels grid in Playwright (lock risk, PUBLISHING.md); Hayk reading views in the app (a manual step every time); App Review for Advanced Access (only needed for accounts without a role on the app).
+- **What would change this:** the token losing access (data access ends 2027-03-05; `publish.py check` shows it; `tools/non_essential/swap_meta_token.py` installs a new one); Meta renaming or dropping `views` or `ig_reels_avg_watch_time` (then `collect` stops with the Graph error).
+
 ## 50. TikTok counts are read from the public video page over plain HTTP, not by hand in a browser
 
 - **Date / status:** 2026-12-09, active

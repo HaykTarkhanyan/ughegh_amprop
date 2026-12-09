@@ -7,14 +7,13 @@ collect  Reads every <short>/published.json and saves analytics/snapshots/<YYYY-
          is derived from the snapshots and can be rebuilt any time):
            YouTube    views, likes, comments        YouTube Data API (publish.py's token)
            Facebook   views, likes, comments        Graph API, the reel or video id from the URL (publish.py's Page token)
-           Instagram  likes, comments               Graph API; views are not given without the instagram_manage_insights
-                                                    permission, so they come from --manual (the profile's Reels grid)
+           Instagram  views, likes, comments,       Graph API: media list + media insights (instagram_manage_insights,
+                      saves, shares, avg watch      added to the token on 9 Dec 2026, DECISIONS #51)
            TikTok     views, likes, comments,       the public video page over plain HTTP, no login, no browser: it embeds
                       saves, shares                 the counts as JSON (__UNIVERSAL_DATA_FOR_REHYDRATION__; DECISIONS #50)
          --manual FILE: {"<short>": {"<platform>": {"views": 82, "likes": 3, "comments": 0, "saves": 1}}} for numbers
-         typed in by hand; they override the automatic ones. Now only Instagram views need it (Hayk reads them in the
-         app, or one light load of the Reels grid, PUBLISHING.md "Analytics"), until the token has
-         instagram_manage_insights.
+         typed in by hand; they override the automatic ones. Nothing needs it any more; it is kept for an API that
+         stops answering (then read the page by hand, PUBLISHING.md "Analytics").
          --skip PLATFORM=REASON (repeatable): leave out a platform whose API or page cannot be reached; the snapshot
          keeps its entries with no numbers and the reason (added 2026-12-06: the Instagram account was held at a
          "confirm you're human" check and the Graph API no longer found it).
@@ -148,7 +147,12 @@ def collect(manual_path, skip):
                 m = ig_by_code.get(code)
                 if m is None:
                     raise SystemExit(f"{key}: Instagram reel {code} not in the account's media list")
-                e.update(likes=m.get("like_count"), comments=m.get("comments_count"), source="Graph API")
+                ins = P.graph("GET", f"{P.GRAPH}/{m['id']}/insights",
+                              params={"metric": "views,saved,shares,ig_reels_avg_watch_time", "access_token": token})
+                iv = {x["name"]: x["values"][0]["value"] for x in ins["data"]}
+                e.update(views=iv["views"], likes=m.get("like_count"), comments=m.get("comments_count"), saves=iv["saved"],
+                         shares=iv["shares"], avg_watch_s=round(iv["ig_reels_avg_watch_time"] / 1000, 1),
+                         source="Graph API (insights)")
             elif p == "tiktok":
                 e.update(tiktok_stats(info["url"]), source="TikTok public page (HTTP, no login)")
                 time.sleep(1)  # a pause between page loads, so a handful of videos never looks like a burst
@@ -275,7 +279,8 @@ def report():
         e = last["videos"][k].get(p)
         if not e:
             return '<td class="n na">not posted</td>'
-        tip = ", ".join(f"{m} {e[m]:,}" for m in METRICS if e.get(m) is not None) + f" · {e.get('source', '')}"
+        tip = (", ".join(f"{m} {e[m]:,}" for m in METRICS if e.get(m) is not None)
+               + (f", average watch {e['avg_watch_s']} s" if e.get("avg_watch_s") is not None else "") + f" · {e.get('source', '')}")
         v = e.get("views")
         num = (f'<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{v:,}</a>' if v is not None
                else f'<a class="q" href="{html.escape(e["url"])}" target="_blank" rel="noopener">?</a>')
@@ -318,7 +323,7 @@ def report():
                      yaxis=dict(autorange="reversed", automargin=True), xaxis=dict(title="views", range=[0, max(totals) * 1.14]),
                      uniformtext=dict(minsize=10, mode="hide"), legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, traceorder="normal"))
     figs.append(("views", "Views per video", fig_html(f1, first),
-                 "Each bar is one video, split by platform; the bold number is the total. Instagram is missing until its views are measured."))
+                 "Each bar is one video, split by platform; the bold number is the total."))
     first = False
 
     # ---- 2. growth since posting: one small panel per video
@@ -397,10 +402,12 @@ def report():
             if not e:
                 continue
             nums = "".join(f"<td class=n>{'-' if e.get(m) is None else f'{e[m]:,}'}</td>" for m in METRICS)
+            aw = e.get("avg_watch_s")
+            nums += f"<td class=n>{'-' if aw is None else f'{aw} s'}</td>"
             posted = local(parse_time(e["posted_at"])) if e.get("posted_at") else "-"
             raw.append(f'<tr><td>{html.escape(label[k])}</td><td><a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{NAMES[p]}</a></td>'
                        f'{nums}<td>{posted}</td><td class="src">{html.escape(e.get("source", ""))}</td></tr>')
-    rcols = '<colgroup><col style="width:24%"><col style="width:9%">' + '<col style="width:7%">' * len(METRICS) + '<col style="width:11%"><col></colgroup>'
+    rcols = '<colgroup><col style="width:22%"><col style="width:9%">' + '<col style="width:7%">' * (len(METRICS) + 1) + '<col style="width:11%"><col></colgroup>'
     missing = [f"{label[k]} on {NAMES[p]}" + (f" ({e['unavailable']})" if e.get("unavailable") else "")
                for k in keys for p, e in last["videos"][k].items() if e.get("views") is None]
 
@@ -408,10 +415,10 @@ def report():
                 ("videos", "Every video", videos_table)]
     sections += [(i, t, body + f'<p class="note">{note}</p>') for i, t, body, note in figs]
     sections.append(("table", "All numbers", f'<table class="raw">{rcols}<tr><th>Video</th><th>Platform</th>'
-                     f'{"".join(f"<th class=n>{m}</th>" for m in METRICS)}<th>Posted</th><th>Source</th></tr>{"".join(raw)}</table>'))
+                     f'{"".join(f"<th class=n>{m}</th>" for m in METRICS)}<th class=n>avg watch</th><th>Posted</th><th>Source</th></tr>{"".join(raw)}</table>'))
     sections.append(("missing", "Not measured yet", f"""<ul>
       <li>{'Views missing for: ' + ', '.join(missing) if missing else 'Every post has a view count.'}</li>
-      <li>Instagram views and reach, watch time: need the <code>instagram_manage_insights</code> permission on the Meta app (until then typed in with <code>--manual</code>).</li>
+      <li>Instagram reach and total watch time: the API gives them too (not stored yet); average watch time is in the table.</li>
       <li>YouTube watch time, average view duration, retention, traffic sources: need the YouTube Analytics API scope (<code>yt-analytics.readonly</code>), one re-consent in the browser.</li>
       <li>TikTok watch time and traffic sources: only in TikTok Studio (the public page gives views, likes, comments, saves and shares).</li>
       <li>Facebook watch time: needs <code>read_insights</code> on the Meta app.</li>
