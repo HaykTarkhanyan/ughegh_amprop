@@ -11,6 +11,7 @@ done = [
   "Instagram: Q1 'You click, I guide', then 'you do with pw'. In Playwright: added instagram_manage_insights to the app's Instagram use case (Ready for testing, Standard Access), new token via Explorer (same Page/business/IG picks), extended in the Debugger (password re-entry pasted from key_info), swapped with tools/non_essential/swap_meta_token.py after checks; publish.py check still passes - DECISIONS #51",
   "collect now reads Instagram views, saves, shares, average watch time; snapshot 2026-12-09-0807 has views for every post on every platform (IG: carsickness 131 / 20.3 s avg watch, survivorship 156, zero-knowledge 128 and 132)",
   "Side finding: the survivorship Facebook Reel re-posted by hand on 7 Dec is at 269 views vs 4 in ~20 h for the deleted API copy",
+  "Hayk: 'update and improve and open the tab that we have for planning videos': tracker views now from the newest analytics snapshot (typed-in views and the YouTube-only refresh removed), Refresh views runs collect + report (~15 s measured), /analytics serves the page; summary strip (stage counts, last out, next in plan, total views), search, Short/Long filter, narrow empty columns, release order numbers only unreleased videos, not-in-plan grouped by stage; plan_board.json: survivorship out of the release order, finished next step cleared - DECISIONS #52",
 ]
 pending = [
   "The short-lived user token from the Debugger was printed in this session's tool output (the Debug button put it in the URL); it expires at 10:00 on 9 Dec. Long-lived and Page tokens were not exposed",
@@ -28,7 +29,11 @@ files = [
   "03_shorts/analytics/snapshots/2026-12-09-0735.json",
   "03_shorts/analytics/snapshots/2026-12-09-0807.json",
   "DECISIONS.md",
+  "03_shorts/tools/tracker.py",
+  "03_shorts/tools/tracker_ui.html",
+  "03_shorts/plan_board.json",
+  "03_shorts/analytics/snapshots/2026-12-09-0824.json",
   "_learnings/2026-12-09-0810_token_debugger_puts_token_in_url.md",
 ]
-commits = ["52558de TikTok automatic + webinar id fix (#50)", "1883c50 analytics page redesign", "685c663 Instagram insights (#51)"]
+commits = ["52558de TikTok automatic + webinar id fix (#50)", "1883c50 analytics page redesign", "685c663 Instagram insights (#51)", "51239fb tracker (#52)"]
 notes = "DECISIONS.md carries another session's uncommitted entries #16-#18; only #50 and #51 were staged (index built from HEAD + the new entry). 53 Playwright artifacts deleted by exact name (15 held tokens). The old api_keys.env is kept as api_keys.env.bak_20261209-0805 in 00_notes/.secrets."
