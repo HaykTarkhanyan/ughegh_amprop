@@ -87,5 +87,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="MemFaceName" component={ManimShort} durationInFrames={MANIM_SHORTS.mem_face_name.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "mem_face_name" as const }} />
     <Composition id="MemFairShare" component={ManimShort} durationInFrames={MANIM_SHORTS.mem_fair_share.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "mem_fair_share" as const }} />
     <Composition id="MemCrashWord" component={ManimShort} durationInFrames={MANIM_SHORTS.mem_crash_word.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "mem_crash_word" as const }} />
+    <Composition id="KidsTv" component={ManimShort} durationInFrames={MANIM_SHORTS.kids_tv.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "kids_tv" as const }} />
   </>
 );

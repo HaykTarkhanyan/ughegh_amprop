@@ -13,8 +13,7 @@
   {
     "key": "features",
     "text": "Այսպիսի շոուներում այդ ամենը շատ է՝ վառ գույներ, մեծ դեմքեր ու աչքեր, պարզ երաժշտություն, անընդհատ շարժում և շատ հաճախակի կադրափոխություն։ Ուղեղը նոր ազդանշան է ստանում գրեթե անընդհատ։",
-    "visual": "A generic drawn kids-show frame (not a copy of any show): bright blocks of colour, a big-eyed face, bouncing notes; the alert icon fires again and again on a timeline.",
-    "pause_after": 1.5
+    "visual": "A generic drawn kids-show frame (not a copy of any show): bright blocks of colour, a big-eyed face, bouncing notes; the alert icon fires again and again on a timeline."
   },
   {
     "key": "repetition",
@@ -25,8 +24,7 @@
     "key": "not_hypnosis",
     "text": "Բայց երեխաները հիպնոսացված չեն։ Մի փորձում «Սեզամ Սթրիթ» հաղորդման խոսքը դարձնում էին անհասկանալի, և նախադպրոցականները շատ ավելի քիչ էին նայում էկրանին։ Նրանց ուշադրությունը կախված էր նրանից, թե որքան են հասկանում։",
     "screen_small": "Anderson et al., 1981: նախադպրոցականներ",
-    "visual": "Two TVs: normal speech -> a child watching; the same picture with garbled speech -> the child looks away to a toy. An 'ուշադրություն' bar drops.",
-    "pause_after": 1.5
+    "visual": "Two TVs: normal speech -> a child watching; the same picture with garbled speech -> the child looks away to a toy. An 'ուշադրություն' bar drops."
   },
   {
     "key": "combo",
@@ -37,8 +35,7 @@
     "key": "study",
     "text": "Արդյո՞ք արագ մուլտֆիլմները վնասում են։ Մի փորձում չորս տարեկան 60 երեխայից մի խումբը 9 րոպե դիտեց արագ մուլտֆիլմ, մյուսը՝ դանդաղ, երրորդը նկարեց։ Արագ մուլտֆիլմից անմիջապես հետո երեխաներն ավելի վատ կատարեցին ուշադրության և ինքնատիրապետման առաջադրանքները։",
     "screen_small": "Lillard & Peterson, Pediatrics, 2011",
-    "visual": "Three groups of 20 dots: 'արագ մուլտ', 'դանդաղ մուլտ', 'նկարում են'; a test bar per group, the fast group lower. A small note: scene every 11 s vs every 34 s.",
-    "pause_after": 2
+    "visual": "Three groups of 20 dots: 'արագ մուլտ', 'դանդաղ մուլտ', 'նկարում են'; a test bar per group, the fast group lower. A small note: scene every 11 s vs every 34 s."
   },
   {
     "key": "caveat",
@@ -50,14 +47,12 @@
     "key": "guidelines",
     "text": "Առողջապահության համաշխարհային կազմակերպությունը խորհուրդ է տալիս, որ մինչև 2 տարեկան երեխաներն ընդհանրապես էկրանի առաջ նստած ժամանակ չանցկացնեն, իսկ 2-ից 4 տարեկանները՝ օրական առավելագույնը 1 ժամ, և որքան քիչ, այնքան լավ։ Թեև որոշ մասնագետներ ասում են, որ բովանդակությունն ու համատեքստն ավելի կարևոր են, քան րոպեները։",
     "screen_small": "WHO, 2019",
-    "visual": "An age line 0-2-4: under 0-2 a crossed screen with a chair ('նստած էկրան՝ ոչ'), under 2-4 '≤ 1 ժամ, քիչը՝ ավելի լավ'; source line 'WHO, 2019'. Then a balance 'րոպեներ' vs 'ինչ և ինչպես', labelled as other experts' view.",
-    "pause_after": 1.5
+    "visual": "An age line 0-2-4: under 0-2 a crossed screen with a chair ('նստած էկրան՝ ոչ'), under 2-4 '≤ 1 ժամ, քիչը՝ ավելի լավ'; source line 'WHO, 2019'. Then a balance 'րոպեներ' vs 'ինչ և ինչպես', labelled as other experts' view."
   },
   {
     "key": "tips",
     "text": "Ի՞նչ անել։ Ընտրել ավելի դանդաղ, պատմություն ունեցող շոուներ, անջատել հաջորդ տեսանյութի ավտոմատ միացումը և, եթե կարող ես, դիտել երեխայի հետ ու խոսել այն մասին, ինչ տեսնում է։",
-    "visual": "Three quick cards: a slower story show, an 'autoplay' toggle switching off, a parent and a child pointing at the screen together.",
-    "pause_after": 1.5
+    "visual": "Three quick cards: a slower story show, an 'autoplay' toggle switching off, a parent and a child pointing at the screen together."
   },
   {
     "key": "takeaway",

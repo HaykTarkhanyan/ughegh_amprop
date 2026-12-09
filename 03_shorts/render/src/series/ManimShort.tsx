@@ -27,6 +27,7 @@ import MEM_DOORWAY from "../data/mem_doorway.json";
 import MEM_FACE_NAME from "../data/mem_face_name.json";
 import MEM_FAIR_SHARE from "../data/mem_fair_share.json";
 import MEM_CRASH_WORD from "../data/mem_crash_word.json";
+import KIDS_TV from "../data/kids_tv.json";
 import MANIM_SFX from "../data/manim_sfx.json";
 import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "./captions";
@@ -64,6 +65,7 @@ export const MANIM_SHORTS = {
   mem_face_name: make(MEM_FACE_NAME, "mem_face_name"),
   mem_fair_share: make(MEM_FAIR_SHARE, "mem_fair_share"),
   mem_crash_word: make(MEM_CRASH_WORD, "mem_crash_word"),
+  kids_tv: make(KIDS_TV, "kids_tv"),
 };
 export type ManimShortId = keyof typeof MANIM_SHORTS;
 
