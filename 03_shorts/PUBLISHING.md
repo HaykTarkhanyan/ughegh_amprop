@@ -316,8 +316,9 @@ better codec for 1080p viewers too; `--scale` on the VM, about twice the render 
 tested on 2026-12-04 (DECISIONS #30, option C).
 3. A TikTok hand-off folder per video (file, caption, AI-label note) for Hayk's upload in TikTok Studio (Q34). The
    Playwright co-pilot is no longer planned for TikTok; the YouTube "Related video" field stays a manual Studio step.
-   When his turn comes (Instagram and TikTok), open that folder in Explorer and put `caption.txt` on the clipboard,
-   unasked (CONVENTIONS, Hayk 2026-12-09).
+   When his turn comes (Instagram and TikTok), open the two upload pages in his normal browser
+   (https://www.tiktok.com/tiktokstudio/upload , https://www.instagram.com/), that folder in Explorer, and put
+   `caption.txt` on the clipboard, unasked (CONVENTIONS, Hayk 2026-12-09).
 4. Per video: Armenian caption, hashtags, the link to the long video for the Shorts, the photo credits
    (`<short>/assets/credits.txt`), chosen from one metadata file per episode.
 5. Apply for the TikTok Content Posting API audit (and the YouTube API audit) once the accounts are live.

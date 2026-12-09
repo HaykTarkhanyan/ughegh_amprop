@@ -57,9 +57,10 @@ Recurring choices, written down once they have been made twice.
 
 - "How are the videos doing?" is answered with `tools/analytics_report.py` (collect, then report) and its page,
   following PUBLISHING.md "Analytics"; never with numbers typed into the reply alone.
-- When it is Hayk's turn to upload (Instagram, TikTok), open the hand-off folder (`render/out/handoff/<short>/tiktok/`)
-  in Explorer and put the caption on the clipboard (`caption.txt`; Instagram's text is the same), read it back to
-  check, then tell him. Without being asked (Hayk, 2026-12-09: "pls always when my turn comes open the links folder and
+- When it is Hayk's turn to upload (Instagram, TikTok), open the upload pages in his normal browser (not Playwright):
+  https://www.tiktok.com/tiktokstudio/upload and https://www.instagram.com/ ; open the hand-off folder
+  (`render/out/handoff/<short>/tiktok/`) in Explorer; put the caption on the clipboard (`caption.txt`; Instagram's text
+  is the same) and read it back to check; then tell him. Without being asked (Hayk, 2026-12-09: "pls always when my turn comes open the links folder and
   copy the texts to clipboard").
 - A study named in a script is called «հետազոտություն» (not «դասընթաց» or the like), and its source is on screen: the
   beat's `screen_small`, drawn by `SourceLine` (`render/src/series/kit.tsx`). Hayk on bayes_test, 2026-12-05: "if its a
