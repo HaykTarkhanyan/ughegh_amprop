@@ -21,7 +21,8 @@ report  analytics/report.html from all snapshots plus the early hand counts in v
          Hayk: "improve the ui ux of the analytics mini dashboard"): tiles per platform with the views gained since the
          newest snapshot at least 3 h older; one row per video (newest first) with views, change and likes per
          platform, each number linking to its post; views per video stacked by platform; growth since posting, one
-         panel per video, x = days since it went up; likes per 100 views for posts with 50+ views; the full table;
+         panel per video, x = days since it went up; growth speed (still growing, slowing or plateaued, from the
+         snapshots); absolute likes with each post's views written under them; the full table;
          what is still missing. Standalone (Plotly inline), sections with a table of contents. Open it with html-review.
 
 Usage (from 03_shorts/):
@@ -179,7 +180,8 @@ LABEL_OVERRIDES = {
     "idiot_brain_ep1": "Webinar 1: body control (Long)",
     "motion_sickness": "Carsickness (Short)",
 }
-MIN_VIEWS_FOR_RATE = 50   # below this, one like moves "likes per 100 views" by 2 or more
+GROWTH_WINDOW_H = 6       # growth speed: views gained since the newest point at least this many hours older
+PLATEAU_PER_H = 0.5       # under this many views an hour (or under 5% of the average since posting): plateaued
 BASELINE_MIN_HOURS = 3    # changes are shown against the newest snapshot at least this much older than the last one
 
 
@@ -376,23 +378,80 @@ def report():
                  "fairly. Each panel has its own scale. Dots are the snapshots (and the early hand counts in views_log.json); "
                  "the line starts at 0 when the post went up. A flat line means the platform stopped showing it."))
 
-    # ---- 3. likes per 100 views, only where there are enough views to mean something
+    # ---- 3. likes: the absolute count per post, its views written under it (Hayk, 2026-12-09)
     f3 = go.Figure()
-    left_out = 0
+    top = 1
     for p in PLATFORMS:
         ys, txt = [], []
         for k in keys:
             e = last["videos"][k].get(p, {})
-            ok = e.get("views") is not None and e.get("likes") is not None and e["views"] >= MIN_VIEWS_FOR_RATE
-            left_out += (e.get("views") is not None and not ok)
-            ys.append(round(100 * e["likes"] / e["views"], 1) if ok else None)
-            txt.append(f"{ys[-1]}" if ok else "")
+            lk, vw = e.get("likes"), e.get("views")
+            ys.append(lk)
+            top = max(top, lk or 0)
+            txt.append("" if lk is None else f"<b>{lk}</b>" + ("" if vw is None else f"<br>{vw:,} views"))
         f3.add_bar(name=NAMES[p], x=ylab, y=ys, marker_color=COLOURS[p], text=txt, textposition="outside",
-                   hovertemplate=f"{NAMES[p]}: %{{y}} likes per 100 views<extra>%{{x}}</extra>")
-    f3.update_layout(barmode="group", height=420, margin=dict(l=50, r=20, t=40, b=60), yaxis_title="likes per 100 views",
-                     legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0))
-    figs.append(("engagement", "Likes per 100 views", fig_html(f3, first),
-                 f"Only posts with at least {MIN_VIEWS_FOR_RATE} views ({left_out} left out): below that, a single like moves the rate by 2 or more."))
+                   textfont=dict(size=11), cliponaxis=False,
+                   hovertemplate=f"{NAMES[p]}: %{{y}} likes<extra>%{{x}}</extra>")
+    f3.update_layout(barmode="group", height=460, margin=dict(l=50, r=20, t=40, b=60), yaxis_title="likes",
+                     yaxis=dict(range=[0, top * 1.45]), legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0))
+    figs.append(("likes", "Likes", fig_html(f3, first),
+                 "Likes on each post (bold); the small number under it is that post's views. Hover for the exact count."))
+
+    # ---- growth speed: which posts still grow and which have plateaued (Hayk, 2026-12-09)
+    def growth(k, p):
+        e = last["videos"][k].get(p, {})
+        pts = sorted(points.get((k, p), []))
+        if not pts or not e.get("posted_at"):
+            return None
+        t_now, v_now = pts[-1]
+        hours_up = max(1.0, (t_now - parse_time(e["posted_at"])).total_seconds() / 3600)
+        life = v_now / hours_up
+        earlier = [(t, v) for t, v in pts if (t_now - t).total_seconds() >= GROWTH_WINDOW_H * 3600]
+        tol = max(2.0, 0.01 * v_now)
+        flat_since = next(t for t, v in pts if v >= v_now - tol)
+        if not earlier:
+            return dict(status="new", gained=v_now, hours=hours_up, rate=life, life=life, flat_since=None)
+        t0, v0 = earlier[-1]
+        h = (t_now - t0).total_seconds() / 3600
+        rate = (v_now - v0) / h
+        if rate < max(PLATEAU_PER_H, 0.05 * life):
+            status = "plateaued"
+        elif rate < 0.5 * life:
+            status = "slowing"
+        else:
+            status = "growing"
+        return dict(status=status, gained=v_now - v0, hours=h, rate=rate, life=life, flat_since=flat_since)
+
+    WORD = {"growing": "growing", "slowing": "slowing", "plateaued": "plateaued", "new": "too new"}
+    grow_rows, still = [], []
+    for k in keys:
+        cells = []
+        for p in PLATFORMS:
+            if p not in last["videos"][k]:
+                cells.append('<td class="na">not posted</td>')
+                continue
+            g = growth(k, p)
+            if g is None:
+                cells.append('<td class="na">no data</td>')
+                continue
+            if g["status"] in ("growing", "slowing", "new"):
+                still.append(f"{html.escape(label[k])} on {NAMES[p]}")
+            flat = (f'<div class="sub">flat at least since {local(g["flat_since"])}</div>'
+                    if g["status"] == "plateaued" and g["flat_since"] else "")
+            cells.append(f'<td class="g {g["status"]}"><b>{WORD[g["status"]]}</b>'
+                         f'<div class="sub">{g["gained"]:+,} in {g["hours"]:.0f} h · {g["rate"]:.1f}/h '
+                         f'(avg {g["life"]:.1f}/h)</div>{flat}</td>')
+        grow_rows.append(f'<tr><td><b>{html.escape(label[k])}</b></td>{"".join(cells)}</tr>')
+    gcols = '<colgroup><col style="width:24%">' + '<col style="width:19%">' * 4 + '</colgroup>'
+    gheads = "".join(f'<th><span class="dot" style="background:{COLOURS[p]}"></span>{NAMES[p]}</th>' for p in PLATFORMS)
+    growth_html = (f'<p>{"Still getting views: " + ", ".join(still) + "." if still else "Every post has plateaued."}</p>'
+                   f'<table class="gt">{gcols}<tr><th>Video</th>{gheads}</tr>{"".join(grow_rows)}</table>'
+                   f'<p class="note">Speed = views gained since the newest snapshot at least {GROWTH_WINDOW_H} h older, '
+                   f'per hour; avg = views per hour since posting. Plateaued: under {PLATEAU_PER_H} views an hour or under 5% '
+                   f'of its average; slowing: under half its average; growing: otherwise. "Flat at least since" is the first '
+                   f'snapshot at today\'s count (within 1% or 2 views, since YouTube\'s counts wobble): the plateau began '
+                   f'there or earlier, between snapshots. A post younger than '
+                   f'{GROWTH_WINDOW_H} h shows "too new" with its average.</p>')
 
     # ---- the raw table
     raw = []
@@ -412,7 +471,8 @@ def report():
                for k in keys for p, e in last["videos"][k].items() if e.get("views") is None]
 
     sections = [("overview", "Overview", f'<div class="tiles">{"".join(tiles)}</div>'),
-                ("videos", "Every video", videos_table)]
+                ("videos", "Every video", videos_table),
+                ("speed", "Growth speed: still growing or plateaued?", growth_html)]
     sections += [(i, t, body + f'<p class="note">{note}</p>') for i, t, body, note in figs]
     sections.append(("table", "All numbers", f'<table class="raw">{rcols}<tr><th>Video</th><th>Platform</th>'
                      f'{"".join(f"<th class=n>{m}</th>" for m in METRICS)}<th class=n>avg watch</th><th>Posted</th><th>Source</th></tr>{"".join(raw)}</table>'))
@@ -453,7 +513,8 @@ a{{color:#0033A0;text-decoration:none}} a:hover{{text-decoration:underline}}
 .sub{{font-size:12.5px;color:var(--muted);font-weight:400}} .na{{color:#b0b3b8;font-size:13px}} .q{{color:#9aa0a6}}
 .dot{{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}}
 .badge{{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;vertical-align:2px}} .badge.short{{background:#fff3d6;color:#8a5a00}} .badge.long{{background:#e8edf8;color:#0033A0}}
-.raw td{{font-size:13.5px}} .src{{color:var(--muted);font-size:12.5px}}
+.raw td{{font-size:13.5px}} .gt td{{font-size:14px}} .g.growing{{background:#e6f4ea}} .g.slowing{{background:#fff4d6}}
+.g.plateaued{{background:#f0f0f3;color:var(--muted)}} .g.new{{background:#e8edf8}} .src{{color:var(--muted);font-size:12.5px}}
 </style></head><body><nav><b>Analytics</b>{toc}</nav><main><header><h1>Ուղեղ Ամպրոպ · how the videos are doing</h1><p>{meta}</p></header>{body}</main>
 <script>
 const links=[...document.querySelectorAll('nav a')];
