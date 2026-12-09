@@ -149,3 +149,11 @@ lines.
 - **Not changed:** "«Byun et al., 2026» is a future year" (Gemini's knowledge ends earlier; the paper is from March
   2026); "the opposite beat drags for 16 s" (the waves flip, merge and flatten in it; left for Hayk's judgement).
 - **Hook:** Gemini: "Effective, would keep watching"; nothing confusing listed.
+
+## Hayk's answers (2026-12-09, interview after draft v1)
+
+- **NC1:** keep «աղմուկը չեզոքացնող ականջակալներ» (ARMENIAN_DECISIONS U6).
+- **NC2:** keep «մարշրուտկա» (U7).
+- **NC4:** keep the decibel beat.
+- **NC5:** open: Hayk asked why the Bose story is interesting; answered in the session, his call pending.
+- **NC3** (terms) and the video itself: on the review page.
