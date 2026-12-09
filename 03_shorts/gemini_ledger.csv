@@ -7,3 +7,15 @@ datetime,model,video,tokens_in,tokens_out,usd_est
 2026-11-25T15:19:25,gemini-3.8-flash,tts_check_t3_english.wav,542,108,0.0008
 2026-11-25T15:19:39,gemini-3.8-flash,tts_check_t4_digits.wav,959,315,0.0019
 2026-11-25T15:19:50,gemini-3.8-flash,tts_check_t5_names.wav,736,179,0.0012
+2026-12-09T11:50:42,gemini-3.8-flash,tts_check_hook.wav,256,76,0.0005
+2026-12-09T11:50:45,gemini-3.8-flash,tts_check_reflex.wav,473,135,0.0009
+2026-12-09T11:50:50,gemini-3.8-flash,tts_check_features.wav,378,105,0.0007
+2026-12-09T11:50:57,gemini-3.8-flash,tts_check_control.wav,429,130,0.0008
+2026-12-09T11:51:04,gemini-3.8-flash,tts_check_repetition.wav,379,96,0.0006
+2026-12-09T11:51:07,gemini-3.8-flash,tts_check_not_hypnosis.wav,387,114,0.0007
+2026-12-09T11:51:13,gemini-3.8-flash,tts_check_combo.wav,305,86,0.0006
+2026-12-09T11:51:20,gemini-3.8-flash,tts_check_study.wav,489,150,0.0009
+2026-12-09T11:51:26,gemini-3.8-flash,tts_check_caveat.wav,434,128,0.0008
+2026-12-09T11:51:32,gemini-3.8-flash,tts_check_guidelines.wav,556,163,0.001
+2026-12-09T11:51:40,gemini-3.8-flash,tts_check_tips.wav,571,156,0.001
+2026-12-09T11:51:45,gemini-3.8-flash,tts_check_takeaway.wav,262,70,0.0005
