@@ -215,7 +215,6 @@
  ],
  "videos": {
   "pilot_survivorship": {
-   "next_step": "Schedule it first when scheduling starts (remind Hayk then)",
    "notes": "Approved by Hayk on 5 Dec 2026 (review comment on review_survivorship_v3: 'this one is good we can publish it soon, remind when we start to schedule the vids'). Still the dark look and old captions; ask whether to convert it to the paper look before posting. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it."
   },
   "bayes_test": {
@@ -236,7 +235,6 @@
   }
  },
  "release": [
-  "pilot_survivorship",
   "bayes_test",
   "own_voice",
   "yawning",

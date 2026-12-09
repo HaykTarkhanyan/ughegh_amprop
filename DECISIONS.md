@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 52. The tracker shows views from the analytics snapshots; typing views in is gone; released videos leave the release order
+
+- **Date / status:** 2026-12-09, active; supersedes the view-count part of #37 (plan storage and derived stages stay as #37 says)
+- **Decision:** `tools/tracker.py` reads view counts from the newest `analytics/snapshots/*.json` (all four platforms, likes, comments, Instagram average watch time). Its "Refresh views" button runs `analytics_report.py collect` and `report` in a child process (~15-30 s) and `/analytics` serves the analytics page. The typed-in views and the YouTube-only refresh are removed; `views_log.json` stays as the record of the early hand counts. The page also gets a summary strip (stage counts, last video out, next in the plan, total views), search and a Short / Long filter, narrow empty columns, and the release order skips videos that are already live (numbering counts only what is not out). Released videos' old/paper look and approval badges are hidden.
+- **Why:** Hayk: "update and improve and open the tab that we have for planning videos". The tracker still showed "YT ?" for survivorship and carsickness (its YouTube refresh was last run on 5 Dec and nobody typed counts in) while the analytics snapshots, automatic on every platform since #50 and #51, had them all. Two sources for the same numbers drift; one does not. The release order's #1 was survivorship, live since 6 Dec, with the finished next step "Schedule it first"; both were removed from `plan_board.json`.
+- **Alternatives rejected:** keeping `views_log.json` and copying snapshot numbers into it (two copies of the same counts); importing `analytics_report` into the server (its module-level logging setup would take over the tracker's log); hiding live videos only in the UI without cleaning the plan (the stale step would still show on the card).
+- **What would change this:** wanting views between snapshots more often than a refresh button gives (then a schedule, which Hayk turned down on 9 Dec, Q2); the analytics snapshot format changing (the tracker reads `videos.<key>.<platform>.views`).
+
 ## 51. Instagram numbers come from the Graph API's media insights: `instagram_manage_insights` added to the Meta app and token
 
 - **Date / status:** 2026-12-09, active (Instagram is no longer read by hand; with #50 every platform is automatic)

@@ -5,29 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ուղեղ Ամպրոպ - video tracker</title>
 <style>
-  :root { --ink: #1d1d1f; --muted: #6b6f76; --line: #e2e2e5; --bg: #f5f5f7; --blue: #0033A0; --red: #D90012; --orange: #F2A800; --short: #1E9C8C; --long: #6B4FD8; }
+  :root { --ink: #1d1d1f; --muted: #6b6f76; --line: #e2e2e5; --bg: #f5f5f7; --blue: #0033A0; --red: #D90012; --orange: #F2A800; --short: #1E9C8C; --long: #6B4FD8; --up: #0a7d32; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
-  header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+  header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); }
   header h1 { font-size: 17px; margin: 0 8px 0 0; }
   .tabs button { border: 0; background: none; padding: 6px 10px; font: inherit; cursor: pointer; border-bottom: 2px solid transparent; }
   .tabs button.on { border-color: var(--blue); color: var(--blue); font-weight: 600; }
-  #meta { color: var(--muted); margin-left: auto; }
+  #q { width: 230px; font: inherit; padding: 5px 9px; border: 1px solid #c9ccd1; border-radius: 6px; }
+  #fmt { font: inherit; padding: 5px 6px; border: 1px solid #c9ccd1; border-radius: 6px; background: #fff; }
+  #meta { color: var(--muted); margin-left: auto; font-size: 13px; }
   button { font: inherit; cursor: pointer; }
-  .btn { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 5px 10px; }
-  .btn:disabled { opacity: .5; cursor: wait; }
+  .btn { border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 5px 10px; color: var(--ink); text-decoration: none; }
+  .btn:disabled { opacity: .55; cursor: wait; }
   .primary { background: var(--blue); color: #fff; border: 1px solid var(--blue); border-radius: 6px; padding: 6px 14px; }
   .danger { color: var(--red); border: 1px solid var(--red); background: #fff; border-radius: 6px; padding: 6px 10px; }
+  #summary { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; padding: 9px 16px; background: #fff; border-bottom: 1px solid var(--line); font-size: 13px; }
+  #summary .pipe { display: flex; gap: 6px; align-items: center; }
+  #summary .pill { padding: 2px 9px; border-radius: 999px; background: #eef0f3; border-left: 4px solid #9aa0a6; }
+  #summary .pill b { font-variant-numeric: tabular-nums; }
+  #summary .arrow { color: #b0b3b8; }
+  #summary .fact b { font-weight: 600; }
+  .pill.script { border-color: var(--blue); } .pill.voiced { border-color: var(--orange); } .pill.draft { border-color: #c77700; }
+  .pill.final { border-color: #00205f; } .pill.live { border-color: var(--red); }
   #err { display: none; margin: 10px 16px 0; padding: 10px 12px; border: 1px solid var(--red); background: #fff1f1; color: #8a0010; border-radius: 6px; white-space: pre-wrap; }
-  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #1d1d1f; color: #fff; padding: 8px 14px; border-radius: 6px; display: none; }
+  #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #1d1d1f; color: #fff; padding: 8px 14px; border-radius: 6px; display: none; z-index: 9; }
   main { padding: 12px 16px 40px; }
-  #board { display: grid; grid-template-columns: repeat(6, minmax(230px, 1fr)); gap: 12px; overflow-x: auto; align-items: start; }
-  .col { background: #ebebef; border-radius: 8px; padding: 8px; border-top: 4px solid #9aa0a6; }
+  #board { display: grid; gap: 12px; overflow-x: auto; align-items: start; }
+  .col { background: #ebebef; border-radius: 8px; padding: 8px; border-top: 4px solid #9aa0a6; min-width: 0; }
   .col.script { border-color: var(--blue); } .col.voiced { border-color: var(--orange); } .col.draft { border-color: #c77700; }
   .col.final { border-color: #00205f; } .col.live { border-color: var(--red); }
-  .col h2 { font-size: 14px; margin: 2px 4px 8px; display: flex; justify-content: space-between; }
+  .col h2 { font-size: 14px; margin: 2px 4px 8px; display: flex; justify-content: space-between; gap: 6px; }
   .col h2 span { color: var(--muted); font-weight: 400; }
-  .cards { display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 150px); overflow-y: auto; }
+  .col.empty { background: #f0f0f3; } .col.empty .none { color: var(--muted); font-size: 12px; padding: 4px; }
+  .cards { display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 200px); overflow-y: auto; padding: 2px; }
   .add { width: 100%; margin-bottom: 8px; border: 1px dashed #9aa0a6; background: transparent; border-radius: 6px; padding: 5px; }
   .card { background: #fff; border-radius: 6px; padding: 8px 10px; box-shadow: 0 1px 2px rgba(0,0,0,.08); cursor: pointer; }
   .card:hover, .card:focus { outline: 2px solid #c8d3ef; }
@@ -35,7 +46,7 @@
   .card .k { color: var(--muted); font-size: 12px; }
   .badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
   .bd { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #eef0f3; color: #3c4043; }
-  .bd.id { background: #e8ecf8; color: var(--blue); } .bd.plan { background: #fff4d6; color: #7a5300; }
+  .bd.id { background: #e8ecf8; color: var(--blue); } .bd.plan { background: #fff4d6; color: #7a5300; font-weight: 600; }
   .bd.p1 { background: var(--red); color: #fff; } .bd.p2 { background: var(--orange); color: #1d1d1f; } .bd.p3 { background: #d5d7db; }
   .bd.wk { background: #e3f1e6; color: #1e5e2c; } .bd.warn { background: #fff; color: var(--red); border: 1px solid var(--red); }
   .bd.ok { background: #1e7e34; color: #fff; }
@@ -48,18 +59,26 @@
   .legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 12px; color: var(--muted); margin: 0 0 10px; }
   .card.approved { background: #f3fbf5; }
   .next { margin-top: 5px; font-size: 12px; color: #3c4043; }
-  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-  .chip { font-size: 12px; padding: 1px 7px; border-radius: 4px; text-decoration: none; color: #fff; }
+  .views { margin-top: 6px; font-size: 12px; color: var(--muted); }
+  .views b { color: var(--ink); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .chip { font-size: 12px; padding: 1px 7px; border-radius: 4px; text-decoration: none; color: #fff; font-variant-numeric: tabular-nums; }
   .chip.youtube { background: #c4302b; } .chip.facebook { background: #1877f2; } .chip.instagram { background: #c13584; } .chip.tiktok { background: #111; }
   section h2 { font-size: 16px; margin: 18px 0 8px; }
-  table { border-collapse: collapse; width: 100%; max-width: 1100px; background: #fff; table-layout: fixed; }
+  section .hint { color: var(--muted); font-size: 12.5px; margin: -4px 0 8px; }
+  table { border-collapse: collapse; width: 100%; max-width: 1150px; background: #fff; table-layout: fixed; }
   th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
   th { font-size: 12px; color: var(--muted); font-weight: 600; }
-  td.num, th.num { text-align: right; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   td.act { white-space: nowrap; } td.act button { border: 1px solid var(--line); background: #fff; border-radius: 4px; padding: 0 6px; margin-right: 2px; }
+  td.act button:disabled { opacity: .35; cursor: default; }
   .st { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #eef0f3; }
   .st.script { background: #e8ecf8; } .st.voiced, .st.draft { background: #fff4d6; } .st.final { background: #dfe6f5; } .st.live { background: #fde3e5; }
   td a { color: var(--blue); text-decoration: none; }
+  details.grp { max-width: 1150px; margin: 0 0 10px; background: #fff; border-radius: 8px; border: 1px solid var(--line); }
+  details.grp > summary { cursor: pointer; padding: 8px 12px; font-weight: 600; }
+  details.grp > summary span { color: var(--muted); font-weight: 400; }
+  details.grp table { border-top: 1px solid var(--line); }
   dialog { border: 0; border-radius: 10px; padding: 0; width: min(560px, 94vw); box-shadow: 0 10px 40px rgba(0,0,0,.25); }
   dialog form { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
   dialog h3 { margin: 0; font-size: 17px; }
@@ -69,8 +88,7 @@
   .row { display: flex; gap: 10px; } .row label { flex: 1; }
   .info { font-size: 12px; color: #3c4043; background: var(--bg); border-radius: 6px; padding: 7px 9px; }
   .info a { color: var(--blue); }
-  .vrow { display: flex; align-items: center; gap: 6px; font-size: 13px; }
-  .vrow .lab { width: 210px; } .vrow input { width: 100px; }
+  .vrow { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 1px 0; }
   .btns { display: flex; gap: 8px; align-items: center; } .sp { flex: 1; }
   .hidden { display: none !important; }
 </style>
@@ -79,24 +97,29 @@
 <header>
   <h1>Ուղեղ Ամպրոպ · tracker</h1>
   <div class="tabs"><button data-tab="board" class="on">Board</button><button data-tab="release">Release plan</button></div>
+  <input id="q" type="search" placeholder="Search title, folder or idea id" autocomplete="off">
+  <select id="fmt" title="Format"><option value="">All formats</option><option value="short">Shorts</option><option value="long">Long videos</option></select>
   <span id="meta"></span>
   <button class="btn" id="reload" title="Read the repo files again">Reload</button>
-  <button class="btn" id="yt">Refresh YouTube views</button>
+  <button class="btn" id="refresh" title="Reads views on all four platforms (analytics_report.py collect + report), about 20-30 s">Refresh views</button>
+  <a class="btn" id="analytics" href="/analytics" target="_blank" rel="noopener" title="The analytics page (charts, growth, likes)">Analytics page</a>
 </header>
+<div id="summary"></div>
 <div id="err"></div>
 <main>
   <div class="legend" id="legend"><span><span class="fdot short"></span>Short (9:16)</span><span><span class="fdot long"></span>Long (16:9)</span><span><span class="bd paper">paper look</span> converted to the new style</span><span><span class="bd old">old look</span> still the dark style</span><span><span class="bd ok">approved</span> ready for its final render</span></div>
   <div id="board"></div>
   <section id="release" class="hidden">
     <h2>Release order</h2>
-    <table><colgroup><col style="width:44px"><col><col style="width:110px"><col style="width:150px"><col style="width:26%"><col style="width:96px"></colgroup>
+    <p class="hint">What goes out next, top first. Released videos leave this list on their own (they are under "Live videos"). Reordering is off while a search or format filter is on.</p>
+    <table><colgroup><col style="width:44px"><col><col style="width:110px"><col style="width:150px"><col style="width:28%"><col style="width:96px"></colgroup>
       <thead><tr><th>#</th><th>Video</th><th>Stage</th><th>Target week</th><th>Next step</th><th></th></tr></thead><tbody id="rel"></tbody></table>
     <h2>Not in the plan yet</h2>
-    <table><colgroup><col><col style="width:110px"><col style="width:150px"><col style="width:26%"><col style="width:96px"></colgroup>
-      <thead><tr><th>Video or idea</th><th>Stage</th><th>Target week</th><th>Next step</th><th></th></tr></thead><tbody id="rest"></tbody></table>
+    <div id="restGroups"></div>
     <h2>Live videos</h2>
-    <table><colgroup><col><col style="width:110px"><col style="width:90px"><col style="width:90px"><col style="width:90px"><col style="width:90px"></colgroup>
-      <thead><tr><th>Video</th><th>Published</th><th class="num">YouTube</th><th class="num">Facebook</th><th class="num">Instagram</th><th class="num">TikTok</th></tr></thead><tbody id="live"></tbody></table>
+    <p class="hint" id="liveHint"></p>
+    <table><colgroup><col><col style="width:110px"><col style="width:88px"><col style="width:88px"><col style="width:88px"><col style="width:88px"><col style="width:96px"></colgroup>
+      <thead><tr><th>Video</th><th>Published</th><th class="num">YouTube</th><th class="num">Facebook</th><th class="num">Instagram</th><th class="num">TikTok</th><th class="num">All</th></tr></thead><tbody id="live"></tbody></table>
   </section>
 </main>
 <div id="toast"></div>
@@ -122,12 +145,14 @@
 const H = { 'Content-Type': 'application/json', 'X-Tracker': '1' };
 const NAMES = { idea: 'Idea', script: 'Script', voiced: 'Voiced', draft: 'Draft video', final: 'Final', live: 'Live' };
 const ABBR = { youtube: 'YT', facebook: 'FB', instagram: 'IG', tiktok: 'TT' };
+const PNAME = { youtube: 'YouTube', facebook: 'Facebook', instagram: 'Instagram', tiktok: 'TikTok' };
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const $ = s => document.querySelector(s);
 const f = $('#form'), dlg = $('#dlg');
 let S = null, ALL = [], BY = {}, POS = {}, cur = null;
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = n => Number(n).toLocaleString('en');
 function when(s) {   // times shown in local time; a date-only value stays a date
   if (!s) return '';
   if (/^\d{4}-\d{2}-\d{2}$/.test(s)) { const [, m, d] = s.split('-').map(Number); return `${d} ${MON[m - 1]}`; }
@@ -135,6 +160,10 @@ function when(s) {   // times shown in local time; a date-only value stays a dat
   if (isNaN(t)) return s;
   const hm = t.toTimeString().slice(0, 5);
   return t.toDateString() === new Date().toDateString() ? hm : `${t.getDate()} ${MON[t.getMonth()]} ${hm}`;
+}
+function ago(s) {
+  const h = (Date.now() - new Date(s)) / 36e5;
+  return h < 1 ? 'less than an hour ago' : h < 48 ? `${Math.round(h)} h ago` : `${Math.round(h / 24)} days ago`;
 }
 function weekLabel(w) {
   if (!w) return '';
@@ -173,7 +202,8 @@ function build() {   // episodes from the files, plus ideas that have no script 
     .forEach(i => ALL.push({ key: i.id, kind: 'idea', title: i.title, stage: 'idea', idea: i, p: i }));
   BY = Object.fromEntries(ALL.map(i => [i.key, i]));
   POS = {};
-  S.plan.release.forEach((k, n) => { const it = resolve(k); if (it) POS[it.key] = n + 1; });
+  let n = 0;   // numbers count only what is not out yet
+  S.plan.release.forEach(k => { const it = resolve(k); if (it && it.stage !== 'live') POS[it.key] = ++n; });
 }
 function resolve(k) {   // an idea whose folder now has a script shows as that episode
   if (BY[k]) return BY[k];
@@ -181,75 +211,126 @@ function resolve(k) {   // an idea whose folder now has a script shows as that e
   return i && i.folder && BY[i.folder] ? BY[i.folder] : null;
 }
 const aliases = it => new Set([it.key, ...(it.idea ? [it.idea.id] : [])]);
-
 const fmt = it => (it.layout === 'landscape' ? 'long' : 'short');   // Short or long-form video
 
+function filtering() { return !!($('#q').value.trim() || $('#fmt').value); }
+function visible(it) {
+  const q = $('#q').value.trim().toLowerCase(), want = $('#fmt').value;
+  if (want && (it.kind !== 'episode' || fmt(it) !== want)) return false;
+  if (!q) return true;
+  return [it.title, it.key, it.idea && it.idea.id, it.p.next_step].some(x => x && String(x).toLowerCase().includes(q));
+}
+function viewsOf(it) {   // {platform: entry} from the newest analytics snapshot, and the total
+  const v = S.views[it.key] || {};
+  const total = Object.values(v).reduce((a, e) => a + (e.views || 0), 0);
+  return { v, total };
+}
+function tipOf(p, e) {
+  if (!e || e.views == null) return `${PNAME[p]}: no count`;
+  const parts = [`${num(e.views)} views`];
+  if (e.likes != null) parts.push(`${e.likes} likes`);
+  if (e.comments != null) parts.push(`${e.comments} comments`);
+  if (e.avg_watch_s != null) parts.push(`average watch ${e.avg_watch_s} s`);
+  return `${PNAME[p]}: ${parts.join(', ')} (read ${when(S.views_at)})`;
+}
+
 function card(it) {
-  const b = [];
+  const b = [], live = it.stage === 'live';
+  if (POS[it.key]) b.push(`<span class="bd plan">#${POS[it.key]} next</span>`);
   if (it.idea) b.push(`<span class="bd id">${esc(it.idea.id)}</span>`);
-  if (POS[it.key]) b.push(`<span class="bd plan">#${POS[it.key]} in plan</span>`);
   if (it.p.priority) b.push(`<span class="bd p${it.p.priority}">P${it.p.priority}</span>`);
   if (it.p.target_week) b.push(`<span class="bd wk">${weekLabel(it.p.target_week)}</span>`);
   if (it.kind === 'episode') {
     b.push(`<span class="bd ${fmt(it)}">${fmt(it) === 'long' ? 'Long' : 'Short'}</span>`);
-    if (it.layout === 'portrait') b.push('<span class="bd old" title="still in the dark style; convert it when it is next worked on (DECISIONS #38)">old look</span>');
-    if (it.layout === 'portrait_v2') b.push('<span class="bd paper" title="the paper look and one caption size (DECISIONS #38)">paper look</span>');
+    if (!live && it.layout === 'portrait') b.push('<span class="bd old" title="still in the dark style; convert it when it is next worked on (DECISIONS #38)">old look</span>');
+    if (!live && it.layout === 'portrait_v2') b.push('<span class="bd paper" title="the paper look and one caption size (DECISIONS #38)">paper look</span>');
     if (it.planned_s) b.push(`<span class="bd">${len(it.planned_s)}</span>`);
   }
-  if (it.voice_outdated) b.push('<span class="bd warn" title="the script changed after the voice was made">voice outdated</span>');
-  if (it.approved) b.push('<span class="bd ok">approved</span>');
-  let chips = '';
-  if (it.stage === 'live') chips = '<div class="chips">' + S.platforms.filter(p => it.published[p]).map(p => {
-    const v = (S.views[it.key] || {})[p];
-    const tip = v ? `${p}: ${v.views} views, ${when(v.at)} (${v.source})` : `${p}: no count yet`;
-    return `<a class="chip ${p}" href="${esc(it.published[p].url)}" target="_blank" rel="noopener" title="${esc(tip)}">${ABBR[p]} ${v ? v.views.toLocaleString('en') : '?'}</a>`;
-  }).join('') + '</div>';
+  if (it.voice_outdated && !live) b.push('<span class="bd warn" title="the script changed after the voice was made">voice outdated</span>');
+  if (it.approved && !live) b.push('<span class="bd ok">approved</span>');
+  let views = '';
+  if (live) {
+    const { v, total } = viewsOf(it);
+    const first = Object.values(it.published).map(p => p.at).filter(Boolean).sort()[0];
+    views = `<div class="views"><b>${num(total)}</b> views${first ? ` · out ${ago(first)}` : ''}</div><div class="chips">` + S.platforms.filter(p => it.published[p]).map(p => {
+      const e = v[p];
+      return `<a class="chip ${p}" href="${esc(it.published[p].url)}" target="_blank" rel="noopener" title="${esc(tipOf(p, e))}">${ABBR[p]} ${e && e.views != null ? num(e.views) : '?'}</a>`;
+    }).join('') + '</div>';
+  }
   const k = it.kind === 'episode' ? `<div class="k">${esc(it.key)}</div>` : '';
   const next = it.p.next_step ? `<div class="next">Next: ${esc(it.p.next_step)}</div>` : '';
-  const cls = ['card', it.kind === 'episode' ? 'fmt-' + fmt(it) : '', it.approved ? 'approved' : ''].join(' ');
-  return `<div class="${cls}" data-key="${esc(it.key)}" tabindex="0"><div class="t">${esc(it.title)}</div>${k}<div class="badges">${b.join('')}</div>${next}${chips}</div>`;
+  const cls = ['card', it.kind === 'episode' ? 'fmt-' + fmt(it) : '', it.approved && !live ? 'approved' : ''].join(' ');
+  return `<div class="${cls}" data-key="${esc(it.key)}" tabindex="0"><div class="t">${esc(it.title)}</div>${k}<div class="badges">${b.join('')}</div>${next}${views}</div>`;
 }
 const order = (a, b) => (POS[a.key] || 999) - (POS[b.key] || 999) || (a.p.priority || 9) - (b.p.priority || 9) || a.title.localeCompare(b.title);
+const byNewest = (a, b) => firstOut(b).localeCompare(firstOut(a));
+const firstOut = it => Object.values(it.published || {}).map(p => p.at).filter(Boolean).sort()[0] || '';
+
+function summary() {
+  const counts = Object.fromEntries(S.stages.map(st => [st, ALL.filter(i => i.stage === st).length]));
+  const pipe = S.stages.map(st => `<span class="pill ${st}">${NAMES[st]} <b>${counts[st]}</b></span>`).join('<span class="arrow">›</span>');
+  const live = ALL.filter(i => i.stage === 'live').sort(byNewest);
+  const last = live[0];
+  const nextUp = S.plan.release.map(resolve).find(it => it && it.stage !== 'live');
+  const total = live.reduce((a, it) => a + viewsOf(it).total, 0);
+  const facts = [];
+  if (last) facts.push(`<span class="fact">Last out: <b>${esc(last.title)}</b>, ${ago(firstOut(last))}</span>`);
+  if (nextUp) facts.push(`<span class="fact">Next in the plan: <a href="#" data-open="${esc(nextUp.key)}"><b>${esc(nextUp.title)}</b></a> (${NAMES[nextUp.stage]}${nextUp.p.next_step ? ': ' + esc(nextUp.p.next_step) : ''})</span>`);
+  facts.push(`<span class="fact">All videos: <b>${num(total)}</b> views${S.views_at ? `, read ${when(S.views_at)}` : ''}</span>`);
+  $('#summary').innerHTML = `<span class="pipe">${pipe}</span>${facts.join('')}`;
+}
 
 function render() {
   build();
-  $('#meta').textContent = `Files read ${when(S.generated)} · YouTube views ${S.youtube_refreshed ? when(S.youtube_refreshed) : 'never refreshed'}`;
-  $('#board').innerHTML = S.stages.map(st => {
-    const list = ALL.filter(i => i.stage === st).sort(order);
+  $('#meta').textContent = `Files read ${when(S.generated)}`;
+  $('#analytics').classList.toggle('hidden', !S.analytics_page);
+  summary();
+  const lists = S.stages.map(st => ALL.filter(i => i.stage === st && visible(i)).sort(st === 'live' ? byNewest : order));
+  $('#board').style.gridTemplateColumns = lists.map(l => l.length ? 'minmax(235px, 1fr)' : '130px').join(' ');
+  $('#board').innerHTML = S.stages.map((st, n) => {
+    const list = lists[n];
     const add = st === 'idea' ? '<button class="add" data-act="new-idea">+ Add idea</button>' : '';
-    return `<div class="col ${st}"><h2>${NAMES[st]} <span>${list.length}</span></h2>${add}<div class="cards">${list.map(card).join('')}</div></div>`;
+    const body = list.length ? list.map(card).join('') : `<div class="none">${filtering() ? 'none match' : 'empty'}</div>`;
+    return `<div class="col ${st}${list.length ? '' : ' empty'}"><h2>${NAMES[st]} <span>${list.length}</span></h2>${add}<div class="cards">${body}</div></div>`;
   }).join('');
+
   const stage = it => `<span class="st ${it.stage}">${NAMES[it.stage]}</span>`;
-  const link = it => `${it.kind === 'episode' ? `<span class="fdot ${fmt(it)}" title="${fmt(it) === 'long' ? 'Long' : 'Short'}"></span>` : ''}<a href="#" data-open="${esc(it.key)}">${esc(it.title)}</a>${it.approved ? ' <span class="bd ok">approved</span>' : ''}${it.idea ? ` <span class="bd id">${esc(it.idea.id)}</span>` : ''}`;
-  const n = S.plan.release.length;
-  $('#rel').innerHTML = S.plan.release.map((k, i) => {
-    const it = resolve(k);
-    if (!it) return `<tr><td>${i + 1}</td><td colspan="4">unknown item ${esc(k)}</td><td class="act"><button data-act="drop" data-i="${i}">✕</button></td></tr>`;
-    return `<tr><td>${i + 1}</td><td>${link(it)}</td><td>${stage(it)}</td><td>${weekLabel(it.p.target_week)}</td><td>${esc(it.p.next_step || '')}</td>
-      <td class="act"><button data-act="up" data-i="${i}" ${i ? '' : 'disabled'} title="Earlier">▲</button><button data-act="down" data-i="${i}" ${i < n - 1 ? '' : 'disabled'} title="Later">▼</button><button data-act="drop" data-i="${i}" title="Remove from the plan">✕</button></td></tr>`;
+  const link = it => `${it.kind === 'episode' ? `<span class="fdot ${fmt(it)}" title="${fmt(it) === 'long' ? 'Long' : 'Short'}"></span>` : ''}<a href="#" data-open="${esc(it.key)}">${esc(it.title)}</a>${it.approved && it.stage !== 'live' ? ' <span class="bd ok">approved</span>' : ''}${it.idea ? ` <span class="bd id">${esc(it.idea.id)}</span>` : ''}`;
+  // release order: indices into plan.release of what is not out yet; up/down swap with the next shown neighbour
+  const shown = S.plan.release.map((k, i) => ({ k, i, it: resolve(k) })).filter(r => !r.it || r.it.stage !== 'live');
+  const lock = filtering() ? 'disabled' : '';
+  $('#rel').innerHTML = shown.map((r, n) => {
+    if (!r.it) return `<tr><td>${n + 1}</td><td colspan="4">unknown item ${esc(r.k)}</td><td class="act"><button data-act="drop" data-i="${r.i}">✕</button></td></tr>`;
+    if (!visible(r.it)) return '';
+    const prev = shown[n - 1], nxt = shown[n + 1];
+    return `<tr><td>${n + 1}</td><td>${link(r.it)}</td><td>${stage(r.it)}</td><td>${weekLabel(r.it.p.target_week)}</td><td>${esc(r.it.p.next_step || '')}</td>
+      <td class="act"><button data-act="swap" data-i="${r.i}" data-j="${prev ? prev.i : ''}" ${prev && !lock ? '' : 'disabled'} title="Earlier">▲</button><button data-act="swap" data-i="${r.i}" data-j="${nxt ? nxt.i : ''}" ${nxt && !lock ? '' : 'disabled'} title="Later">▼</button><button data-act="drop" data-i="${r.i}" title="Remove from the plan">✕</button></td></tr>`;
   }).join('') || '<tr><td colspan="6">Nothing planned yet.</td></tr>';
-  const rank = { final: 0, draft: 1, voiced: 2, script: 3, idea: 4 };
-  const rest = ALL.filter(i => !POS[i.key] && i.stage !== 'live').sort((a, b) => rank[a.stage] - rank[b.stage] || order(a, b));
-  $('#rest').innerHTML = rest.map(it => `<tr><td>${link(it)}</td><td>${stage(it)}</td><td>${weekLabel(it.p.target_week)}</td><td>${esc(it.p.next_step || '')}</td>
-      <td class="act"><button data-act="plan-add" data-key="${esc(it.key)}">Add to plan</button></td></tr>`).join('') || '<tr><td colspan="5">Everything is in the plan.</td></tr>';
-  $('#live').innerHTML = ALL.filter(i => i.stage === 'live').map(it => {
-    const first = Object.values(it.published).map(p => p.at).filter(Boolean).sort()[0];
+
+  const groups = ['final', 'draft', 'voiced', 'script', 'idea'].map(st => [st, ALL.filter(i => i.stage === st && !POS[i.key] && visible(i)).sort(order)]).filter(([, l]) => l.length);
+  const cols = '<colgroup><col><col style="width:150px"><col style="width:30%"><col style="width:110px"></colgroup>';
+  $('#restGroups').innerHTML = groups.map(([st, l]) => `<details class="grp" open><summary>${NAMES[st]} <span>${l.length}</span></summary><table>${cols}
+      <thead><tr><th>Video or idea</th><th>Target week</th><th>Next step</th><th></th></tr></thead><tbody>${l.map(it => `<tr><td>${link(it)}</td><td>${weekLabel(it.p.target_week)}</td><td>${esc(it.p.next_step || '')}</td>
+      <td class="act"><button data-act="plan-add" data-key="${esc(it.key)}">Add to plan</button></td></tr>`).join('')}</tbody></table></details>`).join('')
+    || `<p class="hint">${filtering() ? 'Nothing matches the filter.' : 'Everything is in the plan.'}</p>`;
+
+  $('#liveHint').textContent = S.views_at ? `Views from the analytics snapshot of ${when(S.views_at)} ("Refresh views" reads all four platforms again). Hover a number for likes, comments and average watch time.` : 'No analytics snapshot yet: press "Refresh views".';
+  $('#live').innerHTML = ALL.filter(i => i.stage === 'live' && visible(i)).sort(byNewest).map(it => {
+    const { v, total } = viewsOf(it);
     const cells = S.platforms.map(p => {
-      const v = (S.views[it.key] || {})[p];
       if (!it.published[p]) return '<td class="num">-</td>';
-      return `<td class="num" title="${v ? esc(when(v.at) + ', ' + v.source) : 'no count yet'}"><a href="${esc(it.published[p].url)}" target="_blank" rel="noopener">${v ? v.views.toLocaleString('en') : '?'}</a></td>`;
+      const e = v[p];
+      return `<td class="num" title="${esc(tipOf(p, e))}"><a href="${esc(it.published[p].url)}" target="_blank" rel="noopener">${e && e.views != null ? num(e.views) : '?'}</a></td>`;
     }).join('');
-    return `<tr><td>${link(it)}</td><td>${when(first)}</td>${cells}</tr>`;
-  }).join('') || '<tr><td colspan="6">Nothing live yet.</td></tr>';
+    return `<tr><td>${link(it)}</td><td>${when(firstOut(it))}</td>${cells}<td class="num"><b>${num(total)}</b></td></tr>`;
+  }).join('') || '<tr><td colspan="7">Nothing live yet.</td></tr>';
 }
 
 function viewsBlock(it) {
   if (!it || it.stage !== 'live') return '';
-  return '<div class="info"><b>Views</b> (YouTube also comes from "Refresh YouTube views")' + S.platforms.filter(p => it.published[p]).map(p => {
-    const v = (S.views[it.key] || {})[p];
-    return `<div class="vrow"><span class="lab">${p}: ${v ? `${v.views.toLocaleString('en')} (${when(v.at)}, ${v.source})` : 'no count yet'}</span>
-      <input type="number" min="0" step="1" data-vin="${p}" placeholder="count now"><button type="button" class="btn" data-act="views" data-p="${p}">Add</button></div>`;
-  }).join('') + '</div>';
+  const { v, total } = viewsOf(it);
+  return `<div class="info"><b>Views: ${num(total)}</b>${S.views_at ? ` (read ${when(S.views_at)})` : ''}` + S.platforms.filter(p => it.published[p]).map(p =>
+    `<div class="vrow"><a href="${esc(it.published[p].url)}" target="_blank" rel="noopener">${PNAME[p]}</a><span>${esc(tipOf(p, v[p]).replace(/^[^:]+: /, ''))}</span></div>`).join('') + '</div>';
 }
 function openEditor(it) {
   cur = it;
@@ -261,7 +342,7 @@ function openEditor(it) {
     if (it.draft) info += `<div>Draft: ${esc(it.draft)} (${when(it.draft_at)})</div>`;
     if (it.final) info += `<div>Final: ${esc(it.final)}</div>`;
     S.platforms.filter(p => it.published[p]).forEach(p => {
-      info += `<div><a href="${esc(it.published[p].url)}" target="_blank" rel="noopener">${p}</a>, published ${when(it.published[p].at)}</div>`;
+      info += `<div><a href="${esc(it.published[p].url)}" target="_blank" rel="noopener">${PNAME[p]}</a>, published ${when(it.published[p].at)}</div>`;
     });
   } else if (it) info = `<div>Idea ${esc(it.key)}${it.idea.folder ? ' · folder ' + esc(it.idea.folder) + ' (no script yet)' : ''}</div>`;
   $('#d-info').innerHTML = info;
@@ -277,7 +358,7 @@ function openEditor(it) {
   f.target_week.value = p.target_week || '';
   f.next_step.value = p.next_step || '';
   f.notes.value = p.notes || '';
-  f.in_plan.checked = !!(it && POS[it.key]);
+  f.in_plan.checked = !!(it && S.plan.release.some(k => aliases(it).has(k)));
   $('#d-views').innerHTML = viewsBlock(it);
   dlg.returnValue = '';
   dlg.showModal();
@@ -317,6 +398,7 @@ document.addEventListener('click', async ev => {
   if (t.dataset.tab) {
     document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b === t));
     $('#board').classList.toggle('hidden', t.dataset.tab !== 'board');
+    $('#legend').classList.toggle('hidden', t.dataset.tab !== 'board');
     $('#release').classList.toggle('hidden', t.dataset.tab !== 'release');
     return;
   }
@@ -324,20 +406,12 @@ document.addEventListener('click', async ev => {
   if (t.classList.contains('card')) return openEditor(BY[t.dataset.key]);
   const act = t.dataset.act, i = Number(t.dataset.i);
   if (act === 'new-idea') return openEditor(null);
-  if (act === 'up' || act === 'down') {
-    const j = act === 'up' ? i - 1 : i + 1;
+  if (act === 'swap') {
+    const j = Number(t.dataset.j);
     return savePlan(p => { [p.release[i], p.release[j]] = [p.release[j], p.release[i]]; });
   }
   if (act === 'drop') return savePlan(p => { p.release.splice(i, 1); });
   if (act === 'plan-add') return savePlan(p => { p.release.push(t.dataset.key); });
-  if (act === 'views') {
-    const p = t.dataset.p, inp = dlg.querySelector(`[data-vin="${p}"]`), n = Number(inp.value);
-    if (inp.value === '' || !Number.isInteger(n) || n < 0) return fail(new Error('Type a whole number of views first'));
-    try {
-      S = await api('/api/views', { key: cur.key, platform: p, views: n });
-      render(); cur = BY[cur.key]; $('#d-views').innerHTML = viewsBlock(cur); toast(`${p} views saved`);
-    } catch (e) { fail(e); }
-  }
 });
 $('#d-del').addEventListener('click', () => {
   if (!cur || !confirm(`Delete idea ${cur.key} "${cur.title}"?`)) return;
@@ -346,13 +420,15 @@ $('#d-del').addEventListener('click', () => {
   savePlan(p => { p.ideas = p.ideas.filter(i => i.id !== id); p.release = p.release.filter(k => k !== id); });
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.classList?.contains('card')) openEditor(BY[ev.target.dataset.key]); });
+$('#q').addEventListener('input', () => S && render());
+$('#fmt').addEventListener('change', () => S && render());
 $('#reload').addEventListener('click', load);
-$('#yt').addEventListener('click', async ev => {
-  const b = ev.currentTarget;
-  b.disabled = true;
-  try { S = await api('/api/youtube', {}); $('#err').style.display = 'none'; render(); toast('YouTube views updated'); }
+$('#refresh').addEventListener('click', async ev => {
+  const b = ev.currentTarget, label = b.textContent;
+  b.disabled = true; b.textContent = 'Reading all four platforms...';
+  try { S = await api('/api/refresh', {}); $('#err').style.display = 'none'; render(); toast('Views updated'); }
   catch (e) { fail(e); }
-  finally { b.disabled = false; }
+  finally { b.disabled = false; b.textContent = label; }
 });
 window.addEventListener('focus', () => { if (!dlg.open) load(); });   // pick up files changed while away
 load();

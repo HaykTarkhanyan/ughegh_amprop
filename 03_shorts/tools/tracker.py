@@ -6,12 +6,13 @@ Progress is read from the repo files on every page load, so it cannot drift:
   draft    render/out/drafts/<folder>/*_draft.mp4
   final    the file named by <folder>/publish.json "video"
   live     <folder>/published.json (link and time per platform)
-The plan (ideas, priority, target week, next step, notes, release order) lives in plan_board.json and view counts in
-views_log.json; both are edited from the page and versioned with git. YouTube views come from the Data API with
-publish.py's token; Facebook, Instagram and TikTok views are typed in on the page.
+The plan (ideas, priority, target week, next step, notes, release order) lives in plan_board.json, edited from the
+page and versioned with git. View counts come from the newest analytics snapshot (analytics/snapshots/*.json, all four
+platforms, DECISIONS #52); "Refresh views" runs analytics_report.py collect + report, and /analytics serves that page.
+views_log.json keeps the early hand counts (read by the analytics page), no longer written here.
 
 Usage (from 03_shorts/): python tools/tracker.py [--port 8790] [--no-open]
-Starts in under a second and serves http://127.0.0.1:8790 until Ctrl+C. Refreshing YouTube views takes about 1 s.
+Starts in under a second and serves http://127.0.0.1:8790 until Ctrl+C. "Refresh views" takes about 20-30 s.
 """
 import argparse
 import hashlib
@@ -19,6 +20,7 @@ import json
 import logging
 import os
 import re
+import subprocess
 import sys
 import threading
 import webbrowser
@@ -54,8 +56,10 @@ def plan_path():
     return SHORTS / "plan_board.json"
 
 
-def views_path():
-    return SHORTS / "views_log.json"
+def latest_snapshot():
+    """The newest analytics snapshot, or None before the first collect."""
+    snaps = sorted((SHORTS / "analytics" / "snapshots").glob("*.json"))
+    return read_json(snaps[-1], None) if snaps else None
 
 
 def now():
@@ -111,23 +115,22 @@ def scan():
     return rows
 
 
-def latest_views(entries):
-    """{key: {platform: newest entry}}; times are local ISO strings, so they sort as text."""
-    out = {}
-    for v in entries:
-        cur = out.setdefault(v["key"], {}).get(v["platform"])
-        if cur is None or v["at"] >= cur["at"]:
-            out[v["key"]][v["platform"]] = v
-    return out
+def snapshot_views(snap):
+    """{key: {platform: {views, likes, comments, source}}} from one analytics snapshot."""
+    if not snap:
+        return {}
+    keep = ("views", "likes", "comments", "saves", "shares", "avg_watch_s", "source")
+    return {k: {p: {f: e[f] for f in keep if e.get(f) is not None} for p, e in row.items()}
+            for k, row in snap["videos"].items()}
 
 
 def state():
-    entries = read_json(views_path(), {"entries": []})["entries"]
-    yt = [v["at"] for v in entries if v.get("source") == "youtube api"]
+    snap = latest_snapshot()
     return {"generated": now(), "stages": STAGES, "platforms": PLATFORMS, "episodes": scan(),
             "plan": read_json(plan_path(), {"ideas": [], "videos": {}, "release": []}),
-            "plan_hash": file_hash(plan_path()), "views": latest_views(entries),
-            "youtube_refreshed": max(yt) if yt else None}
+            "plan_hash": file_hash(plan_path()), "views": snapshot_views(snap),
+            "views_at": snap["at"] if snap else None,
+            "analytics_page": (SHORTS / "analytics" / "report.html").exists()}
 
 
 def check_fields(d, where, extra=()):
@@ -188,48 +191,16 @@ def save_plan(body):
              len(body["plan"]["ideas"]), len(body["plan"]["videos"]), len(body["plan"]["release"]))
 
 
-def append_views(new):
-    with LOCK:
-        data = read_json(views_path(), {"entries": []})
-        data["entries"].extend(new)
-        write_json(views_path(), data)
-
-
-def add_views(body):
-    key, platform, n = body.get("key"), body.get("platform"), body.get("views")
-    eps = {e["key"]: e for e in scan()}
-    if key not in eps or platform not in eps[key]["published"]:
-        raise PlanError(f"{key} is not published on {platform}")
-    if not isinstance(n, int) or isinstance(n, bool) or n < 0:
-        raise PlanError("views must be a whole number, 0 or more")
-    entry = {"at": now(), "key": key, "platform": platform, "views": n, "source": "hand"}
-    append_views([entry])
-    log.info("views typed in: %s %s %d", key, platform, n)
-
-
-def refresh_youtube():
-    import publish   # here, not at the top: it pulls in the Google client only when needed
-    ids = {}
-    for e in scan():
-        yt = e["published"].get("youtube")
-        if yt:
-            ids[yt.get("id") or publish.youtube_id(yt["url"])] = e["key"]
-    if not ids:
-        raise PlanError("no published.json has a YouTube link yet")
-    try:
-        service = publish.yt_service()
-    except (SystemExit, Exception) as ex:   # yt_service exits on a missing or dead token
-        raise RuntimeError(f"YouTube login failed ({ex}). Run: python tools/publish.py auth youtube "
-                           "(tokens of an app in Testing last 7 days)") from None
-    items = service.videos().list(part="statistics", id=",".join(ids)).execute().get("items", [])
-    missing = set(ids) - {i["id"] for i in items}
-    if missing:
-        raise RuntimeError(f"YouTube returned no statistics for {sorted(missing)}; nothing saved")
-    at = now()
-    new = [{"at": at, "key": ids[i["id"]], "platform": "youtube", "views": int(i["statistics"]["viewCount"]),
-            "source": "youtube api"} for i in items]
-    append_views(new)
-    log.info("YouTube views: %s", {v["key"]: v["views"] for v in new})
+def refresh_views():
+    """A new analytics snapshot (all four platforms) and the analytics page rebuilt, in a child process so the
+    analytics tool keeps its own log. Raises with the tool's last output lines if either step fails."""
+    for step, timeout in (("collect", 180), ("report", 120)):
+        r = subprocess.run([sys.executable, str(SHORTS / "tools" / "analytics_report.py"), step], cwd=SHORTS,
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+        if r.returncode != 0:
+            tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-6:])
+            raise RuntimeError(f"analytics_report.py {step} failed (exit {r.returncode}):\n{tail}")
+    log.info("views refreshed: new analytics snapshot and page")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -272,6 +243,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, UI.read_bytes(), "text/html; charset=utf-8")
         if self.path == "/api/state":
             return self.guard(state)
+        if self.path == "/analytics":
+            page = SHORTS / "analytics" / "report.html"
+            if not page.exists():
+                return self.send(404, b"No analytics page yet: press Refresh views first.", "text/plain; charset=utf-8")
+            return self.send(200, page.read_bytes(), "text/html; charset=utf-8")
         self.send(404, {"error": "not found"})
 
     def do_POST(self):
@@ -283,8 +259,7 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         except json.JSONDecodeError as ex:
             return self.send(400, {"error": f"bad JSON: {ex}"})
-        routes = {"/api/plan": lambda: save_plan(body), "/api/views": lambda: add_views(body),
-                  "/api/youtube": refresh_youtube}
+        routes = {"/api/plan": lambda: save_plan(body), "/api/refresh": refresh_views}
         if self.path not in routes:
             return self.send(404, {"error": "not found"})
         self.guard(lambda: (routes[self.path](), state())[1])
