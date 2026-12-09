@@ -363,8 +363,10 @@ question with plots ... make it reusable". The steps, every time:
    then `python tools/analytics_report.py collect --manual <that file>` (without `--manual` the Instagram views stay
    empty and everything else is still read); everything goes into `analytics/snapshots/<time>.json` (the record,
    committed).
-3. `python tools/analytics_report.py report`, open `analytics/report.html` with html-review: totals, views per video
-   and platform, views per hour since posting, likes per 100 views, views over time across all snapshots, the table.
+3. `python tools/analytics_report.py report`, open `analytics/report.html` with html-review: per-platform tiles with
+   the change since the last snapshot at least 3 h older, a row per video (newest first, numbers link to the posts),
+   views per video stacked by platform, growth since posting (one panel per video), likes per 100 views (posts with
+   50+ views), the full table.
 
 Not measured yet: Instagram views (needs `instagram_manage_insights`), YouTube watch time and retention (needs the
 `yt-analytics.readonly` scope), Facebook watch time (`read_insights`), TikTok watch time (only in TikTok Studio).

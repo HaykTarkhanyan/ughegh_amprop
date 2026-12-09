@@ -18,9 +18,12 @@ collect  Reads every <short>/published.json and saves analytics/snapshots/<YYYY-
          --skip PLATFORM=REASON (repeatable): leave out a platform whose API or page cannot be reached; the snapshot
          keeps its entries with no numbers and the reason (added 2026-12-06: the Instagram account was held at a
          "confirm you're human" check and the Graph API no longer found it).
-report  analytics/report.html from all snapshots plus the early hand counts in views_log.json: totals, views per video
-         and platform, views per hour since posting, likes per 100 views, views over time, the full table, and what
-         is still missing. Standalone (Plotly inline), sections with a table of contents. Open it with html-review.
+report  analytics/report.html from all snapshots plus the early hand counts in views_log.json (layout of 9 Dec 2026,
+         Hayk: "improve the ui ux of the analytics mini dashboard"): tiles per platform with the views gained since the
+         newest snapshot at least 3 h older; one row per video (newest first) with views, change and likes per
+         platform, each number linking to its post; views per video stacked by platform; growth since posting, one
+         panel per video, x = days since it went up; likes per 100 views for posts with 50+ views; the full table;
+         what is still missing. Standalone (Plotly inline), sections with a table of contents. Open it with html-review.
 
 Usage (from 03_shorts/):
     python tools/analytics_report.py collect --manual analytics/manual.json
@@ -167,76 +170,165 @@ def collect(manual_path, skip):
         log.warning(f"no views for: {', '.join(missing)} (pass them with --manual)")
 
 
+# published videos that have no entry in episodes.json (records added by hand, newer Shorts)
+LABEL_OVERRIDES = {
+    "idiot_brain_ep1": "Webinar 1: body control (Long)",
+    "motion_sickness": "Carsickness (Short)",
+}
+MIN_VIEWS_FOR_RATE = 50   # below this, one like moves "likes per 100 views" by 2 or more
+BASELINE_MIN_HOURS = 3    # changes are shown against the newest snapshot at least this much older than the last one
+
+
 def short_label(key):
     """A short English label: the episode's title before any bracket or comma, plus Short or Long (episodes.json)."""
+    if key in LABEL_OVERRIDES:
+        return LABEL_OVERRIDES[key]
     eps = json.loads((SHORTS / "episodes.json").read_text(encoding="utf-8"))
     eps = eps if isinstance(eps, list) else eps.get("episodes", [])
     e = next((x for x in eps if x["folder"] == key), None)
     if e is None:
-        return key
+        return key.replace("_", " ").capitalize()
     topic = re.sub(r"^Long video:\s*", "", e["title"]).split("(")[0].split(",")[0].strip()
     return f"{topic} ({'Long' if e['layout'] == 'landscape' else 'Short'})"
 
 
+def local(t, fmt="%d %b %H:%M"):
+    return t.astimezone().strftime(fmt).lstrip("0")
+
+
+def age(hours):
+    return f"{hours:.0f} h ago" if hours < 48 else f"{hours / 24:.0f} days ago"
+
+
 def fig_html(fig, first):
-    fig.update_layout(template="plotly_white", margin=dict(l=60, r=40, t=40, b=60), font=dict(family="system-ui, Segoe UI, sans-serif", size=13), height=430)
-    return fig.to_html(full_html=False, include_plotlyjs="inline" if first else False)
+    fig.update_layout(template="plotly_white", font=dict(family="system-ui, Segoe UI, sans-serif", size=13),
+                      hoverlabel=dict(font_size=13), paper_bgcolor="rgba(0,0,0,0)")
+    return fig.to_html(full_html=False, include_plotlyjs="inline" if first else False,
+                       config={"displaylogo": False, "responsive": True})
 
 
 def report():
+    from plotly.subplots import make_subplots
+
     snaps = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(SNAPS.glob("*.json"))]
     if not snaps:
         raise SystemExit("no snapshots yet: run collect first")
     last = snaps[-1]
-    keys = list(last["videos"])
-    label = {k: short_label(k) for k in keys}
     now = parse_time(last["at"])
+    older = [s for s in snaps[:-1] if (now - parse_time(s["at"])).total_seconds() >= BASELINE_MIN_HOURS * 3600]
+    base = older[-1] if older else None
+
+    def first_posted(row):
+        ts = [parse_time(e["posted_at"]) for e in row.values() if e.get("posted_at")]
+        return min(ts) if ts else now
+
+    keys = sorted(last["videos"], key=lambda k: first_posted(last["videos"][k]), reverse=True)   # newest first
+    label = {k: short_label(k) for k in keys}
+
+    def views(k, p, s=last):
+        return s["videos"].get(k, {}).get(p, {}).get("views")
+
+    def delta(k, p):
+        """Views gained since the baseline snapshot. A post that went up after it counts from 0; a post that existed
+        but was not tracked yet (a record added later) has no known change."""
+        v = views(k, p)
+        if v is None or base is None:
+            return None
+        if p not in base["videos"].get(k, {}):
+            posted = last["videos"][k][p].get("posted_at")
+            return v if posted and parse_time(posted) > parse_time(base["at"]) else None
+        b = views(k, p, base)
+        return None if b is None else v - b
+
+    def dspan(d):
+        if d is None:
+            return ""
+        cls = "up" if d > 0 else ("down" if d < 0 else "flat")
+        return f'<span class="d {cls}">{"+" if d > 0 else ("±" if d == 0 else "")}{d:,}</span>'
+
+    since = f"since {local(parse_time(base['at']))}" if base else ""
+
+    # ---- KPI tiles
+    def tile(name, colour, total, d, foot):
+        return (f'<div class="tile" style="--c:{colour}"><div class="tname">{name}</div><div class="tval">{total}</div>'
+                f'<div class="tfoot">{dspan(d)} {foot}</div></div>')
+
+    cells = [(k, p) for k in keys for p in PLATFORMS if p in last["videos"][k]]
+    measured = [(k, p) for k, p in cells if views(k, p) is not None]
+    ds = [delta(k, p) for k, p in measured]
+    tiles = [tile("All platforms", "#1d1d1f", f"{sum(views(k, p) for k, p in measured):,}",
+                  sum(d for d in ds if d is not None) if base else None, since)]
+    for p in PLATFORMS:
+        mine = [(k, q) for k, q in cells if q == p]
+        got = [(k, q) for k, q in mine if views(k, q) is not None]
+        if not got:
+            tiles.append(tile(NAMES[p], COLOURS[p], '<span class="q">not measured</span>', None,
+                              f"{len(mine)} posts, views need an API permission"))
+            continue
+        dd = [delta(k, q) for k, q in got]
+        foot = since + ("" if len(got) == len(mine) else f" · {len(got)} of {len(mine)} posts measured")
+        tiles.append(tile(NAMES[p], COLOURS[p], f"{sum(views(k, q) for k, q in got):,}",
+                          sum(d for d in dd if d is not None) if base else None, foot))
+
+    # ---- the videos table: one row per video, one column per platform
+    def vcell(k, p):
+        e = last["videos"][k].get(p)
+        if not e:
+            return '<td class="n na">not posted</td>'
+        tip = ", ".join(f"{m} {e[m]:,}" for m in METRICS if e.get(m) is not None) + f" · {e.get('source', '')}"
+        v = e.get("views")
+        num = (f'<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{v:,}</a>' if v is not None
+               else f'<a class="q" href="{html.escape(e["url"])}" target="_blank" rel="noopener">?</a>')
+        likes = "" if e.get("likes") is None else f'<div class="sub">{e["likes"]} like{"" if e["likes"] == 1 else "s"}</div>'
+        return f'<td class="n" title="{html.escape(tip)}">{num} {dspan(delta(k, p))}{likes}</td>'
+
+    rows = []
+    for k in keys:
+        row = last["videos"][k]
+        t0 = first_posted(row)
+        kind = "Long" if label[k].endswith("(Long)") else "Short"
+        name = re.sub(r"\s*\((Long|Short)\)$", "", label[k])
+        tot = sum(views(k, p) or 0 for p in PLATFORMS)
+        tot_d = [d for d in (delta(k, p) for p in PLATFORMS) if d is not None]
+        rows.append(f'<tr><td><b>{html.escape(name)}</b> <span class="badge {kind.lower()}">{kind}</span>'
+                    f'<div class="sub">posted {local(t0)} · {age((now - t0).total_seconds() / 3600)}</div></td>'
+                    + "".join(vcell(k, p) for p in PLATFORMS)
+                    + f'<td class="n tot">{tot:,} {dspan(sum(tot_d) if tot_d else None)}</td></tr>')
+    cols = '<colgroup><col style="width:30%">' + '<col style="width:13%">' * 4 + '<col style="width:18%"></colgroup>'
+    heads = "".join(f'<th class="n"><span class="dot" style="background:{COLOURS[p]}"></span>{NAMES[p]}</th>' for p in PLATFORMS)
+    videos_table = (f'<table class="vt">{cols}<tr><th>Video</th>{heads}<th class="n">All platforms</th></tr>{"".join(rows)}</table>'
+                    f'<p class="note">Newest first. Green = views gained {since or "(no older snapshot yet)"}. Click a number to open the post; '
+                    f'hover it for comments, saves, shares and where the number came from. ? = not measured.</p>')
+
     figs, first = [], True
 
-    # 1. views per video and platform
+    # ---- 1. views per video, platforms stacked
+    ylab = [label[k] for k in keys]
     f1 = go.Figure()
     for p in PLATFORMS:
-        ys = [last["videos"][k].get(p, {}).get("views") for k in keys]
-        f1.add_bar(name=NAMES[p], x=[label[k] for k in keys], y=[y or 0 for y in ys], marker_color=COLOURS[p],
-                   text=[("?" if y is None else f"{y:,}") for y in ys], textposition="outside")
-    f1.update_layout(barmode="group", yaxis_title="views", title=f"Views on {now.astimezone().strftime('%d %b %H:%M')}")
-    figs.append(("views", "Views per video and platform", fig_html(f1, first), "Bars marked ? have no number (no API and none typed in).")); first = False
+        xs = [views(k, p) for k in keys]
+        f1.add_bar(name=NAMES[p], y=ylab, x=[x or 0 for x in xs], orientation="h", marker_color=COLOURS[p],
+                   text=[f"{x:,}" if x else "" for x in xs], textposition="inside", insidetextanchor="middle",
+                   textfont=dict(color="#1d1d1f" if p == "instagram" else "white"),
+                   hovertemplate=f"{NAMES[p]}: %{{x:,}} views<extra>%{{y}}</extra>")
+    totals = [sum(views(k, p) or 0 for p in PLATFORMS) for k in keys]
+    f1.add_scatter(x=totals, y=ylab, mode="text", text=[f"  <b>{t:,}</b>" for t in totals], textposition="middle right",
+                   showlegend=False, hoverinfo="skip")
+    f1.update_layout(barmode="stack", height=110 + 62 * len(keys), margin=dict(l=10, r=20, t=40, b=40),
+                     yaxis=dict(autorange="reversed", automargin=True), xaxis=dict(title="views", range=[0, max(totals) * 1.14]),
+                     uniformtext=dict(minsize=10, mode="hide"), legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, traceorder="normal"))
+    figs.append(("views", "Views per video", fig_html(f1, first),
+                 "Each bar is one video, split by platform; the bold number is the total. Instagram is missing until its views are measured."))
+    first = False
 
-    # 2. views per hour since posting (fair across videos posted at different times)
-    f2 = go.Figure()
-    for p in PLATFORMS:
-        ys = []
-        for k in keys:
-            e = last["videos"][k].get(p, {})
-            if e.get("views") is None or not e.get("posted_at"):
-                ys.append(None)
-                continue
-            hours = max(1.0, (now - parse_time(e["posted_at"])).total_seconds() / 3600)
-            ys.append(round(e["views"] / hours, 1))
-        f2.add_bar(name=NAMES[p], x=[label[k] for k in keys], y=[y or 0 for y in ys], marker_color=COLOURS[p],
-                   text=[("?" if y is None else f"{y}") for y in ys], textposition="outside")
-    f2.update_layout(barmode="group", yaxis_title="views per hour since posting")
-    figs.append(("rate", "Views per hour since posting", fig_html(f2, first), "Divides by the hours each video has been up, so a video posted later is not penalised."))
-
-    # 3. likes per 100 views
-    f3 = go.Figure()
-    for p in PLATFORMS:
-        ys = []
-        for k in keys:
-            e = last["videos"][k].get(p, {})
-            ys.append(round(100 * e["likes"] / e["views"], 1) if e.get("views") and e.get("likes") is not None else None)
-        f3.add_bar(name=NAMES[p], x=[label[k] for k in keys], y=[y or 0 for y in ys], marker_color=COLOURS[p],
-                   text=[("?" if y is None else f"{y}") for y in ys], textposition="outside")
-    f3.update_layout(barmode="group", yaxis_title="likes per 100 views")
-    figs.append(("engagement", "Likes per 100 views", fig_html(f3, first), "With tens of views, one like moves this a lot: read it as rough."))
-
-    # 4. views over time: every snapshot, plus the early hand counts in views_log.json
+    # ---- 2. growth since posting: one small panel per video
     points = {}
     for s in snaps:
         t = parse_time(s["at"])
         for k, row in s["videos"].items():
             for p, e in row.items():
-                if e.get("views") is not None:
+                # only counts of the post that is up now (the survivorship Facebook Reel was deleted and posted again)
+                if e.get("views") is not None and e.get("url") == last["videos"].get(k, {}).get(p, {}).get("url"):
                     points.setdefault((k, p), []).append((t, e["views"]))
     vlog = SHORTS / "views_log.json"
     if vlog.exists():
@@ -248,57 +340,119 @@ def report():
             else:
                 t = parse_time(e["at"] if len(e["at"]) > 10 else e["at"] + "T12:00:00+00:00")
             points.setdefault((k, p), []).append((t, e["views"]))
-    f4 = go.Figure()
-    dashes = ["solid", "dot", "dash", "dashdot"]
+    ncol = 2
+    nrow = -(-len(keys) // ncol)
+    f2 = make_subplots(rows=nrow, cols=ncol, subplot_titles=ylab, horizontal_spacing=0.07,
+                       vertical_spacing=min(0.12, 0.5 / max(1, nrow - 1)))
+    shown = set()
     for i, k in enumerate(keys):
+        r, c = i // ncol + 1, i % ncol + 1
         for p in PLATFORMS:
+            e = last["videos"][k].get(p, {})
             pts = sorted(points.get((k, p), []))
-            if pts:
-                f4.add_scatter(name=f"{NAMES[p]} · {label[k]}", x=[t.astimezone() for t, _ in pts], y=[v for _, v in pts], mode="lines+markers+text",
-                               text=[f"{v}" for _, v in pts], textposition="top center", line=dict(color=COLOURS[p], dash=dashes[i % 4]))
-    f4.update_layout(yaxis_title="views", xaxis_title="local time")
-    figs.append(("time", "Views over time", fig_html(f4, first), "One line per video and platform (line style = video). Early points from the hand counts in views_log.json."))
+            if not pts or not e.get("posted_at"):
+                continue
+            t0 = parse_time(e["posted_at"])
+            pts = [(t, v) for t, v in pts if t >= t0]   # hand counts from before a re-upload belong to the old post
+            xs = [0.0] + [(t - t0).total_seconds() / 86400 for t, _ in pts]
+            ys = [0] + [v for _, v in pts]
+            f2.add_scatter(x=xs, y=ys, mode="lines+markers", line=dict(color=COLOURS[p], width=2.5), marker=dict(size=6),
+                           name=NAMES[p], legendgroup=p, showlegend=p not in shown, row=r, col=c,
+                           hovertemplate=f"{NAMES[p]}: %{{y:,}} views after %{{x:.1f}} days<extra></extra>")
+            shown.add(p)
+    f2.update_xaxes(ticksuffix=" d", rangemode="tozero", showgrid=True)
+    f2.update_yaxes(rangemode="tozero")
+    f2.update_layout(height=290 * nrow + 60, margin=dict(l=50, r=20, t=70, b=40),
+                     legend=dict(orientation="h", y=1 + 40 / (290 * nrow), yanchor="bottom", x=0))
+    for i, a in enumerate(f2.layout.annotations):   # panel titles, left-aligned over their panel
+        a.update(font_size=14, xanchor="left", x=f2.layout[f"xaxis{'' if i == 0 else i + 1}"].domain[0])
+    figs.append(("growth", "Growth since posting", fig_html(f2, first),
+                 "One panel per video: views against days since it went up, so videos posted on different days compare "
+                 "fairly. Each panel has its own scale. Dots are the snapshots (and the early hand counts in views_log.json); "
+                 "the line starts at 0 when the post went up. A flat line means the platform stopped showing it."))
 
-    # 5. totals and the table
-    tot = {p: sum((last["videos"][k].get(p, {}).get("views") or 0) for k in keys) for p in PLATFORMS}
-    tot_rows = "".join(f"<tr><td>{NAMES[p]}</td><td class=n>{tot[p]:,}</td></tr>" for p in PLATFORMS)
-    rows = []
+    # ---- 3. likes per 100 views, only where there are enough views to mean something
+    f3 = go.Figure()
+    left_out = 0
+    for p in PLATFORMS:
+        ys, txt = [], []
+        for k in keys:
+            e = last["videos"][k].get(p, {})
+            ok = e.get("views") is not None and e.get("likes") is not None and e["views"] >= MIN_VIEWS_FOR_RATE
+            left_out += (e.get("views") is not None and not ok)
+            ys.append(round(100 * e["likes"] / e["views"], 1) if ok else None)
+            txt.append(f"{ys[-1]}" if ok else "")
+        f3.add_bar(name=NAMES[p], x=ylab, y=ys, marker_color=COLOURS[p], text=txt, textposition="outside",
+                   hovertemplate=f"{NAMES[p]}: %{{y}} likes per 100 views<extra>%{{x}}</extra>")
+    f3.update_layout(barmode="group", height=420, margin=dict(l=50, r=20, t=40, b=60), yaxis_title="likes per 100 views",
+                     legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0))
+    figs.append(("engagement", "Likes per 100 views", fig_html(f3, first),
+                 f"Only posts with at least {MIN_VIEWS_FOR_RATE} views ({left_out} left out): below that, a single like moves the rate by 2 or more."))
+
+    # ---- the raw table
+    raw = []
     for k in keys:
         for p in PLATFORMS:
             e = last["videos"][k].get(p)
             if not e:
                 continue
-            cells = "".join(f"<td class=n>{'-' if e.get(m) is None else e[m]}</td>" for m in METRICS)
-            posted = parse_time(e["posted_at"]).astimezone().strftime("%d %b %H:%M") if e.get("posted_at") else "-"
-            rows.append(f"<tr><td>{html.escape(label[k])}</td><td>{NAMES[p]}</td>{cells}<td>{posted}</td><td>{html.escape(e.get('source', ''))}</td></tr>")
+            nums = "".join(f"<td class=n>{'-' if e.get(m) is None else f'{e[m]:,}'}</td>" for m in METRICS)
+            posted = local(parse_time(e["posted_at"])) if e.get("posted_at") else "-"
+            raw.append(f'<tr><td>{html.escape(label[k])}</td><td><a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{NAMES[p]}</a></td>'
+                       f'{nums}<td>{posted}</td><td class="src">{html.escape(e.get("source", ""))}</td></tr>')
+    rcols = '<colgroup><col style="width:24%"><col style="width:9%">' + '<col style="width:7%">' * len(METRICS) + '<col style="width:11%"><col></colgroup>'
     missing = [f"{label[k]} on {NAMES[p]}" + (f" ({e['unavailable']})" if e.get("unavailable") else "")
                for k in keys for p, e in last["videos"][k].items() if e.get("views") is None]
-    sections = [("summary", "Summary", f"""<p>{len(keys)} videos, {sum(tot.values()):,} views in all, numbers from {now.astimezone().strftime('%d %b %Y %H:%M')} (your local time).
-      {len(snaps)} snapshot(s) so far. YouTube's public counts move while it filters views (the Short read 304, then
-      243 five minutes later on 6 Dec), so one reading is rough; the trend over several snapshots is what counts.</p><table class=s><tr><th>Platform</th><th>Views</th></tr>{tot_rows}</table>""")]
-    sections += [(i, t, body + f"<p class=note>{note}</p>") for i, t, body, note in figs]
-    cols = '<colgroup><col style="width:24%"><col style="width:11%">' + '<col style="width:7%">' * len(METRICS) + '<col style="width:11%"><col></colgroup>'
-    sections.append(("table", "All numbers", f"""<table>{cols}<tr><th>Video</th><th>Platform</th>{''.join(f'<th>{m}</th>' for m in METRICS)}<th>Posted</th><th>Source</th></tr>{''.join(rows)}</table>"""))
+
+    sections = [("overview", "Overview", f'<div class="tiles">{"".join(tiles)}</div>'),
+                ("videos", "Every video", videos_table)]
+    sections += [(i, t, body + f'<p class="note">{note}</p>') for i, t, body, note in figs]
+    sections.append(("table", "All numbers", f'<table class="raw">{rcols}<tr><th>Video</th><th>Platform</th>'
+                     f'{"".join(f"<th class=n>{m}</th>" for m in METRICS)}<th>Posted</th><th>Source</th></tr>{"".join(raw)}</table>'))
     sections.append(("missing", "Not measured yet", f"""<ul>
-      <li>{'Views missing for: ' + ', '.join(missing) if missing else 'Every video has a view count.'}</li>
-      <li>Instagram views and reach, watch time: need the <code>instagram_manage_insights</code> permission on the Meta app (now read from the profile's Reels grid).</li>
+      <li>{'Views missing for: ' + ', '.join(missing) if missing else 'Every post has a view count.'}</li>
+      <li>Instagram views and reach, watch time: need the <code>instagram_manage_insights</code> permission on the Meta app (until then typed in with <code>--manual</code>).</li>
       <li>YouTube watch time, average view duration, retention, traffic sources: need the YouTube Analytics API scope (<code>yt-analytics.readonly</code>), one re-consent in the browser.</li>
-      <li>TikTok watch time and traffic sources: only in TikTok Studio (no usable API).</li>
-      <li>Facebook watch time: needs <code>read_insights</code> on the Meta app.</li></ul>"""))
+      <li>TikTok watch time and traffic sources: only in TikTok Studio (the public page gives views, likes, comments, saves and shares).</li>
+      <li>Facebook watch time: needs <code>read_insights</code> on the Meta app.</li>
+      <li>YouTube's public counts move while it filters views (the survivorship Short read 304, then 243 five minutes later on 6 Dec): read one snapshot as rough, the trend as real.</li></ul>"""))
     toc = "".join(f'<a href="#{i}">{html.escape(t)}</a>' for i, t, _ in sections)
     body = "".join(f'<details open id="{i}"><summary>{html.escape(t)}</summary>{b}</details>' for i, t, b in sections)
+    meta = (f"Numbers from <b>{local(now, '%d %b %Y, %H:%M')}</b> (your local time) · {len(snaps)} snapshots since "
+            f"{local(parse_time(snaps[0]['at']), '%d %b')} · changes shown {since or 'once there is an older snapshot'}")
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ուղեղ Ամպրոպ · analytics {now.astimezone().strftime('%d %b %Y')}</title><style>
-body{{margin:0;font:15px/1.5 system-ui,'Segoe UI',sans-serif;color:#1d1d1f;background:#f5f5f7}}
-nav{{position:fixed;left:0;top:0;bottom:0;width:220px;padding:22px 16px;background:#fff;border-right:1px solid #e2e2e5;box-sizing:border-box}}
-nav b{{display:block;margin-bottom:10px}} nav a{{display:block;color:#0033A0;text-decoration:none;padding:5px 0}}
-main{{margin-left:240px;padding:20px 28px 60px;max-width:1150px}}
-@media (max-width:900px){{nav{{position:static;width:auto;border:0}} main{{margin-left:0}}}}
-details{{background:#fff;border-radius:12px;padding:12px 18px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06)}}
-summary{{font-size:18px;font-weight:700;cursor:pointer}} .note{{color:#6b6f76;font-size:13px}}
-table{{border-collapse:collapse;width:100%;table-layout:fixed}} table.s{{width:auto}} td,th{{padding:6px 10px;border-bottom:1px solid #eee;text-align:left;font-size:14px}}
-td.n{{text-align:right;font-variant-numeric:tabular-nums}} th{{color:#6b6f76;font-size:12px}}
-</style></head><body><nav><b>Analytics</b>{toc}</nav><main><h1>Ուղեղ Ամպրոպ · how the videos are doing</h1>{body}</main></body></html>"""
+<title>Ուղեղ Ամպրոպ · analytics {local(now, '%d %b %Y')}</title><style>
+:root{{--ink:#1d1d1f;--muted:#6b6f76;--line:#e8e8ec;--bg:#f5f5f7;--card:#fff;--up:#0a7d32;--down:#b3261e}}
+*{{box-sizing:border-box}} body{{margin:0;font:15px/1.5 system-ui,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg)}}
+nav{{position:fixed;left:0;top:0;bottom:0;width:210px;padding:24px 14px;background:var(--card);border-right:1px solid var(--line);overflow-y:auto}}
+nav b{{display:block;margin:0 0 12px 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}}
+nav a{{display:block;color:var(--ink);text-decoration:none;padding:7px 10px;border-radius:8px;border-left:3px solid transparent;font-size:14px}}
+nav a:hover{{background:var(--bg)}} nav a.on{{background:#eef2fb;border-left-color:#0033A0;color:#0033A0;font-weight:600}}
+main{{margin-left:210px;padding:22px 32px 70px;max-width:1240px}}
+header h1{{margin:4px 0 2px;font-size:26px}} header p{{margin:0 0 6px;color:var(--muted)}}
+@media (max-width:900px){{nav{{position:static;width:auto;border:0;border-bottom:1px solid var(--line)}} nav a{{display:inline-block}} main{{margin-left:0;padding:14px}}}}
+details{{background:var(--card);border-radius:14px;padding:14px 20px 16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.06);scroll-margin-top:12px}}
+summary{{font-size:18px;font-weight:700;cursor:pointer;margin-bottom:6px}} .note{{color:var(--muted);font-size:13px;margin:8px 0 0}}
+.tiles{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:6px}}
+.tile{{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px}}
+.tname{{font-size:13px;color:var(--muted);font-weight:600}} .tval{{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}}
+.tfoot{{font-size:12.5px;color:var(--muted)}} .tile .q{{font-size:17px;font-weight:600}}
+.d{{font-size:12.5px;font-weight:700;padding:1px 6px;border-radius:999px;white-space:nowrap}}
+.d.up{{color:var(--up);background:#e6f4ea}} .d.flat{{color:var(--muted);background:#f0f0f3}} .d.down{{color:var(--down);background:#fce8e6}}
+table{{border-collapse:collapse;width:100%;table-layout:fixed}} td,th{{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}}
+th{{color:var(--muted);font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}} .n{{text-align:right;font-variant-numeric:tabular-nums}}
+.vt td{{font-size:15px}} .vt td.n a{{font-size:17px;font-weight:600}} .vt tr:hover td{{background:#fafafb}} .vt .tot{{font-weight:700;font-size:17px}}
+a{{color:#0033A0;text-decoration:none}} a:hover{{text-decoration:underline}}
+.sub{{font-size:12.5px;color:var(--muted);font-weight:400}} .na{{color:#b0b3b8;font-size:13px}} .q{{color:#9aa0a6}}
+.dot{{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}}
+.badge{{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;vertical-align:2px}} .badge.short{{background:#fff3d6;color:#8a5a00}} .badge.long{{background:#e8edf8;color:#0033A0}}
+.raw td{{font-size:13.5px}} .src{{color:var(--muted);font-size:12.5px}}
+</style></head><body><nav><b>Analytics</b>{toc}</nav><main><header><h1>Ուղեղ Ամպրոպ · how the videos are doing</h1><p>{meta}</p></header>{body}</main>
+<script>
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{{rootMargin:'-15% 0px -75% 0px'}});
+document.querySelectorAll('main details').forEach(d=>{{io.observe(d);d.addEventListener('toggle',()=>window.dispatchEvent(new Event('resize')));}});
+</script></body></html>"""
     OUT.mkdir(exist_ok=True)
     (OUT / "report.html").write_text(page, encoding="utf-8")
     log.info(f"{OUT / 'report.html'}: {len(keys)} videos, {len(snaps)} snapshots, {(OUT / 'report.html').stat().st_size / 1e6:.1f} MB")
