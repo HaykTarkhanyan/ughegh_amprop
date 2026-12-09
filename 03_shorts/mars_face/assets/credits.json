@@ -1,0 +1,30 @@
+[
+ {
+  "title": "PIA01141: Geologic 'Face on Mars' Formation (Viking 1 Orbiter frame 35A72, 25 July 1976)",
+  "page_url": "https://photojournal.jpl.nasa.gov/catalog/PIA01141",
+  "author": "NASA/JPL",
+  "credit": "NASA/JPL",
+  "license": "Public domain (NASA/JPL image, usable for any purpose without prior permission)",
+  "license_url": "https://www.jpl.nasa.gov/jpl-image-use-policy",
+  "description": "The 1976 Viking 1 Orbiter view of the Cydonia mesa that looks like a face; for the hook and the mars beat. Caption: shadows give the illusion of a nose and mouth, bit errors (missing data) make part of one 'eye' and the 'nostrils', the feature is 1.5 km across, sun about 20 degrees above the horizon. Downloaded 2026-12-08 as the 640 x 472 medium JPEG from the PDS Ring-Moon Systems Node mirror of the Photojournal page (https://pds-rings.seti.org/press_releases/pages/PIA01xxx/PIA01141.html)",
+  "date": "2026-12-08",
+  "changes": "none yet; the scene may crop it around the face and scale it",
+  "files": [
+   "mars_face_viking1_1976_PIA01141.jpg"
+  ]
+ },
+ {
+  "title": "PIA09654: Popular Landform in Cydonia Region (MRO HiRISE observation PSP_003234_2210, April 2007)",
+  "page_url": "https://www.uahirise.org/PSP_003234_2210",
+  "author": "NASA/JPL/University of Arizona (HiRISE)",
+  "credit": "NASA/JPL-Caltech/UArizona",
+  "license": "Public domain (HiRISE usage policy: no restrictions on use, a credit line requested)",
+  "license_url": "https://www.uahirise.org/PSP_003234_2210",
+  "description": "The same mesa photographed by the HiRISE camera on the Mars Reconnaissance Orbiter (about 30 cm per pixel, from about 300 km); for the mars beat. Acquisition date: 5 April 2007 on the HiRISE page, 4 April 2007 on Photojournal PIA09654; the Short shows only the year. Downloaded 2026-12-08 as the 1156 x 865 medium JPEG from the PDS Ring-Moon Systems Node mirror (https://pds-rings.seti.org/press_releases/pages/PIA09xxx/PIA09654.html)",
+  "date": "2026-12-08",
+  "changes": "none yet; the scene may crop it and rotate it so the mesa's long axis matches the Viking frame (say so on screen if rotated)",
+  "files": [
+   "mars_face_hirise_2007_PIA09654.jpg"
+  ]
+ }
+]

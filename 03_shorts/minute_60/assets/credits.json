@@ -1,0 +1,30 @@
+[
+  {
+    "title": "File:Clock-french-republic.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Clock-french-republic.jpg",
+    "author": "Cormullion",
+    "credit": "Own work",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "description": "A clock made in Revolutionary France, showing the 10-hour decimal clock.",
+    "date": "2007-08-31",
+    "changes": "slow zoom",
+    "files": [
+      "decimal_clock.jpg"
+    ]
+  },
+  {
+    "title": "File:YBC-7289-OBV-REV.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-REV.jpg",
+    "author": "Urcia, A., Yale Peabody Museum of Natural History, http://peabody.yale.edu, http://hdl.handle.net/10079/8931zqj derivative work, user:Theodor Langhorne Franklin",
+    "credit": "File:YBC-7289-OBV.jpg, File:YBC-7289-REV.jpg",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "description": "Photograph of the Yale Babylonian Collection's Tablet YBC 7289 obverse and reverse (YPM BC 021354). This tablet shows an approximation of the square root of 2 (1 24 51 10 w: sexagesimal) using the Pythagorean theorem for an isosceles triangle. Yale Peabody Museum description: Round tablet. Obv drawing of square with diagonal and inscribed numbers; rev drawing of rectangle with inscribed diagonal b",
+    "date": "2019-01-29",
+    "changes": "cropped, 60 highlighted",
+    "files": [
+      "ybc7289.jpg"
+    ]
+  }
+]

@@ -1,0 +1,60 @@
+{
+ "page": "TOPIC_PLAN.html",
+ "comments": [
+  {
+   "id": "6ad69198-d33e-46d1-83e4-8007a77c8bfb",
+   "quote": "T1. Birthday paradox. In a group of 23 people the chance of a shared birthday is above 50%; at 70, almost certain. Showcase: a calendar filling with dots, collisions flashing; the viewer guesses first. To verify: none (standard maths).",
+   "section": "More thinking errors",
+   "path": "1.5.1.0",
+   "body": "good",
+   "createdAt": "2026-11-28T01:23:07+01:00",
+   "doneAt": "2026-11-28T01:29:21+01:00",
+   "resolvedAt": null,
+   "replies": []
+  },
+  {
+   "id": "ab066baa-6a1c-4a06-8f33-2cfe24f20825",
+   "quote": "T5. Chocolate helps you lose weight: a deliberate hoax (multiple comparisons). A journalist ran a tiny trial, measured 18 things and one came out \"significant\"; newspapers ran it. Showcase: 18 dice rolls, one jackpot. To verify: Bohannon 2015 details.",
+   "section": "More thinking errors",
+   "path": "1.5.1.4",
+   "body": "good",
+   "createdAt": "2026-11-28T01:23:34+01:00",
+   "doneAt": "2026-11-28T01:29:21+01:00",
+   "resolvedAt": null,
+   "replies": []
+  },
+  {
+   "id": "c29e0d63-10df-4ffc-8ba1-85bb5c46f9ae",
+   "quote": "T13. The cobra effect and Hanoi's rats (Goodhart's law). Paying per dead rat in 1902 Hanoi led people to breed rats; the cobra version is less documented. Showcase: the reward counter vs the real rat count. To verify: Michael Vann's research; mark the cobra story as a story.",
+   "section": "More thinking errors",
+   "path": "1.5.1.12",
+   "body": "i like this one as well",
+   "createdAt": "2026-11-28T01:24:53+01:00",
+   "doneAt": "2026-11-28T01:29:21+01:00",
+   "resolvedAt": null,
+   "replies": []
+  },
+  {
+   "id": "3188d00f-3f30-4c43-a838-62985db785b1",
+   "quote": "W3. Why seasons are not about distance. Earth is closest to the Sun in early January; seasons come from the tilt. Showcase: the tilted globe and the light spreading. To verify: perihelion date.",
+   "section": "More \"why is it so\"",
+   "path": "1.6.1.2",
+   "body": "good",
+   "createdAt": "2026-11-28T01:26:01+01:00",
+   "doneAt": "2026-11-28T01:29:21+01:00",
+   "resolvedAt": null,
+   "replies": []
+  },
+  {
+   "id": "ef018372-aaa2-431a-88ea-bdf311ca745b",
+   "quote": "W6. Why you cannot tickle yourself. The brain predicts your own touch; a robot with a delay makes self-tickling work again. Showcase: the delay experiment. To verify: Blakemore 1998.",
+   "section": "More \"why is it so\"",
+   "path": "1.6.1.5",
+   "body": "good",
+   "createdAt": "2026-11-28T01:26:21+01:00",
+   "doneAt": "2026-11-28T01:29:21+01:00",
+   "resolvedAt": null,
+   "replies": []
+  }
+ ]
+}

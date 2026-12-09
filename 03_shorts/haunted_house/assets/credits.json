@@ -1,0 +1,25 @@
+[
+ {
+  "title": "OpenMoji emoji (colour SVG)",
+  "page_url": "https://openmoji.org/",
+  "author": "OpenMoji (HfG Schwäbisch Gmünd)",
+  "credit": "OpenMoji, https://openmoji.org/",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "description": "Icons for the haunted_house storyboards: ghost (1F47B) and puzzle piece (1F9E9) for the quest booking board, sandwich (1F96A) for the relief beat, parachute (1FA82) and video game controller (1F3AE) for the control beats and the sweet-spot chart, popcorn (1F37F) for the films beat, crescent moon (1F319) and house (1F3E0) for the doubt chips, ticket (1F3AB) for the hook and the closing, zombie (1F9DF) as a reference for the drawn zombies; downloaded 2026-12-08 from raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg",
+  "date": "2026-12-08",
+  "changes": "none yet; when used, black outlines are recoloured to the paper look's ink (#2E2933) at a fixed line width (03_shorts/manim/paper.py icon())",
+  "files": [
+   "openmoji/1F47B.svg",
+   "openmoji/1F9E9.svg",
+   "openmoji/1F96A.svg",
+   "openmoji/1FA82.svg",
+   "openmoji/1F3AE.svg",
+   "openmoji/1F37F.svg",
+   "openmoji/1F319.svg",
+   "openmoji/1F3E0.svg",
+   "openmoji/1F3AB.svg",
+   "openmoji/1F9DF.svg"
+  ]
+ }
+]

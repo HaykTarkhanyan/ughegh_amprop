@@ -77,6 +77,20 @@
    "platform": "youtube",
    "views": 204,
    "source": "youtube api"
+  },
+  {
+   "at": "2026-12-05T22:33",
+   "key": "zero_knowledge",
+   "platform": "youtube",
+   "views": 4,
+   "source": "youtube api"
+  },
+  {
+   "at": "2026-12-05T22:33",
+   "key": "zero_knowledge_short",
+   "platform": "youtube",
+   "views": 243,
+   "source": "youtube api"
   }
  ]
 }
