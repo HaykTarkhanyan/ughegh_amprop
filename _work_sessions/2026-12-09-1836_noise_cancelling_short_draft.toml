@@ -1,0 +1,39 @@
+title = "Noise-cancelling headphones Short (I6): facts, script, voice, Manim picture, draft v1 for review"
+date = "2026-12-09"
+time = "18:36"
+areas = ["03_shorts/noise_cancelling", "03_shorts/manim/scenes", "03_shorts/render/src", "03_shorts/plan_board.json", "_learnings"]
+
+done = [
+  "Opened the planning board (tracker, http://127.0.0.1:8790) on Hayk's request",
+  "Hayk: 'lets do one on noise canceling headphones next, u work on it': topic I6 from the broad picker, linked to the folder in plan_board.json",
+  "FACTS.md: the Codex sheet of 28 Nov as the start, the used rows re-read in the sources (Byun et al. 2026 abstract via the PubMed API, Lo & McPherson 2013 full text via PMC, Bose's page, Lueg's patent record)",
+  "Script: 8 beats, 1,895 characters: silence from sound, the pressure wave, the upside-down wave, mic-chip-speaker-inner mic, precision (1 cm against 3.4 m and 11 cm), Yerevan minibus + cushions, up to 20 dB never zero, closing. Lint 0 errors after four fixes; validate OK",
+  "Voice: Gemini TTS, 8 clips, about $0.030, then $0.0034 for one re-voiced clip; MMS-aligned timeline twice, gate pass",
+  "Manim scene scenes/noise_cancelling.py drawn in the main session (DECISIONS #53): plane cabin with a seated passenger and headphones (frame 0 with the 'ձայն + ձայն = լռություն' equation), ear canal with air dots and eardrum, ear cup cross-section, computed wave panels, minibus, cushion close-up, 100-square grid; 11 sound cues",
+  "Two 15 fps frame-sheet rounds, then the 30 fps preview, publish --preview, Remotion draft (NoiseCancelling composition registered in Root.tsx and ManimShort.tsx, tsc clean)",
+  "Gemini first-viewer review ($0.021): hook effective; it heard 'քսան մոդել' for '2 մոդել'; the transcription check ($0.007) confirmed it; the script now says 'երկու մոդել' (learning 1924); panel labels made bigger",
+  "Review page review_noise_cancelling_v1.html opened with html-review, questions NC1-NC5 in its intro and in PLAN.md",
+]
+pending = [
+  "Hayk's review of draft v1 and answers to NC1-NC5 (name of the headphones, «մարշրուտկա», terms, keep the decibel beat, the Bose story)",
+  "publish.json (title, caption, hashtags, links) not written yet: after the review",
+  "Final 1080x1920 render on GCP after approval (DECISIONS #54); thesis_main said at 19:16 the trial quota is free; message thesis_main before creating a VM",
+]
+next = [
+  "Read the review comments (review.py comments on the page), apply them, render v2 or the final",
+  "Add noise_cancelling to the release order once approved",
+]
+files = [
+  "03_shorts/noise_cancelling/beats.hy.json",
+  "03_shorts/noise_cancelling/PLAN.md",
+  "03_shorts/noise_cancelling/FACTS.md",
+  "03_shorts/noise_cancelling/episode.json",
+  "03_shorts/noise_cancelling/audio/*.txt, manifest.json",
+  "03_shorts/noise_cancelling/review/gemini_review.json, transcribe_check.json",
+  "03_shorts/manim/scenes/noise_cancelling.py",
+  "03_shorts/render/src/Root.tsx, series/ManimShort.tsx, data/noise_cancelling.json, data/manim_sfx.json",
+  "03_shorts/plan_board.json",
+  "_learnings/2026-12-09-1924_tts_read_2_as_20_before_20.md",
+]
+commits = ["d4c6a87 (script stage and scene v1)", "eae2bfd (draft v1, voice fix)", "this session log"]
+notes = "Spend: Gemini TTS about $0.034, Gemini review $0.021, transcription checks about $0.008: about $0.06 in all. Render times on the laptop: 15 fps Manim preview about 3 min, 30 fps about 5 min, Remotion half-size draft about 2.5 min. Noto Sans Armenian has no '≈', '→' or '²', so the screen says 'մոտ' and the decibel calculation is two lines."
