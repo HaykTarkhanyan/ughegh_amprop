@@ -7,12 +7,25 @@ Topics cut from current work so they do not get lost. Newest at the top.
 - One bad comment beats ten good ones (book section 4): needs one clean experiment first; the book's hormone timing is shaky.
 - The uncanny valley (book footnote): Mathur and Reichling 2016, 80 real robot faces, liking drops just before fully human.
 
+## Idiot Brain webinar 2 review (2026-11-12): left open
+- Rebuild the committed PDFs of webinars 1 and 4-8 (Hayk: later; webinar 3 was rebuilt on 2026-11-12 with its round of changes). Their Telegram frame still says `02_idiot_brain/slides/pdf`: the PDFs were built on 2026-10-26, the folder was renamed on 2026-10-27. The sources are already right, so it is `python 01_idiot_brain/slides/common/build_deck.py webinarNN --full` per deck, then copy `build/webinarNN.pdf` to `slides/pdf/idiot_brain_webinarN_chN.pdf` (~15-20 min in all, the queue runs 2 builds at a time). Webinar 2 was rebuilt on 2026-11-12.
+- Webinar 2's Desktop banners still say Friday 30 October; the deck's title banner has had no date since 2026-11-12 (Hayk: "remove date"). The post text (`banner/post_text_webinar02.md`) says Friday 27 November since 2026-11-27, the day the webinar actually runs (18:30 Yerevan).
+- Webinar 2 has one meme (Drake, frame 23) and none in the second half; the deck brief asks for 3-5.
+- Carry the 2026-11-12 webinar 2 rules over to webinars 4-8 when each is next (CONVENTIONS.md): the Armenian lint, the break frame becomes a questions pause and the plan frames drop the break, no chat prompt on the hook, each frame says its point on the slide, transition frames where topics jump, 509 for arbitrary numbers. Webinar 3 done on 2026-11-12.
+- Chapter 2 material the deck skips, if webinar 2 is ever lengthened (DECISIONS.md #10 kept it at ~55 min): the soup study in the H.M. biscuits footnote, Patient X's autobiography and the Facebook joke, the translator example, childhood amnesia, counterfactual thinking, the 2013 creativity study.
+
+## Power of Habit decks (built 2026-10-27 by nine agents, DECISIONS.md #18): left open
+- Hayk's calls: chart colours (flag colours vs. ink and grays, the agents used ink and grays); webinar 6 frame 29 Disaster Girl (a burning house ~15 frames before the King's Cross fire); webinar 8 frame 33 Always Has Been (a gun, two frames before the Freedom Summer killings); webinar 9 runs ~110-115 min (split in two, or use the skip list); a helpline line on webinar 3 frame 78 (Jamie Dungy's suicide; Idiot Brain decided "book only", DECISIONS.md #9).
+- Preamble gaps the agents worked around in their own `webinarNN.tex`, to fold into `slides/common/preamble.tex` once the decks are reviewed: the appendix tables' `L{}` column type; `\partopener`'s 8.6 cm title box is too narrow at 32 pt for long titles (webinar 4 passes 27 pt, webinar 9 shortened the title); `\habitloop` has no slot for the craving in the middle of the book's loops (webinars 2, 4, 5 each made a local copy); `bookquote`'s header «Դուհիգը գրում է» is wrong for other people's quotes (webinars 2, 5 made a `quotecard`); `\topicopener` adds «» itself (webinar 3 doubled them once); webinar 2 still has its own `\questionsframe` (the shared one is fixed since 05:38).
+- `_learnings/` candidates the agents reported: in the Bash tool, heredocs and `sed` mangle TeX backslashes (`\a` became a bell character, `\\circ` a tab), and an inline `python -c` turned `\r` of `\relax` into a carriage return: write TeX with the Edit or Write tool; Python `write_text` on Windows writes CRLF; `\uncover` / `\onslide` at the start of a `p{}` table cell adds a blank line (prefix `\leavevmode`); a TikZ style named `cap` clashes with TikZ's key, like `step`; a card's default `fontupper=\small` overrides an outer `\scriptsize`; the subagents share one scratchpad folder (prefix throwaway files with the deck name).
+- Emoji the agents wanted (none in `build_art.py` yet): rocket, airplane, satellite, dog, horse, fish, apple, pizza, popcorn, spray bottle, chair, door, iceberg, guitar, microphone, suitcase, bridge, courthouse, footprints, lawnmower, popsicle, diaper, egg, nuts.
+
 ## Slide review 2026-10-26: findings not fixed (cosmetic or Hayk's call)
 Two reviewer agents looked at every frame of all eight decks; the confirmed layout, wording, spelling and fact fixes went in the same day. Left open (frame = footer number):
 - Hayk's call: webinar 4 frame 14 myth verdict «ՓԱՍՏ» for «միջին IQ-ն միշտ 100 է» (reviewer suggests «ՄԱՍԱՄԲ»); webinar 8 help line (reviewer raised it again; Hayk decided "book only" on 2026-10-21, DECISIONS.md #9); webinar 1 banner still shows the «հիշողություն» chip (webinar 1 is already presented).
-- pgfplots tick and value numbers render in the serif math font next to Mardoto labels: webinar 1 frames 44, 48; webinar 2 frame 42; webinar 4 frames 26, 32, 51, 75. Webinar 3 frame 59 already fixes it (`assume math mode=true` plus a sans font); copy that.
+- pgfplots tick and value numbers render in the serif math font next to Mardoto labels: webinar 1 frames 44, 48; webinar 4 frames 26, 32, 51, 75 (webinar 2 frame 42, now 43, fixed 2026-11-12). Webinar 3 frame 59 already fixes it (`assume math mode=true` plus a sans font); copy that.
 - Small handwritten bubbles are hard to read at screen-share size: webinar 1 frames 20, 26, 52; webinar 4 frame 26 (also one-word orphans in its chart title and footnote).
-- Webinar 2 chapter opener: «ՀԻՇՈՂՈՒԹՅՈՒՆ» touches the mascot circle (needs a size cap in `\partopener`).
+- ~~Webinar 2 chapter opener: «ՀԻՇՈՂՈՒԹՅՈՒՆ» touches the mascot circle~~ Done 2026-11-12 in webinar 2 only (title passed at 33 pt through `\texorpdfstring`); a size cap inside `\partopener` is still open for other decks.
 - Webinar 5: frame 85 red HUD label covers the BARO/RA readouts; frame 38 closing sentence touches the box shadows; frame 93 appendix B joins two items in one bullet.
 - Webinar 6 frame 27: in the iceberg, the 🔮 emoji sits on the line above its word.
 - Appendix letters: webinar 8 frames 95-96 and webinar 7 frames 99-100 use a new letter and "(1/2)" together; webinar 6 keeps one letter.
@@ -28,7 +41,7 @@ Two reviewer agents looked at every frame of all eight decks; the confirmed layo
 
 ## Webinar 1 cosmetics (parked 2026-10-21; overflow fixed, these are small; frame numbers updated after the 2026-10-23 split)
 - Webinar 1 frame 39 (body clock): the "Մարմնի ջերմաստիճան (36-37 °C)" label crosses the dotted night line.
-- Webinar 2 frame 13 (neuron): the "action potential" and "նեյրոն" labels are crossed by dendrite lines.
+- ~~Webinar 2 frame 13 (neuron): the "action potential" and "նեյրոն" labels are crossed by dendrite lines.~~ Done 2026-11-12.
 - 16 small "Overfull \hbox" warnings remain (largest: hypnogram 10 pt, the Memory part title in Glazz 14 pt); checked by eye, nothing visibly cut.
 - Ask Hayk whether webinars 2-7 should get banners (needs dates; `build_banner.py` is webinar 1 only).
 
