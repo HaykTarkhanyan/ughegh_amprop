@@ -2,6 +2,30 @@
 
 Newest at the top.
 
+## 55. The analytics page shows growth speed and plateaus, colours each video against itself, and counts likes absolutely
+
+- **Date / status:** 2026-12-09, active (amends the page layout of the same day)
+- **Decision:** `tools/analytics_report.py report` adds a "Growth speed" section: per video and platform, views gained since the newest snapshot at least 6 h older, per hour, against the average since posting; plateaued under 0.5 views an hour or under 5% of that average, slowing under half of it, growing otherwise, "too new" under 6 h; plateaued cells say "flat at least since" the first snapshot at today's count (1% or 2 views of tolerance). The video table is heat-coloured per row (green above the video's own median across platforms, red below, alpha at most 0.4). Likes are shown as absolute counts with the views as text. Webinar 1 (`idiot_brain_ep1`) is collected but not shown.
+- **Why:** Hayk: "lets have absolute amount of likes instead of per something (view count can be added as text) and lets have a section checking growth speed ... to see which videos platoued", "dont show stats for the webinar 1", "color coding per video pls, otherwise one viral video ruins the scale". On 9 Dec 16:01 the rule marked only carsickness on YouTube as still growing (+89 in 8 h, 11.7/h against an average of 21.8/h) and everything else as plateaued, which the growth panels agree with.
+- **Alternatives rejected:** colours per column (one viral video washes out the rest, Hayk); likes per 100 views (Hayk prefers counts); fixed 24 h windows (snapshots are irregular, since there is no schedule).
+- **What would change this:** scheduled snapshots or many more videos (the thresholds may need tuning); a video with real views on a platform that the rule calls plateaued.
+
+## 54. Finals of Manim Shorts on GCP: the picture on the render box, Remotion through gce_render.sh
+
+- **Date / status:** 2026-12-09, active (revisits #46: no Manim step was added to `render/cloud/gce_render.sh`)
+- **Decision:** The 1080x1920 Manim picture renders on the render box of #47 (`rbox-*`, `SHORTS_FINAL=1 SHORTS_AUDIO=0`, `manim/.rbox`), then `manim/publish.py`; the box is deleted, and `gce_render.sh` renders the `ManimShort` composition on a second VM with the git-ignored `narration_<build>.wav` and `manim.mp4` uploaded under `$B/public/<short>/`. Steps in `render/README.md`.
+- **Why:** Hayk: "lets do it in gcloud", then "no need to msg thesis, youre good, just use it all". Measured on kids_tv (179.1 s): Manim final 295 s on the box (the 540x960 preview had taken about 13 min on the laptop, so the full-size picture would have taken roughly an hour there); Remotion final 467 s at concurrency 12; about 20 VM-minutes in all, about $0.22 of trial credit at $0.66/h. The box code already existed and forwards all `SHORTS_*` variables; `gce_render.sh` already copies everything under `$B/public/`.
+- **Alternatives rejected:** a Manim step inside `gce_render.sh` (new code for what the box already does); the laptop (about an hour plus Remotion); splitting the Manim render into parallel stretches and joining them (a frame of drift at each seam, while the voice is laid over the picture).
+- **What would change this:** the trial credit ending on 19 Feb 2027; the thesis runs needing the 16-CPU quota; a final that differs from the laptop render (fonts, glyph fallbacks).
+
+## 53. Shorts are drawn by the main session, not by animator subagents
+
+- **Date / status:** 2026-12-09, active (ends the practice of #45 and the chapter-1/2 rounds, where Fable animator agents drew the Manim scenes)
+- **Decision:** The Manim picture of a Short is written and reviewed by the session Hayk is talking to, following `03_shorts/manim/AUTHORING.md`; no Fable or other animator subagent is started for drawing.
+- **Why:** Hayk, after a Fable animator was started for kids_tv: "No dont do fable for drawing, u could have done it". The animator was stopped after about 10 minutes of reading (276k tokens, nothing written); the main session then drew `scenes/kids_tv.py` (about 1,100 lines) with two frame-sheet review rounds and a v2 from Hayk's comments in the same afternoon.
+- **Alternatives rejected:** a Fable animator (Hayk); two parallel animators as in #45 (more tokens, and the lead only sees their reports).
+- **What would change this:** Hayk asking for parallel agents again, or a batch of Shorts too large for one session.
+
 ## 52. The tracker shows views from the analytics snapshots; typing views in is gone; released videos leave the release order
 
 - **Date / status:** 2026-12-09, active; supersedes the view-count part of #37 (plan storage and derived stages stay as #37 says)

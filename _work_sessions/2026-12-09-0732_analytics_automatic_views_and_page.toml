@@ -1,48 +1,56 @@
-title = "Analytics automatic on all platforms and the page redesigned; tracker updated; clean tree; kids_tv Short drawn and drafted"
+title = "Analytics automatic on all four platforms and redesigned; tracker updated; clean tree; kids_tv (CoComelon) Short drawn, rendered on GCP and published"
 date = "2026-12-09"
 time = "07:32"
-areas = ["03_shorts/tools", "03_shorts/analytics", "03_shorts/PUBLISHING.md", "DECISIONS.md"]
+areas = ["03_shorts/tools", "03_shorts/analytics", "03_shorts/kids_tv", "03_shorts/manim", "03_shorts/render", "03_shorts/PUBLISHING.md", "DECISIONS.md", "CONVENTIONS.md", "DEFERRED_TODO.md", "_learnings", "armenian-style-guide (A89)"]
 
 done = [
-  "Hayk: 'if the videos are public cant we have some code that reads the view counts? so we dont worry about staff'. YouTube and Facebook were already API; TikTok now read from each video's public page over plain HTTP (__UNIVERSAL_DATA_FOR_REHYDRATION__ JSON, no login; 4 of 4 videos worked) - DECISIONS #50",
-  "Fixed collect crashing since 8 Dec: idiot_brain_ep1/published.json (webinar 1) has a YouTube URL but no id; the id is now parsed from the URL, the posting time taken from the API",
-  "Q2 (schedule): Hayk chose no schedule; readings exist only when someone runs collect",
-  "Hayk: 'improve the ui ux of the analytics mini dashboard': report.html rebuilt - platform tiles with change since the newest snapshot >= 3 h older, a row per video (newest first, links to posts, likes), stacked views per video, growth since posting as small multiples (x = days since posting), likes per 100 views only for 50+ views, sidebar marks the current section; removed the per-hour and 17-line time charts; points of a deleted earlier copy (survivorship Facebook API reel) no longer drawn",
-  "Instagram: Q1 'You click, I guide', then 'you do with pw'. In Playwright: added instagram_manage_insights to the app's Instagram use case (Ready for testing, Standard Access), new token via Explorer (same Page/business/IG picks), extended in the Debugger (password re-entry pasted from key_info), swapped with tools/non_essential/swap_meta_token.py after checks; publish.py check still passes - DECISIONS #51",
-  "collect now reads Instagram views, saves, shares, average watch time; snapshot 2026-12-09-0807 has views for every post on every platform (IG: carsickness 131 / 20.3 s avg watch, survivorship 156, zero-knowledge 128 and 132)",
-  "Side finding: the survivorship Facebook Reel re-posted by hand on 7 Dec is at 269 views vs 4 in ~20 h for the deleted API copy",
-  "Plan: N2 widened to cannabis pupil dilation and light sensitivity, N5 hangover video, both in the release order (c58a850)",
-  "Clean tree (Hayk: commit everything): four commits of other sessions' leftovers (Idiot Brain thumbnails, the never-committed Power of Habit slide decks and DECISIONS #16-#18, chapter-3 Short folders, review pages); checked first: 35 MB, no file over 20 MB, 5552 'EAA' hits all inside base64 image data, no secrets",
-  "kids_tv (Hayk: 'start working on the video regarding kids getting glued to CoComelon style cartoons'): pauses removed (DECISIONS #32), portrait_v2, voiced (11 clips, $0.034; GEMINI_API_KEY_VOICE ran out of quota on the last clip, GEMINI_API_KEY_TEXT_TO_SPEECH did it), MMS timeline (150.8 s, 329 words, check_sync pass), KidsTv composition registered",
-  "Started a Fable animator; Hayk: 'dont do fable for drawing, u could have done it': stopped after ~10 min of reading (276k tokens), nothing written; I drew scenes/kids_tv.py myself (dim room + toddler + made-up show, ancestor/bush, song cards, two TVs, Venn, 60 dots, 2011/2020 cards, WHO line + balance, tips, lights on, loop to frame 0); 2 frame-sheet rounds; one-frame glitch at 53.0 s from become() with a changing structure, fixed (learning 2026-12-09-0958); 30 fps preview 0 late cues, 14 sound cues; Remotion draft v1 155.0 s; review page review_kids_tv_v1.html open",
-  "kids_tv v2 from Hayk's review of v1: «չարաշահել» in both lines (Q3 'Both lines'), «կադրերի փոփոխություն» (style guide A89, armenian-style-guide 8670834), his recommendation «Օրինակ՝ մեր հին սովետական կամ հայկական մուլտֆիլմները, մեկ էլ նորերից ես «Ֆիքսիկներն» եմ սիրում, բայց հայերենով չկա։» (no Armenian dub of Fixiki found in 3 searches), new beat control (Rueda, Posner & Rothbart 2005; Anderson, Choi & Lorch 1987: 'very hard to pull away on their own', not 'cannot'), sound effects +4 dB in this Short; 5 clips re-voiced ($0.017); 179.1 s; draft v2 and review_kids_tv_v2.html open; the 'harder' chip moved to «այնքան» after v2 (a928a33, not yet rendered)",
-  "kids_tv final (Hayk: the Fixiki picture in the recommendation, 'lets do it in gcloud', 'no need to msg thesis, just use it all'): picture kids_tv/assets/fixiki.png beside the «Ֆիքսիկներ» chip; TTS names checked by Gemini transcription ($0.009, all three names heard as written); Manim final on rbox-1209 (c2d-highcpu-16, 295 s render, 0 late cues), Remotion final on kidsfinal-1209 (467 s at concurrency 12); render/out/final/KidsTv.mp4 1080x1920 179.1 s, MD5 matched; both VMs deleted (0 instances); ~20 VM-minutes = about $0.22 of trial credit; review_kids_tv_final.html open",
-  "kids_tv published on all four platforms (16:22-16:45): YouTube API upload private, public in Studio (YouTube rounds 179.1 s to 3:00 and still files it as a Short), Facebook by hand as the Page (AI label, copyright check passed), Instagram and TikTok by Hayk; publish texts approved (title in Hayk's wording); hand-off rule added to CONVENTIONS/PUBLISHING (open both upload pages and the folder, caption on the clipboard, unasked)",
-  "Analytics page: absolute likes with views as text, growth-speed section (growing/slowing/plateaued, 'flat at least since'), webinar 1 hidden, the video table heat-scaled per video row",
-  "Hayk: 'update and improve and open the tab that we have for planning videos': tracker views now from the newest analytics snapshot (typed-in views and the YouTube-only refresh removed), Refresh views runs collect + report (~15 s measured), /analytics serves the page; summary strip (stage counts, last out, next in plan, total views), search, Short/Long filter, narrow empty columns, release order numbers only unreleased videos, not-in-plan grouped by stage; plan_board.json: survivorship out of the release order, finished next step cleared - DECISIONS #52",
+  "Analytics, automatic view counts (Hayk: 'if the videos are public cant we have some code that reads the view counts?'): YouTube and Facebook were already API; TikTok read from each video's public page over plain HTTP (__UNIVERSAL_DATA_FOR_REHYDRATION__ JSON, no login; 4 of 4 videos) - DECISIONS #50; collect no longer crashes on the webinar-1 record (YouTube id parsed from the URL)",
+  "Instagram: instagram_manage_insights added to the Meta app's Instagram use case (Standard Access) and a new Page token made in Playwright (Q1 'You click, I guide', then 'you do with pw'); swapped with tools/non_essential/swap_meta_token.py after checks; collect reads Instagram views, saves, shares and average watch time - DECISIONS #51",
+  "Q2: no schedule for collect (readings exist only when someone runs it)",
+  "Analytics page redesigned (Hayk: 'improve the ui ux of the analytics mini dashboard'), then changed again: platform tiles with change since the newest snapshot >= 3 h older; one row per video, heat-coloured per row (Hayk: 'color coding per video pls'); growth-speed section (growing / slowing / plateaued, 'flat at least since'); views per video stacked; growth panels per video; absolute likes with views as text; webinar 1 hidden - DECISIONS #55",
+  "Tracker (Hayk: 'update and improve and open the tab that we have for planning videos'): views from the analytics snapshots, Refresh views runs collect + report, /analytics serves the page; summary strip, search, Short/Long filter, narrow empty columns, release order without released videos, not-in-plan grouped by stage - DECISIONS #52",
+  "Plan: N2 widened to cannabis pupil dilation and light sensitivity, N5 hangover video, both in the release order",
+  "Clean tree (Hayk: commit everything): four commits of earlier sessions' leftovers, incl. the never-committed Power of Habit decks and DECISIONS #16-#18; checked first (35 MB, no file over 20 MB, the 5552 'EAA' hits all base64 image data)",
+  "kids_tv script and voice: pauses removed (#32), paper look, voiced, MMS timeline; started a Fable animator, Hayk: 'dont do fable for drawing, u could have done it': stopped (nothing written) - DECISIONS #53",
+  "kids_tv drawn in the main session (scenes/kids_tv.py): dim room + toddler + a made-up show (orange creature, not a copy of any real show), ancestor and bush, song cards, two TVs (1981), Venn, 60 dots (2011), 2011/2020 cards, WHO line + balance, tips, lights on, loop to frame 0; two frame-sheet rounds; a one-frame become() glitch fixed (learning 0958)",
+  "kids_tv v2 from Hayk's review: «չարաշահել» in both lines (Q3), «կադրերի փոփոխություն» (style guide A89), his cartoon recommendation (old Soviet or Armenian cartoons, «Ֆիքսիկներ», not in Armenian: no Armenian dub found in 3 searches), new beat control (Rueda, Posner & Rothbart 2005; Anderson, Choi & Lorch 1987), sound effects +4 dB in this Short; then the Fixiki picture he sent beside the recommendation",
+  "kids_tv final on GCP (Hayk: 'lets do it in gcloud', 'just use it all'): Manim on rbox-1209 in 295 s, Remotion on kidsfinal-1209 in 467 s; MD5 matched; both VMs deleted; about 20 VM-minutes = about $0.22 of trial credit - DECISIONS #54",
+  "kids_tv published on all four platforms (16:22-16:45): YouTube API upload private then public in Studio (reported as 3:00, still a Short: learning 1655), Facebook by hand as the Page (AI label, copyright check passed), Instagram and TikTok by Hayk; title «Ինչո՞ւ է երեխան «անջատվում» մուլտֆիլմ նայելիս» in his wording, the rest approved",
+  "Hand-off rule (Hayk: 'pls always when my turn comes open the links folder and copy the texts to clipboard', then 'u didnt open the urls'): on his upload turn, open the TikTok Studio and Instagram upload pages in his browser, the hand-off folder in Explorer, and put the caption on the clipboard, unasked (CONVENTIONS, PUBLISHING)",
+  "Spend today: Gemini TTS ~$0.05 (16 clips), Gemini transcription check $0.009, GCP about $0.22 of trial credit",
 ]
 pending = [
-  "kids_tv is live; check its first-day numbers and growth tomorrow (collect + report); the bucket keeps code.tar.gz, public/kids_tv/ and final_kids_tv_1209/ (delete before 19 Feb 2027); still open: U-gg spelling/speaking of «Քոքոմելոն» and «Սեզամ Սթրիթ», «ինքնատիրապետում», «կպչել»; 179.1 s is 0.9 s under the 3:00 Shorts limit: any longer wording needs a cut elsewhere",
-  "The short-lived user token from the Debugger was printed in this session's tool output (the Debug button put it in the URL); it expires at 10:00 on 9 Dec. Long-lived and Page tokens were not exposed",
-  "Hayk's comments on the redesigned analytics page (report.comments.json via html-review)",
+  "kids_tv: first-day and 7-day numbers (collect + report tomorrow and on 16 Dec); open wording points and small visuals in DEFERRED_TODO",
+  "The short-lived Meta user token printed in this session's tool output expired at 10:00 on 9 Dec; long-lived and Page tokens were not exposed",
+  "Global CLAUDE.md line about tokens in URLs: suggested, not answered (DEFERRED_TODO)",
 ]
 next = [
   "Run collect about 24 h and 7 days after each new post (no schedule), for the posting-time comparison in PUBLISHING.md",
-  "Optional: store Instagram reach and total watch time too; YouTube watch time needs the yt-analytics.readonly scope; Facebook watch time needs read_insights",
+  "Next Short from the release order (#1 Bayes: final render at full quality, then publish), or N2 / N5 when Hayk picks them",
 ]
 files = [
   "03_shorts/tools/analytics_report.py",
-  "03_shorts/tools/non_essential/swap_meta_token.py",
-  "03_shorts/tools/non_essential/README.md",
-  "03_shorts/PUBLISHING.md",
-  "03_shorts/analytics/snapshots/2026-12-09-0735.json",
-  "03_shorts/analytics/snapshots/2026-12-09-0807.json",
-  "DECISIONS.md",
   "03_shorts/tools/tracker.py",
   "03_shorts/tools/tracker_ui.html",
+  "03_shorts/tools/non_essential/swap_meta_token.py",
   "03_shorts/plan_board.json",
-  "03_shorts/analytics/snapshots/2026-12-09-0824.json",
+  "03_shorts/kids_tv/beats.hy.json",
+  "03_shorts/kids_tv/PLAN.md",
+  "03_shorts/kids_tv/publish.json",
+  "03_shorts/kids_tv/published.json",
+  "03_shorts/kids_tv/assets/fixiki.png",
+  "03_shorts/manim/scenes/kids_tv.py",
+  "03_shorts/render/src/Root.tsx",
+  "03_shorts/render/src/series/ManimShort.tsx",
+  "03_shorts/render/README.md",
+  "03_shorts/PUBLISHING.md",
+  "03_shorts/analytics/snapshots/2026-12-09-*.json",
+  "DECISIONS.md (#50-#55)",
+  "CONVENTIONS.md",
+  "DEFERRED_TODO.md",
   "_learnings/2026-12-09-0810_token_debugger_puts_token_in_url.md",
+  "_learnings/2026-12-09-0958_become_needs_constant_structure.md",
+  "_learnings/2026-12-09-1655_youtube_rounds_length_to_3_00.md",
 ]
-commits = ["52558de TikTok automatic + webinar id fix (#50)", "1883c50 analytics page redesign", "685c663 Instagram insights (#51)", "51239fb tracker (#52)", "c58a850 plan N2/N5", "c491c4e..540cdb0 clean tree", "dee4833 6ec8ce9 768e8ff a0debbb kids_tv"]
-notes = "DECISIONS.md carries another session's uncommitted entries #16-#18; only #50 and #51 were staged (index built from HEAD + the new entry). 53 Playwright artifacts deleted by exact name (15 held tokens). The old api_keys.env is kept as api_keys.env.bak_20261209-0805 in 00_notes/.secrets."
+commits = ["52558de..6837d67 (32 commits) and the final session-log commit; armenian-style-guide 8670834 (A89)"]
+notes = "Mistakes: the Meta token Debugger's Debug button put a short-lived token into a URL that the Playwright output printed (learning 0810); a Fable animator started for drawing that Hayk did not want (#53); a curly apostrophe written into the analytics page note, fixed. The GCP watcher lost the serial console when the VM powered off after 'all done' and reported the VM gone; the bucket's job.log was the truth (now in render/README.md). The old api_keys.env is kept as api_keys.env.bak_20261209-0805 in 00_notes/.secrets."

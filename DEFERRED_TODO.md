@@ -2,6 +2,19 @@
 
 Topics cut from current work so they do not get lost. Newest at the top.
 
+## Shorts and analytics, 2026-12-09: left open
+- kids_tv wording, asked but not answered: U-gg (how «Քոքոմելոն» and «Սեզամ Սթրիթ» are spelled and spoken),
+  «ինքնատիրապետում», «կպչել»; Claude's own «շեղելու ուշադրությունը» in the control beat. The video is published, so
+  this matters for later Shorts that use the same words.
+- kids_tv small visuals seen but not fixed: the balance's left pan crosses its rope; the parent reads as sitting only
+  just; the TV creature's wink at the end is tiny. The Gemini first-viewer review (`gemini_review.py`) was not run.
+- Analytics: Instagram reach and total watch time are offered by the API but not stored; YouTube watch time and
+  retention need the `yt-analytics.readonly` scope (one re-consent); Facebook watch time needs `read_insights`.
+- GCP bucket `gs://ughegh-render-313180` holds code archives, `public/` narrations and the kids_tv outputs (about
+  60 MB): delete it, after the bucket-side check, before the trial credit ends on 19 Feb 2027.
+- Global CLAUDE.md: Claude suggested a line "in Playwright, never submit a form that puts a token or secret in the
+  URL; the tool output prints every URL" (learning 2026-12-09-0810); Hayk did not answer.
+
 ## Idiot Brain chapter 3 Short ideas not scripted (2026-12-08, DECISIONS.md #49)
 - Why a phobia does not fade on its own: Pavlov's extinction vs the panic that "proves" the danger and avoidance that hides the evidence; what helps (step-by-step exposure with a specialist) is outside the book. Review to read: Zlomke and Davis 2008 (80-90% improve after one-session treatment, from a secondary source).
 - One bad comment beats ten good ones (book section 4): needs one clean experiment first; the book's hormone timing is shaky.

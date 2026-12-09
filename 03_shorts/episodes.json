@@ -9,8 +9,8 @@
   "script_sha": "24b4569f8b42",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -24,8 +24,8 @@
   "script_sha": "aebaa0015b91",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -36,26 +36,41 @@
   "layout": "portrait_v2",
   "beats": 12,
   "planned_s": 154,
-  "script_sha": "bd39ec720f7a",
+  "script_sha": "6bce3be3c43b",
   "approved_sha": "bd39ec720f7a",
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
   },
-  "status": "approved"
+  "status": "changed since approval"
+ },
+ {
+  "folder": "birthday_paradox",
+  "title": "The birthday paradox (23 people, 253 pairs)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 133,
+  "script_sha": "733879f850fa",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
  },
  {
   "folder": "blind_spot",
   "title": "The blind spot - a patch that detects no light",
   "strand": "why is it so",
-  "layout": "portrait",
+  "layout": "portrait_v2",
   "beats": 9,
   "planned_s": 111,
   "script_sha": "a2c07afaf137",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -126,7 +141,22 @@
   "layout": "portrait_v2",
   "beats": 10,
   "planned_s": 127,
-  "script_sha": "9841793be041",
+  "script_sha": "4c970c4a567a",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "dessert_room",
+  "title": "Why there is always room for dessert",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 10,
+  "planned_s": 138,
+  "script_sha": "9a07244e624e",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
@@ -160,7 +190,7 @@
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
-   "matches_script": false
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -172,6 +202,21 @@
   "beats": 8,
   "planned_s": 111,
   "script_sha": "abd4a4083cbd",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "fear_two_roads",
+  "title": "The dressing gown that looks like an axe murderer (fear's two roads)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 11,
+  "planned_s": 148,
+  "script_sha": "c8ef1ff9f66b",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
@@ -198,14 +243,44 @@
   "folder": "gps_einstein",
   "title": "GPS clock corrections and the size of a microsecond - revised script and plan",
   "strand": "why is it so",
-  "layout": "portrait",
+  "layout": "portrait_v2",
   "beats": 8,
   "planned_s": 116,
   "script_sha": "ea064c3eaff8",
   "approved_sha": null,
   "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "haunted_house",
+  "title": "Why people pay to be scared (the haunted house)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 12,
+  "planned_s": 153,
+  "script_sha": "375460b13d99",
+  "approved_sha": null,
+  "narration": {
    "narrator": null,
    "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "hypnic_jerk",
+  "title": "The jolt of \"falling\" as you fall asleep (hypnic jerk)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 10,
+  "planned_s": 124,
+  "script_sha": "ec302375ae41",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -220,7 +295,7 @@
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
-   "matches_script": false
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -228,14 +303,14 @@
   "folder": "kids_tv",
   "title": "Why small kids get glued to CoComelon-style TV",
   "strand": "thinking error",
-  "layout": "portrait",
-  "beats": 11,
-  "planned_s": 165,
-  "script_sha": "f98ea20b684a",
+  "layout": "portrait_v2",
+  "beats": 12,
+  "planned_s": 183,
+  "script_sha": "06cb92d58862",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -249,8 +324,8 @@
   "script_sha": "f15a9732cea7",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -258,14 +333,14 @@
   "folder": "london_bombs",
   "title": "London V-1 impacts - three hits here, none there",
   "strand": "why is it so",
-  "layout": "portrait",
+  "layout": "portrait_v2",
   "beats": 8,
   "planned_s": 119,
   "script_sha": "a5f822ccea98",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -279,8 +354,8 @@
   "script_sha": "5f209c7d47ff",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -291,11 +366,26 @@
   "layout": "portrait",
   "beats": 9,
   "planned_s": 112,
-  "script_sha": "5d5ccb5694df",
+  "script_sha": "5ce3fc9e3c76",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "mars_face",
+  "title": "The face on Mars, and why the brain adds faces (pareidolia)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 144,
+  "script_sha": "407db0e6c1ea",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
   },
   "status": "script waiting for review"
  },
@@ -309,8 +399,83 @@
   "script_sha": "cf7caf96bf93",
   "approved_sha": null,
   "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "mem_blackout",
+  "title": "Awake all evening, gone in the morning (the alcohol blackout)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 9,
+  "planned_s": 150,
+  "script_sha": "203d808dcc38",
+  "approved_sha": null,
+  "narration": {
    "narrator": null,
    "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "mem_crash_word",
+  "title": "One word in the question can change what you report",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 10,
+  "planned_s": 148,
+  "script_sha": "924b07a631a5",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "mem_doorway",
+  "title": "\"Why did I come in here?\" and the door that gets the blame",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 9,
+  "planned_s": 146,
+  "script_sha": "cad359319541",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "mem_face_name",
+  "title": "The face is familiar, the name is gone",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 9,
+  "planned_s": 144,
+  "script_sha": "75c7b3b94d69",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "mem_fair_share",
+  "title": "Everyone's shares often add up to more than 100%",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 7,
+  "planned_s": 137,
+  "script_sha": "0cc8adc5386b",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -318,14 +483,14 @@
   "folder": "microwave",
   "title": "Chocolate reveals microwave hot spots - revised script and plan",
   "strand": "why is it so",
-  "layout": "portrait",
+  "layout": "portrait_v2",
   "beats": 8,
   "planned_s": 114,
   "script_sha": "33ad07ab6eb8",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -345,17 +510,47 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "monkey_snakes",
+  "title": "Monkeys catch a fear of snakes, not of flowers",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 9,
+  "planned_s": 153,
+  "script_sha": "25557935f65c",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "monty_hall",
   "title": "Monty Hall - the right answer drew protest letters",
   "strand": "why is it so",
-  "layout": "portrait",
+  "layout": "portrait_v2",
   "beats": 9,
   "planned_s": 119,
   "script_sha": "d1298945f0d2",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "motion_sickness",
+  "title": "Carsick because the brain thinks it was poisoned",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 10,
+  "planned_s": 138,
+  "script_sha": "5d2105831845",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -366,13 +561,13 @@
   "layout": "portrait_v2",
   "beats": 10,
   "planned_s": 105,
-  "script_sha": "b47f7093ff3b",
+  "script_sha": "56729af666a6",
   "approved_sha": "b47f7093ff3b",
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
   },
-  "status": "approved"
+  "status": "changed since approval"
  },
  {
   "folder": "painted_statues",
@@ -405,6 +600,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "pigeon_superstition",
+  "title": "The student who jumped to the ceiling for points (superstition from coincidence)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 151,
+  "script_sha": "6dc1e55cfcd2",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "pilot_survivorship",
   "title": "Survivorship bias (pilot)",
   "strand": "thinking error",
@@ -423,14 +633,14 @@
   "folder": "qwerty",
   "title": "Showcase 3: Why the QWERTY layout won (messier than the \"made to slow typists down\" myth)",
   "strand": "why is it so",
-  "layout": "portrait",
+  "layout": "portrait_v2",
   "beats": 8,
   "planned_s": 110,
   "script_sha": "ff2590e50a8e",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -445,7 +655,37 @@
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
-   "matches_script": false
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "seasons_tilt",
+  "title": "Seasons come from the tilt, not the distance (the winter Sun is not far, it is low)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 10,
+  "planned_s": 113,
+  "script_sha": "0b62d9ce2130",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "shazam",
+  "title": "How Shazam recognises a song (every song is a starry sky)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 9,
+  "planned_s": 141,
+  "script_sha": "782b430f2664",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -453,10 +693,40 @@
   "folder": "simpson",
   "title": "Short 3: Simpson's paradox (\"better in every group, worse overall\")",
   "strand": "thinking error",
-  "layout": "portrait",
+  "layout": "portrait_v2",
   "beats": 12,
   "planned_s": 149,
   "script_sha": "5b83ab4c69ec",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "sleep_paralysis",
+  "title": "Sleep paralysis: awake, eyes open, unable to move",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 132,
+  "script_sha": "d777068fa18b",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "toast_spotlight",
+  "title": "The toast and the spotlight (social anxiety, the spotlight effect)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 10,
+  "planned_s": 152,
+  "script_sha": "ec8369b9692b",
   "approved_sha": null,
   "narration": {
    "narrator": null,
@@ -468,14 +738,14 @@
   "folder": "waiting",
   "title": "Short 5: Why waiting feels longer than it is, and how airports and Disney hide wait times",
   "strand": "why is it so",
-  "layout": "portrait",
+  "layout": "portrait_v2",
   "beats": 8,
   "planned_s": 125,
   "script_sha": "6cd7b0204937",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -500,14 +770,14 @@
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 9,
-  "planned_s": 109,
-  "script_sha": "7656acfe3656",
+  "planned_s": 110,
+  "script_sha": "f1ac8525c40e",
   "approved_sha": "7656acfe3656",
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
   },
-  "status": "approved"
+  "status": "changed since approval"
  },
  {
   "folder": "zero_knowledge",

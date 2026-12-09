@@ -57,6 +57,8 @@ Recurring choices, written down once they have been made twice.
 
 - "How are the videos doing?" is answered with `tools/analytics_report.py` (collect, then report) and its page,
   following PUBLISHING.md "Analytics"; never with numbers typed into the reply alone.
+- The Manim picture of a Short is drawn by the main session itself, never by a Fable or other animator subagent
+  (Hayk, 2026-12-09: "dont do fable for drawing, u could have done it"; DECISIONS #53).
 - When it is Hayk's turn to upload (Instagram, TikTok), open the upload pages in his normal browser (not Playwright):
   https://www.tiktok.com/tiktokstudio/upload and https://www.instagram.com/ ; open the hand-off folder
   (`render/out/handoff/<short>/tiktok/`) in Explorer; put the caption on the clipboard (`caption.txt`; Instagram's text
