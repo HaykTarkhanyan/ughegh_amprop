@@ -222,6 +222,12 @@
    "title": "Why we like spicy food",
    "notes": "Hayk, 9 Dec 2026 (mid-session idea while noise_cancelling was being finished). Check the evidence first (capsaicin and the pain receptor, the 'benign masochism' studies, the food-preservation theory).",
    "folder": "spicy_food"
+  },
+  {
+   "id": "N7",
+   "title": "Why long-sighted people can't wear contact lenses (and how glasses and lenses work)",
+   "notes": "Hayk, 10 Dec 2026. Research 10 Dec (glasses_lenses/FACTS.md): the premise is false for hyperopia (plus contact lenses exist); the kernel is presbyopia, where a contact lens moves with the eye and cannot copy the bifocal trick. Angle pending Hayk (G1).",
+   "folder": "glasses_lenses"
   }
  ],
  "videos": {
