@@ -1,0 +1,76 @@
+{
+  "model": "gemini-3.8-flash",
+  "video": "render\\out\\drafts\\spicy_food\\SpicyFood_v2_draft.mp4",
+  "usage": {
+    "promptTokenCount": 17287,
+    "candidatesTokenCount": 734,
+    "totalTokenCount": 20245,
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 15561
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 1726
+      }
+    ],
+    "thoughtsTokenCount": 2224,
+    "serviceTier": "standard"
+  },
+  "usd_est": 0.0241,
+  "review": {
+    "pronunciation": [],
+    "sync": [],
+    "visual": [
+      {
+        "time": "01:45",
+        "problem": "The academic citation badge at the very top edge is positioned too high and will be partially obscured by platform UI overlays (such as TikTok/Reels search or sound headers).",
+        "severity": "medium"
+      },
+      {
+        "time": "02:02",
+        "problem": "The three-citation badge at the top margin sits within the standard top unsafe zone for vertical shorts.",
+        "severity": "medium"
+      },
+      {
+        "time": "02:44",
+        "problem": "The text 'Պղպեղի զենքը...' abruptly cuts in over the shawarma stand illustration before quickly transitioning to the subscribe brain animation, creating visual clutter.",
+        "severity": "low"
+      }
+    ],
+    "hook": {
+      "verdict": "Effective",
+      "would_keep_watching": true,
+      "why": "Starting with an everyday cultural habit ('Կծուն շատ էլի' at a shawarma joint) followed immediately by the counterintuitive reveal that spice is not a taste but physical pain creates strong curiosity."
+    },
+    "pacing": [
+      {
+        "time": "02:01",
+        "problem": "Introducing the climate/preservation debunking tangent at 02:01 slows down the momentum right after explaining benign masochism and cracker experiments, before pivoting back to genetics."
+      }
+    ],
+    "clarity": {
+      "understood": true,
+      "summary_of_what_a_viewer_learns": "Capsaicin tricks TRPV1 heat receptors into sending false burn signals to the brain; peppers evolved this to deter mammals while letting birds disperse seeds intact. Humans learn to enjoy it through 'benign masochism' (enjoying the false alarm of danger), alongside genetic factors and sensation-seeking personality traits.",
+      "confusing_parts": []
+    },
+    "facts": [
+      {
+        "claim": "Համեմունքների օգտագործումը շոգից կախված չէ (Spices in hot climates have nothing to do with heat/preservation)",
+        "dispute": "While Bromham et al. (2021) challenged the antimicrobial hypothesis across 70 cultures, the evolutionary explanation (Sherman & Billing, 1998) is still actively debated among evolutionary biologists rather than completely settled."
+      }
+    ],
+    "top_3_fixes": [
+      {
+        "fix": "Move academic source badges downward by 40-60 pixels to keep them safely below Reels, Shorts, and TikTok top header UI."
+      },
+      {
+        "fix": "Cut the climate/spoilage hypothesis segment (02:01–02:13) to streamline the video length and keep the direct focus on the psychology/biology of why humans enjoy the pain."
+      },
+      {
+        "fix": "Clean up the ending visual layout at 02:44 so the concluding sentence and call-to-action animation do not compete for space with the shop counter."
+      }
+    ]
+  }
+}

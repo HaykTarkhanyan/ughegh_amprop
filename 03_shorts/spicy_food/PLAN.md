@@ -18,23 +18,23 @@ The doubt: it is not the whole story, since genes and the taste for intense sens
 
 <!-- script:start -->
 
-8 beats, 2,225 characters (2,244 with numbers spelled out): ~154 s of speech, ~2:36 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+8 beats, 2,364 characters (2,392 with numbers spelled out): ~164 s of speech, ~2:46 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Կծուն համ չէ։ Դա ցավ է։ Բայց աշխարհում ավելի քան 2 միլիարդ մարդ սիրում են այդ ցավը և հատուկ ավելացնում են իրենց ճաշին։ Ինչո՞ւ ենք սիրում մի բան, որ ցավեցնում է։
+**1. hook.** Կծուն շատ էլի։ Այսպես շատերս ենք շաուրմա պատվիրում։ Բայց կծուն համ չէ։ Դա ցավ է։ Ու աշխարհում ավելի քան 2 միլիարդ մարդ սիրում են այդ ցավը։ Ինչո՞ւ ենք սիրում մի բան, որ ցավեցնում է։
 
-**2. receptor.** Պղպեղը կծու է դարձնում կապսաիցին կոչվող նյութը։ Բերանումդ կան նյարդեր, որոնք ահազանգում են այրվելու վտանգի մասին։ Նրանց ընկալիչները բացվում են, երբ տաքությունը հասնում է մոտ 43 աստիճանի։ Կապսաիցինը նույն ընկալիչները բացում է առանց տաքության, և ուղեղն ստանում է ազդանշան՝ «Այրվում է»։ Մարմինն արձագանքում է՝ քրտնում ես, աչքերդ արցունքոտվում են, բայց ոչինչ չի այրվում։
+**2. receptor.** Պղպեղը կծու է դարձնում կապսաիցին կոչվող նյութը։ Բերանումդ կան նյարդեր, որոնք ահազանգում են այրվելու վտանգի մասին։ Նրանց ընկալիչները բացվում են, երբ տաքությունը հասնում է մոտ 43 աստիճանի։ Այդ ընկալիչը գտնելու համար Նոբելյան մրցանակ է տրվել։ Կապսաիցինը նույն ընկալիչները բացում է առանց տաքության, և ուղեղը ստանում է ազդանշան՝ «Այրվում է»։ Մարմինն արձագանքում է՝ քրտնում ես, աչքերդ արցունքոտվում են, բայց իրականում ոչինչ չի այրվում։
 
-**3. weapon.** Իսկ պղպեղին ինչո՞ւ է պետք այդ խաբեությունը։ Կապսաիցինը նրա պաշտպանությունն է կաթնասուններից։ Կրծողների փորով անցած սերմերը չեն ծլում, իսկ թռչունները սերմերն ամբողջական են թողնում ու տանում հեռու։ Եվ թռչունները կապսաիցինը չեն զգում։ Այրվող տաքությունը նրանք էլ են զգում, բայց ամենակծու պղպեղն ուտում են հանգիստ։
+**3. weapon.** Իսկ պղպեղին ինչո՞ւ է պետք այդ խաբեությունը։ Որ իրեն ուտեն ու սերմերը տարածեն թռչունները, ոչ թե կաթնասունները։ Կրծողների փորով անցած սերմերը չեն ծլում, իսկ թռչունները սերմերն ամբողջական են թողնում ու տանում հեռու։ Եվ թռչունները կապսաիցինը չեն զգում՝ ամենակծու պղպեղն ուտում են հանգիստ։
 
-**4. humans.** Մարդն էլ է կաթնասուն, և առաջին անգամ կծուն մեզ էլ տհաճ է։ Բայց մարդիկ սովորում են այն սիրել՝ քիչ-քիչ։ Կենդանիները դա գրեթե չեն կարողանում։ Մի փորձում առնետները ծնվելուց մինչև 11 ամիս ուտում էին միայն կծու կեր, բայց այդպես էլ չսիրեցին այն։ Կծուն սիրել սովորեցին միայն մարդկանց կողքին ապրող կենդանիներ, օրինակ՝ երկու ընտանի շիմպանզե։
+**4. humans.** Մարդն էլ է կաթնասուն, և առաջին անգամ կծուն մեզ էլ տհաճ է։ Բայց մարդիկ սովորում են այն սիրել՝ քիչ-քիչ։ Մի փորձում առնետները ծնվելուց մինչև 11 ամիս ուտում էին միայն կծու կեր, բայց այդպես էլ չսիրեցին այն։ Կծուն սիրել սովորեցին միայն մարդկանց կողքին ապրող կենդանիներ, օրինակ՝ երկու ընտանի շիմպանզե։
 
-**5. masochism.** Ինչո՞ւ են մարդիկ սիրում այն, ինչից կենդանիները խուսափում են։ Ամենահայտնի բացատրությունը կոչվում է «անվնաս մազոխիզմ»։ Մարմինն ահազանգում է՝ վտանգ, իսկ միտքը գիտի, որ վտանգ չկա։ Ու հաճույքը հենց դրանում է՝ մարմինը խաբված է, իսկ դու ապահով ես։ Նույն կերպ ենք վայելում ամերիկյան բլուրները և սարսափ ֆիլմերը։
+**5. masochism.** Ինչո՞ւ են մարդիկ սիրում այն, ինչից կենդանիները խուսափում են։ Ամենահայտնի բացատրությունը կոչվում է «անվնաս մազոխիզմ»։ Մարմինն ահազանգում է՝ վտանգ, իսկ ուղեղը գիտի, որ վտանգ չկա։ Ու հաճույքը հենց դրանում է՝ մարմինը խաբված է, իսկ դու ապահով ես։ Նույն կերպ ենք վայելում ամերիկյան ատրակցիոնները և սարսափ ֆիլմերը։
 
-**6. evidence.** Եվ այս բացատրությունն ունի հենարան։ Կծու սիրողները ցավի հանդեպ անզգա չեն դառնում՝ նրանք զգում են այն ու սիրում։ Իսկ Մեքսիկայում և Միացյալ Նահանգներում հոգեբանները մարդկանց տալիս էին ավելի ու ավելի կծու կրեկերներ։ Շատերի ամենասիրելին այն էր, որ հենց տհաճից առաջ էր։
+**6. evidence.** Կծու սիրողները ցավի հանդեպ անզգա չեն դառնում՝ նրանք զգում են այն ու սիրում։ Իսկ Մեքսիկայում և Միացյալ Նահանգներում հոգեբանները մարդկանց տալիս էին գնալով ավելի կծու կրեկերներ։ Շատերի ամենասիրելին այն էր, որ հենց տհաճից առաջ էր։
 
-**7. doubt.** Բայց արդյո՞ք սա է ամբողջ պատասխանը։ Ոչ։ Ֆինլանդիայում երկվորյակների մի հետազոտությունում կծուն սիրելու տարբերությունների զգալի մասը բացատրվում էր գեներով։ Իսկ նոր ու ուժեղ զգացողություններ որոնող մարդիկ կծուն ավելի շատ են սիրում։ Անվնաս մազոխիզմը բացատրում է, թե ինչու մարդը կարող է սիրել այս ցավը, իսկ թե ով կսիրի, կախված է նաև գեներից ու բնավորությունից։
+**7. doubt.** Հաճախ են ասում նաև, որ շոգ երկրներում ուտելիքը համեմում են, որ չփչանա։ Բայց 33 հազար բաղադրատոմսի վերլուծությունը ցույց տվեց, որ համեմունքների օգտագործումը շոգից կախված չէ։ Իսկ արդյո՞ք անվնաս մազոխիզմն է ամբողջ պատասխանը։ Ոչ։ Երկվորյակների մի հետազոտությունում կծուն սիրելու տարբերությունների զգալի մասը բացատրվում էր գեներով։ Եվ նոր ու ուժեղ զգացողություններ որոնող մարդիկ կծուն ավելի շատ են սիրում։ Անվնաս մազոխիզմը բացատրում է, թե ինչու մարդը կարող է սիրել այս ցավը, իսկ թե ով կսիրի, կախված է նաև գեներից ու բնավորությունից։
 
-**8. closing.** Հաջորդ անգամ, երբ շաուրմայանոցում ասես՝ «Կծու, խնդրում եմ», իմացիր՝ պատվիրում ես կեղծ ահազանգ։ Պղպեղի զենքը, որ մարդը դարձրել է հաճույք։
+**8. closing.** Հաջորդ անգամ, երբ ասես՝ «Կծուն շատ էլի», իմացիր՝ պատվիրում ես կեղծ ահազանգ։ Պղպեղի զենքը, որ մարդը դարձրել է հաճույք։
 
 <!-- script:end -->
 
@@ -71,11 +71,12 @@ reported pattern and carries the tag «սխեմա».
 
 Beat by beat (words in « » start a move):
 
-1. **hook. Frame 0 = thumbnail.** Title «կծուն համ չէ,» over «այլ ցավ» (red highlighter on «ցավ»). Main zone: a big
-   red chili (left) and a large head (right) with a red face, tears, sweat and fire breathed toward the pepper. On
-   «Դա ցավ է» yellow jolts around the pepper. On «2 միլիարդ» a grid of 32 small heads, the counter «2 մլրդ+ մարդ» and
-   the source line under it (the title zone is full; the source line says «գնահատական»); on «հատուկ» the faces turn
-   warm and happy. On «Ինչո՞ւ» back to the face, a question mark pops.
+1. **hook. Frame 0 = thumbnail** (v2, R9). Title «կծուն համ չէ,» over «այլ ցավ» (red highlighter on «ցավ»). Main zone:
+   a Yerevan shawarma counter with the «Երևանի Շաուրմա» sign (Hayk's logo), the cook, the spit; the customer holding a
+   wrap, red face, fire breathed toward the counter, sweat and tears, bubble «Կծուն շատ էլի». On «Այսպես» the cook
+   shakes chili on a wrap; on «Բայց» yellow jolts; on «ցավ» the fire pulses. On «2 միլիարդ» a centred grid of 32
+   heads, the chip «2 մլրդ+ մարդ», the source pill under it; on «ցավը» the faces turn warm and happy. On «Ինչո՞ւ» a
+   close-up: a big chili and the burning face, a question mark pops (the receptor beat pushes into this mouth).
 2. **receptor.** Whoosh into the tongue: a teal nerve runs from the tongue (bottom left) up to a small brain (top right).
    At its tip a receptor gate (two halves in a membrane), label «ընկալիչ (TRPV1)». A thermometer on the left. On
    «43 աստիճանի» it rises to 43 °C, the gate opens, a pulse runs up, the brain flashes. Reset to 37 °C. On
@@ -98,9 +99,9 @@ Beat by beat (words in « » start a move):
 7. **doubt.** A question mark, a red cross on «Ոչ». Twins with a DNA helix, a 0-100 scale and the band 18-58
    «գեներ՝ 18-58%»; then «նոր զգացողություններ» (a coaster) next to a chili with a plus; last two cards: «ինչո՞ւ կարող
    ենք սիրել» gets «անվնաս մազոխիզմ», «ո՞վ կսիրի» gets «գեներ» and «բնավորություն» on their words.
-8. **closing.** A shawarma counter (counter, spit, cook); the person: bubble «Կծու, խնդրում եմ»; the cook shakes chili on the
-   wrap; an alarm icon flashes on the wrap. The screen line writes in where the title was; after the end card starts it
-   crossfades back to the hook title (loop).
+8. **closing.** Back at the counter (the hook's setting, so the end loops into the start): the bubble «Կծուն շատ էլի»
+   on its word, the cook shakes chili on the wrap, an alarm with the stamp «կեղծ ահազանգ» on the wrap. The screen line
+   writes in where the title was; after the end card starts it crossfades to frame 0.
 
 ## Sound plan
 
@@ -114,6 +115,15 @@ All drawn in the scene file (pepper, thermometer, receptor gate, nerve, mouse, b
 coaster, shawarma counter). People and the brain mascot from `manim/characters.py`. No photos needed.
 
 ## Questions for Hayk
+
+**Answered 2026-12-10 (interview, before watching v1):** SF1 the customer says «Կծուն շատ էլի» (ARMENIAN_DECISIONS U8);
+SF2 «ամերիկյան ատրակցիոնները» (style guide A92); SF3 the three terms stay (A93); SF5 the myth-check goes into the
+`doubt` beat (claim 18). Note on SF5: the README's script rules say a doubt beat questions only a claim the video
+made; the preservation theory is not one, so this line is an exception Hayk chose. If it muddles the beat in v2, it
+can move to the description. To fit it under the 2:45 speech ceiling (3:00 YouTube Shorts limit), three phrases were
+cut: «և հատուկ ավելացնում են իրենց ճաշին» (hook), «Եվ այս բացատրությունն ունի հենարան» (evidence), «70 խոհանոցի»
+(voice only; still on screen). Still open: SF4.
+
 
 - **SF1, the local anchor:** the closing at a Yerevan shawarma counter, «Կծու, խնդրում եմ» (the TTS read «Կծու լինի» as a question). Fine, or
   another one (green hot pepper with khorovats, a «կծու» lavash wrap)?
@@ -138,3 +148,31 @@ coaster, shawarma counter). People and the brain mascot from `manim/characters.p
   leaves first); the Glazz title «անվնաս մազոխիզմ» read as squashed (now the hook's title style); the static start of
   `evidence` (sweat now drips on «անզգա»). Not changed: "the outro mascot jumps" (the shared end card), "the cracker
   graph drags slightly" (left for Hayk's judgement).
+
+## Hayk's review of draft v1 (2026-12-10) and what v2 does
+
+- **R1 «ուղեղն» -> «ուղեղը»** (receptor): done; style guide A94.
+- **R2 the crowd at 0:06 was off-centre:** `grid_positions` takes the first cell's corner, not its centre; the grid
+  now starts at x 68 (8 x 118 px = 944 px, centred).
+- **R3 say that a Nobel prize was given in this field:** «Այդ ընկալիչը գտնելու համար Նոբելյան մրցանակ է տրվել։» after
+  the 43 degrees; a drawn gold medal pops (chime) and the source pill shows a medal.
+- **R4 louder sound effects:** every cue now carries its own gain at twice the shared default of
+  `render/src/series/sfx.tsx` (+6 dB), so other Shorts are unchanged (question SF6: series-wide?).
+- **R5 «բայց իրականում ոչինչ չի այրվում»:** done; style guide A95.
+- **R6 make clear the pepper needs it so birds eat it and spread it:** the second sentence is now «Որ իրեն ուտեն ու
+  սերմերը տարածեն թռչունները, ոչ թե կաթնասունները։»; the bird arrives on «թռչունները», the mouse backs off on
+  «կաթնասունները»; the heat clause of the bird («Այրվող տաքությունը նրանք էլ են զգում») was cut for length, the bird's
+  receptor panel stays (capsaicin bounces off, a green check on «զգում»).
+- **R7 «միտքը գիտի» -> «ուղեղը գիտի»** (masochism) and the label «ուղեղ՝ վտանգ չկա».
+- **R8 source lines were boring text:** they are now small white cards with a teal tab and an icon (a paper, a medal
+  for the Nobel prize) that slide in.
+- **R9 the shawarma logo, and the shawarma order as the hook:** the hook now opens at the counter: «Կծուն շատ էլի։
+  Այսպես շատերս ենք շաուրմա պատվիրում։ Բայց կծուն համ չէ...»; frame 0 is the counter with the «Երևանի Շաուրմա» sign
+  (logo given by Hayk, `assets/yerevan_shawarma_logo_crop.png`), the burning customer and his order. The closing stays
+  at the counter as a callback («Հաջորդ անգամ, երբ ասես՝ «Կծուն շատ էլի»...», without «շաուրմայանոցում»), so the end
+  loops into the start.
+- **Length:** these additions took the estimate to 2:54, too close to the 3:00 Shorts limit, so three phrases went:
+  «Կենդանիները դա գրեթե չեն կարողանում» (humans; the rat example makes the point), «Ֆինլանդիայում» (doubt; still in
+  the source pill) and the bird's heat clause. Timeline 166.9 s, composition about 2:51.
+- **Voice check:** the transcription heard every word; in the hook it heard «Այսպես» as the spoken «Էսպես», and
+  «Կծուն սիրել» as «Կծու սիրել» (humans): check by ear.

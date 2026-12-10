@@ -1,52 +1,52 @@
 [
   {
     "key": "hook",
-    "text": "Կծուն համ չէ։ Դա ցավ է։ Բայց աշխարհում ավելի քան 2 միլիարդ մարդ սիրում են այդ ցավը և հատուկ ավելացնում են իրենց ճաշին։ Ինչո՞ւ ենք սիրում մի բան, որ ցավեցնում է։",
+    "text": "Կծուն շատ էլի։ Այսպես շատերս ենք շաուրմա պատվիրում։ Բայց կծուն համ չէ։ Դա ցավ է։ Ու աշխարհում ավելի քան 2 միլիարդ մարդ սիրում են այդ ցավը։ Ինչո՞ւ ենք սիրում մի բան, որ ցավեցնում է։",
     "screen": "կծուն համ չէ, այլ ցավ",
     "screen_small": "Rozin et al., 2013 (գնահատական)",
-    "visual": "Frame 0 (thumbnail): title 'կծուն համ չէ,' over 'այլ ցավ' (red highlighter on 'ցավ'). Under it a big red chili pepper with a green stem, beside it a person (Head, large) with a red face, tears and sweat drops, mouth open, small flame strokes coming out of the mouth. Moves: on 'Դա ցավ է' a pain zigzag flashes over the pepper; on '2 միլիարդ' a grid of small heads fills a band (each head a dot face), counter '2 մլրդ+' with the tag 'գնահատական'; on 'Ինչո՞ւ' a question mark pops beside the person."
+    "visual": "Frame 0 (thumbnail): a Yerevan shawarma counter with the 'Երևանի Շաուրմա' logo on a sign, the cook behind the counter, the customer holding a wrap, face red, fire breathed toward the counter, sweat and tears, speech bubble 'Կծուն շատ էլի'; title 'կծուն համ չէ,' over 'այլ ցավ' (red highlighter on 'ցավ'). Moves: on 'Բայց կծուն' yellow jolts around the customer; on '2 միլիարդ' a centred grid of small heads, chip '2 մլրդ+ մարդ' and the source line under it; on 'ցավը' the faces turn warm and happy; on 'Ինչո՞ւ' a close-up: a big chili and the burning face, a question mark pops."
   },
   {
     "key": "receptor",
-    "text": "Պղպեղը կծու է դարձնում կապսաիցին կոչվող նյութը։ Բերանումդ կան նյարդեր, որոնք ահազանգում են այրվելու վտանգի մասին։ Նրանց ընկալիչները բացվում են, երբ տաքությունը հասնում է մոտ 43 աստիճանի։ Կապսաիցինը նույն ընկալիչները բացում է առանց տաքության, և ուղեղն ստանում է ազդանշան՝ «Այրվում է»։ Մարմինն արձագանքում է՝ քրտնում ես, աչքերդ արցունքոտվում են, բայց ոչինչ չի այրվում։",
+    "text": "Պղպեղը կծու է դարձնում կապսաիցին կոչվող նյութը։ Բերանումդ կան նյարդեր, որոնք ահազանգում են այրվելու վտանգի մասին։ Նրանց ընկալիչները բացվում են, երբ տաքությունը հասնում է մոտ 43 աստիճանի։ Այդ ընկալիչը գտնելու համար Նոբելյան մրցանակ է տրվել։ Կապսաիցինը նույն ընկալիչները բացում է առանց տաքության, և ուղեղը ստանում է ազդանշան՝ «Այրվում է»։ Մարմինն արձագանքում է՝ քրտնում ես, աչքերդ արցունքոտվում են, բայց իրականում ոչինչ չի այրվում։",
     "screen_small": "David Julius, Նոբելյան մրցանակ, 2021",
-    "visual": "Push-in to the tongue (whoosh): a nerve ending drawn as a line running from the tongue surface to a small brain at the top right; on the nerve's tip a membrane with a receptor drawn as a gate (two halves) labelled 'ընկալիչ (TRPV1)'. Left: a thermometer. On '43 աստիճանի' the thermometer rises to 43°C (red), the gate opens, a pulse runs up the nerve, the brain flashes. Reset: thermometer down to 37°C. On 'Կապսաիցինը' small capsaicin molecules (drawn hexagon ring with a tail, orange) drift in and dock in the gate; the gate opens with the thermometer still at 37°C; on 'Այրվում է' the pulse runs up, the brain shows a flame and the bubble 'Այրվում է'. On 'Քրտնում ես' cut back to the person: sweat and tears; on 'ոչինչ չի այրվում' the thermometer by the person reads 37°C with a check."
+    "visual": "Push-in to the tongue (whoosh): a nerve ending drawn as a line running from the tongue surface to a small brain at the top right; on the nerve's tip a membrane with a receptor drawn as a gate (two halves) labelled 'ընկալիչ (TRPV1)'. Left: a thermometer. On '43 աստիճանի' the thermometer rises to 43°C (red), the gate opens, a pulse runs up the nerve, the brain flashes. On 'Նոբելյան' a gold medal pops by the receptor and the source pill (medal icon) slides in. Reset: thermometer down to 37°C. On 'Կապսաիցինը' small capsaicin molecules (drawn hexagon ring with a tail, orange) drift in and dock in the gate; the gate opens with the thermometer still at 37°C; on 'Այրվում է' the pulse runs up, the brain shows a flame and the bubble 'Այրվում է'. On 'Քրտնում ես' cut back to the person: sweat and tears; on 'ոչինչ չի այրվում' the thermometer by the person reads 37°C with a check."
   },
   {
     "key": "weapon",
-    "text": "Իսկ պղպեղին ինչո՞ւ է պետք այդ խաբեությունը։ Կապսաիցինը նրա պաշտպանությունն է կաթնասուններից։ Կրծողների փորով անցած սերմերը չեն ծլում, իսկ թռչունները սերմերն ամբողջական են թողնում ու տանում հեռու։ Եվ թռչունները կապսաիցինը չեն զգում։ Այրվող տաքությունը նրանք էլ են զգում, բայց ամենակծու պղպեղն ուտում են հանգիստ։",
+    "text": "Իսկ պղպեղին ինչո՞ւ է պետք այդ խաբեությունը։ Որ իրեն ուտեն ու սերմերը տարածեն թռչունները, ոչ թե կաթնասունները։ Կրծողների փորով անցած սերմերը չեն ծլում, իսկ թռչունները սերմերն ամբողջական են թողնում ու տանում հեռու։ Եվ թռչունները կապսաիցինը չեն զգում՝ ամենակծու պղպեղն ուտում են հանգիստ։",
     "screen_small": "Tewksbury & Nabhan, 2001; Jordt & Julius, 2002",
-    "visual": "A chili bush on the ground line in the middle with red peppers. Left: a mouse comes to the bush, sniffs a pepper and jumps back (pain zigzag). Small inset: seeds out of the mouse with a red cross (no sprout). Right: a bird lands, eats a pepper calmly, flies off to the right, a seed falls far away and a sprout grows (green). On 'չեն զգում' a mini receptor gate by the bird stays shut while capsaicin bounces off; on 'Այրվող տաքությունը' a flame icon opens it (the bird feels heat). Labels: 'կրծող' under the mouse, 'թռչուն' under the bird."
+    "visual": "A chili bush on the ground line. On 'թռչունները' (first) a bird flies in and lands on the right; on 'կաթնասունները' a mouse comes from the left, sniffs a pepper and jumps back (jolt). Inset: seeds out of a rodent with a red cross on 'ծլում'. The bird pecks a pepper on 'սերմերն', flies off on 'տանում', a seed falls far away and sprouts. On 'Եվ' the bird lands on the bush and a small panel 'թռչնի ընկալիչ' shows its receptor: capsaicin bounces off, the gate stays shut; the bird eats another pepper on 'ուտում'. Labels 'կրծող', 'թռչուն'."
   },
   {
     "key": "humans",
-    "text": "Մարդն էլ է կաթնասուն, և առաջին անգամ կծուն մեզ էլ տհաճ է։ Բայց մարդիկ սովորում են այն սիրել՝ քիչ-քիչ։ Կենդանիները դա գրեթե չեն կարողանում։ Մի փորձում առնետները ծնվելուց մինչև 11 ամիս ուտում էին միայն կծու կեր, բայց այդպես էլ չսիրեցին այն։ Կծուն սիրել սովորեցին միայն մարդկանց կողքին ապրող կենդանիներ, օրինակ՝ երկու ընտանի շիմպանզե։",
+    "text": "Մարդն էլ է կաթնասուն, և առաջին անգամ կծուն մեզ էլ տհաճ է։ Բայց մարդիկ սովորում են այն սիրել՝ քիչ-քիչ։ Մի փորձում առնետները ծնվելուց մինչև 11 ամիս ուտում էին միայն կծու կեր, բայց այդպես էլ չսիրեցին այն։ Կծուն սիրել սովորեցին միայն մարդկանց կողքին ապրող կենդանիներ, օրինակ՝ երկու ընտանի շիմպանզե։",
     "screen_small": "Rozin et al., 1979; Rozin & Kennel, 1983",
     "visual": "The person tastes a tiny pepper and grimaces; three steps across: small, medium, bigger pepper, the face goes from grimace to smile (learning 'քիչ-քիչ'). Then a cage with a rat and a food bowl marked with a chili; a month counter ticks 1 to 11 ('ամիս'); the rat keeps turning away. On 'մարդկանց կողքին' two chimpanzees (simple drawn heads) beside a caretaker holding crackers, a heart pops."
   },
   {
     "key": "masochism",
-    "text": "Ինչո՞ւ են մարդիկ սիրում այն, ինչից կենդանիները խուսափում են։ Ամենահայտնի բացատրությունը կոչվում է «անվնաս մազոխիզմ»։ Մարմինն ահազանգում է՝ վտանգ, իսկ միտքը գիտի, որ վտանգ չկա։ Ու հաճույքը հենց դրանում է՝ մարմինը խաբված է, իսկ դու ապահով ես։ Նույն կերպ ենք վայելում ամերիկյան բլուրները և սարսափ ֆիլմերը։",
+    "text": "Ինչո՞ւ են մարդիկ սիրում այն, ինչից կենդանիները խուսափում են։ Ամենահայտնի բացատրությունը կոչվում է «անվնաս մազոխիզմ»։ Մարմինն ահազանգում է՝ վտանգ, իսկ ուղեղը գիտի, որ վտանգ չկա։ Ու հաճույքը հենց դրանում է՝ մարմինը խաբված է, իսկ դու ապահով ես։ Նույն կերպ ենք վայելում ամերիկյան ատրակցիոնները և սարսափ ֆիլմերը։",
     "screen": "անվնաս մազոխիզմ",
     "screen_small": "Rozin & Schiller, 1980",
-    "visual": "Title 'անվնաս մազոխիզմ'. Split frame: left the body (person outline) with red alarm signs (siren, sweat, heart pounding) labelled 'մարմին՝ վտանգ'; right the brain mascot calm, arms folded, with a shield/check labelled 'միտք՝ ապահով է'. On 'հաճույքը' a big smile on the person. On 'ամերիկյան բլուրները' a small roller-coaster cart drops down a track; on 'սարսափ ֆիլմերը' a screen with a ghost, the person behind popcorn smiling."
+    "visual": "Title 'անվնաս մազոխիզմ'. Split frame: left the body (person outline) with red alarm signs (siren, sweat, heart pounding) labelled 'մարմին՝ վտանգ'; right the brain mascot calm, arms folded, with a shield/check labelled 'ուղեղ՝ վտանգ չկա'. On 'հաճույքը' a big smile on the person. On 'ատրակցիոնները' a small roller-coaster cart drops down a track; on 'սարսափ ֆիլմերը' a screen with a ghost, the person behind popcorn smiling."
   },
   {
     "key": "evidence",
-    "text": "Եվ այս բացատրությունն ունի հենարան։ Կծու սիրողները ցավի հանդեպ անզգա չեն դառնում՝ նրանք զգում են այն ու սիրում։ Իսկ Մեքսիկայում և Միացյալ Նահանգներում հոգեբանները մարդկանց տալիս էին ավելի ու ավելի կծու կրեկերներ։ Շատերի ամենասիրելին այն էր, որ հենց տհաճից առաջ էր։",
+    "text": "Կծու սիրողները ցավի հանդեպ անզգա չեն դառնում՝ նրանք զգում են այն ու սիրում։ Իսկ Մեքսիկայում և Միացյալ Նահանգներում հոգեբանները մարդկանց տալիս էին գնալով ավելի կծու կրեկերներ։ Շատերի ամենասիրելին այն էր, որ հենց տհաճից առաջ էր։",
     "screen_small": "Rozin & Schiller, 1980; Rozin et al., 2013",
     "visual": "A row of 7 crackers along the bottom of the main zone, each with more chili dots (1 to 7). Above, an axis 'որքան եմ սիրում' over the crackers: the liking curve draws left to right, rising, peaks at cracker 5, then drops off a cliff at cracker 6 into red ('տհաճ'). The peak cracker gets a yellow ring and a heart. Tag 'սխեմա' under the axis."
   },
   {
     "key": "doubt",
-    "text": "Բայց արդյո՞ք սա է ամբողջ պատասխանը։ Ոչ։ Ֆինլանդիայում երկվորյակների մի հետազոտությունում կծուն սիրելու տարբերությունների զգալի մասը բացատրվում էր գեներով։ Իսկ նոր ու ուժեղ զգացողություններ որոնող մարդիկ կծուն ավելի շատ են սիրում։ Անվնաս մազոխիզմը բացատրում է, թե ինչու մարդը կարող է սիրել այս ցավը, իսկ թե ով կսիրի, կախված է նաև գեներից ու բնավորությունից։",
-    "screen_small": "Törnwall et al., 2012; Byrnes & Hayes, 2013",
-    "visual": "Two identical people side by side (twins) with DNA strands; a bar 'գեներ՝ 18-58%' fills (range drawn as a shaded band from 18 to 58 on a 0-100 scale). Then a person on a skydive/rollercoaster icon with 'նոր զգացողություններ' and a chili with a plus. Last: three labelled blocks stack under the chili: 'սովորություն', 'գեներ', 'բնավորություն'."
+    "text": "Հաճախ են ասում նաև, որ շոգ երկրներում ուտելիքը համեմում են, որ չփչանա։ Բայց 33 հազար բաղադրատոմսի վերլուծությունը ցույց տվեց, որ համեմունքների օգտագործումը շոգից կախված չէ։ Իսկ արդյո՞ք անվնաս մազոխիզմն է ամբողջ պատասխանը։ Ոչ։ Երկվորյակների մի հետազոտությունում կծուն սիրելու տարբերությունների զգալի մասը բացատրվում էր գեներով։ Եվ նոր ու ուժեղ զգացողություններ որոնող մարդիկ կծուն ավելի շատ են սիրում։ Անվնաս մազոխիզմը բացատրում է, թե ինչու մարդը կարող է սիրել այս ցավը, իսկ թե ով կսիրի, կախված է նաև գեներից ու բնավորությունից։",
+    "screen_small": "Bromham et al., 2021; Törnwall et al., 2012; Byrnes & Hayes, 2013",
+    "visual": "Myth-check first: a sun ('շոգ') on the left, an arrow with a question mark to a pot of spicy food ('համեմունքներ') on the right; on 'վերլուծությունը' a fan of recipe cards and the chip '33 750 բաղադրատոմս, 70 խոհանոց'; on 'կախված չէ' a red cross on the arrow. Then a question mark, a red cross on 'Ոչ'. Two identical people side by side (twins) with DNA strands; a bar 'գեներ՝ 18-58%' fills (range drawn as a shaded band from 18 to 58 on a 0-100 scale). Then a person on a skydive/rollercoaster icon with 'նոր զգացողություններ' and a chili with a plus. Last: three labelled blocks stack under the chili: 'սովորություն', 'գեներ', 'բնավորություն'."
   },
   {
     "key": "closing",
-    "text": "Հաջորդ անգամ, երբ շաուրմայանոցում ասես՝ «Կծու, խնդրում եմ», իմացիր՝ պատվիրում ես կեղծ ահազանգ։ Պղպեղի զենքը, որ մարդը դարձրել է հաճույք։",
+    "text": "Հաջորդ անգամ, երբ ասես՝ «Կծուն շատ էլի», իմացիր՝ պատվիրում ես կեղծ ահազանգ։ Պղպեղի զենքը, որ մարդը դարձրել է հաճույք։",
     "screen": "պղպեղի զենքը, որ մարդը դարձրել է հաճույք",
-    "visual": "A Yerevan shawarma counter (drawn: counter, a rotating spit, a cook); the person at the counter, speech bubble 'Կծու, խնդրում եմ'; the cook shakes chili on the wrap; a small alarm icon flashes beside the wrap. The screen line writes in where the title was. After the end card starts it crossfades back to the hook title (loop)."
+    "visual": "Back at the shawarma counter with the logo sign (the hook's setting, so the end loops into the start): the customer's bubble 'Կծուն շատ էլի'; the cook shakes chili on the wrap; an alarm with the stamp 'կեղծ ահազանգ' flashes on the wrap. The screen line writes in where the title was. After the end card starts it crossfades to frame 0 (the burning customer and the hook title)."
   }
 ]

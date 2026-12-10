@@ -1067,80 +1067,109 @@
  ],
  "spicy_food": [
   {
-   "t": 12.25,
-   "name": "whoosh"
+   "t": 14.383,
+   "name": "whoosh",
+   "gain": 0.2
   },
   {
-   "t": 23.767,
-   "name": "ding"
+   "t": 24.733,
+   "name": "ding",
+   "gain": 0.6
   },
   {
-   "t": 27.033,
-   "name": "ding"
+   "t": 28.067,
+   "name": "chime",
+   "gain": 0.6
   },
   {
-   "t": 31.433,
-   "name": "whoosh"
+   "t": 31.7,
+   "name": "ding",
+   "gain": 0.6
   },
   {
-   "t": 37.0,
-   "name": "ding"
+   "t": 36.367,
+   "name": "whoosh",
+   "gain": 0.2
   },
   {
-   "t": 42.833,
-   "name": "swish"
+   "t": 42.233,
+   "name": "ding",
+   "gain": 0.6
   },
   {
-   "t": 50.633,
-   "name": "chime"
+   "t": 50.017,
+   "name": "swish",
+   "gain": 0.24
   },
   {
-   "t": 55.3,
-   "name": "ding"
+   "t": 58.633,
+   "name": "chime",
+   "gain": 0.6
   },
   {
-   "t": 73.9,
-   "name": "thud"
+   "t": 61.0,
+   "name": "ding",
+   "gain": 0.6
   },
   {
-   "t": 79.833,
-   "name": "ding"
+   "t": 78.133,
+   "name": "thud",
+   "gain": 0.4
   },
   {
-   "t": 94.233,
-   "name": "thud"
+   "t": 84.833,
+   "name": "ding",
+   "gain": 0.6
   },
   {
-   "t": 97.75,
-   "name": "whoosh"
+   "t": 99.2,
+   "name": "thud",
+   "gain": 0.4
   },
   {
-   "t": 115.967,
-   "name": "ding"
+   "t": 102.517,
+   "name": "whoosh",
+   "gain": 0.2
   },
   {
-   "t": 121.0,
-   "name": "thud"
+   "t": 119.2,
+   "name": "ding",
+   "gain": 0.6
   },
   {
-   "t": 126.533,
-   "name": "ding"
+   "t": 132.733,
+   "name": "thud",
+   "gain": 0.4
   },
   {
-   "t": 134.733,
-   "name": "pop"
+   "t": 138.033,
+   "name": "thud",
+   "gain": 0.4
   },
   {
-   "t": 141.233,
-   "name": "pop"
+   "t": 142.767,
+   "name": "ding",
+   "gain": 0.6
   },
   {
-   "t": 142.067,
-   "name": "pop"
+   "t": 150.4,
+   "name": "pop",
+   "gain": 0.36
   },
   {
-   "t": 147.967,
-   "name": "ding"
+   "t": 156.767,
+   "name": "pop",
+   "gain": 0.36
+  },
+  {
+   "t": 157.533,
+   "name": "pop",
+   "gain": 0.36
+  },
+  {
+   "t": 163.333,
+   "name": "ding",
+   "gain": 0.6
   }
  ],
  "waiting": [

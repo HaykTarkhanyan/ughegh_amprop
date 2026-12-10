@@ -36,13 +36,15 @@ W_CAPS = "կապսաիցին"
 W_RECEPTOR = "ընկալիչ (TRPV1)"
 W_BURNING = "Այրվում է"
 SRC_NOBEL = "David Julius, Նոբելյան մրցանակ, 2021"
+W_NOBEL = "Նոբելյան մրցանակ"
+LOGO = SHORTS / "spicy_food" / "assets" / "yerevan_shawarma_logo_crop.png"  # Hayk gave it for the counter sign
 W_RODENT, W_BIRD = "կրծող", "թռչուն"
 W_BIRD_REC = "թռչնի ընկալիչ"
 SRC_SEEDS = "Tewksbury & Nabhan, 2001; Jordt & Julius, 2002"
 W_MONTH = "ամիս"
 SRC_ANIMALS = "Rozin et al., 1979; Rozin & Kennel, 1983"
 W_MASO = "անվնաս մազոխիզմ"
-W_BODY, W_MIND = "մարմին՝ վտանգ", "միտք՝ վտանգ չկա"
+W_BODY, W_MIND = "մարմին՝ վտանգ", "ուղեղ՝ վտանգ չկա"
 W_FAKE = "կեղծ ահազանգ"
 SRC_ROZIN80 = "Rozin & Schiller, 1980"
 W_LIKE = "որքան եմ սիրում"
@@ -54,8 +56,10 @@ W_GENES = "գեներ՝ 18-58%"
 W_SEEK = "նոր զգացողություններ"
 W_CAN, W_WHO = "ինչո՞ւ կարող ենք սիրել", "ո՞վ կսիրի"
 W_G, W_P = "գեներ", "բնավորություն"
-SRC_DOUBT = "Törnwall et al., 2012; Byrnes & Hayes, 2013"
-W_ORDER = "Կծու, խնդրում եմ"
+SRC_DOUBT = "Bromham et al., 2021; Törnwall et al., 2012; Byrnes & Hayes, 2013"
+W_HOT, W_SPICES = "շոգ", "համեմունքներ"
+W_RECIPES = "33 750 բաղադրատոմս, 70 խոհանոց"
+W_ORDER = "Կծուն շատ էլի"
 W_END = ("պղպեղի զենքը,", "որ մարդը դարձրել է հաճույք")
 
 # ---------------------------------------------------------------- colours of this video (paper.py, plus the series' red)
@@ -359,6 +363,78 @@ def ghost_screen(cx: float, cy: float, s: float = 1.0) -> VGroup:
     return VGroup(stand, frame_, scr, ghost, eyes, mouth)
 
 
+def sun_m(cx: float, cy: float, r: float = 80, phase: float = 0.0) -> VGroup:
+    """A hot sun: a yellow disc with rays that turn slowly (phase in radians)."""
+    rays = VGroup(*[Line(P(cx + (r + 18) * np.cos(a), cy + (r + 18) * np.sin(a)),
+                         P(cx + (r + 52) * np.cos(a), cy + (r + 52) * np.sin(a)), stroke_color=ORANGE,
+                         stroke_width=sw(12)) for a in np.linspace(0, TAU, 12, endpoint=False) + phase])
+    for ray in rays:
+        ray.cap_style = CapStyleType.ROUND
+    disc = Circle(radius=px(r), fill_color=YELLOW, fill_opacity=1, stroke_color=INK, stroke_width=SW).move_to(P(cx, cy))
+    return VGroup(rays, disc)
+
+
+def pot_m(cx: float, cy: float) -> VGroup:
+    """A pot of spicy stew (red with chili rings and green herbs), ~260 px wide."""
+    body = rrect(cx - 120, cy - 40, cx + 120, cy + 110, mix(DIM, PANEL, 0.25), INK, radius_px=34)
+    rim = rrect(cx - 136, cy - 60, cx + 136, cy - 30, mix(DIM, PANEL, 0.45), INK, radius_px=14)
+    stew = Ellipse(width=px(250), height=px(40), fill_color=PEPPER, fill_opacity=1, stroke_color=INK,
+                   stroke_width=sw(4)).move_to(P(cx, cy - 58))
+    bits = VGroup(*[dot(8, c, INK, 2.5).move_to(P(cx + dx, cy - 60 + dy)) for dx, dy, c in
+                    ((-70, -2, GREEN), (-20, 6, ORANGE), (30, -4, GREEN), (75, 4, YELLOW), (5, -8, PANEL))])
+    handles = VGroup(*[rrect(cx + sx * 150 - 18, cy - 10, cx + sx * 150 + 18, cy + 30, mix(DIM, PANEL, 0.25), INK,
+                             radius_px=12) for sx in (-1, 1)])
+    return VGroup(handles, body, rim, stew, bits)
+
+
+def recipe_card(cx: float, cy: float, ang: float) -> VGroup:
+    card_ = rrect(cx - 62, cy - 78, cx + 62, cy + 78, PANEL, INK, line_px=4.5, radius_px=12)
+    lines = VGroup(*[Line(P(cx - 40, cy - 46 + 22 * i), P(cx + (40 if i % 2 else 16), cy - 46 + 22 * i),
+                          stroke_color=FAINT, stroke_width=sw(5)) for i in range(5)])
+    pep = chili_m(cx - 30, cy + 52, cx + 30, cy + 60, -0.3, 18, line_px=3)
+    return VGroup(card_, lines, pep).rotate(ang, about_point=P(cx, cy + 160))
+
+
+def medal_m(cx: float, cy: float, r: float = 60) -> VGroup:
+    """A gold medal on a red ribbon (the Nobel prize, drawn: no likeness)."""
+    ribbon = VGroup(poly([(cx - r * 0.75, cy - r * 2.1), (cx - r * 0.15, cy - r * 2.1), (cx + r * 0.25, cy - r * 0.6),
+                          (cx - r * 0.35, cy - r * 0.6)], PEPPER, INK, line_px=4),
+                    poly([(cx + r * 0.75, cy - r * 2.1), (cx + r * 0.15, cy - r * 2.1), (cx - r * 0.25, cy - r * 0.6),
+                          (cx + r * 0.35, cy - r * 0.6)], mix(PEPPER, INK, 0.15), INK, line_px=4))
+    disc = Circle(radius=px(r), fill_color=mix(YELLOW, ORANGE, 0.35), fill_opacity=1, stroke_color=INK,
+                  stroke_width=SW).move_to(P(cx, cy))
+    inner = Circle(radius=px(r * 0.72), fill_color=YELLOW, fill_opacity=1, stroke_color=mix(ORANGE, INK, 0.2),
+                   stroke_width=sw(4)).move_to(P(cx, cy))
+    laurel = VGroup(*[Arc(radius=px(r * 0.5), start_angle=a, angle=1.0, arc_center=P(cx, cy),
+                          stroke_color=mix(ORANGE, INK, 0.3), stroke_width=sw(5)) for a in (3.4, -1.25)])
+    shine = curve([(cx - r * 0.45, cy - r * 0.1), (cx - r * 0.3, cy - r * 0.42)], PANEL, 6)
+    return VGroup(ribbon, disc, inner, laurel, shine)
+
+
+def src_pill(text: str, y: float = SRC_Y, kind: str = "paper") -> VGroup:
+    """The source line as a small card with an icon (a paper, or a medal for the Nobel prize), not bare grey text
+    (Hayk, v1 review: "its now just a boring text")."""
+    t = label(text, size=26, color=INK, weight=750)
+    h = px(30)
+    if kind == "medal":
+        ic = VGroup(poly([(-9, -18), (-2, -18), (4, -4), (-3, -4)], PEPPER, INK, line_px=2),
+                    poly([(9, -18), (2, -18), (-4, -4), (3, -4)], PEPPER, INK, line_px=2),
+                    Circle(radius=px(10), fill_color=YELLOW, fill_opacity=1, stroke_color=INK, stroke_width=sw(2.5)).move_to(P(0, 4)))
+    else:
+        sheet_ = poly([(-11, -15), (5, -15), (11, -9), (11, 15), (-11, 15)], PANEL, TEAL, line_px=3)
+        fold = poly([(5, -15), (5, -9), (11, -9)], mix(TEAL, PANEL, 0.5), TEAL, line_px=2)
+        lines = VGroup(*[Line(P(-6, -3 + 6 * i), P(6, -3 + 6 * i), stroke_color=TEAL, stroke_width=sw(2.5)) for i in range(3)])
+        ic = VGroup(sheet_, fold, lines)
+    ic.set(height=h)
+    content = VGroup(ic, t).arrange(RIGHT, buff=px(12))
+    box = RoundedRectangle(width=content.width + px(40), height=max(content.height, h) + px(18), corner_radius=px(22),
+                           fill_color=PANEL, fill_opacity=1, stroke_color=mix(TEAL, PANEL, 0.25), stroke_width=sw(3.5))
+    content.move_to(box)
+    tab = RoundedRectangle(width=px(10), height=box.height - px(10), corner_radius=px(5), fill_color=TEAL,
+                           fill_opacity=1, stroke_width=0).move_to(box.get_left() + RIGHT * px(9))
+    return VGroup(box, tab, content).move_to(P(540, y)).set_z_index(Z_TEXT)
+
+
 def dna_m(x: float, y0: float, y1: float, phase: float = 0.0, amp: float = 34) -> VGroup:
     """A short vertical double helix between y0 and y1 at x (two strands and rungs)."""
     ys = np.linspace(y0, y1, 60)
@@ -404,6 +480,17 @@ class SpicyFood(KitScene):
     SHORT = "spicy_food"
     BEATS = ["hook", "receptor", "weapon", "humans", "masochism", "evidence", "doubt", "closing"]
 
+    # render/src/series/sfx.tsx GAIN (the shared defaults), doubled here: Hayk, v1 review: "pls do audio effects with
+    # bigger volume i hardly hear them now sometimes". Passed as each cue's own gain, so other Shorts are unchanged.
+    SFX_GAIN = dict(pop=0.18, pluck=0.2, pluck1=0.2, pluck2=0.2, pluck3=0.2, pluck4=0.22, tick=0.15, click=0.2, ding=0.3,
+                    chime=0.3, swish=0.12, thud=0.2, whoosh=0.1)
+    SFX_BOOST = 2.0
+
+    def sfx(self, name: str, at: float | None = None, gain: float | None = None):
+        if gain is None:
+            gain = round(min(1.0, self.SFX_GAIN[name] * self.SFX_BOOST), 3)
+        super().sfx(name, at=at, gain=gain)
+
     def construct(self):
         self.st = dict(t=0.0)
         self._dummy = Mobject()
@@ -442,72 +529,84 @@ class SpicyFood(KitScene):
         anims = [FadeIn(m, shift=shift) if shift is not None else FadeIn(m) for m in mobs]
         self.play_at(t, *anims, run_time=run_time, what=what, sfx=sfx, sfx_when=sfx_when)
 
-    def set_src(self, t: float, text: str | None, y: float = SRC_Y):
-        """Swap the source line (under the title zone unless y is given)."""
-        new = src_line(text, y=y) if text else None
+    def set_src(self, t: float, text: str | None, y: float = SRC_Y, kind: str = "paper"):
+        """Swap the source pill (under the title zone unless y is given); the new one slides in from the left."""
+        new = src_pill(text, y=y, kind=kind) if text else None
         if self.src is not None:  # the old line leaves first: two lines crossfading in one place read as a smudge
             self.play_at(t, FadeOut(self.src), run_time=0.2, what="source out")
             self.drop(self.src)
         if new is not None:
-            self.play_at(t if self.src is None else self.now, FadeIn(new), run_time=0.25, what="source")
+            self.play_at(t if self.src is None else self.now, FadeIn(new, shift=RIGHT * px(40),
+                         rate_func=rate_functions.ease_out_back), run_time=0.4, what="source")
         self.src = new
 
     def hook_title(self) -> VGroup:
         return two_lines(W_T1, W_T2, size1=96, size2=112, y1=222, y2=332, bar=PEPPER_HI)
 
     def add_frame0(self):
-        self.pep = hook_pepper()
-        self.head = hook_head(red=True)
-        self.hx = head_extras()
-        self.add(self.pep, self.head, *self.hx.values())
+        """Frame 0 (the thumbnail and the loop target): the burning customer at the shawarma counter, his order, the
+        title."""
+        self.ct = self.counter_set(burning=True)
+        for key in self.COUNTER_ORDER:
+            if key in self.ct:
+                self.add(self.ct[key])
         self.title = self.hook_title()
         self.add(self.title)
 
+    def drop_counter(self):
+        self.drop(*[self.ct[key] for key in self.COUNTER_ORDER if key in self.ct])
+
     def drop_frame0(self):
+        """Remove the hook's last picture (the chili close-up) and the title."""
         self.drop(self.pep, self.head, *self.hx.values(), self.title)
 
-    # ---- 1. hook: frame 0 is the thumbnail
+    # ---- 1. hook: the order at the shawarma counter; the burn is pain; 2 billion like it; why?
     def hook(self):
         T, k = self.T, "hook"
         self.add_frame0()
         self.wait(1 / config.frame_rate)
-        # «Դա ցավ է»: jolts around the pepper
-        jolts = VGroup(zigzag((470, 600), (560, 520), n=4, amp=16, color=YELLOW),
-                       zigzag((70, 860), (20, 760), n=4, amp=14, color=YELLOW),
-                       zigzag((500, 980), (600, 1000), n=4, amp=14, color=YELLOW)).set_z_index(5)
-        self.play_at(T.word(k, "Դա"), LaggedStart(*[Create(j) for j in jolts], lag_ratio=0.2),
-                     pop(self.head, 1.05), run_time=0.6, what="jolts")
-        # «2 միլիարդ»: a crowd
+        cook = self.ct["cook"]
+        self.play_at(T.word(k, "Այսպես"), cook.pose_to(dict(POSES["stand"], la=1.3, le=0.3, lean=-0.08)), run_time=0.4,
+                     what="cook reaches")
+        flakes = self.flakes()
+        self.add(flakes)
+        self.play(*[f_.animate.shift(DOWN * px(150 + 8 * i)) for i, f_ in enumerate(flakes)], run_time=0.6,
+                  rate_func=rate_functions.ease_in_quad)
+        jolts = VGroup(zigzag((60, 600), (20, 700), n=4, amp=14), zigzag((420, 620), (480, 560), n=4, amp=14),
+                       zigzag((60, 900), (10, 980), n=4, amp=14)).set_z_index(Z_TEXT - 1)
+        self.play_at(T.word(k, "Բայց"), LaggedStart(*[Create(j) for j in jolts], lag_ratio=0.2), run_time=0.6,
+                     what="jolts")
+        self.play_at(T.word(k, "ցավ"), pop(self.ct["fire"], 1.25), run_time=0.45, what="it hurts")
+        # «2 միլիարդ»: a crowd, centred (8 columns of 118 px: 944 px, so the first corner is at x 68)
         styles = ("messy", "slick", "bob", "bun", "short")
         hairs = (HAIR, INK, mix(YELLOW, INK, 0.3), mix(DIM, INK, 0.3), mix(PINK, INK, 0.4))
         crowd = VGroup()
-        pos = grid_positions(32, 8, 118, (127, 560))
-        for i, p_ in enumerate(pos):
-            hd = Head(84, hair=hairs[(i * 3) % 5], style=styles[(i * 7) % 5], face="smile",
-                      skin=mix(SKIN, INK, [0.0, 0.12, 0.3, 0.05, 0.2][(i * 2) % 5])).move_to(p_)
-            crowd.add(hd)
+        for i, p_ in enumerate(grid_positions(32, 8, 118, (68, 560))):
+            crowd.add(Head(84, hair=hairs[(i * 3) % 5], style=styles[(i * 7) % 5], face="smile",
+                           skin=mix(SKIN, INK, [0.0, 0.12, 0.3, 0.05, 0.2][(i * 2) % 5])).move_to(p_))
         crowd.set_z_index(3)
         cnt = chip(W_BILLION, PANEL, INK, size=54).move_to(P(540, 1020))
-        est = VGroup()
-        hook_set = [self.pep, self.head, *self.hx.values(), jolts]
-        self.play_at(T.word(k, "2"), *[FadeOut(m) for m in hook_set],
-                     LaggedStart(*[FadeIn(h, scale=0.6) for h in crowd], lag_ratio=0.02), FadeIn(cnt), FadeIn(est),
-                     run_time=1.0, what="the crowd")
-        self.drop(*hook_set)
+
+        def to_crowd():
+            self.drop_counter()
+            self.drop(jolts, flakes)
+
+        self.soft_cut(T.word(k, "2") - 0.25, to_crowd, y0=380, what="to the crowd")
+        self.play(LaggedStart(*[FadeIn(h, scale=0.6) for h in crowd], lag_ratio=0.02), FadeIn(cnt), run_time=0.7)
         self.set_src(self.now, SRC_ROZIN13, y=1100)
-        # «հատուկ ավելացնում»: everyone goes red and happy
-        self.play_at(T.word(k, "հատուկ"), LaggedStart(*[h.skin_to(WARM_SKIN, face="yum") for h in crowd], lag_ratio=0.02),
-                     run_time=1.0, what="crowd yum")
-        # «Ինչո՞ւ»: back to the face (new copies: FadeIn restores each part's own opacity), a question mark
+        self.play_at(T.word(k, "ցավը"), LaggedStart(*[h.skin_to(WARM_SKIN, face="yum") for h in crowd], lag_ratio=0.02),
+                     run_time=0.5, what="crowd yum")
+        # «Ինչո՞ւ»: a close-up, the chili and the burning face, a question mark
         self.pep, self.head, self.hx = hook_pepper(), hook_head(red=True), head_extras()
-        self.play_at(T.word(k, "Ինչո՞ւ") - 0.3, FadeOut(crowd), FadeOut(cnt), FadeOut(self.src),
-                     *[FadeIn(m) for m in (self.pep, self.head, *self.hx.values())], run_time=0.4,
-                     what="back to the face")
-        self.drop(crowd, cnt, self.src)
-        self.src = None
+
+        def to_close():
+            self.drop(crowd, cnt, self.src)
+            self.src = None
+            self.add(self.pep, self.head, *self.hx.values())
+
+        self.soft_cut(T.word(k, "Ինչո՞ւ") - 0.3, to_close, y0=380, what="to the close-up")
         q = lab("?", 150, INK, 900).move_to(P(980, 600))
-        self.play_at(T.word(k, "Ինչո՞ւ") + 0.15, FadeIn(q, scale=0.4, rate_func=rate_functions.ease_out_back),
-                     run_time=0.45, what="question")
+        self.play(FadeIn(q, scale=0.4, rate_func=rate_functions.ease_out_back), run_time=0.45)
         self.q = q
 
     # ---- 2. receptor: a nerve in the tongue; heat opens its receptor at 43 °C, capsaicin opens it at 37 °C
@@ -596,7 +695,6 @@ class SpicyFood(KitScene):
         caps = chip(W_CAPS, PANEL, ORANGE, size=46, line=ORANGE).move_to(P(540, 262))
         mol0 = molecule_m(0, 0, 22).move_to(caps.get_left() + LEFT * px(70))
         self.show(T.word(k, "կապսաիցին"), caps, mol0, what="capsaicin")
-        self.set_src(T.word(k, "նյութը"), SRC_NOBEL)
         self.play_at(T.word(k, "նյարդեր"), ShowPassingFlash(curve(self.tg["path"], YELLOW, 22).set_z_index(3),
                                                               time_width=0.5), run_time=0.9, what="the nerve")
         rec = VGroup(lab(W_RECEPTOR, 40, INK, 850).move_to(P(360, 1110)),
@@ -607,15 +705,21 @@ class SpicyFood(KitScene):
         self.ramp(self.now, gate=1.0, run_time=0.35, what="gate opens", sfx="ding", sfx_when="end")
         self.pulse(self.now, run_time=0.45, what="pulse heat")
         self.ramp(self.now, gate=0.0, temp=37.0, run_time=0.35, what="reset")
+        # «Նոբելյան մրցանակ»: a medal by the receptor, the source pill with a medal
+        med = VGroup(medal_m(470, 560, 58), lab(W_NOBEL, 36, INK, 850).move_to(P(470, 655))).set_z_index(Z_TEXT - 2)
+        self.play_at(T.word(k, "Նոբելյան"), FadeIn(med, scale=0.5, rate_func=rate_functions.ease_out_back), run_time=0.45,
+                     what="Nobel medal", sfx="chime", sfx_when="end")
+        self.set_src(self.now, SRC_NOBEL, kind="medal")
         # capsaicin: opens it at 37 °C
         mols = VGroup(*[molecule_m(x, y, 22, a) for x, y, a in ((-60, 760, 0.3), (-80, 860, -0.2), (-40, 930, 0.1))])
         mols.set_z_index(3)
         self.add(mols)
         self.play_at(T.word(k, "Կապսաիցինը"), mols[0].animate.move_to(P(360, 900)), mols[1].animate.move_to(P(250, 870)),
-                     mols[2].animate.move_to(P(470, 880)), run_time=0.9, what="molecules drift in")
+                     mols[2].animate.move_to(P(470, 880)), FadeOut(med), run_time=0.9, what="molecules drift in")
+        self.drop(med)
         self.ramp(T.word(k, "բացում"), gate=1.0, run_time=0.4, what="gate opens cold",
                   extra=(mols[0].animate.move_to(P(360, 975)).scale(0.8),), sfx="ding", sfx_when="end")
-        self.ramp(T.word(k, "ուղեղն"), burn=1.0, run_time=0.5, what="nerve burns")
+        self.ramp(T.word(k, "ուղեղը") - 0.3, burn=1.0, run_time=0.4, what="nerve burns")
         self.pulse(T.word(k, "ստանում"), run_time=0.6, what="pulse capsaicin")
         b = self.tg["brain"]
         bub = VGroup(speech_bubble(380, 400, 780, 476, (760, 530)), lab(W_BURNING, 48, PEPPER, 900).move_to(P(580, 438)))
@@ -677,16 +781,24 @@ class SpicyFood(KitScene):
                 self.add(self.bush[key])
 
         self.soft_cut(T.start(k), swap, y0=380, what="to the bush")
-        self.set_src(T.word(k, "Կապսաիցինը"), SRC_SEEDS)
-        # the mouse comes, sniffs, jumps back
+        self.set_src(T.word(k, "Որ"), SRC_SEEDS)
+        # «թռչունները»: the bird flies in and lands on the right; «կաթնասունները»: the mouse comes and backs off
+        bird = Bird(st, 1200, 640, 1.3, -1)
+        self.add(bird)
+        l_b = lab(W_BIRD, 42, INK, 850).move_to(P(930, 1150))
+        bird.flapping = 1.0
+        self.tween(T.word(k, "թռչունները") - 0.3, lambda a: setattr(bird, "x", 1200 - 260 * a) or setattr(bird, "y", 640 + 380 * a),
+                   run_time=0.8, what="bird flies in", extra=(FadeIn(l_b),))
+        bird.flapping = 0.0
         mouse = mouse_m(120, 1100, 1.3, 1).set_z_index(2)
         l_m = lab(W_RODENT, 42, INK, 850).move_to(P(150, 1150))
         self.add(mouse.shift(LEFT * px(300)))
-        self.play_at(T.word(k, "կաթնասուններից") - 0.6, mouse.animate.shift(RIGHT * px(500)), FadeIn(l_m),
-                     run_time=1.0, what="mouse comes")
+        self.play_at(T.word(k, "կաթնասունները") - 0.5, mouse.animate.shift(RIGHT * px(500)), FadeIn(l_m),
+                     run_time=0.8, what="mouse comes")
         jolt = zigzag((420, 1000), (360, 940), n=4, amp=12).set_z_index(5)
-        self.play_at(self.now + 0.15, Create(jolt), mouse.animate.shift(LEFT * px(170)), run_time=0.35,
-                     rate_func=rate_functions.ease_out_back, what="mouse jumps back", sfx="swish", sfx_when="start")
+        self.play(Create(jolt), mouse.animate.shift(LEFT * px(170)), run_time=0.35,
+                  rate_func=rate_functions.ease_out_back)
+        self.sfx("swish", at=self.now - 0.35)
         self.play(FadeOut(jolt), run_time=0.25)
         self.drop(jolt)
         # seeds through a rodent: no sprout
@@ -694,17 +806,12 @@ class SpicyFood(KitScene):
         box = rrect(40, 470, 300, 640, PANEL, INK, radius_px=24)
         xm = cross_mark(64, PEPPER, 13).move_to(P(250, 515))
         inset = VGroup(box, seeds, xm).set_z_index(Z_TEXT - 2)
-        self.play_at(T.word(k, "սերմերը"), FadeIn(VGroup(box, seeds)), run_time=0.35, what="seed inset")
+        self.play_at(T.word(k, "սերմերը", nth=1), FadeIn(VGroup(box, seeds)), run_time=0.35, what="seed inset")
         self.play_at(T.word(k, "ծլում"), Create(xm), run_time=0.3, what="no sprout")
-        # the bird: flies in, eats, flies off, a seed falls far away, a sprout
-        bird = Bird(st, 1180, 700, 1.3, -1)
-        self.add(bird)
-        l_b = lab(W_BIRD, 42, INK, 850).move_to(P(900, 1150))
-        bird.flapping = 1.0
-        self.tween(T.word(k, "թռչունները") - 0.3, lambda a: setattr(bird, "x", 1180 - 312 * a) or setattr(bird, "y", 700 + 254 * a),
-                   run_time=0.9, what="bird flies in", extra=(FadeIn(l_b),))
-        bird.flapping = 0.0
+        # «սերմերն»: the bird hops to a pepper and eats it; «տանում»: flies off, a seed falls far away and sprouts
         target = self.bush["peppers"][3]
+        self.tween(T.word(k, "սերմերն"), lambda a: setattr(bird, "x", 940 - 72 * a) or
+                   setattr(bird, "y", 1020 - 66 * a - 40 * np.sin(a * PI)), run_time=0.4, what="bird hops")
         self.tween(self.now, lambda a: setattr(bird, "peck", np.sin(a * PI)), run_time=0.45, what="peck",
                    extra=(FadeOut(target, scale=0.4),))
         self.drop(target)
@@ -724,7 +831,7 @@ class SpicyFood(KitScene):
         self.drop(seed)
         bird.flapping = 0.0
         bird.facing = -1
-        # the bird's receptor: capsaicin bounces off; heat opens it
+        # «Եվ»: the bird lands on the bush; its receptor ignores capsaicin
         panel = rrect(620, 400, 1040, 600, PANEL, INK, radius_px=26).set_z_index(Z_TEXT - 3)
         pl = lab(W_BIRD_REC, 36, INK, 850).move_to(P(830, 436))
         bgate = VGroup(*gate_m(830, 528, 0.0, 0.62)).set_z_index(Z_TEXT - 2)
@@ -738,17 +845,15 @@ class SpicyFood(KitScene):
         self.play_at(T.word(k, "կապսաիցինը"), m1.animate.move_to(P(815, 515)), run_time=0.45, what="molecule in")
         self.play(m1.animate.move_to(P(700, 470)).set_opacity(0), run_time=0.45, rate_func=rate_functions.ease_out_quad)
         self.drop(m1)
-        fl = flame_m(712, 500, 64).set_z_index(Z_TEXT - 1)
-        self.show(T.word(k, "Այրվող"), fl, what="flame")
-        opened = VGroup(*gate_m(830, 528, 1.0, 0.62)).set_z_index(Z_TEXT - 2)
-        self.play_at(T.word(k, "զգում", nth=1), Transform(bgate, opened), run_time=0.4, what="heat opens it",
+        shut = VGroup(check_mark(56, GREEN, 11).move_to(P(980, 470))).set_z_index(Z_TEXT)
+        self.play_at(T.word(k, "զգում"), Create(shut[0]), pop(bgate, 1.12), run_time=0.4, what="it stays shut",
                      sfx="ding", sfx_when="end")
         # «ամենակծու պղպեղն ուտում են հանգիստ»: the bird eats another one
         tgt = self.bush["peppers"][1]
         self.tween(T.word(k, "ուտում"), lambda a: setattr(bird, "peck", np.sin(a * PI)), run_time=0.5, what="peck 2",
                    extra=(FadeOut(tgt, scale=0.4),))
         self.drop(tgt)
-        self.wpn_extra = (mouse, l_m, bird, l_b, sprout, panel, pl, bgate, bmem, fl)
+        self.wpn_extra = (mouse, l_m, bird, l_b, sprout, panel, pl, bgate, bmem, shut)
 
     # ---- 4. humans: we learn to like it; rats fed chili for 11 months never did; two pet chimpanzees did
     def humans(self):
@@ -770,12 +875,12 @@ class SpicyFood(KitScene):
         mouth = P(700, 852)
         faces = (("ouch", RED_SKIN), ("worried", WARM_SKIN), ("yum", WARM_SKIN))
         cues = (T.word(k, "առաջին"), T.word(k, "սովորում"), T.word(k, "քիչ-քիչ"))
+        hrt = heart_m(900, 600, 90).set_z_index(5)
         for i, (t, (face, skin)) in enumerate(zip(cues, faces)):
             pep = self.steps[i]
-            self.play_at(t, pep.animate.move_to(mouth).scale(0.5).set_opacity(0), run_time=0.45, what=f"taste {i}")
-            self.play(h.skin_to(skin, face=face), run_time=0.45)
-        hrt = heart_m(900, 600, 90).set_z_index(5)
-        self.play(FadeIn(hrt, scale=0.4, rate_func=rate_functions.ease_out_back), run_time=0.4)
+            self.play_at(t, pep.animate.move_to(mouth).scale(0.5).set_opacity(0), run_time=0.4, what=f"taste {i}")
+            extra = [FadeIn(hrt, scale=0.4, rate_func=rate_functions.ease_out_back)] if i == 2 else []
+            self.play(h.skin_to(skin, face=face), *extra, run_time=0.4)
 
         # the rat in its cage
         def to_cage():
@@ -791,8 +896,8 @@ class SpicyFood(KitScene):
             self.rat = mouse_m(360, 1060, 1.25, -1, FUR_D, tail=1.3).set_z_index(2)
             self.add(self.cage, self.bowl, self.rat)
 
-        self.soft_cut(T.word(k, "Կենդանիները"), to_cage, y0=380, what="to the cage")
-        self.set_src(T.word(k, "փորձում"), SRC_ANIMALS)
+        self.soft_cut(T.word(k, "Մի") - 0.3, to_cage, y0=380, what="to the cage")
+        self.set_src(self.now, SRC_ANIMALS)
 
         def month(v):
             return chip(f"{v} {W_MONTH}", PANEL, INK, size=50).move_to(P(540, 455))
@@ -868,7 +973,7 @@ class SpicyFood(KitScene):
         l_body = lab(W_BODY, 40, PEPPER, 850).move_to(P(290, 548))
         self.ramp(T.word(k, "Մարմինն"), alarm=1.0, run_time=0.5, what="alarm", extra=(FadeIn(l_body),))
         l_mind = lab(W_MIND, 40, GREEN, 850).move_to(P(790, 548))
-        self.play_at(T.word(k, "միտքը"), FadeIn(l_mind), pop(self.mind, 1.06), run_time=0.45, what="mind")
+        self.play_at(T.word(k, "ուղեղը"), FadeIn(l_mind), pop(self.mind, 1.06), run_time=0.45, what="mind")
         ok = check_mark(80, GREEN, 14).move_to(P(790, 650)).set_z_index(Z_TEXT)
         self.play_at(T.word(k, "չկա"), Create(ok), run_time=0.35, what="no danger")
         self.play_at(T.word(k, "հաճույքը"), self.prs.face_to("yum"), run_time=0.5, what="pleasure")
@@ -982,10 +1087,43 @@ class SpicyFood(KitScene):
         st = self.st
         st.update(dna=0.0)
 
+        # the myth-check: hot countries, spices against spoiling; 33,750 recipes say no
         def swap():
             self.drop(*self.ev_extra)
+            sun = VGroup()
 
-        self.soft_cut(T.start(k) - 0.3, swap, y0=420, what="to the question")
+            def place_sun(m):
+                sync_parts(m, list(sun_m(220, 760, 82, st["t"] * 0.4).submobjects), 1)
+
+            place_sun(sun)
+            sun.add_updater(place_sun)
+            self.sun = sun
+            self.add(sun)
+
+        self.soft_cut(T.start(k) - 0.3, swap, y0=420, what="to the myth")
+        self.set_src(self.now, SRC_DOUBT)
+        l_hot = lab(W_HOT, 46, ORANGE, 900).move_to(P(220, 920))
+        self.show(T.word(k, "շոգ"), l_hot, what="hot")
+        arrow = Arrow(P(360, 770), P(680, 770), buff=0, stroke_color=INK, stroke_width=sw(9),
+                      max_tip_length_to_length_ratio=0.12).set_z_index(2)
+        qm = lab("?", 90, INK, 900).move_to(P(520, 690))
+        pot = pot_m(860, 790).set_z_index(1)
+        l_sp = lab(W_SPICES, 42, PEPPER, 900).move_to(P(860, 950))
+        self.play_at(T.word(k, "համեմում"), GrowArrow(arrow), FadeIn(pot, shift=LEFT * px(20)), FadeIn(l_sp),
+                     FadeIn(qm, scale=0.5), run_time=0.6, what="spices so it keeps")
+        cards = VGroup(*[recipe_card(540, 1010, a) for a in (-0.42, -0.21, 0.0, 0.21, 0.42)]).set_z_index(3)
+        rc = chip(W_RECIPES, PANEL, INK, size=38).move_to(P(540, 1130))
+        self.play_at(T.word(k, "բաղադրատոմսի"), LaggedStart(*[FadeIn(c, shift=UP * px(30)) for c in cards], lag_ratio=0.15),
+                     FadeIn(rc), run_time=0.8, what="the recipes")
+        xm0 = cross_mark(110, PEPPER, 18).move_to(P(520, 770)).set_z_index(Z_TEXT)
+        self.play_at(T.word(k, "կախված"), Create(xm0), FadeOut(qm), run_time=0.4, what="not by heat",
+                     sfx="thud", sfx_when="end")
+        myth = (self.sun, l_hot, arrow, pot, l_sp, cards, rc, xm0, qm)
+
+        def to_question():
+            self.drop(*myth)
+
+        self.soft_cut(T.word(k, "Իսկ") - 0.3, to_question, y0=420, what="to the question")
         q = lab("?", 220, INK, 900).move_to(P(540, 780))
         self.play_at(T.word(k, "արդյո՞ք"), FadeIn(q, scale=0.4, rate_func=rate_functions.ease_out_back), run_time=0.45,
                      what="question")
@@ -1008,8 +1146,7 @@ class SpicyFood(KitScene):
             self.hel = hel
             self.add(*self.tw, hel)
 
-        self.soft_cut(T.word(k, "Ֆինլանդիայում") - 0.2, to_twins, y0=420, what="to the twins")
-        self.set_src(T.word(k, "երկվորյակների"), SRC_DOUBT)
+        self.soft_cut(T.word(k, "Երկվորյակների") - 0.2, to_twins, y0=420, what="to the twins")
         # the genes band 18-58% on a 0-100 scale
         BX0, BX1, BY = 120, 960, 1090
         track = rrect(BX0, BY - 26, BX1, BY + 26, PANEL, INK, radius_px=26).set_z_index(2)
@@ -1035,7 +1172,7 @@ class SpicyFood(KitScene):
             self.seek = chip(W_SEEK, PANEL, INK, size=44).move_to(P(540, 470))
             self.add(self.track2, self.cart2, self.pep2)
 
-        self.soft_cut(T.word(k, "Իսկ") - 0.2, to_seek, y0=420, what="to the seekers")
+        self.soft_cut(T.word(k, "Եվ") - 0.2, to_seek, y0=420, what="to the seekers")
         self.show(T.word(k, "զգացողություններ"), self.seek, what="seekers")
         self.play_at(T.word(k, "ավելի"), FadeIn(self.plus, scale=0.4, rate_func=rate_functions.ease_out_back),
                      pop(self.pep2, 1.12), run_time=0.45, what="more chili")
@@ -1061,12 +1198,16 @@ class SpicyFood(KitScene):
                      what="personality chip", sfx="pop", sfx_when="end")
         self.dbt_extra = (self.c1, self.c2, m_chip, g_chip, p_chip)
 
-    # ---- 8. closing: the shawarma counter; then frame 0 for the loop
-    def counter_set(self):
-        st = self.st
+    # ---- the shawarma counter: frame 0 (burning=True) and the closing
+    def counter_set(self, burning: bool = False) -> dict:
         g = {}
         g["wall"] = VGroup(rrect(-40, 400, 1120, 1190, mix(YELLOW, PANEL, 0.82), None, radius_px=0),
                            rrect(-40, 400, 1120, 470, mix(TEAL, PANEL, 0.45), INK, radius_px=0)).set_z_index(-20)
+        logo = ImageMobject(str(LOGO))
+        logo.set(width=px(330))
+        board = rrect(455, 484, 815, 484 + 330 * logo.height / logo.width + 34, PANEL, INK, radius_px=18)
+        logo.move_to(board.get_center())
+        g["sign"] = Group(board, logo).set_z_index(-16)
         spit = VGroup(Line(P(1000, 520), P(1000, 960), stroke_color=INK, stroke_width=sw(9)),
                       poly([(940, 560), (1060, 560), (1040, 900), (960, 900)], MEAT, INK, line_px=5, radius_px=12),
                       *[curve([(950 + i * 4, 610 + 70 * i), (1050 - i * 4, 620 + 70 * i)], mix(MEAT, INK, 0.3), 4)
@@ -1081,33 +1222,61 @@ class SpicyFood(KitScene):
         g["wrap"] = VGroup(rrect(460, 900, 650, 950, LAVASH, INK, radius_px=24),
                            *[Line(P(490 + 40 * i, 905), P(480 + 40 * i, 945), stroke_color=mix(LAVASH, INK, 0.25),
                                   stroke_width=sw(3)) for i in range(4)]).set_z_index(-4)
-        cust = Person(height_px=620, pose="stand", outfit="casual", face="talk", hair=HAIR, z=-2).place(P(230, 1180))
+        if burning:
+            cust = Person(height_px=620, pose=dict(POSES["stand"], ra=0.55, re=-1.9), outfit="casual", face="ouch",
+                          hair=HAIR, skin=RED_SKIN, z=-2).place(P(230, 1180))
+        else:
+            cust = Person(height_px=620, pose="stand", outfit="casual", face="talk", hair=HAIR, z=-2).place(P(230, 1180))
         cust.idle(blink=True)
         g["cust"] = cust
+        bub = VGroup(speech_bubble(50, 392, 430, 478, (230, 546)),
+                     lab(W_ORDER, 42, INK, 900).move_to(P(240, 435))).set_z_index(Z_TEXT)
+        g["bubble"] = bub
+        if burning:
+            hp = cust.hand_point("r")
+            hx_, hy_ = hp[0] * PX + 540, 960 - hp[1] * PX
+            held = VGroup(rrect(hx_ - 70, hy_ - 26, hx_ + 70, hy_ + 26, LAVASH, INK, radius_px=24),
+                          *[dot(6, PEPPER, INK, 2).move_to(P(hx_ - 40 + 26 * i, hy_ - 22)) for i in range(4)])
+            g["held"] = held.rotate(0.35).set_z_index(-1)
+            m = cust.head_point(0, -16)
+            mx, my = m[0] * PX + 540, 960 - m[1] * PX
+            fire = VGroup(flame_m(mx + 66, my - 30, 70).rotate(-PI / 2 - 0.38),
+                          flame_m(mx + 60, my + 34, 70).rotate(-PI / 2 + 0.38),
+                          flame_m(mx + 82, my, 110).rotate(-PI / 2)).set_z_index(Z_TEXT - 4)
+            g["fire"] = fire
+            k_ = cust.k
+            c = cust.head_point(0, 0)
+            cx, cy = c[0] * PX + 540, 960 - c[1] * PX
+            g["drops"] = VGroup(drop_m(cx - 54 * k_, cy - 30 * k_, 30), drop_m(cx + 56 * k_, cy - 26 * k_, 26),
+                                drop_m(cx - 14 * k_, cy + 2 * k_, 22), drop_m(cx + 14 * k_, cy + 2 * k_, 22)).set_z_index(6)
         return g
 
-    COUNTER_ORDER = ["wall", "spit", "cook", "counter", "wrap", "cust"]
+    COUNTER_ORDER = ["wall", "sign", "spit", "cook", "counter", "wrap", "cust", "held", "fire", "drops", "bubble"]
 
+    def flakes(self) -> VGroup:
+        return VGroup(*[Ellipse(width=px(22), height=px(14), fill_color=PEPPER, fill_opacity=1, stroke_color=INK,
+                                stroke_width=sw(2.5)).move_to(P(580 + dx, 740 + dy))
+                        for dx, dy in ((-20, 0), (10, -14), (30, 10), (-4, 24), (22, 36), (-30, 40))]).set_z_index(4)
+
+    # ---- 8. closing: back at the counter (the end loops into the start); the order is a false alarm
     def closing(self):
         T, k = self.T, "closing"
-        st = self.st
 
         def swap():
             self.drop(*self.dbt_extra)
             self.set_src_now(None)
-            self.ct = self.counter_set()
+            self.ct = self.counter_set(burning=False)
             for key in self.COUNTER_ORDER:
-                self.add(self.ct[key])
+                if key in self.ct and key != "bubble":
+                    self.add(self.ct[key])
 
         self.soft_cut(T.start(k), swap, y0=150, what="to the shawarma counter")
-        bub = VGroup(speech_bubble(100, 410, 560, 500, (240, 548)),
-                     lab(W_ORDER, 42, INK, 900).move_to(P(330, 455))).set_z_index(Z_TEXT)
+        bub = self.ct["bubble"]
         self.play_at(T.word(k, "Կծու"), FadeIn(bub, shift=UP * px(10)), run_time=0.35, what="order")
         cook = self.ct["cook"]
-        self.play_at(T.word(k, "իմացիր"), cook.pose_to(dict(POSES["stand"], la=1.3, le=0.3, lean=-0.08)), run_time=0.4, what="cook reaches")
-        flakes = VGroup(*[Ellipse(width=px(22), height=px(14), fill_color=PEPPER, fill_opacity=1, stroke_color=INK,
-                                  stroke_width=sw(2.5)).move_to(P(580 + dx, 740 + dy))
-                          for dx, dy in ((-20, 0), (10, -14), (30, 10), (-4, 24), (22, 36), (-30, 40))]).set_z_index(4)
+        self.play_at(T.word(k, "իմացիր"), cook.pose_to(dict(POSES["stand"], la=1.3, le=0.3, lean=-0.08)), run_time=0.4,
+                     what="cook reaches")
+        flakes = self.flakes()
         self.add(flakes)
         self.play_at(T.word(k, "պատվիրում"), *[f_.animate.shift(DOWN * px(150 + 8 * i)) for i, f_ in enumerate(flakes)],
                      run_time=0.6, rate_func=rate_functions.ease_in_quad, what="chili on the wrap")
@@ -1122,7 +1291,8 @@ class SpicyFood(KitScene):
                      run_time=0.45, what="end 2")
 
         def to_frame0():
-            self.drop(*[self.ct[key] for key in self.COUNTER_ORDER], flakes, sir, fake, end)
+            self.drop_counter()
+            self.drop(flakes, sir, fake, end)
             self.add_frame0()
 
         self.soft_cut(T.end_card + 0.2, to_frame0, y0=150, run_out=0.5, run_in=0.6)
@@ -1130,7 +1300,7 @@ class SpicyFood(KitScene):
     def set_src_now(self, text):
         if self.src is not None:
             self.drop(self.src)
-        self.src = src_line(text) if text else None
+        self.src = src_pill(text) if text else None
         if self.src is not None:
             self.add(self.src)
 
