@@ -21,8 +21,9 @@ A lens bends light: a convex one gathers rays, a concave one spreads them. The e
 inner lens onto the retina; a too-long eye (short sight) needs a concave lens, a too-short eye (long sight) a convex
 one, and both work as glasses or contact lenses. The inner lens also zooms for near by rounding up; it stiffens with
 age, and by about 45 people hold the phone at arm's length (presbyopia, «տարիքային հեռատեսություն», about 2 billion
-people). Armenian calls both kinds of long sight «հեռատեսություն», which is where "long-sighted people can't wear
-lenses" comes from. Presbyopia needs two foci. Glasses give them easily: take reading glasses on and off, or look down
+people). Armenian calls both kinds of long sight «հեռատեսություն» (GL1: Hayk to confirm; that this shared word is
+where "long-sighted people can't wear lenses" comes from is a guess and the voice does not claim it). Presbyopia needs
+two foci. Glasses give them easily: take reading glasses on and off, or look down
 through the near part of a bifocal, because the eye moves behind a fixed lens. A contact lens moves with the eye, so
 there is no "bottom part". The fixes are compromises: one eye far and one near (depth suffers), far and near rings at
 once (contrast drops, halos at night), or a rigid lens held by the lower lid (lids loosen with age). Almost half of
@@ -56,9 +57,43 @@ contact lens fits to people over 45 are plain distance lenses, so they still nee
 
 <!-- script:end -->
 
+## Animation plan (as drawn, scenes/glasses_lenses.py, chalk board)
+
+Colours: chalk white = light rays; teal = far (distance zone, mountain, distance-only lens); light gold = near
+(reading zone, book); pink = the problem (focus off the retina, blur, stiff lens, crosses); gold highlighter = titles.
+
+1. hook: frame 0 = a medieval rivet spectacle on an open book, a contact lens on a fingertip, a pink «?», the title;
+   the old reader squints at a book at arm's length, the spectacle goes on and the page sharpens; today: a person of
+   fifty with reading glasses, then contact lenses, the phone blurs, «?».
+2. lens: a ray bends through a glass slab; the slab becomes a convex lens, parallel rays meet in a point (ding); the
+   lens becomes concave, the rays spread; the eye cross-section (cornea, inner lens, retina) focusing far light.
+3. errors: the eye stretches, the focus falls in front of the retina (pink flash), a concave lens fixes it (check); the
+   eye shortens, the focus falls behind (pink flash), a convex lens fixes it; a face with plus glasses whose eyes look
+   big and glance around; contact lenses instead, normal eyes.
+4. zoom: a near phone, the focus falls behind; the muscle squeezes, the inner lens rounds up (ring); «20 տարեկան»
+   counts to 45 while the lens stiffens (pink hatching); a person pushes the phone to arm's length; five heads aged
+   20-60, glasses on the 50 and 60; title «տարիքային հեռատեսություն».
+5. myth: a speech bubble with the claim, a crossed contact lens; the word «հեռատեսություն» splits into two cards:
+   short eye + convex lens (check), and the stiff lens with two foci (mountain far, book near).
+6. glasses: side-view eye; a reading lens and a look down; a bifocal (teal top, gold bottom): look up to the mountain,
+   look down to the book; the lens stays, the eye moves.
+7. contact: a chemist at a machine built from construction-kit strips, a bicycle-dynamo wheel and a spinning mould;
+   a soft lens pops out (Otto Wichterle, 1961); the side-view eye with a contact lens: it glances up and down and the
+   lens turns with it (chime); a dashed «bottom zone» is crossed out.
+8. tricks: numbers 1-3 with three previews, each with a pink minus; 1: a far eye and a near eye, a cube flattens; 2: a
+   ring lens, a sharp image with a ghost copy, contrast drops, a street lamp with a halo; 3: a rigid two-zone lens on
+   the lower lid, the eye looks down through the near part (check); the lid sags, the lens slips (cross).
+9. survey: bars 46 % (teal, distance only), 44 % multifocal, 10 % monovision; reading glasses land on the 46 %.
+10. closing: two rows: an eye turning behind fixed bifocal glasses («700 տարի»), an eye turning with its contact
+    lens; the closing line as the title; back to frame 0 for the loop.
+
 ## Open questions for Hayk (GL1, GL2, ...)
 
 - **GL1:** «տարիքային հեռատեսություն» for presbyopia: no Armenian source found in a search (only English and
   Russian pages). Is it the word people use? And is the claim in the myth beat right that Armenian says
   «հեռատեսություն» for both kinds?
 - **GL2:** «կոնտակտային ոսպնյակ» throughout (not «լինզա», which many people say aloud). Keep the standard word?
+- **GL3:** the bar label «բազմաֆոկուս» for multifocal lenses (the 44 % includes ring designs and others, so the voice's
+  «օղակներ» would be too narrow for the label). OK?
+- **GL4:** the eye diagrams are schematic (focus distances not to scale; the near phone is drawn close but treated as
+  further away so the focus stays on screen). Fine as an explainer, or tag it «սխեմա»?

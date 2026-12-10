@@ -90,5 +90,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="KidsTv" component={ManimShort} durationInFrames={MANIM_SHORTS.kids_tv.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "kids_tv" as const }} />
     <Composition id="NoiseCancelling" component={ManimShort} durationInFrames={MANIM_SHORTS.noise_cancelling.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "noise_cancelling" as const }} />
     <Composition id="SpicyFood" component={ManimShort} durationInFrames={MANIM_SHORTS.spicy_food.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "spicy_food" as const }} />
+    <Composition id="GlassesLenses" component={ManimShort} durationInFrames={MANIM_SHORTS.glasses_lenses.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "glasses_lenses" as const }} />
   </>
 );
