@@ -1,0 +1,59 @@
+[
+ {
+  "key": "hook",
+  "text": "Առաջին ակնոցները տարեցների համար էին։ Ավելի քան 700 տարի առաջ Իտալիայում հորինեցին ապակիներ մոտիկից կարդալու համար։ Այսօր էլ ակնոցը նրանց հեշտությամբ է օգնում, իսկ սովորական կոնտակտային ոսպնյակը՝ ոչ։ Ինչո՞ւ։",
+  "screen": "առաջին ակնոցները՝ տարեցների համար",
+  "screen_small": "Իտալիա, մոտ 1290 թ. (Giordano da Pisa, 1306)",
+  "visual": "Frame 0 (thumbnail), chalk board: a medieval rivet spectacle (two round lenses on a rivet) lying on an open old book on the left, a contact lens on a fingertip on the right with a question mark; title 'առաջին ակնոցները՝' over 'տարեցների համար'. Moves: on 'Իտալիայում' an old reader appears holding the book far away, squinting; on 'ապակիներ' he lifts the rivet spectacle to his eyes and the book text turns sharp; on 'Այսօր' cut to a modern person of 50 with reading glasses (sharp phone); on 'կոնտակտային ոսպնյակը' the glasses swap for a contact lens and the phone text blurs; on 'Ինչո՞ւ' a big question mark."
+ },
+ {
+  "key": "lens",
+  "text": "Ապակին թեքում է լույսը։ Մեջտեղում հաստ՝ ուռուցիկ ոսպնյակը ճառագայթները հավաքում է մեկ կետում, իսկ գոգավորը ցրում է դրանք։ Աչքն էլ ունի իր ոսպնյակները, որոնք պատկերը հավաքում են աչքի հետևի պատին՝ ցանցաթաղանթին։",
+  "visual": "Ray diagram on the board: three parallel chalk rays from the left. On 'ուռուցիկ' a convex lens drops in (label '+ ուռուցիկ'), the rays bend and meet in a point (dot pops). On 'գոգավորը' the lens morphs into a concave lens (label '- գոգավոր'), the rays fan out. On 'Աչքն էլ' the lens morphs into an eye cross-section (big, side view): cornea and inner lens labelled ('եղջերաթաղանթ', 'ոսպնյակ'), retina at the back labelled 'ցանցաթաղանթ'; on 'ցանցաթաղանթին' the rays from a small tree meet on the retina and a tiny upside-down tree appears there."
+ },
+ {
+  "key": "errors",
+  "text": "Եթե աչքը մի քիչ երկար է, պատկերը հավաքվում է ցանցաթաղանթից առաջ։ Սա կարճատեսություն է, ու օգնում է գոգավոր ոսպնյակը։ Եթե աչքը կարճ է, պատկերը հավաքվում է ցանցաթաղանթի հետևում։ Սա հեռատեսություն է, ու օգնում է ուռուցիկը։ Ուռուցիկ ակնոցը նաև մեծացնում է, ու դրսից հեռատեսի աչքերը մեծ են երևում, իսկ կոնտակտային ոսպնյակով՝ ոչ։",
+  "visual": "The same eye. On 'երկար' the eyeball stretches, the focus point moves in front of the retina (red dot, blur ring on the retina), label 'կարճատեսություն'; on 'գոգավոր' a concave lens slides in front, the point moves back onto the retina (check). Reset. On 'կարճ' the eyeball squashes, the point falls behind the retina, label 'հեռատեսություն'; on 'ուռուցիկ' a convex lens slides in, the point comes back (check). On 'մեծացնում' cut to a face with plus glasses: the eyes behind the lenses swell big (comic); on 'կոնտակտային' the glasses vanish, a small lens shines on each eye and the eyes are normal size."
+ },
+ {
+  "key": "zoom",
+  "text": "Բայց աչքը պետք է նաև ֆոկուսը փոխի։ Մոտիկ նայելիս մկանը կծկվում է, ու աչքի ներսի ոսպնյակը կլորանում է։ Տարիների հետ այն կարծրանում է, ու մոտ 45 տարեկանում մարդիկ սկսում են հեռախոսը հեռու պահել։ Սա տարիքային հեռատեսություն է, ու այն սպասում է բոլորին։",
+  "screen_small": "Davies et al., 2024",
+  "visual": "Back to the eye cross-section. A phone comes close on the left; the rays now spread, the point falls behind the retina; on 'կծկվում' the muscle ring squeezes and the inner lens bulges rounder, the point returns to the retina. On 'Տարիների' an age counter ticks up from 20; the lens turns from soft (light) to hard (darker, chalk hatching), its bulge gets smaller with each step. On '45' cut to a person whose arm pushes the phone further and further until fully stretched. On 'տարիքային հեռատեսություն' a title chip; on 'բոլորին' a centred crowd of small heads, all holding phones at arm's length."
+ },
+ {
+  "key": "myth",
+  "text": "Երևի լսել ես, որ հեռատեսները կոնտակտային ոսպնյակ կրել չեն կարող։ Բայց հայերենում հեռատեսություն ենք ասում երկու տարբեր բանի։ Կարճ աչքի հեռատեսությունն ուղղում են ուռուցիկ ոսպնյակով, իսկ տարիքայինի դեպքում աչքին երկու ֆոկուս է պետք՝ հեռվի ու մոտիկի։",
+  "visual": "A speech bubble 'հեռատեսները ոսպնյակ չեն կրում' with a crossed contact lens. On 'Հայերենում' the word 'հեռատեսություն' is written on the board and splits into two cards: left 'աչքի ձևից' (short eye with a convex contact lens, check), right 'տարիքային' (the stiff lens). On 'մի ֆոկուս հեռվի' the right card shows two targets, a mountain far and a book near, each with its own focus arrow."
+ },
+ {
+  "key": "glasses",
+  "text": "Ակնոցով սա հեշտ է։ Կամ կարդալիս ես դնում, կամ ակնոցի վերևի մասը հեռվի համար է, իսկ ներքևինը՝ մոտիկի։ Ակնոցը տեղում է, իսկ աչքը նայում է նրա տարբեր մասերով։",
+  "visual": "The person: on 'դնում' reading glasses go on, the book sharpens; on 'հանում' they come off, the mountain sharpens. On 'վերևի մասը' a bifocal lens fills the frame with a top zone 'հեռու' and a bottom zone 'մոտ'. Side view: an eye behind the fixed lens; on 'Ակնոցը տեղում է' the eye rotates up (gaze line through the top zone to the mountain) and then down (gaze line through the bottom zone to the book); the lens does not move."
+ },
+ {
+  "key": "contact",
+  "text": "Առաջին փափուկ կոնտակտային ոսպնյակները մի չեխ քիմիկոս պատրաստել է իր խոհանոցում՝ մանկական կոնստրուկտորից ու հեծանիվի դինամոյից հավաքած սարքով։ Այդ ոսպնյակը նստում է հենց աչքի վրա ու շարժվում է նրա հետ։ Ուր էլ նայես, նայում ես նրա կենտրոնով։ Ներքևի մաս չկա։",
+  "screen_small": "Otto Wichterle, 1961",
+  "visual": "A kitchen table: a metal construction-kit frame with holes and bolts, a bicycle wheel's dynamo spinning, a small spinning mould; on 'սարքով' a soft lens pops out (sparkle). Then the side view again: the contact lens sits on the eye. On 'շարժվում է նրա հետ' the eye rotates up and down and the lens rotates with it; the gaze line always passes its centre. On 'ներքևի մաս' a dashed 'bottom zone' outline appears below the lens and is crossed out in red."
+ },
+ {
+  "key": "tricks",
+  "text": "Ոսպնյակ պատրաստողները երեք հնարք են գտել, բայց ամեն մեկն ինչ-որ բան զոհում է։ Առաջինը՝ մի աչքն ուղղում են հեռվի համար, մյուսը՝ մոտիկի, բայց խորության զգացողությունը թուլանում է։ Երկրորդը՝ ոսպնյակի վրա հեռվի ու մոտիկի օղակներ են անում, ու ուղեղն ընտրում է պարզ պատկերը։ Բայց պատկերը խամրում է, իսկ գիշերը լույսերի շուրջ լուսապսակներ են երևում։ Երրորդը՝ կոշտ ոսպնյակ, որը ներքև նայելիս ստորին կոպն է բռնում։ Բայց տարիքի հետ կոպերը թուլանում են։",
+  "screen_small": "Morgan et al., 2024 (BCLA CLEAR)",
+  "visual": "Three numbered panels, one after another. 1: two eyes, the left lens labelled 'հեռու', the right 'մոտ'; a brain above picks the sharp image (mountain from the left eye, book from the right); on 'խորության' a 3D cube flattens to a square. 2: a contact lens with concentric rings (alternating colours 'հեռու' / 'մոտ'); on the retina a sharp tree with a faint blurred copy over it; on 'լուսապսակներ' a street lamp at night with a big halo. 3: side view, a rigid lens resting on the lower lid; on 'ներքև նայելիս' the eye rotates down behind the lens, the near zone slides over the pupil (check); on 'թուլանում' the lower lid sags and the lens slips (red)."
+ },
+ {
+  "key": "survey",
+  "text": "Ու 45-ից բարձր մարդկանց կոնտակտային ոսպնյակների գրեթե կեսը միայն հեռվի համար է։ Կարդալու համար նրանց դարձյալ ակնոց է պետք։",
+  "screen_small": "Morgan et al., 2024: 21 326 նշանակում, 47 երկիր, 2018-2022",
+  "visual": "A labelled bar chart (props.bars): 'միայն հեռվի' 46 % (orange, the point), 'օղակներով' 44 %, 'մի աչքը՝ մոտ' 10 %. On 'ակնոց' a pair of reading glasses lands on top of the tallest bar."
+ },
+ {
+  "key": "closing",
+  "text": "Ակնոցը տարեցներին օգնում է արդեն 700 տարի, որովհետև աչքը շարժվում է նրա հետևում։ Իսկ կոնտակտային ոսպնյակը շարժվում է աչքի հետ։ Դա է և՛ նրա ուժը, և՛ թուլությունը։",
+  "screen": "աչքը շարժվում է ակնոցի հետևում, իսկ ոսպնյակը՝ աչքի հետ",
+  "visual": "Split board: left an eye behind fixed glasses looking up and down (lens stays), right an eye with a contact lens looking up and down (lens moves with it). The closing line as a title. Then fade back to frame 0 (rivet spectacle on the book, contact lens on the fingertip) for the loop."
+ }
+]

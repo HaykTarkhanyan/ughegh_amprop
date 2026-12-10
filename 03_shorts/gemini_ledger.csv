@@ -79,3 +79,13 @@ datetime,model,video,tokens_in,tokens_out,usd_est
 2026-12-10T14:59:43,gemini-3.8-flash,tts_check_doubt.wav,971,277,0.0018
 2026-12-10T15:00:05,gemini-3.8-flash,tts_check_closing.wav,267,73,0.0005
 2026-12-10T15:24:43,gemini-3.8-flash,SpicyFood_v2_draft.mp4,17287,2958,0.0241
+2026-12-10T23:42:30,gemini-3.8-flash,tts_check_hook.wav,407,120,0.0008
+2026-12-10T23:42:36,gemini-3.8-flash,tts_check_lens.wav,410,121,0.0008
+2026-12-10T23:42:46,gemini-3.8-flash,tts_check_errors.wav,602,186,0.0011
+2026-12-10T23:42:54,gemini-3.8-flash,tts_check_zoom.wav,460,140,0.0009
+2026-12-10T23:43:01,gemini-3.8-flash,tts_check_myth.wav,415,138,0.0008
+2026-12-10T23:43:07,gemini-3.8-flash,tts_check_glasses.wav,318,94,0.0006
+2026-12-10T23:43:14,gemini-3.8-flash,tts_check_contact.wav,517,146,0.0009
+2026-12-10T23:43:26,gemini-3.8-flash,tts_check_tricks.wav,742,238,0.0014
+2026-12-10T23:43:31,gemini-3.8-flash,tts_check_survey.wav,241,73,0.0005
+2026-12-10T23:43:40,gemini-3.8-flash,tts_check_closing.wav,332,95,0.0006
