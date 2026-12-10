@@ -31,6 +31,7 @@ import KIDS_TV from "../data/kids_tv.json";
 import NOISE_CANCELLING from "../data/noise_cancelling.json";
 import SPICY_FOOD from "../data/spicy_food.json";
 import MANIM_SFX from "../data/manim_sfx.json";
+import MANIM_LOOKS from "../data/manim_looks.json";
 import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "./captions";
 import { SubscribeEnd, endCardTiming } from "./kit";
@@ -73,13 +74,17 @@ export const MANIM_SHORTS = {
 };
 export type ManimShortId = keyof typeof MANIM_SHORTS;
 
-export const ManimShort: React.FC<{ short: ManimShortId }> = ({ short }) => {
+// look: the caption and end-card look; default from data/manim_looks.json (written by manim/publish.py for Shorts drawn
+// on a dark background such as chalk), else "paper". video: another picture under the same captions, e.g.
+// --props='{"short":"noise_cancelling","look":"chalk","video":"bg_tests/noise_cancelling_chalk.mp4"}' to try a background
+// without replacing public/<short>/manim.mp4.
+export const ManimShort: React.FC<{ short: ManimShortId; look?: string; video?: string }> = ({ short, look, video }) => {
   const { S, EC } = MANIM_SHORTS[short];
-  const L = lookOf("paper");
+  const L = lookOf(look ?? (MANIM_LOOKS as Record<string, string>)[short] ?? "paper");
   return (
     <LookCtx.Provider value={L}>
       <AbsoluteFill style={{ background: L.bg }}>
-        <Video muted src={staticFile(`${short}/manim.mp4`)} />
+        <Video muted src={staticFile(video ?? `${short}/manim.mp4`)} />
         <Sequence from={Math.round(EC.from * MANIM_FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
         <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={L} />
         <Audio src={staticFile(`${short}/${S.audio}`)} />

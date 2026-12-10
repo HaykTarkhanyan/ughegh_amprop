@@ -52,7 +52,15 @@ class BackgroundsTest(unittest.TestCase):
 
     def test_unknown_preset_raises(self):
         with self.assertRaises(ValueError):
-            backgrounds.preset("chalk")
+            backgrounds.preset("no_such_paper")
+
+    def test_dark_presets_bring_their_own_ink_and_look(self):
+        # a dark board must make the ink light and ask Remotion for a caption look that is not the paper one
+        for name, p in backgrounds.PRESETS.items():
+            base = np.array([int(p.base[i:i + 2], 16) for i in (1, 3, 5)])
+            if base.mean() < 128:
+                self.assertIn("INK", p.palette, name)
+                self.assertNotEqual(p.look, "paper", name)
 
 
 ROOT_TSX = """import { MANIM_FPS, MANIM_SHORTS, ManimShort } from "./series/ManimShort";

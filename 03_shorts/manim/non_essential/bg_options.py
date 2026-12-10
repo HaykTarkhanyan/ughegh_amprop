@@ -42,7 +42,6 @@ log = logging.getLogger("bg_options")
 
 OUT = SHORTS / "render" / "out" / "bg_options"
 NOTO = SHORTS / "assets" / "fonts" / "NotoSansArmenian-Variable.ttf"
-INK, HI = (46, 41, 51), (255, 212, 59)
 
 
 def render_still(short: str, cls: str, beat: str, preset: str, full: bool) -> Path:
@@ -85,7 +84,19 @@ def font(size: int) -> ImageFont.FreeTypeFont:
     return f
 
 
-def with_caption(still: Path, text: str) -> Image.Image:
+def cap_colours(preset: str) -> tuple:
+    """Caption ink and highlighter for a preset: its palette's INK and YELLOW (light ink on chalk), else the paper
+    look's (looks.ts)."""
+    pal = PRESETS[preset].palette
+
+    def rgb(h):
+        return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
+
+    return rgb(pal.get("INK", "#2E2933")), rgb(pal.get("YELLOW", "#FFD43B"))
+
+
+def with_caption(still: Path, text: str, preset: str = "flat") -> Image.Image:
+    ink, hi = cap_colours(preset)
     im = Image.open(still).convert("RGB")
     s = im.width / 1080
     f = font(round(80 * s))
@@ -109,8 +120,8 @@ def with_caption(still: Path, text: str) -> Image.Image:
             lw = d.textlength(last, font=f)
             lx = x + width - lw
             d.rounded_rectangle([lx - 10 * s, y + 0.50 * 92 * s, lx + lw + 10 * s, y + 0.92 * 92 * s],
-                                radius=10 * s, fill=HI)
-        d.text((x, y), line, font=f, fill=INK)
+                                radius=10 * s, fill=hi)
+        d.text((x, y), line, font=f, fill=ink)
         y += 92 * s
     return im
 
@@ -158,6 +169,10 @@ def main() -> None:
     ap.add_argument("--presets", nargs="*", default=list(PRESETS))
     ap.add_argument("--full", action="store_true", help="1080x1920 stills (default 540x960)")
     ap.add_argument("--out", type=Path, default=OUT / "bg_options.html")
+    ap.add_argument("--extra", action="append", default=[],
+                    help="PATH=caption: a PNG/JPG still or a short MP4 shown in an 'Extras' section (e.g. real Remotion "
+                         "stills with captions on a test paper)")
+    ap.add_argument("--extra-title", default="Extras")
     a = ap.parse_args()
     t0 = time.time()
     frames = []
@@ -171,7 +186,7 @@ def main() -> None:
         text = texts[(short, beat)]
         for p in a.presets:
             png = render_still(short, cls, beat, p, a.full)
-            im = with_caption(png, text)
+            im = with_caption(png, text, p)
             im.save(png.with_name(png.stem + "_cap.jpg"), quality=90)
             cells.setdefault((short, beat), []).append((p, b64_jpeg(im)))
             done += 1
@@ -188,6 +203,22 @@ def main() -> None:
                        f'{html.escape(PRESETS[p].about)}</figcaption></figure>' for p, b in items)
         body.append(f'<details open id="{sid}"><summary>{short}: end of the "{beat}" beat</summary>'
                     f'<div class="row">{figs}</div></details>')
+    if a.extra:
+        nav.insert(2, '<a href="#extras">' + html.escape(a.extra_title) + "</a>")
+        figs = []
+        for spec in a.extra:
+            path, _, cap = spec.partition("=")
+            f = Path(path)
+            if f.suffix.lower() == ".mp4":
+                data = base64.b64encode(f.read_bytes()).decode()
+                media = (f'<video controls loop muted autoplay playsinline style="width:240px;border-radius:10px" '
+                         f'src="data:video/mp4;base64,{data}"></video>')
+            else:
+                im = Image.open(f).convert("RGB")
+                media = f'<img src="data:image/jpeg;base64,{b64_jpeg(im)}" alt="{html.escape(f.stem)}">'
+            figs.append(f"<figure>{media}<figcaption>{html.escape(cap or f.stem)}</figcaption></figure>")
+        body.insert(1, f'<details open id="extras"><summary>{html.escape(a.extra_title)}</summary>'
+                       f'<div class="row">{"".join(figs)}</div></details>')
     use = ("<p>A Short picks its paper in its scene file, above <code>from paper import *</code>: "
            "<code>os.environ.setdefault(\"SHORTS_BG\", \"notebook\")</code>. For a one-off preview: "
            "<code>SHORTS_BG=dots python lock.py ... uv run manim ...</code>. The default stays <code>flat</code>, "
@@ -197,9 +228,11 @@ def main() -> None:
            "<p>Some papers change a few colours so they still read: kraft, cool, mint, dusk and sky darken the grey "
            "(<code>DIM</code>) and the faint lines (<code>FAINT</code>), notebook and lined the faint lines; that is "
            "why grey bars look browner on kraft. Everything else (ink, pink, teal, yellow, white cards) stays.</p>"
-           "<p>All papers are light, so the dark ink, the captions and the end card work unchanged. A dark look "
-           "(chalkboard, blueprint) would need its own colour set for the drawings and a caption change in "
-           "Remotion: not built yet.</p>")
+           "<p>The light papers keep the dark ink, so the captions and the end card work unchanged. "
+           "<code>chalk</code> (a test) swaps every colour: chalk-white lines and text, dark cards, a gold "
+           "highlighter, and its own caption look in Remotion (chalk-white captions with a gold swipe), picked "
+           "automatically from the scene's paper. People keep their skin, but their lines, eyes and default hair "
+           "turn light.</p>")
     page = (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Background options</title>"
             f"<style>{CSS}</style></head><body><nav><b>Contents</b>{''.join(nav)}</nav><main>"
             f"<h1>Background options for the Manim Shorts</h1>"

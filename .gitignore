@@ -26,6 +26,8 @@ node_modules/
 03_shorts/render/public/*/narration*.wav
 # Manim pictures copied in by 03_shorts/manim/publish.py (regenerated from the scenes)
 03_shorts/render/public/*/manim.mp4
+# test pictures for trying a background under real captions (ManimShort's video prop)
+03_shorts/render/public/bg_tests/
 03_shorts/zero_knowledge/audio/*.wav
 03_shorts/*/audio/original/
 03_shorts/*/audio/recording.wav

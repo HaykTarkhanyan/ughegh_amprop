@@ -481,6 +481,7 @@ class ShortScene(MovingCameraScene):
         if not getattr(self, "partial", False):
             out = SHORTS / self.SHORT / "build" / "manim_sfx.json"
             out.write_text(json.dumps({"short": self.SHORT, "total": round(self.T.total, 3),
+                                       "background": BACKGROUND, "look": _BG_PRESET.look,  # publish.py: the caption look
                                        "cues": sorted(self.cues, key=lambda c: c["t"])}, indent=1), encoding="utf-8")
             log.info("%d sound cues -> %s", len(self.cues), out)
 

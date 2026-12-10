@@ -8,7 +8,7 @@ as long as the Remotion composition.
 | file | what |
 |------|------|
 | `paper.py` | shared: the paper look's colours, the 1080x1920 frame in Remotion pixel coordinates (`P(x, y)`), text (`label`, `title`), cards, dots, icons, a clock, the timeline, the `ShortScene` base class, the background preset (`SHORTS_BG`) and `sheet()` |
-| `backgrounds.py` | the background presets (the paper under the drawings): flat cream (default), paper texture, dots, grid, school notebook, lined, watercolour wash, kraft, cool, mint, and two soft gradients (dusk, sky); `uv run python backgrounds.py --out <folder>` writes each as a PNG |
+| `backgrounds.py` | the background presets (the paper under the drawings): flat cream (default), paper texture, dots, grid, school notebook, lined, watercolour wash, kraft, cool, mint, warm and parchment (#F8EAD3), two soft gradients (dusk, sky), six creative ones (doodles, confetti, halftone, sunburst, scrapbook, blobs) and a dark chalkboard (chalk, a test); `uv run python backgrounds.py --out <folder>` writes each as a PNG |
 | `brain_kit.py` | shared drawings and moves used by most scenes since the Idiot Brain Shorts: `lab`, `src_line`, `chip`, `tag`, `hilite`, `two_lines`, `para` (wrapped paragraph), bubbles, `play_pill`, `Rig`, `Scroller`, and `KitScene` (caption-band guard, `cut` / `soft_cut` through paper, `drop`, `count_to`) |
 | `characters.py` | jointed cartoon `Person`, `Head` and the brain mascot `Brain`, with poses, faces and idle motion |
 | `props.py` | ready props, all `name(h=<px>, ...)` centred on ORIGIN: heart, star, note, coin (֏), Armenian flag, sun, tree, house, car, phone, laptop, calendar, stopwatch, cup, bulb, magnifier, book, dice, battery, gear, thermometer, pictogram, `crowd`, `bars` (a labelled bar chart) |
@@ -57,8 +57,12 @@ zoom the drawings but not the paper. A preset may change `BG` (kraft, cool, mint
 everything that imports those names follows. KitScene's cut sheets and guard are `PaperSheet`s on a picture preset
 (the camera fills them with the paper's own pixels), so cuts do not blink the dots away. New scenes on a patterned
 preset should hide things with `sheet()` / `sheet_box()` or z-order, not with BG-filled shapes (those show as flat
-patches on dots and lines). All presets are light and keep the dark ink, so captions and the end card need no change;
-a dark preset (chalkboard, blueprint) would need its own palette and a caption look in `ManimShort.tsx`.
+patches on dots and lines). The light presets keep the dark ink, so captions and the end card need no change. The dark
+`chalk` preset swaps the whole palette and names a Remotion look: the scene writes it into its cue file, `publish.py`
+into `render/src/data/manim_looks.json`, and `ManimShort.tsx` draws chalk-white captions with a gold swipe. To try a
+paper under real captions without replacing a Short's picture: render a stretch with `SHORTS_BG=...`, copy it to
+`render/public/bg_tests/`, and pass `--props='{"short":"<short>","look":"chalk","video":"bg_tests/<file>.mp4"}'` to
+`npx remotion still` / `render`.
 Compare them on real frames: `python non_essential/bg_options.py --scene <short>:<Class>:<beat>,<beat> ...`.
 
 ## Gotchas

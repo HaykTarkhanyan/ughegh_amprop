@@ -17,6 +17,7 @@ done = [
   "non_essential/bg_options.py: stills of finished scenes on every preset with a caption mock, one comparison page",
   "tests/test_manim_tools.py: 9 offline tests; the suite runs 45 tests OK",
   "Comparison page render/out/bg_options/bg_options.html: noise_cancelling precision, kids_tv study, simpson crowd, each on all 12 papers with a caption mock (36 stills, about 10 min of renders in two runs; opened with html-review)",
+  "Hayk's answers (Q1: 'lets try this #F8EAD3 and also try adding some more creaing staff as well'; Q2: 'Build a chalkboard test'): presets warm and parchment (#F8EAD3), six creative decors (doodles, confetti, halftone, sunburst, scrapbook, blobs), and chalk: a whole palette swap plus a Remotion look (scene -> build/manim_sfx.json -> publish.py -> data/manim_looks.json -> ManimShort.tsx); ManimShort gained optional look/video props; looks.ts gained chalk; tsc clean; DECISIONS #59",
   "Docs: manim/README.md, AUTHORING.md, non_essential/README.md, CONVENTIONS 'Manim scenes', DECISIONS #57, learning 1435 (Python text I/O and CRLF), project skill ughegh-short",
 ]
 pending = [

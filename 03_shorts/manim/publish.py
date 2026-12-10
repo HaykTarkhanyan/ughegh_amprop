@@ -5,7 +5,8 @@ card, as kit.tsx endCardTiming computes it), so captions and picture cannot drif
 for half-resolution review drafts; the final render needs the 1080x1920 file.
 
 It also hands the scene's sound cues (<short>/build/manim_sfx.json, written by every full Manim run, or quickly with
-SHORTS_CUES_ONLY=1) to Remotion: render/src/data/manim_sfx.json holds every Manim Short's cues, keyed by short.
+SHORTS_CUES_ONLY=1) to Remotion: render/src/data/manim_sfx.json holds every Manim Short's cues, keyed by short. A scene
+drawn on a dark background (backgrounds.py, e.g. chalk) also gets its caption look into render/src/data/manim_looks.json.
 
 Usage (from 03_shorts/manim/):
   uv run python publish.py simpson --preview     media/videos/simpson/960p30/simpson_preview.mp4
@@ -55,6 +56,17 @@ def publish_cues(short: str) -> None:
     allc[short] = cues["cues"]
     dst.write_text(json.dumps(dict(sorted(allc.items())), indent=1) + chr(10), encoding="utf-8")
     log.info("%d sound cues for %s -> %s", len(cues["cues"]), short, dst)
+    # The caption and end-card look: "paper" unless the scene was drawn on a dark background (backgrounds.py look);
+    # data/manim_looks.json lists only the Shorts that need another look (ManimShort.tsx reads it).
+    look = cues.get("look", "paper")
+    looks_path = SHORTS / "render" / "src" / "data" / "manim_looks.json"
+    looks = json.loads(looks_path.read_text(encoding="utf-8")) if looks_path.exists() else {}
+    if look == "paper":
+        looks.pop(short, None)
+    else:
+        looks[short] = look
+    looks_path.write_text(json.dumps(dict(sorted(looks.items())), indent=1) + chr(10), encoding="utf-8")
+    log.info("look for %s: %s (background %s)", short, look, cues.get("background", "flat"))
 
 
 def main():

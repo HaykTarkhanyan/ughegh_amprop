@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 59. More papers for the Manim Shorts (#F8EAD3, six creative ones) and a chalkboard test with its own palette and caption look
+
+- **Date / status:** 2026-12-10, active as options (no Short uses them yet; extends #57)
+- **Decision:** `backgrounds.py` gains `warm` (plain #F8EAD3) and `parchment` (#F8EAD3 with texture), six creative decors (`doodles`, `confetti`, `halftone`, `sunburst`, `scrapbook`: a torn cream sheet taped onto kraft, `blobs`), and a dark `chalk` preset. Chalk replaces the whole palette (INK chalk white, PANEL dark, YELLOW a gold #B8891E that white text reads on, MINT a deep green for title brushes) and names a Remotion look: the scene writes `background` and `look` into `build/manim_sfx.json`, `manim/publish.py` keeps `render/src/data/manim_looks.json` (only Shorts whose look is not paper), and `ManimShort.tsx` uses that look (chalk-white captions, a gold marker swipe, the end card in the board's colours). `ManimShort` also takes optional `look` and `video` props, so a paper can be tried under real captions from `public/bg_tests/` without replacing a Short's picture.
+- **Why:** Hayk's answers on the comparison page (Q1: "lets try this #F8EAD3 and also try adding some more creaing staff as well"; Q2: "Build a chalkboard test"). A gold highlighter instead of a light yellow one: white text on #FFD43B has a contrast of 1.3:1, on #B8891E 2.8:1 (the gold against the board 3.6:1; WCAG luminance, measured), and the old scenes put ink text on YELLOW in many places (titles, percentages), so the colour had to work under white text. In captions the swipe covers only the lower part of a word, so most of each letter sits on the dark board.
+- **Alternatives rejected:** a separate "text on highlighter" colour (`ON_HI`) with a bright chalk yellow (every scene that writes INK on YELLOW would need changing); choosing the caption look by hand in each Remotion composition (forgettable; the look now follows the scene's background); a blueprint board as well (one dark test first).
+- **What would change this:** Hayk's review of the chalk stills and clip (people's light eyes and outlines, the gold: #A87C18 would give white text 3.3:1 but sit closer to the board, 3.0:1); a dark look kept for real (then check the end card and the thumbnail on a phone); creative papers that fight the drawings at phone size.
+
 ## 58. The spicy food Short draws its chili in the series red, outside paper.py's palette
 
 - **Date / status:** 2026-12-10, active (an exception to AUTHORING.md's "colours from paper.py only", for this scene)

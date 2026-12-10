@@ -51,6 +51,11 @@ speed of the animation. `src/zk/common.tsx` holds the shared pieces (backdrop, l
 cross marks, the eye icon, the halving bar); `src/theme.ts` the colours, the Armenian font and easing helpers.
 `src/zk/drafts/` holds unregistered drafts (the Ali Baba cave, replaced by Waldo on 2026-11-25).
 
+Manim Shorts all use `src/series/ManimShort.tsx` (registered by `manim/register.py`). Its captions and end card take
+the paper look unless `src/data/manim_looks.json` (written by `manim/publish.py`) names another one for that Short,
+as for a scene drawn on the dark `chalk` background (2026-12-10). Optional props `look` and `video` try a look or a
+test picture (`public/bg_tests/`, git-ignored) without replacing `public/<short>/manim.mp4`.
+
 ## Assets and licences
 
 - `public/NotoSansArmenian-Variable.ttf`: OFL (`../assets/fonts/OFL.txt`).

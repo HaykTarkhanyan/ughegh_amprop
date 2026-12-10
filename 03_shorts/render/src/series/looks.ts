@@ -47,6 +47,15 @@ export const LOOKS: Record<string, Look> = {
     lineW: 6, rough: true, brush: "#B3E3D4", labelShadow: "none",
     cap: { style: "marker", ink: "#2E2933", hi: "#FFD43B", hiInk: "#2E2933", shadow: "none" },
   },
+  // For Manim Shorts drawn on the chalk background (manim/backgrounds.py, 2026-12-10 test): chalk-white captions with
+  // a gold highlighter swipe (the board's YELLOW), the end card in the board's colours.
+  chalk: {
+    id: "chalk", bg: "#2E3D38",
+    ink: "#F3F1E7", dim: "#AEB9B3", faint: "#55665F", panel: "#3A4A44", panelLine: "#F3F1E7",
+    air: "#5BCDBB", bone: "#E0558A", hot: "#FF8DB4", onHot: "#2E3D38", head: "#C4EBDD", headLine: "#F3F1E7", skin: "#F7CBA6",
+    lineW: 6, rough: true, brush: "#3F7D6C", labelShadow: "none",
+    cap: { style: "marker", ink: "#F3F1E7", hi: "#B8891E", hiInk: "#F3F1E7", shadow: "0 2px 6px rgba(0,0,0,0.35)" },
+  },
   midnight: {
     id: "midnight", bg: "radial-gradient(ellipse 90% 55% at 50% 30%, #1D3C80 0%, rgba(29,60,128,0) 70%), linear-gradient(180deg, #0C1838, #070F24)",
     ink: "#F3F6FF", dim: "#93A3C9", faint: "#3A4E80", panel: "rgba(255,255,255,0.06)", panelLine: "rgba(255,255,255,0.18)",
