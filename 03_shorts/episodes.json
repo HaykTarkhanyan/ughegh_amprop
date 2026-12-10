@@ -562,12 +562,12 @@
   "beats": 8,
   "planned_s": 141,
   "script_sha": "d4fb55bddc1b",
-  "approved_sha": null,
+  "approved_sha": "d4fb55bddc1b",
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
   },
-  "status": "script waiting for review"
+  "status": "approved"
  },
  {
   "folder": "own_voice",
