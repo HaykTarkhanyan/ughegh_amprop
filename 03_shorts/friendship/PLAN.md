@@ -1,4 +1,4 @@
-# Showcase 2: Friendship paradox (on average, your friends really do have more friends than you) - script and plan
+# Short: The friendship paradox (your friends have more friends than you, on average) - script and plan
 
 Draft for Hayk's review, 2026-11-25. Script first (Q17); after approval: full animation (Q16, showcase) in Remotion
 (DECISIONS.md #21). Script source: `beats.hy.json`.

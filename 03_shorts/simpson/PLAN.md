@@ -1,4 +1,4 @@
-# Short 3: Simpson's paradox ("better in every group, worse overall") - script and plan
+# Short: Simpson's paradox (better in every group, worse overall) - script and plan
 
 Draft for Hayk's review, 2026-11-25. No voice until the script is approved. Script source: `beats.hy.json`.
 

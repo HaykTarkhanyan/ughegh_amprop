@@ -1,4 +1,4 @@
-# Short: Survivorship bias (pilot)
+# Short: Survivorship bias (the first Short)
 
 ## Hayk's review of the v2 render (2026-12-04)
 

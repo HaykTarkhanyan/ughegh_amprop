@@ -1,4 +1,4 @@
-# Short: Monty Hall - the right answer drew protest letters - script and plan
+# Short: Monty Hall: the right answer drew protest letters - script and plan
 
 Revised for Hayk's review, 2026-11-28. Script source: `beats.hy.json`. No voice or render made.
 

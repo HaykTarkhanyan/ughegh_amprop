@@ -1,4 +1,4 @@
-# Short: Chocolate reveals microwave hot spots - revised script and plan
+# Short: Chocolate reveals microwave hot spots - script and plan
 
 Revised for Hayk's review, 2026-11-28. Why-is-it-so strand. Script source: `beats.hy.json`.
 One idea: uneven microwave fields leave visible heating patterns. One extension: rotating food through them.

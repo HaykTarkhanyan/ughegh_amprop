@@ -98,7 +98,7 @@ def episode(folder: Path, old: dict) -> dict:
     beats = json.loads((folder / "beats.hy.json").read_text(encoding="utf-8"))
     plan = folder / "PLAN.md"
     text = plan.read_text(encoding="utf-8") if plan.exists() else ""
-    title = re.sub(r"^# (Short: )?", "", text.splitlines()[0]).split(" - script")[0] if text else folder.name
+    title = re.sub(r"^# (Short: |Long video: )?", "", text.splitlines()[0]).split(" - script")[0] if text else folder.name
     m = re.search(r"~(\d+):(\d\d) with pauses", text)
     est = int(m.group(1)) * 60 + int(m.group(2)) if m else None
     ep_file = folder / "episode.json"

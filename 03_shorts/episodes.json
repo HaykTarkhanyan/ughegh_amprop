@@ -1,7 +1,7 @@
 [
  {
   "folder": "anchoring_wheel",
-  "title": "Anchoring - from a wheel to proposed sentences",
+  "title": "Anchoring: from a wheel of fortune to proposed prison sentences",
   "strand": "why is it so",
   "layout": "portrait",
   "beats": 9,
@@ -16,7 +16,7 @@
  },
  {
   "folder": "areni_shoe",
-  "title": "Areni-1's oldest known surviving leather shoe - revised script and plan",
+  "title": "Areni-1's oldest known surviving leather shoe",
   "strand": "why is it so",
   "layout": "portrait",
   "beats": 8,
@@ -31,7 +31,7 @@
  },
  {
   "folder": "bayes_test",
-  "title": "Short 2: \"The test is 99% accurate\" (Bayes)",
+  "title": "\"The test is 99% accurate\" (Bayes)",
   "strand": "thinking error",
   "layout": "portrait_v2",
   "beats": 12,
@@ -61,7 +61,7 @@
  },
  {
   "folder": "blind_spot",
-  "title": "The blind spot - a patch that detects no light",
+  "title": "The blind spot: a patch that detects no light",
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 9,
@@ -76,7 +76,7 @@
  },
  {
   "folder": "bohr_beer",
-  "title": "Bohr's beer — the benefit and the imaginary pipe",
+  "title": "Bohr's beer: the benefit and the imaginary pipe",
   "strand": "why is it so",
   "layout": "portrait",
   "beats": 10,
@@ -106,7 +106,7 @@
  },
  {
   "folder": "crypto_long",
-  "title": "Long video: How strangers agree on a secret in public (16:9, paint and clocks)",
+  "title": "How strangers agree on a secret in public",
   "strand": "thinking error",
   "layout": "landscape",
   "beats": 20,
@@ -121,7 +121,7 @@
  },
  {
   "folder": "crypto_paint",
-  "title": "Showcase 1: Public-key crypto explained with paint mixing",
+  "title": "Public-key crypto explained with paint mixing",
   "strand": "thinking error",
   "layout": "portrait",
   "beats": 14,
@@ -166,7 +166,7 @@
  },
  {
   "folder": "diminishing_returns",
-  "title": "Diminishing returns — water, repetition and confidence",
+  "title": "Diminishing returns: water, repetition and confidence",
   "strand": "why is it so",
   "layout": "portrait",
   "beats": 5,
@@ -226,7 +226,7 @@
  },
  {
   "folder": "friendship",
-  "title": "Showcase 2: Friendship paradox (on average, your friends really do have more friends than you)",
+  "title": "The friendship paradox (your friends have more friends than you, on average)",
   "strand": "thinking error",
   "layout": "portrait",
   "beats": 10,
@@ -241,7 +241,7 @@
  },
  {
   "folder": "gps_einstein",
-  "title": "GPS clock corrections and the size of a microsecond - revised script and plan",
+  "title": "GPS clock corrections and the size of a microsecond",
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 8,
@@ -316,7 +316,7 @@
  },
  {
   "folder": "leap_years",
-  "title": "Leap years and the 10 skipped dates - revised script and plan",
+  "title": "Leap years and the 10 skipped dates",
   "strand": "why is it so",
   "layout": "portrait",
   "beats": 9,
@@ -331,7 +331,7 @@
  },
  {
   "folder": "london_bombs",
-  "title": "London V-1 impacts - three hits here, none there",
+  "title": "London V-1 impacts: three hits here, none there",
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 8,
@@ -391,7 +391,7 @@
  },
  {
   "folder": "mashtots",
-  "title": "How Mashtots designed the Armenian alphabet, and why anyone builds an alphabet from scratch",
+  "title": "How Mashtots designed the Armenian alphabet",
   "strand": "why is it so",
   "layout": "portrait",
   "beats": 10,
@@ -481,7 +481,7 @@
  },
  {
   "folder": "microwave",
-  "title": "Chocolate reveals microwave hot spots - revised script and plan",
+  "title": "Chocolate reveals microwave hot spots",
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 8,
@@ -526,7 +526,7 @@
  },
  {
   "folder": "monty_hall",
-  "title": "Monty Hall - the right answer drew protest letters",
+  "title": "Monty Hall: the right answer drew protest letters",
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 9,
@@ -601,7 +601,7 @@
  },
  {
   "folder": "petrov",
-  "title": "Showcase 4: Stanislav Petrov, the Soviet officer who treated a 1983 nuclear alarm as false, and was right",
+  "title": "Stanislav Petrov, who judged a 1983 nuclear alarm false and was right",
   "strand": "thinking error",
   "layout": "portrait",
   "beats": 12,
@@ -631,7 +631,7 @@
  },
  {
   "folder": "pilot_survivorship",
-  "title": "Survivorship bias (pilot)",
+  "title": "Survivorship bias (the first Short)",
   "strand": "thinking error",
   "layout": "portrait",
   "beats": 9,
@@ -646,7 +646,7 @@
  },
  {
   "folder": "qwerty",
-  "title": "Showcase 3: Why the QWERTY layout won (messier than the \"made to slow typists down\" myth)",
+  "title": "Why the QWERTY layout won (messier than the slow-typists myth)",
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 8,
@@ -661,7 +661,7 @@
  },
  {
   "folder": "regression",
-  "title": "Short 4: Regression to the mean (why praise seems to \"fail\" and punishment seems to \"work\")",
+  "title": "Regression to the mean (why praise seems to fail and punishment seems to work)",
   "strand": "thinking error",
   "layout": "portrait",
   "beats": 11,
@@ -706,7 +706,7 @@
  },
  {
   "folder": "simpson",
-  "title": "Short 3: Simpson's paradox (\"better in every group, worse overall\")",
+  "title": "Simpson's paradox (better in every group, worse overall)",
   "strand": "thinking error",
   "layout": "portrait_v2",
   "beats": 12,
@@ -751,7 +751,7 @@
  },
  {
   "folder": "waiting",
-  "title": "Short 5: Why waiting feels longer than it is, and how airports and Disney hide wait times",
+  "title": "Why waiting feels longer, and how airports and Disney hide wait times",
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 8,
@@ -796,7 +796,7 @@
  },
  {
   "folder": "zero_knowledge",
-  "title": "Long video: Zero-knowledge proofs (horizontal 16:9, narrated by Hayk)",
+  "title": "Zero-knowledge proofs (narrated by Hayk)",
   "strand": "thinking error",
   "layout": "landscape",
   "beats": 13,
@@ -811,7 +811,7 @@
  },
  {
   "folder": "zero_knowledge_short",
-  "title": "Zero-knowledge proofs, the intro (vertical 9:16, narrated by Hayk)",
+  "title": "Zero-knowledge proofs, the intro (narrated by Hayk)",
   "strand": "thinking error",
   "layout": "portrait",
   "beats": 5,

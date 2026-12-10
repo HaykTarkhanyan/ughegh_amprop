@@ -1,4 +1,4 @@
-# Short 2: "The test is 99% accurate" (Bayes) - script and plan
+# Short: "The test is 99% accurate" (Bayes) - script and plan
 
 Draft for Hayk's review, 2026-11-25. No voice is made until the script is approved (rule from short 2 on).
 Script source: `beats.hy.json` (this page shows the same text).

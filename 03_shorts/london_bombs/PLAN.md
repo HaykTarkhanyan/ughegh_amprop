@@ -1,4 +1,4 @@
-# Short: London V-1 impacts - three hits here, none there - script and plan
+# Short: London V-1 impacts: three hits here, none there - script and plan
 
 Revised for Hayk's review, 2026-11-28. Script source: `beats.hy.json`. No voice or render made.
 

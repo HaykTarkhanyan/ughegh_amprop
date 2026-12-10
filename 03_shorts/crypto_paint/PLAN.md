@@ -1,4 +1,4 @@
-# Showcase 1: Public-key crypto explained with paint mixing - script and plan
+# Short: Public-key crypto explained with paint mixing - script and plan
 
 Draft for Hayk's review, 2026-11-25. Script first (Q17); after approval this one gets the full animation treatment
 (Q16, showcase) in Remotion (DECISIONS.md #21). Script source: `beats.hy.json`.

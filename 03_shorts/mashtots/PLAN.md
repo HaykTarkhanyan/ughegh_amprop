@@ -1,4 +1,4 @@
-# Short: How Mashtots designed the Armenian alphabet, and why anyone builds an alphabet from scratch - script and plan
+# Short: How Mashtots designed the Armenian alphabet - script and plan
 
 Draft for Hayk's review, 2026-11-25. Script first (Q17), rendered in Remotion (DECISIONS.md #21). Script source:
 `beats.hy.json`. Written after the Fable review, so it follows its batch notes (F131-F134): the tension in the

@@ -1,4 +1,4 @@
-# Long video: How strangers agree on a secret in public (16:9, paint and clocks) - script and plan
+# Long video: How strangers agree on a secret in public - script and plan
 
 The second long-form video, after the zero-knowledge explainer (DECISIONS #23): the same world of secrets in public,
 one step further. Hayk's pick on 2026-11-26 ("Start preping it") from the recommendation to expand `../crypto_paint/`.

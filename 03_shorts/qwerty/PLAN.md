@@ -1,4 +1,4 @@
-# Showcase 3: Why the QWERTY layout won (messier than the "made to slow typists down" myth) - script and plan
+# Short: Why the QWERTY layout won (messier than the slow-typists myth) - script and plan
 
 Draft for Hayk's review, 2026-11-25. Script first (Q17); after approval: full animation (Q16, showcase) in Remotion
 (DECISIONS.md #21). Script source: `beats.hy.json`.

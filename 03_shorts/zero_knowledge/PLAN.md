@@ -1,4 +1,4 @@
-# Long video: Zero-knowledge proofs (horizontal 16:9, narrated by Hayk) - script and plan
+# Long video: Zero-knowledge proofs (narrated by Hayk) - script and plan
 
 Rewritten 2026-11-25 to Hayk's structure, as **the channel's first video** (DECISIONS.md #23). Two videos (Q18): this
 long explainer (horizontal 16:9, Q19, about 4-5 min) and a short intro, `../zero_knowledge_short/` (vertical,

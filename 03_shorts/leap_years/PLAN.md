@@ -1,4 +1,4 @@
-# Short: Leap years and the 10 skipped dates - revised script and plan
+# Short: Leap years and the 10 skipped dates - script and plan
 
 Revised for Hayk's review, 2026-11-28. Why-is-it-so strand. Script source: `beats.hy.json`.
 One idea: calendar drift and its repair. One extension: Armenian Apostolic feast calendars.

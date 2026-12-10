@@ -1,4 +1,4 @@
-# Short: Diminishing returns — water, repetition and confidence
+# Short: Diminishing returns: water, repetition and confidence - script and plan
 
 Revised for Hayk's direction, 2026-12-05. «Ուղեղ Ամպրոպ», Armenian, portrait 1080 × 1920, 30 fps. Script: `beats.hy.json`; parked composition: `../_parked_compositions/DiminishingReturns.tsx`. No narration or real timeline exists yet.
 

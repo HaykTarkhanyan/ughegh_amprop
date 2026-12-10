@@ -1,4 +1,4 @@
-# Short: Anchoring - from a wheel to proposed sentences - script and plan
+# Short: Anchoring: from a wheel of fortune to proposed prison sentences - script and plan
 
 Revised for Hayk's review, 2026-11-28. Script source: `beats.hy.json`. No voice or render made.
 

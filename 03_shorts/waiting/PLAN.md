@@ -1,4 +1,4 @@
-# Short 5: Why waiting feels longer than it is, and how airports and Disney hide wait times - script and plan
+# Short: Why waiting feels longer, and how airports and Disney hide wait times - script and plan
 
 Draft for Hayk's review, 2026-11-25. No voice until the script is approved. Script source: `beats.hy.json`.
 

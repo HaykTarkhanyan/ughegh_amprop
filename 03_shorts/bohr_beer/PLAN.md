@@ -1,4 +1,4 @@
-# Short: Bohr's beer — the benefit and the imaginary pipe
+# Short: Bohr's beer: the benefit and the imaginary pipe - script and plan
 
 Complete draft for Hayk's review, 2026-11-30. Armenian, 9:16, composition `BohrBeer`.
 Script source: `beats.hy.json`. Research: `../../_knowledge/short_videos/facts_codex_bohr_beer_2026-11-30.md`.

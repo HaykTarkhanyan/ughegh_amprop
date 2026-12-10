@@ -1,4 +1,4 @@
-# Showcase 4: Stanislav Petrov, the Soviet officer who treated a 1983 nuclear alarm as false, and was right - script and plan
+# Short: Stanislav Petrov, who judged a 1983 nuclear alarm false and was right - script and plan
 
 Draft for Hayk's review, 2026-11-25. Script first (Q17); after approval: full animation (Q16, showcase) in Remotion
 (DECISIONS.md #21). Script source: `beats.hy.json`.

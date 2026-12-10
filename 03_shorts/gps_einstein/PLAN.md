@@ -1,4 +1,4 @@
-# Short: GPS clock corrections and the size of a microsecond - revised script and plan
+# Short: GPS clock corrections and the size of a microsecond - script and plan
 
 Revised for Hayk's review, 2026-11-28. Why-is-it-so strand. Script source: `beats.hy.json`.
 One clock comparison showcase; one extension explaining why clock precision matters to ranging and the receiver.

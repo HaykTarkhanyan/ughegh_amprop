@@ -1,4 +1,4 @@
-# Short: Zero-knowledge proofs, the intro (vertical 9:16, narrated by Hayk) - script and plan
+# Short: Zero-knowledge proofs, the intro (narrated by Hayk) - script and plan
 
 The short intro to the long explainer `../zero_knowledge/` (Q18; DECISIONS.md #23): the channel's first video.
 Narrated by Hayk, recorded separately from the long one (one take, free reading). Facts, sources and the recording

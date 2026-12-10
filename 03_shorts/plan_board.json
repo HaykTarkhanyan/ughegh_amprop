@@ -2,7 +2,7 @@
  "ideas": [
   {
    "id": "C1",
-   "title": "Small places at both extremes"
+   "title": "Why the smallest places top both the best and the worst lists"
   },
   {
    "id": "C2",
@@ -30,7 +30,8 @@
   },
   {
    "id": "T1",
-   "title": "The birthday paradox"
+   "title": "The birthday paradox",
+   "folder": "birthday_paradox"
   },
   {
    "id": "T5",
@@ -42,7 +43,8 @@
   },
   {
    "id": "W3",
-   "title": "Seasons come from the tilt"
+   "title": "Seasons come from the tilt",
+   "folder": "seasons_tilt"
   },
   {
    "id": "W6",
@@ -50,23 +52,23 @@
   },
   {
    "id": "B1",
-   "title": "Goosebumps"
+   "title": "Why we get goosebumps"
   },
   {
    "id": "B2",
-   "title": "Wrinkled fingers"
+   "title": "Why fingers wrinkle in water"
   },
   {
    "id": "B4",
-   "title": "Time speeds up with age"
+   "title": "Why time speeds up as we age"
   },
   {
    "id": "S1",
-   "title": "The dark night sky"
+   "title": "Why the night sky is dark"
   },
   {
    "id": "P2",
-   "title": "Do mirrors flip left and right"
+   "title": "Do mirrors flip left and right?"
   },
   {
    "id": "P4",
@@ -80,11 +82,11 @@
   },
   {
    "id": "I3",
-   "title": "A torn QR code still works"
+   "title": "Why a torn QR code still works"
   },
   {
    "id": "I4",
-   "title": "Batteries in the cold"
+   "title": "Why phone batteries die in the cold"
   },
   {
    "id": "I6",
@@ -93,31 +95,31 @@
   },
   {
    "id": "L1",
-   "title": "Why \"mama\" sounds alike"
+   "title": "Why \"mama\" sounds alike in many languages"
   },
   {
    "id": "L4",
-   "title": "Right-to-left scripts"
+   "title": "Why some scripts run right to left"
   },
   {
    "id": "F3",
-   "title": "Honey never goes bad"
+   "title": "Why honey never goes bad"
   },
   {
    "id": "A1",
-   "title": "The Mona Lisa's theft"
+   "title": "The Mona Lisa became famous because it was stolen"
   },
   {
    "id": "A3",
-   "title": "Earworms"
+   "title": "Why songs get stuck in your head"
   },
   {
    "id": "A5",
-   "title": "12 notes in an octave"
+   "title": "Why there are 12 notes in an octave"
   },
   {
    "id": "X2",
-   "title": "Folding paper"
+   "title": "How many times can you fold paper?"
   },
   {
    "id": "X4",
@@ -130,11 +132,11 @@
   },
   {
    "id": "K3",
-   "title": "The Areni-1 winery"
+   "title": "The oldest winery: Areni-1"
   },
   {
    "id": "I10",
-   "title": "How a phone reads a fingerprint"
+   "title": "How your phone knows your fingerprint"
   },
   {
    "id": "I12",
@@ -142,11 +144,12 @@
   },
   {
    "id": "O2",
-   "title": "Faces in sockets and clouds"
+   "title": "Faces in sockets and clouds",
+   "folder": "mars_face"
   },
   {
    "id": "O5",
-   "title": "Two squares of the same grey"
+   "title": "Two squares of the same grey (the checker-shadow illusion)"
   },
   {
    "id": "X13",
@@ -166,7 +169,7 @@
   },
   {
    "id": "M8",
-   "title": "The card digit that checks the others"
+   "title": "The last digit of your card checks the others"
   },
   {
    "id": "CX11",
@@ -183,7 +186,7 @@
   },
   {
    "id": "CX43",
-   "title": "Delete does not erase a file"
+   "title": "Delete does not always erase your file"
   },
   {
    "id": "CX47",
@@ -211,7 +214,8 @@
   {
    "id": "N4",
    "title": "How Shazam recognizes a song",
-   "notes": "Hayk, 6 Dec 2026 (audio fingerprints: spectrogram peaks hashed into pairs, matched against a database)."
+   "notes": "Hayk, 6 Dec 2026 (audio fingerprints: spectrogram peaks hashed into pairs, matched against a database).",
+   "folder": "shazam"
   },
   {
    "id": "N5",

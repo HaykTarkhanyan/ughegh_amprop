@@ -1,4 +1,4 @@
-# Short: Areni-1's oldest known surviving leather shoe - revised script and plan
+# Short: Areni-1's oldest known surviving leather shoe - script and plan
 
 Revised for Hayk's review, 2026-11-28. History strand with an Armenian subject. Script source: `beats.hy.json`.
 One construction showcase; one preservation extension. No voice or animation generated.

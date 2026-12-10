@@ -1,4 +1,4 @@
-# Short 4: Regression to the mean (why praise seems to "fail" and punishment seems to "work") - script and plan
+# Short: Regression to the mean (why praise seems to fail and punishment seems to work) - script and plan
 
 Draft for Hayk's review, 2026-11-25. No voice until the script is approved. Script source: `beats.hy.json`.
 
