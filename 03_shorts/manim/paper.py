@@ -13,6 +13,7 @@ Environment variables read at import time:
   SHORTS_BOIL=1    hand-drawn wobble: outlines re-jitter every 8 frames, like the Remotion paper look's Rough
                    filter (default off; overrides the scene class's BOIL)
   SHORTS_CUES_ONLY=1  draw nothing, only collect the sound cues and write <short>/build/manim_sfx.json (seconds)
+  SHORTS_BG=paper  the paper under the drawings, one of backgrounds.PRESETS (default "flat": plain cream, as before)
 """
 import json
 import logging
@@ -30,7 +31,7 @@ from manim.utils.family import extract_mobject_family_members
 from manim.utils.iterables import list_update
 from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, TAU, UP, Circle, FadeIn, Line, LineJointType, MovingCamera,
                    MovingCameraScene,
-                   Polygon, RoundedRectangle, ValueTracker, VGroup, VMobject, config, rate_functions)
+                   Polygon, Rectangle, RoundedRectangle, ValueTracker, VGroup, VMobject, config, rate_functions)
 
 log = logging.getLogger("shorts_manim")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -59,6 +60,25 @@ YELLOW = "#FFD43B"
 HEAD = "#C4EBDD"
 SKIN = "#F7CBA6"
 LINE_W = 6  # outline width of the drawings in Remotion px; Manim's stroke_width is close to px at 1080 wide
+
+# The paper under the drawings (backgrounds.py, 2026-12-10): SHORTS_BG=<preset> picks one, or a scene file sets
+# os.environ.setdefault("SHORTS_BG", "<preset>") above `from paper import *`. The default "flat" is the plain cream
+# above, so a scene that says nothing renders exactly as before. A preset's base colour becomes BG (masks and colour
+# mixes follow it) and may darken FAINT / DIM so they still read on it.
+from backgrounds import preset as _bg_preset, render as _bg_render  # noqa: E402
+
+BACKGROUND = os.environ.get("SHORTS_BG", "flat")
+_BG_PRESET = _bg_preset(BACKGROUND)
+BG_PICTURE = BACKGROUND != "flat"  # True: the camera draws the preset's picture behind everything
+if BG_PICTURE:
+    BG = _BG_PRESET.base
+    _PALETTE = {"INK", "DIM", "FAINT", "PANEL", "TEAL", "PINK", "MINT", "YELLOW", "HEAD", "SKIN"}
+    for _name, _colour in _BG_PRESET.palette.items():
+        if _name not in _PALETTE:
+            raise ValueError(f"background {BACKGROUND!r} changes {_name!r}, which is not a paper colour")
+        globals()[_name] = _colour
+    log.info("background %s (%s): BG %s, palette changes %s", BACKGROUND, _BG_PRESET.about, BG,
+             _BG_PRESET.palette or "none")
 
 FINAL = os.environ.get("SHORTS_FINAL", "0") == "1"
 config.pixel_width, config.pixel_height = (1080, 1920) if FINAL else (540, 960)
@@ -276,11 +296,75 @@ def _boil_offsets(points: np.ndarray, seed: int) -> np.ndarray:
     return out / PX
 
 
+class PaperSheet(Rectangle):
+    """A rectangle that shows the paper itself: the camera fills its on-screen box with the background picture
+    (screen-aligned, opacity = its fill opacity), so a sheet that covers drawings during a cut, or the caption-band
+    guard, matches a dotted or textured background exactly. Make it with sheet(); keep it unrotated (the box is
+    axis-aligned on screen)."""
+
+    no_boil = True
+
+    def __init__(self, **kw):
+        kw.setdefault("stroke_width", 0)
+        super().__init__(fill_color=BG, fill_opacity=kw.pop("fill_opacity", 1), **kw)
+
+
+def sheet(width: float = 60, height: float = 60, opacity: float = 1.0, **kw) -> Rectangle:
+    """A sheet of the paper (width, height in Manim units): on a background with a picture a PaperSheet, on "flat" a
+    plain BG-coloured Rectangle, exactly what the scenes drew before backgrounds existed."""
+    if BG_PICTURE:
+        return PaperSheet(width=width, height=height, fill_opacity=opacity, **kw)
+    return Rectangle(width=width, height=height, fill_color=BG, fill_opacity=opacity, stroke_width=0, **kw)
+
+
+def sheet_box(x0: float, y0: float, x1: float, y1: float, opacity: float = 1.0) -> Rectangle:
+    """sheet() over a box given in Remotion px (x0, y0 top-left; x1, y1 bottom-right)."""
+    return sheet(px(x1 - x0), px(y1 - y0), opacity).move_to(P((x0 + x1) / 2, (y0 + y1) / 2))
+
+
 class BoilCamera(MovingCamera):
     """Draws every VMobject with the wobble field of the current 8-frame bucket (None: no wobble). Mobjects are not
-    changed; only what is drawn moves. Text glyphs carry no_boil and stay still."""
+    changed; only what is drawn moves. Text glyphs carry no_boil and stay still.
+
+    Also draws the background preset's picture (backgrounds.py) as the camera background, and PaperSheets."""
 
     boil_bucket: int | None = None
+    _pictures: dict = {}  # (preset, width, height) -> RGBA array, drawn once per process
+
+    def init_background(self) -> None:
+        super().init_background()
+        if BG_PICTURE:
+            key = (BACKGROUND, self.pixel_width, self.pixel_height)
+            if key not in BoilCamera._pictures:
+                arr = _bg_render(BACKGROUND, self.pixel_width, self.pixel_height)
+                arr.setflags(write=False)  # shared between resets: manim copies it into its pixel array
+                BoilCamera._pictures[key] = arr
+            self.background = BoilCamera._pictures[key]
+
+    def type_or_raise(self, mobject):
+        kind = super().type_or_raise(mobject)  # also (re)builds self.display_funcs
+        if isinstance(mobject, PaperSheet):
+            self.display_funcs[PaperSheet] = self.display_paper_sheets
+            return PaperSheet
+        return kind
+
+    def display_paper_sheets(self, sheets, pixel_array) -> None:
+        h, w = pixel_array.shape[:2]
+        for m in sheets:
+            a = float(m.get_fill_opacity())
+            if a <= 0 or len(m.points) == 0:
+                continue
+            xy = self.points_to_subpixel_coords(m, m.points)
+            x0, y0 = np.clip(np.floor(xy.min(axis=0)).astype(int), 0, [w, h])
+            x1, y1 = np.clip(np.ceil(xy.max(axis=0)).astype(int), 0, [w, h])
+            if x1 <= x0 or y1 <= y0:
+                continue
+            bg = self.background[y0:y1, x0:x1]
+            if a >= 0.999:
+                pixel_array[y0:y1, x0:x1] = bg
+            else:
+                region = pixel_array[y0:y1, x0:x1].astype(np.float32)
+                pixel_array[y0:y1, x0:x1] = np.round(region + (bg - region) * a).astype(np.uint8)
 
     def transform_points_pre_display(self, mobject, points):
         points = super().transform_points_pre_display(mobject, points)

@@ -93,6 +93,35 @@ def two_lines(line1: str, line2: str, size1: float = 76, size2: float = 76, y1: 
     return VGroup(t1, b, t2)
 
 
+def para(text: str, width_px: float = 900, size: float = 36, color: str = INK, weight: int = 650,
+         gap: float = 1.32, align: str = "center", max_lines: int | None = None) -> VGroup:
+    """A paragraph: the text broken into lines no wider than width_px (each line measured with the real font),
+    centred (or align="left") under each other, line pitch gap * size. A word wider than the box raises; so does a
+    text that needs more than max_lines lines. Added 2026-12-10 (new_scene.py's storyboard cards use it)."""
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        trial = f"{cur} {w}".strip()
+        if cur and label(trial, size=size, weight=weight).width > px(width_px):
+            lines.append(cur)
+            cur = w
+        else:
+            cur = trial
+    if cur:
+        lines.append(cur)
+    if max_lines is not None and len(lines) > max_lines:
+        raise ValueError(f"{len(lines)} lines at {size} px in {width_px} px (max {max_lines}): {text[:60]!r}")
+    out = VGroup()
+    for i, line in enumerate(lines):
+        t = lab(line, size=size, color=color, weight=weight)
+        if t.width > px(width_px) + 1e-6:
+            raise ValueError(f"{line!r} is wider than {width_px} px at {size} px")
+        t.move_to(DOWN * px(i * size * gap))
+        if align == "left":
+            t.align_to(ORIGIN + LEFT * px(width_px / 2), LEFT)
+        out.add(t)
+    return out.move_to(ORIGIN)
+
+
 def chip(text: str, fill: str = PANEL, ink: str = INK, size: float = 36, weight: int = 850, line: str | None = INK,
          icon: Mobject | None = None, pad: tuple = (22, 14), radius: float = 24, z: float = Z_TEXT) -> VGroup:
     """A rounded card with words (and an icon before them): VGroup(box, content)."""
@@ -111,8 +140,9 @@ def tag(text: str, size: float = 26) -> VGroup:
 
 
 def veil(width_px: float, height_px: float, at: np.ndarray, opacity: float = 0.7, z: float = 5) -> Rectangle:
-    """A cream sheet laid over a part of the picture to dim it without touching its own opacities."""
-    v = Rectangle(width=px(width_px), height=px(height_px), fill_color=BG, fill_opacity=opacity, stroke_width=0)
+    """A cream sheet laid over a part of the picture to dim it without touching its own opacities (on a background
+    with a picture, a sheet of that paper: paper.sheet)."""
+    v = sheet(px(width_px), px(height_px), opacity)
     return v.move_to(at).set_z_index(z)
 
 
@@ -245,6 +275,11 @@ def cloud(w: float = 300, color=None) -> VGroup:
 
 
 # ---------------------------------------------------------------- things that move together
+def cam_center(world: tuple, screen: tuple, s: float) -> np.ndarray:
+    """Camera centre that shows the Remotion-px point `world` at screen position `screen` at frame scale s."""
+    return P(world[0] + s * (540 - screen[0]), world[1] + s * (960 - screen[1]))
+
+
 class Rig:
     """A drawing and its people that shift and lean together about a pivot: a car that bobs and leans into a bend,
     a ship's room that swings, a cabin that rides a wave.
@@ -393,7 +428,7 @@ class KitScene(ShortScene):
         if getattr(self, "_guard", None) is not None:
             return
         cam = self.camera.frame
-        g = Rectangle(fill_color=BG, fill_opacity=1, stroke_width=0).set_z_index(Z_GUARD)
+        g = sheet(4, 2).set_z_index(Z_GUARD)  # stretched to the band below; a PaperSheet on a picture background
 
         def upd(m):
             s = cam.width / config.frame_width
@@ -418,18 +453,18 @@ class KitScene(ShortScene):
         rest_c, rest_w = cam.get_center().copy(), cam.width
         if reset:
             rest_c, rest_w = np.array(P(540, 960)), config.frame_width
-        sheet = Rectangle(width=60, height=60, fill_color=BG, fill_opacity=1, stroke_width=0).set_z_index(Z_GUARD - 5)
+        cover = sheet(60, 60).set_z_index(Z_GUARD - 5)  # paper.sheet: the background's own paper
         self.guard(True)
         self.at(t, what)
         start = self.now
         target = rest_c if focus is None else np.array(focus, dtype=float)
         self.play(cam.animate(rate_func=rate_functions.ease_in_sine).scale(1 / zoom).move_to(target),
-                  FadeIn(sheet, rate_func=rate_functions.ease_in_quad), run_time=run_out)
+                  FadeIn(cover, rate_func=rate_functions.ease_in_quad), run_time=run_out)
         swap()
         cam.move_to(rest_c).set(width=rest_w * settle)
-        self.add(sheet)
+        self.add(cover)
         self.play(cam.animate(rate_func=rate_functions.ease_out_sine).set(width=rest_w),
-                  FadeOut(sheet, rate_func=rate_functions.ease_out_quad), run_time=run_in)
+                  FadeOut(cover, rate_func=rate_functions.ease_out_quad), run_time=run_in)
         cam.move_to(rest_c).set(width=rest_w)
         self.guard(False)
         if sfx:
@@ -439,11 +474,30 @@ class KitScene(ShortScene):
                  y0: float = 380, x1: float = 1120, y1: float = 1184, what: str = "soft cut"):
         """A cut without a camera move: a cream sheet over the main zone fades in, swap(), the sheet fades out.
         Whatever sits above y0 (counters in the title zone) stays untouched."""
-        sheet = rrect(x0, y0, x1, y1, BG, None, radius_px=0).set_z_index(Z_GUARD - 5)
-        self.play_at(t, FadeIn(sheet), run_time=run_out, what=what)
+        cover = (sheet_box(x0, y0, x1, y1) if BG_PICTURE else rrect(x0, y0, x1, y1, BG, None, radius_px=0))
+        cover.set_z_index(Z_GUARD - 5)
+        self.play_at(t, FadeIn(cover), run_time=run_out, what=what)
         swap()
-        self.add(sheet)
-        self.play(FadeOut(sheet), run_time=run_in)
+        self.add(cover)
+        self.play(FadeOut(cover), run_time=run_in)
+
+    # ---- camera framing (added 2026-12-10 from sleep_paralysis and three other scenes, which keep their own copies)
+    def cam_to(self, s: float, world: tuple, screen: tuple = (540, 690), **kw):
+        """An animation that frames the camera at scale s (0.5 = a 2x push-in) so that the Remotion-px point `world`
+        sits at screen position `screen` (default: the middle of the drawing zone). Play it with play_at(...,
+        sfx="whoosh", sfx_when="mid") for a change of scale."""
+        return self.camera.frame.animate(**kw).set(width=config.frame_width * s).move_to(cam_center(world, screen, s))
+
+    def cam_home(self, **kw):
+        """An animation back to the resting frame."""
+        return self.camera.frame.animate(**kw).set(width=config.frame_width).move_to(ORIGIN)
+
+    def hud(self, m: Mobject) -> Mobject:
+        """Place a mobject laid out for the resting camera so it looks the same under the camera as it is now
+        (a label that must stay put on screen while the camera is pushed in)."""
+        cam = self.camera.frame
+        m.scale(cam.width / config.frame_width, about_point=ORIGIN).shift(cam.get_center())
+        return m
 
     def drop(self, *things):
         """Remove drawings and people for good (their updaters too). A group is removed with all its parts:

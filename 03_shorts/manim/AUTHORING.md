@@ -1,8 +1,11 @@
 # Writing a Manim Short: brief, house style, checklist
 
 For anyone (person or agent) drawing a Short's picture in Manim (DECISIONS #42, #44). Read `README.md` (setup, loop)
-first, then the two finished scenes `scenes/simpson.py` and `scenes/waiting.py`: they are the reference for structure,
-pacing and style. Hayk wants these to look **really nice**: motion that explains, not decoration; no lazy slides of text.
+first, then a recent finished scene: `scenes/noise_cancelling.py` (waves, a cut-away diagram, KitScene cuts) or
+`scenes/kids_tv.py` (people, a living room, many cuts); `scenes/simpson.py` and `scenes/waiting.py` were the first two.
+Start a new scene with `uv run python new_scene.py <short>`: it writes the file with the words on screen, the class,
+`BEATS` and one method per beat (text, storyboard and words in its docstring), each a storyboard card at first, so the
+scaffold renders as a timed animatic and the beats are replaced one by one. Hayk wants these to look **really nice**: motion that explains, not decoration; no lazy slides of text.
 
 ## What the scene is
 
@@ -35,13 +38,34 @@ pacing and style. Hayk wants these to look **really nice**: motion that explains
   `Arrow`, `DoubleArrow`) or write words (`մոտ 2/3`). Never use manim's `Text`/`MathTex` (slow / wrong font, see the
   learning `_learnings/2026-12-06-1850_manim_text_slow_with_registered_fonts.md`).
 - Helpers in `paper.py`: `card`, `brush_stroke`, `check_mark`, `cross_mark`, `dot`, `grid_positions`, `icon` (OpenMoji
-  SVG with ink lines), `Clock` (hands follow `clock.minutes`, stretch `clock.dial`). Do not edit `paper.py`; put new
-  helpers in your scene file.
+  SVG with ink lines), `Clock` (hands follow `clock.minutes`, stretch `clock.dial`), `sheet` / `sheet_box` (a sheet of
+  the background paper). In `brain_kit.py` (import it with `from brain_kit import *`): `lab`, `src_line`, `chip`,
+  `tag`, `hilite`, `two_lines` (title or takeaway on a highlighter), `para` (a wrapped paragraph), `pop`, `mix`,
+  `soften`, `poly`, `rrect`, `curve`, `arc_arrow`, `speech_bubble`, `thought_bubble`, `play_pill`, `zigzag`, `cloud`,
+  `skull`, `Rig` (a drawing and its people move together), `Scroller` (things passing by), and `KitScene` (guard,
+  `cut` and `soft_cut` through paper, `drop`, `count_to`, `cam_to` / `cam_home` / `hud` for push-ins). Ready props in
+  `props.py` (`from props import *`; the catalogue still `non_essential/prop_sheet.py` shows them all): heart, star,
+  note, coin (֏), flag_am, sun, tree, house, car, phone, laptop, calendar, stopwatch, cup, bulb, magnifier, book,
+  dice, battery, gear, thermometer, pictogram, `crowd` (1 in N people), `bars` (bar chart, the value on every bar).
+  Every other drawing a scene ever made is listed in `PROPS.md`: copy it from there, and promote it to `props.py`
+  (same `name(h=...)` shape) when a second Short needs it. Use these before writing your own `pill` / `hilite` /
+  `source`: older scenes each carry a copy. `paper.py`, `brain_kit.py` and `characters.py` are shared by every
+  scene: change them only by adding, with the defaults unchanged, and check that an existing scene still renders
+  the same (a `-s` still before and after, compared pixel for pixel); otherwise put new helpers in your scene file.
 - Icons: OpenMoji colour SVGs, `https://raw.githubusercontent.com/hfg-gmuend/openmoji/master/color/svg/<HEX>.svg`
   (uppercase code point, e.g. `1F4A3` bomb), saved in `<short>/assets/openmoji/`, with a `credits.json` there in the
   format of `waiting/assets/credits.json`. Look at what you download (the SVGs are small text files). Draw it yourself
   when a drawing explains better than an icon (doors, satellites, waves, keyboards).
 - Numbers as the script writes them: digits, decimal comma (`44,5%`), `%` without a space.
+
+## Background (the paper under the drawings)
+
+Default `flat` (the plain cream). Other presets in `backgrounds.py`: `paper` (texture), `dots`, `grid`, `notebook`
+(squared, red margin), `lined`, `wash` (watercolour patches), `kraft`, `cool`, `mint`. Fix one for the Short in the
+scene file, above `from paper import *`: `os.environ.setdefault("SHORTS_BG", "dots")` (`new_scene.py --bg dots`
+writes the line). Pick it with Hayk from the comparison page (`non_essential/bg_options.py`). On a patterned preset,
+cover things with `sheet()` / `sheet_box()` (the paper itself) or z-order, never with a BG-filled shape. Colour
+mixes with `BG` follow the preset; kraft, cool and mint also darken `FAINT` and `DIM`.
 
 ## Armenian on screen
 
@@ -118,9 +142,9 @@ else fails there (say so, don't work around it). Remotion, timelines, `SHORTS_CU
 
 ## Review loop (do it at least twice per video)
 
-1. Render at 15 fps; pull frames with ffmpeg at the key moments of every beat (e.g.
-   `ffmpeg -ss <t> -i <mp4> -frames:v 1 -vf scale=270:480 f_<t>.png`, then `-filter_complex tile=6x3` into one
-   sheet) and **look at the sheet** (Read the PNG). Check: text cut off or overlapping, things too small, empty or
+1. Render at 15 fps; `python beat_sheet.py <short> <mp4>` pulls two frames per beat (`--at` for other moments,
+   `--offset` for a `SHORTS_FROM` stretch), outlines the caption band and lists frozen stretches per beat; **look at
+   the sheet** (Read the PNG). For a single moment: `ffmpeg -ss <t> -i <mp4> -frames:v 1 -vf scale=270:480 f.png`. Check: text cut off or overlapping, things too small, empty or
    cluttered frames, anything in the caption band, timing against the words, colour meanings consistent.
 2. Fix, render again, look again. Then the full 30 fps preview (with the voice muxed in, the default).
 3. `uv run python publish.py <short> --preview` (checks size and length, copies to the Remotion project), then the
@@ -130,7 +154,7 @@ else fails there (say so, don't work around it). Remotion, timelines, `SHORTS_CU
 
 ## Don't
 
-- Edit `paper.py`, `render/src/**` (except through `publish.py`), another Short's files, the script, the audio, the
-  timeline.
+- Edit `paper.py`, `brain_kit.py` or `characters.py` beyond additions with unchanged defaults; `render/src/**` except
+  through `publish.py` and `register.py`; another Short's files; the script, the audio, the timeline.
 - Commit, push, or ask Hayk anything (he is away); write open points into your report instead.
 - Run two local renders at once, or run anything heavy outside `lock.py` (box renders may run in parallel).
