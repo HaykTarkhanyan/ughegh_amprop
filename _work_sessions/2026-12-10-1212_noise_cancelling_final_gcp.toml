@@ -1,4 +1,4 @@
-title = "noise_cancelling final rendered on GCP; publishing texts drafted"
+title = "noise_cancelling final rendered on GCP and approved; tracker: icon, clearer titles, no Refresh views"
 date = "2026-12-10"
 time = "12:12"
 areas = ["03_shorts/noise_cancelling", "03_shorts/plan_board.json", "GCP trial project"]
@@ -10,15 +10,16 @@ done = [
   "rbox-1210 (c2d-highcpu-16): setup in about 1 min, Manim 1080x1920 picture in 137 s; publish.py; box deleted",
   "ncfinal-1210 (c2d-highcpu-16): Remotion NoiseCancelling in 371 s at concurrency 12; download MD5 matched; VM deleted; instances and disks lists empty",
   "Final checked: 1080x1920, 30 fps, 142.2 s, -14.1 LUFS, frame sheet clean; final review page opened",
-  "publish.json drafted (title «Ինչպե՞ս են ականջակալները լռություն ստեղծում ձայնով», caption, 5 hashtags, 3 sources, 2 notes); Armenian lint 0 errors",
+  "publish.json drafted, then approved: title «Ձայն + ձայն = լռություն» (P1), the rest as drafted (P2), publish when Hayk says (P3)",
+  "Tracker: brain mascot tab icon; 4 duplicate ideas linked to their videos (T1, W3, N4, O2); 20 idea titles back to clear questions; 23 PLAN.md headings cleaned (stale numbering, leftovers, format notes, em dashes); episodes.py strips Long video:",
+  "Refresh views measured (21 s for 6 videos, TikTok-bound) and dropped on Hayk's call: the tracker shows the newest snapshot with its date (DECISIONS #56); empty stage columns hidden; N1 removed; two stale tracker tests rewritten (36 pass)",
 ]
 pending = [
-  "Hayk's OK on the publishing texts, then publishing (YouTube API, Facebook by hand, Instagram and TikTok by Hayk, PUBLISHING.md)",
+  "Publishing noise_cancelling when Hayk says (texts approved; not in the release order yet, Hayk: later)",
   "NC3 terms still unanswered (Hayk approved v2 as it is)",
-  "Hayk's tracker items: how Refresh views works and whether it is optimal, a tab icon, overlaps and unclear titles in the lists",
   "The freeze check of five other Manim scenes (DEFERRED_TODO)",
 ]
-next = ["Publish noise_cancelling once the texts are approved", "Then the tracker items"]
+next = ["Publish noise_cancelling when Hayk says", "Spicy food (N6) and the other ideas when he picks the next video"]
 files = ["03_shorts/noise_cancelling/publish.json", "03_shorts/noise_cancelling/PLAN.md", "03_shorts/plan_board.json", "03_shorts/episodes.json"]
-commits = ["9e77190 (approval)", "this commit"]
+commits = ["9e77190", "32df626", "31e3362", "5de6cec", "ca3cc29", "this log"]
 notes = "Spend: about 12 VM-minutes of c2d-highcpu-16 at about $0.66/h = about $0.13 of the trial credit; bucket storage negligible. The final MP4 (25.7 MB) is git-ignored, in render/out/final/ and in gs://ughegh-render-313180/final_noise_1210/."
