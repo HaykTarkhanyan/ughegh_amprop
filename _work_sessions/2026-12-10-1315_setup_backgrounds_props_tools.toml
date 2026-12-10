@@ -1,0 +1,39 @@
+title = "Shorts setup pass: background presets, props library, scene scaffold, beat sheets, Remotion registration, project skill"
+date = "2026-12-10"
+time = "13:15"
+areas = ["03_shorts/manim", "03_shorts/tests", ".claude/skills/ughegh-short", "DECISIONS.md", "CONVENTIONS.md", "_learnings"]
+
+done = [
+  "Hayk (away): 'look into our setup and see what can be improved, maybe some scripts for often repeating things or skills or overall improving assets ... also more background options, not just this paper look'. Worked alongside the spicy_food session (UA_videos): agreed by message on shared files, explicit git add only, renders through lock.py, DECISIONS #57 taken by this session",
+  "Survey: 22 Manim scenes, 27.7k lines; pill copied into 13 scenes, hilite 8, source 6, while brain_kit.py already had them and AUTHORING.md never named it; registering a Short and pulling review frames were hand steps every time",
+  "backgrounds.py: 12 presets (flat default, paper, dots, grid, notebook, lined, wash, kraft, cool, mint, dusk, sky); SHORTS_BG or os.environ.setdefault in the scene; drawn once as the camera background (about 1 s at 1080x1920, nothing per frame); base colour becomes BG, palette tweaks for FAINT/DIM",
+  "paper.py: PaperSheet + sheet()/sheet_box(): the camera fills them with the background's own pixels, so KitScene cuts and the guard do not blink patterns away (checked frame by frame on a dots render of noise_cancelling's wave cut)",
+  "Flat unchanged: one noise_cancelling frame rendered with the committed and the new paper.py/brain_kit.py: 0 pixels differ",
+  "brain_kit.py: cut/soft_cut/guard/veil through sheet(); para() (wrapped paragraph); KitScene.cam_to/cam_home/hud + cam_center",
+  "props.py: 22 props with one signature name(h=px) plus crowd and bars (labelled bar chart); catalogue still non_essential/prop_sheet.py; PROPS.md index of 71 shared and 610 scene helpers (non_essential/props_index.py)",
+  "new_scene.py: scaffold from beats.hy.json + timeline (words on screen, class, BEATS, one method per beat with text/visual/words; renders at once as a timed storyboard animatic; tested on a noise_cancelling copy)",
+  "beat_sheet.py: frames at fractions of every beat, caption band outlined, freezedetect holds per beat (8 s for a 142 s preview)",
+  "register.py: the three Remotion lines, idempotent, keeps CRLF (tested on copies; the live Root.tsx/ManimShort.tsx were not touched)",
+  "non_essential/bg_options.py: stills of finished scenes on every preset with a caption mock, one comparison page",
+  "tests/test_manim_tools.py: 9 offline tests; the suite runs 45 tests OK",
+  "Comparison page render/out/bg_options/bg_options.html: noise_cancelling precision, kids_tv study, simpson crowd, each on all 12 papers with a caption mock (36 stills, about 10 min of renders in two runs; opened with html-review)",
+  "Docs: manim/README.md, AUTHORING.md, non_essential/README.md, CONVENTIONS 'Manim scenes', DECISIONS #57, learning 1435 (Python text I/O and CRLF), project skill ughegh-short",
+]
+pending = [
+  "Hayk to pick backgrounds from the comparison page (render/out/bg_options/bg_options.html); no Short uses a preset yet",
+  "Dark presets (chalkboard, blueprint) not built: they need a second palette for every drawing and a caption look in ManimShort.tsx (asked as a question)",
+  "The older scenes keep their own pill/hilite/source copies (published videos; not refactored on purpose)",
+]
+next = [
+  "Use new_scene.py, register.py and beat_sheet.py on the next Short; promote props to props.py when a second Short needs one",
+  "If Hayk picks a background: fix it in that Short's scene file; check one uploaded Short at full size for compression blotches",
+]
+files = [
+  "03_shorts/manim/backgrounds.py", "03_shorts/manim/paper.py", "03_shorts/manim/brain_kit.py", "03_shorts/manim/props.py",
+  "03_shorts/manim/new_scene.py", "03_shorts/manim/beat_sheet.py", "03_shorts/manim/register.py", "03_shorts/manim/PROPS.md",
+  "03_shorts/manim/non_essential/*", "03_shorts/manim/README.md", "03_shorts/manim/AUTHORING.md",
+  "03_shorts/tests/test_manim_tools.py", ".claude/skills/ughegh-short/SKILL.md", "DECISIONS.md", "CONVENTIONS.md",
+  "_learnings/2026-12-10-1435_python_text_io_hides_and_doubles_crlf.md",
+]
+commits = ["af85a00 (presets, props, tools, docs)", "5e44bd4 (dusk and sky, CONVENTIONS, README, DEFERRED, learning)", "pushed by the spicy_food session as 1f5c611..b8c62bd with Hayk's rule (agreed by message)", "this log with bg_options fixes"]
+notes = "No paid calls. Renders: about 40 Manim stills and two 15 fps stretches, all through lock.py; kids_tv stills take 80-200 s each (the scene builds every earlier beat), noise_cancelling about 15 s. Usage at the start of the work: 28% of the weekly limit (account 2)."

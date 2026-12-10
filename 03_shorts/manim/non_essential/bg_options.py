@@ -67,10 +67,15 @@ def render_still(short: str, cls: str, beat: str, preset: str, full: bool) -> Pa
 
 
 def caption_lines(short: str, beat: str) -> list[str]:
+    """The last caption page of the beat. `beat` is the scene's method name (SHORTS_UNTIL takes those); most scenes
+    name methods like the timeline's keys, some merge or rename beats (simpson: crowds for crowd), so a key that
+    starts the name, or that the name starts, is taken when there is exactly one."""
     tl = json.loads((SHORTS / short / "build" / "timeline.json").read_text(encoding="utf-8"))
-    b = next((x for x in tl["beats"] if x["key"] == beat), None)
-    if b is None:
-        raise SystemExit(f"{short} has no beat {beat!r}")
+    keys = [x["key"] for x in tl["beats"]]
+    hits = [k for k in keys if k == beat] or [k for k in keys if beat.startswith(k) or k.startswith(beat)]
+    if len(hits) != 1:
+        raise SystemExit(f"{short}: no single timeline beat for scene method {beat!r} (timeline keys: {keys})")
+    b = tl["beats"][keys.index(hits[0])]
     return [b["pages"][-1]["text"]]
 
 
@@ -160,9 +165,10 @@ def main() -> None:
         short, cls, beats = spec.split(":")
         frames += [(short, cls, b) for b in beats.split(",")]
     total, done = len(frames) * len(a.presets), 0
+    texts = {(short, beat): caption_lines(short, beat)[0] for short, _, beat in frames}  # fail before any render
     cells: dict[tuple, list] = {}
     for short, cls, beat in frames:
-        text = caption_lines(short, beat)[0]
+        text = texts[(short, beat)]
         for p in a.presets:
             png = render_still(short, cls, beat, p, a.full)
             im = with_caption(png, text)
@@ -187,7 +193,13 @@ def main() -> None:
            "<code>SHORTS_BG=dots python lock.py ... uv run manim ...</code>. The default stays <code>flat</code>, "
            "so finished Shorts look exactly as before when re-rendered.</p>"
            "<p>The caption under each frame is a mock (Pillow, Noto Sans Armenian 750, last word highlighted), "
-           "close to CaptionsV2 but not a Remotion render.</p>")
+           "close to CaptionsV2 but not a Remotion render.</p>"
+           "<p>Some papers change a few colours so they still read: kraft, cool, mint, dusk and sky darken the grey "
+           "(<code>DIM</code>) and the faint lines (<code>FAINT</code>), notebook and lined the faint lines; that is "
+           "why grey bars look browner on kraft. Everything else (ink, pink, teal, yellow, white cards) stays.</p>"
+           "<p>All papers are light, so the dark ink, the captions and the end card work unchanged. A dark look "
+           "(chalkboard, blueprint) would need its own colour set for the drawings and a caption change in "
+           "Remotion: not built yet.</p>")
     page = (f"<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><title>Background options</title>"
             f"<style>{CSS}</style></head><body><nav><b>Contents</b>{''.join(nav)}</nav><main>"
             f"<h1>Background options for the Manim Shorts</h1>"
