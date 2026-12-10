@@ -150,6 +150,8 @@ else fails there (say so, don't work around it). Remotion, timelines, `SHORTS_CU
    the sheet** (Read the PNG). For a single moment: `ffmpeg -ss <t> -i <mp4> -frames:v 1 -vf scale=270:480 f.png`. Check: text cut off or overlapping, things too small, empty or
    cluttered frames, anything in the caption band, timing against the words, colour meanings consistent.
 2. Fix, render again, look again. Then the full 30 fps preview (with the voice muxed in, the default).
+   Run `uv run python non_essential/contrast_check.py <preview.mp4>` on it and read the flagged frames (WCAG 3:1 for
+   drawings and large text; on chalk, white text on the gold highlighter and dark trousers or hair fail).
 3. `uv run python publish.py <short> --preview` (checks size and length, copies to the Remotion project), then the
    draft with captions and end card, from `03_shorts/render/`:
    `python ../manim/lock.py <short>-draft -- npx remotion render src/index.ts <CompositionId> out/drafts/<short>/<CompositionId>_v1_draft.mp4 --scale=0.5 --image-format=jpeg --crf=23 --x264-preset=veryfast --concurrency=4`

@@ -240,6 +240,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "glasses_lenses",
+  "title": "Glasses, contact lenses and age-related long sight",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 10,
+  "planned_s": 165,
+  "script_sha": "e02fcf8a34e0",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "gps_einstein",
   "title": "GPS clock corrections and the size of a microsecond",
   "strand": "why is it so",
@@ -740,8 +755,8 @@
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 8,
-  "planned_s": 166,
-  "script_sha": "288acbc23b5a",
+  "planned_s": 169,
+  "script_sha": "9fbeba0fd4ff",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",

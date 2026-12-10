@@ -39,16 +39,17 @@ SRC_ZOOM = "Davies et al., 2024"
 SRC_CONTACT = "Otto Wichterle, 1961"
 SRC_TRICKS = "Morgan et al., 2024 (BCLA CLEAR)"
 SRC_SURVEY = "Morgan et al., 2024: 21 326 նշանակում, 47 երկիր, 2018-2022"
-W_CLOSE1, W_CLOSE2 = "աչքը շարժվում է ակնոցի հետևում,", "իսկ ոսպնյակը՝ աչքի հետ"
+W_CLOSE1, W_CLOSE2 = "աչքը շարժվում է ակնոցի հետևում,", "իսկ լինզան՝ աչքի հետ"
 W_PLUS, W_MINUS = "+ ուռուցիկ", "- գոգավոր"
 W_CORNEA, W_LENS, W_RETINA = "եղջերաթաղանթ", "ոսպնյակ", "ցանցաթաղանթ"
 W_MYOPIA, W_HYPEROPIA = "կարճատեսություն", "հեռատեսություն"
 W_MUSCLE = "մկան"
 W_AGE = "տարեկան"
 W_PRESBYOPIA = "տարիքային հեռատեսություն"
-W_MYTH = "հեռատեսները ոսպնյակ կրել չեն կարող"
+W_MYTH = "հեռատեսները լինզա կրել չեն կարող"
 W_WORD = "հեռատեսություն"
 W_SHORT_EYE, W_AGE_KIND = "կարճ աչք", "տարիքային"
+W_LONG_EYE = "երկար աչք"
 W_FAR, W_NEAR = "հեռու", "մոտ"
 W_BARS = ["միայն հեռվի", "բազմաֆոկուս", "մի աչքը՝ մոտ"]  # multifocal: rings and other designs (MOR24)
 
@@ -61,7 +62,11 @@ BAD = PINK                                 # the problem
 RETINA = mix(MINT, INK, 0.45)
 STIFF = mix(PINK, PANEL, 0.35)
 P_INK, P_DIM, P_PANEL, P_SKIN = (PAPER_PALETTE[k] for k in ("INK", "DIM", "PANEL", "SKIN"))  # on people
-WOODC = "#9A6A3A"                          # the rivet spectacle's frame (bone and wood)
+WOODC = "#C8955A"                          # the rivet spectacle's frame (bone and wood); 2.4:1 at #9A6A3A
+BAR = "#E2B54A"                            # title highlighter and lit chips: dark text on light gold (white on the
+BAR_INK = BG                               # chalk YELLOW measured 2.6-2.9:1, under WCAG's 3:1; contrast_check.py)
+LEGS = "#8C97B8"                           # people's trousers: paper ink on the dark board measured 1.3:1
+HAIR_BROWN = "#B5824A"                     # dark hair vanished on the board too
 GREY_HAIR = "#D9D6D2"
 
 # ---------------------------------------------------------------- the optics of the eye diagram (schematic)
@@ -72,6 +77,38 @@ A_MAX = 0.0007                             # accommodation at full bulge (1/px)
 V_NEAR = -0.0007                           # vergence of the near phone (schematic, as if it were further away)
 FIX_GAP = 120.0                            # the correcting lens sits this far in front of the eyeball
 RAY_H = (-110.0, -45.0, 45.0, 110.0)
+
+
+def src_pill(text: str, y: float = 1150) -> VGroup:
+    """The source line as a small card with a paper icon (spicy_food's format, Hayk's v1 review of this Short R7)."""
+    t = label(text, size=26, color=INK, weight=750)
+    h = px(30)
+    sheet_ = poly([(-11, -15), (5, -15), (11, -9), (11, 15), (-11, 15)], PANEL, TEAL, line_px=3)
+    fold = poly([(5, -15), (5, -9), (11, -9)], mix(TEAL, PANEL, 0.5), TEAL, line_px=2)
+    lines = VGroup(*[Line(P(-6, -3 + 6 * i), P(6, -3 + 6 * i), stroke_color=TEAL, stroke_width=sw(2.5)) for i in range(3)])
+    ic = VGroup(sheet_, fold, lines)
+    ic.set(height=h)
+    content = VGroup(ic, t).arrange(RIGHT, buff=px(12))
+    box = RoundedRectangle(width=content.width + px(40), height=max(content.height, h) + px(18), corner_radius=px(22),
+                           fill_color=PANEL, fill_opacity=1, stroke_color=mix(TEAL, PANEL, 0.25), stroke_width=sw(3.5))
+    content.move_to(box)
+    tab = RoundedRectangle(width=px(10), height=box.height - px(10), corner_radius=px(5), fill_color=TEAL,
+                           fill_opacity=1, stroke_width=0).move_to(box.get_left() + RIGHT * px(9))
+    return VGroup(box, tab, content).move_to(P(540, y)).set_z_index(Z_TEXT)
+
+
+def on_chalk(p):
+    """Light trousers on a Person (paper ink legs disappear on the dark board); returns it."""
+    p.style["legs"] = LEGS
+    p.refresh()
+    return p
+
+
+def bar_lines(line1: str, line2: str, **kw) -> VGroup:
+    """two_lines with the light gold bar and the second line in dark board colour."""
+    t = two_lines(line1, line2, bar=BAR, **kw)
+    t[2].set_fill(BAR_INK)
+    return t
 
 
 def eye_geom(st: dict) -> dict:
@@ -172,6 +209,18 @@ def eye_dia(st: dict) -> VGroup:
                    stroke_opacity=0.7 * ea)
         musc.add(zon, m)
     out.add(ball, retina, nerve, cornea, musc, iris, lens, hatch)
+    ru = st.get("ruler", 0.0) * ea
+    if ru > 0.01:
+        ghost = DashedVMobject(Ellipse(width=px(2 * ER), height=px(2 * ER), stroke_color=DIM, stroke_width=sw(4)).move_to(
+            P(CX, CY)), num_dashes=60, dashed_ratio=0.55).set_stroke(opacity=0.9 * ru)
+        yr = CY + ER + 48
+        arrow = DoubleArrow(P(xl, yr), P(xr, yr), buff=0, stroke_color=INK, stroke_width=sw(5),
+                            tip_length=px(22), max_tip_length_to_length_ratio=0.1)
+        arrow.set_opacity(ru)
+        word = W_LONG_EYE if st["w"] > 1.02 else (W_SHORT_EYE if st["w"] < 0.98 else "")
+        out.add(ghost, arrow)
+        if word:
+            out.add(lab(word, 44, INK, 850).move_to(P(CX, yr + 46)).set_opacity(ru))
     # ---- rays (paraxial trace through the correcting lens and the eye)
     Pc = fix_power(st)
     near = st["near"]
@@ -308,6 +357,60 @@ def blurred(g: VGroup, sharp: float) -> VGroup:
     return out
 
 
+def _rr_points(cx: float, cy: float, w: float, h: float, r: float, n: int = 6) -> list:
+    """Corner points of a rounded rectangle (Remotion px), clockwise from the top left, each corner as n points."""
+    pts = []
+    for (ox, oy, a0) in ((cx - w / 2 + r, cy - h / 2 + r, PI), (cx + w / 2 - r, cy - h / 2 + r, 1.5 * PI),
+                         (cx + w / 2 - r, cy + h / 2 - r, 0.0), (cx - w / 2 + r, cy + h / 2 - r, 0.5 * PI)):
+        for i in range(n + 1):
+            a = a0 + (PI / 2) * i / n
+            pts.append((ox + r * math.cos(a), oy + r * math.sin(a)))
+    return pts
+
+
+def _clip_y(pts: list, mid: float, keep_above: bool) -> list:
+    """Sutherland-Hodgman clip of a polygon by the line y = mid (keep_above: keep y <= mid, the upper part)."""
+    def inside(q):
+        return q[1] <= mid if keep_above else q[1] >= mid
+    out = []
+    for i, cur in enumerate(pts):
+        prev = pts[i - 1]
+        if inside(cur):
+            if not inside(prev):
+                t = (mid - prev[1]) / (cur[1] - prev[1])
+                out.append((prev[0] + t * (cur[0] - prev[0]), mid))
+            out.append(cur)
+        elif inside(prev):
+            t = (mid - prev[1]) / (cur[1] - prev[1])
+            out.append((prev[0] + t * (cur[0] - prev[0]), mid))
+    return out
+
+
+def glasses_front(cx: float, cy: float, split: float = 0.0, far: float = 0.0, near: float = 0.0) -> VGroup:
+    """A pair of glasses seen from the front. split 0: reading glasses (both lenses near-gold); 1: each lens has a
+    teal top part (far) and a gold bottom part (near). far / near: a small mountain in the top parts, text lines in
+    the bottom parts (what each part is for)."""
+    W, H, R = 300.0, 200.0, 46.0
+    g = VGroup()
+    for sx in (-1, 1):
+        lx = cx + sx * 180
+        pts = _rr_points(lx, cy, W, H, R)
+        mid = cy + 10
+        top = poly(_clip_y(pts, mid, True), mix(NEAR, FAR, split), None, opacity=0.6)
+        bot = poly(_clip_y(pts, mid, False), NEAR, None, opacity=0.6)
+        rim = poly(pts, None, INK, 9)
+        div = Line(P(lx - W / 2 + 4, mid), P(lx + W / 2 - 4, mid), stroke_color=INK, stroke_width=sw(5),
+                   stroke_opacity=split)
+        mtn = mountain_m(lx, cy - 45, 70).set_opacity(far)
+        rows = VGroup(*[Line(P(lx - 70, cy + 40 + i * 18), P(lx + 70 - (30 if i % 2 else 0), cy + 40 + i * 18),
+                             stroke_color=INK, stroke_width=sw(5), stroke_opacity=near) for i in range(3)])
+        temple = Line(P(lx + sx * W / 2, cy - H / 2 + 34), P(lx + sx * (W / 2 + 34), cy - H / 2 + 10),
+                      stroke_color=INK, stroke_width=sw(9))
+        g.add(top, bot, mtn, rows, div, rim, temple)
+    g.add(ArcBetweenPoints(P(cx - 30, cy - 50), P(cx + 30, cy - 50), angle=-1.3, stroke_color=INK, stroke_width=sw(9)))
+    return g
+
+
 def bifocal_m(x: float, y0: float, y1: float, kind: str = "bifocal", alpha: float = 1.0) -> VGroup:
     """A spectacle lens seen from the side: top half FAR, bottom half NEAR (kind='reading': all NEAR)."""
     mid = (y0 + y1) / 2
@@ -352,6 +455,19 @@ def contact_finger(cx: float, cy: float, s: float = 1.0) -> VGroup:
     shine = Arc(radius=px(54 * s), start_angle=1.9, angle=0.7, arc_center=P(cx, cy - 6 * s), stroke_color=INK,
                 stroke_width=sw(5))
     return VGroup(finger, nail, fill, dome, shine)
+
+
+def contact_eye(cx: float, cy: float, r: float) -> VGroup:
+    """A big eye, front view, wearing a contact lens: the teal lens edge around the iris and a shine on it."""
+    e = front_eye(cx, cy, r, FAR)
+    shine = Arc(radius=px(r * 0.56), start_angle=1.75, angle=0.85, arc_center=P(cx, cy), stroke_color=INK,
+                stroke_width=sw(6))
+    lid = ArcBetweenPoints(P(cx - r * 1.15, cy - r * 0.2), P(cx + r * 1.15, cy - r * 0.2), angle=-0.9,
+                           stroke_color=INK, stroke_width=sw(6))
+    lashes = VGroup(*[Line(P(cx + r * dx, cy - r * 0.62 + abs(dx) * r * 0.25),
+                           P(cx + r * dx * 1.12, cy - r * 0.8 + abs(dx) * r * 0.3), stroke_color=INK,
+                           stroke_width=sw(5)) for dx in (-0.7, -0.35, 0.0, 0.35, 0.7)])
+    return VGroup(e, shine, lid, lashes)
 
 
 def reading_glasses_icon(cx: float, cy: float, s: float = 1.0) -> VGroup:
@@ -552,8 +668,8 @@ class Reader(Person):
             out.add(g)
         if True:  # the contact-lens shine, always built (opacity lens_a)
             for e in eyes:
-                out.add(Arc(radius=px(8 * k), start_angle=0.5, angle=1.6, arc_center=Q(e), stroke_color=FAR,
-                            stroke_width=sw(3.2 * k), stroke_opacity=p.lens_a))
+                out.add(Circle(radius=px(8.5 * k), stroke_color=PAPER_PALETTE["TEAL"], stroke_width=sw(3.4 * k),
+                               stroke_opacity=p.lens_a).move_to(Q(e)))
         return out
 
 
@@ -574,7 +690,7 @@ def plus_face(cx: float, cy: float, size: float, mag: float = 1.0, specs_a: floa
     """A big face (Head) wearing plus glasses: the eyes behind the lenses drawn magnified by `mag`; look -1..1 moves
     the eyes left and right."""
     k = size / 80.0
-    head = Head(size, hair=P_INK, style="short", face="smile", look=(look, 0.0)).move_to(P(cx, cy))
+    head = Head(size, hair=HAIR_BROWN, style="short", face="smile", look=(look, 0.0)).move_to(P(cx, cy))
     g = VGroup(head)
     for sx in (-1, 1):
         e = P(cx, cy) + np.array([px(sx * 14 * k), px(3 * k), 0])
@@ -588,8 +704,8 @@ def plus_face(cx: float, cy: float, size: float, mag: float = 1.0, specs_a: floa
                          stroke_width=sw(3.4 * k), stroke_opacity=specs_a).move_to(e)
             g.add(big, rim)
         if lens_a > 0.01:
-            g.add(Arc(radius=px(8 * k), start_angle=0.5, angle=1.6, arc_center=e, stroke_color=FAR,
-                      stroke_width=sw(3 * k), stroke_opacity=lens_a))
+            g.add(Circle(radius=px(8.5 * k), stroke_color=PAPER_PALETTE["TEAL"], stroke_width=sw(3.4 * k),
+                         stroke_opacity=lens_a).move_to(e))
     if specs_a > 0.01:
         l = P(cx, cy) + np.array([px(-1.5 * k), px(5 * k), 0])
         r = P(cx, cy) + np.array([px(1.5 * k), px(5 * k), 0])
@@ -622,7 +738,8 @@ class GlassesLenses(KitScene):
         super().sfx(name, at=at, gain=gain)
 
     def construct(self):
-        self.st = dict(w=1.0, bulge=0.0, stiff=0.0, near=0.0, fix=0.0, fix_a=0.0, rays_a=1.0, eye_a=0.0, muscle=0.0)
+        self.st = dict(w=1.0, bulge=0.0, stiff=0.0, near=0.0, fix=0.0, fix_a=0.0, rays_a=1.0, eye_a=0.0, muscle=0.0,
+                       ruler=0.0)
         self._dummy = Mobject()
         self.add(self._dummy)
         self.src = None
@@ -658,8 +775,8 @@ class GlassesLenses(KitScene):
             anims = [FadeIn(m, shift=shift) if shift is not None else FadeIn(m) for m in mobs]
         self.play_at(t, *anims, run_time=run_time, what=what, sfx=sfx, sfx_when=sfx_when)
 
-    def set_src(self, t: float, text: str | None, y: float = 1158):
-        new = src_line(text, y=y) if text else None
+    def set_src(self, t: float, text: str | None, y: float = 1150):
+        new = src_pill(text, y=y) if text else None
         if self.src is not None:
             self.play_at(t, FadeOut(self.src), run_time=0.2, what="source out")
             self.drop(self.src)
@@ -687,10 +804,10 @@ class GlassesLenses(KitScene):
             self.eye = None
 
     def frame0(self) -> VGroup:
-        title = two_lines(W_HOOK1, W_HOOK2, size1=84, size2=100, y1=232, y2=338, fit=980)
+        title = bar_lines(W_HOOK1, W_HOOK2, size1=84, size2=100, y1=232, y2=338, fit=980)
         book = openbook_m(320, 900, 470, color=NEAR)
         specs = rivet_specs(320, 745, 70)
-        finger = contact_finger(800, 700, 1.15)
+        finger = contact_eye(805, 820, 150)
         q = lab("?", 180, BAD, 900).move_to(P(935, 570))
         return VGroup(book, specs, finger, q, title)
 
@@ -703,7 +820,8 @@ class GlassesLenses(KitScene):
         self.play_at(T.word(k, "տարեցների"), pop(f0[3], 1.25), run_time=0.45, what="the question mark")
         self.play_at(T.word(k, "էին"), pop(f0[2], 1.06), run_time=0.45, what="the contact lens")
         self.play_at(T.word(k, "700"), pop(f0[1], 1.08), run_time=0.5, what="the old spectacle")
-        old = Reader(650, outfit="suit", hair=GREY_HAIR, pose="reach", face="worried", held="book").place(P(410, 1160))
+        old = on_chalk(Reader(650, outfit="suit", hair=GREY_HAIR, pose="reach", face="worried", held="book").place(
+            P(410, 1160)))
         old.face = dict(old.face, e=0.45)
         old.sharp = 0.0
         old.specs = "rivet"
@@ -725,8 +843,8 @@ class GlassesLenses(KitScene):
                   run_time=0.7)
         old.idle()
         # «Այսօր»: a person of fifty with reading glasses and a phone
-        now = Reader(680, outfit="casual", hair=mix(P_INK, GREY_HAIR, 0.45), pose="phone", face="smile", held="phone",
-                     specs="reading").place(P(540, 1160))
+        now = on_chalk(Reader(680, outfit="casual", hair=mix(HAIR_BROWN, GREY_HAIR, 0.45), pose="phone", face="smile",
+                              held="phone", specs="reading").place(P(540, 1160)))
         now.idle()
 
         def to_now():
@@ -817,7 +935,7 @@ class GlassesLenses(KitScene):
     def errors(self):
         T, k = self.T, "errors"
         self.play_at(T.word(k, "Եթե") - 0.1, FadeOut(self.eye_labels), run_time=0.3, what="labels out")
-        self.ramp(T.word(k, "երկար"), w=1.16, run_time=0.9, what="long eye")
+        self.ramp(T.word(k, "երկար"), w=1.16, ruler=1.0, run_time=0.9, what="long eye")
         c1 = chip(W_MYOPIA, PANEL, INK, size=52).move_to(P(540, 330))
         self.flash(T.word(k, "առաջ"), 770, CY, BAD)
         self.show(T.word(k, "կարճատեսություն"), c1, shift=UP * px(14), run_time=0.4, what="myopia chip")
@@ -825,8 +943,8 @@ class GlassesLenses(KitScene):
         ok1 = check_mark(70, INK, 12).move_to(P(950, 560))
         self.show(self.now, ok1, scale=0.3, run_time=0.3, what="check", sfx="ding")
         self.play_at(T.word(k, "Եթե", nth=1) - 0.15, FadeOut(c1), FadeOut(ok1), run_time=0.3, what="reset out")
-        self.ramp(self.now, fix=0.0, fix_a=0.0, w=1.0, run_time=0.4, what="reset")
-        self.ramp(T.word(k, "կարճ", nth=1), w=0.86, run_time=0.9, what="short eye")
+        self.ramp(self.now, fix=0.0, fix_a=0.0, w=1.0, ruler=0.0, run_time=0.4, what="reset")
+        self.ramp(T.word(k, "կարճ", nth=1), w=0.86, ruler=1.0, run_time=0.9, what="short eye")
         c2 = chip(W_HYPEROPIA, PANEL, INK, size=52).move_to(P(540, 330))
         self.flash(T.word(k, "հետևում"), 845, CY, BAD)
         self.show(T.word(k, "հեռատեսություն"), c2, shift=UP * px(14), run_time=0.4, what="hyperopia chip")
@@ -851,14 +969,15 @@ class GlassesLenses(KitScene):
                    rate_func=linear, what="eyes look around")
         self.tween(T.word(k, "մեծ", nth=1), lambda a: self.face_st.update(mag=1.75 + 0.15 * there_and_back(a)), run_time=0.5,
                    what="big eyes")
-        self.tween(T.word(k, "կոնտակտային"), lambda a: self.face_st.update(specs=1 - a, lens=a), run_time=0.6,
+        self.tween(T.word(k, "լինզայով"), lambda a: self.face_st.update(specs=1 - a, lens=a), run_time=0.6,
                    what="glasses off, lenses on")
         self.face_live = live
 
     # ---- 4. zoom: the inner lens rounds up for near; it stiffens with age; presbyopia
     def zoom(self):
         T, k = self.T, "zoom"
-        self.st.update(w=1.0, bulge=0.0, stiff=0.0, near=0.0, fix=0.0, fix_a=0.0, rays_a=1.0, eye_a=1.0, muscle=0.0)
+        self.st.update(w=1.0, bulge=0.0, stiff=0.0, near=0.0, fix=0.0, fix_a=0.0, rays_a=1.0, eye_a=1.0, muscle=0.0,
+                       ruler=0.0)
 
         def swap():
             self.drop(self.face_live)
@@ -867,7 +986,8 @@ class GlassesLenses(KitScene):
         self.soft_cut(T.start(k) + 0.05, swap, y0=150, what="back to the eye")
         self.ramp(T.word(k, "նաև"), near=1.0, run_time=0.6, what="the phone comes near")
         g = eye_geom(self.st)
-        l_m = lab(W_MUSCLE, 36, INK, 750).move_to(P(g["xL"] + 120, CY - 230))
+        l_m = VGroup(lab(W_MUSCLE, 38, INK, 800).move_to(P(205, 505)),
+                     Line(P(250, 525), P(g["xL"] - 26, CY - 186), stroke_color=INK, stroke_width=sw(3)))
         self.show(T.word(k, "մկանը"), l_m, run_time=0.3, what="muscle label")
         self.ramp(T.word(k, "կծկվում"), muscle=1.0, bulge=1.0, run_time=1.0, what="accommodate")
         self.flash(T.word(k, "կլորանում"), eye_geom(self.st)["xL"], CY, INK, r=110)
@@ -896,8 +1016,8 @@ class GlassesLenses(KitScene):
                   run_time=T.word(k, "45") - start + 0.1)
         self.sfx("thud", at=T.word(k, "կարծրանում"))
         # «հեռախոսը հեռու պահել»: a person pushes the phone away
-        p = Reader(600, outfit="casual", hair=mix(P_INK, GREY_HAIR, 0.45), pose="phone", face="worried",
-                   held="phone").place(P(430, 1125))
+        p = on_chalk(Reader(600, outfit="casual", hair=mix(HAIR_BROWN, GREY_HAIR, 0.45), pose="phone", face="worried",
+                            held="phone").place(P(430, 1125)))
         p.sharp = 0.3
         p.refresh()
 
@@ -916,7 +1036,7 @@ class GlassesLenses(KitScene):
         greys = (0.0, 0.1, 0.3, 0.6, 0.95)
         hx = [140 + i * 200 for i in range(5)]
         for x, g_ in zip(hx, greys):
-            heads.add(Head(184, hair=mix(P_INK, GREY_HAIR, g_), style="short", face="smile").move_to(P(x, 760)))
+            heads.add(Head(184, hair=mix(HAIR_BROWN, GREY_HAIR, g_), style="short", face="smile").move_to(P(x, 760)))
         age_labs = VGroup(*[lab(str(a_), 50, INK, 850).move_to(P(x, 905)) for a_, x in zip(ages, hx)])
         specs_row = VGroup(*[face_specs(x, 760, 184) for x in hx[3:]])
 
@@ -925,7 +1045,7 @@ class GlassesLenses(KitScene):
             self.add(heads, age_labs)
 
         self.soft_cut(T.word(k, "Սա") - 0.2, to_row, y0=150, what="to the ages")
-        title = chip(W_PRESBYOPIA, YELLOW, INK, size=54, line=None).move_to(P(540, 330))
+        title = chip(W_PRESBYOPIA, BAR, BAR_INK, size=54, line=None).move_to(P(540, 330))
         self.show(T.word(k, "տարիքային"), title, shift=UP * px(14), run_time=0.4, what="presbyopia title")
         self.show(T.word(k, "սպասում"), *specs_row, scale=0.3, run_time=0.4, what="glasses on the older heads")
         self.zoom_left = VGroup(heads, age_labs, specs_row, title)
@@ -933,7 +1053,7 @@ class GlassesLenses(KitScene):
     # ---- 5. myth: Armenian calls both «հեռատեսություն»; the short eye takes a convex lens, age needs two foci
     def myth(self):
         T, k = self.T, "myth"
-        who = Head(170, hair=P_INK, style="bob", face="talk").move_to(P(190, 940))
+        who = Head(170, hair=HAIR_BROWN, style="bob", face="talk").move_to(P(190, 940))
         bub = speech_bubble(90, 470, 1010, 760, tip=(220, 845))
         txt = para(W_MYTH, 820, 50, INK, 800).move_to(P(550, 615))
         lensx = VGroup(Arc(radius=px(60), start_angle=0.35, angle=PI - 0.7, arc_center=P(640, 960), stroke_color=FAR,
@@ -967,7 +1087,9 @@ class GlassesLenses(KitScene):
                               stroke_width=sw(5)).move_to(P(290, 850)),
                       Arc(radius=px(250 * 0.47), start_angle=-0.95, angle=1.9, arc_center=P(290, 850),
                           stroke_color=RETINA, stroke_width=sw(9)).stretch(0.84, 0, about_point=P(290, 850)))
-        mini_lens = lens_shape(155, 850, 150, 1.0, opacity=0.5)
+        mini.add(DashedVMobject(Circle(radius=px(125), stroke_color=DIM, stroke_width=sw(4)).move_to(P(290, 850)),
+                                num_dashes=40, dashed_ratio=0.55))
+        mini_lens = lens_shape(150, 850, 150, 1.0, opacity=0.5)
         self.show(T.word(k, "Կարճ"), mini, run_time=0.4, what="short eye")
         okL = check_mark(64, INK, 12).move_to(P(420, 1050))
         self.show(T.word(k, "ուռուցիկ"), mini_lens, run_time=0.4, what="convex lens")
@@ -1019,36 +1141,40 @@ class GlassesLenses(KitScene):
 
     def glasses(self):
         T, k = self.T, "glasses"
-        live = self.glasses_set(None)
+        # front view: reading glasses that go on and off, then two-part lenses (top far, bottom near)
+        self.gf = dict(split=0.0, y=0.0, far=0.0, near=0.0)
+        front = live_redraw(lambda: glasses_front(540, 700 + self.gf["y"], self.gf["split"], self.gf["far"],
+                                                  self.gf["near"]))
 
         def swap():
             self.drop(self.myth_left)
-            self.add(live)
+            self.add(front)
 
-        self.cut(T.start(k), swap, zoom=1.6, settle=1.15, what="to the side view")
-        self.live = live
-        # «կարդալիս ես դնում»: an all-near reading lens slides in, the eye looks down at the book
-        self.gz.update(kind="reading")
-        self.play_at(T.word(k, "կարդալիս"), UpdateFromAlphaFunc(self._dummy, lambda m, a: self.gz.update(
-            lens_a=a, ang=self.ang_b * a)), run_time=0.6, what="reading glasses")
-        # «վերևի մասը հեռվի համար է»: the lens becomes a bifocal, the eye looks up through the top
+        self.cut(T.start(k), swap, zoom=1.6, settle=1.15, what="to the glasses")
+        self.tween(T.word(k, "կարդալիս"), lambda a: self.gf.update(y=-70 * math.sin(a * PI)), run_time=0.9,
+                   what="on and off")
+        self.tween(T.word(k, "ապակիները"), lambda a: self.gf.update(split=a), run_time=0.6, what="two parts")
+        l_far = lab(W_FAR, 46, FAR, 850).move_to(P(540, 560))
+        l_near = lab(W_NEAR, 46, NEAR, 850).move_to(P(540, 880))
+        self.play_at(T.word(k, "վերևի"), FadeIn(l_far, shift=DOWN * px(10)), UpdateFromAlphaFunc(
+            self._dummy, lambda m, a: self.gf.update(far=a)), run_time=0.5, what="the top part: far")
+        self.play_at(T.word(k, "ներքևի"), FadeIn(l_near, shift=UP * px(10)), UpdateFromAlphaFunc(
+            self._dummy, lambda m, a: self.gf.update(near=a)), run_time=0.5, what="the bottom part: near")
+        # «Ակնոցը տեղում է»: the side view: the lens stays, the eye looks through its top, then its bottom
+        live = self.glasses_set("bifocal")
         lt = lab(W_FAR, 38, FAR, 850).move_to(P(640, 520))
         lb = lab(W_NEAR, 38, NEAR, 850).move_to(P(640, 1000))
 
-        def to_bifocal(a):
-            if a > 0.5:
-                self.gz["kind"] = "bifocal"
+        def to_side():
+            self.drop(front, l_far, l_near)
+            self.add(live, lt, lb)
 
-        self.tween(T.word(k, "ակնոցի"), to_bifocal, run_time=0.3, what="bifocal")
-        self.play_at(T.word(k, "վերևի"), FadeIn(lt), UpdateFromAlphaFunc(self._dummy, lambda m, a: self.gz.update(
-            ang=self.ang_b + (self.ang_m - self.ang_b) * a)), run_time=0.7, what="look up through the top")
-        self.play_at(T.word(k, "ներքևինը"), FadeIn(lb), UpdateFromAlphaFunc(self._dummy, lambda m, a: self.gz.update(
-            ang=self.ang_m + (self.ang_b - self.ang_m) * a)), run_time=0.7, what="look down through the bottom")
-        # «Ակնոցը տեղում է»: the lens stays, the eye moves behind it
-        self.play_at(T.word(k, "Ակնոցը"), Indicate(VGroup(lt, lb), color=INK, scale_factor=1.12), run_time=0.6,
-                     what="the lens stays")
-        self.play_at(T.word(k, "աչքը"), UpdateFromAlphaFunc(self._dummy, lambda m, a: self.gz.update(
-            ang=self.ang_b + (self.ang_m - self.ang_b) * there_and_back(a))), run_time=1.4, what="the eye moves")
+        self.soft_cut(T.word(k, "Ակնոցը") - 0.2, to_side, y0=380, what="to the side view")
+        self.play_at(T.word(k, "տեղում"), UpdateFromAlphaFunc(self._dummy, lambda m, a: self.gz.update(
+            ang=self.ang_m * a)), run_time=0.6, what="look up through the top")
+        self.play_at(T.word(k, "նայում", nth=1), UpdateFromAlphaFunc(self._dummy, lambda m, a: self.gz.update(
+            ang=self.ang_m + (self.ang_b - self.ang_m) * a)), run_time=0.8, what="look down through the bottom")
+        self.live = live
         self.glasses_labels = VGroup(lt, lb)
 
     # ---- 7. contact: the first soft lenses on a toy kit; the lens turns with the eye, no bottom part
@@ -1058,7 +1184,8 @@ class GlassesLenses(KitScene):
         KX, KY, KS = 680.0, 800.0, 1.3
         rig = live_redraw(lambda: kit_rig(KX, KY, self.kit["spin"], self.kit["built"], KS))
         table = Line(P(300, 945), P(1040, 945), stroke_color=DIM, stroke_width=sw(8))
-        chem = Person(560, outfit="suit", torso=P_PANEL, hair=P_INK, pose="stand", face="smile").place(P(190, 1160))
+        chem = on_chalk(Person(560, outfit="suit", torso=P_PANEL, hair=HAIR_BROWN, pose="stand", face="smile").place(
+            P(190, 1160)))
         chem.idle()
 
         def swap():
@@ -1070,7 +1197,7 @@ class GlassesLenses(KitScene):
         self.set_src(self.now, SRC_CONTACT)
         self.tween(T.word(k, "մանկական"), lambda a: self.kit.update(built=a), run_time=1.4, rate_func=linear,
                    what="the kit is built")
-        self.tween(T.word(k, "հեծանիվի"), lambda a: self.kit.update(spin=a * 12), run_time=1.6, rate_func=linear,
+        self.tween(T.word(k, "հեծանիվի"), lambda a: self.kit.update(spin=a * 10), run_time=1.3, rate_func=linear,
                    what="the wheel spins")
         mx, my = KX + (-50) * KS, KY + (-40) * KS - 80
         soft = VGroup(Arc(radius=px(58), start_angle=0.35, angle=PI - 0.7, arc_center=P(mx, my + 38), stroke_color=FAR,
@@ -1138,7 +1265,7 @@ class GlassesLenses(KitScene):
         def swap():
             self.drop(self.contact_live, self.contact_left)
 
-        self.soft_cut(T.word(k, "Ոսպնյակ") - 0.05, swap, y0=150, what="to the three tricks")
+        self.soft_cut(T.word(k, "Լինզա") - 0.05, swap, y0=150, what="to the three tricks")
         self.play_at(T.word(k, "երեք"), LaggedStart(*[AnimationGroup(FadeIn(nums[i], scale=0.6), FadeIn(prev[i]))
                                                      for i in range(3)], lag_ratio=0.35), run_time=1.0,
                      what="three tricks")
@@ -1147,7 +1274,8 @@ class GlassesLenses(KitScene):
                      run_time=0.5, what="each costs something")
 
         def light(i):
-            return [nums[j][0].animate.set_fill(YELLOW if j == i else PANEL) for j in range(3)]
+            return ([nums[j][0].animate.set_fill(BAR if j == i else PANEL) for j in range(3)]
+                    + [nums[j][1].animate.set_fill(BAR_INK if j == i else INK) for j in range(3)])
 
         # 1: one eye far, the other near; depth flattens
         eL, eR = front_eye(340, 720, 120, FAR), front_eye(740, 720, 120, NEAR)
@@ -1270,7 +1398,7 @@ class GlassesLenses(KitScene):
 
         live1, live2 = live_redraw(row1), live_redraw(row2)
         div = DashedLine(P(80, 785), P(1000, 785), dash_length=px(18), stroke_color=DIM, stroke_width=sw(4))
-        t = two_lines(W_CLOSE1, W_CLOSE2, size1=58, size2=64, y1=236, y2=326, fit=1000)
+        t = bar_lines(W_CLOSE1, W_CLOSE2, size1=58, size2=64, y1=236, y2=326, fit=1000)
         n700 = chip("700 տարի", PANEL, INK, size=50).move_to(P(840, 610))
 
         def swap():
