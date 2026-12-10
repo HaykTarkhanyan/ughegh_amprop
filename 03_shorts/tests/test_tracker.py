@@ -79,16 +79,6 @@ class TrackerTest(unittest.TestCase):
         with self.assertRaises(tracker.Conflict):                 # the old base no longer matches the file
             tracker.save_plan({"base": base, "plan": self.plan})
 
-    def test_typed_in_views(self):
-        tracker.add_views({"key": "f", "platform": "youtube", "views": 12})
-        self.assertEqual(tracker.state()["views"]["f"]["youtube"]["views"], 12)
-        for body in ({"key": "f", "platform": "tiktok", "views": 3},      # not published there
-                     {"key": "a", "platform": "youtube", "views": 3},     # not live
-                     {"key": "f", "platform": "youtube", "views": -1},
-                     {"key": "f", "platform": "youtube", "views": True}):
-            with self.assertRaises(tracker.PlanError):
-                tracker.add_views(body)
-
     def test_request_guards(self):
         srv = ThreadingHTTPServer(("127.0.0.1", 0), tracker.Handler)
         threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -102,12 +92,11 @@ class TrackerTest(unittest.TestCase):
             host = {"Host": f"127.0.0.1:{port}"}
             self.assertEqual(call("GET", "/api/state", host)[0], 200)
             self.assertEqual(call("GET", "/api/state", {"Host": "evil.example"})[0], 403)        # DNS rebinding
-            body = json.dumps({"key": "f", "platform": "youtube", "views": 5})
-            self.assertEqual(call("POST", "/api/views", {**host, "Content-Type": "application/json"}, body)[0], 403)
-            status, out = call("POST", "/api/views", {**host, "X-Tracker": "1", "Content-Type": "application/json"}, body)
-            self.assertEqual((status, out["views"]["f"]["youtube"]["views"]), (200, 5))
-            status, out = call("POST", "/api/plan", {**host, "X-Tracker": "1"}, json.dumps({"base": "old", "plan": self.plan}))
-            self.assertEqual(status, 409)
+            body = json.dumps({"base": "old", "plan": self.plan})
+            self.assertEqual(call("POST", "/api/plan", host, body)[0], 403)                      # no X-Tracker header
+            self.assertEqual(call("POST", "/api/plan", {**host, "X-Tracker": "1"}, body)[0], 409)   # stale base
+            # the tracker no longer collects views itself (DECISIONS #56)
+            self.assertEqual(call("POST", "/api/refresh", {**host, "X-Tracker": "1"}, "{}")[0], 404)
         finally:
             srv.shutdown()
             srv.server_close()

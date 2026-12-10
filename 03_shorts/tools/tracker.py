@@ -8,11 +8,12 @@ Progress is read from the repo files on every page load, so it cannot drift:
   live     <folder>/published.json (link and time per platform)
 The plan (ideas, priority, target week, next step, notes, release order) lives in plan_board.json, edited from the
 page and versioned with git. View counts come from the newest analytics snapshot (analytics/snapshots/*.json, all four
-platforms, DECISIONS #52); "Refresh views" runs analytics_report.py collect + report, and /analytics serves that page.
+platforms, DECISIONS #52) with its date; the tracker collects nothing itself: an analytics run (analytics_report.py
+collect + report) saves the snapshot it reads (DECISIONS #56), and /analytics serves that run's page.
 views_log.json keeps the early hand counts (read by the analytics page), no longer written here.
 
 Usage (from 03_shorts/): python tools/tracker.py [--port 8790] [--no-open]
-Starts in under a second and serves http://127.0.0.1:8790 until Ctrl+C. "Refresh views" takes about 20-30 s.
+Starts in under a second and serves http://127.0.0.1:8790 until Ctrl+C.
 """
 import argparse
 import hashlib
@@ -20,7 +21,6 @@ import json
 import logging
 import os
 import re
-import subprocess
 import sys
 import threading
 import webbrowser
@@ -191,18 +191,6 @@ def save_plan(body):
              len(body["plan"]["ideas"]), len(body["plan"]["videos"]), len(body["plan"]["release"]))
 
 
-def refresh_views():
-    """A new analytics snapshot (all four platforms) and the analytics page rebuilt, in a child process so the
-    analytics tool keeps its own log. Raises with the tool's last output lines if either step fails."""
-    for step, timeout in (("collect", 180), ("report", 120)):
-        r = subprocess.run([sys.executable, str(SHORTS / "tools" / "analytics_report.py"), step], cwd=SHORTS,
-                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
-        if r.returncode != 0:
-            tail = "\n".join((r.stdout + r.stderr).strip().splitlines()[-6:])
-            raise RuntimeError(f"analytics_report.py {step} failed (exit {r.returncode}):\n{tail}")
-    log.info("views refreshed: new analytics snapshot and page")
-
-
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt, *args):
         log.debug(fmt % args)
@@ -246,7 +234,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/analytics":
             page = SHORTS / "analytics" / "report.html"
             if not page.exists():
-                return self.send(404, b"No analytics page yet: press Refresh views first.", "text/plain; charset=utf-8")
+                return self.send(404, b"No analytics page yet: run tools/analytics_report.py collect, then report.", "text/plain; charset=utf-8")
             return self.send(200, page.read_bytes(), "text/html; charset=utf-8")
         self.send(404, {"error": "not found"})
 
@@ -259,7 +247,7 @@ class Handler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         except json.JSONDecodeError as ex:
             return self.send(400, {"error": f"bad JSON: {ex}"})
-        routes = {"/api/plan": lambda: save_plan(body), "/api/refresh": refresh_views}
+        routes = {"/api/plan": lambda: save_plan(body)}
         if self.path not in routes:
             return self.send(404, {"error": "not found"})
         self.guard(lambda: (routes[self.path](), state())[1])

@@ -103,7 +103,6 @@
   <select id="fmt" title="Format"><option value="">All formats</option><option value="short">Shorts</option><option value="long">Long videos</option></select>
   <span id="meta"></span>
   <button class="btn" id="reload" title="Read the repo files again">Reload</button>
-  <button class="btn" id="refresh" title="Reads views on all four platforms (analytics_report.py collect + report), about 20-30 s">Refresh views</button>
   <a class="btn" id="analytics" href="/analytics" target="_blank" rel="noopener" title="The analytics page (charts, growth, likes)">Analytics page</a>
 </header>
 <div id="summary"></div>
@@ -288,9 +287,10 @@ function render() {
   $('#analytics').classList.toggle('hidden', !S.analytics_page);
   summary();
   const lists = S.stages.map(st => ALL.filter(i => i.stage === st && visible(i)).sort(st === 'live' ? byNewest : order));
-  $('#board').style.gridTemplateColumns = lists.map(l => l.length ? 'minmax(235px, 1fr)' : '130px').join(' ');
-  $('#board').innerHTML = S.stages.map((st, n) => {
-    const list = lists[n];
+  // an empty stage takes no column (Hayk, 2026-12-10: Voiced was always empty); Idea stays for its Add button
+  const stageCols = S.stages.map((st, n) => [st, lists[n]]).filter(([st, l]) => l.length || st === 'idea');
+  $('#board').style.gridTemplateColumns = stageCols.map(([, l]) => l.length ? 'minmax(235px, 1fr)' : '130px').join(' ');
+  $('#board').innerHTML = stageCols.map(([st, list]) => {
     const add = st === 'idea' ? '<button class="add" data-act="new-idea">+ Add idea</button>' : '';
     const body = list.length ? list.map(card).join('') : `<div class="none">${filtering() ? 'none match' : 'empty'}</div>`;
     return `<div class="col ${st}${list.length ? '' : ' empty'}"><h2>${NAMES[st]} <span>${list.length}</span></h2>${add}<div class="cards">${body}</div></div>`;
@@ -316,7 +316,7 @@ function render() {
       <td class="act"><button data-act="plan-add" data-key="${esc(it.key)}">Add to plan</button></td></tr>`).join('')}</tbody></table></details>`).join('')
     || `<p class="hint">${filtering() ? 'Nothing matches the filter.' : 'Everything is in the plan.'}</p>`;
 
-  $('#liveHint').textContent = S.views_at ? `Views from the analytics snapshot of ${when(S.views_at)} ("Refresh views" reads all four platforms again). Hover a number for likes, comments and average watch time.` : 'No analytics snapshot yet: press "Refresh views".';
+  $('#liveHint').textContent = S.views_at ? `Views from the analytics snapshot of ${when(S.views_at)} (each analytics run saves a new one). Hover a number for likes, comments and average watch time.` : 'No analytics snapshot yet (an analytics run makes one: tools/analytics_report.py collect).';
   $('#live').innerHTML = ALL.filter(i => i.stage === 'live' && visible(i)).sort(byNewest).map(it => {
     const { v, total } = viewsOf(it);
     const cells = S.platforms.map(p => {
@@ -425,13 +425,6 @@ document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target
 $('#q').addEventListener('input', () => S && render());
 $('#fmt').addEventListener('change', () => S && render());
 $('#reload').addEventListener('click', load);
-$('#refresh').addEventListener('click', async ev => {
-  const b = ev.currentTarget, label = b.textContent;
-  b.disabled = true; b.textContent = 'Reading all four platforms...';
-  try { S = await api('/api/refresh', {}); $('#err').style.display = 'none'; render(); toast('Views updated'); }
-  catch (e) { fail(e); }
-  finally { b.disabled = false; b.textContent = label; }
-});
 window.addEventListener('focus', () => { if (!dlg.open) load(); });   // pick up files changed while away
 load();
 </script>

@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 56. The tracker shows the newest analytics snapshot and collects nothing itself; empty stage columns are hidden
+
+- **Date / status:** 2026-12-10, active (revises #52: its "Refresh views" button is gone)
+- **Decision:** `tools/tracker.py` no longer runs `analytics_report.py`. It reads the newest `analytics/snapshots/*.json` and shows its date ("Views from the analytics snapshot of ..."); snapshots come only from an analytics run (`collect`, then `report`). The board hides a stage column with no cards; the Idea column stays for its Add button.
+- **Why:** Hayk asked how "Refresh views" works and whether it is optimal. Measured on 10 Dec: 21 s per click for 6 videos (collect 18.3 s, report 2.7 s), the page blocked meanwhile; TikTok's page reads run one after another with a 1 s pause, about 2.5 s a video, so the wait grows with every video (about 2 min at 40). Offered: platforms in parallel, a 10-minute skip, a background job, old videos less often. Hayk: "Drop the update function, when we do analytics run we save some json and this file reads it together with the date". The Voiced column was always empty (a voiced Short is drawn and drafted in the same session).
+- **Alternatives rejected:** the four speed-ups above (Hayk chose to drop the button); keeping all six columns.
+- **What would change this:** wanting live numbers inside the tracker without a separate analytics run; a stage that is often empty for a reason worth seeing.
+
 ## 55. The analytics page shows growth speed and plateaus, colours each video against itself, and counts likes absolutely
 
 - **Date / status:** 2026-12-09, active (amends the page layout of the same day)
