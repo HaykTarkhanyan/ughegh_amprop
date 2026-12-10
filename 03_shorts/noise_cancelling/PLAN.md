@@ -178,3 +178,13 @@ lines.
   and the grid for about 3 s, as designed but likely to read as "frozen" too. The panel waves now sway slowly (55 px,
   0.9 rad/s; the 1 cm brackets ride the crest; the leftovers do not change, since all three curves move together),
   the 100 squares buzz each on its own beat, and the last square breathes.
+
+## Final (2026-12-10)
+
+- Hayk: "v2 is good, do the final on gcloud". Script approval recorded (`episodes.py --approve`).
+- GCP as in DECISIONS #54, after a heads-up to the thesis session: Manim 1080x1920 on rbox-1210 (c2d-highcpu-16) in
+  137 s, glyphs checked on a text-heavy frame; Remotion on ncfinal-1210 in 371 s at concurrency 12; every upload and
+  the download MD5-checked; both VMs deleted (about 12 VM-minutes, about $0.13 of trial credit).
+- `render/out/final/NoiseCancelling.mp4`: 1080x1920, 30 fps, 142.2 s, -14.1 LUFS integrated.
+- `publish.json` drafted (title, caption, hashtags, three sources, two «Ճշգրտումներ» notes; lint 0 errors), waiting for
+  Hayk's OK.
