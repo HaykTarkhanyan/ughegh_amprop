@@ -8,7 +8,7 @@ as long as the Remotion composition.
 | file | what |
 |------|------|
 | `paper.py` | shared: the paper look's colours, the 1080x1920 frame in Remotion pixel coordinates (`P(x, y)`), text (`label`, `title`), cards, dots, icons, a clock, the timeline, the `ShortScene` base class, the background preset (`SHORTS_BG`) and `sheet()` |
-| `backgrounds.py` | the background presets (the paper under the drawings): flat cream (default), paper texture, dots, grid, school notebook, lined, watercolour wash, kraft, cool, mint; `uv run python backgrounds.py --out <folder>` writes each as a PNG |
+| `backgrounds.py` | the background presets (the paper under the drawings): flat cream (default), paper texture, dots, grid, school notebook, lined, watercolour wash, kraft, cool, mint, and two soft gradients (dusk, sky); `uv run python backgrounds.py --out <folder>` writes each as a PNG |
 | `brain_kit.py` | shared drawings and moves used by most scenes since the Idiot Brain Shorts: `lab`, `src_line`, `chip`, `tag`, `hilite`, `two_lines`, `para` (wrapped paragraph), bubbles, `play_pill`, `Rig`, `Scroller`, and `KitScene` (caption-band guard, `cut` / `soft_cut` through paper, `drop`, `count_to`) |
 | `characters.py` | jointed cartoon `Person`, `Head` and the brain mascot `Brain`, with poses, faces and idle motion |
 | `props.py` | ready props, all `name(h=<px>, ...)` centred on ORIGIN: heart, star, note, coin (֏), Armenian flag, sun, tree, house, car, phone, laptop, calendar, stopwatch, cup, bulb, magnifier, book, dice, battery, gear, thermometer, pictogram, `crowd`, `bars` (a labelled bar chart) |
@@ -53,7 +53,7 @@ The paper under the drawings is a preset from `backgrounds.py`, chosen per rende
 in the scene file above `from paper import *`: `os.environ.setdefault("SHORTS_BG", "notebook")`. The default `flat` is
 the plain cream of every Short so far, so scenes that say nothing render as before (checked pixel for pixel on a
 noise_cancelling frame). The picture is the camera's background, fixed to the screen: no cost per frame, camera moves
-zoom the drawings but not the paper. A preset may change `BG` (kraft, cool, mint, notebook) and darken `FAINT` / `DIM`;
+zoom the drawings but not the paper. A preset may change `BG` (kraft, cool, mint, notebook, dusk, sky) and darken `FAINT` / `DIM`;
 everything that imports those names follows. KitScene's cut sheets and guard are `PaperSheet`s on a picture preset
 (the camera fills them with the paper's own pixels), so cuts do not blink the dots away. New scenes on a patterned
 preset should hide things with `sheet()` / `sheet_box()` or z-order, not with BG-filled shapes (those show as flat

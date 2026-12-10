@@ -2,6 +2,16 @@
 
 Topics cut from current work so they do not get lost. Newest at the top.
 
+## Shorts setup pass, 2026-12-10: left open (DECISIONS #57)
+- Dark background presets (chalkboard, blueprint, night): need a second palette for every drawing (INK turns light,
+  PANEL dark, text on the yellow highlighter must stay dark) and a caption look picked per Short in `ManimShort.tsx`
+  (CaptionsV2 draws dark ink). Waiting for Hayk's answer.
+- The older scenes keep their own copies of `pill`, `hilite`, `source`, `pop`, `tag` (13, 8, 6, 6, 5 copies): left as
+  they are because the videos are published; new scenes use brain_kit.py and props.py.
+- `SHORTS_UNTIL` stills of kids_tv take 80-200 s (noise_cancelling about 15 s): every earlier beat is built and its
+  people updated. Worth a profile if partial renders of people-heavy scenes get slow in daily work.
+- Check one uploaded Short on a textured or gradient preset at full size on YouTube for compression blotches.
+
 ## Shorts and analytics, 2026-12-09: left open
 - Manim freeze check (learning 2026-12-09-1956): fear_two_roads, hypnic_jerk, mem_crash_word, mem_fair_share and
   sleep_paralysis swap in new submobjects inside updaters, the pattern that froze noise_cancelling's minibus. Their

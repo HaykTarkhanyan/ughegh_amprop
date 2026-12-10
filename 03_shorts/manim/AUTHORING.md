@@ -61,11 +61,11 @@ scaffold renders as a timed animatic and the beats are replaced one by one. Hayk
 ## Background (the paper under the drawings)
 
 Default `flat` (the plain cream). Other presets in `backgrounds.py`: `paper` (texture), `dots`, `grid`, `notebook`
-(squared, red margin), `lined`, `wash` (watercolour patches), `kraft`, `cool`, `mint`. Fix one for the Short in the
+(squared, red margin), `lined`, `wash` (watercolour patches), `kraft`, `cool`, `mint`, `dusk` and `sky` (soft vertical gradients). Fix one for the Short in the
 scene file, above `from paper import *`: `os.environ.setdefault("SHORTS_BG", "dots")` (`new_scene.py --bg dots`
 writes the line). Pick it with Hayk from the comparison page (`non_essential/bg_options.py`). On a patterned preset,
 cover things with `sheet()` / `sheet_box()` (the paper itself) or z-order, never with a BG-filled shape. Colour
-mixes with `BG` follow the preset; kraft, cool and mint also darken `FAINT` and `DIM`.
+mixes with `BG` follow the preset; kraft, cool, mint, dusk and sky also darken `FAINT` and `DIM`.
 
 ## Armenian on screen
 

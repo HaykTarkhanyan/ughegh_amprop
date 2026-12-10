@@ -21,10 +21,11 @@ Rules every preset keeps, so any existing scene works on any light preset:
   - KitScene's guard and its cut sheets are paper.PaperSheet objects on a preset with a picture: the camera fills
     them with the background's own pixels, so a cut does not blink the dots away.
   - The texture's average is the base colour, so a BG-filled mask in a scene is close to invisible on "paper".
+    On a gradient (dusk, sky) BG is the colour in the middle of the drawing zone: masks near the top or bottom show.
     On line patterns it is not: a BG mask hides the dots under it. New scenes on a patterned preset should use
     paper.sheet() / PANEL cards / z-order instead of BG-filled masks.
 
-Preview every preset as a still: `uv run python backgrounds.py --out <folder>` (about 8 s for all, 1080x1920 PNGs).
+Preview every preset as a still: `uv run python backgrounds.py --out <folder>` (about 10 s for all, 1080x1920 PNGs).
 """
 from __future__ import annotations
 
@@ -60,6 +61,7 @@ class Preset:
     margin: str | None = None                   # colour of a vertical margin line (school notebook)
     margin_x: float = 92.0
     wash: tuple = ()                            # ((x, y, radius, colour, alpha), ...) watercolour blobs, px
+    gradient: tuple = ()                        # (top colour, bottom colour): a soft vertical gradient; base = middle
     palette: dict = field(default_factory=dict)  # paper.py colour names to replace, e.g. {"FAINT": "#C9B392"}
 
 
@@ -87,6 +89,10 @@ PRESETS: dict[str, Preset] = {p.name: p for p in [
            palette={"FAINT": "#CBD5DB", "DIM": "#6B7380"}),
     Preset("mint", "#EAF6F0", "pale mint paper, the logo's green", texture=0.8,
            palette={"FAINT": "#C9DDD3", "DIM": "#6C7A74"}),
+    Preset("dusk", "#F4E6EC", "soft gradient, lavender at the top to peach, a modern explainer feel", texture=0.5,
+           gradient=("#E6E1F7", "#FFEBDD"), palette={"FAINT": "#D6CCD6", "DIM": "#706878"}),
+    Preset("sky", "#EAF3F7", "soft gradient, light sky blue at the top to cream, for outdoor and physics", texture=0.5,
+           gradient=("#D6EBF8", "#FFF7EE"), palette={"FAINT": "#CBD8DE", "DIM": "#68737D"}),
 ]}
 
 
@@ -130,6 +136,13 @@ def render(name: str, width: int, height: int, seed: int = 509) -> np.ndarray:
     s = width / W_REF                       # render px per Remotion px
     rng = np.random.default_rng(seed)
     img = np.broadcast_to(_rgb(p.base), (height, width, 3)).astype(np.float32)
+    if p.gradient:
+        # top colour at y 0, bottom colour from the caption band down (smoothstep), so the band is one calm colour
+        y = (np.arange(height, dtype=np.float32) + 0.5) / s
+        t = np.clip(y / BAND_TOP, 0, 1)[:, None, None]
+        t = t * t * (3 - 2 * t)
+        img = _rgb(p.gradient[0]) * (1 - t) + _rgb(p.gradient[1]) * t
+        img = np.broadcast_to(img, (height, width, 3)).astype(np.float32)
     fade = _band_fade(height, s)[:, None]
     calm = BAND_KEEP + (1 - BAND_KEEP) * fade      # 1 above the caption band, BAND_KEEP in it
 
@@ -198,6 +211,8 @@ def render(name: str, width: int, height: int, seed: int = 509) -> np.ndarray:
         m -= m.mean()
         img = img * (1 + (0.022 * p.texture) * (m * (0.6 + 0.4 * fade))[..., None])  # 60% in the band
 
+    if p.gradient:
+        img = img + rng.uniform(-0.5, 0.5, img.shape[:2])[..., None]  # dither: no 8-bit bands in the gradient
     out = np.empty((height, width, 4), dtype=np.uint8)
     out[..., :3] = np.clip(np.round(img), 0, 255).astype(np.uint8)
     out[..., 3] = 255

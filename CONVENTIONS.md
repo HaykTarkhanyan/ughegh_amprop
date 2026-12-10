@@ -75,3 +75,15 @@ Recurring choices, written down once they have been made twice.
   viewer's time; the per-finding pages `<short>/FACTCHECK_FIXES.md` list them.
 - New-style Shorts: the paper look and `CaptionsV2` (DECISIONS.md #38), `{"layout": "portrait_v2"}` in `episode.json`,
   shared pieces from `kit.tsx`; drawings fill the frame between the title (y ~290) and the captions (y 1210).
+
+## Manim scenes (03_shorts/manim, DECISIONS #57)
+
+- A new scene starts from `uv run python new_scene.py <short>` and is registered in Remotion with
+  `uv run python register.py <short>`; review frames come from `beat_sheet.py`, not hand-written ffmpeg calls.
+- Look for a drawing before drawing it: `props.py` (catalogue still `non_essential/prop_sheet.py`), `brain_kit.py`,
+  `characters.py`, then `PROPS.md` (every scene's helpers). A drawing that a second Short needs moves to `props.py`
+  with the `name(h=<px>, ...)` shape, centred on ORIGIN.
+- `paper.py`, `brain_kit.py` and `characters.py` change only by adding, with defaults unchanged, and with a
+  before/after `-s` still of an existing scene compared pixel for pixel.
+- A Short's background is fixed in its scene file (`os.environ.setdefault("SHORTS_BG", "<preset>")`); without it the
+  Short is `flat`. On patterned presets things are hidden with `sheet()` / z-order, never with BG-filled shapes.

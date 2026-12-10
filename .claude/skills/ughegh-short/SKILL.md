@@ -53,7 +53,7 @@ Details: `03_shorts/README.md` (script rules, steps), `manim/README.md` + `manim
 ## Backgrounds
 
 Default `flat` (plain cream, every published Short). Presets in `manim/backgrounds.py`: paper, dots, grid, notebook,
-lined, wash, kraft, cool, mint. Preview: `SHORTS_BG=<preset>` on any render; compare on real frames with
+lined, wash, kraft, cool, mint, dusk, sky. Preview: `SHORTS_BG=<preset>` on any render; compare on real frames with
 `python manim/non_essential/bg_options.py --scene <short>:<Class>:<beat> ...` and let Hayk pick. Fix the pick in the
 scene file (`new_scene.py --bg` writes the line). All presets are light; a dark one needs a palette and a caption
 look first (not built).
