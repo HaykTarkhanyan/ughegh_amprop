@@ -1,0 +1,38 @@
+title = "Why we like spicy food Short (N6): facts, script, voice, Manim picture, draft v1 for review"
+date = "2026-12-10"
+time = "13:00"
+areas = ["03_shorts/spicy_food", "03_shorts/manim/scenes", "03_shorts/render/src", "03_shorts/plan_board.json", "DECISIONS.md"]
+
+done = [
+  "Hayk: 'pls work on the why we like spicy food video' (idea N6); N6 linked to the folder spicy_food on the plan board",
+  "FACTS.md read in the sources: Caterina et al. 1997 and the Nobel 2021 press release (capsaicin opens TRPV1, the painful-heat receptor, ~43 C), Tewksbury & Nabhan 2001 and Jordt & Julius 2002 (mammals deterred, birds do not feel it), Rozin et al. 1979 (rats fed chili for up to 11 months never liked it), Rozin & Kennel 1983 (two pet chimpanzees did), Rozin & Schiller 1980 and Rozin et al. 2013 (benign masochism, likers still feel the burn, favourite level just below unpleasant), Tornwall et al. 2012 (genes 18-58%), Byrnes & Hayes 2013 (sensation seeking); Bromham et al. 2021 against the food-preservation theory (left out, SF5)",
+  "Script: 8 beats, 2,225 characters (hook, receptor, weapon, humans, masochism, evidence, doubt, closing at a Yerevan shawarma counter); lint 0 errors after two fixes; one repeated roller-coaster sentence cut for length",
+  "Voice: Gemini TTS about $0.045 (8 clips, 3 re-voiced); the transcription check ($0.015, two runs) heard every word right but three lines with the wrong tone, which were reworded",
+  "Timeline 151.9 s, MMS-aligned (build_timeline runs align_words itself), sync gate pass",
+  "Manim scene scenes/spicy_food.py drawn in the main session: chili, burning face (fire breath), crowd, tongue nerve with receptor and thermometer, chili bush with mouse and bird, the bird's receptor, rat cage with a month counter, chimpanzees and keeper, siren against the calm brain, coaster and ghost film, cracker curve (schematic), twins with DNA and the genes band, two cards, shawarma counter; 19 sound cues, no late cues",
+  "Two 15 fps frame-sheet rounds (fire breath, source line placement, bigger bush scene, keeper hands the cracker to the chimp, cliff on its word, card label size, counter layout), then the 30 fps preview, publish --preview, Remotion draft (SpicyFood registered in Root.tsx and ManimShort.tsx, tsc clean)",
+  "Gemini first-viewer review ($0.020; the first call dropped the connection, the retry worked): hook effective, understood, no fact or pronunciation findings; fixed the crossfading source lines, the Glazz title (now Noto on a highlighter) and the static start of evidence; re-rendered",
+  "Review page review_spicy_food_v1.html opened with html-review; questions SF1-SF5 in its intro and in PLAN.md",
+  "DECISIONS #58: the chili in the series red #E8383D, outside paper.py's palette",
+  "Coordinated with session ughegh-amprop-a3 (background presets and tools): file split agreed, explicit git add only",
+]
+pending = [
+  "Hayk's review of draft v1 and answers to SF1-SF5 (shawarma anchor and «Կծու, խնդրում եմ», «ամերիկյան բլուրներ», terms, the doubt beat, the food-preservation theory)",
+  "Check by ear: «Բերանումդ» in receptor (one transcription run heard «Բերանում»)",
+  "publish.json after the review; final 1080x1920 on GCP after approval (DECISIONS #54; message thesis_main before a VM)",
+]
+next = [
+  "Read the review comments (review.py comments on the page), apply them, render v2 or the final",
+  "Add spicy_food to the release order once approved",
+]
+files = [
+  "03_shorts/spicy_food/beats.hy.json, PLAN.md, FACTS.md, episode.json",
+  "03_shorts/spicy_food/audio/*.txt, manifest.json",
+  "03_shorts/spicy_food/review/transcribe_check.json, gemini_review.json",
+  "03_shorts/manim/scenes/spicy_food.py",
+  "03_shorts/render/src/Root.tsx, series/ManimShort.tsx, data/spicy_food.json, data/manim_sfx.json",
+  "03_shorts/plan_board.json, episodes.json",
+  "DECISIONS.md (#58)",
+]
+commits = ["8b4c4cf (facts, script, voice, timeline)", "0814ce0 (scene and draft v1)", "this session log"]
+notes = "Spend: Gemini TTS about $0.045, transcription checks $0.015, Gemini review $0.020: about $0.08 in all. Render times on the laptop: 15 fps Manim about 4 min, 30 fps preview about 5 min, Remotion half-size draft about 4 min. Timeline.word strips a leading « before matching, so a cue prefix must not include it. The draw-nothing pass (SHORTS_CUES_ONLY=1, ~20 s) finds broken cues and late cues across all beats before any real render."
