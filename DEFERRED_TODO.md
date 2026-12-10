@@ -2,6 +2,13 @@
 
 Topics cut from current work so they do not get lost. Newest at the top.
 
+## Gemini checks in the Shorts pipeline, parked 2026-12-11 (Hayk: "ask me about gemini step later, ill decide on it later")
+- Ask Hayk whether the two paid Gemini checks stay in the pipeline, and if so when they run: the first-viewer review
+  (`tools/gemini_review.py`, about $0.02 a draft, README step 6) and the transcription check
+  (`tools/non_essential/transcribe_check.py`, about $0.008 per run of all clips). On spicy_food (10 Dec) a session ran
+  them without being asked (5 transcription runs, 2 reviews, about $0.08) and Hayk asked when he had asked for them.
+- Until he decides: run neither without asking him first.
+
 ## Shorts setup pass, 2026-12-10: left open (DECISIONS #57)
 - Dark background presets (chalkboard, blueprint, night): need a second palette for every drawing (INK turns light,
   PANEL dark, text on the yellow highlighter must stay dark) and a caption look picked per Short in `ManimShort.tsx`
