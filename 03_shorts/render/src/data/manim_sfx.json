@@ -1065,6 +1065,84 @@
    "name": "ding"
   }
  ],
+ "spicy_food": [
+  {
+   "t": 12.25,
+   "name": "whoosh"
+  },
+  {
+   "t": 23.767,
+   "name": "ding"
+  },
+  {
+   "t": 27.033,
+   "name": "ding"
+  },
+  {
+   "t": 31.433,
+   "name": "whoosh"
+  },
+  {
+   "t": 37.0,
+   "name": "ding"
+  },
+  {
+   "t": 42.833,
+   "name": "swish"
+  },
+  {
+   "t": 50.633,
+   "name": "chime"
+  },
+  {
+   "t": 55.3,
+   "name": "ding"
+  },
+  {
+   "t": 73.9,
+   "name": "thud"
+  },
+  {
+   "t": 79.833,
+   "name": "ding"
+  },
+  {
+   "t": 94.233,
+   "name": "thud"
+  },
+  {
+   "t": 97.75,
+   "name": "whoosh"
+  },
+  {
+   "t": 115.967,
+   "name": "ding"
+  },
+  {
+   "t": 121.0,
+   "name": "thud"
+  },
+  {
+   "t": 126.533,
+   "name": "ding"
+  },
+  {
+   "t": 134.733,
+   "name": "pop"
+  },
+  {
+   "t": 141.233,
+   "name": "pop"
+  },
+  {
+   "t": 142.067,
+   "name": "pop"
+  },
+  {
+   "t": 147.967,
+   "name": "ding"
+  }
+ ],
  "waiting": [
   {
    "t": 16.867,

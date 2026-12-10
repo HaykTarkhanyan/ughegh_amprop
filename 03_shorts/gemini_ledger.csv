@@ -53,3 +53,4 @@ datetime,model,video,tokens_in,tokens_out,usd_est
 2026-12-10T13:06:56,gemini-3.8-flash,tts_check_evidence.wav,493,139,0.0009
 2026-12-10T13:07:00,gemini-3.8-flash,tts_check_doubt.wav,662,184,0.0012
 2026-12-10T13:07:05,gemini-3.8-flash,tts_check_closing.wav,280,79,0.0005
+2026-12-10T13:49:18,gemini-3.8-flash,SpicyFood_v1_draft.mp4,15842,2066,0.0196

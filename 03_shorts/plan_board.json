@@ -220,7 +220,8 @@
   {
    "id": "N6",
    "title": "Why we like spicy food",
-   "notes": "Hayk, 9 Dec 2026 (mid-session idea while noise_cancelling was being finished). Check the evidence first (capsaicin and the pain receptor, the 'benign masochism' studies, the food-preservation theory)."
+   "notes": "Hayk, 9 Dec 2026 (mid-session idea while noise_cancelling was being finished). Check the evidence first (capsaicin and the pain receptor, the 'benign masochism' studies, the food-preservation theory).",
+   "folder": "spicy_food"
   }
  ],
  "videos": {
@@ -246,6 +247,10 @@
   "noise_cancelling": {
    "next_step": "Ready to publish (final and texts approved 10 Dec); Hayk says when",
    "notes": "Started 9 Dec 2026 (Hayk: 'lets do one on noise canceling headphones next, u work on it'). Drawn in Manim by the main session."
+  },
+  "spicy_food": {
+   "next_step": "Draft v1 waiting for Hayk's review (10 Dec); questions SF1-SF5 on the review page",
+   "notes": "Started 10 Dec 2026 (Hayk: 'pls work on the why we like spicy food video'; idea N6). Drawn in Manim by the main session."
   }
  },
  "release": [

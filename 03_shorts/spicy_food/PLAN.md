@@ -72,9 +72,10 @@ reported pattern and carries the tag «սխեմա».
 Beat by beat (words in « » start a move):
 
 1. **hook. Frame 0 = thumbnail.** Title «կծուն համ չէ,» over «այլ ցավ» (red highlighter on «ցավ»). Main zone: a big
-   red chili (left) and a large head (right) with a red face, tears, sweat, open mouth with small flames. On «Դա ցավ է»
-   a red pain zigzag over the pepper. On «2 միլիարդ» the head shrinks into a grid of small heads, counter «2 մլրդ+»
-   and tag «գնահատական». On «Ինչո՞ւ» a question mark pops.
+   red chili (left) and a large head (right) with a red face, tears, sweat and fire breathed toward the pepper. On
+   «Դա ցավ է» yellow jolts around the pepper. On «2 միլիարդ» a grid of 32 small heads, the counter «2 մլրդ+ մարդ» and
+   the source line under it (the title zone is full; the source line says «գնահատական»); on «հատուկ» the faces turn
+   warm and happy. On «Ինչո՞ւ» back to the face, a question mark pops.
 2. **receptor.** Whoosh into the tongue: a teal nerve runs from the tongue (bottom left) up to a small brain (top right).
    At its tip a receptor gate (two halves in a membrane), label «ընկալիչ (TRPV1)». A thermometer on the left. On
    «43 աստիճանի» it rises to 43 °C, the gate opens, a pulse runs up, the brain flashes. Reset to 37 °C. On
@@ -88,13 +89,15 @@ Beat by beat (words in « » start a move):
    a bowl with a chili, a month counter 1 -> 11 («ամիս»), the rat keeps turning away. On «մարդկանց կողքին» two
    chimpanzee heads by a caretaker with crackers, a heart.
 5. **masochism.** Title «անվնաս մազոխիզմ». Left: the body (person) with alarm (siren, sweat, pounding heart), label
-   «մարմին՝ վտանգ»; right: the brain mascot calm, label «միտք՝ վտանգ չկա». On «հաճույքը» the person smiles. On
-   «ամերիկյան բլուրները» a coaster cart drops; on «սարսափ ֆիլմերը» a screen with a ghost and the person smiling.
+   «մարմին՝ վտանգ»; right: the brain mascot calm, label «միտք՝ վտանգ չկա» and a green check. On «հաճույքը» the person
+   smiles; on «խաբված» a stamp «կեղծ ահազանգ» lands on the siren. On «ամերիկյան բլուրները» a coaster cart drops; on
+   «սարսափ ֆիլմերը» a screen with a ghost and a grinning viewer.
 6. **evidence. The showcase.** Seven crackers with 1 to 7 chili dots. An axis «որքան եմ սիրում» above; the liking
    curve rises, peaks at cracker 5, drops off a cliff into red «տհաճ» at cracker 6. Ring and heart on the peak cracker.
    Tag «սխեմա».
-7. **doubt.** Twins with a 0-100 bar and a band 18-58 «գեներ»; then «նոր զգացողություններ» (a coaster icon) next to
-   a chili with a plus; three blocks stack: «սովորություն», «գեներ», «բնավորություն».
+7. **doubt.** A question mark, a red cross on «Ոչ». Twins with a DNA helix, a 0-100 scale and the band 18-58
+   «գեներ՝ 18-58%»; then «նոր զգացողություններ» (a coaster) next to a chili with a plus; last two cards: «ինչո՞ւ կարող
+   ենք սիրել» gets «անվնաս մազոխիզմ», «ո՞վ կսիրի» gets «գեներ» and «բնավորություն» on their words.
 8. **closing.** A shawarma counter (counter, spit, cook); the person: bubble «Կծու, խնդրում եմ»; the cook shakes chili on the
    wrap; an alarm icon flashes on the wrap. The screen line writes in where the title was; after the end card starts it
    crossfades back to the hook title (loop).
@@ -121,3 +124,17 @@ coaster, shawarma counter). People and the brain mascot from `manim/characters.p
 - **SF5, the food-preservation theory** (hot countries, spices against microbes): left out, because a 2021 study of
   33,750 recipes found little evidence and it answers "why some cuisines", not "why we like the burn". Description
   only, or worth a line?
+
+## Checks before Hayk's review (2026-12-10)
+
+- **Voice:** the transcription check (`review/transcribe_check.json`, two runs, $0.015) heard every word of the script,
+  numbers included («երկու միլիարդ», «քառասուներեք», «տասնմեկ»). It heard three lines with the wrong tone, so they
+  were reworded and re-voiced: «Բայց սա ամբողջ պատասխա՞նն է» came out as a statement (now «Բայց արդյո՞ք սա է ամբողջ
+  պատասխանը»), «Քրտնում ես, աչքերդ արցունքոտվում են» as questions (now led by «Մարմինն արձագանքում է՝»), and the
+  customer's «Կծու լինի» as a question (now «Կծու, խնդրում եմ»). In the second run it heard «Բերանում» for
+  «Բերանումդ» in `receptor`; the first run heard «Բերանումդ» in the same words, so this is left for Hayk's ear.
+- **Gemini first-viewer review** (`review/gemini_review.json`, $0.020): hook "Effective", understood, no
+  pronunciation, sync or fact findings. Fixed: two source lines crossfading in one place at 0:40 (the old one now
+  leaves first); the Glazz title «անվնաս մազոխիզմ» read as squashed (now the hook's title style); the static start of
+  `evidence` (sweat now drips on «անզգա»). Not changed: "the outro mascot jumps" (the shared end card), "the cracker
+  graph drags slightly" (left for Hayk's judgement).

@@ -1,0 +1,76 @@
+{
+  "model": "gemini-3.8-flash",
+  "video": "render\\out\\drafts\\spicy_food\\SpicyFood_v1_draft.mp4",
+  "usage": {
+    "promptTokenCount": 15842,
+    "candidatesTokenCount": 615,
+    "totalTokenCount": 17908,
+    "cachedContentTokenCount": 14036,
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 14196
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 1646
+      }
+    ],
+    "cacheTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1458
+      },
+      {
+        "modality": "VIDEO",
+        "tokenCount": 12578
+      }
+    ],
+    "thoughtsTokenCount": 1451,
+    "serviceTier": "standard"
+  },
+  "usd_est": 0.0196,
+  "review": {
+    "pronunciation": [],
+    "sync": [],
+    "visual": [
+      {
+        "time": "00:40",
+        "problem": "The academic citation text 'Tewksbury & Nabhan, 2001; Jordt & Julius, 2002' is displayed directly on top of the lingering previous citation 'David Julius, Նոբելյան մրցանակ, 2021', causing illegible overlapping text.",
+        "severity": "high"
+      },
+      {
+        "time": "01:26",
+        "problem": "The text inside the teal banner («ԱՆՎՆԱՍ ՄԱԶՈԽԻԶՄ») is vertically squashed and distorted, making it difficult to read cleanly.",
+        "severity": "medium"
+      },
+      {
+        "time": "02:32",
+        "problem": "The brain character and 'Բաժանորդագրվիր' (Subscribe) call-to-action button jump erratically between bottom-left and center positions during the outro.",
+        "severity": "low"
+      }
+    ],
+    "hook": {
+      "verdict": "Effective",
+      "would_keep_watching": true,
+      "why": "The opening statement 'Կծուն համ չէ, այլ ցավ' immediately challenges common intuition with clear, bold visuals and quickly hooks curiosity with the 2+ billion people statistic."
+    },
+    "pacing": [
+      {
+        "time": "01:40",
+        "problem": "The cracker preference graph and explanation drag slightly, slowing the momentum built up during the receptor explanation."
+      }
+    ],
+    "clarity": {
+      "understood": true,
+      "summary_of_what_a_viewer_learns": "Spiciness is not a taste but a heat receptor pain signal triggered by capsaicin. Plants evolved this to deter mammals while letting birds spread seeds intact. Humans uniquely learn to enjoy this through 'benign masochism' (enjoying the false alarm of danger) combined with genetic predispositions.",
+      "confusing_parts": []
+    },
+    "facts": [],
+    "top_3_fixes": [
+      "Remove the overlapping citation text at 00:40 so that Tewksbury & Nabhan doesn't collide with the David Julius citation.",
+      "Fix the distorted/squished font rendering inside the teal title pill at 01:26 («Անվնաս մազոխիզմ»).",
+      "Tighten the 01:40–02:00 segment (cracker experiment graph) to maintain high viewer retention for vertical formats."
+    ]
+  }
+}

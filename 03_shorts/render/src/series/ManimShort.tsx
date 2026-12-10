@@ -29,6 +29,7 @@ import MEM_FAIR_SHARE from "../data/mem_fair_share.json";
 import MEM_CRASH_WORD from "../data/mem_crash_word.json";
 import KIDS_TV from "../data/kids_tv.json";
 import NOISE_CANCELLING from "../data/noise_cancelling.json";
+import SPICY_FOOD from "../data/spicy_food.json";
 import MANIM_SFX from "../data/manim_sfx.json";
 import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "./captions";
@@ -68,6 +69,7 @@ export const MANIM_SHORTS = {
   mem_crash_word: make(MEM_CRASH_WORD, "mem_crash_word"),
   kids_tv: make(KIDS_TV, "kids_tv"),
   noise_cancelling: make(NOISE_CANCELLING, "noise_cancelling"),
+  spicy_food: make(SPICY_FOOD, "spicy_food"),
 };
 export type ManimShortId = keyof typeof MANIM_SHORTS;
 

@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 58. The spicy food Short draws its chili in the series red, outside paper.py's palette
+
+- **Date / status:** 2026-12-10, active (an exception to AUTHORING.md's "colours from paper.py only", for this scene)
+- **Decision:** `manim/scenes/spicy_food.py` defines `PEPPER = #E8383D` (the red of the series brief in `03_shorts/README.md`, "red for failed") for the chili, the burn and the alarm, plus colours mixed from it (a red face, orange capsaicin) alongside the paper.py colours.
+- **Why:** a red chili is the subject of the video and its thumbnail; paper.py has no red, and its PINK already means emphasis, so a pink chili would read as a highlight and look wrong. One meaning per colour still holds inside the video (red = the chili and the burn).
+- **Alternatives rejected:** PINK for the chili (reads as emphasis, not a pepper); a red mixed from PINK and YELLOW (comes out salmon); adding a red to paper.py (a shared file another session owns, for one scene's need).
+- **What would change this:** a second Short needing red (then a RED in paper.py, used by both); Hayk disliking the red.
+
 ## 57. Manim Shorts get background presets (opt-in, default flat), shared props, a scene scaffold, beat sheets and a registration script
 
 - **Date / status:** 2026-12-10, active (amends #38 for Manim Shorts: its cream paper becomes one background preset of several)

@@ -735,6 +735,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "spicy_food",
+  "title": "Why we like spicy food",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 156,
+  "script_sha": "a88a21187b1c",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "toast_spotlight",
   "title": "The toast and the spotlight (social anxiety, the spotlight effect)",
   "strand": "why is it so",
