@@ -28,7 +28,7 @@ from brain_kit import *  # noqa: E402,F403
 from characters import POSES, Brain, Head, Person  # noqa: E402
 
 # ---------------------------------------------------------------- words on screen (voice, beat fields, PLAN.md; linted)
-W_T1, W_T2 = "կծուն համ չէ,", "այլ ցավ"
+W_T1, W_T2 = "կծուն համ չէ,", "այն ցավ է"
 W_BILLION = "2 մլրդ+ մարդ"
 W_EST = "գնահատական"
 SRC_ROZIN13 = "Rozin et al., 2013 (գնահատական)"
@@ -56,9 +56,9 @@ W_GENES = "գեներ՝ 18-58%"
 W_SEEK = "նոր զգացողություններ"
 W_CAN, W_WHO = "ինչո՞ւ կարող ենք սիրել", "ո՞վ կսիրի"
 W_G, W_P = "գեներ", "բնավորություն"
-SRC_DOUBT = "Bromham et al., 2021; Törnwall et al., 2012; Byrnes & Hayes, 2013"
-W_HOT, W_SPICES = "շոգ", "համեմունքներ"
-W_RECIPES = "33 750 բաղադրատոմս, 70 խոհանոց"
+SRC_DOUBT = "Rozin (WHYY, 2016); Törnwall et al., 2012; Byrnes & Hayes, 2013"
+W_ENDO = "էնդորֆիններ՝ ուղեղի ցավազրկողներ"
+W_THRILL = "հուզմունք առանց վտանգի"
 W_ORDER = "Կծուն շատ էլի"
 W_END = ("պղպեղի զենքը,", "որ մարդը դարձրել է հաճույք")
 
@@ -363,36 +363,14 @@ def ghost_screen(cx: float, cy: float, s: float = 1.0) -> VGroup:
     return VGroup(stand, frame_, scr, ghost, eyes, mouth)
 
 
-def sun_m(cx: float, cy: float, r: float = 80, phase: float = 0.0) -> VGroup:
-    """A hot sun: a yellow disc with rays that turn slowly (phase in radians)."""
-    rays = VGroup(*[Line(P(cx + (r + 18) * np.cos(a), cy + (r + 18) * np.sin(a)),
-                         P(cx + (r + 52) * np.cos(a), cy + (r + 52) * np.sin(a)), stroke_color=ORANGE,
-                         stroke_width=sw(12)) for a in np.linspace(0, TAU, 12, endpoint=False) + phase])
-    for ray in rays:
-        ray.cap_style = CapStyleType.ROUND
-    disc = Circle(radius=px(r), fill_color=YELLOW, fill_opacity=1, stroke_color=INK, stroke_width=SW).move_to(P(cx, cy))
-    return VGroup(rays, disc)
-
-
-def pot_m(cx: float, cy: float) -> VGroup:
-    """A pot of spicy stew (red with chili rings and green herbs), ~260 px wide."""
-    body = rrect(cx - 120, cy - 40, cx + 120, cy + 110, mix(DIM, PANEL, 0.25), INK, radius_px=34)
-    rim = rrect(cx - 136, cy - 60, cx + 136, cy - 30, mix(DIM, PANEL, 0.45), INK, radius_px=14)
-    stew = Ellipse(width=px(250), height=px(40), fill_color=PEPPER, fill_opacity=1, stroke_color=INK,
-                   stroke_width=sw(4)).move_to(P(cx, cy - 58))
-    bits = VGroup(*[dot(8, c, INK, 2.5).move_to(P(cx + dx, cy - 60 + dy)) for dx, dy, c in
-                    ((-70, -2, GREEN), (-20, 6, ORANGE), (30, -4, GREEN), (75, 4, YELLOW), (5, -8, PANEL))])
-    handles = VGroup(*[rrect(cx + sx * 150 - 18, cy - 10, cx + sx * 150 + 18, cy + 30, mix(DIM, PANEL, 0.25), INK,
-                             radius_px=12) for sx in (-1, 1)])
-    return VGroup(handles, body, rim, stew, bits)
-
-
-def recipe_card(cx: float, cy: float, ang: float) -> VGroup:
-    card_ = rrect(cx - 62, cy - 78, cx + 62, cy + 78, PANEL, INK, line_px=4.5, radius_px=12)
-    lines = VGroup(*[Line(P(cx - 40, cy - 46 + 22 * i), P(cx + (40 if i % 2 else 16), cy - 46 + 22 * i),
-                          stroke_color=FAINT, stroke_width=sw(5)) for i in range(5)])
-    pep = chili_m(cx - 30, cy + 52, cx + 30, cy + 60, -0.3, 18, line_px=3)
-    return VGroup(card_, lines, pep).rotate(ang, about_point=P(cx, cy + 160))
+def sparkle_m(cx: float, cy: float, r: float, color=YELLOW) -> VMobject:
+    """A four-pointed sparkle (an endorphin, drawn as a symbol)."""
+    pts = []
+    for i in range(8):
+        a = i * PI / 4 - PI / 2
+        rr = r if i % 2 == 0 else r * 0.38
+        pts.append(P(cx + rr * np.cos(a), cy + rr * np.sin(a)))
+    return Polygon(*pts, fill_color=color, fill_opacity=1, stroke_color=INK, stroke_width=sw(3))
 
 
 def medal_m(cx: float, cy: float, r: float = 60) -> VGroup:
@@ -548,7 +526,7 @@ class SpicyFood(KitScene):
         title."""
         self.ct = self.counter_set(burning=True)
         for key in self.COUNTER_ORDER:
-            if key in self.ct:
+            if key in self.ct and key != "drops":  # the sweat comes on «ցավ»
                 self.add(self.ct[key])
         self.title = self.hook_title()
         self.add(self.title)
@@ -576,7 +554,8 @@ class SpicyFood(KitScene):
                        zigzag((60, 900), (10, 980), n=4, amp=14)).set_z_index(Z_TEXT - 1)
         self.play_at(T.word(k, "Բայց"), LaggedStart(*[Create(j) for j in jolts], lag_ratio=0.2), run_time=0.6,
                      what="jolts")
-        self.play_at(T.word(k, "ցավ"), pop(self.ct["fire"], 1.25), run_time=0.45, what="it hurts")
+        self.play_at(T.word(k, "ցավ"), self.ct["cust"].skin_to(RED_SKIN), self.ct["cust"].face_to("ouch"),
+                     FadeIn(self.ct["drops"], shift=DOWN * px(8)), run_time=0.45, what="it hurts")
         # «2 միլիարդ»: a crowd, centred (8 columns of 118 px: 944 px, so the first corner is at x 68)
         styles = ("messy", "slick", "bob", "bun", "short")
         hairs = (HAIR, INK, mix(YELLOW, INK, 0.3), mix(DIM, INK, 0.3), mix(PINK, INK, 0.4))
@@ -939,75 +918,100 @@ class SpicyFood(KitScene):
                      run_time=0.6, what="hearts", sfx="ding", sfx_when="end")
         self.hum_extra = (self.chimps, self.keeper, self.crk, hearts)
 
-    # ---- 5. masochism: the body's alarm, the calm mind; the roller coaster, the ghost film
+    # ---- 5. masochism: the roller coaster (the body's alarm, the calm brain: excitement without danger); chili is the same
     def masochism(self):
         T, k = self.T, "masochism"
         st = self.st
-        st.update(alarm=0.0)
+        st.update(alarm=0.0, beat=0.0)
 
         def swap():
             self.drop(*self.hum_extra)
-            self.prs = Person(height_px=580, pose="stand", outfit="casual", face="ouch", hair=HAIR, skin=RED_SKIN
-                              ).place(P(290, 1170))
+            self.prs = Person(height_px=560, pose="stand", outfit="casual", face="ouch", hair=HAIR, skin=RED_SKIN
+                              ).place(P(300, 1170))
             self.prs.idle(blink=True)
-            self.mind = Brain(width_px=380, pose="hips", face="smile").place(P(790, 1150))
+            self.mind = Brain(width_px=340, pose="think", face="think").place(P(790, 1150))
             self.mind.idle()
             self.add(self.prs, self.mind)
 
-        self.soft_cut(T.start(k), swap, y0=380, what="to body and mind")
+        self.soft_cut(T.start(k), swap, y0=380, what="to the question")
         self.set_src(self.now, None)
         tt = lab(W_MASO, 84, INK, 900).move_to(P(540, 255))
         ttl = VGroup(hilite(tt, MINT), tt)  # the hook's title style (Noto 900 on a highlighter), not Glazz
         self.play_at(T.word(k, "անվնաս"), FadeIn(ttl, shift=UP * px(12)), run_time=0.5, what="title")
         self.set_src(T.word(k, "մազոխիզմ"), SRC_ROZIN80)
+
+        # «Ամերիկյան ատրակցիոնում»: the coaster; the alarm on the left, the calm brain on the right
+        pts = [(30, 830), (180, 730), (300, 770), (450, 1120), (620, 1160), (1100, 1160)]
+        track = coaster_track(pts).set_z_index(-2)
+        path = curve(pts, INK, 1)
+        cart = cart_m(path.point_from_proportion(0.18), -0.5, 0.85).set_z_index(2)
+
+        def to_coaster():
+            self.drop(self.prs, self.mind)
+            self.add(track, cart)
+
+        self.soft_cut(T.word(k, "Ամերիկյան") - 0.3, to_coaster, y0=380, what="to the coaster")
+
+        def ride(m, a):
+            s_ = 0.18 + 0.5 * a
+            pt = path.point_from_proportion(s_)
+            pt2 = path.point_from_proportion(min(1.0, s_ + 0.01))
+            m.become(cart_m(pt, np.arctan2(pt2[1] - pt[1], pt2[0] - pt[0]), 0.85).set_z_index(2))
+
+        self.play_at(T.word(k, "ատրակցիոնում"), UpdateFromAlphaFunc(cart, ride, rate_func=rate_functions.ease_in_quad),
+                     run_time=0.85, what="the drop", sfx="whoosh", sfx_when="mid")
         sir = VGroup()
 
-        def place_sir(m):
+        def place_sir(m):  # the updater redraws it every frame, so its fade-in lives here too
             g = st["alarm"] * (0.5 + 0.5 * np.sin(st["t"] * 12))
-            sync_parts(m, list(siren_m(290, 448, 0.8, g).submobjects), 4)
-            m.set_opacity(min(1.0, st["alarm"] * 3)) if st["alarm"] < 0.34 else None
+            new = siren_m(220, 520, 0.8, g)
+            if st["alarm"] < 0.999:
+                new.set_opacity(st["alarm"])
+            sync_parts(m, list(new.submobjects), 4)
 
         place_sir(sir)
         sir.add_updater(place_sir)
         self.add(sir)
-        l_body = lab(W_BODY, 40, PEPPER, 850).move_to(P(290, 548))
-        self.ramp(T.word(k, "Մարմինն"), alarm=1.0, run_time=0.5, what="alarm", extra=(FadeIn(l_body),))
-        l_mind = lab(W_MIND, 40, GREEN, 850).move_to(P(790, 548))
-        self.play_at(T.word(k, "ուղեղը"), FadeIn(l_mind), pop(self.mind, 1.06), run_time=0.45, what="mind")
-        ok = check_mark(80, GREEN, 14).move_to(P(790, 650)).set_z_index(Z_TEXT)
-        self.play_at(T.word(k, "չկա"), Create(ok), run_time=0.35, what="no danger")
-        self.play_at(T.word(k, "հաճույքը"), self.prs.face_to("yum"), run_time=0.5, what="pleasure")
-        fake = chip(W_FAKE, PANEL, PEPPER, size=36, line=PEPPER).move_to(P(290, 458)).rotate(0.12)
-        self.play_at(T.word(k, "խաբված"), FadeIn(fake, scale=1.3), run_time=0.35, what="fake alarm", sfx="thud", sfx_when="end")
-        self.play_at(T.word(k, "ապահով"), pop(self.mind, 1.08), self.mind.face_to("grin"), run_time=0.5, what="safe")
+        hrt = VGroup()
 
-        # the roller coaster and the ghost film
-        def to_fun():
-            self.drop(self.prs, self.mind, sir, l_body, l_mind, ok, fake)
-            pts = [(40, 700), (180, 600), (300, 640), (420, 1000), (560, 1060)]
-            self.track = coaster_track(pts).set_z_index(-2)
-            self.track_path = curve(pts, INK, 1)
-            self.cart = cart_m(P(180, 600), 0.0, 0.8).set_z_index(2)
-            self.scr = ghost_screen(800, 760, 1.0).set_z_index(0)
-            self.viewer = Head(130, hair=HAIR, style="messy", face="grin").move_to(P(800, 1020)).set_z_index(3)
-            self.add(self.track, self.cart, self.scr, self.viewer)
+        def place_hrt(m):
+            k_ = 1 + 0.18 * max(0.0, np.sin(st["t"] * 11))
+            new = heart_m(380, 520, 70 * k_, PEPPER)
+            if st["beat"] < 0.999:
+                new.set_opacity(st["beat"])
+            sync_parts(m, [new], 4)
 
-        self.soft_cut(T.word(k, "Նույն"), to_fun, y0=380, what="to the coaster")
-        cp = self.cart
+        place_hrt(hrt)
+        hrt.add_updater(place_hrt)
+        self.add(hrt)
+        l_body = lab(W_BODY, 40, PEPPER, 850).move_to(P(300, 620))
+        self.ramp(T.word(k, "ահազանգում"), alarm=1.0, run_time=0.4, what="alarm", extra=(FadeIn(l_body),))
+        self.ramp(T.word(k, "սիրտն"), beat=1.0, run_time=0.3, what="heart")
+        mind = Brain(width_px=230, pose="hips", face="smile", legs=False).place(P(830, 700))
+        mind.idle()
+        l_mind = lab(W_MIND, 40, GREEN, 850).move_to(P(830, 735))
+        self.play_at(T.word(k, "ուղեղը"), FadeIn(mind), FadeIn(l_mind), run_time=0.4, what="calm brain")
+        ok = check_mark(70, GREEN, 13).move_to(P(985, 470)).set_z_index(Z_TEXT)
+        self.play_at(T.word(k, "չկա"), Create(ok), run_time=0.35, what="no danger", sfx="ding", sfx_when="end")
+        thrill = chip(W_THRILL, mix(YELLOW, PANEL, 0.5), INK, size=44).move_to(P(700, 900))
+        self.play_at(T.word(k, "հուզմունք"), FadeIn(thrill, scale=0.8, rate_func=rate_functions.ease_out_back),
+                     run_time=0.45, what="excitement without danger")
 
-        def ride(m, a):
-            s_ = 0.25 + 0.75 * a
-            pt = self.track_path.point_from_proportion(s_)
-            pt2 = self.track_path.point_from_proportion(min(1.0, s_ + 0.01))
-            ang = np.arctan2(pt2[1] - pt[1], pt2[0] - pt[0])
-            m.become(cart_m(pt, ang, 0.8).set_z_index(2))
+        # «Կծուն նույնն է»: the chili eater, red and happy; the alarm is a fake
+        def to_chili():
+            self.drop(track, cart, hrt, l_body, mind, l_mind, ok, thrill)
+            st["alarm"] = 1.0
+            self.prs = Person(height_px=600, pose="belly", outfit="casual", face="yum", hair=HAIR, skin=RED_SKIN
+                              ).place(P(620, 1170))
+            self.prs.idle(blink=True)
+            self.pep3 = chili_m(820, 640, 920, 860, 0.15, 80).set_z_index(1)
+            self.add(self.prs, self.pep3)
 
-        self.play_at(T.word(k, "ամերիկյան"), UpdateFromAlphaFunc(cp, ride, rate_func=rate_functions.ease_in_quad),
-                     run_time=1.0, what="the drop", sfx="whoosh", sfx_when="mid")
-        self.play_at(T.word(k, "սարսափ"), pop(self.scr, 1.06), self.viewer.face_to("surprised"), run_time=0.5,
-                     what="ghost")
-        self.play(self.viewer.face_to("grin"), run_time=0.4)
-        self.maso_extra = (ttl, self.track, self.cart, self.scr, self.viewer)
+        self.soft_cut(T.word(k, "Կծուն") - 0.25, to_chili, y0=380, what="chili is the same")
+        fake = chip(W_FAKE, PANEL, PEPPER, size=36, line=PEPPER).move_to(P(220, 470)).rotate(0.12)
+        self.play_at(T.word(k, "այրվում", nth=1), FadeIn(fake, scale=1.3), run_time=0.35, what="fake alarm",
+                     sfx="thud", sfx_when="end")
+        self.maso_extra = (ttl, sir, fake, self.prs, self.pep3)
 
     # ---- 6. evidence: likers still feel the burn; the crackers: the favourite is just below the unpleasant one
     def evidence(self):
@@ -1087,41 +1091,49 @@ class SpicyFood(KitScene):
         st = self.st
         st.update(dna=0.0)
 
-        # the myth-check: hot countries, spices against spoiling; 33,750 recipes say no
+        # endorphins: the brain's own painkillers; not measured well, and the rats never came to like chili
         def swap():
             self.drop(*self.ev_extra)
-            sun = VGroup()
+            self.endo = Brain(width_px=300, pose="cheer", face="yum").place(P(330, 1120))
+            self.endo.idle()
+            sp = VGroup()
 
-            def place_sun(m):
-                sync_parts(m, list(sun_m(220, 760, 82, st["t"] * 0.4).submobjects), 1)
+            def place_sp(m):
+                parts = []
+                for i in range(9):
+                    pr = (st["t"] * 0.32 + i / 9) % 1.0
+                    ang = -PI / 2 + (i - 4) * 0.33
+                    r = 150 + 260 * pr
+                    a = st["endo"] * smooth01(pr / 0.15) * (1 - smooth01((pr - 0.7) / 0.3))
+                    parts.append(sparkle_m(330 + r * np.cos(ang) * 1.2, 900 + r * np.sin(ang) * 0.9, 26).set_opacity(a))
+                sync_parts(m, parts, 3)
 
-            place_sun(sun)
-            sun.add_updater(place_sun)
-            self.sun = sun
-            self.add(sun)
+            st["endo"] = 0.0
+            place_sp(sp)
+            sp.add_updater(place_sp)
+            self.sp = sp
+            self.add(self.endo, sp)
 
-        self.soft_cut(T.start(k) - 0.3, swap, y0=420, what="to the myth")
+        self.soft_cut(T.start(k) - 0.3, swap, y0=420, what="to the endorphins")
         self.set_src(self.now, SRC_DOUBT)
-        l_hot = lab(W_HOT, 46, ORANGE, 900).move_to(P(220, 920))
-        self.show(T.word(k, "շոգ"), l_hot, what="hot")
-        arrow = Arrow(P(360, 770), P(680, 770), buff=0, stroke_color=INK, stroke_width=sw(9),
-                      max_tip_length_to_length_ratio=0.12).set_z_index(2)
-        qm = lab("?", 90, INK, 900).move_to(P(520, 690))
-        pot = pot_m(860, 790).set_z_index(1)
-        l_sp = lab(W_SPICES, 42, PEPPER, 900).move_to(P(860, 950))
-        self.play_at(T.word(k, "համեմում"), GrowArrow(arrow), FadeIn(pot, shift=LEFT * px(20)), FadeIn(l_sp),
-                     FadeIn(qm, scale=0.5), run_time=0.6, what="spices so it keeps")
-        cards = VGroup(*[recipe_card(540, 1010, a) for a in (-0.42, -0.21, 0.0, 0.21, 0.42)]).set_z_index(3)
-        rc = chip(W_RECIPES, PANEL, INK, size=38).move_to(P(540, 1130))
-        self.play_at(T.word(k, "բաղադրատոմսի"), LaggedStart(*[FadeIn(c, shift=UP * px(30)) for c in cards], lag_ratio=0.15),
-                     FadeIn(rc), run_time=0.8, what="the recipes")
-        xm0 = cross_mark(110, PEPPER, 18).move_to(P(520, 770)).set_z_index(Z_TEXT)
-        self.play_at(T.word(k, "կախված"), Create(xm0), FadeOut(qm), run_time=0.4, what="not by heat",
-                     sfx="thud", sfx_when="end")
-        myth = (self.sun, l_hot, arrow, pot, l_sp, cards, rc, xm0, qm)
+        endo_l = chip(W_ENDO, mix(YELLOW, PANEL, 0.5), INK, size=40).move_to(P(540, 470))
+        self.ramp(T.word(k, "էնդորֆիններ"), endo=1.0, run_time=0.6, what="endorphins", extra=(FadeIn(endo_l),))
+        qm = lab("?", 120, INK, 900).move_to(P(560, 720))
+        self.play_at(T.word(k, "Միգուցե"), FadeIn(qm, scale=0.4, rate_func=rate_functions.ease_out_back), run_time=0.4,
+                     what="maybe")
+        card_ = rrect(600, 640, 1040, 960, PANEL, INK, radius_px=26).set_z_index(Z_TEXT - 3)
+        rat = mouse_m(720, 920, 0.95, -1, FUR_D, tail=1.2).set_z_index(Z_TEXT - 2)
+        bowl = VGroup(poly([(840, 870), (980, 870), (962, 916), (858, 916)], PANEL, INK, line_px=4),
+                      chili_m(870, 860, 940, 852, -0.25, 26, line_px=3.5)).set_z_index(Z_TEXT - 2)
+        xr = cross_mark(70, PEPPER, 13).move_to(P(910, 760)).set_z_index(Z_TEXT)
+        self.play_at(T.word(k, "առնետներն"), FadeIn(VGroup(card_, rat, bowl), shift=LEFT * px(20)), run_time=0.4,
+                     what="the rats")
+        self.play(Create(xr), run_time=0.3)
+        self.sfx("thud", at=self.now)
+        endo_set = (self.endo, self.sp, endo_l, qm, card_, rat, bowl, xr)
 
         def to_question():
-            self.drop(*myth)
+            self.drop(*endo_set)
 
         self.soft_cut(T.word(k, "Իսկ") - 0.3, to_question, y0=420, what="to the question")
         q = lab("?", 220, INK, 900).move_to(P(540, 780))
@@ -1222,9 +1234,9 @@ class SpicyFood(KitScene):
         g["wrap"] = VGroup(rrect(460, 900, 650, 950, LAVASH, INK, radius_px=24),
                            *[Line(P(490 + 40 * i, 905), P(480 + 40 * i, 945), stroke_color=mix(LAVASH, INK, 0.25),
                                   stroke_width=sw(3)) for i in range(4)]).set_z_index(-4)
-        if burning:
-            cust = Person(height_px=620, pose=dict(POSES["stand"], ra=0.55, re=-1.9), outfit="casual", face="ouch",
-                          hair=HAIR, skin=RED_SKIN, z=-2).place(P(230, 1180))
+        if burning:  # the hook's customer: holding his wrap, ordering (he goes red on «ցավ»)
+            cust = Person(height_px=620, pose=dict(POSES["stand"], ra=0.55, re=-1.9), outfit="casual", face="talk",
+                          hair=HAIR, z=-2).place(P(230, 1180))
         else:
             cust = Person(height_px=620, pose="stand", outfit="casual", face="talk", hair=HAIR, z=-2).place(P(230, 1180))
         cust.idle(blink=True)
@@ -1238,12 +1250,6 @@ class SpicyFood(KitScene):
             held = VGroup(rrect(hx_ - 70, hy_ - 26, hx_ + 70, hy_ + 26, LAVASH, INK, radius_px=24),
                           *[dot(6, PEPPER, INK, 2).move_to(P(hx_ - 40 + 26 * i, hy_ - 22)) for i in range(4)])
             g["held"] = held.rotate(0.35).set_z_index(-1)
-            m = cust.head_point(0, -16)
-            mx, my = m[0] * PX + 540, 960 - m[1] * PX
-            fire = VGroup(flame_m(mx + 66, my - 30, 70).rotate(-PI / 2 - 0.38),
-                          flame_m(mx + 60, my + 34, 70).rotate(-PI / 2 + 0.38),
-                          flame_m(mx + 82, my, 110).rotate(-PI / 2)).set_z_index(Z_TEXT - 4)
-            g["fire"] = fire
             k_ = cust.k
             c = cust.head_point(0, 0)
             cx, cy = c[0] * PX + 540, 960 - c[1] * PX
@@ -1251,7 +1257,7 @@ class SpicyFood(KitScene):
                                 drop_m(cx - 14 * k_, cy + 2 * k_, 22), drop_m(cx + 14 * k_, cy + 2 * k_, 22)).set_z_index(6)
         return g
 
-    COUNTER_ORDER = ["wall", "sign", "spit", "cook", "counter", "wrap", "cust", "held", "fire", "drops", "bubble"]
+    COUNTER_ORDER = ["wall", "sign", "spit", "cook", "counter", "wrap", "cust", "held", "drops", "bubble"]
 
     def flakes(self) -> VGroup:
         return VGroup(*[Ellipse(width=px(22), height=px(14), fill_color=PEPPER, fill_opacity=1, stroke_color=INK,

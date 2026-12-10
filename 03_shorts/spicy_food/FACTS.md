@@ -47,6 +47,12 @@ its doubt beat on that.
   https://doi.org/10.1016/j.physbeh.2012.09.010 , PubMed 23010089 (abstract read).
 - **BYR13**: Byrnes NK, Hayes JE. "Personality factors predict spicy food liking and intake." *Food Quality and
   Preference* 28(1):213-221, 2013. https://doi.org/10.1016/j.foodqual.2012.09.008 , PubMed 23538555 (abstract read).
+- **WHYY16**: "What's really behind our love of spicy food?", WHYY (The Pulse), 15 August 2016,
+  https://whyy.org/segments/whats-really-behind-our-appeal-to-spicy-food/ (read 2026-12-11): Paul Rozin interviewed.
+  A news article, not a paper: used only for Rozin's own view of the endorphin idea.
+- **LEE12**: Lee JS, Kim SG, Kim HK, Baek SY, Kim CM. "Acute effects of capsaicin on proopioimelanocortin mRNA levels
+  in the arcuate nucleus of Sprague-Dawley rats." *Psychiatry Investigation* 9(2):187-190, 2012.
+  https://doi.org/10.4306/pi.2012.9.2.187 , PubMed 22707971 (abstract read).
 - **BRO21**: Bromham L, Skeels A, Schneemann H, Dinnage R, Hua X. "There is little evidence that spicy food in hot
   countries is an adaptation to reducing infection risk." *Nature Human Behaviour* 5:878-891, 2021.
   https://doi.org/10.1038/s41562-020-01039-8 , PubMed 33542529 (abstract read). Only for the "left out" section.
@@ -71,6 +77,7 @@ its doubt beat on that.
 | 14 | Chili likers do not become numb to the burn: they feel it and like it | ROZ80: "Chili likers are not insensitive to the irritation that it produces. They come to like the same burning sensation that deters animals and humans that dislike chili." BYR13: "no association was observed between frequency of chili consumption and the perceived burn/sting". ROZ13: desensitization "does not accompany the acquisition of liking" (citing Rozin, Mark & Schiller 1981). Nuance: TOR12 found non-likers rate the burn as more intense than likers, so the script says "not numb", not "the same burn". | high |
 | 15 | In tests with crackers of rising hotness (Mexico and the USA), many liked best the level just before the unpleasant one | ROZ13 on ROZ80: "chili likers in Mexico and the USA rated their liking for successively more irritating crackers ... for many individuals, the most preferred level of irritation was just below the level that they found unpleasant (or refused to sample)". | high |
 | 16 | In a Finnish twin study genes explained a good part of the differences in liking spicy food (18-58%) | TOR12: 331 twins aged 21-25; "Genetic factors accounted for 18-58% of the variation in the pleasantness of oral pungency, spicy foods and pungent sensations. The rest was due to environmental factors." | high |
+| 19 | A popular explanation: the brain releases endorphins, its own painkillers, against the pain, and we come back for them. They may play a part, but this has not been measured well, and it cannot be the whole story, or rats would come to like chili too | WHYY16, Rozin: "the pleasure of eating spicy food can't be entirely explained by something like an endorphin high that might follow the pain"; "no one has been able to measure endorphin levels well enough to determine whether they're a significant factor"; "if we ate spicy foods just for the endorphins, we would see animals get hooked the same way people do". ROZ79: rats fed chili for up to 11 months never came to prefer it. LEE12 (why 'may play a part'): in rats, a capsaicin injection raised the mRNA of POMC, the precursor of beta-endorphin, 20 minutes later (not at 40-120 min). No study found that endorphins make people like chili. Added on Hayk's v2 note (2026-12-11), in place of claim 18. | medium (an expert's view in an interview, plus one rat study) |
 | 18 | A common claim says hot countries spice their food so it keeps; an analysis of over 33,000 recipes found spice use does not depend on the heat | BRO21: "using a global dataset of 33,750 recipes from 70 cuisines containing 93 different spices, we demonstrate that variation in spice use is not explained by temperature"; "Patterns of spice use are not consistent with an infection-mitigation mechanism". The claim it checks: Billing & Sherman 1998 (*Quarterly Review of Biology* 73(1):3-49), spices as antimicrobials in hot climates. Added on Hayk's SF5 answer (2026-12-10). | high |
 | 17 | People who seek new and intense sensations like spicy food more | BYR13: "Sensation Seeking showed positive correlations with the liking of spicy foods, but not non-spicy control foods"; likers "exhibit higher Sensation Seeking and Sensitivity to Reward traits". ROZ13: liking for oral burn relates to sensation seeking. | high |
 
@@ -83,7 +90,8 @@ its doubt beat on that.
 
 ## Left out (true, for the description or a later video)
 
-- **The food-preservation theory: now in the `doubt` beat** (claim 18, Hayk's SF5 answer). Billing & Sherman (1998, *Quarterly Review of Biology*) argued that
+- **The food-preservation theory: in the description** (claim 18; it was in the `doubt` beat of v2, replaced there by
+  the endorphin theory, claim 19, on Hayk's E1 answer of 2026-12-11). Billing & Sherman (1998, *Quarterly Review of Biology*) argued that
   hot countries use more spices because spices kill microbes in food. BRO21, with 33,750 recipes from 70 cuisines and
   93 spices: "variation in spice use is not explained by temperature"; "Patterns of spice use are not consistent with an
   infection-mitigation mechanism, but are part of a broader association between spice, health, and poverty." It answers

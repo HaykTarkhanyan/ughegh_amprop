@@ -611,3 +611,6 @@ datetime,model,voice,chars,tokens_in,tokens_audio,audio_s,usd_est,out
 2026-12-10T23:41:01,gemini-3.8-flash-tts,Sadaltager,442,241,694,27.8,0.00637,tricks.wav
 2026-12-10T23:41:04,gemini-3.8-flash-tts,Sadaltager,122,72,193,7.7,0.00177,survey.wav
 2026-12-10T23:42:06,gemini-3.8-flash-tts,Sadaltager,161,96,284,11.4,0.00260,closing.wav
+2026-12-11T00:25:06,gemini-3.8-flash-tts,Sadaltager,173,102,328,13.1,0.00300,hook.wav
+2026-12-11T00:25:15,gemini-3.8-flash-tts,Sadaltager,304,172,539,21.6,0.00494,masochism.wav
+2026-12-11T00:25:26,gemini-3.8-flash-tts,Sadaltager,590,313,935,37.4,0.00857,doubt.wav

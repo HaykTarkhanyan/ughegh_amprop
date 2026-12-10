@@ -18,9 +18,9 @@ The doubt: it is not the whole story, since genes and the taste for intense sens
 
 <!-- script:start -->
 
-8 beats, 2,364 characters (2,392 with numbers spelled out): ~164 s of speech, ~2:46 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+8 beats, 2,417 characters (2,436 with numbers spelled out): ~167 s of speech, ~2:49 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length). **Over the 2:45 speech ceiling: cut a beat.**
 
-**1. hook.** Կծուն շատ էլի։ Այսպես շատերս ենք շաուրմա պատվիրում։ Բայց կծուն համ չէ։ Դա ցավ է։ Ու աշխարհում ավելի քան 2 միլիարդ մարդ սիրում են այդ ցավը։ Ինչո՞ւ ենք սիրում մի բան, որ ցավեցնում է։
+**1. hook.** Կծուն շատ էլի։ Այսպես ենք շաուրմա պատվիրում։ Բայց կծուն համ չէ։ Դա ցավ է։ Ու աշխարհում ավելի քան 2 միլիարդ մարդ սիրում են այդ ցավը։ Ինչո՞ւ ենք սիրում մի բան, որ ցավեցնում է։
 
 **2. receptor.** Պղպեղը կծու է դարձնում կապսաիցին կոչվող նյութը։ Բերանումդ կան նյարդեր, որոնք ահազանգում են այրվելու վտանգի մասին։ Նրանց ընկալիչները բացվում են, երբ տաքությունը հասնում է մոտ 43 աստիճանի։ Այդ ընկալիչը գտնելու համար Նոբելյան մրցանակ է տրվել։ Կապսաիցինը նույն ընկալիչները բացում է առանց տաքության, և ուղեղը ստանում է ազդանշան՝ «Այրվում է»։ Մարմինն արձագանքում է՝ քրտնում ես, աչքերդ արցունքոտվում են, բայց իրականում ոչինչ չի այրվում։
 
@@ -28,11 +28,11 @@ The doubt: it is not the whole story, since genes and the taste for intense sens
 
 **4. humans.** Մարդն էլ է կաթնասուն, և առաջին անգամ կծուն մեզ էլ տհաճ է։ Բայց մարդիկ սովորում են այն սիրել՝ քիչ-քիչ։ Մի փորձում առնետները ծնվելուց մինչև 11 ամիս ուտում էին միայն կծու կեր, բայց այդպես էլ չսիրեցին այն։ Կծուն սիրել սովորեցին միայն մարդկանց կողքին ապրող կենդանիներ, օրինակ՝ երկու ընտանի շիմպանզե։
 
-**5. masochism.** Ինչո՞ւ են մարդիկ սիրում այն, ինչից կենդանիները խուսափում են։ Ամենահայտնի բացատրությունը կոչվում է «անվնաս մազոխիզմ»։ Մարմինն ահազանգում է՝ վտանգ, իսկ ուղեղը գիտի, որ վտանգ չկա։ Ու հաճույքը հենց դրանում է՝ մարմինը խաբված է, իսկ դու ապահով ես։ Նույն կերպ ենք վայելում ամերիկյան ատրակցիոնները և սարսափ ֆիլմերը։
+**5. masochism.** Ինչո՞ւ ենք սիրում այդ ցավը։ Ամենահայտնի բացատրությունը կոչվում է «անվնաս մազոխիզմ»։ Ամերիկյան ատրակցիոնում մարմինն ահազանգում է՝ վտանգ, սիրտն արագ է խփում, բայց ուղեղը գիտի, որ վտանգ չկա։ Ստացվում է հուզմունք առանց վտանգի, և դա մեզ դուր է գալիս։ Կծուն նույնն է՝ բերանն «այրվում է», բայց ոչինչ չի այրվում։
 
 **6. evidence.** Կծու սիրողները ցավի հանդեպ անզգա չեն դառնում՝ նրանք զգում են այն ու սիրում։ Իսկ Մեքսիկայում և Միացյալ Նահանգներում հոգեբանները մարդկանց տալիս էին գնալով ավելի կծու կրեկերներ։ Շատերի ամենասիրելին այն էր, որ հենց տհաճից առաջ էր։
 
-**7. doubt.** Հաճախ են ասում նաև, որ շոգ երկրներում ուտելիքը համեմում են, որ չփչանա։ Բայց 33 հազար բաղադրատոմսի վերլուծությունը ցույց տվեց, որ համեմունքների օգտագործումը շոգից կախված չէ։ Իսկ արդյո՞ք անվնաս մազոխիզմն է ամբողջ պատասխանը։ Ոչ։ Երկվորյակների մի հետազոտությունում կծուն սիրելու տարբերությունների զգալի մասը բացատրվում էր գեներով։ Եվ նոր ու ուժեղ զգացողություններ որոնող մարդիկ կծուն ավելի շատ են սիրում։ Անվնաս մազոխիզմը բացատրում է, թե ինչու մարդը կարող է սիրել այս ցավը, իսկ թե ով կսիրի, կախված է նաև գեներից ու բնավորությունից։
+**7. doubt.** Հաճախ են ասում նաև, որ ցավի դեմ ուղեղն էնդորֆիններ է արտադրում՝ իր ցավազրկողը, ու դրանց հետևից ենք գնում։ Միգուցե դրանք էլ դեր ունեն, բայց դա դեռ չի հաջողվել լավ չափել, ու միայն դրանով չի բացատրվում՝ այլապես առնետներն էլ կսիրեին կծուն։ Իսկ արդյո՞ք անվնաս մազոխիզմն է ամբողջ պատասխանը։ Ոչ։ Երկվորյակների մի հետազոտությունում կծուն սիրելու տարբերությունների զգալի մասը բացատրվում էր գեներով։ Եվ նոր ու ուժեղ զգացողություններ որոնող մարդիկ կծուն ավելի շատ են սիրում։ Անվնաս մազոխիզմը բացատրում է, թե ինչու մարդը կարող է սիրել այս ցավը, իսկ թե ով կսիրի, կախված է նաև գեներից ու բնավորությունից։
 
 **8. closing.** Հաջորդ անգամ, երբ ասես՝ «Կծուն շատ էլի», իմացիր՝ պատվիրում ես կեղծ ահազանգ։ Պղպեղի զենքը, որ մարդը դարձրել է հաճույք։
 
@@ -176,3 +176,26 @@ cut: «և հատուկ ավելացնում են իրենց ճաշին» (hook),
   the source pill) and the bird's heat clause. Timeline 166.9 s, composition about 2:51.
 - **Voice check:** the transcription heard every word; in the hook it heard «Այսպես» as the spoken «Էսպես», and
   «Կծուն սիրել» as «Կծու սիրել» (humans): check by ear.
+
+## Hayk's review of draft v2 (2026-12-11) and what v3 does
+
+- **Flames on the customer** ("u left this flame thingies from older verion on top of the new hook"): gone (F1). He
+  now orders with a normal face and goes red and sweats on «ցավ»; the yellow jolts stay. The close-up's fire breath
+  (the v1 picture) stays.
+- **Title «այն ցավ է», not «այլ ցավ»:** done (screen field and frame 0).
+- **Benign masochism was still unclear** (M1): explained through the roller coaster: «Ամերիկյան ատրակցիոնում մարմինն
+  ահազանգում է՝ վտանգ, սիրտն արագ է խփում, բայց ուղեղը գիտի, որ վտանգ չկա։ Ստացվում է հուզմունք առանց վտանգի, և դա
+  մեզ դուր է գալիս։ Կծուն նույնն է՝ բերանն «այրվում է», բայց ոչինչ չի այրվում։»; the opener is now «Ինչո՞ւ ենք սիրում
+  այդ ցավը։». Picture: the coaster drops, a siren and a pounding heart («մարմին՝ վտանգ»), the calm brain («ուղեղ՝ վտանգ
+  չկա»), the chip «հուզմունք առանց վտանգի»; then the chili eater and the stamp «կեղծ ահազանգ».
+- **The endorphin theory** (E1, "i heard a theory ... chemicals the brain produces to fight the pain"): replaces the
+  food-preservation myth-check in `doubt` (that one goes to the description; SF7 is moot): «Հաճախ են ասում նաև, որ ցավի
+  դեմ ուղեղն էնդորֆիններ է արտադրում՝ իր ցավազրկողը, ու դրանց հետևից ենք գնում։ Միգուցե դրանք էլ դեր ունեն, բայց դա
+  դեռ չի հաջողվել լավ չափել, ու միայն դրանով չի բացատրվում՝ այլապես առնետներն էլ կսիրեին կծուն։» (FACTS claim 19;
+  «դա չի չափվել» of the approved draft became «դա դեռ չի հաջողվել լավ չափել», closer to Rozin's words).
+- **Sound effects:** Hayk: the louder level is fine, keep it, ask again later (DEFERRED_TODO).
+- **Length:** measured 2:53 (timeline 168.5 s); four small trims kept it there: the masochism opener, «իրականում» once
+  (it stays in `receptor`), «սեփական» and «մենք» in the endorphin line, «շատերս» in the hook.
+- **Not run:** the Gemini transcription check of the re-voiced clips (Hayk parked the Gemini steps; DEFERRED_TODO), so
+  «էնդորֆիններ» and the other new words are unchecked by machine: listen to the masochism and doubt beats.
+

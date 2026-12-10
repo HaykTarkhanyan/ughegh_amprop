@@ -2,6 +2,11 @@
 
 Topics cut from current work so they do not get lost. Newest at the top.
 
+## Louder sound effects, ask again later (Hayk, 2026-12-11: "the sound effect sound is okay i think, we can keep this volume but ask me again later as well i may change my mind")
+- spicy_food plays every cue at twice the shared gain of `render/src/series/sfx.tsx` (+6 dB, per cue in the scene). Ask
+  Hayk again, after he has heard it in the final, whether to keep it and whether it becomes the default for all Shorts
+  (question SF6 of the spicy_food plan).
+
 ## Gemini checks in the Shorts pipeline, parked 2026-12-11 (Hayk: "ask me about gemini step later, ill decide on it later")
 - Ask Hayk whether the two paid Gemini checks stay in the pipeline, and if so when they run: the first-viewer review
   (`tools/gemini_review.py`, about $0.02 a draft, README step 6) and the transcription check
