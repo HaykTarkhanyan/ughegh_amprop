@@ -226,7 +226,8 @@ export const SubscribeEnd: React.FC<{ from: number }> = ({ from }) => {
           })}
         </svg>
       ) : null}
-      <Img src={staticFile("brand/mascot.png")} style={{ position: "absolute", left: mx, top: my, width: 300, transform: `rotate(${lerp(-4, 16, Math.max(lean1, lean2)) + wave}deg)`, transformOrigin: "50% 90%" }} />
+      {/* on a dark look (chalk) the mascot's dark lines and legs vanish into the board: a light sticker edge around it */}
+      <Img src={staticFile("brand/mascot.png")} style={{ position: "absolute", left: mx, top: my, width: 300, transform: `rotate(${lerp(-4, 16, Math.max(lean1, lean2)) + wave}deg)`, transformOrigin: "50% 90%", filter: L.sticker ? [[4, 0], [-4, 0], [0, 4], [0, -4]].map(([x, y]) => `drop-shadow(${x}px ${y}px 0 ${L.sticker})`).join(" ") : undefined }} />
     </AbsoluteFill>
   );
 };

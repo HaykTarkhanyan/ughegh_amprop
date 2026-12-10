@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 60. The next new Manim Short is drawn on chalk; on chalk, people keep the paper colours and the end card's mascot gets a light edge
+
+- **Date / status:** 2026-12-10, active (follows #59)
+- **Decision:** The next new Manim Short after spicy_food is drawn on the `chalk` background from the start (`new_scene.py <short> --bg chalk`) and judged in its draft review. On a dark board `characters.py` draws people in the paper look's colours (`paper.PAPER_PALETTE`: dark lines, eyes, brows and default hair, light shirts), so they read as the same characters stuck onto the board; diagrams, text and props take the chalk colours. In Remotion the chalk look gains `sticker` (a chalk-white edge drawn around the end card's mascot image with four CSS drop-shadows) and a lighter `faint` (#8A9A93) for the subscribed button's border.
+- **Why:** Hayk on the chalk test: "chalk is nice but some staff looks weird for example the outro has bad contrast and also the guy in the ariplane became weird ebcause of which color", then Q4 "Use it on the next Short". The mascot is a PNG with dark outlines and thin dark legs that vanished on #2E3D38; with the people in chalk colours their eyes and hair turned white. Checked after the fix: five Remotion stills of the chalk end card (pop-up, press, subscribed, hop, like) and a Manim still of the plane passenger; flat stays pixel-identical (0 pixels differ on the morning's noise_cancelling frame).
+- **Alternatives rejected:** a second mascot image drawn for dark boards (another asset to keep in step); people in full chalk colours (Hayk: weird); a dark panel behind the end card (hides the picture under it).
+- **What would change this:** the chalk Short's draft review; scene colours a Short derives from `INK` (e.g. noise_cancelling's hair mix) look wrong on chalk, so a chalk scene picks those from `PAPER_PALETTE` or its own.
+
 ## 59. More papers for the Manim Shorts (#F8EAD3, six creative ones) and a chalkboard test with its own palette and caption look
 
 - **Date / status:** 2026-12-10, active as options (no Short uses them yet; extends #57)

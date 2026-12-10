@@ -69,6 +69,10 @@ from backgrounds import preset as _bg_preset, render as _bg_render  # noqa: E402
 
 BACKGROUND = os.environ.get("SHORTS_BG", "flat")
 _BG_PRESET = _bg_preset(BACKGROUND)
+# the paper look's own colours, kept whatever the preset changes (characters.py draws people in them on a dark board)
+PAPER_PALETTE = dict(INK=INK, DIM=DIM, FAINT=FAINT, PANEL=PANEL, TEAL=TEAL, PINK=PINK, MINT=MINT, YELLOW=YELLOW,
+                     HEAD=HEAD, SKIN=SKIN)
+BG_DARK = sum(int(_BG_PRESET.base[i:i + 2], 16) for i in (1, 3, 5)) / 3 < 110  # a dark board such as chalk
 BG_PICTURE = BACKGROUND != "flat"  # True: the camera draws the preset's picture behind everything
 if BG_PICTURE:
     BG = _BG_PRESET.base

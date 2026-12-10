@@ -34,6 +34,14 @@ from manim import (DOWN, LEFT, ORIGIN, RIGHT, UP, Circle, CapStyleType, Ellipse,
                    VGroup, VMobject, UpdateFromAlphaFunc, interpolate_color, rate_functions)
 
 from paper import DIM, FAINT, HEAD, INK, MINT, PANEL, PINK, SKIN, YELLOW, px, sw
+from paper import BG_DARK, PAPER_PALETTE
+
+if BG_DARK:
+    # On a dark board (backgrounds.py chalk) people keep the paper look's colours: dark lines, eyes, brows and hair,
+    # light shirts, so they read as the same characters stuck onto the board. Hayk on the chalk test, 2026-12-10: "the
+    # guy in the airplane became weird". Must stay above every def: default arguments read these names.
+    DIM, FAINT, HEAD, INK, MINT, PANEL, PINK, SKIN, YELLOW = (PAPER_PALETTE[k] for k in (
+        "DIM", "FAINT", "HEAD", "INK", "MINT", "PANEL", "PINK", "SKIN", "YELLOW"))
 
 # ---------------------------------------------------------------- poses and faces
 # Angles in radians. Arms and legs: measured from pointing straight down, positive = away from the body (outward);

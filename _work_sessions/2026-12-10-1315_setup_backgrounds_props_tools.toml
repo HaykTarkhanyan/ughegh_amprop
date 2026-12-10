@@ -18,6 +18,7 @@ done = [
   "tests/test_manim_tools.py: 9 offline tests; the suite runs 45 tests OK",
   "Comparison page render/out/bg_options/bg_options.html: noise_cancelling precision, kids_tv study, simpson crowd, each on all 12 papers with a caption mock (36 stills, about 10 min of renders in two runs; opened with html-review)",
   "Hayk's answers (Q1: 'lets try this #F8EAD3 and also try adding some more creaing staff as well'; Q2: 'Build a chalkboard test'): presets warm and parchment (#F8EAD3), six creative decors (doodles, confetti, halftone, sunburst, scrapbook, blobs), and chalk: a whole palette swap plus a Remotion look (scene -> build/manim_sfx.json -> publish.py -> data/manim_looks.json -> ManimShort.tsx); ManimShort gained optional look/video props; looks.ts gained chalk; tsc clean; DECISIONS #59",
+  "Hayk on the chalk test: 'chalk is nice but ... the outro has bad contrast and ... the guy in the airplane became weird'; Q4 'Use it on the next Short'. Fixed: people keep the paper colours on a dark board (characters.py, PAPER_PALETTE), the end card's mascot gets a chalk-white sticker edge and the subscribed button a lighter border (looks.ts sticker, kit.tsx); checked with five Remotion end-card stills and a Manim still of the passenger; flat still pixel-identical; DECISIONS #60 (next new Short drawn on chalk)",
   "Docs: manim/README.md, AUTHORING.md, non_essential/README.md, CONVENTIONS 'Manim scenes', DECISIONS #57, learning 1435 (Python text I/O and CRLF), project skill ughegh-short",
 ]
 pending = [
@@ -26,6 +27,7 @@ pending = [
   "The older scenes keep their own pill/hilite/source copies (published videos; not refactored on purpose)",
 ]
 next = [
+  "The next new Short after spicy_food: new_scene.py <short> --bg chalk (DECISIONS #60); pick hair and other INK-mixed colours from PAPER_PALETTE",
   "Use new_scene.py, register.py and beat_sheet.py on the next Short; promote props to props.py when a second Short needs one",
   "If Hayk picks a background: fix it in that Short's scene file; check one uploaded Short at full size for compression blotches",
 ]

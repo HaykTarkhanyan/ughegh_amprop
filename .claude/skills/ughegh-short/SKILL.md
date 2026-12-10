@@ -52,6 +52,9 @@ Details: `03_shorts/README.md` (script rules, steps), `manim/README.md` + `manim
 
 ## Backgrounds
 
+**The next new Short after spicy_food is drawn on chalk** (Hayk, 2026-12-10, DECISIONS #60): start it with
+`new_scene.py <short> --bg chalk`; Remotion picks the chalk caption look by itself once `publish.py` has run.
+
 Default `flat` (plain cream, every published Short). Presets in `manim/backgrounds.py`: paper, dots, grid, notebook,
 lined, wash, kraft, cool, mint, warm, parchment, dusk, sky, doodles, confetti, halftone, sunburst, scrapbook,
 blobs, and the dark chalk (test; its own palette and caption look). Preview: `SHORTS_BG=<preset>` on any render; compare on real frames with

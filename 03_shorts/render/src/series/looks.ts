@@ -28,6 +28,7 @@ export type Look = {
   rough: boolean; // hand-drawn: wobbly lines that "boil" a few times a second
   brush?: string; // brush-stroke colour behind titles (paper look)
   labelShadow: string; // text-shadow for labels on this background
+  sticker?: string; // a light edge around the end card's mascot image, for dark looks where its dark lines vanish
   cap: { style: CapStyle; ink: string; hi: string; hiInk: string; shadow: string; stroke?: string; dimFuture?: number };
 };
 
@@ -51,7 +52,7 @@ export const LOOKS: Record<string, Look> = {
   // a gold highlighter swipe (the board's YELLOW), the end card in the board's colours.
   chalk: {
     id: "chalk", bg: "#2E3D38",
-    ink: "#F3F1E7", dim: "#AEB9B3", faint: "#55665F", panel: "#3A4A44", panelLine: "#F3F1E7",
+    ink: "#F3F1E7", dim: "#AEB9B3", faint: "#8A9A93", panel: "#3A4A44", panelLine: "#F3F1E7", sticker: "#F3F1E7",
     air: "#5BCDBB", bone: "#E0558A", hot: "#FF8DB4", onHot: "#2E3D38", head: "#C4EBDD", headLine: "#F3F1E7", skin: "#F7CBA6",
     lineW: 6, rough: true, brush: "#3F7D6C", labelShadow: "none",
     cap: { style: "marker", ink: "#F3F1E7", hi: "#B8891E", hiInk: "#F3F1E7", shadow: "0 2px 6px rgba(0,0,0,0.35)" },

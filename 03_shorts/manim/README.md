@@ -59,7 +59,8 @@ everything that imports those names follows. KitScene's cut sheets and guard are
 preset should hide things with `sheet()` / `sheet_box()` or z-order, not with BG-filled shapes (those show as flat
 patches on dots and lines). The light presets keep the dark ink, so captions and the end card need no change. The dark
 `chalk` preset swaps the whole palette and names a Remotion look: the scene writes it into its cue file, `publish.py`
-into `render/src/data/manim_looks.json`, and `ManimShort.tsx` draws chalk-white captions with a gold swipe. To try a
+into `render/src/data/manim_looks.json`, and `ManimShort.tsx` draws chalk-white captions with a gold swipe; people
+keep the paper colours on chalk (`characters.py`) and the end card's mascot gets a light sticker edge (DECISIONS #60). To try a
 paper under real captions without replacing a Short's picture: render a stretch with `SHORTS_BG=...`, copy it to
 `render/public/bg_tests/`, and pass `--props='{"short":"<short>","look":"chalk","video":"bg_tests/<file>.mp4"}'` to
 `npx remotion still` / `render`.

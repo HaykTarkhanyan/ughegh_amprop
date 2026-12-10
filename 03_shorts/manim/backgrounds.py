@@ -19,7 +19,8 @@ The render box gets SHORTS_* variables (remote/remote_render.py), so a command-l
 Dark presets (chalk, a test since 2026-12-10) replace the whole palette (INK turns chalk white, PANEL dark, YELLOW a
 gold that white text reads on) and name a Remotion look (`look`): the scene writes it into build/manim_sfx.json,
 manim/publish.py into render/src/data/manim_looks.json, and ManimShort.tsx draws the captions and end card in it.
-Characters keep their skin, but their ink lines and eyes turn light: check people on a dark board.
+On a dark board characters.py draws people in the paper colours (paper.PAPER_PALETTE: dark lines, eyes and hair),
+and the Remotion chalk look puts a light sticker edge around the end card's mascot (DECISIONS #60).
 
 Rules every preset keeps, so any existing scene works on any light preset:
   - Lines, dots and washes are calmer in the caption band (40% from y 1186 down, a smooth ramp from y 1090), and
