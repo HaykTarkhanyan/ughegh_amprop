@@ -27,6 +27,7 @@ pending = [
   "The older scenes keep their own pill/hilite/source copies (published videos; not refactored on purpose)",
 ]
 next = [
+  "11 Dec: discuss the sprinter reference (03_shorts/_reference_sprinter_drafting/ANALYSIS.md, kachayt task bb61e675 on Fri 11 Dec): Q5 full-frame layout, Q6 what to build (world + rewind helper, effects kit, never-still camera, shadow captions), Q7 drawing style, Q8 where to prove it",
   "The next new Short after spicy_food: new_scene.py <short> --bg chalk (DECISIONS #60); pick hair and other INK-mixed colours from PAPER_PALETTE",
   "Use new_scene.py, register.py and beat_sheet.py on the next Short; promote props to props.py when a second Short needs one",
   "If Hayk picks a background: fix it in that Short's scene file; check one uploaded Short at full size for compression blotches",
