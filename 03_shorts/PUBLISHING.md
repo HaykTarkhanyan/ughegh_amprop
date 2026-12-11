@@ -371,7 +371,8 @@ scheduling"). One slot, four platforms, three ways:
    also cannot schedule Instagram. In Business Suite: Create reel, the hand-off file, the caption (TikTok's
    `caption.txt`), **Facebook and Instagram both ticked**, Schedule. If the composer offers no AI label, add it once
    the Reel is live: facebook.com > the reel > ... > Edit reel > "Add AI label". (On spicy_food a session first
-   scheduled Facebook through the API by mistake; the copy was deleted unpublished.)
+   scheduled Facebook through the API by mistake; the copy was deleted unpublished. Business Suite's reel composer showed no AI-label
+   toggle on 2026-12-11, so the label is added after the Reel is live.)
 3. **TikTok (by hand in TikTok Studio):** `python tools/publish.py tiktok <short>` makes the hand-off folder; upload,
    paste `caption.txt`, AI-generated content ON, Schedule (up to 10 days ahead).
 

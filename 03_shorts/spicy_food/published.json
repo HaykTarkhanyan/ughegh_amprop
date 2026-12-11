@@ -7,6 +7,28 @@
     "at": "2026-12-11T02:01:12.740878+01:00"
   },
   "notes": [
-    "2026-12-11 02:10: a Facebook copy scheduled through the API (/videos, id 1705269691104964) was deleted unpublished on Hayk's F2: Facebook is posted by hand as a Reel with the AI label (PUBLISHING.md); this one went the /videos route as a regular video without the label."
-  ]
+    "2026-12-11 02:10: a Facebook copy scheduled through the API (/videos, id 1705269691104964) was deleted unpublished on Hayk's F2: Facebook is posted by hand as a Reel with the AI label (PUBLISHING.md); this one went the /videos route as a regular video without the label.",
+    "2026-12-11: Business Suite's reel composer offered no AI-label toggle; add it once the Facebook reel is live (Edit reel > Add AI label) and check Instagram's. TikTok has 'AI-generated content' on."
+  ],
+  "facebook": {
+    "scheduled": "2026-12-11T13:00+04:00",
+    "via": "hand, Meta Business Suite Create reel (with Instagram)",
+    "url": null,
+    "ai_label": false,
+    "at": "2026-12-11T02:20+01:00"
+  },
+  "instagram": {
+    "scheduled": "2026-12-11T13:00+04:00",
+    "via": "hand, Meta Business Suite Create reel (with Facebook)",
+    "url": null,
+    "ai_label": false,
+    "at": "2026-12-11T02:20+01:00"
+  },
+  "tiktok": {
+    "scheduled": "2026-12-11T13:00+04:00",
+    "via": "hand, TikTok Studio",
+    "url": null,
+    "ai_label": true,
+    "at": "2026-12-11T02:20+01:00"
+  }
 }
