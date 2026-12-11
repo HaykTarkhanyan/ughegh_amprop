@@ -360,7 +360,7 @@ tested on 2026-12-04 (DECISIONS #30, option C).
 ## Scheduling a Short (first done 2026-12-11, spicy_food)
 
 Hayk wanted the first scheduled release to teach the process ("lets schedule - so we also lern the process behind
-scheduling"). One slot, four platforms, each its own way:
+scheduling"). One slot, four platforms, three ways:
 
 1. **YouTube (API):** `python tools/publish.py post <short> --platforms youtube --schedule 2026-12-11T13:00+04:00 --yes`.
    The video uploads now as `private` with `status.publishAt`; YouTube makes it public by itself at that moment. Until
@@ -372,8 +372,7 @@ scheduling"). One slot, four platforms, each its own way:
    `caption.txt`), **Facebook and Instagram both ticked**, Schedule. If the composer offers no AI label, add it once
    the Reel is live: facebook.com > the reel > ... > Edit reel > "Add AI label". (On spicy_food a session first
    scheduled Facebook through the API by mistake; the copy was deleted unpublished.)
-3. (step merged into 2)
-4. **TikTok (by hand in TikTok Studio):** `python tools/publish.py tiktok <short>` makes the hand-off folder; upload,
+3. **TikTok (by hand in TikTok Studio):** `python tools/publish.py tiktok <short>` makes the hand-off folder; upload,
    paste `caption.txt`, AI-generated content ON, Schedule (up to 10 days ahead).
 
 Times: `--schedule` needs the zone; the series' slots are in Yerevan time (+04:00). Business Suite and TikTok Studio
