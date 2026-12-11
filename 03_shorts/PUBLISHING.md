@@ -357,6 +357,28 @@ tested on 2026-12-04 (DECISIONS #30, option C).
   https://buffer.com/resources/best-time-to-post-on-youtube/ , https://buffer.com/resources/best-time-to-post-social-media/ ,
   https://doi.org/10.1108/intr-02-2022-0121 , https://doi.org/10.15847/obsobs15420211856
 
+## Scheduling a Short (first done 2026-12-11, spicy_food)
+
+Hayk wanted the first scheduled release to teach the process ("lets schedule - so we also lern the process behind
+scheduling"). One slot, four platforms, each its own way:
+
+1. **YouTube (API):** `python tools/publish.py post <short> --platforms youtube --schedule 2026-12-11T13:00+04:00 --yes`.
+   The video uploads now as `private` with `status.publishAt`; YouTube makes it public by itself at that moment. Until
+   then it shows in YouTube Studio as "Scheduled"; change or cancel the time there.
+2. **Facebook (API):** the same command with `--platforms facebook`. A Short over 90 s goes the `/videos` route with
+   `published=false` and `scheduled_publish_time` (10 minutes to 6 months ahead; Reels 29 days). It appears in Meta
+   Business Suite's planner, where it can be moved or deleted. The API has no AI-label field: add it there by hand if
+   Meta offers one.
+3. **Instagram (by hand in Meta Business Suite):** the Graph API cannot schedule Instagram posts. In Business Suite:
+   Create reel, the hand-off file, the caption (same text as TikTok's `caption.txt`), **only Instagram ticked**
+   (Facebook is already scheduled), Schedule at the same time.
+4. **TikTok (by hand in TikTok Studio):** `python tools/publish.py tiktok <short>` makes the hand-off folder; upload,
+   paste `caption.txt`, AI-generated content ON, Schedule (up to 10 days ahead).
+
+Times: `--schedule` needs the zone; the series' slots are in Yerevan time (+04:00). Business Suite and TikTok Studio
+show the browser's local time, so convert (13:00 Yerevan = 10:00 in Munich in winter). After the posts are live, put the
+Instagram and TikTok links into `<short>/published.json` (`python tools/publish.py record <short> <platform> <url>`).
+
 ## Analytics: how the videos are doing (tools/analytics_report.py, 2026-12-06)
 
 Hayk: "check analytics of the videos on the 4 platforms ... create a template page which ull use to answer to this

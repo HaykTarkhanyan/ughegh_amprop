@@ -1,0 +1,16 @@
+{
+  "youtube": {
+    "id": "iID9GWs3ZII",
+    "url": "https://www.youtube.com/watch?v=iID9GWs3ZII",
+    "privacy": "private",
+    "publish_at": "2026-12-11T09:00:00Z",
+    "at": "2026-12-11T02:01:12.740878+01:00"
+  },
+  "facebook": {
+    "id": "1705269691104964",
+    "route": "videos",
+    "url": "https://www.facebook.com/1558681767321520/videos/1705269691104964",
+    "scheduled": 1796979600,
+    "at": "2026-12-11T02:01:38.343672+01:00"
+  }
+}
