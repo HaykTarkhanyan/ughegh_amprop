@@ -1,0 +1,29 @@
+title = "Spicy food Short: drafts v3 and v4 from Hayk's reviews, final on GCP, publishing texts drafted"
+date = "2026-12-11"
+time = "00:20"
+areas = ["03_shorts/spicy_food", "03_shorts/manim/scenes", "03_shorts/plan_board.json", "DEFERRED_TODO.md", "GCP trial project"]
+
+done = [
+  "Gemini checks parked in DEFERRED_TODO (Hayk: 'ask me about gemini step later'); none run since, and none without asking",
+  "v2 review: flames on the customer removed (F1), title «այն ցավ է», benign masochism rewritten around the roller coaster (M1), the endorphin theory replaces the food-preservation myth-check in the doubt beat (E1; FACTS claim 19: Rozin in WHYY 2016, Lee et al. 2012 rats), louder sound kept for now; four small trims kept it at 2:53 (measured, timeline 168.5 s)",
+  "v3 review: the customer orders with empty hands and gets the wrap after the order; sound effects at half of v3 (= the shared default); channel logo on the shirts",
+  "v4 review: the drawn mascot and text replaced by the channel's real logo (assets/brand/profile_logo.png cut off its background; an ImageMobject that follows each person's chest, added and removed with the person); eyes for the coaster riders; Hayk: 'the rest is okay do high quality render': approved with episodes.py --approve",
+  "Final on GCP: rbox-spicy-1211 (Manim 1080x1920 in 186 s on the box), spicyfinal-1211 (Remotion in 448 s at concurrency 12); MD5 checked for code, narration, picture and the download; both VMs deleted, instances and disks lists empty; final 1080x1920, 30 fps, 172.7 s, -14.1 LUFS",
+  "publish.json drafted (title «Կծուն համ չէ, այն ցավ է», caption, hashtags, 7 sources, notes incl. the spoilage study), lint clean; final review page opened",
+  "Coordinated with the glasses Short session (render box, VMs, shared files); one push of mine carried its finished commit, which it confirmed was fine",
+]
+pending = [
+  "Hayk's OK on the publishing texts, then publishing when he says (YouTube via tools/publish.py, Facebook by hand, Instagram and TikTok by Hayk with the hand-off)",
+  "Ask again later about the sound-effect level (DEFERRED_TODO) and the Gemini steps (DEFERRED_TODO)",
+  "SF8 (the channel logo on shirts in all Shorts) was not asked again after the switch to the real logo",
+]
+next = ["Publishing texts OK", "Publish spicy_food when Hayk says"]
+files = [
+  "03_shorts/spicy_food/beats.hy.json, PLAN.md, FACTS.md, publish.json, assets/channel_logo_shirt.png, assets/yerevan_shawarma_logo*.png",
+  "03_shorts/manim/scenes/spicy_food.py",
+  "03_shorts/render/src/data/spicy_food.json, manim_sfx.json",
+  "03_shorts/plan_board.json, episodes.json",
+  "DEFERRED_TODO.md",
+]
+commits = ["b13658d (v3)", "b7b27f7 (v4)", "287845e (real logo, eyes, approval)", "a397fae (final, publish.json)", "this log"]
+notes = "Spend: Gemini TTS about $0.016 (v3); GCP about 16 VM-minutes of c2d-highcpu-16, about $0.18 of the trial credit. The final MP4 (23.7 MB) is git-ignored, in render/out/final/ and gs://ughegh-render-313180/final_spicy_1211/. The Remotion VM was still RUNNING about a minute after 'all done', so it was deleted by hand (as the gcp-compute rule says)."
