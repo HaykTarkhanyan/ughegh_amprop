@@ -13,6 +13,7 @@ collected here once. Answers become rows in the table; the open list shrinks.
 | U5 | The zero-knowledge Short opens with Hayk's own colloquial chat line «Աղջի՜, բա իմացա՞ր Վարդուշիկին ով ա պաղպաղակ ուտելու հրավիրել» and «Դու գիտես, որ դա Վազգենչիկն էր» (Hayk, 2026-12-04) | A friend's chat message in spoken Armenian: «ով ա» and the word order stay as written; not a slip to correct to «ով է» |
 | U6 | Noise-cancelling headphones are «աղմուկը չեզոքացնող ականջակալներ» (Hayk, NC1, 2026-12-09) | The name in the voice and on screen in `noise_cancelling`; no «ANC» tag |
 | U8 | The shawarma order in `spicy_food` is «Կծուն շատ էլի» (Hayk, SF1, 2026-12-10) | A customer's spoken line, colloquial on purpose (the local anchor); «էլի» stays. It replaced «Կծու լինի», which the TTS voice read as a question |
+| U9 | The bulls_cows closing is Hayk's own colloquial line, word for word: «Քո հերթն է։ Իմ փորձով ասեմ, որ դեռ որտեղ պատմել եմ էս խաղի մասին, մարդիկ սկսել են հավեսով խաղալ։ Դե քեզ տեսնեմ։» (Hayk, BC4, 2026-12-11) | «էս» and «դեռ որտեղ» stay; not to be made literary («այս», «որտեղ էլ»), which were the other two options |
 | U7 | «մարշրուտկա» stays in the voice for a Yerevan minibus (Hayk, NC2, 2026-12-09) | Colloquial on purpose (the local anchor of `noise_cancelling`); not «միկրոավտոբուս» or «երթուղային տաքսի» |
 
 ## Open questions (waiting for Hayk)

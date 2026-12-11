@@ -8,6 +8,44 @@ First draft, 2026-12-04. Script source: `beats.hy.json`. No voice or render made
 rules show exmaple i guess enough, maybe a bit context or interesting fact in the end and thats enough". Q5: a
 vertical Short, ~1:15-1:45. Q6: the name «Կովիկներ ու ցուլիկներ» (style guide A86).
 
+## v2 (Hayk's review of the v1 draft, 2026-12-11)
+
+Hayk's notes on `render/out/drafts/bulls_cows/BullsCows_v1_draft.mp4`, and how v2 takes them:
+
+- "start immedietly wit hsaying bulls and cows game is ... and show emojis": the hook opens with «"Կովիկներ ու
+  ցուլիկներ" խաղը թվեր գուշակելու խաղ է», the cow and ox emojis (OpenMoji 1F404, 1F402) on frame 0.
+- "0s not allowed duplicates not allowed" and "make the secret number 1509": BC1 asked, since 1509 has a 0; answer
+  "0 allowed anywhere (as in v1)". The rules beat keeps «Զրոն էլ կարելի է», the no-repeats card stays, and the
+  5040 secrets and Tanaka's 5,2 stay valid.
+- "turns change itn not like all one person then the other": BC3 "First to 4 bulls wins": «Գուշակում եք հերթով՝ մի
+  փորձ դու, մի փորձ ընկերդ։ Ով առաջինը 4 ցուլիկ ստանա ... նա էլ հաղթում է։»
+- "change look back to our paper style": BC2 "Redraw in Manim" (`manim/scenes/bulls_cows.py`, flat cream); the v1
+  Remotion composition is parked in `_parked_compositions/BullsCows.tsx`.
+- "around 0:50 make the hidden number bigger and the other also bigger and highlight both places where there are
+  matches": in beat `first` both numbers are 160 px cards, the matched places light up in both (teal and a straight
+  link for the bull, yellow and a curved link for the cow).
+- "pause around 01 10 was too long also say 4 tvanshan durs en galis": `second`'s pause is 2 s (was 4); `nothing`
+  says «4 թվանշան դուրս են գալիս».
+- "in the end pls mention the game wordle": a new beat `family` (Mastermind with colours, Wordle with letters: green
+  = bull, yellow = cow, but Wordle shows which letters).
+- The closing line in Hayk's words (BC4 "word for word"): «Քո հերթն է։ Իմ փորձով ասեմ, որ դեռ որտեղ պատմել եմ էս
+  խաղի մասին, մարդիկ սկսել են հավեսով խաղալ։ Դե քեզ տեսնեմ։» (ARMENIAN_DECISIONS U9).
+- "dont forget to add the outro": the subscribe end card comes from ManimShort (DECISIONS #39).
+- "on the right part there is the sidebar for like and so on": the scene centres its content at x 470 and keeps
+  everything that matters left of x 900 below y 760.
+
+The new example game (from `tools/non_essential/bulls_cows_example.py`'s rules, opening chosen so guess 2 scores
+nothing): secret 1509; 1253 → 1 bull 1 cow (720 left), 4678 → nothing (48 left: 4, 6, 7, 8 out, and since only 0 and
+9 were never tried, both are in), 0159 → 1 bull 3 cows (2 left), 1509 → 4 bulls. Four guesses: luckier than the best
+strategy's 5,2 on average. Wordle (Josh Wardle, 2021): green = right letter in the right spot, yellow = in the word
+but elsewhere (NYT's rules).
+
+Open for Hayk on the v2 review page:
+
+- **BC5:** the closing ends «Դե քեզ տեսնեմ»; you typed "de qez tenam": keep «տեսնեմ» or say the colloquial «տենամ»?
+- **BC6:** the right-rail shift (content centred at x 470, nothing that matters right of x 900 below y 760): a rule
+  for every Short from now on (AUTHORING.md), or only this one?
+
 ## The idea in one paragraph
 
 No intro: a friend has a secret number, guess it in as few tries as possible. The rules in three beats (4 different
@@ -51,26 +89,28 @@ best possible strategy needs about 5.2 guesses on average, and Mastermind grew o
 
 <!-- script:start -->
 
-10 beats, 1,388 characters (1,458 with numbers spelled out): ~98 s of speech, ~1:44 with pauses and the end tail, 4 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+11 beats, 1,675 characters (1,751 with numbers spelled out): ~118 s of speech, ~2:03 with pauses and the end tail, 2 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Ընկերդ թիվ է մտապահել։ Քո խնդիրը՝ գուշակել այն հնարավորինս քիչ փորձով։ Սա «Կովիկներ ու ցուլիկներ» խաղն է։
+**1. hook.** «Կովիկներ ու ցուլիկներ» խաղը թվեր գուշակելու խաղ է։ Խաղում են երկու հոգով՝ ամեն մեկը մի թիվ է մտապահում, ու պետք է մյուսի թիվը գուշակել հնարավորինս քիչ փորձով։
 
 **2. secret.** Թիվը քառանիշ է, և բոլոր թվանշանները տարբեր են։ Զրոն էլ կարելի է, նույնիսկ սկզբում։
 
 **3. score.** Դու ասում ես քո տարբերակը, ընկերդ պատասխանում է։ Ճիշտ թվանշանը ճիշտ տեղում՝ ցուլիկ է։ Ճիշտ թվանշանը սխալ տեղում՝ կովիկ։ Բայց ընկերդ ասում է միայն քանակը, ոչ թե որ թվանշաններն են։
 
-**4. win.** Խաղը շարունակվում է, մինչև բոլոր 4 թվանշանները ճիշտ տեղերում լինեն՝ 4 ցուլիկ։ Հետո դերերը փոխվում են, և հաղթում է նա, ով ավելի քիչ փորձով գուշակեց։
+**4. win.** Գուշակում եք հերթով՝ մի փորձ դու, մի փորձ ընկերդ։ Ով առաջինը 4 ցուլիկ ստանա, այսինքն՝ ամբողջ թիվը գուշակի, նա էլ հաղթում է։
 
-**5. first.** Ահա մի խաղ։ Գաղտնի թիվը՝ մեկ, զրո, երկու, երեք։ Մենք այն տեսնում ենք, գուշակողը՝ ոչ։ Առաջին փորձը՝ մեկ, երկու, երեք, չորս։ Մեկն իր տեղում է՝ 1 ցուլիկ։ Երկուսն ու երեքը կան, բայց ուրիշ տեղերում՝ 2 կովիկ։
+**5. first.** Ահա մի խաղ։ Գաղտնի թիվը՝ մեկ, հինգ, զրո, ինը։ Մենք այն տեսնում ենք, գուշակողը՝ ոչ։ Առաջին փորձը՝ մեկ, երկու, հինգ, երեք։ Մեկն իր տեղում է՝ 1 ցուլիկ։ Հինգը կա, բայց ուրիշ տեղում՝ 1 կովիկ։
 
-**6. second.** Երկրորդ փորձը՝ հինգ, վեց, յոթ, ութ։ Կանգնեցրու և հաշվիր՝ քանի՞ ցուլիկ, քանի՞ կովիկ։ *[pause 4 s]*
+**6. second.** Երկրորդ փորձը՝ չորս, վեց, յոթ, ութ։ Կանգնեցրու և հաշվիր՝ քանի՞ ցուլիկ, քանի՞ կովիկ։ *[pause 2 s]*
 
-**7. nothing.** Ո՛չ ցուլիկ կա, ո՛չ կովիկ։ Սա էլ է օգտակար՝ հինգից ութ թվանշանները դուրս են։ Իսկ առաջին փորձում 3 թվանշան կար, ուրեմն չորրորդը կա՛մ ինն է, կա՛մ զրո։
+**7. nothing.** Ո՛չ ցուլիկ կա, ո՛չ կովիկ։ Սա էլ է օգտակար՝ 4 թվանշան դուրս են գալիս։ Առաջին փորձից գիտենք, որ դրա թվանշաններից երկուսը կան գաղտնի թվում։ Իսկ չփորձված մնացել են միայն զրոն ու ինը, ուրեմն երկուսն էլ կան։
 
-**8. narrow.** Յուրաքանչյուր պատասխանից հետո հնարավոր թվերը քչանում են։ Սկզբում դրանք 5040 են, երկու փորձից հետո՝ 72, երրորդից հետո՝ 12, չորրորդից հետո՝ ընդամենը մեկը։ Հինգերորդ փորձը՝ 4 ցուլիկ։
+**8. narrow.** Յուրաքանչյուր պատասխանից հետո հնարավոր թվերը քչանում են։ Սկզբում դրանք 5040 են, առաջին փորձից հետո՝ 720, երկրորդից հետո՝ 48։ Երրորդ փորձը՝ զրո, մեկ, հինգ, ինը՝ 1 ցուլիկ, 3 կովիկ, ու մնում է ընդամենը 2 թիվ։ Չորրորդ փորձը՝ 4 ցուլիկ։
 
-**9. fact.** Մեր գուշակողին պետք եղավ 5 փորձ։ Իսկ լավագույն հնարավոր ռազմավարությամբ էլ միջինում պետք է մոտ 5,2 փորձ, և ապացուցված է, որ ավելի լավը չկա։ Այս հին խաղից է ծնվել նաև «Մաստերմայնդը»՝ թվանշանների փոխարեն գույներով։
+**9. fact.** Մեր գուշակողի բախտը բերեց՝ 4 փորձ։ Լավագույն հնարավոր ռազմավարությամբ միջինում պետք է մոտ 5,2 փորձ, և ապացուցված է, որ ավելի լավը չկա։
 
-**10. close.** Հիմա քո հերթն է՝ մի թիվ մտապահիր և խաղա ընկերոջդ հետ։
+**10. family.** Այս հին խաղից է ծնվել «Մաստերմայնդը»՝ թվանշանների փոխարեն գույներով։ Իսկ «Վորդլ» խաղում նման գաղափար է բառերով՝ կանաչը ցուլիկ է, դեղինը՝ կովիկ, միայն թե այնտեղ տեսնում ես, թե որ տառերն են։
+
+**11. close.** Քո հերթն է։ Իմ փորձով ասեմ, որ դեռ որտեղ պատմել եմ էս խաղի մասին, մարդիկ սկսել են հավեսով խաղալ։ Դե քեզ տեսնեմ։
 
 <!-- script:end -->

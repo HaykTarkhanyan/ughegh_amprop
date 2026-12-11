@@ -20,7 +20,6 @@ import { ES_FPS, ES_FRAMES, EnglishSpelling } from "./series/EnglishSpelling";
 import { CP_FPS, CP_FRAMES, CryptoPaint } from "./series/CryptoPaint";
 import { YAWN_FPS, YAWN_FRAMES, Yawning } from "./series/Yawning";
 import { WEEK_FPS, WEEK_FRAMES, WeekSeven } from "./series/WeekSeven";
-import { BC_FPS, BC_FRAMES, BullsCows } from "./series/BullsCows";
 import { DIMINISHING_RETURNS_FPS, DIMINISHING_RETURNS_FRAMES, DiminishingReturns } from "./series/DiminishingReturns";
 import { ANCHOR_FPS, ANCHOR_FRAMES, AnchoringWheel } from "./series/AnchoringWheel";
 import { ARENI_SHOE_FPS, ARENI_SHOE_FRAMES, AreniShoe } from "./series/AreniShoe";
@@ -57,7 +56,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Yawning" component={Yawning} durationInFrames={YAWN_FRAMES} fps={YAWN_FPS} width={1080} height={1920} defaultProps={{ look: "paper" }} />
     <Composition id="WeekSeven" component={WeekSeven} durationInFrames={WEEK_FRAMES} fps={WEEK_FPS} width={1080} height={1920} />
     <Composition id="Bayes" component={Bayes} durationInFrames={BAYES_FRAMES} fps={BAYES_FPS} width={1080} height={1920} defaultProps={{ look: "paper" }} />
-    <Composition id="BullsCows" component={BullsCows} durationInFrames={BC_FRAMES} fps={BC_FPS} width={1080} height={1920} />
     <Composition id="DiminishingReturns" component={DiminishingReturns} durationInFrames={DIMINISHING_RETURNS_FRAMES} fps={DIMINISHING_RETURNS_FPS} width={1080} height={1920} />
     <Composition id="AnchoringWheel" component={AnchoringWheel} durationInFrames={ANCHOR_FRAMES} fps={ANCHOR_FPS} width={1080} height={1920} />
     <Composition id="AreniShoe" component={AreniShoe} durationInFrames={ARENI_SHOE_FRAMES} fps={ARENI_SHOE_FPS} width={1080} height={1920} />
@@ -91,5 +89,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="NoiseCancelling" component={ManimShort} durationInFrames={MANIM_SHORTS.noise_cancelling.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "noise_cancelling" as const }} />
     <Composition id="SpicyFood" component={ManimShort} durationInFrames={MANIM_SHORTS.spicy_food.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "spicy_food" as const }} />
     <Composition id="GlassesLenses" component={ManimShort} durationInFrames={MANIM_SHORTS.glasses_lenses.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "glasses_lenses" as const }} />
+    <Composition id="BullsCows" component={ManimShort} durationInFrames={MANIM_SHORTS.bulls_cows.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "bulls_cows" as const }} />
   </>
 );

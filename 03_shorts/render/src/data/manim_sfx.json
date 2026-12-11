@@ -99,6 +99,64 @@
    "name": "ding"
   }
  ],
+ "bulls_cows": [
+  {
+   "t": 11.5,
+   "name": "thud"
+  },
+  {
+   "t": 21.4,
+   "name": "ding"
+  },
+  {
+   "t": 24.267,
+   "name": "ding"
+  },
+  {
+   "t": 36.767,
+   "name": "chime"
+  },
+  {
+   "t": 50.433,
+   "name": "ding"
+  },
+  {
+   "t": 53.367,
+   "name": "ding"
+  },
+  {
+   "t": 64.9,
+   "name": "thud"
+  },
+  {
+   "t": 68.033,
+   "name": "swish"
+  },
+  {
+   "t": 87.367,
+   "name": "pluck1"
+  },
+  {
+   "t": 89.767,
+   "name": "pluck2"
+  },
+  {
+   "t": 98.533,
+   "name": "pluck3"
+  },
+  {
+   "t": 100.6,
+   "name": "chime"
+  },
+  {
+   "t": 110.033,
+   "name": "thud"
+  },
+  {
+   "t": 113.633,
+   "name": "whoosh"
+  }
+ ],
  "dessert_room": [
   {
    "t": 5.49,

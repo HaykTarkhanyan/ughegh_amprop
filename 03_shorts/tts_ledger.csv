@@ -622,3 +622,12 @@ datetime,model,voice,chars,tokens_in,tokens_audio,audio_s,usd_est,out
 2026-12-11T00:39:32,gemini-3.8-flash-tts,Sadaltager,437,233,676,27.0,0.00620,tricks.wav
 2026-12-11T00:39:36,gemini-3.8-flash-tts,Sadaltager,120,69,211,8.4,0.00193,survey.wav
 2026-12-11T00:39:41,gemini-3.8-flash-tts,Sadaltager,147,86,290,11.6,0.00265,closing.wav
+2026-12-11T22:14:55,gemini-3.8-flash-tts,Sadaltager,159,90,213,8.5,0.00196,hook.wav
+2026-12-11T22:14:58,gemini-3.8-flash-tts,Sadaltager,123,76,221,8.8,0.00203,win.wav
+2026-12-11T22:15:07,gemini-3.8-flash-tts,Sadaltager,186,119,409,16.3,0.00374,first.wav
+2026-12-11T22:15:11,gemini-3.8-flash-tts,Sadaltager,83,57,213,8.5,0.00195,second.wav
+2026-12-11T22:15:18,gemini-3.8-flash-tts,Sadaltager,201,117,375,15.0,0.00343,nothing.wav
+2026-12-11T22:15:26,gemini-3.8-flash-tts,Sadaltager,230,142,548,21.9,0.00500,narrow.wav
+2026-12-11T22:15:32,gemini-3.8-flash-tts,Sadaltager,134,79,269,10.8,0.00246,fact.wav
+2026-12-11T22:15:38,gemini-3.8-flash-tts,Sadaltager,188,109,330,13.2,0.00302,family.wav
+2026-12-11T22:15:42,gemini-3.8-flash-tts,Sadaltager,111,66,198,7.9,0.00181,close.wav

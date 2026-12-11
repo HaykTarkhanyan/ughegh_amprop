@@ -1,64 +1,71 @@
 [
   {
     "key": "hook",
-    "text": "Ընկերդ թիվ է մտապահել։ Քո խնդիրը՝ գուշակել այն հնարավորինս քիչ փորձով։ Սա «Կովիկներ ու ցուլիկներ» խաղն է։",
+    "text": "«Կովիկներ ու ցուլիկներ» խաղը թվեր գուշակելու խաղ է։ Խաղում են երկու հոգով՝ ամեն մեկը մի թիվ է մտապահում, ու պետք է մյուսի թիվը գուշակել հնարավորինս քիչ փորձով։",
     "screen": "Կովիկներ ու ցուլիկներ",
-    "visual": "From frame 0, four face-down digit cards with a question mark on each. On the name, a cow icon and a bull icon (Twemoji 1f404 and 1f402) hop in on either side of the title."
+    "visual": "Frame 0: the title with a big cow emoji and a big ox emoji (OpenMoji 1F404, 1F402) on either side, four face-down digit cards under it. On «երկու հոգով» two players face each other, a thought bubble with a hidden 4-digit card over each."
   },
   {
     "key": "secret",
     "text": "Թիվը քառանիշ է, և բոլոր թվանշանները տարբեր են։ Զրոն էլ կարելի է, նույնիսկ սկզբում։",
     "screen": "4 տարբեր թվանշան",
-    "visual": "The cards flip to 4196 with an orange tick («Թիվը»), to 1123 with the repeated 1s marked red and a red cross («բոլոր»), then to 0827 with the leading 0 marked orange and a tick («Զրոն»)."
+    "visual": "The cards flip to 4196 with a tick («Թիվը»), to 1123 with the two 1s marked pink and a cross (no repeats, «բոլոր»), then to 0827 with the leading 0 marked and a tick («Զրոն»)."
   },
   {
     "key": "score",
     "text": "Դու ասում ես քո տարբերակը, ընկերդ պատասխանում է։ Ճիշտ թվանշանը ճիշտ տեղում՝ ցուլիկ է։ Ճիշտ թվանշանը սխալ տեղում՝ կովիկ։ Բայց ընկերդ ասում է միայն քանակը, ոչ թե որ թվանշաններն են։",
     "screen": "ճիշտ տեղում՝ ցուլիկ, սխալ տեղում՝ կովիկ",
-    "visual": "Secret 4196 (eye icon) above the guess 4712: the 4 gets the ox badge and «ճիշտ տեղում՝ ցուլիկ», the 1 the cow badge with a curved arrow to its true slot and «սխալ տեղում՝ կովիկ», 7 and 2 go grey. On «Բայց» the board dims and only the answer 1 ox, 1 cow stays, with «միայն քանակը»."
+    "visual": "Secret 4196 above the guess 4712, both big: the two 4s light up in teal with a straight link (same place) and the ox; the two 1s light up in yellow with a curved link (other place) and the cow; 7 and 2 go grey. On «Բայց» the digits hide and only the answer (1 ox, 1 cow) stays, «միայն քանակը»."
   },
   {
     "key": "win",
-    "text": "Խաղը շարունակվում է, մինչև բոլոր 4 թվանշանները ճիշտ տեղերում լինեն՝ 4 ցուլիկ։ Հետո դերերը փոխվում են, և հաղթում է նա, ով ավելի քիչ փորձով գուշակեց։",
+    "text": "Գուշակում եք հերթով՝ մի փորձ դու, մի փորձ ընկերդ։ Ով առաջինը 4 ցուլիկ ստանա, այսինքն՝ ամբողջ թիվը գուշակի, նա էլ հաղթում է։",
     "screen": "4 ցուլիկ՝ հաղթանակ",
-    "visual": "A row of four bull icons lights up. Then two player avatars swap seats; two small tallies (5 vs 7 guesses) and the lower one gets the orange crown."
+    "visual": "The two players again: a turn marker hops from one to the other on «մի փորձ դու, մի փորձ ընկերդ» (guess rows grow on both sides in turn). On «4 ցուլիկ» four ox emojis light up on one side and that player gets the crown."
   },
   {
     "key": "first",
-    "text": "Ահա մի խաղ։ Գաղտնի թիվը՝ մեկ, զրո, երկու, երեք։ Մենք այն տեսնում ենք, գուշակողը՝ ոչ։ Առաջին փորձը՝ մեկ, երկու, երեք, չորս։ Մեկն իր տեղում է՝ 1 ցուլիկ։ Երկուսն ու երեքը կան, բայց ուրիշ տեղերում՝ 2 կովիկ։",
-    "screen": "1234 → 1 ցուլիկ, 2 կովիկ",
-    "visual": "The secret 1023 sits in a corner card labelled with an eye (only the viewer sees it). The guess row 1234 appears under it; the 1 gets a bull badge, the 2 and the 3 get cow badges with curved arrows to their true slots, the 4 fades. The answer chips (1 bull, 2 cows) slide into the row's right end and stay for the rest of the game."
+    "text": "Ահա մի խաղ։ Գաղտնի թիվը՝ մեկ, հինգ, զրո, ինը։ Մենք այն տեսնում ենք, գուշակողը՝ ոչ։ Առաջին փորձը՝ մեկ, երկու, հինգ, երեք։ Մեկն իր տեղում է՝ 1 ցուլիկ։ Հինգը կա, բայց ուրիշ տեղում՝ 1 կովիկ։",
+    "screen": "1253 → 1 ցուլիկ, 1 կովիկ",
+    "visual": "The secret 1509 in a big card with an eye (only the viewer sees it), the guess 1253 under it at the same big size. On «Մեկն իր տեղում» both 1s light up teal with a straight link and the ox; on «Հինգը կա» both 5s light up yellow with a curved link and the cow. Then both shrink: the secret to the top, the guess into row 1 of the board with its answer chips."
   },
   {
     "key": "second",
-    "text": "Երկրորդ փորձը՝ հինգ, վեց, յոթ, ութ։ Կանգնեցրու և հաշվիր՝ քանի՞ ցուլիկ, քանի՞ կովիկ։",
-    "screen": "5678 → ?",
-    "visual": "Row 2 shows 5678 with an empty answer slot and a pulsing question mark; the secret card stays visible. Hold for the whole pause with no hint.",
-    "pause_after": 4
+    "text": "Երկրորդ փորձը՝ չորս, վեց, յոթ, ութ։ Կանգնեցրու և հաշվիր՝ քանի՞ ցուլիկ, քանի՞ կովիկ։",
+    "screen": "4678 → ?",
+    "visual": "Row 2 shows 4678 with an empty answer slot and a question mark; the secret stays visible. Short pause with no hint.",
+    "pause_after": 2
   },
   {
     "key": "nothing",
-    "text": "Ո՛չ ցուլիկ կա, ո՛չ կովիկ։ Սա էլ է օգտակար՝ հինգից ութ թվանշանները դուրս են։ Իսկ առաջին փորձում 3 թվանշան կար, ուրեմն չորրորդը կա՛մ ինն է, կա՛մ զրո։",
-    "screen": "5678 → 0, 0",
-    "visual": "Row 2 gets the chips 0 bulls, 0 cows. A digit strip 0-9 below the board: 5, 6, 7, 8 cross out. Then 1, 2, 3, 4 glow as 'three of these'; 9 and 0 get an orange 'one of these' bracket."
+    "text": "Ո՛չ ցուլիկ կա, ո՛չ կովիկ։ Սա էլ է օգտակար՝ 4 թվանշան դուրս են գալիս։ Առաջին փորձից գիտենք, որ դրա թվանշաններից երկուսը կան գաղտնի թվում։ Իսկ չփորձված մնացել են միայն զրոն ու ինը, ուրեմն երկուսն էլ կան։",
+    "screen": "4678 → 0, 0",
+    "visual": "Row 2 gets the chips 0 and 0. A digit strip 0-9: 4, 6, 7, 8 cross out (4 թվանշան). 1, 2, 3, 5 get a bracket 'two of these'; 0 and 9, never tried, light up and get ticks."
   },
   {
     "key": "narrow",
-    "text": "Յուրաքանչյուր պատասխանից հետո հնարավոր թվերը քչանում են։ Սկզբում դրանք 5040 են, երկու փորձից հետո՝ 72, երրորդից հետո՝ 12, չորրորդից հետո՝ ընդամենը մեկը։ Հինգերորդ փորձը՝ 4 ցուլիկ։",
-    "screen": "5040 → 72 → 12 → 1",
-    "visual": "A big counter beside the board: 5040, then 72 (after rows 1-2), then rows 3 and 4 appear (0124 → 1 bull 2 cows, 0213 → 1 bull 3 cows) and the counter drops to 12 and 1. Row 5, 1023, gets four bull badges; the secret card flips to match. All numbers from tools/non_essential/bulls_cows_example.py."
+    "text": "Յուրաքանչյուր պատասխանից հետո հնարավոր թվերը քչանում են։ Սկզբում դրանք 5040 են, առաջին փորձից հետո՝ 720, երկրորդից հետո՝ 48։ Երրորդ փորձը՝ զրո, մեկ, հինգ, ինը՝ 1 ցուլիկ, 3 կովիկ, ու մնում է ընդամենը 2 թիվ։ Չորրորդ փորձը՝ 4 ցուլիկ։",
+    "screen": "5040 → 720 → 48 → 2 → 1",
+    "visual": "A big counter: 5040, 720, 48 in step with the words; row 3 (0159 → 1 ox, 3 cows) and the counter drops to 2; row 4, 1509, gets four ox badges and the secret card flips to match. Numbers from tools/non_essential/bulls_cows_example.py (opening 1253, 4678)."
   },
   {
     "key": "fact",
-    "text": "Մեր գուշակողին պետք եղավ 5 փորձ։ Իսկ լավագույն հնարավոր ռազմավարությամբ էլ միջինում պետք է մոտ 5,2 փորձ, և ապացուցված է, որ ավելի լավը չկա։ Այս հին խաղից է ծնվել նաև «Մաստերմայնդը»՝ թվանշանների փոխարեն գույներով։",
+    "text": "Մեր գուշակողի բախտը բերեց՝ 4 փորձ։ Լավագույն հնարավոր ռազմավարությամբ միջինում պետք է մոտ 5,2 փորձ, և ապացուցված է, որ ավելի լավը չկա։",
     "screen": "լավագույն ռազմավարություն՝ միջինում 5,2 փորձ",
-    "screen_small": "Tanaka, 1996; Mastermind: Meirowitz, 1970",
-    "visual": "A bar: 'our game' 5 guesses next to 'best possible, average' 5.2 (orange). Then a Mastermind board photo (Wikimedia Commons, credit in assets/credits.json) slides in with coloured pegs replacing digits."
+    "screen_small": "Tanaka, 1996",
+    "visual": "Two bars: 'our game' 4 next to 'best possible, average' 5,2. «ավելի լավը չկա» stamps on the 5,2 bar."
+  },
+  {
+    "key": "family",
+    "text": "Այս հին խաղից է ծնվել «Մաստերմայնդը»՝ թվանշանների փոխարեն գույներով։ Իսկ «Վորդլ» խաղում նման գաղափար է բառերով՝ կանաչը ցուլիկ է, դեղինը՝ կովիկ, միայն թե այնտեղ տեսնում ես, թե որ տառերն են։",
+    "screen": "Mastermind, Wordle",
+    "screen_small": "Mastermind: Meirowitz, 1970; Wordle: Josh Wardle, 2021",
+    "visual": "A Mastermind board drawn with coloured pegs replacing the digits. Then a Wordle-style row of five letter tiles: one green with the ox, one yellow with the cow, the rest grey."
   },
   {
     "key": "close",
-    "text": "Հիմա քո հերթն է՝ մի թիվ մտապահիր և խաղա ընկերոջդ հետ։",
+    "text": "Քո հերթն է։ Իմ փորձով ասեմ, որ դեռ որտեղ պատմել եմ էս խաղի մասին, մարդիկ սկսել են հավեսով խաղալ։ Դե քեզ տեսնեմ։",
     "screen": "Քո հերթն է",
-    "visual": "Four fresh face-down cards with question marks, the cow and bull icons on either side; the screen line stays to the end."
+    "visual": "The title frame again: four fresh face-down cards, the cow and ox emojis on either side; the screen line stays to the end card."
   }
 ]

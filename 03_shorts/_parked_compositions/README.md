@@ -41,3 +41,4 @@ cancelled the scheduled run, Q42); waiting for his go.
 ## 2026-12-08: eight moved out (Hayk, Q31: voice them and render low-quality drafts)
 
 `AnchoringWheel.tsx`, `AreniShoe.tsx`, `Dmanisi.tsx`, `IkeaEffect.tsx`, `LeapYears.tsx`, `LuggageWheels.tsx`, `Mashtots.tsx`, `Regression.tsx` were voiced, timed and moved to `render/src/series/`, registered in `render/src/Root.tsx`. Their rows above are kept as the record of what was checked before voicing.
+| BullsCows.tsx | bulls_cows/ | the v1 draft (dark look, secret 1023), parked 2026-12-11 when v2 moved to a Manim picture (Hayk's v1 review); it reads the v1 timeline, which the v2 script replaced |

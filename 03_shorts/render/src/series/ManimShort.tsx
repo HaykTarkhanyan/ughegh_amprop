@@ -31,6 +31,7 @@ import KIDS_TV from "../data/kids_tv.json";
 import NOISE_CANCELLING from "../data/noise_cancelling.json";
 import SPICY_FOOD from "../data/spicy_food.json";
 import GLASSES_LENSES from "../data/glasses_lenses.json";
+import BULLS_COWS from "../data/bulls_cows.json";
 import MANIM_SFX from "../data/manim_sfx.json";
 import MANIM_LOOKS from "../data/manim_looks.json";
 import { loadTimeline } from "../zk/timeline";
@@ -73,6 +74,7 @@ export const MANIM_SHORTS = {
   noise_cancelling: make(NOISE_CANCELLING, "noise_cancelling"),
   spicy_food: make(SPICY_FOOD, "spicy_food"),
   glasses_lenses: make(GLASSES_LENSES, "glasses_lenses"),
+  bulls_cows: make(BULLS_COWS, "bulls_cows"),
 };
 export type ManimShortId = keyof typeof MANIM_SHORTS;
 
