@@ -365,13 +365,14 @@ scheduling"). One slot, four platforms, each its own way:
 1. **YouTube (API):** `python tools/publish.py post <short> --platforms youtube --schedule 2026-12-11T13:00+04:00 --yes`.
    The video uploads now as `private` with `status.publishAt`; YouTube makes it public by itself at that moment. Until
    then it shows in YouTube Studio as "Scheduled"; change or cancel the time there.
-2. **Facebook (API):** the same command with `--platforms facebook`. A Short over 90 s goes the `/videos` route with
-   `published=false` and `scheduled_publish_time` (10 minutes to 6 months ahead; Reels 29 days). It appears in Meta
-   Business Suite's planner, where it can be moved or deleted. The API has no AI-label field: add it there by hand if
-   Meta offers one.
-3. **Instagram (by hand in Meta Business Suite):** the Graph API cannot schedule Instagram posts. In Business Suite:
-   Create reel, the hand-off file, the caption (same text as TikTok's `caption.txt`), **only Instagram ticked**
-   (Facebook is already scheduled), Schedule at the same time.
+2. **Facebook and Instagram (by hand, one Create reel in Meta Business Suite):** Facebook Shorts go by hand as Reels
+   with the AI label (decided after the survivorship API Reel got 0 impressions; and the API's Reels endpoint takes
+   only 3-90 s, so longer Shorts would go the `/videos` route as regular videos without the label). The Graph API
+   also cannot schedule Instagram. In Business Suite: Create reel, the hand-off file, the caption (TikTok's
+   `caption.txt`), **Facebook and Instagram both ticked**, Schedule. If the composer offers no AI label, add it once
+   the Reel is live: facebook.com > the reel > ... > Edit reel > "Add AI label". (On spicy_food a session first
+   scheduled Facebook through the API by mistake; the copy was deleted unpublished.)
+3. (step merged into 2)
 4. **TikTok (by hand in TikTok Studio):** `python tools/publish.py tiktok <short>` makes the hand-off folder; upload,
    paste `caption.txt`, AI-generated content ON, Schedule (up to 10 days ahead).
 

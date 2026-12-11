@@ -6,11 +6,7 @@
     "publish_at": "2026-12-11T09:00:00Z",
     "at": "2026-12-11T02:01:12.740878+01:00"
   },
-  "facebook": {
-    "id": "1705269691104964",
-    "route": "videos",
-    "url": "https://www.facebook.com/1558681767321520/videos/1705269691104964",
-    "scheduled": 1796979600,
-    "at": "2026-12-11T02:01:38.343672+01:00"
-  }
+  "notes": [
+    "2026-12-11 02:10: a Facebook copy scheduled through the API (/videos, id 1705269691104964) was deleted unpublished on Hayk's F2: Facebook is posted by hand as a Reel with the AI label (PUBLISHING.md); this one went the /videos route as a regular video without the label."
+  ]
 }
