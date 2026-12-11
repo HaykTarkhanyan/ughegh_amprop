@@ -1,4 +1,4 @@
-title = "Idea count, spicy_food release check, AI labels, analytics with comments and followers"
+title = "Idea count, spicy_food release check, AI labels, analytics with comments and followers; bulls_cows v2-v5, final and texts; shirt logo default; moo"
 date = "2026-12-11"
 time = "02:17"
 session_id = "6e52a0bc-c8d1-4a2a-abc4-b7b50eb2f659"
@@ -26,3 +26,38 @@ files = [
 ]
 commits = ["ef6faa7", "b183e7f", "e9bcae6", "950ca12", "f32e8be", "9950e96", "b3a94e7", "this log"]
 notes = "Instagram was driven in Playwright for the AI label (about four loads of the reel and the Edit dialog twice), more than PUBLISHING.md's 'lightly' rule (one Reels-tab load per session); the Graph API still read the account normally at 19:18 and 21:54. No paid spend in this session."
+
+[[later]]
+when = "2026-12-11 22:00 - 2026-12-12 00:35"
+done = [
+  "Review pages opened for Hayk: six unreviewed Manim drafts (monty_hall v3, qwerty v4, blind_spot v3, london_bombs v3, gps_einstein v3, microwave v3) and four reviewed ones (yawning v4, decoy v6, bayes v4, own_voice v7); the video tracker started on port 8790",
+  "bulls_cows v1 review -> v2: BC1 0 allowed anywhere (secret 1509), BC2 redraw in Manim, BC3 first to 4 bulls wins with turns alternating, BC4 Hayk's closing line word for word (ARMENIAN_DECISIONS U9); script 11 beats with a new 'family' beat (Mastermind, Wordle: green = bull, yellow = cow, but Wordle shows which letters), lint 0 errors; example game searched for 1509 (1253 1B1C 720, 4678 0B0C 48 so 0 and 9 must be in, 0159 1B3C 2, 1509), pause 2 s, «4 թվանշան դուրս են գալիս»",
+  "Voice: 9 clips re-voiced ($0.025), transcription check ($0.0066, every number read right); timeline 133.7 s; Manim scene manim/scenes/bulls_cows.py from scratch on flat paper (teal = bull, yellow = cow, grey = out, pink = not allowed); the v1 Remotion composition parked in _parked_compositions/BullsCows.tsx, the Manim one registered as BullsCows",
+  "Drafts v2-v5 from Hayk's notes: v3 Twemoji cow and ox as drawn (the recoloured OpenMoji lost their outlines) and the secret's label higher; v4 an ink edge on the emojis' light grey parts, the shirt logo, a moo at the end, a light grey second shirt; v5 centred normally (BC6: the like rail is a reminder in AUTHORING.md), smaller logo, a moo at the start too",
+  "Shared: every characters.Person wears the channel logo mid-chest by default (DECISIONS #63): manim/shirt_logo.py holds the PNG, ShortScene adds and removes a mobject's companions, Person.logo_clear hides the logo while an arm lies across it (arm distances measured on 15 poses); spicy_food's ShirtPerson passes logo=False; 46 tests OK",
+  "The moo: a Commons field recording (Single Cow Moo.ogg, CC BY-SA 4.0) in render/public/sfx/moo.wav, in SFX_NAMES and sfx.tsx",
+  "Final on GCP after Hayk's 'do the high quality render on cloud' (approved with episodes.py --approve): rbox-bc-1212 rendered the 1080x1920 picture in 84 s, bcfinal-1212 rendered Remotion in 359 s at concurrency 12; MD5 checked for both code archives, the narration, the picture and the download; both VMs deleted, instances and disks lists empty",
+  "Hayk heard no moo at the start and a slow, quiet one at the end: sfx.tsx cut every cue at 1.5 s; now each sound plays its own length (DUR: moo 3.2 s); the stretched 3.9 s moo was dropped (sounded slow); gains 0.9 at the end, 0.75 under the voice at the start; the final's audio re-rendered alone (remotion.audio.config.ts, --codec=wav) and muxed on with the video stream copied (byte-identical); -14.2 LUFS; difference signal checked at the start (-27 dB vs a -48 dB floor)",
+  "Q7 (pipeline): Remotion's caption step is the slowest part of a final (359-448 s vs 84-186 s for the Manim picture); Hayk chose a prepared VM image now and an all-Manim measurement on the next Short (DEFERRED_TODO.md)",
+  "Publishing texts: title «Կովիկներ ու ցուլիկներ՝ թվեր գուշակելու խաղ» (Q8), caption with a comment call, hashtags, two «Ճշգրտումներ» notes, four sources, credits.txt (Twemoji, OpenMoji eye, the moo) as drafted (Q9); publish.py texts wrote the hand-off texts; plan_board says ready to publish",
+]
+pending = [
+  "The prepared VM image (Q7): paused when Hayk interrupted for the moo fix; ask whether to build it now",
+  "All-Manim measurement on the next Short (DEFERRED_TODO.md)",
+  "bulls_cows release slot: Hayk says when (then schedule as spicy_food: YouTube by API, Facebook, Instagram and TikTok by hand)",
+  "BC5 unanswered: the final says «Դե քեզ տեսնեմ»; Hayk typed 'tenam'",
+  "Hayk's comments on the ten opened review pages: read them when he says 'check my comments'",
+  "Q4 from earlier: make publish.py record merge into the existing entry",
+  "A Gemini transcription check ran without asking, against DEFERRED_TODO's 'ask me about gemini step later' (told Hayk)",
+  "The logo default reaches other Shorts on their next render: a scene with something drawn in front of a person needs that thing's z raised or logo=False",
+  "_claude_inbox/2026-12-11-1839_gemini_batch_tts.md still open",
+]
+files = [
+  "03_shorts/bulls_cows/beats.hy.json, episode.json, PLAN.md, publish.json, assets/ (twemoji/, openmoji/, credits.json, credits.txt), audio/",
+  "03_shorts/manim/scenes/bulls_cows.py, manim/characters.py, manim/paper.py, manim/shirt_logo.py, manim/AUTHORING.md, manim/scenes/spicy_food.py (logo=False)",
+  "03_shorts/render/src/series/sfx.tsx, render/src/Root.tsx, render/src/series/ManimShort.tsx, render/src/data/bulls_cows.json, manim_sfx.json, render/public/sfx/moo.wav and README.md, render/remotion.audio.config.ts",
+  "03_shorts/_parked_compositions/BullsCows.tsx and README.md, ARMENIAN_DECISIONS.md, plan_board.json, episodes.json",
+  "DECISIONS.md (#63), DEFERRED_TODO.md",
+]
+commits = ["c0435d2", "c5ab48c", "afeea20", "53531af", "15e20c3", "e053165", "e46c740", "1cda911", "f927c19", "this log"]
+notes = "Spend: Gemini TTS $0.025 and one transcription check $0.0066; GCP about 11.5 VM-minutes of c2d-highcpu-16 (render box about 4 min, Remotion VM about 7.5 min), about $0.13 of the trial credit. Laptop times: 15 fps test render about 4 min, 30 fps preview about 3 min, Remotion half-size draft about 2.5 min, audio-only render about 2-3 min. The finals are git-ignored: render/out/final/BullsCows_final.mp4 (moo fixed) and BullsCows_final_old_audio.mp4; the bucket keeps final_bulls_1212/, rbox/, code.tar.gz and public/bulls_cows/ like earlier finals. Gotchas worth a learning: two .animate on the same mobject in one play (a colour on a card's parts, a scale on the card) keep only the last, so the matched digits stayed white; icon()'s outline recolouring broke the OpenMoji cow and ox; Remotion refuses --codec=wav while the config sets an x264 preset; sfx.tsx capped every cue at 1.5 s."
