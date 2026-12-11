@@ -10,8 +10,8 @@ Colours (one meaning each): teal = a bull (right digit, right place; Wordle's gr
 other place; Wordle's yellow), grey = a digit that is out, pink = not allowed (a repeated digit, a crossed-out digit),
 mint = title brushes and headings.
 
-Layout: the platforms' like / comment rail covers the right edge of the lower half (Hayk, v1 review), so the content
-is centred at x 470, not 540, and nothing that matters sits right of x 900 below y 760.
+Layout: centred at x 540. v2-v4 centred at x 470 for the platforms' like / comment rail; Hayk, v4 review: "lets do
+centering notamlly just rememebr that there is a sidebar on bottom right but for this videos i think its irrelavant".
 
 Render from 03_shorts/manim/ (one core), always through lock.py:
   SHORTS_FPS=15 SHORTS_AUDIO=0 python lock.py bulls_cows-try -- uv run manim --disable_caching -o bulls_cows_try scenes/bulls_cows.py BullsCows
@@ -51,7 +51,7 @@ SRC_FAMILY = "Mastermind: Meirowitz, 1970; Wordle: Josh Wardle, 2021"
 W_CLOSE = "Քո հերթն է"
 
 # ---------------------------------------------------------------- colours and layout of this video
-CX = 470            # content centre (left of the like / comment rail)
+CX = 540            # content centre (Hayk, v4 review: centre normally; the rail matters little in this video)
 COW_LINE = mix(YELLOW, INK, 0.35)   # a cow's link line: plain yellow is too faint on cream
 OUT_FILL = mix(FAINT, PANEL, 0.35)
 DOWN_FILL = mix(DIM, PANEL, 0.78)
@@ -236,8 +236,11 @@ class BullsCows(KitScene):
         self.add(*self.frame0())
         self.wait(1 / config.frame_rate)
         f = self.f0
-        self.play_at(0.1, pop(f["cow"], 1.15), run_time=0.4, what="cow nods")
-        self.play_at(T.word(k, "ցուլիկներ"), pop(f["ox"], 1.15), run_time=0.4, what="ox nods")
+        # the cow moos under the game's name (Hayk, v4 review: "lets have mu in the beggining as well, i loved it"); the
+        # voice starts at 0.0 s, so the moo plays quieter than at the end
+        self.play_at(0.1, Wiggle(f["cow"], scale_value=1.12, rotation_angle=0.05 * TAU), run_time=0.8, what="cow moos")
+        self.sfx("moo", at=0.1, gain=0.22)
+        self.play_at(T.word(k, "խաղը"), pop(f["ox"], 1.15), run_time=0.3, what="ox nods")
         self.wave(T.word(k, "թվեր"), f["cards"])
         # «Խաղում են երկու հոգով»: two players, a thought bubble each with a hidden number
         left = Person(height_px=430, look=(1, 0)).place(P(CX - 250, 1176)).idle()

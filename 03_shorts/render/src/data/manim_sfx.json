@@ -101,6 +101,11 @@
  ],
  "bulls_cows": [
   {
+   "t": 0.1,
+   "name": "moo",
+   "gain": 0.22
+  },
+  {
    "t": 11.5,
    "name": "thud"
   },

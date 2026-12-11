@@ -50,7 +50,7 @@ HAIR_DEFAULT = HAIR_ON_DARK if BG_DARK else INK
 
 # The channel's logo on every Person's shirt (DECISIONS #63): its width in model px (a 400 px person) and its height on
 # the torso, from the hips (0) to the neck (1). Mid-chest, lower than spicy_food's first try (0.64): "not too high".
-LOGO_W, LOGO_UP = 66.0, 0.55
+LOGO_W, LOGO_UP = 56.0, 0.55  # 66 in bulls_cows v4; Hayk: "pls make the t thirt logo a bit smaller"
 LOGO_HIDE, LOGO_SHOW = 26.0, 38.0  # an arm this close to the logo's centre (model px) hides it / leaves it whole
 _LOGO_RGBA = None
 

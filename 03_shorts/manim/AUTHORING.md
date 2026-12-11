@@ -21,6 +21,9 @@ scaffold renders as a timed animatic and the beats are replaced one by one. Hayk
 - Remotion draws the captions (y 1210-1394), the subscribe end card (mascot from the bottom, a like-tap near x 985,
   y 1140 in the last ~4 s) and plays the voice. So: **draw only in y 170-1180** (Remotion px), nothing in the caption
   band, nothing below it.
+- Centre the picture on x 540 as usual, but remember the platforms' like / comment rail on the lower right
+  (about x 960-1080 below y ~900): keep small key text out from under it where that is easy (Hayk, 2026-12-11, bulls_cows
+  v4 review: "lets do centering notamlly just rememebr that there is a sidebar on bottom right").
 - Frame 0 is the thumbnail: the hook's key picture and words must be on screen at frame 0 (`self.add(...)`, then
   `self.wait(1 / config.frame_rate)`). After `T.end_card + 0.2`, fade back to that first frame for the loop.
 

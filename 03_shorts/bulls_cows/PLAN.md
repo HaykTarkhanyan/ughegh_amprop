@@ -43,8 +43,9 @@ but elsewhere (NYT's rules).
 Open for Hayk on the v2 review page:
 
 - **BC5:** the closing ends «Դե քեզ տեսնեմ»; you typed "de qez tenam": keep «տեսնեմ» or say the colloquial «տենամ»?
-- **BC6:** the right-rail shift (content centred at x 470, nothing that matters right of x 900 below y 760): a rule
-  for every Short from now on (AUTHORING.md), or only this one?
+- **BC6 (answered, v4 review):** "lets do centering notamlly just rememebr that there is a sidebar on bottom right but
+  for this videos i think its irrelavant": v5 is centred on x 540; AUTHORING.md has the reminder. Also from the v4
+  review: the shirt logo smaller (66 -> 56 model px), and the moo at the start too ("i loved it").
 
 ## The idea in one paragraph
 
