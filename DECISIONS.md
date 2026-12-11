@@ -2,9 +2,17 @@
 
 Newest at the top.
 
+## 61. Chalk passes a contrast check: a light gold highlighter with dark text, light trousers and brown default hair
+
+- **Date / status:** 2026-12-11, active (partly supersedes #60: people keep the paper colours on chalk except trousers and the default hair; revises #59's chalk YELLOW)
+- **Decision:** On a dark board (`paper.BG_DARK`, today only `chalk`): the chalk `YELLOW` is a light gold `#E2B54A` (was `#B8891E`); `brain_kit.ink_on(fill)` turns chalk-white text on a light fill into the board colour, used by `chip()` and by the highlighted second line of `two_lines()`; `characters.py` draws trousers `#8C97B8` and the default hair `#B5824A`. Paper presets are untouched (a flat noise_cancelling still before and after: 0 of 518,400 pixels differ). The check that found it, `manim/non_essential/contrast_check.py` (elements under WCAG 3:1 against their local background, boxed on a sheet), is part of the Look step.
+- **Why:** Hayk on glasses_lenses v1: "maybe do some automatic check for bad contrasts"; the check measured white text on the old gold 2.6-2.9:1 and paper-ink trousers and hair on the board about 1.3:1. Asked (GL5) whether to fix only that Short or the shared chalk look, Hayk chose "Fix chalk itself".
+- **Alternatives rejected:** fixing each chalk Short in its own scene (the first chalk Short did, then every next one would repeat it); full chalk colours for people (#60: Hayk found them weird); a darker gold with white text (no gold dark enough for white text keeps reading as a highlighter).
+- **What would change this:** a chalk Short whose scene colours fail contrast_check in a new way; Hayk finding the light gold too bright next to the chalk caption look; a second dark preset (then ink_on and the people colours apply to it too, check them there).
+
 ## 60. The next new Manim Short is drawn on chalk; on chalk, people keep the paper colours and the end card's mascot gets a light edge
 
-- **Date / status:** 2026-12-10, active (follows #59)
+- **Date / status:** 2026-12-10, active, partly superseded by #61 (trousers and default hair on chalk; follows #59)
 - **Decision:** The next new Manim Short after spicy_food is drawn on the `chalk` background from the start (`new_scene.py <short> --bg chalk`) and judged in its draft review. On a dark board `characters.py` draws people in the paper look's colours (`paper.PAPER_PALETTE`: dark lines, eyes, brows and default hair, light shirts), so they read as the same characters stuck onto the board; diagrams, text and props take the chalk colours. In Remotion the chalk look gains `sticker` (a chalk-white edge drawn around the end card's mascot image with four CSS drop-shadows) and a lighter `faint` (#8A9A93) for the subscribed button's border.
 - **Why:** Hayk on the chalk test: "chalk is nice but some staff looks weird for example the outro has bad contrast and also the guy in the ariplane became weird ebcause of which color", then Q4 "Use it on the next Short". The mascot is a PNG with dark outlines and thin dark legs that vanished on #2E3D38; with the people in chalk colours their eyes and hair turned white. Checked after the fix: five Remotion stills of the chalk end card (pop-up, press, subscribed, hop, like) and a Manim still of the plane passenger; flat stays pixel-identical (0 pixels differ on the morning's noise_cancelling frame).
 - **Alternatives rejected:** a second mascot image drawn for dark boards (another asset to keep in step); people in full chalk colours (Hayk: weird); a dark panel behind the end card (hides the picture under it).

@@ -113,7 +113,9 @@ PRESETS: dict[str, Preset] = {p.name: p for p in [
     Preset("chalk", "#2E3D38", "dark chalkboard: light chalk lines, its own colours and caption look (test)",
            decor="chalk", look="chalk",
            palette={"INK": "#F3F1E7", "DIM": "#AEB9B3", "FAINT": "#55665F", "PANEL": "#3A4A44",
-                    "TEAL": "#5BCDBB", "PINK": "#FF8DB4", "MINT": "#3F7D6C", "YELLOW": "#B8891E"}),
+                    "TEAL": "#5BCDBB", "PINK": "#FF8DB4", "MINT": "#3F7D6C", "YELLOW": "#E2B54A"}),
+    # YELLOW was #B8891E until 2026-12-11: white text on it measured 2.6-2.9:1 (non_essential/contrast_check.py, under
+    # WCAG's 3:1); now light gold, and brain_kit puts dark text on light fills on a dark board (DECISIONS #61)
     Preset("dusk", "#F4E6EC", "soft gradient, lavender at the top to peach, a modern explainer feel", texture=0.5,
            gradient=("#E6E1F7", "#FFEBDD"), palette={"FAINT": "#D6CCD6", "DIM": "#706878"}),
     Preset("sky", "#EAF3F7", "soft gradient, light sky blue at the top to cream, for outdoor and physics", texture=0.5,

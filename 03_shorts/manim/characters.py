@@ -42,6 +42,11 @@ if BG_DARK:
     # guy in the airplane became weird". Must stay above every def: default arguments read these names.
     DIM, FAINT, HEAD, INK, MINT, PANEL, PINK, SKIN, YELLOW = (PAPER_PALETTE[k] for k in (
         "DIM", "FAINT", "HEAD", "INK", "MINT", "PANEL", "PINK", "SKIN", "YELLOW"))
+# Except trousers and the default hair: paper ink on the dark board measured 1.3:1 (non_essential/contrast_check.py,
+# glasses_lenses, 2026-12-11), so on a dark board they are light blue-grey and brown (DECISIONS #61). On paper both
+# stay exactly as before.
+LEGS_ON_DARK, HAIR_ON_DARK = "#8C97B8", "#B5824A"
+HAIR_DEFAULT = HAIR_ON_DARK if BG_DARK else INK
 
 # ---------------------------------------------------------------- poses and faces
 # Angles in radians. Arms and legs: measured from pointing straight down, positive = away from the body (outward);
@@ -106,6 +111,9 @@ OUTFITS = {
     "suit": dict(torso=DIM, sleeve=DIM, legs=DIM, hair="slick", shirt=True, bow=True),
     "casual": dict(torso=MINT, sleeve=MINT, legs=INK, hair="messy", shirt=False, bow=False),
 }
+if BG_DARK:
+    for _o in OUTFITS.values():
+        _o["legs"] = LEGS_ON_DARK
 
 L_THIGH, L_SHIN, L_UPPER, L_FORE = 76.0, 74.0, 64.0, 60.0
 HIP_Y, TORSO_H, HEAD_R = 150.0, 120.0, 40.0
@@ -171,7 +179,7 @@ class Person(VGroup):
     _count = 0
 
     def __init__(self, height_px: float = 300, outfit: str = "casual", props: tuple = (), pose: str | dict = "stand",
-                 face: str | dict = "smile", torso: str | None = None, hair: str = INK, line_px: float = 5.0,
+                 face: str | dict = "smile", torso: str | None = None, hair: str = HAIR_DEFAULT, line_px: float = 5.0,
                  z: float = 0.0, legs: bool = True, skin=SKIN, rot: float = 0.0, look: tuple = (0.0, 0.0)):
         super().__init__()
         self.z = z  # drawing layer; kept across redraws (become() would reset it)
@@ -580,7 +588,7 @@ class Head(VGroup):
         self.play(h.ring_to(PINK))                         # a pink ring appears around it
     """
 
-    def __init__(self, size_px: float = 68, hair: str = INK, style: str = "messy", face: str = "smile",
+    def __init__(self, size_px: float = 68, hair: str = HAIR_DEFAULT, style: str = "messy", face: str = "smile",
                  look: tuple = (0.0, 0.0), line_px: float = 4.5, skin=SKIN):
         super().__init__()
         self.hair_color, self.style, self.line_px = hair, style, line_px

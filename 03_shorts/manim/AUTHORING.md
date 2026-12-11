@@ -66,8 +66,8 @@ scene file, above `from paper import *`: `os.environ.setdefault("SHORTS_BG", "do
 writes the line). Pick it with Hayk from the comparison page (`non_essential/bg_options.py`). On a patterned preset,
 cover things with `sheet()` / `sheet_box()` (the paper itself) or z-order, never with a BG-filled shape. Colour
 mixes with `BG` follow the preset; kraft, cool, mint, dusk and sky also darken `FAINT` and `DIM`.
-On `chalk` (the next new Short is drawn on it, DECISIONS #60) people from `characters.py` keep the paper colours by
-themselves, but colours a scene mixes from `INK` turn light (noise_cancelling's hair would be near white): take such
+On `chalk` (DECISIONS #60, #61) people from `characters.py` keep the paper colours by themselves (except light
+trousers and brown default hair, #61), text on a light fill turns dark (`brain_kit.ink_on`), but colours a scene mixes from `INK` turn light (noise_cancelling's hair would be near white): take such
 colours from `PAPER_PALETTE["INK"]` or pick them, and look at people in the frame sheets.
 
 ## Armenian on screen

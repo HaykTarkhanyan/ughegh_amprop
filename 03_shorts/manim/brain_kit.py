@@ -54,6 +54,21 @@ def redraw(mob: Mobject, new: Mobject) -> Mobject:
     return mob
 
 
+def _lum(c) -> float:
+    """WCAG relative luminance of a colour."""
+    r, g, b = (x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in ManimColor(c).to_rgb())
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def ink_on(fill, ink: str = INK) -> str:
+    """The text colour for a fill: on a dark board (chalk) chalk-white text on a light fill reads badly (2.6:1 on the
+    gold highlighter), so it becomes the board colour there. Paper presets: `ink` unchanged. Added 2026-12-11
+    (DECISIONS #61)."""
+    if BG_DARK and ink == INK and fill is not None and _lum(fill) > 0.3:
+        return BG
+    return ink
+
+
 def pop(m: Mobject, k: float = 1.1):
     return m.animate(rate_func=there_and_back).scale(k)
 
@@ -86,6 +101,8 @@ def two_lines(line1: str, line2: str, size1: float = 76, size2: float = 76, y1: 
         return t.move_to(P(540, y))
 
     t1, t2 = line(line1, size1, y1), line(line2, size2, y2)
+    if bar:
+        t2.set_fill(ink_on(bar))  # dark text on the light chalk highlighter; unchanged on paper
     for t in (t1, t2):
         if t.width > px(1020):
             raise ValueError(f"the line is {t.width * PX:.0f} px wide at this size: {line1!r} / {line2!r}")
@@ -125,7 +142,7 @@ def para(text: str, width_px: float = 900, size: float = 36, color: str = INK, w
 def chip(text: str, fill: str = PANEL, ink: str = INK, size: float = 36, weight: int = 850, line: str | None = INK,
          icon: Mobject | None = None, pad: tuple = (22, 14), radius: float = 24, z: float = Z_TEXT) -> VGroup:
     """A rounded card with words (and an icon before them): VGroup(box, content)."""
-    t = label(text, size=size, color=ink, weight=weight)
+    t = label(text, size=size, color=ink_on(fill, ink), weight=weight)
     content = VGroup(icon, t).arrange(RIGHT, buff=px(14)) if icon is not None else VGroup(t)
     box = RoundedRectangle(width=content.width + px(2 * pad[0]), height=max(content.height, px(size * 0.9)) + px(2 * pad[1]),
                            corner_radius=px(radius), fill_color=fill, fill_opacity=1,
