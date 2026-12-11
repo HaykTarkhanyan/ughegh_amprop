@@ -199,3 +199,14 @@ cut: «և հատուկ ավելացնում են իրենց ճաշին» (hook),
 - **Not run:** the Gemini transcription check of the re-voiced clips (Hayk parked the Gemini steps; DEFERRED_TODO), so
   «էնդորֆիններ» and the other new words are unchecked by machine: listen to the masochism and doubt beats.
 
+
+## Hayk's review of draft v3 (2026-12-11) and what v4 does
+
+- **The customer already held a wrap while ordering** ("makes zero sense"): in frame 0 he points at the spit while
+  he orders and the wrap lies on the counter; the cook sprinkles the chili on it and hands it over right after
+  «պատվիրում», so it is in his hand only from then on; he goes red on «ցավ».
+- **Sound effects 50% quieter:** `SFX_BOOST` 2.0 -> 1.0, half of v3's gain, which is the shared default level of
+  `render/src/series/sfx.tsx` again (the level v1 had).
+- **The channel on the T-shirts:** every person in the scene (`ShirtPerson`) wears the brain mascot and «Ուղեղ / Ամպրոպ»
+  on the chest (drawn in vector, built once per size). Question SF8: the same for all Shorts (a change in the shared
+  `characters.py`)?

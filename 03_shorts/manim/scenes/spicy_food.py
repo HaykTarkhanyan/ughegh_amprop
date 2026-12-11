@@ -424,6 +424,34 @@ def dna_m(x: float, y0: float, y1: float, phase: float = 0.0, amp: float = 34) -
     return VGroup(rungs, s1, s2)
 
 
+# ---------------------------------------------------------------- the channel on the T-shirts (Hayk, v3 review)
+W_SHIRT = ("Ուղեղ", "Ամպրոպ")
+_SHIRT = {}
+
+
+def shirt_logo(p: Person, j: dict) -> VGroup:
+    """The brain mascot and «Ուղեղ Ամպրոպ» on a person's chest; built once per size, then copied and moved (a person is
+    redrawn every frame)."""
+    key = round(p.k, 4)
+    if key not in _SHIRT:
+        k = p.k
+        b = Brain(width_px=40 * k, pose="stand", face="smile", legs=False, line_px=max(1.6, 2.4 * k)).place(ORIGIN)
+        mascot = VGroup(*[m.copy() for m in b.submobjects])
+        t1 = label(W_SHIRT[0], size=12 * k, color=INK, weight=900)
+        t2 = label(W_SHIRT[1], size=12 * k, color=INK, weight=900)
+        _SHIRT[key] = VGroup(mascot, t1, t2).arrange(DOWN, buff=px(2 * k))
+    return _SHIRT[key].copy().move_to(p.body_point(0, 0.5))
+
+
+class ShirtPerson(Person):
+    """A Person whose T-shirt carries the channel's mascot and name."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.under.append(shirt_logo)
+        self.refresh()
+
+
 # ---------------------------------------------------------------- the frame-0 picture
 HEAD_C, HEAD_S = (770, 820), 330
 
@@ -458,11 +486,12 @@ class SpicyFood(KitScene):
     SHORT = "spicy_food"
     BEATS = ["hook", "receptor", "weapon", "humans", "masochism", "evidence", "doubt", "closing"]
 
-    # render/src/series/sfx.tsx GAIN (the shared defaults), doubled here: Hayk, v1 review: "pls do audio effects with
-    # bigger volume i hardly hear them now sometimes". Passed as each cue's own gain, so other Shorts are unchanged.
+    # render/src/series/sfx.tsx GAIN (the shared defaults) times SFX_BOOST, passed as each cue's own gain, so other
+    # Shorts are unchanged. Hayk, v1 review: "pls do audio effects with bigger volume" (2.0 in v2 and v3); v3 review:
+    # "pls make sound effects like 50% quiter" (1.0: half of v3, which is the shared default level again).
     SFX_GAIN = dict(pop=0.18, pluck=0.2, pluck1=0.2, pluck2=0.2, pluck3=0.2, pluck4=0.22, tick=0.15, click=0.2, ding=0.3,
                     chime=0.3, swish=0.12, thud=0.2, whoosh=0.1)
-    SFX_BOOST = 2.0
+    SFX_BOOST = 1.0
 
     def sfx(self, name: str, at: float | None = None, gain: float | None = None):
         if gain is None:
@@ -550,6 +579,12 @@ class SpicyFood(KitScene):
         self.add(flakes)
         self.play(*[f_.animate.shift(DOWN * px(150 + 8 * i)) for i, f_ in enumerate(flakes)], run_time=0.6,
                   rate_func=rate_functions.ease_in_quad)
+        # the cook hands the wrap over: only now is it in the customer's hand
+        hold = dict(POSES["stand"], ra=0.55, re=-1.9)
+        hp = ShirtPerson(height_px=620, pose=hold, hair=HAIR).place(P(230, 1180)).hand_point("r")
+        food = VGroup(self.ct["wrap"], flakes).set_z_index(-1)
+        self.play(food.animate.scale(0.8).rotate(0.35).move_to(hp), self.ct["cust"].pose_to(hold),
+                  cook.pose_to("stand"), run_time=0.55)
         jolts = VGroup(zigzag((60, 600), (20, 700), n=4, amp=14), zigzag((420, 620), (480, 560), n=4, amp=14),
                        zigzag((60, 900), (10, 980), n=4, amp=14)).set_z_index(Z_TEXT - 1)
         self.play_at(T.word(k, "Բայց"), LaggedStart(*[Create(j) for j in jolts], lag_ratio=0.2), run_time=0.6,
@@ -568,7 +603,7 @@ class SpicyFood(KitScene):
 
         def to_crowd():
             self.drop_counter()
-            self.drop(jolts, flakes)
+            self.drop(jolts, food)
 
         self.soft_cut(T.word(k, "2") - 0.25, to_crowd, y0=380, what="to the crowd")
         self.play(LaggedStart(*[FadeIn(h, scale=0.6) for h in crowd], lag_ratio=0.02), FadeIn(cnt), run_time=0.7)
@@ -903,7 +938,7 @@ class SpicyFood(KitScene):
         def to_chimps():
             self.drop(self.cage, self.bowl, self.rat, xm, mchip)
             self.chimps = VGroup(chimp_m(250, 800, 1.15), chimp_m(520, 870, 1.0)).set_z_index(1)
-            self.keeper = Person(height_px=620, pose=dict(POSES["stand"], la=1.25, le=0.2, lean=-0.06), outfit="casual",
+            self.keeper = ShirtPerson(height_px=620, pose=dict(POSES["stand"], la=1.25, le=0.2, lean=-0.06), outfit="casual",
                                  face="smile", hair=HAIR).place(P(870, 1170))
             self.keeper.set_z_index(0)
             hp_ = self.keeper.hand_point("l")
@@ -926,7 +961,7 @@ class SpicyFood(KitScene):
 
         def swap():
             self.drop(*self.hum_extra)
-            self.prs = Person(height_px=560, pose="stand", outfit="casual", face="ouch", hair=HAIR, skin=RED_SKIN
+            self.prs = ShirtPerson(height_px=560, pose="stand", outfit="casual", face="ouch", hair=HAIR, skin=RED_SKIN
                               ).place(P(300, 1170))
             self.prs.idle(blink=True)
             self.mind = Brain(width_px=340, pose="think", face="think").place(P(790, 1150))
@@ -1001,7 +1036,7 @@ class SpicyFood(KitScene):
         def to_chili():
             self.drop(track, cart, hrt, l_body, mind, l_mind, ok, thrill)
             st["alarm"] = 1.0
-            self.prs = Person(height_px=600, pose="belly", outfit="casual", face="yum", hair=HAIR, skin=RED_SKIN
+            self.prs = ShirtPerson(height_px=600, pose="belly", outfit="casual", face="yum", hair=HAIR, skin=RED_SKIN
                               ).place(P(620, 1170))
             self.prs.idle(blink=True)
             self.pep3 = chili_m(820, 640, 920, 860, 0.15, 80).set_z_index(1)
@@ -1019,7 +1054,7 @@ class SpicyFood(KitScene):
 
         def swap():
             self.drop(*self.maso_extra)
-            self.prs = Person(height_px=620, pose="belly", outfit="casual", face="yum", hair=HAIR, skin=RED_SKIN
+            self.prs = ShirtPerson(height_px=620, pose="belly", outfit="casual", face="yum", hair=HAIR, skin=RED_SKIN
                               ).place(P(540, 1170))
             self.prs.idle(blink=True)
             self.hx = head_extras_person(self.prs)
@@ -1144,8 +1179,8 @@ class SpicyFood(KitScene):
 
         def to_twins():
             self.drop(q, no)
-            self.tw = VGroup(Person(height_px=470, pose="stand", outfit="casual", face="smile", hair=HAIR).place(P(250, 1000)),
-                             Person(height_px=470, pose="stand", outfit="casual", face="smile", hair=HAIR).place(P(830, 1000)))
+            self.tw = VGroup(ShirtPerson(height_px=470, pose="stand", outfit="casual", face="smile", hair=HAIR).place(P(250, 1000)),
+                             ShirtPerson(height_px=470, pose="stand", outfit="casual", face="smile", hair=HAIR).place(P(830, 1000)))
             for p_ in self.tw:
                 p_.idle(blink=True)
             hel = VGroup()
@@ -1225,7 +1260,7 @@ class SpicyFood(KitScene):
                       *[curve([(950 + i * 4, 610 + 70 * i), (1050 - i * 4, 620 + 70 * i)], mix(MEAT, INK, 0.3), 4)
                         for i in range(4)]).set_z_index(-12)
         g["spit"] = spit
-        cook = Person(height_px=520, pose="stand", outfit="casual", face="smile", hair=INK, torso=PANEL, legs=False,
+        cook = ShirtPerson(height_px=520, pose="stand", outfit="casual", face="smile", hair=INK, torso=PANEL, legs=False,
                       z=-10).place(P(790, 1150))
         cook.idle(blink=True)
         g["cook"] = cook
@@ -1234,22 +1269,16 @@ class SpicyFood(KitScene):
         g["wrap"] = VGroup(rrect(460, 900, 650, 950, LAVASH, INK, radius_px=24),
                            *[Line(P(490 + 40 * i, 905), P(480 + 40 * i, 945), stroke_color=mix(LAVASH, INK, 0.25),
                                   stroke_width=sw(3)) for i in range(4)]).set_z_index(-4)
-        if burning:  # the hook's customer: holding his wrap, ordering (he goes red on «ցավ»)
-            cust = Person(height_px=620, pose=dict(POSES["stand"], ra=0.55, re=-1.9), outfit="casual", face="talk",
-                          hair=HAIR, z=-2).place(P(230, 1180))
+        if burning:  # the hook's customer: pointing at the spit while he orders (the wrap comes on «Բայց»)
+            cust = ShirtPerson(height_px=620, pose="point", outfit="casual", face="talk", hair=HAIR, z=-2).place(P(230, 1180))
         else:
-            cust = Person(height_px=620, pose="stand", outfit="casual", face="talk", hair=HAIR, z=-2).place(P(230, 1180))
+            cust = ShirtPerson(height_px=620, pose="stand", outfit="casual", face="talk", hair=HAIR, z=-2).place(P(230, 1180))
         cust.idle(blink=True)
         g["cust"] = cust
         bub = VGroup(speech_bubble(50, 392, 430, 478, (230, 546)),
                      lab(W_ORDER, 42, INK, 900).move_to(P(240, 435))).set_z_index(Z_TEXT)
         g["bubble"] = bub
         if burning:
-            hp = cust.hand_point("r")
-            hx_, hy_ = hp[0] * PX + 540, 960 - hp[1] * PX
-            held = VGroup(rrect(hx_ - 70, hy_ - 26, hx_ + 70, hy_ + 26, LAVASH, INK, radius_px=24),
-                          *[dot(6, PEPPER, INK, 2).move_to(P(hx_ - 40 + 26 * i, hy_ - 22)) for i in range(4)])
-            g["held"] = held.rotate(0.35).set_z_index(-1)
             k_ = cust.k
             c = cust.head_point(0, 0)
             cx, cy = c[0] * PX + 540, 960 - c[1] * PX
@@ -1257,7 +1286,7 @@ class SpicyFood(KitScene):
                                 drop_m(cx - 14 * k_, cy + 2 * k_, 22), drop_m(cx + 14 * k_, cy + 2 * k_, 22)).set_z_index(6)
         return g
 
-    COUNTER_ORDER = ["wall", "sign", "spit", "cook", "counter", "wrap", "cust", "held", "drops", "bubble"]
+    COUNTER_ORDER = ["wall", "sign", "spit", "cook", "counter", "wrap", "cust", "drops", "bubble"]
 
     def flakes(self) -> VGroup:
         return VGroup(*[Ellipse(width=px(22), height=px(14), fill_color=PEPPER, fill_opacity=1, stroke_color=INK,

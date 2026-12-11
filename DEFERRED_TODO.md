@@ -3,7 +3,8 @@
 Topics cut from current work so they do not get lost. Newest at the top.
 
 ## Louder sound effects, ask again later (Hayk, 2026-12-11: "the sound effect sound is okay i think, we can keep this volume but ask me again later as well i may change my mind")
-- spicy_food plays every cue at twice the shared gain of `render/src/series/sfx.tsx` (+6 dB, per cue in the scene). Ask
+- Update 2026-12-11: after v3 Hayk asked for "50% quieter", so spicy_food is back at the shared default (SFX_BOOST 1.0). It
+  played every cue at twice the shared gain of `render/src/series/sfx.tsx` (+6 dB, per cue in the scene) in v2 and v3. Ask
   Hayk again, after he has heard it in the final, whether to keep it and whether it becomes the default for all Shorts
   (question SF6 of the spicy_food plan).
 
