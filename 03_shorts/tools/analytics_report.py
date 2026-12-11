@@ -17,6 +17,15 @@ collect  Reads every <short>/published.json and saves analytics/snapshots/<YYYY-
          --skip PLATFORM=REASON (repeatable): leave out a platform whose API or page cannot be reached; the snapshot
          keeps its entries with no numbers and the reason (added 2026-12-06: the Instagram account was held at a
          "confirm you're human" check and the Graph API no longer found it).
+         Also (added 2026-12-11, Hayk: "show in analytics when we get comments and also ... the follower count"):
+           followers  per platform into the snapshot: YouTube subscribers (Data API), Facebook Page and Instagram
+                      followers (Graph API), TikTok followers (the public profile page)
+           comments   every comment the APIs list, with replies, into analytics/comments.json, which is git-ignored
+                      (viewers' names and words stay out of this public repo; DECISIONS #62): YouTube through the
+                      public API key YOUTUBE_DATA_API_KEY (the OAuth token's readonly scope cannot list comments),
+                      Facebook and Instagram through the Page token (Instagram gives no commenter names without
+                      instagram_manage_comments; the channel's own replies are recognised), TikTok only as counts
+                      (the public page has no comment texts). Each comment keeps the time it was first seen.
 report  analytics/report.html from all snapshots plus the early hand counts in views_log.json (layout of 9 Dec 2026,
          Hayk: "improve the ui ux of the analytics mini dashboard"): tiles per platform with the views gained since the
          newest snapshot at least 3 h older; one row per video (newest first) with views, change and likes per
@@ -49,6 +58,9 @@ from runlog import setup  # noqa: E402
 log = setup("analytics_report")
 OUT = SHORTS / "analytics"
 SNAPS = OUT / "snapshots"
+COMMENTS = OUT / "comments.json"   # git-ignored: viewers' names and words (DECISIONS #62)
+TIKTOK_PROFILE = "https://www.tiktok.com/@ugheghamprop"
+YT_API = "https://www.googleapis.com/youtube/v3"
 PLATFORMS = ["youtube", "facebook", "instagram", "tiktok"]
 NAMES = {"youtube": "YouTube", "facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok"}
 # flag colours for the first three series (red, blue, orange), dark grey for the fourth
@@ -68,9 +80,9 @@ TIKTOK_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Apple
                                 "Chrome/131.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"}
 
 
-def tiktok_stats(url):
-    """Counts from a public TikTok video page: the page embeds them as JSON, so no login and no browser are needed.
-    Raises if TikTok changes the page, rather than recording a wrong 0."""
+def tiktok_page_data(url):
+    """The JSON a public TikTok page embeds (__DEFAULT_SCOPE__), read without login or browser. Raises if TikTok
+    changes the page, rather than recording a wrong 0."""
     import requests
 
     r = requests.get(url, headers=TIKTOK_HEADERS, timeout=20)
@@ -79,7 +91,12 @@ def tiktok_stats(url):
     if not m:
         raise SystemExit(f"TikTok {url}: no __UNIVERSAL_DATA_FOR_REHYDRATION__ in the page (HTTP {r.status_code}, "
                          f"{len(r.text)} chars): the page changed or TikTok served a check page")
-    item = json.loads(m.group(1))["__DEFAULT_SCOPE__"].get("webapp.video-detail", {}).get("itemInfo", {}).get("itemStruct")
+    return json.loads(m.group(1))["__DEFAULT_SCOPE__"]
+
+
+def tiktok_stats(url):
+    """Counts from a public TikTok video page."""
+    item = tiktok_page_data(url).get("webapp.video-detail", {}).get("itemInfo", {}).get("itemStruct")
     if not item or "stats" not in item:
         raise SystemExit(f"TikTok {url}: the page has no video stats (deleted, private, or the JSON layout changed)")
     st = item["stats"]
@@ -101,6 +118,140 @@ def yt_id(info):
 def parse_time(s):
     t = datetime.fromisoformat(s.replace("Z", "+00:00"))
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def followers(P, token, skip):
+    """Follower count per platform (YouTube: subscribers)."""
+    out = {}
+    if "youtube" not in skip:
+        st = P.yt_service().channels().list(part="statistics", mine=True).execute()["items"][0]["statistics"]
+        out["youtube"] = int(st["subscriberCount"])
+    if "facebook" not in skip:
+        out["facebook"] = P.graph("GET", f"{P.GRAPH}/{P.secret('META_PAGE_ID')}",
+                                  params={"fields": "followers_count", "access_token": token})["followers_count"]
+    if "instagram" not in skip:
+        out["instagram"] = P.graph("GET", f"{P.GRAPH}/{P.secret('META_IG_USER_ID')}",
+                                   params={"fields": "followers_count", "access_token": token})["followers_count"]
+    if "tiktok" not in skip:
+        out["tiktok"] = int(tiktok_page_data(TIKTOK_PROFILE)["webapp.user-detail"]["userInfo"]["stats"]["followerCount"])
+    return out
+
+
+def yt_get(path, key, **params):
+    """A YouTube Data API GET with the API key in a header, so no error message or log line can show it."""
+    import requests
+
+    try:
+        r = requests.get(f"{YT_API}/{path}", params=params, headers={"X-goog-api-key": key}, timeout=20)
+    except requests.RequestException as e:
+        raise SystemExit(f"YouTube {path}: {type(e).__name__}") from None
+    if not r.ok:
+        raise SystemExit(f"YouTube {path} failed {r.status_code}: {r.text[:300]}")
+    return r.json()
+
+
+def graph_all(P, url, params):
+    """Every item of a paged Graph API list."""
+    out, d = [], P.graph("GET", url, params=params)
+    while True:
+        out += d.get("data", [])
+        nxt = d.get("paging", {}).get("next")
+        if not nxt:
+            return out
+        d = P.graph("GET", nxt)
+
+
+def collect_comments(P, token, videos, yt_ids, ig_by_code, skip):
+    """Every comment and reply the APIs list. One dict per comment: platform, video (episode folder or None for a
+    channel video we do not track), video_url, at, author (None when the API withholds it), ours, text, likes,
+    reply_to (the parent's id or None)."""
+    found = []
+    if "youtube" not in skip:
+        by_id = {v: k for k, v in yt_ids.items()}
+        cid = P.yt_service().channels().list(part="id", mine=True).execute()["items"][0]["id"]
+        key = P.secret("YOUTUBE_DATA_API_KEY")
+
+        def yt_row(c, parent):
+            s = c["snippet"]
+            vid = s.get("videoId")
+            return dict(id=f"yt:{c['id']}", platform="youtube", video=by_id.get(vid),
+                        video_url=f"https://www.youtube.com/watch?v={vid}&lc={c['id']}", at=s["publishedAt"],
+                        author=s["authorDisplayName"], ours=s.get("authorChannelId", {}).get("value") == cid,
+                        text=s["textOriginal"], likes=s.get("likeCount", 0), reply_to=parent and f"yt:{parent}")
+
+        page = None
+        while True:
+            d = yt_get("commentThreads", key, part="snippet,replies", allThreadsRelatedToChannelId=cid, maxResults=100,
+                       **({"pageToken": page} if page else {}))
+            for t in d["items"]:
+                top = t["snippet"]["topLevelComment"]
+                top["snippet"].setdefault("videoId", t["snippet"].get("videoId"))
+                replies = t.get("replies", {}).get("comments", [])
+                if t["snippet"]["totalReplyCount"] > len(replies):   # the thread holds only the first few replies
+                    replies, rp = [], None
+                    while True:
+                        rd = yt_get("comments", key, part="snippet", parentId=top["id"], maxResults=100,
+                                    **({"pageToken": rp} if rp else {}))
+                        replies += rd["items"]
+                        rp = rd.get("nextPageToken")
+                        if not rp:
+                            break
+                found.append(yt_row(top, None))
+                for c in replies:
+                    c["snippet"].setdefault("videoId", top["snippet"]["videoId"])
+                    found.append(yt_row(c, top["id"]))
+            page = d.get("nextPageToken")
+            if not page:
+                break
+    if "facebook" not in skip:
+        page_id = P.secret("META_PAGE_ID")
+        for k, plats in videos.items():
+            info = plats.get("facebook")
+            vid = re.search(r"/(?:reel|videos)/(\d+)", (info or {}).get("url") or "")
+            if not vid:
+                continue
+            for c in graph_all(P, f"{P.GRAPH}/{vid.group(1)}/comments", {
+                    "fields": "id,created_time,message,from,like_count,parent{id}", "filter": "stream", "limit": 100,
+                    "access_token": token}):
+                who = c.get("from") or {}
+                found.append(dict(id=f"fb:{c['id']}", platform="facebook", video=k, video_url=info["url"],
+                                  at=c["created_time"], author=who.get("name"), ours=who.get("id") == page_id,
+                                  text=c.get("message", ""), likes=c.get("like_count", 0),
+                                  reply_to=f"fb:{c['parent']['id']}" if c.get("parent") else None))
+    if "instagram" not in skip:
+        ig_user = P.secret("META_IG_USER_ID")
+        for k, plats in videos.items():
+            info = plats.get("instagram")
+            code = re.search(r"/(?:reel|p)/([^/]+)", (info or {}).get("url") or "")
+            m = ig_by_code.get(code.group(1)) if code else None
+            if m is None:
+                continue
+            fields = "id,timestamp,text,like_count,user"
+            for c in graph_all(P, f"{P.GRAPH}/{m['id']}/comments", {
+                    "fields": f"{fields},replies{{{fields}}}", "limit": 100, "access_token": token}):
+                for x, parent in [(c, None)] + [(r, c["id"]) for r in c.get("replies", {}).get("data", [])]:
+                    found.append(dict(id=f"ig:{x['id']}", platform="instagram", video=k, video_url=info["url"],
+                                      at=x["timestamp"], author=None, ours=(x.get("user") or {}).get("id") == ig_user,
+                                      text=x.get("text", ""), likes=x.get("like_count", 0),
+                                      reply_to=parent and f"ig:{parent}"))
+    return found
+
+
+def save_comments(found, at, skip):
+    """Merge into analytics/comments.json: keep when each comment was first seen, keep a skipped platform's old
+    comments as they were, and mark comments that no longer come back (deleted or hidden) as gone."""
+    old = json.loads(COMMENTS.read_text(encoding="utf-8"))["comments"] if COMMENTS.exists() else []
+    first = {c["id"]: c["first_seen"] for c in old}
+    ids = {c["id"] for c in found}
+    for c in found:
+        c["first_seen"] = first.get(c["id"], at)
+    kept = [c for c in old if c["platform"] in skip]
+    gone = [dict(c, gone_since=c.get("gone_since") or at) for c in old if c["platform"] not in skip and c["id"] not in ids]
+    allc = sorted(found + kept + gone, key=lambda c: parse_time(c["at"]), reverse=True)
+    OUT.mkdir(exist_ok=True)
+    COMMENTS.write_text(json.dumps({"at": at, "comments": allc}, ensure_ascii=False, indent=1), encoding="utf-8")
+    new = [c for c in found if c["first_seen"] == at and c["id"] not in first]
+    log.info(f"comments: {len(found)} listed ({len(new)} new since the last collect, {len(gone)} gone) -> {COMMENTS}")
 
 
 def collect(manual_path, skip):
@@ -167,6 +318,8 @@ def collect(manual_path, skip):
                 e["source"] = (e.get("source", "") + " + typed in (--manual)").lstrip(" +")
             row[p] = e
         snap["videos"][key] = row
+    snap["followers"] = followers(P, token, skip)
+    save_comments(collect_comments(P, token, videos, yt_ids, ig_by_code, skip), snap["at"], skip)
     SNAPS.mkdir(parents=True, exist_ok=True)
     name = datetime.now().strftime("%Y-%m-%d-%H%M") + ".json"
     (SNAPS / name).write_text(json.dumps(snap, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -278,6 +431,91 @@ def report():
         foot = since + ("" if len(got) == len(mine) else f" · {len(got)} of {len(mine)} posts measured")
         tiles.append(tile(NAMES[p], COLOURS[p], f"{sum(views(k, q) for k, q in got):,}",
                           sum(d for d in dd if d is not None) if base else None, foot))
+
+    # ---- followers per platform (stored from 11 Dec 2026; Hayk: "also i guess the follower count")
+    fol = last.get("followers") or {}
+    fbase = (base or {}).get("followers") or {}
+    ftiles = []
+    if fol:
+        ftiles.append(tile("All platforms", "#1d1d1f", f"{sum(fol.values()):,}",
+                           sum(fol[p] - fbase[p] for p in fol if p in fbase) if fbase else None, since if fbase else ""))
+        for p in PLATFORMS:
+            if p in fol:
+                ftiles.append(tile(NAMES[p] + (" subscribers" if p == "youtube" else ""), COLOURS[p], f"{fol[p]:,}",
+                                   fol[p] - fbase[p] if p in fbase else None, since if p in fbase else ""))
+    followers_html = (f'<div class="tiles">{"".join(ftiles)}</div><p class="note">Followers of the channel on each '
+                      f'platform (YouTube: subscribers). Counted from 11 Dec 2026; the change pill appears once an older '
+                      f'snapshot has the counts too. The chart over time is further down.</p>'
+                      if fol else '<p>No follower counts yet: run <code>collect</code>.</p>')
+
+    # ---- comments (Hayk, 2026-12-11: "show in analytics when we get comments")
+    prev = snaps[-2] if len(snaps) > 1 else None
+    prev_at = parse_time(prev["at"]) if prev else None
+    allc = json.loads(COMMENTS.read_text(encoding="utf-8"))["comments"] if COMMENTS.exists() else None
+
+    def is_new(c):
+        return prev_at is not None and parse_time(c["at"]) > prev_at
+
+    def who(c):
+        if c["ours"]:
+            return "<b>you (the channel)</b>"
+        if c.get("author"):
+            return html.escape(c["author"])
+        return ('<span class="q" title="Instagram gives no commenter names to our app">a viewer</span>'
+                if c["platform"] == "instagram" else '<span class="q">name not given</span>')
+
+    def crow(c, reply):
+        new = ' <span class="badge new">new</span>' if is_new(c) else ""
+        gone = ' <span class="badge gone">deleted or hidden</span>' if c.get("gone_since") else ""
+        name = short_label(c["video"]) if c["video"] else "another video on the channel"
+        t = parse_time(c["at"])
+        when = local(t, "%d %b %H:%M" if t.year == now.year else "%d %b %Y")
+        return (f'<tr{" class=reply" if reply else ""}><td>{when}{new}</td>'
+                f'<td><span class="dot" style="background:{COLOURS[c["platform"]]}"></span>{NAMES[c["platform"]]}</td>'
+                f'<td><a href="{html.escape(c["video_url"])}" target="_blank" rel="noopener">{html.escape(name)}</a></td>'
+                f'<td>{"&#8627; " if reply else ""}{who(c)}</td>'
+                f'<td class="ctext">{html.escape(c["text"]).replace(chr(10), "<br>")}{gone}</td><td class="n">{c["likes"]}</td></tr>')
+
+    tt_new, tt_parts = 0, []
+    for k in sorted(last["videos"], key=lambda k: first_posted(last["videos"][k]), reverse=True):
+        n = last["videos"][k].get("tiktok", {}).get("comments")
+        if not n:
+            continue
+        before = (prev or {}).get("videos", {}).get(k, {}).get("tiktok", {}).get("comments")
+        grew = n - before if before is not None and n > before else 0
+        tt_new += grew
+        tt_parts.append(f'<a href="{html.escape(last["videos"][k]["tiktok"]["url"])}" target="_blank" rel="noopener">'
+                        f'{html.escape(short_label(k))}</a> {n}' + (f' <span class="badge new">+{grew} new</span>' if grew else ""))
+    tt_line = (("TikTok: " + ", ".join(tt_parts) + ". TikTok's public page gives only the count: read them in TikTok "
+                "Studio &gt; Comments.") if tt_parts else
+               "TikTok: no comments yet (its public page gives only counts, so TikTok comments appear here as a number).")
+    n_new = tt_new
+    if allc is None:
+        comments_html = f"<p>No comment list yet: run <code>collect</code>.</p><p>{tt_line}</p>"
+    else:
+        ids = {c["id"] for c in allc}
+        kids = {}
+        for c in allc:
+            if c.get("reply_to") in ids:
+                kids.setdefault(c["reply_to"], []).append(c)
+        tops = sorted((c for c in allc if c.get("reply_to") not in ids), key=lambda c: parse_time(c["at"]), reverse=True)
+        crows = []
+        for c in tops:
+            crows.append(crow(c, False))
+            crows += [crow(r, True) for r in sorted(kids.get(c["id"], []), key=lambda r: parse_time(r["at"]))]
+        n_new += sum(is_new(c) for c in allc)
+        live = [c for c in allc if not c.get("gone_since")]
+        per = ", ".join(f"{NAMES[p]} {sum(c['platform'] == p for c in live)}" for p in ("youtube", "facebook", "instagram"))
+        ccols = ('<colgroup><col style="width:13%"><col style="width:11%"><col style="width:17%"><col style="width:16%">'
+                 '<col style="width:37%"><col style="width:6%"></colgroup>')
+        comments_html = (
+            f'<p><b>{n_new} new</b> since the previous check'
+            + (f' ({local(prev_at)})' if prev_at else '') + f'. Listed: {per} (replies included). {tt_line}</p>'
+            + (f'<table class="ct">{ccols}<tr><th>When</th><th>Platform</th><th>Video</th><th>Who</th><th>Comment</th>'
+               f'<th class="n">Likes</th></tr>{"".join(crows)}</table>' if crows else "<p>No comments yet.</p>")
+            + '<p class="note">Newest thread first, replies under their comment. "new" = written after the previous '
+              'snapshot. Click the video to open the post. The texts come from <code>analytics/comments.json</code>, '
+              'which stays out of git (viewers\' names and words, public repo).</p>')
 
     # ---- the videos table: one row per video, one column per platform; each ROW heat-scaled around its own median
     # (Hayk, 2026-12-09: "color coding per video pls, otherwise one viral video ruins the scale")
@@ -419,6 +657,21 @@ def report():
     figs.append(("likes", "Likes", fig_html(f3, first),
                  "Likes on each post (bold); the small number under it is that post's views. Hover for the exact count."))
 
+    # ---- followers over time (the snapshots that have them)
+    fsnaps = [s for s in snaps if s.get("followers")]
+    f4 = go.Figure()
+    for p in PLATFORMS:
+        pts = [(parse_time(s["at"]).astimezone().replace(tzinfo=None), s["followers"][p]) for s in fsnaps if p in s["followers"]]
+        if pts:
+            f4.add_scatter(x=[t for t, _ in pts], y=[v for _, v in pts], mode="lines+markers+text", name=NAMES[p],
+                           line=dict(color=COLOURS[p], width=2.5), marker=dict(size=7), text=[f"{v:,}" for _, v in pts],
+                           textposition="top center", hovertemplate=f"{NAMES[p]}: %{{y:,}} followers, %{{x|%d %b %H:%M}}<extra></extra>")
+    f4.update_layout(height=380, margin=dict(l=50, r=20, t=40, b=40), yaxis=dict(title="followers", rangemode="tozero"),
+                     legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0))
+    figs.append(("followers_time", "Followers over time", fig_html(f4, first),
+                 f"One dot per snapshot ({len(fsnaps)} so far; counted from 11 Dec 2026), in your local time. "
+                 "YouTube shows subscribers."))
+
     # ---- growth speed: which posts still grow and which have plateaued (Hayk, 2026-12-09)
     def growth(k, p):
         e = last["videos"][k].get(p, {})
@@ -493,6 +746,8 @@ def report():
                for k in keys for p, e in last["videos"][k].items() if e.get("views") is None]
 
     sections = [("overview", "Overview", f'<div class="tiles">{"".join(tiles)}</div>'),
+                ("comments", "Comments", comments_html),
+                ("followers", "Followers", followers_html),
                 ("videos", "Every video", videos_table),
                 ("speed", "Growth speed: still growing or plateaued?", growth_html)]
     sections += [(i, t, body + f'<p class="note">{note}</p>') for i, t, body, note in figs]
@@ -504,11 +759,14 @@ def report():
       <li>YouTube watch time, average view duration, retention, traffic sources: need the YouTube Analytics API scope (<code>yt-analytics.readonly</code>), one re-consent in the browser.</li>
       <li>TikTok watch time and traffic sources: only in TikTok Studio (the public page gives views, likes, comments, saves and shares).</li>
       <li>Facebook watch time: needs <code>read_insights</code> on the Meta app.</li>
+      <li>Instagram commenters' names: need <code>instagram_manage_comments</code> on the Meta app (one new token); the channel's own replies are recognised already.</li>
+      <li>TikTok comment texts: not on the public page (only the count); read them in TikTok Studio.</li>
       <li>YouTube's public counts move while it filters views (the survivorship Short read 304, then 243 five minutes later on 6 Dec): read one snapshot as rough, the trend as real.</li></ul>"""))
     toc = "".join(f'<a href="#{i}">{html.escape(t)}</a>' for i, t, _ in sections)
     body = "".join(f'<details open id="{i}"><summary>{html.escape(t)}</summary>{b}</details>' for i, t, b in sections)
     meta = (f"Numbers from <b>{local(now, '%d %b %Y, %H:%M')}</b> (your local time) · {len(snaps)} snapshots since "
-            f"{local(parse_time(snaps[0]['at']), '%d %b')} · changes shown {since or 'once there is an older snapshot'}")
+            f"{local(parse_time(snaps[0]['at']), '%d %b')} · changes shown {since or 'once there is an older snapshot'}"
+            + (f' · <a href="#comments"><b>{n_new} new comment{"" if n_new == 1 else "s"}</b></a>' if n_new else ""))
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ուղեղ Ամպրոպ · analytics {local(now, '%d %b %Y')}</title><style>
 :root{{--ink:#1d1d1f;--muted:#6b6f76;--line:#e8e8ec;--bg:#f5f5f7;--card:#fff;--up:#0a7d32;--down:#b3261e}}
@@ -537,6 +795,8 @@ a{{color:#0033A0;text-decoration:none}} a:hover{{text-decoration:underline}}
 .badge{{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;vertical-align:2px}} .badge.short{{background:#fff3d6;color:#8a5a00}} .badge.long{{background:#e8edf8;color:#0033A0}}
 .raw td{{font-size:13.5px}} .gt td{{font-size:14px}} .g.growing{{background:#e6f4ea}} .g.slowing{{background:#fff4d6}}
 .g.plateaued{{background:#f0f0f3;color:var(--muted)}} .g.new{{background:#e8edf8}} .src{{color:var(--muted);font-size:12.5px}}
+.badge.new{{background:#e6f4ea;color:var(--up)}} .badge.gone{{background:#fce8e6;color:var(--down)}}
+.ct td{{font-size:14px}} .ct tr.reply td{{background:#fafafb}} .ctext{{overflow-wrap:anywhere}}
 </style></head><body><nav><b>Analytics</b>{toc}</nav><main><header><h1>Ուղեղ Ամպրոպ · how the videos are doing</h1><p>{meta}</p></header>{body}</main>
 <script>
 const links=[...document.querySelectorAll('nav a')];

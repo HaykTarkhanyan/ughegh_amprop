@@ -40,3 +40,6 @@ node_modules/
 # analytics page, rebuilt from 03_shorts/analytics/snapshots by tools/analytics_report.py report
 03_shorts/analytics/report.html
 03_shorts/analytics/report.comments.json
+
+# comment texts and commenters' names (analytics_report.py collect; DECISIONS #62): kept out of this public repo
+03_shorts/analytics/comments.json

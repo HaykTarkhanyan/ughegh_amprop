@@ -396,7 +396,9 @@ question with plots ... make it reusable". The steps, every time:
    collect` reads YouTube and Facebook from the APIs, Instagram from the Graph API's media insights (views, saves,
    shares, average watch time) and each TikTok video's public page over plain HTTP (no login, no browser; the page
    embeds views, likes, comments, saves and shares as JSON). Everything goes into `analytics/snapshots/<time>.json`
-   (the record, committed). If a source stops answering, `collect` stops with an error instead of writing 0; then
+   (the record, committed). Since 2026-12-11 it also stores the follower count per platform in the snapshot and
+   every comment (with replies) in `analytics/comments.json`, git-ignored because it holds viewers' names and words
+   (DECISIONS #62); TikTok comments only as counts. If a source stops answering, `collect` stops with an error instead of writing 0; then
    read that platform by hand and pass it with `--manual` (step 2). TikTok by hand: profile grid
    `[data-e2e="video-views"]`, video page `like-count`, `comment-count`, `favorite-count`, `share-count`.
    Instagram by hand, only if the API fails:
