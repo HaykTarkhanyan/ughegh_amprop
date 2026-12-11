@@ -14,15 +14,18 @@ export type Cue = { t: number; name: SfxName; gain?: number };
 
 const GAIN: Record<SfxName, number> = {
   pop: 0.18, pluck: 0.2, pluck1: 0.2, pluck2: 0.2, pluck3: 0.2, pluck4: 0.22, tick: 0.15, click: 0.2, ding: 0.3, chime: 0.3,
-  swish: 0.12, thud: 0.2, whoosh: 0.1, moo: 0.55,
+  swish: 0.12, thud: 0.2, whoosh: 0.1, moo: 0.9,
 };
+
+// how long a cue may play: 1.5 s unless the file is longer (the moo was cut to its first 1.5 s until 2026-12-12)
+const DUR: Partial<Record<SfxName, number>> = { moo: 3.2 };
 
 export const Sfx: React.FC<{ cues: Cue[] }> = ({ cues }) => {
   const { fps } = useVideoConfig();
   return (
     <>
       {cues.filter((c) => c.t >= 0).map((c, i) => (
-        <Sequence key={i} from={Math.round(c.t * fps)} durationInFrames={Math.round(1.5 * fps)} name={`sfx ${c.name}`} layout="none">
+        <Sequence key={i} from={Math.round(c.t * fps)} durationInFrames={Math.round((DUR[c.name] ?? 1.5) * fps)} name={`sfx ${c.name}`} layout="none">
           <Audio src={staticFile(`sfx/${c.name}.wav`)} volume={c.gain ?? GAIN[c.name]} />
         </Sequence>
       ))}
