@@ -1,0 +1,28 @@
+title = "Idea count, spicy_food release check, AI labels, analytics with comments and followers"
+date = "2026-12-11"
+time = "02:17"
+session_id = "6e52a0bc-c8d1-4a2a-abc4-b7b50eb2f659"
+areas = ["03_shorts/spicy_food", "03_shorts/tools/analytics_report.py", "03_shorts/analytics", "03_shorts/PUBLISHING.md", "DECISIONS.md", ".gitignore"]
+
+done = [
+  "Counted the open Short ideas: 87 unique (6 with a final or an approved draft, 44 scripts waiting for review, 37 board ideas without a folder; crypto_long left out as the long twin of crypto_paint); at 3 a week: early July 2027 for all, about 5 April 2027 for the scripted ones, 2 weeks for the near-ready ones",
+  "spicy_food release checked: live on all four at 10:00 Munich (13:00 Yerevan), by API (YouTube, Facebook, Instagram) and TikTok's public page logged out; links recorded in published.json (merged, not with publish.py record, which replaces the whole entry)",
+  "AI labels: Facebook (Edit reel > Add AI label) and Instagram (post > Edit > Add AI label) turned on in Playwright and checked after a reload; YouTube already had 'Yes, AI was used' from the upload; TikTok's live post has no aigcLabelType (all four earlier TikToks have '1') and TikTok Studio's edit page has no AI setting; Hayk Q2: leave it",
+  "PUBLISHING.md step 3 of 'Scheduling a Short': check TikTok's AI switch before Schedule and the public page after (Hayk Q3)",
+  "Analytics collected at 19:05 and 21:54; discussed how random the numbers are (5x to 32x spread of the same video across platforms; spicy_food's Instagram spike is reach, not a higher like rate)",
+  "analytics_report.py: follower counts per platform in the snapshot (YouTube 23, Facebook 1, Instagram 12, TikTok 1 at 21:54) with tiles and a chart over time; a Comments section from analytics/comments.json (git-ignored; YouTube via YOUTUBE_DATA_API_KEY in a header because the OAuth readonly scope got 403; Facebook and Instagram via the Page token; TikTok counts only); new ones marked, the channel's own replies recognised (DECISIONS #62)",
+  "Scheduled posts now count from public_at in analytics (Hayk Q5); Instagram commenter names not needed (Q6)",
+]
+pending = [
+  "_claude_inbox/2026-12-11-1839_gemini_batch_tts.md (arrived during this session): Gemini Batch API for the Shorts' TTS, half price; raised with Hayk, not acted on",
+  "Q4 unanswered: make publish.py record merge into the existing entry instead of replacing it",
+]
+next = ["Collect analytics again tomorrow morning: the follower change pills and spicy_food's first-day curve need a second point"]
+files = [
+  "03_shorts/spicy_food/published.json",
+  "03_shorts/tools/analytics_report.py",
+  "03_shorts/analytics/snapshots/2026-12-11-1905.json, 2026-12-11-1918.json, 2026-12-11-2154.json",
+  "03_shorts/PUBLISHING.md", "DECISIONS.md", ".gitignore",
+]
+commits = ["ef6faa7", "b183e7f", "e9bcae6", "950ca12", "f32e8be", "9950e96", "b3a94e7", "this log"]
+notes = "Instagram was driven in Playwright for the AI label (about four loads of the reel and the Edit dialog twice), more than PUBLISHING.md's 'lightly' rule (one Reels-tab load per session); the Graph API still read the account normally at 19:18 and 21:54. No paid spend in this session."
