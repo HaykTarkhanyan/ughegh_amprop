@@ -2,6 +2,16 @@
 
 Topics cut from current work so they do not get lost. Newest at the top.
 
+## Measure an all-Manim Short (captions, end card and sound in Manim) on the next Short (Hayk, Q7, 2026-12-12)
+- Why: Remotion only lays captions, the end card and the sound mix over the finished Manim video, yet it is the slowest
+  step of a final: 371 s (noise_cancelling) and 448 s (spicy_food) on 16 vCPUs, against 84 s (bulls_cows) to 186 s
+  (spicy_food) for the Manim picture itself; it runs every frame through headless Chrome. DECISIONS #42 rejected
+  all-Manim for the work of rebuilding working parts, not for speed; nobody measured it.
+- What: on the next Short, build CaptionsV2 (pages from the timeline, the word on the yellow swipe, 80 px, y 1210),
+  the subscribe end card and the sound cues in Manim, render the same Short both ways, and compare render time and the
+  look side by side. Propose a switch only if it is faster and looks the same; Hayk decides.
+- The prepared VM image (Q7's other half) is done separately right after the bulls_cows final.
+
 ## Louder sound effects, ask again later (Hayk, 2026-12-11: "the sound effect sound is okay i think, we can keep this volume but ask me again later as well i may change my mind")
 - Update 2026-12-11: after v3 Hayk asked for "50% quieter", so spicy_food is back at the shared default (SFX_BOOST 1.0). It
   played every cue at twice the shared gain of `render/src/series/sfx.tsx` (+6 dB, per cue in the scene) in v2 and v3. Ask
