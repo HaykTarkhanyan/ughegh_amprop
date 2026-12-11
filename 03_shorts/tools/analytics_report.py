@@ -115,6 +115,14 @@ def yt_id(info):
     return m.group(1)
 
 
+def posted_time(info):
+    """When the post went public: `public_at` for a scheduled or private-first post (its time may be followed by a
+    note in brackets), otherwise `at`, when it was posted. Before 2026-12-11 a scheduled post counted from its upload
+    (spicy_food: 02:01 instead of 10:00, Hayk Q5)."""
+    pub = info.get("public_at")
+    return pub.split()[0] if pub else info.get("at")
+
+
 def parse_time(s):
     t = datetime.fromisoformat(s.replace("Z", "+00:00"))
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
@@ -278,7 +286,7 @@ def collect(manual_path, skip):
     for key, plats in videos.items():
         row = {}
         for p, info in plats.items():
-            e = {"url": info.get("url"), "posted_at": info.get("at")}
+            e = {"url": info.get("url"), "posted_at": posted_time(info)}
             if p in skip:
                 e.update(unavailable=skip[p], source=f"unavailable: {skip[p]}")
             elif p == "youtube":
@@ -759,7 +767,7 @@ def report():
       <li>YouTube watch time, average view duration, retention, traffic sources: need the YouTube Analytics API scope (<code>yt-analytics.readonly</code>), one re-consent in the browser.</li>
       <li>TikTok watch time and traffic sources: only in TikTok Studio (the public page gives views, likes, comments, saves and shares).</li>
       <li>Facebook watch time: needs <code>read_insights</code> on the Meta app.</li>
-      <li>Instagram commenters' names: need <code>instagram_manage_comments</code> on the Meta app (one new token); the channel's own replies are recognised already.</li>
+      <li>Instagram commenters' names: not collected (Hayk, 11 Dec: not needed; it would take <code>instagram_manage_comments</code> and a new token). The channel's own replies are recognised.</li>
       <li>TikTok comment texts: not on the public page (only the count); read them in TikTok Studio.</li>
       <li>YouTube's public counts move while it filters views (the survivorship Short read 304, then 243 five minutes later on 6 Dec): read one snapshot as rough, the trend as real.</li></ul>"""))
     toc = "".join(f'<a href="#{i}">{html.escape(t)}</a>' for i, t, _ in sections)

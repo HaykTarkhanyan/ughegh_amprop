@@ -1,0 +1,262 @@
+{
+ "at": "2026-12-11T20:53:40+00:00",
+ "videos": {
+  "idiot_brain_ep1": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=vkrjiV7SZ08",
+    "posted_at": "2026-11-28T11:52:21Z",
+    "views": 32,
+    "likes": 1,
+    "comments": 0,
+    "title": "#1 Մարմնի կառավարում | Ապուշ ուղեղը",
+    "source": "YouTube Data API"
+   }
+  },
+  "kids_tv": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/qWFYf_1B6fI",
+    "posted_at": "2026-12-09T16:29:45+01:00",
+    "views": 394,
+    "likes": 3,
+    "comments": 0,
+    "title": "Ինչո՞ւ է երեխան «անջատվում» մուլտֆիլմ նայելիս",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1857237085492491/",
+    "posted_at": "2026-12-09T16:28:56.548022+01:00",
+    "views": 26,
+    "likes": 0,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/p/Dgu6czEBInj/",
+    "posted_at": "2026-12-09T16:45:56.742901+01:00",
+    "views": 438,
+    "likes": 8,
+    "comments": 0,
+    "saves": 0,
+    "shares": 6,
+    "avg_watch_s": 23.7,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7717328435697224982",
+    "posted_at": "2026-12-09T16:46:09.173550+01:00",
+    "views": 281,
+    "likes": 0,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "source": "TikTok public page (HTTP, no login)"
+   }
+  },
+  "motion_sickness": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=eaxxjuX892k",
+    "posted_at": "2026-12-08T12:42:50+01:00",
+    "views": 851,
+    "likes": 9,
+    "comments": 0,
+    "title": "Ինչո՞ւ է ճանապարհին սիրտդ խառնում",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/3406566519686483/",
+    "posted_at": "2026-12-08T12:40:44.594345+01:00",
+    "views": 88,
+    "likes": 0,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/p/Dgr7jpLh7p5/",
+    "posted_at": "2026-12-08T12:49:05.620944+01:00",
+    "views": 153,
+    "likes": 5,
+    "comments": 0,
+    "saves": 1,
+    "shares": 5,
+    "avg_watch_s": 25.8,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7716898130297490721",
+    "posted_at": "2026-12-08T12:49:04.909549+01:00",
+    "views": 116,
+    "likes": 1,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "source": "TikTok public page (HTTP, no login)"
+   }
+  },
+  "pilot_survivorship": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/-rPxR5qp7hk",
+    "posted_at": "2026-12-06T17:12+01:00",
+    "views": 1194,
+    "likes": 16,
+    "comments": 0,
+    "title": "Փրկվածի մոլորություն",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/29316714307980844/",
+    "posted_at": "2026-12-07T13:35:06+01:00",
+    "views": 269,
+    "likes": 1,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/DgnR6aohcr6/",
+    "posted_at": "2026-12-06T17:29:47.614986+01:00",
+    "views": 174,
+    "likes": 6,
+    "comments": 0,
+    "saves": 2,
+    "shares": 2,
+    "avg_watch_s": 30.8,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7716228668204387606",
+    "posted_at": "2026-12-06T17:29:35.481731+01:00",
+    "views": 260,
+    "likes": 6,
+    "comments": 0,
+    "saves": 1,
+    "shares": 0,
+    "source": "TikTok public page (HTTP, no login)"
+   }
+  },
+  "spicy_food": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=iID9GWs3ZII",
+    "posted_at": "2026-12-11T10:00:30+01:00",
+    "views": 341,
+    "likes": 4,
+    "comments": 0,
+    "title": "Ինչո՞ւ ենք սիրում կծուն",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1544347554180044/",
+    "posted_at": "2026-12-11T10:00:51+01:00",
+    "views": 87,
+    "likes": 0,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/DgzW7WkhBMn/",
+    "posted_at": "2026-12-11T10:01:46+01:00",
+    "views": 2331,
+    "likes": 40,
+    "comments": 2,
+    "saves": 18,
+    "shares": 49,
+    "avg_watch_s": 35.5,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7717846336091082006",
+    "posted_at": "2026-12-11T10:00:00+01:00",
+    "views": 63,
+    "likes": 3,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "source": "TikTok public page (HTTP, no login)"
+   }
+  },
+  "zero_knowledge": {
+   "youtube": {
+    "url": "https://youtu.be/rNuMDW--NIo",
+    "posted_at": "2026-12-05T14:46:27+00:00",
+    "views": 12,
+    "likes": 2,
+    "comments": 0,
+    "title": "Ինչպե՞ս ապացուցել՝ առանց բացահայտելու | Զրոյական գիտելիքով ապացույց",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/29425674113710054/",
+    "posted_at": "2026-12-05T15:43:27+00:00",
+    "views": 58,
+    "likes": 0,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/ugheghamprop/reel/DgkmKinh9Tj/",
+    "posted_at": "2026-12-05T15:43:27+00:00",
+    "views": 144,
+    "likes": 2,
+    "comments": 0,
+    "saves": 3,
+    "shares": 3,
+    "avg_watch_s": 34.8,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7715859575764782358",
+    "posted_at": "2026-12-05T17:36:55.956543+01:00",
+    "views": 134,
+    "likes": 4,
+    "comments": 0,
+    "saves": 1,
+    "shares": 3,
+    "source": "TikTok public page (HTTP, no login)"
+   }
+  },
+  "zero_knowledge_short": {
+   "youtube": {
+    "url": "https://youtu.be/GjzwYAUwfsg",
+    "posted_at": "2026-12-05T14:46:27+00:00",
+    "views": 768,
+    "likes": 8,
+    "comments": 0,
+    "title": "Ինչպե՞ս ստուգել գաղտնիքը՝ առանց այն ասելու",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/2590804164747523/",
+    "posted_at": "2026-12-05T15:43:27+00:00",
+    "views": 159,
+    "likes": 0,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/ugheghamprop/reel/DgkoCD0hndA/",
+    "posted_at": "2026-12-05T15:43:27+00:00",
+    "views": 151,
+    "likes": 2,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "avg_watch_s": 19.5,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7715860209461218582",
+    "posted_at": "2026-12-05T17:38:45.197346+01:00",
+    "views": 148,
+    "likes": 1,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "source": "TikTok public page (HTTP, no login)"
+   }
+  }
+ },
+ "followers": {
+  "youtube": 23,
+  "facebook": 1,
+  "instagram": 12,
+  "tiktok": 1
+ }
+}
