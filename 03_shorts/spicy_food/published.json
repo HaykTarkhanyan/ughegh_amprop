@@ -10,30 +10,33 @@
   "notes": [
     "2026-12-11 02:10: a Facebook copy scheduled through the API (/videos, id 1705269691104964) was deleted unpublished on Hayk's F2: Facebook is posted by hand as a Reel with the AI label (PUBLISHING.md); this one went the /videos route as a regular video without the label.",
     "2026-12-11: Business Suite's reel composer offered no AI-label toggle; add it once the Facebook reel is live (Edit reel > Add AI label) and check Instagram's. TikTok has 'AI-generated content' on.",
-    "2026-12-11T10:45+01:00: all four live on time (checked by API; TikTok on its public page, logged out). TikTok's public page has no aigcLabelType on this video, while all four earlier TikToks show aigcLabelType 1 (the creator's AI label): the label ticked in TikTok Studio may not have carried over to the scheduled post; check in TikTok Studio."
+    "2026-12-11T10:45+01:00: all four live on time (checked by API; TikTok on its public page, logged out). TikTok's public page has no aigcLabelType on this video, while all four earlier TikToks show aigcLabelType 1 (the creator's AI label): the label ticked in TikTok Studio may not have carried over to the scheduled post; check in TikTok Studio.",
+    "2026-12-11T10:56+01:00: TikTok's label cannot be added from the web: TikTok Studio's edit page for a posted video has no AI-generated content setting (caption, cover, location, privacy only), and TikTok's help page 'About AI-generated content' gives steps only for before posting."
   ],
   "facebook": {
     "scheduled": "2026-12-11T13:00+04:00",
     "via": "hand, Meta Business Suite Create reel (with Instagram)",
     "url": "https://www.facebook.com/reel/1544347554180044/",
-    "ai_label": false,
+    "ai_label": true,
     "at": "2026-12-11T02:20+01:00",
     "id": "1544347554180044",
-    "public_at": "2026-12-11T10:00:51+01:00 (Graph API publish_time)"
+    "public_at": "2026-12-11T10:00:51+01:00 (Graph API publish_time)",
+    "ai_label_added": "2026-12-11T10:53+01:00 (facebook.com > the reel > ... > Edit reel > Add AI label; checked on after a reload)"
   },
   "instagram": {
     "scheduled": "2026-12-11T13:00+04:00",
     "via": "hand, Meta Business Suite Create reel (with Facebook)",
     "url": "https://www.instagram.com/reel/DgzW7WkhBMn/",
-    "ai_label": false,
+    "ai_label": true,
     "at": "2026-12-11T02:20+01:00",
-    "public_at": "2026-12-11T10:01:46+01:00 (Graph API timestamp)"
+    "public_at": "2026-12-11T10:01:46+01:00 (Graph API timestamp)",
+    "ai_label_added": "2026-12-11T10:54+01:00 (instagram.com/p/<code> > ... > Edit > Add AI label; checked on after a reload)"
   },
   "tiktok": {
     "scheduled": "2026-12-11T13:00+04:00",
     "via": "hand, TikTok Studio",
     "url": "https://www.tiktok.com/@ugheghamprop/video/7717846336091082006",
-    "ai_label": true,
+    "ai_label": false,
     "at": "2026-12-11T02:20+01:00",
     "public_at": "2026-12-11T10:00:00+01:00 (public page createTime)"
   }
