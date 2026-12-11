@@ -375,6 +375,13 @@ scheduling"). One slot, four platforms, three ways:
    toggle on 2026-12-11, so the label is added after the Reel is live.)
 3. **TikTok (by hand in TikTok Studio):** `python tools/publish.py tiktok <short>` makes the hand-off folder; upload,
    paste `caption.txt`, AI-generated content ON, Schedule (up to 10 days ahead).
+   **Check the AI switch again right before pressing Schedule: it cannot be added once the post is live.** TikTok
+   Studio's edit page for a posted video has no AI-generated content setting (only caption, cover, location and
+   privacy), and TikTok's help page "About AI-generated content" gives steps only for before posting. On spicy_food
+   (2026-12-11) the label was meant to be on, but the live post went out without it: its public page has no
+   `aigcLabelType`, while all four earlier TikToks show `aigcLabelType: "1"` (the creator's AI label). Whether
+   scheduling dropped it or the switch was off is unknown. After it goes live, check the public page (logged out) for
+   `aigcLabelType`; the only fix is to delete and repost (Hayk left spicy_food unlabelled, Q2).
 
 Times: `--schedule` needs the zone; the series' slots are in Yerevan time (+04:00). Business Suite and TikTok Studio
 show the browser's local time, so convert (13:00 Yerevan = 10:00 in Munich in winter). After the posts are live, put the
