@@ -221,3 +221,10 @@ cut: «և հատուկ ավելացնում են իրենց ճաշին» (hook),
 - **The roller-coaster riders had no eyes:** they have eyes now.
 - **"the rest is okay do high quality render":** approved (`episodes.py --approve`), final on GCP (DECISIONS #54). SF4
   was not answered separately: the doubt beat stays as it is.
+- **Final (2026-12-11, GCP trial project):** rbox-spicy-1211 (c2d-highcpu-16) rendered the 1080x1920 picture in 186 s
+  (296 s with the upload and setup); spicyfinal-1211 (c2d-highcpu-16) rendered Remotion `SpicyFood` in 448 s at
+  concurrency 12; code, narration and picture MD5-checked before the launch, the download MD5 matched; both VMs
+  deleted, instances and disks lists empty. Final: `render/out/final/SpicyFood.mp4`, 1080x1920, 30 fps, 172.7 s,
+  -14.1 LUFS, frame sheet clean. Spend: about 16 VM-minutes at about $0.66/h, about $0.18 of the trial credit.
+- **Publishing texts** drafted in `publish.json` (title, caption, hashtags, 7 sources, 2 notes incl. the spoilage
+  study), waiting for Hayk's OK.
