@@ -235,19 +235,19 @@
    "notes": "Approved by Hayk on 5 Dec 2026 (review comment on review_survivorship_v3: 'this one is good we can publish it soon, remind when we start to schedule the vids'). Still the dark look and old captions; ask whether to convert it to the paper look before posting. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it."
   },
   "bayes_test": {
-   "next_step": "Final render at full quality (v2 content, current captions at y 1210), then schedule after survivorship",
+   "next_step": "Hayk's comments on review_bayes_v4 (11-12 Dec) stored in bayes_test/PLAN.md, not acted on yet; act on them when he says (before: Final render at full quality (v2 content, current captions at y 1210), then schedule after survivorship)",
    "notes": "Approved by Hayk on 5 Dec 2026 after the v2 review render ('bayes is fine like this, add to scheduling plans'). The v2 review render predates two small series changes (captions moved 1150 -> 1210, calmer wobble); the final render picks them up. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it."
   },
   "own_voice": {
-   "next_step": "Final render at full quality, then schedule third (after survivorship and Bayes)",
+   "next_step": "Hayk's comments on review_own_voice_v7 (11-12 Dec) stored in own_voice/PLAN.md, not acted on yet; act on them when he says (before: Final render at full quality, then schedule third (after survivorship and Bayes))",
    "notes": "Approved by Hayk on 5 Dec 2026 after the v3 review render ('own voice is also fine, add to schedule plan'). Paper look, CaptionsV2, ending re-voiced as the hook callback. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it."
   },
   "yawning": {
-   "next_step": "Hayk: review v4 (the 8 fact-check fixes, re-voiced; captions on measured word times), then final render",
+   "next_step": "Hayk's comments on review_yawning_v4 (11-12 Dec) stored in yawning/PLAN.md, not acted on yet; act on them when he says (before: Hayk: review v4 (the 8 fact-check fixes, re-voiced; captions on measured word times), then final render)",
    "notes": "Approved 6 Dec on v3, then Codex's fact-check (yawning/CODEX_FACTCHECK.md) changed 8 beats (Hayk Q11: apply all), so the approval needs a fresh look. Paper look, end card."
   },
   "decoy_popcorn": {
-   "next_step": "Hayk: review v5 (captions on measured word times, end card); then approve",
+   "next_step": "Hayk's comments on review_decoy_v6 (11-12 Dec) stored in decoy_popcorn/PLAN.md, not acted on yet; act on them when he says (before: Hayk: review v5 (captions on measured word times, end card); then approve)",
    "notes": "6 Dec 2026: paper look, sources on screen, Hayk's two comment rounds applied (v2, v3), end card in v4. Caption highlight drifts from the voice in all Shorts: comparing a no-model fix (dips) with the MMS aligner on this video."
   },
   "noise_cancelling": {
@@ -261,6 +261,15 @@
   "bulls_cows": {
    "next_step": "Ready to publish: final (render/out/final/BullsCows_final.mp4, moo fixed 12 Dec) and texts approved (publish.json, Q8 title, Q9); Hayk says when",
    "notes": "v1 Remotion (dark) reviewed 11 Dec; v2-v5 redrawn in Manim on paper from Hayk's notes (secret 1509, Wordle, his closing line, moos, shirt logos); approved 12 Dec ('do the high quality render on cloud')."
+  },
+  "monty_hall": {
+   "next_step": "Hayk's comments on review_monty_hall_v3 (11-12 Dec) stored in monty_hall/PLAN.md, not acted on yet; act on them when he says"
+  },
+  "qwerty": {
+   "next_step": "Hayk's comments on review_qwerty_v4 (11-12 Dec) stored in qwerty/PLAN.md, not acted on yet; act on them when he says"
+  },
+  "blind_spot": {
+   "next_step": "Hayk's comments on review_blind_spot_v3 (11-12 Dec) stored in blind_spot/PLAN.md, not acted on yet; act on them when he says"
   }
  },
  "release": [

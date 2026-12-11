@@ -93,3 +93,14 @@ Fixes by finding ID (CODEX_REVIEW.md):
 - `mirror`: Նույնը դեմքի հետ է։ Հայելում տեսնում ենք մեր դեմքը շրջված։ 1977 թվականի հետազոտությունում մարդիկ իրենց շրջված լուսանկարն էին ավելի շատ հավանում, իսկ ընկերները՝ իսկականը։ Հավանում ենք այն, ինչին սովոր ենք։ (source line: Mita, Dermer & Knight, 1977)
 
 - `card`: Կարճ ասած՝ ներսից լսածդ ձայնն օդ է՝ գումարած ոսկոր, իսկ ձայնագրությունը՝ միայն օդ։ (screen: ներսից՝ օդ + ոսկոր, ձայնագրություն՝ միայն օդ)
+
+## Hayk's review comments on `review_own_voice_v7.html` (2026-12-11/12, stored verbatim, not acted on yet)
+
+Copied from `render/out/drafts/own_voice/review_own_voice_v7.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
+
+- **12 Dec 00:03** (General comments; on «General comments on this video: select this line and press C.»): as always check for out usual update with citations and right sidebar
+- **12 Dec 00:03** (General comments; on «ct this line»): the blue background near under the text on top is too narrows some letter remain out of it
+- **12 Dec 00:04** (Script; on «իսկապե՞ս այսպես եմ խոսում»): say instead instead say Ըխք, էս ինչ ա ձենս and then the iskapes ayspes em xosum
+- **12 Dec 00:05** (Script; on «Երբ խոսում ես, ձայնդ ականջիդ հասնում է երկու ճանապարհով՝ օդով, ինչպես մյուսների ձայնը, և ներսից՝ գանգի ոսկորներով։»): pls have a proper face animations wth is this blue bold guy
+- **12 Dec 00:06** (General comments; on «on this video: select this line and pres»): pauses are too long
+- **12 Dec 00:07** (Script; on «Այո, այդպես ես խոսում։»): say, Veradarnalov mer harcin, ayo, aydpes ....

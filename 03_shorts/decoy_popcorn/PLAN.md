@@ -102,3 +102,10 @@ Fixes by finding ID (CODEX_REVIEW.md):
 - **X56:** the closing screen line is now the spoken question itself.
 - **X2:** «բաժանորդագրություններում» could not fit the portrait caption box at any allowed size (774.8 px at 48 px
   against a 608 px line); it is replaced by «ֆիլմերի ու երաժշտության ծառայություններում».
+
+## Hayk's review comments on `review_decoy_v6.html` (2026-12-11/12, stored verbatim, not acted on yet)
+
+Copied from `render/out/drafts/decoy_popcorn/review_decoy_v6.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
+
+- **12 Dec 00:11** (General comments; on «General comments on this video: select this line and press C.»): usual comments apply regarding citations and and sidebar
+- **12 Dec 00:11** (General comments; on «eneral c»): pls make the խայծ drawing clearer now its not clear

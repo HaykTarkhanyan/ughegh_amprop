@@ -182,3 +182,11 @@ interpretation. *Checked*: what was actually read; "secondary" means a summary o
 ## Source check (2026-11-27, `../../_knowledge/short_videos/fact_sources_2026-11-26.md`)
 
 - **HIV testing (supported):** CDC / APHL laboratory algorithm (2014, updated 2018) and WHO's 2019 three-test strategy.
+
+## Hayk's review comments on `review_bayes_v4.html` (2026-12-11/12, stored verbatim, not acted on yet)
+
+Copied from `render/out/drafts/bayes_test/review_bayes_v4.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
+
+- **12 Dec 00:07** (Script; on «որ»): vorqan e
+- **12 Dec 00:08** (General comments; on «eneral comments on this video: select this line and press C»): usual comments about citation and sidebar if applicable
+- **12 Dec 00:10** (General comments; on «General comments on this video: select this line and press C.»): in the end the orange-ush squares are too low contrast with the white bg

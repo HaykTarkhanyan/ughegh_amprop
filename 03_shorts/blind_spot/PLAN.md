@@ -137,3 +137,12 @@ history outside the one idea. No download made. Original test symbols and anatom
 - **S4, new production check:** after rendering, does the stationary image work on a real portrait phone at
   about 5-6 cm separation and near 20 cm search distance, then on a second phone size? Verify dot loss and line
   continuity, with instructions outside the strip. This cannot be signed off from JSON.
+
+## Hayk's review comments on `review_blind_spot_v3.html` (2026-12-11/12, stored verbatim, not acted on yet)
+
+Copied from `render/out/drafts/blind_spot/review_blind_spot_v3.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
+
+- **11 Dec 23:27** (General comments; on «General comments»): pause is too long
+- **11 Dec 23:29** (General comments; on «General comments»): same feedback again about the sidebar on right and the citation thingy
+- **11 Dec 23:29** (General comments; on «General comments»): pls add some more animations when applicable e.g. for closing right eye
+- **11 Dec 23:32** (General comments; on «ress C.»): pls make the expalantion part a but better explained and animated

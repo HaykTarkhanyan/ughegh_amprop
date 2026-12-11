@@ -123,3 +123,15 @@ drams, not an image of a numbered banknote. No downloaded assets or historical s
   remains in `count`; this is an owner choice, not an identified error.
 - **S2, closing (still open):** keep «ինչպե՞ս բացվեց դուռը», or make the host explicit with
   «հաղորդավարն ինչպե՞ս ընտրեց բացվող դուռը»? The shorter wording remains voiced and shown.
+
+## Hayk's review comments on `review_monty_hall_v3.html` (2026-12-11/12, stored verbatim, not acted on yet)
+
+Copied from `render/out/drafts/monty_hall/review_monty_hall_v3.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
+
+- **11 Dec 23:13** (General comments; on «General comments on this video: select this line and press C.»): i dont like the hook, just directly start from the We have 3 doors ...; update the citation part to match new style;
+- **11 Dec 23:14** (Script; on «Նա միշտ բացում է քո չընտրած դռներից այծով դուռ և միշտ առաջարկում է փոխել ընտրությունդ։»): քո չընտրած դռներից այն մեկը որի հետևում այծ կա և առաջարկում է ընտրությունց փոխես
+- **11 Dec 23:15** (Script; on «քո չընտրած դռներից այծով դուռ»): pls show how door opens and there is a goat; also pls take into account centering issues and the fact that the right edge is occupried since this is a short video
+- **11 Dec 23:15** (Script; on «իշտ ա»): pls also make it clearer which dorr is selected highling better
+- **11 Dec 23:16** (General comments; on «eneral»): pauses are too long; also pls make the point that one may think that after one door is opened then the prob becomes 1/2 but actually no
+- **11 Dec 23:20** (General comments; on «this line and press»): also i guess its underexplained that the scenario when we switch the door and lose e.g. the first guess was on the money already is twice as likely to occur; i dont think current explanation really covers it that well
+- **11 Dec 23:21** (General comments; on «ect»): also in the end pls link this video https://www.youtube.com/watch?v=kv3Z2yU3lBo and say for a more detailed explanations see here

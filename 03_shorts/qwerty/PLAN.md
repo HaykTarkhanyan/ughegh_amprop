@@ -102,3 +102,12 @@ Fixes by finding ID (CODEX_REVIEW.md):
 - `dvorak`: 1936 թվականին Օգոստ Դվորակը պատենտավորեց «ավելի արագ» դասավորություն։ Նրա ամենահայտնի ապացույցը՝ ռազմածովային ուժերի 1944 թվականի փորձը, անցկացրել էր հենց ինքը՝ Դվորակը, և այն հետագայում կասկածի տակ դրվեց։ 1956 թվականի ավելի խնամքով կազմակերպված փորձում վերապատրաստված մեքենագրողները Դվորակի ստեղնաշարով ավելի արագ չդարձան։ (screen: Դվորակ, 1936)
 
 - `path`: Այսինքն՝ նույնիսկ այն պնդումը, թե խրված ենք վատ դասավորության մեջ, վիճելի է։ Տնտեսագետները մինչ օրս վիճում են՝ QWERTY-ն սխալ ընտրության օրինա՞կ է, թե՞ բավականաչափ լավ լուծում, որը փոխելն ավելի թանկ կարժենա, քան կշահենք։
+
+## Hayk's review comments on `review_qwerty_v4.html` (2026-12-11/12, stored verbatim, not acted on yet)
+
+Copied from `render/out/drafts/qwerty/review_qwerty_v4.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
+
+- **11 Dec 23:23** (General comments; on «eneral comments»): pauses are a bit too long'; pls update the citation thingies; around 0:46 the box is too sall on the left; pls fix the centerding so that the staff is not too much on the right because there would be the shorts sidebar; in the very beggining pls have a bit more of animations so its more engaging;
+- **11 Dec 23:23** (Script; on «հաճախակի զույգ»): hachaxaki irar etevic ogtagorcvox instead
+- **11 Dec 23:25** (General comments; on «eneral commen»): around 01:24 there are just yellow blocks basically
+- **11 Dec 23:26** (General comments; on «General comments»): maybe also add a bit that this is not optimal because this and that and we have better systems but its not beneficial for anyone to be the first person to change the layout so all of us stay on suboptimal approach

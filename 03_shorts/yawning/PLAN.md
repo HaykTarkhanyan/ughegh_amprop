@@ -117,3 +117,12 @@ covered 202, age explained 8%). All 8 applied (Hayk, Q11):
 The "shifting alertness" claim Hayk asked about: yawning is most frequent after waking, before sleep and when bored
 (Provine, Hamernik & Curchack 1987; Provine & Hamernik 1986), but that it helps the brain switch states is a
 hypothesis; an EEG study found no rise in arousal after yawns (Guggisberg et al. 2007). Not added to the script.
+
+## Hayk's review comments on `review_yawning_v4.html` (2026-12-11/12, stored verbatim, not acted on yet)
+
+Copied from `render/out/drafts/yawning/review_yawning_v4.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
+
+- **12 Dec 00:13** (General comments; on «General comments on this video: select this line and press C.»): as always usual commetns about citation and sidebar
+- **12 Dec 00:14** (General comments; on «General»): improve the aniation of the weird blue bold guy
+- **12 Dec 00:14** (General comments; on «General comments General comments on t»): can u pls have animated smoother transitions between scenes pls
+- **12 Dec 00:14** (General comments; on «al comment»): pls give the face emojis hairstles
