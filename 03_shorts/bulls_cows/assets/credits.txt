@@ -1,0 +1,3 @@
+Ox and cow emoji (1f402, 1f404): Twemoji 15.1.0, Twitter, Inc. and other contributors, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), via GitHub (https://github.com/jdecked/twemoji). Changes: a thin outline on the light grey parts
+Eye icon (1F441): OpenMoji, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via openmoji.org (https://openmoji.org). Changes: outlines recoloured
+Single Cow Moo.ogg (sound): MichaeltheFox8621, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0), via Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg). Changes: trimmed, faded, level

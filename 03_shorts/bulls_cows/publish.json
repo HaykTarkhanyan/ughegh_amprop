@@ -1,0 +1,38 @@
+{
+ "approved": "Hayk, 2026-12-12: title «Կովիկներ ու ցուլիկներ՝ թվեր գուշակելու խաղ» (Q8, his pick of three); caption, hashtags, notes, sources and credits as drafted (Q9); release slot when he says",
+ "video": "render/out/final/BullsCows_final.mp4",
+ "title": "Կովիկներ ու ցուլիկներ՝ թվեր գուշակելու խաղ",
+ "caption": "Երկու հոգով են խաղում՝ ամեն մեկը քառանիշ թիվ է մտապահում ու փորձում է գուշակել մյուսինը։ Ճիշտ թվանշանը ճիշտ տեղում՝ ցուլիկ է, սխալ տեղում՝ կովիկ։ Կանոնները, մի ամբողջ խաղ և նրա ազգականները (Mastermind, Wordle)՝ տեսանյութում։ Քո հերթն է՝ խաղա ընկերոջդ հետ ու գրիր մեկնաբանություններում, քանի փորձով գուշակեցիր։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#խաղ",
+  "#գլուխկոտրուկ",
+  "#Wordle"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Խաղը և նրա պատմությունը (Wikipedia)",
+   "https://en.wikipedia.org/wiki/Bulls_and_cows"
+  ],
+  [
+   "Լավագույն ռազմավարությունը՝ միջինում 5,213 փորձ (Tetsuro Tanaka, 1996)",
+   "https://www.tanaka.ecc.u-tokyo.ac.jp/ktanaka/moo/moo-en.html"
+  ],
+  [
+   "Mastermind (Mordecai Meirowitz, 1970)",
+   "https://en.wikipedia.org/wiki/Mastermind_(board_game)"
+  ],
+  [
+   "Wordle",
+   "https://www.nytimes.com/games/wordle/index.html"
+  ]
+ ],
+ "notes": [
+  "Խաղը հին է, հավանաբար մոտ մեկ դար կամ ավելի, իսկ ով է այն հնարել՝ հայտնի չէ։",
+  "Միջինում 5,2 փորձը վերաբերում է այն տարբերակին, որտեղ զրոն էլ կարելի է, այսինքն՝ բոլոր 5040 թվերին։"
+ ]
+}
