@@ -342,6 +342,8 @@ def cart_m(c: np.ndarray, ang: float, s: float = 1.0) -> VGroup:
         riders.add(*[Line(hc + RIGHT * px(sx * 6 * s + ax * 16 * s), hc + RIGHT * px(sx * 6 * s + ax * 34 * s) + UP * px(56 * s),
                           stroke_color=INK, stroke_width=sw(6 * s)) for ax in (-1, 1)])
         riders.add(Circle(radius=px(24 * s), fill_color=SKIN, fill_opacity=1, stroke_color=INK, stroke_width=sw(4.5)).move_to(hc))
+        riders.add(*[Circle(radius=px(3.6 * s), fill_color=INK, fill_opacity=1, stroke_width=0).move_to(
+            hc + RIGHT * px(ex * 8 * s) + UP * px(5 * s)) for ex in (-1, 1)])  # Hayk, v4: the riders had no eyes
         riders.add(Arc(radius=px(12 * s), start_angle=PI * 1.15, angle=PI * 0.7, arc_center=hc + DOWN * px(2 * s),
                        stroke_color=INK, stroke_width=sw(4)))
         riders.add(Arc(radius=px(25 * s), start_angle=0.1, angle=PI - 0.2, arc_center=hc, stroke_color=hair,
@@ -424,32 +426,40 @@ def dna_m(x: float, y0: float, y1: float, phase: float = 0.0, amp: float = 34) -
     return VGroup(rungs, s1, s2)
 
 
-# ---------------------------------------------------------------- the channel on the T-shirts (Hayk, v3 review)
-W_SHIRT = ("Ուղեղ", "Ամպրոպ")
-_SHIRT = {}
-
-
-def shirt_logo(p: Person, j: dict) -> VGroup:
-    """The brain mascot and «Ուղեղ Ամպրոպ» on a person's chest; built once per size, then copied and moved (a person is
-    redrawn every frame)."""
-    key = round(p.k, 4)
-    if key not in _SHIRT:
-        k = p.k
-        b = Brain(width_px=40 * k, pose="stand", face="smile", legs=False, line_px=max(1.6, 2.4 * k)).place(ORIGIN)
-        mascot = VGroup(*[m.copy() for m in b.submobjects])
-        t1 = label(W_SHIRT[0], size=12 * k, color=INK, weight=900)
-        t2 = label(W_SHIRT[1], size=12 * k, color=INK, weight=900)
-        _SHIRT[key] = VGroup(mascot, t1, t2).arrange(DOWN, buff=px(2 * k))
-    return _SHIRT[key].copy().move_to(p.body_point(0, 0.5))
+# ---------------------------------------------------------------- the channel's logo on the T-shirts
+# Hayk, v4 review: "you could have just used the proper logo of the channel that we have": assets/brand/profile_logo.png
+# («ՈՒՂԵՂ ԱՄՊՐՈՊ» above the brain), cut off its cream background into the Short's own assets (the render box sees those).
+LOGO_SHIRT = SHORTS / "spicy_food" / "assets" / "channel_logo_shirt.png"
 
 
 class ShirtPerson(Person):
-    """A Person whose T-shirt carries the channel's mascot and name."""
+    """A Person with the channel's logo printed on the upper chest. An image cannot sit inside a VGroup, so the logo is
+    its own ImageMobject that follows the chest every frame; the scene adds and removes it with the person
+    (SpicyFood.add / remove / drop). It sits just above the person, high on the chest where the arms do not cross."""
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.under.append(shirt_logo)
-        self.refresh()
+        self.logo = ImageMobject(str(LOGO_SHIRT))
+        self.logo.set(width=px(58 * self.k))
+        self.logo.set_z_index(self.z + 0.5)
+
+        def follow(m):
+            m.move_to(self.body_point(0, 0.64))
+            m.set_opacity(self.alpha)
+
+        follow(self.logo)
+        self.logo.add_updater(follow)
+
+
+def shirt_logos(mobs) -> list:
+    """The logos of every ShirtPerson inside these mobjects."""
+    out = []
+    for mob in mobs:
+        if isinstance(mob, Mobject):
+            for m in mob.get_family():
+                if isinstance(m, ShirtPerson):
+                    out.append(m.logo)
+    return out
 
 
 # ---------------------------------------------------------------- the frame-0 picture
@@ -497,6 +507,23 @@ class SpicyFood(KitScene):
         if gain is None:
             gain = round(min(1.0, self.SFX_GAIN[name] * self.SFX_BOOST), 3)
         super().sfx(name, at=at, gain=gain)
+
+    def add(self, *mobs):
+        super().add(*mobs)
+        logos = [lg for lg in shirt_logos(mobs) if lg not in self.mobjects]
+        if logos:
+            super().add(*logos)
+        return self
+
+    def remove(self, *mobs):
+        super().remove(*mobs, *shirt_logos(mobs))
+        return self
+
+    def drop(self, *things):
+        for lg in shirt_logos([t for t in things if isinstance(t, Mobject)]):
+            lg.clear_updaters()
+            super().remove(lg)
+        super().drop(*things)
 
     def construct(self):
         self.st = dict(t=0.0)

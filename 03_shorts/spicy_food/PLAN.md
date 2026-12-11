@@ -210,3 +210,14 @@ cut: «և հատուկ ավելացնում են իրենց ճաշին» (hook),
 - **The channel on the T-shirts:** every person in the scene (`ShirtPerson`) wears the brain mascot and «Ուղեղ / Ամպրոպ»
   on the chest (drawn in vector, built once per size). Question SF8: the same for all Shorts (a change in the shared
   `characters.py`)?
+
+## Hayk's review of draft v4 (2026-12-11) and the final
+
+- **T-shirt** ("you could have just used the proper logo of the channel that we have why did you add black text by
+  yourself"): the drawn mascot and the text are gone; the shirts carry the channel's real logo
+  (`assets/brand/profile_logo.png`, «ՈՒՂԵՂ ԱՄՊՐՈՊ» above the brain), cut off its cream background into
+  `spicy_food/assets/channel_logo_shirt.png`. It is its own image following the chest (an image cannot sit inside a drawn
+  person), placed high on the chest where no arm crosses it.
+- **The roller-coaster riders had no eyes:** they have eyes now.
+- **"the rest is okay do high quality render":** approved (`episodes.py --approve`), final on GCP (DECISIONS #54). SF4
+  was not answered separately: the doubt beat stays as it is.
