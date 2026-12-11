@@ -29,7 +29,7 @@ from fontTools.ttLib import TTFont
 from manim.mobject.svg.svg_mobject import VMobjectFromSVGPath
 from manim.utils.family import extract_mobject_family_members
 from manim.utils.iterables import list_update
-from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, TAU, UP, Circle, FadeIn, Line, LineJointType, MovingCamera,
+from manim import (DOWN, LEFT, ORIGIN, PI, RIGHT, TAU, UP, Circle, FadeIn, Line, LineJointType, Mobject, MovingCamera,
                    MovingCameraScene,
                    Polygon, Rectangle, RoundedRectangle, ValueTracker, VGroup, VMobject, config, rate_functions)
 
@@ -280,7 +280,7 @@ class Timeline:
 # few, on reveals only: whoosh on a change of scale or world, ding when one result lands, chime on the key reveal,
 # pluck1..pluck4 for a rising escalation, thud for a stamp, swish for a quick swipe, pop rarely.
 SFX_NAMES = {"pop", "pluck", "pluck1", "pluck2", "pluck3", "pluck4", "tick", "click", "ding", "chime", "swish", "thud",
-             "whoosh"}
+             "whoosh", "moo"}  # moo: a cow, for bulls_cows' ending (Hayk, 2026-12-11)
 WHOOSH_PEAK = 0.35  # the whoosh file swells to its peak 0.35 s in (sfx.tsx whooshAt)
 
 # The hand-drawn wobble: a smooth displacement field (two octaves, ~29 and ~14 px wavelength, about +-1.5 px), one of
@@ -420,6 +420,28 @@ class ShortScene(MovingCameraScene):
         if self.boil and frozen_frame is None:
             frozen_frame = False  # a frozen frame would stop the wobble
         super().wait(duration, stop_condition=stop_condition, frozen_frame=frozen_frame)
+
+    # ---- companions: mobjects that live beside another one and come and go with it (a Person's shirt logo, an image that
+    # cannot sit inside its VGroup; DECISIONS #63). Added 2026-12-11; scenes without companions are unchanged.
+    @staticmethod
+    def _companions(mobs) -> list:
+        out = []
+        for mob in mobs:
+            if isinstance(mob, Mobject):
+                for m in mob.get_family():
+                    out += getattr(m, "companions", [])
+        return out
+
+    def add(self, *mobs):
+        super().add(*mobs)
+        extra = [c for c in self._companions(mobs) if c not in self.mobjects]
+        if extra:
+            super().add(*extra)
+        return self
+
+    def remove(self, *mobs):
+        super().remove(*mobs, *self._companions(mobs))
+        return self
 
     # ---- sound cues
     def sfx(self, name: str, at: float | None = None, gain: float | None = None):

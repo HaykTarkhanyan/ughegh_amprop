@@ -99,7 +99,7 @@ The scene marks them where it animates; Remotion plays them (`render/src/series/
   camera push-in or zoom-out, a cut to a new picture; use `sfx_when="mid"`, the whoosh is shifted to peak there),
   `ding` (one result lands: a number, a check), `chime` (THE reveal of the video, ideally ringing into a pause),
   `pluck1`..`pluck4` (an escalation, one step each, rising), `thud` (a stamp lands), `swish` (a quick swipe or flip),
-  `pop` (rarely, a small thing popping in).
+  `pop` (rarely, a small thing popping in). `moo` (a cow; bulls_cows' ending, DECISIONS #63).
 - How many: about 8-14 per Short, on reveals only. Nothing on ordinary entrances, labels, caption changes, counters
   ticking. Prefer gaps in the voice to stressed words. Nothing after `T.end_card` (the end card has its own sounds).
 - Getting the cues to Remotion without a new render: `SHORTS_CUES_ONLY=1 python lock.py <short>-cues -- uv run manim
@@ -115,6 +115,11 @@ present, mic, think, shrug, cheer, lean, ...; brows and mouth change; idle breat
 using people or a setting. Make people big enough to read on a phone (Monty Hall's ~330 px were too small; give the
 key moment a closer framing). Add poses or outfits only in your own scene file (subclass or helper there) unless
 the lead says you own `characters.py`.
+
+**Every Person wears the channel logo** mid-chest by default (DECISIONS #63): an image beside the person that
+`ShortScene` adds and removes with it and that fades while an arm lies across it. Something drawn in front of a
+person at the person's own z shows the logo through it: raise that thing's z or pass `Person(..., logo=False)`. Pick
+shirt colours the logo's pink, green and yellow letters read on (a pink shirt hid them in bulls_cows).
 
 ## Hand-drawn wobble (being tested on Monty Hall)
 

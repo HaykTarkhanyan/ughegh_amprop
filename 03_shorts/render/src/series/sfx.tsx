@@ -9,12 +9,12 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import { Sequence, staticFile, useVideoConfig } from "remotion";
 
-export type SfxName = "pop" | "pluck" | "pluck1" | "pluck2" | "pluck3" | "pluck4" | "tick" | "click" | "ding" | "chime" | "swish" | "thud" | "whoosh";
+export type SfxName = "pop" | "pluck" | "pluck1" | "pluck2" | "pluck3" | "pluck4" | "tick" | "click" | "ding" | "chime" | "swish" | "thud" | "whoosh" | "moo";
 export type Cue = { t: number; name: SfxName; gain?: number };
 
 const GAIN: Record<SfxName, number> = {
   pop: 0.18, pluck: 0.2, pluck1: 0.2, pluck2: 0.2, pluck3: 0.2, pluck4: 0.22, tick: 0.15, click: 0.2, ding: 0.3, chime: 0.3,
-  swish: 0.12, thud: 0.2, whoosh: 0.1,
+  swish: 0.12, thud: 0.2, whoosh: 0.1, moo: 0.32,
 };
 
 export const Sfx: React.FC<{ cues: Cue[] }> = ({ cues }) => {

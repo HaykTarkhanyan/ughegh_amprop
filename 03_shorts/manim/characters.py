@@ -48,6 +48,27 @@ if BG_DARK:
 LEGS_ON_DARK, HAIR_ON_DARK = "#8C97B8", "#B5824A"
 HAIR_DEFAULT = HAIR_ON_DARK if BG_DARK else INK
 
+# The channel's logo on every Person's shirt (DECISIONS #63): its width in model px (a 400 px person) and its height on
+# the torso, from the hips (0) to the neck (1). Mid-chest, lower than spicy_food's first try (0.64): "not too high".
+LOGO_W, LOGO_UP = 66.0, 0.55
+LOGO_HIDE, LOGO_SHOW = 26.0, 38.0  # an arm this close to the logo's centre (model px) hides it / leaves it whole
+_LOGO_RGBA = None
+
+
+def _seg_dist(p: np.ndarray, a: np.ndarray, b: np.ndarray) -> float:
+    """Distance from point p to the segment a-b (2-D model coordinates)."""
+    ab = b - a
+    t = float(np.clip(np.dot(p - a, ab) / max(float(np.dot(ab, ab)), 1e-9), 0.0, 1.0))
+    return float(np.linalg.norm(p - (a + ab * t)))
+
+
+def _shirt_logo() -> np.ndarray:
+    global _LOGO_RGBA
+    if _LOGO_RGBA is None:
+        from shirt_logo import logo_rgba
+        _LOGO_RGBA = logo_rgba()
+    return _LOGO_RGBA
+
 # ---------------------------------------------------------------- poses and faces
 # Angles in radians. Arms and legs: measured from pointing straight down, positive = away from the body (outward);
 # the forearm (shin) angle is added to the upper arm (thigh) angle. lean tilts the upper body (positive leans to the
@@ -180,7 +201,8 @@ class Person(VGroup):
 
     def __init__(self, height_px: float = 300, outfit: str = "casual", props: tuple = (), pose: str | dict = "stand",
                  face: str | dict = "smile", torso: str | None = None, hair: str = HAIR_DEFAULT, line_px: float = 5.0,
-                 z: float = 0.0, legs: bool = True, skin=SKIN, rot: float = 0.0, look: tuple = (0.0, 0.0)):
+                 z: float = 0.0, legs: bool = True, skin=SKIN, rot: float = 0.0, look: tuple = (0.0, 0.0),
+                 logo: bool = True):
         super().__init__()
         self.z = z  # drawing layer; kept across redraws (become() would reset it)
         self.k = height_px / 400.0
@@ -208,6 +230,42 @@ class Person(VGroup):
         Person._count += 1
         self.blink_off = 1.37 * Person._count
         self.refresh()
+        self.logo = None
+        self.companions: list = []  # mobjects that live beside the person; ShortScene adds and removes them with it
+        if logo:
+            self._add_logo()
+
+    def _add_logo(self):
+        """The channel's logo printed mid-chest (Hayk, 2026-12-11: "add ugheghamprop logo to the guys shirts - lets make
+        it a default, pls palec it well not too high"; DECISIONS #63). An image cannot sit inside a VGroup, so the logo
+        is an ImageMobject beside the person that follows the chest every frame and fades with the person's outline;
+        ShortScene.add / remove take it along (self.companions). It is drawn just above the person (z + 0.5): over the
+        arms when they cross the chest, and over anything in front of the person that sits at the person's own z;
+        such a scene raises that thing's z or passes logo=False."""
+        from manim import ImageMobject
+        lg = ImageMobject(_shirt_logo())
+        lg.set(width=px(LOGO_W * self.k))
+        lg.set_z_index(self.z + 0.5)
+
+        def follow(m, p=self):
+            m.move_to(p.body_point(0, LOGO_UP))
+            pts = p.family_members_with_points()
+            m.set_opacity(p.alpha * (pts[0].get_stroke_opacity() if pts else 1.0) * p.logo_clear())
+
+        follow(lg)
+        lg.add_updater(follow)
+        self.logo = lg
+        self.companions = [lg]
+
+    def logo_clear(self) -> float:
+        """How much of the shirt logo shows: 1 when no arm lies across it, 0 when one does (as a print under an arm), a
+        ramp between. The logo is drawn over the person, so without this it would sit on top of a crossed arm.
+        Measured 2026-12-11 (model px from the logo's centre to the nearest arm): arms at rest 44-57, «mic» 37,
+        «think», «arms_crossed», «phone», «belly» 19-23."""
+        j = self._joints()
+        c = j["hip"] + (j["neck"] - j["hip"]) * LOGO_UP
+        d = min(_seg_dist(c, j[s + "_" + a], j[s + "_" + b]) for s in ("l", "r") for a, b in (("sh", "el"), ("el", "hand")))
+        return float(np.clip((d - LOGO_HIDE) / (LOGO_SHOW - LOGO_HIDE), 0.0, 1.0))
 
     # ---------------------------------------------------------------- state
     def place(self, point: np.ndarray) -> "Person":

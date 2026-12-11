@@ -438,6 +438,7 @@ class ShirtPerson(Person):
     (SpicyFood.add / remove / drop). It sits just above the person, high on the chest where the arms do not cross."""
 
     def __init__(self, *args, **kwargs):
+        kwargs.setdefault("logo", False)  # this Short's own logo, higher on the chest (the default came later, DECISIONS #63)
         super().__init__(*args, **kwargs)
         self.logo = ImageMobject(str(LOGO_SHIRT))
         self.logo.set(width=px(58 * self.k))

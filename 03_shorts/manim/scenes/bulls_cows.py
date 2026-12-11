@@ -55,6 +55,7 @@ CX = 470            # content centre (left of the like / comment rail)
 COW_LINE = mix(YELLOW, INK, 0.35)   # a cow's link line: plain yellow is too faint on cream
 OUT_FILL = mix(FAINT, PANEL, 0.35)
 DOWN_FILL = mix(DIM, PANEL, 0.78)
+SHIRT2 = mix(DIM, PANEL, 0.62)   # the second player: a light shirt the logo reads on (pink hid its pink letters)
 CROSS = mix(PINK, INK, 0.3)   # a cross on a grey card: plain pink measured 2.4:1 there
 STATE = {"plain": (PANEL, INK), "bull": (TEAL, PANEL), "cow": (YELLOW, INK), "out": (OUT_FILL, DIM),
          "down": (DOWN_FILL, INK), "bad": (mix(PINK, PANEL, 0.3), INK)}
@@ -72,7 +73,13 @@ def emo(code: str, h: float) -> VMobject:
     look. Hayk, v2 review: the OpenMoji cow and ox with recoloured outlines looked broken ("contrast here ruined the
     emoji")."""
     if code in (COW, OX):
-        return SVGMobject(str(TWEMOJI / f"{code.lower()}.svg"), height=px(h), stroke_width=0)
+        m = SVGMobject(str(TWEMOJI / f"{code.lower()}.svg"), height=px(h), stroke_width=0)
+        # the light grey parts (#CCD6DD: the ox's horns, the cow's body) measure about 1.5:1 on the cream paper; an ink
+        # edge keeps them readable (Hayk, v3 review: "bulls white thingies on the head still have poor contrast")
+        for sub in m.family_members_with_points():
+            if sub.get_fill_opacity() > 0 and str(sub.get_fill_color()).upper().startswith("#CCD6DD"):
+                sub.set_stroke(INK, width=sw(max(1.6, h * 0.016)), opacity=1)
+        return m
     return icon(ASSETS / f"{code}.svg", h, line_px=3.5)
 
 
@@ -234,7 +241,7 @@ class BullsCows(KitScene):
         self.wave(T.word(k, "թվեր"), f["cards"])
         # «Խաղում են երկու հոգով»: two players, a thought bubble each with a hidden number
         left = Person(height_px=430, look=(1, 0)).place(P(CX - 250, 1176)).idle()
-        right = Person(height_px=430, torso=mix(PINK, PANEL, 0.45), hair=mix(YELLOW, INK, 0.3),
+        right = Person(height_px=430, torso=SHIRT2, hair=mix(YELLOW, INK, 0.3),
                        look=(-1, 0)).place(P(CX + 250, 1176)).idle()
         bl = thought_bubble(CX - 420, 500, CX - 50, 650, tail=[(CX - 215, 690, 16), (CX - 232, 722, 10)])
         br = thought_bubble(CX + 50, 500, CX + 420, 650, tail=[(CX + 215, 690, 16), (CX + 232, 722, 10)])
@@ -335,7 +342,7 @@ class BullsCows(KitScene):
     def win(self):
         T, k = self.T, "win"
         left = Person(height_px=430, look=(1, 0)).place(P(CX - 260, 1176)).idle()
-        right = Person(height_px=430, torso=mix(PINK, PANEL, 0.45), hair=mix(YELLOW, INK, 0.3),
+        right = Person(height_px=430, torso=SHIRT2, hair=mix(YELLOW, INK, 0.3),
                        look=(-1, 0)).place(P(CX + 260, 1176)).idle()
 
         def swap():
@@ -670,9 +677,12 @@ class BullsCows(KitScene):
         cards = self.f0["cards"]
         self.play_at(T.word(k, "մարդիկ"), LaggedStart(*[flip(c, d) for c, d in zip(cards, "2748")], lag_ratio=0.15),
                      run_time=0.9, what="people play")
-        self.play_at(T.word(k, "Դե"), LaggedStart(*[flip(c, "", "down") for c in cards], lag_ratio=0.1), run_time=0.6,
+        self.play_at(T.word(k, "Դե"), LaggedStart(*[flip(c, "", "down") for c in cards], lag_ratio=0.1), run_time=0.5,
                      what="cards down")
-        self.wave(self.now, cards)
+        # the cow says the last word (Hayk, v3 review: "maybe in the end add muuuuu audio of a cow")
+        self.play_at(T.speech_end(k) + 0.1, Wiggle(self.f0["cow"], scale_value=1.12, rotation_angle=0.05 * TAU),
+                     LaggedStart(*[c.animate(rate_func=there_and_back).shift(UP * px(28)) for c in cards],
+                                 lag_ratio=0.18), run_time=0.7, what="moo", sfx="moo")
 
         def to_frame0():
             self.drop(turn)

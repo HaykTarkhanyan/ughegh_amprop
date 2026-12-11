@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 63. Every drawn person wears the channel's logo mid-chest, hidden under crossed arms; a cow's moo joins the sound effects
+
+- **Date / status:** 2026-12-11, active (generalises spicy_food's shirt logo, 2026-12-10; answers SF8 from that session)
+- **Decision:** `characters.Person` gets `logo=True` by default: the real channel logo (spicy_food's cut-out of `assets/brand/profile_logo.png`, 240 px, embedded as PNG bytes in `manim/shirt_logo.py`) as an ImageMobject that follows the chest at 0.55 of the way from hips to neck, 66 model px wide, and fades with the person. `ShortScene.add` / `remove` take any mobject's `companions` along, so scenes need no code. The logo fades out while an arm lies across it (`Person.logo_clear`: hidden when an arm is 26 model px or closer to its centre, whole from 38). `logo=False` turns it off; spicy_food's `ShirtPerson` keeps its own higher logo that way. The sound `moo` (a Commons field recording, CC BY-SA 4.0, `render/public/sfx/README.md`) joins `SFX_NAMES` and `sfx.tsx` at gain 0.32.
+- **Why:** Hayk on bulls_cows v3: "pls add ugheghamprop logo to the guys shirts - lets make it a default, pls palec it well not too high", and "maybe in the end add muuuuu audio of a cow". A redrawn vector logo was rejected in spicy_food's review ("you could have just used the proper logo"), so it stays the image, which cannot sit inside a Person's VGroup: hence a companion drawn just above the person. On the first try in bulls_cows the logo sat on top of a crossed arm («think»), hence the fade. Arm distances measured on 15 poses: at rest 44-57 model px, «mic» 37, «think» / «arms_crossed» / «phone» / «belly» 19-23. The bytes live in a `.py` file because the GCE render box sees only `manim/*.py`, a scene and the Short's own folders.
+- **Alternatives rejected:** the logo inside the Person as vector shapes (not the real logo); drawing a second copy of the arms above the logo (it would also cover the face and held props); a white patch behind the logo (a sticker look); keeping it opt-in per scene (Hayk: "make it a default").
+- **What would change this:** something drawn in front of a person at the person's own z (a counter, a sofa back): the logo shows through it, so that scene raises the thing's z or passes `logo=False`; a shirt colour the logo's pink, green and yellow letters vanish on (bulls_cows changed its second player's pink shirt to a light grey for that); Hayk finding it too small or too big (`LOGO_W`, `LOGO_UP` in `characters.py`).
+
 ## 62. Analytics lists every comment and the follower counts; comment texts stay out of git
 
 - **Date / status:** 2026-12-11, active (extends #50 and #51)

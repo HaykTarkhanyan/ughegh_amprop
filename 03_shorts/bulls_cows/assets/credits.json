@@ -43,5 +43,19 @@
    "twemoji/1f402.svg",
    "twemoji/1f404.svg"
   ]
+ },
+ {
+  "title": "File:Single Cow Moo.ogg",
+  "page_url": "https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg",
+  "author": "MichaeltheFox8621",
+  "credit": "Single Cow Moo, MichaeltheFox8621, Wikimedia Commons, CC BY-SA 4.0",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "description": "A cow mooing at a farm in Pitlochry; the moo at the end of the Short",
+  "date": "2026-12-11",
+  "changes": "trimmed to 2.95 s with a 0.2 s fade, mono 48 kHz, peak -10 dBFS (render/public/sfx/moo.wav)",
+  "files": [
+   "../../render/public/sfx/moo.wav"
+  ]
  }
 ]
