@@ -239,7 +239,7 @@ class BullsCows(KitScene):
         # the cow moos under the game's name (Hayk, v4 review: "lets have mu in the beggining as well, i loved it"); the
         # voice starts at 0.0 s, so the moo plays quieter than at the end
         self.play_at(0.1, Wiggle(f["cow"], scale_value=1.12, rotation_angle=0.05 * TAU), run_time=0.8, what="cow moos")
-        self.sfx("moo", at=0.1, gain=0.22)
+        self.sfx("moo", at=0.1, gain=0.36)
         self.play_at(T.word(k, "խաղը"), pop(f["ox"], 1.15), run_time=0.3, what="ox nods")
         self.wave(T.word(k, "թվեր"), f["cards"])
         # «Խաղում են երկու հոգով»: two players, a thought bubble each with a hidden number

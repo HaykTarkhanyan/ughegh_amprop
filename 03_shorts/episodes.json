@@ -97,12 +97,12 @@
   "beats": 11,
   "planned_s": 123,
   "script_sha": "0a41a0db4eb3",
-  "approved_sha": null,
+  "approved_sha": "0a41a0db4eb3",
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
   },
-  "status": "script waiting for review"
+  "status": "approved"
  },
  {
   "folder": "crypto_long",

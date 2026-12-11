@@ -14,7 +14,7 @@ export type Cue = { t: number; name: SfxName; gain?: number };
 
 const GAIN: Record<SfxName, number> = {
   pop: 0.18, pluck: 0.2, pluck1: 0.2, pluck2: 0.2, pluck3: 0.2, pluck4: 0.22, tick: 0.15, click: 0.2, ding: 0.3, chime: 0.3,
-  swish: 0.12, thud: 0.2, whoosh: 0.1, moo: 0.32,
+  swish: 0.12, thud: 0.2, whoosh: 0.1, moo: 0.55,
 };
 
 export const Sfx: React.FC<{ cues: Cue[] }> = ({ cues }) => {

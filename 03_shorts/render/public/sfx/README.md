@@ -12,4 +12,4 @@ Made by `tools/non_essential/make_sfx.py`. pop, pluck, tick, click, ding, chime,
 - `thud.wav`: Kenney `impactSoft_medium_002` (impact)
 - `whoosh.wav`: synthesized
 - `pluck1.wav` .. `pluck4.wav`: pluck.wav pitched up 2, 4, 7, 12 semitones (an escalation ladder)
-- `moo.wav`: a cow mooing at a farm in Pitlochry, "Single Cow Moo.ogg" by MichaeltheFox8621, Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg); trimmed to 2.95 s with a 0.2 s fade, mono, peak -10 dBFS (2026-12-11, for bulls_cows' ending)
+- `moo.wav`: a cow mooing at a farm in Pitlochry, "Single Cow Moo.ogg" by MichaeltheFox8621, Wikimedia Commons, CC BY-SA 4.0 (https://commons.wikimedia.org/wiki/File:Single_Cow_Moo.ogg); trimmed to its 2.85 s of moo, stretched to 3.9 s at the same pitch (ffmpeg atempo 0.73, Hayk: "make the muu a bit longer and louder"), 0.3 s fade, mono, peak -10 dBFS (2026-12-12, for bulls_cows' start and end)
