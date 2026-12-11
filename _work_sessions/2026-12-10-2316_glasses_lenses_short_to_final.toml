@@ -1,0 +1,41 @@
+title = "Glasses and contact lenses Short (N7): research, script, voice, chalk scene, drafts v1-v2, contrast checker, chalk fix, final on GCP"
+date = "2026-12-10"
+time = "23:16"
+session_id = "9c07ce5d-c14f-4243-b1d6-35328c99457d"
+areas = ["03_shorts/glasses_lenses", "03_shorts/manim", "03_shorts/render", "03_shorts/plan_board.json", "DECISIONS.md", "_learnings", ".claude/skills/ughegh-short", "armenian-style-guide repo"]
+
+done = [
+  "Hayk: 'new video topic - why long sighted people cant wear lenses, u can also overall explain how lens / glasses work'; idea N7 on the plan board, folder glasses_lenses",
+  "FACTS.md: 33 claims; the BCLA CLEAR 2024 presbyopia reports (Davies et al., Morgan et al.) read in full via Python download (curl failed on TLS, Playwright opened them in its viewer); Holden 2016, Markoulli 2024 abstracts; Wichterle checked on three pages. Verdict: the premise is false for hyperopia (plus contact lenses exist); the kernel is presbyopia, where a contact lens moves with the eye and cannot copy the bifocal trick",
+  "Interview G1-G4: presbyopia angle, 'first glasses were for older readers' hook, extras = the toy-kit soft lens and plus glasses enlarging eyes, no strand order ('just create the video')",
+  "Script: 10 beats, lint 0 errors, cut from 3,056 to about 2,340 characters for the 2:45 ceiling; Gemini TTS, transcription checks (every word heard right); timeline 159.6 s then 158.1 s, MMS-aligned, sync gate pass",
+  "Manim scene on chalk (DECISIONS #60): eye cross-section with a paraxial ray trace (myopia, hyperopia, correcting lenses, accommodation, stiffening), plus-glasses face, ages row, the word split in two, front and side views of two-part glasses, a contact lens turning with the eye, the toy-kit machine with the chemist, three tricks, the 46 % bar, closing rows; 14 sound cues, no late cues",
+  "Bug found and fixed: become()-based redraws mis-styled when the gaze line came and went (the mountain vanished); a replace-based live_redraw needed the scene to pass top-level mobjects to the camera (learning 0016)",
+  "Draft v1 opened; Hayk's notes R1-R7 applied: eye with a contact lens in frame 0, dashed normal eye with «երկար աչք» / «կարճ աչք», «լինզա» for contact lenses (8 beats re-voiced; style guide A96, pushed), «մկան» label outside the eyeball, front view of two-part glasses with clearer wording, source cards in spicy_food's format, and R6",
+  "R6: manim/non_essential/contrast_check.py (WCAG ratio of every element against its local background, flags under 3:1 on a sheet); found white on the chalk gold (2.6-2.9:1) and dark trousers and hair on the board (1.3:1); documented in the helpers README, AUTHORING.md and the project skill",
+  "Draft v2 opened; GL5 'Fix chalk itself': DECISIONS #61, chalk YELLOW #E2B54A, brain_kit.ink_on (dark text on light fills on dark boards), light trousers and brown default hair in characters.py; flat noise_cancelling still before/after: 0 pixels differ; 46 tests OK",
+  "Final on GCP (Hayk: 'pls do high quality render on cloud'): rbox-1211 rendered the 1080x1920 picture in 110 s, deleted; glfinal-1211 rendered GlassesLenses in 436 s at concurrency 12, MD5 matched, deleted; no VMs or disks left. Final 1080x1920, 30 fps, 163.5 s, -14.1 LUFS, opened",
+]
+pending = [
+  "GL1: is «տարիքային հեռատեսություն» the word, and is the myth beat right that Armenian says «հեռատեսություն» for both kinds? (Hayk: 'we discuss staff later')",
+  "GL3 (bar label «բազմաֆոկուս»), GL4 (schematic eye diagrams, tag «սխեմա»?) unanswered",
+  "Approval not recorded (episodes.py --approve): Hayk asked for the final render but said the rest is discussed later",
+  "publish.json, title and platform texts; release order",
+  "The Remotion chalk caption look puts white text over a gold marker swipe: the contrast check covers only the drawing zone, so check that by eye or extend the tool",
+]
+next = [
+  "Hayk's review of the final; answer GL1, GL3, GL4; re-voice the myth beat if GL1 changes the line",
+  "If approved: episodes.py --approve glasses_lenses, then publish.json and upload when Hayk says",
+]
+files = [
+  "03_shorts/glasses_lenses/FACTS.md, PLAN.md, beats.hy.json, episode.json, audio/*.txt, manifest.json, review/*",
+  "03_shorts/manim/scenes/glasses_lenses.py",
+  "03_shorts/manim/non_essential/contrast_check.py, non_essential/README.md, AUTHORING.md",
+  "03_shorts/manim/backgrounds.py, brain_kit.py, characters.py (chalk only, #61)",
+  "03_shorts/render/src/Root.tsx, series/ManimShort.tsx, data/glasses_lenses.json, data/manim_sfx.json, data/manim_looks.json",
+  "03_shorts/plan_board.json (N7), DECISIONS.md (#61, #60 status), _learnings/2026-12-11-0016_replace_redraw_needs_top_level_moving_list.md",
+  ".claude/skills/ughegh-short/SKILL.md (contrast check in the Look step)",
+  "armenian-style-guide: references/OWNER_ANSWERS.md A96",
+]
+commits = ["3650884", "b95ffcd", "3e49031", "90099e2", "aa687eb", "94cb4f3", "60950ad", "style guide 19fbd00", "this log"]
+notes = "Spend: Gemini TTS $0.037 + $0.029, transcription checks $0.008 + $0.008: about $0.08 of API money. GCP trial credit: about 17 VM-minutes of c2d-highcpu-16 (rbox-1211 about 6.5 min, glfinal-1211 about 10.5 min) at about $0.66/h = about $0.19. The final MP4 (27 MB) is git-ignored, in render/out/final/GlassesLenses_final.mp4 and gs://ughegh-render-313180/final_glasses_1211/. Line-ending note: tts_ledger.csv had come back all-CRLF in the working copy because three lines in the repo carried CRLF (git autocrlf then keeps the file's CRs); normalised to LF in aa687eb. Worked alongside UA_videos (spicy_food) with messages before every shared-file edit and the render box; its push carried 3e49031 early, which was fine."
