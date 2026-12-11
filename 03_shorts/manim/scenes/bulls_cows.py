@@ -64,7 +64,15 @@ CHIP_X = (640, 795)                  # the answer chips: bulls, cows
 
 
 # ---------------------------------------------------------------- small drawings
+TWEMOJI = SHORTS / "bulls_cows" / "assets" / "twemoji"
+
+
 def emo(code: str, h: float) -> VMobject:
+    """The cow and the ox as Twemoji, drawn as they are (fill-only shapes); other icons from OpenMoji in the ink
+    look. Hayk, v2 review: the OpenMoji cow and ox with recoloured outlines looked broken ("contrast here ruined the
+    emoji")."""
+    if code in (COW, OX):
+        return SVGMobject(str(TWEMOJI / f"{code.lower()}.svg"), height=px(h), stroke_width=0)
     return icon(ASSETS / f"{code}.svg", h, line_px=3.5)
 
 
@@ -284,7 +292,7 @@ class BullsCows(KitScene):
     def score(self):
         T, k = self.T, "score"
         eye = emo(EYE, 60)
-        sl = VGroup(eye, lab(W_SECRET_LBL, 38, DIM, 750)).arrange(RIGHT, buff=px(12)).move_to(P(CX, 410))
+        sl = VGroup(eye, lab(W_SECRET_LBL, 38, DIM, 750)).arrange(RIGHT, buff=px(12)).move_to(P(CX, 392))
         sec = row("4196", 140, CX, 525)
         gl = lab(W_GUESS_LBL, 36, DIM, 750).move_to(P(CX, 1000))
         gue = row("4712", 140, CX, 880)
@@ -375,7 +383,7 @@ class BullsCows(KitScene):
     def first(self):
         T, k = self.T, "first"
         eye = emo(EYE, 60)
-        sl = VGroup(eye, lab(W_SECRET_LBL, 38, DIM, 750)).arrange(RIGHT, buff=px(12)).move_to(P(CX, 405))
+        sl = VGroup(eye, lab(W_SECRET_LBL, 38, DIM, 750)).arrange(RIGHT, buff=px(12)).move_to(P(CX, 372))
         sec = row("????", 175, CX, 528, "down")
 
         def swap():

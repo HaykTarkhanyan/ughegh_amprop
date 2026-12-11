@@ -28,5 +28,20 @@
    "openmoji/1F402.svg",
    "openmoji/1F441.svg"
   ]
+ },
+ {
+  "title": "Twemoji 15.1.0 (SVG)",
+  "page_url": "https://github.com/jdecked/twemoji",
+  "author": "Twitter, Inc. and other contributors",
+  "credit": "Twemoji, https://github.com/jdecked/twemoji",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "description": "Emoji: ox 1f402 and cow 1f404 (the v1 draft's files, render/public/bulls_cows/), used as drawn in v2 after the OpenMoji versions lost their outlines in the ink recolouring (Hayk, v2 review)",
+  "date": "2026-12-11",
+  "changes": "none",
+  "files": [
+   "twemoji/1f402.svg",
+   "twemoji/1f404.svg"
+  ]
  }
 ]
