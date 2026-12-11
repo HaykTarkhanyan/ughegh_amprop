@@ -10,14 +10,15 @@ done = [
   "v4 review: the drawn mascot and text replaced by the channel's real logo (assets/brand/profile_logo.png cut off its background; an ImageMobject that follows each person's chest, added and removed with the person); eyes for the coaster riders; Hayk: 'the rest is okay do high quality render': approved with episodes.py --approve",
   "Final on GCP: rbox-spicy-1211 (Manim 1080x1920 in 186 s on the box), spicyfinal-1211 (Remotion in 448 s at concurrency 12); MD5 checked for code, narration, picture and the download; both VMs deleted, instances and disks lists empty; final 1080x1920, 30 fps, 172.7 s, -14.1 LUFS",
   "publish.json drafted (title «Կծուն համ չէ, այն ցավ է», caption, hashtags, 7 sources, notes incl. the spoilage study), lint clean; final review page opened",
+  "Publishing (Hayk: title «Ինչո՞ւ ենք սիրում կծուն», texts as drafted, schedule to learn the process, 13:00 Yerevan test slot): YouTube scheduled by the API (private + publishAt, id iID9GWs3ZII); a Facebook copy scheduled by the API by mistake (the /videos route: a regular video without the AI label, against the hand-Reel decision) was deleted unpublished on Hayk's F2; Facebook and Instagram scheduled by Hayk in one Business Suite reel, TikTok in TikTok Studio (AI label on); PUBLISHING.md got a 'Scheduling a Short' section",
   "Coordinated with the glasses Short session (render box, VMs, shared files); one push of mine carried its finished commit, which it confirmed was fine",
 ]
 pending = [
-  "Hayk's OK on the publishing texts, then publishing when he says (YouTube via tools/publish.py, Facebook by hand, Instagram and TikTok by Hayk with the hand-off)",
+  "After 13:00 Yerevan on 11 Dec: AI label on the Facebook reel (Edit reel > Add AI label; Business Suite had no toggle) and Instagram's; record the Facebook, Instagram and TikTok links in published.json",
   "Ask again later about the sound-effect level (DEFERRED_TODO) and the Gemini steps (DEFERRED_TODO)",
   "SF8 (the channel logo on shirts in all Shorts) was not asked again after the switch to the real logo",
 ]
-next = ["Publishing texts OK", "Publish spicy_food when Hayk says"]
+next = ["AI label and links after the release", "noise_cancelling release when Hayk says"]
 files = [
   "03_shorts/spicy_food/beats.hy.json, PLAN.md, FACTS.md, publish.json, assets/channel_logo_shirt.png, assets/yerevan_shawarma_logo*.png",
   "03_shorts/manim/scenes/spicy_food.py",
