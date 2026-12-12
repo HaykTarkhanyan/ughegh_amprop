@@ -8,7 +8,6 @@ import { BALLS_T, BallsScene } from "./zk/Balls";
 import { DECK_T, DeckScene } from "./zk/Deck";
 import { LONG_FPS, LONG_FRAMES, ZkLong } from "./zk/Long";
 import { BAYES_FPS, BAYES_FRAMES, Bayes } from "./series/Bayes";
-import { DECOY_FPS, DECOY_FRAMES, Decoy } from "./series/Decoy";
 import { BOHRBEER_FPS, BOHRBEER_FRAMES, BohrBeer } from "./series/BohrBeer";
 import { FR_FPS, FR_FRAMES, Friendship } from "./series/Friendship";
 import { MAP_FPS, MAP_FRAMES, MapProjection } from "./series/MapProjection";
@@ -43,7 +42,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ZkLong" component={ZkLong} durationInFrames={LONG_FRAMES} fps={LONG_FPS} width={1920} height={1080} />
     <Composition id="ZkShort" component={ZkShort} durationInFrames={SHORT_FRAMES} fps={SHORT_FPS} width={1080} height={1920} />
     <Composition id="OwnVoice" component={OwnVoice} durationInFrames={OV_FRAMES} fps={OV_FPS} width={1080} height={1920} defaultProps={{ look: "paper" }} />
-    <Composition id="Decoy" component={Decoy} durationInFrames={DECOY_FRAMES} fps={DECOY_FPS} width={1080} height={1920} defaultProps={{ look: "paper" }} />
     <Composition id="BohrBeer" component={BohrBeer} durationInFrames={BOHRBEER_FRAMES} fps={BOHRBEER_FPS} width={1080} height={1920} />
     <Composition id="MapProjection" component={MapProjection} durationInFrames={MAP_FRAMES} fps={MAP_FPS} width={1080} height={1920} />
     <Composition id="Friendship" component={Friendship} durationInFrames={FR_FRAMES} fps={FR_FPS} width={1080} height={1920} />

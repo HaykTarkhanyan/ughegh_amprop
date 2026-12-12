@@ -1,0 +1,42 @@
+{
+ "approved": "Hayk, 2026-12-12: v7 (all-Manim) approved ('all good'); title «Միջին չափը, որ ոչ ոք չի գնում» (Q13, his pick of three); caption, hashtags, sources and notes as drafted (Q14); release slot when he says",
+ "video": "render/out/final/Decoy_final.mp4",
+ "title": "Միջին չափը, որ ոչ ոք չի գնում",
+ "caption": "Փոքր ադիբուդին 1000 դրամ է, մեծը՝ 2000։ Հիմա ավելացնենք միջինը՝ 1800 դրամով, և մեծը հանկարծ նվեր է թվում։ Սա խայծի էֆեկտն է՝ երրորդ տարբերակ, որ գրեթե ոչ ոք չի ընտրում, բայց փոխում է, թե ինչպես ենք համեմատում մյուս երկուսը։ Ինչո՞ւ է այն գործում և որքանո՞վ է ամուր՝ տեսանյութում։ Իսկ դու ո՞րը կվերցնեիր։ Գրիր մեկնաբանություններում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#հոգեբանություն",
+  "#մարքեթինգ",
+  "#DecoyEffect"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Խայծի էֆեկտի առաջին փորձերը (Huber, Payne & Puto, Journal of Consumer Research, 1982)",
+   "https://doi.org/10.1086/208899"
+  ],
+  [
+   "Ամսագրի ցուցադրումը (Dan Ariely, Predictably Irrational, 2008)",
+   "https://en.wikipedia.org/wiki/Predictably_Irrational"
+  ],
+  [
+   "19 փորձ՝ էֆեկտ չի գտնվել (Frederick, Lee & Baskin, Journal of Marketing Research, 2014)",
+   "https://doi.org/10.1509/jmr.12.0061"
+  ],
+  [
+   "Առաջին հեղինակների պատասխանը (Huber, Payne & Puto, Journal of Marketing Research, 2014)",
+   "https://doi.org/10.1509/jmr.14.0208"
+  ],
+  [
+   "Խայծի էֆեկտը (Wikipedia)",
+   "https://en.wikipedia.org/wiki/Decoy_effect"
+  ]
+ ],
+ "notes": [
+  "Ադիբուդու գները հորինված են՝ օրինակի համար։ Չենք գտել որևէ աղբյուր, որ կինոթատրոնները միջին չափը դիտմամբ խայծ են դարձնում։",
+  "Ամսագրի օրինակը մոտ 100 ուսանողի հետ դասարանային ցուցադրում էր, ոչ թե գրախոսված հետազոտություն։"
+ ]
+}
