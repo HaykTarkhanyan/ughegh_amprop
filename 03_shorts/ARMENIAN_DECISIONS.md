@@ -15,6 +15,7 @@ collected here once. Answers become rows in the table; the open list shrinks.
 | U8 | The shawarma order in `spicy_food` is «Կծուն շատ էլի» (Hayk, SF1, 2026-12-10) | A customer's spoken line, colloquial on purpose (the local anchor); «էլի» stays. It replaced «Կծու լինի», which the TTS voice read as a question |
 | U9 | The bulls_cows closing is Hayk's own colloquial line, word for word: «Քո հերթն է։ Իմ փորձով ասեմ, որ դեռ որտեղ պատմել եմ էս խաղի մասին, մարդիկ սկսել են հավեսով խաղալ։ Դե քեզ տեսնեմ։» (Hayk, BC4, 2026-12-11) | «էս» and «դեռ որտեղ» stay; not to be made literary («այս», «որտեղ էլ»), which were the other two options |
 | U7 | «մարշրուտկա» stays in the voice for a Yerevan minibus (Hayk, NC2, 2026-12-09) | Colloquial on purpose (the local anchor of `noise_cancelling`); not «միկրոավտոբուս» or «երթուղային տաքսի» |
+| U10 | own_voice keeps Hayk's two lines word for word (2026-12-12, comments on v7): the hook's inner thought «... և մտածում՝ ըխք, էս ինչ ա ձենս, իսկապե՞ս այսպես եմ խոսում։» and the closing «Վերադառնալով մեր հարցին, այո, այդպես ես խոսում։» | Colloquial on purpose: «ձենս» (spoken for «ձայնս») and «էս ինչ ա» are the listener's own reaction; leave them, and the comma after «հարցին», as written |
 
 ## Open questions (waiting for Hayk)
 

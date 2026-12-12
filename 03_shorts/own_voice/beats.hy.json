@@ -1,14 +1,14 @@
 [
   {
     "key": "hook",
-    "text": "Լսում ես քո ձայնը ձայնագրության մեջ և մտածում՝ իսկապե՞ս այսպես եմ խոսում։ Այո, մոտավորապես այդպես են քեզ լսում մյուսները։",
+    "text": "Լսում ես քո ձայնը ձայնագրության մեջ և մտածում՝ ըխք, էս ինչ ա ձենս, իսկապե՞ս այսպես եմ խոսում։ Այո, մոտավորապես այդպես են քեզ լսում մյուսները։",
     "visual": "A phone playing a voice memo; a face cringing; a waveform. Frame 0 shows the question."
   },
   {
     "key": "two_paths",
     "text": "Երբ խոսում ես, ձայնդ ականջիդ հասնում է երկու ճանապարհով՝ օդով, ինչպես մյուսների ձայնը, և ներսից՝ գանգի ոսկորներով։",
     "visual": "A head in profile: sound waves leaving the mouth and curving through the air to the ear (path 1); vibrations travelling from the throat through the skull straight to the inner ear (path 2).",
-    "pause_after": 1.5
+    "pause_after": 0.6
   },
   {
     "key": "bone_bass",
@@ -19,26 +19,26 @@
     "key": "recording",
     "text": "Իսկ միկրոֆոնը լսում է միայն օդով եկող ձայնը։ Ոսկորների ճանապարհը վերանում է, և ձայնը թվում է ավելի բարակ, պակաս թավ։",
     "visual": "A microphone catches only path 1; the bone-path bars disappear from the chart; the same voice now looks thinner.",
-    "pause_after": 1.5
+    "pause_after": 0.6
   },
   {
     "key": "try",
     "text": "Փորձիր հիմա՝ մատներով փակիր ականջներդ և խոսիր։ Ձայնդ կհնչի ավելի թավ, որովհետև օդի ճանապարհը փակ է, իսկ ոսկորներով եկող ցածր ձայները փակ ականջում ուժեղանում են։",
     "visual": "Fingers in ears; the air path fades, the bone path glows; the low bars grow even taller.",
-    "pause_after": 3
+    "pause_after": 1.5
   },
   {
     "key": "used_to",
     "text": "Այսինքն՝ ամբողջ կյանքում լսել ես քո ձայնի մի տարբերակ, որը ոչ ոք չի լսում, բացի քեզնից։ Ձայնագրությունը քեզ համար անծանոթ է, իսկ մյուսների համար դա հենց քո ձայնն է։",
     "visual": "Two speech bubbles side by side: 'ինչ լսում ես դու' (rich) and 'ինչ լսում են մյուսները' (the recording); friends nodding at the second.",
-    "pause_after": 1
+    "pause_after": 0.4
   },
   {
     "key": "study",
     "text": "Եվ մի լավ լուր։ Մի հետազոտությունում մարդիկ գնահատում էին տարբեր ձայների գրավչությունը, և նրանց մեջ առանց զգուշացնելու խառնել էին իրենց ձայնը։ Մարդիկ իրենց ձայնն ավելի գրավիչ գնահատեցին, քան այն գնահատում էին ուրիշները։",
     "screen_small": "Hughes & Harrison, 2013",
     "visual": "A row of anonymous voice cards with star ratings; one card (secretly 'you') gets the highest stars from you, fewer from others.",
-    "pause_after": 1.5
+    "pause_after": 0.6
   },
   {
     "key": "why_cringe",
@@ -53,7 +53,7 @@
   },
   {
     "key": "takeaway",
-    "text": "Այո, այդպես ես խոսում։ Պարզապես քեզ լսում ես նաև ներսից։",
+    "text": "Վերադառնալով մեր հարցին, այո, այդպես ես խոսում։ Պարզապես քեզ լսում ես նաև ներսից։",
     "screen": "Այո, այդպես ես խոսում",
     "visual": "Big karaoke text over the head diagram; loops back to the phone."
   }
