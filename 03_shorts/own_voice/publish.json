@@ -1,0 +1,34 @@
+{
+ "approved": "Hayk, 2026-12-12: v9 (all-Manim) approved ('both are good'); title «Ըխք, էս ինչ ա ձենս» (Q15, his pick of three); caption, hashtags, sources and notes as drafted (Q17); release slot when he says",
+ "video": "render/out/final/OwnVoice_final.mp4",
+ "title": "Ըխք, էս ինչ ա ձենս",
+ "caption": "Երբ խոսում ես, ձայնդ ականջիդ հասնում է երկու ճանապարհով՝ օդով և գանգի ոսկորներով, որոնք ավելացնում են բաս։ Միկրոֆոնը լսում է միայն օդով եկող ձայնը, դրա համար ձայնագրության մեջ ձայնդ ավելի բարակ է թվում։ Փորձիր ականջներդ փակել ու խոսել։ Իսկ դու սիրո՞ւմ ես քո ձայնը ձայնագրության մեջ։ Գրիր մեկնաբանություններում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#ձայն",
+  "#գիտություն",
+  "#հոգեբանություն"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Ոսկրային հաղորդականություն (Wikipedia)",
+   "https://en.wikipedia.org/wiki/Bone_conduction"
+  ],
+  [
+   "Մարդիկ իրենց ձայնն ավելի գրավիչ են գնահատում (Hughes & Harrison, Perception, 2013)",
+   "https://doi.org/10.1068/p7526"
+  ],
+  [
+   "Ձայնային հաղորդագրություններ և սեփական ձայնը հավանելը (Thomas et al., Computers in Human Behavior Reports, 2024)",
+   "https://doi.org/10.1016/j.chbr.2024.100446"
+  ]
+ ],
+ "notes": [
+  "Thomas et al.-ի հետազոտությունը կապ է ցույց տալիս, ոչ թե պատճառ՝ հնարավոր է, որ իրենց ձայնը հավանողներն են այն ավելի հաճախ լսում։",
+  "Աստղերով գնահատականները սխեմա են, ոչ թե հետազոտության թվեր։"
+ ]
+}

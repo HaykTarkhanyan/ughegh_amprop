@@ -239,11 +239,11 @@
    "notes": "Approved by Hayk on 5 Dec 2026 after the v2 review render ('bayes is fine like this, add to scheduling plans'). The v2 review render predates two small series changes (captions moved 1150 -> 1210, calmer wobble); the final render picks them up. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it."
   },
   "own_voice": {
-   "next_step": "Hayk: review v9 (normal haircut, big ear; review_own_voice_v9.html, OV1, OV2 open); then approve and render the final on the render box",
+   "next_step": "Ready to publish: final render/out/final/OwnVoice_final.mp4 (all-Manim, box 146 s), title «Ըխք, էս ինչ ա ձենս» (Q15), texts as drafted (Q17), hand-off texts in render/out/handoff/own_voice/texts; release slot when Hayk says",
    "notes": "Approved by Hayk on 5 Dec 2026 after the v3 review render ('own voice is also fine, add to schedule plan'). Paper look, CaptionsV2, ending re-voiced as the hook callback. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it. 12 Dec: v8 redrawn in Manim (all-Manim), v7 comments acted on, two lines re-voiced (U10), pauses halved."
   },
   "yawning": {
-   "next_step": "Hayk: review v5 (redrawn fully in Manim, DECISIONS #65; review_yawning_v5.html, questions YW1 glides, YW2 yawning faces); then approve and render the final on the render box",
+   "next_step": "Ready to publish: final render/out/final/Yawning_final.mp4 (all-Manim, box 174 s), title «Ինչո՞ւ է հորանջը վարակիչ» (Q16), texts as drafted (Q17), hand-off texts in render/out/handoff/yawning/texts; release slot when Hayk says",
    "notes": "Approved 6 Dec on v3, then Codex's fact-check (yawning/CODEX_FACTCHECK.md) changed 8 beats (Hayk Q11: apply all), so the approval needs a fresh look. Paper look, end card. 12 Dec: v5 redrawn in Manim (all-Manim), v4 comments acted on (glides, faces with hairstyles, the drawn profile head)."
   },
   "decoy_popcorn": {

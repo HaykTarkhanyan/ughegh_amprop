@@ -11,13 +11,11 @@ import { BAYES_FPS, BAYES_FRAMES, Bayes } from "./series/Bayes";
 import { BOHRBEER_FPS, BOHRBEER_FRAMES, BohrBeer } from "./series/BohrBeer";
 import { FR_FPS, FR_FRAMES, Friendship } from "./series/Friendship";
 import { MAP_FPS, MAP_FRAMES, MapProjection } from "./series/MapProjection";
-import { OV_FPS, OV_FRAMES, OwnVoice } from "./series/OwnVoice";
 import { PS_FPS, PS_FRAMES, PaintedStatues } from "./series/PaintedStatues";
 import { PETROV_FPS, PETROV_FRAMES, Petrov } from "./series/Petrov";
 import { SURV_FPS, SURV_FRAMES, Survivorship, SurvivorshipFb } from "./series/Survivorship";
 import { ES_FPS, ES_FRAMES, EnglishSpelling } from "./series/EnglishSpelling";
 import { CP_FPS, CP_FRAMES, CryptoPaint } from "./series/CryptoPaint";
-import { YAWN_FPS, YAWN_FRAMES, Yawning } from "./series/Yawning";
 import { WEEK_FPS, WEEK_FRAMES, WeekSeven } from "./series/WeekSeven";
 import { DIMINISHING_RETURNS_FPS, DIMINISHING_RETURNS_FRAMES, DiminishingReturns } from "./series/DiminishingReturns";
 import { ANCHOR_FPS, ANCHOR_FRAMES, AnchoringWheel } from "./series/AnchoringWheel";
@@ -41,7 +39,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ZkWaldo" component={WaldoScene} durationInFrames={Math.round(WALDO_T.end * FPS)} fps={FPS} width={1920} height={1080} />
     <Composition id="ZkLong" component={ZkLong} durationInFrames={LONG_FRAMES} fps={LONG_FPS} width={1920} height={1080} />
     <Composition id="ZkShort" component={ZkShort} durationInFrames={SHORT_FRAMES} fps={SHORT_FPS} width={1080} height={1920} />
-    <Composition id="OwnVoice" component={OwnVoice} durationInFrames={OV_FRAMES} fps={OV_FPS} width={1080} height={1920} defaultProps={{ look: "paper" }} />
     <Composition id="BohrBeer" component={BohrBeer} durationInFrames={BOHRBEER_FRAMES} fps={BOHRBEER_FPS} width={1080} height={1920} />
     <Composition id="MapProjection" component={MapProjection} durationInFrames={MAP_FRAMES} fps={MAP_FPS} width={1080} height={1920} />
     <Composition id="Friendship" component={Friendship} durationInFrames={FR_FRAMES} fps={FR_FPS} width={1080} height={1920} />
@@ -51,7 +48,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="SurvivorshipFb" component={SurvivorshipFb} durationInFrames={SURV_FRAMES} fps={SURV_FPS} width={1080} height={1920} />
     <Composition id="EnglishSpelling" component={EnglishSpelling} durationInFrames={ES_FRAMES} fps={ES_FPS} width={1080} height={1920} />
     <Composition id="CryptoPaint" component={CryptoPaint} durationInFrames={CP_FRAMES} fps={CP_FPS} width={1080} height={1920} />
-    <Composition id="Yawning" component={Yawning} durationInFrames={YAWN_FRAMES} fps={YAWN_FPS} width={1080} height={1920} defaultProps={{ look: "paper" }} />
     <Composition id="WeekSeven" component={WeekSeven} durationInFrames={WEEK_FRAMES} fps={WEEK_FPS} width={1080} height={1920} />
     <Composition id="Bayes" component={Bayes} durationInFrames={BAYES_FRAMES} fps={BAYES_FPS} width={1080} height={1920} defaultProps={{ look: "paper" }} />
     <Composition id="DiminishingReturns" component={DiminishingReturns} durationInFrames={DIMINISHING_RETURNS_FRAMES} fps={DIMINISHING_RETURNS_FPS} width={1080} height={1920} />
