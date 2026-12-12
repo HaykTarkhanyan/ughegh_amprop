@@ -239,8 +239,8 @@
    "notes": "Approved by Hayk on 5 Dec 2026 after the v2 review render ('bayes is fine like this, add to scheduling plans'). The v2 review render predates two small series changes (captions moved 1150 -> 1210, calmer wobble); the final render picks them up. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it."
   },
   "own_voice": {
-   "next_step": "Hayk's comments on review_own_voice_v7 (11-12 Dec) stored in own_voice/PLAN.md, not acted on yet; act on them when he says (before: Final render at full quality, then schedule third (after survivorship and Bayes))",
-   "notes": "Approved by Hayk on 5 Dec 2026 after the v3 review render ('own voice is also fine, add to schedule plan'). Paper look, CaptionsV2, ending re-voiced as the hook callback. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it."
+   "next_step": "Hayk: review v8 (redrawn fully in Manim, DECISIONS #65; review_own_voice_v8.html, questions OV1 profile person, OV2 pauses); then approve and render the final on the render box",
+   "notes": "Approved by Hayk on 5 Dec 2026 after the v3 review render ('own voice is also fine, add to schedule plan'). Paper look, CaptionsV2, ending re-voiced as the hook callback. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it. 12 Dec: v8 redrawn in Manim (all-Manim), v7 comments acted on, two lines re-voiced (U10), pauses halved."
   },
   "yawning": {
    "next_step": "Hayk's comments on review_yawning_v4 (11-12 Dec) stored in yawning/PLAN.md, not acted on yet; act on them when he says (before: Hayk: review v4 (the 8 fact-check fixes, re-voiced; captions on measured word times), then final render)",

@@ -94,7 +94,7 @@ Fixes by finding ID (CODEX_REVIEW.md):
 
 - `card`: Կարճ ասած՝ ներսից լսածդ ձայնն օդ է՝ գումարած ոսկոր, իսկ ձայնագրությունը՝ միայն օդ։ (screen: ներսից՝ օդ + ոսկոր, ձայնագրություն՝ միայն օդ)
 
-## Hayk's review comments on `review_own_voice_v7.html` (2026-12-11/12, stored verbatim, not acted on yet)
+## Hayk's review comments on `review_own_voice_v7.html` (2026-12-11/12, stored verbatim; acted on in v8, 2026-12-12)
 
 Copied from `render/out/drafts/own_voice/review_own_voice_v7.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
 
@@ -104,3 +104,27 @@ Copied from `render/out/drafts/own_voice/review_own_voice_v7.comments.json` (git
 - **12 Dec 00:05** (Script; on «Երբ խոսում ես, ձայնդ ականջիդ հասնում է երկու ճանապարհով՝ օդով, ինչպես մյուսների ձայնը, և ներսից՝ գանգի ոսկորներով։»): pls have a proper face animations wth is this blue bold guy
 - **12 Dec 00:06** (General comments; on «on this video: select this line and pres»): pauses are too long
 - **12 Dec 00:07** (Script; on «Այո, այդպես ես խոսում։»): say, Veradarnalov mer harcin, ayo, aydpes ....
+
+## v8: redrawn fully in Manim (2026-12-12, DECISIONS #65)
+
+Hayk: "next see own voice commetns and work on the with full manim". The picture, captions, end card and sound come
+from `manim/scenes/own_voice.py` (class `OwnVoice`, `ALL_MANIM`); the profile head is the shared `manim/live.py`
+`ProfileHead`. The v7 comments, acted on:
+
+- **citations and the right sidebar:** the two studies are source cards (`brain_kit.src_pill`, now without the teal
+  bar, Hayk on decoy v7); nothing that matters sits under the like / comment rail.
+- **"the blue background near under the text on top is too narrow":** the titles sit on a mint highlighter padded
+  34 px left and right and 14 px top and bottom, wider than every letter.
+- **«Ըխք, էս ինչ ա ձենս» before «իսկապե՞ս այսպես եմ խոսում»** and **«Վերադառնալով մեր հարցին, այո, ...»:** in the
+  script word for word (U10), the two beats re-voiced (Gemini TTS, $0.004), the timeline re-aligned.
+- **"pls have a proper face animations wth is this blue bold guy":** the mint silhouette is now a drawn person in
+  profile (skin, spiky hair, ear, blushing cheek, an eye that blinks, a mouth that moves while talking, a shirt);
+  the listener in the hook and the people later are the kit's faces with expressions (smile, cringe, surprised,
+  worried, grin).
+- **"pauses are too long":** the five pauses about halved (two paths 1.5 -> 0.6 s, recording 1.5 -> 0.6, try 3 -> 1.5,
+  used to 1 -> 0.4, study 1.5 -> 0.6); the video is 106 s.
+
+Questions for Hayk (review page `review_own_voice_v8.html`):
+
+- **OV1:** the person in profile instead of the mint head: good?
+- **OV2:** the pauses now: right, or shorter still?
