@@ -93,3 +93,20 @@ pending = ["Hayk's review of decoy v7 (DC1, DC2), then approve and render the fi
 files = ["03_shorts/manim/scenes/decoy_popcorn.py (new), manim/brain_kit.py (src_pill), manim/publish.py (--id)", "03_shorts/decoy_popcorn/PLAN.md, plan_board.json, DECISIONS.md (#65, #21 superseded)"]
 commits = ["e6a1be4", "this log"]
 notes = "Laptop: decoy 15 fps try 71-93 s, 30 fps preview with sound 2 min 34-41 s (all-Manim, 540x960); the draft needed no Remotion step. No paid spend in this part."
+
+[[later]]
+when = "2026-12-12 01:45 - 02:45"
+done = [
+  "Decoy final on the render box (164 s; rendered twice: the source card lost its teal bar, Hayk: 'makes it a bit uglier'); title «Միջին չափը, որ ոչ ոք չի գնում» (Q13), texts as drafted (Q14), sources checked in OpenAlex; ready to publish; Remotion Decoy.tsx parked",
+  "Own voice redrawn in Manim (v8, then v9 after 'normal haircut for the guy pls and exagurated bug ear pls'): Hayk's two lines word for word (U10, two beats re-voiced, $0.004), pauses about halved, the mint head replaced by a drawn person in profile (normal side-view haircut, ear 2.3x, blinking eye, talking mouth), the kit's faces with expressions; v7 comments answered",
+  "Yawning redrawn in Manim (v5): glides between scenes, faces with five hairstyles, the profile head yawning, five source cards; v4 comments answered",
+  "Shared manim/live.py: Live drawings (fixed mobjects with new points per frame), numpy point builders (a render went from ~3 s to ~1 s per video second at 15 fps), ProfileHead (hair_style, ear_scale, talk, yawn), WaveBars; beat keys that are Python keywords (try) get a method name + '_'",
+  "Both approved ('both are good'); finals on one render box in parallel (own voice 146 s, yawning 174 s, VM 6.3 min); titles «Ըխք, էս ինչ ա ձենս» (Q15) and «Ինչո՞ւ է հորանջը վարակիչ» (Q16), texts as drafted with OpenAlex-checked DOIs (Q17); ready to publish; Remotion OwnVoice.tsx and Yawning.tsx parked",
+]
+pending = [
+  "Release slots for bulls_cows, decoy, own voice and yawning: Hayk says when",
+  "The next Remotion drafts to redraw in Manim when they come up (DECISIONS #65): Bayes, monty_hall, qwerty, blind_spot and the others with stored comments",
+]
+files = ["03_shorts/manim/live.py (new), scenes/own_voice.py, scenes/yawning.py, brain_kit.py (src_pill without the tab), publish.py (--id)", "03_shorts/own_voice/ (beats, audio, PLAN, publish.json), yawning/ (PLAN, publish.json), decoy_popcorn/publish.json, ARMENIAN_DECISIONS.md (U10), plan_board.json, episodes.json, _parked_compositions/"]
+commits = ["9e8d965", "7c892ec", "89b47f2", "421cbc7", "d743914", "3f86166", "this log"]
+notes = "Spend in this part: GCP render box 7.5 min (decoy, two jobs) and 6.3 min (own voice + yawning), about $0.15 of trial credit, plus $0.06 for the bulls_cows timing test earlier; Gemini TTS $0.004. VMs deleted, instances and disks lists empty. Gotchas: FadeIn deep-copies a mobject, so a live drawing must hold a time function, not the scene; a VGroup cannot hold a Group with live parts; an open SVG outline (the ear) leaves its inside unfilled when something is drawn behind it."
