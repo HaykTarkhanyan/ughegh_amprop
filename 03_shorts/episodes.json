@@ -591,13 +591,13 @@
   "layout": "portrait_v2",
   "beats": 10,
   "planned_s": 105,
-  "script_sha": "56729af666a6",
-  "approved_sha": "b47f7093ff3b",
+  "script_sha": "482a792c9696",
+  "approved_sha": "482a792c9696",
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
   },
-  "status": "changed since approval"
+  "status": "approved"
  },
  {
   "folder": "painted_statues",
@@ -817,12 +817,12 @@
   "beats": 9,
   "planned_s": 110,
   "script_sha": "f1ac8525c40e",
-  "approved_sha": "7656acfe3656",
+  "approved_sha": "f1ac8525c40e",
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
   },
-  "status": "changed since approval"
+  "status": "approved"
  },
  {
   "folder": "zero_knowledge",
