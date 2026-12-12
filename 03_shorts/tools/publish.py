@@ -23,7 +23,8 @@ Hand uploads (2026-12-05: no OAuth client or Meta token yet, so the zero-knowled
 
 Per episode, <short>/publish.json (no secrets, tracked in git):
     {"video": "render/out/final/ZkShort.mp4", "title": "...", "caption": "...", "hashtags": ["#..."],
-     "long_video": "zero_knowledge", "ai_voice": true, "made_for_kids": false, "youtube_category": 27,
+     "long_video": "zero_knowledge", "ai_voice": true, "ai_label": false, "made_for_kids": false,
+     "youtube_category": 27,
      "chapters": [["beat_key", "title"], ...], "links": [["label", "https://..."], ...],
      "thumbnail": "zero_knowledge/thumbnail.jpg"}   (YouTube custom thumbnail; needs a verified channel)
 Results go to <short>/published.json (ids, URLs, times). A Short points to its long video from
@@ -118,6 +119,7 @@ def load_meta(short):
         m["thumbnail_path"] = th
     m.setdefault("hashtags", [])
     m.setdefault("ai_voice", True)        # every video so far is narrated by the Gemini TTS voice
+    m.setdefault("ai_label", False)       # no AI label on any platform since 2026-12-12 (Hayk, DECISIONS #68)
     m.setdefault("made_for_kids", False)
     m.setdefault("youtube_category", 27)  # Education
     return m
@@ -261,8 +263,8 @@ def yt_auth():
 
 def yt_body(m, privacy, sched):
     status = {"privacyStatus": "private" if sched else privacy, "selfDeclaredMadeForKids": m["made_for_kids"],
-              # TTS narration: YouTube's altered-or-synthetic disclosure (status.containsSyntheticMedia, 2024-10-30)
-              "containsSyntheticMedia": bool(m["ai_voice"])}
+              # YouTube's altered-or-synthetic disclosure (a real person, event or realistic scene): off since DECISIONS #68
+              "containsSyntheticMedia": bool(m["ai_label"])}
     if sched:
         status["publishAt"] = datetime.fromtimestamp(sched).astimezone().isoformat()
     return {"snippet": {"title": m["title"], "description": text_for(m, "youtube"),
@@ -306,6 +308,11 @@ def graph(method, url, **kw):
     return r.json()
 
 
+def ai_flag(m):
+    """Meta's AI label field, sent only when the label is on; left out otherwise, never sent as "false"."""
+    return {"is_ai_generated": "true"} if m["ai_label"] else {}
+
+
 def fb_post(short, m, sched):
     page, token = secret("META_PAGE_ID"), secret("META_PAGE_TOKEN")
     dur, w, h = probe(m["video_path"])
@@ -320,8 +327,7 @@ def fb_post(short, m, sched):
         with open(m["video_path"], "rb") as f:
             graph("POST", upload_url,
                   headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}, data=f)
-        fin = {"upload_phase": "finish", "video_id": vid, "description": desc, "access_token": token,
-               "is_ai_generated": "true" if m["ai_voice"] else "false"}
+        fin = {"upload_phase": "finish", "video_id": vid, "description": desc, "access_token": token, **ai_flag(m)}
         fin.update({"video_state": "SCHEDULED", "scheduled_publish_time": str(sched)} if sched else {"video_state": "PUBLISHED"})
         graph("POST", f"{GRAPH}/{page}/video_reels", data=fin)
         route = "reels"
@@ -343,7 +349,7 @@ def ig_post(short, m):
     size = m["video_path"].stat().st_size
     cont = graph("POST", f"{GRAPH}/{ig}/media", data={
         "media_type": "REELS", "upload_type": "resumable", "caption": text_for(m, "instagram"), "share_to_feed": "true",
-        "is_ai_generated": "true" if m["ai_voice"] else "false", "access_token": token})
+        **ai_flag(m), "access_token": token})
     cid, uri = cont["id"], cont["uri"]
     with open(m["video_path"], "rb") as f:
         graph("POST", uri, headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}, data=f)
@@ -385,7 +391,7 @@ def tiktok_handoff(short):
     video = out / f"{short}.mp4"
     shutil.copy2(m["video_path"], video)
     (out / "caption.txt").write_text(text + "\n", encoding="utf-8")
-    ai = "ON (the narration is a realistic TTS voice; labelling does not reduce reach)" if m["ai_voice"] else "off"
+    ai = "ON" if m["ai_label"] else "leave it OFF (DECISIONS #68)"
     (out / "README.txt").write_text(TIKTOK_STEPS.format(video=video.name, ai=ai, short=short, w=w, h=h, dur=dur,
                                                         mb=video.stat().st_size / 1e6), encoding="utf-8")
     log.info(f"TikTok hand-off ready: {out} (video, caption.txt, README.txt)")
@@ -405,12 +411,12 @@ YouTube Studio (Create > Upload videos)
   "may be limited or removed").
 
 Facebook Page (facebook.com/reels/create while acting as the Page; Business Suite's composer has no AI label)
-- Edit step: facebook.txt in "Describe your reel". Settings step: "Add AI label".
+- Edit step: facebook.txt in "Describe your reel". Settings step: "Add AI label" only if the AI label is on.
 - Every video becomes a Reel. Thumbnail of a long video: open the reel > ... > Edit reel > Choose a thumbnail.
 
 Instagram (instagram.com > New post > Post; Business Suite's trim tool caps Instagram videos at 60 s)
 - Crop: Original. Edit step: Cover photo (the YouTube thumbnail for a long video). Caption: instagram.txt.
-- "Add AI label". End the caption with a space so a hashtag suggestion cannot replace the last tag, and check it.
+- "Add AI label" only if the AI label is on. End the caption with a space so a hashtag suggestion cannot replace the last tag, and check it.
 - Escape inside the composer asks "Discard post?": answer Cancel.
 
 TikTok (tiktok.com/tiktokstudio/upload; log in with "Continue with Google" as the channel Gmail, no password)
@@ -438,7 +444,7 @@ def write_texts(short):
     thumb = str(m["thumbnail_path"]) if m.get("thumbnail_path") else "none in publish.json (pick a frame)"
     (out / "CHECKLIST.txt").write_text(HAND_CHECKLIST.format(
         short=short, video=m["video_path"], kind=kind, dur=dur, w=w, h=h, thumb=thumb,
-        ai="ON (TTS narrator)" if m["ai_voice"] else "off"), encoding="utf-8")
+        ai="ON" if m["ai_label"] else "OFF (DECISIONS #68)"), encoding="utf-8")
     log.info(f"{short}: {len(texts)} texts and CHECKLIST.txt in {out}")
     return out
 
@@ -473,7 +479,7 @@ def plan(short, platforms, privacy, sched):
     m = load_meta(short)
     dur, w, h = probe(m["video_path"])
     log.info(f"{short}: {m['video_path'].name}, {w}x{h}, {dur:.1f} s, {m['video_path'].stat().st_size / 1e6:.1f} MB, "
-             f"AI voice {m['ai_voice']}")
+             f"AI voice {m['ai_voice']}, AI label {m['ai_label']}")
     for p in platforms:
         log.info(f"--- {p} ---")
         if p == "youtube":
@@ -489,7 +495,7 @@ def plan(short, platforms, privacy, sched):
         elif p == "instagram":
             if sched:
                 raise SystemExit("Instagram's publishing API cannot schedule: post it without --schedule at the time")
-            log.info(f"Reel, share to feed, AI label {m['ai_voice']}; caption:\n{text_for(m, 'instagram')}")
+            log.info(f"Reel, share to feed, AI label {m['ai_label']}; caption:\n{text_for(m, 'instagram')}")
     return m
 
 

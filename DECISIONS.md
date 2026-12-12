@@ -2,6 +2,15 @@
 
 Newest at the top.
 
+## 68. No AI label on new videos, on any platform
+
+- **Date / status:** 2026-12-12, active (supersedes Q31 of 2026-11-26, "every TTS video is labelled", in #27's launch rules)
+- **Decision:** New posts go up without the platforms' AI labels and without an AI line in the caption. `publish.py` has a separate `ai_label` (default off; `"ai_label": true` in a `publish.json` turns it on for one video) next to `ai_voice`, which stays a plain fact about the narration. Videos already posted with a label keep it.
+- **Why:** Hayk, after a look at Space42 (facebook.com/space42.am, Armenian animated science reels in a similar format, mostly 10K-78K views): 5 of 5 opened reels carry no AI label ("we wont put ai label anymore as well"). Whether their narrator is an AI voice was not established.
+- **Known risk, told to Hayk before he decided:** TikTok's help page requires a label on "AI-generated content that contains realistic images, audio, and video", and its guidelines say unlabelled content "may be removed, restricted, or labeled by our team, depending on the harm"; Meta asks for one on realistic-sounding AI audio. YouTube's question (a real person, a real event, a realistic scene, music) does not describe our cartoons with a generic narrator, so "No" is a correct answer there. Quotes: `03_shorts/PUBLISHING.md`.
+- **Alternatives rejected:** the label everywhere, as before (recommended by Claude); a caption line on TikTok only (done on bulls_cows and spicy_food the same day).
+- **What would change this:** a platform labelling, restricting or removing one of our videos; a video with a cloned or recognisable voice, or realistic AI pictures (label those); clearer rules on synthetic narration.
+
 ## 67. The TTS tool can voice a whole narration through the Gemini Batch API at half price (`batch-submit` / `batch-fetch`); `beats` stays the default
 
 - **Date / status:** 2026-12-12, active

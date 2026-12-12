@@ -133,14 +133,18 @@ class PublishRulesTest(unittest.TestCase):
 
     def test_youtube_body_always_sends_privacy_and_placement(self):
         m = {"title": "t", "caption": "c", "hashtags": ["#a"], "made_for_kids": False, "ai_voice": True,
-             "youtube_category": 27, "short": "x"}
+             "ai_label": False, "youtube_category": 27, "short": "x"}
         saved = publish.SHORTS
         with tempfile.TemporaryDirectory() as d:
             publish.SHORTS = Path(d)
             try:
                 b = publish.yt_body(m, "unlisted", None)
                 self.assertEqual(b["status"]["privacyStatus"], "unlisted")
-                self.assertTrue(b["status"]["containsSyntheticMedia"])
+                self.assertFalse(b["status"]["containsSyntheticMedia"])     # no AI label by default (DECISIONS #68)
+                self.assertEqual(publish.ai_flag(m), {})
+                labelled = dict(m, ai_label=True)
+                self.assertTrue(publish.yt_body(labelled, "unlisted", None)["status"]["containsSyntheticMedia"])
+                self.assertEqual(publish.ai_flag(labelled), {"is_ai_generated": "true"})
                 self.assertFalse(b["paidProductPlacementDetails"]["hasPaidProductPlacement"])
                 s = publish.yt_body(m, "public", 1893456000)
                 self.assertEqual(s["status"]["privacyStatus"], "private")   # scheduled uploads stay private until publishAt

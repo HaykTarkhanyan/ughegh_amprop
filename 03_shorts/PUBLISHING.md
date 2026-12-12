@@ -87,6 +87,9 @@ created" (high); YouTube does not require it for a voice that is not a real pers
 if we want it (medium); TikTok's own text says realistic audio must be labelled, third-party guides say generic TTS is
 exempt (conflicting). Hayk's rule (Q31) labels every TTS video anyway.
 
+**No AI label on new videos since 2026-12-12 (Hayk, DECISIONS #68);** `publish.json` `"ai_label": true` turns it on for one
+video. The rule before that, for the record:
+
 **AI label:** videos with the TTS narrator (`narrator: gemini-tts` in the manifest) get each platform's label
 (TikTok's AI-generated content toggle, Meta's `is_ai_generated` / "AI info", YouTube's altered or synthetic content
 setting). Videos Hayk narrates (`narrator: hayk`) are not labelled. The tools read the narrator from the manifest, so
