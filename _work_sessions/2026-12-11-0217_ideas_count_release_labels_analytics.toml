@@ -71,7 +71,7 @@ done = [
   "Q10 measure now: the whole bulls_cows final all-Manim took 179 s on rbox-am-1212 against 84 s Manim plus 359 s Remotion before; VM deleted, instances and disks lists empty. Q11: the VM image skipped for now (DEFERRED_TODO)",
 ]
 pending = [
-  "The next Short: drawn all-Manim from the start (new_scene.py), on chalk per DECISIONS #60; its draft is the 30 fps preview",
+  "The next Short: drawn all-Manim from the start (new_scene.py); its draft is the 30 fps preview (correction: DECISIONS #60's chalk Short was glasses_lenses, so new Shorts are on flat paper unless chosen)",
   "Hayk may want to publish bulls_cows from the all-Manim render (manim/media/videos/bulls_cows/1920p30/bulls_cows_am.mp4) instead of the Remotion final; publish.json still names render/out/final/BullsCows_final.mp4",
   "Chalk renders about 2.5x slower per frame than flat paper at crf 16 slow (the texture), so a chalk final will take longer on the box than bulls_cows did",
 ]
@@ -81,3 +81,15 @@ files = [
 ]
 commits = ["114d4cf", "76f5a77", "this log"]
 notes = "Spend: GCP 5.4 VM-minutes of c2d-highcpu-16 (rbox-am-1212, 01:08-01:13), about $0.06 of the trial credit; box ready 1 min 38 s after creation. Laptop renders (all full size, through lock.py): hook stretch 37 s, closing beat plus end card 65 s all-Manim against 33 s picture-only, the same on chalk 3 min 15 s. Gotchas: manim draws only the mobjects that existed when an animation began, so the overlay is a fixed set updated in place; manim ignores its own 'shortest' mux option, so the sound track is padded to the video; frozen waits write int(duration x fps) frames and drawn waits round up."
+
+[[later]]
+when = "2026-12-12 01:25 - 01:50"
+done = [
+  "Q12: bulls_cows keeps the Remotion final. Hayk: every Short fully Manim from now on unless chosen otherwise (DECISIONS #65, #21 superseded); unpublished Remotion drafts are redrawn in Manim when next worked on",
+  "Decoy v7 redrawn fully in Manim (scenes/decoy_popcorn.py, class Decoy, flat paper, same script, voice and timeline as v6): the v6 comments acted on (source cards via the new shared brain_kit.src_pill; rail kept clear; the bait as a rod, a line with a pink float and a barbed hook holding the medium by a handle, also in frame 0); pink = decoy only, red-striped buckets; 14 sound cues; 0 late cues; lint 0 errors on 108 strings; contrast flags only decoration; Decoy_v7_draft.mp4 and review_decoy_v7.html opened (DC1 bait, DC2 red stripes); both v6 comments answered on their page",
+  "publish.py --id: an all-Manim draft keeps a Short's existing draft numbering (Decoy_v7)",
+]
+pending = ["Hayk's review of decoy v7 (DC1, DC2), then approve and render the final on the render box (all-Manim: one box run)", "Park render/src/series/Decoy.tsx once v7 is approved (as BullsCows.tsx was)"]
+files = ["03_shorts/manim/scenes/decoy_popcorn.py (new), manim/brain_kit.py (src_pill), manim/publish.py (--id)", "03_shorts/decoy_popcorn/PLAN.md, plan_board.json, DECISIONS.md (#65, #21 superseded)"]
+commits = ["e6a1be4", "this log"]
+notes = "Laptop: decoy 15 fps try 71-93 s, 30 fps preview with sound 2 min 34-41 s (all-Manim, 540x960); the draft needed no Remotion step. No paid spend in this part."
