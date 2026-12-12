@@ -64,7 +64,8 @@ PATH, and `npm ci` in `render/`. Offline tests: `python -m unittest discover -s 
    then `... apply <short>`. The TTS voice (~30 s for 9 beats, ~$0.02):
    `python tools/tts_gemini.py --key-name GEMINI_API_KEY beats <short>/beats.hy.json <short>/audio` (Sadaltager, no
    style prompt by default; unchanged clips are reused, an interrupted run keeps every paid clip; spend goes to
-   `tts_ledger.csv`).
+   `tts_ledger.csv`). At half price for a whole narration: `... batch-submit <short>/beats.hy.json <short>/audio`,
+   then `... batch-fetch <short>/audio --wait` in the background (Gemini Batch API, usually minutes, at most 24 h).
 3. Timeline, ~2 s: `python tools/build_timeline.py <short>`: trims silence, joins the clips into
    `<short>/build/narration.wav`, spreads word times by spoken length and snaps them to the voice's real pauses,
    groups caption pages for the episode's layout (each page measured with the real font; a word that cannot fit

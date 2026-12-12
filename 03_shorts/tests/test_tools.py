@@ -4,6 +4,7 @@ Run (from 03_shorts/):  python -m unittest discover -s tests -v
 Each test reproduces one failure the Codex review (CODEX_REVIEW.md, 2026-11-26) found.
 """
 import argparse
+import base64
 import json
 import math
 import sys
@@ -83,6 +84,106 @@ class TtsCache(unittest.TestCase):
 
     def test_default_style_is_empty(self):
         self.assertEqual(tts_gemini.DEFAULT_STYLE, "")  # X7
+
+
+class TtsBatch(unittest.TestCase):
+    """batch-submit sends only the beats without a current clip; batch-fetch writes them like `beats` does
+    (DECISIONS #67). Network, key and ledger are mocked."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.d = Path(self.tmp.name)
+        for p in (mock.patch.object(tts_gemini, "LEDGER", self.d / "ledger.csv"),
+                  mock.patch.object(tts_gemini, "api_key", lambda name: "X")):
+            p.start()
+            self.addCleanup(p.stop)
+        self.addCleanup(self.tmp.cleanup)
+
+    def write_beats(self, texts):
+        (self.d / "beats.hy.json").write_text(json.dumps([{"key": k, "text": t} for k, t in texts.items()]),
+                                              encoding="utf-8")
+
+    def args(self):
+        return argparse.Namespace(beats_file=str(self.d / "beats.hy.json"), out_dir=str(self.d / "audio"),
+                                  voice="Sadaltager", model="m", style="", key_name="X", force=[], wait=False)
+
+    def voice_with_beats(self, texts):
+        self.write_beats(texts)
+        with mock.patch.object(tts_gemini, "say", lambda a: tone(Path(a.out))):
+            tts_gemini.beats(self.args())
+
+    def submit(self, texts):
+        self.write_beats(texts)
+        sent = []
+
+        def fake_request(method, url, key, body=None):
+            sent.append(body)
+            return {"name": "batches/abc"}
+        with mock.patch.object(tts_gemini, "request", fake_request):
+            tts_gemini.batch_submit(self.args())
+        return [r["metadata"]["key"] for r in sent[0]["batch"]["input_config"]["requests"]["requests"]] if sent else []
+
+    def fetch(self, keys, fail=()):
+        wav = self.d / "src.wav"
+        tone(wav)
+        data = base64.b64encode(wav.read_bytes()).decode()
+        items = [{"metadata": {"key": k}, "error": {"code": 500}} if k in fail else
+                 {"metadata": {"key": k}, "response": {
+                     "candidates": [{"content": {"parts": [{"inlineData": {"data": data, "mimeType": "audio/wav"}}]}}],
+                     "usageMetadata": {"promptTokenCount": 10, "candidatesTokenCount": 50}}} for k in keys]
+        status = {"done": True, "metadata": {"state": "BATCH_STATE_SUCCEEDED"},
+                  "response": {"inlinedResponses": {"inlinedResponses": items}}}
+        with mock.patch.object(tts_gemini, "request", lambda *a, **k: status):
+            tts_gemini.batch_fetch(self.args())
+
+    def test_submit_sends_only_changed_and_new_beats(self):
+        self.voice_with_beats({"a": "one", "b": "two"})
+        self.assertEqual(self.submit({"a": "one", "b": "two!", "c": "three"}), ["b", "c"])
+        pend = json.loads((self.d / "audio" / "batch.json").read_text(encoding="utf-8"))
+        self.assertEqual(pend["order"], ["a", "b", "c"])
+        self.assertEqual(pend["beats"], {"b": "two!", "c": "three"})
+
+    def test_submit_with_nothing_to_do_makes_no_call(self):
+        self.voice_with_beats({"a": "one"})
+        self.assertEqual(self.submit({"a": "one"}), [])
+        self.assertFalse((self.d / "audio" / "batch.json").exists())
+
+    def test_force_resubmits_an_unchanged_beat(self):
+        self.voice_with_beats({"a": "one", "b": "two"})
+        self.write_beats({"a": "one", "b": "two"})
+        with mock.patch.object(tts_gemini, "request", lambda *a, **k: {"name": "batches/abc"}):
+            tts_gemini.batch_submit(argparse.Namespace(**{**vars(self.args()), "force": ["a"]}))
+        pend = json.loads((self.d / "audio" / "batch.json").read_text(encoding="utf-8"))
+        self.assertEqual(list(pend["beats"]), ["a"])
+
+    def test_open_batch_blocks_a_second_submit(self):
+        self.submit({"a": "one"})
+        with self.assertRaises(SystemExit):
+            self.submit({"a": "one"})
+
+    def test_fetch_writes_clips_manifest_and_ledger(self):
+        self.voice_with_beats({"a": "one", "b": "two", "old": "gone"})
+        self.submit({"a": "one", "b": "two!", "c": "three"})
+        self.fetch(["b", "c"])
+        man = json.loads((self.d / "audio" / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(list(man["beats"]), ["a", "b", "c"])
+        self.assertEqual(man["beats"]["b"]["text"], "two!")
+        self.assertEqual(list(man["unused"]), ["old"])
+        rows = (self.d / "ledger.csv").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(rows), 3)  # header + b + c
+        self.assertIn("m (batch)", rows[1])
+        self.assertFalse((self.d / "audio" / "batch.json").exists())
+        # everything is current now: a second submit finds nothing to do
+        self.assertEqual(self.submit({"a": "one", "b": "two!", "c": "three"}), [])
+
+    def test_fetch_with_a_failed_beat_keeps_batch_json(self):
+        self.write_beats({"a": "one", "b": "two"})
+        self.submit({"a": "one", "b": "two"})
+        with self.assertRaises(SystemExit):
+            self.fetch(["a", "b"], fail=("b",))
+        self.assertTrue((self.d / "audio" / "batch.json").exists())
+        man = json.loads((self.d / "audio" / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(list(man["beats"]), ["a"])
 
 
 class ScriptValidation(unittest.TestCase):

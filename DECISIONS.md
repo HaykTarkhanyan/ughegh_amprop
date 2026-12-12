@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 67. The TTS tool can voice a whole narration through the Gemini Batch API at half price (`batch-submit` / `batch-fetch`); `beats` stays the default
+
+- **Date / status:** 2026-12-12, active
+- **Decision:** `03_shorts/tools/tts_gemini.py` gets `batch-submit` (every beat without a current clip, by the same reuse rule as `beats`, sent as one Batch API job; `--force KEY` re-voices an unchanged beat; writes `<short>/audio/batch.json`) and `batch-fetch [--wait]` (writes the clips and the manifest like `beats`, one ledger row per clip with the model marked "(batch)", then renames batch.json to `batch_done_<time>.json`; a failed beat keeps batch.json and stops with an error). The reuse check, manifest loading and saving, request body and ledger row are now shared helpers, so `beats` and the batch path cannot drift apart. `beats` stays the everyday command; the batch is for a whole new narration.
+- **Why:** Hayk: "add the batch api, sure" (on the inbox note from sample_problems_qysu, where 28 clips came back in under 3 minutes at about $0.10 against $0.22, its DECISIONS #45). Ported from that repo's `animations/tools/tts_gemini.py` and fitted to this repo's manifest (per-entry voice / model / style, "unused" entries, the audible check, the script check before any paid call). Real test on 12 Dec: 2 Armenian lines (73 characters) came back in 152 s, 3.2 s and 2.7 s of audio, $0.0007 at batch prices; a second `batch-submit` found both clips current. Offline tests: `TtsBatch` in `tests/test_tools.py` (6 tests; 57 in all pass). Honest size of the saving: the whole ledger from 25 Nov to 12 Dec cost $2.01, so the batch would have saved about $1; a Short's narration is about $0.03 at the standard price.
+- **Alternatives rejected:** making the batch the default (results can take up to 24 h, and a single re-voiced line saves a fraction of a cent); the `google-genai` SDK (the tool is standard library only, and the REST calls are a few lines).
+- **What would change this:** batch jobs that take hours instead of minutes; the TTS price rising enough that the saving matters (the standard price doubles from 2027-01-01); a batch call failing with `GEMINI_API_KEY` (it needs a project with billing; `GEMINI_API_KEY_VOICE` got HTTP 400 FAILED_PRECONDITION in sample_problems_qysu).
+
 ## 66. ElevenLabs tested for Armenian narration; the Shorts stay on Gemini TTS (Sadaltager, #20)
 
 - **Date / status:** 2026-12-12, active (revisits #20's "an Armenian-native TTS that sounds more natural"; #20 stands)

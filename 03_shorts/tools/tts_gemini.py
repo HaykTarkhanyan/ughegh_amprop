@@ -5,6 +5,16 @@ Usage (from 03_shorts/):
     python tools/tts_gemini.py --key-name GEMINI_API_KEY beats <short>/beats.hy.json <short>/audio
     python tools/tts_gemini.py say TEXT_FILE OUT.wav [--voice Sadaltager] [--style "..."]
     python tools/tts_gemini.py voices [--lang hy-AM]
+    python tools/tts_gemini.py --key-name GEMINI_API_KEY batch-submit <short>/beats.hy.json <short>/audio [--force KEY ...]
+    python tools/tts_gemini.py --key-name GEMINI_API_KEY batch-fetch <short>/audio [--wait]
+
+`batch-submit` sends every beat that needs a new clip (the same reuse rule as `beats`) as one Gemini Batch API job, at
+half the price; Google promises results within 24 h, and the 28-clip job in sample_problems_qysu came back in under
+3 minutes (2026-12-11). It writes <short>/audio/batch.json. `batch-fetch` checks the job once (or every 30 s with
+--wait, for a background run) and, when it has succeeded, writes the clips and the manifest like `beats` does, one
+ledger row per clip with the model marked "(batch)", and renames batch.json to batch_done_<time>.json. The batch call
+needs a key whose project has billing: GEMINI_API_KEY worked, GEMINI_API_KEY_VOICE got HTTP 400 FAILED_PRECONDITION.
+For one re-voiced line `beats` is simpler: the saving is a fraction of a cent (DECISIONS #67).
 
 `beats` checks the script first (tools/validate_episode.py) and stops before any paid call if it has problems.
 Then it makes one clip per beat, <short>/audio/<key>.wav, and keeps <short>/audio/manifest.json up to date: text,
@@ -54,9 +64,15 @@ PRICES = {  # USD per 1M tokens: (text input, audio output)
     "gemini-3.8-flash-tts": (0.50, 9.0),
     "gemini-3.8-flash-lite-tts": (0.50, 6.0),
 }
+# Batch API: half price (sample_problems_qysu's pricing check, 2026-12-11: 3.8 Flash TTS batch $0.25 text / $4.50
+# audio per 1M tokens through 2026-12-31, doubling from 2027-01-01 like the standard price)
+PRICES_BATCH = {m: (p_in / 2, p_out / 2) for m, (p_in, p_out) in PRICES.items()}
+AUDIO_TOKENS_PER_S = 25  # ledger: 312 audio tokens for 12.5 s
+CHARS_PER_S = 14.0       # ledger 25 Nov - 12 Dec: 123,214 characters, 146.4 min of speech
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from runlog import setup as setup_logging  # noqa: E402
+from validate_episode import audible, check_script_file  # noqa: E402
 log = logging.getLogger("tts_gemini")
 
 
@@ -114,37 +130,47 @@ def to_wav(audio, mime):
     return buf.getvalue()
 
 
+def tts_body(text, voice, style):
+    part = {"text": text}
+    if style:
+        part["speech_metadata"] = {"style": style}
+    return {"contents": [{"role": "user", "parts": [part]}],
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"voice": voice}}}}
+
+
+def wav_seconds(path):
+    with wave.open(str(path), "rb") as w:
+        return w.getnframes() / w.getframerate()
+
+
+def write_ledger(model, voice, chars, tin, tout, seconds, usd, out_name):
+    new = not LEDGER.exists()
+    with LEDGER.open("a", newline="", encoding="utf-8") as fh:
+        wr = csv.writer(fh)
+        if new:
+            wr.writerow(["datetime", "model", "voice", "chars", "tokens_in", "tokens_audio", "audio_s", "usd_est", "out"])
+        wr.writerow([datetime.now().isoformat(timespec="seconds"), model, voice, chars, tin, tout,
+                     f"{seconds:.1f}", f"{usd:.5f}", out_name])
+
+
 def say(args):
     key = api_key(args.key_name)
     text = Path(args.text_file).read_text(encoding="utf-8").strip()
-    part = {"text": text}
-    if args.style:
-        part["speech_metadata"] = {"style": args.style}
-    body = {"contents": [{"role": "user", "parts": [part]}],
-            "generationConfig": {"responseModalities": ["AUDIO"],
-                                 "speechConfig": {"voiceConfig": {"voice": args.voice}}}}
     t0 = time.time()
-    resp = request("POST", f"{API}/models/{args.model}:generateContent", key, body)
+    resp = request("POST", f"{API}/models/{args.model}:generateContent", key, tts_body(text, args.voice, args.style))
     inline = resp["candidates"][0]["content"]["parts"][0]["inlineData"]
     wav = to_wav(base64.b64decode(inline["data"]), inline.get("mimeType", "?"))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(wav)
-    with wave.open(str(out), "rb") as w:
-        seconds = w.getnframes() / w.getframerate()
+    seconds = wav_seconds(out)
     usage = resp.get("usageMetadata", {})
     tin, tout = usage.get("promptTokenCount", 0), usage.get("candidatesTokenCount", 0)
     p_in, p_out = PRICES.get(args.model, (0.0, 0.0))
     usd = tin * p_in / 1e6 + tout * p_out / 1e6
     log.info("%s | voice %s | %d chars | tokens in %d, audio %d | %.1f s audio | ~$%.4f | %.1f s wall | %s",
              args.model, args.voice, len(text), tin, tout, seconds, usd, time.time() - t0, out)
-    new = not LEDGER.exists()
-    with LEDGER.open("a", newline="", encoding="utf-8") as fh:
-        wr = csv.writer(fh)
-        if new:
-            wr.writerow(["datetime", "model", "voice", "chars", "tokens_in", "tokens_audio", "audio_s", "usd_est", "out"])
-        wr.writerow([datetime.now().isoformat(timespec="seconds"), args.model, args.voice, len(text), tin, tout,
-                     f"{seconds:.1f}", f"{usd:.5f}", out.name])
+    write_ledger(args.model, args.voice, len(text), tin, tout, seconds, usd, out.name)
 
 
 def write_json_atomic(path: Path, data) -> None:
@@ -153,50 +179,189 @@ def write_json_atomic(path: Path, data) -> None:
     os.replace(tmp, path)
 
 
-def beats(args):
-    """One clip per beat of a beats JSON into OUT_DIR, with OUT_DIR/manifest.json (cache rules: module docstring)."""
-    from validate_episode import audible, check_script_file
-    spec, errs = check_script_file(Path(args.beats_file))
+def checked_spec(beats_file):
+    spec, errs = check_script_file(Path(beats_file))
     if errs:
         for e in errs:
             log.error("%s", e)
-        raise SystemExit(f"{args.beats_file}: {len(errs)} problem(s); nothing was synthesized")
-    out_dir = Path(args.out_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    man_path = out_dir / "manifest.json"
+        raise SystemExit(f"{beats_file}: {len(errs)} problem(s); nothing was synthesized")
+    return spec
+
+
+def load_entries(man_path: Path) -> dict:
+    """Every clip entry of an existing manifest, the script's beats and the unused ones, each with its own voice,
+    model and style."""
     old = json.loads(man_path.read_text(encoding="utf-8")) if man_path.exists() else {}
     if old.get("narrator", "gemini-tts") != "gemini-tts":
         raise SystemExit(f"{man_path} holds clips cut from a {old['narrator']} recording; use another out_dir")
     # manifests before 2026-11-26 kept voice / model / style once at the top; every entry now carries its own
     top = {k: old.get(k) for k in ("voice", "model", "style")}
-    entries = {k: {**top, **v} for k, v in {**old.get("unused", {}), **old.get("beats", {})}.items()}
-    want = {"voice": args.voice, "model": args.model, "style": args.style}
-    manifest = {"narrator": "gemini-tts", **want, "beats": entries}
-    for b in spec:
-        wav = out_dir / f"{b['key']}.wav"
-        prev = entries.get(b["key"])
-        if prev and prev.get("text") == b["text"] and all(prev.get(k) == v for k, v in want.items()) and wav.exists():
-            ok, why = audible(wav)
-            if ok:
-                log.info("reuse %s (%.1f s)", b["key"], prev["seconds"])
-                continue
-            log.warning("cached clip unusable, making it again: %s", why)
-        txt = out_dir / f"{b['key']}.txt"
-        txt.write_text(b["text"], encoding="utf-8")
-        say(argparse.Namespace(key_name=args.key_name, text_file=str(txt), out=str(wav), voice=args.voice,
-                               model=args.model, style=args.style))
-        with wave.open(str(wav), "rb") as w:
-            seconds = w.getnframes() / w.getframerate()
-        entries[b["key"]] = {"text": b["text"], "file": wav.name, "seconds": round(seconds, 3), **want}
-        write_json_atomic(man_path, manifest)  # after every paid clip, with the unvisited entries still in it
-    keys = [b["key"] for b in spec]
-    manifest["beats"] = {k: entries[k] for k in keys}
+    return {k: {**top, **v} for k, v in {**old.get("unused", {}), **old.get("beats", {})}.items()}
+
+
+def is_current(entry, text, want, wav: Path) -> bool:
+    """True when the clip on disk can be reused: same text, voice, model and style, and the WAV is audible."""
+    if not (entry and entry.get("text") == text and all(entry.get(k) == v for k, v in want.items()) and wav.exists()):
+        return False
+    ok, why = audible(wav)
+    if not ok:
+        log.warning("cached clip unusable, making it again: %s", why)
+    return ok
+
+
+def save_manifest(man_path: Path, want, entries, keys) -> dict:
+    """The manifest with the script's beats in script order and every other entry under "unused"."""
+    manifest = {"narrator": "gemini-tts", **want, "beats": {k: entries[k] for k in keys if k in entries}}
     unused = {k: v for k, v in entries.items() if k not in manifest["beats"]}
     if unused:
         manifest["unused"] = unused
     write_json_atomic(man_path, manifest)
+    return manifest
+
+
+def beats(args):
+    """One clip per beat of a beats JSON into OUT_DIR, with OUT_DIR/manifest.json (cache rules: module docstring)."""
+    spec = checked_spec(args.beats_file)
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    man_path = out_dir / "manifest.json"
+    entries = load_entries(man_path)
+    want = {"voice": args.voice, "model": args.model, "style": args.style}
+    manifest = {"narrator": "gemini-tts", **want, "beats": entries}
+    for b in spec:
+        wav = out_dir / f"{b['key']}.wav"
+        if is_current(entries.get(b["key"]), b["text"], want, wav):
+            log.info("reuse %s (%.1f s)", b["key"], entries[b["key"]]["seconds"])
+            continue
+        txt = out_dir / f"{b['key']}.txt"
+        txt.write_text(b["text"], encoding="utf-8")
+        say(argparse.Namespace(key_name=args.key_name, text_file=str(txt), out=str(wav), voice=args.voice,
+                               model=args.model, style=args.style))
+        entries[b["key"]] = {"text": b["text"], "file": wav.name, "seconds": round(wav_seconds(wav), 3), **want}
+        write_json_atomic(man_path, manifest)  # after every paid clip, with the unvisited entries still in it
+    keys = [b["key"] for b in spec]
+    manifest = save_manifest(man_path, want, entries, keys)
     total = sum(v["seconds"] for v in manifest["beats"].values())
-    log.info("manifest %s: %d beats, %.1f s of speech, %d unused clip(s) kept", man_path, len(keys), total, len(unused))
+    log.info("manifest %s: %d beats, %.1f s of speech, %d unused clip(s) kept", man_path, len(keys), total,
+             len(manifest.get("unused", {})))
+
+
+def batch_submit(args):
+    """Submit every beat that needs a new clip as ONE Batch API job at half price (module docstring)."""
+    spec = checked_spec(args.beats_file)
+    out_dir = Path(args.out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    pend_path = out_dir / "batch.json"
+    if pend_path.exists():
+        raise SystemExit(f"{pend_path} exists: a batch is still open; run batch-fetch first")
+    entries = load_entries(out_dir / "manifest.json")
+    want = {"voice": args.voice, "model": args.model, "style": args.style}
+    force = set(args.force)
+    unknown = force - {b["key"] for b in spec}
+    if unknown:
+        raise SystemExit(f"--force names beats that are not in {args.beats_file}: {sorted(unknown)}")
+    todo = [b for b in spec if b["key"] in force
+            or not is_current(entries.get(b["key"]), b["text"], want, out_dir / f"{b['key']}.wav")]
+    if not todo:
+        log.info("all %d beats have a current clip, nothing to submit", len(spec))
+        return
+    chars = sum(len(b["text"]) for b in todo)
+    est_s = chars / CHARS_PER_S
+    p_in, p_out = PRICES_BATCH.get(args.model, (0.0, 0.0))
+    est = est_s * AUDIO_TOKENS_PER_S * p_out / 1e6 + chars / 4 * p_in / 1e6
+    log.info("submitting %d of %d beats, %d characters, about %.0f s of speech, about $%.3f at batch prices",
+             len(todo), len(spec), chars, est_s, est)
+    body = {"batch": {"display_name": f"tts-{out_dir.parent.name}-{datetime.now():%Y%m%d-%H%M}",
+                      "input_config": {"requests": {"requests": [
+                          {"request": tts_body(b["text"], args.voice, args.style), "metadata": {"key": b["key"]}}
+                          for b in todo]}}}}
+    resp = request("POST", f"{API}/models/{args.model}:batchGenerateContent", api_key(args.key_name), body)
+    name = resp.get("name") or resp.get("metadata", {}).get("name")
+    if not name:
+        raise SystemExit(f"no batch name in the response: {json.dumps(resp)[:500]}")
+    write_json_atomic(pend_path, {"name": name, "submitted": datetime.now().isoformat(timespec="seconds"), **want,
+                                  "beats": {b["key"]: b["text"] for b in todo}, "order": [b["key"] for b in spec]})
+    log.info("batch %s submitted; collect with: tools/tts_gemini.py --key-name %s batch-fetch %s --wait",
+             name, args.key_name, out_dir)
+
+
+def find_inlined(obj):
+    """The list of inlined responses wherever the batch status puts it (response.inlinedResponses[.inlinedResponses]
+    or dest.inlinedResponses)."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == "inlinedResponses":
+                return v.get("inlinedResponses", v) if isinstance(v, dict) else v
+            got = find_inlined(v)
+            if got is not None:
+                return got
+    return None
+
+
+def batch_fetch(args):
+    """Check the open batch of OUT_DIR once, or every 30 s with --wait; when it has succeeded, write the clips and
+    the manifest and add one ledger row per clip at batch prices."""
+    out_dir = Path(args.out_dir)
+    pend_path = out_dir / "batch.json"
+    if not pend_path.exists():
+        raise SystemExit(f"no open batch in {out_dir}")
+    pend = json.loads(pend_path.read_text(encoding="utf-8"))
+    key = api_key(args.key_name)
+    t0 = time.time()
+    while True:
+        st = request("GET", f"{API}/{pend['name']}", key)
+        state = st.get("metadata", {}).get("state") or st.get("state") or "?"
+        log.info("batch %s: %s, done=%s, %.0f s since this check started", pend["name"], state, st.get("done"),
+                 time.time() - t0)
+        if state.endswith(("_FAILED", "_CANCELLED", "_EXPIRED")):
+            raise SystemExit(f"batch ended in {state}: {json.dumps(st.get('error', st))[:800]}")
+        if st.get("done") or state.endswith("_SUCCEEDED"):
+            break
+        if not args.wait:
+            return
+        time.sleep(30)
+    items = find_inlined(st)
+    if items is None:
+        (out_dir / "batch_status.json").write_text(json.dumps(st, indent=2)[:200000], encoding="utf-8")
+        raise SystemExit(f"batch done but no inlined responses (a responses file is not handled); status saved in "
+                         f"{out_dir / 'batch_status.json'}")
+    man_path = out_dir / "manifest.json"
+    entries = load_entries(man_path)
+    want = {k: pend[k] for k in ("voice", "model", "style")}
+    p_in, p_out = PRICES_BATCH.get(pend["model"], (0.0, 0.0))
+    got, failed, total_usd = set(), [], 0.0
+    for it in items:
+        k = (it.get("metadata") or {}).get("key")
+        if k not in pend["beats"]:
+            raise SystemExit(f"a response without a known metadata key: {json.dumps(it)[:300]}")
+        if "error" in it or "response" not in it:
+            failed.append((k, json.dumps(it.get("error", it))[:300]))
+            continue
+        resp = it["response"]
+        inline = resp["candidates"][0]["content"]["parts"][0]["inlineData"]
+        wav = out_dir / f"{k}.wav"
+        wav.write_bytes(to_wav(base64.b64decode(inline["data"]), inline.get("mimeType", "?")))
+        seconds = wav_seconds(wav)
+        text = pend["beats"][k]
+        (out_dir / f"{k}.txt").write_text(text, encoding="utf-8")
+        entries[k] = {"text": text, "file": wav.name, "seconds": round(seconds, 3), **want}
+        usage = resp.get("usageMetadata", {})
+        tin, tout = usage.get("promptTokenCount", 0), usage.get("candidatesTokenCount", 0)
+        usd = tin * p_in / 1e6 + tout * p_out / 1e6
+        total_usd += usd
+        write_ledger(f"{pend['model']} (batch)", pend["voice"], len(text), tin, tout, seconds, usd, wav.name)
+        save_manifest(man_path, want, entries, pend["order"])  # after every clip, like `beats`
+        got.add(k)
+        log.info("%s: %.1f s, tokens in %d, audio %d, ~$%.4f", k, seconds, tin, tout, usd)
+    missing = sorted(set(pend["beats"]) - got)
+    log.info("batch: %d clips written, ~$%.4f at batch prices; manifest %s", len(got), total_usd, man_path)
+    if failed or missing:
+        for k, e in failed:
+            log.error("beat %s failed: %s", k, e)
+        log.error("beats without a clip: %s; batch.json kept: move it aside and run batch-submit again for them",
+                  missing)
+        raise SystemExit(1)
+    pend_path.rename(out_dir / f"batch_done_{datetime.now():%Y%m%d-%H%M%S}.json")
 
 
 def voices(args):
@@ -218,7 +383,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--key-name", default="GEMINI_API_KEY_VOICE")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("say", "beats"):
+    for name in ("say", "beats", "batch-submit"):
         p = sub.add_parser(name)
         if name == "say":
             p.add_argument("text_file")
@@ -229,11 +394,18 @@ def main():
         p.add_argument("--voice", default=DEFAULT_VOICE)
         p.add_argument("--model", default=DEFAULT_MODEL)
         p.add_argument("--style", default=DEFAULT_STYLE)
+        if name == "batch-submit":
+            p.add_argument("--force", nargs="*", default=[],
+                           help="beats to voice again even if their text is unchanged (a glitch in the old take)")
+    f = sub.add_parser("batch-fetch")
+    f.add_argument("out_dir")
+    f.add_argument("--wait", action="store_true", help="poll every 30 s until the batch ends (run in the background)")
     v = sub.add_parser("voices")
     v.add_argument("--lang", default="")
     args = ap.parse_args()
     t0 = time.time()
-    {"say": say, "beats": beats, "voices": voices}[args.cmd](args)
+    {"say": say, "beats": beats, "voices": voices, "batch-submit": batch_submit,
+     "batch-fetch": batch_fetch}[args.cmd](args)
     log.info("done in %.1f s", time.time() - t0)
 
 

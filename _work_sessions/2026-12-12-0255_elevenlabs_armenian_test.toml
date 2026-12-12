@@ -1,19 +1,21 @@
-title = "ElevenLabs price check and Armenian voice test; Gemini TTS stays"
+title = "ElevenLabs test (Gemini TTS stays), Gemini Batch API in the TTS tool, New Year Short ideas"
 date = "2026-12-12"
 time = "02:55"
 session_id = "7ad1e59a-c2fa-4bb1-8cdc-2124c1af3062"
-areas = ["03_shorts/voice_test", "DECISIONS.md", "_learnings"]
+areas = ["03_shorts/voice_test", "03_shorts/tools", "03_shorts/tests", "DECISIONS.md", "_learnings", "_claude_inbox", ".claude/skills/ughegh-short"]
 done = [
   "Priced ElevenLabs against our Gemini TTS spend: ledger 25 Nov - 12 Dec = 123,214 chars, 146 min, $2.01; same on eleven v3/v4 ($0.08 per 1k chars) about $9.86, v4 Turbo about $4.93; a 146 s Short is about 2,000 chars",
   "Armenian support checked: v3, v4, v4 Turbo, v3 Conversational yes; Multilingual v2 and Flash v2.5 no",
   "Voiced the first three yawning lines (369 chars) on ElevenLabs' free public Armenian page (eleven_v4, voices Brian and Laura) and put them next to the final Sadaltager take on one page",
   "Hayk: keep the current setup; recorded as DECISIONS #66, clips in 03_shorts/voice_test/elevenlabs_v4/",
+  "Inbox note on the Gemini Batch API handled (Hayk: 'add the batch api, sure'): tts_gemini.py batch-submit / batch-fetch, shared helpers with beats, 6 offline tests (57 pass), one real 2-line batch (152 s, $0.0007), DECISIONS #67; README and the ughegh-short skill mention it; note moved to _claude_inbox/done/",
+  "New Year Short ideas NY1-NY8 given in chat (resolutions / fresh start, why the year flew by = B4, fireworks blue, mandarin smell, holiday weight myth, gift deadweight loss, Coca-Cola Santa myth, snowflakes); pick suggested NY1, NY2, NY3",
 ]
 pending = [
-  "_claude_inbox/2026-12-11-1839_gemini_batch_tts.md (Gemini Batch API for TTS at half price) raised, not answered yet",
+  "Hayk to pick which New Year ideas (NY1-NY8) go on the plan; facts in them are from memory, not checked",
 ]
 next = [
-  "Decide on the inbox note: add batch-submit / batch-fetch to 03_shorts/tools/tts_gemini.py, or drop it",
+  "Add the picked New Year ideas to TOPIC_PLAN.md / plan_board.json and start with the earliest release date",
 ]
 files = [
   "03_shorts/voice_test/elevenlabs_v4/elevenlabs_vs_gemini.html",
@@ -21,8 +23,17 @@ files = [
   "03_shorts/voice_test/elevenlabs_v4/elevenlabs_v4_brian.mp3",
   "03_shorts/voice_test/elevenlabs_v4/elevenlabs_v4_laura.mp3",
   "03_shorts/voice_test/elevenlabs_v4/sample.hy.txt",
+  "03_shorts/tools/tts_gemini.py",
+  "03_shorts/tests/test_tools.py",
+  "03_shorts/README.md",
+  "03_shorts/tts_ledger.csv",
+  ".claude/skills/ughegh-short/SKILL.md",
   "DECISIONS.md",
   "_learnings/2026-12-12-0305_elevenlabs_demo_without_account.md",
+  "_claude_inbox/done/2026-12-11-1839_gemini_batch_tts.md",
 ]
-commits = ["99672f8 ElevenLabs tested for Armenian narration, Gemini TTS stays (DECISIONS #66)"]
-notes = "The test cost nothing (no account). Hayk gave no reason for keeping Gemini, so #66 records none."
+commits = [
+  "99672f8 ElevenLabs tested for Armenian narration, Gemini TTS stays (DECISIONS #66)",
+  "d5d848e Session log: commit hash for the ElevenLabs test",
+]
+notes = "The ElevenLabs test cost nothing (no account). Hayk gave no reason for keeping Gemini, so #66 records none. The batch saving is real but small: the whole ledger to date cost $2.01."

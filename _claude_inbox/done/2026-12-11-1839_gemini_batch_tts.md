@@ -26,3 +26,5 @@ marked "(batch)"); `sample_problems_qysu/DECISIONS.md` #45.
 
 **Caveat:** a batch is worth it for a whole video's narration; for a single re-voiced line the normal endpoint is
 simpler and the saving is a fraction of a cent.
+
+**Done 2026-12-12:** Hayk said "add the batch api, sure"; `03_shorts/tools/tts_gemini.py` got `batch-submit` / `batch-fetch` (DECISIONS #67), with offline tests in `tests/test_tools.py` and one real two-line batch.
