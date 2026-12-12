@@ -512,7 +512,8 @@ class ShortScene(MovingCameraScene):
                 skipping = False
                 self.video_t0 = self.now
             self.next_section(name, skip_animations=skipping)
-            getattr(self, name)()
+            # a beat key that is a Python keyword ("try") has its method under name + "_" (new_scene.py writes it so)
+            (getattr(self, name, None) or getattr(self, name + "_"))()
             if name == until:
                 log.info("stopped after %s at %.2f s", name, self.now)
                 self._mix()

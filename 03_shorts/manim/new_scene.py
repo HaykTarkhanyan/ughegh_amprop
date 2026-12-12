@@ -13,6 +13,7 @@ Runtime: under 1 s. Refuses to overwrite an existing scene unless --force.
 """
 import argparse
 import json
+import keyword
 import logging
 import sys
 import time
@@ -97,7 +98,7 @@ class {cls}(KitScene):
     # ---- beats
 {methods}'''
 
-METHOD = '''    def {key}(self):
+METHOD = '''    def {name}(self):
         """{text}
 
         Visual: {visual}
@@ -173,7 +174,8 @@ def main() -> None:
         if i == len(beats) - 1:
             lines += ["        # The loop: after the end card starts, fade back to the frame-0 picture, e.g.",
                       "        # self.soft_cut(T.end_card + 0.2, to_frame0, y0=150, run_out=0.5, run_in=0.6)"]
-        methods.append(METHOD.format(key=k, text=b["text"].replace('"""', "'''"),
+        # a beat key that is a Python keyword ("try") becomes the method try_ (paper.run_beats looks for it)
+        methods.append(METHOD.format(key=k, name=k + "_" if keyword.iskeyword(k) else k, text=b["text"].replace('"""', "'''"),
                                      visual=(b.get("visual") or "-").replace('"""', "'''"), words=tl_words,
                                      body="\n".join(lines)))
     bg_line = (f'os.environ.setdefault("SHORTS_BG", "{a.bg}")  # this Short\'s paper (backgrounds.py); '
