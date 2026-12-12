@@ -118,9 +118,17 @@ def yt_id(info):
 def posted_time(info):
     """When the post went public: `public_at` for a scheduled or private-first post (its time may be followed by a
     note in brackets), otherwise `at`, when it was posted. Before 2026-12-11 a scheduled post counted from its upload
-    (spicy_food: 02:01 instead of 10:00, Hayk Q5)."""
+    (spicy_food: 02:01 instead of 10:00, Hayk Q5). A YouTube upload scheduled by publish.py has its release time in
+    `publish_at`, so it needs no `public_at`."""
     pub = info.get("public_at")
-    return pub.split()[0] if pub else info.get("at")
+    return pub.split()[0] if pub else info.get("publish_at") or info.get("at")
+
+
+def is_public(info, now=None):
+    """False while a scheduled post (`publish_at`) waits for its release time: it has no views to count yet."""
+    if info.get("public_at") or not info.get("publish_at"):
+        return True
+    return parse_time(info["publish_at"]) <= (now or datetime.now(timezone.utc))
 
 
 def parse_time(s):
@@ -267,7 +275,13 @@ def collect(manual_path, skip):
 
     for p, reason in skip.items():
         log.warning(f"{NAMES[p]} skipped: {reason}")
-    videos = published_videos()
+    videos = {}
+    for key, plats in published_videos().items():
+        live = {p: info for p, info in plats.items() if is_public(info)}
+        if live:
+            videos[key] = live
+        else:
+            log.info(f"{key}: scheduled, not public yet, left out")
     manual = json.loads(Path(manual_path).read_text(encoding="utf-8")) if manual_path else {}
     for key in manual:
         if key not in videos:

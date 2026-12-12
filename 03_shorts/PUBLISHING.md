@@ -405,6 +405,12 @@ scheduling"). One slot, four platforms, three ways:
    scheduling dropped it or the switch was off is unknown. After it goes live, check the public page (logged out) for
    `aigcLabelType`; the only fix is to delete and repost (Hayk left spicy_food unlabelled, Q2).
 
+**A week at once (first done 2026-12-12 for 14-19 Dec):** `post <short> --platforms youtube --schedule ...` for each, then one
+folder `render/out/handoff/_week_<first day>/` with `<n>_<day>_<HHMM Munich>_<short>.mp4` and the caption as `.txt`, all captions
+on the clipboard history (Win+V), and the Business Suite reel composer
+(`https://business.facebook.com/latest/reels_composer/?asset_id=1558681767321520`, Facebook and Instagram preselected) and
+TikTok Studio's upload page opened for Hayk. Analytics leaves a scheduled YouTube video out until its `publish_at`.
+
 Times: `--schedule` needs the zone; the series' slots are in Yerevan time (+04:00). Business Suite and TikTok Studio
 show the browser's local time, so convert (13:00 Yerevan = 10:00 in Munich in winter). After the posts are live, put the
 Instagram and TikTok links into `<short>/published.json` (`python tools/publish.py record <short> <platform> <url>`).
