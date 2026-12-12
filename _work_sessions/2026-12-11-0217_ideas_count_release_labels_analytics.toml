@@ -1,4 +1,4 @@
-title = "Idea count, spicy_food release check, AI labels, analytics with comments and followers; bulls_cows v2-v5, final and texts; shirt logo default; moo; all-Manim Shorts (overlay.py, measured on the box); decoy, own voice and yawning redrawn in Manim and finalized"
+title = "Idea count, spicy_food release check, AI labels, analytics with comments and followers; bulls_cows v2-v5, final and texts; shirt logo default; moo; all-Manim Shorts (overlay.py, measured on the box); decoy, own voice and yawning redrawn in Manim and finalized; bulls_cows published, the four Shorts of 14-19 Dec scheduled on all platforms"
 date = "2026-12-11"
 time = "02:17"
 session_id = "6e52a0bc-c8d1-4a2a-abc4-b7b50eb2f659"
@@ -124,3 +124,34 @@ pending = [
 files = ["03_shorts/plan_board.json"]
 commits = ["this log"]
 notes = "Session totals (12 Dec part): GCP render box about 24.5 VM-minutes across four runs (bulls_cows timing test, decoy x2 jobs, own voice + yawning), about $0.27 of trial credit; Gemini TTS $0.004. No VMs or disks left."
+
+[[later]]
+when = "2026-12-12 09:36 - 16:20"
+done = [
+  "Analytics check at 09:37 (+445 views since 02:50, spicy_food 3,447 after about 23.5 h); the tracker server restarted (port 8790)",
+  "bulls_cows published on all four platforms (Q18: right now; BC5: «տեսնեմ» stays): YouTube 14:12 (API private, public in Studio), Facebook about 14:13 (reels/create as the Page, caption without links), TikTok 14:57 and Instagram 14:59 by Hayk; at 15:39 it had 179 views (Instagram 107, YouTube 43, TikTok 23, Facebook 6)",
+  "Facebook's monthly link limit found: 1 post with links left until 1 January; the Page's captions go without links by default (PUBLISHING.md)",
+  "AI label: TikTok's help page read (realistic AI audio needs a label; a caption line counts as disclosure); an AI line added to the TikTok captions of bulls_cows and spicy_food (Q19), Instagram of bulls_cows left without (Q20); Space42 looked at (5 of 5 Facebook reels without a label, narrator AI or human unknown); Hayk: no AI label on new videos (DECISIONS #68), publish.py got ai_label, off by default",
+  "noise_cancelling (Mon 14 Dec 19:00), decoy_popcorn (Wed 16 Dec 16:40), yawning (Thu 17 Dec 16:00), own_voice (Sat 19 Dec 13:00), all Yerevan time, Hayk's order and times: YouTube by the API with publishAt, TikTok in TikTok Studio, Facebook and Instagram in Business Suite; every time read back from the platforms' own lists",
+  "Hayk's own TikTok uploads of these four were 3 h early (the Munich times converted once more) and TikTok does not let a scheduled post be edited; Hayk deleted them, Claude uploaded them again",
+  "Claude now does the uploads on every platform: TikTok (DECISIONS #69), Facebook and Instagram through Business Suite (#70); steps in PUBLISHING.md, CONVENTIONS.md and the ughegh-short skill updated",
+  "analytics_report.py leaves a scheduled video out until its release time and counts its age from publish_at; tests/test_analytics.py (3 tests), 60 tests pass; the week's hand-off folder render/out/handoff/_week_2026-12-14/",
+]
+pending = [
+  "Q24: spicy_food's TikTok caption ends in a broken '(AI' (saved before the editor had caught up); remove the line (recommended) or complete it, one edit a day, from 13 Dec until 18 Dec 10:00 Munich",
+  "After each release (14, 16, 17, 19 Dec): record the TikTok, Facebook and Instagram links and public_at in published.json, check that all four went out",
+  "glasses_lenses: the final is rendered but has no recorded approval, no title and no texts; GL1 («տարիքային հեռատեսություն») and GL3 («բազմաֆոկուս») are open",
+  "Q4 from earlier: should publish.py record merge into the existing entry instead of replacing it",
+]
+next = [
+  "Hayk's stored comments, Monty Hall first (7), then qwerty (4), blind_spot (4), bayes_test (3, a full Manim redraw); all with ALL_MANIM = True (DECISIONS #65)",
+  "Release slots after 19 Dec: glasses_lenses once approved, then the redrawn ones",
+  "london_bombs, gps_einstein and microwave drafts wait for Hayk's review",
+]
+files = [
+  "03_shorts/PUBLISHING.md, plan_board.json, CONVENTIONS.md, DECISIONS.md (#68, #69, #70), .claude/skills/ughegh-short/SKILL.md",
+  "03_shorts/tools/publish.py (ai_label, ai_flag), tools/analytics_report.py (is_public, posted_time), tests/test_publish.py, tests/test_analytics.py (new)",
+  "published.json of bulls_cows, spicy_food, noise_cancelling, decoy_popcorn, yawning, own_voice; analytics/snapshots/2026-12-12-0937.json and -1539.json",
+]
+commits = ["66bf091", "73f4b45", "d58a446", "88c2dd8", "10d4e30", "2bf7b3a", "028c7d4", "this log"]
+notes = "No paid API calls and no cloud VMs in this part. Gotchas: give Hayk one time zone per hand-off table (two columns led to the double conversion); TikTok's description box drops letters when typed at full speed, so paste by a synthetic event, type hashtags at about 170 ms a letter and check the counter in a separate step before saving; TikTok's content check can hang (own_voice, over 10 min): switch it off, never press 'Post now' in its prompt; a new scheduled TikTok post shows in the list only after a reload. Risk accepted by Hayk: TikTok's terms do not allow scripts, and a second Instagram lock could be permanent, so any captcha or warning means stop. Not checked: whether TikTok's linked hashtags change reach."
