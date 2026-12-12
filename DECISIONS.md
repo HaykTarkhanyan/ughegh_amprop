@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 66. ElevenLabs tested for Armenian narration; the Shorts stay on Gemini TTS (Sadaltager, #20)
+
+- **Date / status:** 2026-12-12, active (revisits #20's "an Armenian-native TTS that sounds more natural"; #20 stands)
+- **Decision:** The Shorts keep Gemini 3.8 Flash TTS, voice Sadaltager. ElevenLabs was tried once on the first three lines of the yawning Short (369 characters) and not adopted. The clips and a page with all three are in `03_shorts/voice_test/elevenlabs_v4/` (`elevenlabs_vs_gemini.html`).
+- **Why:** Hayk after the test: "we keep our current setup though" (no reason given). Test: ElevenLabs' public Armenian page (elevenlabs.io/text-to-speech/armenian, no account, free, up to 1,000 characters) calls `eleven_v4` with `language_code: "hy"`, speed 1, first take, voices Brian (`nPczCjzI2devNBz1zQrb`, 26.7 s) and Laura (`FGY2WhTYpPnrIDTdsKH5`, 27.0 s), against our final Sadaltager take of the same lines (24.2 s). How the clips were saved: `_learnings/2026-12-12-0305_elevenlabs_demo_without_account.md`. Price, checked on elevenlabs.io/pricing and /pricing/api on 12 Dec: Eleven v3 and v4 $0.08 per 1,000 characters, v4 Turbo $0.04; Creator $22/month for 121k credits (1 credit per character on the website), Pro $99 for 600k; the free tier (10k) has no commercial licence. Armenian is supported by v3, v4, v4 Turbo and v3 Conversational, not by Multilingual v2 or Flash v2.5. Our Gemini ledger (`03_shorts/tts_ledger.csv`, 25 Nov - 12 Dec, retakes included): 123,214 characters, 146 min of audio, $2.01; the same characters would be about $9.86 on v4 (about 5x), $4.93 on v4 Turbo. A 146 s Short is about 2,000 characters (14 characters per second measured).
+- **Alternatives rejected:** ElevenLabs v4 or v3 for all narration (about 5x the price, and Hayk chose to keep the current voice); v4 Turbo (cheaper, not tested); a subscription (Creator would run out at our pace of about 215k characters a month).
+- **What would change this:** Hayk's ear on a full Short voiced by ElevenLabs, or a tuned take (other voices, stability and speed settings); Gemini's Armenian getting worse or its price rising; needing word timestamps from the TTS itself (ElevenLabs' `stream/with-timestamps` returns them, which could replace `tools/align_words.py`).
+
 ## 65. Every Short is fully Manim from now on, unless one is chosen otherwise; unpublished Remotion drafts are redrawn in Manim when next worked on (decoy first)
 
 - **Date / status:** 2026-12-12, active (supersedes #21 for Shorts; extends #64 from new Shorts to every Short worked on)
