@@ -1,4 +1,4 @@
-title = "Idea count, spicy_food release check, AI labels, analytics with comments and followers; bulls_cows v2-v5, final and texts; shirt logo default; moo"
+title = "Idea count, spicy_food release check, AI labels, analytics with comments and followers; bulls_cows v2-v5, final and texts; shirt logo default; moo; all-Manim Shorts (overlay.py, measured on the box); decoy, own voice and yawning redrawn in Manim and finalized"
 date = "2026-12-11"
 time = "02:17"
 session_id = "6e52a0bc-c8d1-4a2a-abc4-b7b50eb2f659"
@@ -110,3 +110,17 @@ pending = [
 files = ["03_shorts/manim/live.py (new), scenes/own_voice.py, scenes/yawning.py, brain_kit.py (src_pill without the tab), publish.py (--id)", "03_shorts/own_voice/ (beats, audio, PLAN, publish.json), yawning/ (PLAN, publish.json), decoy_popcorn/publish.json, ARMENIAN_DECISIONS.md (U10), plan_board.json, episodes.json, _parked_compositions/"]
 commits = ["9e8d965", "7c892ec", "89b47f2", "421cbc7", "d743914", "3f86166", "this log"]
 notes = "Spend in this part: GCP render box 7.5 min (decoy, two jobs) and 6.3 min (own voice + yawning), about $0.15 of trial credit, plus $0.06 for the bulls_cows timing test earlier; Gemini TTS $0.004. VMs deleted, instances and disks lists empty. Gotchas: FadeIn deep-copies a mobject, so a live drawing must hold a time function, not the scene; a VGroup cannot hold a Group with live parts; an open SVG outline (the ear) leaves its inside unfilled when something is drawn behind it."
+
+[[later]]
+when = "2026-12-12 02:45 - 02:55"
+done = [
+  "Plan board brought up to date: spicy_food marked published (AI labels on Facebook and Instagram, TikTok left as Q2), Bayes next = a Manim redraw with its stored comments, monty_hall / qwerty / blind_spot next = their stored comments plus ALL_MANIM, entries added for london_bombs / gps_einstein / microwave (Manim drafts opened 11 Dec, still 0 comments); the tracker opened (port 8790)",
+]
+pending = [
+  "Five Shorts ready to publish, waiting for release slots: noise_cancelling, bulls_cows, decoy_popcorn, own_voice, yawning (the release order in plan_board.json still starts with bayes_test, which is not ready; reorder when Hayk sets slots)",
+  "Q4 from earlier: publish.py record merging into the existing entry; BC5 («տեսնեմ» vs «տենամ») still unanswered",
+  "_claude_inbox/2026-12-11-1839_gemini_batch_tts.md still open",
+]
+files = ["03_shorts/plan_board.json"]
+commits = ["this log"]
+notes = "Session totals (12 Dec part): GCP render box about 24.5 VM-minutes across four runs (bulls_cows timing test, decoy x2 jobs, own voice + yawning), about $0.27 of trial credit; Gemini TTS $0.004. No VMs or disks left."

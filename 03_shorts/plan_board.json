@@ -235,7 +235,7 @@
    "notes": "Approved by Hayk on 5 Dec 2026 (review comment on review_survivorship_v3: 'this one is good we can publish it soon, remind when we start to schedule the vids'). Still the dark look and old captions; ask whether to convert it to the paper look before posting. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it."
   },
   "bayes_test": {
-   "next_step": "Hayk's comments on review_bayes_v4 (11-12 Dec) stored in bayes_test/PLAN.md, not acted on yet; act on them when he says (before: Final render at full quality (v2 content, current captions at y 1210), then schedule after survivorship)",
+   "next_step": "Next when Hayk picks it: redraw fully in Manim (DECISIONS #65, as decoy, own voice and yawning were) and act on his review_bayes_v4 comments stored in bayes_test/PLAN.md",
    "notes": "Approved by Hayk on 5 Dec 2026 after the v2 review render ('bayes is fine like this, add to scheduling plans'). The v2 review render predates two small series changes (captions moved 1150 -> 1210, calmer wobble); the final render picks them up. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it."
   },
   "own_voice": {
@@ -255,7 +255,7 @@
    "notes": "Started 9 Dec 2026 (Hayk: 'lets do one on noise canceling headphones next, u work on it'). Drawn in Manim by the main session."
   },
   "spicy_food": {
-   "next_step": "Scheduled for Fri 11 Dec 13:00 Yerevan on all four platforms; after it goes live: AI label on the Facebook reel (and Instagram), record the three links",
+   "next_step": "Published 11 Dec 13:00 Yerevan on all four platforms (links in published.json); AI label set on Facebook and Instagram, YouTube had it, TikTok cannot add it after posting (Hayk, Q2: leave it); watch analytics",
    "notes": "Started 10 Dec 2026 (Hayk: 'pls work on the why we like spicy food video'; idea N6). Drawn in Manim by the main session."
   },
   "bulls_cows": {
@@ -263,13 +263,22 @@
    "notes": "v1 Remotion (dark) reviewed 11 Dec; v2-v5 redrawn in Manim on paper from Hayk's notes (secret 1509, Wordle, his closing line, moos, shirt logos); approved 12 Dec ('do the high quality render on cloud')."
   },
   "monty_hall": {
-   "next_step": "Hayk's comments on review_monty_hall_v3 (11-12 Dec) stored in monty_hall/PLAN.md, not acted on yet; act on them when he says"
+   "next_step": "Next when Hayk picks it: act on his review_monty_hall_v3 comments stored in monty_hall/PLAN.md and set ALL_MANIM = True in the scene (DECISIONS #65: captions, end card and sound in the Manim render, no Remotion step)"
   },
   "qwerty": {
-   "next_step": "Hayk's comments on review_qwerty_v4 (11-12 Dec) stored in qwerty/PLAN.md, not acted on yet; act on them when he says"
+   "next_step": "Next when Hayk picks it: act on his review_qwerty_v4 comments stored in qwerty/PLAN.md and set ALL_MANIM = True in the scene (DECISIONS #65: captions, end card and sound in the Manim render, no Remotion step)"
   },
   "blind_spot": {
-   "next_step": "Hayk's comments on review_blind_spot_v3 (11-12 Dec) stored in blind_spot/PLAN.md, not acted on yet; act on them when he says"
+   "next_step": "Next when Hayk picks it: act on his review_blind_spot_v3 comments stored in blind_spot/PLAN.md and set ALL_MANIM = True in the scene (DECISIONS #65: captions, end card and sound in the Manim render, no Remotion step)"
+  },
+  "london_bombs": {
+   "next_step": "Hayk: review the Manim draft (review_london_bombs_v3.html, opened 11 Dec, no comments yet); then set ALL_MANIM = True in the scene (DECISIONS #65) for the next draft"
+  },
+  "gps_einstein": {
+   "next_step": "Hayk: review the Manim draft (review_gps_einstein_v3.html, opened 11 Dec, no comments yet); then set ALL_MANIM = True in the scene (DECISIONS #65) for the next draft"
+  },
+  "microwave": {
+   "next_step": "Hayk: review the Manim draft (review_microwave_v3.html, opened 11 Dec, no comments yet); then set ALL_MANIM = True in the scene (DECISIONS #65) for the next draft"
   }
  },
  "release": [
