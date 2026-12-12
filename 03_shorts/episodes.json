@@ -142,12 +142,12 @@
   "beats": 10,
   "planned_s": 127,
   "script_sha": "4c970c4a567a",
-  "approved_sha": null,
+  "approved_sha": "4c970c4a567a",
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
   },
-  "status": "script waiting for review"
+  "status": "approved"
  },
  {
   "folder": "dessert_room",
