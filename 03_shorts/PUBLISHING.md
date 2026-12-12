@@ -348,7 +348,7 @@ a lower-bitrate encode, which can bring the banding back. If it bands: upload a 
 better codec for 1080p viewers too; `--scale` on the VM, about twice the render time), or add the faint grain layer
 tested on 2026-12-04 (DECISIONS #30, option C).
 3. A TikTok hand-off folder per video (file, caption, AI-label note) for Hayk's upload in TikTok Studio (Q34). The
-   Playwright co-pilot is no longer planned for TikTok; the YouTube "Related video" field stays a manual Studio step.
+   Playwright co-pilot was dropped for TikTok then and is back since 2026-12-12 (DECISIONS #69); the YouTube "Related video" field stays a manual Studio step.
    When his turn comes (Instagram and TikTok), open the two upload pages in his normal browser
    (https://www.tiktok.com/tiktokstudio/upload , https://www.instagram.com/), that folder in Explorer, and put
    `caption.txt` on the clipboard, unasked (CONVENTIONS, Hayk 2026-12-09).
@@ -395,8 +395,8 @@ scheduling"). One slot, four platforms, three ways:
    the Reel is live: facebook.com > the reel > ... > Edit reel > "Add AI label". (On spicy_food a session first
    scheduled Facebook through the API by mistake; the copy was deleted unpublished. Business Suite's reel composer showed no AI-label
    toggle on 2026-12-11, so the label is added after the Reel is live.)
-3. **TikTok (by hand in TikTok Studio):** `python tools/publish.py tiktok <short>` makes the hand-off folder; upload,
-   paste `caption.txt`, AI-generated content ON, Schedule (up to 10 days ahead).
+3. **TikTok (in TikTok Studio; by Claude since 2026-12-12, steps below):** `python tools/publish.py tiktok <short>` makes the hand-off folder; upload,
+   paste `caption.txt`, AI-generated content OFF since #68 (it was ON before), Schedule (up to 10 days ahead).
    **Check the AI switch again right before pressing Schedule: it cannot be added once the post is live.** TikTok
    Studio's edit page for a posted video has no AI-generated content setting (only caption, cover, location and
    privacy), and TikTok's help page "About AI-generated content" gives steps only for before posting. On spicy_food
@@ -404,6 +404,20 @@ scheduling"). One slot, four platforms, three ways:
    `aigcLabelType`, while all four earlier TikToks show `aigcLabelType: "1"` (the creator's AI label). Whether
    scheduling dropped it or the switch was off is unknown. After it goes live, check the public page (logged out) for
    `aigcLabelType`; the only fix is to delete and repost (Hayk left spicy_food unlabelled, Q2).
+
+**TikTok by Claude in Playwright (DECISIONS #69, first done 2026-12-12 for four Shorts):** `tiktokstudio/upload`, one video at a time.
+1. Set the file on `input[type=file]`, wait for "Uploaded".
+2. Description: select all, delete, then a synthetic `paste` event (a `DataTransfer` with the text) on `.public-DraftEditor-content`;
+   the counter must equal the text's length. Not the Windows clipboard: Hayk may be pasting from it.
+3. Hashtags with the keyboard, about 170 ms per letter (typed at full speed, letters get lost). When the suggestion list offers exactly
+   that tag, click it (it turns bold, a real hashtag); otherwise press Space and leave it as text.
+4. Schedule: the day in the calendar, hour and minute (steps of 5) in the time list; the zone box says "(GMT+1) Local Time", so
+   enter Munich time = Yerevan minus 3 h in winter.
+5. Show more: "AI-generated content" off (#68). Read back file, time, text and switches, wait for "No issues found" (1-10 min), then Schedule.
+   If the check hangs (own_voice: over 10 min), switch "Content check lite" off and press Schedule. Never press "Post now" in the
+   "Continue to post?" prompt: it is unclear whether it keeps the schedule.
+6. Reload Posts: a new scheduled post can take some seconds to appear, so never upload again before a reload.
+**A scheduled TikTok post cannot be edited**, not even its time: delete it and upload again.
 
 **A week at once (first done 2026-12-12 for 14-19 Dec):** `post <short> --platforms youtube --schedule ...` for each, then one
 folder `render/out/handoff/_week_<first day>/` with `<n>_<day>_<HHMM Munich>_<short>.mp4` and the caption as `.txt`, all captions

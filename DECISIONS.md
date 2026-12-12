@@ -2,6 +2,15 @@
 
 Newest at the top.
 
+## 69. Claude uploads to TikTok through the Playwright browser; Hayk keeps Instagram and Facebook's scheduled reels
+
+- **Date / status:** 2026-12-12, active (supersedes Q34 of 2026-11-27 in #27, "TikTok goes up by hand")
+- **Decision:** Claude uploads and schedules the Shorts in TikTok Studio in the logged-in Playwright browser: one video at a time, every field read back before Schedule is pressed, about 4 a week. Hayk gives the order and the times. Scheduled Facebook and Instagram posts stay with Hayk in Business Suite (one reel for both).
+- **Why:** Hayk: "yes do the tiktok uploads yourself from now on". His hand upload of the week of 14 Dec was 3 hours early (the Munich times from the hand-off table converted a second time), and TikTok does not let a scheduled post be edited, so all four had to be deleted and uploaded again. The first four went up by this route the same day.
+- **Known risk, told to Hayk:** TikTok's terms do not allow scripts to operate the site, the account is a week old, and Instagram locked ours on 6 Dec after an automated read (cause never proven). Worst case: a restricted or locked TikTok account.
+- **Alternatives rejected:** hand uploads by Hayk (time mix-ups, his time); TikTok's Content Posting API (its guidelines exclude a tool for one's own account, #27).
+- **What would change this:** a captcha, warning or restriction from TikTok (stop at once and go back to hand uploads); an official API route for our own account.
+
 ## 68. No AI label on new videos, on any platform
 
 - **Date / status:** 2026-12-12, active (supersedes Q31 of 2026-11-26, "every TTS video is labelled", in #27's launch rules)
