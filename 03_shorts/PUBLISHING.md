@@ -405,6 +405,15 @@ scheduling"). One slot, four platforms, three ways:
    scheduling dropped it or the switch was off is unknown. After it goes live, check the public page (logged out) for
    `aigcLabelType`; the only fix is to delete and repost (Hayk left spicy_food unlabelled, Q2).
 
+**Facebook + Instagram by Claude in Business Suite (DECISIONS #70, first done 2026-12-12 for four Shorts):** first look at
+`business.facebook.com/latest/posts/scheduled_posts?asset_id=1558681767321520`, so nothing is scheduled twice; then the reel composer, per video:
+1. "Post to" already holds the Page and @ugheghamprop. "Add Video" opens the file chooser (Playwright's file-upload tool takes it).
+2. Text: a synthetic `paste` event on the textbox keeps line breaks and recognises every hashtag; press Space to close the suggestions.
+   No links (Facebook's monthly limit). Thumbnail: the first suggestion (frame 0); Meta may preselect another.
+3. Next (Edit: change nothing; the length must be the full video) > Next (Share). There is no AI-label switch here.
+4. Schedule: separate date and time fields for Facebook and Instagram, "Europe/Vienna" = Munich time. Date as mm/dd/yyyy + Enter, then
+   hours, minutes, A or P. Read both rows back, then Schedule; the dialog "Reel scheduled" confirms, and the scheduled list shows two rows per video.
+
 **TikTok by Claude in Playwright (DECISIONS #69, first done 2026-12-12 for four Shorts):** `tiktokstudio/upload`, one video at a time.
 1. Set the file on `input[type=file]`, wait for "Uploaded".
 2. Description: select all, delete, then a synthetic `paste` event (a `DataTransfer` with the text) on `.public-DraftEditor-content`;

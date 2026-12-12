@@ -36,7 +36,7 @@ Details: `03_shorts/README.md` (script rules, steps), `manim/README.md` + `manim
 | 11 | Hayk | `python tools/non_essential/review_draft.py <short> <draft.mp4> <stem> "<title>" "<intro>"`, open with html-review | questions with IDs (NC1, NC2 ...) in the page intro and PLAN.md; then `review.py comments` |
 | 12 | Approve | `python tools/episodes.py --approve <short>` | records the approved script hash |
 | 13 | Final | GCP (DECISIONS #54, #64): `render/README.md` "Final renders on GCP", gcp-compute skill | all-Manim: the render box only, sound on, then `publish.py <short>` (loudness check, copies to `render/out/final/`); older scenes: Manim on the box, Remotion via `cloud/gce_render.sh`; check MD5, delete VMs, report spend |
-| 14 | Publish | `<short>/publish.json`, `python tools/publish.py ...` (PUBLISHING.md) | TikTok: Claude in Playwright (DECISIONS #69, steps in PUBLISHING.md); no AI label (#68); Hayk's turn for Instagram + Facebook (Business Suite): open the upload pages, the hand-off folder, caption on the clipboard (CONVENTIONS) |
+| 14 | Publish | `<short>/publish.json`, `python tools/publish.py ...` (PUBLISHING.md) | TikTok: Claude in Playwright (DECISIONS #69, steps in PUBLISHING.md); no AI label (#68); Facebook + Instagram: Claude in Business Suite (#70); only if an upload goes back to Hayk: open the upload pages, the hand-off folder, caption on the clipboard (CONVENTIONS) |
 | 15 | Close | session log in `_work_sessions/`, learnings, DECISIONS, commit and push | |
 
 ## The picture: what makes a scene good here

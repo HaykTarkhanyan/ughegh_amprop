@@ -239,19 +239,19 @@
    "notes": "Approved by Hayk on 5 Dec 2026 after the v2 review render ('bayes is fine like this, add to scheduling plans'). The v2 review render predates two small series changes (captions moved 1150 -> 1210, calmer wobble); the final render picks them up. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it."
   },
   "own_voice": {
-   "next_step": "Scheduled for Sat 19 Dec 13:00 Yerevan (10:00 Munich), Hayk's slot: YouTube (API) and TikTok (Claude, Playwright, DECISIONS #69) are scheduled; Facebook + Instagram (one Business Suite reel) is Hayk's upload (render/out/handoff/_week_2026-12-14/). No AI label (DECISIONS #68). Once live: record the links and public_at",
+   "next_step": "Scheduled for Sat 19 Dec 13:00 Yerevan (10:00 Munich), Hayk's slot: all four platforms are scheduled (YouTube API, TikTok Studio, Business Suite; DECISIONS #69, #70). No AI label (DECISIONS #68). Once live: record the links and public_at",
    "notes": "Approved by Hayk on 5 Dec 2026 after the v3 review render ('own voice is also fine, add to schedule plan'). Paper look, CaptionsV2, ending re-voiced as the hook callback. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it. 12 Dec: v8 redrawn in Manim (all-Manim), v7 comments acted on, two lines re-voiced (U10), pauses halved."
   },
   "yawning": {
-   "next_step": "Scheduled for Thu 17 Dec 16:00 Yerevan (13:00 Munich), Hayk's slot: YouTube (API) and TikTok (Claude, Playwright, DECISIONS #69) are scheduled; Facebook + Instagram (one Business Suite reel) is Hayk's upload (render/out/handoff/_week_2026-12-14/). No AI label (DECISIONS #68). Once live: record the links and public_at",
+   "next_step": "Scheduled for Thu 17 Dec 16:00 Yerevan (13:00 Munich), Hayk's slot: all four platforms are scheduled (YouTube API, TikTok Studio, Business Suite; DECISIONS #69, #70). No AI label (DECISIONS #68). Once live: record the links and public_at",
    "notes": "Approved 6 Dec on v3, then Codex's fact-check (yawning/CODEX_FACTCHECK.md) changed 8 beats (Hayk Q11: apply all), so the approval needs a fresh look. Paper look, end card. 12 Dec: v5 redrawn in Manim (all-Manim), v4 comments acted on (glides, faces with hairstyles, the drawn profile head)."
   },
   "decoy_popcorn": {
-   "next_step": "Scheduled for Wed 16 Dec 16:40 Yerevan (13:40 Munich), Hayk's slot: YouTube (API) and TikTok (Claude, Playwright, DECISIONS #69) are scheduled; Facebook + Instagram (one Business Suite reel) is Hayk's upload (render/out/handoff/_week_2026-12-14/). No AI label (DECISIONS #68). Once live: record the links and public_at",
+   "next_step": "Scheduled for Wed 16 Dec 16:40 Yerevan (13:40 Munich), Hayk's slot: all four platforms are scheduled (YouTube API, TikTok Studio, Business Suite; DECISIONS #69, #70). No AI label (DECISIONS #68). Once live: record the links and public_at",
    "notes": "6 Dec 2026: paper look, sources on screen, Hayk's two comment rounds applied (v2, v3), end card in v4. Caption highlight drifts from the voice in all Shorts: comparing a no-model fix (dips) with the MMS aligner on this video. 12 Dec: v7 redrawn in Manim (all-Manim: captions, end card and sound in the render); v6 comments acted on."
   },
   "noise_cancelling": {
-   "next_step": "Scheduled for Mon 14 Dec 19:00 Yerevan (16:00 Munich), Hayk's slot: YouTube (API) and TikTok (Claude, Playwright, DECISIONS #69) are scheduled; Facebook + Instagram (one Business Suite reel) is Hayk's upload (render/out/handoff/_week_2026-12-14/). No AI label (DECISIONS #68). Once live: record the links and public_at",
+   "next_step": "Scheduled for Mon 14 Dec 19:00 Yerevan (16:00 Munich), Hayk's slot: all four platforms are scheduled (YouTube API, TikTok Studio, Business Suite; DECISIONS #69, #70). No AI label (DECISIONS #68). Once live: record the links and public_at",
    "notes": "Started 9 Dec 2026 (Hayk: 'lets do one on noise canceling headphones next, u work on it'). Drawn in Manim by the main session."
   },
   "spicy_food": {

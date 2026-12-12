@@ -2,9 +2,18 @@
 
 Newest at the top.
 
+## 70. Claude also schedules Facebook and Instagram, through Meta Business Suite in Playwright; Hayk only gives the order and the times
+
+- **Date / status:** 2026-12-12, active (supersedes the last part of #69, "scheduled Facebook and Instagram posts stay with Hayk")
+- **Decision:** All four platforms are Claude's to schedule: YouTube by the API, TikTok in TikTok Studio (#69), Facebook and Instagram in one Business Suite reel (`business.facebook.com/latest/reels_composer`). instagram.com itself is still not driven by script (PUBLISHING.md: one light read at most).
+- **Why:** Hayk: "u do fb insta via pw". The eight posts of 14-19 Dec went up this way in about seven minutes, each field read back before Schedule.
+- **Known risk, told to Hayk before:** a second Instagram lock could be permanent (the first, 6 Dec, came after an automated read of instagram.com; cause never proven). Business Suite is Meta's own tool for scheduling both, which is why it is used instead of instagram.com.
+- **Alternatives rejected:** Hayk by hand in Business Suite (the plan until now); Meta's API (it cannot schedule Instagram, its Reels route stops at 90 s, and the API reel of survivorship got 0 impressions).
+- **What would change this:** any warning, captcha or lock from Meta or Instagram (stop at once, back to Hayk by hand).
+
 ## 69. Claude uploads to TikTok through the Playwright browser; Hayk keeps Instagram and Facebook's scheduled reels
 
-- **Date / status:** 2026-12-12, active (supersedes Q34 of 2026-11-27 in #27, "TikTok goes up by hand")
+- **Date / status:** 2026-12-12, active for TikTok; the Facebook and Instagram part superseded by #70 the same day (supersedes Q34 of 2026-11-27 in #27, "TikTok goes up by hand")
 - **Decision:** Claude uploads and schedules the Shorts in TikTok Studio in the logged-in Playwright browser: one video at a time, every field read back before Schedule is pressed, about 4 a week. Hayk gives the order and the times. Scheduled Facebook and Instagram posts stay with Hayk in Business Suite (one reel for both).
 - **Why:** Hayk: "yes do the tiktok uploads yourself from now on". His hand upload of the week of 14 Dec was 3 hours early (the Munich times from the hand-off table converted a second time), and TikTok does not let a scheduled post be edited, so all four had to be deleted and uploaded again. The first four went up by this route the same day.
 - **Known risk, told to Hayk:** TikTok's terms do not allow scripts to operate the site, the account is a week old, and Instagram locked ours on 6 Dec after an automated read (cause never proven). Worst case: a restricted or locked TikTok account.
