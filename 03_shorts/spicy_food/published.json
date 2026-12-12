@@ -39,6 +39,7 @@
     "url": "https://www.tiktok.com/@ugheghamprop/video/7717846336091082006",
     "ai_label": false,
     "at": "2026-12-11T02:20+01:00",
-    "public_at": "2026-12-11T10:00:00+01:00 (public page createTime)"
+    "public_at": "2026-12-11T10:00:00+01:00 (public page createTime)",
+    "ai_note": "2026-12-12 15:24: the caption got «Պատմողի ձայնը ստեղծված է արհեստական բանականությամբ (AI)։» (Hayk, Q19, replaces Q2 'leave it'), but it was saved as '... (AI' without the closing ')։'. TikTok allows one caption edit a day: FIX on 13 Dec or later, at the latest 18 Dec 10:00 (7 days after posting)"
   }
 }

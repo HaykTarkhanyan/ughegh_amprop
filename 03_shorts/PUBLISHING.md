@@ -271,6 +271,17 @@ which `ugheghamprop` satisfies.
     https://www.instagram.com/p/Dgr7jpLh7p5/ , https://www.tiktok.com/@ugheghamprop/video/7716898130297490721 .
     All four links are in `motion_sickness/published.json`: the carsickness Short is on every platform.
 
+**TikTok's AI rule, read on its help page "About AI-generated content" (2026-12-12; it loads only in a browser):** AI-generated
+content "includes images, video and/or audio"; "We also require creators to label all AI-generated content that contains
+realistic images, audio, and video"; a creator can also disclose "by adding text, a hashtag sticker, or context in the
+post's description"; the switch "won't affect the distribution". The Community Guidelines: "Unlabeled content may be removed,
+restricted, or labeled by our team, depending on the harm it could cause." Neither page names text-to-speech over
+cartoons. So a post that went out without the switch can still be disclosed in its caption: TikTok Studio > Posts > pencil.
+**Captions can be edited once a day and only within 7 days of posting.** The caption box (Draft.js) lags behind fast typing:
+after typing by script, wait until the counter shows the full length, and only then press Save in a separate step (on
+spicy_food the last two characters were lost that way). The public page shows an edit after a minute or two ("Under
+review" in Studio meanwhile).
+
 **Facebook limits posts with links (seen 2026-12-12 in facebook.com/reels/create, acting as the Page):** the composer
 shows a "1 link left" chip; its popup says "You can still add links to 1 post or comments this month. Your limit resets
 January 1. With Meta One, keep sharing links" (a paid plan). Links to Meta's own sites stay unlimited, so a Short can

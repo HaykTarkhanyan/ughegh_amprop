@@ -15,5 +15,21 @@
     "ai_label": true,
     "public_at": "2026-12-12, about 14:13+01:00 (Graph API: published, copyright check complete, no matches; 'AI content' shown on the live reel)",
     "caption": "without links (texts/instagram.txt minus 'via openmoji.org'): the Page had 1 link post left until 1 January (PUBLISHING.md)"
+  },
+  "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7718416355204107542",
+    "via": "hand, TikTok Studio",
+    "at": "2026-12-12T15:11:57.691519+01:00",
+    "ai_label": false,
+    "public_at": "2026-12-12T14:57:35+01:00 (public page createTime)",
+    "ai_note": "AI switch left off at upload (Hayk); 12 Dec 15:23 the caption got «Պատմողի ձայնը ստեղծված է արհեստական բանականությամբ (AI)։» instead (Q19), checked on the public page"
+  },
+  "instagram": {
+    "url": "https://www.instagram.com/reel/Dg2dytVB267/",
+    "via": "hand, instagram.com",
+    "at": "2026-12-12T15:11:58.368156+01:00",
+    "ai_label": false,
+    "public_at": "2026-12-12T14:59:57+01:00 (Graph API timestamp)",
+    "ai_note": "no label shown on the post; Hayk, Q20: leave it"
   }
 }
