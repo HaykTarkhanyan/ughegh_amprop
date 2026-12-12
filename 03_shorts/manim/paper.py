@@ -2,8 +2,9 @@
 out in the same pixel coordinates as the Remotion compositions, the build timeline (beat and word times from
 tools/build_timeline.py), and a scene base class that starts each animation on those times.
 
-Manim draws the picture only; Remotion lays the captions (CaptionsV2, y 1210-1394), the end card and the sounds over
-it, so nothing here may sit in the caption band. Coordinates: P(x, y) takes Remotion pixels (x 0-1080 left to right,
+Manim draws the picture; Remotion lays the captions (CaptionsV2, y 1210-1394), the end card and the sounds over it, or,
+in an all-Manim scene (ALL_MANIM, overlay.py, DECISIONS #64), overlay.py draws them in the same places. Either way
+nothing here may sit in the caption band. Coordinates: P(x, y) takes Remotion pixels (x 0-1080 left to right,
 y 0-1920 top to bottom) and returns Manim units (9 x 16 frame, 120 px per unit).
 
 Environment variables read at import time:
@@ -14,6 +15,8 @@ Environment variables read at import time:
                    filter (default off; overrides the scene class's BOIL)
   SHORTS_CUES_ONLY=1  draw nothing, only collect the sound cues and write <short>/build/manim_sfx.json (seconds)
   SHORTS_BG=paper  the paper under the drawings, one of backgrounds.PRESETS (default "flat": plain cream, as before)
+  SHORTS_ALL_MANIM=1/0  captions, end card and the sound mix drawn here too (overlay.py, DECISIONS #64), or only the
+                   picture for Remotion; overrides the scene class's ALL_MANIM (new scenes set it True)
 """
 import json
 import logging
@@ -381,12 +384,22 @@ class ShortScene(MovingCameraScene):
     """Base class: set SHORT; build the video in construct() with self.at(time) / self.play_at(time, ...).
 
     Sound: self.sfx("ding") at the current time, or play_at(t, ..., sfx="chime", sfx_when="end"); a full run writes the
-    cues to <short>/build/manim_sfx.json, and manim/publish.py hands them to Remotion."""
+    cues to <short>/build/manim_sfx.json, and manim/publish.py hands them to Remotion.
+
+    ALL_MANIM (DECISIONS #64): the render is the whole Short. overlay.py draws the captions and the subscribe end card
+    over the picture, and the narration and every cue (the end card's too) are mixed into the render's sound track, so
+    no Remotion step follows; a final is encoded as Remotion's finals were (crf 16, x264 slow). SHORTS_ALL_MANIM=0
+    renders the same scene as a picture for Remotion, as before."""
 
     SHORT: str = ""
     BOIL: bool = False  # the hand-drawn wobble; SHORTS_BOIL=0/1 overrides
+    ALL_MANIM: bool = False  # captions, end card and sound in this render (overlay.py); SHORTS_ALL_MANIM=0/1 overrides
 
     def __init__(self, **kwargs):
+        env = os.environ.get("SHORTS_ALL_MANIM")
+        self.all_manim = (env == "1") if env in ("0", "1") else self.ALL_MANIM
+        if self.all_manim and FINAL:
+            config.video_encoder_options = {"crf": "16", "preset": "slow"}  # Remotion's finals (DECISIONS #30)
         super().__init__(camera_class=BoilCamera, **kwargs)
         env = os.environ.get("SHORTS_BOIL")
         self.boil = (env == "1") if env in ("0", "1") else self.BOIL
@@ -399,7 +412,13 @@ class ShortScene(MovingCameraScene):
         self.late: list[tuple[str, float]] = []
         self.cues: list[dict] = []
         self.cues_only = os.environ.get("SHORTS_CUES_ONLY") == "1"
-        if os.environ.get("SHORTS_AUDIO", "1") == "1" and not self.cues_only:
+        audio = os.environ.get("SHORTS_AUDIO", "1") == "1" and not self.cues_only
+        self.video_t0 = 0.0  # scene time of the video's first frame (a SHORTS_FROM stretch starts later)
+        self.mix_audio = self.all_manim and audio  # all-Manim: the whole mix is laid at the end (overlay.mix_sound)
+        if self.all_manim and not self.cues_only:
+            from overlay import Overlay
+            self.overlay = Overlay(self, _BG_PRESET.look)
+        if audio and not self.all_manim:
             self.add_sound(str(self.T.audio))
 
     # ---- the hand-drawn wobble: redraw everything every frame, with the field of the current 8-frame bucket
@@ -491,12 +510,26 @@ class ShortScene(MovingCameraScene):
         for name in names:
             if name == frm and not self.cues_only:
                 skipping = False
+                self.video_t0 = self.now
             self.next_section(name, skip_animations=skipping)
             getattr(self, name)()
             if name == until:
                 log.info("stopped after %s at %.2f s", name, self.now)
+                self._mix()
                 return
         self.finish()
+        self._mix()
+
+    def _mix(self):
+        """All-Manim: the narration and the cues (the end card's when the render reaches it) on the sound track."""
+        if not self.mix_audio:
+            return
+        from overlay import end_card_cues, mix_sound
+        cues = self.cues + (end_card_cues(self.T.end_card) if self.now >= self.T.end_card else [])
+        r = mix_sound(self, cues, self.T.audio, self.video_t0, self.now)
+        log.info("sound: narration + %d cues, %.3f s, sample peak %.2f dBFS", r["cues"], r["seconds"], r["peak_dbfs"])
+        if r["peak_dbfs"] > -0.1:
+            log.error("the mix reaches full scale (%.2f dBFS): lower the cue that lands on a loud word", r["peak_dbfs"])
 
     def finish(self, extra_tail: float = 0.0):
         """Hold the last frame to the end of the timeline (Remotion plays the end card over it), report lateness."""
@@ -508,6 +541,7 @@ class ShortScene(MovingCameraScene):
             out = SHORTS / self.SHORT / "build" / "manim_sfx.json"
             out.write_text(json.dumps({"short": self.SHORT, "total": round(self.T.total, 3),
                                        "background": BACKGROUND, "look": _BG_PRESET.look,  # publish.py: the caption look
+                                       "all_manim": self.all_manim,  # publish.py: a whole Short, not a picture
                                        "cues": sorted(self.cues, key=lambda c: c["t"])}, indent=1), encoding="utf-8")
             log.info("%d sound cues -> %s", len(self.cues), out)
 

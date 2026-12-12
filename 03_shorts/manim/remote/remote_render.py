@@ -2,7 +2,7 @@
 
 lock.py calls this automatically for `uv run manim ... scenes/<short>.py <Class>` while the box is up (the file
 manim/.rbox exists), so callers keep their usual command. It packs the scene, every module in manim/ (paper.py, characters.py, brain_kit.py, ...), the Short's
-build/ and assets/ folders and the two fonts into a job archive, uploads it to gs://<bucket>/rbox/jobs/, waits for
+build/ and assets/ folders, the two fonts, the sound effects and the mascot (all-Manim Shorts) into a job archive, uploads it to gs://<bucket>/rbox/jobs/, waits for
 the server's results, prints the full Manim output, and unpacks the rendered video(s) and the scene's sound-cue file
 into the same paths a local render writes. The exit code is the remote render's.
 
@@ -26,6 +26,9 @@ REPO = SHORTS.parent
 GCLOUD = r"C:\Users\hayk_\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"
 FONTS = [SHORTS / "assets" / "fonts" / "NotoSansArmenian-Variable.ttf",
          REPO / "01_idiot_brain" / "banner" / "assets" / "fonts" / "GlazzArm-Regular.ttf"]
+# what an all-Manim render reads from the Remotion project (overlay.py, DECISIONS #64): the sound effects and the mascot
+PUBLIC = SHORTS / "render" / "public"
+MEDIA = [*sorted((PUBLIC / "sfx").glob("*.wav")), PUBLIC / "brand" / "mascot.png"]
 TIMEOUT_S = 90 * 60
 
 
@@ -47,7 +50,7 @@ def cues_path(short: str) -> Path:
 def pack(args: list[str], short: str, scene: Path, job_id: str, out: Path) -> None:
     env = {k: v for k, v in os.environ.items() if k.startswith("SHORTS_")}
     # every shared module next to the scenes (paper.py, characters.py, brain_kit.py, ...), tracked or not
-    files = [*sorted(MANIM.glob("*.py")), scene, *FONTS]
+    files = [*sorted(MANIM.glob("*.py")), scene, *FONTS, *MEDIA]
     for sub in ("build", "assets"):
         d = SHORTS / short / sub
         if d.exists():

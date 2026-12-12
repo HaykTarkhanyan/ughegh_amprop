@@ -149,6 +149,99 @@ class NewSceneTest(unittest.TestCase):
             # the font has no arrow, so the storyboard() call gets "->" (the docstring keeps the original note)
             self.assertIn('self.storyboard(k, W_HOOK, "A title — then an arrow -> right.")', src)
 
+    def test_new_scenes_are_all_manim(self):
+        self.assertIn("    ALL_MANIM = True", (MANIM / "new_scene.py").read_text(encoding="utf-8"))
+
+
+def overlay_constants() -> dict:
+    """The module-level constants of manim/overlay.py, read without importing it (it needs manim)."""
+    import ast
+    tree = ast.parse((MANIM / "overlay.py").read_text(encoding="utf-8"))
+    out = {}
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            try:
+                value = ast.literal_eval(node.value)
+            except ValueError:
+                continue
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    out[target.id] = value
+                elif isinstance(target, ast.Tuple):
+                    for name, v in zip(target.elts, value):
+                        out[name.id] = v
+    return out
+
+
+class OverlayPortTest(unittest.TestCase):
+    """overlay.py copies numbers from the Remotion parts it replaces in all-Manim Shorts (DECISIONS #64): a change on
+    one side must reach the other."""
+
+    SRC = MANIM.parent / "render" / "src" / "series"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.O = overlay_constants()
+        cls.ts = {n: (cls.SRC / n).read_text(encoding="utf-8") for n in ("sfx.tsx", "looks.ts", "kit.tsx", "captions.tsx")}
+
+    def test_sound_levels_match_sfx_tsx(self):
+        import re
+        block = re.search(r"const GAIN[^=]*=\s*\{(.*?)\};", self.ts["sfx.tsx"], re.S).group(1)
+        gain = {k: float(v) for k, v in re.findall(r"(\w+):\s*([\d.]+)", block)}
+        self.assertEqual(gain, self.O["SFX_GAIN"])
+        dur = re.search(r"const DUR[^=]*=\s*\{(.*?)\};", self.ts["sfx.tsx"], re.S).group(1)
+        self.assertEqual({k: float(v) for k, v in re.findall(r"(\w+):\s*([\d.]+)", dur)}, self.O["SFX_DUR"])
+        self.assertIn(f"(DUR[c.name] ?? {self.O['SFX_CAP_S']})", self.ts["sfx.tsx"])
+
+    def test_looks_match_looks_ts(self):
+        import re
+        for name, look in self.O["LOOKS"].items():
+            block = re.search(rf"\n  {name}: \{{(.*?)\n  \}},", self.ts["looks.ts"], re.S).group(1)
+            for key in ("ink", "dim", "faint", "panel", "hot", "bone", "headLine"):
+                self.assertIn(f'{key}: "{look[key]}"', block, f"{name}.{key}")
+            self.assertIn(f"lineW: {look['lineW']},", block, name)
+            if look["sticker"]:
+                self.assertIn(f'sticker: "{look["sticker"]}"', block, name)
+            else:
+                self.assertNotIn("sticker:", block, name)
+            cap = re.search(r"cap: \{(.*?)\}", block).group(1)
+            self.assertIn(f'style: "{look["cap"]["style"]}"', cap, name)
+            self.assertIn(f'ink: "{look["cap"]["ink"]}"', cap, name)
+            self.assertIn(f'hi: "{look["cap"]["hi"]}"', cap, name)
+            if look["cap"]["shadow"]:
+                dy, blur, alpha = look["cap"]["shadow"]
+                self.assertIn(f'shadow: "0 {dy}px {blur}px rgba(0,0,0,{alpha})"', cap, name)
+            else:
+                self.assertIn('shadow: "none"', cap, name)
+
+    def test_captions_match_captions_tsx(self):
+        src = self.ts["captions.tsx"].split("export const CaptionsV2")[1]
+        O = self.O
+        for snippet in (f"top = {O['CAP_TOP']}", f"left: {O['CAP_LEFT']}, width: {O['CAP_W']}",
+                        f'margin: "0 {O["CAP_MARGIN"]}px"', f"fontWeight: {O['CAP_WEIGHT']}",
+                        f"lineHeight: {O['CAP_LINE']}", f"p.end + {O['CAP_HOLD']}", 'style === "marker"',
+                        'left: -10, top: "50%", height: "42%", width: `calc((100% + 20px) * ${kIn})`, borderRadius: 10',
+                        'rotate(-1.5deg)', "[page.start - 0.05, page.start + 0.07]", "(1 - appear) * 16",
+                        "(t - w.start + 0.02) / 0.1", "end - 0.3"):
+            self.assertIn(snippet, src)
+
+    def test_end_card_matches_kit_tsx(self):
+        import re
+        src, O = self.ts["kit.tsx"], self.O
+        self.assertIn(f"export const END_CARD_S = {O['END_CARD_S']};", src)
+        self.assertIn(f"export const LIKE_AT = {{ x: {O['LIKE_AT'][0]}, y: {O['LIKE_AT'][1]} }};", src)
+        self.assertIn(f"const from = lastEnd + {O['END_CARD_AFTER']};", src)
+        cues = [(float(t), n) for t, n in re.findall(r'\{ t: from \+ ([\d.]+), name: "(\w+)" \}', src)]
+        self.assertEqual(cues, [tuple(c) for c in O["END_CARD_CUES"]])
+        self.assertIn(f"left: {O['PILL_AT'][0]}, top: {O['PILL_AT'][1]}", src)
+        self.assertIn(f'padding: "{O["PILL_PAD"][0]}px {O["PILL_PAD"][1]}px", borderRadius: {O["PILL_RADIUS"]}', src)
+        self.assertIn(f"fontSize: {O['PILL_SIZE']}, fontWeight: {O['PILL_WEIGHT']}", src)
+        self.assertIn(f'"✓ {O["PILL_DONE"]}" : "{O["PILL_TEXT"]}"', src)
+        self.assertIn(f"width: {O['MASCOT_W']}", src)
+        a, b = O["HEART"]
+        xy = lambda pts: " ".join(f"{x} {y}" for x, y in pts)  # noqa: E731
+        self.assertIn(f'const HEART = "M {xy(a[:1])} C {xy(a[1:])} C {xy(b[1:])} Z";', src)
+
 
 if __name__ == "__main__":
     unittest.main()

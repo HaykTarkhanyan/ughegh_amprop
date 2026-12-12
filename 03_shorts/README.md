@@ -76,7 +76,9 @@ PATH, and `npm ci` in `render/`. Offline tests: `python -m unittest discover -s 
    licence link, credit and changes go to `<short>/assets/credits.json` for the video description.
 5. Most Shorts since 6 Dec draw their picture in Manim (DECISIONS #42, #44, #53): `manim/README.md` and
    `manim/AUTHORING.md` (scaffold `new_scene.py`, background presets `SHORTS_BG`, props, `beat_sheet.py`,
-   `register.py`); the project skill `.claude/skills/ughegh-short` lists every step with its command.
+   `register.py`); the project skill `.claude/skills/ughegh-short` lists every step with its command. From the next
+   Short on (2026-12-12, DECISIONS #64) Manim also draws the captions and the end card and mixes the sound
+   (`manim/overlay.py`), so its preview is the draft and its render is the final, with no Remotion step.
    Render (Remotion, DECISIONS #21, #24): `python render/sync_short.py <short>` copies the build into the render
    project as a matched pair, then see `render/README.md`. `python tools/validate_episode.py <short> --stage render`
    says whether the render copy is current. Check stills of changed scenes first, render in full last

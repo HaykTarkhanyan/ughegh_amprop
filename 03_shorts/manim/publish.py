@@ -8,15 +8,22 @@ It also hands the scene's sound cues (<short>/build/manim_sfx.json, written by e
 SHORTS_CUES_ONLY=1) to Remotion: render/src/data/manim_sfx.json holds every Manim Short's cues, keyed by short. A scene
 drawn on a dark background (backgrounds.py, e.g. chalk) also gets its caption look into render/src/data/manim_looks.json.
 
+All-Manim Shorts (ALL_MANIM, DECISIONS #64; the cue file of the last full run says "all_manim": true): the render is
+already the whole Short, so nothing goes to Remotion. The preview becomes the next review draft,
+render/out/drafts/<short>/<Id>_v<N>_draft.mp4, and the final becomes render/out/final/<Id>_final.mp4 (what
+<short>/publish.json "video" names), after the same size and length checks plus a sound check: an audio stream, its
+loudness and true peak logged, a true peak above 0 dBTP refused (the mix clipped).
+
 Usage (from 03_shorts/manim/):
   uv run python publish.py simpson --preview     media/videos/simpson/960p30/simpson_preview.mp4
   uv run python publish.py simpson               media/videos/simpson/1920p30/simpson.mp4
   uv run python publish.py simpson --cues        only the sound cues
-Runtime: under 2 s.
+Runtime: under 2 s (an all-Manim final: about 5 s more for the loudness measurement).
 """
 import argparse
 import json
 import logging
+import re
 import shutil
 import subprocess
 import sys
@@ -40,6 +47,48 @@ def probe(path: Path) -> dict:
     j = json.loads(out.stdout)
     st = j["streams"][0]
     return {"w": st["width"], "h": st["height"], "fps": st["r_frame_rate"], "dur": float(j["format"]["duration"])}
+
+
+def has_audio(path: Path) -> bool:
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries", "stream=codec_name",
+                          "-of", "csv=p=0", str(path)], capture_output=True, text=True, check=True)
+    return bool(out.stdout.strip())
+
+
+def loudness(path: Path) -> tuple[float, float]:
+    """Integrated loudness (LUFS) and true peak (dBTP) of the file's sound, EBU R128 via ffmpeg."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-vn", "-af", "ebur128=peak=true",
+                        "-f", "null", "-"], capture_output=True, text=True)
+    if r.returncode != 0:
+        raise SystemExit(f"ffmpeg could not measure {path}: {r.stderr[-400:]}")
+    i = re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)
+    tp = re.findall(r"Peak:\s+(-?[\d.]+|-inf) dBFS", r.stderr)
+    if not i or not tp:
+        raise SystemExit(f"no loudness summary from ffmpeg for {path}")
+    return float(i[-1]), float(tp[-1])
+
+
+def publish_whole(short: str, src: Path, preview: bool) -> None:
+    """An all-Manim render is the Short itself: the next review draft, or the final."""
+    if not has_audio(src):
+        raise SystemExit(f"{src.name} has no sound: an all-Manim Short needs its mix (render without SHORTS_AUDIO=0)")
+    comp = "".join(p.capitalize() for p in short.split("_"))
+    out = SHORTS / "render" / "out"
+    if preview:
+        folder = out / "drafts" / short
+        folder.mkdir(parents=True, exist_ok=True)
+        done = [int(m.group(1)) for f in folder.glob(f"{comp}_v*_draft.mp4")
+                if (m := re.fullmatch(rf"{comp}_v(\d+)_draft\.mp4", f.name))]
+        dst = folder / f"{comp}_v{max(done, default=0) + 1}_draft.mp4"
+    else:
+        lufs, tp = loudness(src)
+        log.info("sound of %s: %.1f LUFS integrated, true peak %.1f dBTP", src.name, lufs, tp)
+        if tp > 0.0:
+            raise SystemExit(f"true peak {tp} dBTP: the mix clips; lower the cue that lands on a loud word")
+        dst = out / "final" / f"{comp}_final.mp4"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(src, dst)
+    log.info("all-Manim %s -> %s", "draft" if preview else "final", dst)
 
 
 def publish_cues(short: str) -> None:
@@ -76,7 +125,12 @@ def main():
     ap.add_argument("--preview", action="store_true", help="publish the 540x960 preview instead of the final")
     ap.add_argument("--cues", action="store_true", help="only hand over the sound cues, no video")
     args = ap.parse_args()
-    publish_cues(args.short)
+    cue_file = SHORTS / args.short / "build" / "manim_sfx.json"
+    whole = cue_file.exists() and json.loads(cue_file.read_text(encoding="utf-8")).get("all_manim", False)
+    if whole and args.cues:
+        raise SystemExit(f"{args.short} is all-Manim (its cue file says so): its cues are in the render, not in Remotion")
+    if not whole:
+        publish_cues(args.short)
     if args.cues:
         return
     folder, name = ("960p30", f"{args.short}_preview.mp4") if args.preview else ("1920p30", f"{args.short}.mp4")
@@ -94,6 +148,10 @@ def main():
     if abs(v["dur"] - total) > 0.1:
         raise SystemExit(f"length {v['dur']:.3f} s differs from the composition's {total:.3f} s by more than 0.1 s: "
                          "the timeline changed after the render, render again")
+    if whole:
+        publish_whole(args.short, src, args.preview)
+        log.info("done in %.1f s", time.time() - t0)
+        return
     dst = SHORTS / "render" / "public" / args.short / "manim.mp4"
     dst.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(src, dst)

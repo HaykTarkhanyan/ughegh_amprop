@@ -39,6 +39,7 @@ Colours (one meaning each): <pink = ..., teal = ..., yellow = the highlighter, m
 Render from 03_shorts/manim/ (one core), always through lock.py:
   SHORTS_FPS=15 SHORTS_AUDIO=0 python lock.py {short}-try -- uv run manim --disable_caching -o {short}_try scenes/{short}.py {cls}
   python lock.py {short}-preview -- uv run manim --disable_caching -o {short}_preview scenes/{short}.py {cls}
+The preview is the review draft as it is (captions, end card and sound included): uv run python publish.py {short} --preview
 Scaffolded by new_scene.py on {date}.
 """
 import os
@@ -69,6 +70,7 @@ from characters import Brain, Head, Person  # noqa: E402,F401
 class {cls}(KitScene):
     SHORT = "{short}"
     BEATS = {beats}
+    ALL_MANIM = True  # captions, end card and sound drawn here, no Remotion step (overlay.py, DECISIONS #64)
 
     def construct(self):
         self.board = None  # the storyboard card on screen (scaffold only)

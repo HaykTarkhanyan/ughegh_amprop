@@ -5,11 +5,18 @@ subscribe end card and the voice over it (`render/src/series/ManimShort.tsx`). T
 timeline (`<short>/build/timeline.json`: beat and word times), starts each animation on a spoken word, and runs exactly
 as long as the Remotion composition.
 
+**All-Manim (DECISIONS #64, from the next Short on):** a scene with `ALL_MANIM = True` (every scene `new_scene.py`
+writes) draws the captions and the end card itself and mixes the narration and the sound cues into its own sound track
+(`overlay.py`, ported number for number from the Remotion code). Its preview is the review draft and its final is the
+published video: no `register.py`, no Remotion render. `SHORTS_ALL_MANIM=0` renders the same scene as a bare picture
+for Remotion (for a side-by-side comparison); `SHORTS_ALL_MANIM=1` adds the overlay to an older scene.
+
 | file | what |
 |------|------|
 | `paper.py` | shared: the paper look's colours, the 1080x1920 frame in Remotion pixel coordinates (`P(x, y)`), text (`label`, `title`), cards, dots, icons, a clock, the timeline, the `ShortScene` base class, the background preset (`SHORTS_BG`) and `sheet()` |
 | `backgrounds.py` | the background presets (the paper under the drawings): flat cream (default), paper texture, dots, grid, school notebook, lined, watercolour wash, kraft, cool, mint, warm and parchment (#F8EAD3), two soft gradients (dusk, sky), six creative ones (doodles, confetti, halftone, sunburst, scrapbook, blobs) and a dark chalkboard (chalk, a test); `uv run python backgrounds.py --out <folder>` writes each as a PNG |
 | `brain_kit.py` | shared drawings and moves used by most scenes since the Idiot Brain Shorts: `lab`, `src_line`, `chip`, `tag`, `hilite`, `two_lines`, `para` (wrapped paragraph), bubbles, `play_pill`, `Rig`, `Scroller`, and `KitScene` (caption-band guard, `cut` / `soft_cut` through paper, `drop`, `count_to`) |
+| `overlay.py` | all-Manim Shorts: the captions (CaptionsV2, marker style), the subscribe end card with the mascot, and the sound mix (narration, cues, the end card's six sounds), in the paper and chalk looks; `tests/test_manim_tools.py` checks its numbers against the Remotion files |
 | `characters.py` | jointed cartoon `Person`, `Head` and the brain mascot `Brain`, with poses, faces and idle motion |
 | `props.py` | ready props, all `name(h=<px>, ...)` centred on ORIGIN: heart, star, note, coin (֏), Armenian flag, sun, tree, house, car, phone, laptop, calendar, stopwatch, cup, bulb, magnifier, book, dice, battery, gear, thermometer, pictogram, `crowd`, `bars` (a labelled bar chart) |
 | `PROPS.md` | index of every drawing helper in the shared modules and in each scene (`non_essential/props_index.py` writes it) |
@@ -40,11 +47,15 @@ From this folder, one render at a time (one core, up to ~1.5 GB RAM):
    (earlier beats are built but not drawn). The log lists cues that started late (`late by ...`).
    Look at every beat: `python beat_sheet.py <short> <the mp4>` (two frames per beat, the caption band in red, holds
    listed), then Read the sheets.
-3. Review draft with captions and end card: `uv run python publish.py <short> --preview`, then in `render/`:
+3. Review draft. All-Manim: the preview already is the draft (captions, end card and sound); `uv run python
+   publish.py <short> --preview` copies it to `render/out/drafts/<short>/<Id>_v<N>_draft.mp4` (the next N).
+   Picture only: `uv run python publish.py <short> --preview`, then in `render/`:
    `npx remotion render src/index.ts <Composition> out/drafts/<short>/<Composition>_vN_draft.mp4 --scale=0.5 --image-format=jpeg --crf=23 --x264-preset=veryfast --concurrency=4`.
 4. Final, only for a Short Hayk approved, on a GCP VM (DECISIONS #46; gcp-compute skill, `render/README.md` "Final
    renders on GCP"): `SHORTS_FINAL=1 SHORTS_AUDIO=0 uv run manim --disable_caching -o <short> scenes/<short>.py <Scene>`,
-   `uv run python publish.py <short>`, then the Remotion final render. `render/cloud/gce_render.sh` renders Remotion
+   `uv run python publish.py <short>`, then the Remotion final render. All-Manim: drop `SHORTS_AUDIO=0`; publish.py
+   then checks the sound and copies the render to `render/out/final/<Id>_final.mp4`, and nothing else runs.
+   `render/cloud/gce_render.sh` renders Remotion
    compositions; the Manim step (Debian needs cairo, pango and ffmpeg; the fonts come from the repo) is still to add.
 
 ## Backgrounds (2026-12-10)

@@ -18,9 +18,10 @@ scaffold renders as a timed animatic and the beats are replaced one by one. Hayk
   `T.end(k)`, `T.speech_end(k)`, `T.end_card` (0.6 s after the last word), `T.total` (end of the composition). A prefix
   that is not in the beat raises: pick a word that is. The render log lists late cues (`late by ...`): aim for none
   over 0.15 s; when one appears, shorten or merge the animations before it.
-- Remotion draws the captions (y 1210-1394), the subscribe end card (mascot from the bottom, a like-tap near x 985,
-  y 1140 in the last ~4 s) and plays the voice. So: **draw only in y 170-1180** (Remotion px), nothing in the caption
-  band, nothing below it.
+- The captions (y 1210-1394), the subscribe end card (mascot from the bottom, a like-tap near x 985, y 1140 in the last
+  ~4 s) and the voice come from `overlay.py` in an all-Manim scene (`ALL_MANIM = True`, what `new_scene.py` writes since
+  2026-12-12, DECISIONS #64) or from Remotion in an older one; they sit at z 900, over everything. So: **draw only in
+  y 170-1180** (Remotion px), nothing in the caption band, nothing below it.
 - Centre the picture on x 540 as usual, but remember the platforms' like / comment rail on the lower right
   (about x 960-1080 below y ~900): keep small key text out from under it where that is easy (Hayk, 2026-12-11, bulls_cows
   v4 review: "lets do centering notamlly just rememebr that there is a sidebar on bottom right").
@@ -94,8 +95,10 @@ colours from `PAPER_PALETTE["INK"]` or pick them, and look at people in the fram
 
 ## Sound effects (Hayk, 2026-12-06: all Manim Shorts get them, quiet and sparse like the reference)
 
-The scene marks them where it animates; Remotion plays them (`render/src/series/sfx.tsx`, files in
-`render/public/sfx`, levels already set there). Model: `_reference_interleaved_books/ANALYSIS.md` section 6.
+The scene marks them where it animates; an all-Manim scene mixes them into its own sound track at the end of a
+render (`overlay.mix_sound`), an older scene's Remotion composition plays them (`render/src/series/sfx.tsx`, files in
+`render/public/sfx`; levels are set there and copied in `overlay.py`). The render log of an all-Manim run prints the
+mix's sample peak; an ERROR there means a cue clips on a loud word. Model: `_reference_interleaved_books/ANALYSIS.md` section 6.
 
 - How: `self.play_at(t, anim, ..., sfx="ding", sfx_when="end")` (`"start"`, `"mid"`, `"end"` of that animation), or
   `self.sfx("chime")` at the current time / `self.sfx("chime", at=t)`. Sounds: `whoosh` (a change of scale or world:
@@ -105,7 +108,7 @@ The scene marks them where it animates; Remotion plays them (`render/src/series/
   `pop` (rarely, a small thing popping in). `moo` (a cow; bulls_cows' ending, DECISIONS #63).
 - How many: about 8-14 per Short, on reveals only. Nothing on ordinary entrances, labels, caption changes, counters
   ticking. Prefer gaps in the voice to stressed words. Nothing after `T.end_card` (the end card has its own sounds).
-- Getting the cues to Remotion without a new render: `SHORTS_CUES_ONLY=1 python lock.py <short>-cues -- uv run manim
+- Getting the cues to Remotion without a new render (older scenes only; an all-Manim render carries its own): `SHORTS_CUES_ONLY=1 python lock.py <short>-cues -- uv run manim
   --disable_caching scenes/<short>.py <Class>` (draws nothing, takes seconds, writes `<short>/build/manim_sfx.json`;
   every full run writes it too), then `uv run python publish.py <short> --cues`, then a Remotion draft. `publish.py
   --preview` also hands the cues over, and refuses when they are missing or were made for another timeline.
@@ -160,8 +163,9 @@ else fails there (say so, don't work around it). Remotion, timelines, `SHORTS_CU
 2. Fix, render again, look again. Then the full 30 fps preview (with the voice muxed in, the default).
    Run `uv run python non_essential/contrast_check.py <preview.mp4>` on it and read the flagged frames (WCAG 3:1 for
    drawings and large text; on chalk, white text on the gold highlighter and dark trousers or hair fail).
-3. `uv run python publish.py <short> --preview` (checks size and length, copies to the Remotion project), then the
-   draft with captions and end card, from `03_shorts/render/`:
+3. All-Manim: the preview is the draft; `uv run python publish.py <short> --preview` checks it and copies it to
+   `render/out/drafts/<short>/<Id>_v<N>_draft.mp4`. Older scenes: `uv run python publish.py <short> --preview` (checks
+   size and length, copies to the Remotion project), then the draft with captions and end card, from `03_shorts/render/`:
    `python ../manim/lock.py <short>-draft -- npx remotion render src/index.ts <CompositionId> out/drafts/<short>/<CompositionId>_v1_draft.mp4 --scale=0.5 --image-format=jpeg --crf=23 --x264-preset=veryfast --concurrency=4`
 4. Look at 6-10 frames of the draft too (captions over the picture, end card).
 

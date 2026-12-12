@@ -76,6 +76,12 @@ box, then run `gce_render.sh` for the `ManimShort` composition with both git-ign
 `$B/public/<short>/`: `narration_<build>.wav` and `manim.mp4` (kids_tv: 467 s at concurrency 12). The serial console
 disappears when the VM powers off at the end, so a watcher loses it right after "all done": read `$B/<out>/job.log`.
 
+**All-Manim Shorts (DECISIONS #64; scenes with `ALL_MANIM = True`, every scene `new_scene.py` writes since 2026-12-12):**
+the box render is the whole final, so only the box step runs: `SHORTS_FINAL=1 python lock.py <short>-final -- uv run
+manim --disable_caching -o <short> scenes/<short>.py <Class>` (sound on: no `SHORTS_AUDIO=0`; the job archive carries
+the sound effects and the mascot), then `uv run python publish.py <short>`, which checks size, length, sound and true
+peak and copies it to `render/out/final/<Id>_final.mp4`. No `gce_render.sh`, no second VM.
+
 **Glyphs missing from Noto Sans Armenian render differently on the VM:** the system fallback on Debian drew ≠ thin and slanted into the next word (2026-12-04); the ZK takeaways now use the drawn `NotEqual` (`src/zk/common.tsx`). CryptoPaint, MapProjection and OwnVoice were switched on 2026-12-05 (`NotEqualMark` inside an SVG). ▶ and → matched.
 
 Trial account (eabaxtimail, credit only), bucket `gs://ughegh-render-313180` (europe-west1), quota 16 vCPUs. Per run:
