@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 65. Every Short is fully Manim from now on, unless one is chosen otherwise; unpublished Remotion drafts are redrawn in Manim when next worked on (decoy first)
+
+- **Date / status:** 2026-12-12, active (supersedes #21 for Shorts; extends #64 from new Shorts to every Short worked on)
+- **Decision:** A Short's picture, captions, end card and sound all come from one Manim scene with `ALL_MANIM = True` (#64). Remotion is used only when a Short is explicitly chosen to stay there. The Shorts drafted in Remotion and not yet published (decoy, Bayes, own voice, yawning and the rest in `render/src/series/`) are redrawn in Manim when they are next worked on, keeping their approved script, voice and timeline; their review comments are worked into the redraw. Published Shorts stay as they are. The decoy Short (`decoy_popcorn`) is the first, on the series' flat paper (#60's chalk went to glasses_lenses).
+- **Why:** Hayk, after the all-Manim test (#64) matched the Remotion final at 179 s instead of 84 + 359 s on the box: "check the comments of decoy effect video and start working on it fully in manim and overall eveything from now on is fully manim unless we specifically chose not to".
+- **Alternatives rejected:** all-Manim only for brand-new Shorts, with the Remotion drafts finished in Remotion (Hayk asked for decoy in Manim); converting every unpublished Remotion draft at once (a redraw is a full scene, done when the Short comes up).
+- **What would change this:** a Short whose picture Manim draws badly (photo-heavy, long text); Hayk's review of the first redrawn draft; the render box no longer available (the trial credit ends 19 Feb 2027), which makes Manim finals slow on the laptop.
+
 ## 64. From the next Short on, Manim also draws the captions and the end card and mixes the sound (all-Manim); Remotion stays for the older Shorts
 
 - **Date / status:** 2026-12-12, active (revisits #42's split, Hayk's Q20 then; measured on the render box the same night, Hayk's Q10)
@@ -352,7 +360,7 @@ Newest at the top.
 
 ## 21. Shorts are rendered with Remotion
 
-- **Date / status:** 2026-11-25, active
+- **Date / status:** 2026-11-25, superseded by #65 on 2026-12-12 (Shorts are fully Manim; Remotion only when chosen for a Short)
 - **Decision:** The shorts are built in Remotion (React + TypeScript, 4.0.547 pinned), starting from the pilot's components in `03_shorts/bakeoff/remotion/`. The HyperFrames build stays in `03_shorts/bakeoff/hyperframes/` as a record of the bake-off and gets no more work.
 - **Why:** Hayk, asked Q7 for the fourth time: "whichever u think is the best". The bake-off (`03_shorts/bakeoff/README.md`) gave nearly identical videos, so the choice is about the process: Remotion is mature (4.x for years), sends no telemetry, streams frames into the encoder (HyperFrames needed ~2.9 GB of temp disk with 2 workers and failed once at 1.8 GB free), and its components and types carry over between shorts. Its weakness, no built-in layout check, is covered by the measured caption band, `tools/contact_sheet.py` with the safe area drawn, and the Gemini review.
 - **Alternatives rejected:** HyperFrames (pre-1.0, telemetry on by default, roadmap tied to HeyGen's paid app, the disk spike; its `check` was the one real advantage); Manim alone (weak at photos and text, see the lit review); Remotion + Manim clips (kept as an option for one math-heavy scene, not a default).

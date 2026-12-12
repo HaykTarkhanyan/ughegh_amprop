@@ -18,6 +18,7 @@ Usage (from 03_shorts/manim/):
   uv run python publish.py simpson --preview     media/videos/simpson/960p30/simpson_preview.mp4
   uv run python publish.py simpson               media/videos/simpson/1920p30/simpson.mp4
   uv run python publish.py simpson --cues        only the sound cues
+  uv run python publish.py decoy_popcorn --preview --id Decoy   all-Manim: draft named Decoy_v<N>_draft.mp4
 Runtime: under 2 s (an all-Manim final: about 5 s more for the loudness measurement).
 """
 import argparse
@@ -68,11 +69,13 @@ def loudness(path: Path) -> tuple[float, float]:
     return float(i[-1]), float(tp[-1])
 
 
-def publish_whole(short: str, src: Path, preview: bool) -> None:
-    """An all-Manim render is the Short itself: the next review draft, or the final."""
+def publish_whole(short: str, src: Path, preview: bool, comp: str | None = None) -> None:
+    """An all-Manim render is the Short itself: the next review draft, or the final. comp: the file names' id (default
+    the short in CamelCase; a Short with Remotion drafts keeps their id, e.g. decoy_popcorn -> Decoy, so the versions
+    go on counting)."""
     if not has_audio(src):
         raise SystemExit(f"{src.name} has no sound: an all-Manim Short needs its mix (render without SHORTS_AUDIO=0)")
-    comp = "".join(p.capitalize() for p in short.split("_"))
+    comp = comp or "".join(p.capitalize() for p in short.split("_"))
     out = SHORTS / "render" / "out"
     if preview:
         folder = out / "drafts" / short
@@ -124,6 +127,7 @@ def main():
     ap.add_argument("short")
     ap.add_argument("--preview", action="store_true", help="publish the 540x960 preview instead of the final")
     ap.add_argument("--cues", action="store_true", help="only hand over the sound cues, no video")
+    ap.add_argument("--id", help="all-Manim: the draft and final file names' id (default: the short in CamelCase)")
     args = ap.parse_args()
     cue_file = SHORTS / args.short / "build" / "manim_sfx.json"
     whole = cue_file.exists() and json.loads(cue_file.read_text(encoding="utf-8")).get("all_manim", False)
@@ -149,7 +153,7 @@ def main():
         raise SystemExit(f"length {v['dur']:.3f} s differs from the composition's {total:.3f} s by more than 0.1 s: "
                          "the timeline changed after the render, render again")
     if whole:
-        publish_whole(args.short, src, args.preview)
+        publish_whole(args.short, src, args.preview, args.id)
         log.info("done in %.1f s", time.time() - t0)
         return
     dst = SHORTS / "render" / "public" / args.short / "manim.mp4"

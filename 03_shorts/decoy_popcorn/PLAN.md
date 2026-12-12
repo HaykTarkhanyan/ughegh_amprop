@@ -103,9 +103,36 @@ Fixes by finding ID (CODEX_REVIEW.md):
 - **X2:** «բաժանորդագրություններում» could not fit the portrait caption box at any allowed size (774.8 px at 48 px
   against a 608 px line); it is replaced by «ֆիլմերի ու երաժշտության ծառայություններում».
 
-## Hayk's review comments on `review_decoy_v6.html` (2026-12-11/12, stored verbatim, not acted on yet)
+## Hayk's review comments on `review_decoy_v6.html` (2026-12-11/12, stored verbatim; acted on in v7, 2026-12-12)
 
 Copied from `render/out/drafts/decoy_popcorn/review_decoy_v6.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
 
 - **12 Dec 00:11** (General comments; on «General comments on this video: select this line and press C.»): usual comments apply regarding citations and and sidebar
 - **12 Dec 00:11** (General comments; on «eneral c»): pls make the խայծ drawing clearer now its not clear
+
+## v7: redrawn fully in Manim (2026-12-12, DECISIONS #65)
+
+Hayk: "check the comments of decoy effect video and start working on it fully in manim and overall eveything from now
+on is fully manim unless we specifically chose not to". Same script, voice and timeline as v6 (build
+20261206-154704-0d258a4a); the picture, captions, end card and sound come from `manim/scenes/decoy_popcorn.py`
+(class `Decoy`, `ALL_MANIM`). The Remotion composition (`render/src/series/Decoy.tsx`) stays until v7 is approved.
+
+The two v6 comments, acted on:
+
+- **"usual comments apply regarding citations and sidebar":** every source is a source card (`brain_kit.src_pill`, now
+  shared: spicy_food's format); nothing that matters sits under the like / comment rail (x 960-1080 below y 900).
+- **"pls make the խայծ drawing clearer now its not clear":** v6 dropped a small hook icon on the medium bucket. v7 draws
+  real fishing gear: a rod, a line with a pink-and-white float, and a barbed hook that holds the medium bucket by a
+  wire handle, so the bucket hangs and sways like bait, with the «խայծ» card next to it. The same rig is in frame 0
+  (the thumbnail) and the loop target; the magazine's print-only offer and the middle options later carry the hook and
+  the card too.
+
+Other changes from v6: pink means only the decoy now (the bait, the print-only offer, the middle options), so the
+buckets' stripes are popcorn red, not pink; teal is the option the decoy sells (the large, print + web); the buyers
+walk from the small to the large; a balance with the two offers as cards in its pans; 14 sound cues (v6 had only the
+end card's).
+
+Questions for Hayk (review page `review_decoy_v7.html`):
+
+- **DC1:** the bait: is the rod, float and hook clear now?
+- **DC2:** red-striped buckets instead of v6's pink ones (pink is kept for the decoy): fine?

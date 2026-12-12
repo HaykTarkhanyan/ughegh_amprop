@@ -247,8 +247,8 @@
    "notes": "Approved 6 Dec on v3, then Codex's fact-check (yawning/CODEX_FACTCHECK.md) changed 8 beats (Hayk Q11: apply all), so the approval needs a fresh look. Paper look, end card."
   },
   "decoy_popcorn": {
-   "next_step": "Hayk's comments on review_decoy_v6 (11-12 Dec) stored in decoy_popcorn/PLAN.md, not acted on yet; act on them when he says (before: Hayk: review v5 (captions on measured word times, end card); then approve)",
-   "notes": "6 Dec 2026: paper look, sources on screen, Hayk's two comment rounds applied (v2, v3), end card in v4. Caption highlight drifts from the voice in all Shorts: comparing a no-model fix (dips) with the MMS aligner on this video."
+   "next_step": "Hayk: review v7 (redrawn fully in Manim, DECISIONS #65; review_decoy_v7.html, questions DC1 bait, DC2 red stripes); then approve and render the final on the render box",
+   "notes": "6 Dec 2026: paper look, sources on screen, Hayk's two comment rounds applied (v2, v3), end card in v4. Caption highlight drifts from the voice in all Shorts: comparing a no-model fix (dips) with the MMS aligner on this video. 12 Dec: v7 redrawn in Manim (all-Manim: captions, end card and sound in the render); v6 comments acted on."
   },
   "noise_cancelling": {
    "next_step": "Ready to publish (final and texts approved 10 Dec); Hayk says when",

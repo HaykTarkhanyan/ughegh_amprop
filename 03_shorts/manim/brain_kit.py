@@ -82,6 +82,27 @@ def src_line(text: str, y: float = SRC_Y, size: float = 26) -> VGroup:
     return lab(text, size=size, color=DIM, weight=650).move_to(P(540, y))
 
 
+def src_pill(text: str, y: float = SRC_Y, x: float = 540) -> VGroup:
+    """The source of a fact as a small card with a paper icon and a teal tab: the "citation" format Hayk asked for on
+    every Short (spicy_food v1: bare grey text was "just a boring text"; glasses_lenses R7; decoy v6, 2026-12-12).
+    Shared here on 2026-12-12; spicy_food, glasses_lenses and bulls_cows keep their own copies (published)."""
+    t = label(text, size=26, color=INK, weight=750)
+    h = px(30)
+    sheet_ = poly([(-11, -15), (5, -15), (11, -9), (11, 15), (-11, 15)], PANEL, TEAL, line_px=3)
+    fold = poly([(5, -15), (5, -9), (11, -9)], mix(TEAL, PANEL, 0.5), TEAL, line_px=2)
+    lines = VGroup(*[Line(P(-6, -3 + 6 * i), P(6, -3 + 6 * i), stroke_color=TEAL, stroke_width=sw(2.5))
+                     for i in range(3)])
+    ic = VGroup(sheet_, fold, lines)
+    ic.set(height=h)
+    content = VGroup(ic, t).arrange(RIGHT, buff=px(12))
+    box = RoundedRectangle(width=content.width + px(40), height=max(content.height, h) + px(18), corner_radius=px(22),
+                           fill_color=PANEL, fill_opacity=1, stroke_color=mix(TEAL, PANEL, 0.25), stroke_width=sw(3.5))
+    content.move_to(box)
+    tab = RoundedRectangle(width=px(10), height=box.height - px(10), corner_radius=px(5), fill_color=TEAL,
+                           fill_opacity=1, stroke_width=0).move_to(box.get_left() + RIGHT * px(9))
+    return VGroup(box, tab, content).move_to(P(x, y)).set_z_index(Z_TEXT)
+
+
 def hilite(m: Mobject, color: str = YELLOW, pad: tuple = (26, 8)) -> RoundedRectangle:
     """A highlighter bar behind a line of text."""
     bar = RoundedRectangle(width=m.width + px(2 * pad[0]), height=m.height + px(2 * pad[1]), corner_radius=px(10),
