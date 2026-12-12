@@ -1,0 +1,19 @@
+{
+  "youtube": {
+    "id": "mhS2kgPeIEk",
+    "url": "https://youtube.com/shorts/mhS2kgPeIEk",
+    "privacy": "public",
+    "publish_at": null,
+    "at": "2026-12-12T14:10:00.421527+01:00",
+    "public_at": "2026-12-12T14:12+01:00 (Studio, after HD processing, no notices; checked logged out 14:12)"
+  },
+  "facebook": {
+    "url": "https://www.facebook.com/reel/1221035297157532/",
+    "via": "hand upload, facebook.com/reels/create as the Page",
+    "at": "2026-12-12T14:14:34.541522+01:00",
+    "id": "1221035297157532",
+    "ai_label": true,
+    "public_at": "2026-12-12, about 14:13+01:00 (Graph API: published, copyright check complete, no matches; 'AI content' shown on the live reel)",
+    "caption": "without links (texts/instagram.txt minus 'via openmoji.org'): the Page had 1 link post left until 1 January (PUBLISHING.md)"
+  }
+}

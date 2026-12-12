@@ -271,6 +271,14 @@ which `ugheghamprop` satisfies.
     https://www.instagram.com/p/Dgr7jpLh7p5/ , https://www.tiktok.com/@ugheghamprop/video/7716898130297490721 .
     All four links are in `motion_sickness/published.json`: the carsickness Short is on every platform.
 
+**Facebook limits posts with links (seen 2026-12-12 in facebook.com/reels/create, acting as the Page):** the composer
+shows a "1 link left" chip; its popup says "You can still add links to 1 post or comments this month. Your limit resets
+January 1. With Meta One, keep sharing links" (a paid plan). Links to Meta's own sites stay unlimited, so a Short can
+still link its long video on Facebook. Rule: a Facebook reel's text goes without outside links by default, i.e.
+`texts/instagram.txt` (notes and credits without URLs), also without bare domains such as "openmoji.org", which
+Facebook may turn into links; the link post left in a month goes to a Short whose sources matter. First used on
+bulls_cows: the chip still said "1 link left" with that text in the box.
+
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 
 1. A dedicated channel email with two-step login (its address and passwords go into `key_info.toml`, never into this
