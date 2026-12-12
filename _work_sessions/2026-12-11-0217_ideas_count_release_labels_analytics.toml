@@ -61,3 +61,23 @@ files = [
 ]
 commits = ["c0435d2", "c5ab48c", "afeea20", "53531af", "15e20c3", "e053165", "e46c740", "1cda911", "f927c19", "this log"]
 notes = "Spend: Gemini TTS $0.025 and one transcription check $0.0066; GCP about 11.5 VM-minutes of c2d-highcpu-16 (render box about 4 min, Remotion VM about 7.5 min), about $0.13 of the trial credit. Laptop times: 15 fps test render about 4 min, 30 fps preview about 3 min, Remotion half-size draft about 2.5 min, audio-only render about 2-3 min. The finals are git-ignored: render/out/final/BullsCows_final.mp4 (moo fixed) and BullsCows_final_old_audio.mp4; the bucket keeps final_bulls_1212/, rbox/, code.tar.gz and public/bulls_cows/ like earlier finals. Gotchas worth a learning: two .animate on the same mobject in one play (a colour on a card's parts, a scale on the card) keep only the last, so the matched digits stayed white; icon()'s outline recolouring broke the OpenMoji cow and ox; Remotion refuses --codec=wav while the config sets an x264 preset; sfx.tsx capped every cue at 1.5 s."
+
+[[later]]
+when = "2026-12-12 00:40 - 01:25"
+done = [
+  "Comments on the 7 other drafts stored verbatim in their PLAN.md (not acted on) and four bulls_cows learnings (114d4cf)",
+  "All-Manim Shorts (Hayk: 'i wanna do manim fully lets experiment with it, get eveything ready for it, on next short we try it out'): manim/overlay.py ports CaptionsV2 (marker, paper and chalk), the subscribe end card with its six sounds and the sound mix; ShortScene.ALL_MANIM (new scenes True, SHORTS_ALL_MANIM=0/1 overrides); publish.py copies an all-Manim preview to the next draft and a final to render/out/final after a sound and true-peak check; the render box packs the sfx and the mascot; port tests against the Remotion files (51 tests pass); DECISIONS #64",
+  "Checked on bulls_cows: frames match the Remotion final within one frame (mean difference 0.2-0.5 of 255), identical caption line breaks, end card the same; a mono mix came out 3 dB quiet (manim's AAC step), fixed by mixing stereo at full level: -14.3 against -14.1 LUFS",
+  "Q10 measure now: the whole bulls_cows final all-Manim took 179 s on rbox-am-1212 against 84 s Manim plus 359 s Remotion before; VM deleted, instances and disks lists empty. Q11: the VM image skipped for now (DEFERRED_TODO)",
+]
+pending = [
+  "The next Short: drawn all-Manim from the start (new_scene.py), on chalk per DECISIONS #60; its draft is the 30 fps preview",
+  "Hayk may want to publish bulls_cows from the all-Manim render (manim/media/videos/bulls_cows/1920p30/bulls_cows_am.mp4) instead of the Remotion final; publish.json still names render/out/final/BullsCows_final.mp4",
+  "Chalk renders about 2.5x slower per frame than flat paper at crf 16 slow (the texture), so a chalk final will take longer on the box than bulls_cows did",
+]
+files = [
+  "03_shorts/manim/overlay.py (new), manim/paper.py, manim/publish.py, manim/new_scene.py, manim/remote/remote_render.py, manim/README.md, manim/AUTHORING.md",
+  "03_shorts/render/README.md, 03_shorts/README.md, 03_shorts/tests/test_manim_tools.py, .claude/skills/ughegh-short/SKILL.md, DECISIONS.md (#64), DEFERRED_TODO.md",
+]
+commits = ["114d4cf", "76f5a77", "this log"]
+notes = "Spend: GCP 5.4 VM-minutes of c2d-highcpu-16 (rbox-am-1212, 01:08-01:13), about $0.06 of the trial credit; box ready 1 min 38 s after creation. Laptop renders (all full size, through lock.py): hook stretch 37 s, closing beat plus end card 65 s all-Manim against 33 s picture-only, the same on chalk 3 min 15 s. Gotchas: manim draws only the mobjects that existed when an animation began, so the overlay is a fixed set updated in place; manim ignores its own 'shortest' mux option, so the sound track is padded to the video; frozen waits write int(duration x fps) frames and drawn waits round up."

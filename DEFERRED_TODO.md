@@ -2,13 +2,14 @@
 
 Topics cut from current work so they do not get lost. Newest at the top.
 
-## Measure an all-Manim Short (captions, end card and sound in Manim) on the next Short (Hayk, Q7, 2026-12-12)
-- Built and checked on 2026-12-12 (DECISIONS #64): `manim/overlay.py`, `ShortScene.ALL_MANIM`, new scenes on by
-  default. On bulls_cows the frames and loudness match the Remotion final; the speed on the render box is not measured.
-- Still to do: render a whole all-Manim final on the box and compare with the old route (bulls_cows: Manim 84 s plus
-  Remotion 359 s on a second VM). The next Short is drawn all-Manim from the start; if its look or speed disappoints,
-  `SHORTS_ALL_MANIM=0` plus `register.py` brings back the Remotion route for it.
-- The prepared VM image (Q7's other half): paused on 12 Dec when Hayk asked for the moo fix; ask whether to build it.
+## The VM image for the render box, skipped for now (Hayk, Q11, 2026-12-12)
+- A Debian 12 image with cairo, pango, ffmpeg and the pinned manim venv would save about 60 s of the box's ~98 s setup
+  per final (measured on rbox-am-1212: ready 1 min 38 s after creation). Skipped: about a minute per final, and an image
+  to keep in step with `manim/uv.lock`. Ask again if box setup becomes a large share (many finals in a row, or longer
+  setup).
+- All-Manim itself (Q7's test) is done and measured: DECISIONS #64 (179 s on the box against 84 + 359 s). The next
+  Short is drawn all-Manim from the start; if its look or speed disappoints, `SHORTS_ALL_MANIM=0` plus `register.py`
+  brings back the Remotion route for it.
 
 ## Louder sound effects, ask again later (Hayk, 2026-12-11: "the sound effect sound is okay i think, we can keep this volume but ask me again later as well i may change my mind")
 - Update 2026-12-11: after v3 Hayk asked for "50% quieter", so spicy_food is back at the shared default (SFX_BOOST 1.0). It
