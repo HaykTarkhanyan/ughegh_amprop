@@ -235,23 +235,23 @@
    "notes": "Approved by Hayk on 5 Dec 2026 (review comment on review_survivorship_v3: 'this one is good we can publish it soon, remind when we start to schedule the vids'). Still the dark look and old captions; ask whether to convert it to the paper look before posting. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it."
   },
   "bayes_test": {
-   "next_step": "Next when Hayk picks it: redraw fully in Manim (DECISIONS #65, as decoy, own voice and yawning were) and act on his review_bayes_v4 comments stored in bayes_test/PLAN.md",
+   "next_step": "12 Dec daytime (planned): Claude starts on Hayk's stored comments. Redraw fully in Manim (DECISIONS #65, as decoy, own voice and yawning were) and act on his review_bayes_v4 comments stored in bayes_test/PLAN.md",
    "notes": "Approved by Hayk on 5 Dec 2026 after the v2 review render ('bayes is fine like this, add to scheduling plans'). The v2 review render predates two small series changes (captions moved 1150 -> 1210, calmer wobble); the final render picks them up. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it."
   },
   "own_voice": {
-   "next_step": "Ready to publish: final render/out/final/OwnVoice_final.mp4 (all-Manim, box 146 s), title «Ըխք, էս ինչ ա ձենս» (Q15), texts as drafted (Q17), hand-off texts in render/out/handoff/own_voice/texts; release slot when Hayk says",
+   "next_step": "12 Dec daytime (planned with Hayk): schedule it. Hayk sets the release slots for the five ready Shorts (noise_cancelling, bulls_cows, decoy_popcorn, own_voice, yawning); YouTube by the API, Facebook, Instagram and TikTok as spicy_food was (PUBLISHING.md); then reorder the board's release list. Now: Ready to publish: final render/out/final/OwnVoice_final.mp4 (all-Manim, box 146 s), title «Ըխք, էս ինչ ա ձենս» (Q15), texts as drafted (Q17), hand-off texts in render/out/handoff/own_voice/texts; release slot when Hayk says",
    "notes": "Approved by Hayk on 5 Dec 2026 after the v3 review render ('own voice is also fine, add to schedule plan'). Paper look, CaptionsV2, ending re-voiced as the hook callback. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it. 12 Dec: v8 redrawn in Manim (all-Manim), v7 comments acted on, two lines re-voiced (U10), pauses halved."
   },
   "yawning": {
-   "next_step": "Ready to publish: final render/out/final/Yawning_final.mp4 (all-Manim, box 174 s), title «Ինչո՞ւ է հորանջը վարակիչ» (Q16), texts as drafted (Q17), hand-off texts in render/out/handoff/yawning/texts; release slot when Hayk says",
+   "next_step": "12 Dec daytime (planned with Hayk): schedule it. Hayk sets the release slots for the five ready Shorts (noise_cancelling, bulls_cows, decoy_popcorn, own_voice, yawning); YouTube by the API, Facebook, Instagram and TikTok as spicy_food was (PUBLISHING.md); then reorder the board's release list. Now: Ready to publish: final render/out/final/Yawning_final.mp4 (all-Manim, box 174 s), title «Ինչո՞ւ է հորանջը վարակիչ» (Q16), texts as drafted (Q17), hand-off texts in render/out/handoff/yawning/texts; release slot when Hayk says",
    "notes": "Approved 6 Dec on v3, then Codex's fact-check (yawning/CODEX_FACTCHECK.md) changed 8 beats (Hayk Q11: apply all), so the approval needs a fresh look. Paper look, end card. 12 Dec: v5 redrawn in Manim (all-Manim), v4 comments acted on (glides, faces with hairstyles, the drawn profile head)."
   },
   "decoy_popcorn": {
-   "next_step": "Ready to publish: final render/out/final/Decoy_final.mp4 (all-Manim, box 164 s), title «Միջին չափը, որ ոչ ոք չի գնում» (Q13), texts as drafted (Q14), hand-off texts in render/out/handoff/decoy_popcorn/texts; release slot when Hayk says",
+   "next_step": "12 Dec daytime (planned with Hayk): schedule it. Hayk sets the release slots for the five ready Shorts (noise_cancelling, bulls_cows, decoy_popcorn, own_voice, yawning); YouTube by the API, Facebook, Instagram and TikTok as spicy_food was (PUBLISHING.md); then reorder the board's release list. Now: Ready to publish: final render/out/final/Decoy_final.mp4 (all-Manim, box 164 s), title «Միջին չափը, որ ոչ ոք չի գնում» (Q13), texts as drafted (Q14), hand-off texts in render/out/handoff/decoy_popcorn/texts; release slot when Hayk says",
    "notes": "6 Dec 2026: paper look, sources on screen, Hayk's two comment rounds applied (v2, v3), end card in v4. Caption highlight drifts from the voice in all Shorts: comparing a no-model fix (dips) with the MMS aligner on this video. 12 Dec: v7 redrawn in Manim (all-Manim: captions, end card and sound in the render); v6 comments acted on."
   },
   "noise_cancelling": {
-   "next_step": "Ready to publish (final and texts approved 10 Dec); Hayk says when",
+   "next_step": "12 Dec daytime (planned with Hayk): schedule it. Hayk sets the release slots for the five ready Shorts (noise_cancelling, bulls_cows, decoy_popcorn, own_voice, yawning); YouTube by the API, Facebook, Instagram and TikTok as spicy_food was (PUBLISHING.md); then reorder the board's release list. Now: Ready to publish (final and texts approved 10 Dec); Hayk says when",
    "notes": "Started 9 Dec 2026 (Hayk: 'lets do one on noise canceling headphones next, u work on it'). Drawn in Manim by the main session."
   },
   "spicy_food": {
@@ -259,17 +259,17 @@
    "notes": "Started 10 Dec 2026 (Hayk: 'pls work on the why we like spicy food video'; idea N6). Drawn in Manim by the main session."
   },
   "bulls_cows": {
-   "next_step": "Ready to publish: final (render/out/final/BullsCows_final.mp4, moo fixed 12 Dec) and texts approved (publish.json, Q8 title, Q9); Hayk says when",
+   "next_step": "12 Dec daytime (planned with Hayk): schedule it. Hayk sets the release slots for the five ready Shorts (noise_cancelling, bulls_cows, decoy_popcorn, own_voice, yawning); YouTube by the API, Facebook, Instagram and TikTok as spicy_food was (PUBLISHING.md); then reorder the board's release list. Now: Ready to publish: final (render/out/final/BullsCows_final.mp4, moo fixed 12 Dec) and texts approved (publish.json, Q8 title, Q9); Hayk says when",
    "notes": "v1 Remotion (dark) reviewed 11 Dec; v2-v5 redrawn in Manim on paper from Hayk's notes (secret 1509, Wordle, his closing line, moos, shirt logos); approved 12 Dec ('do the high quality render on cloud')."
   },
   "monty_hall": {
-   "next_step": "Next when Hayk picks it: act on his review_monty_hall_v3 comments stored in monty_hall/PLAN.md and set ALL_MANIM = True in the scene (DECISIONS #65: captions, end card and sound in the Manim render, no Remotion step)"
+   "next_step": "12 Dec daytime (planned): Claude starts on Hayk's stored comments. Act on his review_monty_hall_v3 comments stored in monty_hall/PLAN.md and set ALL_MANIM = True in the scene (DECISIONS #65: captions, end card and sound in the Manim render, no Remotion step)"
   },
   "qwerty": {
-   "next_step": "Next when Hayk picks it: act on his review_qwerty_v4 comments stored in qwerty/PLAN.md and set ALL_MANIM = True in the scene (DECISIONS #65: captions, end card and sound in the Manim render, no Remotion step)"
+   "next_step": "12 Dec daytime (planned): Claude starts on Hayk's stored comments. Act on his review_qwerty_v4 comments stored in qwerty/PLAN.md and set ALL_MANIM = True in the scene (DECISIONS #65: captions, end card and sound in the Manim render, no Remotion step)"
   },
   "blind_spot": {
-   "next_step": "Next when Hayk picks it: act on his review_blind_spot_v3 comments stored in blind_spot/PLAN.md and set ALL_MANIM = True in the scene (DECISIONS #65: captions, end card and sound in the Manim render, no Remotion step)"
+   "next_step": "12 Dec daytime (planned): Claude starts on Hayk's stored comments. Act on his review_blind_spot_v3 comments stored in blind_spot/PLAN.md and set ALL_MANIM = True in the scene (DECISIONS #65: captions, end card and sound in the Manim render, no Remotion step)"
   },
   "london_bombs": {
    "next_step": "Hayk: review the Manim draft (review_london_bombs_v3.html, opened 11 Dec, no comments yet); then set ALL_MANIM = True in the scene (DECISIONS #65) for the next draft"

@@ -17,7 +17,7 @@ pending = [
   "_claude_inbox/2026-12-11-1839_gemini_batch_tts.md (arrived during this session): Gemini Batch API for the Shorts' TTS, half price; raised with Hayk, not acted on",
   "Q4 unanswered: make publish.py record merge into the existing entry instead of replacing it",
 ]
-next = ["Collect analytics again tomorrow morning: the follower change pills and spicy_food's first-day curve need a second point"]
+next = ["12 Dec daytime (Hayk at 02:50: 'tmrw we do scheduling work'): set release slots for the five ready Shorts (noise_cancelling, bulls_cows, decoy_popcorn, own_voice, yawning) with Hayk and schedule them as spicy_food was (YouTube by API, Facebook, Instagram, TikTok by hand); reorder the board's release list", "12 Dec daytime (Hayk at 02:50: 'tmrw you start work on the other videos were i put comments'): monty_hall (7 comments), qwerty (4), blind_spot (4), bayes_test (3), stored in each PLAN.md; all-Manim (DECISIONS #65), Bayes redrawn from its Remotion draft", "Collect analytics again: the follower change pills and spicy_food's first-day curve need a second point"]
 files = [
   "03_shorts/spicy_food/published.json",
   "03_shorts/tools/analytics_report.py",
