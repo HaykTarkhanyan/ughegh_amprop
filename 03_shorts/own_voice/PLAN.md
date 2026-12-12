@@ -128,3 +128,11 @@ Questions for Hayk (review page `review_own_voice_v8.html`):
 
 - **OV1:** the person in profile instead of the mint head: good?
 - **OV2:** the pauses now: right, or shorter still?
+
+## v9 (2026-12-12): Hayk on v8, "normal haircut for the guy pls and exagurated bug ear pls"
+
+- The guy has a normal brown cut, in profile (a side-view hairline: over the temple, a sideburn in front of the ear,
+  behind the ear to the nape; `live.hair_pts("normal")`) and from the front (the kit's "short" style in the same brown).
+- The ear is drawn 2.3 times its size (`ProfileHead(ear_scale=...)`), filled whole so no hair shows through; the inner
+  ear lights up pink only with the bone path.
+- OV1 and OV2 stay open for v9.

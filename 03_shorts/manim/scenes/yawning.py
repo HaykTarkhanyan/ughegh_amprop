@@ -151,8 +151,10 @@ class Yawning(KitScene):
         self.wait(1 / config.frame_rate)
         a, b = self.f0["a"], self.f0["b"]
         self.play_at(1.3, a.face_to("smile", run_time=1.0), what="first yawn ends")
-        self.play_at(T.word(k, "հորանջես"), yawn(b, 2.4), what="caught")
-        self.play_at(T.word(k, "Եվ"), yawn(a, 1.9), what="again")
+        # «հորանջես»: the second face catches it; on «Եվ» the first yawns again (both in one play: they overlap)
+        again = T.word(k, "Եվ") - T.word(k, "հորանջես")
+        self.play_at(T.word(k, "հորանջես"), yawn(b, 2.4), Succession(Wait(run_time=again), yawn(a, 1.9)),
+                     what="caught, again")
 
     # ---- 2. contagious: about half of a crowd catches it; reading is enough for some
     def contagious(self):

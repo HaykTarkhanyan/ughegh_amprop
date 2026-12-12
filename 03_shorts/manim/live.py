@@ -8,7 +8,8 @@ Why numpy point builders: creating a manim mobject per bar per frame made a rend
 
   Live(scene, *mobs)       subclass it and define frame(t); the scene time comes in every frame
   ProfileHead(scene, x0, y0, s)   a person in profile (Remotion's 620 x 640 box, y down, placed with its top-left at
-                           (x0, y0) and scaled by s): skin, spiky hair, ear, cheek, an eye that blinks, a mouth that
+                           (x0, y0) and scaled by s): skin, hair (hair_style normal or spiky), an ear (ear_scale),
+                           cheek, an eye that blinks, a mouth that
                            talks (talk 0..1) or yawns (yawn 0..1); alpha fades it. Subclass it and override
                            build_extra() / frame() for overlays drawn in the same box (own_voice's sound paths).
   WaveBars(scene, x0, yc, w, h, rich, color)   a breathing row of voice bars
@@ -137,9 +138,12 @@ def ellipse_pts(cx: float, cy: float, rx: float, ry: float, n: int = 16) -> list
     return [(cx + rx * math.cos(t), cy + ry * math.sin(t)) for t in np.linspace(0, TAU, n, endpoint=False)]
 
 
-def hair_pts() -> list:
-    """Spiky hair over the skull, from behind the ear to the hairline: the skull outline pushed out with spikes, back
-    along it pushed in."""
+def hair_pts(style: str = "normal") -> list:
+    """Hair over the skull, from behind the ear to the hairline: the skull outline pushed out, back along it pushed in.
+    style "normal": a short, smooth cut with a little volume on top and a fringe at the hairline (Hayk on own voice v8:
+    "normal haircut for the guy pls"); "spiky": spikes along the top (v8's)."""
+    if style not in ("normal", "spiky"):
+        raise ValueError(f"hair style {style!r}: normal or spiky")
     path = se.Path(HEAD_PATH)
     samples = [path.point(t) for t in np.linspace(0, 1, 900)]
     near = lambda q: min(range(len(samples)), key=lambda i: (samples[i].x - q[0]) ** 2 + (samples[i].y - q[1]) ** 2)  # noqa: E731
@@ -151,10 +155,26 @@ def hair_pts() -> list:
         p = np.array([samples[i].x, samples[i].y])
         n = (p - c) / np.linalg.norm(p - c)
         u = j / (len(idx) - 1)
-        spike = 22 if (j % 3 == 1 and 0.08 < u < 0.95) else 0
-        outer.append(tuple(p + n * (10 + spike)))
-        inner.append(tuple(p - n * (44 * math.sin(PI * u) ** 0.7 + 4)))
-    return outer + inner[::-1]
+        if style == "spiky":
+            out = 10 + (22 if (j % 3 == 1 and 0.08 < u < 0.95) else 0)
+            inner.append(tuple(p - n * (44 * math.sin(PI * u) ** 0.7 + 4)))
+        else:
+            out = 8 + 14 * math.sin(PI * min(1.0, u * 1.1))  # fuller on top, close at the nape and the hairline
+        outer.append(tuple(p + n * out))
+    if style == "spiky":
+        return outer + inner[::-1]
+    # a side-view cut: the hairline runs from the forehead back over the temple, down a sideburn in front of the ear,
+    # behind the ear (the ear is drawn over it) and down to the nape
+    line = np.array([(486, 182), (440, 198), (398, 214), (388, 262), (384, 304), (360, 312), (290, 296), (236, 318),
+                     (192, 356), (160, 384)], dtype=float)
+    p0, p1, p2, p3 = np.roll(line, 1, 0), line, np.roll(line, -1, 0), np.roll(line, -2, 0)
+    pts = []
+    for i in range(len(line) - 1):  # Catmull-Rom through the hairline points
+        a, b, c, d = (line[max(0, i - 1)], line[i], line[i + 1], line[min(len(line) - 1, i + 2)])
+        for t in np.linspace(0, 1, 6, endpoint=False):
+            pts.append(0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (-a + 3 * b - 3 * c + d) * t ** 3))
+    pts.append(line[-1])
+    return outer + [tuple(q) for q in pts]
 
 
 
@@ -175,7 +195,8 @@ class Live(Group):
 class ProfileHead(Live):
     """A person in profile facing right (see the module docstring). Trackers: x0, y0, s, talk, yawn, alpha."""
 
-    def __init__(self, scene, x0: float, y0: float, s: float, shirt: str = MINT, hair: str = HAIR_DEFAULT):
+    def __init__(self, scene, x0: float, y0: float, s: float, shirt: str = MINT, hair: str = HAIR_DEFAULT,
+                 hair_style: str = "normal", ear_scale: float = 1.0):
         self.x0, self.y0, self.s = ValueTracker(x0), ValueTracker(y0), ValueTracker(s)
         self.talk, self.yawn, self.alpha = ValueTracker(0), ValueTracker(0), ValueTracker(1)
         self.static = []  # (mob, local points, stroke px, fill opacity, stroke opacity, factor)
@@ -183,18 +204,26 @@ class ProfileHead(Live):
                             6, pts=poly_loc([(100, 640), (130, 590), (232, 548), (404, 548), (500, 588), (540, 640)]))
         head_m = self.part(svg_vm(HEAD_PATH, fill_color=SKIN, fill_opacity=1, stroke_color=INK, stroke_width=sw(6)), 6)
         hair_m = self.part(VMobject(fill_color=hair, fill_opacity=1, stroke_color=INK, stroke_width=sw(4)), 4,
-                           pts=poly_loc(hair_pts()))
+                           pts=poly_loc(hair_pts(hair_style)))
         cheek = self.part(VMobject(fill_color=PINK, fill_opacity=0.3, stroke_width=0), 0, 0.3, 0,
                           pts=poly_loc(ellipse_pts(468, 312, 22, 15)))
         brow = self.part(svg_vm("M 432 206 Q 452 196 474 204", stroke_color=INK, stroke_width=sw(6)), 6, 0)
-        ear = self.part(svg_vm(EAR_OUT, fill_color=SKIN, fill_opacity=1, stroke_color=INK, stroke_width=sw(6)), 6)
-        ear_in = self.part(svg_vm(EAR_IN, stroke_color=INK, stroke_width=sw(4)), 4, 0)
+        # the ear, scaled about its centre (own_voice draws it big: Hayk, v8, "exagurated bug ear pls")
+        big = lambda m: m.points.copy() if ear_scale == 1 else loc(*EAR) + (m.points - loc(*EAR)) * ear_scale  # noqa: E731
+        # the outline is an open curve: a closed copy under it fills the whole ear, so no hair shows through
+        ear_f = svg_vm(EAR_OUT + " Z", fill_color=SKIN, fill_opacity=1, stroke_width=0)
+        ear_fill = self.part(ear_f, 0, 1.0, 0, pts=big(ear_f))
+        ear_o = svg_vm(EAR_OUT, fill_opacity=0, stroke_color=INK, stroke_width=sw(6))
+        ear = self.part(ear_o, 6, 0, pts=big(ear_o))
+        ear_i = svg_vm(EAR_IN, stroke_color=INK, stroke_width=sw(4))
+        ear_in = self.part(ear_i, 4, 0, pts=big(ear_i))
         self.eye = VMobject(fill_color=INK, fill_opacity=1, stroke_width=0)
         self.mouth = VMobject(fill_color=INK, fill_opacity=1, stroke_width=0)
         extra, dyn = self.build_extra()
         for m in [self.eye, self.mouth, *dyn]:
             m.set_points(np.array([loc(-900, -900)] * 4))
-        super().__init__(scene, shirt_m, head_m, hair_m, cheek, brow, self.eye, self.mouth, ear, ear_in, *extra)
+        super().__init__(scene, shirt_m, head_m, hair_m, cheek, brow, self.eye, self.mouth, ear_fill, ear, ear_in,
+                         *extra)
         for m in self.get_family():
             m.no_boil = True
         self.frame(0.0)

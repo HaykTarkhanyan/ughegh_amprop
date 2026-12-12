@@ -118,7 +118,7 @@ The "shifting alertness" claim Hayk asked about: yawning is most frequent after 
 (Provine, Hamernik & Curchack 1987; Provine & Hamernik 1986), but that it helps the brain switch states is a
 hypothesis; an EEG study found no rise in arousal after yawns (Guggisberg et al. 2007). Not added to the script.
 
-## Hayk's review comments on `review_yawning_v4.html` (2026-12-11/12, stored verbatim, not acted on yet)
+## Hayk's review comments on `review_yawning_v4.html` (2026-12-11/12, stored verbatim; acted on in v5, 2026-12-12)
 
 Copied from `render/out/drafts/yawning/review_yawning_v4.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
 
@@ -126,3 +126,24 @@ Copied from `render/out/drafts/yawning/review_yawning_v4.comments.json` (git-ign
 - **12 Dec 00:14** (General comments; on «General»): improve the aniation of the weird blue bold guy
 - **12 Dec 00:14** (General comments; on «General comments General comments on t»): can u pls have animated smoother transitions between scenes pls
 - **12 Dec 00:14** (General comments; on «al comment»): pls give the face emojis hairstles
+
+## v5: redrawn fully in Manim (2026-12-12, DECISIONS #65)
+
+Hayk: "next check and work on yawning comments". Same script, voice and timeline as v4; the picture, captions, end card
+and sound come from `manim/scenes/yawning.py` (class `Yawning`, `ALL_MANIM`). The v4 comments, acted on:
+
+- **citations and sidebar:** the five studies are source cards (Provine 1986, Gallup & Gallup 2007, Norscia & Palagi
+  2011, Bartholomew & Cirulli 2014, Franzen, Mader & Winter 2018); nothing that matters sits under the like / comment
+  rail (the kin labels end at x 960).
+- **"improve the aniation of the weird blue bold guy":** the head in profile is the shared drawn person
+  (`manim/live.py` `ProfileHead`, with own voice's normal haircut), and it yawns.
+- **"can u pls have animated smoother transitions between scenes":** every scene glides into the next (the old one
+  slides out to the left while the new one slides in from the right, 0.7 s, a soft swish) instead of v4's hard cuts;
+  the end glides back to frame 0.
+- **"pls give the face emojis hairstles":** every face is the kit's head with one of five hairstyles, five hair
+  colours and four skin tones; a yawn is the same face with the eyes shut and the mouth long and open.
+
+Questions for Hayk (review page `review_yawning_v5.html`):
+
+- **YW1:** the glides between scenes: smooth enough, or a different transition?
+- **YW2:** the yawning faces: do they read as yawns?

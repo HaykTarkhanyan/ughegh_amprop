@@ -239,12 +239,12 @@
    "notes": "Approved by Hayk on 5 Dec 2026 after the v2 review render ('bayes is fine like this, add to scheduling plans'). The v2 review render predates two small series changes (captions moved 1150 -> 1210, calmer wobble); the final render picks them up. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it."
   },
   "own_voice": {
-   "next_step": "Hayk: review v8 (redrawn fully in Manim, DECISIONS #65; review_own_voice_v8.html, questions OV1 profile person, OV2 pauses); then approve and render the final on the render box",
+   "next_step": "Hayk: review v9 (normal haircut, big ear; review_own_voice_v9.html, OV1, OV2 open); then approve and render the final on the render box",
    "notes": "Approved by Hayk on 5 Dec 2026 after the v3 review render ('own voice is also fine, add to schedule plan'). Paper look, CaptionsV2, ending re-voiced as the hook callback. Captions re-timed on measured word times (MMS aligner, DECISIONS #41) on 6 Dec; review render v-next shows it. 12 Dec: v8 redrawn in Manim (all-Manim), v7 comments acted on, two lines re-voiced (U10), pauses halved."
   },
   "yawning": {
-   "next_step": "Hayk's comments on review_yawning_v4 (11-12 Dec) stored in yawning/PLAN.md, not acted on yet; act on them when he says (before: Hayk: review v4 (the 8 fact-check fixes, re-voiced; captions on measured word times), then final render)",
-   "notes": "Approved 6 Dec on v3, then Codex's fact-check (yawning/CODEX_FACTCHECK.md) changed 8 beats (Hayk Q11: apply all), so the approval needs a fresh look. Paper look, end card."
+   "next_step": "Hayk: review v5 (redrawn fully in Manim, DECISIONS #65; review_yawning_v5.html, questions YW1 glides, YW2 yawning faces); then approve and render the final on the render box",
+   "notes": "Approved 6 Dec on v3, then Codex's fact-check (yawning/CODEX_FACTCHECK.md) changed 8 beats (Hayk Q11: apply all), so the approval needs a fresh look. Paper look, end card. 12 Dec: v5 redrawn in Manim (all-Manim), v4 comments acted on (glides, faces with hairstyles, the drawn profile head)."
   },
   "decoy_popcorn": {
    "next_step": "Ready to publish: final render/out/final/Decoy_final.mp4 (all-Manim, box 164 s), title «Միջին չափը, որ ոչ ոք չի գնում» (Q13), texts as drafted (Q14), hand-off texts in render/out/handoff/decoy_popcorn/texts; release slot when Hayk says",

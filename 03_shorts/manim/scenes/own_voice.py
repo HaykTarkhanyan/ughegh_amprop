@@ -62,8 +62,9 @@ W_INSIDE = "+ ներսից՝ ոսկորներով"
 
 # ---------------------------------------------------------------- colours of this video
 AIRC, BONEC = TEAL, PINK
-HAIR = HAIR_DEFAULT
 SHIRT = MINT
+HAIR = "#5A3B2A"  # a normal brown cut (Hayk, v8: "normal haircut for the guy pls")
+EAR_BIG = 2.3  # the ear drawn big, it is a video about hearing (Hayk, v8: "exagurated bug ear pls")
 
 # ---------------------------------------------------------------- the head in profile (Remotion's 620 x 600 box, y down)
 AIR_PATH = (f"M {MOUTH[0] + 14} {MOUTH[1]} C 660 400 668 150 520 92 C 420 54 330 116 {EAR[0] + 2} {EAR[1] - 40}")
@@ -80,11 +81,12 @@ class HeadDiagram(ProfileHead):
 
     def __init__(self, scene, x0: float, y0: float, s: float):
         self.air, self.bone, self.hands, self.mic = [ValueTracker(v) for v in (0, 0, 0, 0)]
-        super().__init__(scene, x0, y0, s, shirt=SHIRT, hair=HAIR)
+        super().__init__(scene, x0, y0, s, shirt=SHIRT, hair=HAIR, ear_scale=EAR_BIG)
 
     def build_extra(self) -> tuple[list, list]:
-        self.cochlea = self.part(svg_vm(COCHLEA, stroke_color=FAINT, stroke_width=sw(5)), 5, 0, 1.0,
-                                 lambda: 0.5 + 0.5 * max(self.air.get_value(), self.bone.get_value()))
+        # the inner ear lights up pink with the bone path (a grey spiral sat on the big ear like a smudge)
+        self.cochlea = self.part(svg_vm(COCHLEA, stroke_color=BONEC, stroke_width=sw(5)), 5, 0, 1.0,
+                                 lambda: self.bone.get_value())
         dashes = DashedVMobject(svg_vm(AIR_PATH), num_dashes=34, dashed_ratio=0.2)
         for d in dashes:
             d.set_stroke(AIRC, sw(7)).set_fill(opacity=0)
@@ -114,7 +116,6 @@ class HeadDiagram(ProfileHead):
         super().frame(t)
         s, a = self.s.get_value(), self.alpha.get_value()
         air, bone, hands, mic, talk = (v.get_value() for v in (self.air, self.bone, self.hands, self.mic, self.talk))
-        self.cochlea.set_stroke(BONEC if bone > 0.3 else FAINT)
         # sound packets travelling along the air path
         for k, m in enumerate(self.packets):
             f = (t * 0.42 + k / 4) % 1
@@ -289,7 +290,7 @@ class OwnVoice(KitScene):
         """The thumbnail and the loop target: the question, the phone playing a memo, the listener."""
         title = card_title(W_Q, 300)
         phone = Phone(self, 110, 420, lambda t: (t / 10.0) % 1)
-        face = Head(250, style="messy", face="smile").move_to(P(780, 650))
+        face = Head(250, style="short", hair=HAIR, face="smile").move_to(P(780, 650))
         waves = Live(self, *[VMobject(stroke_color=AIRC, stroke_width=sw(8), fill_opacity=0) for _ in range(3)])
 
         def wv(t, g=waves):
@@ -418,7 +419,7 @@ class OwnVoice(KitScene):
     # ---- 6. used to: the version only you hear; for the others the recording is your voice
     def used_to(self):
         T, k = self.T, "used_to"
-        you = Head(230, style="messy", face="smile").move_to(P(205, 460))
+        you = Head(230, style="short", hair=HAIR, face="smile").move_to(P(205, 460))
         b1 = speech_bubble(380, 330, 930, 590, (330, 640))
         b1[0].set_stroke(BONEC)
         b1[1].set_stroke(BONEC)
@@ -488,7 +489,7 @@ class OwnVoice(KitScene):
                       poly([(192, y + 34), (214, y + 46), (192, y + 58)], PANEL, None),
                       WaveBars(self, 245, y + 46, 220, 56, False, BONEC),
                       lab(W_YOURS, 34, BONEC, 850).move_to(P(540, y + 46)).align_to(P(495, 0), LEFT),
-                      Head(70, style="messy", face="grin").move_to(P(880, y + 46)))
+                      Head(70, style="short", hair=HAIR, face="grin").move_to(P(880, y + 46)))
         back.stretch(0.01, 1)
         self.play_at(T.word(k, "իրենց"), c.animate.stretch(0.01, 1), run_time=0.25, what="flip", sfx="swish",
                      sfx_when="start")
@@ -515,7 +516,7 @@ class OwnVoice(KitScene):
     # ---- 8. why cringe: the surprise; the voice is part of who we think we are
     def why_cringe(self):
         T, k = self.T, "why_cringe"
-        face = Head(260, style="messy", face="flat").move_to(P(540, 640))
+        face = Head(260, style="short", hair=HAIR, face="flat").move_to(P(540, 640))
 
         def swap():
             self.drop(*self.st, self.src)
@@ -531,7 +532,7 @@ class OwnVoice(KitScene):
         b[1].set_stroke(BONEC)
         bt = lab(W_EXPECT, 34, BONEC, 850).move_to(P(410, 370)).align_to(P(410, 0), LEFT)
         bw = WaveBars(self, 410, 480, 340, 110, True, BONEC)
-        me = Head(86, style="messy", face="smile").move_to(P(850, 480))
+        me = Head(86, style="short", hair=HAIR, face="smile").move_to(P(850, 480))
         self.play_at(T.word(k, "Ձայնը"), face.animate.scale(0.8).move_to(P(200, 760)), FadeOut(word),
                      FadeIn(b), FadeIn(bt), FadeIn(bw), FadeIn(me), run_time=0.6, what="expected")
         self.drop(word)
@@ -552,7 +553,7 @@ class OwnVoice(KitScene):
     def practice(self):
         T, k = self.T, "practice"
         src = src_pill(SRC_PRACTICE, y=232)
-        often = Head(220, style="messy", face="smile").move_to(P(290, 500))
+        often = Head(220, style="short", hair=HAIR, face="smile").move_to(P(290, 500))
         phones = headphones(often)
         rare = Head(220, style="bob", face="flat", hair="#7A4A2A").move_to(P(790, 500))
         l1 = lab(W_OFTEN, 34, INK, 850).move_to(P(290, 672))
@@ -589,7 +590,7 @@ class OwnVoice(KitScene):
         T, k = self.T, "takeaway"
         title = card_title(W_YES, 300)
         phone = Phone(self, 110, 420, lambda t: (t / 6.0) % 1)
-        face = Head(250, style="messy", face="smile").move_to(P(780, 650))
+        face = Head(250, style="short", hair=HAIR, face="smile").move_to(P(780, 650))
 
         def swap():
             self.drop(*self.pr, self.src)
