@@ -1,0 +1,32 @@
+title = "Analytics after the first scheduled week: the Shorts of 14-19 Dec live on time, views nearly doubled; YouTube numbers read with the API key"
+date = "2026-12-20"
+time = "00:46"
+session_id = ["60aa8576-fac9-4a32-86a9-8f75cbb03b5f", "6e52a0bc-c8d1-4a2a-abc4-b7b50eb2f659"]
+areas = ["03_shorts/analytics", "03_shorts/tools/analytics_report.py", "03_shorts/PUBLISHING.md", "03_shorts/plan_board.json"]
+
+done = [
+  "Checked that noise_cancelling (14 Dec 19:00), decoy_popcorn (16 Dec 16:40), yawning (17 Dec 16:00) and own_voice (19 Dec 13:00, all Yerevan time) went out: Facebook and Instagram by the Graph API, TikTok by the public pages, all within about 2 minutes of the slot; links and public_at recorded in each published.json, the board updated",
+  "Analytics at 00:54 (snapshot 2026-12-20-0054): 17,483 views on YouTube, Facebook and Instagram against 8,995 on 12 Dec 16:21 Munich; spicy_food 4,042, bulls_cows 2,722, decoy_popcorn 2,201, own_voice 1,450 after 12 h, yawning 1,433, noise_cancelling 548 (TikTok not counted); followers YouTube 33 (+9), Instagram 21 (+5), Facebook 1; one new viewer comment (yawning), already answered",
+  "analytics_report.py reads YouTube views, subscribers and comments with YOUTUBE_DATA_API_KEY: the OAuth token had expired after 7 days and collect stopped",
+  "TikTok served check pages after about a dozen quick requests; the pause between its pages went from 1 s to 6 s (not tested yet), then Aik: 'ditch tiktok do the rest', so the snapshot has TikTok only for the four newest Shorts (67-89 views each, analytics/manual_2026-12-20-0047.json)",
+  "PUBLISHING.md: the upload pages show the PC's own time zone (the PC is on Yerevan time now), so read the zone box before entering a time",
+]
+pending = [
+  "Q25: what to start with; suggested glasses_lenses (needs approval, title, texts; GL1 and GL3 open), then Monty Hall",
+  "Nothing is scheduled after 19 Dec",
+  "YouTube uploads: python tools/publish.py auth youtube before the next post (the token expired); analytics does not need it",
+  "Q24 ran out: spicy_food's TikTok caption still ended in '(AI' when last checked on 12 Dec, and the 7-day edit window closed on 18 Dec; a repost is not worth it",
+  "TikTok numbers of the seven older Shorts: next collect, with the 6 s pause; if the check page comes back, read the profile grid in the browser and pass it with --manual",
+  "Q4 from earlier: should publish.py record merge into the existing entry",
+]
+next = [
+  "glasses_lenses to ready, then the stored comments: monty_hall (7), qwerty (4), blind_spot (4), bayes_test (3, full Manim redraw)",
+  "Look at noise_cancelling's opening: Instagram's average watch is 7.2 s of 142 s, against 20-28 s for decoy_popcorn, yawning and own_voice",
+]
+files = [
+  "03_shorts/tools/analytics_report.py, PUBLISHING.md, plan_board.json",
+  "03_shorts/{noise_cancelling,decoy_popcorn,yawning,own_voice}/published.json",
+  "03_shorts/analytics/snapshots/2026-12-20-0054.json, analytics/manual_2026-12-20-0047.json",
+]
+commits = ["4f16f32", "a09aef2", "this log"]
+notes = "No paid spend. The tracker server (port 8790) stopped with the earlier session and was not restarted. The Playwright browser was taken by another session during the TikTok fallback, so it was left alone. Open in the numbers: whether dropping the AI label changed anything cannot be told from four videos."
