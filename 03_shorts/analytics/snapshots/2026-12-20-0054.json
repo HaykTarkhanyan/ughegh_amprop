@@ -1,0 +1,421 @@
+{
+ "at": "2026-12-19T20:54:12+00:00",
+ "videos": {
+  "bulls_cows": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/mhS2kgPeIEk",
+    "posted_at": "2026-12-12T14:12+01:00",
+    "views": 673,
+    "likes": 6,
+    "comments": 0,
+    "title": "Կովիկներ ու ցուլիկներ՝ թվեր գուշակելու խաղ",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1221035297157532/",
+    "posted_at": "2026-12-12T14:13+01:00",
+    "views": 93,
+    "likes": 0,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/Dg2dytVB267/",
+    "posted_at": "2026-12-12T14:59:57+01:00",
+    "views": 1956,
+    "likes": 28,
+    "comments": 0,
+    "saves": 22,
+    "shares": 36,
+    "avg_watch_s": 20.8,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7718416355204107542",
+    "posted_at": "2026-12-12T14:57:35+01:00",
+    "unavailable": "TikTok served a check page to the tool on 20 Dec",
+    "source": "unavailable: TikTok served a check page to the tool on 20 Dec"
+   }
+  },
+  "decoy_popcorn": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/5jsf9g-On2I",
+    "posted_at": "2026-12-16T12:40:00Z",
+    "views": 707,
+    "likes": 8,
+    "comments": 0,
+    "title": "Միջին չափը, որ ոչ ոք չի գնում",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/986906417624724/",
+    "posted_at": "2026-12-16T16:40:17+04:00",
+    "views": 195,
+    "likes": 1,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/DhAoAdvlLml/",
+    "posted_at": "2026-12-16T16:41:06+04:00",
+    "views": 1299,
+    "likes": 24,
+    "comments": 0,
+    "saves": 5,
+    "shares": 6,
+    "avg_watch_s": 22.2,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7718430966498331926",
+    "posted_at": "2026-12-16T16:40:00+04:00",
+    "unavailable": "TikTok served a check page to the tool on 20 Dec",
+    "source": "unavailable: TikTok served a check page to the tool on 20 Dec + typed in (--manual)",
+    "views": 74
+   }
+  },
+  "idiot_brain_ep1": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=vkrjiV7SZ08",
+    "posted_at": "2026-11-28T11:52:21Z",
+    "views": 33,
+    "likes": 1,
+    "comments": 0,
+    "title": "#1 Մարմնի կառավարում | Ապուշ ուղեղը",
+    "source": "YouTube Data API"
+   }
+  },
+  "kids_tv": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/qWFYf_1B6fI",
+    "posted_at": "2026-12-09T16:29:45+01:00",
+    "views": 412,
+    "likes": 3,
+    "comments": 0,
+    "title": "Ինչո՞ւ է երեխան «անջատվում» մուլտֆիլմ նայելիս",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1857237085492491/",
+    "posted_at": "2026-12-09T16:28:56.548022+01:00",
+    "views": 26,
+    "likes": 0,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/p/Dgu6czEBInj/",
+    "posted_at": "2026-12-09T16:45:56.742901+01:00",
+    "views": 462,
+    "likes": 10,
+    "comments": 0,
+    "saves": 1,
+    "shares": 6,
+    "avg_watch_s": 24.0,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7717328435697224982",
+    "posted_at": "2026-12-09T16:46:09.173550+01:00",
+    "unavailable": "TikTok served a check page to the tool on 20 Dec",
+    "source": "unavailable: TikTok served a check page to the tool on 20 Dec"
+   }
+  },
+  "motion_sickness": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=eaxxjuX892k",
+    "posted_at": "2026-12-08T12:42:50+01:00",
+    "views": 856,
+    "likes": 9,
+    "comments": 0,
+    "title": "Ինչո՞ւ է ճանապարհին սիրտդ խառնում",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/3406566519686483/",
+    "posted_at": "2026-12-08T12:40:44.594345+01:00",
+    "views": 88,
+    "likes": 0,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/p/Dgr7jpLh7p5/",
+    "posted_at": "2026-12-08T12:49:05.620944+01:00",
+    "views": 195,
+    "likes": 8,
+    "comments": 0,
+    "saves": 1,
+    "shares": 6,
+    "avg_watch_s": 25.3,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7716898130297490721",
+    "posted_at": "2026-12-08T12:49:04.909549+01:00",
+    "unavailable": "TikTok served a check page to the tool on 20 Dec",
+    "source": "unavailable: TikTok served a check page to the tool on 20 Dec"
+   }
+  },
+  "noise_cancelling": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/dLPjYYAdB2c",
+    "posted_at": "2026-12-14T15:00:00Z",
+    "views": 326,
+    "likes": 4,
+    "comments": 0,
+    "title": "Ձայն + ձայն = լռություն",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1582389857247305/",
+    "posted_at": "2026-12-14T19:01:08+04:00",
+    "views": 95,
+    "likes": 0,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/Dg7ui3lBtSv/",
+    "posted_at": "2026-12-14T19:02:16+04:00",
+    "views": 127,
+    "likes": 3,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "avg_watch_s": 7.2,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7718430577417833750",
+    "posted_at": "2026-12-14T19:00:00+04:00",
+    "unavailable": "TikTok served a check page to the tool on 20 Dec",
+    "source": "unavailable: TikTok served a check page to the tool on 20 Dec + typed in (--manual)",
+    "views": 74
+   }
+  },
+  "own_voice": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/mZkKBp_raUI",
+    "posted_at": "2026-12-19T09:00:00Z",
+    "views": 1267,
+    "likes": 16,
+    "comments": 0,
+    "title": "Ըխք, էս ինչ ա ձենս",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1726122362180025/",
+    "posted_at": "2026-12-19T13:00:52+04:00",
+    "views": 30,
+    "likes": 0,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/DhH9SePtcRT/",
+    "posted_at": "2026-12-19T13:01:20+04:00",
+    "views": 153,
+    "likes": 8,
+    "comments": 0,
+    "saves": 2,
+    "shares": 4,
+    "avg_watch_s": 27.7,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7718433883603094806",
+    "posted_at": "2026-12-19T13:00:00+04:00",
+    "unavailable": "TikTok served a check page to the tool on 20 Dec",
+    "source": "unavailable: TikTok served a check page to the tool on 20 Dec + typed in (--manual)",
+    "views": 67
+   }
+  },
+  "pilot_survivorship": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/-rPxR5qp7hk",
+    "posted_at": "2026-12-06T17:12+01:00",
+    "views": 1197,
+    "likes": 15,
+    "comments": 0,
+    "title": "Փրկվածի մոլորություն",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/29316714307980844/",
+    "posted_at": "2026-12-07T13:35:06+01:00",
+    "views": 269,
+    "likes": 1,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/DgnR6aohcr6/",
+    "posted_at": "2026-12-06T17:29:47.614986+01:00",
+    "views": 201,
+    "likes": 9,
+    "comments": 0,
+    "saves": 2,
+    "shares": 2,
+    "avg_watch_s": 28.2,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7716228668204387606",
+    "posted_at": "2026-12-06T17:29:35.481731+01:00",
+    "unavailable": "TikTok served a check page to the tool on 20 Dec",
+    "source": "unavailable: TikTok served a check page to the tool on 20 Dec"
+   }
+  },
+  "spicy_food": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=iID9GWs3ZII",
+    "posted_at": "2026-12-11T10:00:30+01:00",
+    "views": 1115,
+    "likes": 15,
+    "comments": 0,
+    "title": "Ինչո՞ւ ենք սիրում կծուն",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1544347554180044/",
+    "posted_at": "2026-12-11T10:00:51+01:00",
+    "views": 102,
+    "likes": 1,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/DgzW7WkhBMn/",
+    "posted_at": "2026-12-11T10:01:46+01:00",
+    "views": 2825,
+    "likes": 59,
+    "comments": 2,
+    "saves": 22,
+    "shares": 62,
+    "avg_watch_s": 38.1,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7717846336091082006",
+    "posted_at": "2026-12-11T10:00:00+01:00",
+    "unavailable": "TikTok served a check page to the tool on 20 Dec",
+    "source": "unavailable: TikTok served a check page to the tool on 20 Dec"
+   }
+  },
+  "yawning": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/kuRxgB--DSM",
+    "posted_at": "2026-12-17T12:00:00Z",
+    "views": 1106,
+    "likes": 14,
+    "comments": 2,
+    "title": "Ինչո՞ւ է հորանջը վարակիչ",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1843427650238513/",
+    "posted_at": "2026-12-17T16:00:28+04:00",
+    "views": 199,
+    "likes": 0,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/DhDIQO0h4TK/",
+    "posted_at": "2026-12-17T16:01:02+04:00",
+    "views": 128,
+    "likes": 5,
+    "comments": 0,
+    "saves": 0,
+    "shares": 2,
+    "avg_watch_s": 20.0,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7718431291439320322",
+    "posted_at": "2026-12-17T16:00:00+04:00",
+    "unavailable": "TikTok served a check page to the tool on 20 Dec",
+    "source": "unavailable: TikTok served a check page to the tool on 20 Dec + typed in (--manual)",
+    "views": 89
+   }
+  },
+  "zero_knowledge": {
+   "youtube": {
+    "url": "https://youtu.be/rNuMDW--NIo",
+    "posted_at": "2026-12-05T14:46:27+00:00",
+    "views": 16,
+    "likes": 2,
+    "comments": 0,
+    "title": "Ինչպե՞ս ապացուցել՝ առանց բացահայտելու | Զրոյական գիտելիքով ապացույց",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/29425674113710054/",
+    "posted_at": "2026-12-05T15:43:27+00:00",
+    "views": 58,
+    "likes": 0,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/ugheghamprop/reel/DgkmKinh9Tj/",
+    "posted_at": "2026-12-05T15:43:27+00:00",
+    "views": 168,
+    "likes": 6,
+    "comments": 0,
+    "saves": 3,
+    "shares": 7,
+    "avg_watch_s": 39.0,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7715859575764782358",
+    "posted_at": "2026-12-05T17:36:55.956543+01:00",
+    "unavailable": "TikTok served a check page to the tool on 20 Dec",
+    "source": "unavailable: TikTok served a check page to the tool on 20 Dec"
+   }
+  },
+  "zero_knowledge_short": {
+   "youtube": {
+    "url": "https://youtu.be/GjzwYAUwfsg",
+    "posted_at": "2026-12-05T14:46:27+00:00",
+    "views": 785,
+    "likes": 8,
+    "comments": 0,
+    "title": "Ինչպե՞ս ստուգել գաղտնիքը՝ առանց այն ասելու",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/2590804164747523/",
+    "posted_at": "2026-12-05T15:43:27+00:00",
+    "views": 159,
+    "likes": 0,
+    "comments": 0,
+    "source": "Graph API"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/ugheghamprop/reel/DgkoCD0hndA/",
+    "posted_at": "2026-12-05T15:43:27+00:00",
+    "views": 162,
+    "likes": 4,
+    "comments": 0,
+    "saves": 0,
+    "shares": 0,
+    "avg_watch_s": 19.5,
+    "source": "Graph API (insights)"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7715860209461218582",
+    "posted_at": "2026-12-05T17:38:45.197346+01:00",
+    "unavailable": "TikTok served a check page to the tool on 20 Dec",
+    "source": "unavailable: TikTok served a check page to the tool on 20 Dec"
+   }
+  }
+ },
+ "followers": {
+  "youtube": 33,
+  "facebook": 1,
+  "instagram": 21
+ }
+}
