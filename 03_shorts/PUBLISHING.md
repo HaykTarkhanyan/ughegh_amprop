@@ -20,6 +20,10 @@ The co-pilot (Playwright on TikTok Studio / YouTube Studio) fills the file, capt
 for Hayk to press the final button. Driving these websites by script is against the letter of their terms, so it
 stays supervised, low-volume and temporary.
 
+**Analytics no longer needs the YouTube login (2026-12-20):** the OAuth token expired after 7 days and `collect` stopped, so
+`analytics_report.py` reads views, subscribers and comments (all public) with `YOUTUBE_DATA_API_KEY`. The token is now needed only
+for uploads: run `python tools/publish.py auth youtube` before the next `post`.
+
 **YouTube API ready (2026-12-05, DECISIONS #36):** Google Cloud project `ugheghamprop-publish` owned by the channel
 Gmail (terms accepted with country Germany, no billing), YouTube Data API v3 enabled, Google Auth Platform: app
 "ugheghamprop publish", External, **Testing** status with the channel Gmail as the only test user, a Desktop OAuth
@@ -411,7 +415,8 @@ scheduling"). One slot, four platforms, three ways:
 2. Text: a synthetic `paste` event on the textbox keeps line breaks and recognises every hashtag; press Space to close the suggestions.
    No links (Facebook's monthly limit). Thumbnail: the first suggestion (frame 0); Meta may preselect another.
 3. Next (Edit: change nothing; the length must be the full video) > Next (Share). There is no AI-label switch here.
-4. Schedule: separate date and time fields for Facebook and Instagram, "Europe/Vienna" = Munich time. Date as mm/dd/yyyy + Enter, then
+4. Schedule: separate date and time fields for Facebook and Instagram, with the PC's zone next to them ("Europe/Vienna" = Munich
+   time on 12 Dec; in Armenia enter Yerevan time as it is). Date as mm/dd/yyyy + Enter, then
    hours, minutes, A or P. Read both rows back, then Schedule; the dialog "Reel scheduled" confirms, and the scheduled list shows two rows per video.
 
 **TikTok by Claude in Playwright (DECISIONS #69, first done 2026-12-12 for four Shorts):** `tiktokstudio/upload`, one video at a time.
@@ -420,8 +425,8 @@ scheduling"). One slot, four platforms, three ways:
    the counter must equal the text's length. Not the Windows clipboard: Hayk may be pasting from it.
 3. Hashtags with the keyboard, about 170 ms per letter (typed at full speed, letters get lost). When the suggestion list offers exactly
    that tag, click it (it turns bold, a real hashtag); otherwise press Space and leave it as text.
-4. Schedule: the day in the calendar, hour and minute (steps of 5) in the time list; the zone box says "(GMT+1) Local Time", so
-   enter Munich time = Yerevan minus 3 h in winter.
+4. Schedule: the day in the calendar, hour and minute (steps of 5) in the time list; the zone box shows the PC's own zone ("(GMT+1) Local Time"
+   on 12 Dec), so read it first: in Armenia enter Yerevan time as it is, in Munich Yerevan minus 3 h in winter.
 5. Show more: "AI-generated content" off (#68). Read back file, time, text and switches, wait for "No issues found" (1-10 min), then Schedule.
    If the check hangs (own_voice: over 10 min), switch "Content check lite" off and press Schedule. Never press "Post now" in the
    "Continue to post?" prompt: it is unclear whether it keeps the schedule.

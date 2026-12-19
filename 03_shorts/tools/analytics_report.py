@@ -61,6 +61,7 @@ SNAPS = OUT / "snapshots"
 COMMENTS = OUT / "comments.json"   # git-ignored: viewers' names and words (DECISIONS #62)
 TIKTOK_PROFILE = "https://www.tiktok.com/@ugheghamprop"
 YT_API = "https://www.googleapis.com/youtube/v3"
+YT_CHANNEL = "UCflbCf38rkyrOaRH8ZiloTg"   # public data is read with the API key: the OAuth token expires every 7 days
 PLATFORMS = ["youtube", "facebook", "instagram", "tiktok"]
 NAMES = {"youtube": "YouTube", "facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok"}
 # flag colours for the first three series (red, blue, orange), dark grey for the fourth
@@ -140,7 +141,7 @@ def followers(P, token, skip):
     """Follower count per platform (YouTube: subscribers)."""
     out = {}
     if "youtube" not in skip:
-        st = P.yt_service().channels().list(part="statistics", mine=True).execute()["items"][0]["statistics"]
+        st = yt_get("channels", P.secret("YOUTUBE_DATA_API_KEY"), part="statistics", id=YT_CHANNEL)["items"][0]["statistics"]
         out["youtube"] = int(st["subscriberCount"])
     if "facebook" not in skip:
         out["facebook"] = P.graph("GET", f"{P.GRAPH}/{P.secret('META_PAGE_ID')}",
@@ -184,7 +185,7 @@ def collect_comments(P, token, videos, yt_ids, ig_by_code, skip):
     found = []
     if "youtube" not in skip:
         by_id = {v: k for k, v in yt_ids.items()}
-        cid = P.yt_service().channels().list(part="id", mine=True).execute()["items"][0]["id"]
+        cid = YT_CHANNEL
         key = P.secret("YOUTUBE_DATA_API_KEY")
 
         def yt_row(c, parent):
@@ -290,7 +291,7 @@ def collect(manual_path, skip):
     yt_ids = {k: yt_id(v["youtube"]) for k, v in videos.items() if "youtube" in v}
     yt_stats = {}
     if yt_ids and "youtube" not in skip:
-        r = P.yt_service().videos().list(part="statistics,snippet", id=",".join(yt_ids.values())).execute()
+        r = yt_get("videos", P.secret("YOUTUBE_DATA_API_KEY"), part="statistics,snippet", id=",".join(yt_ids.values()))
         yt_stats = {it["id"]: it for it in r["items"]}
     token = P.secret("META_PAGE_TOKEN")
     ig_media = [] if "instagram" in skip else P.graph(
@@ -330,7 +331,7 @@ def collect(manual_path, skip):
                          source="Graph API (insights)")
             elif p == "tiktok":
                 e.update(tiktok_stats(info["url"]), source="TikTok public page (HTTP, no login)")
-                time.sleep(1)  # a pause between page loads, so a handful of videos never looks like a burst
+                time.sleep(6)  # a pause between page loads: with 11 videos and 1 s, TikTok served a check page (20 Dec 2026)
             man = manual.get(key, {}).get(p)
             if man:
                 for k, v in man.items():

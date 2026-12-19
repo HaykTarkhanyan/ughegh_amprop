@@ -1,9 +1,28 @@
 {
   "youtube": {
     "id": "kuRxgB--DSM",
-    "url": "https://www.youtube.com/watch?v=kuRxgB--DSM",
+    "url": "https://youtube.com/shorts/kuRxgB--DSM",
     "privacy": "private",
     "publish_at": "2026-12-17T12:00:00Z",
     "at": "2026-12-12T15:37:24.042691+01:00"
+  },
+  "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7718431291439320322",
+    "via": "Claude, TikTok Studio (Playwright, DECISIONS #69)",
+    "ai_label": false,
+    "public_at": "2026-12-17T16:00:00+04:00 (public page createTime)"
+  },
+  "facebook": {
+    "url": "https://www.facebook.com/reel/1843427650238513/",
+    "id": "1843427650238513",
+    "via": "Claude, Business Suite (Playwright, DECISIONS #70)",
+    "ai_label": false,
+    "public_at": "2026-12-17T16:00:28+04:00 (Graph API publish_time)"
+  },
+  "instagram": {
+    "url": "https://www.instagram.com/reel/DhDIQO0h4TK/",
+    "via": "Claude, Business Suite (Playwright, DECISIONS #70)",
+    "ai_label": false,
+    "public_at": "2026-12-17T16:01:02+04:00 (Graph API timestamp)"
   }
 }
