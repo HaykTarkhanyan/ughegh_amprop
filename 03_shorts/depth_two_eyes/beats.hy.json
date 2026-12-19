@@ -1,0 +1,44 @@
+[
+ {
+  "key": "hook",
+  "text": "Քո երկու աչքերը երկու տարբեր նկար են տեսնում։ Ստուգիր։ Մատդ պահիր դեմքիդ առաջ, փակիր մի աչքդ, հետո՝ մյուսը։ Մատը ցատկում է։",
+  "screen": "2 աչք = 2 նկար",
+  "pause_after": 2.0,
+  "visual": "Frame 0 (thumbnail): title '2 աչք = 2 նկար' (highlighter on '2 նկար'). three.js: a simple head seen from above, two eyes, a raised finger in front; two thin view cones (pink from the left eye, teal from the right) meet at the finger. On 'փակիր մի աչքդ' the left cone fades and a small inset shows the right eye's picture; on 'մյուսը' the cones swap and the finger in the inset jumps sideways. Pause: the swap repeats twice so the viewer can try it."
+ },
+ {
+  "key": "angle",
+  "text": "Աչքերդ իրարից մոտ 6 սանտիմետր հեռու են, և ամեն մեկն աշխարհին նայում է մի փոքր այլ տեղից։ Ձախ աչքի նկարում մատը մի տեղ է, աջինում՝ մի քիչ կողքի։",
+  "screen": "մոտ 6 սմ",
+  "screen_small": "Աչքերի միջև միջին հեռավորությունը՝ 6,2-6,4 սմ (ԱՄՆ բանակի չափումներ, 2012)",
+  "visual": "Camera swings from the top view to behind the head. A ruler line between the pupils labelled 'մոտ 6 սմ'. Two picture frames float above the head, the left eye's (pink edge) and the right eye's (teal edge); the same finger sits at different places in them."
+ },
+ {
+  "key": "brain",
+  "text": "Ուղեղը համեմատում է երկու նկարը և այդ տարբերությունից հաշվում, թե որքան հեռու է մատը։ Որքան մոտ է առարկան, այնքան մեծ է տարբերությունը։ Մատդ մոտեցրու քթիդ, և ցատկը կմեծանա։",
+  "screen": "մոտ = մեծ տարբերություն",
+  "visual": "The two frames slide together and overlap at half opacity: the finger shows twice, with a gap between the copies (arrow, labelled 'տարբերություն'). The finger moves toward the face; the view cones get wider apart in angle and the gap between the two copies grows."
+ },
+ {
+  "key": "stereo",
+  "text": "Այս հնարքը կարելի է խաբել։ Եթե ամեն աչքին ցույց տաս իր հարթ նկարը, ուղեղը դրանցից խորություն կհավաքի։ Այդպես են աշխատում եռաչափ կինոյի ակնոցներն ու վիրտուալ իրականության սաղավարտները։",
+  "screen_small": "Չարլզ Ուիթսթոն, ստերեոսկոպ, Լոնդոնի թագավորական ընկերություն, 1838",
+  "visual": "Two flat cards (a cube drawn slightly differently on each) slide in front of the eyes, one per eye, with a divider between them. Above them the cube 'pops out' as a 3D shape between the eyes and the cards. Label 'նկարազարդում'."
+ },
+ {
+  "key": "far",
+  "text": "Բայց հեռվում այս հնարքը թուլանում է։ Արարատին նայելիս երկու աչքի նկարները գրեթե նույնն են, և ուղեղն այլ նշաններ է օգտագործում՝ չափը, թե ինչն ինչի ետևից է երևում, և մշուշը։",
+  "screen": "հեռու = գրեթե նույն նկար",
+  "visual": "Camera pulls far back. A low two-peaked mountain silhouette on the horizon. The two view cones to the mountain are almost parallel; the two picture frames show the mountain at the same place. Three small tags pop near the scene: 'չափ', 'ծածկում', 'մշուշ'."
+ },
+ {
+  "key": "one_eye",
+  "text": "Ուրեմն մի աչքով աշխարհը հա՞րթ է։ Ոչ։ Այդ նույն նշանները մի աչքով էլ են աշխատում, և սենյակը չի դառնում նկարի պես։ Երկրորդ աչքը ճշգրտություն է ավելացնում մոտիկում, այնտեղ, որտեղ ձեռքերդ են աշխատում։",
+  "visual": "Back to the room: a table with a cup and a book, seen through one eye (one cone). The scene keeps its shading, overlap and perspective. Then both cones return and a hand reaches for the cup: a small glow marks the near zone in front of the hands."
+ },
+ {
+  "key": "takeaway",
+  "text": "Երկու աչքը երկու տեսանկյուն է, և ուղեղդ դրանցից ամեն պահի երրորդ չափումն է հավաքում՝ խորությունը։",
+  "visual": "Top view again: the two cones merge into one soft volume around the finger, and the word 'խորություն' rises out of the flat picture as 3D letters. Then the end card."
+ }
+]

@@ -27,6 +27,7 @@ import { LUG_FPS, LUG_FRAMES, LuggageWheels } from "./series/LuggageWheels";
 import { MASHTOTS_FPS, MASHTOTS_FRAMES, Mashtots } from "./series/Mashtots";
 import { REG_FPS, REG_FRAMES, Regression } from "./series/Regression";
 import { MANIM_FPS, MANIM_SHORTS, ManimShort } from "./series/ManimShort";
+import { THREE_FPS, THREE_SHORTS, ThreeShort } from "./three/ThreeShort";
 import { SHORT_FPS, SHORT_FRAMES, ZkShort } from "./zk/Short";
 import { WALDO_T, WaldoScene } from "./zk/Waldo";
 
@@ -59,6 +60,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="LuggageWheels" component={LuggageWheels} durationInFrames={LUG_FRAMES} fps={LUG_FPS} width={1080} height={1920} />
     <Composition id="Mashtots" component={Mashtots} durationInFrames={MASHTOTS_FRAMES} fps={MASHTOTS_FPS} width={1080} height={1920} />
     <Composition id="Regression" component={Regression} durationInFrames={REG_FRAMES} fps={REG_FPS} width={1080} height={1920} />
+    {/* three.js Shorts (DECISIONS #71): planned silent timelines until the narration exists */}
+    <Composition id="DepthTwoEyes" component={ThreeShort} durationInFrames={THREE_SHORTS.depth_two_eyes.frames} fps={THREE_FPS} width={1080} height={1920} defaultProps={{ short: "depth_two_eyes" as const }} />
+    <Composition id="PlaneEars" component={ThreeShort} durationInFrames={THREE_SHORTS.plane_ears.frames} fps={THREE_FPS} width={1080} height={1920} defaultProps={{ short: "plane_ears" as const }} />
     <Composition id="Simpson" component={ManimShort} durationInFrames={MANIM_SHORTS.simpson.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "simpson" as const }} />
     <Composition id="Waiting" component={ManimShort} durationInFrames={MANIM_SHORTS.waiting.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "waiting" as const }} />
     <Composition id="MontyHall" component={ManimShort} durationInFrames={MANIM_SHORTS.monty_hall.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "monty_hall" as const }} />
