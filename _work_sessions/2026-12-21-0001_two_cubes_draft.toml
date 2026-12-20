@@ -13,11 +13,10 @@ done = [
   "Scene render/src/three/TwoCubes.tsx: real cubes (one glyph a face, turns resolved in code, throws on an impossible date), unfolding into crosses for the puzzle, digit tray, 31-day sheet, month cubes; theme.ts exports fontLoaded for the canvas glyph textures; composition TwoCubes",
   "Two rounds of frame checks: turning cubes now step aside (no corners through each other), fewer cube swaps in the months beat, the letter flip moved to «շրջիր» (it was cut off by the next beat), a clean hand-over to the close, cubes move up during the end card and end on 31 like frame 0",
   "Gemini review ($0.011): hook works, no facts or sync problems; its three points (tiny source cards at half scale, title near the top, highlight the ս/ո flip) not acted on: series layout, and the flip is already yellow",
+  "NT1 and NT2 answered by Aik: keep the months part and the closing challenge",
   "Draft v1 (540x960, 1:51) sent to Aik; review page opened (render/out/drafts/two_cubes/review_two_cubes_v1.html); DECISIONS #72",
 ]
 pending = [
-  "NT1: keep the months part (our own calculation, «հաշվարկը՝ մերը») or cut it (~20 s shorter)?",
-  "NT2: keep the closing challenge (find one of the other 9 ways in the comments)?",
   "Aik's review of draft v1, then the final on the GCP VM (three.js: --gl=swangle, a short test first)",
   "Earlier: the five drafts of 20 Dec still wait for approval (Q2); inbox questions Q3 (right-sidebar rule) and Q4 (@SmartNonsense)",
 ]

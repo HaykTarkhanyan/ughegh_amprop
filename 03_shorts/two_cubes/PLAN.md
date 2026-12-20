@@ -78,7 +78,5 @@ x 490, left of the frame's middle, and nothing reaches past x 940 (the right-han
 
 ## Open questions for Aik (NT1, NT2, ...)
 
-- **NT1:** the months extension is our own computation (no published source found): fine to present it as «հաշվարկը՝
-  մերը» on the source card, or cut the beat and keep the Short on days only (about 20 s shorter)?
-- **NT2:** the closing asks viewers to find one of the other 9 ways in the comments. Keep the challenge, or end on the
-  last line only?
+- **NT1:** answered 21 Dec: keep the months part, with «հաշվարկը՝ մերը» on the source card (Aik: "Keep it").
+- **NT2:** answered 21 Dec: keep the closing challenge (Aik: "Keep the challenge").
