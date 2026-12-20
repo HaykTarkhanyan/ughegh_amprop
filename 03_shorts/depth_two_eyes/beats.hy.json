@@ -1,7 +1,7 @@
 [
  {
   "key": "hook",
-  "text": "Քո երկու աչքերը երկու տարբեր նկար են տեսնում։ Ստուգիր։ Մատդ պահիր դեմքիդ առաջ, փակիր մի աչքդ, հետո՝ մյուսը։ Մատը ցատկում է։",
+  "text": "Քո երկու աչքերը երկու տարբեր նկար են տեսնում։ Ստուգիր։ Մատդ պահիր դեմքիդ առաջ, փակիր մի աչքդ, հետո՝ մյուսը։ Մատը ֆոնի համեմատ ցատկում է։",
   "screen": "2 աչք = 2 նկար",
   "pause_after": 2.0,
   "visual": "Frame 0 (thumbnail): title '2 աչք = 2 նկար' (highlighter on '2 նկար'). three.js: a simple head seen from above, two eyes, a raised finger in front; two thin view cones (pink from the left eye, teal from the right) meet at the finger. On 'փակիր մի աչքդ' the left cone fades and a small inset shows the right eye's picture; on 'մյուսը' the cones swap and the finger in the inset jumps sideways. Pause: the swap repeats twice so the viewer can try it."
@@ -23,7 +23,7 @@
   "key": "stereo",
   "text": "Այս հնարքը կարելի է խաբել։ Եթե ամեն աչքին ցույց տաս իր հարթ նկարը, ուղեղը դրանցից խորություն կհավաքի։ Այդպես են աշխատում եռաչափ կինոյի ակնոցներն ու վիրտուալ իրականության սաղավարտները։",
   "screen_small": "Չարլզ Ուիթսթոն, ստերեոսկոպ, Լոնդոնի թագավորական ընկերություն, 1838",
-  "visual": "Two flat cards slide in front of the eyes, one per eye, with a divider between them; each holds the same cube drawn as that eye would see it (its true perspective projection). Above them the cube 'pops out' as a 3D shape between the eyes and the cards. Label 'նկարազարդում'."
+  "visual": "Two flat cards slide in front of the eyes, one per eye, with a divider between them; each holds the same cube drawn as that eye would see it (its true perspective projection). Above them the cube 'pops out' as a 3D shape beyond the cards, farther from the eyes than the cards. Label 'նկարազարդում'."
  },
  {
   "key": "far",

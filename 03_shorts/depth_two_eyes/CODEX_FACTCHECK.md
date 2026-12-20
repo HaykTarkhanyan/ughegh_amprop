@@ -80,3 +80,75 @@ position={[15, 3.5, 4]}
 **Exact fix:** Add `rotation={[0, 0, Math.PI]}` to the cone’s mesh at line 232, retaining its current position. Its apex will then coincide with the declared `tip`.
 
 **Verdict: fix first.** Checked: pupil separation means 6.17 cm/6.40 cm — [ANSUR II original report, archived text, printed p. 150](https://archive.org/download/DTIC_ADA611869/DTIC_ADA611869_djvu.txt); different eye views, distance-dependent convergence, monocular size/occlusion/aerial cues — [NYU vision lecture](https://www.cns.nyu.edu/~msl/courses/0022X/lecturenotes/depth/depth-size.html); Wheatstone/1838 and the connection to 3D cinema and VR — [Royal Society](https://royalsociety.org/blog/2018/08/180-years-of-3d/); binocular advantages for nearby hand movements — [Melmoth et al.](https://openaccess.city.ac.uk/id/eprint/3279/1/Melmothetal_IOVS-08-3229.pdf). Independently recomputed: finger distances 22.8625/8.33125 cm and angles 15.4437°/40.8198°. The direct DTIC report and the cited PMC history page did not open; archived report text and Wheatstone’s original paper supplied the relevant evidence.
+
+# Second pass (2026-12-20, on the corrected version)
+
+Same model and brief, without showing it the first report.
+
+| Finding | Severity | Checked against | Outcome |
+|---|---|---|---|
+| 1: the finger's jump and the "difference" need a reference | medium | geometry: a point you look straight at has zero disparity at any distance | fixed in one line: «Մատը ֆոնի համեմատ ցատկում է» (re-voiced). The longer rewording and the changed eye pictures were not taken: the pictures already show the finger against a striped background |
+| 2: notes still describe the old cards | low | PLAN.md and the beat's `visual` | fixed (notes only, not on screen) |
+| not verified: the two-pens test itself | - | Melmoth tested cylinders, not pen tips | FACTS.md says the evidence is indirect, rating lowered to medium |
+
+## Codex's second report
+
+**depth_two_eyes**
+
+**depth_two_eyes-1 — MEDIUM — «Մոտ = մեծ տարբերություն» պնդմանը պակասում է հայացքի հենակետը։**
+
+**Որտեղ․** `03_shorts/depth_two_eyes/beats.hy.json:18–20`, `brain`՝ «Ուղեղը համեմատում է երկու նկարը և այդ տարբերությունից հաշվում, թե որքան հեռու է մատը», «մոտ = մեծ տարբերություն»։ Նույն բացթողումը կա `angle`-ի «Ձախ աչքի նկարում մատը մի տեղ է, աջինում՝ մի քիչ կողքի» ձևակերպման մեջ՝ նույն ֆայլի 11-րդ տողում։ `03_shorts/render/src/three/DepthTwoEyes.tsx:307–320`-ը մատի դիրքերը հաշվում է ֆիքսված, զուգահեռ հենաուղղությունների նկատմամբ։
+
+**Խնդիրը․** Պատկերային շեղումը կախված է նաև նրանից, թե որտեղ են ուղղված աչքերը։ Եթե երկու աչքով նայում ենք հենց մատի որոշակի կետին, այդ կետի պատկերները հայտնվում են երկու աչքերի ֆիքսման կետերում․ դրա դիսպարիտետը զրո է նաև մոտիկից։ Մատին ուղղված երկու գծերի անկյունը կարող է միաժամանակ մեծանալ։ Առանց այս տարբերակման՝ տեսարանը երկու տարբեր մեծություններ ներկայացնում է որպես նույն «տարբերությունը»։
+
+**Ապացույց․** Դեյվիդ Յանգի համալսարանական նյութը սահմանում է․ “The image of an object at the fixation point is centred for both cameras, and so has zero disparity.” [Stereo geometry for converging cameras](https://homepages.inf.ed.ac.uk/rbf/CVonline/LOCAL_COPIES/YOUNG/vision5.html)։
+
+Կոդի վերահաշվարկը՝ աչքերի միջև 6,2 սմ դեպքում, տալիս է՝
+
+- մատի հեռավորությունը միջբբային հատվածի կենտրոնից՝ 22,8625 սմ և 8,33125 սմ,
+- գծերի անկյունը՝ `2 × atan(3,1 / հեռավորություն)` = **15,4437° և 40,8198°**,
+- հենց մատի կետը ֆիքսելիս այդ կետի դիսպարիտետը՝ **0° երկու դեպքում էլ**։
+
+**Ճշգրիտ ուղղում․**
+
+- `hook.text`-ում «Ստուգիր։»-ից հետո ավելացնել՝ **«Հայացքդ պահիր հեռու մի կետի վրա։»** «Մատը ցատկում է։»-ը փոխարինել՝ **«Մատը ֆոնի նկատմամբ ցատկում է։»**
+- `brain.text`-ի առաջին նախադասությունը փոխարինել՝ **«Ուղեղը համեմատում է երկու աչքերի պատկերներում առարկաների հարաբերական դիրքերը և այդ տարբերությունն օգտագործում է խորությունը գնահատելու համար։»**
+- Վերջին նախադասությունը փոխարինել՝ **«Հայացքդ նույն հեռու կետին պահելով՝ մատդ մոտեցրու քթիդ, և ֆոնի նկատմամբ ցատկը կմեծանա։»**
+- `brain.screen`՝ **«մոտեցնելիս՝ ավելի մեծ ցատկ»**։
+- Երկու պատկերները ֆոնի նույն կետով համեմատելու համար `EyePicture`-ում օգտագործել՝
+
+```tsx
+const angle = (e: V3) =>
+  Math.atan2(e[0], fz - e[2]) - Math.atan2(e[0], 7 - e[2]);
+const bgShift = 0;
+```
+
+Նույն ճշտումները տարածել PLAN-ի կրկնվող խոսքի և FACTS-ի 3–4-րդ պնդումների վրա։
+
+**depth_two_eyes-2 — LOW — Ստերեոսկոպի նկարագրությունները պահանջում են տարբեր ձևեր և խորության հակառակ դասավորություն։**
+
+**Որտեղ․**
+
+- `03_shorts/depth_two_eyes/PLAN.md:61`, `stereo`՝ “the same square slightly shifted … and the cube the brain builds from them”։
+- `03_shorts/depth_two_eyes/beats.hy.json:26`, `stereo.visual`՝ “the cube ‘pops out’ … between the eyes and the cards”։
+- `03_shorts/render/src/three/DepthTwoEyes.tsx:136–148`՝ `CARD_Z = 1.7`, `CUBE_AT = … 3.6`։
+
+**Խնդիրը․** Երկու նույն հարթ քառակուսու ամբողջական կողային տեղաշարժը խորանարդի ստերեոզույգ չէ․ այն չի կոդավորում խորանարդի տարբեր խորություններում գտնվող կողերը։ Բացի այդ, կոդի խորանարդը քարտերից **այն կողմ** է, մինչդեռ նկարի նշումը պահանջում է այն տեղադրել աչքերի ու քարտերի միջև։
+
+**Ապացույց․** Ուիթսթոնի աշխատանքում պահանջվում են “two different projections of the same object”։ [1838 թվականի հոդվածի տեքստը, §4](https://www.stereoscopy.com/library/wheatstone-paper1838.html)։
+
+Կոդում հերթականությունը հետևյալն է՝ աչքեր՝ `z = 0.84`, քարտեր՝ `z = 1.7`, խորանարդի կենտրոն՝ `z = 3.6`։ Պրոյեկցիայի գործակիցը `(1.7 − 0.84)/(3.6 − 0.84) = 0.311594` է․ նկարները կառուցված են քարտերից այն կողմ գտնվող խորանարդի համար։
+
+**Ճշգրիտ ուղղում․** PLAN-ի 61-րդ տողի համապատասխան նկարագրությունը փոխարինել՝
+
+> «Յուրաքանչյուր աչքի առջև՝ նույն խորանարդի տվյալ աչքից ստացվող հեռանկարային պատկերը, մեջտեղում՝ բաժանարար։ Ընկալվող խորանարդը երևում է քարտերից այն կողմ՝ աչքերից ավելի հեռու։»
+
+`stereo.visual`-ում “between the eyes and the cards”-ը փոխարինել “beyond the cards, farther from the eyes than the cards”-ով։
+
+**Could not verify**
+
+- `03_shorts/depth_two_eyes/FACTS.md:40`, `pens`՝ “the pens test is the usual classroom demo”, իսկ խոսքում՝ «Ավելի դժվար է, չէ՞» (`beats.hy.json:41`)։ Մեջբերված [Melmoth և համահեղինակների ամբողջ հոդվածը](https://openaccess.city.ac.uk/id/eprint/3279/1/Melmothetal_IOVS-08-3229.pdf) կարդացվեց․ առաջադրանքները վերաբերում են **“cylindrical objects”** բռնելուն ու բարձրացնելուն։ Հենց երկու գրչի ծայրերը հպելու փորձի ուղղակի հետազոտական հաստատում չգտա՝ հոդվածում, California Academy-ի ուսումնական նյութում և նպատակային որոնմամբ։ FACTS-ի 10-րդ տողի աղբյուրային բացատրությունը փոխարինել՝ **«MEL-ը միջինում հաստատում է երկու աչքով բռնելու առավելությունը։ Երկու գրչի ծայրերը հպելու առաջադրանքն այդ հոդվածում չի փորձարկվել։ Այս օրինակի ապացույցն անուղղակի է։ Վստահություն՝ միջին։»**
+
+Աղբյուրի հասանելիության սահմանափակում՝ FACTS-ում նշված `PMC6802785` էջը CAPTCHA էր վերադարձնում․ նույն հոդվածը բացվեց [հրատարակչի MDPI էջում](https://www.mdpi.com/2411-5150/3/2/26)։
+
+**Վճիռ՝ fix first։** Աղբյուրներով ստուգված պնդումներ՝ աչքերի տարբեր տեսակետերը, ստերեոսկոպը և 1838 թվականը՝ [Ուիթսթոն](https://www.stereoscopy.com/library/wheatstone-paper1838.html)․ ֆոնի նկատմամբ մատի պարալաքսը և մոտեցնելիս դրա աճը՝ [California Academy of Sciences](https://www.calacademy.org/sites/default/files/assets/docs/pdf/lesson_plan_two_eyes_ngss_final.pdf)․ միջբբային միջինները՝ [ANSUR II, տպագիր էջ 150](https://tools.openlab.psu.edu/publicData/ANSURII-TR15-007.pdf)՝ [CSV պատճեններից](https://github.com/Amin1617/ANSUR_II) վերահաշվարկված 61,70765 մմ՝ 1986 կնոջ, և 64,01556 մմ՝ 4082 տղամարդու համար, որոնք կլորացվում են 6,2 և 6,4 սմ․ չափը, ծածկումը, մշուշը և մի աչքով խորության ընկալումը՝ [Webvision](https://www.ncbi.nlm.nih.gov/books/NBK11512/?report=reader)․ մոտիկ առարկաներ բռնելու միջին ճշգրտության առավելությունը՝ [Melmoth և համահեղինակներ](https://openaccess.city.ac.uk/id/eprint/3279/1/Melmothetal_IOVS-08-3229.pdf)․ յուրաքանչյուր աչքին առանձին պատկեր տալը՝ [կինո՝ Sony](https://pro.sony/en_GB/pdf/products/3d-movie-projection/lkrl-a002-pack), [VR՝ OpenXR §8.1](https://registry.khronos.org/OpenXR/specs/1.1-khr/html/xrspec.html#view_configurations)․ Արարատի երկու գագաթներն ու հյուսիսից դիտելիս Փոքր Արարատի ձախ դիրքը՝ [NASA](https://science.nasa.gov/photojournal/mount-ararat-turkey-perspective-with-landsat-image-overlay/)։ Կոդից վերահաշվարկված գրչերի շեղումը՝ 3,4875 սմ։

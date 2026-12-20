@@ -21,9 +21,9 @@ the hands work.
 
 <!-- script:start -->
 
-8 beats, 1,233 characters (1,235 with numbers spelled out): ~85 s of speech, ~1:30 with pauses and the end tail, 3 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+8 beats, 1,246 characters (1,248 with numbers spelled out): ~86 s of speech, ~1:31 with pauses and the end tail, 3 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Քո երկու աչքերը երկու տարբեր նկար են տեսնում։ Ստուգիր։ Մատդ պահիր դեմքիդ առաջ, փակիր մի աչքդ, հետո՝ մյուսը։ Մատը ցատկում է։ *[pause 2 s]*
+**1. hook.** Քո երկու աչքերը երկու տարբեր նկար են տեսնում։ Ստուգիր։ Մատդ պահիր դեմքիդ առաջ, փակիր մի աչքդ, հետո՝ մյուսը։ Մատը ֆոնի համեմատ ցատկում է։ *[pause 2 s]*
 
 **2. angle.** Աչքերդ իրարից մոտ 6 սանտիմետր հեռու են, և ամեն մեկն աշխարհին նայում է մի փոքր այլ տեղից։ Ձախ աչքի նկարում մատը մի տեղ է, աջինում՝ մի քիչ կողքի։
 
@@ -41,7 +41,7 @@ the hands work.
 
 <!-- script:end -->
 
-Armenian lint: not run in this session (the lint script lives on Hayk's laptop). Checked by hand for `-ն` before a
+Armenian lint: run on 2026-12-20, 0 errors. Also checked by hand for `-ն` before a
 vowel, Armenian punctuation (« », ։, ՝, ՞ on the stressed vowel), digits for numbers and no Latin in the voice.
 
 ## Animation plan (three.js)
@@ -58,12 +58,12 @@ One scene, `render/src/three/DepthTwoEyes.tsx`; the camera moves between shots. 
 - **brain**: the right-eye picture shows both fingers at once (`տարբերություն`). On «անկյուն» an arc appears at the
   finger with the true angle in degrees and the distance in cm; on «մոտեցրու» the finger comes in and the angle grows
   from about 15° to about 41°.
-- **stereo**: from behind the head: one card per eye with the same square slightly shifted, a divider, and the cube the
-  brain builds from them.
+- **stereo**: from behind the head: one card per eye, each with the same cube as that eye would see it (its true perspective
+  projection), a divider, and the cube the brain builds from them, beyond the cards.
 - **far**: from behind the head toward a two-peaked mountain; the lines are almost parallel, `անկյուն ≈ 0°`; cue tags
   `չափ`, `ծածկում`, `մշուշ`; a near and a far tree of the same size.
 - **one_eye**: side view; one eye closed, one line to the mug on a table; then both eyes and a soft near-zone glow.
-- **pens**: same side view. One eye: the top pen comes down 3.5 cm in front of the bottom one (`վրիպում`). On «Հիմա»
+- **pens**: same side view. One eye: the top pen comes down 3.5 cm in front of the bottom one (`օրինակ՝ վրիպում`). On «Հիմա»
   both eyes open and the tips meet (`դիպավ`).
 - **takeaway**: back to the first shot; the word `խորություն` rises and fades before the end card.
 

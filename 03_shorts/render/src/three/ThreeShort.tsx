@@ -57,8 +57,8 @@ export const SourceCard: React.FC<{ text: string; on: number; y?: number }> = ({
     </div>
   );
 
-// a title shrinks to fit one line (about 26 characters at 54 px), never under 40 px
-const titleSize = (text: string) => Math.max(40, Math.min(54, (54 * 26) / Math.max(1, text.length)));
+// a title shrinks to fit inside its 800 px brush on one line (a letter is up to 0.68 of the size wide), never under 34 px
+const titleSize = (text: string) => Math.max(34, Math.min(54, 1120 / Math.max(1, text.length)));
 
 // each beat's screen text as a title (y 190) and its source as a card under it; frame 0 shows the first beat's title
 // (the thumbnail)
