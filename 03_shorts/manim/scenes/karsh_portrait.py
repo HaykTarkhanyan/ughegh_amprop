@@ -1,25 +1,26 @@
 """Karsh portrait Short (03_shorts/karsh_portrait): how Yousuf Karsh, an Armenian photographer, got the 1941 Churchill
 portrait by taking the cigar out of Churchill's mouth, who Karsh was, and why the famous Che Guevara photo is not his.
 
-Frame 0: the title over a studio set: a stout man in a bow tie with a cigar (a drawn nod, tagged «նկարազարդում»,
-never the photograph) and a big wooden studio camera. hook: a hand takes the cigar. ottawa: date card, a clock tower
-and a two-minute stopwatch. cigar: the set again, «Ներեցեք, պարոն» and the hand takes the cigar, slowly. click: the
-frown, the flash, the bust becomes a black and white print. lion: a mane around the print, then the print on a
-magazine (1945). who / canada: a schematic map: Mardin, Aleppo, a ship to Canada, Boston (John Garo). famous: a wall
-of frames and a counter to 15 312, three name plates. che: a T-shirt with a beret-and-star pictogram; «Կարշ» is
-crossed out, Alberto Korda named. cuba: a schematic Cuba, Karsh's two Cuban sittings. close: the print and the cigar
-side by side, the closing line; then back to frame 0 for the loop.
+Frame 0: the title over the real 1941 portrait. hook: a drawn cigar pops up beside the portrait and a hand takes it.
+ottawa: date card, a clock tower and a two-minute stopwatch. cigar: a drawn studio (tagged «նկարազարդում»),
+«Ներեցեք, պարոն» and the hand takes the cigar. click: the frown, the flash, and the real portrait. lion: a mane around
+the portrait, then the Life cover of 21.05.1945. who: Karsh's own photo, then a schematic map: Mardin, Aleppo.
+canada: a ship to Canada, Boston and John Garo's photo. famous: a counter to 15 312 and his Einstein, Hemingway and
+Castro portraits. che: Korda's photo; «Կարշ» crossed out, Alberto Korda named. cuba: the 1957 Hemingway and 1971
+Castro portraits. close: the portrait and the cigar side by side; then back to frame 0 for the loop.
 
 Timed from karsh_portrait/build/timeline.json (DECISIONS #42, #44, #53). Facts and numbers: karsh_portrait/FACTS.md
-and PLAN.md. No Karsh or Korda photograph is used anywhere (copyright); every picture is drawn here.
+and PLAN.md. Photographs (Hayk, 2026-12-20: "please actually get images from the internet ... I will handle" the
+rights): the image files are NOT in git (the repo is public). They are read from $KARSH_ASSETS, by default
+/mnt/project-files/ughegh_shorts_drafts/assets/karsh/; each file's source is in karsh_portrait/IMAGES.md. A missing
+file renders as a grey card with its name.
 
-Hayk, 2026-12-20: keep key text and drawings off the right edge (a platform sidebar sits there): below the title zone
+Hayk, 2026-12-20: keep key text and pictures off the right edge (a platform sidebar sits there): below the title zone
 everything stays inside x 70-930 (pictures centred on x 500); sources as src_pill cards; captions a bit lower
 (overlay.CAP_TOP = 1270 for this scene only, as in spotify_shuffle; the shared default stays 1210).
 
-Colours (one meaning each): teal = Karsh (his sleeve, his pins and route, his sittings); pink = the mix-up (the cross
-over «Կարշ» on the Che shirt) and the cigar's ember; yellow = the highlighter, the lion's mane and name plates; mint =
-land on the maps and title brushes; greys = the black and white print.
+Colours (one meaning each): teal = Karsh (his sleeve, his pins and route); pink = the mix-up (the cross over «Կարշ»)
+and the cigar's ember; yellow = the lion's mane and name plates; mint = land on the map.
 
 Render from 03_shorts/manim/ (one core), always through lock.py:
   SHORTS_FPS=15 SHORTS_AUDIO=0 python lock.py karsh_portrait-try -- uv run manim --disable_caching -o karsh_portrait_try scenes/karsh_portrait.py KarshPortrait
@@ -27,6 +28,7 @@ Render from 03_shorts/manim/ (one core), always through lock.py:
 The preview is the review draft as it is (captions, end card and sound included): uv run python publish.py karsh_portrait --preview
 Scaffolded by new_scene.py on 2026-12-20.
 """
+import os
 import sys
 from pathlib import Path
 
@@ -66,8 +68,9 @@ SRC_CHE = "Wikipedia, Guerrillero Heroico"
 W_KARSH, W_KORDA = "Կարշ", "Ալբերտո Կորդա · Հավանա, 1960"
 W_CUBA = "Կարշը Կուբայում · 1957, 1971"
 SRC_CUBA = "karsh.org"
-W_HAVANA, W_1957, W_1971 = "Հավանա", "1957 · Հեմինգուեյ", "1971 · Կաստրո"
+W_1957, W_1971 = "1957 · Հեմինգուեյ", "1971 · Կաստրո"
 W_CLOSE1, W_CLOSE2 = "Չերչիլի դեպքում՝", "մեկ սիգար"
+W_CRED = "Յուսուֆ Կարշ · 1941"
 W_ILLU, W_SCHEME = "նկարազարդում", "սխեմա"
 
 # ---------------------------------------------------------------- colours of this video (all mixed from paper.py)
@@ -81,23 +84,53 @@ TIE = mix(INK, PANEL, 0.45)
 CX = 500  # centre of the pictures: the right 150 px stay free for the platforms' sidebar
 UPRIGHT = np.array([1.0, 1.0, 0.0])  # the arm comes from and goes back to the upper right
 
+# ---------------------------------------------------------------- the photographs (files outside git, see IMAGES.md)
+ASSETS = Path(os.environ.get("KARSH_ASSETS", "/mnt/project-files/ughegh_shorts_drafts/assets/karsh"))
+BOX0 = (241, 420, 759, 1080)  # the 1941 portrait on frame 0 and after the flash
+BOX_LIFE = (300, 490, 700, 1030)
+BOX_KARSH = (230, 470, 770, 1010)
+BOX_GARO = (590, 440, 900, 876)
+BOX_CHE = (280, 430, 720, 990)
+BOXES_3 = [(90, 560, 350, 890), (370, 560, 630, 890), (650, 560, 910, 890)]  # famous: three portraits in a row
+BOXES_2 = [(90, 450, 470, 930), (530, 450, 910, 930)]  # cuba: 1957 and 1971
+BOX_CLOSE = (190, 570, 550, 1030)
+FOCUS = {"castro_1971": (0.42, 0.5), "einstein_1948": (0.5, 0.42), "hemingway_1957": (0.5, 0.45)}
 
-def lum_grey(c) -> ManimColor:
-    """The grey of a colour (a black and white print)."""
-    r, g, b = ManimColor(c).to_rgb()
-    y = 0.299 * r + 0.587 * g + 0.114 * b
-    return ManimColor.from_rgb((y, y, y))
+
+def photo(name: str, box: tuple, z: float = 2, line_px: float = 8) -> Group:
+    """A photograph cropped to fill box (x0, y0, x1, y1, Remotion px) with an ink frame: Group(picture, frame).
+    The crop keeps FOCUS[name] (fractions of the image) in view."""
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    c = P((x0 + x1) / 2, (y0 + y1) / 2)
+    f = ASSETS / f"{name}.png"
+    if f.exists():
+        from PIL import Image
+        im = Image.open(f).convert("RGB")
+        fx, fy = FOCUS.get(name, (0.5, 0.5))
+        if im.width / im.height > w / h:
+            cw = round(im.height * w / h)
+            left = int(np.clip(fx * im.width - cw / 2, 0, im.width - cw))
+            im = im.crop((left, 0, left + cw, im.height))
+        else:
+            ch = round(im.width * h / w)
+            top = int(np.clip(fy * im.height - ch / 2, 0, im.height - ch))
+            im = im.crop((0, top, im.width, top + ch))
+        pic = ImageMobject(np.array(im))
+        pic.stretch_to_fit_width(px(w)).stretch_to_fit_height(px(h)).move_to(c)
+    else:  # no file here (it is kept out of git): a grey card with the file's name
+        pic = VGroup(rrect(x0, y0, x1, y1, mix(FAINT, PANEL, 0.5), None, radius_px=0),
+                     lab(name, size=26, color=DIM).move_to(c))
+    pic.set_z_index(z)
+    pic.no_boil = True
+    fr = Rectangle(width=px(w), height=px(h), stroke_color=INK, stroke_width=sw(line_px), fill_opacity=0)
+    fr.move_to(c).set_z_index(z + 1)
+    return Group(pic, fr)
 
 
-def to_grey(m: Mobject) -> Mobject:
-    """Turn every fill and outline of a drawing to its grey (in place)."""
-    for s in m.get_family():
-        if isinstance(s, VMobject) and s.has_points():
-            if s.get_fill_opacity() > 0:
-                s.set_fill(lum_grey(s.get_fill_color()))
-            if s.get_stroke_width() > 0:
-                s.set_stroke(lum_grey(s.get_stroke_color()))
-    return m
+def slot(box: tuple) -> VGroup:
+    """An empty frame where a photograph will come."""
+    return rrect(*box, mix(FAINT, PANEL, 0.75), INK, line_px=6, radius_px=0).set_z_index(1)
 
 
 def smooth_closed(points: list, fill, line=INK, line_px: float = LINE_W) -> VMobject:
@@ -241,41 +274,13 @@ def waves(x0: float, x1: float, ys: list) -> VGroup:
     return out
 
 
-def frame_cell(x: float, y: float, w: float = 140, h: float = 160) -> VGroup:
-    """An empty portrait frame with a generic grey sitter (no face)."""
-    frame = rrect(x - w / 2, y - h / 2, x + w / 2, y + h / 2, PANEL, INK, line_px=5, radius_px=6)
-    shoulders = poly([(x - 46, y + h / 2 - 12), (x - 40, y + 26), (x, y + 14), (x + 40, y + 26),
-                      (x + 46, y + h / 2 - 12)], mix(FAINT, PANEL, 0.1), None, radius_px=10)
-    head = dot(26, mix(FAINT, PANEL, 0.1)).move_to(P(x, y - 18))
-    return VGroup(frame, shoulders, head)
-
-
-def tshirt(cx: float = CX, top: float = 470) -> VGroup:
-    pts = [(-200, 80), (-100, 15), (-60, 15), (-30, 40), (30, 40), (60, 15), (100, 15), (200, 80), (160, 170),
-           (110, 145), (110, 470), (-110, 470), (-110, 145), (-160, 170)]
-    body = poly([(cx + x, top + y) for x, y in pts], PANEL, INK, radius_px=14)
-    collar = curve([(cx - 30, top + 40), (cx, top + 62), (cx + 30, top + 40)], INK, 5)
-    # the pictogram: a beret with a star over long hair (a symbol, not the photograph)
-    beret = smooth_closed([(cx - 92, top + 222), (cx - 70, top + 170), (cx - 10, top + 150), (cx + 60, top + 160),
-                           (cx + 98, top + 196), (cx + 84, top + 226), (cx, top + 236)], INK, INK, 4)
-    star = Star(5, outer_radius=px(20), inner_radius=px(8.5), fill_color=YELLOW, fill_opacity=1, stroke_color=INK,
-                stroke_width=sw(3)).move_to(P(cx + 18, top + 196))
-    hair = VGroup(*[curve([(cx + dx, top + 232), (cx + dx + sx, top + 270), (cx + dx + 2 * sx, top + 300)], INK, 8)
-                    for dx, sx in ((-80, -8), (-56, -4), (60, 6), (82, 10))])
-    face = curve([(cx - 40, top + 245), (cx - 34, top + 300), (cx, top + 330), (cx + 34, top + 300),
-                  (cx + 40, top + 245)], INK, 5)
-    return VGroup(body, collar, hair, face, beret, star)
-
-
-def print_of(sit: Sitter) -> VGroup:
-    """The sitter as a black and white print in a frame: VGroup(frame, mat, sitter, clip under the frame)."""
-    to_grey(sit)
-    sit.set_z_index(2)
-    fr = rrect(370, 540, 870, 1110, mix(FAINT, PANEL, 0.55), INK, line_px=10, radius_px=6).set_z_index(1)
-    mat = rrect(395, 565, 845, 1085, mix(INK, PANEL, 0.88), None, radius_px=2).set_z_index(1)
-    clip = rrect(370, 1084, 870, 1110, mix(FAINT, PANEL, 0.55), INK, line_px=10, radius_px=6).set_z_index(3)  # the frame's
-    # bottom bar again, over the shoulders that reach below the mat
-    return VGroup(fr, mat, sit, clip)
+def loose_cigar(center: tuple, k: float = 1.3) -> tuple:
+    """The sitter's cigar alone, centred on `center` (Remotion px), k times bigger: (VGroup, ember tip in px)."""
+    s = Sitter(620, 720)
+    c0, c1 = np.array((648.0, 810.0)), np.array(s.cigar_tip, dtype=float)  # the rod's two ends in that sitter
+    cig = s.cigar.copy().scale(k).move_to(P(*center))
+    tip = np.array(center, dtype=float) + k * (c1 - (c0 + c1) / 2)
+    return cig, tip
 
 
 # ---------------------------------------------------------------- the scene
@@ -319,43 +324,54 @@ class KarshPortrait(KitScene):
             if m is not None:
                 self.add(m)
 
+    def frame0(self):
+        """The title over the 1941 portrait (the first and the last frame)."""
+        self.photo0 = photo("churchill_roaring_lion", BOX0)
+        self.add(self.photo0)
+        self.set_head_now(two_lines(W_HOOK1, W_HOOK2, 72, 72, y1=210, y2=296))
+
     def studio(self) -> tuple:
         return Sitter(620, 720), studio_camera(215, 800), tag(W_ILLU).move_to(P(520, 1150))  # left of the end card
 
-    def take_cigar(self, t_in: float, t_out: float, run_in: float, run_out: float):
-        """The arm comes in from the upper right, pinches the cigar and takes it away."""
-        s = self.sit
-        arm = reaching_arm(s.cigar_tip)
+    def take_away(self, tip: np.ndarray, things: list, t_in: float, t_out: float, run_in: float, run_out: float):
+        """The arm comes in from the upper right, pinches at `tip` (px) and takes `things` away with it."""
+        arm = reaching_arm(tip)
         off = UPRIGHT * px(330)
         arm.shift(off)
         self.add(arm)
         self.play_at(t_in, arm.animate.shift(-off), run_time=run_in, what="arm in",
                      rate_func=rate_functions.ease_out_sine)
-        self.play_at(t_out, VGroup(arm, s.cigar, s.smoke).animate.shift(UPRIGHT * px(380)), run_time=run_out,
+        self.play_at(t_out, VGroup(arm, *things).animate.shift(UPRIGHT * px(380)), run_time=run_out,
                      sfx="swish", rate_func=rate_functions.ease_in_sine, what="cigar out")
-        s.remove(s.cigar, s.smoke)
-        self.drop(arm, s.cigar, s.smoke)
+        self.drop(arm, *things)
 
-    # ---- 1. hook: the studio, the hand takes the cigar
+    def take_cigar(self, t_in: float, t_out: float, run_in: float, run_out: float):
+        s = self.sit
+        self.take_away(s.cigar_tip, [s.cigar, s.smoke], t_in, t_out, run_in, run_out)
+        s.remove(s.cigar, s.smoke)
+
+    # ---- 1. hook: the portrait; a cigar beside it, the hand takes it
     def hook(self):
         T = self.T
-        self.sit, self.cam, self.tag_m = self.studio()
-        self.head_m = two_lines(W_HOOK1, W_HOOK2, 72, 72, y1=210, y2=296)
-        self.add(self.cam, self.sit, self.tag_m, self.head_m)
+        self.frame0()
         self.wait(1 / config.frame_rate)
-        self.play(self.sit.smoke.animate(rate_func=there_and_back).shift(UP * px(14)), run_time=1.6)
+        self.play(self.photo0.animate.scale(1.04), run_time=3.4, rate_func=rate_functions.ease_in_out_sine)
+        cig, tip = loose_cigar((690, 480))
+        cig.set_z_index(6)
+        t = T.word("hook", "սիգարը")
+        self.play_at(t - 0.35, FadeIn(cig, scale=0.5), run_time=0.3, rate_func=rate_functions.ease_out_back)
         t = T.word("hook", "հանեց")
-        self.take_cigar(t - 0.5, t + 0.05, 0.5, 0.55)
-        self.hay = chip(W_HAY, TEAL, PANEL, size=44).move_to(P(215, 590))
-        self.play_at(T.word("hook", "հայ"), FadeIn(self.hay, shift=UP * px(12)), pop(self.cam, 1.05), run_time=0.45,
-                     sfx="ding")
+        self.take_away(tip, [cig], t - 0.45, t + 0.05, 0.45, 0.55)
+        self.hay = chip(W_HAY, TEAL, PANEL, size=44).rotate(-0.05).move_to(P(215, 990))
+        self.play_at(T.word("hook", "հայ"), FadeIn(self.hay, shift=UP * px(12)), pop(self.photo0, 1.03),
+                     run_time=0.45, sfx="ding")
 
     # ---- 2. ottawa: the date, the tower, two minutes
     def ottawa(self):
         T = self.T
 
         def swap():
-            self.drop(self.sit, self.cam, self.tag_m, self.hay)
+            self.drop(self.photo0, self.hay)
             self.tower = clock_tower(270, 1150)
             self.add(self.tower)
             self.set_head_now(self.headline(W_DATE, 66), SRC_OTTAWA)
@@ -372,7 +388,7 @@ class KarshPortrait(KitScene):
                      run_time=0.9, rate_func=rate_functions.linear)
         self.ott = VGroup(self.tower, w, two)
 
-    # ---- 3. cigar: back in the studio, «Ներեցեք, պարոն», the hand takes the cigar
+    # ---- 3. cigar: a drawn studio, «Ներեցեք, պարոն», the hand takes the cigar
     def cigar(self):
         T = self.T
 
@@ -391,7 +407,7 @@ class KarshPortrait(KitScene):
         t = T.word("cigar", "հանեց")
         self.take_cigar(t - 0.75, t, 0.6, 0.8)
 
-    # ---- 4. click: the frown, the flash, the print
+    # ---- 4. click: the frown, the flash, the real portrait
     def click(self):
         T = self.T
         s = self.sit
@@ -406,19 +422,19 @@ class KarshPortrait(KitScene):
                               self.cam.lens_at + rotate_vector(RIGHT, a) * px(90), stroke_color=YELLOW,
                               stroke_width=sw(9)) for a in np.linspace(-1.0, 1.0, 5)]).set_z_index(9)
         self.play_at(T.word("click", "սեղմեց"), FadeIn(flash), FadeIn(burst), run_time=0.1, sfx="click")
-        # behind the flash: the bust becomes a print in a frame; the camera goes
-        s.remove(s.brows, s.mouth)
-        self.print_ = print_of(s)
-        self.drop(self.cam, burst, self.tag_m)
-        self.add(self.print_)
+        # behind the flash: the drawing goes, the photograph comes
+        self.main = photo("churchill_roaring_lion", BOX0)
+        self.drop(s, self.cam, burst, self.tag_m)
+        self.add(self.main)
         self.play(FadeOut(flash), run_time=0.45)
         self.drop(flash)
-        self.play(self.print_.animate.shift(LEFT * px(120)), run_time=0.7, rate_func=rate_functions.ease_in_out_sine)
+        self.play(self.main.animate.scale(0.82).move_to(P(CX, 760)), run_time=0.7,
+                  rate_func=rate_functions.ease_in_out_sine)
 
-    # ---- 5. lion: a mane around the print, the magazine
+    # ---- 5. lion: a mane around the portrait, the Life cover
     def lion(self):
         T = self.T
-        c = self.print_[0].get_center()
+        c = self.main.get_center()
         n = 26
         pts = [c + rotate_vector(UP, TAU * i / (2 * n)) * px(330 if i % 2 == 0 else 280) * np.array([1.0, 1.04, 1])
                for i in range(2 * n)]
@@ -427,22 +443,16 @@ class KarshPortrait(KitScene):
         self.play_at(T.word("lion", "մռնչացող"), GrowFromCenter(mane), run_time=0.6, sfx="chime",
                      rate_func=rate_functions.ease_out_back)
         self.set_head(T.word("lion", "Մռնչացող") - 0.2, self.headline(W_LION, 66), SRC_LION, "lion title")
-        # 1945: the print goes onto a magazine cover
-        mag = rrect(CX - 230, 460, CX + 230, 1130, PANEL, INK, line_px=7, radius_px=8)
-        band = rrect(CX - 230, 460, CX + 230, 560, INK, None, radius_px=8)
-        mname = lab(W_MAG, size=56, color=PANEL, weight=900).move_to(P(CX, 510))
-        mdate = lab(W_MAG_DATE, size=32, color=DIM, weight=750).move_to(P(CX, 1095))
-        magazine = VGroup(mag, band, mname, mdate)
-        mag.set_z_index(0)
-        band.set_z_index(4)
-        self.play_at(T.word("lion", "1945"), FadeOut(mane, scale=1.1), FadeOut(self.print_[3]), run_time=0.35)
-        self.drop(mane, self.print_[3])
-        body = VGroup(self.print_[0], self.print_[1], self.print_[2])
-        self.play(FadeIn(magazine, shift=UP * px(30)), body.animate.scale(0.8).move_to(P(CX, 818)), run_time=0.7,
-                  rate_func=rate_functions.ease_in_out_sine)
-        self.magazine = VGroup(magazine, body)
+        # 1945: the Life cover with the same portrait
+        cover = photo("life_1945_cover", BOX_LIFE)
+        self.play_at(T.word("lion", "1945"), FadeOut(mane, scale=1.1), FadeOut(self.main),
+                     FadeIn(cover, shift=UP * px(30)), run_time=0.6)
+        self.drop(mane, self.main)
+        md = chip(f"{W_MAG} · {W_MAG_DATE}", PANEL, INK, size=32).move_to(P(CX, 1078))
+        self.play_at(T.word("lion", "Լայֆ"), FadeIn(md, shift=UP * px(10)), run_time=0.35)
+        self.magazine = Group(cover, md)
 
-    # ---- 6. who: the map, Mardin, 1915, Aleppo
+    # ---- 6. who: Karsh himself, then the map: Mardin, 1915, Aleppo
     def world(self) -> VGroup:
         """The schematic map: North America on the left, the ocean, the Middle East on the right."""
         sea = rrect(70, 420, 930, 1170, SEA, None, radius_px=30)
@@ -457,13 +467,17 @@ class KarshPortrait(KitScene):
         T = self.T
 
         def swap():
-            self.drop(self.magazine, self.print_)
-            self.map_ = self.world()
-            self.add(self.map_)
+            self.drop(self.magazine)
+            self.karsh = photo("karsh_1958", BOX_KARSH)
+            self.add(self.karsh)
             self.set_head_now(None, SRC_WHO)
 
         self.cut(T.start("who"), swap, zoom=0.6, settle=0.88)
         self.set_head(T.word("who", "Յուսուֆ"), self.headline(W_WHO, 64), SRC_WHO, "name")
+        self.map_ = self.world()
+        self.play_at(T.word("who", "ծնվել"), FadeOut(self.karsh, scale=0.9), FadeIn(self.map_), run_time=0.5,
+                     what="to the map")
+        self.drop(self.karsh)
         m_at, a_at = (845, 760), (745, 870)
         p1 = pin(m_at)
         l1 = lab(W_MARDIN, size=36, weight=850).move_to(P(m_at[0] - 10, m_at[1] + 34))
@@ -479,7 +493,7 @@ class KarshPortrait(KitScene):
         self.who_1915 = g
         self.aleppo = a_at
 
-    # ---- 7. canada: the ship, the uncle, Boston and John Garo
+    # ---- 7. canada: the ship, the uncle, Boston and John Garo's photo
     def canada(self):
         T = self.T
         a = self.aleppo
@@ -504,24 +518,23 @@ class KarshPortrait(KitScene):
         l4 = lab(W_BOSTON, size=36, weight=850).move_to(P(b_at[0] + 10, b_at[1] + 34))
         self.play_at(T.word("canada", "Բոստոնում"), Create(hop), run_time=0.5)
         self.play(FadeIn(p4, shift=DOWN * px(30)), FadeIn(l4), run_time=0.35)
-        garo = chip(W_GARO, PANEL, INK, size=34, line=TEAL).move_to(P(330, 945))
-        self.play_at(T.word("canada", "Ջոն"), FadeIn(garo, shift=UP * px(10)), run_time=0.4)
-        self.canada_parts = VGroup(path, p3, l3, unc, hop, p4, l4, garo)
+        garo = photo("john_garo", BOX_GARO, z=15)
+        self.play_at(T.word("canada", "դիմանկարիչի"), FadeIn(garo, shift=UP * px(20)), run_time=0.45)
+        plate = chip(W_GARO, YELLOW, INK, size=34).move_to(P((BOX_GARO[0] + BOX_GARO[2]) / 2, 915))
+        self.play_at(T.word("canada", "Ջոն"), FadeIn(plate, shift=UP * px(10)), run_time=0.4)
+        self.canada_parts = Group(path, p3, l3, unc, hop, p4, l4, garo, plate)
 
-    # ---- 8. famous: the wall of frames and the counter
+    # ---- 8. famous: the counter and three of his portraits
     def famous(self):
         T = self.T
 
         def swap():
             self.drop(self.map_, self.who_parts, self.canada_parts)
             self.set_head_now(None, SRC_FAMOUS)
+            self.slots = VGroup(*[slot(b) for b in BOXES_3])
+            self.add(self.slots)
 
         self.cut(T.start("famous"), swap, zoom=1.5)
-        cols, rows, w, h, gap = 5, 3, 140, 160, 22
-        x0 = CX - (cols * w + (cols - 1) * gap) / 2 + w / 2
-        cells = [frame_cell(x0 + c * (w + gap), 600 + r * (h + gap)) for r in range(rows) for c in range(cols)]
-        wall = VGroup(*cells)
-        self.play(LaggedStart(*[FadeIn(c, scale=0.85) for c in cells], lag_ratio=0.1), run_time=0.7)
         word = lab(W_FAMOUS, size=44, weight=850).move_to(P(CX, 495))
 
         def num(v: int) -> VGroup:
@@ -530,100 +543,82 @@ class KarshPortrait(KitScene):
         self.at(T.word("famous", "15"), "count")
         counter = self.count_to(num, 0, 15312, P(CX, 420), run_time=1.4)
         self.play(FadeIn(word), run_time=0.3)
-        picks = [(0, 0), (1, 2), (2, 4)]
-        for (r, c), name, wd in zip(picks, W_NAMES, ("Էյնշտեյնը", "Հեմինգուեյը", "Կաստրոն")):
-            cell = cells[r * cols + c]
-            ring = cell[0].copy().set_stroke(TEAL, width=sw(10)).set_fill(opacity=0).set_z_index(4)
+        shown = Group()
+        for box, name, file, wd in zip(BOXES_3, W_NAMES, ("einstein_1948", "hemingway_1957", "castro_1971"),
+                                       ("Էյնշտեյնը", "Հեմինգուեյը", "Կաստրոն")):
+            pic = photo(file, box)
             plate = chip(name, YELLOW, INK, size=30, pad=(14, 8), radius=14).move_to(
-                cell.get_bottom() + DOWN * px(6)).set_z_index(Z_TEXT)
-            right = P(930, 0)[0]
-            if plate.get_right()[0] > right:
-                plate.shift(LEFT * (plate.get_right()[0] - right))
-            left = P(70, 0)[0]
-            if plate.get_left()[0] < left:
-                plate.shift(RIGHT * (left - plate.get_left()[0]))
-            self.play_at(T.word("famous", wd), Create(ring), FadeIn(plate, shift=UP * px(8)), run_time=0.4)
-            wall.add(ring, plate)
-        self.fam = VGroup(wall, word, counter)
+                P((box[0] + box[2]) / 2, box[3] + 32))
+            self.play_at(T.word("famous", wd), FadeIn(pic, scale=0.9), FadeIn(plate, shift=UP * px(8)), run_time=0.4)
+            shown.add(pic, plate)
+        self.fam = Group(self.slots, shown, word, counter)
 
-    # ---- 9. che: the shirt, «Կարշ» crossed out, Korda named
+    # ---- 9. che: Korda's photo, «Կարշ» crossed out, Korda named
     def che(self):
         T = self.T
 
         def swap():
             self.drop(self.fam)
             self.set_head_now(None, SRC_CHE)
-            self.shirt = tshirt(CX, 450)
-            self.add(self.shirt)
+            self.che_photo = photo("che_korda", BOX_CHE)
+            self.add(self.che_photo)
 
         self.cut(T.start("che"), swap, zoom=1.4)
-        tg = tag(W_ILLU).move_to(P(780, 1150))
-        k = chip(W_KARSH, PANEL, INK, size=44, line=TEAL).move_to(P(CX, 1020))
-        self.play_at(T.word("che", "շապիկների"), FadeIn(tg), FadeIn(k, shift=UP * px(10)), run_time=0.4)
+        k = chip(W_KARSH, PANEL, INK, size=44, line=TEAL).move_to(P(CX, 1045))
+        self.play_at(T.word("che", "շապիկների"), FadeIn(k, shift=UP * px(10)), run_time=0.4)
         x = cross_mark(90, PINK, 14).move_to(k).set_z_index(Z_TEXT + 2)
         self.play_at(T.word("che", "Կարշինը"), Create(x), run_time=0.4, sfx="thud")
-        ko = chip(W_KORDA, YELLOW, INK, size=40).move_to(P(CX, 1020))
+        ko = chip(W_KORDA, YELLOW, INK, size=40).move_to(P(CX, 1045))
         self.set_head(T.word("che", "Ալբերտո") - 0.3, self.headline(W_CHE, 64), SRC_CHE, "korda title")
         self.play_at(T.word("che", "Կորդան"), FadeOut(VGroup(k, x), shift=DOWN * px(20)),
                      FadeIn(ko, shift=UP * px(20)), run_time=0.5, sfx="ding")
         self.drop(k, x)
-        self.che_parts = VGroup(self.shirt, tg, ko)
+        self.che_parts = Group(self.che_photo, ko)
 
-    # ---- 10. cuba: Karsh in Cuba, 1957 and 1971
+    # ---- 10. cuba: Karsh's own Cuban portraits, 1957 and 1971
     def cuba(self):
         T = self.T
 
         def swap():
             self.drop(self.che_parts)
             self.set_head_now(None, SRC_CUBA)
-            sea = rrect(70, 560, 930, 1130, SEA, None, radius_px=30)
-            isl = smooth_closed([(110, 770), (250, 720), (420, 730), (600, 790), (760, 860), (880, 900), (860, 935),
-                                 (700, 915), (520, 860), (330, 820), (160, 815)], LAND, INK, 5)
-            self.cuba_map = VGroup(sea, isl, waves(140, 900, [640, 1050]), tag(W_SCHEME).move_to(P(150, 1095)))
-            self.add(self.cuba_map)
+            self.slots = VGroup(*[slot(b) for b in BOXES_2])
+            self.add(self.slots)
 
         self.cut(T.start("cuba"), swap, zoom=0.7, settle=0.9, sfx=None)
         self.set_head(T.word("cuba", "Կարշն"), self.headline(W_CUBA, 60), SRC_CUBA, "cuba title")
-        h_at = (300, 735)
-        p = pin(h_at)
-        l = lab(W_HAVANA, size=36, weight=850).move_to(P(h_at[0], h_at[1] + 40))
-        self.play_at(T.word("cuba", "Կուբայում"), FadeIn(p, shift=DOWN * px(30)), FadeIn(l), run_time=0.4)
-        c1 = chip(W_1957, PANEL, INK, size=36, line=TEAL).move_to(P(330, 500))
-        c2 = chip(W_1971, PANEL, INK, size=36, line=TEAL).move_to(P(520, 1020))
-        ln1 = Line(P(300, 535), P(300, 680), stroke_color=TEAL, stroke_width=sw(5)).set_z_index(5)
-        ln2 = Line(P(320, 760), P(470, 990), stroke_color=TEAL, stroke_width=sw(5)).set_z_index(5)
-        self.play_at(T.word("cuba", "1957"), FadeIn(c1, shift=DOWN * px(10)), Create(ln1), run_time=0.45)
-        self.play_at(T.word("cuba", "1971"), FadeIn(c2, shift=UP * px(10)), Create(ln2), run_time=0.45)
-        self.cuba_parts = VGroup(p, l, c1, c2, ln1, ln2)
+        shown = Group()
+        for box, file, words, wd in zip(BOXES_2, ("hemingway_1957", "castro_1971"), (W_1957, W_1971),
+                                        ("1957", "1971")):
+            pic = photo(file, box)
+            c = chip(words, PANEL, INK, size=36, line=TEAL).move_to(P((box[0] + box[2]) / 2, box[3] + 45))
+            self.play_at(T.word("cuba", wd), FadeIn(pic, shift=UP * px(20)), FadeIn(c, shift=UP * px(10)),
+                         run_time=0.45)
+            shown.add(pic, c)
+        self.cuba_parts = Group(self.slots, shown)
 
-    # ---- 11. close: the print and the cigar; back to frame 0
+    # ---- 11. close: the portrait and the cigar; back to frame 0
     def close(self):
         T = self.T
 
         def swap():
-            self.drop(self.cuba_map, self.cuba_parts)
+            self.drop(self.cuba_parts)
             self.set_head_now(None)
-            sit = Sitter(620, 720)
-            sit.remove(sit.brows, sit.mouth, sit.cigar, sit.smoke)
-            sit.brows_frown.set_opacity(1)
-            sit.mouth_frown.set_opacity(1)
-            pr = print_of(sit)
-            pr.scale(0.72).move_to(P(370, 800))
+            pr = photo("churchill_roaring_lion", BOX_CLOSE)
+            cred = chip(W_CRED, PANEL, INK, size=30, line=DIM).move_to(P((BOX_CLOSE[0] + BOX_CLOSE[2]) / 2, 1075))
             cig = Sitter(620, 720).cigar.copy().rotate(0.2).scale(1.4)
             box = rrect(640, 700, 880, 900, PANEL, INK, line_px=8, radius_px=6)
             cig.move_to(box)
-            self.end_pair = VGroup(pr, VGroup(box, cig))
+            self.end_pair = Group(pr, cred, VGroup(box, cig))
             self.add(self.end_pair)
 
         self.cut(T.start("close"), swap, zoom=1.3)
         self.set_head(T.word("close", "Չերչիլի"), two_lines(W_CLOSE1, W_CLOSE2, 66, 72, y1=212, y2=298),
                       None, "close title")
-        self.play_at(T.word("close", "սիգար"), pop(self.end_pair[1], 1.12), run_time=0.6, sfx="chime")
+        self.play_at(T.word("close", "սիգար"), pop(self.end_pair[2], 1.12), run_time=0.6, sfx="chime")
 
         def to_frame0():
             self.drop(self.end_pair)
-            self.set_head_now(two_lines(W_HOOK1, W_HOOK2, 72, 72, y1=210, y2=296))
-            sit, cam, tg = self.studio()
-            self.add(cam, sit, tg)
+            self.frame0()
 
         self.soft_cut(T.end_card + 0.2, to_frame0, y0=150, run_out=0.5, run_in=0.6)

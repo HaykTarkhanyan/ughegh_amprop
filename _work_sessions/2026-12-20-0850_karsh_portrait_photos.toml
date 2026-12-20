@@ -1,0 +1,26 @@
+title = "Karsh portrait Short: real photographs in place of the drawings"
+date = "2026-12-20"
+time = "08:50"
+areas = ["03_shorts", "karsh_portrait"]
+done = [
+  "Hayk asked for the real images and said he handles the rights: 8 images collected (Karsh's 1941 Churchill, the Life cover of 21 May 1945, Karsh himself, John Garo, Karsh's Einstein, Hemingway and Castro, Korda's Che)",
+  "Image files kept out of git in /mnt/project-files/ughegh_shorts_drafts/assets/karsh/ (scene reads $KARSH_ASSETS); IMAGES.md lists each source page",
+  "scenes/karsh_portrait.py: photo() helper (crop to fill, ink frame, grey card when a file is missing); photos in hook, click, lion, who, canada, famous, che, cuba, close; the studio cigar moment, Ottawa tower and maps stay drawn",
+  "Silent draft (no TTS): KarshPortrait_v3_draft.mp4, 107 s, 0 late cues, 14 sound cues; shared copy KarshPortrait_v2_photos_draft.mp4",
+]
+pending = [
+  "Rights for each image (Hayk)",
+  "Voice: Gemini TTS (about $0.03) or Hayk's own recording, then re-time from the real narration",
+  "Armenian lint not run (style-guide skill not in this container)",
+]
+next = ["Hayk reviews the photo draft; then TTS and a timed render"]
+files = [
+  "03_shorts/karsh_portrait/IMAGES.md",
+  "03_shorts/karsh_portrait/beats.hy.json",
+  "03_shorts/karsh_portrait/FACTS.md",
+  "03_shorts/karsh_portrait/PLAN.md",
+  "03_shorts/manim/scenes/karsh_portrait.py",
+]
+notes = """Images were captured from the pages as screenshots in a browser (Commons, karsh.org, Google Books), so they are
+about 900-1100 px tall: fine for the 540x960 draft and the 1080x1920 final. Better originals can replace them under the
+same file names. contrast_check flags dark areas inside the photos (expected) and the shared src_pill outline."""

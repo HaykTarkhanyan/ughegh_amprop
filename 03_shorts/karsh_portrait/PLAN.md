@@ -18,10 +18,10 @@ Local anchor: Karsh himself (and John Garo, his Armenian teacher in Boston).
 
 ## Choices made without Hayk (he was away)
 
-- **No photos.** Karsh's photographs are under copyright (Estate of Yousuf Karsh), so neither the Churchill portrait
-  nor any other Karsh photo is in the repo or the video. The picture is drawn: a stout man in a bow tie with a cigar
-  (a schematic nod, tagged «նկարազարդում», not a likeness), an old studio camera, schematic maps. The Che photo is not
-  shown either; a T-shirt carries a beret-and-star pictogram.
+- **Photos (updated 2026-12-20).** The first draft drew everything because of copyright. Hayk then asked for the real
+  images and said he handles the rights, so the video now shows Karsh's 1941 Churchill portrait, the 1945 Life cover,
+  Karsh himself, John Garo, Karsh's Einstein, Hemingway and Castro portraits, and Korda's Che photo. Only the cigar
+  moment in the studio, the Ottawa tower and the maps stay drawn. The image files stay out of git; see IMAGES.md.
 - **Not animated in the heavy sense.** Hayk said it need not be animated if that does not fit. It is a Manim scene in
   the house look, but mostly cards, a bust, a map line and name plates; the one real animation is the cigar moment.
 - **Che.** The Short corrects the premise in two short beats (che, cuba) and does not linger.

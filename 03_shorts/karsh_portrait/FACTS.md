@@ -59,5 +59,6 @@ Castro (Havana, 1971) and Ernest Hemingway (near Havana, 1957), which may be whe
 
 ## Rights
 
-Karsh's photographs are under copyright (© Estate of Yousuf Karsh). The video and the repo contain none of them, and
-none of Korda's. Every picture is drawn in Manim.
+Karsh's photographs are under copyright (© Estate of Yousuf Karsh), and so is Korda's Che photo. Since 2026-12-20 the
+video shows them, on Hayk's word that he handles the rights. The files are kept out of the repo; IMAGES.md lists each
+one with its source page.
