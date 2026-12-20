@@ -1,8 +1,8 @@
 // plane_ears: why the ears block on a plane (03_shorts/plane_ears, storyboard in its beats' `visual`). A cutaway of the
 // ear in 3D: the canal with outside air, the eardrum, the middle-ear air pocket and the thin tube down to the throat,
-// which ends in a flap valve. Air is drawn as dots; their density is the pressure. The drum bulges toward the side with
-// less air, the valve opens on swallows. The plane shots and the altitude scale (Zvartnots, Sevan, the cabin band) frame
-// it. The pressure story is one function of time (pressures), so the drum, the dots, the valve and the two pressure
+// which is squeezed shut until a swallow opens it. Air is drawn as dots; their density is the pressure. The drum bulges toward the side with
+// less air, the tube opens on swallows. The plane shots and the altitude scale (Zvartnots, Sevan, the cabin band) frame
+// it. The pressure story is one function of time (pressures), so the drum, the dots, the tube and the two pressure
 // bars under the ear always agree. Everyday versions of the same push (a chips bag that puffs up on the climb, a capped
 // bottle that crumples on the way down) sit beside the bars.
 //
@@ -26,7 +26,6 @@ const POCKET: V3 = [0.5, 0, 0];
 const TUBE = new THREE.CatmullRomCurve3([
   new THREE.Vector3(0.8, -0.65, 0), new THREE.Vector3(1.25, -1.5, 0), new THREE.Vector3(1.7, -2.4, 0), new THREE.Vector3(2.05, -3.25, 0),
 ]);
-const VALVE: V3 = [2.05, -3.3, 0];
 
 const times = (S: Timeline) => ({
   hook: S.beat("hook"),
@@ -73,9 +72,14 @@ const pressures = (t: number, T: Times) => {
     out = 0.7 + 0.3 * ramp(t, T.denser, 2.0);
     inner = 0.7;
   } else if (t < T.fix.start) {
+    // "what if you wait": the descent starts over and the difference grows while the tube stays shut; on «վաղ» it goes
+    // back to the start of the descent, where the tips still work
+    const grown = lerp(0.73, 1, ramp(t, T.early.start + 0.7, Math.max(1, T.soon - T.early.start - 2)));
+    out = t < T.early.start + 0.5 ? lerp(1, 0.73, ramp(t, T.early.start, 0.5)) : lerp(grown, 0.8, ramp(t, T.soon, 0.6));
     inner = 0.7;
   } else if (t < T.take.start) {
-    inner = 0.7 + T.tips.reduce((s, x) => s + 0.075 * ramp(t, x + 0.2, 0.8), 0);
+    out = 0.8;
+    inner = 0.7 + T.tips.reduce((s, x) => s + 0.025 * ramp(t, x + 0.2, 0.8), 0);
     open = Math.max(...T.tips.map((x) => window01(t, x, x + 0.9, 0.2)));
   } else {
     out = 1 - 0.12 * ramp(t, T.take.start + 1.0, 4);
@@ -112,7 +116,7 @@ const Dots: React.FC<{ pts: V3[]; density: number; color: string; t: number; see
 const Ear: React.FC<{ t: number; P: ReturnType<typeof pressures>; pain: number }> = ({ t, P, pain }) => {
   const drumColor = `#${new THREE.Color(PAPER.pink).lerp(new THREE.Color("#D7263D"), pain).getHexString()}`;
   const dome = Math.abs(P.bulge) < 0.03 ? 0.03 : P.bulge * 0.8;
-  const tubeR = lerp(0.11, 0.19, P.open);
+  const tubeR = lerp(0.05, 0.19, P.open); // a soft tube: its walls lie together until it opens
   // dots that travel up or down the tube while it is open (up into the pocket in the fix beat, down on the climb)
   const flow = Array.from({ length: 5 }, (_, i) => {
     const k = (t * 0.7 + i / 5) % 1;
@@ -143,7 +147,7 @@ const Ear: React.FC<{ t: number; P: ReturnType<typeof pressures>; pain: number }
         <sphereGeometry args={[0.9, 40, 28]} />
         <meshStandardMaterial color="#C4EBDD" side={THREE.DoubleSide} transparent opacity={0.4} depthWrite={false} />
       </mesh>
-      {/* the tube to the throat, the throat, and the flap valve at the tube's end */}
+      {/* the tube to the throat and the throat */}
       <mesh>
         <tubeGeometry args={[TUBE, 48, tubeR, 14, false]} />
         <meshStandardMaterial color={PAPER.teal} transparent opacity={0.75} />
@@ -152,12 +156,6 @@ const Ear: React.FC<{ t: number; P: ReturnType<typeof pressures>; pain: number }
         <cylinderGeometry args={[0.7, 0.7, 2.2, 32, 1, true]} />
         <meshStandardMaterial color="#F3B7C6" side={THREE.DoubleSide} transparent opacity={0.45} depthWrite={false} />
       </mesh>
-      <group position={VALVE} rotation={[0, 0, -0.45 - P.open * 1.2]}>
-        <mesh position={[0.2, 0, 0]}>
-          <boxGeometry args={[0.42, 0.05, 0.34]} />
-          <meshStandardMaterial color={PAPER.ink} />
-        </mesh>
-      </group>
       <Dots pts={CANAL_DOTS} density={P.out} color={PAPER.dim} t={t} seed={0} />
       <Dots pts={POCKET_DOTS} density={P.inner} color={PAPER.teal} t={t} seed={3} />
       {P.open > 0.05
@@ -336,7 +334,7 @@ export const PlaneEars: React.FC<SceneProps> = ({ S }) => {
     return <Pill text={text} x={s.x} y={CANVAS.top + s.y + dy} on={on} color={color} size={32} />;
   };
   const inPocket = window01(t, T.pocket.start + 0.3, T.cabin.start, 0.3);
-  const barFill = ramp(t, T.early.start + 0.4, T.early.end - T.early.start - 0.6);
+  const barFill = clamp01((P.out - P.inner) / 0.3); // the same difference that bends the drum
   // the two pressure bars under the ear: from the climb to the end of the descent
   const barsOn = window01(t, T.climb.start + 0.3, T.early.start, 0.4);
   const bagOn = window01(t, T.bag, T.descent.start, 0.3);
@@ -371,7 +369,7 @@ export const PlaneEars: React.FC<SceneProps> = ({ S }) => {
           {label([2.6, -3.0, 0], "կուլ", window01(t, T.swallow, T.swallow + 0.9, 0.15) + window01(t, T.yawn, T.yawn + 0.9, 0.15), PAPER.ink)}
           {label([-2.5, -1.5, 0], "թմբկաթաղանթը դուրս", window01(t, T.climb.start + 1.6, T.extra, 0.3), PAPER.pink)}
           {label([-2.5, -1.5, 0], "թմբկաթաղանթը ներս", window01(t, T.denser + 0.8, T.early.start, 0.3), "#D7263D")}
-          {label([2.9, -3.0, 0], "փական", window01(t, T.valveWord, T.early.start, 0.3), PAPER.ink)}
+          {label([2.9, -3.0, 0], "սեղմված է", window01(t, T.valveWord, T.early.start, 0.3), PAPER.ink)}
         </>
       ) : null}
 
@@ -395,7 +393,7 @@ export const PlaneEars: React.FC<SceneProps> = ({ S }) => {
           <div style={{ fontFamily: FONT, fontSize: 32, fontWeight: 800, color: PAPER.ink, marginBottom: 10 }}>ճնշումների տարբերություն</div>
           <div style={{ position: "relative", height: 40, borderRadius: 20, border: `4px solid ${PAPER.ink}`, background: "#fff" }}>
             <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${barFill * 100}%`, borderRadius: 16, background: "#D7263D" }} />
-            <div style={{ position: "absolute", left: 30, top: -64, fontFamily: FONT, fontSize: 34, fontWeight: 800, color: PAPER.teal, opacity: ramp(t, T.soon, 0.4) }}>վաղ</div>
+            <div style={{ position: "absolute", left: 10, top: 40, fontFamily: FONT, fontSize: 34, fontWeight: 800, color: PAPER.teal, opacity: ramp(t, T.soon, 0.4) }}>վաղ</div>
           </div>
         </div>
       ) : null}

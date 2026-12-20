@@ -15,7 +15,7 @@
   "key": "cabin",
   "text": "Թռիչքի ժամանակ սրահի օդը նոսրանում է, ինչպես լեռներում։ Որոշ ինքնաթիռներում, օրինակ՝ Բոինգ 787-ում, մոտավորապես Սևանի բարձրության չափ, մյուսներում կարող է ավելի լինել՝ մինչև մոտ 2400 մետր։",
   "screen": "սրահում՝ մինչև մոտ 2400 մ",
-  "screen_small": "Կանոն՝ սովորական թռիչքում ոչ ավելի, քան 8000 ոտնաչափ (2438 մ) (ԱՄՆ, 14 CFR 25.841)",
+  "screen_small": "ԱՄՆ-ի ընդհանուր սահմանը՝ 8000 ոտնաչափ (2438 մ), կան բացառություններ (14 CFR 25.841)",
   "visual": "A side altitude scale: Zvartnots at 865 m, Sevan at 1900 m, a band from about 1800 to 2400 m labelled 'սրահ'. The plane climbs along the right edge to cruise far above; the cabin marker settles in the band. Air dots around the passenger spread out (thinner air). Label 'նկարազարդում' on the dots."
  },
  {
@@ -26,21 +26,21 @@
  },
  {
   "key": "descent",
-  "text": "Վայրէջքի ժամանակ ամեն ինչ հակառակն է։ Դրսի օդը նորից խտանում է և թմբկաթաղանթը ներս է սեղմում։ Այդպես է ճմռթվում օդում փակած դատարկ շիշը։ Իսկ խողովակն աշխատում է փականի պես՝ օդը հեշտ դուրս է թողնում, բայց ներս՝ դժվարությամբ։ Դրա համար էլ ականջներն ավելի հաճախ ցավում են իջնելիս, քան բարձրանալիս։",
+  "text": "Վայրէջքի ժամանակ ամեն ինչ հակառակն է։ Դրսի օդը նորից խտանում է և թմբկաթաղանթը ներս է սեղմում։ Այդպես է ճմռթվում օդում փակած դատարկ պլաստիկ շիշը։ Իսկ խողովակն աշխատում է փականի պես՝ օդը հեշտ դուրս է թողնում, բայց ներս՝ դժվարությամբ։ Դրա համար էլ ականջներն ավելի հաճախ ցավում են իջնելիս, քան բարձրանալիս։",
   "screen": "իջնելիս՝ ներս դժվար է",
   "screen_small": "Westerman, Fine, Gilbert, «Aerotitis», JAOA, 1990",
-  "visual": "Cutaway: outside dots crowd in, the drum bows inward (toward the pocket). The tube end is drawn as a flap valve: dots pressing from the throat side push it shut. A red tint grows on the drum. The pressure bars swap: outside rises, the ear stays low, the arrow points inward. On 'շիշը' an empty capped bottle crumples beside the bars."
+  "visual": "Cutaway: outside dots crowd in, the drum bows inward (toward the pocket). The soft tube is squeezed shut along its length (no hinged flap: a real tube has none), label 'սեղմված է'. A red tint grows on the drum. The pressure bars swap: outside rises, the ear stays low, the arrow points inward. On 'շիշը' an empty capped bottle crumples beside the bars."
  },
  {
   "key": "early",
   "text": "Իսկ եթե սպասե՞ս։ Որքան մեծանում է ճնշումների տարբերությունը, այնքան խողովակն ավելի ամուր է սեղմվում, և մի պահից կուլ տալն էլ չի օգնում։ Դրա համար օգնել պետք է վաղ՝ հենց իջնելու սկզբից։",
-  "visual": "A pressure-difference bar fills from left to right as the plane descends; the valve flap is drawn tighter and tighter. A swallow icon pulses at the start (the tube opens) and again near the end (nothing happens). A marker 'վաղ' at the start of the bar."
+  "visual": "The descent starts over: the pressure-difference bar and the drum grow together while the tube stays shut. On 'վաղ' both go back to the start of the descent, with the marker 'վաղ' at the start of the bar."
  },
  {
   "key": "fix",
-  "text": "Կուլ տուր, հորանջիր, ծամոն ծամիր։ Կամ քիթդ բռնիր, բերանդ փակիր ու շատ մեղմ, կարճ փչիր։ Եթե չի ստացվում, ուժ մի՛ տուր։ Ուժեղ կամ չանցնող ցավի դեպքում դիմիր բժշկի։ Իսկ փոքրիկներին վայրէջքի ժամանակ շիշ կամ ծծակ տվեք։",
+  "text": "Կուլ տուր, հորանջիր, ծամոն ծամիր։ Կամ քիթդ բռնիր, բերանդ փակիր ու շատ մեղմ, կարճ փչիր։ Եթե չի ստացվում, ուժ մի՛ տուր։ Ուժեղ կամ չանցնող ցավի կամ լսողության անկման դեպքում դիմիր բժշկի։ Իսկ փոքրիկներին վայրէջքի ժամանակ շիշ կամ ծծակ տվեք։",
   "screen": "կուլ տուր, հորանջիր, ծամիր",
-  "visual": "Each tip as a small icon that pulses with its word (swallow, yawn, chewing gum, pinched nose). With each one the tube opens, dots flow back into the pocket and the drum flattens."
+  "visual": "Each tip as a small icon that pulses with its word (swallow, yawn, chewing gum, pinched nose). Shown early in the descent, while the difference is small: with each one the tube opens, dots flow back into the pocket and the drum flattens."
  },
  {
   "key": "takeaway",

@@ -18,14 +18,15 @@ easily than in.
   throat and often can't react fast enough; swallowing and yawning open it; tips: swallow, yawn, chew gum or suck
   candy, the Valsalva move done gently (pinch the nose, close the mouth, gently blow), stay awake during takeoff and
   landing; babies: bottle or pacifier during descent.
-- **WES90**: Westerman ST, Fine M, Gilbert LM. "Aerotitis: cause, prevention, and treatment." *J Am Osteopath Assoc*
+- **WES90**: Westerman ST, Fine MB, Gilbert L. "Aerotitis: cause, prevention, and treatment." *J Am Osteopath Assoc*
   90(10):926-928, October 1990: the tube is "structured like a one-way flutter valve"; outward flow on ascent is easy
   (ascent problems are rare); on descent air can't easily get back in; "When this pressure differential exceeds 90 mm
   Hg, the eustachian tube musculature cannot open the tube."
 - **MEB**: Wikipedia, "Middle ear barotrauma" (read 2026-12-19): over-pressure released passively on ascent;
   under-pressure equalised by opening the tube when swallowing or yawning; barotrauma usually on descent; warns
   against an overly strong Valsalva. https://en.wikipedia.org/wiki/Middle_ear_barotrauma
-- **CFR**: US 14 CFR 25.841(a): cabin pressure altitude not more than 8,000 ft (2,438 m) in normal operation.
+- **CFR**: US 14 CFR 25.841(a): cabin pressure altitude not more than 8,000 ft (2,438 m) in normal operation,
+  "except as provided in paragraph (c)": flights into or out of airports at or above 8,000 ft may go higher.
 - **CP**: Wikipedia, "Cabin pressurization" (read 2026-12-19): 787 designed for a 6,000 ft (1,829 m) cabin, A350 at or
   below 6,000 ft; older types near the 8,000 ft limit (767 about 7,000 ft). https://en.wikipedia.org/wiki/Cabin_pressurization
 - **SEV**: Wikipedia, "Lake Sevan": surface 1,900.44 m (2012). **ZVA**: Wikipedia, "Zvartnots International Airport":
@@ -50,12 +51,12 @@ easily than in.
 | 6 | On the descent the outside air pushes the drum in; the tube lets air in with difficulty, like a valve | WES90 ("one-way flutter valve"), MEB | high |
 | 7 | So ears hurt more often going down than going up | WES90 (ascent aerotitis rare), MEB (usually on descent) | high |
 | 8 | The bigger the difference, the harder the tube opens; past a point swallowing does not help; act early | WES90 (over 90 mm Hg the muscles can't open the tube); MAYO tips | high |
-| 9 | Swallow, yawn, chew gum; or pinch the nose, close the mouth and blow very gently and briefly, never harder if it does not work; a doctor for strong or lasting pain | MAYO; MedlinePlus 001064 ("gently exhale while holding the nostrils closed and the mouth shut"); MEB warns against blowing hard. Until 2026-12-20 the voice said "until your ear opens", with no stopping point | high |
+| 9 | Swallow, yawn, chew gum; or pinch the nose, close the mouth and blow very gently and briefly, never harder if it does not work; a doctor for strong or lasting pain or hearing loss | MAYO; NIDCD (sudden hearing loss is "a medical emergency"); MedlinePlus 001064 ("gently exhale while holding the nostrils closed and the mouth shut"); MEB warns against blowing hard. Until 2026-12-20 the voice said "until your ear opens", with no stopping point | high |
 | 10 | Give little ones a bottle or a pacifier during landing | MAYO | high |
 | 11 | Driving from Yerevan to Sevan you climb about 900 m | YER (about 990 m) and SEV (1,900 m) | high |
 | 12 | Air has weight (the closing line) | Air pressure is the weight of the air above; standard | high |
 | 13 | A sealed chips bag puffs up during the flight, for the same reason the drum pushes out | BAG | high |
-| 14 | An empty bottle capped in flight crumples on the way down | BOT | high |
+| 14 | An empty plastic bottle capped in flight crumples on the way down (thin plastic, capped tightly at altitude) | BOT | high |
 
 ## Numbers on screen
 
