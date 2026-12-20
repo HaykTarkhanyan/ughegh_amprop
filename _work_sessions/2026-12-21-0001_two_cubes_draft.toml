@@ -1,4 +1,4 @@
-title = "two_cubes: the two-cube calendar Short (idea N14), from Aik's yes to a voiced three.js draft v1"
+title = "two_cubes: the two-cube calendar Short (idea N14), from Aik's yes to a voiced three.js draft v2"
 date = "2026-12-21"
 time = "00:01"
 session_id = "eca7d5c1-1966-4080-95d7-213637b0745d"
@@ -14,6 +14,8 @@ done = [
   "Two rounds of frame checks: turning cubes now step aside (no corners through each other), fewer cube swaps in the months beat, the letter flip moved to «շրջիր» (it was cut off by the next beat), a clean hand-over to the close, cubes move up during the end card and end on 31 like frame 0",
   "Gemini review ($0.011): hook works, no facts or sync problems; its three points (tiny source cards at half scale, title near the top, highlight the ս/ո flip) not acted on: series layout, and the flip is already yellow",
   "NT1 and NT2 answered by Aik: keep the months part and the closing challenge",
+  "Aik on v1: the hook spoiled the cubes moving (swapping places), too little time on 6 faces against 10 digits, too much artificial motion in the squares. v2: hook ends on the problem and never swaps; new beat 'problem' (left digit 0-3, right 0-9, so the right cube would need all 10 on 6 faces) with the pause; new beat 'insight' (the swap as the first discovery, 13 -> 31 without a turn); doubles opens with «Բայց 12-ն էլ այդքան շատ չէ»; digits appear instead of flying, no flicking through the 10 ways, month cubes keep their places and are no longer re-dealt (as printed they miss հոկ, մյս, հնս, սեպ; the ս face turned fixes all, checked in two_cubes_check.py); the run of dates moved to after the trick",
+  "v2: four beats re-voiced ($0.015); transcribe_check.py stopped three times with KeyError 'parts' on the hook clip, a one-off probe transcribed the four new clips one by one, all heard as written ($0.004); draft v2 2:14 sent, review page review_two_cubes_v2.html",
   "Draft v1 (540x960, 1:51) sent to Aik; review page opened (render/out/drafts/two_cubes/review_two_cubes_v1.html); DECISIONS #72",
 ]
 pending = [
@@ -21,12 +23,12 @@ pending = [
   "Earlier: the five drafts of 20 Dec still wait for approval (Q2); inbox questions Q3 (right-sidebar rule) and Q4 (@SmartNonsense)",
 ]
 next = [
-  "Read the comments on review_two_cubes_v1 (review.py comments), act on them, draft v2",
+  "Read the comments on review_two_cubes_v2 (review.py comments), act on them, draft v3",
 ]
 files = [
   "03_shorts/two_cubes/{beats.hy.json,episode.json,FACTS.md,PLAN.md,audio/*.txt,audio/manifest.json,audio/transcripts.json,review/gemini_review.json}",
   "03_shorts/render/src/three/{TwoCubes,ThreeShort}.tsx, render/src/Root.tsx, render/src/theme.ts, render/src/data/two_cubes.json",
   "03_shorts/tools/non_essential/two_cubes_check.py + README, plan_board.json (N14 -> two_cubes), episodes.json, ledgers, READMEs, DECISIONS.md #72",
 ]
-commits = ["324e067", "this log"]
-notes = "Paid: $0.040 (voice $0.024, transcription $0.005, Gemini review $0.011). Renders: three half-scale drafts on the laptop with --gl=angle, about 3 min each, through manim/lock.py. Python with -I ignores PYTHONUTF8, so Armenian prints need -X utf8."
+commits = ["324e067", "6162889", "04e31f7", "8efa3fe", "this log"]
+notes = "Paid: $0.059 (voice $0.039, transcription $0.009, Gemini review $0.011). Renders: three half-scale drafts on the laptop with --gl=angle, about 3 min each, through manim/lock.py. Python with -I ignores PYTHONUTF8, so Armenian prints need -X utf8."
