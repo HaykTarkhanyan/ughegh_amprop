@@ -1,0 +1,75 @@
+[
+  {
+    "key": "hook",
+    "text": "Աշխարհի ամենահայտնի դիմանկարներից մեկը ստացվեց, որովհետև լուսանկարիչը սիգարը հանեց Չերչիլի բերանից։ Ու այդ լուսանկարիչը հայ էր։",
+    "screen": "Չերչիլի սիգարը · հայ լուսանկարիչը",
+    "visual": "Frame 0: the title on two lines over Karsh's real 1941 Churchill portrait. On «սիգարը» a drawn cigar pops up on the portrait's corner; on «հանեց» a hand comes in and takes it away."
+  },
+  {
+    "key": "ottawa",
+    "text": "1941 թվականի դեկտեմբերի 30-ն էր, Օտտավա։ Չերչիլը նոր էր ելույթ ունեցել Կանադայի խորհրդարանում։ Լուսանկարչին տրված էր ընդամենը երկու րոպե։",
+    "screen": "2 րոպե",
+    "screen_small": "Art Canada Institute · Karsh, Churchill",
+    "visual": "A date card «30.12.1941 · Օտտավա» over a drawn parliament tower; a stopwatch fills over two minutes, fast."
+  },
+  {
+    "key": "cigar",
+    "text": "Չերչիլը եկավ սիգարը բերանին ու չէր ուզում այն հանել։ Լուսանկարիչը մոտեցավ, ասաց՝ «Ներեցեք, պարոն», ու ինքը հանեց սիգարը նրա բերանից։",
+    "screen": "«Ներեցեք, պարոն»",
+    "screen_small": "Art Canada Institute · Karsh, Churchill",
+    "visual": "A drawn studio (tagged «նկարազարդում»): a bust with the cigar, the camera on the left. A speech bubble «Ներեցեք, պարոն»; a hand reaches in and lifts the cigar away."
+  },
+  {
+    "key": "click",
+    "text": "Չերչիլը խոժոռվեց։ Հենց այդ պահին լուսանկարիչը սեղմեց կոճակը։",
+    "visual": "The brows drop into a frown; a white flash; the drawing gives way to the real 1941 portrait."
+  },
+  {
+    "key": "lion",
+    "text": "Հետո Չերչիլն ասաց՝ «Դուք կարող եք նույնիսկ մռնչացող առյուծին ստիպել անշարժ կանգնել լուսանկարվելու համար»։ Նկարն էլ կոչվեց «Մռնչացող առյուծը»։ 1945-ին այն տպվեց «Լայֆ» ամսագրի շապիկին։",
+    "screen": "«Մռնչացող առյուծը»",
+    "screen_small": "Life, 21.05.1945 · Wikipedia, The Roaring Lion",
+    "visual": "A lion's mane draws itself around the portrait; on 1945 the real Life cover of 21.05.1945 replaces it, with a chip «Լայֆ · 21.05.1945»."
+  },
+  {
+    "key": "who",
+    "text": "Լուսանկարիչը Յուսուֆ Կարշն էր։ Նա ծնվել էր 1908-ին Մարդինում՝ հայ ընտանիքում։ Երբ 7 տարեկան էր, սկսվեց Հայոց ցեղասպանությունը, ու ընտանիքը հետո փախավ Սիրիա։",
+    "screen": "Յուսուֆ Կարշ · 1908-2002",
+    "screen_small": "Art Canada Institute · Karsh, biography",
+    "visual": "A photo of Karsh with his camera under his name card; then a schematic map: a pin at Mardin, a dashed line to Aleppo."
+  },
+  {
+    "key": "canada",
+    "text": "15 տարեկանում ծնողները նրան ուղարկեցին Կանադա՝ քեռու մոտ, որը լուսանկարիչ էր։ Հետո Կարշը սովորեց Բոստոնում՝ մեկ այլ հայ դիմանկարիչի՝ Ջոն Գարոյի մոտ։",
+    "screen": "Մարդին · Հալեպ · Կանադա · Բոստոն",
+    "screen_small": "Wikipedia, Yousuf Karsh",
+    "visual": "The map line goes on by ship across the ocean to Canada (chip «քեռին՝ լուսանկարիչ»), then a short hop to Boston; John Garo's photo with a name plate. The map is schematic, tagged «սխեմա»."
+  },
+  {
+    "key": "famous",
+    "text": "Կարշն իր կյանքում ավելի քան 15 000 նկարահանում արեց։ Նրա ֆոտոխցիկի առջև նստել են Էյնշտեյնը, Հեմինգուեյը, Ֆիդել Կաստրոն։",
+    "screen": "15 312 նկարահանում",
+    "screen_small": "Smithsonian Magazine · karsh.org",
+    "visual": "A counter runs up to 15 312 over three empty frames; on each name Karsh's portrait fills a frame: Einstein, Hemingway, Castro, with name plates."
+  },
+  {
+    "key": "che",
+    "text": "Իսկ Չե Գևարայի այն հայտնի լուսանկարը, որ տեսել ես շապիկների վրա, Կարշինը չէ։ Այն արել է կուբացի Ալբերտո Կորդան՝ 1960-ին Հավանայում։",
+    "screen": "Ալբերտո Կորդա · 1960",
+    "screen_small": "Wikipedia, Guerrillero Heroico",
+    "visual": "Korda's Che photo; a chip «Կարշ» under it gets crossed out and «Ալբերտո Կորդա · Հավանա, 1960» takes its place."
+  },
+  {
+    "key": "cuba",
+    "text": "Շփոթելը հեշտ է։ Կարշն էլ է Կուբայում նկարել՝ 1957-ին Հեմինգուեյին, իսկ 1971-ին՝ Ֆիդել Կաստրոյին։",
+    "screen": "Կարշը Կուբայում · 1957, 1971",
+    "screen_small": "karsh.org",
+    "visual": "Two frames: Karsh's 1957 Hemingway and 1971 Castro portraits fill them on the years, with dated chips."
+  },
+  {
+    "key": "close",
+    "text": "Լավ դիմանկարը որսում է այն պահը, երբ մարդը մոռանում է իր դիրքը։ Չերչիլի դեպքում բավական էր մեկ սիգար։",
+    "screen": "Չերչիլի դեպքում՝ մեկ սիգար",
+    "visual": "The 1941 portrait (credit «Յուսուֆ Կարշ · 1941») beside the cigar in a small frame of its own; the closing line on a highlighter. Fades back to frame 0 for the loop."
+  }
+]

@@ -1,0 +1,26 @@
+title = "Karsh portrait Short: facts, script, Manim scene, silent draft"
+date = "2026-12-20"
+time = "05:30"
+areas = ["03_shorts", "karsh_portrait"]
+done = [
+  "FACTS.md: Karsh took the 1941 Churchill portrait (two-minute sitting, cigar taken away, Life cover 21 May 1945); the Che photo is Alberto Korda's (Havana, 5 Mar 1960); Karsh did photograph Hemingway (1957) and Castro (1971) in Cuba",
+  "beats.hy.json: 11 beats, 1,390 characters, about 1:44",
+  "scenes/karsh_portrait.py: drawn studio, map, wall of frames, T-shirt pictogram, Cuba map; no photographs",
+  "Silent draft (no TTS): KarshPortrait_v2_draft.mp4, 107 s, 0 late cues, 14 sound cues",
+]
+pending = [
+  "Voice: Gemini TTS (about $0.03) or Hayk's own recording, then re-time from the real narration",
+  "Armenian lint not run (style-guide skill not in this container)",
+  "Open questions NK1-NK4 in PLAN.md",
+]
+next = ["Hayk reviews the draft and the Che framing; then TTS and a timed render"]
+files = [
+  "03_shorts/karsh_portrait/beats.hy.json",
+  "03_shorts/karsh_portrait/episode.json",
+  "03_shorts/karsh_portrait/FACTS.md",
+  "03_shorts/karsh_portrait/PLAN.md",
+  "03_shorts/manim/scenes/karsh_portrait.py",
+]
+notes = """Timeline for the silent draft came from a scratch copy of PR 1's tools/plan_timeline.py (build/ is gitignored, nothing committed).
+Layout per Hayk 2026-12-20: drawings inside x 70-930, sources as src_pill, captions at CAP_TOP 1270 in this scene only.
+contrast_check flags only the decorative sea waves and cigar smoke (pale on cream); all text passes."""
