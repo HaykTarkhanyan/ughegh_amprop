@@ -1,0 +1,23 @@
+title = "Spotify shuffle Short: script, facts and an all-Manim silent draft (v1) on its own branch, PR open"
+date = "2026-12-20"
+time = "05:00"
+areas = ["03_shorts/spotify_shuffle", "03_shorts/manim/scenes/spotify_shuffle.py"]
+
+done = [
+  "New Short spotify_shuffle: why Spotify made its shuffle less random on purpose (2014), with the quiz of two orders, 4/19 and 19 x 4/19 = 4, the coin study (50% vs about 60% switches), dithering, the 2014 spread rule, Jobs 2005 and 2025's Fewer Repeats",
+  "FACTS.md from primary sources (Spotify Engineering 2014 and 2025, Fiedler 2007, Apple iTunes 5 keynote, Falk & Konold 1997) and own computations with seed 509 (1 in 87 orders has no repeat, exact)",
+  "Scene in Manim (DECISIONS #65), not three.js: the picture is flat 2D and three.js lives only on the open PR 1 branch",
+  "Hayk's layout asks: picture inside x 70-930 (rows centred on x 505), sources as src_pill, captions 60 px lower in this scene only (overlay.CAP_TOP = 1270 set from the scene; the shared default is untouched)",
+  "Silent draft v1 (no Gemini key): timeline planned locally with PR 1's tools/plan_timeline.py logic and a silent narration track; 2:20, 14 sound cues; two frame-review rounds",
+]
+pending = [
+  "Narration: Gemini TTS or Hayk's own voice (NS3), then a real timeline and a re-render",
+  "NS1 quiz order, NS2 keep the Jobs beat (PLAN.md)",
+  "Armenian lint not run in this session",
+]
+next = ["Hayk reviews SpotifyShuffle_v1_draft.mp4 (in the project's ughegh_shorts_drafts folder) and the PR"]
+files = [
+  "03_shorts/spotify_shuffle/{beats.hy.json,episode.json,FACTS.md,PLAN.md}",
+  "03_shorts/manim/scenes/spotify_shuffle.py",
+]
+notes = "No paid spend. Installed manim's locked packages (uv sync) and libpango1.0-dev on the cloud machine with Hayk's yes. Nothing in PR 1's files was touched. The local timeline builder is not committed: tools/plan_timeline.py arrives with PR 1."
