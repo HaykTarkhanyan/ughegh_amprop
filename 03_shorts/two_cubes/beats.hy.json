@@ -1,54 +1,61 @@
 [
  {
   "key": "hook",
-  "text": "Այս երկու խորանարդը կարող են ցույց տալ ամսվա ցանկացած օր՝ 1-ից մինչև 31-ը։ Ընդամենը երկու խորանարդ, 12 նիստ։ Ինչպե՞ս։",
+  "text": "Այս երկու խորանարդով կարելի է ցույց տալ ամսվա ցանկացած օրը՝ 1-ից մինչև 31-ը։ Բայց ամեն խորանարդ ունի ընդամենը 6 նիստ, իսկ թվանշանները 10 են։ Ինչպե՞ս։",
   "screen": "2 խորանարդ, 31 օր",
-  "visual": "Frame 0 (thumbnail): two big cubes on a wooden stand, pink edges and teal edges, showing 31; title. They turn, swap places and stop on 01, 12, 25, 08, 31 with a click each."
+  "visual": "Frame 0 (thumbnail): two cubes on a wooden stand showing 25 (teal edges on the left, pink on the right), the title. They only turn in place: 01 on «1-ից». On «6 նիստ» a «6 նիստ» chip under the right cube; on «10» the ten digits 0-9 appear in a row under the cubes. The cubes never change places here (that is the first discovery)."
  },
  {
-  "key": "rules",
-  "text": "Ամեն նիստին մեկ թվանշան է գրված։ Խորանարդները կարելի է պտտել ու տեղերով փոխել, բայց միշտ երկուսն էլ դրված են, այնպես որ ամսի 5-ը զրո հինգ է։ Կանգնեցրու ու մտածիր՝ ո՞ր թվանշանը ո՞ր խորանարդին կգրեիր։",
-  "screen": "Ի՞նչ գրել նիստերին",
+  "key": "problem",
+  "text": "Ամեն նիստին մեկ թվանշան է գրված, ու օրը միշտ երկու թվանշանով է՝ 5-ը, օրինակ, զրո հինգ է։ Ձախ թվանշանը միայն 0, 1, 2 կամ 3 է, իսկ աջը կարող է լինել ցանկացածը՝ 0-ից 9-ը։ Ուրեմն աջ խորանարդի վրա պիտի լինեն բոլոր 10 թվանշանները, իսկ նիստ ունի միայն 6։ Կանգնեցրու ու մտածիր՝ ինչպե՞ս։",
+  "screen": "Աջ խորանարդին՝ 10 թվանշան",
   "pause_after": 2.0,
-  "visual": "The cubes turn on «պտտել», pass around each other on «տեղերով», stop on 05 on «զրո». On «Կանգնեցրու» both cubes unfold into flat crosses with 12 empty faces and the digits 0-9 wait in a tray below. Pause with no hint."
+  "visual": "The cubes turn to 05 on «զրո հինգ» (teal 0 on the left, pink 5 on the right). On «Ձախ» four small teal squares 0 1 2 3 under the left (teal) cube. On «աջը» six empty pink slots (the right cube's six faces) under the pink cube; on «բոլոր 10» the digits 0-5 fill the six slots and 6, 7, 8, 9 stay in the row, red: no room. Nothing else moves; the picture holds through the pause."
+ },
+ {
+  "key": "insight",
+  "text": "Լուծման առաջին քայլը՝ խորանարդները կարելի է տեղերով փոխել։ Այդ դեպքում աջ թվանշանը կարող է գալ երկու խորանարդից էլ, ու 10 թվանշանի համար արդեն 12 նիստ կա։",
+  "screen": "Տեղերով փոխել",
+  "visual": "The helpers fade, the cubes turn to 13. On «տեղերով» the two cubes change places in one slow arc: 13 becomes 31 with no turn at all. On «12 նիստ» they unfold into two flat crosses with 12 empty faces; the digit row stays under them."
  },
  {
   "key": "doubles",
-  "text": "Սկսենք 11-ից ու 22-ից։ Նույն թվանշանը երկու անգամ է պետք, ուրեմն և՛ 1-ը, և՛ 2-ը պիտի լինեն երկու խորանարդի վրա էլ։",
+  "text": "Բայց 12-ն էլ այդքան շատ չէ։ Սկսենք 11-ից ու 22-ից։ Նույն թվանշանը երկու անգամ է պետք, ուրեմն և՛ 1-ը, և՛ 2-ը պիտի լինեն երկու խորանարդի վրա էլ։",
   "screen": "11 և 22",
-  "visual": "Over the crosses two chips, 11 and 22. A 1 drops onto each cross, then a 2 onto each cross; 1 and 2 leave the tray."
+  "visual": "Chips 11 and 22 (a pink and a teal square each). A 1 appears on each cross, then a 2; 1 and 2 leave the row. No flying digits."
  },
  {
   "key": "zero",
   "text": "Հիմա՝ զրոն։ Ամսի 1-ից մինչև 9-ը նրա կողքին 9 տարբեր թվանշան է կանգնում, իսկ մյուս խորանարդն ընդամենը 6 նիստ ունի։ Ուրեմն մեկ զրոն քիչ է, այն էլ պիտի լինի երկուսի վրա։",
   "screen": "9 թվանշան > 6 նիստ",
-  "visual": "A 0 drops onto the pink cross. Chips 01 ... 09 line up in the tray's place; the teal cross's six faces pulse on «6 նիստ». On «երկուսի» a 0 drops onto the teal cross too."
+  "visual": "A 0 appears on the pink cross. The nine pairs 01 ... 09 fade in together under the row; the teal cross's six faces pulse once on «6 նիստ». On «երկուսի» a 0 appears on the teal cross too."
  },
  {
   "key": "stuck",
   "text": "Մնաց 6 ազատ նիստ։ Իսկ թվանշան մնացել է 7 հատ՝ 3-ից մինչև 9-ը։ Մեկը դուրս է մնում։ Եթե դա 9-ն է, կորցնում ենք ամսի 9-ը, 19-ը և 29-ը, ու 31 օրից մնում է 28-ը։ Թվում է՝ փակուղի է։",
   "screen": "7 թվանշան, 6 նիստ",
   "pause_after": 0.8,
-  "visual": "3, 4, 5 fly onto the pink cross and 6, 7, 8 onto the teal one; the 9 finds no face and drops back, shaking. A 31-day sheet appears: 28 days fill in, 9, 19 and 29 stay empty; the counter reads 31 − 3 = 28."
+  "visual": "The six free faces pulse once. 3, 4, 5 appear on the pink cross and 6, 7, 8 on the teal one; the 9 stays in the row and turns red (no flying). A 31-day sheet fades in: 9, 19 and 29 red and dashed; the counter 31 − 3 = 28."
  },
  {
   "key": "trick",
   "text": "Բայց նայիր 6-ին։ Գլխիվայր շրջիր, ու այն արդեն 9 է։ Նույն նիստը երկու թվանշան է ցույց տալիս, ու բոլոր 31 օրերը ստացվում են։",
   "screen": "Շրջված 6-ը 9 է",
   "screen_small": "Բրիտանական արտոնագիր GB 831572 (հայտ՝ 1957)",
-  "visual": "The crosses fold back into cubes showing 16. On «Գլխիվայր» the teal cube turns half a turn in place: 16 becomes 19, the face glows yellow. On «բոլոր» the last three days of the sheet fill in and the counter reaches 31."
+  "visual": "The crosses fold back into cubes showing 16. On «Գլխիվայր» the teal cube turns half a turn in place: 16 becomes 19, the face turns yellow. On «բոլոր» 9, 19, 29 fill in yellow and the counter reads 28 + 3 = 31. In the pause the payoff: the cubes run through 09, 25, 30, 29, swapping places and turning the 6 where a date needs it.",
+  "pause_after": 2.0
  },
  {
   "key": "months",
   "text": "Իսկ ամիսնե՞րը։ Եթե դրանք կրճատ գրենք երեք տառով, 18 տարբեր տառ է պետք, իսկ երեք խորանարդն ունի ուղիղ 18 նիստ։ Բայց ինչպես էլ դասավորես, որևէ ամսվա երկու տառ հայտնվում են նույն խորանարդի վրա։ Փրկում է նույն հնարքը՝ շրջիր սե տառը, ու այն կդառնա վո։",
   "screen": "Ամիսները՝ 3 խորանարդով",
   "screen_small": "Կրճատումները՝ Unicode CLDR, հաշվարկը՝ մերը",
-  "visual": "Three cubes with grey edges run through հնվ, մրտ, օգս, դեկ; under them the 12 month names, then the count 18 տառ = 18 նիստ. On «հայտնվում» two letters of one month sit on the same cube, marked. On «շրջիր» the cube showing ս makes half a turn and reads ո, glowing yellow: սեպ becomes նոյ / հոկ and all 12 months get their tick."
+  "visual": "Three grey cubes stand still and turn in place: հնվ, դեկ; the 12 names below; «18 տառ», then «18 տառ, 18 նիստ». On «որևէ» the cubes stand for հոկ: the first shows հ, the third կ, the middle shows ս in red (wrong letter); on «հայտնվում» the third cube turns to show that its other face is the ո, next to կ, both red; the counter «8 ամիս 12-ից» (the four months that fail in red). On «շրջիր» the middle cube turns its ս half a turn: հոկ, yellow; «12 ամիս 12-ից», the four months that needed a turned face go yellow. No cube changes place in this beat."
  },
  {
   "key": "close",
   "text": "Երկու խորանարդի թվերը կարելի է դասավորել 10 ձևով, մենք մեկը ցույց տվեցինք։ Գտիր մյուսներից մեկը և գրիր մեկնաբանություններում։ Իսկ երբ տեղ չմնա, փորձիր գլխիվայր նայել։",
   "screen": "Գտիր մյուս 9 ձևերից մեկը",
-  "visual": "The two day cubes again, half open into crosses: the six shared faces (0, 1, 2) stay, the other six swap between the cubes on «10 ձևով». On «գլխիվայր» the cubes close and the 6 turns into a 9 once more, ending on 31 as in frame 0."
+  "visual": "The two day cubes come back and open into crosses: 0, 1, 2 on both, «?» on the other six faces, a «10 ձև» chip. No flicking through the ways. On «Իսկ» the cubes close on 06, on «գլխիվայր» the 6 turns into a 9 once more; during the end card they move up, end on 31 as in frame 0."
  }
 ]

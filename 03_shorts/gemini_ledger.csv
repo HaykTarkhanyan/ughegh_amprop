@@ -171,3 +171,7 @@ datetime,model,video,tokens_in,tokens_out,usd_est
 2026-12-21T00:16:40,gemini-3.8-flash,tts_check_months.wav,528,147,0.0009
 2026-12-21T00:16:44,gemini-3.8-flash,tts_check_close.wav,334,91,0.0006
 2026-12-21T00:31:46,gemini-3.8-flash,TwoCubes_v1_draft.mp4,11337,564,0.0106
+2026-12-21T00:53:48,gemini-3.8-flash,tts_check_hook.wav,328,92,0.0006
+2026-12-21T00:53:59,gemini-3.8-flash,tts_check_problem.wav,574,171,0.0011
+2026-12-21T00:54:04,gemini-3.8-flash,tts_check_insight.wav,344,80,0.0006
+2026-12-21T00:54:12,gemini-3.8-flash,tts_check_doubles.wav,323,96,0.0006

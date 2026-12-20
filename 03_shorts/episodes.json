@@ -859,9 +859,9 @@
   "title": "Two cubes that show every day of the month",
   "strand": "why is it so",
   "layout": "portrait_v2",
-  "beats": 8,
-  "planned_s": 98,
-  "script_sha": "9d87782d8d02",
+  "beats": 9,
+  "planned_s": 122,
+  "script_sha": "cc92a09ef721",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",

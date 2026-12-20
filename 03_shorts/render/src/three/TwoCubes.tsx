@@ -15,7 +15,7 @@ import { useT } from "../series/kit";
 import type { Cue } from "../series/sfx";
 import { FONT, easeInOut, fontLoaded, lerp, pop, ramp } from "../theme";
 import type { SceneProps, Timeline } from "./ThreeShort";
-import { CANVAS_BOTTOM, CANVAS_TOP, CameraRig, PAPER, PaperLights, RAIL_X, clamp01, window01 } from "./kit3";
+import { CANVAS_BOTTOM, CANVAS_TOP, CameraRig, PAPER, PaperLights, clamp01, window01 } from "./kit3";
 import type { V3 } from "./kit3";
 
 const CANVAS = { top: CANVAS_TOP, height: CANVAS_BOTTOM - CANVAS_TOP };
@@ -32,7 +32,6 @@ const world = (x: number, y: number): V3 => [(x - 540) / PPU, (CANVAS.top + CANV
 // ---- cubes ----------------------------------------------------------------------------------------------------------
 // face slots of the cross: left, front, right in the middle row, top above the front, bottom under it, back under that
 const SLOTS = ["L", "F", "R", "T", "B", "K"] as const;
-const SLOT_AT: Record<(typeof SLOTS)[number], [number, number]> = { L: [-1, 0], F: [0, 0], R: [1, 0], T: [0, 1], B: [0, -1], K: [0, -2] };
 const X = new THREE.Vector3(1, 0, 0);
 const Y = new THREE.Vector3(0, 1, 0);
 const Z = new THREE.Vector3(0, 0, 1);
@@ -47,12 +46,12 @@ const DAY: CubeDef[] = [
   { faces: ["0", "1", "2", "3", "4", "5"], color: PAPER.pink },
   { faces: ["0", "1", "2", "6", "7", "8"], color: PAPER.teal },
 ];
-// 18 letters on 18 faces: this deal shows 11 months; փտվ needs two letters of the first cube
+// the month cubes: 18 letters on 18 faces (faces in slot order L F R T B K). Read as printed, ս on the first cube and ո on
+// the second, four months cannot be shown (հոկ needs ո and կ, both on the second cube); with the ս face also read as ո
+// (and the ո face as ս) all twelve can. tools/non_essential/two_cubes_check.py checks both.
 const MONTHS = ["հնվ", "փտվ", "մրտ", "ապր", "մյս", "հնս", "հլս", "օգս", "սեպ", "հոկ", "նոյ", "դեկ"];
-const BROKEN = "փտվ";
-const DEAL_1: CubeDef[] = ["սփվորդ", "հտեյագ", "նկմպլօ"].map((s) => ({ faces: [...s], color: GREY }));
-// one face is both ս and ո, so a second ս fits: all 12 months
-const DEAL_2: CubeDef[] = ["նսեմափ", "կսվրգլ", "յհպտդօ"].map((s) => ({ faces: [...s], color: GREY }));
+const FAIL_AS_PRINTED = ["մյս", "հնս", "սեպ", "հոկ"];
+const MCUBES: CubeDef[] = [["ն", "ս", "ե", "մ", "ա", "փ"], ["վ", "կ", "ո", "ր", "գ", "լ"], ["յ", "հ", "պ", "տ", "դ", "օ"]].map((f) => ({ faces: f, color: GREY }));
 const FLIPS: Record<string, string> = { "9": "6", "ո": "ս" };
 
 type Pose = { q: THREE.Quaternion; place: number; slot: number; flip: boolean };
@@ -167,25 +166,17 @@ const Cube: React.FC<{ faces: Face[]; color: string; flat: number }> = ({ faces,
   );
 };
 
-// ---- the crosses on the page ------------------------------------------------------------------------------------------
+// ---- the page layout ------------------------------------------------------------------------------------------------
+// closed cubes: centre height and size in px (the hook, the problem, the swap); they shrink over the month sheet
+const CLOSED = { size: 290, cy: 650 };
+const GAP = 1.2;
+const placeX = (place: number) => CX + (place - 0.5) * GAP * CLOSED.size;
+// open crosses (the pink cube is on the left whenever they are open)
 const NET = 122; // px per face
 const NET_X = [CX - 203, CX + 203];
 const NET_Y = 628; // the middle row
-const facePx = (cube: number, slot: number) => {
-  const [dx, dy] = SLOT_AT[SLOTS[slot]];
-  return { x: NET_X[cube] + dx * NET, y: NET_Y - dy * NET };
-};
-const TRAY_Y = 1020;
-const trayX = (d: number) => CX + (d - 4.5) * 84;
-
-// the 10 ways: 0, 1, 2 on both cubes, 3-8 split three and three (3 stays on the first, so no way is counted twice)
-const WAYS = (() => {
-  const rest = ["4", "5", "6", "7", "8"];
-  const out: string[][] = [];
-  for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) out.push(["3", rest[i], rest[j], ...rest.filter((_, k) => k !== i && k !== j)]);
-  if (out.length !== 10) throw new Error("two_cubes: expected 10 ways");
-  return out;
-})();
+const ROW_Y = 1010; // the digits 0-9
+const rowX = (d: number) => CX + (d - 4.5) * 84;
 
 const times = (S: Timeline) => {
   const stuck3 = S.at("stuck", "3-ից");
@@ -200,34 +191,39 @@ const times = (S: Timeline) => {
     ...[3, 4, 5].map((slot, i) => ({ cube: 1, slot, at: stuck3 + 0.6 + i * 0.2 })),
   ];
   return {
-    unfold: S.at("rules", "Կանգնեցրու"),
+    h01: S.at("hook", "1-ից"),
+    six: S.at("hook", "6"),
+    ten: S.at("hook", "10"),
+    problem: S.beat("problem"),
+    p05: S.at("problem", "զրո"),
+    leftNeeds: S.at("problem", "Ձախ"),
+    rightNeeds: S.at("problem", "աջը"),
+    all10: S.at("problem", "բոլոր"),
+    insight: S.beat("insight"),
+    swap: S.at("insight", "տեղերով"),
+    open: S.at("insight", "12"),
     doubles: S.beat("doubles"),
     d11: S.at("doubles", "11-ից"),
     d22: S.at("doubles", "22-ից"),
     zero: S.beat("zero"),
     nine: S.at("zero", "տարբեր"),
-    six: S.at("zero", "ընդամենը"),
+    sixFaces: S.at("zero", "ընդամենը"),
     stuck: S.beat("stuck"),
-    left7: S.at("stuck", "7"),
     out: S.at("stuck", "Մեկը"),
     sheet: S.at("stuck", "Եթե"),
     lost: [S.at("stuck", "9-ը,"), S.at("stuck", "19-ը"), S.at("stuck", "29-ը")],
     left28: S.at("stuck", "28-ը"),
     trick: S.beat("trick"),
     flip: S.at("trick", "շրջիր"),
-    same: S.at("trick", "Նույն"),
     all: S.at("trick", "բոլոր"),
     months: S.beat("months"),
     letters: S.at("months", "18", 0),
     faces: S.at("months", "18", 1),
     no: S.at("months", "որևէ"),
     clash: S.at("months", "հայտնվում"),
-    save: S.at("months", "Փրկում"),
     mflip: S.at("months", "շրջիր"),
     close: S.beat("close"),
     ways: S.at("close", "10"),
-    ours: S.at("close", "մեկը", 0),
-    find: S.at("close", "Գտիր"),
     fold: S.at("close", "Իսկ"),
     last: S.at("close", "գլխիվայր"),
     end: S.beat("close").end,
@@ -236,43 +232,41 @@ const times = (S: Timeline) => {
 };
 type Times = ReturnType<typeof times>;
 
-const daySteps = (S: Timeline, T: Times): Step[] => steps(DAY, [
-  { at: 0, show: "31" },
-  { at: S.at("hook", "կարող"), show: "12" },
-  { at: S.at("hook", "ամսվա"), show: "25" },
-  { at: S.at("hook", "1-ից"), show: "01" },
-  { at: S.at("hook", "31-ը"), show: "31" },
-  { at: S.at("hook", "Ընդամենը"), show: "17" },
-  { at: S.at("hook", "12"), show: "08" },
-  { at: S.at("hook", "Ինչպե"), show: "31" },
-  { at: S.at("rules", "պտտել"), show: "28", dur: 0.8 },
-  { at: S.at("rules", "տեղերով"), show: "12", dur: 0.9, first: 1 },
-  { at: S.at("rules", "զրո"), show: "05", dur: 0.6 },
-  { at: T.trick.start - 0.3, show: "16", dur: 0.1, first: 0 }, // behind the unfolded crosses: the cubes close on 16
+// the payoff after the trick: four dates in the pause, one of them with the turned 6 and two with a swap
+const SHOWCASE = ["09", "25", "30", "29"];
+const showcaseAt = (T: Times) => {
+  const t0 = T.all + 0.9;
+  const step = (T.months.start - 0.7 - t0) / (SHOWCASE.length - 1);
+  return SHOWCASE.map((d, i) => ({ d, at: t0 + i * step }));
+};
+
+// The cubes never change places before the swap beat (the swap is the first discovery), and the hook starts with the
+// teal cube on the left so that the swap ends with the pink one there, as the crosses need.
+const daySteps = (T: Times): Step[] => steps(DAY, [
+  { at: 0, show: "25", first: 1 },
+  { at: T.h01, show: "01" },
+  { at: T.p05, show: "05", dur: 0.6 },
+  { at: T.insight.start, show: "13", dur: 0.6 },
+  { at: T.swap, show: "31", dur: 1.3, first: 0 }, // a pure swap: 13 becomes 31 without turning either cube
+  { at: T.trick.start - 0.3, show: "16", dur: 0.1 }, // the crosses are open: nothing moves on screen
   { at: T.flip, show: "19", dur: 1.0 },
-  { at: T.same, show: "16", dur: 0.7 },
-  { at: T.same + 1.1, show: "19", dur: 0.7 },
-  { at: T.fold - 0.2, show: "06", dur: 0.1, first: 0 },
+  ...showcaseAt(T).map(({ d, at }) => ({ at, show: d, dur: 0.55 })),
+  { at: T.fold - 0.2, show: "06", dur: 0.1 },
   { at: T.last, show: "09", dur: 0.8 },
   { at: T.end + 0.5, show: "31", dur: 0.8 },
 ]);
-const monthSteps = (S: Timeline, T: Times) => ({
-  first: steps(DEAL_1, [
-    // in this order the cubes change places only twice (դեկ and սեպ use the cubes in the same order, so do հնվ and ապր)
-    { at: T.months.start, show: "դեկ" },
-    { at: S.at("months", "կրճատ"), show: "սեպ", dur: 0.6 },
-    { at: S.at("months", "տառով"), show: "հնվ", dur: 0.7 },
-    { at: T.letters + 0.5, show: "ապր", dur: 0.6 },
-    { at: T.faces, show: "մրտ", dur: 0.7 },
-    { at: T.no, show: "փտ_", dur: 0.7, first: 0 }, // the broken month: վ is on the first cube too
-  ]),
-  second: steps(DEAL_2, [{ at: T.save, show: "հսկ" }, { at: T.mflip, show: "հոկ", dur: 0.9 }]),
-});
+// the month cubes keep their places all beat: հնվ and դեկ, then հսկ (the ս where ո is needed), then the half turn
+const monthSteps = (T: Times): Step[] => steps(MCUBES, [
+  { at: T.months.start, show: "հնվ", first: 2 },
+  { at: T.letters + 0.4, show: "դեկ", dur: 0.6 },
+  { at: T.no, show: "հսկ", dur: 0.6 },
+  { at: T.mflip, show: "հոկ", dur: 0.9 },
+]);
 
 // ---- page labels --------------------------------------------------------------------------------------------------------
-const Chip: React.FC<{ text: string; x: number; y: number; w?: number; h?: number; on: number; color?: string; fill?: string; dashed?: boolean; size?: number; ink?: string }> = ({ text, x, y, w, h, on, color = PAPER.ink, fill = "#FFFFFF", dashed, size = 40, ink = PAPER.ink }) =>
+const Chip: React.FC<{ text: string; x: number; y: number; w?: number; h?: number; on: number; color?: string; fill?: string; dashed?: boolean; size?: number; ink?: string; bold?: boolean }> = ({ text, x, y, w, h, on, color = PAPER.ink, fill = "#FFFFFF", dashed, size = 40, ink = PAPER.ink, bold }) =>
   on <= 0.01 ? null : (
-    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, transform: `translate(-50%, -50%) scale(${Math.min(on, 1.12)})`, opacity: clamp01(on * 2), display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", padding: w ? 0 : "8px 24px", fontFamily: FONT, fontSize: size, fontWeight: 800, lineHeight: 1.15, color: ink, background: fill, border: `4px ${dashed ? "dashed" : "solid"} ${color}`, borderRadius: 16, whiteSpace: "nowrap" }}>{text}</div>
+    <div style={{ position: "absolute", left: x, top: y, width: w, height: h, transform: `translate(-50%, -50%) scale(${Math.min(on, 1.12)})`, opacity: clamp01(on * 2), display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", padding: w ? 0 : "8px 24px", fontFamily: FONT, fontSize: size, fontWeight: 800, lineHeight: 1.15, color: ink, background: fill, border: `${bold ? 7 : 4}px ${dashed ? "dashed" : "solid"} ${color}`, borderRadius: 16, whiteSpace: "nowrap" }}>{text}</div>
   );
 // a date as the two cubes would show it: a small pink and a small teal square
 const Pair: React.FC<{ a: string; b: string; x: number; y: number; s: number; on: number }> = ({ a, b, x, y, s, on }) => (
@@ -282,54 +276,65 @@ const Pair: React.FC<{ a: string; b: string; x: number; y: number; s: number; on
   </>
 );
 
-// the digits waiting under the crosses; each flies to its face, and 0, 1, 2 leave the tray with their second copy
-const Tray: React.FC<{ t: number; T: Times }> = ({ t, T }) => {
-  const on = ramp(t, T.unfold + 0.7, 0.4);
+// the digits 0-9 under the cubes, from the hook to the stuck beat. In the problem beat 0-5 go to the right cube's six
+// faces and 6-9 have no room; from the swap on, a digit leaves the row when its last copy is on a face.
+const Row: React.FC<{ t: number; T: Times }> = ({ t, T }) => {
+  const on = ramp(t, T.ten, 0.4);
   if (on <= 0 || t >= T.trick.start) return null;
-  const chip = (key: string, d: string, x: number, y: number, o: number, scale: number, bad = false) =>
-    o <= 0.01 ? null : (
-      <div key={key} style={{ position: "absolute", left: x - 36, top: y - 40, width: 72, height: 80, boxSizing: "border-box", borderRadius: 16, background: "#FFFFFF", border: `4px solid ${bad ? BAD : PAPER.ink}`, color: bad ? BAD : PAPER.ink, fontFamily: FONT, fontSize: 52, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", opacity: o, transform: `scale(${scale})` }}>{d}</div>
-    );
-  const out: React.ReactNode[] = [];
-  for (let d = 0; d <= 8; d++) {
-    const mine = T.drops.filter((x) => DAY[x.cube].faces[x.slot] === String(d));
-    const lastAt = Math.max(...mine.map((x) => x.at));
-    const pulse = d >= 3 ? 0.14 * Math.sin(Math.PI * clamp01((t - T.left7) / 0.5)) : 0;
-    out.push(chip(`tray${d}`, String(d), trayX(d), TRAY_Y, t < lastAt - 0.35 ? on : 0, 1 + pulse));
-    mine.forEach((x) => {
-      const k = easeInOut(clamp01((t - x.at + 0.35) / 0.45));
-      if (k <= 0 || k >= 1) return;
-      const to = facePx(x.cube, x.slot);
-      out.push(chip(`fly${d}${x.cube}`, String(d), lerp(trayX(d), to.x, k), lerp(TRAY_Y, to.y, k) - 40 * Math.sin(Math.PI * k), 1, lerp(1, 1.15, k)));
-    });
-  }
-  // the 9 goes up, finds no free face and stays between the crosses
-  const up = easeInOut(clamp01((t - T.out) / 0.6));
-  const shake = 14 * Math.sin((t - T.out) * 34) * window01(t, T.out + 0.6, T.out + 1.2, 0.15);
-  const pulse9 = 0.14 * Math.sin(Math.PI * clamp01((t - T.left7) / 0.5));
-  out.push(chip("nine", "9", lerp(trayX(9), CX, up) + shake, lerp(TRAY_Y, NET_Y + 1.5 * NET, up), on * (1 - ramp(t, T.trick.start - 0.4, 0.3)), 1 + pulse9 + 0.25 * up, t >= T.out + 0.5));
-  return <>{out}</>;
+  const problem = t >= T.all10 && t < T.insight.start + 0.3;
+  return (
+    <>
+      {Array.from({ length: 10 }, (_, d) => {
+        const mine = T.drops.filter((x) => DAY[x.cube].faces[x.slot] === String(d));
+        const gone = d === 9 ? ramp(t, T.sheet, 0.3) : ramp(t, Math.max(...mine.map((x) => x.at)), 0.3);
+        const used = problem && d <= 5 ? ramp(t, T.all10 + d * 0.12, 0.25) : 0;
+        const noRoom = (problem && d >= 6 && t >= T.all10 + 0.9) || (d === 9 && t >= T.out);
+        return (
+          <Chip key={d} text={String(d)} x={rowX(d)} y={ROW_Y} w={72} h={80} size={52} on={on * (1 - gone)} color={noRoom ? BAD : PAPER.ink} ink={noRoom ? BAD : PAPER.ink} fill={used > 0.5 ? "#EFE9E2" : "#FFFFFF"} />
+        );
+      })}
+    </>
+  );
 };
 
-// the month sheet: a day is filled when the cubes can show it; 9, 19, 29 only with the turned 6
+// the problem beat: the left digit needs only 0-3, the right one all ten, but the right cube has six faces
+const Needs: React.FC<{ t: number; T: Times }> = ({ t, T }) => {
+  const out = 1 - ramp(t, T.insight.start, 0.3);
+  if (t < T.six || out <= 0) return null;
+  const left = ramp(t, T.leftNeeds, 0.35) * out;
+  const right = ramp(t, T.rightNeeds, 0.35) * out;
+  return (
+    <>
+      <Chip text="6 նիստ" x={placeX(1)} y={938} size={34} on={ramp(t, T.six, 0.35) * out} color={PAPER.pink} />
+      {[0, 1, 2, 3].map((d) => <Chip key={d} text={String(d)} x={placeX(0) + (d - 1.5) * 72} y={1150} w={64} h={64} size={40} on={left} color={PAPER.teal} />)}
+      {[0, 1, 2, 3, 4, 5].map((k) => (
+        <Chip key={k} text={t >= T.all10 + k * 0.12 ? String(k) : ""} x={placeX(1) + ((k % 3) - 1) * 76} y={1112 + Math.floor(k / 3) * 76} w={68} h={68} size={42} on={right} color={PAPER.pink} />
+      ))}
+    </>
+  );
+};
+
+// the month sheet: a day is filled when the cubes can show it; 9, 19, 29 only with the turned 6. During the payoff the
+// date the cubes show is outlined.
 const Sheet: React.FC<{ t: number; T: Times }> = ({ t, T }) => {
-  const on = window01(t, T.sheet, T.months.start, 0.35);
+  const on = window01(t, T.sheet, T.months.start, 0.35) * ramp(t, T.sheet, 0.4);
   if (on <= 0) return null;
+  const shows = showcaseAt(T).filter((s) => t >= s.at).pop();
   const cell = (d: number) => {
     const i = [9, 19, 29].indexOf(d);
     const lost = i >= 0 && t >= T.lost[i] && t < T.all;
-    const back = i >= 0 ? pop(t, T.all + i * 0.18) : 0;
-    const shown = i >= 0 ? (t >= T.all + i * 0.18 ? back : 1) : 1;
+    const back = i >= 0 && t >= T.all;
+    const now = shows !== undefined && Number(shows.d) === d;
     return (
-      <Chip key={d} text={String(d)} x={CX + (((d - 1) % 11) - 5) * 78} y={1006 + Math.floor((d - 1) / 11) * 64} w={72} h={58} size={32} on={ramp(t, T.sheet + d * 0.012, 0.3) * (0.85 + 0.15 * shown) * on}
-        color={back > 0 ? PAPER.ink : lost ? BAD : PAPER.dim} ink={lost ? BAD : PAPER.ink} dashed={lost} fill={back > 0 ? PAPER.hi : lost ? PAPER.bg : "#FFFFFF"} />
+      <Chip key={d} text={String(d)} x={CX + (((d - 1) % 11) - 5) * 78} y={1006 + Math.floor((d - 1) / 11) * 64} w={72} h={58} size={32} on={on * (now ? 1.1 : 1)}
+        color={now ? PAPER.ink : back ? PAPER.ink : lost ? BAD : PAPER.dim} ink={lost ? BAD : PAPER.ink} dashed={lost} bold={now} fill={back ? PAPER.hi : lost ? PAPER.bg : "#FFFFFF"} />
     );
   };
-  const bump = t >= T.all ? pop(t, T.all + 0.5) : pop(t, T.left28);
+  const done = t >= T.all + 0.5;
   return (
     <>
       {Array.from({ length: 31 }, (_, i) => cell(i + 1))}
-      <Chip text={t >= T.all + 0.5 ? "28 + 3 = 31 օր" : "31 − 3 = 28 օր"} x={CX} y={1220} size={46} on={(t >= T.all && t < T.all + 0.5 ? 1 : bump) * on} color={t >= T.all + 0.5 ? PAPER.ink : BAD} fill={t >= T.all + 0.5 ? PAPER.hi : "#FFFFFF"} />
+      <Chip text={done ? "28 + 3 = 31 օր" : "31 − 3 = 28 օր"} x={CX} y={1220} size={46} on={ramp(t, T.left28, 0.3) * on} color={done ? PAPER.ink : BAD} fill={done ? PAPER.hi : "#FFFFFF"} />
     </>
   );
 };
@@ -337,76 +342,67 @@ const Sheet: React.FC<{ t: number; T: Times }> = ({ t, T }) => {
 const MonthList: React.FC<{ t: number; T: Times }> = ({ t, T }) => {
   const on = window01(t, T.months.start + 0.3, T.close.start + 0.3, 0.35);
   if (on <= 0) return null;
+  const fixed = t >= T.mflip + 0.9;
   return (
     <>
       {MONTHS.map((m, i) => {
-        const bad = m === BROKEN && t >= T.no && t < T.mflip + 0.9;
-        const turned = t >= T.mflip + 0.9 && m.includes("ո"); // the names read with the turned face
-        return <Chip key={m} text={m} x={CX + ((i % 6) - 2.5) * 136} y={1030 + Math.floor(i / 6) * 78} w={124} h={66} size={40} on={pop(t, T.months.start + 0.3 + i * 0.05) * on} color={bad ? BAD : turned ? PAPER.ink : PAPER.dim} ink={bad ? BAD : PAPER.ink} dashed={bad} fill={turned ? PAPER.hi : "#FFFFFF"} />;
+        const fails = FAIL_AS_PRINTED.includes(m);
+        const bad = fails && t >= T.no && !fixed;
+        return <Chip key={m} text={m} x={CX + ((i % 6) - 2.5) * 136} y={1030 + Math.floor(i / 6) * 78} w={124} h={66} size={40} on={on} color={bad ? BAD : fails && fixed ? PAPER.ink : PAPER.dim} ink={bad ? BAD : PAPER.ink} dashed={bad} fill={fails && fixed ? PAPER.hi : "#FFFFFF"} />;
       })}
-      <Chip text={t >= T.mflip + 0.9 ? "12 ամիս 12-ից" : t >= T.no ? "11 ամիս 12-ից" : t >= T.faces ? "18 տառ, 18 նիստ" : "18 տառ"} x={CX} y={1212} size={44} on={ramp(t, T.letters, 0.3) * on} fill={t >= T.mflip + 0.9 ? PAPER.hi : "#FFFFFF"} color={t >= T.no && t < T.mflip + 0.9 ? BAD : PAPER.ink} />
+      <Chip text={fixed ? "12 ամիս 12-ից" : t >= T.no ? "8 ամիս 12-ից" : t >= T.faces ? "18 տառ, 18 նիստ" : "18 տառ"} x={CX} y={1212} size={44} on={ramp(t, T.letters, 0.3) * on} fill={fixed ? PAPER.hi : "#FFFFFF"} color={t >= T.no && !fixed ? BAD : PAPER.ink} />
     </>
   );
 };
+
+const tint = (k: number, to: string) => (k <= 0 ? undefined : `#${new THREE.Color("#FFFDF9").lerp(new THREE.Color(to), clamp01(k)).getHexString()}`);
 
 const Scene: React.FC<SceneProps> = ({ S }) => {
   const t = useT();
   const { width } = useVideoConfig();
   const T = times(S);
-  const D = daySteps(S, T);
-  const M = monthSteps(S, T);
+  const D = daySteps(T);
+  const M = monthSteps(T);
 
-  // flat: 1 while the day cubes lie open as crosses
+  // flat: 1 while the day cubes lie open as crosses (from the swap beat to the trick, and in the closing)
   const flat = Math.max(
-    easeInOut(clamp01((t - T.unfold) / 1.1)) * (1 - easeInOut(clamp01((t - T.trick.start + 0.1) / 1.0))),
+    easeInOut(clamp01((t - T.open) / 1.1)) * (1 - easeInOut(clamp01((t - T.trick.start + 0.1) / 1.0))),
     easeInOut(clamp01((t - T.close.start) / 0.9)) * (1 - easeInOut(clamp01((t - T.fold) / 0.9))),
   );
   const dayOn = t < T.months.start ? 1 - ramp(t, T.months.start - 0.3, 0.3) : ramp(t, T.close.start - 0.1, 0.35);
-  // closed cubes: big and centred in the hook, smaller and higher when the month sheet is under them
   const small = window01(t, T.sheet, T.close.start - 0.4, 0.3);
   const endK = ramp(t, T.end + 0.4, 0.7);
-  const size = lerp(lerp(310, 260, small), 230, endK) / PPU;
-  const cy = lerp(lerp(820, 690, small), 600, endK);
+  const size = lerp(lerp(CLOSED.size, 260, small), 230, endK) / PPU;
+  const cy = lerp(lerp(CLOSED.cy, 690, small), 600, endK);
 
-  // what each face of the day cubes shows
-  const wayAt = t >= T.ways && t < T.ours ? Math.min(9, Math.floor(((t - T.ways) / (T.ours - T.ways)) * 10)) : 0;
   const dayFace = (cube: number, slot: number): Face => {
     const drop = T.drops.find((x) => x.cube === cube && x.slot === slot);
     let on = 1;
-    if (t >= T.unfold && t < T.trick.start && drop) on = t < drop.at ? 1 - ramp(t, T.unfold, 0.35) : Math.min(1.12, pop(t, drop.at + 0.02));
+    if (t >= T.open && t < T.trick.start && drop) on = t < drop.at ? 1 - ramp(t, T.open, 0.35) : Math.min(1.12, pop(t, drop.at + 0.02));
     let ch = DAY[cube].faces[slot];
     let fill: string | undefined;
-    let big = 1;
     if (slot >= 3 && t >= T.close.start && t < T.fold) {
-      ch = t >= T.find ? "?" : WAYS[wayAt][(slot - 3) + cube * 3];
-      if (t >= T.find) fill = "#F4EEE6";
+      ch = "?";
+      fill = "#F4EEE6";
     }
-    if (ch === "6" && DAY[cube].faces[slot] === "6") {
-      const glow = t >= T.close.start ? ramp(t, T.fold, 0.3) * (1 - ramp(t, T.end + 0.5, 0.6)) : ramp(t, T.flip, 0.5) * (t >= T.trick.start ? 1 : 0);
-      if (glow > 0) fill = `#${new THREE.Color("#FFFDF9").lerp(new THREE.Color(PAPER.hi), glow).getHexString()}`;
+    if (ch === "6") {
+      const glow = t >= T.close.start ? ramp(t, T.fold, 0.3) * (1 - ramp(t, T.end + 0.5, 0.6)) : t >= T.trick.start ? ramp(t, T.flip, 0.5) : 0;
+      fill = tint(glow, PAPER.hi) ?? fill;
     }
-    const beat6 = cube === 1 ? Math.sin(Math.PI * clamp01((t - T.six - slot * 0.1) / 0.4)) : 0;
-    const free6 = slot >= 3 ? Math.sin(Math.PI * clamp01((t - T.stuck.start - 0.1 - (slot - 3 + cube * 3) * 0.1) / 0.4)) : 0;
-    big += 0.1 * Math.max(beat6, free6);
-    return { ch, on, fill, big };
+    // one pulse each: the teal cross's six faces ("only 6 faces"), then the six faces still free
+    const six = cube === 1 ? Math.sin(Math.PI * clamp01((t - T.sixFaces - slot * 0.08) / 0.4)) : 0;
+    const free = slot >= 3 ? Math.sin(Math.PI * clamp01((t - T.stuck.start - 0.1 - (slot - 3 + cube * 3) * 0.08) / 0.4)) : 0;
+    return { ch, on, fill, big: 1 + 0.1 * Math.max(six, free) };
   };
 
-  // the closed pair leans a little and sways, so it reads as solid; the crosses face the camera
+  // the closed pair leans a little, so it reads as solid; the crosses face the camera
   const tiltX = 0.3 * (1 - flat);
-  const tiltY = (-0.36 + 0.07 * Math.sin(t * 0.9)) * (1 - flat);
+  const tiltY = (-0.36 + 0.04 * Math.sin(t * 0.8)) * (1 - flat);
   const centre = world(CX, cy);
-  const gap = 1.2;
 
-  const months = t >= T.months.start - 0.05 && t < T.close.start + 0.3;
-  const second = t >= T.save;
-  const deal = second ? DEAL_2 : DEAL_1;
-  const MS = second ? M.second : M.first;
-  const reshuffle = second ? ramp(t, T.save, 0.5) : 1;
-  const monthOn = months ? ramp(t, T.months.start, 0.4) * (1 - ramp(t, T.close.start - 0.15, 0.3)) : 0;
+  const monthOn = t >= T.months.start - 0.05 && t < T.close.start + 0.3 ? ramp(t, T.months.start, 0.4) * (1 - ramp(t, T.close.start - 0.15, 0.3)) : 0;
   const msize = 215 / PPU;
-  const clash = second ? 0 : ramp(t, T.clash, 0.7);
-  const stuckNow = !second && t >= T.no; // փտ_ : the third letter sits on the first cube's next face
-  const stuckK = stuckNow ? easeInOut(clamp01((t - T.no) / 0.6)) : 0;
+  const clash = easeInOut(window01(t, T.clash, T.mflip, 0.5));
 
   return (
     <>
@@ -420,7 +416,7 @@ const Scene: React.FC<SceneProps> = ({ S }) => {
             {DAY.map((c, i) => {
               const p = poseAt(D, i, t);
               // while a cube turns it rises and steps aside (lift), so corners never cut into the other cube or the stand
-              const spot: V3 = [((p.place - 0.5) * gap + Math.sign(p.place - 0.5) * p.lift * 0.5) * size, p.lift * size, p.z * size];
+              const spot: V3 = [((p.place - 0.5) * GAP + Math.sign(p.place - 0.5) * p.lift * 0.5) * size, p.lift * size, p.z * size];
               const open = world(NET_X[i], NET_Y);
               const s = lerp(size, NET / PPU, flat);
               return (
@@ -438,19 +434,18 @@ const Scene: React.FC<SceneProps> = ({ S }) => {
           </group>
         ) : null}
         {monthOn > 0.01 ? (
-          <group position={world(CX, 700)} rotation={[0.3, -0.3 + 0.06 * Math.sin(t * 0.9), 0]} scale={monthOn}>
-            {deal.map((c, i) => {
-              const p = poseAt(MS, i, t);
-              // the broken month: the first cube shows փ and turns to let its next face, վ, be seen too
-              const q = i === 0 && stuckNow ? p.q.clone().premultiply(turn(Y, -0.4 * clash)) : p.q.clone();
-              const spin = turn(Y, (1 - reshuffle) * Math.PI * 2);
+          <group position={world(CX, 700)} rotation={[0.3, -0.3 + 0.04 * Math.sin(t * 0.8), 0]} scale={monthOn}>
+            {MCUBES.map((c, i) => {
+              const p = poseAt(M, i, t);
+              // the clash: the cube showing կ turns to let its other face, ո, be seen too
+              const q = i === 1 ? p.q.clone().premultiply(turn(Y, -0.45 * clash)) : p.q.clone();
               return (
-                <group key={i} position={[((p.place - 1) * 1.4 + Math.sign(p.place - 1) * p.lift * 0.5) * msize, p.lift * msize, p.z * msize]} quaternion={q.premultiply(spin)} scale={msize}>
+                <group key={i} position={[(p.place - 1) * 1.4 * msize, p.lift * msize, p.z * msize]} quaternion={q} scale={msize}>
                   <Cube color={c.color} flat={0} faces={c.faces.map((ch): Face => {
-                    const red = stuckNow && i === 0 && (ch === "փ" || ch === "վ") && clash > 0.05;
-                    const yellow = second && i === 0 && ch === "ս";
-                    const blank = stuckNow && i === 2;
-                    return { ch, on: blank ? 1 - stuckK : 1, edge: red ? BAD : undefined, fill: yellow ? PAPER.hi : red ? "#FBE3E3" : undefined };
+                    const red = i === 1 && (ch === "կ" || ch === "ո") && clash > 0.05;
+                    const wrong = i === 0 && ch === "ս" ? (t >= T.mflip ? 0 : ramp(t, T.no + 0.4, 0.4)) : 0;
+                    const turned = i === 0 && ch === "ս" ? ramp(t, T.mflip, 0.5) : 0;
+                    return { ch, on: 1, edge: red ? BAD : undefined, fill: turned > 0 ? tint(turned, PAPER.hi) : red ? "#FBE3E3" : tint(wrong, "#FBE3E3") };
                   })} />
                 </group>
               );
@@ -463,17 +458,17 @@ const Scene: React.FC<SceneProps> = ({ S }) => {
         ) : null}
       </ThreeCanvas>
 
-      <Tray t={t} T={T} />
+      <Needs t={t} T={T} />
+      <Row t={t} T={T} />
       {[["1", T.d11, -1], ["2", T.d22, 1]].map(([d, at, side]) => (
-        <Pair key={d as string} a={d as string} b={d as string} x={CX + (side as number) * 130} y={1170} s={88} on={pop(t, at as number) * window01(t, T.doubles.start, T.zero.start, 0.25)} />
+        <Pair key={d as string} a={d as string} b={d as string} x={CX + (side as number) * 130} y={1170} s={88} on={ramp(t, at as number, 0.3) * window01(t, T.doubles.start, T.zero.start, 0.25)} />
       ))}
       {Array.from({ length: 9 }, (_, i) => (
-        <Pair key={i} a="0" b={String(i + 1)} x={CX + (i - 4) * 100} y={1165} s={47} on={pop(t, T.nine - 0.9 + i * 0.1) * window01(t, T.zero.start, T.stuck.start, 0.25)} />
+        <Pair key={i} a="0" b={String(i + 1)} x={CX + (i - 4) * 100} y={1165} s={47} on={ramp(t, T.nine - 0.9, 0.4) * window01(t, T.zero.start, T.stuck.start, 0.25)} />
       ))}
       <Sheet t={t} T={T} />
       <MonthList t={t} T={T} />
-      <Chip text="վ ?" x={Math.min(CX + 290, RAIL_X - 70)} y={520} size={44} on={pop(t, T.no + 0.5) * (stuckNow ? 1 : 0)} color={BAD} ink={BAD} />
-      <Chip text={t < T.ours ? `${wayAt + 1} / 10` : "1 / 10"} x={CX} y={1080} size={60} on={pop(t, T.ways) * window01(t, T.ways, T.fold, 0.3)} />
+      <Chip text="10 ձև" x={CX} y={1080} size={60} on={ramp(t, T.ways, 0.3) * window01(t, T.ways, T.fold, 0.3)} />
     </>
   );
 };
@@ -494,13 +489,14 @@ export const TwoCubes: React.FC<SceneProps> = ({ S }) => {
 export const cubeCues = (S: Timeline): Cue[] => {
   const T = times(S);
   return [
-    { t: S.at("hook", "31-ը") + 0.4, name: "click" },
-    { t: S.at("rules", "զրո") + 0.5, name: "click" },
-    { t: T.unfold + 0.2, name: "whoosh" },
+    { t: T.ten + 0.1, name: "pop" },
+    { t: T.all10 + 0.9, name: "thud" },
+    { t: T.swap + 0.5, name: "whoosh" },
+    { t: T.open + 0.2, name: "swish" },
     { t: S.at("doubles", "1-ը"), name: "pluck1" },
     { t: S.at("doubles", "2-ը"), name: "pluck2" },
     { t: T.drops[5].at, name: "pluck3" },
-    { t: T.out + 0.6, name: "thud" },
+    { t: T.out + 0.3, name: "thud" },
     { t: T.flip + 0.9, name: "chime" },
     { t: T.all + 0.4, name: "ding" },
     { t: T.clash + 0.4, name: "thud" },

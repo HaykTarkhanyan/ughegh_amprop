@@ -38,6 +38,8 @@ it, confirmed by Aik on 21 Dec ("i like that 2 cube calendar one, work on it pls
 |---|---|---|---|
 | 1 | Two cubes can show every day of a month, 1 to 31 | MG, WP, GB, CALC | high |
 | 2 | Each face carries one digit; both cubes are always shown (the 5th is 05); cubes may turn and swap places | MG (the puzzle's rules), GB | high |
+| 2a | The left digit of a date is only 0, 1, 2 or 3; the right one can be any of 0-9 | dates 01-31: tens 0-3; units 0-9 (01-09, 10, 20, 30) | high |
+| 2b | If the cubes kept their places, the right cube would need all 10 digits on 6 faces; swapping lets the right digit come from either cube (12 faces for 10 digits) | plain logic; every one of the 10 solutions (CALC) needs swaps, e.g. 03 and 30 put the 3's cube on different sides | high |
 | 3 | 11 and 22 need 1 and 2 on both cubes | CALC (all 10 solutions have them); plain logic | high |
 | 4 | 0 sits next to 9 different digits (01-09), one cube has only 6 faces, so 0 is on both cubes | WP, CALC | high |
 | 5 | Then 6 free faces are left for the 7 digits 3-9 | arithmetic: 12 - 6 = 6 | high |
@@ -45,6 +47,7 @@ it, confirmed by Aik on 21 Dec ("i like that 2 cube calendar one, work on it pls
 | 7 | A 6 turned upside down is a 9; one face shows both, and all 31 days work | MG, WP, GB, FONT, CALC | high |
 | 8 | Months in three-letter Armenian abbreviations need 18 different letters, and three cubes have 18 faces | CLDR, CALC | high |
 | 9 | With one letter a face, no arrangement shows all 12; there is always a month with two letters on the same cube | CALC (exhaustive; no arrangement exists even when letters may repeat on several cubes) | high |
+| 9a | The cubes drawn in the video, read as printed (ս on the first, ո on the second), miss հոկ, մյս, հնս, սեպ; the video shows հոկ, whose ո and կ sit on the same cube | CALC (`VIDEO_CUBES`) | high |
 | 10 | With ս turned into ո (one face, both letters), all 12 fit | CALC, FONT | high |
 | 11 | There are 10 ways to write the digits on the two cubes | CALC: with 0, 1, 2 on both cubes, 3-8 split 3 and 3 into two unlabelled cubes, C(6,3) / 2 = 10 | high |
 

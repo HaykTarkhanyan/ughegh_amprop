@@ -5,7 +5,9 @@ Days: two cubes, one digit a face, both always shown (the 5th is 05), cubes may 
   - with one face read as 6 or 9, all 31 work, in exactly 10 ways, and every one has 0, 1 and 2 on both cubes.
 Months: the 12 three-letter names of Unicode CLDR for Armenian (stand-alone, abbreviated; read 2026-12-21 from
 cldr-json main/hy/ca-gregorian.json) on three cubes: 18 different letters for 18 faces, but no arrangement works; with
-ս turned over into ո it does. English lower case needs the same trick twice (n/u and d/p; Gardner's version).
+ս turned over into ո it does. The month cubes drawn in the video (MCUBES in render/src/three/TwoCubes.tsx) read as
+printed, ս on the first and ո on the second, fail exactly հոկ, մյս, հնս, սեպ; with both faces read either way, none.
+English lower case needs the same trick twice (n/u and d/p; Gardner's version).
 
 Usage (from 03_shorts/):  python tools/non_essential/two_cubes_check.py        # ~5 s; exit code 1 if a number changed
 """
@@ -22,6 +24,9 @@ log = logging.getLogger("two_cubes_check")
 DAYS = [f"{d:02d}" for d in range(1, 32)]
 MONTHS_HY = "հնվ փտվ մրտ ապր մյս հնս հլս օգս սեպ հոկ նոյ դեկ".split()
 MONTHS_EN = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+# the month cubes of the video, as printed (keep in step with MCUBES in render/src/three/TwoCubes.tsx)
+VIDEO_CUBES = ["նսեմափ", "վկորգլ", "յհպտդօ"]
+VIDEO_FAILS = {"հոկ", "մյս", "հնս", "սեպ"}
 
 
 def shown(a: set[str], b: set[str]) -> list[str]:
@@ -73,6 +78,13 @@ def month_cubes(months: list[str], flips: tuple[str, ...] = (), limit: int = 1) 
     return len(letters), found
 
 
+def failing(cubes: list[str], flips: tuple[str, ...] = ()) -> set[str]:
+    """The Armenian months these three cubes cannot show; with flips, a face also reads as the other letter of its pair."""
+    sets = [{next((p for p in flips if c in p), c) for c in cube} for cube in cubes]
+    names = [[next((p for p in flips if c in p), c) for c in m] for m in MONTHS_HY]
+    return {m for m, n in zip(MONTHS_HY, names) if not any(all(n[k] in sets[o[k]] for k in range(3)) for o in permutations(range(3)))}
+
+
 def nearly(months: list[str]) -> tuple[list[str], list[str]]:
     """One arrangement of the single letters (one face each) that breaks only one month, and the month it breaks."""
     for broken in months:
@@ -101,10 +113,13 @@ def main() -> int:
     _, en_flip = month_cubes(MONTHS_EN, ("nu", "dp"))
     log.info(f"Armenian months: {hy_n} letters, {len(hy)} arrangements; with ս = ո: {hy_flip_n} faces, e.g. {hy_flip}")
     log.info(f"Armenian, 11 of 12 without the trick: {nearly(MONTHS_HY)}")
+    video_plain, video_flip = failing(VIDEO_CUBES), failing(VIDEO_CUBES, ("սո",))
+    log.info(f"the video's month cubes {VIDEO_CUBES}: as printed they miss {sorted(video_plain)}; with ս = ո: {sorted(video_flip)}")
     log.info(f"English months: {en_n} letters, {len(en)} arrangements; with n/u and d/p: e.g. {en_flip}")
     checks = {"28 days without the trick": plain == 28, "31 days with it": full == 31, "10 ways": len(pairs) == 10,
               "0, 1, 2 on both cubes in all 10": shared, "18 letters": hy_n == 18, "no plain month cubes": not hy,
-              "month cubes with ս = ո": bool(hy_flip)}
+              "month cubes with ս = ո": bool(hy_flip), "the video's cubes miss 4 as printed": video_plain == VIDEO_FAILS,
+              "the video's cubes miss none with ս = ո": not video_flip}
     for name, ok in checks.items():
         (log.info if ok else log.error)(f"{'ok' if ok else 'CHANGED'}: {name}")
     log.info(f"{time.perf_counter() - t0:.1f} s")
