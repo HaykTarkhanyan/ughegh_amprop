@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 72. The two-cube calendar Short is drawn in three.js, as real cubes whose faces are checked in code
+
+- **Date / status:** 2026-12-21, active (a third three.js Short under #71; #65's "fully Manim unless chosen otherwise" is the "otherwise")
+- **Decision:** `two_cubes` is a three.js composition (`render/src/three/TwoCubes.tsx`), not a Manim scene. The cubes are modelled for real: every face has one glyph at a fixed place and orientation, a date or a month is shown by turning each cube to its face (a 9 is the 6 face turned half a turn, an ո the ս face), and `resolve` throws when the cubes as given cannot show it. Every number in the voice comes from `tools/non_essential/two_cubes_check.py` (brute force). The months extension (Armenian CLDR abbreviations fit on three cubes only with ս turned into ո) is our own computation and is labelled «հաշվարկը՝ մերը» on screen.
+- **Why:** Aik picked the topic from my suggestion, which named the three.js setup ("two turning cubes suit the 3D setup we used for Depth and Ears"); the whole video is two solid cubes turning, swapping places, opening into crosses and closing again, which three.js draws as real geometry while Manim would fake the perspective. Checking the faces in code means the picture cannot show a date the real cubes could not.
+- **Alternatives rejected:** a Manim scene with drawn cubes (flat-looking, every turn hand-animated); showing only the digit days (the months beat is the local anchor and repeats the trick in letters; NT1 in `two_cubes/PLAN.md` asks Aik whether to keep it).
+- **What would change this:** Aik's review of draft v1 (NT1, NT2); a published source that contradicts the month result; three.js Shorts being dropped after the depth and ears reviews.
+
 ## 71. three.js Shorts render inside the Remotion project (@remotion/three), not as a separate pipeline
 
 - **Date / status:** 2026-12-19, active as an experiment (first two: `depth_two_eyes`, `plane_ears`; nothing published)

@@ -22,7 +22,8 @@ const handle = delayRender("Loading Noto Sans Armenian");
 const face = new FontFace("NotoArm", `url(${staticFile("NotoSansArmenian-Variable.ttf")}) format("truetype")`, {
   weight: "100 900",
 });
-face
+// resolves once the font is usable; a canvas texture drawn earlier would keep the fallback font
+export const fontLoaded = face
   .load()
   .then((f) => {
     document.fonts.add(f);

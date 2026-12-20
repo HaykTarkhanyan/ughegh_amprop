@@ -855,6 +855,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "two_cubes",
+  "title": "Two cubes that show every day of the month",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 98,
+  "script_sha": "9d87782d8d02",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "waiting",
   "title": "Why waiting feels longer, and how airports and Disney hide wait times",
   "strand": "why is it so",

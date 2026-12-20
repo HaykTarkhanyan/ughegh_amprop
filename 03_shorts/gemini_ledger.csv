@@ -162,3 +162,12 @@ datetime,model,video,tokens_in,tokens_out,usd_est
 2026-12-20T21:36:38,gemini-3.8-flash,tts_check_takeaway.wav,126,19,0.0002
 2026-12-20T21:36:39,gemini-3.8-flash,tts_check_jobs.wav,267,74,0.0005
 2026-12-20T21:36:42,gemini-3.8-flash,tts_check_today.wav,525,158,0.001
+2026-12-21T00:16:03,gemini-3.8-flash,tts_check_hook.wav,277,78,0.0005
+2026-12-21T00:16:10,gemini-3.8-flash,tts_check_rules.wav,418,110,0.0007
+2026-12-21T00:16:15,gemini-3.8-flash,tts_check_doubles.wav,295,74,0.0005
+2026-12-21T00:16:20,gemini-3.8-flash,tts_check_zero.wav,368,102,0.0007
+2026-12-21T00:16:27,gemini-3.8-flash,tts_check_stuck.wav,449,117,0.0008
+2026-12-21T00:16:33,gemini-3.8-flash,tts_check_trick.wav,291,72,0.0005
+2026-12-21T00:16:40,gemini-3.8-flash,tts_check_months.wav,528,147,0.0009
+2026-12-21T00:16:44,gemini-3.8-flash,tts_check_close.wav,334,91,0.0006
+2026-12-21T00:31:46,gemini-3.8-flash,TwoCubes_v1_draft.mp4,11337,564,0.0106

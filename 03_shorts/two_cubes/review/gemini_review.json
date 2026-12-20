@@ -1,0 +1,65 @@
+{
+  "model": "gemini-3.8-flash",
+  "video": "render\\out\\drafts\\two_cubes\\TwoCubes_v1_draft.mp4",
+  "usage": {
+    "promptTokenCount": 11337,
+    "candidatesTokenCount": 564,
+    "totalTokenCount": 11901,
+    "promptTokensDetails": [
+      {
+        "modality": "VIDEO",
+        "tokenCount": 10100
+      },
+      {
+        "modality": "TEXT",
+        "tokenCount": 1237
+      }
+    ],
+    "serviceTier": "standard"
+  },
+  "usd_est": 0.0106,
+  "review": {
+    "pronunciation": [],
+    "sync": [],
+    "visual": [
+      {
+        "time": "00:00",
+        "problem": "Top banner '2 խորանարդ, 31 օր' sits very close to the top edge and may be obscured by platform status bars / headers on mobile devices.",
+        "severity": "low"
+      },
+      {
+        "time": "01:06",
+        "problem": "Small patent citation text ('Բրիտանական արտոնագիր GB 831572...') under the header is extremely small and unreadable on standard mobile screens.",
+        "severity": "low"
+      },
+      {
+        "time": "01:16",
+        "problem": "CLDR reference note under the top header is illegibly tiny on mobile portrait preview.",
+        "severity": "low"
+      }
+    ],
+    "hook": {
+      "verdict": "Clear, intriguing mathematical puzzle hook.",
+      "would_keep_watching": true,
+      "why": "It immediately poses an intuitive paradox: representing 31 days using only 2 six-sided dice (12 total faces)."
+    },
+    "pacing": [],
+    "clarity": {
+      "understood": true,
+      "summary_of_what_a_viewer_learns": "How desk calendar cube puzzles work: placing digits 0, 1, 2 on both cubes, and using the inversion trick (turning 6 upside down into 9) to fit all 31 dates onto 12 faces, followed by an analogous trick (turning Armenian letter 'ս' into 'ո') for months.",
+      "confusing_parts": []
+    },
+    "facts": [],
+    "top_3_fixes": [
+      {
+        "fix": "Increase font size or remove ultra-fine patent/CLDR source citations under headers (at 01:06 and 01:16) as they are completely unreadable on mobile screens."
+      },
+      {
+        "fix": "Add a bit more top padding to the header pills ('2 խորանարդ, 31 օր', etc.) to keep them safely inside standard Reels/Shorts safe zones."
+      },
+      {
+        "fix": "Add subtle highlight or arrow animation on the 'ս' turning into 'ո' at 01:32 to emphasize the letter transformation visually for faster comprehension."
+      }
+    ]
+  }
+}

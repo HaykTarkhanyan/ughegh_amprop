@@ -262,7 +262,8 @@
   {
    "id": "N14",
    "title": "Two cubes that show every day of the month",
-   "notes": "Aik, saved notes 20 Dec 2026 ('2 cubes do a day'). Reading of the note by Claude, confirm it: the desk-calendar puzzle, where 6 also serves as 9."
+   "notes": "Aik, saved notes 20 Dec 2026 ('2 cubes do a day'). Confirmed by Aik on 21 Dec ('i like that 2 cube calendar one, work on it pls'): the desk-calendar puzzle, where 6 also serves as 9. 21 Dec: script, voice and three.js draft v1 (two_cubes/).",
+   "folder": "two_cubes"
   },
   {
    "id": "N15",

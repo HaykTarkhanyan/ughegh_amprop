@@ -26,7 +26,7 @@ stays in `../bakeoff/remotion/` as a record.
 | `ZkBalls` | `src/zk/Balls.tsx` | 1920 x 1080 | The colour-blind friend: two balls, swap or not, 20 rounds, the halving bar |
 | `ZkLong` | `src/zk/Long.tsx` | 1920 x 1080 | The whole long video: all 13 beats on the narration's timeline (scenes from `Story.tsx`, `Waldo.tsx`, `Deck.tsx`, `Balls.tsx`), key moments tied to spoken words, centred captions, the narration |
 | `ZkShort` | `src/zk/Short.tsx` | 1080 x 1920 | The 5-beat Short, laid out for 9:16 (chat, two cards, Waldo at 0.7 with its overlays moved inward, the gossip answer with its two outcomes, the takeaway with the pointer to the long video under it), portrait captions |
-| `DepthTwoEyes`, `PlaneEars` | `src/three/ThreeShort.tsx` | 1080 x 1920 | The three.js Shorts (below): depth from two eyes, ears on a plane; silent drafts until the narration is recorded |
+| `DepthTwoEyes`, `PlaneEars`, `TwoCubes` | `src/three/ThreeShort.tsx` | 1080 x 1920 | The three.js Shorts (below): depth from two eyes, ears on a plane, the two-cube calendar |
 | `Survivorship` | `src/series/Survivorship.tsx` | 1080 x 1920 | The survivorship-bias pilot, moved from the frozen bake-off on 2026-12-04 (fridges, Wald's bombers, the time sieve, Jobs and Gates, the karaoke lesson); its title waits for ARMENIAN_DECISIONS O13 |
 
 **Rebuilding after the narration changes** (from `03_shorts/`; `<short>` is `zero_knowledge` or

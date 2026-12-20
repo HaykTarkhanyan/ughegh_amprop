@@ -692,3 +692,11 @@ datetime,model,voice,chars,tokens_in,tokens_audio,audio_s,usd_est,out
 2026-12-20T21:37:36,gemini-3.8-flash-tts,Sadaltager,320,162,521,20.8,0.00477,today.wav
 2026-12-20T21:37:39,gemini-3.8-flash-tts,Sadaltager,39,21,80,3.2,0.00073,takeaway.wav
 2026-12-20T21:44:44,gemini-3.8-flash-tts,Sadaltager,140,84,254,10.2,0.00233,david_epic.wav
+2026-12-21T00:10:17,gemini-3.8-flash-tts,Sadaltager,117,77,229,9.2,0.00210,hook.wav
+2026-12-21T00:10:23,gemini-3.8-flash-tts,Sadaltager,198,116,370,14.8,0.00339,rules.wav
+2026-12-21T00:10:27,gemini-3.8-flash-tts,Sadaltager,114,73,247,9.9,0.00226,doubles.wav
+2026-12-21T00:10:33,gemini-3.8-flash-tts,Sadaltager,166,104,320,12.8,0.00293,zero.wav
+2026-12-21T00:10:39,gemini-3.8-flash-tts,Sadaltager,176,120,401,16.0,0.00367,stuck.wav
+2026-12-21T00:10:43,gemini-3.8-flash-tts,Sadaltager,122,73,243,9.7,0.00222,trick.wav
+2026-12-21T00:10:49,gemini-3.8-flash-tts,Sadaltager,246,146,480,19.2,0.00439,months.wav
+2026-12-21T00:10:55,gemini-3.8-flash-tts,Sadaltager,166,92,286,11.4,0.00262,close.wav

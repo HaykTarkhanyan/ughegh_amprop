@@ -63,6 +63,7 @@ export const RemotionRoot: React.FC = () => (
     {/* three.js Shorts (DECISIONS #71): planned silent timelines until the narration exists */}
     <Composition id="DepthTwoEyes" component={ThreeShort} durationInFrames={THREE_SHORTS.depth_two_eyes.frames} fps={THREE_FPS} width={1080} height={1920} defaultProps={{ short: "depth_two_eyes" as const }} />
     <Composition id="PlaneEars" component={ThreeShort} durationInFrames={THREE_SHORTS.plane_ears.frames} fps={THREE_FPS} width={1080} height={1920} defaultProps={{ short: "plane_ears" as const }} />
+    <Composition id="TwoCubes" component={ThreeShort} durationInFrames={THREE_SHORTS.two_cubes.frames} fps={THREE_FPS} width={1080} height={1920} defaultProps={{ short: "two_cubes" as const }} />
     <Composition id="Simpson" component={ManimShort} durationInFrames={MANIM_SHORTS.simpson.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "simpson" as const }} />
     <Composition id="Waiting" component={ManimShort} durationInFrames={MANIM_SHORTS.waiting.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "waiting" as const }} />
     <Composition id="MontyHall" component={ManimShort} durationInFrames={MANIM_SHORTS.monty_hall.frames} fps={MANIM_FPS} width={1080} height={1920} defaultProps={{ short: "monty_hall" as const }} />

@@ -13,6 +13,7 @@ import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile } from "remotion";
 import DEPTH_TWO_EYES from "../data/depth_two_eyes.json";
 import PLANE_EARS from "../data/plane_ears.json";
+import TWO_CUBES from "../data/two_cubes.json";
 import { loadTimeline } from "../zk/timeline";
 import { CaptionsV2 } from "../series/captions";
 import { SubscribeEnd, TitleBar, endCardTiming, useT } from "../series/kit";
@@ -23,6 +24,7 @@ import { FONT, ramp } from "../theme";
 import { CAPTION_TOP, clamp01 } from "./kit3";
 import { DepthTwoEyes, depthCues } from "./DepthTwoEyes";
 import { PlaneEars, earCues } from "./PlaneEars";
+import { TwoCubes, cubeCues } from "./TwoCubes";
 
 export const THREE_FPS = 30;
 export type Timeline = ReturnType<typeof loadTimeline>;
@@ -38,6 +40,7 @@ const make = (raw: unknown, short: string, Scene: React.FC<SceneProps>, cues: (S
 export const THREE_SHORTS = {
   depth_two_eyes: make(DEPTH_TWO_EYES, "depth_two_eyes", DepthTwoEyes, depthCues),
   plane_ears: make(PLANE_EARS, "plane_ears", PlaneEars, earCues),
+  two_cubes: make(TWO_CUBES, "two_cubes", TwoCubes, cubeCues),
 };
 export type ThreeShortId = keyof typeof THREE_SHORTS;
 
