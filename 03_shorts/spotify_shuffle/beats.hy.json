@@ -1,0 +1,77 @@
+[
+  {
+    "key": "hook",
+    "text": "Սփոթիֆայը դիտմամբ դարձրեց իր խառնելու կոճակն ավելի քիչ պատահական։ Որովհետև իսկական պատահականը մեզ պատահական չի թվում։",
+    "screen": "Ավելի քիչ պատահական · դիտմամբ",
+    "screen_small": "Spotify Engineering, 2014",
+    "visual": "Frame 0: the title on two lines over a phone whose playlist shows three songs of one artist (one colour) in a row, a big shuffle button under it. On «խառնելու» the button is pressed and the rows reshuffle; a clump of one colour stays visible. Spotify is a word on a chip, never its logo."
+  },
+  {
+    "key": "complaint",
+    "text": "Երգացանկը խառնում ես, ու նույն երգչի երգերը գալիս են իրար հետևից։ Օգտատերերը բողոքում էին՝ սա պատահական չէ։ Սփոթիֆայն սկզբում պատասխանում էր՝ պատահական է։ Իսկ իրականում երկուսն էլ մասամբ ճիշտ էին։",
+    "screen_small": "Spotify Engineering, 2014",
+    "visual": "Listeners' speech bubbles «սա պատահական չէ» against a Spotify chip's bubble «պատահական է»; a balance settles level on «երկուսն էլ»."
+  },
+  {
+    "key": "quiz",
+    "text": "Ահա 20 երգ՝ 4 երգչից, 5-ական։ Մի շարքը մարդ է գրել, մյուսը համակարգիչն է պատահական խառնել։ Ո՞րն է քեզ ավելի պատահական թվում։",
+    "screen": "Ո՞րն է պատահականը",
+    "screen_small": "օրինակ · 4 երգիչ × 5 երգ",
+    "visual": "Two rows of 20 song tiles (each 2 × 10), four artist colours. Top: a hand-written order with no artist twice in a row. Bottom: the first seed-509 shuffle, DADCABACDDCCBDBAABBC, 4 repeats. A ring counts down the pause.",
+    "pause_after": 3
+  },
+  {
+    "key": "answer",
+    "text": "Պատահականը ներքևինն է՝ կույտերով։ Վերևում ոչ մի երգիչ իրար հետևից չի կրկնվում, ու հենց դա է կասկածելի։ Իսկական խառնման մեջ նման շարք ստացվում է մոտ 87 անգամից միայն 1-ում։",
+    "screen": "մոտ 1-ը 87-ից",
+    "screen_small": "հաշվարկ · 4 երգիչ × 5 երգ",
+    "visual": "The bottom row gets a check and its 4 repeats are bracketed in yellow; the top row gets a 0. Card: no repeat ≈ 1 in 87 (exact count, FACTS.md)."
+  },
+  {
+    "key": "why",
+    "text": "Ինչո՞ւ։ Ասենք՝ հնչում է վարդագույն երգչի երգը։ Մնացած 19 երգից 4-ը նույն երգչինն է։ Ուրեմն հաջորդն էլ նրանը լինելու հավանականությունը մոտ 1-ը 5-ից է։ Ամբողջ երգացանկում 19 անցում կա, ու միջինում 4 անգամ նույն երգիչը կրկնվում է։",
+    "screen": "4 / 19 · մոտ 1 / 5 · 19 × 4 / 19 = 4",
+    "screen_small": "հաշվարկ",
+    "visual": "One pink tile plays; the other 19 tiles sit in a pile with 4 pink ones lit: 4/19 ≈ 1/5. Then the 19 joins of the row each flash once: 19 × 4/19 = 4."
+  },
+  {
+    "key": "brain",
+    "text": "Բայց մեր ուղեղը պատահականից հավասար ցրվածություն է սպասում։ Մետաղադրամ նետելիս կողմը փոխվում է դեպքերի 50%-ում։ Իսկ հետազոտություններում մարդիկ ամենապատահականը համարում էին այն շարքերը, որտեղ կողմը փոխվում էր մոտ 60%-ում։ Կույտերում ուղեղը նախշ է տեսնում, նույնիսկ երբ նախշ չկա։",
+    "screen": "իրականում՝ 50% · ամենապատահականը թվում է՝ մոտ 60%",
+    "screen_small": "Falk & Konold, Psychological Review, 1997",
+    "visual": "Two rows of coin flips: a real one (switches 50%) and one people rate most random (switches about 60%); a meter for each. The brain mascot looks at a clump through a magnifier and sees a pattern that is not there."
+  },
+  {
+    "key": "dither",
+    "text": "2014-ին Սփոթիֆայը փոխեց ալգորիթմը։ Գաղափարը վերցրին նկարներից։ Երբ մոխրագույնը պետք է նկարել միայն սև ու սպիտակ կետերով, կետերը հավասար են ցրում, որ կույտեր չառաջանան։",
+    "screen": "dithering",
+    "screen_small": "Spotify Engineering, 2014 · M. Fiedler, 2007",
+    "visual": "A grey square becomes black and white dots twice: random dots (clumps and holes) and evenly spread dots (a dithered grey)."
+  },
+  {
+    "key": "spread",
+    "text": "Նույնն արեցին երգերի հետ։ Ամեն երգչի երգերը շարում են մոտավորապես հավասար քայլով, բայց քայլը մի քիչ տարբեր է, իսկ սկիզբը՝ պատահական։ Հետո բոլոր երգիչների շարքերը միացնում են մեկ երգացանկի մեջ։",
+    "screen_small": "Spotify Engineering, 2014",
+    "visual": "Four lanes, one per artist, 5 tiles each at about every 4th place with a small random step and a random start; the lanes slide into one row with no artist twice in a row."
+  },
+  {
+    "key": "jobs",
+    "text": "Էփլը նման բան արել էր դեռ 2005-ին։ Սթիվ Ջոբսն այն ժամանակ ասաց՝ նոր խառնումն ավելի քիչ պատահական է, բայց ավելի պատահական է թվում։",
+    "screen": "«Ավելի քիչ պատահական է, բայց ավելի պատահական է թվում»",
+    "screen_small": "Steve Jobs, iTunes 5, 2005",
+    "visual": "A quote card, the two halves of the sentence on a seesaw that tips from «ավելի քիչ» to «ավելի» as the voice goes. No Apple logo or product design."
+  },
+  {
+    "key": "today",
+    "text": "2025-ին Սփոթիֆայը մի քայլ էլ արեց։ Նոր եղանակը մի քանի պատահական հերթականություն է ստեղծում ու ընտրում այն, որտեղ վերջերս լսածդ երգերն ավելի ուշ են։ Իսկ «Ստանդարտ» տարբերակը մնում է զուտ պատահական՝ կույտերով հանդերձ։",
+    "screen": "Fewer Repeats · Standard",
+    "screen_small": "Spotify Engineering, 2025",
+    "visual": "Three random rows appear; songs heard recently carry a small clock; the row with the clocks furthest right is picked. Then a settings toggle with the two option names."
+  },
+  {
+    "key": "takeaway",
+    "text": "Կույտերը պատահականից են, նախշը՝ մեզնից։",
+    "screen": "Կույտերը պատահականից են, նախշը՝ մեզնից",
+    "visual": "Back on the clumped row; the closing line on two lines over it. Fade back to frame 0 for the loop."
+  }
+]
