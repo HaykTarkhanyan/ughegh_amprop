@@ -131,26 +131,53 @@ const Finger: React.FC<{ z: number; opacity: number }> = ({ z, opacity }) =>
     </group>
   );
 
+// the cube the brain builds, and how each eye would see it: its visible edges projected from that eye onto the card plane
+// (Wheatstone 1838: one perspective drawing per eye; the same flat square shifted sideways would not make a cube)
+const CARD_Z = 1.7;
+const CUBE_AT = new THREE.Vector3(0, 0.3, 3.6);
+const CUBE_SIZE = 0.85;
+const cubeTurn = (t: number) => new THREE.Euler(0.5, t * 0.6, 0.2);
+const cubeDrawing = (eyeAt: V3, t: number): [V3, V3][] => {
+  const turn = new THREE.Quaternion().setFromEuler(cubeTurn(t));
+  const eye = new THREE.Vector3(...eyeAt);
+  const place = (v: THREE.Vector3) => v.multiplyScalar(CUBE_SIZE / 2).applyQuaternion(turn).add(CUBE_AT);
+  const axis = (i: number, s: number) => new THREE.Vector3().setComponent(i, s);
+  const seen = (i: number, s: number) => axis(i, s).applyQuaternion(turn).dot(eye.clone().sub(place(axis(i, s)))) > 0;
+  const onCard = (p: THREE.Vector3): V3 => {
+    const k = (CARD_Z - eye.z) / (p.z - eye.z);
+    return [lerp(eye.x, p.x, k), lerp(eye.y, p.y, k), CARD_Z - 0.015];
+  };
+  const edges: [V3, V3][] = [];
+  for (const i of [0, 1, 2]) {
+    const [j, k] = [(i + 1) % 3, (i + 2) % 3];
+    for (const u of [-1, 1]) {
+      for (const v of [-1, 1]) {
+        if (!seen(j, u) && !seen(k, v)) continue; // an edge between two hidden faces
+        const end = (s: number) => onCard(place(axis(i, s).setComponent(j, u).setComponent(k, v)));
+        edges.push([end(-1), end(1)]);
+      }
+    }
+  }
+  return edges;
+};
+
 // the stereoscope: one card per eye, a divider between them, and the cube the brain builds from them
 const Stereo: React.FC<{ cards: number; cube: number; t: number }> = ({ cards, cube, t }) =>
   cards <= 0 ? null : (
     <group>
-      {([[0.36, PAPER.pink, 0.06], [-0.36, PAPER.teal, -0.06]] as const).map(([x, c, shift]) => (
-        <group key={x} position={[x, 0.2, 1.7]}>
+      {([[0.27, PAPER.pink, EYE_L], [-0.27, PAPER.teal, EYE_R]] as const).map(([x, c, eye]) => (
+        <group key={x}>
           {/* the shots look at the cards from behind the head, so the coloured frame sits behind the white face */}
-          <mesh position={[0, 0, 0.005]}>
-            <planeGeometry args={[0.66, 0.56]} />
+          <mesh position={[x, 0.2, CARD_Z + 0.005]}>
+            <planeGeometry args={[0.53, 0.56]} />
             <meshStandardMaterial color={c} transparent opacity={cards} side={THREE.DoubleSide} />
           </mesh>
-          <mesh>
-            <planeGeometry args={[0.58, 0.48]} />
+          <mesh position={[x, 0.2, CARD_Z]}>
+            <planeGeometry args={[0.48, 0.5]} />
             <meshStandardMaterial color="#ffffff" transparent opacity={cards} side={THREE.DoubleSide} />
           </mesh>
-          {/* the same square drawn a little shifted on each card */}
-          <mesh position={[shift, 0, -0.01]}>
-            <ringGeometry args={[0.14, 0.18, 4, 1, Math.PI / 4]} />
-            <meshStandardMaterial color={c} transparent opacity={cards} side={THREE.DoubleSide} />
-          </mesh>
+          {/* the same cube on both cards, each as its own eye sees it */}
+          {cubeDrawing(eye, t).map(([a, b], i) => <Rod key={i} a={a} b={b} color={c} r={0.009} opacity={cards} />)}
         </group>
       ))}
       <mesh position={[0, 0.2, 1.3]}>
@@ -158,7 +185,7 @@ const Stereo: React.FC<{ cards: number; cube: number; t: number }> = ({ cards, c
         <meshStandardMaterial color={PAPER.ink} transparent opacity={cards} />
       </mesh>
       {cube > 0 ? (
-        <mesh position={[0, 0.45, 3.6]} scale={cube * 1.1} rotation={[0.5, t * 0.6, 0.2]}>
+        <mesh position={CUBE_AT} scale={cube * CUBE_SIZE} rotation={cubeTurn(t)}>
           <boxGeometry args={[1, 1, 1]} />
           <meshStandardMaterial color={PAPER.brush} />
         </mesh>
@@ -182,7 +209,8 @@ const Mountain: React.FC<{ on: number; haze: number }> = ({ on, haze }) => {
           <coneGeometry args={[4.8, 3.6, 48]} />
           <meshStandardMaterial color={hazy("#ffffff")} roughness={1} />
         </mesh>
-        <mesh position={[-15, 3.5, 4]}>
+        {/* Sis, the small peak: left of Masis, as from Yerevan (+x is the left of this camera) */}
+        <mesh position={[15, 3.5, 4]}>
           <coneGeometry args={[8, 11, 48]} />
           <meshStandardMaterial color={hazy("#A3B0C0")} roughness={1} />
         </mesh>
@@ -229,7 +257,8 @@ const Table: React.FC<{ on: number }> = ({ on }) =>
 const Pen: React.FC<{ tip: V3; up: boolean; color: string; on: number }> = ({ tip, up, color, on }) =>
   on <= 0 ? null : (
     <group position={tip} rotation={[0, 0, up ? Math.PI : 0]}>
-      <mesh position={[0, 0.12, 0]}>
+      {/* turned over: a cone's apex is at +y, and the pen's tip is this group's origin */}
+      <mesh position={[0, 0.12, 0]} rotation={[0, 0, Math.PI]}>
         <coneGeometry args={[0.07, 0.24, 16]} />
         <meshStandardMaterial color={PAPER.ink} transparent opacity={on} />
       </mesh>
@@ -244,7 +273,7 @@ const Pen: React.FC<{ tip: V3; up: boolean; color: string; on: number }> = ({ ti
 // both eyes the tips meet.
 const pens = (t: number, T: Times) => {
   const try1 = ramp(t, T.pensTry + 0.6, 1.6);
-  const try2 = ramp(t, T.pensNow + 0.5, 1.4);
+  const try2 = ramp(t, T.pensNow + 0.2, 0.9); // done before the beat ends, so the touch is seen
   const second = t >= T.pensNow + 0.2;
   const k = second ? try2 : try1;
   const miss = second ? 0 : 0.36;
@@ -395,6 +424,7 @@ export const DepthTwoEyes: React.FC<SceneProps> = ({ S }) => {
 
       <AngleArc at={fs} a={scr(EYE_L)} b={scr(EYE_R)} deg={angleDeg(fz)} on={arcOn} />
       <Tag text={`${Math.round((fz - EYE_L[2]) * CM_PER_UNIT)} սմ հեռու`} x={Math.max(170, fs.x - 230)} y={fs.y - 70} on={arcOn} color={PAPER.dim} size={34} />
+      <Tag text="ընկալվող խորանարդ" x={scr([0, 0.3, 3.6]).x} y={scr([0, 0.3, 3.6]).y - 150} on={pop(t, T.cubeOn + 0.3) * inStereo} color={PAPER.teal} size={36} />
       <Tag text="անկյուն ≈ 0°" x={460} y={CANVAS.top + 140} on={farAngle} color={PAPER.ink} size={40} />
 
       {picOn > 0 ? (
@@ -408,7 +438,7 @@ export const DepthTwoEyes: React.FC<SceneProps> = ({ S }) => {
       {["չափ", "ծածկում", "մշուշ"].map((w, i) => (
         <Tag key={w} text={w} x={200 + i * 260} y={CANVAS.top + 770} on={pop(t, T.tags[i]) * inFar} color={PAPER.teal} />
       ))}
-      <Tag text="վրիպում" x={Math.min(penAt.x + 190, RAIL_X - 110)} y={penAt.y - 30} on={window01(t, T.pensTry + 2.2, T.pensNow, 0.2) * inPens} color={PAPER.pink} size={36} />
+      <Tag text="օրինակ՝ վրիպում" x={Math.min(penAt.x + 210, RAIL_X - 170)} y={penAt.y - 30} on={window01(t, T.pensTry + 2.2, T.pensNow, 0.2) * inPens} color={PAPER.pink} size={36} />
       <Tag text="դիպավ" x={Math.min(penAt.x + 190, RAIL_X - 110)} y={penAt.y - 30} on={(P.met ? 1 : 0) * inPens} color={PAPER.teal} size={36} />
       <div style={{ position: "absolute", left: 0, width, top: CANVAS.top + 600, textAlign: "center", fontFamily: FONT, fontSize: 110, fontWeight: 900, color: PAPER.ink, opacity: word, transform: `translateY(${(1 - ramp(t, T.take.start + 1.2, 1.0)) * 60}px)`, textShadow: `0 8px 0 ${PAPER.brush}, 0 16px 0 ${PAPER.teal}` }}>
         խորություն
@@ -425,7 +455,7 @@ export const depthCues = (S: Timeline): Cue[] => {
     { t: T.cubeOn, name: "pop" },
     { t: T.far.start + 0.2, name: "whoosh" },
     ...T.tags.map((x): Cue => ({ t: x, name: "pluck" })),
-    { t: T.pensNow + 1.9, name: "click" },
+    { t: T.pensNow + 1.1, name: "click" },
     { t: T.take.start + 1.2, name: "chime" },
   ];
 };

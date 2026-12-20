@@ -45,12 +45,12 @@ easily than in.
 | 1 | Nothing gets into the ear; the cause is air pressure inside the head | MAYO | high |
 | 2 | Behind the eardrum is an air pocket (middle ear), linked to the outside only by a thin tube to the throat | MAYO (tube to the back of nose and throat) | high |
 | 3 | The tube is usually closed and opens when you swallow or yawn | MAYO, MEB | high |
-| 4 | In flight the cabin air is thinner, as in the mountains; in new planes about Sevan's height, in others higher, up to 2,400 m | CFR (2,438 m), CP (787: 1,829 m; A350 at or below), SEV (1,900 m) | high |
+| 4 | In flight the cabin air is thinner, as in the mountains; in some planes (the voice names the Boeing 787) about Sevan's height, in others it can be higher, up to about 2,400 m | CFR (2,438 m, a limit for normal operation, not a typical value), Boeing's own 787 page ("6,000-feet (2,000 feet lower than conventional jets)" = 1,829 m), CP (A350 at or below), SEV (1,900 m) | high |
 | 5 | On the climb the air inside pushes the drum out; the extra air leaves easily through the tube | WES90, MEB | high |
 | 6 | On the descent the outside air pushes the drum in; the tube lets air in with difficulty, like a valve | WES90 ("one-way flutter valve"), MEB | high |
 | 7 | So ears hurt more often going down than going up | WES90 (ascent aerotitis rare), MEB (usually on descent) | high |
 | 8 | The bigger the difference, the harder the tube opens; past a point swallowing does not help; act early | WES90 (over 90 mm Hg the muscles can't open the tube); MAYO tips | high |
-| 9 | Swallow, yawn, chew gum; or pinch the nose, close the mouth and blow gently | MAYO; MEB warns against blowing hard, hence «զգույշ» | high |
+| 9 | Swallow, yawn, chew gum; or pinch the nose, close the mouth and blow very gently and briefly, never harder if it does not work; a doctor for strong or lasting pain | MAYO; MedlinePlus 001064 ("gently exhale while holding the nostrils closed and the mouth shut"); MEB warns against blowing hard. Until 2026-12-20 the voice said "until your ear opens", with no stopping point | high |
 | 10 | Give little ones a bottle or a pacifier during landing | MAYO | high |
 | 11 | Driving from Yerevan to Sevan you climb about 900 m | YER (about 990 m) and SEV (1,900 m) | high |
 | 12 | Air has weight (the closing line) | Air pressure is the weight of the air above; standard | high |

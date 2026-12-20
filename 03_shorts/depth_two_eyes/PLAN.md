@@ -21,7 +21,7 @@ the hands work.
 
 <!-- script:start -->
 
-8 beats, 1,233 characters (1,235 with numbers spelled out): ~85 s of speech, ~1:29 with pauses and the end tail, 2 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+8 beats, 1,233 characters (1,235 with numbers spelled out): ~85 s of speech, ~1:30 with pauses and the end tail, 3 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Քո երկու աչքերը երկու տարբեր նկար են տեսնում։ Ստուգիր։ Մատդ պահիր դեմքիդ առաջ, փակիր մի աչքդ, հետո՝ մյուսը։ Մատը ցատկում է։ *[pause 2 s]*
 
@@ -35,7 +35,7 @@ the hands work.
 
 **6. one_eye.** Ուրեմն մի աչքով աշխարհը հա՞րթ է։ Ոչ։ Այդ նույն նշանները մի աչքով էլ են աշխատում, և սենյակը չի դառնում նկարի պես։ Երկրորդ աչքը ճշգրտություն է ավելացնում մոտիկում, այնտեղ, որտեղ ձեռքերդ են աշխատում։
 
-**7. pens.** Ստուգիր։ Մի աչքդ փակիր և փորձիր արագ իրար հպել երկու գրչի ծայրերը։ Ավելի դժվար է, չէ՞։ Հիմա բաց արա երկու աչքդ էլ։
+**7. pens.** Ստուգիր։ Մի աչքդ փակիր և փորձիր արագ իրար հպել երկու գրչի ծայրերը։ Ավելի դժվար է, չէ՞։ Հիմա բաց արա երկու աչքդ էլ։ *[pause 1 s]*
 
 **8. takeaway.** Երկու աչքը երկու տեսանկյուն է, և ուղեղդ դրանցից ամեն պահի երրորդ չափումն է հավաքում՝ խորությունը։
 

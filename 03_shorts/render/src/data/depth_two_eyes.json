@@ -6,7 +6,7 @@
  "narrator": "planned",
  "voice": null,
  "model": null,
- "audio": "narration_planned-f036886f.wav",
+ "audio": "narration_planned-9f20782b.wav",
  "beats": [
   {
    "key": "hook",
@@ -1096,7 +1096,7 @@
    "key": "stereo",
    "text": "Այս հնարքը կարելի է խաբել։ Եթե ամեն աչքին ցույց տաս իր հարթ նկարը, ուղեղը դրանցից խորություն կհավաքի։ Այդպես են աշխատում եռաչափ կինոյի ակնոցներն ու վիրտուալ իրականության սաղավարտները։",
    "screen_small": "Չարլզ Ուիթսթոն, ստերեոսկոպ, Լոնդոնի թագավորական ընկերություն, 1838",
-   "visual": "Two flat cards (a cube drawn slightly differently on each) slide in front of the eyes, one per eye, with a divider between them. Above them the cube 'pops out' as a 3D shape between the eyes and the cards. Label 'նկարազարդում'.",
+   "visual": "Two flat cards slide in front of the eyes, one per eye, with a divider between them; each holds the same cube drawn as that eye would see it (its true perspective projection). Above them the cube 'pops out' as a 3D shape between the eyes and the cards. Label 'նկարազարդում'.",
    "start": 34.981,
    "end": 47.601,
    "words": [
@@ -2234,8 +2234,9 @@
   {
    "key": "pens",
    "text": "Ստուգիր։ Մի աչքդ փակիր և փորձիր արագ իրար հպել երկու գրչի ծայրերը։ Ավելի դժվար է, չէ՞։ Հիմա բաց արա երկու աչքդ էլ։",
-   "screen": "մի աչքով՝ վրիպում ես",
-   "visual": "Side view: two pens come toward each other in front of the face, one from each side, tips first. With one eye closed the right pen arrives a few cm in front of the left one and misses (a pink 'վրիպում' tag). On 'Հիմա' both eyes open, the pens come again and the tips touch (a small spark, teal 'դիպավ').",
+   "screen": "մի աչքով՝ ավելի դժվար է",
+   "visual": "Side view: two pens come toward each other in front of the face, one from each side, tips first. With one eye closed the right pen arrives a few cm in front of the left one and misses (a pink 'օրինակ՝ վրիպում' tag: one example, not a rule). On 'Հիմա' both eyes open, the pens come again and the tips touch (a small spark, teal 'դիպավ').",
+   "pause_after": 1.0,
    "start": 73.272,
    "end": 81.134,
    "words": [
@@ -2523,197 +2524,197 @@
    "key": "takeaway",
    "text": "Երկու աչքը երկու տեսանկյուն է, և ուղեղդ դրանցից ամեն պահի երրորդ չափումն է հավաքում՝ խորությունը։",
    "visual": "Top view again: the two cones merge into one soft volume around the finger, and the word 'խորություն' rises out of the flat picture as 3D letters. Then the end card.",
-   "start": 81.254,
-   "end": 87.943,
+   "start": 82.254,
+   "end": 88.943,
    "words": [
     {
      "w": "Երկու",
-     "start": 81.254,
-     "end": 81.634
+     "start": 82.254,
+     "end": 82.634
     },
     {
      "w": "աչքը",
-     "start": 81.634,
-     "end": 81.938
+     "start": 82.634,
+     "end": 82.938
     },
     {
      "w": "երկու",
-     "start": 81.938,
-     "end": 82.318
+     "start": 82.938,
+     "end": 83.318
     },
     {
      "w": "տեսանկյուն",
-     "start": 82.318,
-     "end": 83.078
+     "start": 83.318,
+     "end": 84.078
     },
     {
      "w": "է,",
-     "start": 83.078,
-     "end": 83.306
+     "start": 84.078,
+     "end": 84.306
     },
     {
      "w": "և",
-     "start": 83.306,
-     "end": 83.382
+     "start": 84.306,
+     "end": 84.382
     },
     {
      "w": "ուղեղդ",
-     "start": 83.382,
-     "end": 83.838
+     "start": 84.382,
+     "end": 84.838
     },
     {
      "w": "դրանցից",
-     "start": 83.838,
-     "end": 84.371
+     "start": 84.838,
+     "end": 85.371
     },
     {
      "w": "ամեն",
-     "start": 84.371,
-     "end": 84.675
+     "start": 85.371,
+     "end": 85.675
     },
     {
      "w": "պահի",
-     "start": 84.675,
-     "end": 84.979
+     "start": 85.675,
+     "end": 85.979
     },
     {
      "w": "երրորդ",
-     "start": 84.979,
-     "end": 85.435
+     "start": 85.979,
+     "end": 86.435
     },
     {
      "w": "չափումն",
-     "start": 85.435,
-     "end": 85.967
+     "start": 86.435,
+     "end": 86.967
     },
     {
      "w": "է",
-     "start": 85.967,
-     "end": 86.043
+     "start": 86.967,
+     "end": 87.043
     },
     {
      "w": "հավաքում՝",
-     "start": 86.043,
-     "end": 86.803
+     "start": 87.043,
+     "end": 87.803
     },
     {
      "w": "խորությունը։",
-     "start": 86.803,
-     "end": 87.943
+     "start": 87.803,
+     "end": 88.943
     }
    ],
    "pages": [
     {
      "text": "Երկու աչքը երկու",
-     "start": 81.254,
-     "end": 82.318,
+     "start": 82.254,
+     "end": 83.318,
      "words": [
       {
        "w": "Երկու",
-       "start": 81.254,
-       "end": 81.634
+       "start": 82.254,
+       "end": 82.634
       },
       {
        "w": "աչքը",
-       "start": 81.634,
-       "end": 81.938
+       "start": 82.634,
+       "end": 82.938
       },
       {
        "w": "երկու",
-       "start": 81.938,
-       "end": 82.318
+       "start": 82.938,
+       "end": 83.318
       }
      ],
      "size": 80
     },
     {
      "text": "տեսանկյուն է,",
-     "start": 82.318,
-     "end": 83.306,
+     "start": 83.318,
+     "end": 84.306,
      "words": [
       {
        "w": "տեսանկյուն",
-       "start": 82.318,
-       "end": 83.078
+       "start": 83.318,
+       "end": 84.078
       },
       {
        "w": "է,",
-       "start": 83.078,
-       "end": 83.306
+       "start": 84.078,
+       "end": 84.306
       }
      ],
      "size": 80
     },
     {
      "text": "և ուղեղդ դրանցից ամեն",
-     "start": 83.306,
-     "end": 84.675,
+     "start": 84.306,
+     "end": 85.675,
      "words": [
       {
        "w": "և",
-       "start": 83.306,
-       "end": 83.382
+       "start": 84.306,
+       "end": 84.382
       },
       {
        "w": "ուղեղդ",
-       "start": 83.382,
-       "end": 83.838
+       "start": 84.382,
+       "end": 84.838
       },
       {
        "w": "դրանցից",
-       "start": 83.838,
-       "end": 84.371
+       "start": 84.838,
+       "end": 85.371
       },
       {
        "w": "ամեն",
-       "start": 84.371,
-       "end": 84.675
+       "start": 85.371,
+       "end": 85.675
       }
      ],
      "size": 80
     },
     {
      "text": "պահի երրորդ չափումն է",
-     "start": 84.675,
-     "end": 86.043,
+     "start": 85.675,
+     "end": 87.043,
      "words": [
       {
        "w": "պահի",
-       "start": 84.675,
-       "end": 84.979
+       "start": 85.675,
+       "end": 85.979
       },
       {
        "w": "երրորդ",
-       "start": 84.979,
-       "end": 85.435
+       "start": 85.979,
+       "end": 86.435
       },
       {
        "w": "չափումն",
-       "start": 85.435,
-       "end": 85.967
+       "start": 86.435,
+       "end": 86.967
       },
       {
        "w": "է",
-       "start": 85.967,
-       "end": 86.043
+       "start": 86.967,
+       "end": 87.043
       }
      ],
      "size": 80
     },
     {
      "text": "հավաքում՝ խորությունը։",
-     "start": 86.043,
-     "end": 87.943,
+     "start": 87.043,
+     "end": 88.943,
      "words": [
       {
        "w": "հավաքում՝",
-       "start": 86.043,
-       "end": 86.803
+       "start": 87.043,
+       "end": 87.803
       },
       {
        "w": "խորությունը։",
-       "start": 86.803,
-       "end": 87.943
+       "start": 87.803,
+       "end": 88.943
       }
      ],
      "size": 80
@@ -2721,13 +2722,13 @@
    ]
   }
  ],
- "duration": 88.063,
+ "duration": 89.063,
  "warnings": {
   "short_pages": []
  },
  "build": {
-  "id": "planned-f036886f",
-  "script_sha": "f036886f7dd4951b299c50de8a6def0422628c1e75ff25a55417bcf799db5cb7",
+  "id": "planned-9f20782b",
+  "script_sha": "9f20782bfd2132dc52d6cce2f61d9d15ea41938491adbace94c576be5bd0bd49",
   "planned": true
  }
 }

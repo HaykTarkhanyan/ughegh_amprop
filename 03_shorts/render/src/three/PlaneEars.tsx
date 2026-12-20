@@ -250,7 +250,7 @@ const AltitudeScale: React.FC<{ on: number; band: number; cabinDot: number; seva
       <div style={{ position: "absolute", left: 40, top: ALT.top - 60, width: 410, height: ALT.bottom - ALT.top + 120, background: "#FFFFFFD9", borderRadius: 28, border: `4px solid ${PAPER.ink}` }} />
       <div style={{ position: "absolute", left: ALT.x, top: ALT.top, width: 6, height: ALT.bottom - ALT.top, background: PAPER.ink }} />
       <div style={{ position: "absolute", left: ALT.x - 30, top: altY(2400), width: 360, height: altY(1800) - altY(2400), background: PAPER.pink, opacity: 0.22 * band, borderRadius: 10 }} />
-      {mark(2400, "սրահ՝ մինչև 2400 մ", band, PAPER.pink)}
+      {mark(2400, "մինչև մոտ 2400 մ", band, PAPER.pink)}
       {mark(1900, "Սևան՝ 1900 մ", sevan, PAPER.teal)}
       {mark(990, "Երևան՝ մոտ 990 մ", road, PAPER.ink)}
       {mark(865, "Զվարթնոց՝ 865 մ", 1 - road, PAPER.ink)}
@@ -401,7 +401,7 @@ export const PlaneEars: React.FC<SceneProps> = ({ S }) => {
       ) : null}
 
       {/* fix: one pill per tip */}
-      {["կուլ տալ", "հորանջել", "ծամոն", "քիթը բռնած փչել"].map((w, i) => (
+      {["կուլ տալ", "հորանջել", "ծամոն", "շատ մեղմ փչել"].map((w, i) => (
         <Pill key={w} text={w} x={[230, 640, 230, 640][i]} y={OVERLAY_TOP + (i < 2 ? 70 : 160)} on={pop(t, T.tips[i]) * window01(t, T.fix.start, T.take.start, 0.3)} color={PAPER.teal} size={32} />
       ))}
     </>

@@ -23,7 +23,7 @@
   "key": "stereo",
   "text": "Այս հնարքը կարելի է խաբել։ Եթե ամեն աչքին ցույց տաս իր հարթ նկարը, ուղեղը դրանցից խորություն կհավաքի։ Այդպես են աշխատում եռաչափ կինոյի ակնոցներն ու վիրտուալ իրականության սաղավարտները։",
   "screen_small": "Չարլզ Ուիթսթոն, ստերեոսկոպ, Լոնդոնի թագավորական ընկերություն, 1838",
-  "visual": "Two flat cards (a cube drawn slightly differently on each) slide in front of the eyes, one per eye, with a divider between them. Above them the cube 'pops out' as a 3D shape between the eyes and the cards. Label 'նկարազարդում'."
+  "visual": "Two flat cards slide in front of the eyes, one per eye, with a divider between them; each holds the same cube drawn as that eye would see it (its true perspective projection). Above them the cube 'pops out' as a 3D shape between the eyes and the cards. Label 'նկարազարդում'."
  },
  {
   "key": "far",
@@ -39,8 +39,9 @@
  {
   "key": "pens",
   "text": "Ստուգիր։ Մի աչքդ փակիր և փորձիր արագ իրար հպել երկու գրչի ծայրերը։ Ավելի դժվար է, չէ՞։ Հիմա բաց արա երկու աչքդ էլ։",
-  "screen": "մի աչքով՝ վրիպում ես",
-  "visual": "Side view: two pens come toward each other in front of the face, one from each side, tips first. With one eye closed the right pen arrives a few cm in front of the left one and misses (a pink 'վրիպում' tag). On 'Հիմա' both eyes open, the pens come again and the tips touch (a small spark, teal 'դիպավ')."
+  "screen": "մի աչքով՝ ավելի դժվար է",
+  "pause_after": 1.0,
+  "visual": "Side view: two pens come toward each other in front of the face, one from each side, tips first. With one eye closed the right pen arrives a few cm in front of the left one and misses (a pink 'օրինակ՝ վրիպում' tag: one example, not a rule). On 'Հիմա' both eyes open, the pens come again and the tips touch (a small spark, teal 'դիպավ')."
  },
  {
   "key": "takeaway",

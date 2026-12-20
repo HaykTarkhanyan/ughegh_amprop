@@ -13,9 +13,9 @@
  },
  {
   "key": "cabin",
-  "text": "Թռիչքի ժամանակ սրահի օդը նոսրանում է, ինչպես լեռներում։ Նոր ինքնաթիռներում՝ մոտավորապես Սևանի բարձրության չափ, մյուսներում՝ ավելի, մինչև 2400 մետր։",
-  "screen": "սրահում՝ մինչև 2400 մ",
-  "screen_small": "Կանոն՝ սրահի ճնշումը ոչ ցածր, քան 8000 ոտնաչափ (2438 մ) բարձրության վրա (ԱՄՆ, 14 CFR 25.841)",
+  "text": "Թռիչքի ժամանակ սրահի օդը նոսրանում է, ինչպես լեռներում։ Որոշ ինքնաթիռներում, օրինակ՝ Բոինգ 787-ում, մոտավորապես Սևանի բարձրության չափ, մյուսներում կարող է ավելի լինել՝ մինչև մոտ 2400 մետր։",
+  "screen": "սրահում՝ մինչև մոտ 2400 մ",
+  "screen_small": "Կանոն՝ սովորական թռիչքում ոչ ավելի, քան 8000 ոտնաչափ (2438 մ) (ԱՄՆ, 14 CFR 25.841)",
   "visual": "A side altitude scale: Zvartnots at 865 m, Sevan at 1900 m, a band from about 1800 to 2400 m labelled 'սրահ'. The plane climbs along the right edge to cruise far above; the cabin marker settles in the band. Air dots around the passenger spread out (thinner air). Label 'նկարազարդում' on the dots."
  },
  {
@@ -38,7 +38,7 @@
  },
  {
   "key": "fix",
-  "text": "Կուլ տուր, հորանջիր, ծամոն ծամիր։ Կամ քիթդ բռնիր, բերանդ փակիր և զգույշ փչիր, մինչև ականջդ բացվի։ Իսկ փոքրիկներին վայրէջքի ժամանակ շիշ կամ ծծակ տվեք։",
+  "text": "Կուլ տուր, հորանջիր, ծամոն ծամիր։ Կամ քիթդ բռնիր, բերանդ փակիր ու շատ մեղմ, կարճ փչիր։ Եթե չի ստացվում, ուժ մի՛ տուր։ Ուժեղ կամ չանցնող ցավի դեպքում դիմիր բժշկի։ Իսկ փոքրիկներին վայրէջքի ժամանակ շիշ կամ ծծակ տվեք։",
   "screen": "կուլ տուր, հորանջիր, ծամիր",
   "visual": "Each tip as a small icon that pulses with its word (swallow, yawn, chewing gum, pinched nose). With each one the tube opens, dots flow back into the pocket and the drum flattens."
  },
