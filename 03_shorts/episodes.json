@@ -305,12 +305,12 @@
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 12,
-  "planned_s": 150,
-  "script_sha": "b2493784e580",
+  "planned_s": 157,
+  "script_sha": "c9bf2c69588e",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -350,12 +350,12 @@
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 11,
-  "planned_s": 104,
-  "script_sha": "1c2f2c553b0d",
+  "planned_s": 105,
+  "script_sha": "b2bf088d98fe",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -830,12 +830,12 @@
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 11,
-  "planned_s": 143,
-  "script_sha": "c1f206d25892",
+  "planned_s": 144,
+  "script_sha": "4018699958ec",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
