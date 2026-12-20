@@ -41,9 +41,10 @@ W_JACKSON = "Ըստ կոդի՝ մարտում · Իրականում՝ տանը, 
 SRC_JACKSON = "Clark Mills, 1853"
 W_PETER = "Ըստ կոդի՝ մարտում · Իրականում՝ հիվանդություն, 1725"
 SRC_PETER = "Étienne Falconet, 1782"
-W_COUNT = "10 / 30 = 1/3 · պատահական՝ 1/3 · Լոնդոն՝ 9 / 15"
+W_COUNT = "մոտ 10 / 30 = 1/3 · պատահական՝ 1/3 · Լոնդոն՝ 9 / 15"
 SRC_COUNT = "Snopes · Londonist, 2016"
-W_WHY = "պոչը՝ երրորդ հենարան"
+W_WHY = "պոչը և օձը՝ թաքնված երրորդ հենարան"
+SRC_TAIL = "Museum of Urban Sculpture, St Petersburg, 2021"
 SRC_WHY = "Wikipedia: Equestrian statue of Andrew Jackson"
 W_VARDAN = "Ավարայր, 451"
 SRC_VARDAN = "Երվանդ Քոչար, 1975"
@@ -112,7 +113,9 @@ def horse(pose: str = "stand", at: tuple = (540, 1000), s: float = 1.0, rider: s
           tail_down: bool = False, color: str | None = None, center: bool = True) -> VGroup:
     """A horse with its rider as one statue silhouette, the lowest hoof (or the dust cloud's foot for "fly") on the
     plinth top `at` = (x, y) in Remotion px. Same parts in the same order for every pose, so Transform morphs one pose
-    into another. rider: "reins", "sword" (a sword raised high) or None. g.hooves: hoof centres (px) by leg name."""
+    into another. rider: "reins", "sword" (a sword raised high), "level" (a sword held level behind the rider in both
+    hands, as Kochar's David) or None. tail_down: the tail reaches the snake on the plinth (snake()); the body and the
+    hooves stay where they are. g.hooves: hoof centres (px) by leg name; g.tail_end: the tail's tip."""
     col = color or STATUE
     far = mix(col, BG, 0.38) if color else STATUE_FAR
     p = POSES[pose]
@@ -130,10 +133,7 @@ def horse(pose: str = "stand", at: tuple = (540, 1000), s: float = 1.0, rider: s
                                  (140, 106), (124, 128)]]
     ear = [body_pt(v) for v in [(130, 150), (134, 180), (146, 152)]]
     mane = [body_pt(v) for v in [(82, 48), (100, 90), (114, 124), (130, 150)]]
-    if tail_down:
-        tail = [body_pt((-108, 22)), body_pt((-130, 0))]
-        tail += [tail[-1] + np.array([-14, -60]), tail[-1] + np.array([-6, -150])]
-    elif pose == "fly":  # the tail streams back in the leap
+    if pose == "fly":  # the tail streams back in the leap
         tail = [body_pt(v) for v in [(-108, 22), (-140, 22), (-172, 12), (-200, -4)]]
     else:
         tail = [body_pt(v) for v in [(-108, 22), (-132, 4), (-142, -36), (-134, -78)]]
@@ -158,6 +158,9 @@ def horse(pose: str = "stand", at: tuple = (540, 1000), s: float = 1.0, rider: s
     if rider == "sword":
         hand = shoulder + np.array([-4, 56])
         tip = hand + np.array([-12, 98])
+    elif rider == "level":
+        hand = shoulder + np.array([-56, -26])
+        tip = hand + np.array([-122, -10])
     else:
         hand = rider_pt((58, 86))
         tip = hand + np.array([0.01, 0.01])
@@ -169,7 +172,9 @@ def horse(pose: str = "stand", at: tuple = (540, 1000), s: float = 1.0, rider: s
     else:
         ground = min(v[2][1] for v in legs.values()) - 7
         if tail_down:
-            ground = min(ground, tail[-1][1] - 4)
+            top_, mid = body_pt((-108, 22)), body_pt((-130, 0))
+            end = np.array([mid[0] - 20, ground + 24])
+            tail = [top_, mid, (mid + end) / 2 + np.array([-8, 0]), end]
     x0, y0 = at
 
     def W(v):  # local -> Manim point
@@ -198,7 +203,7 @@ def horse(pose: str = "stand", at: tuple = (540, 1000), s: float = 1.0, rider: s
         for m in (r_leg, torso, arm, sword):
             m.set_stroke(opacity=0)
         head_m.set_fill(opacity=0)
-    elif rider != "sword":
+    elif rider not in ("sword", "level"):
         sword.set_stroke(opacity=0)
     g.add(VGroup(r_leg, torso, head_m, arm, sword))
     cl = cloud(200 * s, mix(STONE, PANEL, 0.2))
@@ -209,11 +214,30 @@ def horse(pose: str = "stand", at: tuple = (540, 1000), s: float = 1.0, rider: s
     g.add(cl)
     g.hooves = {k: W(v[2]) for k, v in legs.items()}
     if center:  # centre the whole statue on x0 (a rearing horse's hooves sit behind its middle)
-        dx = P(x0, 0)[0] - VGroup(*g[:10]).get_center()[0]
+        if tail_down:  # the same shift as with the tail up, so the hooves do not move when the tail does
+            dx = horse(pose, at, s, rider, color=color).hooves["HN"][0] - g.hooves["HN"][0]
+        else:
+            dx = P(x0, 0)[0] - VGroup(*g[:10]).get_center()[0]
         g.shift(RIGHT * dx)
         g.hooves = {k: v + RIGHT * dx for k, v in g.hooves.items()}
     g.ground_y = y0
+    g.tail_end = g[2].get_end()
     return g
+
+
+def snake(x: float, top: float, s: float = 1.0) -> VGroup:
+    """The snake under Falconet's horse: lies on y = top (px), its raised coil at x, where the tail joins it."""
+    pts = [(-9, 12), (2, 26), (18, 14), (40, 8), (64, 18), (88, 8), (112, 12), (130, 26)]
+    body = _smooth_stroke([P(x + u * s, top - v * s) for u, v in pts], STATUE_FAR, 13 * s)
+    head = Ellipse(width=px(30 * s), height=px(18 * s), fill_color=STATUE_FAR, fill_opacity=1,
+                   stroke_width=0).move_to(P(x + 137 * s, top - 28 * s))
+    return VGroup(body, head)
+
+
+def snake_for(hz: VGroup, top: float, s: float = 1.0) -> VGroup:
+    """snake() placed under the tail of a horse drawn with tail_down=True."""
+    sn = snake(540, top, s)
+    return sn.shift(RIGHT * (hz.tail_end[0] - P(542, 0)[0]))
 
 
 def plinth(cx: float, top: float, w: float = 300, h: float = 150, name: str | None = None, size: float = 30) -> VGroup:
@@ -493,10 +517,10 @@ class HorseStatueLegs(KitScene):
         hd = self.head(name, 64)
         sx, top, s = 300, 905, 1.0
         if on_rock:
-            base = rock(sx, top, 300, 150)
-            hz = horse("rear", (sx, top), s, "reins")
+            base = rock(sx, top, 400, 150)
+            hz = horse("rear", (sx, top), s, "reins", tail_down=True)
             hz.at = (sx, top)
-            st = VGroup(base, hz)
+            st = VGroup(base, snake_for(hz, top + 4, s), hz)
             st.horse = hz
         else:
             st = self.stat("rear", sx, top, s, 250, 150)
@@ -537,7 +561,7 @@ class HorseStatueLegs(KitScene):
         hit = {1, 4, 8, 11, 13, 17, 20, 23, 26, 28}
         icons = [mini_horse(x, y + 26, grey) for x, y in cells]
         teal = [mini_horse(x, y + 26, fit) for i, (x, y) in enumerate(cells) if i in hit]
-        cnt = chip("10 / 30 = 1/3", PANEL, INK, size=40, weight=900, line=INK, pad=(22, 10)).move_to(P(CX, 870))
+        cnt = chip("մոտ 10 / 30 = 1/3", PANEL, INK, size=40, weight=900, line=INK, pad=(22, 10)).move_to(P(CX, 870))
 
         def build():
             self.put(hd)
@@ -578,7 +602,7 @@ class HorseStatueLegs(KitScene):
                      run_time=0.8, what="London 9 of 15")
         self.on += icons2 + [cnt2]
         no = chip("կոդ չէ", PINK, PANEL, size=34, weight=900, line=None, pad=(16, 8)).move_to(P(CX + 190, 870))
-        self.show(T.word(k, "կոդ"), no, scale=0.6, what="not a code", sfx="thud")
+        self.show(T.word(k, "բայց"), no, scale=0.6, what="not a code", sfx="thud")
 
     # ---- 7. why
     def why(self):
@@ -592,7 +616,7 @@ class HorseStatueLegs(KitScene):
 
         self.cut_to(T.start(k) - 0.4, build, what="to why")
         hz = st.horse
-        self.play_at(T.word(k, "ամենադրամատիկ"), pop(hz, 1.06), run_time=0.5, what="drama", sfx="swish")
+        self.play_at(T.word(k, "դրամատիկ"), pop(hz, 1.06), run_time=0.5, what="drama", sfx="swish")
         foot = (hz.hooves["HN"] + hz.hooves["HF"]) / 2
         arr = Arrow(hz[3].get_center(), foot + UP * px(60), buff=0, stroke_color=PINK, stroke_width=sw(12),
                     max_tip_length_to_length_ratio=0.25).set_z_index(5)
@@ -600,16 +624,19 @@ class HorseStatueLegs(KitScene):
         self.show(T.word(k, "ծանրությունը"), arr, shift=DOWN * px(20), what="weight")
         dots = VGroup(*[dot(15, YELLOW, INK, sw(4)).move_to(hz.hooves[n]).set_z_index(6) for n in ("HN", "HF")])
         self.show(T.word(k, "երկու", nth=0), dots, scale=0.4, what="two legs", sfx="pluck1", sfx_when="start")
-        self.morph(T.word(k, "պոչը"), hz, "rear", s, tail_down=True, what="tail down")
+        sn = snake_for(horse("rear", (sx, top), s, "reins", tail_down=True), top, s).set_z_index(-0.5)
+        self.set_src(T.word(k, "Ֆալկոնեն"), SRC_TAIL)
+        self.show(self.now, sn, shift=RIGHT * px(16), what="the snake")
+        self.morph(T.word(k, "պոչը"), hz, "rear", s, tail_down=True, what="tail down to the snake")
         tail_dot = dot(15, YELLOW, INK, sw(4)).move_to(hz[2].get_end()).set_z_index(6)
         c1 = chip(W_WHY, PANEL, INK, size=32, weight=850, line=INK, pad=(18, 8)).move_to(P(CX, 345))
-        self.show(self.now, tail_dot, c1, scale=0.6, what="third support", sfx="pluck2", sfx_when="start")
+        self.show(T.word(k, "օձին"), tail_dot, c1, scale=0.6, what="third support", sfx="pluck2", sfx_when="start")
         c2 = chip("Ջեքսոն՝ միայն 2 հենարան", PANEL, INK, size=32, weight=850, line=INK, pad=(18, 8)).move_to(P(CX, 345))
         t = T.word(k, "Ջեքսոնի")
         self.morph(t, hz, "rear", s, tail_down=False, what="tail up")
-        self.play_at(self.now, FadeOut(tail_dot), FadeOut(c1), FadeIn(c2), run_time=0.35, what="Jackson")
-        self.drop(tail_dot, c1)
-        self.on = [m for m in self.on if m not in (c1,)] + [c2]
+        self.play_at(self.now, FadeOut(tail_dot), FadeOut(sn), FadeOut(c1), FadeIn(c2), run_time=0.35, what="Jackson")
+        self.drop(tail_dot, sn, c1)
+        self.on = [m for m in self.on if m not in (tail_dot, sn, c1)] + [c2]
         self.set_src(self.now, SRC_WHY)
 
     # ---- 8. Vardan
@@ -672,7 +699,7 @@ class HorseStatueLegs(KitScene):
         sx, top, s = 315, 900, 1.08
         pool = Ellipse(width=px(500), height=px(96), fill_color=mix(TEAL, PANEL, 0.72), fill_opacity=1,
                        stroke_color=INK, stroke_width=sw(5)).move_to(P(sx, 1025)).set_z_index(-1)
-        st = self.stat("rear", sx, top, s, 240, 120, rider="sword")
+        st = self.stat("rear", sx, top, s, 240, 120, rider="level")
         tg = self.tag_m()
 
         def build():

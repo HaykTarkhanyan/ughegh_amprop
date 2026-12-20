@@ -21,6 +21,11 @@ better than chance in Washington and only a little better in London.
 - **ATB**: ATB Armenia, "Vardan Mamikonyan" monument page. https://atb.am/en/armenia/sights/monuments/VardanMamikonyan
 - **WP-DAVID**: Wikipedia, "David of Sassoun (statue)". https://en.wikipedia.org/wiki/David_of_Sassoun_(statue)
 - **WP-EPIC**: Wikipedia, "Daredevils of Sassoun".
+- **GMGS21**: State Museum of Urban Sculpture, St Petersburg, on the Bronze Horseman's 2021 restoration (opened
+  2026-12-20): "Вздыбленный конь не опирается на хвост"; the snake was to be the "third, hidden point" of support.
+  https://media.gmgs.ru/nogi-derzhat-vse-zmeja/
+- **HHP22**: «Հայաստանի Հանրապետություն», 2022, the painter Eduard Isabekyan on Kochar's David (opened 2026-12-20):
+  «Դավիթն իր սուրը չի բարձրացրել, այլ երկու ձեռքով հորիզոնական պահած». https://hhpress.am/culture/2022/15527/
 - **WP-YEREVAN**: Wikipedia, "List of statues in Yerevan". https://en.wikipedia.org/wiki/List_of_statues_in_Yerevan
 
 ## Claims
@@ -29,17 +34,17 @@ better than chance in Washington and only a little better in London.
 |---|---|---|---|
 | code | The code: 4 hooves down = died peacefully, 1 up = wounded, died of wounds later, 2 up = killed in battle | SNOPES, NARA10 | high (as the legend's wording) |
 | origin | Gettysburg guides before 1910 pointed at hooves so visitors would remember which generals survived, were wounded or were killed; a park historian called it "a trick of the trade" | NARA10 | high |
-| origin | After 1910 many more equestrian monuments were added, and the pattern stopped holding | NARA10 | high |
+| origin | The match was never exact, and after 1910 many more equestrian monuments were added, "nullifying what was already an inconsistent coincidental correlation". The source does not say the code began there, so the script says only that its trail leads to Gettysburg | NARA10 | high |
 | jackson | Clark Mills' Jackson in Lafayette Square (dedicated 8 Jan 1853) rears on its hind legs | WP-JACKSON | high |
 | jackson | Jackson died at the Hermitage, his home in Tennessee, in June 1845 | WP-JACKSON | high |
 | peter | Falconet's Bronze Horseman (1782) rears; Peter the Great died in Feb 1725 of illness, not in battle | WP-BRONZE | high |
-| count | Of 30+ equestrian statues in Washington, only about 10 follow the code; a random match would be 1 in 3 | SNOPES | high |
+| count | Of 30+ equestrian statues in Washington, only about 10 follow the code (so a little under 1 in 3); a random match would be 1 in 3 on average | SNOPES | high |
 | count | In London 9 of 15 statues match, "not a reliable system" | LDN16 | high |
 | count | A curator: "the position and pose of the statue do not signify anything" (Frances Pollard, Virginia Historical Society) | SNOPES | high (not used on screen) |
-| why | Jackson's horse is described as the first equestrian statue rearing on two legs with no extra support; earlier rearing horses (Tacca's Philip IV, Falconet's Peter) used the tail as a third support | WP-JACKSON | high |
+| why | Jackson's horse is described as the first equestrian statue rearing on two legs with no extra support; earlier rearing horses (Tacca's Philip IV, Falconet's Peter) used the tail as a third support. For Falconet's Peter that is a simplification: the horse does not lean on its tail; the tail is joined to the snake, which is the hidden third support | WP-JACKSON, GMGS21 | high |
 | vardan | Vardan Mamikonyan was killed at Avarayr, 451 | general history; WP | high |
 | vardan | Kochar's Vardan (opened 1975, Yerevan) seems to soar in the air; "the only point of support is the stylized cloud of dust" | ATB | high |
-| david | Kochar's David of Sassoun (1959) stands in front of Yerevan's railway station; the horse Kurkik Jalali rears on its hind legs | WP-DAVID | high |
+| david | Kochar's David of Sassoun (1959) stands in front of Yerevan's railway station; the horse Kurkik Jalali rears on its hind legs; David holds the sword level in both hands, not raised | WP-DAVID, HHP22 | high |
 | david_epic | In the epic, David is killed by his own (illegitimate) daughter with a poisoned arrow, through treachery | WP-EPIC | high |
 
 ## Not used

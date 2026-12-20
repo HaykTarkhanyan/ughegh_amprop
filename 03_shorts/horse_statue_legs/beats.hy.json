@@ -13,7 +13,7 @@
   },
   {
     "key": "origin",
-    "text": "Այս «կոդը» հավանաբար ծնվել է Գետիսբուրգում՝ ԱՄՆ քաղաքացիական պատերազմի մարտադաշտում։ Մինչև 1910-ը էքսկուրսավարներն այն պատմում էին, որ այցելուները հիշեն՝ որ գեներալն է ողջ մնացել, որը՝ վիրավորվել, որը՝ զոհվել։ Հետո նոր արձաններ ավելացան, ու համընկնումն էլ անհետացավ։",
+    "text": "Այս «կոդի» հետքը տանում է Գետիսբուրգ՝ ԱՄՆ քաղաքացիական պատերազմի մարտադաշտ։ Մինչև 1910-ը էքսկուրսավարներն այն պատմում էին, որ այցելուները հիշեն՝ որ գեներալն է ողջ մնացել, որը՝ վիրավորվել, որը՝ զոհվել։ Համընկնումն այն ժամանակ էլ կատարյալ չէր, իսկ երբ նոր արձաններ ավելացան, անհետացավ։",
     "screen": "Գետիսբուրգ · մինչև 1910",
     "screen_small": "U.S. National Archives, Prologue, 2010",
     "visual": "Title «Գետիսբուրգ», chip «մինչև 1910». A field with three small statues (standing, one leg up, rearing); a tour guide walks in pointing; name plates «ողջ», «վիրավոր», «զոհված» pop on the plinths. «նոր»: four more statues appear behind; «անհետացավ»: a pink question mark over each."
@@ -30,21 +30,21 @@
     "text": "Նույնը Սանկտ Պետերբուրգի «Պղնձե հեծյալն» է։ Պետրոս Առաջինի ձին էլ է բարձրացել հետևի ոտքերի վրա, բայց Պետրոսը մահացել է հիվանդությունից։",
     "screen": "Ըստ կոդի՝ մարտում · Իրականում՝ հիվանդություն, 1725",
     "screen_small": "Étienne Falconet, 1782",
-    "visual": "Same layout: «Պղնձե հեծյալը», the rearing horse on a rock, rings on the hind hooves with the code card; «հիվանդությունից»: card «Իրականում՝ հիվանդություն, 1725» (thermometer), then a pink cross on the code card."
+    "visual": "Same layout: «Պղնձե հեծյալը», the rearing horse on a rock, its tail joined to the snake, rings on the hind hooves with the code card; «հիվանդությունից»: card «Իրականում՝ հիվանդություն, 1725» (thermometer), then a pink cross on the code card."
   },
   {
     "key": "count",
-    "text": "Վաշինգտոնում 30-ից ավելի ձիավոր արձան կա, ու կոդին համապատասխանում է միայն մոտ 10-ը՝ երեքից մեկը։ Երեք տարբերակից պատահական գուշակելով էլ հենց երեքից մեկը կգուշակես։ Լոնդոնում 15-ից 9-ն է համընկնում, բայց դա էլ կոդ չէ։",
-    "screen": "10 / 30 = 1/3 · պատահական՝ 1/3 · Լոնդոն՝ 9 / 15",
+    "text": "Վաշինգտոնում 30-ից ավելի ձիավոր արձան կա, ու կոդին համապատասխանում է միայն մոտ 10-ը՝ գրեթե երեքից մեկը։ Երեք տարբերակից պատահական գուշակելով էլ միջինում երեքից մեկը կգուշակես։ Լոնդոնում 15-ից 9-ն է համընկնում, բայց դա էլ կոդ չէ։",
+    "screen": "մոտ 10 / 30 = 1/3 · պատահական՝ 1/3 · Լոնդոն՝ 9 / 15",
     "screen_small": "Snopes · Londonist, 2016",
-    "visual": "Title «Վաշինգտոն». 30 small horse icons in a grid; 10 turn teal and a chip «10 / 30 = 1/3». A wheel of three sectors (one teal) and a needle that spins: «պատահական՝ 1/3». «Լոնդոնում»: the grid becomes 15 icons with 9 teal, «9 / 15», then a pink chip «կոդ չէ»."
+    "visual": "Title «Վաշինգտոն». 30 small horse icons in a grid; 10 turn teal and a chip «մոտ 10 / 30 = 1/3». A wheel of three sectors (one teal) and a needle that spins: «պատահական՝ 1/3». «Լոնդոնում»: the grid becomes 15 icons with 9 teal, «9 / 15», then a pink chip «կոդ չէ»."
   },
   {
     "key": "why",
-    "text": "Իսկ ինչո՞ւ են քանդակագործները ձին կանգնեցնում հետևի ոտքերի վրա։ Որովհետև դա ամենադրամատիկ ու ամենադժվար դիրքն է՝ ամբողջ ծանրությունը պետք է պահել երկու բարակ ոտքի վրա։ Ֆալկոնեն օգնության համար օգտագործել է պոչը, իսկ Ջեքսոնի ձին համարվում է առաջինը, որ կանգնած է միայն երկու ոտքի վրա։",
-    "screen": "պոչը՝ երրորդ հենարան",
-    "screen_small": "Wikipedia: Equestrian statue of Andrew Jackson",
-    "visual": "Title «Ինչո՞ւ». A big rearing statue pops; a pink arrow from the body down to the hind hooves (the weight); two yellow dots on the hind hooves. «պոչը»: the tail swings down to the plinth, a third dot, chip «պոչը՝ երրորդ հենարան». «Ջեքսոնի»: the tail lifts again, the third dot goes, chip «Ջեքսոն՝ միայն 2 հենարան»."
+    "text": "Իսկ ինչո՞ւ են քանդակագործները ձին կանգնեցնում հետևի ոտքերի վրա։ Որովհետև դա դրամատիկ ու շատ դժվար դիրք է՝ ամբողջ ծանրությունը պետք է պահել երկու բարակ ոտքի վրա։ Ֆալկոնեն օգնության համար պոչը միացրել է ոտքերի տակի օձին, իսկ Ջեքսոնի ձին համարվում է առաջինը, որ կանգնած է միայն երկու ոտքի վրա։",
+    "screen": "պոչը և օձը՝ թաքնված երրորդ հենարան",
+    "screen_small": "Museum of Urban Sculpture, St Petersburg, 2021 · Wikipedia: Equestrian statue of Andrew Jackson",
+    "visual": "Title «Ինչո՞ւ». A big rearing statue pops; a pink arrow from the body down to the hind hooves (the weight); two yellow dots on the hind hooves. «պոչը»: a snake appears on the plinth and the tail swings down to it while both hind hooves stay where they are; a third dot where they join, chip «պոչը և օձը՝ թաքնված երրորդ հենարան». «Ջեքսոնի»: the tail lifts again, the snake and the third dot go, chip «Ջեքսոն՝ միայն 2 հենարան»."
   },
   {
     "key": "vardan",
@@ -64,7 +64,7 @@
     "text": "Իսկ Քոչարի մյուս հայտնի գործը՝ Սասունցի Դավիթը, կանգնած է կայարանի առաջ։ Քուռկիկ Ջալալին բարձրացել է հետևի ոտքերի վրա։ Ըստ կոդի՝ Դավիթը զոհվել է մարտում։",
     "screen": "Ըստ կոդի՝ մարտում",
     "screen_small": "Երվանդ Քոչար, 1959",
-    "visual": "Title «Սասունցի Դավիթ», a rearing statue with a raised sword in a round pool (tagged). Chip «Քուռկիկ Ջալալի»; rings on the hind hooves; card «Ըստ կոդի՝ զոհվել է մարտում»."
+    "visual": "Title «Սասունցի Դավիթ», a rearing statue in a round pool (tagged); David holds the sword level in both hands, as Kochar made him. Chip «Քուռկիկ Ջալալի»; rings on the hind hooves; card «Ըստ կոդի՝ զոհվել է մարտում»."
   },
   {
     "key": "david_epic",

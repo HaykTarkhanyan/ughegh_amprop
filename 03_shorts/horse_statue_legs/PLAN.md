@@ -10,7 +10,7 @@ A popular "code" says the legs of a statue's horse tell how the rider died (4 do
 in Washington and Peter in St Petersburg both rear, yet neither died in battle; in Washington only about 10 of 30+
 statues fit, which is what random guessing among 3 options gives; London does 9 of 15. Why do sculptors pick the
 rearing pose at all? It is the most dramatic and the hardest (all the weight on two thin legs; Falconet needed the
-tail, Jackson's is described as the first on two legs alone). Then the Armenian examples Hayk named: Kochar's Vardan
+tail joined to a snake, Jackson's is described as the first on two legs alone). Then the Armenian examples Hayk named: Kochar's Vardan
 flies on a cloud of dust (the code has no rule for 0 hooves down, though Vardan did die in battle), and Kochar's David
 rears, but in the epic David is killed by his daughter's poisoned arrow, not in battle, and he is a legend anyway.
 Close: the legs tell about the sculptor's choice, not the rider's death.
@@ -19,21 +19,21 @@ Close: the legs tell about the sculptor's choice, not the rider's death.
 
 <!-- script:start -->
 
-12 beats, 2,067 characters. Planned silent timeline: 146.6 s of speech and pauses, about 2:31 with the end card.
+12 beats, 2,101 characters (2,179 with numbers spelled out): ~148 s of speech, ~2:30 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Ասում են, որ ձիավոր արձանի ձիու ոտքերը գաղտնի կոդ են։ Դրանցով կարելի է իմանալ, թե ինչպես է մահացել հեծյալը։ Եկ ստուգենք։
 
 **2. code.** Կոդն այսպիսին է։ Չորս ոտքն էլ գետնին են՝ հեծյալը մահացել է խաղաղ։ Մի ոտքն օդում է՝ վիրավորվել է մարտում ու հետո մահացել վերքերից։ Առջևի երկու ոտքերն օդում են՝ զոհվել է մարտի դաշտում։
 
-**3. origin.** Այս «կոդը» հավանաբար ծնվել է Գետիսբուրգում՝ ԱՄՆ քաղաքացիական պատերազմի մարտադաշտում։ Մինչև 1910-ը էքսկուրսավարներն այն պատմում էին, որ այցելուները հիշեն՝ որ գեներալն է ողջ մնացել, որը՝ վիրավորվել, որը՝ զոհվել։ Հետո նոր արձաններ ավելացան, ու համընկնումն էլ անհետացավ։
+**3. origin.** Այս «կոդի» հետքը տանում է Գետիսբուրգ՝ ԱՄՆ քաղաքացիական պատերազմի մարտադաշտ։ Մինչև 1910-ը էքսկուրսավարներն այն պատմում էին, որ այցելուները հիշեն՝ որ գեներալն է ողջ մնացել, որը՝ վիրավորվել, որը՝ զոհվել։ Համընկնումն այն ժամանակ էլ կատարյալ չէր, իսկ երբ նոր արձաններ ավելացան, անհետացավ։
 
 **4. jackson.** Օրինակ՝ Վաշինգտոնում նախագահ Էնդրյու Ջեքսոնի ձին կանգնած է միայն հետևի ոտքերի վրա։ Ըստ կոդի՝ Ջեքսոնը զոհվել է մարտում։ Իսկ իրականում նա մահացել է իր տանը՝ 1845-ին։
 
 **5. peter.** Նույնը Սանկտ Պետերբուրգի «Պղնձե հեծյալն» է։ Պետրոս Առաջինի ձին էլ է բարձրացել հետևի ոտքերի վրա, բայց Պետրոսը մահացել է հիվանդությունից։
 
-**6. count.** Վաշինգտոնում 30-ից ավելի ձիավոր արձան կա, ու կոդին համապատասխանում է միայն մոտ 10-ը՝ երեքից մեկը։ Երեք տարբերակից պատահական գուշակելով էլ հենց երեքից մեկը կգուշակես։ Լոնդոնում 15-ից 9-ն է համընկնում, բայց դա էլ կոդ չէ։
+**6. count.** Վաշինգտոնում 30-ից ավելի ձիավոր արձան կա, ու կոդին համապատասխանում է միայն մոտ 10-ը՝ գրեթե երեքից մեկը։ Երեք տարբերակից պատահական գուշակելով էլ միջինում երեքից մեկը կգուշակես։ Լոնդոնում 15-ից 9-ն է համընկնում, բայց դա էլ կոդ չէ։
 
-**7. why.** Իսկ ինչո՞ւ են քանդակագործները ձին կանգնեցնում հետևի ոտքերի վրա։ Որովհետև դա ամենադրամատիկ ու ամենադժվար դիրքն է՝ ամբողջ ծանրությունը պետք է պահել երկու բարակ ոտքի վրա։ Ֆալկոնեն օգնության համար օգտագործել է պոչը, իսկ Ջեքսոնի ձին համարվում է առաջինը, որ կանգնած է միայն երկու ոտքի վրա։
+**7. why.** Իսկ ինչո՞ւ են քանդակագործները ձին կանգնեցնում հետևի ոտքերի վրա։ Որովհետև դա դրամատիկ ու շատ դժվար դիրք է՝ ամբողջ ծանրությունը պետք է պահել երկու բարակ ոտքի վրա։ Ֆալկոնեն օգնության համար պոչը միացրել է ոտքերի տակի օձին, իսկ Ջեքսոնի ձին համարվում է առաջինը, որ կանգնած է միայն երկու ոտքի վրա։
 
 **8. vardan.** Հիմա մեր արձանները։ Վարդան Մամիկոնյանը զոհվել է Ավարայրի ճակատամարտում՝ 451 թվականին։ Ըստ կոդի՝ նրա ձիու առջևի ոտքերը պետք է օդում լինեն։ Երևանում՝ Երվանդ Քոչարի արձանում, ձին ընդհանրապես գետնին չի դիպչում՝ թռչում է, ու միակ հենարանը փոշու ամպն է։
 
