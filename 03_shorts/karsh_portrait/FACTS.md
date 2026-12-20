@@ -33,13 +33,13 @@ Castro (Havana, 1971) and Ernest Hemingway (near Havana, 1957), which may be whe
 |---|--------------------------|--------|--------|
 | 1 | Churchill portrait taken 30 Dec 1941 in Ottawa, after his speech to Parliament | ACI-CH ("December 30, 1941", Speaker's chamber, after the joint session), WP-SPEECH | high |
 | 2 | The sitting was to last two minutes | WP-LION ("only to last two minutes") | high (one source) |
-| 3 | Churchill kept the cigar in; Karsh said "Forgive me, sir" and took it from his mouth | ACI-CH (Karsh's own account) | high |
+| 3 | Churchill lit a fresh cigar once Karsh had asked for the picture, and kept it in; Karsh said "Forgive me, sir" and took it from his mouth | ACI-CH (Karsh's own account) | high |
 | 4 | Churchill scowled and Karsh took the picture at that moment | ACI-CH, SMITH | high |
 | 5 | Churchill: "You can even make a roaring lion stand still to be photographed"; the name "The Roaring Lion" | WP-LION, SMITH | high |
 | 6 | On the cover of Life, 21 May 1945 | WP-LION (Life paid $100 for one-time use). First published as the cover of Saturday Night, 10 Jan 1942 (ACI-CH); full page in Life in 1942 | high |
 | 7 | Karsh born 23 Dec 1908 in Mardin to an Armenian family | ACI-BIO, WP-KARSH | high |
-| 8 | Aged 7 when the genocide began (1915); the family later fled to Syria (by caravan, 1922, to Aleppo) | ACI-BIO | high |
-| 9 | At 15 his parents sent him to Canada, to his maternal uncle George Nakash, a portrait photographer in Sherbrooke | WP-KARSH ("his parents arranged for him to immigrate", "maternal uncle", "portrait photographer"); ACI-BIO. Arrival: WP-KARSH says Halifax, 31 Dec 1923; ACI-BIO says 1924, New Year's Eve. The script names no year | high |
+| 8 | Aged 6 when the genocide began (spring 1915; he was born on 23 Dec 1908, so ACI-BIO's "seven years old" in 1915 is true only for its last week); the family later fled to Syria (by caravan, 1922, to Aleppo) | ACI-BIO | high |
+| 9 | At 15 his parents sent him to Canada, to his maternal uncle George Nakash, a portrait photographer in Sherbrooke | WP-KARSH ("his parents arranged for him to immigrate", "maternal uncle", "portrait photographer"); ACI-BIO. Arrival: WP-KARSH says Halifax, 31 Dec 1923; ACI-BIO says 1924, New Year's Eve. Pier 21 (pier21.ca) says 1 Jan 1924, aged 15; Karsh's own biography (karsh.org/a-brief-biography) says New Year's Eve 1925, aged 17. The script names no year; "15" follows WP-KARSH, ACI-BIO and Pier 21 | medium-high (sources disagree) |
 | 10 | He trained in Boston with John H. Garo, an Armenian diaspora portrait photographer (1928-1931) | WP-KARSH ("a member of the Armenian diaspora"), ACI-BIO (dates) | high |
 | 11 | Over 15 000 sittings (15 312 on screen) | SMITH ("a reported 15,312 sittings") | medium-high (one source, "reported") |
 | 12 | Sitters included Einstein, Hemingway, Fidel Castro | KO-EIN (1948), KO-HEM (1957), KO-CASTRO (1971) | high |

@@ -399,7 +399,7 @@ class KarshPortrait(KitScene):
             self.set_head_now(None, SRC_CIGAR)
 
         self.cut(T.start("cigar"), swap, zoom=0.7, settle=0.9)
-        self.play_at(T.word("cigar", "սիգարը"), pop(self.sit.cigar, 1.25), run_time=0.6)
+        self.play_at(T.word("cigar", "սիգար"), pop(self.sit.cigar, 1.25), run_time=0.6)
         bub = speech_bubble(90, 470, 500, 580, (270, 660))
         words = lab(W_CIGAR, size=40, weight=850).move_to(P(295, 525))
         self.bubble = VGroup(bub, words).set_z_index(Z_TEXT)
@@ -519,7 +519,7 @@ class KarshPortrait(KitScene):
         self.play_at(T.word("canada", "Բոստոնում"), Create(hop), run_time=0.5)
         self.play(FadeIn(p4, shift=DOWN * px(30)), FadeIn(l4), run_time=0.35)
         garo = photo("john_garo", BOX_GARO, z=15)
-        self.play_at(T.word("canada", "դիմանկարիչի"), FadeIn(garo, shift=UP * px(20)), run_time=0.45)
+        self.play_at(T.word("canada", "դիմանկարչի"), FadeIn(garo, shift=UP * px(20)), run_time=0.45)
         plate = chip(W_GARO, YELLOW, INK, size=34).move_to(P((BOX_GARO[0] + BOX_GARO[2]) / 2, 915))
         self.play_at(T.word("canada", "Ջոն"), FadeIn(plate, shift=UP * px(10)), run_time=0.4)
         self.canada_parts = Group(path, p3, l3, unc, hop, p4, l4, garo, plate)
