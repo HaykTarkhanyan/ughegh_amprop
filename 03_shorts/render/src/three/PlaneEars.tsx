@@ -376,7 +376,7 @@ export const PlaneEars: React.FC<SceneProps> = ({ S }) => {
       ) : null}
 
       <AltitudeScale
-        on={Math.max(window01(t, T.cabin.start + 0.2, T.climb.start, 0.3), window01(t, T.take.start + 0.5, 1e9, 0.4))}
+        on={Math.max(window01(t, T.cabin.start + 0.2, T.climb.start, 0.3), window01(t, T.take.start + 0.5, T.take.end + 0.5, 0.4))} // out before the end card's brain and button
         band={t < T.take.start ? ramp(t, T.band - 1.0, 0.6) : 0}
         cabinDot={t < T.take.start ? ramp(t, T.cabin.start + 0.4, 4) : 0}
         sevan={t < T.take.start ? ramp(t, T.sevan, 0.5) : ramp(t, T.sevanRoad, 0.5)}

@@ -344,13 +344,14 @@ export const DepthTwoEyes: React.FC<SceneProps> = ({ S }) => {
   const inFar = window01(t, T.far.start + 0.4, T.one.start, 0.5);
   const inOne = window01(t, T.one.start + 0.2, T.pens.start, 0.4);
   const inPens = window01(t, T.pens.start + 0.2, T.take.start, 0.4);
-  const fingerOn = 1 - Math.max(inStereo, inFar, inOne, inPens);
+  // in the takeaway the finger comes back only once the camera is back in front, not during the swing from the side
+  const fingerOn = (1 - Math.max(inStereo, inFar, inOne, inPens)) * (t >= T.take.start - 0.5 ? ramp(t, T.take.start + 1.3, 0.4) : 1);
 
   // sight lines: to the finger; in the far beat, toward the mountain top; in the one-eye beat, to the mug; in the
   // pens test, to the meeting point
   const P = pens(t, T);
   const target: V3 = inFar > 0.5 ? MOUNTAIN_TOP : inOne > 0.5 ? [0.1, -0.6, 2.25] : inPens > 0.5 ? [0, -0.1, PEN_Z] : finger;
-  const linesOn = inStereo > 0.5 ? 0 : 1;
+  const linesOn = (inStereo > 0.5 ? 0 : 1) * (t >= T.take.start - 0.5 ? fingerOn : 1);
   // the far lines stop a quarter of the way so they read as two lines, not one
   const lineEnd = (e: V3): V3 => (inFar > 0.5 ? [lerp(e[0], target[0], 0.25), lerp(e[1], target[1], 0.25), lerp(e[2], target[2], 0.25)] : target);
 
