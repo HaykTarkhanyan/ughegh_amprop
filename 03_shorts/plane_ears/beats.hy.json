@@ -20,16 +20,16 @@
  },
  {
   "key": "climb",
-  "text": "Երբ ինքնաթիռը բարձրանում է, դրսի օդը թուլանում է, իսկ միջին ականջի օդը մնում է նույնը ու թմբկաթաղանթը դուրս է հրում։ Ավելորդ օդը հեշտությամբ դուրս է գալիս խողովակով, և ականջդ բացվում է։",
+  "text": "Երբ ինքնաթիռը բարձրանում է, դրսի օդը թուլանում է, իսկ միջին ականջի օդը մնում է նույնը ու թմբկաթաղանթը դուրս է հրում։ Նույն պատճառով է թռիչքի ժամանակ չիպսի փակ տոպրակն ուռչում։ Ավելորդ օդը հեշտությամբ դուրս է գալիս խողովակով, և ականջդ բացվում է։",
   "screen": "բարձրանալիս՝ օդը հեշտ դուրս է գալիս",
-  "visual": "Cutaway: outside dots thin out, the inner pocket stays dense, the drum bulges outward (toward the canal). The tube flaps open by itself, a few dots leave toward the throat, the drum flattens. A small 'pop' ring."
+  "visual": "Cutaway: outside dots thin out, the inner pocket stays dense, the drum bulges outward (toward the canal). The tube flaps open by itself, a few dots leave toward the throat, the drum flattens. A small 'pop' ring. Under the ear, two pressure bars ('դրսում', 'ականջում') show the outside air dropping while the ear's stays; an arrow on the drum points outward. On 'չիպսի' a sealed snack bag puffs up beside them."
  },
  {
   "key": "descent",
-  "text": "Վայրէջքի ժամանակ ամեն ինչ հակառակն է։ Դրսի օդը նորից խտանում է և թմբկաթաղանթը ներս է սեղմում։ Իսկ խողովակն աշխատում է փականի պես՝ օդը հեշտ դուրս է թողնում, բայց ներս՝ դժվարությամբ։ Դրա համար էլ ականջներն ավելի հաճախ ցավում են իջնելիս, քան բարձրանալիս։",
+  "text": "Վայրէջքի ժամանակ ամեն ինչ հակառակն է։ Դրսի օդը նորից խտանում է և թմբկաթաղանթը ներս է սեղմում։ Այդպես է ճմռթվում օդում փակած դատարկ շիշը։ Իսկ խողովակն աշխատում է փականի պես՝ օդը հեշտ դուրս է թողնում, բայց ներս՝ դժվարությամբ։ Դրա համար էլ ականջներն ավելի հաճախ ցավում են իջնելիս, քան բարձրանալիս։",
   "screen": "իջնելիս՝ ներս դժվար է",
   "screen_small": "Westerman, Fine, Gilbert, «Aerotitis», JAOA, 1990",
-  "visual": "Cutaway: outside dots crowd in, the drum bows inward (toward the pocket). The tube end is drawn as a flap valve: dots pressing from the throat side push it shut. A red tint grows on the drum."
+  "visual": "Cutaway: outside dots crowd in, the drum bows inward (toward the pocket). The tube end is drawn as a flap valve: dots pressing from the throat side push it shut. A red tint grows on the drum. The pressure bars swap: outside rises, the ear stays low, the arrow points inward. On 'շիշը' an empty capped bottle crumples beside the bars."
  },
  {
   "key": "early",

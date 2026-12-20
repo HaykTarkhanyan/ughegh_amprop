@@ -19,6 +19,11 @@ cues (size, overlap, perspective, haze, motion parallax) keep working. The scrip
   unobserved, phenomena of binocular vision." *Phil. Trans. R. Soc.* 128:371-394, 1838 (presented to the Royal Society
   in 1838; history in PMC6802785). The mirror stereoscope: two flat drawings, one per eye, seen as one solid shape.
 
+- **MEL**: Melmoth D. R., Finlay A. L., Morgan M. J., Grant S. "Grasping deficits and adaptations in adults with stereo
+  vision losses." *IOVS* 2009 (City, University of London open access, found 2026-12-20): reaching and grasping are
+  slower and less accurate without stereo vision, and normal adults lose accuracy when they cover one eye.
+  https://openaccess.city.ac.uk/id/eprint/3279/1/Melmothetal_IOVS-08-3229.pdf
+
 ## Claims
 
 | # | Claim (as the script uses it) | Source | Confidence |
@@ -32,10 +37,14 @@ cues (size, overlap, perspective, haze, motion parallax) keep working. The scrip
 | 7 | Far away the two pictures are almost the same, and the brain leans on other cues | DP: disparity falls with distance; monocular cues | high |
 | 8 | With one eye the world is not flat; the same cues still work | DP: monocular cues | high |
 | 9 | The second eye adds precision up close, where the hands work | DP: stereopsis is most useful at near distances; phrased loosely on purpose (no number) | high (as phrased) |
+| 10 | The two-pens test: touching two pen tips quickly is harder with one eye closed | MEL (one-eye reaching is less accurate); the pens test is the usual classroom demo. The voice only says "harder" | high (as phrased) |
+| 11 | The two lines of sight make a big angle on a near object and a small one on a far one | Geometry. The scene draws the true angle for eyes 6.2 cm apart: about 15° at 23 cm, about 41° at 8 cm, close to 0° for a mountain | high |
 
 ## Numbers on screen
 
 - `մոտ 6 սմ` (claim 2); the source line gives the survey means as 6,2-6,4 սմ.
+- The angle tag (claim 11): computed in the scene from the finger's distance, `2·atan(3.1 սմ / distance)`; the
+  distance tag shows the same distance in cm. `անկյուն ≈ 0°` in the far beat.
 
 ## Left out
 

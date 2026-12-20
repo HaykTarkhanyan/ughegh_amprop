@@ -2,7 +2,12 @@
 // ear in 3D: the canal with outside air, the eardrum, the middle-ear air pocket and the thin tube down to the throat,
 // which ends in a flap valve. Air is drawn as dots; their density is the pressure. The drum bulges toward the side with
 // less air, the valve opens on swallows. The plane shots and the altitude scale (Zvartnots, Sevan, the cabin band) frame
-// it. The pressure story is one function of time (pressures), so the drum, the dots and the valve always agree.
+// it. The pressure story is one function of time (pressures), so the drum, the dots, the valve and the two pressure
+// bars under the ear always agree. Everyday versions of the same push (a chips bag that puffs up on the climb, a capped
+// bottle that crumples on the way down) sit beside the bars.
+//
+// Layout (kit3): the ear fills the top three quarters of CANVAS_TOP-CANVAS_BOTTOM, the bars and pills the band under
+// it (OVERLAY_TOP-CANVAS_BOTTOM); nothing that matters goes right of RAIL_X.
 import React from "react";
 import { ThreeCanvas } from "@remotion/three";
 import * as THREE from "three";
@@ -11,10 +16,11 @@ import { useT } from "../series/kit";
 import type { Cue } from "../series/sfx";
 import { FONT, lerp, pop, ramp } from "../theme";
 import type { SceneProps, Timeline } from "./ThreeShort";
-import { CameraRig, PAPER, PaperLights, camAt, clamp01, toScreen, window01 } from "./kit3";
+import { CANVAS_BOTTOM, CANVAS_TOP, CameraRig, PAPER, PaperLights, RAIL_X, camAt, clamp01, toScreen, window01 } from "./kit3";
 import type { CamKey, V3 } from "./kit3";
 
-const CANVAS = { top: 290, height: 890 };
+const CANVAS = { top: CANVAS_TOP, height: CANVAS_BOTTOM - CANVAS_TOP };
+const OVERLAY_TOP = CANVAS_TOP + 650;
 const DRUM_X = -0.55;
 const POCKET: V3 = [0.5, 0, 0];
 const TUBE = new THREE.CatmullRomCurve3([
@@ -34,9 +40,11 @@ const times = (S: Timeline) => ({
   sevan: S.at("cabin", "Սևանի"),
   band: S.at("cabin", "2400"),
   climb: S.beat("climb"),
+  bag: S.at("climb", "չիպսի"),
   extra: S.at("climb", "Ավելորդ"),
   descent: S.beat("descent"),
   denser: S.at("descent", "խտանում"),
+  bottle: S.at("descent", "շիշը"),
   valveWord: S.at("descent", "փականի"),
   early: S.beat("early"),
   lateSwallow: S.at("early", "կուլ"),
@@ -103,7 +111,7 @@ const Dots: React.FC<{ pts: V3[]; density: number; color: string; t: number; see
 
 const Ear: React.FC<{ t: number; P: ReturnType<typeof pressures>; pain: number }> = ({ t, P, pain }) => {
   const drumColor = `#${new THREE.Color(PAPER.pink).lerp(new THREE.Color("#D7263D"), pain).getHexString()}`;
-  const dome = Math.abs(P.bulge) < 0.03 ? 0.03 : P.bulge * 0.5;
+  const dome = Math.abs(P.bulge) < 0.03 ? 0.03 : P.bulge * 0.8;
   const tubeR = lerp(0.11, 0.19, P.open);
   // dots that travel up or down the tube while it is open (up into the pocket in the fix beat, down on the climb)
   const flow = Array.from({ length: 5 }, (_, i) => {
@@ -210,13 +218,15 @@ const Ground: React.FC = () => (
   </group>
 );
 
-const EAR_CAM = { pos: [-0.4, 0.5, 9.6] as V3, look: [-0.4, -1.1, 0] as V3, fov: 40 };
+// the ear camera: about 100 px per unit, the ear (x -4.4..3.5, y 1..-5.4) in the top 650 px of the canvas, left of
+// RAIL_X. Hard cuts land exactly on the frame where the shot switches (a key arrives a hair before the beat starts).
+const EAR_CAM = { pos: [0.1, -2.9, 11.8] as V3, look: [0.1, -3.3, 0] as V3, fov: 40 };
+const CUT = (at: number) => ({ at: at - 0.002, dur: 0.001 });
 const camKeys = (T: Times): CamKey[] => [
   { at: 0, pos: [0.5, 0.8, 12], look: [-0.5, 0.2, 0], fov: 40 },
-  { at: T.cut, dur: 0.001, ...EAR_CAM },
-  { at: T.cabin.start - 0.05, dur: 0.001, pos: [3.5, 0.5, 16], look: [3.5, 0.5, 0], fov: 40 },
-  { at: T.climb.start - 0.05, dur: 0.001, ...EAR_CAM },
-  { at: T.take.start, dur: 1.6, pos: [-2.6, 0.2, 9.8], look: [-2.2, -1.0, 0], fov: 40 },
+  { ...CUT(T.cut), ...EAR_CAM },
+  { ...CUT(T.cabin.start), pos: [6.5, 0.5, 22], look: [6.5, 0.5, 0], fov: 40 },
+  { ...CUT(T.climb.start), ...EAR_CAM },
 ];
 
 const Pill: React.FC<{ text: string; x: number; y: number; on: number; color?: string; size?: number }> = ({ text, x, y, on, color = PAPER.ink, size = 36 }) =>
@@ -225,21 +235,21 @@ const Pill: React.FC<{ text: string; x: number; y: number; on: number; color?: s
   );
 
 // altitude scale on the left: 0-3000 m, Zvartnots, Yerevan, Sevan, the cabin band
-const ALT = { x: 110, top: 360, bottom: 1080, max: 3000 };
+const ALT = { x: 100, top: CANVAS_TOP + 120, bottom: CANVAS_BOTTOM - 160, max: 3000 };
 const altY = (m: number) => ALT.bottom - (m / ALT.max) * (ALT.bottom - ALT.top);
-const AltitudeScale: React.FC<{ on: number; band: number; cabinDot: number; sevan: number; road: number }> = ({ on, band, cabinDot, sevan, road }) => {
+const AltitudeScale: React.FC<{ on: number; band: number; cabinDot: number; sevan: number; road: number; dx: number }> = ({ on, band, cabinDot, sevan, road, dx }) => {
   if (on <= 0) return null;
   const mark = (m: number, text: string, o: number, color = PAPER.ink) => (
     <div style={{ position: "absolute", left: ALT.x - 20, top: altY(m) - 2, opacity: o }}>
       <div style={{ position: "absolute", left: 0, width: 46, height: 5, background: color }} />
-      <div style={{ position: "absolute", left: 60, top: -24, fontFamily: FONT, fontSize: 34, fontWeight: 800, color, whiteSpace: "nowrap" }}>{text}</div>
+      <div style={{ position: "absolute", left: 60, top: -21, fontFamily: FONT, fontSize: 30, fontWeight: 800, color, whiteSpace: "nowrap" }}>{text}</div>
     </div>
   );
   return (
-    <div style={{ position: "absolute", inset: 0, opacity: on }}>
-      <div style={{ position: "absolute", left: 40, top: ALT.top - 60, width: 470, height: ALT.bottom - ALT.top + 120, background: "#FFFFFFD9", borderRadius: 28, border: `4px solid ${PAPER.ink}` }} />
+    <div style={{ position: "absolute", inset: 0, opacity: on, transform: `translateX(${dx}px)` }}>
+      <div style={{ position: "absolute", left: 40, top: ALT.top - 60, width: 410, height: ALT.bottom - ALT.top + 120, background: "#FFFFFFD9", borderRadius: 28, border: `4px solid ${PAPER.ink}` }} />
       <div style={{ position: "absolute", left: ALT.x, top: ALT.top, width: 6, height: ALT.bottom - ALT.top, background: PAPER.ink }} />
-      <div style={{ position: "absolute", left: ALT.x - 30, top: altY(2400), width: 420, height: altY(1800) - altY(2400), background: PAPER.pink, opacity: 0.22 * band, borderRadius: 10 }} />
+      <div style={{ position: "absolute", left: ALT.x - 30, top: altY(2400), width: 360, height: altY(1800) - altY(2400), background: PAPER.pink, opacity: 0.22 * band, borderRadius: 10 }} />
       {mark(2400, "սրահ՝ մինչև 2400 մ", band, PAPER.pink)}
       {mark(1900, "Սևան՝ 1900 մ", sevan, PAPER.teal)}
       {mark(990, "Երևան՝ մոտ 990 մ", road, PAPER.ink)}
@@ -257,6 +267,49 @@ const AltitudeScale: React.FC<{ on: number; band: number; cabinDot: number; seva
   );
 };
 
+const BAR_W = 380;
+const PressureBars: React.FC<{ out: number; inner: number; on: number }> = ({ out, inner, on }) => {
+  const row = (text: string, v: number, color: string, y: number) => (
+    <div style={{ position: "absolute", left: 60, top: y, display: "flex", alignItems: "center", gap: 16 }}>
+      <div style={{ width: 170, textAlign: "right", fontFamily: FONT, fontSize: 32, fontWeight: 800, color }}>{text}</div>
+      <div style={{ position: "relative", width: BAR_W, height: 36, borderRadius: 18, border: `4px solid ${PAPER.ink}`, background: "#fff" }}>
+        <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: (BAR_W - 8) * v, borderRadius: 14, background: color }} />
+      </div>
+    </div>
+  );
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: on }}>
+      <div style={{ position: "absolute", left: 246, top: OVERLAY_TOP + 4, fontFamily: FONT, fontSize: 28, fontWeight: 700, color: PAPER.dim }}>օդի ճնշում</div>
+      {row("դրսում", out, PAPER.dim, OVERLAY_TOP + 50)}
+      {row("ականջում", inner, PAPER.teal, OVERLAY_TOP + 116)}
+    </div>
+  );
+};
+
+// a sealed snack bag: flat at the gate, puffed up at cabin pressure
+const ChipsBag: React.FC<{ puff: number; on: number }> = ({ puff, on }) => {
+  const w = 52 + 26 * puff;
+  return (
+    <svg width={220} height={220} viewBox="-110 -110 220 220" style={{ position: "absolute", left: RAIL_X - 260, top: OVERLAY_TOP - 10, opacity: on }}>
+      <path d={`M -60 -78 L 60 -78 Q ${w + 10} 0 60 78 L -60 78 Q ${-w - 10} 0 -60 -78 Z`} fill={PAPER.hi} stroke={PAPER.ink} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M -60 -78 L 60 -78 M -60 78 L 60 78" stroke={PAPER.ink} strokeWidth={10} strokeDasharray="8 6" />
+      <circle cx={0} cy={0} r={22 + 6 * puff} fill="#F28C28" stroke={PAPER.ink} strokeWidth={5} />
+    </svg>
+  );
+};
+
+// an empty bottle capped up high: it crumples as the outside air thickens on the way down
+const Bottle: React.FC<{ crush: number; on: number }> = ({ crush, on }) => {
+  const waist = 34 - 22 * crush;
+  return (
+    <svg width={220} height={220} viewBox="-110 -110 220 220" style={{ position: "absolute", left: RAIL_X - 260, top: OVERLAY_TOP - 10, opacity: on }}>
+      <rect x={-16} y={-100} width={32} height={20} rx={4} fill={PAPER.teal} stroke={PAPER.ink} strokeWidth={5} />
+      <path d={`M -16 -80 L 16 -80 L 34 -50 Q ${waist} 10 34 90 L -34 90 Q ${-waist} 10 -34 -50 Z`} fill="#DDF1FA" stroke={PAPER.ink} strokeWidth={6} strokeLinejoin="round" />
+      {crush > 0.3 ? <path d={`M ${-waist + 4} -10 L ${waist - 4} 14 M ${-waist + 6} 30 L ${waist - 6} 44`} stroke={PAPER.dim} strokeWidth={4} opacity={crush} /> : null}
+    </svg>
+  );
+};
+
 export const PlaneEars: React.FC<SceneProps> = ({ S }) => {
   const t = useT();
   const { width } = useVideoConfig();
@@ -268,12 +321,14 @@ export const PlaneEars: React.FC<SceneProps> = ({ S }) => {
   const view = { pos: camPos, look: cam.look, fov: cam.fov };
 
   const planeShot = t < T.cut || (t >= T.cabin.start && t < T.climb.start);
-  const earShot = !planeShot;
+  // the takeaway leaves the ear for the altitude scale and the road to Sevan
+  const earShot = !planeShot && t < T.take.start + 0.4;
+  const earFade = 1 - ramp(t, T.take.start, 0.4);
   const pain = clamp01(-P.bulge * 1.3) * (t < T.pocket.start || (t >= T.descent.start && t < T.fix.start) ? 1 : 0);
 
   // plane paths: landing in the hook, climbing in the cabin beat
   const k = t < T.cut ? clamp01(t / Math.max(0.1, T.cut)) : ramp(t, T.cabin.start, T.cabin.end - T.cabin.start + 1.5);
-  const planePos: V3 = t < T.cut ? [lerp(-3.5, 2.5, k), lerp(2.0, -1.4, k), 0] : [lerp(2, 7.5, k), lerp(-2.4, 2.8, k), -2];
+  const planePos: V3 = t < T.cut ? [lerp(-3.5, 2.5, k), lerp(2.0, -1.4, k), 0] : [lerp(6.2, 10, k), lerp(-2.4, 2.8, k), -2];
   const pitch = t < T.cut ? 0.08 : 0.28;
 
   const label = (p: V3, text: string, on: number, color = PAPER.ink, dy = 0) => {
@@ -282,6 +337,12 @@ export const PlaneEars: React.FC<SceneProps> = ({ S }) => {
   };
   const inPocket = window01(t, T.pocket.start + 0.3, T.cabin.start, 0.3);
   const barFill = ramp(t, T.early.start + 0.4, T.early.end - T.early.start - 0.6);
+  // the two pressure bars under the ear: from the climb to the end of the descent
+  const barsOn = window01(t, T.climb.start + 0.3, T.early.start, 0.4);
+  const bagOn = window01(t, T.bag, T.descent.start, 0.3);
+  const puff = clamp01((1 - P.out) / 0.3);
+  const bottleOn = window01(t, T.bottle, T.early.start, 0.3);
+  const crush = clamp01((P.out - 0.7) / 0.3);
 
   return (
     <>
@@ -294,7 +355,7 @@ export const PlaneEars: React.FC<SceneProps> = ({ S }) => {
             <Plane pos={planePos} pitch={pitch} />
           </>
         ) : null}
-        {earShot ? <Ear t={t} P={P} pain={pain} /> : null}
+        {earShot && earFade > 0 ? <group scale={earFade}><Ear t={t} P={P} pain={pain} /></group> : null}
       </ThreeCanvas>
 
       {/* hook: the air pocket glows on «օդն» */}
@@ -308,8 +369,8 @@ export const PlaneEars: React.FC<SceneProps> = ({ S }) => {
           {label([2.75, -5.2, 0], "կոկորդ", pop(t, T.tubeWord + 0.8) * inPocket, PAPER.ink)}
           {label([-3.0, -1.3, 0], "դրսի օդ", pop(t, T.pocket.start + 0.9) * inPocket, PAPER.dim)}
           {label([2.6, -3.0, 0], "կուլ", window01(t, T.swallow, T.swallow + 0.9, 0.15) + window01(t, T.yawn, T.yawn + 0.9, 0.15), PAPER.ink)}
-          {label([-2.6, -1.2, 0], "թմբկաթաղանթը դուրս", window01(t, T.climb.start + 1.6, T.extra, 0.3), PAPER.pink)}
-          {label([-2.6, -1.2, 0], "թմբկաթաղանթը ներս", window01(t, T.denser + 0.8, T.early.start, 0.3), "#D7263D")}
+          {label([-2.5, -1.5, 0], "թմբկաթաղանթը դուրս", window01(t, T.climb.start + 1.6, T.extra, 0.3), PAPER.pink)}
+          {label([-2.5, -1.5, 0], "թմբկաթաղանթը ներս", window01(t, T.denser + 0.8, T.early.start, 0.3), "#D7263D")}
           {label([2.9, -3.0, 0], "փական", window01(t, T.valveWord, T.early.start, 0.3), PAPER.ink)}
         </>
       ) : null}
@@ -320,11 +381,17 @@ export const PlaneEars: React.FC<SceneProps> = ({ S }) => {
         cabinDot={t < T.take.start ? ramp(t, T.cabin.start + 0.4, 4) : 0}
         sevan={t < T.take.start ? ramp(t, T.sevan, 0.5) : ramp(t, T.sevanRoad, 0.5)}
         road={t >= T.take.start ? ramp(t, T.sevanRoad, 1.0) : 0}
+        dx={t >= T.take.start ? 230 : 0}
       />
+
+      {/* climb and descent: outside and middle-ear air as two bars; the longer bar pushes the drum */}
+      {barsOn > 0 ? <PressureBars out={P.out} inner={P.inner} on={barsOn} /> : null}
+      {bagOn > 0 ? <ChipsBag puff={puff} on={bagOn} /> : null}
+      {bottleOn > 0 ? <Bottle crush={crush} on={bottleOn} /> : null}
 
       {/* early: the pressure difference grows; a swallow helps at the start and not at the end */}
       {window01(t, T.early.start, T.fix.start, 0.3) > 0 ? (
-        <div style={{ position: "absolute", left: 140, top: 1060, width: 800, opacity: window01(t, T.early.start, T.fix.start, 0.3) }}>
+        <div style={{ position: "absolute", left: 90, top: OVERLAY_TOP + 70, width: 760, opacity: window01(t, T.early.start, T.fix.start, 0.3) }}>
           <div style={{ fontFamily: FONT, fontSize: 32, fontWeight: 800, color: PAPER.ink, marginBottom: 10 }}>ճնշումների տարբերություն</div>
           <div style={{ position: "relative", height: 40, borderRadius: 20, border: `4px solid ${PAPER.ink}`, background: "#fff" }}>
             <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: `${barFill * 100}%`, borderRadius: 16, background: "#D7263D" }} />
@@ -335,7 +402,7 @@ export const PlaneEars: React.FC<SceneProps> = ({ S }) => {
 
       {/* fix: one pill per tip */}
       {["կուլ տալ", "հորանջել", "ծամոն", "քիթը բռնած փչել"].map((w, i) => (
-        <Pill key={w} text={w} x={[200, 430, 650, 860][i]} y={i % 2 ? 1120 : 1060} on={pop(t, T.tips[i]) * window01(t, T.fix.start, T.take.start, 0.3)} color={PAPER.teal} size={32} />
+        <Pill key={w} text={w} x={[230, 640, 230, 640][i]} y={OVERLAY_TOP + (i < 2 ? 70 : 160)} on={pop(t, T.tips[i]) * window01(t, T.fix.start, T.take.start, 0.3)} color={PAPER.teal} size={32} />
       ))}
     </>
   );
@@ -349,6 +416,8 @@ export const earCues = (S: Timeline): Cue[] => {
     { t: T.cabin.start - 0.35, name: "whoosh" },
     { t: T.climb.start - 0.35, name: "whoosh" },
     { t: T.extra + 0.9, name: "pop" },
+    { t: T.bag, name: "pluck" },
+    { t: T.bottle, name: "pluck" },
     ...T.tips.map((x): Cue => ({ t: x, name: "pluck" })),
   ];
 };

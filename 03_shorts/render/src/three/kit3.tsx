@@ -9,6 +9,15 @@ import { easeInOut, lerp } from "../theme";
 export type V3 = [number, number, number];
 export const PAPER = { bg: "#FFF7EE", ink: "#2E2933", dim: "#7D7482", pink: "#EC5A92", teal: "#1E9C8C", brush: "#B3E3D4", skin: "#F7CBA6", hi: "#FFD43B" };
 
+// Layout of the three.js Shorts (Hayk's review of PR 1, 2026-12-20): title at y 190, the source card under it (y 300),
+// the picture in CANVAS_TOP-CANVAS_BOTTOM, the captions lower than the channel's 1210 so the picture gets the room
+// (Hayk: "the subtitles a bit lower"); two caption lines end near y 1484, above the platforms' bottom title strip. Keep
+// key items left of RAIL_X: the like / comment rail covers x 960-1080 below y ~900 (manim/AUTHORING.md).
+export const CANVAS_TOP = 420;
+export const CANVAS_BOTTOM = 1280;
+export const CAPTION_TOP = 1300;
+export const RAIL_X = 940;
+
 export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 export const mix3 = (a: V3, b: V3, k: number): V3 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
 // 1 inside [t0, t1), with soft edges of `edge` seconds

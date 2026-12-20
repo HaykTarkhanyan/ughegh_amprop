@@ -21,13 +21,13 @@ the hands work.
 
 <!-- script:start -->
 
-7 beats, 1,085 characters (1,087 with numbers spelled out): ~75 s of speech, ~1:19 with pauses and the end tail, 2 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+8 beats, 1,233 characters (1,235 with numbers spelled out): ~85 s of speech, ~1:29 with pauses and the end tail, 2 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Քո երկու աչքերը երկու տարբեր նկար են տեսնում։ Ստուգիր։ Մատդ պահիր դեմքիդ առաջ, փակիր մի աչքդ, հետո՝ մյուսը։ Մատը ցատկում է։ *[pause 2 s]*
 
 **2. angle.** Աչքերդ իրարից մոտ 6 սանտիմետր հեռու են, և ամեն մեկն աշխարհին նայում է մի փոքր այլ տեղից։ Ձախ աչքի նկարում մատը մի տեղ է, աջինում՝ մի քիչ կողքի։
 
-**3. brain.** Ուղեղը համեմատում է երկու նկարը և այդ տարբերությունից հաշվում, թե որքան հեռու է մատը։ Որքան մոտ է առարկան, այնքան մեծ է տարբերությունը։ Մատդ մոտեցրու քթիդ, և ցատկը կմեծանա։
+**3. brain.** Ուղեղը համեմատում է երկու նկարը և այդ տարբերությունից հաշվում, թե որքան հեռու է մատը։ Մոտ առարկայի վրա աչքերից եկող երկու գծերը մեծ անկյուն են կազմում, հեռուի վրա՝ փոքր։ Մատդ մոտեցրու քթիդ, և ցատկը կմեծանա։
 
 **4. stereo.** Այս հնարքը կարելի է խաբել։ Եթե ամեն աչքին ցույց տաս իր հարթ նկարը, ուղեղը դրանցից խորություն կհավաքի։ Այդպես են աշխատում եռաչափ կինոյի ակնոցներն ու վիրտուալ իրականության սաղավարտները։
 
@@ -35,7 +35,9 @@ the hands work.
 
 **6. one_eye.** Ուրեմն մի աչքով աշխարհը հա՞րթ է։ Ոչ։ Այդ նույն նշանները մի աչքով էլ են աշխատում, և սենյակը չի դառնում նկարի պես։ Երկրորդ աչքը ճշգրտություն է ավելացնում մոտիկում, այնտեղ, որտեղ ձեռքերդ են աշխատում։
 
-**7. takeaway.** Երկու աչքը երկու տեսանկյուն է, և ուղեղդ դրանցից ամեն պահի երրորդ չափումն է հավաքում՝ խորությունը։
+**7. pens.** Ստուգիր։ Մի աչքդ փակիր և փորձիր արագ իրար հպել երկու գրչի ծայրերը։ Ավելի դժվար է, չէ՞։ Հիմա բաց արա երկու աչքդ էլ։
+
+**8. takeaway.** Երկու աչքը երկու տեսանկյուն է, և ուղեղդ դրանցից ամեն պահի երրորդ չափումն է հավաքում՝ խորությունը։
 
 <!-- script:end -->
 
@@ -44,18 +46,27 @@ vowel, Armenian punctuation (« », ։, ՝, ՞ on the stressed vowel), digits fo
 
 ## Animation plan (three.js)
 
-One scene, `render/src/three/DepthTwoEyes.tsx`, camera moves between shots instead of cuts:
+One scene, `render/src/three/DepthTwoEyes.tsx`; the camera moves between shots. Reworked after Hayk's visual review
+(2026-12-20): bigger picture, explicit angle, nothing important in the right sidebar zone.
 
-- **hook**: top view of a stylised head (sphere, two eye spheres) and a raised finger (capsule). Two view cones, pink
-  (left eye) and teal (right eye), meet at the finger. An inset pair of "eye pictures" shows the finger jump as the
-  eyes take turns closing. Frame 0 is the thumbnail: title over the top view.
-- **angle**: camera swings behind the head; ruler line between the eyes, `մոտ 6 սմ`.
-- **brain**: the finger moves toward the face; the angle between the cones grows and the jump in the inset grows.
-- **stereo**: two flat cards slide in front of the eyes; a cube appears between them in 3D (tagged «նկարազարդում»).
-- **far**: camera pulls back; a two-peaked mountain on the horizon; the cones become almost parallel; cue tags
-  `չափ`, `ծածկում`, `մշուշ`.
-- **one_eye**: one cone only; the table scene keeps its shading and overlap; then both cones and a near-zone glow.
-- **takeaway**: cones merge; end card.
+- **hook**: a stylised head seen from above and in front, a raised finger. A pink line from the left eye and a teal one
+  from the right meet at the finger. Two "eye pictures" under the head, each under its own eye as the camera shows it
+  (the head faces us, so its left eye is on the screen's right), show the finger jump as the eyes take turns. A closed
+  eye's picture is a light grey sheet with a closed-eye mark and `փակ`.
+- **angle**: the camera comes closer; a ruler between the eyes (the title says `մոտ 6 սմ`); the lines run down between
+  the two pictures.
+- **brain**: the right-eye picture shows both fingers at once (`տարբերություն`). On «անկյուն» an arc appears at the
+  finger with the true angle in degrees and the distance in cm; on «մոտեցրու» the finger comes in and the angle grows
+  from about 15° to about 41°.
+- **stereo**: from behind the head: one card per eye with the same square slightly shifted, a divider, and the cube the
+  brain builds from them.
+- **far**: from behind the head toward a two-peaked mountain; the lines are almost parallel, `անկյուն ≈ 0°`; cue tags
+  `չափ`, `ծածկում`, `մշուշ`; a near and a far tree of the same size.
+- **one_eye**: side view; one eye closed, one line to the mug on a table; then both eyes and a soft near-zone glow.
+- **pens**: same side view. One eye: the top pen comes down 3.5 cm in front of the bottom one (`վրիպում`). On «Հիմա»
+  both eyes open and the tips meet (`դիպավ`).
+- **takeaway**: back to the first shot; the word `խորություն` rises and fades before the end card.
 
-Colours from the `paper` look: background #FFF7EE, ink #2E2933, pink #EC5A92 (left eye), teal #1E9C8C (right eye).
-Drawing zone y 170-1180; captions own 1190-1420.
+Layout: `kit3.tsx` (title y 190, source card y 300, picture y 420-1280, captions from y 1300, key items left of
+x 940). Colours from the `paper` look: background #FFF7EE, ink #2E2933, pink #EC5A92 (left eye), teal #1E9C8C
+(right eye).

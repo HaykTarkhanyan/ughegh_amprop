@@ -25,7 +25,7 @@ descent. The local anchor: the drive from Yerevan up to Sevan climbs about 900 m
 
 <!-- script:start -->
 
-8 beats, 1,385 characters (1,413 with numbers spelled out): ~96 s of speech, ~1:39 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+8 beats, 1,487 characters (1,515 with numbers spelled out): ~104 s of speech, ~1:46 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Ինքնաթիռում ականջներդ փակվում են, թեև ոչինչ չի մտել դրանց մեջ։ Մեղավորն օդն է՝ քո գլխի ներսում։
 
@@ -33,9 +33,9 @@ descent. The local anchor: the drive from Yerevan up to Sevan climbs about 900 m
 
 **3. cabin.** Թռիչքի ժամանակ սրահի օդը նոսրանում է, ինչպես լեռներում։ Նոր ինքնաթիռներում՝ մոտավորապես Սևանի բարձրության չափ, մյուսներում՝ ավելի, մինչև 2400 մետր։
 
-**4. climb.** Երբ ինքնաթիռը բարձրանում է, դրսի օդը թուլանում է, իսկ միջին ականջի օդը մնում է նույնը ու թմբկաթաղանթը դուրս է հրում։ Ավելորդ օդը հեշտությամբ դուրս է գալիս խողովակով, և ականջդ բացվում է։
+**4. climb.** Երբ ինքնաթիռը բարձրանում է, դրսի օդը թուլանում է, իսկ միջին ականջի օդը մնում է նույնը ու թմբկաթաղանթը դուրս է հրում։ Նույն պատճառով է թռիչքի ժամանակ չիպսի փակ տոպրակն ուռչում։ Ավելորդ օդը հեշտությամբ դուրս է գալիս խողովակով, և ականջդ բացվում է։
 
-**5. descent.** Վայրէջքի ժամանակ ամեն ինչ հակառակն է։ Դրսի օդը նորից խտանում է և թմբկաթաղանթը ներս է սեղմում։ Իսկ խողովակն աշխատում է փականի պես՝ օդը հեշտ դուրս է թողնում, բայց ներս՝ դժվարությամբ։ Դրա համար էլ ականջներն ավելի հաճախ ցավում են իջնելիս, քան բարձրանալիս։
+**5. descent.** Վայրէջքի ժամանակ ամեն ինչ հակառակն է։ Դրսի օդը նորից խտանում է և թմբկաթաղանթը ներս է սեղմում։ Այդպես է ճմռթվում օդում փակած դատարկ շիշը։ Իսկ խողովակն աշխատում է փականի պես՝ օդը հեշտ դուրս է թողնում, բայց ներս՝ դժվարությամբ։ Դրա համար էլ ականջներն ավելի հաճախ ցավում են իջնելիս, քան բարձրանալիս։
 
 **6. early.** Իսկ եթե սպասե՞ս։ Որքան մեծանում է ճնշումների տարբերությունը, այնքան խողովակն ավելի ամուր է սեղմվում, և մի պահից կուլ տալն էլ չի օգնում։ Դրա համար օգնել պետք է վաղ՝ հենց իջնելու սկզբից։
 
@@ -50,14 +50,24 @@ vowel, Armenian punctuation (« », ։, ՝, ՞ on the stressed vowel), digits fo
 
 ## Animation plan (three.js)
 
-One scene, `render/src/three/PlaneEars.tsx`:
+One scene, `render/src/three/PlaneEars.tsx`. Reworked after Hayk's visual review (2026-12-20): the ear fills the top
+three quarters of the picture, the bars and pills live in the band under it, nothing important in the right sidebar
+zone, hard cuts land on the beat's first frame.
 
-- **hook**: a stylised plane (fuselage capsule, wings) descends past the camera; then a cutaway of the ear: canal,
-  pink drum disc, middle-ear pocket, teal tube to the throat. Frame 0 is the thumbnail: title over the cutaway.
-- **pocket**: air dots inside and outside the drum; the tube opens briefly on a swallow pulse.
-- **cabin**: an altitude scale (Zvartnots 865 m, Sevan 1900 m, cabin band 1800-2400 m); outside dots thin out.
-- **climb**: the drum bulges outward, the tube flaps open, dots leave, the drum flattens.
-- **descent**: outside dots crowd, the drum bows inward, the valve flap stays shut, red tint.
-- **early**: a pressure-difference bar fills; the swallow pulse works early and fails late.
-- **fix**: icons for swallow, yawn, gum, pinched nose; each opens the tube and the drum flattens.
-- **takeaway**: the altitude scale again with a road from Yerevan to Sevan; end card.
+- **hook**: a stylised plane descends; cut to a cutaway of the ear: canal, drum, middle-ear pocket, teal tube to the
+  throat with its flap valve. The drum is pressed in (red); `օդ` on the pocket.
+- **pocket**: air dots inside and outside the drum; the parts get names; the tube opens on «կուլ» and «հորանջում».
+- **cabin**: the plane climbs on the right; on the left an altitude scale (Zvartnots 865 m, Sevan 1900 m, the cabin
+  band up to 2400 m) with a dot rising.
+- **climb**: back to the ear. Two bars under it, `դրսում` and `ականջում` (air pressure); the outside bar shrinks, the
+  drum bulges out (`թմբկաթաղանթը դուրս`); on «չիպսի» a sealed chips bag puffs up beside the bars; on «Ավելորդ» the tube
+  opens, dots leave, the bars match, the drum flattens.
+- **descent**: the outside bar grows back, the drum bows in (red, `թմբկաթաղանթը ներս`); on «շիշը» a capped bottle
+  crumples as the outside bar grows; the valve flap stays shut (`փական`).
+- **early**: a pressure-difference bar fills; `վաղ` marks its start.
+- **fix**: four pills (swallow, yawn, gum, pinched nose) in the band under the ear; each opens the tube and the pocket
+  fills.
+- **takeaway**: the ear shrinks away; the altitude scale comes back in the middle with a road from Yerevan to Sevan;
+  end card.
+
+Layout: `kit3.tsx` (title y 190, source card y 300, picture y 420-1280, captions from y 1300, key items left of x 940).

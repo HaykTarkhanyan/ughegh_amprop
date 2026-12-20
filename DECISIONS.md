@@ -17,6 +17,10 @@ Newest at the top.
   or end card, a second pipeline); rendering three.js frames to PNG and playing them under ManimShort as `manim.mp4`
   (works, but adds a step and loses live word cues in the scene); React Three Fiber's `useFrame` animation (tied to
   wall-clock time, so frames would not be reproducible).
+- **Update 2026-12-20 (Hayk's visual review of PR 1):** the three.js Shorts share one layout in `kit3.tsx`: picture
+  in y 420-1280, captions lowered to y 1300 (Hayk: "the subtitles a bit lower"), key items left of x 940 for the
+  platforms' right-hand rail, sources in the channel's source card (`src_pill` look), not as bare grey text. The
+  lower captions apply to the three.js Shorts only for now; the Manim Shorts still use 1210.
 - **Costs:** four exact-pinned npm packages (`three`, `@react-three/fiber`, `@remotion/three`, `@types/three`); a render
   needs WebGL (`--gl=angle` on a desktop, `--gl=swangle` without a GPU).
 - **What would change this:** the 3D look does not hold up against the Manim Shorts once voiced (back to Manim), or a

@@ -31,6 +31,13 @@ easily than in.
 - **SEV**: Wikipedia, "Lake Sevan": surface 1,900.44 m (2012). **ZVA**: Wikipedia, "Zvartnots International Airport":
   elevation 865 m. **YER**: Wikipedia, "Yerevan": elevation about 990 m (the city spans roughly 865-1,390 m).
 
+- **BAG**: Science Sparks, "Why do crisp packets puff up at high altitude?" and the Davidson Institute (Weizmann), read
+  2026-12-20: a sealed bag keeps ground-level air inside; with lower cabin pressure outside it swells.
+  https://www.science-sparks.com/why-do-crisp-packets-puff-up-at-high-altitude-the-science-explained/
+- **BOT**: CBS Pittsburgh, "Water bottles on a plane and the pressure" (read 2026-12-20): a bottle capped at cruise
+  holds thin cabin air and is squeezed as the cabin pressure rises on descent.
+  https://www.cbsnews.com/pittsburgh/news/water-bottles-on-a-plane-and-the-pressure-hey-ray
+
 ## Claims
 
 | # | Claim (as the script uses it) | Source | Confidence |
@@ -47,6 +54,8 @@ easily than in.
 | 10 | Give little ones a bottle or a pacifier during landing | MAYO | high |
 | 11 | Driving from Yerevan to Sevan you climb about 900 m | YER (about 990 m) and SEV (1,900 m) | high |
 | 12 | Air has weight (the closing line) | Air pressure is the weight of the air above; standard | high |
+| 13 | A sealed chips bag puffs up during the flight, for the same reason the drum pushes out | BAG | high |
+| 14 | An empty bottle capped in flight crumples on the way down | BOT | high |
 
 ## Numbers on screen
 

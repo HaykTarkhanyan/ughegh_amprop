@@ -65,7 +65,12 @@ exact) inside Remotion, so it keeps everything the Manim Shorts get from this pr
 the subscribe end card, the narration, the sound effects, one render command.
 
 - `src/three/ThreeShort.tsx`: the generic composition (`DepthTwoEyes`, `PlaneEars` in `Root.tsx`). It draws each
-  beat's `screen` text as a title and its `screen_small` as a source line, then the scene, captions, end card, audio.
+  beat's `screen` text as a title (shrunk to fit one line) and its `screen_small` in a source card (`SourceCard`, a port
+  of the channel's `brain_kit.src_pill`: white card, teal border, paper icon), then the scene, captions, end card,
+  audio.
+- Layout (`kit3.tsx`, Hayk's review 2026-12-20): title at y 190, source card at y 300, the picture in y 420-1280,
+  captions from y 1300 (lower than the channel's 1210; two lines end near y 1484). Key items stay left of x 940,
+  because the like / comment rail covers the right edge on Shorts, Reels and TikTok.
 - `src/three/DepthTwoEyes.tsx`, `src/three/PlaneEars.tsx`: the scenes. Every motion is a function of the frame and
   of beat and word times from the timeline (`S.beat`, `S.at`), never of a clock (no `useFrame`), so any frame
   renders alone and a new voice re-times the picture without edits.
