@@ -150,6 +150,21 @@
   "status": "approved"
  },
  {
+  "folder": "depth_two_eyes",
+  "title": "How two eyes give you depth",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 90,
+  "script_sha": "9f20782bfd21",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "dessert_room",
   "title": "Why there is always room for dessert",
   "strand": "why is it so",
@@ -285,6 +300,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "horse_statue_legs",
+  "title": "what a statue horse's legs say",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 12,
+  "planned_s": 150,
+  "script_sha": "b2493784e580",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "hypnic_jerk",
   "title": "The jolt of \"falling\" as you fall asleep (hypnic jerk)",
   "strand": "why is it so",
@@ -311,6 +341,21 @@
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "karsh_portrait",
+  "title": "Karsh and Churchill's cigar",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 11,
+  "planned_s": 104,
+  "script_sha": "1c2f2c553b0d",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
   },
   "status": "script waiting for review"
  },
@@ -660,6 +705,21 @@
   "status": "approved"
  },
  {
+  "folder": "plane_ears",
+  "title": "Why your ears block on a plane",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 113,
+  "script_sha": "f43d7a59b0f3",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "qwerty",
   "title": "Why the QWERTY layout won (messier than the slow-typists myth)",
   "strand": "why is it so",
@@ -763,6 +823,21 @@
    "matches_script": true
   },
   "status": "approved"
+ },
+ {
+  "folder": "spotify_shuffle",
+  "title": "Spotify shuffle, less random on purpose",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 11,
+  "planned_s": 143,
+  "script_sha": "c1f206d25892",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
  },
  {
   "folder": "toast_spotlight",

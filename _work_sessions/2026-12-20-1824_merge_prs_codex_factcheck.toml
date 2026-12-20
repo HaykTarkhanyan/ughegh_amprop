@@ -1,0 +1,31 @@
+title = "PRs 1-4 merged (five new silent Shorts), fact-checked by Codex, confirmed errors fixed"
+date = "2026-12-20"
+time = "18:24"
+session_id = "eca7d5c1-1966-4080-95d7-213637b0745d"
+areas = ["03_shorts/horse_statue_legs", "03_shorts/karsh_portrait", "03_shorts/spotify_shuffle", "03_shorts/depth_two_eyes", "03_shorts/plane_ears", "03_shorts/manim/scenes", "03_shorts/render/src/three"]
+
+done = [
+  "Merged PR 1 (cb011de, depth_two_eyes and plane_ears, three.js), PR 2 (e8f20b5, spotify_shuffle), PR 3 (e430936, karsh_portrait), PR 4 (c9b124e, horse_statue_legs), after building all four together in a throwaway clone: 66 tests, tsc, eslint and validate_episode clean; npm ci in render/ for the new three.js packages",
+  "Two Codex runs (gpt-6.1-sol, xhigh, live web search, neutral brief) fact-checked narration, screen texts, drawings, sources and numbers: 16 findings, 4 of them high; reports with the outcome of every finding in <short>/CODEX_FACTCHECK.md",
+  "Each finding checked against its source or the code before a change. Fixed in the scripts: Karsh was 6, not 7, when the genocide began; Churchill lit a fresh cigar, he did not come in with it; the Gettysburg match was never exact; Falconet's horse does not lean on its tail, the snake is the hidden support; Spotify's shuffle was plain random for the 5 years before 2025; cabin heights tied to the Boeing 787 instead of 'new planes'; blowing with the nose pinched is now 'very gently, briefly, do not force it, see a doctor for strong or lasting pain' instead of 'until your ear opens'",
+  "Fixed in the drawings: the rearing horse's hooves no longer leave the plinth when its tail goes down, the snake added, David holds the sword level; three Spotify orders now hold the same ten songs; the stereo cards show the cube from each eye's own place; Sis left of Masis; the pens meet at their tips",
+  "depth_two_eyes: the second pens try now ends before the beat does (before, the tips touched only after the picture had faded), with a 1 s pause after it",
+  "The 'not a code' chip in horse_statue_legs matched an earlier word («կոդին»), 10 s off; it now comes on «բայց»",
+  "Armenian lint run on all five (0 errors), one wrong form fixed (դիմանկարիչի -> դիմանկարչի); planned timelines of the two three.js Shorts and episodes.json regenerated",
+]
+pending = [
+  "Vardan: the script says the code 'roughly works' for him although the statue's horse has no hoof down (Codex: it fits none of the three cases); Aik's call",
+  "Karsh: the eight photographs are not on this laptop (KARSH_ASSETS, IMAGES.md), so a render here shows grey cards, and nobody has checked the files against their captions",
+  "The authors' open questions NK1-NK4, NS1-NS3, NH1-NH3 in the PLAN.md files",
+  "No narration yet for any of the five",
+  "tools/episodes.py writes episodes.json and then stops with exit 1 (37 episodes missing from its ORDER list, these five included), so review_queue.json has not been rebuilt since 27 Nov; not touched here",
+]
+next = ["Aik reads the five scripts and answers the open questions, then voice, real timeline and draft per the ughegh-short skill"]
+files = [
+  "03_shorts/{horse_statue_legs,karsh_portrait,spotify_shuffle,depth_two_eyes,plane_ears}/{beats.hy.json,FACTS.md,PLAN.md,CODEX_FACTCHECK.md}",
+  "03_shorts/manim/scenes/{horse_statue_legs,karsh_portrait,spotify_shuffle}.py",
+  "03_shorts/render/src/three/{DepthTwoEyes,PlaneEars}.tsx, 03_shorts/render/src/data/{depth_two_eyes,plane_ears}.json",
+  "03_shorts/episodes.json",
+]
+commits = ["cb011de", "e8f20b5", "e430936", "c9b124e", "99d7e01", "bae93b7", "3ba80e5", "the spotify_shuffle fixes", "this log"]
+notes = "No paid API spend; Codex used the ChatGPT plan (292k and 327k tokens). After any edit of a script, run the scene once with SHORTS_CUES_ONLY=1: a cue word that is gone stops it in under a minute, and 'late by' lines show a cue that matched the wrong word. The video font has no ≈ sign."
