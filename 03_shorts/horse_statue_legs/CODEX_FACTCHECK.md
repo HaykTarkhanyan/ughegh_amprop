@@ -10,7 +10,7 @@ gpt-6.1-sol, xhigh, live web search, neutral brief (problems only, no edits). It
 | 2: "10 of 30+" said as exactly one third | low | Snopes: "only about ten out of thirty" | fixed in part: "almost one in three", "on average"; the sources stay Snopes and Londonist |
 | 3: Falconet's tail as the third support | medium | Museum of Urban Sculpture: the horse does not lean on its tail, the snake is the "third, hidden point" | fixed (`why`, snake also in `peter`) |
 | 4: hind hooves leave the plinth when the tail goes down | high | measured in the scene: 54.9 and 78.5 px above it | fixed (`horse(tail_down=True)`) |
-| 5: the code "roughly works" for Vardan | low | a judgement, not a fact: he did die in battle | open, Aik's call |
+| 5: the code "roughly works" for Vardan | low | the code's own three cases: the statue has no hoof down | fixed with Aik's OK: he died in battle, but the pose fits none of the three; three crosses instead of a check |
 | 6: David with a raised sword | low | a photo of the statue and Isabekyan's description | fixed (`rider="level"`) |
 | not verified: the code was "probably born" at Gettysburg | - | the Archives page does not say it | fixed: "its trail leads to Gettysburg" |
 | not verified: "the most dramatic and most difficult pose" | - | no source | fixed: "dramatic and very difficult" |

@@ -1,10 +1,11 @@
 """Horse statue legs Short (03_shorts/horse_statue_legs): the "hoof code" of equestrian statues, told as a myth and
-tested. One jointed horse silhouette in four poses (stand, one leg up, rear, fly on a dust cloud) morphs through the
-code, two famous rearing statues that break it (Jackson, Peter), a count of Washington and London, why sculptors pick
-the rearing pose, and Kochar's Vardan and David in Yerevan. Timed from horse_statue_legs/build/timeline.json
+tested on photographs of the real statues (Aik, 2026-12-20: "use real photos not drawings"): Meade, Hancock and Reynolds
+at Gettysburg, Longstreet who breaks the pattern there, two famous rearing statues (Jackson, Peter), a count of
+Washington and London (small icons), why sculptors pick the rearing pose, and Kochar's Vardan and David in Yerevan. The
+photographs and their sources: horse_statue_legs/assets/ and credits.json. Timed from horse_statue_legs/build/timeline.json
 (DECISIONS #42, #44, #53). Facts and sources: horse_statue_legs/FACTS.md.
 
-Colours (one meaning each): statue = one dark patina silhouette; yellow = the highlighter (hoof rings, contact points,
+Colours (one meaning each): yellow = the highlighter (hoof rings, contact points,
 number discs); teal = statues that fit the code; pink = a contradiction (crosses, the weight arrow, «կոդ չէ»).
 
 Render from 03_shorts/manim/ (one core), always through lock.py:
@@ -25,8 +26,7 @@ os.environ.setdefault("SHORTS_BG", "parchment")  # this Short's paper (backgroun
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paper import *  # noqa: E402,F403
 from brain_kit import *  # noqa: E402,F403
-from characters import Brain, Head, Person  # noqa: E402,F401
-from props import book, house, magnifier, thermometer  # noqa: E402
+from props import book, house, thermometer  # noqa: E402
 import overlay as _overlay  # noqa: E402
 
 _overlay.CAP_TOP = 1270  # Hayk 2026-12-20: "I'd prefer the subtitles to be a bit lower" (shared default 1210)
@@ -37,6 +37,10 @@ W_HOOK = "Ձիու ոտքերի գաղտնի կոդը"
 W_CODE = "4 գետնին՝ խաղաղ · 1 օդում՝ վերքից · 2 օդում՝ մարտում"
 W_ORIGIN = "Գետիսբուրգ · մինչև 1910"
 SRC_ORIGIN = "U.S. National Archives, Prologue, 2010"
+SRC_LONG = "Snopes: Statue of Limitations"
+W_GENERALS = ["Միդ", "Հենքոք", "Ռեյնոլդս"]
+W_LONGSTREET, W_LONG_LEG, W_LONG_FATE = "Լոնգսթրիթ, 1998", "1 ոտք օդում", "այստեղ չի վիրավորվել"
+W_EXPECT = "ըստ կոդի՝ 2 ոտք օդում"
 W_JACKSON = "Ըստ կոդի՝ մարտում · Իրականում՝ տանը, 1845"
 SRC_JACKSON = "Clark Mills, 1853"
 W_PETER = "Ըստ կոդի՝ մարտում · Իրականում՝ հիվանդություն, 1725"
@@ -61,7 +65,61 @@ STATUE_FAR = mix(STATUE, BG, 0.38)     # the far-side legs, a shade lighter so t
 STONE = mix(FAINT, PANEL, 0.35)        # pedestals and the rock
 
 
-# ---------------------------------------------------------------- the horse (a jointed statue silhouette)
+# ---------------------------------------------------------------- the photographs (horse_statue_legs/assets, credits.json)
+ASSETS = Path(__file__).resolve().parents[2] / "horse_statue_legs" / "assets"
+# hoof positions as fractions of each photograph, read off a measuring grid (2026-12-20)
+JACKSON_FRONT, JACKSON_HIND = [(0.107, 0.585), (0.187, 0.632)], [(0.468, 0.825), (0.53, 0.822)]
+PETER_HIND = [(0.645, 0.845), (0.755, 0.885)]
+HANCOCK_UP = [(0.467, 0.41)]
+REYNOLDS_UP = [(0.345, 0.465), (0.622, 0.497)]
+LONGSTREET_UP = [(0.325, 0.755)]
+VARDAN_HOOVES = [(0.117, 0.80), (0.275, 0.815), (0.737, 0.585), (0.856, 0.688)]
+DAVID_FRONT, DAVID_HIND = [(0.925, 0.42), (0.868, 0.362)], [(0.325, 0.575), (0.535, 0.545)]
+# crops: (centre x, centre y, height) as fractions of the photograph; the width follows from the box
+CROP_TALL = {"meade": (0.515, 0.47, 0.86), "hancock": (0.61, 0.27, 0.52), "jackson": (0.33, 0.5, 1.0),
+             "reynolds": (0.52, 0.37, 0.725)}
+
+
+def photo(name: str, box: tuple, crop: tuple, z: float = 2, line_px: float = 6) -> Group:
+    """A photograph filling box (x0, y0, x1, y1, Remotion px) with an ink frame: Group(picture, frame). .at(fx, fy) is
+    the scene point of a point of the whole photograph (fractions), so rings sit on the real hooves."""
+    from PIL import Image
+    x0, y0, x1, y1 = box
+    w, h = x1 - x0, y1 - y0
+    im = Image.open(ASSETS / f"{name}.jpg").convert("RGB")
+    ch = crop[2] * im.height
+    cw = ch * w / h
+    if cw > im.width + 1 or ch > im.height + 1:
+        raise ValueError(f"{name}: a {cw:.0f} x {ch:.0f} crop does not fit in {im.size}")
+    left = float(np.clip(crop[0] * im.width - cw / 2, 0, max(0, im.width - cw)))
+    top = float(np.clip(crop[1] * im.height - ch / 2, 0, max(0, im.height - ch)))
+    W, H = im.size
+    im = im.resize((round(w), round(h)), Image.LANCZOS, box=(left, top, min(W, left + cw), min(H, top + ch)))
+    c = P((x0 + x1) / 2, (y0 + y1) / 2)
+    pic = ImageMobject(np.array(im))
+    pic.stretch_to_fit_width(px(w)).stretch_to_fit_height(px(h)).move_to(c).set_z_index(z)
+    pic.no_boil = True
+    fr = Rectangle(width=px(w), height=px(h), stroke_color=INK, stroke_width=sw(line_px), fill_opacity=0)
+    fr.move_to(c).set_z_index(z + 1)
+    g = Group(pic, fr)
+    g.at = lambda fx, fy: P(x0 + (fx * W - left) / cw * w, y0 + (fy * H - top) / ch * h)
+    return g
+
+
+def rings_on(ph: Group, pts: list, r: float = 26) -> VGroup:
+    return VGroup(*[ring(ph.at(*p), r) for p in pts])
+
+
+def column_card(n: str, sub: str, text: str, x: float, y: float, w: float = 270) -> VGroup:
+    """One case of the code under its photograph: the number of legs, where they are, what it is said to mean."""
+    box = rrect(x - w / 2, y, x + w / 2, y + 236, PANEL, INK, 5, 24)
+    disc = VGroup(dot(36, YELLOW, INK, sw(4)), lab(n, 44, INK, 900)).move_to(P(x, y + 56))
+    a = lab(sub, 28, DIM, 750).move_to(P(x, y + 128))
+    b = fit_lab(text, 34, w - 30).move_to(P(x, y + 184))
+    return VGroup(box, disc, a, b).set_z_index(Z_TEXT)
+
+
+# ---------------------------------------------------------------- the horse (a small silhouette: the icons of the count)
 # Local coordinates in px with y up, the barrel centred on the origin, the horse facing right. Each leg is an upper and
 # a lower segment from its hip; a pose gives every segment's angle from straight down (positive = forward) in the
 # world, so a rearing body can rotate about the hind hip while the hind legs still stand on the plinth.
@@ -225,43 +283,6 @@ def horse(pose: str = "stand", at: tuple = (540, 1000), s: float = 1.0, rider: s
     return g
 
 
-def snake(x: float, top: float, s: float = 1.0) -> VGroup:
-    """The snake under Falconet's horse: lies on y = top (px), its raised coil at x, where the tail joins it."""
-    pts = [(-9, 12), (2, 26), (18, 14), (40, 8), (64, 18), (88, 8), (112, 12), (130, 26)]
-    body = _smooth_stroke([P(x + u * s, top - v * s) for u, v in pts], STATUE_FAR, 13 * s)
-    head = Ellipse(width=px(30 * s), height=px(18 * s), fill_color=STATUE_FAR, fill_opacity=1,
-                   stroke_width=0).move_to(P(x + 137 * s, top - 28 * s))
-    return VGroup(body, head)
-
-
-def snake_for(hz: VGroup, top: float, s: float = 1.0) -> VGroup:
-    """snake() placed under the tail of a horse drawn with tail_down=True."""
-    sn = snake(540, top, s)
-    return sn.shift(RIGHT * (hz.tail_end[0] - P(542, 0)[0]))
-
-
-def plinth(cx: float, top: float, w: float = 300, h: float = 150, name: str | None = None, size: float = 30) -> VGroup:
-    """A stone pedestal whose top edge is at y = top (px), with an optional name plate."""
-    cap = rrect(cx - w / 2 - 14, top, cx + w / 2 + 14, top + 26, STONE, INK, 5, 6)
-    block = rrect(cx - w / 2, top + 26, cx + w / 2, top + h, STONE, INK, 5, 4)
-    g = VGroup(block, cap)
-    if name:
-        plate = chip(name, mix(YELLOW, STONE, 0.55), INK, size=size, weight=850, line=INK, pad=(16, 6), radius=8,
-                     z=1).move_to(P(cx, top + 26 + (h - 26) / 2))
-        g.add(plate)
-    return g
-
-
-def statue(pose: str, cx: float, top: float, s: float = 1.0, w: float = 300, h: float = 150, name: str | None = None,
-           rider: str | None = "reins", size: float = 30) -> VGroup:
-    """VGroup(plinth, horse) with the horse centred on the plinth."""
-    pl = plinth(cx, top, w, h, name, size)
-    hz = horse(pose, (cx, top), s, rider)
-    g = VGroup(pl, hz)
-    g.horse = hz
-    return g
-
-
 def question_m(cx: float, cy: float, size: float = 200, color: str = PINK) -> VGroup:
     """A drawn question mark (a hook and a dot; from kids_tv): Noto Sans Armenian has no Latin '?'."""
     s_ = size
@@ -270,16 +291,6 @@ def question_m(cx: float, cy: float, size: float = 200, color: str = PINK) -> VG
                   (cx, cy + 0.04 * s_), (cx, cy + 0.18 * s_)], color, s_ * 0.13)
     d = Circle(radius=px(s_ * 0.075), fill_color=color, fill_opacity=1, stroke_width=0).move_to(P(cx, cy + 0.42 * s_))
     return VGroup(hook, d)
-
-
-def rock(cx: float, top: float, w: float = 330, h: float = 150) -> VMobject:
-    """Peter's Thunder Stone: a rough rock (instead of a plinth) whose top is at y = top."""
-    pts = [(-0.5, 1.0), (-0.46, 0.35), (-0.36, 0.08), (-0.12, 0.0), (0.16, 0.02), (0.36, -0.06), (0.5, 0.3),
-           (0.47, 1.0)]
-    m = VMobject(fill_color=STONE, fill_opacity=1, stroke_color=INK, stroke_width=sw(5))
-    m.set_points_smoothly([P(cx + x * w, top + y * h) for x, y in pts])
-    m.add_line_to(P(cx - 0.5 * w, top + h))
-    return m
 
 
 def swords_icon(h: float = 44, color: str = INK) -> VGroup:
@@ -417,30 +428,13 @@ class HorseStatueLegs(KitScene):
         t = fit_lab(text, size, 860, INK, 900).move_to(P(CX, y))
         return VGroup(hilite(t), t)
 
-    def morph(self, t: float, hz: VGroup, pose: str, s: float, rider: str | None = "reins", tail_down: bool = False,
-              color=None, run_time: float = 0.6, what: str = "pose", sfx=None, at=None):
-        """Move a statue's horse into another pose (every pose has the same parts, so Transform works)."""
-        at = at or hz.at
-        new = horse(pose, at, s, rider, tail_down=tail_down, color=color)
-        self.play_at(t, Transform(hz, new), run_time=run_time, what=what, sfx=sfx, sfx_when="end")
-        hz.hooves, hz.at = new.hooves, at
-        return hz
-
-    def stat(self, pose, cx, top, s, w, h, rider="reins", name=None, size=30):
-        st = statue(pose, cx, top, s, w, h, name, rider, size)
-        st.horse.at = (cx, top)
-        return st
-
-    def tag_m(self) -> VGroup:
-        return tag("նկարազարդում").move_to(P(170, 392))
-
     # ---- frame 0 (the thumbnail, and the loop's last picture)
     def frame0(self) -> list:
         t = two_lines("Ձիու ոտքերի", "գաղտնի կոդը", size1=80, size2=80, y1=212, y2=304).shift(LEFT * px(540 - CX))
-        st = self.stat("rear", CX - 60, 985, 1.1, 300, 140, rider="sword")
-        q = question_m(790, 600, 180)
-        self.f0 = dict(t=t, st=st, q=q)
-        return [st, q, t]
+        ph = photo("david", (110, 400, 900, 1130), (0.53, 0.40, 0.62))
+        q = question_m(815, 530, 150).set_z_index(6)
+        self.f0 = dict(t=t, ph=ph, q=q)
+        return [ph, q, t]
 
     # ---- 1. hook
     def hook(self):
@@ -449,94 +443,80 @@ class HorseStatueLegs(KitScene):
         self.add(*parts)
         self.wait(1 / config.frame_rate)
         self.on += parts
-        f = self.f0
-        hz = f["st"].horse
-        rings = VGroup(*[ring(hz.hooves[n], 28) for n in ("FN", "FF")])
-        self.show(T.word(k, "ոտքերը"), rings, scale=0.5, what="hooves", sfx="ding")
-        self.play_at(T.word(k, "հեծյալը"), pop(hz[10], 1.12), run_time=0.5, what="rider")
-        mg = magnifier(170).move_to(P(800, 905))
-        self.show(T.word(k, "ստուգենք"), mg, shift=LEFT * px(60), what="check", sfx="swish", sfx_when="start")
-        self.play(pop(f["q"], 1.12), run_time=0.4)
+        ph, q = self.f0["ph"], self.f0["q"]
+        self.show(T.word(k, "ոտքերը"), rings_on(ph, DAVID_FRONT, 36), scale=0.5, what="hooves", sfx="ding")
+        self.show(T.word(k, "հեծյալը"), ring(ph.at(0.505, 0.27), 88), scale=0.7, what="rider")
+        self.play_at(T.word(k, "ստուգենք"), pop(q, 1.25), run_time=0.5, what="check", sfx="swish")
 
     # ---- 2. code
     def code(self):
         T, k = self.T, "code"
         hd = self.head("Կոդը")
-        tops = [570, 830, 1108]
-        hx, s = 695, 0.5
+        xs = [210, 505, 800]
+        phs = [photo(n, (x - 135, 400, x + 135, 850), CROP_TALL[n]) for n, x in zip(("meade", "hancock", "jackson"), xs)]
+        cards = [column_card("4", "ոտք գետնին", "մահացել է խաղաղ", xs[0], 880),
+                 column_card("1", "ոտք օդում", "մահացել է վերքից", xs[1], 880),
+                 column_card("2", "ոտք օդում", "զոհվել է մարտում", xs[2], 880)]
 
         def build():
             self.put(hd)
 
         self.cut_to(T.start(k) - 0.4, build, what="to code")
-        rows = [rule_row("4", "մահացել է խաղաղ", 290, tops[0] - 70, sub="ոտք գետնին"),
-                rule_row("1", "մահացել է վերքից", 290, tops[1] - 70, sub="ոտք օդում"),
-                rule_row("2", "զոհվել է մարտում", 290, tops[2] - 70, sub="ոտք օդում")]
-        sts = [self.stat("stand", hx, top, s, 220, 50) for top in tops]
-        self.show(T.word(k, "Չորս"), sts[0], rows[0], shift=UP * px(16), what="4 down", sfx="pluck1")
-        self.show(T.word(k, "Մի"), sts[1], shift=UP * px(16), what="horse 2")
-        h2 = self.morph(T.word(k, "օդում"), sts[1].horse, "one_up", s, what="one up")
-        self.show(self.now, ring(h2.hooves["FN"], 22), rows[1], scale=0.6, what="1 up", sfx="pluck2", sfx_when="start")
-        self.show(T.word(k, "Առջևի"), sts[2], shift=UP * px(16), what="horse 3")
-        h3 = self.morph(T.word(k, "օդում", nth=1), sts[2].horse, "rear", s, what="rear")
-        self.show(self.now, ring(h3.hooves["FN"], 22), ring(h3.hooves["FF"], 22), rows[2], scale=0.6, what="2 up",
+        self.show(T.word(k, "Չորս"), phs[0], cards[0], shift=UP * px(16), what="4 down", sfx="pluck1")
+        self.show(T.word(k, "Մի"), phs[1], shift=UP * px(16), what="photo 2")
+        self.show(T.word(k, "օդում"), rings_on(phs[1], HANCOCK_UP, 24), cards[1], scale=0.8, what="1 up", sfx="pluck2",
+                  sfx_when="start")
+        self.show(T.word(k, "Առջևի"), phs[2], shift=UP * px(16), what="photo 3")
+        self.show(T.word(k, "օդում", nth=1), rings_on(phs[2], JACKSON_FRONT, 22), cards[2], scale=0.8, what="2 up",
                   sfx="pluck3", sfx_when="start")
 
-    # ---- 3. origin
+    # ---- 3. origin: the three generals the guides pointed at, then the statue that breaks the pattern
     def origin(self):
         T, k = self.T, "origin"
         hd = self.head("Գետիսբուրգ")
-        ground = curve([(70, 1040), (300, 1022), (560, 1030), (930, 1018)], mix(FAINT, INK, 0.25), 6)
-        xs = [395, 590, 785]
-        front = [self.stat(p, x, 960, 0.4, 130, 70) for p, x in zip(("stand", "one_up", "rear"), xs)]
-        plates = [chip(n, mix(YELLOW, STONE, 0.55), INK, size=24, weight=850, line=INK, pad=(10, 4), radius=8)
-                  .move_to(P(x, 1000)) for n, x in zip(("ողջ", "վիրավոր", "զոհված"), xs)]
-        back = [self.stat(p, x, 705, 0.28, 90, 45) for p, x in zip(("rear", "stand", "one_up", "rear"),
-                                                                    (300, 480, 660, 840))]
-        qs = [question_m(x, 560, 70) for x in (300, 480, 660, 840)]
-        guide = Person(height_px=300, pose="point", look=(1, 0)).place(P(175, 1060))
+        xs = [210, 505, 800]
+        names = ("meade", "hancock", "reynolds")
+        phs = [photo(n, (x - 135, 385, x + 135, 770), CROP_TALL[n]) for n, x in zip(names, xs)]
+        who = [lab(n, 30, INK, 850).move_to(P(x, 800)) for n, x in zip(W_GENERALS, xs)]
+        plates = [chip(n, YELLOW, INK, size=30, weight=850, line=INK, pad=(14, 5), radius=12).move_to(P(x, 852))
+                  for n, x in zip(("ողջ", "վիրավոր", "զոհված"), xs)]
 
         def build():
-            self.put(hd, ground, *front)
+            self.put(hd, *phs)
 
         self.cut_to(T.start(k) - 0.4, build, src=SRC_ORIGIN, what="to origin")
         yr = chip("մինչև 1910", PANEL, INK, size=34, weight=850, line=INK, pad=(18, 8)).move_to(P(CX, 330))
         self.show(T.word(k, "Մինչև"), yr, shift=DOWN * px(10), what="1910")
-        self.show(T.word(k, "էքսկուրսավարներն"), guide, shift=RIGHT * px(30), what="guide")
+        self.show(T.word(k, "էքսկուրսավարներն"), *who, shift=UP * px(10), what="the generals")
+        marks = [VGroup(), rings_on(phs[1], HANCOCK_UP, 22), rings_on(phs[2], REYNOLDS_UP, 20)]
         for i, w in enumerate(("ողջ", "վիրավորվել", "զոհվել")):
-            self.show(T.word(k, w), plates[i], scale=0.6, what=w, sfx=f"pluck{i + 1}", sfx_when="start")
-        self.play_at(T.word(k, "նոր"), LaggedStart(*[FadeIn(b, shift=UP * px(20)) for b in back], lag_ratio=0.25),
-                     run_time=0.9, what="more statues", sfx="pop")
-        self.on += back
-        self.show(T.word(k, "անհետացավ"), *qs, scale=0.5, what="no match")
+            self.show(T.word(k, w), plates[i], *([marks[i]] if i else []), scale=0.6, what=w, sfx=f"pluck{i + 1}",
+                      sfx_when="start")
+        lo = photo("longstreet", (75, 895, 405, 1100), (0.5, 0.5, 0.93))
+        nm = lab(W_LONGSTREET, 32, INK, 850).move_to(P(655, 925))
+        l1 = chip(W_LONG_LEG, PANEL, INK, size=30, weight=850, line=INK, pad=(14, 6)).move_to(P(655, 988))
+        l2 = chip(W_LONG_FATE, PANEL, INK, size=30, weight=850, line=INK, pad=(14, 6)).move_to(P(655, 1058))
+        self.set_src(T.word(k, "նոր"), SRC_LONG)
+        self.show(self.now, lo, nm, shift=UP * px(20), what="a newer statue", sfx="pop")
+        self.show(T.word(k, "արձաններ"), rings_on(lo, LONGSTREET_UP, 20), l1, scale=0.7, what="one hoof up")
+        x = cross_mark(54).next_to(l2, RIGHT, buff=px(18)).set_z_index(Z_TEXT + 2)
+        self.show(T.word(k, "անհետացավ"), l2, x, scale=0.7, what="no match", sfx="thud", run_time=0.3)
 
     # ---- 4-5. two famous rearing statues
-    def case(self, k: str, name: str, real_head: str, real_body: str, icon: Mobject, cue_rings: str, cue_code: str,
-             cue_real: str, cue_cross: float, src: str, src_cue: str | None, on_rock: bool = False):
+    def case(self, k: str, name: str, ph: Group, hind: list, real_head: str, real_body: str, icon: Mobject, cue_rings: str,
+             cue_code: str, cue_real: str, cue_cross: float, src: str, src_cue: str | None):
         T = self.T
         hd = self.head(name, 64)
-        sx, top, s = 300, 905, 1.0
-        if on_rock:
-            base = rock(sx, top, 400, 150)
-            hz = horse("rear", (sx, top), s, "reins", tail_down=True)
-            hz.at = (sx, top)
-            st = VGroup(base, snake_for(hz, top + 4, s), hz)
-            st.horse = hz
-        else:
-            st = self.stat("rear", sx, top, s, 250, 150)
-        tg = self.tag_m()
 
         def build():
-            self.put(hd, st, tg)
+            self.put(hd, ph)
 
         self.cut_to(T.start(k) - 0.4, build, src=None if src_cue else src, what=f"to {k}")
         if src_cue:
             self.set_src(T.word(k, src_cue), src)
-        hz = st.horse
-        rings = VGroup(*[ring(hz.hooves[n], 28) for n in ("HN", "HF")])
-        self.show(T.word(k, cue_rings), rings, scale=0.5, what="hind legs only")
-        c1 = info_card(735, 560, "Ըստ կոդի", "զոհվել է մարտում", swords_icon(40))
-        c2 = info_card(735, 800, real_head, real_body, icon)
+        self.show(T.word(k, cue_rings), rings_on(ph, hind, 28), scale=0.5, what="hind legs only")
+        c1 = info_card(745, 560, "Ըստ կոդի", "զոհվել է մարտում", swords_icon(40), w=350)
+        c2 = info_card(745, 800, real_head, real_body, icon, w=350)
         self.show(T.word(k, cue_code), c1, shift=LEFT * px(20), what="code says")
         self.show(T.word(k, cue_real), c2, shift=LEFT * px(20), what="real")
         x = cross_mark(70).move_to(c1[0].get_corner(UR) + px(10) * (DOWN + LEFT)).set_z_index(Z_TEXT + 2)
@@ -544,13 +524,15 @@ class HorseStatueLegs(KitScene):
 
     def jackson(self):
         T, k = self.T, "jackson"
-        self.case(k, "Էնդրյու Ջեքսոն", "Իրականում", "տանը, 1845", house(48), "հետևի", "Ըստ", "իրականում",
+        ph = photo("jackson", (75, 410, 545, 1090), (0.36, 0.5, 1.0))
+        self.case(k, "Էնդրյու Ջեքսոն", ph, JACKSON_HIND, "Իրականում", "տանը, 1845", house(48), "հետևի", "Ըստ", "իրականում",
                   T.word(k, "1845"), SRC_JACKSON, "Վաշինգտոնում")
 
     def peter(self):
         T, k = self.T, "peter"
-        self.case(k, "Պղնձե հեծյալը", "Իրականում", "հիվանդություն, 1725", thermometer(48), "հետևի", "հետևի",
-                  "հիվանդությունից", T.word(k, "հիվանդությունից", end=True) + 0.1, SRC_PETER, None, on_rock=True)
+        ph = photo("peter", (75, 410, 545, 1090), (0.60, 0.5, 1.0))
+        self.case(k, "Պղնձե հեծյալը", ph, PETER_HIND, "Իրականում", "հիվանդություն, 1725", thermometer(48), "հետևի", "հետևի",
+                  "հիվանդությունից", T.word(k, "հիվանդությունից", end=True) + 0.1, SRC_PETER, None)
 
     # ---- 6. count
     def count(self):
@@ -608,86 +590,83 @@ class HorseStatueLegs(KitScene):
     def why(self):
         T, k = self.T, "why"
         hd = self.head("Ինչո՞ւ")
-        sx, top, s = CX - 40, 935, 1.2
-        st = self.stat("rear", sx, top, s, 300, 130)
+        box = (110, 395, 900, 1095)
+        ph = photo("jackson", box, (0.5, 0.5, 0.967))
 
         def build():
-            self.put(hd, st)
+            self.put(hd, ph)
 
         self.cut_to(T.start(k) - 0.4, build, what="to why")
-        hz = st.horse
-        self.play_at(T.word(k, "դրամատիկ"), pop(hz, 1.06), run_time=0.5, what="drama", sfx="swish")
-        foot = (hz.hooves["HN"] + hz.hooves["HF"]) / 2
-        arr = Arrow(hz[3].get_center(), foot + UP * px(60), buff=0, stroke_color=PINK, stroke_width=sw(12),
+        self.play_at(T.word(k, "դրամատիկ"), pop(ph, 1.04), run_time=0.5, what="drama", sfx="swish")
+        arr = Arrow(ph.at(0.56, 0.50), ph.at(0.515, 0.775), buff=0, stroke_color=PINK, stroke_width=sw(14),
                     max_tip_length_to_length_ratio=0.25).set_z_index(5)
         arr.get_tip().set_fill(PINK)
         self.show(T.word(k, "ծանրությունը"), arr, shift=DOWN * px(20), what="weight")
-        dots = VGroup(*[dot(15, YELLOW, INK, sw(4)).move_to(hz.hooves[n]).set_z_index(6) for n in ("HN", "HF")])
+        dots = VGroup(*[dot(16, YELLOW, INK, sw(4)).move_to(ph.at(*p)).set_z_index(6) for p in JACKSON_HIND])
         self.show(T.word(k, "երկու", nth=0), dots, scale=0.4, what="two legs", sfx="pluck1", sfx_when="start")
-        sn = snake_for(horse("rear", (sx, top), s, "reins", tail_down=True), top, s).set_z_index(-0.5)
-        self.set_src(T.word(k, "Ֆալկոնեն"), SRC_TAIL)
-        self.show(self.now, sn, shift=RIGHT * px(16), what="the snake")
-        self.morph(T.word(k, "պոչը"), hz, "rear", s, tail_down=True, what="tail down to the snake")
-        tail_dot = dot(15, YELLOW, INK, sw(4)).move_to(hz[2].get_end()).set_z_index(6)
+        ps = photo("peter_snake", box, (0.53, 0.5, 1.0))
+        self.play_at(T.word(k, "Ֆալկոնեն"), FadeIn(ps), FadeOut(arr), FadeOut(dots), run_time=0.45, what="the Bronze Horseman",
+                     sfx="whoosh")
+        self.drop(arr, dots, ph)
+        self.on = [m for m in self.on if m not in (arr, dots, ph)] + [ps]
+        self.set_src(self.now, SRC_TAIL)
+        tail = ring(ps.at(0.645, 0.60), 62)
+        self.show(T.word(k, "պոչը"), tail, scale=0.6, what="the tail")
+        snake = ring(ps.at(0.655, 0.715), 40)
         c1 = chip(W_WHY, PANEL, INK, size=32, weight=850, line=INK, pad=(18, 8)).move_to(P(CX, 345))
-        self.show(T.word(k, "օձին"), tail_dot, c1, scale=0.6, what="third support", sfx="pluck2", sfx_when="start")
+        self.play_at(T.word(k, "օձին"), ReplacementTransform(tail, snake), FadeIn(c1), run_time=0.4, what="joined to the snake",
+                     sfx="pluck2", sfx_when="start")
+        self.on = [m for m in self.on if m is not tail] + [snake, c1]
         c2 = chip("Ջեքսոն՝ միայն 2 հենարան", PANEL, INK, size=32, weight=850, line=INK, pad=(18, 8)).move_to(P(CX, 345))
-        t = T.word(k, "Ջեքսոնի")
-        self.morph(t, hz, "rear", s, tail_down=False, what="tail up")
-        self.play_at(self.now, FadeOut(tail_dot), FadeOut(sn), FadeOut(c1), FadeIn(c2), run_time=0.35, what="Jackson")
-        self.drop(tail_dot, sn, c1)
-        self.on = [m for m in self.on if m not in (tail_dot, sn, c1)] + [c2]
+        self.play_at(T.word(k, "Ջեքսոնի"), FadeIn(ph), FadeIn(dots), FadeOut(ps), FadeOut(snake), FadeOut(c1), FadeIn(c2),
+                     run_time=0.45, what="Jackson again")
+        self.drop(ps, snake, c1)
+        self.on = [m for m in self.on if m not in (ps, snake, c1)] + [ph, dots, c2]
         self.set_src(self.now, SRC_WHY)
 
-    # ---- 8. Vardan
+    # ---- 8. Vardan: the rider first, the legs when the voice comes to them
     def vardan(self):
         T, k = self.T, "vardan"
         hd = self.head("Վարդան Մամիկոնյան", 62)
-        sx, top, s = CX, 935, 1.15
-        pl = plinth(sx, top, 320, 140)
-        tg = self.tag_m()
+        box = (110, 395, 900, 1095)
+        up = photo("vardan", box, (0.42, 0.27, 0.5))
+        full = photo("vardan", box, (0.5, 0.52, 0.957))
 
         def build():
-            self.put(hd, pl)
+            self.put(hd, up)
 
         self.cut_to(T.start(k) - 0.4, build, what="to Vardan")
         yr = chip(W_VARDAN, PANEL, INK, size=34, weight=850, line=INK, pad=(18, 8)).move_to(P(CX, 335))
         self.show(T.word(k, "Ավարայրի"), yr, shift=DOWN * px(10), what="451")
-        ghost = horse("rear", (sx, top), s, "sword", color=mix(STATUE, BG, 0.72))  # pale: only what the code expects
-        ghost.at = (sx, top)
-        note = chip("ըստ կոդի", PANEL, DIM, size=30, weight=800, line=DIM, pad=(14, 6)).move_to(P(800, 470))
-        self.show(T.word(k, "Ըստ"), ghost, note, what="the code's horse")
-        self.morph(T.word(k, "Երվանդ"), ghost, "fly", s, rider="sword", run_time=0.9, what="the real one",
-                   sfx="whoosh")
-        self.play_at(self.now, FadeOut(note), FadeIn(tg), run_time=0.3, what="tag")
-        self.drop(note)
-        self.on = [m for m in self.on if m is not note] + [tg]
+        note = chip(W_EXPECT, PANEL, INK, size=34, weight=850, line=INK, pad=(18, 10)).move_to(P(CX, 1035))
+        self.show(T.word(k, "Ըստ"), note, shift=UP * px(14), what="what the code expects")
+        self.play_at(T.word(k, "Երվանդ"), FadeIn(full), FadeOut(note), run_time=0.7, what="the whole statue", sfx="whoosh")
+        self.drop(note, up)
+        self.on = [m for m in self.on if m not in (note, up)] + [full]
         self.set_src(self.now, SRC_VARDAN)
-        self.v = dict(pl=pl, hz=ghost, yr=yr)
-        rings = VGroup(*[ring(ghost.hooves[n], 24) for n in ("FN", "FF", "HN", "HF")])
+        rings = rings_on(full, VARDAN_HOOVES, 30)
         self.show(T.word(k, "գետնին"), rings, scale=0.5, what="no hoof down", sfx="pluck1", sfx_when="start")
-        cl = ghost[11]
-        cring = Ellipse(width=cl.width + px(40), height=cl.height + px(40), stroke_color=YELLOW,
-                        stroke_width=sw(10)).move_to(cl).set_z_index(6)
-        self.play_at(T.word(k, "փոշու"), FadeOut(rings), Create(cring), run_time=0.5, what="the cloud",
-                     sfx="ding", sfx_when="end")
+        cring = Ellipse(width=px(250), height=px(170), stroke_color=YELLOW, stroke_width=sw(10)).move_to(
+            full.at(0.44, 0.765)).set_z_index(6)
+        self.play_at(T.word(k, "փոշու"), FadeOut(rings), Create(cring), run_time=0.5, what="the cloud", sfx="ding",
+                     sfx_when="end")
         self.drop(rings)
         self.on = [m for m in self.on if m is not rings] + [cring]
-        self.v["cring"] = cring
+        self.v = dict(ph=full, cring=cring, yr=yr)
 
     def vardan_check(self):
         T, k = self.T, "vardan_check"
         v = self.v
-        st = VGroup(v["pl"], v["hz"], v["cring"])
         self.set_src(T.start(k), None)
-        self.play_at(T.start(k), st.animate.scale(0.66).move_to(P(275, 790)), run_time=0.6, what="statue aside")
-        x = 715
-        rows = [rule_row("4", "խաղաղ", x, 470, w=380, h=104), rule_row("1", "վերքից", x, 590, w=380, h=104),
-                rule_row("2", "մարտում", x, 710, w=380, h=104)]
+        self.play_at(T.start(k), Group(v["ph"], v["cring"]).animate.scale(0.53).move_to(P(290, 740)), run_time=0.6,
+                     what="statue aside")
+        x = 725
+        rows = [rule_row("4", "խաղաղ", x, 470, w=370, h=104), rule_row("1", "վերքից", x, 590, w=370, h=104),
+                rule_row("2", "մարտում", x, 710, w=370, h=104)]
         self.show(self.now, *rows, shift=LEFT * px(20), what="the code")
-        chk = check_mark(60).move_to(rows[2][0].get_corner(UR) + px(12) * (DOWN + LEFT)).set_z_index(Z_TEXT + 2)
-        self.show(T.word(k, "մոտավորապես"), chk, scale=0.4, what="roughly", sfx="ding", sfx_when="start")
-        row0 = rule_row("0", "", x, 860, w=380, h=104)
+        xs = [cross_mark(50).move_to(r[0].get_corner(UR) + px(12) * (DOWN + LEFT)).set_z_index(Z_TEXT + 2) for r in rows]
+        self.show(T.word(k, "ոչ"), *xs, scale=1.5, what="fits none of the three", sfx="swish", sfx_when="start")
+        row0 = rule_row("0", "", x, 860, w=370, h=104)
         qm = question_m(x - 20, 860, 80).set_z_index(Z_TEXT + 1)
         bottom = chip(W_VARDAN_CHECK, PANEL, INK, size=34, weight=850, line=INK, pad=(18, 8)).move_to(P(CX, 1070))
         self.show(T.word(k, "թռչող"), row0, qm, bottom, shift=UP * px(14), what="no rule for flying", sfx="thud")
@@ -696,30 +675,25 @@ class HorseStatueLegs(KitScene):
     def david(self):
         T, k = self.T, "david"
         hd = self.head("Սասունցի Դավիթ", 64)
-        sx, top, s = 315, 900, 1.08
-        pool = Ellipse(width=px(500), height=px(96), fill_color=mix(TEAL, PANEL, 0.72), fill_opacity=1,
-                       stroke_color=INK, stroke_width=sw(5)).move_to(P(sx, 1025)).set_z_index(-1)
-        st = self.stat("rear", sx, top, s, 240, 120, rider="level")
-        tg = self.tag_m()
+        ph = photo("david", (70, 420, 545, 1000), (0.53, 0.44, 0.79))
 
         def build():
-            self.put(hd, pool, st, tg)
+            self.put(hd, ph)
 
         self.cut_to(T.start(k) - 0.4, build, what="to David")
         self.set_src(T.word(k, "Քոչարի"), SRC_DAVID)
-        nm = chip("Քուռկիկ Ջալալի", PANEL, INK, size=32, weight=850, line=INK, pad=(16, 8)).move_to(P(735, 470))
+        nm = chip("Քուռկիկ Ջալալի", PANEL, INK, size=32, weight=850, line=INK, pad=(16, 8)).move_to(P(745, 470))
         self.show(T.word(k, "Քուռկիկ"), nm, shift=LEFT * px(16), what="the horse's name")
-        hz = st.horse
-        rings = VGroup(*[ring(hz.hooves[n], 26) for n in ("HN", "HF")])
+        rings = rings_on(ph, DAVID_HIND, 26)
         self.show(T.word(k, "հետևի"), rings, scale=0.5, what="hind legs")
-        c1 = info_card(735, 640, "Ըստ կոդի", "զոհվել է մարտում", swords_icon(40))
+        c1 = info_card(745, 640, "Ըստ կոդի", "զոհվել է մարտում", swords_icon(40), w=350)
         self.show(T.word(k, "Ըստ"), c1, shift=LEFT * px(20), what="code says", sfx="pluck1", sfx_when="start")
-        self.d = dict(nm=nm, c1=c1, rings=rings, st=st)
+        self.d = dict(nm=nm, c1=c1, rings=rings)
 
     def david_epic(self):
         T, k = self.T, "david_epic"
         d = self.d
-        bk = book(90).move_to(P(620, 470))
+        bk = book(90).move_to(P(635, 470))
         bl = lab("Էպոսում", 34, INK, 850).next_to(bk, RIGHT, buff=px(18))
         self.play_at(T.word(k, "էպոսում"), FadeOut(d["nm"]), FadeOut(d["rings"]), FadeIn(bk), FadeIn(bl),
                      run_time=0.4, what="the epic")
@@ -727,23 +701,24 @@ class HorseStatueLegs(KitScene):
         self.on = [m for m in self.on if m not in (d["nm"], d["rings"])] + [bk, bl]
         self.set_src(self.now, SRC_DAVID_EPIC)
         ar = arrow_icon(40)
-        c2 = info_card(735, 880, "Էպոսում", "նետ, դավադրություն", ar)
+        c2 = info_card(745, 880, "Էպոսում", "նետ, դավադրություն", ar, w=350)
         self.show(T.word(k, "նետով"), c2, shift=LEFT * px(40), what="arrow", sfx="swish", sfx_when="start")
         x = cross_mark(70).move_to(d["c1"][0].get_corner(UR) + px(10) * (DOWN + LEFT)).set_z_index(Z_TEXT + 2)
-        self.show(T.word(k, "Մարտ"), x, scale=1.6, what="no battle", sfx="thud", run_time=0.3)
+        self.show(T.word(k, "Ճակատամարտ"), x, scale=1.6, what="no battle", sfx="thud", run_time=0.3)
         stamp = chip("էպոսի հերոս", YELLOW, INK, size=36, weight=900, line=INK, pad=(18, 10)).rotate(0.12)
-        stamp.move_to(P(315, 990)).set_z_index(Z_TEXT + 3)
+        stamp.move_to(P(307, 950)).set_z_index(Z_TEXT + 3)
         self.show(T.word(k, "հերոս"), stamp, scale=1.5, what="a hero of the epic", sfx="pop", run_time=0.3)
 
     # ---- 10. takeaway
     def takeaway(self):
         T, k = self.T, "takeaway"
-        sts = [self.stat(p, x, 975, 0.55, 170, 80) for p, x in zip(("stand", "one_up", "rear"), (240, 500, 760))]
+        phs = [photo(n, (x - 135, 640, x + 135, 1090), CROP_TALL[n])
+               for n, x in zip(("meade", "hancock", "jackson"), (210, 505, 800))]
         tl = two_lines("Ոտքերը պատմում են", "քանդակագործի մասին", size1=66, size2=66, y1=430, y2=520,
                        fit=840).shift(LEFT * px(540 - CX))
 
         def build():
-            self.put(*sts)
+            self.put(*phs)
 
         self.cut_to(T.start(k) - 0.45, build, what="to takeaway")
         self.show(T.word(k, "ձիու"), tl[0], shift=UP * px(12), what="line 1")

@@ -35,6 +35,8 @@ better than chance in Washington and only a little better in London.
 | code | The code: 4 hooves down = died peacefully, 1 up = wounded, died of wounds later, 2 up = killed in battle | SNOPES, NARA10 | high (as the legend's wording) |
 | origin | Gettysburg guides before 1910 pointed at hooves so visitors would remember which generals survived, were wounded or were killed; a park historian called it "a trick of the trade" | NARA10 | high |
 | origin | The match was never exact, and after 1910 many more equestrian monuments were added, "nullifying what was already an inconsistent coincidental correlation". The source does not say the code began there, so the script says only that its trail leads to Gettysburg | NARA10 | high |
+| origin | On screen: Meade came through Gettysburg unhurt (4 hooves down), Hancock was wounded (1 up), Reynolds was killed (2 up) | NARA10 (Hancock, Reynolds by name); Meade: general history | high |
+| origin | On screen: Longstreet's statue (1998) has one hoof raised, but "James Longstreet wasn't wounded in this battle" (he was in a later one, so the label says «այստեղ») | SNOPES (https://www.snopes.com/fact-check/statue-of-limitations/) | high |
 | jackson | Clark Mills' Jackson in Lafayette Square (dedicated 8 Jan 1853) rears on its hind legs | WP-JACKSON | high |
 | jackson | Jackson died at the Hermitage, his home in Tennessee, in June 1845 | WP-JACKSON | high |
 | peter | Falconet's Bronze Horseman (1782) rears; Peter the Great died in Feb 1725 of illness, not in battle | WP-BRONZE | high |
@@ -49,8 +51,6 @@ better than chance in Washington and only a little better in London.
 
 ## Not used
 
-- Longstreet's statue at Gettysburg (1998) has a raised hoof though he was not shot there: a reader comment on
-  NARA10, and SNOPES mentions it as the exception; left out to keep the Short short.
 - Richard the Lionheart in London fits the code, so it is no counterexample.
 - Andranik and Baghramyan statues in Yerevan: their poses were not checked from a reliable source.
 - Whether Kochar's Vardan is copper or bronze: sources disagree; the script says neither.
@@ -58,7 +58,18 @@ better than chance in Washington and only a little better in London.
 
 ## Images
 
-Every statue in the draft is a drawn silhouette made in Manim (`horse()` in the scene), tagged «նկարազարդում». No
-photos are used: Wikimedia Commons could not be reached from the session that made the draft. Kochar died in 1979,
-so his statues are in copyright until 2049, but Armenia's freedom of panorama (2013 amendment, per Commons'
-Country-specific consent requirements for Armenia) allows photos of public works; check before using photos.
+Photographs of the real statues since 2026-12-20 (Aik asked for photos instead of drawings): `assets/`, with the source,
+author and licence of each in `assets/credits.json`. Each was looked at before use, with a measuring grid on the legs:
+
+| Statue | Hooves on the photograph |
+|---|---|
+| Meade, Gettysburg | all four down |
+| Hancock, Gettysburg | one front hoof up |
+| Reynolds, Gettysburg (a 1911 book photo) | two up: one front, one hind |
+| Longstreet, Gettysburg, 1998 | one front hoof up |
+| Jackson, Washington | both front hooves up, standing on the hind two |
+| Peter, St Petersburg | both front hooves up; from behind, the tail meets the snake |
+| Vardan, Yerevan | none down, the dust cloud carries the horse |
+| David, Yerevan | front hooves up; the sword level in both hands |
+
+Only the small horse icons of the Washington and London count are still drawn.

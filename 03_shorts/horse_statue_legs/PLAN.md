@@ -19,17 +19,17 @@ Close: the legs tell about the sculptor's choice, not the rider's death.
 
 <!-- script:start -->
 
-12 beats, 2,101 characters (2,179 with numbers spelled out): ~148 s of speech, ~2:30 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+12 beats, 2,156 characters (2,234 with numbers spelled out): ~151 s of speech, ~2:37 with pauses and the end tail, 3.1 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Ասում են, որ ձիավոր արձանի ձիու ոտքերը գաղտնի կոդ են։ Դրանցով կարելի է իմանալ, թե ինչպես է մահացել հեծյալը։ Եկ ստուգենք։
 
 **2. code.** Կոդն այսպիսին է։ Չորս ոտքն էլ գետնին են՝ հեծյալը մահացել է խաղաղ։ Մի ոտքն օդում է՝ վիրավորվել է մարտում ու հետո մահացել վերքերից։ Առջևի երկու ոտքերն օդում են՝ զոհվել է մարտի դաշտում։
 
-**3. origin.** Այս «կոդի» հետքը տանում է Գետիսբուրգ՝ ԱՄՆ քաղաքացիական պատերազմի մարտադաշտ։ Մինչև 1910-ը էքսկուրսավարներն այն պատմում էին, որ այցելուները հիշեն՝ որ գեներալն է ողջ մնացել, որը՝ վիրավորվել, որը՝ զոհվել։ Համընկնումն այն ժամանակ էլ կատարյալ չէր, իսկ երբ նոր արձաններ ավելացան, անհետացավ։
+**3. origin.** Այս «կոդի» հետքը տանում է Գետիսբուրգ՝ ԱՄՆ քաղաքացիական պատերազմի մարտադաշտ։ Մինչև 1910-ը էքսկուրսավարներն այն պատմում էին, որ այցելուները հիշեն՝ որ գեներալն է ողջ մնացել, որը՝ վիրավորվել, որը՝ զոհվել։ Համընկնումն այն ժամանակ էլ կատարյալ չէր, իսկ երբ նոր արձաններ ավելացան, անհետացավ։ *[pause 1.4 s]*
 
-**4. jackson.** Օրինակ՝ Վաշինգտոնում նախագահ Էնդրյու Ջեքսոնի ձին կանգնած է միայն հետևի ոտքերի վրա։ Ըստ կոդի՝ Ջեքսոնը զոհվել է մարտում։ Իսկ իրականում նա մահացել է իր տանը՝ 1845-ին։
+**4. jackson.** Օրինակ՝ Վաշինգտոնում նախագահ Էնդրյու Ջեքսոնի ձին կանգնած է միայն հետևի ոտքերի վրա։ Ըստ կոդի՝ Ջեքսոնը զոհվել է մարտում։ Իսկ իրականում նա մահացել է իր տանը՝ 1845-ին։ *[pause 0.7 s]*
 
-**5. peter.** Նույնը Սանկտ Պետերբուրգի «Պղնձե հեծյալն» է։ Պետրոս Առաջինի ձին էլ է բարձրացել հետևի ոտքերի վրա, բայց Պետրոսը մահացել է հիվանդությունից։
+**5. peter.** Նույնը Սանկտ Պետերբուրգի «Պղնձե հեծյալն» է։ Պետրոս Առաջինի ձին էլ է բարձրացել հետևի ոտքերի վրա, բայց Պետրոսը մահացել է հիվանդությունից։ *[pause 1 s]*
 
 **6. count.** Վաշինգտոնում 30-ից ավելի ձիավոր արձան կա, ու կոդին համապատասխանում է միայն մոտ 10-ը՝ գրեթե երեքից մեկը։ Երեք տարբերակից պատահական գուշակելով էլ միջինում երեքից մեկը կգուշակես։ Լոնդոնում 15-ից 9-ն է համընկնում, բայց դա էլ կոդ չէ։
 
@@ -37,11 +37,11 @@ Close: the legs tell about the sculptor's choice, not the rider's death.
 
 **8. vardan.** Հիմա մեր արձանները։ Վարդան Մամիկոնյանը զոհվել է Ավարայրի ճակատամարտում՝ 451 թվականին։ Ըստ կոդի՝ նրա ձիու առջևի ոտքերը պետք է օդում լինեն։ Երևանում՝ Երվանդ Քոչարի արձանում, ձին ընդհանրապես գետնին չի դիպչում՝ թռչում է, ու միակ հենարանը փոշու ամպն է։
 
-**9. vardan_check.** Ուրեմն այստեղ կոդը մոտավորապես աշխատում է։ Բայց թռչող ձիու համար կանոն չունի։
+**9. vardan_check.** Վարդանն իրոք զոհվել է մարտում։ Բայց արձանի դիրքը կոդի երեք տարբերակից ոչ մեկին չի համապատասխանում՝ թռչող ձիու համար կանոն չկա։
 
 **10. david.** Իսկ Քոչարի մյուս հայտնի գործը՝ Սասունցի Դավիթը, կանգնած է կայարանի առաջ։ Քուռկիկ Ջալալին բարձրացել է հետևի ոտքերի վրա։ Ըստ կոդի՝ Դավիթը զոհվել է մարտում։
 
-**11. david_epic.** Բայց էպոսում Դավթին սպանում է իր սեփական աղջիկը՝ թունավոր նետով, դավադրությամբ։ Մարտ չկար։ Ու Դավիթն էպոսի հերոս է, ոչ թե իրական մարդ։
+**11. david_epic.** Բայց էպոսում Դավթին սպանում է իր սեփական աղջիկը՝ թունավոր նետով, դավադրությամբ։ Ճակատամարտ չկար։ Ու Դավիթն էպոսի հերոս է, ոչ թե իրական մարդ։
 
 **12. takeaway.** Այնպես որ ձիու ոտքերը պատմում են ոչ թե հեծյալի մահվան, այլ քանդակագործի ընտրության մասին։
 
@@ -49,14 +49,15 @@ Close: the legs tell about the sculptor's choice, not the rider's death.
 
 ## Picture
 
-- One jointed horse silhouette (`horse()` in the scene) in four poses: standing, one front leg up, rearing, flying
-  on a dust cloud. Every pose has the same parts, so the horse morphs between poses (the code beat, Vardan's "what
-  the code expects" ghost turning into the real flying horse, the tail going down and up in the "why" beat).
-- Colours: statue = one dark patina; yellow = the highlighter (hoof rings, contact points, number discs); teal =
-  statues that fit the code (count beat); pink = a contradiction (crosses, the weight arrow, "կոդ չէ").
-- Drawings of real statues carry the «նկարազարդում» tag. Sources sit in `src_pill` cards. Pictures stay inside
-  x 70-930 (centre line x 505) for the platforms' sidebar; captions are 60 px lower in this scene only
-  (`_overlay.CAP_TOP = 1270`), as in spotify_shuffle.
+- Photographs of the real statues (`photo()` in the scene: a crop in an ink frame; `.at(fx, fy)` gives the scene point of
+  a point of the photograph, so the yellow rings sit on the real hooves). Hoof positions are constants at the top of the
+  scene, read off a measuring grid. Replace a photo under the same name and its hoof constants must be read again.
+- The code and the takeaway: Meade, Hancock, Jackson. Gettysburg: Meade, Hancock, Reynolds, then Longstreet, whose
+  statue breaks the pattern there.
+- Colours: yellow = the highlighter (hoof rings, contact points, number discs); teal = statues that fit the code (count
+  beat); pink = a contradiction (crosses, the weight arrow, "կոդ չէ").
+- Sources sit in `src_pill` cards. Pictures stay inside x 70-930 (centre line x 505) for the platforms' sidebar; captions
+  are 60 px lower in this scene only (`_overlay.CAP_TOP = 1270`), as in spotify_shuffle.
 
 ## Choices made without Hayk
 
@@ -64,14 +65,15 @@ Close: the legs tell about the sculptor's choice, not the rider's death.
 - NH-C2: Myth told as a myth from the first beat ("Ասում են") and tested, not presented as true.
 - NH-C3: Kept Jackson and Peter as the two famous counterexamples before the Armenian ones, so the Armenian part
   lands as "let's check ours" instead of carrying the whole debunk.
-- NH-C4: Vardan is honest: the code roughly works there (he died in battle, the horse is not standing), but the
-  code has no rule for a flying horse.
-- NH-C5: Drew silhouettes instead of photos (Commons was blocked from this session).
+- NH-C4: Vardan is honest: he did die in battle, but the pose (no hoof down) fits none of the code's three cases.
+  Until 2026-12-20 the script said the code "roughly works" there; changed with Aik's OK after Codex's finding 5.
+- NH-C5: Photographs of the real statues since 2026-12-20 (Aik: "use real photos not drawings"); the first draft drew
+  silhouettes. Only the small icons of the count are still drawn. Sources: `assets/credits.json`.
 - NH-C6: Length about 2:31, under the 3 min Shorts limit, because Hayk said longer is fine.
 
 ## Open questions for Hayk
 
 - NH1: Is 2:31 too long? The easiest cuts are the "why" beat (20 s) or Peter (9 s).
-- NH2: Want real photos of the Kochar statues (Armenian freedom of panorama allows them) instead of silhouettes?
+- NH2: answered 2026-12-20: real photos for every statue.
 - NH3: The David beat says he is "an epic hero, not a real person". OK, or too blunt for an Armenian audience?
 - NH4: The Armenian lint (armenian-style-guide) was not run in this session; please run it before the voice.
