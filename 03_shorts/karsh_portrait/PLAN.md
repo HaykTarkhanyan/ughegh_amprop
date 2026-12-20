@@ -42,7 +42,7 @@ Local anchor: Karsh himself (and John Garo, his Armenian teacher in Boston).
 
 <!-- script:start -->
 
-11 beats, 1,396 characters (1,556 with numbers spelled out): ~102 s of speech, ~1:44 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+11 beats, 1,396 characters (1,556 with numbers spelled out): ~102 s of speech, ~1:45 with pauses and the end tail, 1 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Աշխարհի ամենահայտնի դիմանկարներից մեկը ստացվեց, որովհետև լուսանկարիչը սիգարը հանեց Չերչիլի բերանից։ Ու այդ լուսանկարիչը հայ էր։
 
@@ -58,7 +58,7 @@ Local anchor: Karsh himself (and John Garo, his Armenian teacher in Boston).
 
 **7. canada.** 15 տարեկանում ծնողները նրան ուղարկեցին Կանադա՝ քեռու մոտ, որը լուսանկարիչ էր։ Հետո Կարշը սովորեց Բոստոնում՝ մեկ այլ հայ դիմանկարչի՝ Ջոն Գարոյի մոտ։
 
-**8. famous.** Կարշն իր կյանքում ավելի քան 15 000 նկարահանում արեց։ Նրա ֆոտոխցիկի առջև նստել են Էյնշտեյնը, Հեմինգուեյը, Ֆիդել Կաստրոն։
+**8. famous.** Կարշն իր կյանքում ավելի քան 15 000 նկարահանում արեց։ Նրա ֆոտոխցիկի առջև նստել են Էյնշտեյնը, Հեմինգուեյը, Ֆիդել Կաստրոն։ *[pause 1 s]*
 
 **9. che.** Իսկ Չե Գևարայի այն հայտնի լուսանկարը, որ տեսել ես շապիկների վրա, Կարշինը չէ։ Այն արել է կուբացի Ալբերտո Կորդան՝ 1960-ին Հավանայում։
 

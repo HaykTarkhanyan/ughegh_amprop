@@ -401,7 +401,7 @@ class KarshPortrait(KitScene):
         self.cut(T.start("cigar"), swap, zoom=0.7, settle=0.9)
         self.play_at(T.word("cigar", "սիգար"), pop(self.sit.cigar, 1.25), run_time=0.6)
         bub = speech_bubble(90, 470, 500, 580, (270, 660))
-        words = lab(W_CIGAR, size=40, weight=850).move_to(P(295, 525))
+        words = lab(W_CIGAR, size=33, weight=850).move_to(P(295, 525))
         self.bubble = VGroup(bub, words).set_z_index(Z_TEXT)
         self.play_at(T.word("cigar", "Ներեցեք"), FadeIn(self.bubble, scale=0.9), run_time=0.35)
         t = T.word("cigar", "հանեց")
@@ -535,13 +535,13 @@ class KarshPortrait(KitScene):
             self.add(self.slots)
 
         self.cut(T.start("famous"), swap, zoom=1.5)
-        word = lab(W_FAMOUS, size=44, weight=850).move_to(P(CX, 495))
+        word = lab(W_FAMOUS, size=44, weight=850).move_to(P(CX, 514))
 
         def num(v: int) -> VGroup:
             return lab(f"{v:,}".replace(",", " "), size=84, weight=900, color=TEAL)
 
         self.at(T.word("famous", "15"), "count")
-        counter = self.count_to(num, 0, 15312, P(CX, 420), run_time=1.4)
+        counter = self.count_to(num, 0, 15312, P(CX, 440), run_time=1.4)
         self.play(FadeIn(word), run_time=0.3)
         shown = Group()
         for box, name, file, wd in zip(BOXES_3, W_NAMES, ("einstein_1948", "hemingway_1957", "castro_1971"),

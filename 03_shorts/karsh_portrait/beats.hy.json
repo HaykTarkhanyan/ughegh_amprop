@@ -48,6 +48,7 @@
   {
     "key": "famous",
     "text": "Կարշն իր կյանքում ավելի քան 15 000 նկարահանում արեց։ Նրա ֆոտոխցիկի առջև նստել են Էյնշտեյնը, Հեմինգուեյը, Ֆիդել Կաստրոն։",
+    "pause_after": 1.0,
     "screen": "15 312 նկարահանում",
     "screen_small": "Smithsonian Magazine · karsh.org",
     "visual": "A counter runs up to 15 312 over three empty frames; on each name Karsh's portrait fills a frame: Einstein, Hemingway, Castro, with name plates."
