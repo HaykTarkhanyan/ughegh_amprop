@@ -1,4 +1,4 @@
-title = "PRs 1-4 merged (five new silent Shorts), fact-checked by Codex, confirmed errors fixed"
+title = "PRs 1-4 merged (five new Shorts), fact-checked by Codex, errors fixed; depth and ears voiced (drafts v2)"
 date = "2026-12-20"
 time = "18:24"
 session_id = "eca7d5c1-1966-4080-95d7-213637b0745d"
@@ -13,11 +13,13 @@ done = [
   "The 'not a code' chip in horse_statue_legs matched an earlier word («կոդին»), 10 s off; it now comes on «բայց»",
   "Karsh: the eight photographs downloaded from the pages in IMAGES.md into karsh_portrait/assets/ (git-ignored, the scene's default folder now), each compared with its caption; nothing else the five Shorts load is missing",
   "Armenian lint run on all five (0 errors), one wrong form fixed (դիմանկարիչի -> դիմանկարչի); planned timelines of the two three.js Shorts and episodes.json regenerated",
+  "depth_two_eyes and plane_ears voiced (Sadaltager, Gemini Batch API), transcribed, aligned and rendered with sound; a second Codex pass on both found 2 and 7 more points, all settled; three lines re-voiced. Drafts v2: render/out/drafts/<short>/*_v2_voiced_draft.mp4 (1:36 and 1:58). Karsh: silent preview with the real photos, KarshPortrait_v4_draft.mp4",
 ]
 pending = [
   "Vardan: the script says the code 'roughly works' for him although the statue's horse has no hoof down (Codex: it fits none of the three cases); Aik's call",
   "The authors' open questions NK1-NK4, NS1-NS3, NH1-NH3 in the PLAN.md files",
-  "No narration yet for any of the five",
+  "Aik to approve the depth and ears drafts v2; the ears opening «փակվում են» may sound like a question",
+  "No narration yet for spotify_shuffle, karsh_portrait and horse_statue_legs, and no second Codex pass on them",
   "tools/episodes.py writes episodes.json and then stops with exit 1 (37 episodes missing from its ORDER list, these five included), so review_queue.json has not been rebuilt since 27 Nov; not touched here",
 ]
 next = ["Aik reads the five scripts and answers the open questions, then voice, real timeline and draft per the ughegh-short skill"]
@@ -28,4 +30,4 @@ files = [
   "03_shorts/episodes.json",
 ]
 commits = ["cb011de", "e8f20b5", "e430936", "c9b124e", "99d7e01", "bae93b7", "3ba80e5", "the spotify_shuffle fixes", "this log"]
-notes = "No paid API spend; Codex used the ChatGPT plan (292k and 327k tokens). After any edit of a script, run the scene once with SHORTS_CUES_ONLY=1: a cue word that is gone stops it in under a minute, and 'late by' lines show a cue that matched the wrong word. The video font has no ≈ sign."
+notes = "Paid: $0.047 (voice $0.034, transcription checks $0.013); Codex used the ChatGPT plan (292k and 327k tokens). After any edit of a script, run the scene once with SHORTS_CUES_ONLY=1: a cue word that is gone stops it in under a minute, and 'late by' lines show a cue that matched the wrong word. The video font has no ≈ sign."

@@ -155,12 +155,12 @@
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 8,
-  "planned_s": 90,
-  "script_sha": "9f20782bfd21",
+  "planned_s": 91,
+  "script_sha": "c8783e23bd14",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -710,12 +710,12 @@
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 8,
-  "planned_s": 113,
-  "script_sha": "f43d7a59b0f3",
+  "planned_s": 116,
+  "script_sha": "d7464f041ddd",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
