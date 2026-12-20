@@ -1,0 +1,75 @@
+[
+  {
+    "key": "hook",
+    "text": "Աշխարհի ամենահայտնի դիմանկարներից մեկը ստացվեց, որովհետև լուսանկարիչը սիգարը հանեց Չերչիլի բերանից։ Ու այդ լուսանկարիչը հայ էր։",
+    "screen": "Չերչիլի սիգարը · հայ լուսանկարիչը",
+    "visual": "Frame 0: the title on two lines over a drawn bust of a stout man in a bow tie with a cigar (an illustration, tagged «նկարազարդում», not the photo) and a big old studio camera on a tripod facing him. On «հանեց» a hand comes in and takes the cigar."
+  },
+  {
+    "key": "ottawa",
+    "text": "1941 թվականի դեկտեմբերի 30-ն էր, Օտտավա։ Չերչիլը նոր էր ելույթ ունեցել Կանադայի խորհրդարանում։ Լուսանկարչին տրված էր ընդամենը երկու րոպե։",
+    "screen": "2 րոպե",
+    "screen_small": "Art Canada Institute · Karsh, Churchill",
+    "visual": "A date card «30.12.1941 · Օտտավա» over a drawn parliament tower; a stopwatch fills over two minutes, fast."
+  },
+  {
+    "key": "cigar",
+    "text": "Չերչիլը եկավ սիգարը բերանին ու չէր ուզում այն հանել։ Լուսանկարիչը մոտեցավ, ասաց՝ «Ներեցեք, պարոն», ու ինքը հանեց սիգարը նրա բերանից։",
+    "screen": "«Ներեցեք, պարոն»",
+    "screen_small": "Art Canada Institute · Karsh, Churchill",
+    "visual": "The bust with the cigar, the camera on the left. A speech bubble «Ներեցեք, պարոն» from the camera side; a hand reaches in and lifts the cigar away."
+  },
+  {
+    "key": "click",
+    "text": "Չերչիլը խոժոռվեց։ Հենց այդ պահին լուսանկարիչը սեղմեց կոճակը։",
+    "visual": "The brows drop into a frown; a white flash; the bust turns into a framed black and white print."
+  },
+  {
+    "key": "lion",
+    "text": "Հետո Չերչիլն ասաց՝ «Դուք կարող եք նույնիսկ մռնչացող առյուծին ստիպել անշարժ կանգնել լուսանկարվելու համար»։ Նկարն էլ կոչվեց «Մռնչացող առյուծը»։ 1945-ին այն տպվեց «Լայֆ» ամսագրի շապիկին։",
+    "screen": "«Մռնչացող առյուծը»",
+    "screen_small": "Life, 21.05.1945 · Wikipedia, The Roaring Lion",
+    "visual": "A lion's mane draws itself around the framed print; then the print slides onto a magazine cover with a red name band «LIFE» and the date."
+  },
+  {
+    "key": "who",
+    "text": "Լուսանկարիչը Յուսուֆ Կարշն էր։ Նա ծնվել էր 1908-ին Մարդինում՝ հայ ընտանիքում։ Երբ 7 տարեկան էր, սկսվեց Հայոց ցեղասպանությունը, ու ընտանիքը հետո փախավ Սիրիա։",
+    "screen": "Յուսուֆ Կարշ · 1908-2002",
+    "screen_small": "Art Canada Institute · Karsh, biography",
+    "visual": "A name card for Karsh with a small drawn camera (no photo of him). A schematic map: a pin at Mardin, a dashed line to Aleppo."
+  },
+  {
+    "key": "canada",
+    "text": "15 տարեկանում ծնողները նրան ուղարկեցին Կանադա՝ քեռու մոտ, որը լուսանկարիչ էր։ Հետո Կարշը սովորեց Բոստոնում՝ մեկ այլ հայ դիմանկարիչի՝ Ջոն Գարոյի մոտ։",
+    "screen": "Մարդին · Հալեպ · Կանադա · Բոստոն",
+    "screen_small": "Wikipedia, Yousuf Karsh",
+    "visual": "The map line goes on by ship across the ocean to Canada (pin «քեռին՝ լուսանկարիչ»), then a short hop to Boston (pin «Ջոն Գարո»). The map is schematic, tagged «սխեմա»."
+  },
+  {
+    "key": "famous",
+    "text": "Կարշն իր կյանքում ավելի քան 15 000 նկարահանում արեց։ Նրա ֆոտոխցիկի առջև նստել են Էյնշտեյնը, Հեմինգուեյը, Ֆիդել Կաստրոն։",
+    "screen": "15 312 նկարահանում",
+    "screen_small": "Smithsonian Magazine · karsh.org",
+    "visual": "A counter runs up to 15 312 while a wall of small empty frames fills; three frames get name plates: Էյնշտեյն, Հեմինգուեյ, Կաստրո (names only, no faces)."
+  },
+  {
+    "key": "che",
+    "text": "Իսկ Չե Գևարայի այն հայտնի լուսանկարը, որ տեսել ես շապիկների վրա, Կարշինը չէ։ Այն արել է կուբացի Ալբերտո Կորդան՝ 1960-ին Հավանայում։",
+    "screen": "Ալբերտո Կորդա · 1960",
+    "screen_small": "Wikipedia, Guerrillero Heroico",
+    "visual": "A T-shirt with a beret and star pictogram (not the photo); a chip «Կարշ» gets crossed out and «Ալբերտո Կորդա · Հավանա, 1960» takes its place."
+  },
+  {
+    "key": "cuba",
+    "text": "Շփոթելը հեշտ է։ Կարշն էլ է Կուբայում նկարել՝ 1957-ին Հեմինգուեյին, իսկ 1971-ին՝ Ֆիդել Կաստրոյին։",
+    "screen": "Կարշը Կուբայում · 1957, 1971",
+    "screen_small": "karsh.org",
+    "visual": "A schematic island with a pin «Հավանա»; two dated chips pop in by it: «1957 · Հեմինգուեյ», «1971 · Կաստրո»."
+  },
+  {
+    "key": "close",
+    "text": "Լավ դիմանկարը որսում է այն պահը, երբ մարդը մոռանում է իր դիրքը։ Չերչիլի դեպքում բավական էր մեկ սիգար։",
+    "screen": "Չերչիլի դեպքում՝ մեկ սիգար",
+    "visual": "Back to the bust and the camera of frame 0: the cigar sits in a small frame of its own beside the print; the closing line on a highlighter. Fades back to frame 0 for the loop."
+  }
+]
