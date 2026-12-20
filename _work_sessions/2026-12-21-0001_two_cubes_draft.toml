@@ -1,0 +1,33 @@
+title = "two_cubes: the two-cube calendar Short (idea N14), from Aik's yes to a voiced three.js draft v1"
+date = "2026-12-21"
+time = "00:01"
+session_id = "eca7d5c1-1966-4080-95d7-213637b0745d"
+areas = ["03_shorts/two_cubes", "03_shorts/render/src/three", "03_shorts/tools/non_essential", "03_shorts/plan_board.json", "DECISIONS.md"]
+
+done = [
+  "Aik asked for a good next video from his recent requests; the inbox note listed N8-N21 from his saved notes; suggested N14 (two cubes show every day of the month), Aik: 'i like that 2 cube calendar one, work on it pls'",
+  "Facts read in the sources (FACTS.md): Gardner's solution (0-5 / 0,1,2,6,7,8, the 6 also a 9), Wikipedia's Two-cube calendar, British patent GB 831572 (J. S. Singleton, application 3 July 1957, 'one symbol can represent 6 or 9'), Unicode CLDR Armenian month abbreviations",
+  "tools/non_essential/two_cubes_check.py, brute force: at most 28 days without the 6/9 face (80 pairs), 31 with it in exactly 10 ways, 0/1/2 on both cubes in all 10; the 12 CLDR month abbreviations need 18 letters, no arrangement on three cubes exists, one exists with ս turned into ո (17 faces); English needs n/u and d/p",
+  "Font check: Noto Sans Armenian's 6 turned half a turn matches its 9 (overlap 0.99), its ս turned matches ո (1.00)",
+  "Script (8 beats), lint 0 errors, validated; Gemini voice (8 clips, $0.024); transcription check: every number and letter name heard as written ($0.005); timeline 106.7 s, MMS-aligned, check_sync pass",
+  "Scene render/src/three/TwoCubes.tsx: real cubes (one glyph a face, turns resolved in code, throws on an impossible date), unfolding into crosses for the puzzle, digit tray, 31-day sheet, month cubes; theme.ts exports fontLoaded for the canvas glyph textures; composition TwoCubes",
+  "Two rounds of frame checks: turning cubes now step aside (no corners through each other), fewer cube swaps in the months beat, the letter flip moved to «շրջիր» (it was cut off by the next beat), a clean hand-over to the close, cubes move up during the end card and end on 31 like frame 0",
+  "Gemini review ($0.011): hook works, no facts or sync problems; its three points (tiny source cards at half scale, title near the top, highlight the ս/ո flip) not acted on: series layout, and the flip is already yellow",
+  "Draft v1 (540x960, 1:51) sent to Aik; review page opened (render/out/drafts/two_cubes/review_two_cubes_v1.html); DECISIONS #72",
+]
+pending = [
+  "NT1: keep the months part (our own calculation, «հաշվարկը՝ մերը») or cut it (~20 s shorter)?",
+  "NT2: keep the closing challenge (find one of the other 9 ways in the comments)?",
+  "Aik's review of draft v1, then the final on the GCP VM (three.js: --gl=swangle, a short test first)",
+  "Earlier: the five drafts of 20 Dec still wait for approval (Q2); inbox questions Q3 (right-sidebar rule) and Q4 (@SmartNonsense)",
+]
+next = [
+  "Read the comments on review_two_cubes_v1 (review.py comments), act on them, draft v2",
+]
+files = [
+  "03_shorts/two_cubes/{beats.hy.json,episode.json,FACTS.md,PLAN.md,audio/*.txt,audio/manifest.json,audio/transcripts.json,review/gemini_review.json}",
+  "03_shorts/render/src/three/{TwoCubes,ThreeShort}.tsx, render/src/Root.tsx, render/src/theme.ts, render/src/data/two_cubes.json",
+  "03_shorts/tools/non_essential/two_cubes_check.py + README, plan_board.json (N14 -> two_cubes), episodes.json, ledgers, READMEs, DECISIONS.md #72",
+]
+commits = ["324e067", "this log"]
+notes = "Paid: $0.040 (voice $0.024, transcription $0.005, Gemini review $0.011). Renders: three half-scale drafts on the laptop with --gl=angle, about 3 min each, through manim/lock.py. Python with -I ignores PYTHONUTF8, so Armenian prints need -X utf8."
