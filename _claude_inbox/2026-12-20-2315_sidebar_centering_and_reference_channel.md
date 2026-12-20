@@ -9,5 +9,10 @@ From Aik's saved notes, filed on 20 Dec 2026 by a session in the notes repo.
 2. **A channel Aik saved on 20 Dec:** https://www.youtube.com/@SmartNonsense/shorts . No comment with it; probably an example
    for our Shorts. Ask what Aik liked in it.
 
-For information: 13 video ideas from the same notes are on the planning board as N8 to N20 (`03_shorts/plan_board.json`).
+3. **Two older saves that could feed video ideas** (not on the board, Aik didn't call them ideas):
+   - "Everyday physics examples" (7 Nov), a Claude chat: https://claude.ai/share/edd932bc-45a8-42a7-85ee-53a613e8746f
+   - "No Blind Person Has Ever Had Schizophrenia" (16 Sep): https://www.youtube.com/shorts/wUKVT0WWyH8 . Check the evidence
+     first: the claim is about people blind from birth and the numbers behind it are small.
+
+For information: 14 video ideas from the same notes are on the planning board as N8 to N21 (`03_shorts/plan_board.json`).
 "Why luggage easy backpack hard" was left out, because `luggage_wheels/` already covers it.
