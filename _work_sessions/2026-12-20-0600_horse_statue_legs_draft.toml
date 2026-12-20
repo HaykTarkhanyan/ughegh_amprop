@@ -1,0 +1,23 @@
+title = "Horse statue legs Short: script, facts and an all-Manim silent draft (v1) on its own branch, PR open"
+date = "2026-12-20"
+time = "06:00"
+areas = ["03_shorts/horse_statue_legs", "03_shorts/manim/scenes/horse_statue_legs.py"]
+
+done = [
+  "New Short horse_statue_legs: the 'hoof code' of equestrian statues told as a myth and tested (Gettysburg guides before 1910, Jackson, the Bronze Horseman, Washington 10 of 30+, London 9 of 15, why sculptors pick the rearing pose), then Kochar's Vardan and David of Sasun in Yerevan, as Hayk asked",
+  "FACTS.md: U.S. National Archives Prologue blog 2010, Snopes, Londonist 2016, Wikipedia (Jackson statue, Bronze Horseman, David of Sassoun statue, Daredevils of Sassoun), atb.am for Vardan's cloud of dust",
+  "A jointed horse silhouette in Manim with four poses (stand, one leg up, rear, fly on a cloud) that Transform into each other; no photos (Commons blocked from the session)",
+  "Hayk's layout asks: picture inside x 70-930 (centre line x 505), sources as src_pill, captions 60 px lower in this scene only (overlay.CAP_TOP = 1270)",
+  "Silent draft v1 (no Gemini key): timeline planned locally with PR 1's tools/plan_timeline.py logic and a silent narration track; about 2:31; frame and contrast review rounds",
+]
+pending = [
+  "Narration: Gemini TTS or Hayk's own voice, then a real timeline and a re-render",
+  "NH1-NH3 in PLAN.md (length, photos instead of silhouettes, the David line)",
+  "Armenian lint not run in this session (NH4)",
+]
+next = ["Hayk reviews HorseStatueLegs_v1_draft.mp4 (in the project's ughegh_shorts_drafts folder) and the PR"]
+files = [
+  "03_shorts/horse_statue_legs/{beats.hy.json,episode.json,FACTS.md,PLAN.md}",
+  "03_shorts/manim/scenes/horse_statue_legs.py",
+]
+notes = "No paid spend. Used the Manim packages already installed in the cloud machine. Nothing in PR 1's or PR 2's files was touched. The local timeline builder is not committed: tools/plan_timeline.py arrives with PR 1."
