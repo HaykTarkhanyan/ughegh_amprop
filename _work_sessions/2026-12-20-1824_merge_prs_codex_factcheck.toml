@@ -11,26 +11,32 @@ done = [
   "Fixed in the drawings: the rearing horse's hooves no longer leave the plinth when its tail goes down, the snake added, David holds the sword level; three Spotify orders now hold the same ten songs; the stereo cards show the cube from each eye's own place; Sis left of Masis; the pens meet at their tips",
   "depth_two_eyes: the second pens try now ends before the beat does (before, the tips touched only after the picture had faded), with a 1 s pause after it",
   "The 'not a code' chip in horse_statue_legs matched an earlier word («կոդին»), 10 s off; it now comes on «բայց»",
-  "Karsh: the eight photographs downloaded from the pages in IMAGES.md into karsh_portrait/assets/ (git-ignored, the scene's default folder now), each compared with its caption; nothing else the five Shorts load is missing",
+  "Karsh: the eight photographs downloaded from the pages in IMAGES.md into karsh_portrait/assets/ (git-ignored, the scene's default folder now; they exist only on this laptop), each compared with its caption; nothing else the five Shorts load is missing",
   "Armenian lint run on all five (0 errors), one wrong form fixed (դիմանկարիչի -> դիմանկարչի); planned timelines of the two three.js Shorts and episodes.json regenerated",
-  "depth_two_eyes and plane_ears voiced (Sadaltager, Gemini Batch API), transcribed, aligned and rendered with sound; a second Codex pass on both found 2 and 7 more points, all settled; three lines re-voiced. Drafts v2: render/out/drafts/<short>/*_v2_voiced_draft.mp4 (1:36 and 1:58). Karsh: silent preview with the real photos, KarshPortrait_v4_draft.mp4",
-  "spotify_shuffle, karsh_portrait and horse_statue_legs voiced too (Gemini Batch API, single lines with the normal API); no second Codex pass on these three (Aik: 'no codex check now'). Drafts: SpotifyShuffle_v2, KarshPortrait_v5, HorseStatueLegs (with photographs)",
+  "depth_two_eyes and plane_ears voiced (Sadaltager, Gemini Batch API), transcribed, aligned and rendered with sound; a second Codex pass on both found 2 and 7 more points, all settled; three lines re-voiced. Drafts v2: render/out/drafts/<short>/*_v2_voiced_draft.mp4 (1:36 and 1:58).",
+  "spotify_shuffle, karsh_portrait and horse_statue_legs voiced too (Gemini Batch API, single lines with the normal API); no second Codex pass on these three (Aik: 'no codex check now'). Transcripts compared with the scripts, frames of every part looked at; nobody but Aik can judge how the voices sound",
   "horse_statue_legs: Vardan's line changed with Aik's OK (he died in battle, but the pose fits none of the code's three cases); «Մարտ չկար» -> «Ճակատամարտ չկար» because մարտ and մարդ sound alike",
   "horse_statue_legs redone on photographs of the real statues (Aik: 'use real photos not drawings'): nine photos from Commons and Openverse in horse_statue_legs/assets/ with credits.json; Longstreet's statue (1998) added as the one that breaks the pattern at Gettysburg",
+  "The current drafts, all 540x960 with voice and sound effects, in 03_shorts/render/out/drafts/<short>/ (git-ignored) and sent to Aik: DepthTwoEyes_v2_voiced (1:36), PlaneEars_v2_voiced (1:58), SpotifyShuffle_v2 (2:27), KarshPortrait_v5 (1:49), HorseStatueLegs_v2 (2:43). Lower version numbers in those folders are superseded",
   "Two words the transcription check misheard in spotify_shuffle settled by scoring the recording with the caption aligner (learning 2026-12-20-2145)",
 ]
 pending = [
-  "The authors' open questions NK1-NK4, NS1-NS3, NH1-NH3 in the PLAN.md files",
-  "Aik to approve the five drafts; the ears opening «փակվում են» may sound like a question",
-  "Finals (1080x1920) after approval: the Manim ones on GCP as usual; the two three.js ones need a short test there first (WebGL without a GPU: --gl=swangle)",
+  "Q2: Aik has not approved any of the five drafts yet. Lines to listen to: the ears opening «ականջներդ փակվում են» (the transcription heard a question), Vardan's and David's new lines in the horse Short",
+  "Not seen by Codex: the last fixes of depth and ears (made after its second pass), and in the horse Short the new facts on screen: Meade unhurt, Hancock wounded, Reynolds killed, Longstreet (1998) not wounded at Gettysburg. Hancock, Reynolds and Longstreet are from the National Archives and Snopes pages read here; Meade is general knowledge, not looked up",
+  "KarshPortrait_v5 was rendered before the last two small changes (a 1 s pause so Castro's portrait is seen, more room above 15 312); they are in the code and were checked on that part only",
+  "Finals (1080x1920) after approval: the Manim ones on GCP as usual; the two three.js ones need a short test there first (WebGL without a GPU: --gl=swangle). Estimate the cost first",
+  "Open in the PLAN.md files: NH1 (is the horse Short too long, now 2:43), NH3 (David 'not a real person'), NS1 (quiz order), NS2 (keep the Jobs part), NK1 (closing line), NK2 (Karsh's 'secret' quote), NK4 (the smiling Churchill shot). NH2, NS3 and NK3 are answered (photos; Gemini voice)",
+  "_claude_inbox/2026-12-20-2315 (written by another session, not handled): should 'centre things with the right sidebar in mind' become a rule, and what Aik liked in @SmartNonsense. These five Shorts already keep key things left of x 930-940",
   "tools/episodes.py writes episodes.json and then stops with exit 1 (37 episodes missing from its ORDER list, these five included), so review_queue.json has not been rebuilt since 27 Nov; not touched here",
 ]
-next = ["Aik watches the five drafts; changes, then finals and publishing texts"]
+next = ["Aik watches the five drafts and says what to change", "Then the finals, the publishing texts and the order", "The inbox note"]
 files = [
-  "03_shorts/{horse_statue_legs,karsh_portrait,spotify_shuffle,depth_two_eyes,plane_ears}/{beats.hy.json,FACTS.md,PLAN.md,CODEX_FACTCHECK.md}",
+  "03_shorts/{horse_statue_legs,karsh_portrait,spotify_shuffle,depth_two_eyes,plane_ears}/{beats.hy.json,FACTS.md,PLAN.md,CODEX_FACTCHECK.md,audio/}",
+  "03_shorts/horse_statue_legs/assets/ (nine photographs, credits.json), 03_shorts/karsh_portrait/IMAGES.md",
   "03_shorts/manim/scenes/{horse_statue_legs,karsh_portrait,spotify_shuffle}.py",
-  "03_shorts/render/src/three/{DepthTwoEyes,PlaneEars}.tsx, 03_shorts/render/src/data/{depth_two_eyes,plane_ears}.json",
-  "03_shorts/episodes.json",
+  "03_shorts/render/src/three/{DepthTwoEyes,PlaneEars,ThreeShort}.tsx, 03_shorts/render/src/data/{depth_two_eyes,plane_ears}.json",
+  "03_shorts/episodes.json, tts_ledger.csv, gemini_ledger.csv, .gitignore",
+  "_learnings/2026-12-20-2145_transcription_check_misheard_a_correct_year.md",
 ]
-commits = ["cb011de", "e8f20b5", "e430936", "c9b124e", "99d7e01", "bae93b7", "3ba80e5", "the spotify_shuffle fixes", "this log"]
-notes = "Paid: $0.123 (voice $0.090, transcription checks $0.033); Codex used the ChatGPT plan (292k and 327k tokens). After any edit of a script, run the scene once with SHORTS_CUES_ONLY=1: a cue word that is gone stops it in under a minute, and 'late by' lines show a cue that matched the wrong word. The video font has no ≈ sign."
+commits = ["cb011de", "e8f20b5", "e430936", "c9b124e", "99d7e01", "bae93b7", "3ba80e5", "9f64524", "db693cd", "b3d7dc4", "89cb028", "61c6987", "b761272", "07e4ac2", "e138c2b", "8722668", "a66a8de", "this log"]
+notes = "Paid: $0.123 (voice $0.090, transcription checks $0.033); Codex used the ChatGPT plan (first pass 292k and 327k tokens, second pass 256k and 243k). After any edit of a script, run the scene once with SHORTS_CUES_ONLY=1: a cue word that is gone stops it in under a minute, and 'late by' lines show a cue that matched the wrong word. The video font has no ≈ sign. `tts_gemini.py beats` has no --force: move a clip out of audio/ to have it voiced again. Commons answers 'search too busy' inside a normal 200 reply, so a script that does not look for an 'error' field reports zero photos; short search phrases work, long ones find nothing. Hoof positions in the horse scene are fractions read off a grid on each photo: a replaced photo needs them read again."
