@@ -323,7 +323,7 @@ class SpotifyShuffle(KitScene):
 
     # ---- frame 0 (the thumbnail, and the loop's last picture)
     def frame0(self) -> list:
-        t = two_lines(W_T1, W_T2, size1=76, size2=72, y1=205, y2=295)
+        t = two_lines(W_T1, W_T2, size1=76, size2=72, y1=205, y2=295, fit=900)
         ph = phone_m(CX, 400, 1120)
         x0, y0, x1, y1 = ph.screen
         brand = chip("Spotify", PANEL, INK, size=30, weight=850, line=FAINT, pad=(16, 6), radius=16).move_to(
@@ -378,12 +378,12 @@ class SpotifyShuffle(KitScene):
         people = VGroup(listener(150, 1085, 160), listener(285, 1095, 175, mix(PINK, PANEL, 0.45)),
                         listener(420, 1085, 160, mix(YELLOW, PANEL, 0.3)))
         b1 = speech_bubble(80, 600, 490, 730, (285, 830))
-        t1 = lab(W_NOT_RANDOM, 36, INK, 850).move_to(P(285, 665))
+        t1 = lab(W_NOT_RANDOM, 31, INK, 850).move_to(P(285, 665))
         self.show(T.word(k, "Օգտատերերը"), people, shift=UP * px(30), what="listeners")
         self.show(T.word(k, "բողոքում"), b1, t1, scale=0.8, what="complaint bubble")
         sp = chip("Spotify", PANEL, INK, size=50, weight=900, line=INK, pad=(28, 16), radius=24).move_to(P(735, 1010))
         b2 = speech_bubble(560, 600, 920, 730, (735, 930))
-        t2 = lab(W_IS_RANDOM, 36, INK, 850).move_to(P(740, 665))
+        t2 = lab(W_IS_RANDOM, 31, INK, 850).move_to(P(740, 665))
         self.show(T.word(k, "Սփոթիֆայն"), sp, shift=UP * px(30), what="spotify")
         self.show(T.word(k, "պատասխանում"), b2, t2, scale=0.8, what="answer bubble")
         c1 = check_mark(54).move_to(P(465, 612)).set_z_index(Z_TEXT + 1)
@@ -752,7 +752,7 @@ class SpotifyShuffle(KitScene):
             P(CX + 190, 1048))
         self.show(T.word(k, "Իսկ"), panel, head, opt1, opt2, shift=UP * px(14), what="settings")
         self.play_at(T.word(k, "Ստանդարտ"), opt1[0].animate.set_fill(PANEL), opt2[0].animate.set_fill(TEAL),
-                     pop(opt2, 1.1), run_time=0.4, what="standard")
+                     pop(opt2[1], 1.1), run_time=0.4, what="standard")  # only the label pops: two animations on the dot keep the last
 
     # ---- 11. takeaway
     def takeaway(self):
