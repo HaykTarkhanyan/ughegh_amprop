@@ -49,9 +49,9 @@ the Premium default. The "brains see patterns" part rests on a long line of stud
 
 ## Not used (kept out on purpose)
 
-- Whether the 2014 algorithm was still running before 2025. SPOT25 says the previous Shuffle used "a standard
-  randomization method for about five years"; it does not say when or why the 2014 spread was dropped, so the script
-  says only what each post describes.
+- When or why the 2014 spread was dropped: neither post says. SPOT25 does say "For the last 5 years, Spotify's Shuffle was
+  exactly that - random", so since 2026-12-20 the script puts the 2014 method in the past tense and says that line,
+  instead of "one more step", which sounded as if the 2014 method ran until 2025 (Codex, CODEX_FACTCHECK.md).
 - "You can never hear five Billie Eilish songs in a row" (POPSCI): a journalist's gloss, not in SPOT14.
 - Adele's 2021 request to drop shuffle as the album default (POPSCI): true, but about albums, not randomness.
 - The video's spread demo uses 4 artists with 5 songs each, so the merged row looks rather regular; real playlists

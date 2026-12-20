@@ -11,8 +11,8 @@ one, which a person wrote; the clumpy one is a real shuffle. A two-line calculat
 (after any song, about 1 in 5 of the rest is the same artist, so 4 repeats on average in 20 songs). Studies show the
 same bias with coins (people find a 60% switch rate most random, not 50%). Then the fix: Spotify borrowed dithering
 from images and spreads each artist's songs at a jittered, nearly even step; Apple had done something similar in
-2005 ("less random, but seems more random"); in 2025 Spotify added a "fresher" default and kept pure random as
-"Standard". Close: clumps come from chance, patterns from us.
+2005 ("less random, but seems more random"); in 2025 Spotify said its shuffle had been plain random for five
+years, added a "fresher" default for Premium and kept pure random as "Standard". Close: clumps come from chance, patterns from us.
 
 Strand: thinking error (after the "why is this thing the way it is" Shorts). Companion: `london_bombs/` tells the
 clustering illusion with data; this one is its everyday version, so it avoids Poisson and maps.
@@ -21,7 +21,7 @@ clustering illusion with data; this one is its everyday version, so it avoids Po
 
 <!-- script:start -->
 
-11 beats, 1,856 characters (1,948 with numbers spelled out): ~131 s of speech, ~2:17 with pauses and the end tail, 3 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+11 beats, 1,941 characters (2,036 with numbers spelled out): ~137 s of speech, ~2:23 with pauses and the end tail, 3 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Սփոթիֆայը դիտմամբ դարձրեց իր խառնելու կոճակն ավելի քիչ պատահական։ Որովհետև իսկական պատահականը մեզ պատահական չի թվում։
 
@@ -37,11 +37,11 @@ clustering illusion with data; this one is its everyday version, so it avoids Po
 
 **7. dither.** 2014-ին Սփոթիֆայը փոխեց ալգորիթմը։ Գաղափարը վերցրին նկարներից։ Երբ մոխրագույնը պետք է նկարել միայն սև ու սպիտակ կետերով, կետերը հավասար են ցրում, որ կույտեր չառաջանան։
 
-**8. spread.** Նույնն արեցին երգերի հետ։ Ամեն երգչի երգերը շարում են մոտավորապես հավասար քայլով, բայց քայլը մի քիչ տարբեր է, իսկ սկիզբը՝ պատահական։ Հետո բոլոր երգիչների շարքերը միացնում են մեկ երգացանկի մեջ։
+**8. spread.** Նույնն արեցին երգերի հետ։ Ամեն երգչի երգերը շարում էին մոտավորապես հավասար քայլով, բայց քայլը մի քիչ տարբեր էր, իսկ սկիզբը՝ պատահական։ Հետո բոլոր երգիչների շարքերը միացնում էին մեկ երգացանկի մեջ։
 
 **9. jobs.** Էփլը նման բան արել էր դեռ 2005-ին։ Սթիվ Ջոբսն այն ժամանակ ասաց՝ նոր խառնումն ավելի քիչ պատահական է, բայց ավելի պատահական է թվում։
 
-**10. today.** 2025-ին Սփոթիֆայը մի քայլ էլ արեց։ Նոր եղանակը մի քանի պատահական հերթականություն է ստեղծում ու ընտրում այն, որտեղ վերջերս լսածդ երգերն ավելի ուշ են։ Իսկ «Ստանդարտ» տարբերակը մնում է զուտ պատահական՝ կույտերով հանդերձ։
+**10. today.** 2025-ին Սփոթիֆայը գրեց, որ վերջին 5 տարում խառնումը սովորական պատահական էր, ու Պրեմիումի համար նոր եղանակ ավելացրեց։ Նոր եղանակը մի քանի պատահական հերթականություն է ստեղծում ու ընտրում այն, որտեղ վերջերս լսածդ երգերն ավելի ուշ են։ Իսկ «Ստանդարտ» տարբերակը մնում է զուտ պատահական՝ կույտերով հանդերձ։
 
 **11. takeaway.** Կույտերը պատահականից են, նախշը՝ մեզնից։
 

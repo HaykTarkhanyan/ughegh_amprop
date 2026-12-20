@@ -50,7 +50,7 @@
   },
   {
     "key": "spread",
-    "text": "Նույնն արեցին երգերի հետ։ Ամեն երգչի երգերը շարում են մոտավորապես հավասար քայլով, բայց քայլը մի քիչ տարբեր է, իսկ սկիզբը՝ պատահական։ Հետո բոլոր երգիչների շարքերը միացնում են մեկ երգացանկի մեջ։",
+    "text": "Նույնն արեցին երգերի հետ։ Ամեն երգչի երգերը շարում էին մոտավորապես հավասար քայլով, բայց քայլը մի քիչ տարբեր էր, իսկ սկիզբը՝ պատահական։ Հետո բոլոր երգիչների շարքերը միացնում էին մեկ երգացանկի մեջ։",
     "screen_small": "Spotify Engineering, 2014",
     "visual": "Four lanes, one per artist, 5 tiles each at about every 4th place with a small random step and a random start; the lanes slide into one row with no artist twice in a row."
   },
@@ -63,10 +63,10 @@
   },
   {
     "key": "today",
-    "text": "2025-ին Սփոթիֆայը մի քայլ էլ արեց։ Նոր եղանակը մի քանի պատահական հերթականություն է ստեղծում ու ընտրում այն, որտեղ վերջերս լսածդ երգերն ավելի ուշ են։ Իսկ «Ստանդարտ» տարբերակը մնում է զուտ պատահական՝ կույտերով հանդերձ։",
+    "text": "2025-ին Սփոթիֆայը գրեց, որ վերջին 5 տարում խառնումը սովորական պատահական էր, ու Պրեմիումի համար նոր եղանակ ավելացրեց։ Նոր եղանակը մի քանի պատահական հերթականություն է ստեղծում ու ընտրում այն, որտեղ վերջերս լսածդ երգերն ավելի ուշ են։ Իսկ «Ստանդարտ» տարբերակը մնում է զուտ պատահական՝ կույտերով հանդերձ։",
     "screen": "Fewer Repeats · Standard",
     "screen_small": "Spotify Engineering, 2025",
-    "visual": "Three random rows appear; songs heard recently carry a small clock; the row with the clocks furthest right is picked. Then a settings toggle with the two option names."
+    "visual": "On «վերջին» a chip «վերջին 5 տարում՝ սովորական պատահական», gone on «Նոր». Three random orders of the same ten songs appear; the two songs heard recently carry a small clock in every row; the row with the clocks furthest right is picked. Then a settings toggle with the two option names."
   },
   {
     "key": "takeaway",

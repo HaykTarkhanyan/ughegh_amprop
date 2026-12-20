@@ -75,6 +75,7 @@ W_BAR1, W_BAR2 = "իրականում", "թվում է"
 W_SCHEME = "սխեմա"
 SRC_JOBS = "Steve Jobs, iTunes 5, 2005"
 W_RECENT = "վերջերս լսած"
+W_FIVE = "վերջին 5 տարում՝ սովորական պատահական"
 W_FEWER, W_STANDARD = "Fewer Repeats", "Standard"
 W_SHUFFLE_SET = "Shuffle"
 SRC_TODAY = "Spotify Engineering, 2025"
@@ -701,8 +702,11 @@ class SpotifyShuffle(KitScene):
     def today(self):
         T, k = self.T, "today"
         yr = lab("2025", 80, INK, 900).move_to(P(CX, 365))
-        orders = ["CAABDBCADC", "BDCADABCCB", "DACBABCDBA"]
-        recent = [{1, 2}, {4, 6}, {8, 9}]  # places of the two songs heard lately in each candidate order
+        # three orders of the same ten songs (A x3, B x3, C x2, D x2); the two songs heard lately are one A and one B
+        orders = ["CABADBABDC", "DBCDAABCBA", "DACBABCDBA"]
+        recent = [{1, 2}, {4, 6}, {8, 9}]  # places of those two songs in each candidate order
+        assert len({"".join(sorted(o)) for o in orders}) == 1, "the candidate orders must hold the same songs"
+        assert all(sorted(o[i] for i in rec) == ["A", "B"] for o, rec in zip(orders, recent)), "clocks on other songs"
         rows, clocks, nums = [], [], []
         for r, (o, rec) in enumerate(zip(orders, recent)):
             y = 510 + r * 150
@@ -719,7 +723,12 @@ class SpotifyShuffle(KitScene):
             self.on.append(yr)
 
         self.cut_to(T.start(k) - 0.4, build, src=SRC_TODAY, src_y=232, what="to today")
-        self.play_at(T.word(k, "մի", nth=1), LaggedStart(*[FadeIn(VGroup(n, r), shift=UP * px(20))
+        five = chip(W_FIVE, PANEL, INK, size=34, weight=850, line=INK, pad=(20, 10)).move_to(P(CX, 640))
+        self.show(T.word(k, "վերջին"), five, scale=0.8, what="plain random for five years")
+        self.play_at(T.word(k, "Նոր"), FadeOut(five), run_time=0.3, what="five years out")
+        self.drop(five)
+        self.on = [m for m in self.on if m is not five]
+        self.play_at(T.word(k, "մի"), LaggedStart(*[FadeIn(VGroup(n, r), shift=UP * px(20))
                                                           for n, r in zip(nums, rows)], lag_ratio=0.3),
                      run_time=1.0, what="three orders")
         self.on += rows + nums
