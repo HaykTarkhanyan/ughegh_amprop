@@ -11,8 +11,8 @@ Castro portraits. close: the portrait and the cigar side by side; then back to f
 
 Timed from karsh_portrait/build/timeline.json (DECISIONS #42, #44, #53). Facts and numbers: karsh_portrait/FACTS.md
 and PLAN.md. Photographs (Hayk, 2026-12-20: "please actually get images from the internet ... I will handle" the
-rights): the image files are NOT in git (the repo is public). They are read from $KARSH_ASSETS, by default
-/mnt/project-files/ughegh_shorts_drafts/assets/karsh/; each file's source is in karsh_portrait/IMAGES.md. A missing
+rights): the image files are NOT in git (the repo is public). They are read from karsh_portrait/assets/
+(git-ignored; $KARSH_ASSETS overrides it); each file's source is in karsh_portrait/IMAGES.md. A missing
 file renders as a grey card with its name.
 
 Hayk, 2026-12-20: keep key text and pictures off the right edge (a platform sidebar sits there): below the title zone
@@ -85,7 +85,7 @@ CX = 500  # centre of the pictures: the right 150 px stay free for the platforms
 UPRIGHT = np.array([1.0, 1.0, 0.0])  # the arm comes from and goes back to the upper right
 
 # ---------------------------------------------------------------- the photographs (files outside git, see IMAGES.md)
-ASSETS = Path(os.environ.get("KARSH_ASSETS", "/mnt/project-files/ughegh_shorts_drafts/assets/karsh"))
+ASSETS = Path(os.environ.get("KARSH_ASSETS") or Path(__file__).resolve().parents[2] / "karsh_portrait" / "assets")
 BOX0 = (241, 420, 759, 1080)  # the 1941 portrait on frame 0 and after the flash
 BOX_LIFE = (300, 490, 700, 1030)
 BOX_KARSH = (230, 470, 770, 1010)

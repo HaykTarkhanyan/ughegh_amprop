@@ -11,11 +11,11 @@ done = [
   "Fixed in the drawings: the rearing horse's hooves no longer leave the plinth when its tail goes down, the snake added, David holds the sword level; three Spotify orders now hold the same ten songs; the stereo cards show the cube from each eye's own place; Sis left of Masis; the pens meet at their tips",
   "depth_two_eyes: the second pens try now ends before the beat does (before, the tips touched only after the picture had faded), with a 1 s pause after it",
   "The 'not a code' chip in horse_statue_legs matched an earlier word («կոդին»), 10 s off; it now comes on «բայց»",
+  "Karsh: the eight photographs downloaded from the pages in IMAGES.md into karsh_portrait/assets/ (git-ignored, the scene's default folder now), each compared with its caption; nothing else the five Shorts load is missing",
   "Armenian lint run on all five (0 errors), one wrong form fixed (դիմանկարիչի -> դիմանկարչի); planned timelines of the two three.js Shorts and episodes.json regenerated",
 ]
 pending = [
   "Vardan: the script says the code 'roughly works' for him although the statue's horse has no hoof down (Codex: it fits none of the three cases); Aik's call",
-  "Karsh: the eight photographs are not on this laptop (KARSH_ASSETS, IMAGES.md), so a render here shows grey cards, and nobody has checked the files against their captions",
   "The authors' open questions NK1-NK4, NS1-NS3, NH1-NH3 in the PLAN.md files",
   "No narration yet for any of the five",
   "tools/episodes.py writes episodes.json and then stops with exit 1 (37 episodes missing from its ORDER list, these five included), so review_queue.json has not been rebuilt since 27 Nov; not touched here",

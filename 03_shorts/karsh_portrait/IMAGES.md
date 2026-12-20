@@ -5,9 +5,11 @@ handle it myself, just get the best images there are". So the video now shows th
 Hayk's to check before publishing; most of these are under copyright (Karsh's photographs: Estate of Yousuf Karsh;
 Korda's photo: his estate).
 
-The image files are **not in git** (the repo is public). They are kept in
-`/mnt/project-files/ughegh_shorts_drafts/assets/karsh/` and the scene reads them from `$KARSH_ASSETS` (that folder by
-default). Each file is a screenshot of the image as the page below showed it, cropped to the picture.
+The image files are **not in git** (the repo is public). They are kept in `03_shorts/karsh_portrait/assets/`
+(git-ignored) on Aik's laptop, and the scene reads them from there (`$KARSH_ASSETS` overrides the folder). Downloaded on
+2026-12-20 from the pages below (the Commons files with `tools/fetch_commons.py get ... --width 1600`, the rest from the
+image files the pages load), scaled to at most 1400 px high, and each one compared with its caption. On karsh.org the
+first image of each page is used. They replace the cloud session's screenshots.
 
 | File | What | Where in the video | Source page |
 |---|---|---|---|

@@ -19,6 +19,8 @@ node_modules/
 03_shorts/bakeoff/remotion/src/data.json
 03_shorts/bakeoff/hyperframes/assets/
 03_shorts/*/build/
+# Karsh's, Korda's and Life's photographs: this repo is public (sources in karsh_portrait/IMAGES.md)
+03_shorts/karsh_portrait/assets/
 03_shorts/bakeoff/hyperframes/.hyperframes/
 03_shorts/bakeoff/hyperframes/renders/
 

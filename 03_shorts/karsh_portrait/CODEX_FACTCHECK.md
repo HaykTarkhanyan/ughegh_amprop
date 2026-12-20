@@ -8,7 +8,7 @@ gpt-6.1-sol, xhigh, live web search, neutral brief (problems only, no edits). It
 |---|---|---|---|
 | 1: Karsh aged 7 when the genocide began | high | born 23 Dec 1908 (karsh.org), so 6 in spring 1915 | fixed (`who`) |
 | 2: Churchill "came with the cigar in his mouth" | low | karsh.org and Art Canada Institute: "Churchill lit a fresh cigar" after Karsh asked | fixed (`cigar`) |
-| not verified: the eight photographs | - | the files are not in the repo and not on this laptop | open: check the photos before the final |
+| not verified: the eight photographs | - | each file compared with its caption and source page on 2026-12-20 (the Life cover itself reads "May 21, 1945") | done: all eight match; kept in `karsh_portrait/assets/`, git-ignored |
 | not verified: the date he reached Canada | - | the sources disagree (age 15 to 17) | script unchanged (age 15, no year); noted in FACTS.md |
 
 ## Codex's report
