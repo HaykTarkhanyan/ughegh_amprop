@@ -1,0 +1,50 @@
+[
+ {
+  "key": "hook",
+  "text": "Քո երկու աչքերը երկու տարբեր նկար են տեսնում։ Ստուգիր։ Մատդ պահիր դեմքիդ առաջ, փակիր մի աչքդ, հետո՝ մյուսը։ Մատը ցատկում է։",
+  "screen": "2 աչք = 2 նկար",
+  "pause_after": 2.0,
+  "visual": "Frame 0 (thumbnail): title '2 աչք = 2 նկար' (highlighter on '2 նկար'). three.js: a simple head seen from above, two eyes, a raised finger in front; two thin view cones (pink from the left eye, teal from the right) meet at the finger. On 'փակիր մի աչքդ' the left cone fades and a small inset shows the right eye's picture; on 'մյուսը' the cones swap and the finger in the inset jumps sideways. Pause: the swap repeats twice so the viewer can try it."
+ },
+ {
+  "key": "angle",
+  "text": "Աչքերդ իրարից մոտ 6 սանտիմետր հեռու են, և ամեն մեկն աշխարհին նայում է մի փոքր այլ տեղից։ Ձախ աչքի նկարում մատը մի տեղ է, աջինում՝ մի քիչ կողքի։",
+  "screen": "մոտ 6 սմ",
+  "screen_small": "Աչքերի միջև միջին հեռավորությունը՝ 6,2-6,4 սմ (ԱՄՆ բանակի չափումներ, 2012)",
+  "visual": "Camera swings from the top view to behind the head. A ruler line between the pupils labelled 'մոտ 6 սմ'. Two picture frames float above the head, the left eye's (pink edge) and the right eye's (teal edge); the same finger sits at different places in them."
+ },
+ {
+  "key": "brain",
+  "text": "Ուղեղը համեմատում է երկու նկարը և այդ տարբերությունից հաշվում, թե որքան հեռու է մատը։ Մոտ առարկայի վրա աչքերից եկող երկու գծերը մեծ անկյուն են կազմում, հեռուի վրա՝ փոքր։ Մատդ մոտեցրու քթիդ, և ցատկը կմեծանա։",
+  "screen": "մոտ = մեծ տարբերություն",
+  "visual": "Top view: the two sight lines run from the eyes to the finger and meet there; an arc between them carries the angle in degrees (geometry of the scene: 6.2 cm between the eyes). The two eye pictures slide together and overlap: the finger shows twice, with a gap ('տարբերություն'). On 'մոտեցրու' the finger comes toward the face: the angle grows and the gap grows."
+ },
+ {
+  "key": "stereo",
+  "text": "Այս հնարքը կարելի է խաբել։ Եթե ամեն աչքին ցույց տաս իր հարթ նկարը, ուղեղը դրանցից խորություն կհավաքի։ Այդպես են աշխատում եռաչափ կինոյի ակնոցներն ու վիրտուալ իրականության սաղավարտները։",
+  "screen_small": "Չարլզ Ուիթսթոն, ստերեոսկոպ, Լոնդոնի թագավորական ընկերություն, 1838",
+  "visual": "Two flat cards (a cube drawn slightly differently on each) slide in front of the eyes, one per eye, with a divider between them. Above them the cube 'pops out' as a 3D shape between the eyes and the cards. Label 'նկարազարդում'."
+ },
+ {
+  "key": "far",
+  "text": "Բայց հեռվում այս հնարքը թուլանում է։ Արարատին նայելիս երկու աչքի նկարները գրեթե նույնն են, և ուղեղն այլ նշաններ է օգտագործում՝ չափը, թե ինչն ինչի ետևից է երևում, և մշուշը։",
+  "screen": "հեռու = գրեթե նույն նկար",
+  "visual": "Camera rises behind the head. A two-peaked mountain far away; the two sight lines to it are almost parallel and the angle label reads about 0 degrees. Three tags pop as they are named: 'չափ', 'ծածկում', 'մշուշ', and the mountain gets hazier on 'մշուշը'."
+ },
+ {
+  "key": "one_eye",
+  "text": "Ուրեմն մի աչքով աշխարհը հա՞րթ է։ Ոչ։ Այդ նույն նշանները մի աչքով էլ են աշխատում, և սենյակը չի դառնում նկարի պես։ Երկրորդ աչքը ճշգրտություն է ավելացնում մոտիկում, այնտեղ, որտեղ ձեռքերդ են աշխատում։",
+  "visual": "Side view of the head with one eye closed; a mug and a book on a table in front keep their shading and overlap. On 'Երկրորդ' the second eye opens and a soft glow marks the near zone in front of the hands."
+ },
+ {
+  "key": "pens",
+  "text": "Ստուգիր։ Մի աչքդ փակիր և փորձիր արագ իրար հպել երկու գրչի ծայրերը։ Ավելի դժվար է, չէ՞։ Հիմա բաց արա երկու աչքդ էլ։",
+  "screen": "մի աչքով՝ վրիպում ես",
+  "visual": "Side view: two pens come toward each other in front of the face, one from each side, tips first. With one eye closed the right pen arrives a few cm in front of the left one and misses (a pink 'վրիպում' tag). On 'Հիմա' both eyes open, the pens come again and the tips touch (a small spark, teal 'դիպավ')."
+ },
+ {
+  "key": "takeaway",
+  "text": "Երկու աչքը երկու տեսանկյուն է, և ուղեղդ դրանցից ամեն պահի երրորդ չափումն է հավաքում՝ խորությունը։",
+  "visual": "Top view again: the two cones merge into one soft volume around the finger, and the word 'խորություն' rises out of the flat picture as 3D letters. Then the end card."
+ }
+]

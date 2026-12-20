@@ -1,0 +1,30 @@
+title = "Two three.js Shorts drafted in one PR: depth from two eyes and ears on a plane; three.js wired into the Remotion project; silent drafts until the voice exists"
+date = "2026-12-19"
+time = "23:00"
+session_id = []
+areas = ["03_shorts/depth_two_eyes", "03_shorts/plane_ears", "03_shorts/render/src/three", "03_shorts/tools/plan_timeline.py", "DECISIONS.md"]
+
+done = [
+  "Aik's ask: two Shorts (how two eyes give depth; why the ears block on a plane) and an experiment with three.js for the animations, both in one PR",
+  "Facts checked in the sources (FACTS.md in each folder): eye spacing 6.17 / 6.40 cm (2012 US Army survey), Wheatstone's stereoscope 1838, cabin pressure altitude at most 8,000 ft = 2,438 m (14 CFR 25.841), 787 and A350 near 6,000 ft, the eustachian tube as a one-way flutter valve (Westerman, Fine & Gilbert 1990), Mayo Clinic's tips",
+  "Scripts in Armenian (beats.hy.json): depth_two_eyes 7 beats, ~1:19 planned; plane_ears 8 beats, ~1:39 planned; both validated at stage script, PLAN.md filled by plan_script.py",
+  "three.js inside Remotion (DECISIONS #71): @remotion/three 4.0.547, three 0.187.0, @react-three/fiber 9.8.2, @types/three 0.187.0 (exact); ThreeShort.tsx + two scenes + kit3.tsx; compositions DepthTwoEyes and PlaneEars",
+  "tools/plan_timeline.py: a planned silent timeline so the picture can be built and rendered before the narration; 6 offline tests",
+  "Half-scale silent drafts rendered (out/drafts, gitignored), tsc and eslint clean",
+]
+pending = [
+  "Narration: Gemini TTS for both scripts (paid, needs Aik's key and yes), then build_timeline.py + sync_short.py",
+  "Armenian lint (lint_armenian.py --style) on both scripts: not available in this session",
+  "Aik's review of the scripts and of the three.js look against the Manim Shorts",
+  "episodes.json / review queue not regenerated (tools/episodes.py also rebuilds the review page)",
+]
+next = [
+  "Voice both, re-render, compare a three.js draft with a Manim Short of the same length",
+]
+files = [
+  "03_shorts/{depth_two_eyes,plane_ears}/{beats.hy.json,episode.json,FACTS.md,PLAN.md}",
+  "03_shorts/render/src/three/{ThreeShort,DepthTwoEyes,PlaneEars,kit3}.tsx, render/src/Root.tsx, render/src/data/{depth_two_eyes,plane_ears}.json",
+  "03_shorts/tools/plan_timeline.py, tests/test_plan_timeline.py, render/package.json + lock, READMEs, DECISIONS.md #71",
+]
+commits = ["this PR"]
+notes = "No paid spend: no TTS, no Gemini review. Done in a cloud session: Chrome for Testing 158.0.8127.2 from Google's CDN for rendering, --gl=swangle. Two existing tests need fontTools, which was not installed here (requirements.txt pins it)."

@@ -2,6 +2,30 @@
 
 Newest at the top.
 
+## 71. three.js Shorts render inside the Remotion project (@remotion/three), not as a separate pipeline
+
+- **Date / status:** 2026-12-19, active as an experiment (first two: `depth_two_eyes`, `plane_ears`; nothing published)
+- **Decision:** A Short whose picture is a three.js scene is a Remotion composition: `render/src/three/ThreeShort.tsx`
+  renders the scene with `@remotion/three`'s `ThreeCanvas` and keeps the captions (CaptionsV2), the end card, the
+  narration and the sound effects the other Shorts use. Every motion is a pure function of the frame and of the
+  timeline's beat and word times (no `useFrame`, no clocks). Before the voice exists, `tools/plan_timeline.py` writes a
+  planned timeline and the draft renders silent; `build_timeline.py` + `sync_short.py` replace it later.
+- **Why:** Hayk wanted to try three.js for the animations ("whatever makes most sense" for how). Inside Remotion the
+  3D scene gets frame-exact rendering, the same caption layout and end card, and the existing render commands and GCP
+  route for free. The Manim route (`manim/overlay.py`) draws its own captions in Manim, so it cannot host a WebGL scene.
+- **Alternatives rejected:** a standalone three.js page recorded with a screen capture (not frame-exact, no captions
+  or end card, a second pipeline); rendering three.js frames to PNG and playing them under ManimShort as `manim.mp4`
+  (works, but adds a step and loses live word cues in the scene); React Three Fiber's `useFrame` animation (tied to
+  wall-clock time, so frames would not be reproducible).
+- **Update 2026-12-20 (Hayk's visual review of PR 1):** the three.js Shorts share one layout in `kit3.tsx`: picture
+  in y 420-1280, captions lowered to y 1300 (Hayk: "the subtitles a bit lower"), key items left of x 940 for the
+  platforms' right-hand rail, sources in the channel's source card (`src_pill` look), not as bare grey text. The
+  lower captions apply to the three.js Shorts only for now; the Manim Shorts still use 1210.
+- **Costs:** four exact-pinned npm packages (`three`, `@react-three/fiber`, `@remotion/three`, `@types/three`); a render
+  needs WebGL (`--gl=angle` on a desktop, `--gl=swangle` without a GPU).
+- **What would change this:** the 3D look does not hold up against the Manim Shorts once voiced (back to Manim), or a
+  scene needs something WebGL in headless Chrome cannot do.
+
 ## 70. Claude also schedules Facebook and Instagram, through Meta Business Suite in Playwright; Hayk only gives the order and the times
 
 - **Date / status:** 2026-12-12, active (supersedes the last part of #69, "scheduled Facebook and Instagram posts stay with Hayk")

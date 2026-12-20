@@ -26,6 +26,7 @@ stays in `../bakeoff/remotion/` as a record.
 | `ZkBalls` | `src/zk/Balls.tsx` | 1920 x 1080 | The colour-blind friend: two balls, swap or not, 20 rounds, the halving bar |
 | `ZkLong` | `src/zk/Long.tsx` | 1920 x 1080 | The whole long video: all 13 beats on the narration's timeline (scenes from `Story.tsx`, `Waldo.tsx`, `Deck.tsx`, `Balls.tsx`), key moments tied to spoken words, centred captions, the narration |
 | `ZkShort` | `src/zk/Short.tsx` | 1080 x 1920 | The 5-beat Short, laid out for 9:16 (chat, two cards, Waldo at 0.7 with its overlays moved inward, the gossip answer with its two outcomes, the takeaway with the pointer to the long video under it), portrait captions |
+| `DepthTwoEyes`, `PlaneEars` | `src/three/ThreeShort.tsx` | 1080 x 1920 | The three.js Shorts (below): depth from two eyes, ears on a plane; silent drafts until the narration is recorded |
 | `Survivorship` | `src/series/Survivorship.tsx` | 1080 x 1920 | The survivorship-bias pilot, moved from the frozen bake-off on 2026-12-04 (fridges, Wald's bombers, the time sieve, Jobs and Gates, the karaoke lesson); its title waits for ARMENIAN_DECISIONS O13 |
 
 **Rebuilding after the narration changes** (from `03_shorts/`; `<short>` is `zero_knowledge` or
@@ -55,6 +56,34 @@ Manim Shorts all use `src/series/ManimShort.tsx` (registered by `manim/register.
 the paper look unless `src/data/manim_looks.json` (written by `manim/publish.py`) names another one for that Short,
 as for a scene drawn on the dark `chalk` background (2026-12-10). Optional props `look` and `video` try a look or a
 test picture (`public/bg_tests/`, git-ignored) without replacing `public/<short>/manim.mp4`.
+
+## three.js Shorts (`src/three/`, DECISIONS #71)
+
+An experiment, first used for `depth_two_eyes` and `plane_ears` (2026-12-19). The picture is a three.js scene drawn
+with `@remotion/three` (`ThreeCanvas`, with `three` 0.187.0, `@react-three/fiber` 9.8.2, `@types/three` 0.187.0, all
+exact) inside Remotion, so it keeps everything the Manim Shorts get from this project: CaptionsV2 on the word times,
+the subscribe end card, the narration, the sound effects, one render command.
+
+- `src/three/ThreeShort.tsx`: the generic composition (`DepthTwoEyes`, `PlaneEars` in `Root.tsx`). It draws each
+  beat's `screen` text as a title (shrunk to fit one line) and its `screen_small` in a source card (`SourceCard`, a port
+  of the channel's `brain_kit.src_pill`: white card, teal border, paper icon), then the scene, captions, end card,
+  audio.
+- Layout (`kit3.tsx`, Hayk's review 2026-12-20): title at y 190, source card at y 300, the picture in y 420-1280,
+  captions from y 1300 (lower than the channel's 1210; two lines end near y 1484). Key items stay left of x 940,
+  because the like / comment rail covers the right edge on Shorts, Reels and TikTok.
+- `src/three/DepthTwoEyes.tsx`, `src/three/PlaneEars.tsx`: the scenes. Every motion is a function of the frame and
+  of beat and word times from the timeline (`S.beat`, `S.at`), never of a clock (no `useFrame`), so any frame
+  renders alone and a new voice re-times the picture without edits.
+- `src/three/kit3.tsx`: camera keyframes (`camAt`, `CameraRig`), a rod between two points, lights, and `toScreen`
+  (where a 3D point lands on the page, for HTML labels that follow a part).
+- No voice yet: `python tools/plan_timeline.py <short>` (from `03_shorts/`) writes a planned timeline straight to
+  `src/data/<short>.json` (`"narrator": "planned"`, beat lengths from the plan_script estimate). The composition plays
+  no audio for it, so the draft renders silent. Once the narration exists, the usual `build_timeline.py` +
+  `sync_short.py` replace it; `validate_episode.py --stage render` fails on a planned timeline until then.
+- Render with WebGL: add `--gl=angle` on a desktop with a GPU, `--gl=swangle` on a machine without one (a cloud VM,
+  CI), e.g. `npx remotion render src/index.ts PlaneEars out/drafts/plane_ears/PlaneEars_v1_draft.mp4 --scale=0.5
+  --image-format=jpeg --crf=23 --x264-preset=veryfast --concurrency=4 --gl=angle`. A half-scale draft of the 82 s
+  Short took about 3 minutes with swangle in a cloud container (no GPU).
 
 ## Assets and licences
 

@@ -1,0 +1,50 @@
+[
+ {
+  "key": "hook",
+  "text": "Ինքնաթիռում ականջներդ փակվում են, թեև ոչինչ չի մտել դրանց մեջ։ Մեղավորն օդն է՝ քո գլխի ներսում։",
+  "screen": "ականջը փակվում է առանց խցանի",
+  "visual": "Frame 0 (thumbnail): title 'ականջը փակվում է' / 'առանց խցանի'. three.js: a plane tilting down for landing outside an oval window; inside, a passenger's head in profile holding their ear. A cutaway opens on the ear: canal, a pink drum, and a small air pocket behind it. On 'օդն է' the pocket glows."
+ },
+ {
+  "key": "pocket",
+  "text": "Թմբկաթաղանթի ետևում փոքրիկ խոռոչ կա՝ միջին ականջը։ Այն լի է օդով և դրսի հետ կապված է միայն մի նեղ խողովակով, որը գնում է դեպի կոկորդ։ Այդ խողովակը սովորաբար փակ է և բացվում է, երբ կուլ ես տալիս կամ հորանջում։",
+  "screen_small": "Խողովակը՝ Եվստախյան փող",
+  "visual": "Cutaway close-up: the ear canal (outside air dots), the drum as a thin pink membrane, the middle-ear pocket (air dots inside), and a thin teal tube running down to the throat. The tube opens for a moment when a swallow icon pulses, a few dots pass through, then it closes."
+ },
+ {
+  "key": "cabin",
+  "text": "Թռիչքի ժամանակ սրահի օդը նոսրանում է, ինչպես լեռներում։ Նոր ինքնաթիռներում՝ մոտավորապես Սևանի բարձրության չափ, մյուսներում՝ ավելի, մինչև 2400 մետր։",
+  "screen": "սրահում՝ մինչև 2400 մ",
+  "screen_small": "Կանոն՝ սրահի ճնշումը ոչ ցածր, քան 8000 ոտնաչափ (2438 մ) բարձրության վրա (ԱՄՆ, 14 CFR 25.841)",
+  "visual": "A side altitude scale: Zvartnots at 865 m, Sevan at 1900 m, a band from about 1800 to 2400 m labelled 'սրահ'. The plane climbs along the right edge to cruise far above; the cabin marker settles in the band. Air dots around the passenger spread out (thinner air). Label 'նկարազարդում' on the dots."
+ },
+ {
+  "key": "climb",
+  "text": "Երբ ինքնաթիռը բարձրանում է, դրսի օդը թուլանում է, իսկ միջին ականջի օդը մնում է նույնը ու թմբկաթաղանթը դուրս է հրում։ Նույն պատճառով է թռիչքի ժամանակ չիպսի փակ տոպրակն ուռչում։ Ավելորդ օդը հեշտությամբ դուրս է գալիս խողովակով, և ականջդ բացվում է։",
+  "screen": "բարձրանալիս՝ օդը հեշտ դուրս է գալիս",
+  "visual": "Cutaway: outside dots thin out, the inner pocket stays dense, the drum bulges outward (toward the canal). The tube flaps open by itself, a few dots leave toward the throat, the drum flattens. A small 'pop' ring. Under the ear, two pressure bars ('դրսում', 'ականջում') show the outside air dropping while the ear's stays; an arrow on the drum points outward. On 'չիպսի' a sealed snack bag puffs up beside them."
+ },
+ {
+  "key": "descent",
+  "text": "Վայրէջքի ժամանակ ամեն ինչ հակառակն է։ Դրսի օդը նորից խտանում է և թմբկաթաղանթը ներս է սեղմում։ Այդպես է ճմռթվում օդում փակած դատարկ շիշը։ Իսկ խողովակն աշխատում է փականի պես՝ օդը հեշտ դուրս է թողնում, բայց ներս՝ դժվարությամբ։ Դրա համար էլ ականջներն ավելի հաճախ ցավում են իջնելիս, քան բարձրանալիս։",
+  "screen": "իջնելիս՝ ներս դժվար է",
+  "screen_small": "Westerman, Fine, Gilbert, «Aerotitis», JAOA, 1990",
+  "visual": "Cutaway: outside dots crowd in, the drum bows inward (toward the pocket). The tube end is drawn as a flap valve: dots pressing from the throat side push it shut. A red tint grows on the drum. The pressure bars swap: outside rises, the ear stays low, the arrow points inward. On 'շիշը' an empty capped bottle crumples beside the bars."
+ },
+ {
+  "key": "early",
+  "text": "Իսկ եթե սպասե՞ս։ Որքան մեծանում է ճնշումների տարբերությունը, այնքան խողովակն ավելի ամուր է սեղմվում, և մի պահից կուլ տալն էլ չի օգնում։ Դրա համար օգնել պետք է վաղ՝ հենց իջնելու սկզբից։",
+  "visual": "A pressure-difference bar fills from left to right as the plane descends; the valve flap is drawn tighter and tighter. A swallow icon pulses at the start (the tube opens) and again near the end (nothing happens). A marker 'վաղ' at the start of the bar."
+ },
+ {
+  "key": "fix",
+  "text": "Կուլ տուր, հորանջիր, ծամոն ծամիր։ Կամ քիթդ բռնիր, բերանդ փակիր և զգույշ փչիր, մինչև ականջդ բացվի։ Իսկ փոքրիկներին վայրէջքի ժամանակ շիշ կամ ծծակ տվեք։",
+  "screen": "կուլ տուր, հորանջիր, ծամիր",
+  "visual": "Each tip as a small icon that pulses with its word (swallow, yawn, chewing gum, pinched nose). With each one the tube opens, dots flow back into the pocket and the drum flattens."
+ },
+ {
+  "key": "takeaway",
+  "text": "Նույնը կարող ես զգալ նաև առանց ինքնաթիռի՝ Երևանից Սևան գնալիս դու մոտ 900 մետր ես բարձրանում։ Քո գլխում փոքրիկ ճնշաչափ կա, և այն քեզ հիշեցնում է, որ օդն էլ կշիռ ունի։",
+  "visual": "A small road climbing from a dot 'Երևան' to a blue lake shape 'Սևան' on the altitude scale; the passenger's ear cutaway rides along and the drum bulges slightly. Then the end card."
+ }
+]
