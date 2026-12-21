@@ -1,0 +1,63 @@
+[
+  {
+    "key": "hook",
+    "text": "Երգը վերջացել է, իսկ գլխումդ դեռ հնչում է։ Նույն կտորը՝ նորից ու նորից։ Ինչո՞ւ է այդպես լինում։",
+    "screen": "Ինչո՞ւ է երգը · գլխումդ պտտվում",
+    "visual": "Frame 0: the title on two lines over the brain mascot with headphones; the music player beside it is stopped (a struck-out speaker), yet a thought bubble above the brain holds a teal loop of notes that keeps circling. On «վերջացել» the player's last bar runs out; on «նորից» the loop spins once more."
+  },
+  {
+    "key": "name",
+    "text": "Գիտնականներն այն անվանում են ակամա երաժշտական պատկերացում, իսկ ավելի հայտնի անունը «ականջի որդ» է։ Ֆինլանդիայում 12 հազարից ավելի մարդու հարցրել են, ու մոտ 10-ից 9-ն ասել է, որ սա իր հետ պատահում է գոնե շաբաթը մեկ անգամ։",
+    "screen": "ակամա երաժշտական պատկերացում · earworm · 89,2% · մոտ 10-ից 9",
+    "screen_small": "Liikkanen, 2012 · 12 519 հարցվող, Ֆինլանդիա",
+    "visual": "The term on a card, then the folk name with a small drawn worm that wears headphones (the earworm). Then a crowd of 10 pictograms: 9 get the teal loop over their heads one by one. Card: 89,2%, «մոտ 10-ից 9», with 12 519 respondents and 'at least weekly'."
+  },
+  {
+    "key": "gap",
+    "text": "Ուղեղը կարող է երգ նվագել առանց ձայնի։ Մի հետազոտության մեջ ծանոթ ու անծանոթ երգերի մեջ մի քանի վայրկյան լռություն էին թողել։ Ծանոթ երգերի լռության ժամանակ մարդիկ ասում էին, որ շարունակությունը լսում են, ու ուղեղի լսողական կեղևն ավելի ակտիվ էր։ Անծանոթների դեպքում ոչինչ չէին լսում։",
+    "screen": "ծանոթ · անծանոթ · լռություն",
+    "screen_small": "Kraemer et al., Nature, 2005",
+    "visual": "Two song strips (teal sound bars) scroll left under a playhead: one with a heart (familiar), one with a question mark (unfamiliar). Each has a 2-5 s gap with no bars. In the familiar strip, dashed teal bars appear inside the gap (heard in the head) and a schematic side view of the brain lights its auditory area; in the unfamiliar strip the gap stays empty and the area stays dim. Tag «սխեմա» on the brain."
+  },
+  {
+    "key": "chorus",
+    "text": "Ականջի որդը սովորաբար ամբողջ երգը չէ, այլ մի կարճ կտոր, ամենից հաճախ՝ կրկներգը։ Կրկներգը երգի մեջ մի քանի անգամ է հնչում, ու հիշողությունն այն ամենից լավ գիտի։ Կտորը վերջանում է, ու ուղեղը նորից սկզբից է սկսում։",
+    "screen": "կրկներգ",
+    "screen_small": "Williamson et al., 2014 · Liikkanen & Jakubowski, 2020",
+    "visual": "A song as a row of blocks: verse, chorus, verse, chorus, bridge, chorus (choruses teal, the rest grey). The three choruses lift and stack into one thicker block (heard three times), then the block bends into a circle: the loop. A dot runs round it; at the end it jumps back to the start."
+  },
+  {
+    "key": "trigger",
+    "text": "Իսկ ի՞նչն է այն միացնում։ Ամենից հաճախ՝ երգը վերջերս կամ շատ անգամ լսելը։ Երբեմն էլ մի բառ, մարդ կամ վայր հիշեցնում է երգը, ու այն ինքն իրեն միանում է։",
+    "screen": "վերջերս լսած · բառ · մարդ · վայր",
+    "screen_small": "Williamson et al., 2012",
+    "visual": "Memory as a shelf of song cards. The card heard recently and many times sits in front with a play count; it slides into the loop. Then three cues light up one by one (a speech bubble with a word, a face, a house), each with a thin line to a card on the shelf, and that card starts playing by itself."
+  },
+  {
+    "key": "sticky",
+    "text": "Որոշ երգեր ավելի հաճախ են կպչում։ Մի հետազոտության մեջ 3000 մարդ նշել է իր ականջի որդերը։ Այդ երգերն ավելի արագ էին, մեղեդին ընդհանուր առմամբ ծանոթ ձև ուներ, օրինակ՝ նախ բարձրանում էր, հետո իջնում, բայց ներսում անսովոր թռիչքներ կամ կրկնվող նոտաներ կային։",
+    "screen": "ավելի արագ · ծանոթ ձև · անսովոր թռիչք",
+    "screen_small": "Jakubowski et al., 2017 · 3000 մարդ",
+    "visual": "A melody as dots on a pitch grid (an invented tune, not a real song). A metronome ticks faster. A smooth arch traces the overall shape (up, then down). Inside it one sudden leap and a run of repeated notes are marked with the yellow highlighter. Tag «հորինված մեղեդի»."
+  },
+  {
+    "key": "gum",
+    "text": "Իսկ ինչպե՞ս ազատվել։ Մի հետազոտության մեջ մաստակ ծամելիս երգը գլխում ավելի քիչ էր հայտնվում, իսկ մատներով թխկթխկացնելը չէր օգնում։ Կարծես ներքին երգը օգտվում է այն նույն համակարգից, որը պլանավորում է բերանի շարժումները, իսկ ծամելն այն զբաղեցնում է։",
+    "screen": "մաստակ · մատներով թխկթխկոց",
+    "screen_small": "Beaman et al., 2015",
+    "visual": "Two panels: a chewing mouth and a tapping hand, each with a loop of notes above. In the gum panel the loop thins (fewer notes come round); in the tapping panel it keeps going. Then the brain with a small 'mouth planner' gear that the inner song and chewing both need: chewing takes it, the loop stalls. No percentages (the study gives none to show)."
+  },
+  {
+    "key": "task",
+    "text": "Օգնում է նաև կլանող, բայց ոչ շատ դժվար զբաղմունքը։ Չափից դժվար սուդոկուն, ընդհակառակը, ավելի շատ ականջի որդ էր առաջացնում։",
+    "screen": "կլանող · չափից դժվար",
+    "screen_small": "Hyman et al., 2013",
+    "visual": "A difficulty slider under a small sudoku grid: easy, medium, too hard. The loop above shrinks at medium and grows again at too hard. Tag «սխեմա»."
+  },
+  {
+    "key": "takeaway",
+    "text": "Ուղեղդ երգ նվագել գիտի առանց ձայնի։ Ուղղակի երբեմն մոռանում է կանգնեցնել։",
+    "screen": "Ուղեղը նվագում է առանց ձայնի · ու մոռանում է կանգնեցնել",
+    "visual": "Back to the brain with the loop; the takeaway on two lines. A stop button appears next to the loop and the brain shrugs; then the end card and the fade back to frame 0 for the loop."
+  }
+]

@@ -1,0 +1,34 @@
+title = "Earworm Short: script, sources and a silent all-Manim draft"
+date = "2026-12-21"
+time = "07:25"
+areas = ["03_shorts/earworm/", "03_shorts/manim/scenes/"]
+
+done = [
+  "Wrote the Armenian script (9 beats, about 2 min) in 03_shorts/earworm/beats.hy.json with a storyboard per beat",
+  "Checked every claim against the papers or their abstracts and listed them in FACTS.md (E1-E9) with what was left out on purpose",
+  "Wrote PLAN.md: idea, picture notes, choices made without Hayk, open questions NE1-NE4",
+  "Drew the scene 03_shorts/manim/scenes/earworm.py (all 9 beats; picture kept inside x 70-930, centred on x 505; src_pill sources; captions 60 px lower via overlay.CAP_TOP = 1270 in this scene only)",
+  "Reviewed beat sheets and full-size frames twice: moved overlapping labels (worm and name, melody labels), enlarged small labels, darkened teal words, cut sound cues from 28 to 13",
+  "Rendered a silent 30 fps draft with a planned timeline (no TTS key): Earworm_v1_draft.mp4 in the project's ughegh_shorts_drafts folder",
+]
+
+pending = [
+  "Voice: TTS or Hayk's own (NE3); after that, rebuild the timeline from the real narration and re-check cue timing",
+  "Hayk's calls on NE1 (local anchor), NE2 (keep «ականջի որդ»), NE4 (length; the trigger beat is the easiest cut)",
+]
+
+next = [
+  "When the narration exists: tools/plan_timeline.py or the real timeline step, then a new preview",
+]
+
+files = [
+  "03_shorts/earworm/beats.hy.json",
+  "03_shorts/earworm/episode.json",
+  "03_shorts/earworm/FACTS.md",
+  "03_shorts/earworm/PLAN.md",
+  "03_shorts/manim/scenes/earworm.py",
+]
+
+commits = []
+
+notes = "build/ (planned timeline.json and a silent narration.wav) is local and gitignored. The planned timeline came from a local copy of PR 1's tools/plan_timeline.py, which is not on main yet."
