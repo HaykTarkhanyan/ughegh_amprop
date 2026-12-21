@@ -1,0 +1,23 @@
+title = "Tickle self Short (W6): script, facts and an all-Manim silent draft (v1) on its own branch, PR open"
+date = "2026-12-21"
+time = "07:45"
+areas = ["03_shorts/tickle_self", "03_shorts/manim/scenes/tickle_self.py"]
+
+done = [
+  "New Short tickle_self from plan_board W6 ('Why you cannot tickle yourself'), as Hayk asked on 2026-12-20; hook reworded to 'almost does not work' (TOPIC_PLAN.md)",
+  "FACTS.md checked against the papers: Blakemore, Wolpert & Frith 1998 (Nature Neuroscience), Blakemore, Frith & Wolpert 1999 (J Cogn Neurosci: delays 100/200/300 ms, tilts 30/60/90 degrees, 2 of 16 noticed the delay), the 2000 NeuroReport review, Shergill et al. 2003 (Science: about 38% per turn)",
+  "8-beat Armenian script (~2:18 speech): prediction, a friend's touch and the scan, the robot study with delay and tilt, the fights extension, takeaway",
+  "All-Manim scene: one diagram (brain mascot, prediction card, tickle gauge) carried from the explanation into the robot apparatus; a running two-line trace shows the delay; a tilting foam path; 16 heads with 2 ringed; escalating bars",
+  "Hayk's layout asks: picture inside x 70-930 (centre line x 505), sources as src_pill, captions 60 px lower in this scene only (overlay.CAP_TOP = 1270)",
+  "Silent draft v1 (no Gemini key): timeline planned locally with PR 1's plan_timeline logic and a silent narration track; three frame review rounds, contrast check (pink small words darkened), 14 sound cues",
+]
+pending = [
+  "Narration: Gemini TTS or Hayk's own voice, then a real timeline and a re-render",
+  "NT1-NT4 in PLAN.md (fights beat length, closing line, voice, Armenian lint not run)",
+]
+next = ["Hayk reviews TickleSelf_v1_draft.mp4 (in the project's ughegh_shorts_drafts folder) and the PR"]
+files = [
+  "03_shorts/tickle_self/{beats.hy.json,episode.json,FACTS.md,PLAN.md}",
+  "03_shorts/manim/scenes/tickle_self.py",
+]
+notes = "No paid spend. Work paused on 2026-12-20 at the daily Duet credit limit and resumed after the reset. Nothing in PRs 1-4 was touched. The local timeline builder is not committed: tools/plan_timeline.py arrives with PR 1."
