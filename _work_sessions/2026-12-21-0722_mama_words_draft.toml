@@ -1,0 +1,24 @@
+title = "mama_words: new Short on why «մամա» sounds alike in unrelated languages, silent Manim draft v1"
+date = "2026-12-21"
+time = "07:22"
+session_id = []
+areas = ["03_shorts/mama_words", "03_shorts/manim/scenes/mama_words.py"]
+
+done = [
+  "Facts checked at their sources and written to mama_words/FACTS.md: Jakobson 1960 (1072 terms, 55% vs 15%, the nasal murmur), Murdock 1959, the Georgian mama/deda swap (TSU), մայր/հայր from mātér/pətér (Martirosyan 2014, UT IE Lexicon), babbling at about 7 months (Oller et al. 1997)",
+  "Armenian script in 10 beats (beats.hy.json), PLAN.md with choices and open questions MW1-MW5",
+  "All-Manim scene: a baby's face whose mouth opens and closes, nose air for «մ», a puff for «պ», drawn parents, Murdock's bars, the Georgian swap, pater/mater cards with the p turning pink next to հ; picture inside x 70-930, sources in src_pill, captions at CAP_TOP 1270 in this scene only",
+  "Silent planned timeline (no voice key), two review rounds at 15 fps, 30 fps preview, contrast check (flags are the highlighter edges and cheeks only); draft copied to the project's drafts folder",
+]
+pending = [
+  "MW1-MW5 in PLAN.md (nursing hypothesis, Armenian մամա origin, lint, voice, length)",
+  "Armenian style lint did not run here",
+  "Voice, then a real timeline and a re-render",
+]
+next = ["Hayk's review of MamaWords_v1_draft.mp4"]
+files = [
+  "03_shorts/mama_words/{beats.hy.json,episode.json,FACTS.md,PLAN.md}",
+  "03_shorts/manim/scenes/mama_words.py",
+]
+commits = ["this log"]
+notes = "No paid spend. libpango1.0-dev and the manim uv.lock environment were installed on the cloud machine for the render (Hayk's yes to the same setup on 2026-12-20). The work paused on 2026-12-20 at the daily credit limit and resumed on 2026-12-21."

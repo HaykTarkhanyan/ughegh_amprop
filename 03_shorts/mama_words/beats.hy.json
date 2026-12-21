@@ -1,0 +1,69 @@
+[
+  {
+    "key": "hook",
+    "text": "Սուահիլիում, չինարենում ու ռուսերենում մայրիկին ասում են «մամա»։ Բայց այս երեք լեզուներն իրար ազգական չեն։ Ինչպե՞ս է նույն բառը հայտնվել երեքում էլ։",
+    "screen": "Ինչո՞ւ է «մամա»-ն ամենուր նույնը",
+    "visual": "Frame 0: the title over three speech bubbles, each «մամա» with its language under it (սուահիլի, չինարեն, ռուսերեն), a mother figure in the middle. «ազգական չեն»: dashed lines between the bubbles get pink crosses. «հայտնվել»: a big pink question mark pops."
+  },
+  {
+    "key": "mouth",
+    "text": "Պատասխանը բառարաններում չէ, այլ երեխայի բերանում։ Ամենահեշտ շարժումը, որ կարող է անել բերանը, ծնոտը բացել ու փակելն է։",
+    "screen": "Ամենահեշտ շարժումը՝ բացել ու փակել",
+    "visual": "The bubbles fly out; a big front-view baby face slides in. «ծնոտը»: the jaw drops and closes in a steady rhythm, a small up-down arrow beside the chin."
+  },
+  {
+    "key": "sounds",
+    "text": "Փորձիր։ Փակիր շուրթերը ու օդը բաց թող քթով՝ կլսվի «մ»։ Հիմա բացիր բերանը՝ «ա»։ Միասին՝ «մա»։ Նույն շարժումն առանց քթի տալիս է «պա» կամ «բա»։",
+    "screen": "մ + ա = մա · պ + ա = պա",
+    "visual": "Push-in on the mouth. «շուրթերը»: lips close; «քթով»: teal air waves leave the nose, letter «մ» pops on the left. «բացիր»: mouth opens, «ա» pops. «Միասին»: the two letters slide together into «մա». «առանց քթի»: the nose waves stop, a puff leaves the lips and «պա», «բա» appear.",
+    "pause_after": 1.0
+  },
+  {
+    "key": "babble",
+    "text": "Մոտ 7 ամսականում երեխաները սկսում են նույն վանկը կրկնել՝ «բաբա», «մամա», «դադա»։ Դա թոթովանք է՝ երեխան դեռ ոչինչ նկատի չունի, պարզապես փորձարկում է բերանը։",
+    "screen": "Մոտ 7 ամսական՝ թոթովանք",
+    "screen_small": "Oller et al., 1997",
+    "visual": "Zoom out to the whole baby; a chip «մոտ 7 ամսական». Bubbles «բա-բա», «մա-մա», «դա-դա» pop one after another in rhythm with the jaw. «ոչինչ նկատի չունի»: the bubbles hold no arrows to anyone, a small grey question mark."
+  },
+  {
+    "key": "parents",
+    "text": "Իսկ իմաստը տալիս են մեծերը։ Երեխան ասում է «մամա», մայրիկը որոշում է, որ իրեն է կանչում, ու սկսում է կրկնել այդ բառը։ Այդպես պատահական վանկը դառնում է բառ։",
+    "screen": "Իմաստը տալիս են մեծերը",
+    "screen_small": "Roman Jakobson, 1960",
+    "visual": "A mother walks in on the right. The «մա-մա» bubble grows; «որոշում է»: an arrow from the bubble to the mother, a heart pops. «կրկնել»: her own bubble «մամա» echoes back. «բառ»: the baby's bubble turns from a dashed outline into a solid card with «մամա» = մայրիկ."
+  },
+  {
+    "key": "nasal",
+    "text": "Բայց ինչո՞ւ է «մ»-ն ավելի հաճախ բաժին հասնում մայրիկին։ Լեզվաբան Ռոման Յակոբսոնը ենթադրել է՝ կաթ ծծելիս երեխան բերանը չի կարող բացել ու քթով մեղմ «մմմ» է անում։ Ըստ նրա՝ այդ ձայնը հետո դառնում է մայրիկին կանչելու ձև։",
+    "screen": "Վարկած՝ կաթ ծծելիս «մմմ»",
+    "screen_small": "Roman Jakobson, Why Mama and Papa?, 1960",
+    "visual": "Tag «վարկած». The baby with closed lips and a bottle; «քթով»: teal waves from the nose with «մմմ...» in them. «դառնում է»: the «մմմ» morphs into «մամա» and travels to the mother."
+  },
+  {
+    "key": "count",
+    "text": "Թվերն էլ են դա ցույց տալիս։ Մարդաբան Ջորջ Մերդոքն աշխարհի տարբեր ժողովուրդներից հավաքել է մայր և հայր նշանակող 1072 բառ։ Մայր նշանակող բառերի 55%-ում կա «մ» կամ «ն» տիպի ձայն, իսկ հայր նշանակողների միայն 15%-ում։ Հայրերին ավելի հաճախ բաժին են հասնում «պ»-ն ու «տ»-ն։",
+    "screen": "Մայր՝ 55% · Հայր՝ 15%",
+    "screen_small": "George Murdock, 1959; ըստ Roman Jakobson, 1960",
+    "visual": "A stack of word cards splits in two piles: «531 մայր» and «541 հայր» (calculation 531 + 541 = 1072). Two bars grow: mother 55% (teal, label «մ, ն»), father 15%. «պ»-ն ու «տ»-ն: chips «պ», «տ» drop on the father side."
+  },
+  {
+    "key": "georgia",
+    "text": "Բայց ամենահետաքրքիրը մեր հարևանների մոտ է։ Վրացերենում «մամա» նշանակում է հայրիկ, իսկ մայրիկը «դեդա» է։ Երեխաներն ամենուր նույն վանկերն են կրկնում, բայց թե որ ծնողին որն է բաժին հասնում, որոշում են մեծերը։",
+    "screen": "Վրացերեն՝ մամա = հայրիկ, դեդա = մայրիկ",
+    "screen_small": "Salome Omiadze, 2022 (TSU)",
+    "visual": "A mother and a father side by side, the «մամա» label on the mother. Title «Վրացերեն». «հայրիկ»: the label slides over to the father (pink path, swish); «դեդա»: a new label drops on the mother. «որոշում են մեծերը»: both labels flash."
+  },
+  {
+    "key": "armenian",
+    "text": "Իսկ մեր «մայր»-ն ու «հայր»-ը թոթովանքից չեն։ Դրանք հազարամյակների ժառանգություն են՝ լատիներեն «մատեր»-ի ու «պատեր»-ի ազգականները։ Նույն հին արմատից լատիներենում մնացել է «պատեր», իսկ հայերենում «պ»-ն դարձել է «հ»՝ «հայր»։",
+    "screen": "pater ու հայր, mater ու մայր",
+    "screen_small": "Hrach Martirosyan, 2014; UT Indo-European Lexicon",
+    "visual": "Two columns: Latin «pater», «mater» on top, Armenian «հայր», «մայր» below, joined by a small family-tree line from a root above. «պ»-ն դարձել է «հ»: the p turns pink and morphs into հ, the middle t fades out; «հայր» settles."
+  },
+  {
+    "key": "close",
+    "text": "Նման բառերը միշտ չէ, որ ազգականներ են։ «Մամա»-ն շատ լեզուներում ծնվել է առանձին՝ երեխայի բերանից, իսկ «մայր»-ը մենք ժառանգել ենք նախնիներից։",
+    "screen": "«Մամա»՝ բերանից, «մայր»՝ նախնիներից",
+    "visual": "Two cards side by side: left the baby's mouth with «մամա», right a small family tree with «մայր». Closing line under them. Then the end card, and a fade back to frame 0."
+  }
+]
