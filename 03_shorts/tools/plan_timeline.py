@@ -11,13 +11,19 @@ draft renders silent. Once the voice exists, tools/build_timeline.py and render/
 the real timeline; nothing else changes. The words keep their times relative to their beat, so scenes keyed on beat
 and word times (S.beat, S.at) move with the real voice without edits.
 
+--manim writes it where a Manim scene reads it instead: <short>/build/timeline.json plus a silent build/narration.wav
+of the same length, so new_scene.py, a preview and manim/publish.py work before the voice exists (the four silent
+drafts of 2026-12-21 each needed a workaround for this). build_timeline.py overwrites both.
+
 Usage (from 03_shorts/):  python tools/plan_timeline.py depth_two_eyes
+                          python tools/plan_timeline.py tickle_self --manim
 Runtime: under 1 s. No network, no paid calls. Needs Pillow (caption widths, as build_timeline.py).
 """
 import argparse
 import json
 import logging
 import sys
+import wave
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -63,22 +69,36 @@ def plan(short: Path) -> dict:
     return tl
 
 
+def write_silence(path: Path, seconds: float, rate: int = 24000) -> None:
+    """A silent 16-bit mono WAV, the format of the real narration."""
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(bytes(2 * round(seconds * rate)))
+
+
 def main():
     setup_logging("plan_timeline")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("short", help="folder of the short, e.g. depth_two_eyes")
+    ap.add_argument("--manim", action="store_true", help="for a Manim scene: write <short>/build/ with a silent narration")
     args = ap.parse_args()
     short = SHORTS / args.short
     tl = plan(short)
-    out = SHORTS / "render" / "src" / "data" / f"{args.short}.json"
+    out = short / "build" / "timeline.json" if args.manim else SHORTS / "render" / "src" / "data" / f"{args.short}.json"
     real = out.exists() and json.loads(out.read_text(encoding="utf-8")).get("narrator") != "planned"
     if real:
         raise SystemExit(f"{out} holds a voiced timeline; delete it first if you really want a planned one")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if args.manim:
+        tl["audio"] = "narration.wav"
+        write_silence(out.parent / "narration.wav", tl["duration"])
     out.write_text(json.dumps(tl, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     for s in tl["warnings"]["short_pages"]:
         log.warning("caption page on screen only %.2f s: %s «%s»", s["shown_s"], s["beat"], s["text"])
-    log.info("%s: %d beats, %.1f s planned, %d caption pages, written to %s (no audio; replace with build_timeline.py "
-             "+ sync_short.py once the voice exists)", args.short, len(tl["beats"]), tl["duration"],
+    log.info("%s: %d beats, %.1f s planned, %d caption pages, written to %s (silent; replace with build_timeline.py "
+             "once the voice exists)", args.short, len(tl["beats"]), tl["duration"],
              sum(len(b["pages"]) for b in tl["beats"]), out.relative_to(SHORTS))
 
 

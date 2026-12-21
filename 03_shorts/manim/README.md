@@ -15,6 +15,7 @@ for Remotion (for a side-by-side comparison); `SHORTS_ALL_MANIM=1` adds the over
 |------|------|
 | `paper.py` | shared: the paper look's colours, the 1080x1920 frame in Remotion pixel coordinates (`P(x, y)`), text (`label`, `title`), cards, dots, icons, a clock, the timeline, the `ShortScene` base class, the background preset (`SHORTS_BG`) and `sheet()` |
 | `backgrounds.py` | the background presets (the paper under the drawings): flat cream (default), paper texture, dots, grid, school notebook, lined, watercolour wash, kraft, cool, mint, warm and parchment (#F8EAD3), two soft gradients (dusk, sky), six creative ones (doodles, confetti, halftone, sunburst, scrapbook, blobs) and a dark chalkboard (chalk, a test); `uv run python backgrounds.py --out <folder>` writes each as a PNG |
+| `layout.py` | the one layout of new Shorts (DECISIONS #73): centre line, the picture's margins, where the source card and the captions sit; used by a scene with `HOUSE_LAYOUT = True` |
 | `brain_kit.py` | shared drawings and moves used by most scenes since the Idiot Brain Shorts: `lab`, `src_line`, `chip`, `tag`, `hilite`, `two_lines`, `para` (wrapped paragraph), bubbles, `play_pill`, `Rig`, `Scroller`, and `KitScene` (caption-band guard, `cut` / `soft_cut` through paper, `drop`, `count_to`) |
 | `overlay.py` | all-Manim Shorts: the captions (CaptionsV2, marker style), the subscribe end card with the mascot, and the sound mix (narration, cues, the end card's six sounds), in the paper and chalk looks; `tests/test_manim_tools.py` checks its numbers against the Remotion files |
 | `characters.py` | jointed cartoon `Person`, `Head` and the brain mascot `Brain`, with poses, faces and idle motion |
@@ -23,6 +24,7 @@ for Remotion (for a side-by-side comparison); `SHORTS_ALL_MANIM=1` adds the over
 | `scenes/<short>.py` | one scene per Short (22 so far); `scenes/noise_cancelling.py` and `scenes/kids_tv.py` are the newest references |
 | `new_scene.py` | starts `scenes/<short>.py` from the script: words on screen, class, one method per beat with its text, storyboard and words; renders at once as a timed storyboard animatic |
 | `beat_sheet.py` | frame sheets of a render laid out by beat (caption band outlined) plus the frozen stretches per beat |
+| `house_check.py` | what Aik keeps finding in reviews, checked before the review: long pauses, grey source text, too many sound cues, late cues, drawings under the platforms' buttons or running into the captions, the margins |
 | `register.py` | adds a Manim Short's three lines to `render/src/Root.tsx` and `series/ManimShort.tsx` (idempotent) |
 | `publish.py` | checks a render's size and length, copies it to `render/public/<short>/manim.mp4`, hands over the sound cues |
 | `lock.py` | runs a command under the one render lock (and on the render box while `.rbox` exists) |
@@ -37,7 +39,8 @@ for Remotion (for a side-by-side comparison); `SHORTS_ALL_MANIM=1` adds the over
 
 ## Loop
 
-From this folder, one render at a time (one core, up to ~1.5 GB RAM):
+`python tools/make_short.py <short>` (from `03_shorts/`) runs steps 1-3 for an all-Manim scene. By hand, from this folder, one
+render at a time (one core, up to ~1.5 GB RAM):
 
 1. Voice and timeline as for any Short (`03_shorts/README.md` steps 2-3), then `python render/sync_short.py <short>`.
    Start the scene with `uv run python new_scene.py <short> [--bg <preset>]` and register the composition with
@@ -84,5 +87,5 @@ Compare them on real frames: `python non_essential/bg_options.py --scene <short>
   Glazz (`title()`) has no `՝ ։ « » % ? ՞ ՛ ՜ – ; ( ) !`; `title()` refuses them.
 - `set_opacity(1)` on a mobject with no fill (a `SurroundingRectangle`) fills it; dim such outlines with
   `set_stroke(opacity=...)`.
-- Keep the caption band free: nothing between y 1190 and 1420 (Remotion px); drawings live in y 170-1180.
+- Keep the caption band free: drawings live in y 170-1180 (Remotion px), captions start at 1270 (`HOUSE_LAYOUT`; 1210 in older scenes).
 - Caching stays off (`--disable_caching`), as in the course repo's measurement: it slows a cold render and misses.

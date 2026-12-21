@@ -69,20 +69,33 @@ def loudness(path: Path) -> tuple[float, float]:
     return float(i[-1]), float(tp[-1])
 
 
+DRAFT = re.compile(r"(?P<id>[A-Za-z0-9]+)_v(?P<n>\d+)(?:_[a-z0-9_]+)?_draft\.mp4")  # MamaWords_v2_voiced_draft.mp4 too
+
+
+def draft_id(short: str, names: list[str]) -> str:
+    """The id in a Short's file names: the one its drafts already use (decoy_popcorn -> Decoy), else CamelCase."""
+    ids = {m["id"] for n in names if (m := DRAFT.fullmatch(n))}
+    if len(ids) > 1:
+        raise SystemExit(f"{short} has drafts under several ids {sorted(ids)}: pass --id")
+    return ids.pop() if ids else "".join(p.capitalize() for p in short.split("_"))
+
+
+def next_version(comp: str, names: list[str]) -> int:
+    return max((int(m["n"]) for n in names if (m := DRAFT.fullmatch(n)) and m["id"] == comp), default=0) + 1
+
+
 def publish_whole(short: str, src: Path, preview: bool, comp: str | None = None) -> None:
-    """An all-Manim render is the Short itself: the next review draft, or the final. comp: the file names' id (default
-    the short in CamelCase; a Short with Remotion drafts keeps their id, e.g. decoy_popcorn -> Decoy, so the versions
-    go on counting)."""
+    """An all-Manim render is the Short itself: the next review draft, or the final. comp: the file names' id
+    (default: draft_id)."""
     if not has_audio(src):
         raise SystemExit(f"{src.name} has no sound: an all-Manim Short needs its mix (render without SHORTS_AUDIO=0)")
-    comp = comp or "".join(p.capitalize() for p in short.split("_"))
     out = SHORTS / "render" / "out"
+    folder = out / "drafts" / short
+    folder.mkdir(parents=True, exist_ok=True)
+    names = [f.name for f in folder.glob("*.mp4")]
+    comp = comp or draft_id(short, names)
     if preview:
-        folder = out / "drafts" / short
-        folder.mkdir(parents=True, exist_ok=True)
-        done = [int(m.group(1)) for f in folder.glob(f"{comp}_v*_draft.mp4")
-                if (m := re.fullmatch(rf"{comp}_v(\d+)_draft\.mp4", f.name))]
-        dst = folder / f"{comp}_v{max(done, default=0) + 1}_draft.mp4"
+        dst = folder / f"{comp}_v{next_version(comp, names)}_draft.mp4"
     else:
         lufs, tp = loudness(src)
         log.info("sound of %s: %.1f LUFS integrated, true peak %.1f dBTP", src.name, lufs, tp)
@@ -127,7 +140,7 @@ def main():
     ap.add_argument("short")
     ap.add_argument("--preview", action="store_true", help="publish the 540x960 preview instead of the final")
     ap.add_argument("--cues", action="store_true", help="only hand over the sound cues, no video")
-    ap.add_argument("--id", help="all-Manim: the draft and final file names' id (default: the short in CamelCase)")
+    ap.add_argument("--id", help="all-Manim: the draft and final file names' id (default: the one its drafts use, else CamelCase)")
     args = ap.parse_args()
     cue_file = SHORTS / args.short / "build" / "manim_sfx.json"
     whole = cue_file.exists() and json.loads(cue_file.read_text(encoding="utf-8")).get("all_manim", False)

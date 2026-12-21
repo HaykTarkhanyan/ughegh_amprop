@@ -18,13 +18,15 @@ scaffold renders as a timed animatic and the beats are replaced one by one. Hayk
   `T.end(k)`, `T.speech_end(k)`, `T.end_card` (0.6 s after the last word), `T.total` (end of the composition). A prefix
   that is not in the beat raises: pick a word that is. The render log lists late cues (`late by ...`): aim for none
   over 0.15 s; when one appears, shorten or merge the animations before it.
-- The captions (y 1210-1394), the subscribe end card (mascot from the bottom, a like-tap near x 985, y 1140 in the last
+- The captions (y 1270-1454, in older scenes 1210-1394), the subscribe end card (mascot from the bottom, a like-tap near x 985, y 1140 in the last
   ~4 s) and the voice come from `overlay.py` in an all-Manim scene (`ALL_MANIM = True`, what `new_scene.py` writes since
   2026-12-12, DECISIONS #64) or from Remotion in an older one; they sit at z 900, over everything. So: **draw only in
   y 170-1180** (Remotion px), nothing in the caption band, nothing below it.
-- Centre the picture on x 540 as usual, but remember the platforms' like / comment rail on the lower right
-  (about x 960-1080 below y ~900): keep small key text out from under it where that is easy (Hayk, 2026-12-11, bulls_cows
-  v4 review: "lets do centering notamlly just rememebr that there is a sidebar on bottom right").
+- **The layout is the same in every new Short** (Aik, 2026-12-22, DECISIONS #73; numbers in `layout.py`, switched on by
+  `HOUSE_LAYOUT = True`, which `new_scene.py` writes): title, picture, source card and captions share the centre line
+  x 540 (`CX`); the picture stays inside x 140-940 (`PIC_X0`, `PIC_X1`), equal margins that also clear the platforms' like
+  and comment buttons; every source is `src_pill(text, y=SOURCE_Y)`, the card right above the captions, never grey
+  text; captions start at y 1270. `two_lines(..., fit=800)` keeps a title inside the margins.
 - Frame 0 is the thumbnail: the hook's key picture and words must be on screen at frame 0 (`self.add(...)`, then
   `self.wait(1 / config.frame_rate)`). After `T.end_card + 0.2`, fade back to that first frame for the loop.
 
@@ -43,7 +45,7 @@ scaffold renders as a timed animatic and the beats are replaced one by one. Hayk
   learning `_learnings/2026-12-06-1850_manim_text_slow_with_registered_fonts.md`).
 - Helpers in `paper.py`: `card`, `brush_stroke`, `check_mark`, `cross_mark`, `dot`, `grid_positions`, `icon` (OpenMoji
   SVG with ink lines), `Clock` (hands follow `clock.minutes`, stretch `clock.dial`), `sheet` / `sheet_box` (a sheet of
-  the background paper). In `brain_kit.py` (import it with `from brain_kit import *`): `lab`, `src_line`, `chip`,
+  the background paper). In `brain_kit.py` (import it with `from brain_kit import *`): `lab`, `src_pill` (the source card), `chip`,
   `tag`, `hilite`, `two_lines` (title or takeaway on a highlighter), `para` (a wrapped paragraph), `pop`, `mix`,
   `soften`, `poly`, `rrect`, `curve`, `arc_arrow`, `speech_bubble`, `thought_bubble`, `play_pill`, `zigzag`, `cloud`,
   `skull`, `Rig` (a drawing and its people move together), `Scroller` (things passing by), and `KitScene` (guard,
@@ -156,6 +158,7 @@ else fails there (say so, don't work around it). Remotion, timelines, `SHORTS_CU
 
 ## Review loop (do it at least twice per video)
 
+0. `python tools/make_short.py <short> --quick` (from `03_shorts/`) does step 1 with the checks; without `--quick`, steps 1-3.
 1. Render at 15 fps; `python beat_sheet.py <short> <mp4>` pulls two frames per beat (`--at` for other moments,
    `--offset` for a `SHORTS_FROM` stretch), outlines the caption band and lists frozen stretches per beat; **look at
    the sheet** (Read the PNG). For a single moment: `ffmpeg -ss <t> -i <mp4> -frames:v 1 -vf scale=270:480 f.png`. Check: text cut off or overlapping, things too small, empty or

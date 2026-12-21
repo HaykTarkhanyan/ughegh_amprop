@@ -45,12 +45,14 @@ minute, suitcase, own voice, yawning, ...). Alternate them.
 
 **First video (Hayk, DECISIONS #23):** zero-knowledge proofs, narrated by Hayk: the Short `zero_knowledge_short/` and the long 16:9 explainer `zero_knowledge/`.
 
-**Publishing order after it (Fable F233, pending Hayk; also in `tools/episodes.py`):** own_voice, decoy_popcorn, bayes_test, map_projection, friendship,
-painted_statues, petrov, mashtots, english_spelling, crypto_paint, yawning, week_seven, regression,
-dmanisi, ikea_effect, kids_tv, simpson, minute_60, luggage_wheels, waiting, qwerty (both restructured in the Codex pass). Option:
-mashtots and english_spelling around 21 February (International Mother Language Day).
+**Publishing order:** the release list of `plan_board.json`, edited on the tracker page. Option: mashtots and
+english_spelling around 21 February (International Mother Language Day).
 
 ## One short, end to end
+
+**In one command (since 2026-12-22, DECISIONS #74):** `python tools/make_short.py <short>` runs steps 1-6 below for a Short
+drawn in Manim, from the script to a draft on an opened review page, skipping what is current (not included: photos,
+drawing the scene, the paid Gemini review); paid voice only with `--voice`. `python tools/shorts.py next` says whose turn every unpublished Short is. The steps, for when one is run alone:
 
 From `03_shorts/`. Setup once: Python 3.14 with `requirements.txt` (`uv pip install -r requirements.txt`), ffmpeg on
 PATH, and `npm ci` in `render/`. Offline tests: `python -m unittest discover -s tests` (about 1 s).
@@ -66,7 +68,7 @@ PATH, and `npm ci` in `render/`. Offline tests: `python -m unittest discover -s 
    style prompt by default; unchanged clips are reused, an interrupted run keeps every paid clip; spend goes to
    `tts_ledger.csv`). At half price for a whole narration: `... batch-submit <short>/beats.hy.json <short>/audio`,
    then `... batch-fetch <short>/audio --wait` in the background (Gemini Batch API, usually minutes, at most 24 h).
-3. Timeline, ~2 s: `python tools/build_timeline.py <short>`: trims silence, joins the clips into
+3. Timeline, ~2 min (the word aligner at its end takes 1-2 min): `python tools/build_timeline.py <short>`: trims silence, joins the clips into
    `<short>/build/narration.wav`, spreads word times by spoken length and snaps them to the voice's real pauses,
    groups caption pages for the episode's layout (each page measured with the real font; a word that cannot fit
    stops the build; pages shorter than 0.6 s on screen are merged, and any left are listed as warnings). The
@@ -97,7 +99,7 @@ PATH, and `npm ci` in `render/`. Offline tests: `python -m unittest discover -s 
 | Path | What |
 |------|------|
 | `pilot_survivorship/` | First short: survivorship bias (Yerevan Zoo ZIL fridge, Wald's bombers, old songs, a 90-year-old smoker, Jobs and Gates). `beats.hy.json`, `labels.hy.json`, `audio/`, `assets/` + `credits.json`, `build/` |
-| `tools/` | `tts_gemini.py` (adapted for the series), `import_recording.py`, `validate_episode.py`, `build_timeline.py`, `check_sync.py`, `plan_script.py`, `plan_timeline.py` (a silent planned timeline before the voice exists), `hy_numbers.py`, `episodes.py`, `fetch_commons.py` (search, get, credits), `contact_sheet.py`, `gemini_review.py`, `media_gallery.py`, `runlog.py` (shared logging), `publish.py` (YouTube, Facebook Page, Instagram; TikTok hand-off; `texts` and `record` for hand uploads), `make_thumbnail.py` (YouTube thumbnails), `tracker.py` + `tracker_ui.html` (the progress and planning app, below) |
+| `tools/` | `tts_gemini.py` (adapted for the series), `import_recording.py`, `validate_episode.py`, `build_timeline.py`, `check_sync.py`, `plan_script.py`, `plan_timeline.py` (a silent planned timeline before the voice exists), `hy_numbers.py`, `episodes.py`, `fetch_commons.py` (search, get, credits), `contact_sheet.py`, `gemini_review.py`, `media_gallery.py`, `runlog.py` (shared logging), `publish.py` (YouTube, Facebook Page, Instagram; TikTok hand-off; `texts` and `record` for hand uploads), `make_thumbnail.py` (YouTube thumbnails), `tracker.py` + `tracker_ui.html` (the progress and planning app, below), `make_short.py` (script to review page in one command), `shorts.py` (`next`: whose turn is each Short) |
 | `tools/non_essential/` | Reusable helpers that an episode does not need: script checks and stats, the on-screen labels page, stills, review pages, loudness, TTS transcription check, music audition and research (its README lists them) |
 | `codex_briefs/` | The Codex briefs for topics, fact checks, scripts, revisions and the pipeline review (its README says how to reuse them) |
 | `manim/` | The Manim pictures (`manim/README.md`): `paper.py` (look, timeline, base scene), `backgrounds.py` (paper presets), `brain_kit.py`, `characters.py`, `props.py`, one `scenes/<short>.py` per Short, and the tools `new_scene.py`, `beat_sheet.py`, `register.py`, `publish.py`, `lock.py` |
@@ -114,10 +116,6 @@ PATH, and `npm ci` in `render/`. Offline tests: `python -m unittest discover -s 
 
 ## Later (parked, 2026-11-25)
 
-- Posting by API (YouTube and TikTok keep unaudited uploads private; lit review section 10.3) once manual upload is
-  the bottleneck.
-- Word-exact captions if the length-based timing drifts visibly: MMS forced alignment (`ctc-forced-aligner`, model
-  CC-BY-NC) or Azure hy-AM voices with native word boundaries.
 - Music: not decided. Candidates auditioned 2026-11-27 (StreamBeats, HoliznaCC0 CC0; ranking and licence notes in
   `../_knowledge/short_videos/music_research_2026-11-27.md`), waiting for Hayk's pick; only YouTube's own Audio Library guarantees no Content ID claim.
   Whatever is chosen must be claim-free (own, licensed, or none): YouTube blocks worldwide any Short over 1 minute

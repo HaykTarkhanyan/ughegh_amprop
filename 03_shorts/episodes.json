@@ -210,6 +210,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "earworm",
+  "title": "why songs get stuck in your head (earworms)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 9,
+  "planned_s": 117,
+  "script_sha": "1cffe8597062",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "english_spelling",
   "title": "Why English spelling is a mess (the Great Vowel Shift)",
   "strand": "why is it so",
@@ -412,6 +427,21 @@
   "beats": 7,
   "planned_s": 102,
   "script_sha": "5f209c7d47ff",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "mama_words",
+  "title": "why \"mama\" sounds alike in many languages",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 10,
+  "planned_s": 125,
+  "script_sha": "93e52fce6289",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
@@ -810,6 +840,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "sound_direction",
+  "title": "how we know where a sound comes from (and why dogs tilt their heads)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 122,
+  "script_sha": "851675d4222c",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "spicy_food",
   "title": "Why we like spicy food",
   "strand": "why is it so",
@@ -832,6 +877,21 @@
   "beats": 11,
   "planned_s": 144,
   "script_sha": "4018699958ec",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "tickle_self",
+  "title": "why you can't (quite) tickle yourself",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 138,
+  "script_sha": "76ee85f9e119",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",

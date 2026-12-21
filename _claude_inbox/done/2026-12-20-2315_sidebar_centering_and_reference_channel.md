@@ -16,3 +16,5 @@ From Aik's saved notes, filed on 20 Dec 2026 by a session in the notes repo.
 
 For information: 14 video ideas from the same notes are on the planning board as N8 to N21 (`03_shorts/plan_board.json`).
 "Why luggage easy backpack hard" was left out, because `luggage_wheels/` already covers it.
+
+**Handled 2026-12-22:** the sidebar rule became the shared layout (DECISIONS #73); @SmartNonsense and the two older saves are on the board as N22, for later (Aik: "not now").

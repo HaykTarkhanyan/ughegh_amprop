@@ -140,9 +140,15 @@ def published(short):
 
 
 def record(short, platform, entry):
+    """Write one platform's entry. The same post (same link, or an entry that had no link yet, e.g. a scheduled one)
+    keeps its other fields; another link is another post, so the old entry is replaced and logged."""
     p = SHORTS / short / "published.json"
     data = published(short)
-    data[platform] = entry
+    old = data.get(platform) or {}
+    if old.get("url") and entry.get("url") and old["url"] != entry["url"]:
+        log.warning(f"{short}/{platform}: replacing the entry of another post, {json.dumps(old, ensure_ascii=False)}")
+        old = {}
+    data[platform] = {**old, **entry}
     tmp = p.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, p)

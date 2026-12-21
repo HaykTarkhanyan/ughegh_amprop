@@ -2,8 +2,8 @@
 of every beat and look at the sheet") as one command instead of hand-written ffmpeg calls.
 
 For every beat of the Short's timeline it takes frames at fixed fractions of the beat (default 0.35 and 0.9, so the
-first build and the finished picture), labels each with the beat key and time, outlines the caption band (y 1190-1420,
-red: nothing may be drawn there) and tiles them into sheets of 18. It also runs ffmpeg's freezedetect and lists every
+first build and the finished picture), labels each with the beat key and time, outlines the caption band (red: nothing
+else may be drawn there; its height comes from the scene's last run, layout.caption_band) and tiles them into sheets of 18. It also runs ffmpeg's freezedetect and lists every
 hold longer than --hold seconds with the beat it falls in (a frozen stretch is either reading time or a bug such as
 learning 2026-12-09-1956: new submobjects freezing in waits).
 
@@ -28,6 +28,9 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from layout import OLD_CAP_TOP, caption_band  # noqa: E402
+
 SHORTS = HERE.parent
 REPO = SHORTS.parent
 (REPO / "logs").mkdir(exist_ok=True)
@@ -36,9 +39,15 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(mess
                               logging.FileHandler(REPO / "logs" / "manim_beat_sheet.log", encoding="utf-8")])
 log = logging.getLogger("beat_sheet")
 
-BAND = (1190, 1420)   # the caption band in Remotion px (AUTHORING.md): drawings stay above it
 TILE_W = 240          # tile width in the sheet; height follows 9:16
 PER_SHEET = 18
+
+
+def band_of(short: str) -> tuple[int, int]:
+    """The caption band this scene used (its cue file), or the old one for a cue file from before 2026-12-22."""
+    cues = SHORTS / short / "build" / "manim_sfx.json"
+    top = json.loads(cues.read_text(encoding="utf-8")).get("cap_top", OLD_CAP_TOP) if cues.exists() else OLD_CAP_TOP
+    return caption_band(top)
 
 
 def probe(video: Path) -> tuple[float, int, int]:
@@ -77,6 +86,7 @@ def main() -> None:
     a = ap.parse_args()
     t0 = time.time()
     tl = json.loads((SHORTS / a.short / "build" / "timeline.json").read_text(encoding="utf-8"))
+    band = band_of(a.short)
     dur, vw, vh = probe(a.video)
     out = a.out or SHORTS / "render" / "out" / "drafts" / a.short / "sheets"
     out.mkdir(parents=True, exist_ok=True)
@@ -99,7 +109,7 @@ def main() -> None:
             grab(a.video, t - a.offset, p)
             im = Image.open(p).convert("RGB").resize((TILE_W, th))
             d = ImageDraw.Draw(im)
-            y0, y1 = BAND[0] * th / 1920, BAND[1] * th / 1920
+            y0, y1 = band[0] * th / 1920, band[1] * th / 1920
             d.rectangle([1, y0, TILE_W - 2, y1], outline=(217, 0, 18), width=1)
             d.rectangle([0, 0, TILE_W, 20], fill=(30, 30, 30))
             d.text((5, 2), lab, fill=(255, 255, 255), font=font)

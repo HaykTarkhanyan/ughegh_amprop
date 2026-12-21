@@ -1,0 +1,24 @@
+title = "Shorts setup review: one command from script to review page, whose-turn list, check for repeated review comments, one layout"
+date = "2026-12-22"
+time = "00:40"
+session_id = "d7e746dd-1a60-4f39-bb6a-ae199181f1ff"
+areas = ["03_shorts/tools", "03_shorts/manim", "03_shorts/tests", ".claude/skills/ughegh-short"]
+
+done = [
+  "Reviewed the setup from the docs, the code and 9,588 tool calls of the December sessions; Aik said yes to the repairs and to the first three scripts",
+  "tools/make_short.py (script to review page), tools/shorts.py next (whose turn), manim/house_check.py (pauses, sources, cues, picture under the buttons or in the captions) (DECISIONS #74)",
+  "One layout for new Shorts, picked by Aik on a page with real frames: L1 = C (centred, x 140-940), L2 = S1 (source card above the captions); manim/layout.py, HOUSE_LAYOUT (DECISIONS #73)",
+  "Repairs: episodes.py stopped on 42 of 67 Shorts; the skill ran the word aligner twice; plan_timeline.py --manim; draft numbers after a suffixed name; publish.py record merges; scaffold, beat sheet and docs on the new layout",
+  "Board: N22, look through @SmartNonsense for ideas, later; inbox note of 20 Dec handled",
+  "make_short.py sound_direction --quick: 220 s in all, and it named every fault the 21 Dec log had listed by hand: 40 sound cues, ripples into the captions at 0:37-0:40, a cue 0.48 s late (learned); also one 0.17 s late (to ear again)",
+  "Old scenes unchanged by the paper.py edit: hook stills of earworm and glasses_lenses, old code against new, 0 pixels differ; the voiced timeline step tested on a throwaway copy of two earworm clips (37 s, skipped on the second run)",
+  "tests/test_pipeline.py: 17 new tests, 83 in all pass; a tiny two-beat test Short went through every step of make_short.py --silent in 47 s and was removed",
+]
+pending = [
+  "shorts.py next: 27 Shorts wait for Aik (glasses_lenses has a final to approve, GL1 and GL3 open), 4 for Claude (monty_hall 7 comments, qwerty 4, blind_spot 4, bayes_test 3); nothing is scheduled",
+  "Not built: final.py, check_word.py, retention per beat (DEFERRED_TODO.md)",
+]
+next = ["The 18 open comments (qwerty, blind_spot, monty_hall in all-Manim on the shared layout), or finals for what Aik approves"]
+files = ["03_shorts/tools/{make_short,shorts}.py", "03_shorts/manim/{layout,house_check}.py", "03_shorts/tests/test_pipeline.py", "DECISIONS.md #73, #74"]
+commits = ["this commit"]
+notes = "Paid: $0."

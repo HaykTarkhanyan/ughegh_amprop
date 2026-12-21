@@ -81,6 +81,11 @@ Recurring choices, written down once they have been made twice.
 
 ## Manim scenes (03_shorts/manim, DECISIONS #57)
 
+- Every new Short has the same layout (`manim/layout.py`, `HOUSE_LAYOUT = True`): all on the centre line x 540, picture inside
+  x 140-940, source card above the captions, captions from y 1270 (Aik, 2026-12-22, DECISIONS #73). A comment that says the same
+  thing about a second Short becomes a rule there or a check in `house_check.py`, not another per-scene fix.
+- The way from script to review page is `tools/make_short.py`; a missing step is added to it, not to a throwaway shell script.
+
 - A new scene starts from `uv run python new_scene.py <short>` and is registered in Remotion with
   `uv run python register.py <short>`; review frames come from `beat_sheet.py`, not hand-written ffmpeg calls.
 - Look for a drawing before drawing it: `props.py` (catalogue still `non_essential/prop_sheet.py`), `brain_kit.py`,

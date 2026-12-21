@@ -19,6 +19,16 @@ Details: `03_shorts/README.md` (script rules, steps), `manim/README.md` + `manim
 - Every render (Manim or Remotion) goes through `manim/lock.py`, which queues it behind the other session's.
 - Before a GCP VM: message `thesis_main` (it shares the trial project's CPU quota; agreement in the 12-10 log).
 
+## Two commands first
+
+- `python tools/shorts.py next` (from `03_shorts/`): whose turn every unpublished Short is, Aik's or Claude's. Start here
+  when the question is "what now?"; open comments come before a new Short.
+- `python tools/make_short.py <short>`: steps 3-9 and 11 below in one go, from the script to a draft on an opened review
+  page. It does not draw the scene (6) and does not run the paid Gemini review (10).
+  It skips what is current and stops at the first failure, so run it again after every edit. `--quick` for a 15 fps look,
+  `--silent` before the voice exists, `--voice` to pay for missing clips (never without that flag). Do not write another
+  shell chain for this; add to the script if a step is missing. The table is for single steps and for the details.
+
 ## Steps
 
 | # | Step | Command / where | Notes |
@@ -27,10 +37,10 @@ Details: `03_shorts/README.md` (script rules, steps), `manim/README.md` + `manim
 | 2 | Facts | `<short>/FACTS.md`, `<short>/PLAN.md` | re-read the sources; only checked numbers go on screen |
 | 3 | Script | `<short>/beats.hy.json` `[{key, text, screen?, screen_small?, visual, pause_after?}]`, `episode.json` `{"layout": "portrait_v2"}` | script rules in README; lint every Armenian string (armenian-style-guide skill); `python tools/plan_script.py <short>`; `python tools/validate_episode.py <short> --stage script` |
 | 4 | Voice | `python tools/tts_gemini.py --key-name GEMINI_API_KEY beats <short>/beats.hy.json <short>/audio` | ~$0.03; numbers the voice may misread: write the words (learning 1924). Half price for a whole new narration: `batch-submit` with the same arguments, then `batch-fetch <short>/audio --wait` in the background (minutes, at most 24 h; DECISIONS #67) |
-| 5 | Timeline | `python tools/build_timeline.py <short>`, `uv run tools/align_words.py <short>`, `python tools/check_sync.py <short>`, `python render/sync_short.py <short>` | MMS word times (DECISIONS #41) |
+| 5 | Timeline | `python tools/build_timeline.py <short>` (runs the word aligner itself, DECISIONS #41; a second `align_words.py` changes nothing and costs 90 s), `python tools/check_sync.py <short>`; for a Remotion Short also `python render/sync_short.py <short>` | no voice yet: `python tools/plan_timeline.py <short> --manim` |
 | 6 | Scene | `cd manim; uv run python new_scene.py <short> [--bg <preset>]` | drawn by this session, never a subagent (DECISIONS #53); follow AUTHORING.md |
 | 7 | Renders | `SHORTS_FPS=15 SHORTS_AUDIO=0 python lock.py <short>-try -- uv run manim --disable_caching -o <short>_try scenes/<short>.py <Class>` | stretches: `SHORTS_FROM` / `SHORTS_UNTIL`; 15 fps first look ~3 min, 30 fps preview ~5 min |
-| 8 | Look | `python beat_sheet.py <short> <mp4>` then Read the sheets; `uv run python non_essential/contrast_check.py <mp4>` | at least two rounds; holds per beat are listed; contrast under 3:1 is boxed (fades and faint guides show up too) |
+| 8 | Look | `python house_check.py <short> --video <mp4>` (pauses, sources, sound cues, late cues, drawings under the buttons or running into the captions); `python beat_sheet.py <short> <mp4>` then Read the sheets; `uv run python non_essential/contrast_check.py <mp4>` | at least two rounds; holds per beat are listed; contrast under 3:1 is boxed (fades and faint guides show up too) |
 | 9 | Draft | All-Manim scene (`ALL_MANIM = True`, every new scene since 2026-12-12, DECISIONS #64): the 30 fps preview of step 7 is the draft; `uv run python publish.py <short> --preview` copies it to `render/out/drafts/<short>/<Comp>_v<N>_draft.mp4`. Older scenes: `uv run python register.py <short>` (once), `uv run python publish.py <short> --preview`, then in `render/`: `python ../manim/lock.py <short>-draft -- npx remotion render src/index.ts <Comp> out/drafts/<short>/<Comp>_v1_draft.mp4 --scale=0.5 --image-format=jpeg --crf=23 --x264-preset=veryfast --concurrency=4` | all-Manim: seconds; Remotion ~2.5 min |
 | 10 | Reviews | `python tools/gemini_review.py <draft> <short>/beats.hy.json --out <short>/review/gemini_review.json`; `python tools/non_essential/transcribe_check.py` if a word may be misread | ~$0.02 each; verify every finding |
 | 11 | Hayk | `python tools/non_essential/review_draft.py <short> <draft.mp4> <stem> "<title>" "<intro>"`, open with html-review | questions with IDs (NC1, NC2 ...) in the page intro and PLAN.md; then `review.py comments` |
@@ -41,9 +51,12 @@ Details: `03_shorts/README.md` (script rules, steps), `manim/README.md` + `manim
 
 ## The picture: what makes a scene good here
 
+- One layout for every new Short (`manim/layout.py`, DECISIONS #73; `new_scene.py` switches it on): everything centred on
+  x 540, the picture inside x 140-940, the source card (`src_pill`) at y 1150 above the captions, captions from y 1270.
+
 - Motion that explains; something meaningful moves in every beat; transforms of the same objects over fade-out/fade-in.
 - Frame 0 is the thumbnail (hook picture and words visible at t = 0); the end fades back to it for the loop.
-- Draw only in y 170-1180 (Remotion px): captions own 1190-1420, the end card the last ~4 s.
+- Draw only in y 170-1180 (Remotion px): the captions own what is below, the end card the last ~4 s.
 - One meaning per colour inside a video; paper-look colours from `paper.py` only.
 - 8-14 sound cues on reveals only (`sfx=` on `play_at`).
 - Reuse before drawing: `props.py` (22 props, `crowd`, `bars`; catalogue still `manim/non_essential/prop_sheet.py`),
@@ -51,9 +64,6 @@ Details: `03_shorts/README.md` (script rules, steps), `manim/README.md` + `manim
   and the index of every scene's drawings `manim/PROPS.md`.
 
 ## Backgrounds
-
-**The next new Short after spicy_food is drawn on chalk** (Hayk, 2026-12-10, DECISIONS #60): start it with
-`new_scene.py <short> --bg chalk`; Remotion picks the chalk caption look by itself once `publish.py` has run.
 
 Default `flat` (plain cream, every published Short). Presets in `manim/backgrounds.py`: paper, dots, grid, notebook,
 lined, wash, kraft, cool, mint, warm, parchment, dusk, sky, doodles, confetti, halftone, sunburst, scrapbook,

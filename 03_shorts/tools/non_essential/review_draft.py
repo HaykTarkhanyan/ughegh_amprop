@@ -7,14 +7,15 @@ Hayk, 2026-12-04: review pages carry the full-quality video; the ~10 MB standalo
 video ~170 MB.
 
 Usage (from 03_shorts/):
-    python tools/non_essential/review_draft.py <short> <name_draft.mp4> <page stem> "<title>" "<intro>"
+    python tools/non_essential/review_draft.py <short> <name_draft.mp4> <page stem> "<title>" "<intro>" [--no-open]
 The draft is render/out/drafts/<short>/<name_draft.mp4>.
 Runtime: a few seconds plus the contact sheet (~20 s).
 
 Since 2026-12-05 the page also carries the script next to the video (Hayk: "in this review pages pls show the transcript
 as well so i can comment on it"), with a "General comments" line on top (Hayk: "pls also add a location for
 general comment"): one row per beat with its start time (click it to jump the video there), the spoken
-text, and the on-screen text and source line, read from the synced timeline render/src/data/<short>.json.
+text, and the on-screen text and source line, read from <short>/build/timeline.json (what a Manim scene renders from),
+or, for a Short without a local build (a planned three.js one), from render/src/data/<short>.json.
 """
 import html
 import json
@@ -47,7 +48,10 @@ body { max-width: 1280px; }
 
 def add_script(page: Path, short: str, log) -> None:
     """Put the script (from the synced timeline) beside the video: a click on a time jumps the video there."""
-    tl_path = SHORTS / "render" / "src" / "data" / f"{short}.json"
+    tl_path = SHORTS / short / "build" / "timeline.json"
+    if not tl_path.exists():
+        tl_path = SHORTS / "render" / "src" / "data" / f"{short}.json"
+    log.info(f"script from {tl_path.relative_to(SHORTS)}")
     tl = json.loads(tl_path.read_text(encoding="utf-8"))
     rows = []
     for b in tl["beats"]:
@@ -74,9 +78,10 @@ def add_script(page: Path, short: str, log) -> None:
 
 
 def main() -> None:
-    if len(sys.argv) != 6:
+    argv = [a for a in sys.argv[1:] if a != "--no-open"]
+    if len(argv) != 5:
         raise SystemExit(__doc__)
-    short, draft, stem, title, intro = sys.argv[1:6]
+    short, draft, stem, title, intro = argv
     log = setup("review_draft")
     t0 = time.time()
     folder = SHORTS / "render" / "out" / "drafts" / short
@@ -90,6 +95,9 @@ def main() -> None:
     subprocess.run([sys.executable, "tools/media_gallery.py", str(src), "--out", str(page), "--title", title,
                     "--intro", intro], cwd=SHORTS, check=True)
     add_script(page, short, log)
+    if "--no-open" in sys.argv:
+        log.info(f"wrote {page} ({time.time() - t0:.0f} s)")
+        return
     subprocess.run([sys.executable, "-I", str(REVIEW), "open", str(page)], check=True)
     log.info(f"opened {page} ({time.time() - t0:.0f} s)")
 

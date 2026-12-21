@@ -394,6 +394,7 @@ class ShortScene(MovingCameraScene):
     SHORT: str = ""
     BOIL: bool = False  # the hand-drawn wobble; SHORTS_BOIL=0/1 overrides
     ALL_MANIM: bool = False  # captions, end card and sound in this render (overlay.py); SHORTS_ALL_MANIM=0/1 overrides
+    HOUSE_LAYOUT: bool = False  # the shared layout of new Shorts (layout.py, DECISIONS #73); older scenes keep theirs
 
     def __init__(self, **kwargs):
         env = os.environ.get("SHORTS_ALL_MANIM")
@@ -415,6 +416,11 @@ class ShortScene(MovingCameraScene):
         audio = os.environ.get("SHORTS_AUDIO", "1") == "1" and not self.cues_only
         self.video_t0 = 0.0  # scene time of the video's first frame (a SHORTS_FROM stretch starts later)
         self.mix_audio = self.all_manim and audio  # all-Manim: the whole mix is laid at the end (overlay.mix_sound)
+        import overlay
+        if self.HOUSE_LAYOUT:
+            import layout
+            overlay.CAP_TOP = layout.CAP_TOP
+        self.cap_top = overlay.CAP_TOP
         if self.all_manim and not self.cues_only:
             from overlay import Overlay
             self.overlay = Overlay(self, _BG_PRESET.look)
@@ -543,6 +549,8 @@ class ShortScene(MovingCameraScene):
             out.write_text(json.dumps({"short": self.SHORT, "total": round(self.T.total, 3),
                                        "background": BACKGROUND, "look": _BG_PRESET.look,  # publish.py: the caption look
                                        "all_manim": self.all_manim,  # publish.py: a whole Short, not a picture
+                                       "cap_top": self.cap_top,  # beat_sheet.py, house_check.py: the caption band
+                                       "late": [[what, round(by, 2)] for what, by in self.late],  # house_check.py
                                        "cues": sorted(self.cues, key=lambda c: c["t"])}, indent=1), encoding="utf-8")
             log.info("%d sound cues -> %s", len(self.cues), out)
 

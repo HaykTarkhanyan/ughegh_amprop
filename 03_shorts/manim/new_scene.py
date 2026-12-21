@@ -55,6 +55,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paper import *  # noqa: E402,F403
 from brain_kit import *  # noqa: E402,F403
 from characters import Brain, Head, Person  # noqa: E402,F401
+from layout import CX, PIC_X0, PIC_X1, SOURCE_Y  # noqa: E402,F401  (picture inside PIC_X0-PIC_X1, centred on CX)
 
 # ---------------------------------------------------------------- words on screen (from the beats; lint new ones)
 {words}
@@ -72,6 +73,7 @@ class {cls}(KitScene):
     SHORT = "{short}"
     BEATS = {beats}
     ALL_MANIM = True  # captions, end card and sound drawn here, no Remotion step (overlay.py, DECISIONS #64)
+    HOUSE_LAYOUT = True  # the layout every new Short shares (layout.py, DECISIONS #73)
 
     def construct(self):
         self.board = None  # the storyboard card on screen (scaffold only)
@@ -83,10 +85,10 @@ class {cls}(KitScene):
         T = self.T
         parts = [chip(k.replace("_", " "), YELLOW, INK, size=40, line=None)]
         if screen:
-            parts.append(para(screen, 900, 48, INK, 850, max_lines=3))
+            parts.append(para(screen, 780, 48, INK, 850, max_lines=3))
         if visual:
-            parts.append(para(visual, 900, 28, DIM, 650))
-        card_ = VGroup(*parts).arrange(DOWN, buff=px(36)).move_to(P(540, 690))
+            parts.append(para(visual, 780, 28, DIM, 650))
+        card_ = VGroup(*parts).arrange(DOWN, buff=px(36)).move_to(P(CX, 690))
         if card_.height > px(960):
             card_.scale_to_fit_height(px(960))
         old, self.board = self.board, card_
@@ -170,7 +172,7 @@ def main() -> None:
                       "        # frame0 = VGroup(...); self.add(frame0); self.wait(1 / config.frame_rate)"]
         lines.append(f"        self.storyboard(k, {('W_' + up) if screen else q('')}, {q(font_safe(b.get('visual', '')))})")
         if small:
-            lines.append(f"        # self.play_at(T.word(k, ...), FadeIn(src_line(SRC_{up})), run_time=0.4)")
+            lines.append(f"        # self.play_at(T.word(k, ...), FadeIn(src_pill(SRC_{up}, y=SOURCE_Y)), run_time=0.4)")
         if i == len(beats) - 1:
             lines += ["        # The loop: after the end card starts, fade back to the frame-0 picture, e.g.",
                       "        # self.soft_cut(T.end_card + 0.2, to_frame0, y0=150, run_out=0.5, run_in=0.6)"]

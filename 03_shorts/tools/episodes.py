@@ -30,10 +30,6 @@ log = logging.getLogger("episodes")
 SHORTS = Path(__file__).resolve().parents[1]
 PICKER = Path.home() / ".claude/skills/html-review/scripts/picker.py"
 FIRST = ["zero_knowledge", "zero_knowledge_short"]
-# publishing order after the first video (README, Fable F233, pending Hayk)
-ORDER = ["own_voice", "decoy_popcorn", "bayes_test", "map_projection", "friendship", "painted_statues", "petrov",
-         "mashtots", "english_spelling", "crypto_paint", "crypto_long", "yawning", "week_seven", "regression", "dmanisi",
-         "ikea_effect", "kids_tv", "simpson", "minute_60", "luggage_wheels", "waiting", "qwerty"]
 THINKING = {"pilot_survivorship", "bayes_test", "simpson", "regression", "decoy_popcorn", "ikea_effect", "dmanisi",
             "painted_statues", "friendship", "petrov", "kids_tv", "crypto_paint", "crypto_long", "zero_knowledge", "zero_knowledge_short"}
 # what each script says now, and its open review points (U-ids from the plans); refreshed after the Codex review
@@ -90,6 +86,17 @@ NOTES = {
 }
 
 
+def queue_groups(names: list[str], release: list[str], live: set[str]) -> list[tuple[str, list[str]]]:
+    """The review queue: the first video, then the tracker's release plan (plan_board.json, which also lists ideas
+    without a folder), then every other script. Published Shorts need no script approval and are left out."""
+    todo = [n for n in names if n not in live and n not in FIRST]
+    planned = [n for n in release if n in todo]
+    rest = [n for n in todo if n not in planned]
+    first = [n for n in FIRST[:1] if n in names and n not in live]
+    return [(t, g) for t, g in (("First video", first), ("In release order", planned),
+                                ("Not in the release plan yet", rest)) if g]
+
+
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -140,9 +147,9 @@ def main():
     eps = [episode(f, old.get(f.name, {})) for f in folders]
     idx_path.write_text(json.dumps(eps, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     by = {e["folder"]: e for e in eps}
-    missing = [f for f in by if f not in ORDER + FIRST + ["pilot_survivorship"]]
-    if missing:
-        raise SystemExit(f"episodes not in the publishing order: {missing}")
+    release = json.loads((SHORTS / "plan_board.json").read_text(encoding="utf-8"))["release"]
+    live = {f.name for f in folders if (f / "published.json").exists()}
+    groups = queue_groups(sorted(by), release, live)
 
     def fmt(s):
         return f"~{s // 60}:{s % 60:02d}" if s else "length ?"
@@ -157,13 +164,12 @@ def main():
         else:
             h = e["script_sha"][:6]
             title = f"{e['title']} ({folder}, {e['beats']} beats, {fmt(e['planned_s'])}, script {h})"
-        note, detail = NOTES[folder]
+        note, detail = NOTES.get(folder, (f"No summary written; see {folder}/PLAN.md", ""))
         if tag == "fix":
             return {"id": f"C{n}-{h}", "title": f"Needs changes: {title}", "exclusive": folder,
                     "note": f"Leave comments on {folder}/PLAN.html", "detail": []}
-        return {"id": f"A{n}-{h}", "title": f"Approve: {title}", "exclusive": folder, "note": note, "detail": [detail]}
+        return {"id": f"A{n}-{h}", "title": f"Approve: {title}", "exclusive": folder, "note": note, "detail": [detail] if detail else []}
 
-    groups = [("First video", ["zero_knowledge"]), ("In publishing order", ORDER)]
     sections = []
     for sid, stitle, tag, prefix in (("approve", "Approve (voice + animation can start)", "ok", "A"),
                                      ("fix", "Needs changes (comment on that short's PLAN.html)", "fix", "C")):

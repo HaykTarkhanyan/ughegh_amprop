@@ -2,6 +2,16 @@
 
 Topics cut from current work so they do not get lost. Newest at the top.
 
+## Shorts scripts suggested on 2026-12-22, not picked yet (Aik said yes to the first three only, DECISIONS #74)
+- `final.py`: the cloud final in one command (create the render box, upload, render, check MD5 and sound, delete the VM, report the
+  cost). By hand today, from `render/README.md`; 110 gcloud calls in seven December sessions.
+- `check_word.py`: does a clip say the script's word or the one the transcription heard? Scores both with the MMS aligner.
+  Written from scratch on 20 Dec (`word_score.py`) and again on 21 Dec (`score_variants.py`); method in
+  `_learnings/2026-12-20-2145_transcription_check_misheard_a_correct_year.md`.
+- Retention per beat: the YouTube Analytics API gives 100 points per video (`elapsedVideoTimeRatio`, `audienceWatchRatio`), which
+  the timeline maps to beats. Needs one more permission; ask for it at the next `publish.py auth youtube`, which is due before the
+  next upload anyway (check the exact scope name first).
+
 ## The VM image for the render box, skipped for now (Hayk, Q11, 2026-12-12)
 - A Debian 12 image with cairo, pango, ffmpeg and the pinned manim venv would save about 60 s of the box's ~98 s setup
   per final (measured on rbox-am-1212: ready 1 min 38 s after creation). Skipped: about a minute per final, and an image

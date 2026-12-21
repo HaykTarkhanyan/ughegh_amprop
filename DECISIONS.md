@@ -2,6 +2,23 @@
 
 Newest at the top.
 
+## 74. One command from script to review page (`make_short.py`), one list of whose turn it is (`shorts.py next`), and a check for repeated review comments (`house_check.py`)
+
+- **Date / status:** 2026-12-22, active (builds item 6 of `03_shorts/PROCESS_NOTES.md`, open since 25 Nov)
+- **Decision:** `tools/make_short.py <short>` runs lint, voice, timeline, cue check, preview, picture checks, draft and review page for an all-Manim Short, skips what is current (hashes for the timeline, file times for the render), stops at the first command that fails, and never makes a paid call without `--voice`. `tools/shorts.py next` groups every unpublished Short by who acts next, read from the files. `manim/house_check.py` flags pauses over 1.5 s, sources as grey text, sound-cue counts outside 8-17, cues later than 0.15 s, drawings under the platforms' buttons or in the gap above the captions, and the shared layout's margins. Its findings go on the review page; they do not stop the run.
+- **Why:** Aik asked what in the Shorts setup can be scripted and said yes to these three. Evidence from the December transcripts (9,588 tool calls): at least 11 throwaway shell scripts for this same chain, the newest (21 Dec) again with `cmd | tail || stop`, which tests `tail`. The first run of the list: 27 Shorts wait for Aik, 4 for Claude (18 comments open since 11 Dec), nothing scheduled. Three of those four Shorts were called too slow in their pauses (2.5 s, 5 s, 7 s); the published Shorts checked never pause longer than 1.5 s. The picture check found the known fault of sound_direction v2 (ripples running into the captions, 0:37-0:40) and nothing false in mama_words and earworm.
+- **Alternatives rejected:** a make or workflow tool (one more dependency for eight steps); findings as hard failures (a push-in or a floor line crosses a margin on purpose); a new column in the tracker instead of `shorts.py` (the list is needed in a session, without a server; the tracker can call `shorts.rows()` later).
+- **Also fixed the same day:** `episodes.py` stopped on 42 of 67 Shorts (hard-coded order; now the release plan, then the rest), the skill ran the word aligner twice (about 90 s per Short), `plan_timeline.py --manim` (planned timelines for Manim scenes), draft numbers after a suffixed name (`_v2_voiced_draft`), `publish.py record` (merges into the same post's entry, starts fresh for another link).
+- **What would change this:** Aik ignoring the findings on the review pages (too noisy: raise the limits or drop a check); a Short that is not drawn in Manim becoming common again (three.js), which `make_short.py` does not cover.
+
+## 73. Every new Short has one layout: all on the centre line, the picture inside x 140-940, the source card above the captions, captions from y 1270
+
+- **Date / status:** 2026-12-22, active (settles the 11 Dec "centering normally" against the left shift of the seven scenes of 20-21 Dec; ends their per-scene `CAP_TOP` overrides for new scenes)
+- **Decision:** `manim/layout.py` holds the numbers; `HOUSE_LAYOUT = True` on a scene (written by `new_scene.py`) switches the captions to them, and `beat_sheet.py` and `house_check.py` read them. Finished drafts and published Shorts keep their own numbers and render as before.
+- **Why:** Aik: "lets have a consistent layout u can suggest a few ideas and i pick", then L1 = C and L2 = S1 on a page with real frames (`render/out/layout_options/layout_options.html`, local). Measured on the Own voice Short in YouTube's phone page: the like, comment and share buttons cover x >= 954 and only from y 1520 down, so a title or picture centred on the frame is not covered as long as it stays left of about x 950. Equal margins give that without shifting anything; in the shifted scenes picture and captions sit 35 px apart. How high the buttons reach in the apps was not measured (assumed y 900).
+- **Alternatives rejected:** B, the picture shifted to x 505 (drawings about 7% larger, but off the captions' centre line); A, centred at full width (things on the lower right end up under the buttons); the source card under the title, as in the three.js Shorts (the picture starts lower).
+- **What would change this:** a platform moving its buttons; drawings that read as too small on a phone at 800 px.
+
 ## 72. The two-cube calendar Short is drawn in three.js, as real cubes whose faces are checked in code
 
 - **Date / status:** 2026-12-21, active (a third three.js Short under #71; #65's "fully Manim unless chosen otherwise" is the "otherwise")

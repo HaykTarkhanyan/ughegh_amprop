@@ -1,7 +1,7 @@
 {
   "title": "Shorts: scripts waiting for review",
   "subtitle": "Tick 'approve' (voice + animation can start) or 'needs changes' for each script. Comment on details on that short's PLAN.html page. Every script was revised after the Codex review (2026-11-26); approvals name the script hash.",
-  "date": "2026-11-27",
+  "date": "2026-12-22",
   "warning": "Nothing is voiced or animated until approved here (Q17). Approving costs about $0.05 of TTS per short. After approving, run: python tools/episodes.py --approve <folder>.",
   "tags": {
     "ok": {
@@ -20,43 +20,11 @@
       "tag": "ok",
       "groups": [
         {
-          "title": "First video",
+          "title": "In release order",
           "items": [
             {
-              "id": "A1-5336e4",
-              "title": "Approve: FIRST VIDEO, zero-knowledge proofs (long 16:9, 13 beats, ~4:45 + Short 9:16, 5 beats, ~1:01, scripts 1aa1e2 / 4c38a0)",
-              "exclusive": "zero_knowledge",
-              "note": "Gossip hook; websites and banks have the same problem; Where's Waldo (placed while the friend looks away); the red card (only the 26 black cards shown); the colour-blind balls; why 'zero knowledge' (he already knew every answer); real systems on signed data; the gossip answer. Long 16:9 + Short 9:16, your narration.",
-              "detail": [
-                "Open: U-ooo gossip set-up, U-ppp terms in your mouth, re-check the Codex rewrites of the card, 'why zero' and Waldo beats"
-              ]
-            }
-          ]
-        },
-        {
-          "title": "In publishing order",
-          "items": [
-            {
-              "id": "A2-0f0462",
-              "title": "Approve: Why your own voice sounds strange on a recording (own_voice, 10 beats, ~1:45, script 0f0462)",
-              "exclusive": "own_voice",
-              "note": "Air + bone conduction; the recording is thinner, less bass; plug your ears (louder and bassier); people rated their own unlabelled voice higher; part of the cringe is probably surprise.",
-              "detail": [
-                "Open: U-bb terms, «ավելի ուժեղ ու թավ» (X53)"
-              ]
-            },
-            {
-              "id": "A3-689bc1",
-              "title": "Approve: The decoy effect (why a medium popcorn exists mainly to sell you the large) (decoy_popcorn, 10 beats, ~2:07, script 689bc1)",
-              "exclusive": "decoy_popcorn",
-              "note": "Small 1x / medium 2x / large 3x popcorn; the subscription decoy (84% vs 32%) as the clean case; the effect is weaker than told; ask what you need and what you will pay.",
-              "detail": [
-                "Open: U-xx «խայծի էֆեկտ», U-zz «ադիբուդի»"
-              ]
-            },
-            {
-              "id": "A4-573c56",
-              "title": "Approve: Short 2: \"The test is 99% accurate\" (Bayes) (bayes_test, 12 beats, ~2:34, script 573c56)",
+              "id": "A1-6bce3b",
+              "title": "Approve: \"The test is 99% accurate\" (Bayes) (bayes_test, 12 beats, ~2:34, script 6bce3b)",
               "exclusive": "bayes_test",
               "note": "1,000 dots: a positive means 50%, 9% for a rarer disease; many doctors miss it too; a second, independent test gives ~99%, the same test repeated stays at 50%.",
               "detail": [
@@ -64,8 +32,8 @@
               ]
             },
             {
-              "id": "A5-5d5ccb",
-              "title": "Approve: Map projections (why Greenland looks as big as Africa) (map_projection, 9 beats, ~1:52, script 5d5ccb)",
+              "id": "A2-5ce3fc",
+              "title": "Approve: Map projections (why Greenland looks as big as Africa) (map_projection, 9 beats, ~1:52, script 5ce3fc)",
               "exclusive": "map_projection",
               "note": "Africa is 14x Greenland; drag Greenland south, lift Armenia north (area x6); orange peel and Gauss; why Mercator stretched; Web Mercator cut at 85°; switch on globe view in Google Maps.",
               "detail": [
@@ -73,8 +41,8 @@
               ]
             },
             {
-              "id": "A6-f02fa1",
-              "title": "Approve: Showcase 2: Friendship paradox (on average, your friends really do have more friends than you) (friendship, 10 beats, ~1:42, script f02fa1)",
+              "id": "A3-f02fa1",
+              "title": "Approve: The friendship paradox (your friends have more friends than you, on average) (friendship, 10 beats, ~1:42, script f02fa1)",
               "exclusive": "friendship",
               "note": "20-person network: friends' friends average ~5 vs 3.6; 17 of 20 here have fewer friends than their friends; popular people sit on many lists; Facebook 93%; flu and vaccination use.",
               "detail": [
@@ -82,7 +50,7 @@
               ]
             },
             {
-              "id": "A7-9f8fdd",
+              "id": "A4-9f8fdd",
               "title": "Approve: Greek statues were originally painted in bright colours (painted_statues, 9 beats, ~2:02, script 9f8fdd)",
               "exclusive": "painted_statues",
               "note": "Statues were painted; traces under raking light, UV, and Egyptian blue's infrared glow seen by a camera; the Peplos Kore; why we thought white; Akhtamar; copies are hypotheses.",
@@ -91,8 +59,8 @@
               ]
             },
             {
-              "id": "A8-e33c62",
-              "title": "Approve: Showcase 4: Stanislav Petrov, the Soviet officer who treated a 1983 nuclear alarm as false, and was right (petrov, 12 beats, ~2:16, script e33c62)",
+              "id": "A5-e33c62",
+              "title": "Approve: Stanislav Petrov, who judged a 1983 nuclear alarm false and was right (petrov, 12 beats, ~2:16, script e33c62)",
               "exclusive": "petrov",
               "note": "5 missiles on screen; Petrov weighed the alarm against the prior, the new system's reliability and the silent radars; sun glint on clouds; his role debated; check the signal against the rest.",
               "detail": [
@@ -100,8 +68,8 @@
               ]
             },
             {
-              "id": "A9-f34e45",
-              "title": "Approve: How Mashtots designed the Armenian alphabet, and why anyone builds an alphabet from scratch (mashtots, 10 beats, ~1:59, script f34e45)",
+              "id": "A6-cf7caf",
+              "title": "Approve: How Mashtots designed the Armenian alphabet (mashtots, 10 beats, ~2:00, script cf7caf)",
               "exclusive": "mashtots",
               "note": "Write «ճնճղուկ» with one Greek letter per sound; author, year, first sentence; as far as possible one sound one letter (ու is two); the Greek order kept; letters as numbers; the script stayed.",
               "detail": [
@@ -109,7 +77,7 @@
               ]
             },
             {
-              "id": "A10-abd4a4",
+              "id": "A7-abd4a4",
               "title": "Approve: Why English spelling is a mess (the Great Vowel Shift) (english_spelling, 8 beats, ~1:51, script abd4a4)",
               "exclusive": "english_spelling",
               "note": "-ough read five ways; many silent letters were once pronounced; knight (consonants), house (vowel shift); printing froze spellings, borrowings and learned respellings too; Webster; 'not wrong, old'.",
@@ -118,8 +86,8 @@
               ]
             },
             {
-              "id": "A11-27e9d6",
-              "title": "Approve: Showcase 1: Public-key crypto explained with paint mixing (crypto_paint, 14 beats, ~2:46, script 27e9d6)",
+              "id": "A8-27e9d6",
+              "title": "Approve: Public-key crypto explained with paint mixing (crypto_paint, 14 beats, ~2:46, script 27e9d6)",
               "exclusive": "crypto_paint",
               "note": "Agreeing a key in public: paint analogy (yellow + secret red / blue); Eva cannot unmix; numbers instead of paint, no known practical fast way back; toy numbers; authentication still needed.",
               "detail": [
@@ -127,8 +95,8 @@
               ]
             },
             {
-              "id": "A12-bc50c2",
-              "title": "Approve: Long video: How strangers agree on a secret in public (16:9, paint and clocks) (crypto_long, 20 beats, ~5:03, script bc50c2)",
+              "id": "A9-618c73",
+              "title": "Approve: How strangers agree on a secret in public (crypto_long, 20 beats, ~5:01, script 618c73)",
               "exclusive": "crypto_long",
               "note": "Second long video (16:9): how strangers agree a secret in public: paint first, then clock arithmetic and the real exchange with 5 and 23 (both get 2); GCHQ had it first; Eva in the middle and certificates; quantum computers and the new exchanges.",
               "detail": [
@@ -136,16 +104,7 @@
               ]
             },
             {
-              "id": "A13-7656ac",
-              "title": "Approve: Why yawning is contagious (yawning, 9 beats, ~1:49, script 7656ac)",
-              "exclusive": "yawning",
-              "note": "About half catch a yawn; the oxygen idea failed; cooling theory; kin > strangers vs the null result; honestly, we do not know; how many times did you yawn?",
-              "detail": [
-                "Open: U-dd «վարակվել», U-ee the comment call-to-action"
-              ]
-            },
-            {
-              "id": "A14-f0aaab",
+              "id": "A10-f0aaab",
               "title": "Approve: Why the week has 7 days (week_seven, 9 beats, ~2:02, script f0aaab)",
               "exclusive": "week_seven",
               "note": "Sky gives day, month, year, not the week; the continuous week does not follow the Moon; Sabbath week (Armenian day names); planet days; 24 mod 7 draws the star; Soviet weeks failed.",
@@ -154,8 +113,8 @@
               ]
             },
             {
-              "id": "A15-489b49",
-              "title": "Approve: Short 4: Regression to the mean (why praise seems to \"fail\" and punishment seems to \"work\") (regression, 11 beats, ~2:23, script 489b49)",
+              "id": "A11-489b49",
+              "title": "Approve: Regression to the mean (why praise seems to fail and punishment seems to work) (regression, 11 beats, ~2:23, script 489b49)",
               "exclusive": "regression",
               "note": "Kahneman's flight instructors; 1,000 simulated students: best 92 -> 82, worst 47 -> 59, and backwards; regression to the mean; a randomised comparison is the check.",
               "detail": [
@@ -163,7 +122,7 @@
               ]
             },
             {
-              "id": "A16-3e8edd",
+              "id": "A12-3e8edd",
               "title": "Approve: The toothless man from Dmanisi (the oldest evidence of compassion?) (dmanisi, 9 beats, ~1:47, script 3e8edd)",
               "exclusive": "dmanisi",
               "note": "Toothless man near Armenia; the 'someone fed him' story vs what the bone shows; a toothless bonobo; soft food, adaptation and help may all have played a part.",
@@ -172,7 +131,7 @@
               ]
             },
             {
-              "id": "A17-afa968",
+              "id": "A13-afa968",
               "title": "Approve: The IKEA effect (why you value furniture you built yourself more) (ikea_effect, 7 beats, ~1:23, script afa968)",
               "exclusive": "ikea_effect",
               "note": "Builders pay 63% more for their own box; crooked origami frogs; only if finished; it becomes 'my box'; maybe the same elsewhere (not measured); ask someone who did not build it.",
@@ -181,17 +140,8 @@
               ]
             },
             {
-              "id": "A18-f98ea2",
-              "title": "Approve: Why small kids get glued to CoComelon-style TV (kids_tv, 11 beats, ~2:45, script f98ea2)",
-              "exclusive": "kids_tv",
-              "note": "Plausible mechanisms: the orienting reflex, bright fast shows, repetition; attention follows understanding; the 2011 study and the later fantastical-content experiments; WHO: no sedentary screens under 2, 1 hour at 2-4.",
-              "detail": [
-                "Open: U-ff CoComelon meant?, U-hh terms"
-              ]
-            },
-            {
-              "id": "A19-5b83ab",
-              "title": "Approve: Short 3: Simpson's paradox (\"better in every group, worse overall\") (simpson, 12 beats, ~2:29, script 5b83ab)",
+              "id": "A14-5b83ab",
+              "title": "Approve: Simpson's paradox (better in every group, worse overall) (simpson, 12 beats, ~2:29, script 5b83ab)",
               "exclusive": "simpson",
               "note": "Kidney stones: 78% vs 83% overall, higher in both groups; who got which treatment; the weighted average with the division by 350; Berkeley's six departments; compare like with like, no causal proof.",
               "detail": [
@@ -199,7 +149,7 @@
               ]
             },
             {
-              "id": "A20-2f3bd2",
+              "id": "A15-2f3bd2",
               "title": "Approve: Why a minute has 60 seconds (minute_60, 6 beats, ~1:38, script 2f3bd2)",
               "exclusive": "minute_60",
               "note": "A real 10-hour French clock; base 60 is ancient (why, unknown); count to 60 on your hands; 60 divides well; minuta / secunda; why decimal time failed, we do not know for sure.",
@@ -208,7 +158,7 @@
               ]
             },
             {
-              "id": "A21-5f209c",
+              "id": "A16-5f209c",
               "title": "Approve: Why a wheeled suitcase is easier than a backpack (luggage_wheels, 7 beats, ~1:42, script 5f209c)",
               "exclusive": "luggage_wheels",
               "note": "Zero work on the load, yet you sweat: muscles use energy to hold a load, and walking lifts it each step; wheels take both away on a smooth floor; 'work is zero, energy is not'.",
@@ -217,8 +167,8 @@
               ]
             },
             {
-              "id": "A22-6cd7b0",
-              "title": "Approve: Short 5: Why waiting feels longer than it is, and how airports and Disney hide wait times (waiting, 8 beats, ~2:05, script 6cd7b0)",
+              "id": "A17-6cd7b0",
+              "title": "Approve: Why waiting feels longer, and how airports and Disney hide wait times (waiting, 8 beats, ~2:05, script 6cd7b0)",
               "exclusive": "waiting",
               "note": "The same 8 minutes feel long or short; the Houston story (unverified); Maister's rules; Disney's posted waits; waiting is partly the clock, partly the feeling.",
               "detail": [
@@ -226,13 +176,284 @@
               ]
             },
             {
-              "id": "A23-ff2590",
-              "title": "Approve: Showcase 3: Why the QWERTY layout won (messier than the \"made to slow typists down\" myth) (qwerty, 8 beats, ~1:50, script ff2590)",
+              "id": "A18-ff2590",
+              "title": "Approve: Why the QWERTY layout won (messier than the slow-typists myth) (qwerty, 8 beats, ~1:50, script ff2590)",
               "exclusive": "qwerty",
               "note": "Not made to slow typists: telegraph operators shaped it, Remington built it, every new machine inherited it, down to the Armenian phonetic layout.",
               "detail": [
                 "Open: the spoken form «քվերթի» (X55), U-v terms"
               ]
+            }
+          ]
+        },
+        {
+          "title": "Not in the release plan yet",
+          "items": [
+            {
+              "id": "A19-24b456",
+              "title": "Approve: Anchoring: from a wheel of fortune to proposed prison sentences (anchoring_wheel, 9 beats, ~1:58, script 24b456)",
+              "exclusive": "anchoring_wheel",
+              "note": "No summary written; see anchoring_wheel/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A20-aebaa0",
+              "title": "Approve: Areni-1's oldest known surviving leather shoe (areni_shoe, 8 beats, ~1:40, script aebaa0)",
+              "exclusive": "areni_shoe",
+              "note": "No summary written; see areni_shoe/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A21-733879",
+              "title": "Approve: The birthday paradox (23 people, 253 pairs) (birthday_paradox, 8 beats, ~2:13, script 733879)",
+              "exclusive": "birthday_paradox",
+              "note": "No summary written; see birthday_paradox/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A22-a2c07a",
+              "title": "Approve: The blind spot: a patch that detects no light (blind_spot, 9 beats, ~1:51, script a2c07a)",
+              "exclusive": "blind_spot",
+              "note": "No summary written; see blind_spot/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A23-465094",
+              "title": "Approve: Bohr's beer: the benefit and the imaginary pipe (bohr_beer, 10 beats, ~2:23, script 465094)",
+              "exclusive": "bohr_beer",
+              "note": "No summary written; see bohr_beer/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A24-c8783e",
+              "title": "Approve: How two eyes give you depth (depth_two_eyes, 8 beats, ~1:31, script c8783e)",
+              "exclusive": "depth_two_eyes",
+              "note": "No summary written; see depth_two_eyes/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A25-9a0724",
+              "title": "Approve: Why there is always room for dessert (dessert_room, 10 beats, ~2:18, script 9a0724)",
+              "exclusive": "dessert_room",
+              "note": "No summary written; see dessert_room/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A26-b2649e",
+              "title": "Approve: Diminishing returns: water, repetition and confidence (diminishing_returns, 5 beats, ~1:12, script b2649e)",
+              "exclusive": "diminishing_returns",
+              "note": "No summary written; see diminishing_returns/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A27-1cffe8",
+              "title": "Approve: why songs get stuck in your head (earworms) (earworm, 9 beats, ~1:57, script 1cffe8)",
+              "exclusive": "earworm",
+              "note": "No summary written; see earworm/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A28-c8ef1f",
+              "title": "Approve: The dressing gown that looks like an axe murderer (fear's two roads) (fear_two_roads, 11 beats, ~2:28, script c8ef1f)",
+              "exclusive": "fear_two_roads",
+              "note": "No summary written; see fear_two_roads/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A29-e02fcf",
+              "title": "Approve: Glasses, contact lenses and age-related long sight (glasses_lenses, 10 beats, ~2:45, script e02fcf)",
+              "exclusive": "glasses_lenses",
+              "note": "No summary written; see glasses_lenses/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A30-ea064c",
+              "title": "Approve: GPS clock corrections and the size of a microsecond (gps_einstein, 8 beats, ~1:56, script ea064c)",
+              "exclusive": "gps_einstein",
+              "note": "No summary written; see gps_einstein/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A31-375460",
+              "title": "Approve: Why people pay to be scared (the haunted house) (haunted_house, 12 beats, ~2:33, script 375460)",
+              "exclusive": "haunted_house",
+              "note": "No summary written; see haunted_house/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A32-c9bf2c",
+              "title": "Approve: what a statue horse's legs say (horse_statue_legs, 12 beats, ~2:37, script c9bf2c)",
+              "exclusive": "horse_statue_legs",
+              "note": "No summary written; see horse_statue_legs/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A33-ec3023",
+              "title": "Approve: The jolt of \"falling\" as you fall asleep (hypnic jerk) (hypnic_jerk, 10 beats, ~2:04, script ec3023)",
+              "exclusive": "hypnic_jerk",
+              "note": "No summary written; see hypnic_jerk/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A34-b2bf08",
+              "title": "Approve: Karsh and Churchill's cigar (karsh_portrait, 11 beats, ~1:45, script b2bf08)",
+              "exclusive": "karsh_portrait",
+              "note": "No summary written; see karsh_portrait/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A35-f15a97",
+              "title": "Approve: Leap years and the 10 skipped dates (leap_years, 9 beats, ~1:52, script f15a97)",
+              "exclusive": "leap_years",
+              "note": "No summary written; see leap_years/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A36-a5f822",
+              "title": "Approve: London V-1 impacts: three hits here, none there (london_bombs, 8 beats, ~1:59, script a5f822)",
+              "exclusive": "london_bombs",
+              "note": "No summary written; see london_bombs/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A37-93e52f",
+              "title": "Approve: why \"mama\" sounds alike in many languages (mama_words, 10 beats, ~2:05, script 93e52f)",
+              "exclusive": "mama_words",
+              "note": "No summary written; see mama_words/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A38-407db0",
+              "title": "Approve: The face on Mars, and why the brain adds faces (pareidolia) (mars_face, 8 beats, ~2:24, script 407db0)",
+              "exclusive": "mars_face",
+              "note": "No summary written; see mars_face/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A39-203d80",
+              "title": "Approve: Awake all evening, gone in the morning (the alcohol blackout) (mem_blackout, 9 beats, ~2:30, script 203d80)",
+              "exclusive": "mem_blackout",
+              "note": "No summary written; see mem_blackout/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A40-924b07",
+              "title": "Approve: One word in the question can change what you report (mem_crash_word, 10 beats, ~2:28, script 924b07)",
+              "exclusive": "mem_crash_word",
+              "note": "No summary written; see mem_crash_word/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A41-cad359",
+              "title": "Approve: \"Why did I come in here?\" and the door that gets the blame (mem_doorway, 9 beats, ~2:26, script cad359)",
+              "exclusive": "mem_doorway",
+              "note": "No summary written; see mem_doorway/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A42-75c7b3",
+              "title": "Approve: The face is familiar, the name is gone (mem_face_name, 9 beats, ~2:24, script 75c7b3)",
+              "exclusive": "mem_face_name",
+              "note": "No summary written; see mem_face_name/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A43-0cc8ad",
+              "title": "Approve: Everyone's shares often add up to more than 100% (mem_fair_share, 7 beats, ~2:17, script 0cc8ad)",
+              "exclusive": "mem_fair_share",
+              "note": "No summary written; see mem_fair_share/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A44-33ad07",
+              "title": "Approve: Chocolate reveals microwave hot spots (microwave, 8 beats, ~1:54, script 33ad07)",
+              "exclusive": "microwave",
+              "note": "No summary written; see microwave/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A45-255579",
+              "title": "Approve: Monkeys catch a fear of snakes, not of flowers (monkey_snakes, 9 beats, ~2:33, script 255579)",
+              "exclusive": "monkey_snakes",
+              "note": "No summary written; see monkey_snakes/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A46-d12989",
+              "title": "Approve: Monty Hall: the right answer drew protest letters (monty_hall, 9 beats, ~1:59, script d12989)",
+              "exclusive": "monty_hall",
+              "note": "No summary written; see monty_hall/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A47-6dc1e5",
+              "title": "Approve: The student who jumped to the ceiling for points (superstition from coincidence) (pigeon_superstition, 8 beats, ~2:31, script 6dc1e5)",
+              "exclusive": "pigeon_superstition",
+              "note": "No summary written; see pigeon_superstition/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A48-d7464f",
+              "title": "Approve: Why your ears block on a plane (plane_ears, 8 beats, ~1:56, script d7464f)",
+              "exclusive": "plane_ears",
+              "note": "No summary written; see plane_ears/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A49-0b62d9",
+              "title": "Approve: Seasons come from the tilt, not the distance (the winter Sun is not far, it is low) (seasons_tilt, 10 beats, ~1:53, script 0b62d9)",
+              "exclusive": "seasons_tilt",
+              "note": "No summary written; see seasons_tilt/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A50-782b43",
+              "title": "Approve: How Shazam recognises a song (every song is a starry sky) (shazam, 9 beats, ~2:21, script 782b43)",
+              "exclusive": "shazam",
+              "note": "No summary written; see shazam/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A51-d77706",
+              "title": "Approve: Sleep paralysis: awake, eyes open, unable to move (sleep_paralysis, 8 beats, ~2:12, script d77706)",
+              "exclusive": "sleep_paralysis",
+              "note": "No summary written; see sleep_paralysis/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A52-851675",
+              "title": "Approve: how we know where a sound comes from (and why dogs tilt their heads) (sound_direction, 8 beats, ~2:02, script 851675)",
+              "exclusive": "sound_direction",
+              "note": "No summary written; see sound_direction/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A53-401869",
+              "title": "Approve: Spotify shuffle, less random on purpose (spotify_shuffle, 11 beats, ~2:24, script 401869)",
+              "exclusive": "spotify_shuffle",
+              "note": "No summary written; see spotify_shuffle/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A54-76ee85",
+              "title": "Approve: why you can't (quite) tickle yourself (tickle_self, 8 beats, ~2:18, script 76ee85)",
+              "exclusive": "tickle_self",
+              "note": "No summary written; see tickle_self/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A55-ec8369",
+              "title": "Approve: The toast and the spotlight (social anxiety, the spotlight effect) (toast_spotlight, 10 beats, ~2:32, script ec8369)",
+              "exclusive": "toast_spotlight",
+              "note": "No summary written; see toast_spotlight/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A56-cc92a0",
+              "title": "Approve: Two cubes that show every day of the month (two_cubes, 9 beats, ~2:02, script cc92a0)",
+              "exclusive": "two_cubes",
+              "note": "No summary written; see two_cubes/PLAN.md",
+              "detail": []
             }
           ]
         }
@@ -245,172 +466,403 @@
       "tag": "fix",
       "groups": [
         {
-          "title": "First video",
+          "title": "In release order",
           "items": [
             {
-              "id": "C1-5336e4",
-              "title": "Needs changes: FIRST VIDEO, zero-knowledge proofs (long 16:9, 13 beats, ~4:45 + Short 9:16, 5 beats, ~1:01, scripts 1aa1e2 / 4c38a0)",
-              "exclusive": "zero_knowledge",
-              "note": "Leave comments on zero_knowledge/PLAN.html",
-              "detail": []
-            }
-          ]
-        },
-        {
-          "title": "In publishing order",
-          "items": [
-            {
-              "id": "C2-0f0462",
-              "title": "Needs changes: Why your own voice sounds strange on a recording (own_voice, 10 beats, ~1:45, script 0f0462)",
-              "exclusive": "own_voice",
-              "note": "Leave comments on own_voice/PLAN.html",
-              "detail": []
-            },
-            {
-              "id": "C3-689bc1",
-              "title": "Needs changes: The decoy effect (why a medium popcorn exists mainly to sell you the large) (decoy_popcorn, 10 beats, ~2:07, script 689bc1)",
-              "exclusive": "decoy_popcorn",
-              "note": "Leave comments on decoy_popcorn/PLAN.html",
-              "detail": []
-            },
-            {
-              "id": "C4-573c56",
-              "title": "Needs changes: Short 2: \"The test is 99% accurate\" (Bayes) (bayes_test, 12 beats, ~2:34, script 573c56)",
+              "id": "C1-6bce3b",
+              "title": "Needs changes: \"The test is 99% accurate\" (Bayes) (bayes_test, 12 beats, ~2:34, script 6bce3b)",
               "exclusive": "bayes_test",
               "note": "Leave comments on bayes_test/PLAN.html",
               "detail": []
             },
             {
-              "id": "C5-5d5ccb",
-              "title": "Needs changes: Map projections (why Greenland looks as big as Africa) (map_projection, 9 beats, ~1:52, script 5d5ccb)",
+              "id": "C2-5ce3fc",
+              "title": "Needs changes: Map projections (why Greenland looks as big as Africa) (map_projection, 9 beats, ~1:52, script 5ce3fc)",
               "exclusive": "map_projection",
               "note": "Leave comments on map_projection/PLAN.html",
               "detail": []
             },
             {
-              "id": "C6-f02fa1",
-              "title": "Needs changes: Showcase 2: Friendship paradox (on average, your friends really do have more friends than you) (friendship, 10 beats, ~1:42, script f02fa1)",
+              "id": "C3-f02fa1",
+              "title": "Needs changes: The friendship paradox (your friends have more friends than you, on average) (friendship, 10 beats, ~1:42, script f02fa1)",
               "exclusive": "friendship",
               "note": "Leave comments on friendship/PLAN.html",
               "detail": []
             },
             {
-              "id": "C7-9f8fdd",
+              "id": "C4-9f8fdd",
               "title": "Needs changes: Greek statues were originally painted in bright colours (painted_statues, 9 beats, ~2:02, script 9f8fdd)",
               "exclusive": "painted_statues",
               "note": "Leave comments on painted_statues/PLAN.html",
               "detail": []
             },
             {
-              "id": "C8-e33c62",
-              "title": "Needs changes: Showcase 4: Stanislav Petrov, the Soviet officer who treated a 1983 nuclear alarm as false, and was right (petrov, 12 beats, ~2:16, script e33c62)",
+              "id": "C5-e33c62",
+              "title": "Needs changes: Stanislav Petrov, who judged a 1983 nuclear alarm false and was right (petrov, 12 beats, ~2:16, script e33c62)",
               "exclusive": "petrov",
               "note": "Leave comments on petrov/PLAN.html",
               "detail": []
             },
             {
-              "id": "C9-f34e45",
-              "title": "Needs changes: How Mashtots designed the Armenian alphabet, and why anyone builds an alphabet from scratch (mashtots, 10 beats, ~1:59, script f34e45)",
+              "id": "C6-cf7caf",
+              "title": "Needs changes: How Mashtots designed the Armenian alphabet (mashtots, 10 beats, ~2:00, script cf7caf)",
               "exclusive": "mashtots",
               "note": "Leave comments on mashtots/PLAN.html",
               "detail": []
             },
             {
-              "id": "C10-abd4a4",
+              "id": "C7-abd4a4",
               "title": "Needs changes: Why English spelling is a mess (the Great Vowel Shift) (english_spelling, 8 beats, ~1:51, script abd4a4)",
               "exclusive": "english_spelling",
               "note": "Leave comments on english_spelling/PLAN.html",
               "detail": []
             },
             {
-              "id": "C11-27e9d6",
-              "title": "Needs changes: Showcase 1: Public-key crypto explained with paint mixing (crypto_paint, 14 beats, ~2:46, script 27e9d6)",
+              "id": "C8-27e9d6",
+              "title": "Needs changes: Public-key crypto explained with paint mixing (crypto_paint, 14 beats, ~2:46, script 27e9d6)",
               "exclusive": "crypto_paint",
               "note": "Leave comments on crypto_paint/PLAN.html",
               "detail": []
             },
             {
-              "id": "C12-bc50c2",
-              "title": "Needs changes: Long video: How strangers agree on a secret in public (16:9, paint and clocks) (crypto_long, 20 beats, ~5:03, script bc50c2)",
+              "id": "C9-618c73",
+              "title": "Needs changes: How strangers agree on a secret in public (crypto_long, 20 beats, ~5:01, script 618c73)",
               "exclusive": "crypto_long",
               "note": "Leave comments on crypto_long/PLAN.html",
               "detail": []
             },
             {
-              "id": "C13-7656ac",
-              "title": "Needs changes: Why yawning is contagious (yawning, 9 beats, ~1:49, script 7656ac)",
-              "exclusive": "yawning",
-              "note": "Leave comments on yawning/PLAN.html",
-              "detail": []
-            },
-            {
-              "id": "C14-f0aaab",
+              "id": "C10-f0aaab",
               "title": "Needs changes: Why the week has 7 days (week_seven, 9 beats, ~2:02, script f0aaab)",
               "exclusive": "week_seven",
               "note": "Leave comments on week_seven/PLAN.html",
               "detail": []
             },
             {
-              "id": "C15-489b49",
-              "title": "Needs changes: Short 4: Regression to the mean (why praise seems to \"fail\" and punishment seems to \"work\") (regression, 11 beats, ~2:23, script 489b49)",
+              "id": "C11-489b49",
+              "title": "Needs changes: Regression to the mean (why praise seems to fail and punishment seems to work) (regression, 11 beats, ~2:23, script 489b49)",
               "exclusive": "regression",
               "note": "Leave comments on regression/PLAN.html",
               "detail": []
             },
             {
-              "id": "C16-3e8edd",
+              "id": "C12-3e8edd",
               "title": "Needs changes: The toothless man from Dmanisi (the oldest evidence of compassion?) (dmanisi, 9 beats, ~1:47, script 3e8edd)",
               "exclusive": "dmanisi",
               "note": "Leave comments on dmanisi/PLAN.html",
               "detail": []
             },
             {
-              "id": "C17-afa968",
+              "id": "C13-afa968",
               "title": "Needs changes: The IKEA effect (why you value furniture you built yourself more) (ikea_effect, 7 beats, ~1:23, script afa968)",
               "exclusive": "ikea_effect",
               "note": "Leave comments on ikea_effect/PLAN.html",
               "detail": []
             },
             {
-              "id": "C18-f98ea2",
-              "title": "Needs changes: Why small kids get glued to CoComelon-style TV (kids_tv, 11 beats, ~2:45, script f98ea2)",
-              "exclusive": "kids_tv",
-              "note": "Leave comments on kids_tv/PLAN.html",
-              "detail": []
-            },
-            {
-              "id": "C19-5b83ab",
-              "title": "Needs changes: Short 3: Simpson's paradox (\"better in every group, worse overall\") (simpson, 12 beats, ~2:29, script 5b83ab)",
+              "id": "C14-5b83ab",
+              "title": "Needs changes: Simpson's paradox (better in every group, worse overall) (simpson, 12 beats, ~2:29, script 5b83ab)",
               "exclusive": "simpson",
               "note": "Leave comments on simpson/PLAN.html",
               "detail": []
             },
             {
-              "id": "C20-2f3bd2",
+              "id": "C15-2f3bd2",
               "title": "Needs changes: Why a minute has 60 seconds (minute_60, 6 beats, ~1:38, script 2f3bd2)",
               "exclusive": "minute_60",
               "note": "Leave comments on minute_60/PLAN.html",
               "detail": []
             },
             {
-              "id": "C21-5f209c",
+              "id": "C16-5f209c",
               "title": "Needs changes: Why a wheeled suitcase is easier than a backpack (luggage_wheels, 7 beats, ~1:42, script 5f209c)",
               "exclusive": "luggage_wheels",
               "note": "Leave comments on luggage_wheels/PLAN.html",
               "detail": []
             },
             {
-              "id": "C22-6cd7b0",
-              "title": "Needs changes: Short 5: Why waiting feels longer than it is, and how airports and Disney hide wait times (waiting, 8 beats, ~2:05, script 6cd7b0)",
+              "id": "C17-6cd7b0",
+              "title": "Needs changes: Why waiting feels longer, and how airports and Disney hide wait times (waiting, 8 beats, ~2:05, script 6cd7b0)",
               "exclusive": "waiting",
               "note": "Leave comments on waiting/PLAN.html",
               "detail": []
             },
             {
-              "id": "C23-ff2590",
-              "title": "Needs changes: Showcase 3: Why the QWERTY layout won (messier than the \"made to slow typists down\" myth) (qwerty, 8 beats, ~1:50, script ff2590)",
+              "id": "C18-ff2590",
+              "title": "Needs changes: Why the QWERTY layout won (messier than the slow-typists myth) (qwerty, 8 beats, ~1:50, script ff2590)",
               "exclusive": "qwerty",
               "note": "Leave comments on qwerty/PLAN.html",
+              "detail": []
+            }
+          ]
+        },
+        {
+          "title": "Not in the release plan yet",
+          "items": [
+            {
+              "id": "C19-24b456",
+              "title": "Needs changes: Anchoring: from a wheel of fortune to proposed prison sentences (anchoring_wheel, 9 beats, ~1:58, script 24b456)",
+              "exclusive": "anchoring_wheel",
+              "note": "Leave comments on anchoring_wheel/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C20-aebaa0",
+              "title": "Needs changes: Areni-1's oldest known surviving leather shoe (areni_shoe, 8 beats, ~1:40, script aebaa0)",
+              "exclusive": "areni_shoe",
+              "note": "Leave comments on areni_shoe/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C21-733879",
+              "title": "Needs changes: The birthday paradox (23 people, 253 pairs) (birthday_paradox, 8 beats, ~2:13, script 733879)",
+              "exclusive": "birthday_paradox",
+              "note": "Leave comments on birthday_paradox/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C22-a2c07a",
+              "title": "Needs changes: The blind spot: a patch that detects no light (blind_spot, 9 beats, ~1:51, script a2c07a)",
+              "exclusive": "blind_spot",
+              "note": "Leave comments on blind_spot/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C23-465094",
+              "title": "Needs changes: Bohr's beer: the benefit and the imaginary pipe (bohr_beer, 10 beats, ~2:23, script 465094)",
+              "exclusive": "bohr_beer",
+              "note": "Leave comments on bohr_beer/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C24-c8783e",
+              "title": "Needs changes: How two eyes give you depth (depth_two_eyes, 8 beats, ~1:31, script c8783e)",
+              "exclusive": "depth_two_eyes",
+              "note": "Leave comments on depth_two_eyes/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C25-9a0724",
+              "title": "Needs changes: Why there is always room for dessert (dessert_room, 10 beats, ~2:18, script 9a0724)",
+              "exclusive": "dessert_room",
+              "note": "Leave comments on dessert_room/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C26-b2649e",
+              "title": "Needs changes: Diminishing returns: water, repetition and confidence (diminishing_returns, 5 beats, ~1:12, script b2649e)",
+              "exclusive": "diminishing_returns",
+              "note": "Leave comments on diminishing_returns/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C27-1cffe8",
+              "title": "Needs changes: why songs get stuck in your head (earworms) (earworm, 9 beats, ~1:57, script 1cffe8)",
+              "exclusive": "earworm",
+              "note": "Leave comments on earworm/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C28-c8ef1f",
+              "title": "Needs changes: The dressing gown that looks like an axe murderer (fear's two roads) (fear_two_roads, 11 beats, ~2:28, script c8ef1f)",
+              "exclusive": "fear_two_roads",
+              "note": "Leave comments on fear_two_roads/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C29-e02fcf",
+              "title": "Needs changes: Glasses, contact lenses and age-related long sight (glasses_lenses, 10 beats, ~2:45, script e02fcf)",
+              "exclusive": "glasses_lenses",
+              "note": "Leave comments on glasses_lenses/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C30-ea064c",
+              "title": "Needs changes: GPS clock corrections and the size of a microsecond (gps_einstein, 8 beats, ~1:56, script ea064c)",
+              "exclusive": "gps_einstein",
+              "note": "Leave comments on gps_einstein/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C31-375460",
+              "title": "Needs changes: Why people pay to be scared (the haunted house) (haunted_house, 12 beats, ~2:33, script 375460)",
+              "exclusive": "haunted_house",
+              "note": "Leave comments on haunted_house/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C32-c9bf2c",
+              "title": "Needs changes: what a statue horse's legs say (horse_statue_legs, 12 beats, ~2:37, script c9bf2c)",
+              "exclusive": "horse_statue_legs",
+              "note": "Leave comments on horse_statue_legs/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C33-ec3023",
+              "title": "Needs changes: The jolt of \"falling\" as you fall asleep (hypnic jerk) (hypnic_jerk, 10 beats, ~2:04, script ec3023)",
+              "exclusive": "hypnic_jerk",
+              "note": "Leave comments on hypnic_jerk/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C34-b2bf08",
+              "title": "Needs changes: Karsh and Churchill's cigar (karsh_portrait, 11 beats, ~1:45, script b2bf08)",
+              "exclusive": "karsh_portrait",
+              "note": "Leave comments on karsh_portrait/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C35-f15a97",
+              "title": "Needs changes: Leap years and the 10 skipped dates (leap_years, 9 beats, ~1:52, script f15a97)",
+              "exclusive": "leap_years",
+              "note": "Leave comments on leap_years/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C36-a5f822",
+              "title": "Needs changes: London V-1 impacts: three hits here, none there (london_bombs, 8 beats, ~1:59, script a5f822)",
+              "exclusive": "london_bombs",
+              "note": "Leave comments on london_bombs/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C37-93e52f",
+              "title": "Needs changes: why \"mama\" sounds alike in many languages (mama_words, 10 beats, ~2:05, script 93e52f)",
+              "exclusive": "mama_words",
+              "note": "Leave comments on mama_words/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C38-407db0",
+              "title": "Needs changes: The face on Mars, and why the brain adds faces (pareidolia) (mars_face, 8 beats, ~2:24, script 407db0)",
+              "exclusive": "mars_face",
+              "note": "Leave comments on mars_face/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C39-203d80",
+              "title": "Needs changes: Awake all evening, gone in the morning (the alcohol blackout) (mem_blackout, 9 beats, ~2:30, script 203d80)",
+              "exclusive": "mem_blackout",
+              "note": "Leave comments on mem_blackout/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C40-924b07",
+              "title": "Needs changes: One word in the question can change what you report (mem_crash_word, 10 beats, ~2:28, script 924b07)",
+              "exclusive": "mem_crash_word",
+              "note": "Leave comments on mem_crash_word/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C41-cad359",
+              "title": "Needs changes: \"Why did I come in here?\" and the door that gets the blame (mem_doorway, 9 beats, ~2:26, script cad359)",
+              "exclusive": "mem_doorway",
+              "note": "Leave comments on mem_doorway/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C42-75c7b3",
+              "title": "Needs changes: The face is familiar, the name is gone (mem_face_name, 9 beats, ~2:24, script 75c7b3)",
+              "exclusive": "mem_face_name",
+              "note": "Leave comments on mem_face_name/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C43-0cc8ad",
+              "title": "Needs changes: Everyone's shares often add up to more than 100% (mem_fair_share, 7 beats, ~2:17, script 0cc8ad)",
+              "exclusive": "mem_fair_share",
+              "note": "Leave comments on mem_fair_share/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C44-33ad07",
+              "title": "Needs changes: Chocolate reveals microwave hot spots (microwave, 8 beats, ~1:54, script 33ad07)",
+              "exclusive": "microwave",
+              "note": "Leave comments on microwave/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C45-255579",
+              "title": "Needs changes: Monkeys catch a fear of snakes, not of flowers (monkey_snakes, 9 beats, ~2:33, script 255579)",
+              "exclusive": "monkey_snakes",
+              "note": "Leave comments on monkey_snakes/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C46-d12989",
+              "title": "Needs changes: Monty Hall: the right answer drew protest letters (monty_hall, 9 beats, ~1:59, script d12989)",
+              "exclusive": "monty_hall",
+              "note": "Leave comments on monty_hall/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C47-6dc1e5",
+              "title": "Needs changes: The student who jumped to the ceiling for points (superstition from coincidence) (pigeon_superstition, 8 beats, ~2:31, script 6dc1e5)",
+              "exclusive": "pigeon_superstition",
+              "note": "Leave comments on pigeon_superstition/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C48-d7464f",
+              "title": "Needs changes: Why your ears block on a plane (plane_ears, 8 beats, ~1:56, script d7464f)",
+              "exclusive": "plane_ears",
+              "note": "Leave comments on plane_ears/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C49-0b62d9",
+              "title": "Needs changes: Seasons come from the tilt, not the distance (the winter Sun is not far, it is low) (seasons_tilt, 10 beats, ~1:53, script 0b62d9)",
+              "exclusive": "seasons_tilt",
+              "note": "Leave comments on seasons_tilt/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C50-782b43",
+              "title": "Needs changes: How Shazam recognises a song (every song is a starry sky) (shazam, 9 beats, ~2:21, script 782b43)",
+              "exclusive": "shazam",
+              "note": "Leave comments on shazam/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C51-d77706",
+              "title": "Needs changes: Sleep paralysis: awake, eyes open, unable to move (sleep_paralysis, 8 beats, ~2:12, script d77706)",
+              "exclusive": "sleep_paralysis",
+              "note": "Leave comments on sleep_paralysis/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C52-851675",
+              "title": "Needs changes: how we know where a sound comes from (and why dogs tilt their heads) (sound_direction, 8 beats, ~2:02, script 851675)",
+              "exclusive": "sound_direction",
+              "note": "Leave comments on sound_direction/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C53-401869",
+              "title": "Needs changes: Spotify shuffle, less random on purpose (spotify_shuffle, 11 beats, ~2:24, script 401869)",
+              "exclusive": "spotify_shuffle",
+              "note": "Leave comments on spotify_shuffle/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C54-76ee85",
+              "title": "Needs changes: why you can't (quite) tickle yourself (tickle_self, 8 beats, ~2:18, script 76ee85)",
+              "exclusive": "tickle_self",
+              "note": "Leave comments on tickle_self/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C55-ec8369",
+              "title": "Needs changes: The toast and the spotlight (social anxiety, the spotlight effect) (toast_spotlight, 10 beats, ~2:32, script ec8369)",
+              "exclusive": "toast_spotlight",
+              "note": "Leave comments on toast_spotlight/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C56-cc92a0",
+              "title": "Needs changes: Two cubes that show every day of the month (two_cubes, 9 beats, ~2:02, script cc92a0)",
+              "exclusive": "two_cubes",
+              "note": "Leave comments on two_cubes/PLAN.html",
               "detail": []
             }
           ]
