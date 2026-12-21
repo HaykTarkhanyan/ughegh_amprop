@@ -452,7 +452,10 @@ question with plots ... make it reusable". The steps, every time:
    collect` reads YouTube and Facebook from the APIs, Instagram from the Graph API's media insights (views, saves,
    shares, average watch time) and each TikTok video's public page over plain HTTP (no login, no browser; the page
    embeds views, likes, comments, saves and shares as JSON). Everything goes into `analytics/snapshots/<time>.json`
-   (the record, committed). Since 2026-12-11 it also stores the follower count per platform in the snapshot and
+   (the record, committed). **When it matters:** once about 24 h and once about 7 days after every post (at most 6 h and 24 h off): the
+   posting-time test and the comparison of Shorts need those counts, and a missed one cannot be recovered. TikTok serves a check page after
+   about ten page loads; since 2026-12-22 that costs only TikTok's remaining posts (exit code 2, an ERROR line; the page shows their last
+   known counts with the date). Since 2026-12-11 it also stores the follower count per platform in the snapshot and
    every comment (with replies) in `analytics/comments.json`, git-ignored because it holds viewers' names and words
    (DECISIONS #62); TikTok comments only as counts. If a source stops answering, `collect` stops with an error instead of writing 0; then
    read that platform by hand and pass it with `--manual` (step 2). TikTok by hand: profile grid
@@ -472,7 +475,8 @@ question with plots ... make it reusable". The steps, every time:
    (`{"<short>": {"<platform>": {"views": ..}}}`), then `collect --manual <that file>` (the file's numbers override
    the automatic ones; `--skip PLATFORM=REASON` leaves out a platform that cannot be reached).
 3. `python tools/analytics_report.py report`, open `analytics/report.html` with html-review: per-platform tiles with
-   the change since the last snapshot at least 3 h older, a row per video (newest first, numbers link to the posts),
+   the change since the last snapshot at least 3 h older, which Short did better (same age, likes and shares per 100 views, part watched),
+   the posting-time test so far, a row per video (newest first, numbers link to the posts),
    views per video stacked by platform, growth since posting (one panel per video), likes per 100 views (posts with
    50+ views), the full table.
 

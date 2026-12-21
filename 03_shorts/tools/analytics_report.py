@@ -30,14 +30,17 @@ report  analytics/report.html from all snapshots plus the early hand counts in v
          Hayk: "improve the ui ux of the analytics mini dashboard"): tiles per platform with the views gained since the
          newest snapshot at least 3 h older; one row per video (newest first) with views, change and likes per
          platform, each number linking to its post; views per video stacked by platform; growth since posting, one
-         panel per video, x = days since it went up; growth speed (still growing, slowing or plateaued, from the
+         panel per video, x = days since it went up; since 22 Dec 2026 (DECISIONS #75) also which Short did better at the same
+         age (24 h, 7 days, likes and shares per 100 views, part watched), the posting-time test, all Shorts on one growth
+         chart, and the last known counts of a post that could not be read this time; growth speed (still growing, slowing or plateaued, from the
          snapshots); absolute likes with each post's views written under them; the full table;
          what is still missing. Standalone (Plotly inline), sections with a table of contents. Open it with html-review.
 
 Usage (from 03_shorts/):
     python tools/analytics_report.py collect --manual analytics/manual.json
     python tools/analytics_report.py report
-Runtime: collect ~3-5 s for the API calls plus ~1.5 s per TikTok video (8 s with four), report ~2 s.
+Runtime: collect ~15 s for the APIs plus ~8 s per TikTok video (95 s in all with 11), report ~4 s. collect ends with exit code 2 when
+TikTok stopped answering on the way (everything else is saved).
 """
 import argparse
 import html
@@ -81,16 +84,20 @@ TIKTOK_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Apple
                                 "Chrome/131.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"}
 
 
+class SourceDown(RuntimeError):
+    """A public page did not give its numbers (a check page, a changed layout)."""
+
+
 def tiktok_page_data(url):
-    """The JSON a public TikTok page embeds (__DEFAULT_SCOPE__), read without login or browser. Raises if TikTok
-    changes the page, rather than recording a wrong 0."""
+    """The JSON a public TikTok page embeds (__DEFAULT_SCOPE__), read without login or browser. Raises SourceDown if
+    TikTok changes the page or serves a check page, rather than recording a wrong 0."""
     import requests
 
     r = requests.get(url, headers=TIKTOK_HEADERS, timeout=20)
     r.raise_for_status()
     m = re.search(r'<script id="__UNIVERSAL_DATA_FOR_REHYDRATION__"[^>]*>(.*?)</script>', r.text, re.S)
     if not m:
-        raise SystemExit(f"TikTok {url}: no __UNIVERSAL_DATA_FOR_REHYDRATION__ in the page (HTTP {r.status_code}, "
+        raise SourceDown(f"TikTok {url}: no __UNIVERSAL_DATA_FOR_REHYDRATION__ in the page (HTTP {r.status_code}, "
                          f"{len(r.text)} chars): the page changed or TikTok served a check page")
     return json.loads(m.group(1))["__DEFAULT_SCOPE__"]
 
@@ -99,7 +106,7 @@ def tiktok_stats(url):
     """Counts from a public TikTok video page."""
     item = tiktok_page_data(url).get("webapp.video-detail", {}).get("itemInfo", {}).get("itemStruct")
     if not item or "stats" not in item:
-        raise SystemExit(f"TikTok {url}: the page has no video stats (deleted, private, or the JSON layout changed)")
+        raise SourceDown(f"TikTok {url}: the page has no video stats (deleted, private, or the JSON layout changed)")
     st = item["stats"]
     return {"views": int(st["playCount"]), "likes": int(st["diggCount"]), "comments": int(st["commentCount"]),
             "saves": int(st["collectCount"]), "shares": int(st["shareCount"])}
@@ -150,7 +157,10 @@ def followers(P, token, skip):
         out["instagram"] = P.graph("GET", f"{P.GRAPH}/{P.secret('META_IG_USER_ID')}",
                                    params={"fields": "followers_count", "access_token": token})["followers_count"]
     if "tiktok" not in skip:
-        out["tiktok"] = int(tiktok_page_data(TIKTOK_PROFILE)["webapp.user-detail"]["userInfo"]["stats"]["followerCount"])
+        try:
+            out["tiktok"] = int(tiktok_page_data(TIKTOK_PROFILE)["webapp.user-detail"]["userInfo"]["stats"]["followerCount"])
+        except (SourceDown, KeyError) as e:
+            log.error(f"TikTok followers not read: {e}")
     return out
 
 
@@ -271,8 +281,13 @@ def save_comments(found, at, skip):
     log.info(f"comments: {len(found)} listed ({len(new)} new since the last collect, {len(gone)} gone) -> {COMMENTS}")
 
 
-def collect(manual_path, skip):
+def collect(manual_path, skip) -> bool:
+    """Save one snapshot. False when TikTok stopped answering on the way: its posts are then marked unavailable (the page
+    shows their last known counts with the date), the other platforms' numbers are kept, and the run ends with exit code 2."""
     import publish as P  # the API clients and tokens (imported here: report needs no credentials)
+    import requests
+
+    tiktok_down = None
 
     for p, reason in skip.items():
         log.warning(f"{NAMES[p]} skipped: {reason}")
@@ -329,9 +344,16 @@ def collect(manual_path, skip):
                 e.update(views=iv["views"], likes=m.get("like_count"), comments=m.get("comments_count"), saves=iv["saved"],
                          shares=iv["shares"], avg_watch_s=round(iv["ig_reels_avg_watch_time"] / 1000, 1),
                          source="Graph API (insights)")
+            elif p == "tiktok" and tiktok_down:   # no more requests to a site that has started to refuse them
+                e.update(unavailable=tiktok_down, source=f"unavailable: {tiktok_down}")
             elif p == "tiktok":
-                e.update(tiktok_stats(info["url"]), source="TikTok public page (HTTP, no login)")
-                time.sleep(6)  # a pause between page loads: with 11 videos and 1 s, TikTok served a check page (20 Dec 2026)
+                try:
+                    e.update(tiktok_stats(info["url"]), source="TikTok public page (HTTP, no login)")
+                    time.sleep(6)  # a pause between page loads: with 11 videos and 1 s, TikTok served a check page (20 Dec 2026)
+                except (SourceDown, requests.RequestException) as x:
+                    log.error(f"TikTok stopped answering at {key}, the rest of its posts are left out: {x}")
+                    tiktok_down = f"TikTok did not give its numbers on {datetime.now():%d %b}"
+                    e.update(unavailable=tiktok_down, source=f"unavailable: {tiktok_down}")
             man = manual.get(key, {}).get(p)
             if man:
                 for k, v in man.items():
@@ -341,7 +363,7 @@ def collect(manual_path, skip):
                 e["source"] = (e.get("source", "") + " + typed in (--manual)").lstrip(" +")
             row[p] = e
         snap["videos"][key] = row
-    snap["followers"] = followers(P, token, skip)
+    snap["followers"] = followers(P, token, {**skip, **({"tiktok": tiktok_down} if tiktok_down else {})})
     save_comments(collect_comments(P, token, videos, yt_ids, ig_by_code, skip), snap["at"], skip)
     SNAPS.mkdir(parents=True, exist_ok=True)
     name = datetime.now().strftime("%Y-%m-%d-%H%M") + ".json"
@@ -350,6 +372,7 @@ def collect(manual_path, skip):
     missing = [f"{k}/{p}" for k, row in snap["videos"].items() for p, e in row.items() if e.get("views") is None]
     if missing:
         log.warning(f"no views for: {', '.join(missing)} (pass them with --manual)")
+    return tiktok_down is None
 
 
 # published videos that have no entry in episodes.json (records added by hand, newer Shorts)
@@ -376,6 +399,85 @@ def short_label(key):
     return f"{topic} ({'Long' if e['layout'] == 'landscape' else 'Short'})"
 
 
+# how Aik calls the videos: short names for charts and lists (the table keeps the full title)
+SHORT_NAMES = {"pilot_survivorship": "Survivorship", "zero_knowledge": "Zero knowledge (long)", "zero_knowledge_short": "Zero knowledge",
+               "decoy_popcorn": "Decoy effect", "kids_tv": "Kids TV", "bulls_cows": "Bulls and Cows"}
+AGES = (("24 h", 24, 6), ("7 days", 168, 24))   # views at these ages (hours), from a snapshot at most this many hours away
+FAIR = ("youtube", "facebook", "instagram")     # the platforms whose counts always come through (TikTok does not)
+SLOTS = {"13:00": 13 * 60, "19:00": 19 * 60}    # the posting-time test, Yerevan time (DECISIONS #40)
+SLOT_POSTS = 16
+
+
+def nick(key):
+    return SHORT_NAMES.get(key) or key.replace("_", " ").capitalize()
+
+
+def fill_stale(snaps):
+    """The newest snapshot, with a post that could not be read this time shown at its last known counts: the entry gets
+    `stale_at`, when they were read. Counts of a post that was deleted and put up again (another link) are not used."""
+    last = json.loads(json.dumps(snaps[-1]))
+    for k, row in last["videos"].items():
+        for p, e in row.items():
+            if e.get("views") is not None:
+                continue
+            for s in reversed(snaps[:-1]):
+                old = s["videos"].get(k, {}).get(p, {})
+                if old.get("views") is not None and old.get("url") == e.get("url"):
+                    e.update({m: old[m] for m in (*METRICS, "avg_watch_s") if old.get(m) is not None}, stale_at=s["at"])
+                    break
+    return last
+
+
+def views_at(points, posted, hours, tolerance):
+    """Views when the post was `hours` old, or None without a snapshot near that age. Between two snapshots that lie on both
+    sides within the tolerance the value is interpolated; otherwise the nearest one inside the tolerance counts."""
+    pts = [((t - posted).total_seconds() / 3600, v) for t, v in sorted(points)]
+    near = [(h, v) for h, v in pts if abs(h - hours) <= tolerance]
+    if not near:
+        return None
+    before = max((x for x in near if x[0] <= hours), default=None)
+    after = min((x for x in near if x[0] > hours), default=None)
+    if before and after:
+        return round(before[1] + (after[1] - before[1]) * (hours - before[0]) / (after[0] - before[0]))
+    return (before or after)[1]
+
+
+def video_seconds(key):
+    """The Short's length from its timeline: the last word plus the end card (0.6 + 3.8 s). None without a local build."""
+    f = SHORTS / key / "build" / "timeline.json"
+    if not f.exists():
+        return None
+    return json.loads(f.read_text(encoding="utf-8"))["beats"][-1]["words"][-1]["end"] + 4.4
+
+
+def slot_of(posted):
+    """The test slot a post went out in (within 30 minutes, Yerevan time), or None."""
+    y = posted.astimezone(timezone(timedelta(hours=4)))
+    m = y.hour * 60 + y.minute
+    return next((name for name, at in SLOTS.items() if abs(m - at) <= 30), None)
+
+
+def growth_status(pts, posted, stale):
+    """What a post is doing now, from its counts [(time, views)] in time order. Status: stale (not read this time), new
+    (younger than the window), first (older, but only one count so far), plateaued, slowing, growing."""
+    t_now, v_now = pts[-1]
+    hours_up = max(1.0, (t_now - posted).total_seconds() / 3600)
+    life = v_now / hours_up
+    out = dict(gained=v_now, hours=hours_up, rate=life, life=life, flat_since=None)
+    if stale:
+        return dict(out, status="stale")
+    earlier = [(t, v) for t, v in pts if (t_now - t).total_seconds() >= GROWTH_WINDOW_H * 3600]
+    if not earlier:
+        return dict(out, status="new" if hours_up < 24 else "first")
+    t0, v0 = earlier[-1]
+    h = (t_now - t0).total_seconds() / 3600
+    rate = (v_now - v0) / h
+    status = "plateaued" if rate < max(PLATEAU_PER_H, 0.05 * life) else "slowing" if rate < 0.5 * life else "growing"
+    tol = max(2.0, 0.01 * v_now)
+    flat = next(t for t, v in pts if v >= v_now - tol)
+    return dict(status=status, gained=v_now - v0, hours=h, rate=rate, life=life, flat_since=flat if flat < t_now else None)
+
+
 def local(t, fmt="%d %b %H:%M"):
     return t.astimezone().strftime(fmt).lstrip("0")
 
@@ -397,7 +499,7 @@ def report():
     snaps = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(SNAPS.glob("*.json"))]
     if not snaps:
         raise SystemExit("no snapshots yet: run collect first")
-    last = snaps[-1]
+    last = fill_stale(snaps)
     now = parse_time(last["at"])
     older = [s for s in snaps[:-1] if (now - parse_time(s["at"])).total_seconds() >= BASELINE_MIN_HOURS * 3600]
     base = older[-1] if older else None
@@ -417,7 +519,7 @@ def report():
         """Views gained since the baseline snapshot. A post that went up after it counts from 0; a post that existed
         but was not tracked yet (a record added later) has no known change."""
         v = views(k, p)
-        if v is None or base is None:
+        if v is None or base is None or last["videos"][k][p].get("stale_at"):
             return None
         if p not in base["videos"].get(k, {}):
             posted = last["videos"][k][p].get("posted_at")
@@ -450,10 +552,12 @@ def report():
             tiles.append(tile(NAMES[p], COLOURS[p], '<span class="q">not measured</span>', None,
                               f"{len(mine)} posts, views need an API permission"))
             continue
-        dd = [delta(k, q) for k, q in got]
-        foot = since + ("" if len(got) == len(mine) else f" · {len(got)} of {len(mine)} posts measured")
-        tiles.append(tile(NAMES[p], COLOURS[p], f"{sum(views(k, q) for k, q in got):,}",
-                          sum(d for d in dd if d is not None) if base else None, foot))
+        dd = [d for d in (delta(k, q) for k, q in got) if d is not None]
+        old = [parse_time(last["videos"][k][q]["stale_at"]) for k, q in got if last["videos"][k][q].get("stale_at")]
+        foot = (since if dd else "") + ("" if len(got) == len(mine) else f" · {len(got)} of {len(mine)} posts measured")
+        if old:
+            foot += f'{" · " if foot else ""}{len(old)} of {len(mine)} posts as of {local(max(old), "%d %b")}'
+        tiles.append(tile(NAMES[p], COLOURS[p], f"{sum(views(k, q) for k, q in got):,}", sum(dd) if dd else None, foot))
 
     # ---- followers per platform (stored from 11 Dec 2026; Hayk: "also i guess the follower count")
     fol = last.get("followers") or {}
@@ -534,8 +638,8 @@ def report():
         comments_html = (
             f'<p><b>{n_new} new</b> since the previous check'
             + (f' ({local(prev_at)})' if prev_at else '') + f'. Listed: {per} (replies included). {tt_line}</p>'
-            + (f'<table class="ct">{ccols}<tr><th>When</th><th>Platform</th><th>Video</th><th>Who</th><th>Comment</th>'
-               f'<th class="n">Likes</th></tr>{"".join(crows)}</table>' if crows else "<p>No comments yet.</p>")
+            + (f'<div class="scroll"><table class="ct">{ccols}<tr><th>When</th><th>Platform</th><th>Video</th><th>Who</th><th>Comment</th>'
+               f'<th class="n">Likes</th></tr>{"".join(crows)}</table></div>' if crows else "<p>No comments yet.</p>")
             + '<p class="note">Newest thread first, replies under their comment. "new" = written after the previous '
               'snapshot. Click the video to open the post. The texts come from <code>analytics/comments.json</code>, '
               'which stays out of git (viewers\' names and words, public repo).</p>')
@@ -567,6 +671,8 @@ def report():
         num = (f'<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{v:,}</a>' if v is not None
                else f'<a class="q" href="{html.escape(e["url"])}" target="_blank" rel="noopener">?</a>')
         likes = "" if e.get("likes") is None else f'<div class="sub">{e["likes"]} like{"" if e["likes"] == 1 else "s"}</div>'
+        if e.get("stale_at"):
+            likes += f'<div class="sub">as of {local(parse_time(e["stale_at"]), "%d %b")}</div>'
         return f'<td class="n" title="{html.escape(tip)}"{heat(v, rowvals[k])}>{num} {dspan(delta(k, p))}{likes}</td>'
 
     rows = []
@@ -583,28 +689,29 @@ def report():
                     + f'<td class="n tot">{tot:,} {dspan(sum(tot_d) if tot_d else None)}</td></tr>')
     cols = '<colgroup><col style="width:30%">' + '<col style="width:13%">' * 4 + '<col style="width:18%"></colgroup>'
     heads = "".join(f'<th class="n"><span class="dot" style="background:{COLOURS[p]}"></span>{NAMES[p]}</th>' for p in PLATFORMS)
-    videos_table = (f'<table class="vt">{cols}<tr><th>Video</th>{heads}<th class="n">All platforms</th></tr>{"".join(rows)}</table>'
+    videos_table = (f'<div class="scroll"><table class="vt">{cols}<tr><th>Video</th>{heads}<th class="n">All platforms</th></tr>{"".join(rows)}</table></div>'
                     f'<p class="note">Newest first. Cell colour compares the platforms within each video: green above that '
                     f'video\'s own median, red below it, white at it (so a viral video does not wash out the others). '
                     f'The small pill = views gained {since or "(no older snapshot yet)"}. '
                     f'Click a number to open the post; '
-                    f'hover it for comments, saves, shares and where the number came from. ? = not measured.</p>')
+                    f'hover it for comments, saves, shares and where the number came from. "as of" = the platform did not answer this time, '
+                    f'so the last known count is shown. ? = never measured.</p>')
 
     figs, first = [], True
 
     # ---- 1. views per video, platforms stacked
-    ylab = [label[k] for k in keys]
+    ylab = [nick(k) for k in keys]
     f1 = go.Figure()
     for p in PLATFORMS:
         xs = [views(k, p) for k in keys]
         f1.add_bar(name=NAMES[p], y=ylab, x=[x or 0 for x in xs], orientation="h", marker_color=COLOURS[p],
                    text=[f"{x:,}" if x else "" for x in xs], textposition="inside", insidetextanchor="middle",
-                   textfont=dict(color="#1d1d1f" if p == "instagram" else "white"),
+                   textangle=0, textfont=dict(color="#1d1d1f" if p == "instagram" else "white"),
                    hovertemplate=f"{NAMES[p]}: %{{x:,}} views<extra>%{{y}}</extra>")
     totals = [sum(views(k, p) or 0 for p in PLATFORMS) for k in keys]
     f1.add_scatter(x=totals, y=ylab, mode="text", text=[f"  <b>{t:,}</b>" for t in totals], textposition="middle right",
                    showlegend=False, hoverinfo="skip")
-    f1.update_layout(barmode="stack", height=110 + 62 * len(keys), margin=dict(l=10, r=20, t=40, b=40),
+    f1.update_layout(barmode="stack", height=110 + 42 * len(keys), margin=dict(l=10, r=20, t=40, b=40),
                      yaxis=dict(autorange="reversed", automargin=True), xaxis=dict(title="views", range=[0, max(totals) * 1.14]),
                      uniformtext=dict(minsize=10, mode="hide"), legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, traceorder="normal"))
     figs.append(("views", "Views per video", fig_html(f1, first),
@@ -633,7 +740,7 @@ def report():
     ncol = 2
     nrow = -(-len(keys) // ncol)
     f2 = make_subplots(rows=nrow, cols=ncol, subplot_titles=ylab, horizontal_spacing=0.07,
-                       vertical_spacing=min(0.12, 0.5 / max(1, nrow - 1)))
+                       vertical_spacing=62 / (230 * nrow))
     shown = set()
     for i, k in enumerate(keys):
         r, c = i // ncol + 1, i % ncol + 1
@@ -652,8 +759,8 @@ def report():
             shown.add(p)
     f2.update_xaxes(ticksuffix=" d", rangemode="tozero", showgrid=True)
     f2.update_yaxes(rangemode="tozero")
-    f2.update_layout(height=290 * nrow + 60, margin=dict(l=50, r=20, t=70, b=40),
-                     legend=dict(orientation="h", y=1 + 40 / (290 * nrow), yanchor="bottom", x=0))
+    f2.update_layout(height=230 * nrow + 110, margin=dict(l=50, r=20, t=70, b=40),
+                     legend=dict(orientation="h", y=1 + 40 / (230 * nrow), yanchor="bottom", x=0))
     for i, a in enumerate(f2.layout.annotations):   # panel titles, left-aligned over their panel
         a.update(font_size=14, xanchor="left", x=f2.layout[f"xaxis{'' if i == 0 else i + 1}"].domain[0])
     figs.append(("growth", "Growth since posting", fig_html(f2, first),
@@ -661,24 +768,116 @@ def report():
                  "fairly. Each panel has its own scale. Dots are the snapshots (and the early hand counts in views_log.json); "
                  "the line starts at 0 when the post went up. A flat line means the platform stopped showing it."))
 
-    # ---- 3. likes: the absolute count per post, its views written under it (Hayk, 2026-12-09)
+    # ---- 3. likes: the absolute counts (Hayk, 2026-12-09), one bar per video like the views, so the labels can be read
     f3 = go.Figure()
-    top = 1
     for p in PLATFORMS:
-        ys, txt = [], []
-        for k in keys:
-            e = last["videos"][k].get(p, {})
-            lk, vw = e.get("likes"), e.get("views")
-            ys.append(lk)
-            top = max(top, lk or 0)
-            txt.append("" if lk is None else f"<b>{lk}</b>" + ("" if vw is None else f"<br>{vw:,} views"))
-        f3.add_bar(name=NAMES[p], x=ylab, y=ys, marker_color=COLOURS[p], text=txt, textposition="outside",
-                   textfont=dict(size=11), cliponaxis=False,
-                   hovertemplate=f"{NAMES[p]}: %{{y}} likes<extra>%{{x}}</extra>")
-    f3.update_layout(barmode="group", height=460, margin=dict(l=50, r=20, t=40, b=60), yaxis_title="likes",
-                     yaxis=dict(range=[0, top * 1.45]), legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0))
-    figs.append(("likes", "Likes", fig_html(f3, first),
-                 "Likes on each post (bold); the small number under it is that post's views. Hover for the exact count."))
+        es = [last["videos"][k].get(p, {}) for k in keys]
+        xs = [e.get("likes") for e in es]
+        f3.add_bar(name=NAMES[p], y=ylab, x=[x or 0 for x in xs], orientation="h", marker_color=COLOURS[p], textangle=0,
+                   text=[f"{x}" if x else "" for x in xs], textposition="inside", insidetextanchor="middle",
+                   textfont=dict(color="#1d1d1f" if p == "instagram" else "white"),
+                   customdata=[f"{e['views']:,}" if e.get("views") is not None else "?" for e in es],
+                   hovertemplate=f"{NAMES[p]}: %{{x}} likes on %{{customdata}} views<extra>%{{y}}</extra>")
+    ltot = [sum(last["videos"][k].get(p, {}).get("likes") or 0 for p in PLATFORMS) for k in keys]
+    f3.add_scatter(x=ltot, y=ylab, mode="text", text=[f"  <b>{n}</b>" for n in ltot], textposition="middle right", showlegend=False, hoverinfo="skip")
+    f3.update_layout(barmode="stack", height=110 + 42 * len(keys), margin=dict(l=10, r=20, t=40, b=40), yaxis=dict(autorange="reversed", automargin=True),
+                     xaxis=dict(title="likes", range=[0, max(1, *ltot) * 1.14]), uniformtext=dict(minsize=10, mode="hide"),
+                     legend=dict(orientation="h", y=1.02, yanchor="bottom", x=0, traceorder="normal"))
+    figs.append(("likes", "Likes", fig_html(f3, first), "Likes per video, split by platform; the bold number is the total. Hover a part for its views."))
+
+    # ---- the same age, side by side: every Short on one axis (the panels above each have their own scale)
+    def total_points(k):
+        """Views on the three platforms that always answer, at each snapshot that has all of them."""
+        row = last["videos"][k]
+        plats = [p for p in FAIR if p in row]
+        t0 = first_posted(row)
+        by_t = {}
+        for p in plats:
+            for t, v in points.get((k, p), []):
+                by_t.setdefault(t, {})[p] = v
+        return t0, sorted((t, sum(d.values())) for t, d in by_t.items() if len(d) == len(plats) and t >= t0)
+
+    shorts_ = [k for k in keys if not label[k].endswith("(Long)")]
+    f5 = go.Figure()
+    shades = ["#D90012", "#0033A0", "#F2A800", "#0a7d32", "#7b3fa0", "#00838f", "#c2185b", "#5d4037"]
+    for i, k in enumerate(shorts_):
+        t0, pts = total_points(k)
+        xs = [0.0] + [(t - t0).total_seconds() / 86400 for t, _ in pts]
+        ys = [0] + [v for _, v in pts]
+        f5.add_scatter(x=xs, y=ys, mode="lines+markers", name=nick(k), line=dict(color=shades[i % len(shades)], width=2.5, dash="solid" if i < len(shades) else "dot"),
+                       marker=dict(size=6), hovertemplate=f"{nick(k)}: %{{y:,}} views after %{{x:.1f}} days<extra></extra>")
+    f5.update_xaxes(title="days since posting", range=[0, 8], tickvals=list(range(9)))
+    f5.update_yaxes(title="views (YouTube + Facebook + Instagram)", rangemode="tozero")
+    f5.update_layout(height=460, margin=dict(l=60, r=20, t=20, b=50), legend=dict(orientation="v", x=1.01, y=1))
+    figs.insert(1, ("race", "Same age, side by side", fig_html(f5, first),
+                    "Every Short's first eight days on one scale, YouTube, Facebook and Instagram together. A straight line between two far "
+                    "dots only means that nobody counted in between. Click a name to hide it, double-click to see it alone."))
+
+    # ---- which video did better: numbers that compare fairly
+    side = {}
+    for k in shorts_:
+        row = last["videos"][k]
+        t0, pts = total_points(k)
+        ig = row.get("instagram", {})
+        v_all = sum(e.get("views") or 0 for e in row.values())
+        secs = video_seconds(k)
+        side[k] = {"24 h": views_at(pts, t0, *AGES[0][1:]), "7 days": views_at(pts, t0, *AGES[1][1:]),
+                   "likes per 100 views": round(100 * sum(e.get("likes") or 0 for e in row.values()) / v_all, 1) if v_all else None,
+                   "saves and shares per 100 (Instagram)": round(100 * ((ig.get("saves") or 0) + (ig.get("shares") or 0)) / ig["views"], 1) if ig.get("views") else None,
+                   "watched (Instagram)": round(100 * ig["avg_watch_s"] / secs) if ig.get("avg_watch_s") and secs else None,
+                   "_secs": secs, "_watch": ig.get("avg_watch_s"), "_slot": slot_of(t0), "_t0": t0}
+    scols = [c for c in next(iter(side.values()), {}) if not c.startswith("_")]
+    colvals = {c: [r[c] for r in side.values() if r[c] is not None] for c in scols}
+    HEAD = {"24 h": "Views in 24 h", "7 days": "Views in 7 days", "watched (Instagram)": "Part watched (Instagram)",
+            "saves and shares per 100 (Instagram)": "Saves + shares per 100 (Instagram)", "likes per 100 views": "Likes per 100 views"}
+
+    def scell(k, c):
+        v = side[k][c]
+        if v is None:
+            too_young = c in ("24 h", "7 days") and (now - side[k]["_t0"]).total_seconds() / 3600 < dict((n, h) for n, h, _ in AGES)[c]
+            return f'<td class="n na">{"not yet" if too_young else "not counted" if c in ("24 h", "7 days") else "-"}</td>'
+        extra = f'<div class="sub">{side[k]["_watch"]:.0f} of {side[k]["_secs"]:.0f} s</div>' if c.startswith("watched") else ""
+        return f'<td class="n"{heat(v, colvals[c])}><b>{v:,}{"%" if c.startswith("watched") else ""}</b>{extra}</td>'
+
+    srows = "".join(f'<tr><td><b>{html.escape(nick(k))}</b><div class="sub">{local(side[k]["_t0"])}</div></td>' + "".join(scell(k, c) for c in scols) + "</tr>" for k in shorts_)
+
+    def best(c, worst=False):
+        have = [(r[c], k) for k, r in side.items() if r[c] is not None]
+        return (min if worst else max)(have) if have else None
+
+    facts = []
+    if (w := best("watched (Instagram)")) and (u := best("watched (Instagram)", True)):
+        facts.append(f"People stay longest on <b>{nick(w[1])}</b> ({w[0]}% of it on average) and leave <b>{nick(u[1])}</b> soonest ({u[0]}%).")
+    if s := best("saves and shares per 100 (Instagram)"):
+        facts.append(f"<b>{nick(s[1])}</b> is saved and shared most: {s[0]} times per 100 views on Instagram.")
+    if len(colvals.get("24 h", [])) >= 3:
+        d = best("24 h")
+        facts.append(f"Best first day of the {len(colvals['24 h'])} that were counted then: <b>{nick(d[1])}</b>, {d[0]:,} views.")
+    gaps = {name: [nick(k) for k in shorts_ if side[k][name] is None and (now - side[k]["_t0"]).total_seconds() / 3600 >= h + tol] for name, h, tol in AGES}
+    if any(gaps.values()):
+        facts.append("Nobody counted in time: " + "; ".join(f"at {n}: {', '.join(v)}" for n, v in gaps.items() if v) + ". Those numbers cannot be recovered.")
+    side_html = ("<ul>" + "".join(f"<li>{f}</li>" for f in facts) + "</ul>"
+                 + f'<div class="scroll"><table class="st"><tr><th>Short</th>{"".join(f"<th class=n>{HEAD[c]}</th>" for c in scols)}</tr>{srows}</table></div>'
+                 + '<p class="note">Views at the same age, so old and new Shorts compare fairly: YouTube, Facebook and Instagram together, from a snapshot at most '
+                   f'{AGES[0][2]} h (24 h) or {AGES[1][2]} h (7 days) away. Colour per column: green above the median, red below. Part watched = Instagram\'s average '
+                   'watch time over the length of the video; a shorter video reaches a higher part more easily, and with few viewers it jumps around.</p>')
+
+    # ---- the posting-time test (DECISIONS #40): what can be said so far
+    test_from = datetime(2026, 12, 7, tzinfo=timezone.utc)
+    tested = [k for k in shorts_ if side[k]["_t0"] >= test_from]
+    trows = []
+    for s in (*SLOTS, None):
+        mine = [k for k in tested if side[k]["_slot"] == s]
+        got = {n: [side[k][n] for k in mine if side[k][n] is not None] for n, _, _ in AGES}
+        trows.append(f'<tr><td><b>{s or "another time"}</b></td><td>{html.escape(", ".join(nick(k) for k in mine)) or "-"}</td>'
+                     + "".join(f'<td class="n">{f"{statistics.median(v):,.0f}" if v else "-"}<div class="sub">{len(v)} of {len(mine)} counted</div></td>' for v in got.values()) + "</tr>")
+    usable = sum(side[k]["_slot"] is not None and side[k]["7 days"] is not None for k in tested)
+    slot_html = (f"<p><b>{usable} of {SLOT_POSTS}</b> posts are usable so far: in one of the two slots and counted after 7 days. "
+                 f"{'Too few to say anything.' if usable < 8 else ''}</p>"
+                 f'<div class="scroll"><table><colgroup><col style="width:18%"><col style="width:46%"><col style="width:18%"><col style="width:18%"></colgroup>'
+                 f'<tr><th>Yerevan time</th><th>Shorts since 7 Dec</th><th class="n">Median, 24 h</th><th class="n">Median, 7 days</th></tr>{"".join(trows)}</table></div>'
+                 '<p class="note">The plan (DECISIONS #40): two posts a week at 13:00 and two at 19:00, compared by their 7-day views after 16 posts. A post within '
+                 '30 minutes of a slot counts for it.</p>')
 
     # ---- followers over time (the snapshots that have them)
     fsnaps = [s for s in snaps if s.get("followers")]
@@ -699,31 +898,15 @@ def report():
     def growth(k, p):
         e = last["videos"][k].get(p, {})
         pts = sorted(points.get((k, p), []))
-        if not pts or not e.get("posted_at"):
-            return None
-        t_now, v_now = pts[-1]
-        hours_up = max(1.0, (t_now - parse_time(e["posted_at"])).total_seconds() / 3600)
-        life = v_now / hours_up
-        earlier = [(t, v) for t, v in pts if (t_now - t).total_seconds() >= GROWTH_WINDOW_H * 3600]
-        tol = max(2.0, 0.01 * v_now)
-        flat_since = next(t for t, v in pts if v >= v_now - tol)
-        if not earlier:
-            return dict(status="new", gained=v_now, hours=hours_up, rate=life, life=life, flat_since=None)
-        t0, v0 = earlier[-1]
-        h = (t_now - t0).total_seconds() / 3600
-        rate = (v_now - v0) / h
-        if rate < max(PLATEAU_PER_H, 0.05 * life):
-            status = "plateaued"
-        elif rate < 0.5 * life:
-            status = "slowing"
-        else:
-            status = "growing"
-        return dict(status=status, gained=v_now - v0, hours=h, rate=rate, life=life, flat_since=flat_since)
+        return growth_status(pts, parse_time(e["posted_at"]), e.get("stale_at")) if pts and e.get("posted_at") else None
 
-    WORD = {"growing": "growing", "slowing": "slowing", "plateaued": "plateaued", "new": "too new"}
+    def pts_end(k, p):
+        return max(points[(k, p)])[0]
+
+    WORD = {"growing": "growing", "slowing": "slowing", "plateaued": "plateaued", "new": "too new", "first": "first count", "stale": "not read"}
     grow_rows, still = [], []
     for k in keys:
-        cells = []
+        cells, live_on = [], []
         for p in PLATFORMS:
             if p not in last["videos"][k]:
                 cells.append('<td class="na">not posted</td>')
@@ -733,23 +916,28 @@ def report():
                 cells.append('<td class="na">no data</td>')
                 continue
             if g["status"] in ("growing", "slowing", "new"):
-                still.append(f"{html.escape(label[k])} on {NAMES[p]}")
+                live_on.append(NAMES[p])
+            if g["status"] == "stale":
+                cells.append(f'<td class="g stale"><b>not read</b><div class="sub">{g["gained"]:,} views on {local(pts_end(k, p), "%d %b")}</div></td>')
+                continue
             flat = (f'<div class="sub">flat at least since {local(g["flat_since"])}</div>'
                     if g["status"] == "plateaued" and g["flat_since"] else "")
             cells.append(f'<td class="g {g["status"]}"><b>{WORD[g["status"]]}</b>'
                          f'<div class="sub">{g["gained"]:+,} in {g["hours"]:.0f} h · {g["rate"]:.1f}/h '
                          f'(avg {g["life"]:.1f}/h)</div>{flat}</td>')
-        grow_rows.append(f'<tr><td><b>{html.escape(label[k])}</b></td>{"".join(cells)}</tr>')
+        grow_rows.append(f'<tr><td><b>{html.escape(nick(k))}</b></td>{"".join(cells)}</tr>')
+        if live_on:
+            still.append(f"<b>{html.escape(nick(k))}</b> ({', '.join(live_on)})")
     gcols = '<colgroup><col style="width:24%">' + '<col style="width:19%">' * 4 + '</colgroup>'
     gheads = "".join(f'<th><span class="dot" style="background:{COLOURS[p]}"></span>{NAMES[p]}</th>' for p in PLATFORMS)
     growth_html = (f'<p>{"Still getting views: " + ", ".join(still) + "." if still else "Every post has plateaued."}</p>'
-                   f'<table class="gt">{gcols}<tr><th>Video</th>{gheads}</tr>{"".join(grow_rows)}</table>'
+                   f'<div class="scroll"><table class="gt">{gcols}<tr><th>Video</th>{gheads}</tr>{"".join(grow_rows)}</table></div>'
                    f'<p class="note">Speed = views gained since the newest snapshot at least {GROWTH_WINDOW_H} h older, '
                    f'per hour; avg = views per hour since posting. Plateaued: under {PLATEAU_PER_H} views an hour or under 5% '
                    f'of its average; slowing: under half its average; growing: otherwise. "Flat at least since" is the first '
                    f'snapshot at today\'s count (within 1% or 2 views, since YouTube\'s counts wobble): the plateau began '
-                   f'there or earlier, between snapshots. A post younger than '
-                   f'{GROWTH_WINDOW_H} h shows "too new" with its average.</p>')
+                   f'there or earlier, between snapshots. "Too new": under a day old with no earlier count; "first count": older, but '
+                   f'counted only once so far; "not read": the platform did not answer this time.</p>')
 
     # ---- the raw table
     raw = []
@@ -766,18 +954,20 @@ def report():
                        f'{nums}<td>{posted}</td><td class="src">{html.escape(e.get("source", ""))}</td></tr>')
     rcols = '<colgroup><col style="width:22%"><col style="width:9%">' + '<col style="width:7%">' * (len(METRICS) + 1) + '<col style="width:11%"><col></colgroup>'
     missing = [f"{label[k]} on {NAMES[p]}" + (f" ({e['unavailable']})" if e.get("unavailable") else "")
-               for k in keys for p, e in last["videos"][k].items() if e.get("views") is None]
+               for k in keys for p, e in last["videos"][k].items() if e.get("views") is None or e.get("stale_at")]
 
     sections = [("overview", "Overview", f'<div class="tiles">{"".join(tiles)}</div>'),
+                ("side", "Which Short did better?", side_html),
                 ("comments", "Comments", comments_html),
                 ("followers", "Followers", followers_html),
                 ("videos", "Every video", videos_table),
+                ("slots", "Posting time: 13:00 or 19:00?", slot_html),
                 ("speed", "Growth speed: still growing or plateaued?", growth_html)]
     sections += [(i, t, body + f'<p class="note">{note}</p>') for i, t, body, note in figs]
-    sections.append(("table", "All numbers", f'<table class="raw">{rcols}<tr><th>Video</th><th>Platform</th>'
-                     f'{"".join(f"<th class=n>{m}</th>" for m in METRICS)}<th class=n>avg watch</th><th>Posted</th><th>Source</th></tr>{"".join(raw)}</table>'))
+    sections.append(("table", "All numbers", f'<div class="scroll"><table class="raw">{rcols}<tr><th>Video</th><th>Platform</th>'
+                     f'{"".join(f"<th class=n>{m}</th>" for m in METRICS)}<th class=n>avg watch</th><th>Posted</th><th>Source</th></tr>{"".join(raw)}</table></div>'))
     sections.append(("missing", "Not measured yet", f"""<ul>
-      <li>{'Views missing for: ' + ', '.join(missing) if missing else 'Every post has a view count.'}</li>
+      <li>{'Not read this time: ' + ', '.join(missing) if missing else 'Every post has a view count.'}</li>
       <li>Instagram reach and total watch time: the API gives them too (not stored yet); average watch time is in the table.</li>
       <li>YouTube watch time, average view duration, retention, traffic sources: need the YouTube Analytics API scope (<code>yt-analytics.readonly</code>), one re-consent in the browser.</li>
       <li>TikTok watch time and traffic sources: only in TikTok Studio (the public page gives views, likes, comments, saves and shares).</li>
@@ -819,6 +1009,11 @@ a{{color:#0033A0;text-decoration:none}} a:hover{{text-decoration:underline}}
 .raw td{{font-size:13.5px}} .gt td{{font-size:14px}} .g.growing{{background:#e6f4ea}} .g.slowing{{background:#fff4d6}}
 .g.plateaued{{background:#f0f0f3;color:var(--muted)}} .g.new{{background:#e8edf8}} .src{{color:var(--muted);font-size:12.5px}}
 .badge.new{{background:#e6f4ea;color:var(--up)}} .badge.gone{{background:#fce8e6;color:var(--down)}}
+.g.first{{background:#e8edf8}} .g.stale{{color:var(--muted)}} .st td{{font-size:15px}} main ul{{margin:4px 0 12px;padding-left:20px}} main li{{margin:3px 0}}
+@media (max-width:900px){{.scroll{{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -8px}} .scroll table{{min-width:760px}} .ct,.raw{{min-width:860px}}
+ .scroll td:first-child,.scroll th:first-child{{position:sticky;left:0;background:var(--card);z-index:1;box-shadow:1px 0 0 var(--line)}}
+ .tiles{{grid-template-columns:repeat(2,1fr);gap:8px}} .tval{{font-size:23px}} .tile{{padding:9px 10px}} details{{padding:12px 14px}}
+ nav{{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;padding:8px 10px;white-space:nowrap}} nav b{{display:none}}}}
 .ct td{{font-size:14px}} .ct tr.reply td{{background:#fafafb}} .ctext{{overflow-wrap:anywhere}}
 </style></head><body><nav><b>Analytics</b>{toc}</nav><main><header><h1>Ուղեղ Ամպրոպ · how the videos are doing</h1><p>{meta}</p></header>{body}</main>
 <script>
@@ -848,7 +1043,9 @@ def main():
             if p not in PLATFORMS or not reason.strip():
                 raise SystemExit(f"--skip {s!r}: give PLATFORM=REASON, PLATFORM one of {PLATFORMS}")
             skip[p] = reason.strip()
-        collect(args.manual, skip)
+        if not collect(args.manual, skip):
+            log.info(f"done in {time.time() - t0:.1f} s, without TikTok")
+            raise SystemExit(2)
     else:
         report()
     log.info(f"done in {time.time() - t0:.1f} s")

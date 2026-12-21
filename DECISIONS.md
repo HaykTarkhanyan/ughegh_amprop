@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 75. Analytics compares Shorts at the same age and by how much of them people watch; a post that could not be read keeps its last known count
+
+- **Date / status:** 2026-12-22, active (extends #55, #56 and #62)
+- **Decision:** `report.html` gets "Which Short did better?" (views at 24 h and at 7 days, likes per 100 views, saves and shares per 100 on Instagram, the part of the video watched on Instagram), "Posting time" (what the test of #40 can say so far) and "Same age, side by side". Views at an age come only from a snapshot within 6 h of 24 h or 24 h of 7 days, never from a line drawn across a longer gap. A post a platform did not give this time shows its last count with "as of <date>". `collect` no longer stops when TikTok serves a check page: it stops asking TikTok, saves everything else, logs an ERROR and ends with exit code 2.
+- **Why:** Aik: "check the anayltics code and html maybe we can imprve that as well?". Found on the 20 Dec page: a week-old post labelled "too new", posts counted once labelled the same, seven TikTok posts missing from the totals although their counts were known (17,754 shown, 18,784 with them), likes labels too small to read, about half of the growth section empty. And the posting-time test of #40 needs counts at 24 h and 7 days, which exist only when somebody happens to run `collect`: by 22 Dec 1 of 16 posts is usable, and 7 of 10 Shorts have no 24 h count.
+- **Alternatives rejected:** interpolating over any gap (a straight line over 5 days would invent the first day's views); leaving TikTok out of the totals (they jump whenever it blocks); a rewrite of `report()` (one long function, but it works and is tested through its helpers).
+- **What would change this:** automatic collection (asked, Q6), which would fill the 24 h and 7 day columns; YouTube's retention data (DEFERRED_TODO), which says where people leave, not only how much they watch.
+
 ## 74. One command from script to review page (`make_short.py`), one list of whose turn it is (`shorts.py next`), and a check for repeated review comments (`house_check.py`)
 
 - **Date / status:** 2026-12-22, active (builds item 6 of `03_shorts/PROCESS_NOTES.md`, open since 25 Nov)

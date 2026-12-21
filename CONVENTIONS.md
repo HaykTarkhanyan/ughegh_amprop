@@ -55,6 +55,8 @@ Recurring choices, written down once they have been made twice.
 
 ## Shorts scripts and screens (03_shorts)
 
+- Pages are made for and checked on a PC screen only (Aik, 2026-12-22: "i always check on pc i dont care about phone view"): no phone
+  layouts, no phone screenshots.
 - "How are the videos doing?" is answered with `tools/analytics_report.py` (collect, then report) and its page,
   following PUBLISHING.md "Analytics"; never with numbers typed into the reply alone.
 - The Manim picture of a Short is drawn by the main session itself, never by a Fable or other animator subagent
