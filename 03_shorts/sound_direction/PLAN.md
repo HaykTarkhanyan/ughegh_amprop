@@ -70,6 +70,6 @@ in this scene only (`overlay.CAP_TOP = 1270`; shared default 1210).
 
 ## Questions for Hayk (IDs)
 
-- **NS1 Dogs:** keep the dog part (about 25 s) or cut it to stay near 1:30?
+- **NS1 Dogs:** answered 2026-12-21: keep it. Hayk: "The only important thig is that its inside short duration maximim, no need to make it short on purpose as long as its within limits" (draft v1 is 2:05).
 - **NS2 Voice:** Gemini TTS (about $0.03) or your own recording.
 - Armenian lint not run on the new strings (the style-guide script is not in this repo); please read the words.
