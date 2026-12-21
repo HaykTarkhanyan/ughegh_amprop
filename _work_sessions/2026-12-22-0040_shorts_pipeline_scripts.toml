@@ -1,24 +1,45 @@
-title = "Shorts setup review: one command from script to review page, whose-turn list, check for repeated review comments, one layout"
+title = "Shorts setup review: make_short.py, shorts.py next, house_check.py, one layout; the 18 comments of 11 Dec worked into QWERTY, Monty Hall, blind spot and Bayes; analytics page fixed and extended, with Claude's comment on top"
 date = "2026-12-22"
 time = "00:40"
 session_id = "d7e746dd-1a60-4f39-bb6a-ae199181f1ff"
-areas = ["03_shorts/tools", "03_shorts/manim", "03_shorts/tests", ".claude/skills/ughegh-short"]
+areas = ["03_shorts/tools", "03_shorts/manim", "03_shorts/analytics", "03_shorts/tests", "03_shorts/{qwerty,monty_hall,blind_spot,bayes_test}", ".claude/skills/ughegh-short"]
 
 done = [
   "Reviewed the setup from the docs, the code and 9,588 tool calls of the December sessions; Aik said yes to the repairs and to the first three scripts",
-  "tools/make_short.py (script to review page), tools/shorts.py next (whose turn), manim/house_check.py (pauses, sources, cues, picture under the buttons or in the captions) (DECISIONS #74)",
-  "One layout for new Shorts, picked by Aik on a page with real frames: L1 = C (centred, x 140-940), L2 = S1 (source card above the captions); manim/layout.py, HOUSE_LAYOUT (DECISIONS #73)",
-  "Repairs: episodes.py stopped on 42 of 67 Shorts; the skill ran the word aligner twice; plan_timeline.py --manim; draft numbers after a suffixed name; publish.py record merges; scaffold, beat sheet and docs on the new layout",
+  "tools/make_short.py (script to review page in one command), tools/shorts.py next (whose turn each Short is), manim/house_check.py (long pauses, grey sources, sound cues, late cues, drawings under the buttons or in the captions) (DECISIONS #74)",
+  "One layout for new Shorts, picked by Aik on real frames: centred, picture inside x 140-940, source card above the captions, captions from y 1270; manim/layout.py, HOUSE_LAYOUT (DECISIONS #73). Two old scenes compared pixel by pixel before and after: 0 pixels differ",
+  "Repairs: episodes.py stopped on 42 of 67 Shorts; the skill ran the word aligner twice (about 90 s per Short); plan_timeline.py --manim; draft numbers after a suffixed name; publish.py record merges",
+  "make_short.py tested: a tiny test Short through every step in 47 s, a voiced timeline on copies of two earworm clips, sound_direction --quick in 220 s (found all the faults the 21 Dec log had listed by hand). Test files removed",
+  "glasses_lenses dropped by Aik (episode.json \"dropped\"); files kept, shorts.py counts it apart",
+  "The 18 comments of 11 Dec: scripts of QWERTY, Monty Hall and blind spot changed, Bayes' opening question; 18 clips voiced; all four scenes written anew, all-Manim on the shared layout; every PLAN.md says what became of each comment and keeps the cut lines word for word",
+  "QWERTY v5 (2:07): draft rendered, frames checked, -14.2 LUFS; new beat `stuck` (32% of English letters on QWERTY's middle row against 70% on Dvorak, own sum over Norvig's table)",
+  "Monty Hall v4 (1:43): draft rendered, frames checked, -14.2 LUFS; starts with the doors, a wrong first guess shown as a box twice as wide, three cases, pointer to the video of Համալսարանական մաթեմատիկա",
+  "Analytics page (DECISIONS #75, #76): Claude's comment first (analytics/notes/<snapshot>.md, written after every collect), Shorts compared at the same age, posting-time test, one growth chart for all Shorts, last known counts when a platform does not answer, readable likes, answered comment threads folded away; collect survives a TikTok check page (exit code 2)",
+  "Fresh numbers at 01:50 (snapshot 2026-12-22-0150): 18,901 views, +86 in two days, every post has plateaued; no comment waits for an answer",
   "Board: N22, look through @SmartNonsense for ideas, later; inbox note of 20 Dec handled",
-  "make_short.py sound_direction --quick: 220 s in all, and it named every fault the 21 Dec log had listed by hand: 40 sound cues, ripples into the captions at 0:37-0:40, a cue 0.48 s late (learned); also one 0.17 s late (to ear again)",
-  "Old scenes unchanged by the paper.py edit: hook stills of earworm and glasses_lenses, old code against new, 0 pixels differ; the voiced timeline step tested on a throwaway copy of two earworm clips (37 s, skipped on the second run)",
-  "tests/test_pipeline.py: 17 new tests, 83 in all pass; a tiny two-beat test Short went through every step of make_short.py --silent in 47 s and was removed",
 ]
 pending = [
-  "shorts.py next: 27 Shorts wait for Aik (glasses_lenses has a final to approve, GL1 and GL3 open), 4 for Claude (monty_hall 7 comments, qwerty 4, blind_spot 4, bayes_test 3); nothing is scheduled",
-  "Not built: final.py, check_word.py, retention per beat (DEFERRED_TODO.md)",
+  "Rendering when this was written (02:02): Bayes v5 (2:36) first look at 15 fps, then the blind spot v4 (1:50) first look. NOBODY HAS SEEN THESE TWO RENDERED: look at the frame sheets, fix, then `python tools/make_short.py <short> --no-open` for each draft (about 15 min each)",
+  "Then open the four review pages for Aik together (review_qwerty_v5, review_monty_hall_v4, review_blind_spot_v4, review_bayes_test_v5) and mark the 18 old comments as read with review.py done; until then shorts.py next still lists the four as Claude's",
+  "The checks printed on Monty Hall's review page name the stage floor as 'under the buttons': that run began before house_check.py learned to ignore full-width backdrops",
+  "Bayes: 'vorqan e' was read as «Ո՞րն է» -> «Որքա՞ն է» in the opening question; Aik to say if another word was meant",
+  "Monty Hall publish.json (not written yet): put https://www.youtube.com/watch?v=kv3Z2yU3lBo into the descriptions",
+  "shorts.py next: 26 drafts wait for Aik; nothing is scheduled since 19 Dec; the YouTube login must be renewed before the next upload (publish.py auth youtube)",
+  "Not built, in DEFERRED_TODO.md: final.py, check_word.py, retention per beat",
 ]
-next = ["The 18 open comments (qwerty, blind_spot, monty_hall in all-Manim on the shared layout), or finals for what Aik approves"]
-files = ["03_shorts/tools/{make_short,shorts}.py", "03_shorts/manim/{layout,house_check}.py", "03_shorts/tests/test_pipeline.py", "DECISIONS.md #73, #74"]
-commits = ["this commit"]
-notes = "Paid: $0."
+next = ["Finish the blind spot and Bayes drafts, open the four review pages", "Two or three Shorts out this week: finals for what Aik approves"]
+decided = [
+  "Q2 / L1, L2: layout C and source card S1 (DECISIONS #73)",
+  "Q3: @SmartNonsense only as a later source of ideas",
+  "Q5: glasses_lenses dropped",
+  "Q6: no scheduled collection of the numbers (Aik: \"no need\"); they are collected when somebody asks, so the 24 h and 7 day counts stay patchy",
+  "Pages are for a PC screen only (Aik: \"i dont care about phone view\"; CONVENTIONS)",
+]
+files = [
+  "03_shorts/tools/{make_short,shorts,analytics_report,episodes,plan_timeline,publish}.py, 03_shorts/manim/{layout,house_check,brain_kit,paper,new_scene,beat_sheet,publish}.py",
+  "03_shorts/manim/scenes/{qwerty,monty_hall,blind_spot,bayes_test}.py; beats.hy.json, PLAN.md and audio/ of the four",
+  "03_shorts/tests/{test_pipeline,test_analytics}.py, 03_shorts/analytics/{notes,snapshots}/2026-12-22-0150.*",
+  "DECISIONS.md #73-#76, CONVENTIONS.md, DEFERRED_TODO.md, PUBLISHING.md, the ughegh-short skill",
+]
+commits = ["86b9729", "2db672d", "920d133", "2ecdbbc", "this commit"]
+notes = "Paid: $0.044 (18 voice clips). One command was blocked by a safety check: a git checkout meant to reset my own fresh edits of the four scripts; left out, the lines were corrected in place. The recordings replaced tonight are only in the session's scratchpad (old_audio/), which gets cleared. 15 fps looks took 6-7 min and 30 fps drafts about 15 min per Short, longer than the estimate make_short.py prints (3-5 and 4-9 min)."

@@ -1,63 +1,81 @@
 [
   {
     "key": "hook",
-    "text": "Ճիշտ պատասխանը բողոքի նամակներ բերեց։",
-    "screen": "Ճիշտ պատասխանին՝ բողոքի նամակներ",
-    "screen_small": "Marilyn vos Savant, Parade, 1990 · Tierney, 1991 · վերակազմություն",
-    "visual": "From frame 0, an original schematic column page stands beside three doors as critical envelopes arrive. These are not archival scans, quotations or a counted pile of real letters. Keep the reconstruction tag on drawn historical scenes."
+    "text": "Ունենք 3 դուռ։ Մեկի հետևում մրցանակ է, մյուս երկուսի հետևում՝ այծեր։ Դու ընտրում ես 1-ին դուռը։",
+    "screen": "3 դուռ, 1 մրցանակ",
+    "screen_small": "մտավոր խաղ",
+    "visual": "Frame 0: the stage, three doors, a prize and two goats above them. They hide behind the doors, the doors shuffle; the contestant picks door 1, which gets a thick yellow frame and «քո ընտրածը»."
   },
   {
-    "key": "letters",
-    "text": "Մի սյունակագիր գրեց՝ 3 դռան խաղում ընտրությունդ փոխելն ավելի շահավետ է։ Բողոքող նամակագիրներից շատերը գիտական աստիճան ունեին։ Տե՛ս՝ դու ո՞ր պատասխանը կտաս։",
-    "screen_small": "vos Savant, 9.09.1990 · Tierney, 21.07.1991 · վերակազմություն",
-    "visual": "From frame 0, keep the columnist page and critical envelopes beside the doors. Name and date only on the source line. No invented quotation, exact letter or PhD count, or claim that all writers were mathematicians. Move into a mathematical puzzle, not an actual TV episode."
-  },
-  {
-    "key": "game",
-    "text": "Պատկերացրու՝ խաղում ես դրամով մրցանակի համար։ Կա 3 դուռ։ Մրցանակը հավասար հավանականությամբ կարող է լինել դրանցից յուրաքանչյուրի հետևում։ Մյուս 2 դռների հետևում այծեր են։ Ընտրում ես դուռը, բայց դեռ չես բացում։",
+    "key": "host",
+    "text": "Հաղորդավարը գիտի, թե որտեղ է մրցանակը։ Քո չընտրած դռներից նա բացում է այն մեկը, որի հետևում այծ կա, և առաջարկում է փոխել ընտրությունդ։",
     "screen_small": "մտավոր խաղ · Rosenthal, 2008",
-    "visual": "From frame 0, the same doors stand beside an unnumbered prize envelope labelled in drams. Briefly show the three equally likely possible prize locations as alternatives, never as three simultaneous prizes."
-  },
-  {
-    "key": "host_rules",
-    "text": "Հաղորդավարը գիտի՝ որտեղ է մրցանակը։ Նա միշտ բացում է քո չընտրած դռներից այծով դուռ և միշտ առաջարկում է փոխել ընտրությունդ։ Եթե այծով 2 դուռ ունի ընտրելու, ընտրում է պատահական՝ հավասար հավանականությամբ։",
-    "screen_small": "մտավոր խաղ · Rosenthal, 2008",
-    "visual": "From frame 0, the host holds a private prize-location card. Connect it to the goat reveal; pin the always-reveal and always-offer rules. When both goats are available, show equally weighted branches."
+    "visual": "The host peeks at his card, walks to door 3 and opens it: the leaf swings and the goat steps out. An arrow offers door 2."
   },
   {
     "key": "choose",
-    "text": "Դու ընտրեցիր 1-ին դուռը։ Հաղորդավարը բացեց 3-րդը՝ այծ։ Մնում են քո դուռն ու 2-րդը։ Կմնա՞ս քո ընտրածի հետ, թե՞ կփոխես։ Հիմա որոշի՛ր։",
+    "text": "Մնաց 2 փակ դուռ։ Կմնա՞ս քո ընտրածի հետ, թե՞ կփոխես։",
     "screen": "Մնա՞լ, թե՞ փոխել",
     "screen_small": "մտավոր խաղ",
-    "visual": "From frame 0, door 1 is selected and door 3 is already opening onto a goat. Hold the choice between doors 1 and 2 for the entire pause. This is the interactive opening of the showcase; show no answer, outcome or probability before the pause ends.",
-    "pause_after": 5
+    "pause_after": 1.5,
+    "visual": "Doors 1 and 2 stay closed, the goat stands in door 3; the two choices breathe under the doors. No probability shown yet."
   },
   {
-    "key": "three_cases",
-    "text": "Նայի՛ր բոլոր 3 հավասարահավանական դեպքերին։ Սկզբում միշտ ընտրում ես 1-ին դուռը։ Եթե մրցանակն այնտեղ է, փոխելիս պարտվում ես։ Եթե մրցանակը մյուս դռներից որևէ մեկի հետևում է, հաղորդավարը բացում է մնացած այծով դուռը։ Փոխելիս շահում ես։",
+    "key": "half",
+    "text": "Շատերն ասում են՝ տարբերություն չկա։ 2 դուռ է մնացել, ուրեմն հավանականությունը 1/2 է։ Բայց այդպես չէ։",
+    "screen": "1/2 ու 1/2",
     "screen_small": "մտավոր խաղ · Rosenthal, 2008",
-    "visual": "From frame 0, show three rows with the prize behind door 1, door 2 and door 3 respectively; the initial selection stays on door 1. In the first row show both equally likely goat-reveal branches as alternatives. In the other rows the host has only one legal reveal. Trace the switch to its outcome in every row."
+    "visual": "1/2 lands on both closed doors; on «այդպես չէ» both are crossed out."
+  },
+  {
+    "key": "first_guess",
+    "text": "Հիշի՛ր՝ սկզբում 3 դռնից մեկն էիր ընտրել։ Մրցանակը գուշակելու հավանականությունը 1/3 էր, իսկ սխալվելունը՝ 2/3։ Այսինքն՝ սխալ դուռ ընտրած լինելը 2 անգամ ավելի հավանական է։",
+    "screen": "Սխալվել՝ 2 անգամ ավելի հավանական",
+    "screen_small": "մտավոր խաղ · Rosenthal, 2008",
+    "visual": "Back to three closed doors: door 1 alone in one box (1/3), doors 2 and 3 together in another (2/3), the second twice as wide."
+  },
+  {
+    "key": "no_news",
+    "text": "Այծով դուռ բացելը դա չի փոխում՝ ճիշտ ընտրած լինես, թե սխալ, հաղորդավարը միշտ կարող է այծ ցույց տալ։",
+    "screen_small": "մտավոր խաղ · Rosenthal, 2008",
+    "visual": "Door 3 opens inside the 2/3 box: the box keeps its size, and the whole 2/3 slides onto door 2."
+  },
+  {
+    "key": "switch_lose",
+    "text": "Հիմա տեսնենք, թե ինչ կլինի, եթե փոխես։ Եթե սկզբում գուշակել էիր մրցանակը, փոխելիս կպարտվես։ Դա 3 դեպքից մեկն է։",
+    "screen_small": "մտավոր խաղ · Rosenthal, 2008",
+    "visual": "Three rows, one per place of the prize, your pick always door 1. Row 1: prize behind door 1, the switch arrow lands on a goat, a cross."
+  },
+  {
+    "key": "switch_win",
+    "text": "Բայց եթե սկզբում այծ էիր ընտրել, մյուս այծը հաղորդավարն արդեն բացել է։ Ուրեմն մրցանակը մնացած դռան հետևում է, և փոխելիս կշահես։ Իսկ դա 3 դեպքից երկուսն է։",
+    "screen_small": "մտավոր խաղ · Rosenthal, 2008",
+    "visual": "Rows 2 and 3: your pick is a goat, the host opens the other goat, the switch arrow lands on the prize, a check. Two rows against one."
   },
   {
     "key": "count",
-    "text": "3 դեպքից 2-ում սկզբում սխալ դուռ էիր ընտրել, և փոխելը փրկում է ընտրությունդ։ Փոխելիս շահելու հավանականությունը 2/3 է, մնալիս՝ 1/3։ Հնարավորությունդ կրկնապատկվեց։ Հաշվի՛ր շահող սլաքները։",
+    "text": "Մնալիս շահում ես 1/3 հավանականությամբ, փոխելիս՝ 2/3։ Փոխելը կրկնապատկում է շանսդ։",
     "screen": "Մնալ՝ 1/3 · փոխել՝ 2/3",
     "screen_small": "մտավոր խաղ · Rosenthal, 2008",
-    "visual": "From frame 0, retain all three possible placements and reveal probability labels. Let the viewer count the two winning switch paths and one winning stay path. The first row has two legal reveal branches, not two additional equally likely placements. No promise of two wins in every three actual rounds.",
-    "pause_after": 3
+    "pause_after": 0.8,
+    "visual": "The three rows shrink into two bars: stay 1/3, switch 2/3, twice as long."
   },
   {
     "key": "doubt",
-    "text": "Բայց այծ տեսնելը մի՞շտ է փոխելու պատճառ։ Եթե հաղորդավարը մրցանակի տեղը չգիտի, քո չընտրած դռներից մեկը պատահական է բացում ու պատահմամբ այծ է ցույց տալիս, մնում է 1/2 ու 1/2։ Նույն այծը, ուրիշ կանոն։ Մեր խաղում փոխելն օգնում է, որովհետև հաղորդավարն իմանալով է բացում դուռը։",
+    "text": "Իսկ եթե հաղորդավարը չգիտենար, թե որտեղ է մրցանակը, ու դուռը պատահական բացեր, այծ տեսնելուց հետո իսկապես կլիներ 1/2։ Ամբողջ գաղտնիքն այն է, որ նա գիտի։",
     "screen_small": "մտավոր խաղ · Rosenthal, 2008",
-    "visual": "From frame 0, distinguish the informed host from a new host without a knowledge card. Enumerate uniformly random openings of unchosen doors, including prize reveals; condition explicitly on retaining goat reveals before showing half and half. During the two-second hold compare procedures. Finish on the original informed host and compulsory reveal, ending on the supported result.",
-    "screen": "Պատահական բացում, այծ է երևում՝ 1/2 ու 1/2",
-    "pause_after": 2
+    "visual": "The host without his card, a question mark over him, opens at random: 1/2 and 1/2. Then the card returns to his hand and the bars go back to 1/3 and 2/3."
+  },
+  {
+    "key": "more",
+    "text": "Ավելի մանրամասն բացատրությունը գտի՛ր «Համալսարանական մաթեմատիկա» ալիքի տեսանյութում։",
+    "screen": "Մոնթի Հոլի «պարադոքսը»",
+    "visual": "A pill with a play sign, the video's title and the channel's name; the link goes into the description."
   },
   {
     "key": "takeaway",
     "text": "Հաջորդ անգամ, երբ թվա՝ մնացել է 2 տարբերակ, ուրեմն հավասար են, հարցրո՛ւ՝ ինչպե՞ս բացվեց դուռը։",
     "screen": "Ինչպե՞ս բացվեց դուռը",
-    "visual": "From frame 0, return to a close view of the host's hand on the opening door, with the knowledge card beside it. Speak the closing screen phrase exactly; end within the scene, without a summary card."
+    "visual": "Back on the stage: the host's hand on the open door, the card beside it; the closing line as the title; the doors close for the loop."
   }
 ]

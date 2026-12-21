@@ -4,54 +4,54 @@
     "text": "Աչքիդ մի հատվածը լույս չի զգում։",
     "screen": "Աչքիդ մի հատվածը լույս չի զգում",
     "visual": "From frame 0, show the complete stationary dot-left/cross-right field, with the anatomical claim outside the test strip. Never digitally erase the dot. Keep the same phone layout through setup, showcase and notice.",
-    "screen_small": "Meermeier et al., 2023 · փորձը՝ Exploratorium"
+    "screen_small": "Meermeier et al., 2023"
   },
   {
     "key": "local_setup",
     "text": "Երևանում ես, թե հեռու՝ փորձի՛ր հենց հեռախոսիդ էկրանին։ Ձախում կետն է, աջում՝ խաչը։ Հեռախոսը պահի՛ր աչքերիդ բարձրությամբ՝ մոտավորապես պարզած ձեռքիդ հեռավորության վրա։",
-    "screen_small": "Փորձը՝ Exploratorium",
+    "screen_small": "փորձը՝ Exploratorium",
     "visual": "From frame 0, keep the dot-left/cross-right test field stationary, with a small phone-at-eye-level diagram outside it. The local reference is the viewer's hypothetical setting, not a study in Yerevan. Keep the symbols well inside the usable width of a portrait phone."
   },
   {
     "key": "showcase",
     "text": "Փակի՛ր աջ աչքդ։ Ձախ աչքով նայի՛ր միայն խաչին։ Հեռախոսը դանդաղ մոտեցրո՛ւ դեմքիդ՝ հայացքդ խաչից չշեղելով։ Մի պահ կետը կարող է անհետանալ։ Կարող ես կանգնեցնել տեսանյութը և շարունակել փորձը։",
     "screen": "Աջ աչքը՝ փակ · ձախով՝ խաչին",
-    "screen_small": "Փորձը՝ Exploratorium",
-    "visual": "From frame 0, show the exact same dot-left/cross-right layout. Keep the field, contrast, dot, cross, camera and text entirely stationary throughout the narration and 7-second silent hold. No countdown, pan, scaling, highlight pulse or captions may enter the test strip. The viewer moves the real phone, not an animated phone. Freezing the video must leave a usable test image.",
-    "pause_after": 7
+    "screen_small": "փորձը՝ Exploratorium",
+    "visual": "Above the strip a face closes its right eye: the lid comes down and a hand covers it; the left eye turns to the cross. Then everything stands still; strip, dot and cross never move, so a paused frame is a usable test.",
+    "pause_after": 1.5
   },
   {
     "key": "notice",
     "text": "Եթե կետը կորավ, մի՛ փնտրիր այն հայացքով։ Շարունակի՛ր նայել խաչին։ Հեռավորությունը փոխելիս այն կարող է նորից երևալ։ Պետք եղած հեռավորությունը կախված է էկրանից, նշանների հեռավորությունից ու քեզնից։",
-    "screen_small": "Փորձը՝ Exploratorium",
-    "visual": "From frame 0, retain the identical physical test image, with any explanatory labels outside the strip. Never hide or fade the dot to mimic what the viewer might perceive. Do not prescribe one universal working distance."
+    "screen_small": "փորձը՝ Exploratorium",
+    "visual": "The strip stays as it is. Under it: a glance towards the dot is crossed out, a phone slides nearer and farther."
   },
   {
     "key": "anatomy",
-    "text": "Յուրաքանչյուր աչք կույր բիծ ունի։ Ցանցաթաղանթի այդ մասով տեսողական նյարդի թելերը դուրս են գալիս աչքից։ Այնտեղ լույսն ընկալող բջիջներ չկան։ Երբ կետի պատկերը հենց այդտեղ է ընկնում, այն չես տեսնում։",
+    "text": "Աչքի հետևի պատին ցանցաթաղանթն է՝ լույսն ընկալող բջիջներով ծածկված մի էկրան։ Դրանց ազդանշանը բարակ թելերով գնում է ուղեղ։ Բոլոր թելերը հավաքվում են մեկ տեղում և այդտեղից դուրս գալիս աչքից։ Հենց այդ տեղում լույսն ընկալող բջիջներ չկան։ Սա կույր բիծն է։ Եթե կետի պատկերն այնտեղ է ընկնում, այն չես տեսնում։",
     "screen": "Կույր բիծ",
     "screen_small": "Meermeier et al., 2023 · սխեմա",
-    "visual": "From frame 0, show an eye cross-section with the optic nerve exit already visible. Trace the dot's ray to the receptor-free optic disc while fixation is elsewhere. Distinguish the optic disc from the fovea and do not draw a literal empty hole in the eyeball."
+    "visual": "A big eye in cross-section. The cells light up along the back wall; a thread grows from each, all run to one place and leave as a cable to the brain; the camera pushes in: no cells at the exit. The dot's ray moves along the wall as the phone comes nearer and goes dark on the exit."
   },
   {
     "key": "filling",
-    "text": "2 աչքով նայելիս մյուս աչքն էլ կարող է տեսնել այդ շրջանը։ Բայց մեր փորձի ժամանակ աջ աչքդ փակ էր։ Ուրեմն բացը չնկատելը միայն մյուս աչքի օգնությամբ չի բացատրվում։ Ուղեղը կարող է շրջապատի պատկերով լրացնել բացակայող մասը՝ նույնիսկ 1 աչքով նայելիս։",
+    "text": "Ինչո՞ւ սովորաբար անցք չես տեսնում։ Երկու աչքերի կույր բծերը տարբեր տեղերում են, և մեկի բաց թողածը տեսնում է մյուսը։ Բայց հիմա մի աչքդ փակ էր, ու էլի անցք չտեսար։ Ուղեղդ այդ տեղը լրացրեց շրջապատի պատկերով։",
     "screen_small": "Magnussen et al., 2007 · He & Davis, 2001 · սխեմա",
-    "visual": "From frame 0, show two distinct labelled schemes: fellow-eye coverage during binocular viewing and contextual filling-in with the right eye closed. The separate conceptual panel is not a recording of the viewer's experience. No changes to the live test dot."
+    "visual": "Two overlapping fields, each with its own gap; one covers the other's. The right eye closes, one gap stays; the brain paints it over with the pattern around it."
   },
   {
     "key": "line_test",
-    "text": "Հիմա կետի ու խաչի միջով գիծ անցկացնենք։ Կրկին աջ աչքդ փակի՛ր, ձախով նայի՛ր խաչին ու հեռավորությունը փոխի՛ր։ Երբ կետն անհետանա, գիծը կարող է շարունակական թվալ։",
+    "text": "Ստուգենք։ Կետի ու խաչի միջով գիծ անցկացնենք։ Նորից փակի՛ր աջ աչքդ, ձախով նայի՛ր խաչին ու մոտեցրո՛ւ հեռախոսը։ Երբ կետն անհետանա, գիծը կարող է անընդհատ թվալ։",
     "screen": "Կետը կորավ, գիծը շարունակվո՞ւմ է",
-    "screen_small": "Փորձը՝ Exploratorium",
-    "visual": "From frame 0, show the original dot-left/cross-right field with a straight line already running through both symbols and extending beyond them. This is the single extension to the showcase. Hold this complete image absolutely still during speech and pause; never erase a line segment or the dot digitally.",
-    "pause_after": 3
+    "screen_small": "փորձը՝ Exploratorium",
+    "pause_after": 1.5,
+    "visual": "The line is drawn through dot and cross once, then nothing moves: a paused frame is a usable test."
   },
   {
     "key": "doubt",
-    "text": "Մի՞թե ուղեղը լրացնելիս պարզում է՝ այդ տեղում իրականում ինչ կա։ Ոչ։ Շրջապատից լրացնելը թաքնված առարկայի մանրամասները վերականգնել չէ։ Փորձը ցույց է տալիս, որ պատկերը կարող է ամբողջական թվալ՝ առանց այդ մասից լույսի ազդանշանի։",
-    "screen_small": "He & Davis, 2001 · Meermeier et al., 2023 · սխեմա",
-    "visual": "From frame 0, keep the complete test line visible beside a small separate conceptual panel contrasting missing retinal input with perceived continuity. Do not claim recovery of the hidden object's true details."
+    "text": "Բայց ուղեղդ չգիտի, թե այդտեղ իրականում ինչ կա։ Այն շարունակում է շուրջը եղած պատկերը՝ այդ տեղից ոչ մի ազդանշան չստանալով։",
+    "screen_small": "He & Davis, 2001 · սխեմա",
+    "visual": "The brain with a brush continues the stripes over the gap, while a small hidden star stays unseen under it."
   },
   {
     "key": "takeaway",

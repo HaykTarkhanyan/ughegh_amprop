@@ -78,6 +78,20 @@ def lab(text: str, size: float = 40, color: str = INK, weight: int = 750, z: flo
     return label(text, size=size, color=color, weight=weight).set_z_index(z)
 
 
+def word_line(words: list, size: float = 74, color: str = INK, weight: int = 900, z: float = Z_TEXT) -> VGroup:
+    """One line of text as a VGroup of its words, all on one baseline (label() centres each text on its own ink, so words
+    placed side by side jump up and down with their tails). For lines that light up word by word. Added 2026-12-22."""
+    line = label(" ".join(words), size=size, color=color, weight=weight)
+    out, i = VGroup(), 0
+    for w in words:
+        n = len(label(w, size=size, weight=weight))
+        out.add(VGroup(*line[i:i + n]))
+        i += n
+    if i != len(line):
+        raise ValueError(f"{words}: {len(line)} glyphs in the line, {i} in its words (a ligature across words?)")
+    return out.set_z_index(z)
+
+
 def src_line(text: str, y: float = SRC_Y, size: float = 26) -> VGroup:
     return lab(text, size=size, color=DIM, weight=650).move_to(P(540, y))
 

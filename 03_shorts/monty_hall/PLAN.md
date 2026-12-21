@@ -16,25 +16,31 @@ returning to the known rule that makes switching advantageous. The dram prize is
 
 <!-- script:start -->
 
-9 beats, 1,512 characters (1,575 with numbers spelled out): ~106 s of speech, ~1:59 with pauses and the end tail, 10 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+12 beats, 1,321 characters (1,387 with numbers spelled out): ~93 s of speech, ~1:38 with pauses and the end tail, 2.3 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Ճիշտ պատասխանը բողոքի նամակներ բերեց։
+**1. hook.** Ունենք 3 դուռ։ Մեկի հետևում մրցանակ է, մյուս երկուսի հետևում՝ այծեր։ Դու ընտրում ես 1-ին դուռը։
 
-**2. letters.** Մի սյունակագիր գրեց՝ 3 դռան խաղում ընտրությունդ փոխելն ավելի շահավետ է։ Բողոքող նամակագիրներից շատերը գիտական աստիճան ունեին։ Տե՛ս՝ դու ո՞ր պատասխանը կտաս։
+**2. host.** Հաղորդավարը գիտի, թե որտեղ է մրցանակը։ Քո չընտրած դռներից նա բացում է այն մեկը, որի հետևում այծ կա, և առաջարկում է փոխել ընտրությունդ։
 
-**3. game.** Պատկերացրու՝ խաղում ես դրամով մրցանակի համար։ Կա 3 դուռ։ Մրցանակը հավասար հավանականությամբ կարող է լինել դրանցից յուրաքանչյուրի հետևում։ Մյուս 2 դռների հետևում այծեր են։ Ընտրում ես դուռը, բայց դեռ չես բացում։
+**3. choose.** Մնաց 2 փակ դուռ։ Կմնա՞ս քո ընտրածի հետ, թե՞ կփոխես։ *[pause 1.5 s]*
 
-**4. host_rules.** Հաղորդավարը գիտի՝ որտեղ է մրցանակը։ Նա միշտ բացում է քո չընտրած դռներից այծով դուռ և միշտ առաջարկում է փոխել ընտրությունդ։ Եթե այծով 2 դուռ ունի ընտրելու, ընտրում է պատահական՝ հավասար հավանականությամբ։
+**4. half.** Շատերն ասում են՝ տարբերություն չկա։ 2 դուռ է մնացել, ուրեմն հավանականությունը 1/2 է։ Բայց այդպես չէ։
 
-**5. choose.** Դու ընտրեցիր 1-ին դուռը։ Հաղորդավարը բացեց 3-րդը՝ այծ։ Մնում են քո դուռն ու 2-րդը։ Կմնա՞ս քո ընտրածի հետ, թե՞ կփոխես։ Հիմա որոշի՛ր։ *[pause 5 s]*
+**5. first_guess.** Հիշի՛ր՝ սկզբում 3 դռնից մեկն էիր ընտրել։ Մրցանակը գուշակելու հավանականությունը 1/3 էր, իսկ սխալվելունը՝ 2/3։ Այսինքն՝ սխալ դուռ ընտրած լինելը 2 անգամ ավելի հավանական է։
 
-**6. three_cases.** Նայի՛ր բոլոր 3 հավասարահավանական դեպքերին։ Սկզբում միշտ ընտրում ես 1-ին դուռը։ Եթե մրցանակն այնտեղ է, փոխելիս պարտվում ես։ Եթե մրցանակը մյուս դռներից որևէ մեկի հետևում է, հաղորդավարը բացում է մնացած այծով դուռը։ Փոխելիս շահում ես։
+**6. no_news.** Այծով դուռ բացելը դա չի փոխում՝ ճիշտ ընտրած լինես, թե սխալ, հաղորդավարը միշտ կարող է այծ ցույց տալ։
 
-**7. count.** 3 դեպքից 2-ում սկզբում սխալ դուռ էիր ընտրել, և փոխելը փրկում է ընտրությունդ։ Փոխելիս շահելու հավանականությունը 2/3 է, մնալիս՝ 1/3։ Հնարավորությունդ կրկնապատկվեց։ Հաշվի՛ր շահող սլաքները։ *[pause 3 s]*
+**7. switch_lose.** Հիմա տեսնենք, թե ինչ կլինի, եթե փոխես։ Եթե սկզբում գուշակել էիր մրցանակը, փոխելիս կպարտվես։ Դա 3 դեպքից մեկն է։
 
-**8. doubt.** Բայց այծ տեսնելը մի՞շտ է փոխելու պատճառ։ Եթե հաղորդավարը մրցանակի տեղը չգիտի, քո չընտրած դռներից մեկը պատահական է բացում ու պատահմամբ այծ է ցույց տալիս, մնում է 1/2 ու 1/2։ Նույն այծը, ուրիշ կանոն։ Մեր խաղում փոխելն օգնում է, որովհետև հաղորդավարն իմանալով է բացում դուռը։ *[pause 2 s]*
+**8. switch_win.** Բայց եթե սկզբում այծ էիր ընտրել, մյուս այծը հաղորդավարն արդեն բացել է։ Ուրեմն մրցանակը մնացած դռան հետևում է, և փոխելիս կշահես։ Իսկ դա 3 դեպքից երկուսն է։
 
-**9. takeaway.** Հաջորդ անգամ, երբ թվա՝ մնացել է 2 տարբերակ, ուրեմն հավասար են, հարցրո՛ւ՝ ինչպե՞ս բացվեց դուռը։
+**9. count.** Մնալիս շահում ես 1/3 հավանականությամբ, փոխելիս՝ 2/3։ Փոխելը կրկնապատկում է շանսդ։ *[pause 0.8 s]*
+
+**10. doubt.** Իսկ եթե հաղորդավարը չգիտենար, թե որտեղ է մրցանակը, ու դուռը պատահական բացեր, այծ տեսնելուց հետո իսկապես կլիներ 1/2։ Ամբողջ գաղտնիքն այն է, որ նա գիտի։
+
+**11. more.** Ավելի մանրամասն բացատրությունը գտի՛ր «Համալսարանական մաթեմատիկա» ալիքի տեսանյութում։
+
+**12. takeaway.** Հաջորդ անգամ, երբ թվա՝ մնացել է 2 տարբերակ, ուրեմն հավասար են, հարցրո՛ւ՝ ինչպե՞ս բացվեց դուռը։
 
 <!-- script:end -->
 
@@ -124,7 +130,7 @@ drams, not an image of a numbered banknote. No downloaded assets or historical s
 - **S2, closing (still open):** keep «ինչպե՞ս բացվեց դուռը», or make the host explicit with
   «հաղորդավարն ինչպե՞ս ընտրեց բացվող դուռը»? The shorter wording remains voiced and shown.
 
-## Hayk's review comments on `review_monty_hall_v3.html` (2026-12-11/12, stored verbatim, not acted on yet)
+## Hayk's review comments on `review_monty_hall_v3.html` (2026-12-11/12, stored verbatim; worked into v4, below)
 
 Copied from `render/out/drafts/monty_hall/review_monty_hall_v3.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
 
@@ -135,3 +141,41 @@ Copied from `render/out/drafts/monty_hall/review_monty_hall_v3.comments.json` (g
 - **11 Dec 23:16** (General comments; on «eneral»): pauses are too long; also pls make the point that one may think that after one door is opened then the prob becomes 1/2 but actually no
 - **11 Dec 23:20** (General comments; on «this line and press»): also i guess its underexplained that the scenario when we switch the door and lose e.g. the first guess was on the money already is twice as likely to occur; i dont think current explanation really covers it that well
 - **11 Dec 23:21** (General comments; on «ect»): also in the end pls link this video https://www.youtube.com/watch?v=kv3Z2yU3lBo and say for a more detailed explanations see here
+
+## What changed in v4 (2026-12-22)
+
+Fully in Manim on the shared layout (centred, picture inside x 140-940, source cards above the captions, captions from y 1270; DECISIONS #65, #73). Script and picture redone; only the closing line keeps its old recording.
+
+- "i dont like the hook, just directly start from the We have 3 doors": the letters story (`hook`, `letters`) is out; the video starts
+  «Ունենք 3 դուռ». The old lines are at the end of this section.
+- "քո չընտրած դռներից այն մեկը որի հետևում այծ կա ...": used as the host's line.
+- "show how door opens and there is a goat": door 3 swings open on the goat, the host points at it.
+- "make it clearer which dorr is selected": a thick yellow frame, a yellow leaf and the label «քո ընտրածը».
+- "pauses are too long": 10 s down to 2.3 s (1.5 s to choose).
+- "one may think that after one door is opened then the prob becomes 1/2 but actually no": beat `half`, 1/2 on both doors, crossed out.
+- "underexplained that ... is twice as likely": beats `first_guess` (your door in one box, the other two in a box exactly twice as wide),
+  `no_news` (opening a goat door changes nothing: the host can always do it), `switch_lose` (1 case of 3), `switch_win` (2 cases of 3).
+- "in the end pls link this video": beat `more` names it on screen and in the voice: «Մոնթի Հոլի "պարադոքսը" | Փոխո՞ւմ ես որոշումդ», channel
+  Համալսարանական մաթեմատիկա, https://www.youtube.com/watch?v=kv3Z2yU3lBo (title and channel read 2026-12-22). **For `publish.json`:** put the
+  link in the descriptions.
+
+The host who does not know stays as one sentence (`doubt`): it is why the usual 1/2 feels right. Fair choice between two goats, said in
+v3, is left out of the voice: it does not change 1/3 against 2/3 for the strategy.
+
+**Cut or replaced lines, kept here word for word so they can come back:**
+
+- `hook`: Ճիշտ պատասխանը բողոքի նամակներ բերեց։
+
+- `letters`: Մի սյունակագիր գրեց՝ 3 դռան խաղում ընտրությունդ փոխելն ավելի շահավետ է։ Բողոքող նամակագիրներից շատերը գիտական աստիճան ունեին։ Տե՛ս՝ դու ո՞ր պատասխանը կտաս։
+
+- `game`: Պատկերացրու՝ խաղում ես դրամով մրցանակի համար։ Կա 3 դուռ։ Մրցանակը հավասար հավանականությամբ կարող է լինել դրանցից յուրաքանչյուրի հետևում։ Մյուս 2 դռների հետևում այծեր են։ Ընտրում ես դուռը, բայց դեռ չես բացում։
+
+- `host_rules`: Հաղորդավարը գիտի՝ որտեղ է մրցանակը։ Նա միշտ բացում է քո չընտրած դռներից այծով դուռ և միշտ առաջարկում է փոխել ընտրությունդ։ Եթե այծով 2 դուռ ունի ընտրելու, ընտրում է պատահական՝ հավասար հավանականությամբ։
+
+- `choose`: Դու ընտրեցիր 1-ին դուռը։ Հաղորդավարը բացեց 3-րդը՝ այծ։ Մնում են քո դուռն ու 2-րդը։ Կմնա՞ս քո ընտրածի հետ, թե՞ կփոխես։ Հիմա որոշի՛ր։
+
+- `three_cases`: Նայի՛ր բոլոր 3 հավասարահավանական դեպքերին։ Սկզբում միշտ ընտրում ես 1-ին դուռը։ Եթե մրցանակն այնտեղ է, փոխելիս պարտվում ես։ Եթե մրցանակը մյուս դռներից որևէ մեկի հետևում է, հաղորդավարը բացում է մնացած այծով դուռը։ Փոխելիս շահում ես։
+
+- `count`: 3 դեպքից 2-ում սկզբում սխալ դուռ էիր ընտրել, և փոխելը փրկում է ընտրությունդ։ Փոխելիս շահելու հավանականությունը 2/3 է, մնալիս՝ 1/3։ Հնարավորությունդ կրկնապատկվեց։ Հաշվի՛ր շահող սլաքները։
+
+- `doubt`: Բայց այծ տեսնելը մի՞շտ է փոխելու պատճառ։ Եթե հաղորդավարը մրցանակի տեղը չգիտի, քո չընտրած դռներից մեկը պատահական է բացում ու պատահմամբ այծ է ցույց տալիս, մնում է 1/2 ու 1/2։ Նույն այծը, ուրիշ կանոն։ Մեր խաղում փոխելն օգնում է, որովհետև հաղորդավարն իմանալով է բացում դուռը։

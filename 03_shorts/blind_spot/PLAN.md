@@ -16,23 +16,23 @@ the local setting, not an Armenian study.
 
 <!-- script:start -->
 
-9 beats, 1,424 characters (1,430 with numbers spelled out): ~98 s of speech, ~1:51 with pauses and the end tail, 10 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+9 beats, 1,388 characters (1,388 with numbers spelled out): ~96 s of speech, ~1:41 with pauses and the end tail, 3 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Աչքիդ մի հատվածը լույս չի զգում։
 
 **2. local_setup.** Երևանում ես, թե հեռու՝ փորձի՛ր հենց հեռախոսիդ էկրանին։ Ձախում կետն է, աջում՝ խաչը։ Հեռախոսը պահի՛ր աչքերիդ բարձրությամբ՝ մոտավորապես պարզած ձեռքիդ հեռավորության վրա։
 
-**3. showcase.** Փակի՛ր աջ աչքդ։ Ձախ աչքով նայի՛ր միայն խաչին։ Հեռախոսը դանդաղ մոտեցրո՛ւ դեմքիդ՝ հայացքդ խաչից չշեղելով։ Մի պահ կետը կարող է անհետանալ։ Կարող ես կանգնեցնել տեսանյութը և շարունակել փորձը։ *[pause 7 s]*
+**3. showcase.** Փակի՛ր աջ աչքդ։ Ձախ աչքով նայի՛ր միայն խաչին։ Հեռախոսը դանդաղ մոտեցրո՛ւ դեմքիդ՝ հայացքդ խաչից չշեղելով։ Մի պահ կետը կարող է անհետանալ։ Կարող ես կանգնեցնել տեսանյութը և շարունակել փորձը։ *[pause 1.5 s]*
 
 **4. notice.** Եթե կետը կորավ, մի՛ փնտրիր այն հայացքով։ Շարունակի՛ր նայել խաչին։ Հեռավորությունը փոխելիս այն կարող է նորից երևալ։ Պետք եղած հեռավորությունը կախված է էկրանից, նշանների հեռավորությունից ու քեզնից։
 
-**5. anatomy.** Յուրաքանչյուր աչք կույր բիծ ունի։ Ցանցաթաղանթի այդ մասով տեսողական նյարդի թելերը դուրս են գալիս աչքից։ Այնտեղ լույսն ընկալող բջիջներ չկան։ Երբ կետի պատկերը հենց այդտեղ է ընկնում, այն չես տեսնում։
+**5. anatomy.** Աչքի հետևի պատին ցանցաթաղանթն է՝ լույսն ընկալող բջիջներով ծածկված մի էկրան։ Դրանց ազդանշանը բարակ թելերով գնում է ուղեղ։ Բոլոր թելերը հավաքվում են մեկ տեղում և այդտեղից դուրս գալիս աչքից։ Հենց այդ տեղում լույսն ընկալող բջիջներ չկան։ Սա կույր բիծն է։ Եթե կետի պատկերն այնտեղ է ընկնում, այն չես տեսնում։
 
-**6. filling.** 2 աչքով նայելիս մյուս աչքն էլ կարող է տեսնել այդ շրջանը։ Բայց մեր փորձի ժամանակ աջ աչքդ փակ էր։ Ուրեմն բացը չնկատելը միայն մյուս աչքի օգնությամբ չի բացատրվում։ Ուղեղը կարող է շրջապատի պատկերով լրացնել բացակայող մասը՝ նույնիսկ 1 աչքով նայելիս։
+**6. filling.** Ինչո՞ւ սովորաբար անցք չես տեսնում։ Երկու աչքերի կույր բծերը տարբեր տեղերում են, և մեկի բաց թողածը տեսնում է մյուսը։ Բայց հիմա մի աչքդ փակ էր, ու էլի անցք չտեսար։ Ուղեղդ այդ տեղը լրացրեց շրջապատի պատկերով։
 
-**7. line_test.** Հիմա կետի ու խաչի միջով գիծ անցկացնենք։ Կրկին աջ աչքդ փակի՛ր, ձախով նայի՛ր խաչին ու հեռավորությունը փոխի՛ր։ Երբ կետն անհետանա, գիծը կարող է շարունակական թվալ։ *[pause 3 s]*
+**7. line_test.** Ստուգենք։ Կետի ու խաչի միջով գիծ անցկացնենք։ Նորից փակի՛ր աջ աչքդ, ձախով նայի՛ր խաչին ու մոտեցրո՛ւ հեռախոսը։ Երբ կետն անհետանա, գիծը կարող է անընդհատ թվալ։ *[pause 1.5 s]*
 
-**8. doubt.** Մի՞թե ուղեղը լրացնելիս պարզում է՝ այդ տեղում իրականում ինչ կա։ Ոչ։ Շրջապատից լրացնելը թաքնված առարկայի մանրամասները վերականգնել չէ։ Փորձը ցույց է տալիս, որ պատկերը կարող է ամբողջական թվալ՝ առանց այդ մասից լույսի ազդանշանի։
+**8. doubt.** Բայց ուղեղդ չգիտի, թե այդտեղ իրականում ինչ կա։ Այն շարունակում է շուրջը եղած պատկերը՝ այդ տեղից ոչ մի ազդանշան չստանալով։
 
 **9. takeaway.** Տեսածդ նաև ուղեղիդ լրացրածն է։
 
@@ -138,7 +138,7 @@ history outside the one idea. No download made. Original test symbols and anatom
   about 5-6 cm separation and near 20 cm search distance, then on a second phone size? Verify dot loss and line
   continuity, with instructions outside the strip. This cannot be signed off from JSON.
 
-## Hayk's review comments on `review_blind_spot_v3.html` (2026-12-11/12, stored verbatim, not acted on yet)
+## Hayk's review comments on `review_blind_spot_v3.html` (2026-12-11/12, stored verbatim; worked into v4, below)
 
 Copied from `render/out/drafts/blind_spot/review_blind_spot_v3.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
 
@@ -146,3 +146,27 @@ Copied from `render/out/drafts/blind_spot/review_blind_spot_v3.comments.json` (g
 - **11 Dec 23:29** (General comments; on «General comments»): same feedback again about the sidebar on right and the citation thingy
 - **11 Dec 23:29** (General comments; on «General comments»): pls add some more animations when applicable e.g. for closing right eye
 - **11 Dec 23:32** (General comments; on «ress C.»): pls make the expalantion part a but better explained and animated
+
+## What changed in v4 (2026-12-22)
+
+Fully in Manim on the shared layout (centred, picture inside x 140-940, source cards above the captions, captions from y 1270; DECISIONS #65, #73).
+
+- "pause is too long": 7 s and 3 s down to 1.5 s each; the voice still says that the video can be paused, and a paused frame is a usable test.
+- "sidebar", "citation thingy": the layout; the marks stand 750 px apart (780 before), at x 165 and 915.
+- "add some more animations when applicable e.g. for closing right eye": a mirror face under the strip closes its right eye, a hand covers
+  it, the left eye turns to the cross. Nothing moves while the viewer tests.
+- "make the expalantion part a but better explained and animated": `anatomy`, `filling` and `doubt` rewritten and re-voiced, and the picture
+  uses the whole screen: cells along the wall, threads to one exit, a camera push-in on the exit without cells, the dot's ray running onto
+  it; two views that cover each other's gap; the brain painting the gap with what is around it.
+
+The angle of the blind spot in the eye drawing is wider than the real ~15 degrees so that the exit can be read (tagged «սխեմա»).
+
+**Cut or replaced lines, kept here word for word so they can come back:**
+
+- `anatomy`: Յուրաքանչյուր աչք կույր բիծ ունի։ Ցանցաթաղանթի այդ մասով տեսողական նյարդի թելերը դուրս են գալիս աչքից։ Այնտեղ լույսն ընկալող բջիջներ չկան։ Երբ կետի պատկերը հենց այդտեղ է ընկնում, այն չես տեսնում։
+
+- `filling`: 2 աչքով նայելիս մյուս աչքն էլ կարող է տեսնել այդ շրջանը։ Բայց մեր փորձի ժամանակ աջ աչքդ փակ էր։ Ուրեմն բացը չնկատելը միայն մյուս աչքի օգնությամբ չի բացատրվում։ Ուղեղը կարող է շրջապատի պատկերով լրացնել բացակայող մասը՝ նույնիսկ 1 աչքով նայելիս։
+
+- `line_test`: Հիմա կետի ու խաչի միջով գիծ անցկացնենք։ Կրկին աջ աչքդ փակի՛ր, ձախով նայի՛ր խաչին ու հեռավորությունը փոխի՛ր։ Երբ կետն անհետանա, գիծը կարող է շարունակական թվալ։
+
+- `doubt`: Մի՞թե ուղեղը լրացնելիս պարզում է՝ այդ տեղում իրականում ինչ կա։ Ոչ։ Շրջապատից լրացնելը թաքնված առարկայի մանրամասները վերականգնել չէ։ Փորձը ցույց է տալիս, որ պատկերը կարող է ամբողջական թվալ՝ առանց այդ մասից լույսի ազդանշանի։

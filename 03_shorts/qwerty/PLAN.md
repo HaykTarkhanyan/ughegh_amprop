@@ -17,23 +17,25 @@ Armenian phonetic layout too. Lesson: a too-neat story is usually wrong.
 
 <!-- script:start -->
 
-8 beats, 1,444 characters (1,444 with numbers spelled out): ~100 s of speech, ~1:50 with pauses and the end tail, 8.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+9 beats, 1,809 characters (1,809 with numbers spelled out): ~125 s of speech, ~2:10 with pauses and the end tail, 2.9 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Ասում են՝ ստեղնաշարի քվերթի դասավորությունը հորինել են, որ մեքենագրողներին դանդաղեցնեն։ Սա առասպել է։ Իրական պատմությունը շատ ավելի խառն է։ *[pause 1 s]*
+**1. hook.** Ասում են՝ ստեղնաշարի քվերթի դասավորությունը հորինել են, որ մեքենագրողներին դանդաղեցնեն։ Սա առասպել է։ Իրական պատմությունը շատ ավելի խառն է։ *[pause 0.4 s]*
 
-**2. sholes.** Ամերիկացի Քրիստոֆեր Շոուլզն ընկերների հետ գրամեքենա էր ստեղծում։ Ստեղնաշարը տարիների ընթացքում բազմիցս փոխվեց։ Առաջին տարբերակներում տառերը գրեթե այբբենական կարգով էին շարված։ *[pause 1.5 s]*
+**2. sholes.** Ամերիկացի Քրիստոֆեր Շոուլզն ընկերների հետ գրամեքենա էր ստեղծում։ Ստեղնաշարը տարիների ընթացքում բազմիցս փոխվեց։ Առաջին տարբերակներում տառերը գրեթե այբբենական կարգով էին շարված։ *[pause 0.6 s]*
 
-**3. jam.** Հաճախ ասում են, թե հաճախակի զույգ տառերը հեռացրին իրարից, որ մետաղե լծակները չխճճվեն։ Գուցե դա էլ դեր խաղաց, բայց պատմաբանները դրա մասին մինչ օրս վիճում են։
+**3. jam.** Ասում են նաև, թե հաճախակի իրար հետևից օգտագործվող տառերը հեռացրին միմյանցից, որ մետաղե լծակները չխճճվեն։ Գուցե դա էլ դեր խաղաց, բայց պատմաբանները դրա մասին մինչ օրս վիճում են։
 
-**4. telegraph.** Երկու ճապոնացի հետազոտող այլ բան ցույց տվեցին։ Առաջին գրամեքենաների կարևոր օգտատերերը հեռագրիչներն էին, որոնք Մորզեի կոդով եկած հաղորդագրություններն արագ վերածում էին տեքստի։ Ստեղնաշարը փոխվում էր նրանց կարիքներով։ Օրինակ՝ ամերիկյան Մորզեի կոդում մի տառ հեշտությամբ շփոթվում էր երկու այլ տառերի զույգի հետ, և այդ տառը դրեցին հենց այդ երկուսի կողքին։ *[pause 2.5 s]*
+**4. telegraph.** Երկու ճապոնացի հետազոտող այլ բան ցույց տվեցին։ Առաջին գրամեքենաների կարևոր օգտատերերը հեռագրիչներն էին, որոնք Մորզեի կոդով եկած հաղորդագրություններն արագ վերածում էին տեքստի։ Ստեղնաշարը փոխվում էր նրանց կարիքներով։ Օրինակ՝ ամերիկյան Մորզեի կոդում մի տառ հեշտությամբ շփոթվում էր երկու այլ տառերի զույգի հետ, և այդ տառը դրեցին հենց այդ երկուսի կողքին։ *[pause 0.9 s]*
 
 **5. remington.** Հետո արտադրությունը վերցրեց Ռեմինգթոնը՝ զենք և կարի մեքենաներ արտադրող ընկերությունը։ Այդ ժամանակ ստեղնաշարն արդեն գրեթե այսպիսին էր։
 
-**6. standard.** Ամերիկյան խոշոր արտադրողները միավորվեցին, և քվերթին դարձավ ստանդարտ։ Հետո այն անցավ հեռատիպերին, իսկ նրանցից՝ համակարգիչներին ու հեռախոսներին։ Ամեն նոր մեքենա ժառանգեց նախորդի դասավորությունը, որ մարդիկ ստիպված չլինեն վերասովորել։ *[pause 2 s]*
+**6. standard.** Ամերիկյան խոշոր արտադրողները միավորվեցին, և քվերթին դարձավ ստանդարտ։ Հետո այն անցավ հեռատիպերին, իսկ նրանցից՝ համակարգիչներին ու հեռախոսներին։ Ամեն նոր մեքենա ժառանգեց նախորդի դասավորությունը, որ մարդիկ ստիպված չլինեն վերասովորել։ *[pause 0.5 s]*
 
-**7. armenian.** Եվ այն հասել է նաև մեզ՝ հայերեն հնչյունային դասավորության մեջ տառերը դրված են անգլիական նույնահնչյուն տառերի տեղում, օրինակ՝ «Ա»-ն ու «Ս»-ն։ *[pause 1.5 s]*
+**7. stuck.** Բայց սա լավագույն դասավորությունը չէ։ Օրինակ՝ Դվորակի ստեղնաշարում անգլերենում ամենից հաճախ հանդիպող տառերը միջին շարքում են, և մատներն ավելի քիչ են շարժվում։ Ուրեմն ինչո՞ւ չենք փոխում։ Որովհետև առաջինը փոխելը ոչ մեկին ձեռնտու չէ՝ պիտի նորից սովորես տպել, իսկ շուրջդ բոլոր ստեղնաշարերը հինն են։ Այդպես բոլորս մնում ենք ոչ լավագույն տարբերակի վրա։
 
-**8. takeaway.** Կոկիկ պատմությունը՝ «հորինեցին, որ դանդաղեցնեն», սխալ էր։ Իսկ իրականը պարզ է՝ ամեն նոր մեքենա ժառանգեց նախորդի ստեղնաշարը։
+**8. armenian.** Եվ այն հասել է նաև մեզ՝ հայերեն հնչյունային դասավորության մեջ տառերը դրված են անգլիական նույնահնչյուն տառերի տեղում, օրինակ՝ «Ա»-ն ու «Ս»-ն։ *[pause 0.5 s]*
+
+**9. takeaway.** Կոկիկ պատմությունը՝ «հորինեցին, որ դանդաղեցնեն», սխալ էր։ Իսկ իրականը պարզ է՝ ամեն նոր մեքենա ժառանգեց նախորդի ստեղնաշարը։
 
 <!-- script:end -->
 
@@ -103,7 +105,7 @@ Fixes by finding ID (CODEX_REVIEW.md):
 
 - `path`: Այսինքն՝ նույնիսկ այն պնդումը, թե խրված ենք վատ դասավորության մեջ, վիճելի է։ Տնտեսագետները մինչ օրս վիճում են՝ QWERTY-ն սխալ ընտրության օրինա՞կ է, թե՞ բավականաչափ լավ լուծում, որը փոխելն ավելի թանկ կարժենա, քան կշահենք։
 
-## Hayk's review comments on `review_qwerty_v4.html` (2026-12-11/12, stored verbatim, not acted on yet)
+## Hayk's review comments on `review_qwerty_v4.html` (2026-12-11/12, stored verbatim; worked into v5, below)
 
 Copied from `render/out/drafts/qwerty/review_qwerty_v4.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
 
@@ -111,3 +113,30 @@ Copied from `render/out/drafts/qwerty/review_qwerty_v4.comments.json` (git-ignor
 - **11 Dec 23:23** (Script; on «հաճախակի զույգ»): hachaxaki irar etevic ogtagorcvox instead
 - **11 Dec 23:25** (General comments; on «eneral commen»): around 01:24 there are just yellow blocks basically
 - **11 Dec 23:26** (General comments; on «General comments»): maybe also add a bit that this is not optimal because this and that and we have better systems but its not beneficial for anyone to be the first person to change the layout so all of us stay on suboptimal approach
+
+## What changed in v5 (2026-12-22)
+
+Fully in Manim on the shared layout (centred, picture inside x 140-940, source cards above the captions, captions from y 1270; DECISIONS #65, #73).
+
+- "pauses are a bit too long": 8.5 s of marked pauses down to 2.9 s, none over 0.9 s.
+- "update the citation thingies", "fix the centerding": source cards, everything centred.
+- "around 0:46 the box is too sall on the left": the Morse comparison (Z against S E) is now a card across the whole picture; the
+  paper's title no longer spills out of its box.
+- "in the very beggining ... more animations": the title drops into its keys and is typed again letter by letter, a snail
+  crawls over the keyboard, the stamp shakes it off, the keys jumble.
+- "hachaxaki irar etevic ogtagorcvox": the `jam` line says «հաճախակի իրար հետևից օգտագործվող տառերը» (re-voiced; the sentence now starts
+  «Ասում են նաև», so that «հաճախ» and «հաճախակի» do not meet).
+- "around 01:24 there are just yellow blocks": an effect had painted the letters yellow; the machines now stand in two rows with readable
+  Q W E R T Y strips.
+- "add a bit that this is not optimal ...": new beat `stuck`: not the best layout, yet nobody gains by switching first.
+
+**Numbers of `stuck` (own calculation, 2026-12-22):** share of English letters on the middle row, summed over the letter frequencies of
+Peter Norvig's "Mayzner Revisited" table (3.56 trillion letters, https://norvig.com/mayzner.html, read that day): QWERTY A S D F G H J K L
+32.46%, Dvorak A O E U I D H T N S 70.36%. The voice says only that the fingers move less, not that one types faster: the speed claim is
+disputed (see Dvorak above: the 1956 test found no gain). The lock-in argument is Paul David's, "Clio and the Economics of QWERTY",
+*American Economic Review* 75(2), 1985; Liebowitz and Margolis (1990) dispute that QWERTY is a costly mistake, so the voice says «ոչ լավագույն
+տարբերակ», not "a bad one".
+
+**Cut or replaced lines, kept here word for word so they can come back:**
+
+- `jam`: Հաճախ ասում են, թե հաճախակի զույգ տառերը հեռացրին իրարից, որ մետաղե լծակները չխճճվեն։ Գուցե դա էլ դեր խաղաց, բայց պատմաբանները դրա մասին մինչ օրս վիճում են։

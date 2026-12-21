@@ -47,27 +47,27 @@ gets tested), the formula card, and the question to ask next time.
 
 <!-- script:start -->
 
-12 beats, 2,018 characters (2,118 with numbers spelled out): ~143 s of speech, ~2:34 with pauses and the end tail, 9 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+12 beats, 2,037 characters (2,133 with numbers spelled out): ~144 s of speech, ~2:31 with pauses and the end tail, 4.3 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Թեստը 99 տոկոսով ճշգրիտ է, և քո պատասխանը դրական է։ Ո՞րն է հավանականությունը, որ իսկապես հիվանդ ես։
+**1. hook.** Ստուգվում ես հազվադեպ հիվանդության համար։ Թեստը 99 տոկոսով ճշգրիտ է, և պատասխանը դրական է։ Որքա՞ն է հավանականությունը, որ իսկապես հիվանդ ես։
 
-**2. guess.** Մեծ մասը կասի՝ 99 տոկոս։ Նման հարցում սխալվում են նաև շատ բժիշկներ՝ մի դասընթացի 160 գինեկոլոգից ճիշտ է պատասխանել միայն ամեն հինգերորդը։ Իսկ ճիշտ պատասխանը կարող է լինել 50, կամ նույնիսկ 9 տոկոս։ Հաշվենք ոչ թե տոկոսներով, այլ մարդկանցով։
+**2. guess.** Շատերը կասեն՝ 99 տոկոս։ Նման հարցում սխալվում են նաև շատ բժիշկներ՝ մի հետազոտությունում 160 գինեկոլոգից ճիշտ է պատասխանել միայն ամեն հինգերորդը։ Իսկ ճիշտ պատասխանը կախված է նրանից, թե որքան հազվադեպ է հիվանդությունը՝ կարող է լինել 50 տոկոս, 9 տոկոս կամ այլ թիվ։ Հաշվենք ոչ թե տոկոսներով, այլ մարդկանցով։
 
-**3. crowd.** Պատկերացրու հազար մարդ։ Հիվանդությունը հազվադեպ է՝ հարյուրից մեկն է հիվանդ։ Ուրեմն հազարից հիվանդ է տասը մարդ։ *[pause 1.5 s]*
+**3. crowd.** Պատկերացրու հազար մարդ։ Հիվանդությունը հազվադեպ է՝ հարյուրից մեկն է հիվանդ։ Ուրեմն հազարից հիվանդ կլինի մոտ տասը մարդ։ *[pause 0.6 s]*
 
 **4. meaning.** «Ճշգրիտը» կարող է տարբեր բաներ նշանակել։ Մեր օրինակում ենթադրենք՝ թեստը հարյուր հիվանդից գտնում է 99-ին, իսկ հարյուր առողջից միայն մեկին է սխալմամբ դրական պատասխան տալիս։
 
 **5. test_sick.** Ստուգենք բոլոր հազարին։ Տասը հիվանդին էլ թեստը գտնում է։
 
-**6. test_healthy.** Բայց կա նաև 990 առողջ մարդ։ Նրանց մեկ տոկոսը՝ մոտ տասը մարդ, նույնպես դրական պատասխան է ստանում։ Սրանք կեղծ դրական պատասխաններ են։ *[pause 1.5 s]*
+**6. test_healthy.** Բայց կա նաև 990 առողջ մարդ։ Նրանց մեկ տոկոսը՝ մոտ տասը մարդ, նույնպես դրական պատասխան է ստանում։ Սրանք կեղծ դրական պատասխաններ են։ *[pause 0.6 s]*
 
-**7. reveal.** Հիմա հավաքենք դրական պատասխան ստացած բոլոր մարդկանց։ Քսան մարդ։ Նրանցից հիվանդ է միայն տասը։ Այսինքն՝ քո դրական պատասխանը նշանակում է ոչ թե 99, այլ 50 տոկոս։ *[pause 3 s]*
+**7. reveal.** Հիմա հավաքենք դրական պատասխան ստացած բոլոր մարդկանց։ Քսան մարդ։ Նրանցից հիվանդ է միայն տասը։ Այսինքն՝ քո դրական պատասխանը նշանակում է ոչ թե 99, այլ 50 տոկոս։ *[pause 1.5 s]*
 
 **8. why.** Պատճառը պարզ է։ Առողջները 99 անգամ ավելի շատ են, քան հիվանդները։ Թեստի փոքր՝ մեկ տոկոս սխալը կիրառվում է հսկայական խմբի վրա։
 
-**9. rarer.** Իսկ եթե հիվանդությունն ավելի հազվադեպ է՝ հազարից մեկ։ Թեստը նույնն է։ Հիվանդ է մեկ մարդ, իսկ կեղծ դրական պատասխան ստանում է մոտ տասը առողջ։ Դրական պատասխանը ճիշտ է տասնմեկից մեկ անգամ՝ մոտ 9 տոկոս։ *[pause 1.5 s]*
+**9. rarer.** Իսկ եթե հիվանդությունն ավելի հազվադեպ է՝ հազարից մեկ։ Թեստը նույնն է։ Հիվանդ է մեկ մարդ, իսկ կեղծ դրական պատասխան ստանում է մոտ տասը առողջ։ Դրական պատասխանը ճիշտ է տասնմեկից մեկ անգամ՝ մոտ 9 տոկոս։ *[pause 0.8 s]*
 
-**10. retest.** Ի՞նչ անել։ Ստուգել ուրիշ թեստով, որը սխալվում է այլ պատճառներով։ Քսան դրականներին նորից ստուգենք։ Հիվանդները նորից դրական են։ Իսկ առողջներից յուրաքանչյուրը երկրորդ անգամ էլ դրական ստանալու շանս ունի ընդամենը մեկ տոկոս, ուստի տասից սովորաբար ոչ ոք չի ստանում։ Եթե երկու թեստի սխալներն իրարից անկախ են, երկու դրականից հետո հավանականությունը մոտ 99 տոկոս է։ Իսկ եթե երկրորդ թեստը սխալվում է նույն մարդկանց վրա, ոչինչ չի փոխվում՝ մնում է 50։ Դրա համար էլ բժիշկներն ունեն հաստատող թեստերի հատուկ կարգ, օրինակ՝ ՄԻԱՎ-ի դեպքում։ *[pause 1.5 s]*
+**10. retest.** Ի՞նչ անել։ Դրական պատասխան ստացած քսան մարդուն նորից ստուգենք։ Հիվանդները նորից դրական են։ Իսկ առողջներից յուրաքանչյուրը երկրորդ անգամ էլ դրական ստանալու շանս ունի ընդամենը մեկ տոկոս, ուստի տասից սովորաբար ոչ ոք չի ստանում։ Եթե երկրորդ թեստը նույնքան ճշգրիտ է, երկու դրականից հետո հավանականությունը դառնում է մոտ 99 տոկոս։ Իրական կյանքում էլ բժիշկները դրական պատասխանը հաստատում են լրացուցիչ թեստերով, օրինակ՝ ՄԻԱՎ-ի դեպքում։ *[pause 0.8 s]*
 
 **11. formula.** Այս ամենի հետևում Բայեսի բանաձևն է։ Սկսիր նրանից, թե որքան տարածված է հիվանդությունը, հետո թարմացրու այն թեստի պատասխանով։
 
@@ -183,10 +183,23 @@ interpretation. *Checked*: what was actually read; "secondary" means a summary o
 
 - **HIV testing (supported):** CDC / APHL laboratory algorithm (2014, updated 2018) and WHO's 2019 three-test strategy.
 
-## Hayk's review comments on `review_bayes_v4.html` (2026-12-11/12, stored verbatim, not acted on yet)
+## Hayk's review comments on `review_bayes_v4.html` (2026-12-11/12, stored verbatim; worked into v5, below)
 
 Copied from `render/out/drafts/bayes_test/review_bayes_v4.comments.json` (git-ignored) on 2026-12-12, at Hayk's request ("pls store all the commetns i added to the other videos, dont act on them thoguh"). Times are local (CET). Two notes recur on every page that night: "citation" = move the source lines to the source-card style of spicy_food and glasses_lenses; "sidebar" = read with BC6 (bulls_cows, 2026-12-12): centre normally, but keep key items out from under the platforms' like / comment rail on the lower right (manim/AUTHORING.md). The comments are still unread on the page, so `review.py comments` lists them too.
 
 - **12 Dec 00:07** (Script; on «որ»): vorqan e
 - **12 Dec 00:08** (General comments; on «eneral comments on this video: select this line and press C»): usual comments about citation and sidebar if applicable
 - **12 Dec 00:10** (General comments; on «General comments on this video: select this line and press C.»): in the end the orange-ush squares are too low contrast with the white bg
+
+## What changed in v5 (2026-12-22)
+
+Fully in Manim on the shared layout (centred, picture inside x 140-940, source cards above the captions, captions from y 1270; DECISIONS #65, #73). Redrawn from the Remotion version; the voice is the same except for the hook.
+
+- "vorqan e" (on «որ» in the script): read as «Ո՞րն է հավանականությունը» -> «Որքա՞ն է հավանականությունը»; re-voiced. (If another «որ» was meant,
+  this is the place to say so.)
+- "usual comments about citation and sidebar": the layout and the source cards.
+- "in the end the orange-ush squares are too low contrast": the crowd keeps its full grey at the end (it was a pale beige), the 10 sick stay pink.
+
+**Cut or replaced lines, kept here word for word so they can come back:**
+
+- `hook`: Ստուգվում ես հազվադեպ հիվանդության համար։ Թեստը 99 տոկոսով ճշգրիտ է, և պատասխանը դրական է։ Ո՞րն է հավանականությունը, որ իսկապես հիվանդ ես։

@@ -15,7 +15,8 @@ logs/make_short/<short>/<step>.log.
 
 Usage (from 03_shorts/):
     python tools/make_short.py <short> [--voice | --silent] [--quick] [--no-open] [--title T] [--intro TEXT] [--dry-run]
-Runtime (this laptop, a 2-min Short): about 10 min: timeline ~2 min, preview 4-9 min, the rest under 1 min; --quick 3-5 min.
+Runtime (this laptop, a 2-min Short, measured 2026-12-22): about 18 min: timeline ~2 min, preview ~15 min (6-9 for simple scenes), the rest
+under 1 min; --quick 4-8 min.
 Paid: nothing without --voice; with it about $0.03 for a whole narration (tts_ledger.csv has the exact cost).
 """
 import argparse
@@ -172,7 +173,7 @@ def make(a, r: Runner) -> None:
         r.say(f"5 preview: current ({video.name})")
     else:
         r.run("5 preview", [py, "-u", "lock.py", f"{a.short}-{stem}", "--", *manim, "-o", f"{a.short}_{stem}", f"scenes/{a.short}.py", cls],
-              cwd=MANIM, env=env, eta="3-5 min" if a.quick else "4-9 min")
+              cwd=MANIM, env=env, eta="4-8 min" if a.quick else "6-15 min")
         if not r.dry and not render_current(video, short, scene):
             raise Stop(f"5 preview: manim finished but {video} is missing or older than its sources")
     if r.dry:

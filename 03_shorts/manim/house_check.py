@@ -40,6 +40,7 @@ FPS, W, H = 2, 270, 480  # sampled frames
 K = 1080 / W            # Remotion px per sampled px
 DIFF = 28               # channel difference from the background that counts as drawn (video noise stays under ~10)
 MIN_PX = 6              # sampled pixels that make a hit (about 100 Remotion px of area)
+BACKDROP = 0.3          # a margin or the buttons' corner filled more than this holds a backdrop (a stage, a floor), not a drawing that sticks out
 MARGIN_SLACK = 12       # Remotion px a drawing may cross a margin before it is reported
 
 
@@ -124,12 +125,14 @@ def check_video(video: Path, tl: dict, cues: dict, on_layout: bool) -> list[str]
         beat = [k for s, k in starts if s <= t + 1e-6][-1] if t >= starts[0][0] else starts[0][1]
         drawn = np.abs(f.astype(np.int16) - bg).max(axis=2) > DIFF
         for z, area in zones.items():
-            if drawn[area].sum() >= MIN_PX:
+            part = drawn[area]
+            if part.sum() >= MIN_PX and not ("captions" not in z and part.mean() > BACKDROP):
                 hits[z].setdefault(beat, []).append(t)
         cols = np.flatnonzero(drawn[px(L.PIC_Y0):px(L.PIC_Y1)].sum(axis=0) >= 2)
         if len(cols):
             centres.setdefault(beat, []).append((cols[0] + cols[-1] + 1) / 2 * K)
-    out = [f"{beat}: something drawn {z} at {spans(ts)}" for z, per in hits.items() for beat, ts in per.items()]
+    out = [f"{beat}: something drawn {z} at {spans(ts)}" for z, per in hits.items() if "margin" not in z for beat, ts in per.items()]
+    out += [f"something drawn {z} at {spans(sorted(t for ts in per.values() for t in ts))}" for z, per in hits.items() if "margin" in z and per]
     if on_layout:
         for beat, c in centres.items():
             off = float(np.median(c)) - L.CX

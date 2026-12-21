@@ -2,9 +2,9 @@
   {
     "key": "hook",
     "text": "Ասում են՝ ստեղնաշարի քվերթի դասավորությունը հորինել են, որ մեքենագրողներին դանդաղեցնեն։ Սա առասպել է։ Իրական պատմությունը շատ ավելի խառն է։",
-    "visual": "A modern keyboard; the top row Q W E R T Y lights up letter by letter; a stamp 'առասպել' slams onto the 'made to slow you down' caption.",
+    "visual": "Keys ripple, then the six letters fly out of their keys into the title; a snail crawls over the keyboard for the myth; the stamp «առասպել» shakes it off; the keys jumble and settle.",
     "screen": "QWERTY",
-    "pause_after": 1
+    "pause_after": 0.4
   },
   {
     "key": "sholes",
@@ -12,11 +12,11 @@
     "screen": "Քրիստոֆեր Շոուլզ",
     "visual": "An early piano-key prototype with two alphabetical rows; the keys shuffle step by step through prototype layouts toward QWERTY.",
     "screen_small": "1860-1870-ականներ",
-    "pause_after": 1.5
+    "pause_after": 0.6
   },
   {
     "key": "jam",
-    "text": "Հաճախ ասում են, թե հաճախակի զույգ տառերը հեռացրին իրարից, որ մետաղե լծակները չխճճվեն։ Գուցե դա էլ դեր խաղաց, բայց պատմաբանները դրա մասին մինչ օրս վիճում են։",
+    "text": "Ասում են նաև, թե հաճախակի իրար հետևից օգտագործվող տառերը հեռացրին միմյանցից, որ մետաղե լծակները չխճճվեն։ Գուցե դա էլ դեր խաղաց, բայց պատմաբանները դրա մասին մինչ օրս վիճում են։",
     "visual": "Typebars swing up to the paper in a semicircle; two neighbours swing together and jam; a question mark over the explanation."
   },
   {
@@ -24,7 +24,7 @@
     "text": "Երկու ճապոնացի հետազոտող այլ բան ցույց տվեցին։ Առաջին գրամեքենաների կարևոր օգտատերերը հեռագրիչներն էին, որոնք Մորզեի կոդով եկած հաղորդագրություններն արագ վերածում էին տեքստի։ Ստեղնաշարը փոխվում էր նրանց կարիքներով։ Օրինակ՝ ամերիկյան Մորզեի կոդում մի տառ հեշտությամբ շփոթվում էր երկու այլ տառերի զույգի հետ, և այդ տառը դրեցին հենց այդ երկուսի կողքին։",
     "screen_small": "Yasuoka & Yasuoka, 2011",
     "visual": "A telegraph key ticks; the American Morse for Z and for the pair S E appear as identical dot rows; on the keyboard Z slides next to S and E, all three lit (the letters only on screen, the voice names none).",
-    "pause_after": 2.5
+    "pause_after": 0.9
   },
   {
     "key": "remington",
@@ -37,13 +37,20 @@
     "text": "Ամերիկյան խոշոր արտադրողները միավորվեցին, և քվերթին դարձավ ստանդարտ։ Հետո այն անցավ հեռատիպերին, իսկ նրանցից՝ համակարգիչներին ու հեռախոսներին։ Ամեն նոր մեքենա ժառանգեց նախորդի դասավորությունը, որ մարդիկ ստիպված չլինեն վերասովորել։",
     "visual": "A chain: typewriter -> teletype -> computer keyboard -> phone keyboard, the same top row lit on each, passed along like a baton.",
     "screen_small": "1893",
-    "pause_after": 2
+    "pause_after": 0.5
+  },
+  {
+    "key": "stuck",
+    "text": "Բայց սա լավագույն դասավորությունը չէ։ Օրինակ՝ Դվորակի ստեղնաշարում անգլերենում ամենից հաճախ հանդիպող տառերը միջին շարքում են, և մատներն ավելի քիչ են շարժվում։ Ուրեմն ինչո՞ւ չենք փոխում։ Որովհետև առաջինը փոխելը ոչ մեկին ձեռնտու չէ՝ պիտի նորից սովորես տպել, իսկ շուրջդ բոլոր ստեղնաշարերը հինն են։ Այդպես բոլորս մնում ենք ոչ լավագույն տարբերակի վրա։",
+    "screen": "Լավագույնը չէ, բայց մնում է",
+    "screen_small": "տառերի հաճախությունը՝ Norvig · հաշվարկը՝ մերը",
+    "visual": "The keys glide into the Dvorak layout; the middle row lights and a bar compares 32% with 70% of English letters. Then a ring of people at QWERTY keyboards: one switches, everything around stays QWERTY, and they switch back."
   },
   {
     "key": "armenian",
     "text": "Եվ այն հասել է նաև մեզ՝ հայերեն հնչյունային դասավորության մեջ տառերը դրված են անգլիական նույնահնչյուն տառերի տեղում, օրինակ՝ «Ա»-ն ու «Ս»-ն։",
     "visual": "The keyboard's keys flip to Armenian letters in place: Ա on A, Ս on S, Դ on D, the top row becoming Armenian.",
-    "pause_after": 1.5
+    "pause_after": 0.5
   },
   {
     "key": "takeaway",
