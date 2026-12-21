@@ -7,6 +7,7 @@ comments on their review pages, episodes.json (approvals), and the release order
     CLAUDE  open comments, or an approved Short to finish or schedule
     LATER   drafts in the old Remotion look (redrawn in Manim when their turn comes, DECISIONS #65), and scripts
             without a draft
+    A Short Aik dropped ("dropped": "<date, why>" in its episode.json) is only counted; its files stay.
 
 Usage (from 03_shorts/): python tools/shorts.py next [--all] [--json]
     --all lists the LATER group by name; --json prints everything for another tool.
@@ -65,6 +66,8 @@ def state(name: str, approved: str | None, three: str, now: datetime) -> dict:
         if missing:
             row |= {"turn": "claude", "todo": f"post on {', '.join(missing)} too"}
         return row
+    if read(d / "episode.json", {}).get("dropped"):
+        return row | {"turn": "dropped"}
     folder = OUT / "drafts" / name
     drafts = sorted(folder.glob("*.mp4"), key=lambda p: p.stat().st_mtime)
     ok = approved == sha256(d / "beats.hy.json")[:12]
@@ -98,7 +101,7 @@ def rows(now: datetime | None = None) -> list[dict]:
 
 
 def show(rs: list[dict], everything: bool) -> str:
-    by = {t: [r for r in rs if r["turn"] == t] for t in ("aik", "claude", "scheduled", "later", "live")}
+    by = {t: [r for r in rs if r["turn"] == t] for t in ("aik", "claude", "scheduled", "later", "live", "dropped")}
     out = []
     for turn, title in (("aik", "AIK'S TURN"), ("claude", "CLAUDE'S TURN"), ("scheduled", "SCHEDULED")):
         out.append(f"{title} ({len(by[turn])})" + ("" if by[turn] else ": nothing"))
@@ -110,7 +113,7 @@ def show(rs: list[dict], everything: bool) -> str:
         groups.setdefault(r["todo"], []).append(r["short"])
     out.append(f"LATER ({len(by['later'])})")
     out += [f"  {len(v)} {k}" + (f": {', '.join(v)}" if everything else "") for k, v in groups.items()]
-    out.append(f"OUT ({len(by['live'])})")
+    out.append(f"OUT ({len(by['live'])})" + (f", DROPPED ({len(by['dropped'])})" if by["dropped"] else ""))
     if not by["scheduled"]:
         out.append("Nothing is scheduled.")
     return "\n".join(out)

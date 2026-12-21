@@ -182,6 +182,9 @@ class Turns(Tree):
         self.put("render/out/final/S_final.mp4")
         self.assertEqual(self.turn(), ("aik", "approve the final"))
         self.assertEqual(self.turn(self.sha), ("claude", "schedule the final"))
+        self.put("s/episode.json", {"dropped": "2026-12-22"})
+        self.assertEqual(self.turn(self.sha)[0], "dropped")
+        self.put("s/episode.json", {})
         post = {p: {"url": "u", "public_at": "2026-12-14T19:00:00+04:00 (public page createTime)"} for p in shorts.PLATFORMS}
         self.put("s/published.json", post)
         self.assertEqual(self.turn()[0], "live")
