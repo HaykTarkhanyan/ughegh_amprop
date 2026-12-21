@@ -1,13 +1,13 @@
 [
  {
   "key": "hook",
-  "text": "Ինքդ քեզ խուտուտ տալը գրեթե չի ստացվում։ Երբ ընկերդ է խուտուտ տալիս, ծիծաղից կծկվում ես, իսկ նույն շարժումն ինքդ անելիս՝ հազիվ ես զգում։ Ինչո՞ւ։",
+  "text": "Ինքդ քեզ խուտուտ տալը գրեթե չի ստացվում։ Երբ ընկերն է խուտուտ տալիս, ծիծաղից կծկվում ես, իսկ նույն շարժումն ինքդ անելիս՝ հազիվ ես զգում։ Ինչո՞ւ։",
   "screen": "Ինքդ քեզ խուտուտ տալը գրեթե չի ստացվում",
   "visual": "Frame 0 (thumbnail): title 'Ինքդ քեզ խուտուտ տալ' / 'գրեթե չի ստացվում' (yellow highlighter on the second line). Below, the same person twice, side by side: left, tickling their own belly, flat face, label 'քո ձեռքը'; right, a friend's hand comes in from the side, the person laughs, label 'ընկերոջ ձեռքը'. A small tickle gauge (pink, schematic) beside each: low on the left, high on the right. Moves: fingers wiggle with little motion lines; on 'ծիծաղից' the right gauge jumps up and the face grins; on 'Ինչո՞ւ' a drawn question mark pops between them."
  },
  {
   "key": "predict",
-  "text": "Պատճառը կանխատեսումն է։ Երբ ուղեղդ ձեռքիդ շարժվելու հրաման է տալիս, նույն հրամանի պատճենը գնում է ներքին «կանխատեսողի» մոտ։ Նա նախապես հաշվում է, թե ինչ ես զգալու։ Եվ երբ հպումը գալիս է ճիշտ այնպես, ինչպես սպասվում էր, ուղեղն այդ զգացողությունը թուլացնում է։",
+  "text": "Պատճառը կանխատեսումն է։ Երբ ուղեղը ձեռքիդ շարժվելու հրաման է տալիս, նույն հրամանի պատճենը գնում է ներքին «կանխատեսողի» մոտ։ Նա նախապես հաշվում է, թե ինչ ես զգալու։ Եվ երբ հպումը գալիս է ճիշտ այնպես, ինչպես սպասվում էր, ուղեղն այդ զգացողությունը թուլացնում է։",
   "visual": "Cut to a diagram. The brain mascot top left; a teal arrow 'հրաման' runs down to a big hand that starts tickling a palm. On 'պատճենը' a dashed teal copy of the arrow peels off to a card 'կանխատեսում' where a small teal wave (the predicted feeling) draws itself. On 'հպումը' a pink wave (the real feeling) travels up from the hand to the brain; it slides onto the teal prediction, they match (teal check), and on 'թուլացնում' the pink wave shrinks to a small one; the tickle gauge beside the brain drops low (ding)."
  },
  {
