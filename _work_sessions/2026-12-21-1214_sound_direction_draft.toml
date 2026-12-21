@@ -1,0 +1,24 @@
+title = "sound_direction: how two ears find where a sound comes from, plus why dogs tilt their heads (script, facts, Manim scene)"
+date = "2026-12-21"
+time = "12:14"
+areas = ["03_shorts/sound_direction", "03_shorts/manim/scenes/sound_direction.py"]
+
+done = [
+  "Hayk asked for 'another video - how do we know where sound comes from and also regarding vetical thinfy and how dogs tilt their head'",
+  "Facts read in the sources (FACTS.md): interaural time difference up to about 700 microseconds (Joris & Yin 2007), 10-20 microseconds noticed (Klumpp & Eady 1956), level difference only for high sounds (Rayleigh 1907), outer-ear colouring and the ear-mould study (Hofman, Van Riswick & Van Opstal 1998, Nature Neuroscience), dog head tilt study (Sommese et al. 2022, Animal Cognition: 43% vs 2%, same side whatever the owner's position)",
+  "Script (8 beats: hook, time, level, cone, pinna, molds, dogs, takeaway), validate_episode --stage script OK; planned timeline 120.5 s with a silent narration (no paid voice)",
+  "Scene scenes/sound_direction.py (all-Manim, cool paper, CX 505, src_pill sources, captions at 1270): top-view head with the snap and pointer, wavefront and time strip to scale, sound shadow and pink loudness bars, profile with front/back/top sources, outer ear with a reflected ray and a moving dip on a spectrum card, ear mould with checks and a week strip, sitting dog that tilts, 43%/2% bars to scale, a thought bubble and the hypothesis tag",
+]
+pending = [
+  "Install the Manim tools from the lock file (waits on Hayk's yes), then 15 fps try renders, beat_sheet and contrast checks, the silent preview draft",
+  "NS1 (keep the ~25 s dog part?) and NS2 (Gemini voice or Hayk's own) in PLAN.md",
+  "Armenian lint not run on the new screen words",
+]
+next = [
+  "After the yes: uv sync in 03_shorts/manim, render, check frames twice, copy the draft to the drafts folder",
+]
+files = [
+  "03_shorts/sound_direction/{beats.hy.json,episode.json,FACTS.md,PLAN.md}",
+  "03_shorts/manim/scenes/sound_direction.py",
+]
+notes = "Paid: $0. The scene is written but not rendered yet: this cloud machine had no manim, and installing the project's listed packages waits on Hayk's yes."
