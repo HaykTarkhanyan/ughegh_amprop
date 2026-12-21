@@ -72,4 +72,9 @@ in this scene only (`overlay.CAP_TOP = 1270`; shared default 1210).
 
 - **NS1 Dogs:** answered 2026-12-21: keep it. Hayk: "The only important thig is that its inside short duration maximim, no need to make it short on purpose as long as its within limits" (draft v1 is 2:05).
 - **NS2 Voice:** Gemini TTS (about $0.03) or your own recording.
-- Armenian lint not run on the new strings (the style-guide script is not in this repo); please read the words.
+- Armenian lint run at the merge (2026-12-21): two errors fixed (en dashes in «ձախ-աջ», «վեր-վար»), one article form (հուշումն ուժգնությունն); the remaining hints are wording calls for Hayk.
+
+## For draft v2 (found at the merge check, 2026-12-21)
+
+- 40 sound cues; the recipe asks for 8-14 (the other three new Shorts have 13-14): keep only the reveals.
+- Beat `level`: the low-sound ripples grow into big circles that cross the caption band (y 1190-1420) and run through the caption words at about 37 s. Keep them above y 1180 or fade them before they get there.

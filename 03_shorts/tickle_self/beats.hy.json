@@ -24,7 +24,7 @@
  },
  {
   "key": "delay",
-  "text": "Հետո ռոբոտների միջև աննկատ ուշացում ավելացրին՝ 100, 200 կամ 300 միլիվայրկյան։ Մինչև 200-ը ինչքան մեծ էր ուշացումը, այնքան ավելի էր խուտուտ տալիս։ 200 և 300 միլիվայրկյանի դեպքում սեփական շարժումը գնահատվեց մոտավորապես ինչպես օտարի հպումը։ Իսկ 16 մասնակիցներից ուշացումը նկատել էր միայն 2-ը։",
+  "text": "Հետո ռոբոտների միջև աննկատ ուշացում ավելացրին՝ 100, 200 կամ 300 միլիվայրկյան։ Մինչև 200-ն ինչքան մեծ էր ուշացումը, այնքան ավելի էր խուտուտ տալիս։ 200 և 300 միլիվայրկյանի դեպքում սեփական շարժումը գնահատվեց մոտավորապես ինչպես օտարի հպումը։ Իսկ 16 մասնակիցներից ուշացումը նկատել էր միայն 2-ը։",
   "visual": "A stopwatch box drops onto the cable. Above, two traces scroll: teal = the hand, pink = the foam; on '100', '200', '300' the pink trace slides right by that much (a bracket shows the gap) and the gauge climbs a step each time (pluck1-3). A dashed line 'ընկերոջ հպում' marks the external level on the gauge; at 200 and 300 the gauge sits at it. On '16' a row of 16 small heads, 2 of them ringed in yellow, '16-ից 2-ը'."
  },
  {

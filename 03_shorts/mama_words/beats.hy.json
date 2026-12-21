@@ -13,7 +13,7 @@
   },
   {
     "key": "sounds",
-    "text": "Փորձիր։ Փակիր շուրթերը ու օդը բաց թող քթով՝ կլսվի «մ»։ Հիմա բացիր բերանը՝ «ա»։ Միասին՝ «մա»։ Նույն շարժումն առանց քթի տալիս է «պա» կամ «բա»։",
+    "text": "Փորձիր։ Փակիր շուրթերն ու օդը բաց թող քթով՝ կլսվի «մ»։ Հիմա բացիր բերանը՝ «ա»։ Միասին՝ «մա»։ Նույն շարժումն առանց քթի տալիս է «պա» կամ «բա»։",
     "screen": "մ + ա = մա · պ + ա = պա",
     "visual": "Push-in on the mouth. «շուրթերը»: lips close; «քթով»: teal air waves leave the nose, letter «մ» pops on the left. «բացիր»: mouth opens, «ա» pops. «Միասին»: the two letters slide together into «մա». «առանց քթի»: the nose waves stop, a puff leaves the lips and «պա», «բա» appear.",
     "pause_after": 1.0
