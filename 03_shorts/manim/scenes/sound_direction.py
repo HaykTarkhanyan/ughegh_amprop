@@ -51,7 +51,7 @@ SRC_LEVEL = "Lord Rayleigh, 1907"
 SRC_MOLDS = "Hofman, Van Riswick & Van Opstal, 1998"
 SRC_DOGS = "Sommese et al., 2022 (Animal Cognition)"
 W_DOGS = "43% ու 2%"
-W_TAKEAWAY = "ուղեղդ սովորել է հենց քո ականջները"
+W_TAKE1, W_TAKE2 = "ուղեղդ սովորել է", "հենց քո ականջները"  # beats: takeaway screen in two lines
 # labels in the picture (short, plain words from the script)
 L_LEFT, L_RIGHT = "ձախ", "աջ"
 L_TIME = "ժամանակ"
@@ -122,8 +122,8 @@ def top_head(c: tuple, r: float, facing: float = PI / 2) -> VGroup:
                             stroke_width=sw(5)).rotate(facing - PI / 2).move_to(o + n * px(r * 0.98) * s)
                     for s in (1, -1)])
     face = Circle(radius=px(r), fill_color=SKIN, fill_opacity=1, stroke_color=INK, stroke_width=sw(6)).move_to(o)
-    hair = AnnularSector(inner_radius=0, outer_radius=px(r * 0.97), angle=4.1, start_angle=facing + PI - 2.05,
-                         fill_color=INK, fill_opacity=1, stroke_width=0).shift(o)
+    cap = Ellipse(width=px(r * 2.1), height=px(r * 1.75)).rotate(facing - PI / 2).move_to(o - d * px(r * 0.5))
+    hair = Intersection(Circle(radius=px(r * 0.97)).move_to(o), cap, fill_color=INK, fill_opacity=1, stroke_width=0)
     nose = Ellipse(width=px(r * 0.24), height=px(r * 0.2), fill_color=SKIN, fill_opacity=1, stroke_color=INK,
                    stroke_width=sw(4)).rotate(facing - PI / 2).move_to(o + d * px(r * 1.0))
     return VGroup(ears, face, hair, nose)
@@ -407,7 +407,9 @@ class SoundDirection(KitScene):
         self.add(wave)
         self.on.append(wave)
         strip = Line(P(STRIP_X0 - 70, STRIP_Y), P(STRIP_X0 + GAP_PX + 90, STRIP_Y), stroke_color=DIM, stroke_width=sw(5))
-        s_lab = lab(L_TIME + " →", size=26, color=DIM, weight=750).move_to(P(STRIP_X0 + GAP_PX + 40, STRIP_Y - 34))
+        s_lab = VGroup(lab(L_TIME, size=26, color=DIM, weight=750).move_to(P(STRIP_X0 + GAP_PX + 10, STRIP_Y - 34)),
+                       Arrow(P(STRIP_X0 + GAP_PX + 70, STRIP_Y - 34), P(STRIP_X0 + GAP_PX + 110, STRIP_Y - 34), buff=0,
+                             stroke_width=sw(4), color=DIM, max_tip_length_to_length_ratio=0.45))
         self.show(T.word(k, "ժամանակն"), strip, s_lab, run_time=0.4, what="time strip")
         d_l = le[0] - (SPK_AT[0] + 30)
         d_r = re_[0] - (SPK_AT[0] + 30)
@@ -555,7 +557,9 @@ class SoundDirection(KitScene):
         x0, y0, x1, y1 = CARD_SP
         card_ = rrect(x0, y0, x1, y1, PANEL, INK, radius_px=24)
         sch = tag(L_SCHEMA, size=22).move_to(P(x0 + 66, y0 + 26))
-        fl = lab(L_FREQ + " →", size=24, color=DIM, weight=750).move_to(P(x1 - 130, y1 - 22))
+        fl = VGroup(lab(L_FREQ, size=24, color=DIM, weight=750).move_to(P(x1 - 160, y1 - 22)),
+                    Arrow(P(x1 - 90, y1 - 22), P(x1 - 50, y1 - 22), buff=0, stroke_width=sw(4), color=DIM,
+                          max_tip_length_to_length_ratio=0.45))
         px0, px1, base = x0 + 60, x1 - 40, y0 + 80
 
         def notch_x():
@@ -689,8 +693,11 @@ class SoundDirection(KitScene):
         self.take(line_, b1, b2)
         self.on.append(owner)
         self.play_at(T.word(k, "նույն"), tilt.animate.set_value(0.34), run_time=0.45, what="same side 1", sfx="pop")
-        self.play_at(T.word(k, "ինչ"), owner.animate.shift(RIGHT * px(690)), tilt.animate.set_value(0.0), run_time=0.6,
+        owner2 = Person(250, face="talk").place(P(860, 1095))
+        self.play_at(T.word(k, "ինչ", 1), FadeOut(owner), FadeIn(owner2), tilt.animate.set_value(0.0), run_time=0.6,
                      what="owner right")
+        self.take(owner)
+        self.on.append(owner2)
         self.play_at(T.word(k, "տերը"), tilt.animate.set_value(0.34), run_time=0.45, what="same side 2", sfx="pop")
         hx = DOG_X + 60
         tb = thought_bubble(hx - 330, 370, hx - 40, 500, tail=[(hx - 70, 525, 14), (hx - 40, 548, 9)])
@@ -701,8 +708,7 @@ class SoundDirection(KitScene):
 
     def takeaway(self):
         T, k = self.T, "takeaway"
-        line = fit_lab(W_TAKEAWAY, 60, 860, INK, 900).move_to(P(CX, 258))
-        top = VGroup(hilite(line), line)
+        top = two_lines(W_TAKE1, W_TAKE2, size1=66, size2=66, y1=214, y2=300, fit=840).shift(LEFT * px(540 - CX))
 
         def build():
             f = self.hook_picture()
