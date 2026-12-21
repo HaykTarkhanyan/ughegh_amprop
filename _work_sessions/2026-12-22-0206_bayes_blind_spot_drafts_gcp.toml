@@ -10,14 +10,18 @@ done = [
   "Blind spot: the arm ends above the source card (it ran into the captions); the label of the blind spot beside the eye instead of over the retina; the brain in `doubt` fully visible under the second card; 21 sound cues down to 15; the late cut into `doubt` starts 0.25 s later",
   "Drafts at 30 fps with sound: Bayes_v5_draft.mp4 (2:36, -14.3 LUFS, peak -0.8 dB), BlindSpot_v4_draft.mp4 (1:50, -14.3 LUFS, peak -0.4 dB)",
   "Review pages opened for Aik: review_qwerty_v5, review_monty_hall_v4, review_blind_spot_v4, review_bayes_test_v5; the 18 comments of 11 Dec marked as read",
+  "Tests: test_manim_tools, test_pipeline and test_plan_timeline, 38 passed",
 ]
+decided = ["Aik, 02:15: yes to the fixes and both drafts, \"use google cloud though\" (drafts too, not only finals)"]
 pending = [
-  "Aik's comments on the four review pages",
-  "Bayes: 'vorqan e' was read as the word in the opening question; Aik to say if another word was meant",
+  "Aik's comments on the four review pages (none yet at 02:35)",
+  "Nobody has listened to the two new drafts: only loudness and frames were checked. Listen to the blind spot first, 6 of its sound cues were cut",
+  "Q2, Bayes: 'vorqan e' was read as the word in the opening question; asked again at the end of this session, no answer yet",
   "Monty Hall publish.json (not written yet): put https://www.youtube.com/watch?v=kv3Z2yU3lBo into the descriptions",
-  "shorts.py next: 30 drafts wait for Aik; the YouTube login must be renewed before the next upload (publish.py auth youtube)",
+  "shorts.py next: 30 Shorts are on Aik's side; the YouTube login must be renewed before the next upload (publish.py auth youtube)",
 ]
 next = ["Work in the comments, approve, finals on the render box for what Aik approves"]
 files = ["03_shorts/manim/scenes/bayes_test.py", "03_shorts/manim/scenes/blind_spot.py"]
-commits = ["this commit"]
-notes = "Render box rbox-1222 (c2d-highcpu-8, not 16: two renders at once need no more, and it leaves 8 of the 16 trial CPUs to other sessions): ready about 1 min after boot, 15 fps Bayes in 62 s on the box against about 5 min on the busy laptop, 30 fps drafts in 144 and 166 s including upload and download. It ran about 11 minutes, about $0.06 of the trial credit by list price; deleted, manim/.rbox removed. No paid API calls. house_check's remaining warnings: the scan line passing (Bayes 0:54, 1:37), a label popping (Bayes 0:50), the test strip, which has to be that wide (blind spot)."
+commits = ["ce17dce", "this commit (log only)"]
+box = "gcloud compute instances create rbox-<MMDD> --zone europe-west1-b --machine-type c2d-highcpu-8 --image-family debian-12 --image-project debian-cloud --boot-disk-size 30GB --scopes storage-rw,logging-write --metadata bucket=ughegh-render-313180,jobs=4,idle=25 --metadata-from-file startup-script=<Windows path of manim/remote/rbox_startup.sh> --max-run-duration 2h --instance-termination-action DELETE; before it: git archive HEAD 03_shorts/manim to gs://ughegh-render-313180/rbox/code.tar.gz and compare MD5; after it: manim/.rbox with vm, zone, bucket, then make_short.py as usual; at the end remove .rbox and delete the VM"
+notes = "Render box rbox-1222 (c2d-highcpu-8, not 16: two renders at once need no more, and it leaves 8 of the 16 trial CPUs to other sessions): ready about 1 min after boot, 15 fps Bayes in 62 s on the box against about 5 min on the busy laptop, 30 fps drafts in 144 and 166 s including upload and download. It ran about 11 minutes, about $0.06 of the trial credit by list price; deleted, manim/.rbox removed. No paid API calls. house_check's remaining warnings: the scan line passing (Bayes 0:54, 1:37), a label popping (Bayes 0:50), mostly the test strip, which has to be that wide (blind spot). The VM penney-1222b that was running at the end belongs to another session (Penney's game) and was left alone."
