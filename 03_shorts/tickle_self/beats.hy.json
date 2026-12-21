@@ -1,0 +1,48 @@
+[
+ {
+  "key": "hook",
+  "text": "Ինքդ քեզ խուտուտ տալը գրեթե չի ստացվում։ Երբ ընկերդ է խուտուտ տալիս, ծիծաղից կծկվում ես, իսկ նույն շարժումն ինքդ անելիս՝ հազիվ ես զգում։ Ինչո՞ւ։",
+  "screen": "Ինքդ քեզ խուտուտ տալը գրեթե չի ստացվում",
+  "visual": "Frame 0 (thumbnail): title 'Ինքդ քեզ խուտուտ տալ' / 'գրեթե չի ստացվում' (yellow highlighter on the second line). Below, the same person twice, side by side: left, tickling their own belly, flat face, label 'քո ձեռքը'; right, a friend's hand comes in from the side, the person laughs, label 'ընկերոջ ձեռքը'. A small tickle gauge (pink, schematic) beside each: low on the left, high on the right. Moves: fingers wiggle with little motion lines; on 'ծիծաղից' the right gauge jumps up and the face grins; on 'Ինչո՞ւ' a drawn question mark pops between them."
+ },
+ {
+  "key": "predict",
+  "text": "Պատճառը կանխատեսումն է։ Երբ ուղեղդ ձեռքիդ շարժվելու հրաման է տալիս, նույն հրամանի պատճենը գնում է ներքին «կանխատեսողի» մոտ։ Նա նախապես հաշվում է, թե ինչ ես զգալու։ Եվ երբ հպումը գալիս է ճիշտ այնպես, ինչպես սպասվում էր, ուղեղն այդ զգացողությունը թուլացնում է։",
+  "visual": "Cut to a diagram. The brain mascot top left; a teal arrow 'հրաման' runs down to a big hand that starts tickling a palm. On 'պատճենը' a dashed teal copy of the arrow peels off to a card 'կանխատեսում' where a small teal wave (the predicted feeling) draws itself. On 'հպումը' a pink wave (the real feeling) travels up from the hand to the brain; it slides onto the teal prediction, they match (teal check), and on 'թուլացնում' the pink wave shrinks to a small one; the tickle gauge beside the brain drops low (ding)."
+ },
+ {
+  "key": "friend",
+  "screen_small": "Blakemore, Wolpert & Frith, 1998",
+  "text": "Ընկերոջդ մատները դու չես շարժում, ու կանխատեսում չկա։ Հպումը գալիս է անսպասելի՝ ամբողջ ուժով։ Մի հետազոտությունում ուղեղի սկանավորումը ցույց տվեց, որ դրսից եկած հպումից ուղեղի հպում զգացող մասն ավելի ակտիվ է, քան նույն հպումից, երբ մարդն ինքն է այն անում։",
+  "visual": "Same diagram: the command arrow fades, a friend's hand (another sleeve colour) replaces the own hand. The prediction card stays empty with a question mark. The pink wave arrives at full height, the gauge jumps high. On 'հետազոտությունում' the diagram slides up and two brain outlines appear: 'դրսից' and 'ինքը'; the touch strip glows strong pink on the first and faint on the second (schematic, not the scan). Source card at the bottom."
+ },
+ {
+  "key": "robot",
+  "screen_small": "Blakemore, Frith & Wolpert, 1999",
+  "text": "Բայց ամենախորամանկ հետազոտությունը ռոբոտներով էր։ Մարդը ձախ ձեռքով բռնակ էր շարժում, իսկ երկրորդ ռոբոտը կրկնում էր այդ շարժումը՝ փափուկ սպունգով շոյելով նրա աջ ափը։ Շարժումը մարդունն էր, ուղեղը կանխատեսում էր այն, ու խուտուտը թույլ էր։",
+  "visual": "Cut to the apparatus (schematic): left, a hand grips a handle on robot 1 and moves it left and right; a cable runs to robot 2 on the right, whose arm holds a yellow foam tip over an open right palm. The foam follows the handle exactly. The tickle gauge stays low; a teal check on 'կանխատեսում'. Source card at the bottom."
+ },
+ {
+  "key": "delay",
+  "text": "Հետո ռոբոտների միջև աննկատ ուշացում ավելացրին՝ 100, 200 կամ 300 միլիվայրկյան։ Մինչև 200-ը ինչքան մեծ էր ուշացումը, այնքան ավելի էր խուտուտ տալիս։ 200 և 300 միլիվայրկյանի դեպքում սեփական շարժումը գնահատվեց մոտավորապես ինչպես օտարի հպումը։ Իսկ 16 մասնակիցներից ուշացումը նկատել էր միայն 2-ը։",
+  "visual": "A stopwatch box drops onto the cable. Above, two traces scroll: teal = the hand, pink = the foam; on '100', '200', '300' the pink trace slides right by that much (a bracket shows the gap) and the gauge climbs a step each time (pluck1-3). A dashed line 'ընկերոջ հպում' marks the external level on the gauge; at 200 and 300 the gauge sits at it. On '16' a row of 16 small heads, 2 of them ringed in yellow, '16-ից 2-ը'."
+ },
+ {
+  "key": "rotate",
+  "text": "Նույնն արեցին ուղղության հետ։ Մարդը ձեռքը շարժում էր ձախ ու աջ, իսկ սպունգը շարժվում էր թեք՝ 30, 60 կամ 90 աստիճանով։ Որքան մեծ էր թեքությունը, այնքան ավելի էր խուտուտ տալիս։ Կանխատեսողը սպասում է ճիշտ այն, ինչ ինքն է պատվիրել, և ամեն շեղում նրա համար անակնկալ է։",
+  "visual": "The delay box goes away. Over each hand a double arrow shows its path: teal left-right over the handle, pink over the palm; on '30', '60', '90' the pink arrow turns with an angle arc and the number; the gauge climbs with it. On 'Կանխատեսողը' the brain's prediction card shows a teal left-right arrow next to the pink tilted one: they do not match (pink cross)."
+ },
+ {
+  "key": "fights",
+  "screen": "ամեն հերթին՝ մոտ +38%",
+  "screen_small": "Shergill, Bays, Frith & Wolpert, 2003",
+  "text": "Այս կանխատեսողը կարող է բացատրել նաև, թե ինչու են կռիվները հաճախ սրվում։ Մի հետազոտությունում զույգերը հերթով սեղմում էին իրար մատը, և խնդիրը մեկն էր՝ վերադարձնել ճիշտ այնքան ուժ, որքան հենց նոր զգացել էին։ Բայց ամեն հերթին ուժը միջինում մոտ 38%-ով մեծանում էր։ Քո սեղմումը քեզ ավելի թույլ է թվում, քան իրականում է, դրա համար էլ ավելի ուժեղ ես սեղմում։ Ու երկուսն էլ անկեղծորեն կարծում են, որ նույնն են վերադարձնում։",
+  "visual": "Cut: two people face each other across the frame, each with a finger on a small press pad. Turns alternate: a bar for each press grows in a row of 8 (left person teal, right person pink), each about 38% taller than the last (schematic, ×1,38 per turn). Chip 'ամեն հերթին՝ մոտ +38%' on its words. On 'թույլ է թվում' the press a person makes shows inside their own thought bubble as a smaller bar than on the chart. On 'երկուսն էլ' both get a speech bubble 'նույնն եմ վերադարձնում'."
+ },
+ {
+  "key": "takeaway",
+  "screen": "խուտուտը սիրում է անակնկալներ",
+  "text": "Ուղեղդ միշտ մի քայլ առաջ է քո մատներից։ Իսկ խուտուտը սիրում է անակնկալներ։",
+  "visual": "Back to the frame-0 layout: the person twice, the gauges low and high. The screen line writes in where the title was. After the end card starts the line crossfades back to the hook title (loop)."
+ }
+]
