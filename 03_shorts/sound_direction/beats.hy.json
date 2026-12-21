@@ -1,0 +1,50 @@
+[
+ {
+  "key": "hook",
+  "text": "Փակիր աչքերդ, ու թող ընկերդ մատները չրխկացնի։ Անմիջապես ցույց կտաս, թե որտեղից եկավ ձայնը, նույնիսկ եթե վերևից էր։ Բայց ընդամենը երկու ականջ ունես։ Ինչպե՞ս։",
+  "screen": "Ինչպե՞ս ենք գտնում ձայնի ուղղությունը",
+  "visual": "Frame 0 (thumbnail): title 'Ինչպե՞ս ենք գտնում' / 'ձայնի ուղղությունը' (yellow highlighter on the second line). Below, a big head seen from above (nose up, two ears), eyes closed. Upper left, a snapping hand; sound rings leave it toward the head; a pink pointer arrow from the head points straight at the hand. Moves: on 'չրխկացնի' the rings start (click); on 'ցույց' the arrow swings onto the hand; on 'վերևից' a small dot with a question mark appears above the head's crown (side inset); on 'երկու' both ears light up (yellow rings)."
+ },
+ {
+  "key": "time",
+  "screen": "առավելագույնը՝ մոտ 700 միկրովայրկյան",
+  "screen_small": "Klumpp & Eady, 1956; Joris & Yin, 2007",
+  "text": "Առաջին հուշումը ժամանակն է։ Եթե ձայնը ձախից է գալիս, ձախ ականջին այն հասնում է մի փոքր ավելի շուտ։ Ուշացումն ամենաշատը մոտ 700 միկրովայրկյան է, իսկ ուղեղը նկատում է նույնիսկ 10-20 միկրովայրկյանի տարբերություն։",
+  "visual": "Same head from above, larger; a sound source on the left. One wavefront travels across: it touches the left ear first (teal flash, tick) and the right ear a moment later (tick). Under the head a time strip with two teal marks, 'ձախ' and 'աջ', the gap between them labelled. On '700' a chip with the screen line; on '10-20' a second, much smaller gap drawn to scale under the first (700 vs 15, schematic). Source card at the bottom."
+ },
+ {
+  "key": "level",
+  "screen_small": "Lord Rayleigh, 1907",
+  "text": "Երկրորդ հուշումը ուժգնությունն է։ Գլուխդ ստվեր է գցում հեռու ականջի վրա, ու այնտեղ ձայնն ավելի թույլ է։ Բայց դա աշխատում է միայն զիլ ձայների դեպքում։ Բամբ ձայները շրջանցում են գլուխը, ու այդտեղ ուղեղը հենվում է ժամանակի վրա։",
+  "visual": "Same head from above, source on the left. Pink loudness bars beside each ear: left tall, right short. On 'ստվեր' a grey shadow fans out behind the head on the right. On 'զիլ' the waves become dense short ripples (chip 'զիլ ձայն'); the shadow is dark, the right bar short. On 'Բամբ' the waves become long slow arcs that wrap around the head (chip 'բամբ ձայն'); the shadow fades and the right bar grows almost to the left one; a small teal clock icon beside the time strip glows on 'ժամանակի'."
+ },
+ {
+  "key": "cone",
+  "text": "Բայց կա մի բաց։ Ուղիղ առջևից, ուղիղ հետևից կամ ուղիղ վերևից եկած ձայնը երկու ականջին հասնում է միաժամանակ ու նույն ուժգնությամբ։ Երկու հուշումն էլ այստեղ լռում են։ Ի՞նչն է օգնում։",
+  "visual": "Cut to the head in profile (facing right), the ear in the middle. Three sources on a circle around it pop in on their words: 'առջև' (right), 'հետև' (left), 'վերև' (top). Beside each, a tiny pair of marks (teal time, pink loudness) with '=' between left and right ear. On 'լռում' the three equals flash; on 'ի՞նչն' a question mark lands on the ear."
+ },
+ {
+  "key": "pinna",
+  "text": "Ականջի խեցին։ Նրա ծալքերից ձայնը մի քիչ արտացոլվում է, ու որոշ հաճախություններ ուժեղանում են, որոշները՝ թուլանում։ Ամեն ուղղությունից եկած ձայնը յուրովի է գունավորվում։ Ուղեղդ սովորել է կարդալ քո ականջների այդ գունավորումը։ Իսկ երբ վստահ չես, գլուխդ մի քիչ շրջում ես։",
+  "visual": "Push in on the outer ear (big side view). A ray from a source goes straight into the ear canal, a second ray bounces off a fold first (dashed). On 'հաճախություններ' a small spectrum card on the right (loudness over pitch, schematic) draws a curve with a yellow dip. On 'Ամեն' the source moves around the ear from top to front to below, and the yellow dip slides along the card with it. On 'գլուխդ' cut to the head from above turning a little left and right; the time and loudness marks of a front source and a back source change in opposite ways."
+ },
+ {
+  "key": "molds",
+  "screen_small": "Hofman, Van Riswick & Van Opstal, 1998",
+  "text": "Մի փորձում մարդկանց ականջի խեցիների մեջ կաղապարներ դրեցին։ Ձախն ու աջը նրանք լավ էին որոշում, իսկ վերևն ու ներքևը խառնվեցին։ Մի քանի շաբաթում ուղեղը սովորեց նոր ականջները։ Իսկ երբ կաղապարները հանեցին, հին ականջներն էլ անմիջապես աշխատեցին։",
+  "visual": "The big ear again; a yellow mould slides into its folds. Two result rows on the right: 'ձախ–աջ' with a teal check, 'վեր–վար' with a pink cross. On 'շաբաթում' a week strip fills (1 to 6 weeks, schematic) and the cross turns into a check. On 'հանեցին' the mould slides out; both rows stay checked. Source card at the bottom."
+ },
+ {
+  "key": "dogs",
+  "screen": "43% ու 2%",
+  "screen_small": "Sommese et al., 2022 (Animal Cognition)",
+  "text": "Իսկ ինչո՞ւ են շները գլուխը թեքում։ Հաստատ հայտնի չէ։ Մի հետազոտությունում տերերը շանը խնդրում էին անունով բերել խաղալիքներից մեկը։ Խաղալիքների անունները հեշտ սովորող շները գլուխը թեքում էին փորձերի 43%-ում, մյուսները՝ ընդամենը 2%-ում։ Ամեն շուն թեքում էր միշտ նույն կողմ՝ ինչ կողմից էլ տերը խոսեր։ Ուրեմն գուցե բանը ձայնի ուղղությունը չէ, այլ բառի իմաստը։ Բայց սա դեռ վարկած է։",
+  "visual": "Cut: a sitting dog seen from the front, the owner's speech bubble with a rope toy. The dog tilts its head (a soft tilt and back). On '43%' two bars to scale: 43% (yellow, labelled 'անունները սովորողներ') and 2% ('մյուսները'). On 'նույն' and 'կողմից' the owner icon moves from the dog's left to its right; the dog tilts to the same side both times. On 'իմաստը' a word bubble glows over the dog's head; on 'վարկած' a grey tag 'վարկած' stamps beside it. Source card at the bottom."
+ },
+ {
+  "key": "takeaway",
+  "screen": "ուղեղդ սովորել է հենց քո ականջները",
+  "text": "Ամեն մարդու ականջն իր ձևն ունի, ու ուղեղդ սովորել է հենց քո ականջները։",
+  "visual": "Back to the frame-0 head from above with the snapping hand and rings; the takeaway line on a yellow highlighter at the top. The end fades back to frame 0 for the loop."
+ }
+]

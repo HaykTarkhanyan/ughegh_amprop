@@ -1,0 +1,25 @@
+title = "sound_direction: how two ears find where a sound comes from, plus why dogs tilt their heads (script, facts, Manim scene)"
+date = "2026-12-21"
+time = "12:14"
+areas = ["03_shorts/sound_direction", "03_shorts/manim/scenes/sound_direction.py"]
+
+done = [
+  "Hayk asked for 'another video - how do we know where sound comes from and also regarding vetical thinfy and how dogs tilt their head'",
+  "Facts read in the sources (FACTS.md): interaural time difference up to about 700 microseconds (Joris & Yin 2007), 10-20 microseconds noticed (Klumpp & Eady 1956), level difference only for high sounds (Rayleigh 1907), outer-ear colouring and the ear-mould study (Hofman, Van Riswick & Van Opstal 1998, Nature Neuroscience), dog head tilt study (Sommese et al. 2022, Animal Cognition: 43% vs 2%, same side whatever the owner's position)",
+  "Script (8 beats: hook, time, level, cone, pinna, molds, dogs, takeaway), validate_episode --stage script OK; planned timeline 120.5 s with a silent narration (no paid voice)",
+  "Hayk said yes to installing the Manim tools: uv sync --frozen (needed the system Pango and Cairo dev libraries first); two 15 fps tries and frame checks (font has no arrow glyph, drawn arrows instead; a cue matched «ինչո՞ւ», moved to the second «ինչ»; a moved Person left a residue, now a fade to a new one; more face on the top-view head; takeaway in two lines); silent preview draft SoundDirection_v1_draft.mp4, 2:05",
+  "Scene scenes/sound_direction.py (all-Manim, cool paper, CX 505, src_pill sources, captions at 1270): top-view head with the snap and pointer, wavefront and time strip to scale, sound shadow and pink loudness bars, profile with front/back/top sources, outer ear with a reflected ray and a moving dip on a spectrum card, ear mould with checks and a week strip, sitting dog that tilts, 43%/2% bars to scale, a thought bubble and the hypothesis tag",
+]
+pending = [
+  "Hayk's review of the silent draft v1",
+  "NS1 (keep the ~25 s dog part?) and NS2 (Gemini voice or Hayk's own) in PLAN.md",
+  "Armenian lint not run on the new screen words",
+]
+next = [
+  "Act on Hayk's comments on draft v1, then voice (NS2) and the final render",
+]
+files = [
+  "03_shorts/sound_direction/{beats.hy.json,episode.json,FACTS.md,PLAN.md}",
+  "03_shorts/manim/scenes/sound_direction.py",
+]
+notes = "Paid: $0. Contrast check flags are the highlighter bars and yellow sparks (decorative fills), as in earlier Shorts."
