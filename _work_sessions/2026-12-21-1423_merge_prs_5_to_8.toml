@@ -8,8 +8,13 @@ done = [
   "Merged PR 5 (99d524b, mama_words), PR 6 (e102ed5, earworm), PR 7 (9fb2e8d, tickle_self), PR 8 (d04a2be, sound_direction), after merging all four together in a throwaway worktree: new files only, no conflicts, validate_episode --stage script OK, scenes compile",
   "Rendered all four silent at 15 fps from planned timelines (tools/plan_timeline.plan written to <short>/build/timeline.json): all exit 0, 0 late cues; 129 s, 120 s, 142 s, 125 s of scene time; render took 3-9 min each. Beat sheets read: nothing broken",
   "Armenian lint (none of the PRs ran it): 2 errors in sound_direction (en dashes in the labels ձախ-աջ, վեր-վար) and 4 house-style article forms, one per script (շուրթերն ու, երգն օգտվում, 200-ն ինչքան, հուշումն ուժգնությունն), fixed; lint 0 errors after; cue-only runs on main: 0 late cues in all four",
+  "Voiced all four (Aik: 'send all 4'): four Gemini Batch API jobs, Sadaltager, 35 clips, 8:11 of speech, $0.056; back in about 2 minutes",
+  "transcribe_check on all 35 clips ($0.025); doubtful words scored with the MMS aligner against a control swap (learning 2026-12-20-2145): earworm takeaway «Ուղեղդ» is right (heard «Ուղղակի» scores -25.8); tickle_self says «ընկերն» (+11.4) and «ուղեղը» (+8.3) where the script has «ընկերդ», «ուղեղդ»; sound_direction «Բամբ» vs «Բաս» only -2.8, not settled",
 ]
 pending = [
+  "Q4: tickle_self hook and predict: the voice says «ընկերն» and «ուղեղը», the captions «ընկերդ» and «ուղեղդ»; change the text to match, or re-voice the two clips",
+  "Listen to sound_direction beat `level`: «Բամբ ձայները» may come out as «Բաս»",
+  "Not done yet: build_timeline, align_words, check_sync, voiced draft renders for the four",
   "sound_direction draft v2: 40 sound cues (recipe 8-14), and the low-sound ripples in beat `level` cross the caption band and the caption words at about 37 s; both noted in sound_direction/PLAN.md",
   "Lint hints left for Aik (wording calls, not errors): mama_words 'պարզապես' and 'մենք ժառանգել ենք', tickle_self 'իրականում', sound_direction 'աշխատում է' (calque hint) and 'կողմ՝ ինչ կողմից'",
   "Question IDs clash: NT1/NT2 are used by both tickle_self and two_cubes, NS1/NS2 by both sound_direction and spotify_shuffle; name the Short when answering",
@@ -21,5 +26,5 @@ files = [
   "03_shorts/{mama_words,earworm,tickle_self,sound_direction}/beats.hy.json",
   "03_shorts/manim/scenes/sound_direction.py, 03_shorts/sound_direction/PLAN.md",
 ]
-commits = ["99d524b", "e102ed5", "9fb2e8d", "d04a2be", "3338dd2", "this log"]
-notes = "Paid: $0. The cloud drafts (with sound effects, 30 fps) are not on this laptop; the checks here used local 15 fps silent renders in a scratchpad worktree, since removed. The planned build/timeline.json files on main are gitignored and get replaced once the voice exists."
+commits = ["99d524b", "e102ed5", "9fb2e8d", "d04a2be", "3338dd2", "e5987c0", "6c40d2f", "this update"]
+notes = "Paid: $0.081 (voice $0.056, transcription check $0.025). The cloud drafts (with sound effects, 30 fps) are not on this laptop; the checks here used local 15 fps silent renders in a scratchpad worktree, since removed. The planned build/timeline.json files on main are gitignored and get replaced once the voice exists."
