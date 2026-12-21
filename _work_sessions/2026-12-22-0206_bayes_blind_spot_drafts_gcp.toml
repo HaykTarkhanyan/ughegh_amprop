@@ -1,0 +1,23 @@
+title = "Bayes v5 and blind spot v4: first looks checked, layout faults fixed, drafts rendered on GCP; the four review pages opened"
+date = "2026-12-22"
+time = "02:06"
+session_id = "74b674cd-ce3f-4ab0-b701-b943ccc1fffa"
+areas = ["03_shorts/manim/scenes", "_work_sessions"]
+
+done = [
+  "Looked at the 15 fps renders of both scenes (written in the session before, never seen rendered)",
+  "Bayes: formula callouts moved next to their symbols (their lines ran through the legend and through 10 / 20 = 50%); the note on the second test in two readable lines instead of one tiny source card that reached under the buttons; the hook's question clear of the man and the buttons; heading() sets a long title smaller so it stays inside x 140-940",
+  "Blind spot: the arm ends above the source card (it ran into the captions); the label of the blind spot beside the eye instead of over the retina; the brain in `doubt` fully visible under the second card; 21 sound cues down to 15; the late cut into `doubt` starts 0.25 s later",
+  "Drafts at 30 fps with sound: Bayes_v5_draft.mp4 (2:36, -14.3 LUFS, peak -0.8 dB), BlindSpot_v4_draft.mp4 (1:50, -14.3 LUFS, peak -0.4 dB)",
+  "Review pages opened for Aik: review_qwerty_v5, review_monty_hall_v4, review_blind_spot_v4, review_bayes_test_v5; the 18 comments of 11 Dec marked as read",
+]
+pending = [
+  "Aik's comments on the four review pages",
+  "Bayes: 'vorqan e' was read as the word in the opening question; Aik to say if another word was meant",
+  "Monty Hall publish.json (not written yet): put https://www.youtube.com/watch?v=kv3Z2yU3lBo into the descriptions",
+  "shorts.py next: 30 drafts wait for Aik; the YouTube login must be renewed before the next upload (publish.py auth youtube)",
+]
+next = ["Work in the comments, approve, finals on the render box for what Aik approves"]
+files = ["03_shorts/manim/scenes/bayes_test.py", "03_shorts/manim/scenes/blind_spot.py"]
+commits = ["this commit"]
+notes = "Render box rbox-1222 (c2d-highcpu-8, not 16: two renders at once need no more, and it leaves 8 of the 16 trial CPUs to other sessions): ready about 1 min after boot, 15 fps Bayes in 62 s on the box against about 5 min on the busy laptop, 30 fps drafts in 144 and 166 s including upload and download. It ran about 11 minutes, about $0.06 of the trial credit by list price; deleted, manim/.rbox removed. No paid API calls. house_check's remaining warnings: the scan line passing (Bayes 0:54, 1:37), a label popping (Bayes 0:50), the test strip, which has to be that wide (blind spot)."

@@ -123,7 +123,7 @@ def palm(at: tuple, h: float = 250) -> VGroup:
     """A flat hand held up, fingers together: it covers an eye."""
     k = h / 250
     fill = mix(SKIN, INK, 0.07)
-    arm = rrect(-46, 60, 46, 420, TEAL, INK, radius_px=30)
+    arm = rrect(-46, 60, 46, 262, TEAL, INK, radius_px=30)  # ends above the source card
     fingers = VGroup(*[rrect(-68 + 35 * i, y0, -34 + 35 * i, 40, fill, INK, line_px=4.5, radius_px=17) for i, y0 in enumerate((-96, -122, -118, -88))])
     hand = rrect(-70, -10, 72, 104, fill, INK, line_px=4.5, radius_px=34)
     cover = rrect(-64, -16, 66, 30, fill, None, radius_px=10)
@@ -229,12 +229,12 @@ class BlindSpot(KitScene):
         self.old = VGroup(a, b, ph, hd, arm, sight, lvl, br)
 
     # ---------------------------------------------------------------- the test: the right eye shuts, then a still image
-    def shut_right(self, t_lid: float, t_look: float):
+    def shut_right(self, t_lid: float, t_look: float, sfx: str | None = "swish"):
         """The face closes its right eye (a hand covers it) and looks at the cross with the left one."""
         f = self.face
-        hand = palm((FACE[0] + EYE_DX + 230, 1330)).set_z_index(4)
-        self.play_at(t_lid, f["R"].to(0.0, run_time=0.45), run_time=0.45, sfx="swish")
-        self.play(hand.animate(path_arc=0.5).move_to(P(FACE[0] + EYE_DX + 6, 1000)), run_time=0.6, rate_func=IO)
+        hand = palm((FACE[0] + EYE_DX + 24, 850)).set_z_index(4)
+        self.play_at(t_lid, f["R"].to(0.0, run_time=0.45), run_time=0.45, sfx=sfx)
+        self.play(FadeIn(hand, shift=LEFT * px(190) + UP * px(50)), run_time=0.6, rate_func=IO)
         gaze = DashedLine(P(FACE[0] - EYE_DX + 50, FACE[1] - 60), P(CROSS_X - 14, 592), stroke_color=TEAL, stroke_width=sw(9), dash_length=px(22))
         gaze.add_tip(tip_length=px(28), tip_width=px(28))
         gaze.set_z_index(5)
@@ -376,11 +376,11 @@ class BlindSpot(KitScene):
         self.play_at(T.word(k, "լույսն", 1), LaggedStart(*[c.animate(rate_func=there_and_back).set_stroke(YELLOW, width=sw(17)) for c in nearby], lag_ratio=0.12),
                      run_time=0.9)
         gap = DashedVMobject(Circle(radius=px(46), stroke_color=PINK, stroke_width=sw(7)), num_dashes=16).move_to(ring_).set_z_index(5)
-        self.play_at(T.word(k, "չկան"), FadeOut(ring_), Create(gap), run_time=0.35, sfx="thud")
+        self.play_at(T.word(k, "չկան"), FadeOut(ring_), Create(gap), run_time=0.35)
         spot = self.hud(lab("կույր բիծ", 92, PINK, 900).move_to(P(CX, 300)))
         self.play_at(T.word(k, "կույր"), FadeIn(spot, scale=1.4), run_time=0.35, sfx="chime")
-        tag_ = lab("կույր բիծ", 50, PINK, 900).move_to(P(455, 440))
-        lead2 = Line(P(560, 455), P(*e["disc"]) + LEFT * px(44) + UP * px(20), stroke_color=PINK, stroke_width=sw(5))
+        tag_ = lab("կույր բիծ", 50, PINK, 900).move_to(P(460, 330))
+        lead2 = Line(P(590, 342), P(*e["disc"]) + LEFT * px(26) + UP * px(42), stroke_color=PINK, stroke_width=sw(5))
         self.play_at(T.word(k, "է", 3), self.cam_home(), FadeOut(spot), FadeIn(tag_), FadeIn(lead2), FadeOut(name), FadeOut(lead), run_time=0.6, rate_func=IO)
         self.guard(False)
         # the dot's picture runs along the wall and lands on the exit
@@ -436,7 +436,7 @@ class BlindSpot(KitScene):
         # each eye has its own gap, in another place
         self.play_at(T.word(k, "Երկու") - 0.3, FadeIn(eL, shift=RIGHT * px(20)), FadeIn(nL), FadeIn(eR, shift=RIGHT * px(20)), FadeIn(nR), FadeIn(A["card"]), FadeIn(A["dots"]),
                      FadeIn(B["card"]), FadeIn(B["dots"]), run_time=0.5)
-        self.play_at(T.word(k, "կույր"), Create(A["rim"]), Create(B["rim"]), run_time=0.6, sfx="pop")
+        self.play_at(T.word(k, "կույր"), Create(A["rim"]), Create(B["rim"]), run_time=0.6)
         self.play_at(T.word(k, "տարբեր"), pop(A["rim"], 1.25), pop(B["rim"], 1.25), run_time=0.6)
         # together: what one misses the other sees
         copy_ = B["all"].copy()
@@ -444,7 +444,7 @@ class BlindSpot(KitScene):
         self.play_at(T.word(k, "տեսնում", 1) - 0.1, FadeIn(A["gap"]), FadeIn(ok := check_mark(84, TEAL, 18).move_to(P(840, 395)).set_z_index(5)), run_time=0.4,
                      sfx="ding", sfx_when="end")
         # but the right eye was shut
-        self.play_at(T.word(k, "մի"), eR.to(0.0, run_time=0.4), FadeOut(ok), run_time=0.4, sfx="swish")
+        self.play_at(T.word(k, "մի"), eR.to(0.0, run_time=0.4), FadeOut(ok), run_time=0.4)
         self.play(FadeOut(copy_, shift=DOWN * px(40)), FadeOut(A["gap"]), FadeOut(B["all"]), A["rim"].animate.set_stroke(opacity=1), run_time=0.5)
         q = lab("?", 110, PINK, 900).move_to(A["rim"]).set_z_index(5)
         self.play_at(T.word(k, "անցք", 1), FadeIn(q, scale=0.4), run_time=0.35, rate_func=BACK)
@@ -476,9 +476,9 @@ class BlindSpot(KitScene):
         self.soft_cut(T.start(k) - 0.1, lambda: (self.drop(self.old, *self.people), self.add(*s.values(), *self.face["all"])), y0=150, y1=1118)
         self.play_at(T.word(k, "Կետի") - 0.2, *self.cite(TEST), run_time=0.35)
         line_ = Line(P(125, STRIP_Y), P(955, STRIP_Y), stroke_color=INK, stroke_width=sw(9)).set_z_index(-0.5)
-        self.play_at(T.word(k, "միջով"), Create(line_), run_time=0.9, rate_func=IO, sfx="swish")
+        self.play_at(T.word(k, "միջով"), Create(line_), run_time=0.9, rate_func=IO)
         self.play_at(T.word(k, "անցկացնենք") + 0.4, FadeIn(q), run_time=0.35)
-        self.shut_right(T.word(k, "փակի՛ր"), T.word(k, "ձախով"))
+        self.shut_right(T.word(k, "փակի՛ր"), T.word(k, "ձախով"), sfx=None)
         self.line, self.ttl = line_, q
         # from here nothing moves: a paused frame is a usable test
         self.at(T.end(k) + 1.45, "line test hold")
@@ -486,7 +486,7 @@ class BlindSpot(KitScene):
     # ---------------------------------------------------------------- doubt: continuing the picture is not seeing
     def doubt(self):
         T, k = self.T, "doubt"
-        ys = (430, 740)
+        ys = (330, 640)
         names = [lab(n, 44, INK, 900).move_to(P(CX, y - 125)) for n, y in zip(("իրականում", "տեսնում ես"), ys)]
         cards = [rrect(140, y - 85, 940, y + 85, PANEL, INK, radius_px=24) for y in ys]
         strokes = lambda y, x0, x1: VGroup(*[Line(P(x0, y + d), P(x1, y + d), stroke_color=TEAL, stroke_width=sw(13)) for d in (-48, -16, 16, 48)])  # noqa: E731
@@ -496,16 +496,15 @@ class BlindSpot(KitScene):
         star = Star(n=5, outer_radius=px(52), inner_radius=px(23), fill_color=YELLOW, fill_opacity=1, stroke_color=INK, stroke_width=sw(5)).move_to(P(CX, ys[0]))
         hole = lambda y: DashedVMobject(Circle(radius=px(72), stroke_color=PINK, stroke_width=sw(7)), num_dashes=18).move_to(P(CX, y))  # noqa: E731
         h0, h1 = hole(ys[0]), hole(ys[1])
-        brain = Brain(width_px=300, pose="think", face="flat").place(P(CX, 1105))
-        self.soft_cut(T.start(k) - 0.35, lambda: (self.drop(self.face["all"], self.hand, self.gaze, self.line, self.ttl, *self.strip.values()),
+        brain = Brain(width_px=250, pose="think", face="flat").place(P(CX, 1105))
+        self.soft_cut(T.start(k) - 0.1, lambda: (self.drop(self.face["all"], self.hand, self.gaze, self.line, self.ttl, *self.strip.values()),
                                                   self.add(names[0], cards[0], top, h0, brain)), y0=150, y1=1118)
         self.play_at(T.word(k, "չգիտի"), *self.cite("He & Davis, 2001 · սխեմա"), brain.pose_to("shrug", face="worried", run_time=0.4), run_time=0.4)
         self.play_at(T.word(k, "այդտեղ"), pop(h0, 1.15), run_time=0.4)
         self.play_at(T.word(k, "ինչ"), GrowFromCenter(star), run_time=0.4, rate_func=BACK, sfx="pop")
         self.play_at(T.word(k, "Այն") - 0.45, FadeIn(names[1]), FadeIn(cards[1]), FadeIn(low), Create(h1), run_time=0.4)
         fill_l, fill_r = strokes(ys[1], g0, CX), strokes(ys[1], g1, CX)
-        self.play_at(T.word(k, "շարունակում"), *[Create(x) for x in (*fill_l, *fill_r)], brain.pose_to("reach_up", face="grin", run_time=0.5), run_time=1.0,
-                     sfx="ding", sfx_when="end")
+        self.play_at(T.word(k, "շարունակում"), *[Create(x) for x in (*fill_l, *fill_r)], brain.pose_to("reach_up", face="grin", run_time=0.5), run_time=1.0)
         self.play_at(T.word(k, "պատկերը"), FadeOut(h1), pop(VGroup(low, fill_l, fill_r), 1.03), run_time=0.5)
         # no signal from there: the star never shows below
         drop_ = Arrow(P(CX, ys[0] + 95), P(CX, ys[1] - 160), buff=0, stroke_color=DIM, stroke_width=sw(9), max_tip_length_to_length_ratio=0.4)

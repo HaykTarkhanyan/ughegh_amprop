@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paper import *  # noqa: E402,F403
 from brain_kit import *  # noqa: E402,F403
 from characters import Person  # noqa: E402
-from layout import CX, SOURCE_Y  # noqa: E402
+from layout import CX, PIC_X0, PIC_X1, SOURCE_Y  # noqa: E402
 
 SEED = 509
 COLS, ROWS, CELL, GX, GY, DOT = 40, 25, 20, 140, 400, 7.6
@@ -90,8 +90,20 @@ def calc(*parts, y: float = CALC_Y, size: float = 52) -> VGroup:
 
 
 def heading(text: str, size: float = 64, bar=MINT, y: float = 250) -> VGroup:
-    t = lab(text, size, INK, 900).move_to(P(CX, y))
+    """A title on a highlighter bar, set smaller when the bar would be wider than the picture."""
+    t = lab(text, size, INK, 900)
+    room = px(PIC_X1 - PIC_X0 - 52)  # the bar adds 26 px on each side
+    if t.width > room:
+        t = lab(text, size * room / t.width, INK, 900)
+    t.move_to(P(CX, y))
     return VGroup(hilite(t, bar), t)
+
+
+def question() -> VGroup:
+    """The hook's question on its bar: right of the man, left of the platforms' buttons."""
+    t = lab("Իսկապե՞ս հիվանդ ես", 44, INK, 900)
+    t.move_to(P(PIC_X1 - 18, 960), aligned_edge=RIGHT)
+    return VGroup(hilite(t, YELLOW, pad=(18, 8)), t)
 
 
 def test_card(sign: str = "+", w: float = 300) -> VGroup:
@@ -154,9 +166,8 @@ class BayesTest(KitScene):
     def hook_frame(self) -> dict:
         big = lab("99%", 250, INK, 900).move_to(P(CX, 330))
         card_ = test_card().move_to(P(735, 700))
-        man = Person(height_px=520, outfit="casual", pose="phone", face="worried", z=1).place(P(330, 1090))
-        ask = VGroup(hilite(t := lab("Իսկապե՞ս հիվանդ ես", 50, INK, 900).move_to(P(690, 960)), YELLOW, pad=(18, 8)), t)
-        return {"big": big, "card": card_, "man": man, "ask": ask}
+        man = Person(height_px=520, outfit="casual", pose="phone", face="worried", z=1).place(P(290, 1090))
+        return {"big": big, "card": card_, "man": man, "ask": question()}
 
     def hook(self):
         T, k = self.T, "hook"
@@ -179,7 +190,7 @@ class BayesTest(KitScene):
         self.play_at(T.word(k, "դրական"), FadeOut(wait_), FadeIn(plus, scale=2.0), man.pose_to("phone", face="worried", run_time=0.4), run_time=0.4,
                      sfx="thud", sfx_when="end")
         self.play(Wiggle(VGroup(card_, plus), n_wiggles=4), run_time=0.6)
-        q = VGroup(hilite(t := lab("Իսկապե՞ս հիվանդ ես", 50, INK, 900).move_to(P(690, 960)), YELLOW, pad=(18, 8)), t)
+        q = question()
         self.play_at(T.word(k, "Որքա՞ն"), man.pose_to("think", face="worried", run_time=0.45), run_time=0.45)
         self.play_at(T.word(k, "իսկապես"), GrowFromEdge(q[0], LEFT), FadeIn(q[1]), run_time=0.4)
         self.old = VGroup(card_, plus, q)
@@ -214,7 +225,7 @@ class BayesTest(KitScene):
         self.play_at(T.word(k, "160"), pop(rows, 1.03), FadeIn(cap[0]), run_time=0.6)
         self.play_at(T.word(k, "ամեն"), FadeIn(right), FadeIn(cap[1], scale=1.4), run_time=0.6)
         # the right answer depends on how rare the disease is
-        dep = lab("կախված է՝ որքան հազվադեպ է", 48, INK, 900).move_to(P(CX, 540))
+        dep = lab("կախված է՝ որքան հազվադեպ է", 45, INK, 900).move_to(P(CX, 540))
         self.play_at(T.word(k, "Իսկ"), FadeOut(VGroup(rows, right, cap)), *self.cite(None), run_time=0.4)
         self.play_at(T.word(k, "կախված"), FadeIn(dep, shift=DOWN * px(16)), run_time=0.4)
         cards = VGroup()
@@ -415,7 +426,8 @@ class BayesTest(KitScene):
         self.play_at(T.word(k, "ոչ"), LaggedStart(*[FadeOut(p.ring, scale=1.6) for p in b], lag_ratio=0.1), run_time=0.9)
         for p in b:
             p.remove(p.ring)
-        self.play_at(T.word(k, "Եթե"), soften_to(b, 0.35), *self.cite("եթե 2-րդ թեստը նույնքան ճշգրիտ է, և սխալներն անկախ են"), run_time=0.5)
+        self.src = para("եթե 2-րդ թեստը նույնքան ճշգրիտ է, և սխալներն անկախ են", 750, 38, INK, 800, max_lines=2).move_to(P(CX, 1110)).set_z_index(Z_TEXT)
+        self.play_at(T.word(k, "Եթե"), soften_to(b, 0.35), FadeIn(self.src), run_time=0.5)
         two = VGroup(*[test_card("+", 170).move_to(P(x, 960)) for x in (410, 670)])
         self.play_at(T.word(k, "երկու"), FadeOut(e), LaggedStart(*[FadeIn(c, scale=0.6) for c in two], lag_ratio=0.5), run_time=0.7)
         big = line_of([("~", PINK), ("99%", PINK)], 190).move_to(P(CX, 935))
@@ -439,24 +451,24 @@ class BayesTest(KitScene):
     def formula(self):
         T, k = self.T, "formula"
         ttl = heading("Բայեսի բանաձև")
-        box = rrect(140, 380, 940, 860, PANEL, INK, radius_px=36)
-        left = label("P(D | +) =", size=60, weight=850).move_to(P(300, 540))
+        box = rrect(140, 440, 940, 930, PANEL, INK, radius_px=36)
+        left = label("P(D | +) =", size=60, weight=850).move_to(P(300, 610))
         num = VGroup(label("P(+ | D)", size=60, color=TEAL, weight=850), label("·", size=60, weight=900), label("P(D)", size=60, color=PINK, weight=850)).arrange(RIGHT, buff=px(16))
-        num.move_to(P(690, 495))
-        bar_ = Line(P(480, 545), P(900, 545), stroke_color=INK, stroke_width=sw(6))
-        den = label("P(+)", size=60, color=TEAL, weight=850).move_to(P(690, 600))
-        legend = lab("D՝ հիվանդ է, +՝ թեստը դրական է", 38, DIM, 800).move_to(P(CX, 710))
-        eq = line_of([("= 10 / 20 =", INK), ("50%", PINK)], 66).move_to(P(CX, 795))
+        num.move_to(P(690, 565))
+        bar_ = Line(P(480, 615), P(900, 615), stroke_color=INK, stroke_width=sw(6))
+        den = label("P(+)", size=60, color=TEAL, weight=850).move_to(P(690, 670))
+        legend = lab("D՝ հիվանդ է, +՝ թեստը դրական է", 38, DIM, 800).move_to(P(CX, 985))
+        eq = line_of([("= 10 / 20 =", INK), ("50%", PINK)], 66).move_to(P(CX, 862))
         for p in self.people:
             p.clear_updaters()
         self.soft_cut(T.start(k) - 0.35, lambda: (self.drop(self.old, *self.people), self.add(box)), y0=150, y1=1118)
         self.play_at(T.word(k, "Բայեսի"), FadeIn(ttl), run_time=0.35)
         self.play_at(T.word(k, "բանաձևն"), Write(left), FadeIn(num), Create(bar_), FadeIn(den), FadeIn(legend), run_time=0.8, sfx="ding", sfx_when="end")
-        prior = lab("որքան տարածված է", 46, PINK, 900).move_to(P(700, 960))
-        news = lab("թեստի պատասխանը", 46, TEAL, 900).move_to(P(355, 1060))
-        l1 = Line(P(790, 925), P(812, 535), stroke_color=PINK, stroke_width=sw(6)).set_z_index(4)
-        self.play_at(T.word(k, "որքան"), pop(num[2], 1.45), FadeIn(prior, shift=UP * px(14)), Create(l1), run_time=0.6)
-        l2 = Line(P(400, 1025), P(560, 530), stroke_color=TEAL, stroke_width=sw(6)).set_z_index(4)
+        prior = lab("որքան տարածված է", 46, PINK, 900).move_to(P(675, 375))
+        news = lab("թեստի պատասխանը", 46, TEAL, 900).move_to(P(600, 775))
+        l1 = Line(P(812, 410), P(812, 520), stroke_color=PINK, stroke_width=sw(6)).set_z_index(4)
+        self.play_at(T.word(k, "որքան"), pop(num[2], 1.2), FadeIn(prior, shift=UP * px(14)), Create(l1), run_time=0.6)
+        l2 = Line(P(690, 742), P(690, 708), stroke_color=TEAL, stroke_width=sw(6)).set_z_index(4)
         self.play_at(T.word(k, "թարմացրու"), pop(num[0], 1.3), pop(den, 1.3), FadeIn(news, shift=UP * px(14)), Create(l2), run_time=0.6)
         self.play_at(T.word(k, "պատասխանով"), FadeIn(eq, scale=1.3), run_time=0.4)
         self.old = VGroup(ttl, box, left, num, bar_, den, legend, eq, prior, news, l1, l2)
