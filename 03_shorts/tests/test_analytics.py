@@ -98,5 +98,55 @@ class TikTokDown(unittest.TestCase):
             A.tiktok_stats("https://www.tiktok.com/@x/video/1")
 
 
+class AnsweredThreads(unittest.TestCase):
+    """c(id, minute, ours, reply_to, text): one comment on the same post."""
+
+    @staticmethod
+    def c(cid, minute, ours=False, reply_to=None, text="x", video="v", **kw):
+        return dict(id=cid, at=f"2026-12-12T10:{minute:02d}:00Z", ours=ours, reply_to=reply_to, text=text, platform="instagram", video=video, **kw)
+
+    def answered(self, *cs):
+        return {th["top"]["id"]: th["answered"] for th in A.comment_threads(list(cs))}
+
+    def test_the_last_word_decides(self):
+        c = self.c
+        self.assertEqual(self.answered(c("a", 1)), {"a": False})
+        self.assertEqual(self.answered(c("a", 1), c("b", 2, True, "a")), {"a": True})
+        self.assertEqual(self.answered(c("a", 1), c("b", 2, True, "a"), c("d", 3, False, "a")), {"a": False})   # wrote again
+        self.assertEqual(self.answered(c("a", 1), c("b", 2, True, "a"), c("d", 3, False, "a", gone_since="x")), {"a": True})
+
+    def test_a_courtesy_after_our_answer_closes_the_thread(self):
+        c = self.c
+        for text in ("@Ուղեղամպրոպ խնդրեմ😊", "👍👍", "Մերսի շատ ։)"):
+            self.assertEqual(self.answered(c("a", 1), c("b", 2, True, "a"), c("d", 3, False, "a", text)), {"a": True}, text)
+        self.assertEqual(self.answered(c("a", 1), c("b", 2, True, "a"), c("d", 3, False, "a", "խնդրեմ, իսկ ինչո՞ւ է այդպես")), {"a": False})
+        self.assertEqual(self.answered(c("a", 1, text="👍")), {"a": False})   # a first comment is always shown
+
+    def test_an_answer_written_as_its_own_comment(self):
+        c = self.c
+        self.assertEqual(self.answered(c("a", 1), c("b", 5, True, text="@viewer thanks")), {"a": True, "b": True})
+        self.assertEqual(self.answered(c("a", 9), c("b", 5, True, text="@viewer thanks")), {"a": False, "b": True})   # written before it
+        self.assertEqual(self.answered(c("a", 1, video="w"), c("b", 5, True, text="@viewer thanks")), {"a": False, "b": True})
+        self.assertEqual(self.answered(c("a", 1), c("a2", 2), c("b", 5, True, text="@viewer thanks")), {"a": False, "a2": True, "b": True})
+
+
+class ClaudesNote(unittest.TestCase):
+    def test_newest_note_and_a_warning_when_it_is_old(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            files = []
+            for n, at in (("2026-12-20-0054", "2026-12-19T20:54:00+00:00"), ("2026-12-22-0150", "2026-12-21T21:48:00+00:00")):
+                files.append(root / f"{n}.json")
+                files[-1].write_text(json.dumps({"at": at}), encoding="utf-8")
+            self.assertIsNone(A.note_html(files, root))
+            (root / "2026-12-20-0054.md").write_text("Old **news** <b>\n\n- one\n  more\n- two\n", encoding="utf-8")
+            old = A.note_html(files, root)
+            self.assertIn("Written for the numbers of", old)
+            self.assertIn("<p>Old <b>news</b> &lt;b&gt;</p><ul><li>one more</li><li>two</li></ul>", old)
+            (root / "2026-12-22-0150.md").write_text("New.", encoding="utf-8")
+            self.assertEqual(A.note_html(files, root), "<p>New.</p>")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 76. The analytics page opens with Claude's comment, and answered comment threads are folded away
+
+- **Date / status:** 2026-12-22, active (changes the comment list of #62)
+- **Decision:** After every `collect`, Claude writes `analytics/notes/<snapshot name>.md` (the situation, what is interesting, what to do next, each with its numbers) and runs `report`; the page shows it first. `report` warns when the newest snapshot has no note, and a note for older numbers says so on the page. Comment threads are hidden behind "Show N already answered" when the last word is the channel's, or only a courtesy («խնդրեմ», an emoji) followed it.
+- **Why:** Aik: "by default hide comments i have already answered to pls also on top part of the report pls have claude s comment of our current situation and interesting things". The answered rule was checked on the real threads: one answer on Instagram is a comment of its own that starts with "@name", and one viewer wrote «խնդրեմ» after our thank-you, so "has a reply from us" and "last word is ours" would both have been wrong once.
+- **Alternatives rejected:** sentences generated from the numbers (they repeat the table and cannot say what matters); a language model called by the script (a paid call and unchecked claims in a tool that is otherwise free and exact).
+- **What would change this:** collecting on a schedule (Q6): the note would then often be older than the numbers, and the page would say so.
+
 ## 75. Analytics compares Shorts at the same age and by how much of them people watch; a post that could not be read keeps its last known count
 
 - **Date / status:** 2026-12-22, active (extends #55, #56 and #62)

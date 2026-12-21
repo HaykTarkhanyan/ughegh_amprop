@@ -474,7 +474,9 @@ question with plots ... make it reusable". The steps, every time:
 2. Only when step 1 could not read a platform: put its numbers in `03_shorts/analytics/manual_<YYYY-MM-DD-HHMM>.json`
    (`{"<short>": {"<platform>": {"views": ..}}}`), then `collect --manual <that file>` (the file's numbers override
    the automatic ones; `--skip PLATFORM=REASON` leaves out a platform that cannot be reached).
-3. `python tools/analytics_report.py report`, open `analytics/report.html` with html-review: per-platform tiles with
+3. Write the comment for this snapshot, `analytics/notes/<snapshot name>.md`: what the situation is, what is interesting, what to do
+   next, every claim checked against the numbers, no viewers' names (it is committed). It opens the page (DECISIONS #76). Then
+   `python tools/analytics_report.py report`, open `analytics/report.html` with html-review: per-platform tiles with
    the change since the last snapshot at least 3 h older, which Short did better (same age, likes and shares per 100 views, part watched),
    the posting-time test so far, a row per video (newest first, numbers link to the posts),
    views per video stacked by platform, growth since posting (one panel per video), likes per 100 views (posts with

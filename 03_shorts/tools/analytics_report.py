@@ -26,6 +26,10 @@ collect  Reads every <short>/published.json and saves analytics/snapshots/<YYYY-
                       Facebook and Instagram through the Page token (Instagram gives no commenter names without
                       instagram_manage_comments; the channel's own replies are recognised), TikTok only as counts
                       (the public page has no comment texts). Each comment keeps the time it was first seen.
+note    analytics/notes/<snapshot name>.md: Claude's comment on that snapshot, written by Claude after every collect (what the
+         situation is, what is interesting, with the numbers behind it), shown first on the page (Aik, 2026-12-22: "on top part of
+         the report pls have claude s comment of our current situation and interesting things"). No viewers' names or words in it: the
+         file is committed. report warns when the newest snapshot has none, and says on the page when it shows an older one.
 report  analytics/report.html from all snapshots plus the early hand counts in views_log.json (layout of 9 Dec 2026,
          Hayk: "improve the ui ux of the analytics mini dashboard"): tiles per platform with the views gained since the
          newest snapshot at least 3 h older; one row per video (newest first) with views, change and likes per
@@ -61,6 +65,7 @@ from runlog import setup  # noqa: E402
 log = setup("analytics_report")
 OUT = SHORTS / "analytics"
 SNAPS = OUT / "snapshots"
+NOTES = OUT / "notes"               # Claude's comment on each snapshot, <snapshot name>.md (DECISIONS #76)
 COMMENTS = OUT / "comments.json"   # git-ignored: viewers' names and words (DECISIONS #62)
 TIKTOK_PROFILE = "https://www.tiktok.com/@ugheghamprop"
 YT_API = "https://www.googleapis.com/youtube/v3"
@@ -408,6 +413,85 @@ SLOTS = {"13:00": 13 * 60, "19:00": 19 * 60}    # the posting-time test, Yerevan
 SLOT_POSTS = 16
 
 
+# a viewer's reply to our answer that only closes the talk ("you're welcome", "thanks", an emoji) needs no answer
+COURTESY = {"խնդրեմ", "մերսի", "շատ մերսի", "մերսի շատ", "շնորհակալություն", "շնորհակալ եմ", "շատ շնորհակալ եմ", "ողջույն", "բարև", "լավ", "հա", "այո",
+            "ok", "okay", "thanks", "thank you", "you're welcome", "welcome", "спасибо", "пожалуйста"}
+
+
+def is_courtesy(text):
+    """True for text that is nothing but a courtesy: mentions, emoji and punctuation do not count."""
+    words = re.sub(r"[^\w' ]+", " ", re.sub(r"@\S+", " ", text.lower().replace("’", "'")))
+    words = " ".join(words.split())
+    return not words or words in COURTESY
+
+
+def comment_threads(comments):
+    """Comments as threads, newest first: [{"top": comment, "replies": [...], "answered": bool}].
+
+    Answered = the last word is the channel's, or only a courtesy came after it; a viewer who writes something real after our
+    answer is waiting again. On Instagram
+    an answer can also be a comment of its own that starts with "@name": it answers the newest earlier comment on that post
+    that nobody had answered. A thread the channel started itself, and one whose viewer deleted the comment, wait for nothing."""
+    ids = {c["id"] for c in comments}
+    kids = {}
+    for c in comments:
+        if c.get("reply_to") in ids:
+            kids.setdefault(c["reply_to"], []).append(c)
+    out = []
+    for c in comments:
+        if c.get("reply_to") in ids:
+            continue
+        said = sorted(kids.get(c["id"], []), key=lambda r: parse_time(r["at"]))
+        talk = [x for x in (c, *said) if not x.get("gone_since")]
+        while len(talk) > 1 and not talk[-1]["ours"] and is_courtesy(talk[-1]["text"]) and any(x["ours"] for x in talk):
+            talk.pop()
+        out.append({"top": c, "replies": said, "answered": not talk or bool(talk[-1]["ours"]) or bool(c.get("gone_since"))})
+    out.sort(key=lambda th: parse_time(th["top"]["at"]), reverse=True)
+    for th in out:
+        c = th["top"]
+        if c["ours"] and c["text"].startswith("@"):
+            for old in out:   # newest first, so the first match is the newest earlier one
+                o = old["top"]
+                if not old["answered"] and (o["platform"], o["video"]) == (c["platform"], c["video"]) and parse_time(o["at"]) < parse_time(c["at"]):
+                    old["answered"] = True
+                    break
+    return out
+
+
+def note_html(snap_files, notes_dir=None):
+    """Claude's comment for the newest snapshot as HTML, or the newest older one with a line that says which numbers it was
+    written for; None when there is none. Plain Markdown: paragraphs, "- " lists, **bold**."""
+    d = notes_dir or NOTES
+    names = [f.stem for f in snap_files]
+    name = next((n for n in reversed(names) if (d / f"{n}.md").exists()), None)
+    if name is None:
+        return None
+    out, items = [], []
+
+    def flush():
+        if items:
+            out.append("<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
+            items.clear()
+
+    for block in re.split(r"\n\s*\n", (d / f"{name}.md").read_text(encoding="utf-8").strip()):
+        lines = block.splitlines()
+        fmt = lambda s: re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", html.escape(s, quote=False))  # noqa: E731
+        if lines[0].startswith("- "):
+            for ln in lines:
+                if ln.startswith("- "):
+                    items.append(fmt(ln[2:]))
+                else:
+                    items[-1] += " " + fmt(ln.strip())
+        else:
+            flush()
+            out.append(f"<p>{fmt(' '.join(x.strip() for x in lines))}</p>")
+    flush()
+    at = parse_time(json.loads(next(f for f in snap_files if f.stem == name).read_text(encoding="utf-8"))["at"])
+    if name != names[-1]:
+        out.insert(0, f'<p class="old">Written for the numbers of {local(at)}, not for the newest ones.</p>')
+    return "".join(out)
+
+
 def nick(key):
     return SHORT_NAMES.get(key) or key.replace("_", " ").capitalize()
 
@@ -496,9 +580,13 @@ def fig_html(fig, first):
 def report():
     from plotly.subplots import make_subplots
 
-    snaps = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(SNAPS.glob("*.json"))]
+    files = sorted(SNAPS.glob("*.json"))
+    snaps = [json.loads(f.read_text(encoding="utf-8")) for f in files]
     if not snaps:
         raise SystemExit("no snapshots yet: run collect first")
+    if not (NOTES / f"{files[-1].stem}.md").exists():
+        log.warning(f"no comment for the newest snapshot: Claude writes {NOTES / (files[-1].stem + '.md')} and runs report again")
+    note = note_html(files)
     last = fill_stale(snaps)
     now = parse_time(last["at"])
     older = [s for s in snaps[:-1] if (now - parse_time(s["at"])).total_seconds() >= BASELINE_MIN_HOURS * 3600]
@@ -616,33 +704,32 @@ def report():
     tt_line = (("TikTok: " + ", ".join(tt_parts) + ". TikTok's public page gives only the count: read them in TikTok "
                 "Studio &gt; Comments.") if tt_parts else
                "TikTok: no comments yet (its public page gives only counts, so TikTok comments appear here as a number).")
-    n_new = tt_new
+    n_new, waiting = tt_new, []
     if allc is None:
         comments_html = f"<p>No comment list yet: run <code>collect</code>.</p><p>{tt_line}</p>"
     else:
-        ids = {c["id"] for c in allc}
-        kids = {}
-        for c in allc:
-            if c.get("reply_to") in ids:
-                kids.setdefault(c["reply_to"], []).append(c)
-        tops = sorted((c for c in allc if c.get("reply_to") not in ids), key=lambda c: parse_time(c["at"]), reverse=True)
-        crows = []
-        for c in tops:
-            crows.append(crow(c, False))
-            crows += [crow(r, True) for r in sorted(kids.get(c["id"], []), key=lambda r: parse_time(r["at"]))]
+        threads = comment_threads(allc)
+        waiting = [th for th in threads if not th["answered"]]
+        done = [th for th in threads if th["answered"]]
         n_new += sum(is_new(c) for c in allc)
         live = [c for c in allc if not c.get("gone_since")]
         per = ", ".join(f"{NAMES[p]} {sum(c['platform'] == p for c in live)}" for p in ("youtube", "facebook", "instagram"))
         ccols = ('<colgroup><col style="width:13%"><col style="width:11%"><col style="width:17%"><col style="width:16%">'
                  '<col style="width:37%"><col style="width:6%"></colgroup>')
+
+        def ctable(ths):
+            crows = "".join(crow(th["top"], False) + "".join(crow(r, True) for r in th["replies"]) for th in ths)
+            return (f'<div class="scroll"><table class="ct">{ccols}<tr><th>When</th><th>Platform</th><th>Video</th><th>Who</th><th>Comment</th>'
+                    f'<th class="n">Likes</th></tr>{crows}</table></div>')
+
         comments_html = (
-            f'<p><b>{n_new} new</b> since the previous check'
-            + (f' ({local(prev_at)})' if prev_at else '') + f'. Listed: {per} (replies included). {tt_line}</p>'
-            + (f'<div class="scroll"><table class="ct">{ccols}<tr><th>When</th><th>Platform</th><th>Video</th><th>Who</th><th>Comment</th>'
-               f'<th class="n">Likes</th></tr>{"".join(crows)}</table></div>' if crows else "<p>No comments yet.</p>")
-            + '<p class="note">Newest thread first, replies under their comment. "new" = written after the previous '
-              'snapshot. Click the video to open the post. The texts come from <code>analytics/comments.json</code>, '
-              'which stays out of git (viewers\' names and words, public repo).</p>')
+            (f'<p><b>{len(waiting)} {"waits" if len(waiting) == 1 else "wait"} for your answer.</b> ' if waiting else "<p><b>No comment waits for your answer.</b> ")
+            + f'{n_new} new since the previous check' + (f' ({local(prev_at)})' if prev_at else '') + f'. {tt_line}</p>'
+            + (ctable(waiting) if waiting else "")
+            + (f'<details class="inner"><summary>Show {len(done)} already answered</summary>{ctable(done)}</details>' if done else "")
+            + f'<p class="note">Listed in all: {per} (replies included). A thread counts as answered when the last word in it is yours (a "you\'re welcome" or an '
+              'emoji after it changes nothing); if the viewer writes something else, it comes back here. Click the video to open the post. The texts come from <code>analytics/comments.json</code>, which '
+              'stays out of git (viewers\' names and words, public repo).</p>')
 
     # ---- the videos table: one row per video, one column per platform; each ROW heat-scaled around its own median
     # (Hayk, 2026-12-09: "color coding per video pls, otherwise one viral video ruins the scale")
@@ -956,7 +1043,8 @@ def report():
     missing = [f"{label[k]} on {NAMES[p]}" + (f" ({e['unavailable']})" if e.get("unavailable") else "")
                for k in keys for p, e in last["videos"][k].items() if e.get("views") is None or e.get("stale_at")]
 
-    sections = [("overview", "Overview", f'<div class="tiles">{"".join(tiles)}</div>'),
+    sections = [("claude", "Claude's comment", f'<div class="claude">{note}</div>')] if note else []
+    sections += [("overview", "Overview", f'<div class="tiles">{"".join(tiles)}</div>'),
                 ("side", "Which Short did better?", side_html),
                 ("comments", "Comments", comments_html),
                 ("followers", "Followers", followers_html),
@@ -979,7 +1067,7 @@ def report():
     body = "".join(f'<details open id="{i}"><summary>{html.escape(t)}</summary>{b}</details>' for i, t, b in sections)
     meta = (f"Numbers from <b>{local(now, '%d %b %Y, %H:%M')}</b> (your local time) · {len(snaps)} snapshots since "
             f"{local(parse_time(snaps[0]['at']), '%d %b')} · changes shown {since or 'once there is an older snapshot'}"
-            + (f' · <a href="#comments"><b>{n_new} new comment{"" if n_new == 1 else "s"}</b></a>' if n_new else ""))
+            + (f' · <a href="#comments"><b>{len(waiting)} comment{"" if len(waiting) == 1 else "s"} to answer</b></a>' if waiting else ""))
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ուղեղ Ամպրոպ · analytics {local(now, '%d %b %Y')}</title><style>
 :root{{--ink:#1d1d1f;--muted:#6b6f76;--line:#e8e8ec;--bg:#f5f5f7;--card:#fff;--up:#0a7d32;--down:#b3261e}}
@@ -991,8 +1079,11 @@ nav a:hover{{background:var(--bg)}} nav a.on{{background:#eef2fb;border-left-col
 main{{margin-left:210px;padding:22px 32px 70px;max-width:1240px}}
 header h1{{margin:4px 0 2px;font-size:26px}} header p{{margin:0 0 6px;color:var(--muted)}}
 @media (max-width:900px){{nav{{position:static;width:auto;border:0;border-bottom:1px solid var(--line)}} nav a{{display:inline-block}} main{{margin-left:0;padding:14px}}}}
-details{{background:var(--card);border-radius:14px;padding:14px 20px 16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.06);scroll-margin-top:12px}}
-summary{{font-size:18px;font-weight:700;cursor:pointer;margin-bottom:6px}} .note{{color:var(--muted);font-size:13px;margin:8px 0 0}}
+main>details{{background:var(--card);border-radius:14px;padding:14px 20px 16px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.06);scroll-margin-top:12px}}
+main>details>summary{{font-size:18px;font-weight:700;cursor:pointer;margin-bottom:6px}}
+.inner{{margin:10px 0 4px}} .inner>summary{{cursor:pointer;color:#0033A0;font-weight:600;font-size:14px;padding:4px 0}}
+#claude{{border-left:5px solid #F2A800}} .claude{{font-size:16px;max-width:900px}} .claude p{{margin:6px 0 10px}} .claude li{{margin:7px 0}}
+.claude .old{{color:var(--down);font-size:14px;font-weight:600}} .note{{color:var(--muted);font-size:13px;margin:8px 0 0}}
 .tiles{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:6px}}
 .tile{{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px 14px}}
 .tname{{font-size:13px;color:var(--muted);font-weight:600}} .tval{{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.25}}
@@ -1019,7 +1110,7 @@ a{{color:#0033A0;text-decoration:none}} a:hover{{text-decoration:underline}}
 <script>
 const links=[...document.querySelectorAll('nav a')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{{rootMargin:'-15% 0px -75% 0px'}});
-document.querySelectorAll('main details').forEach(d=>{{io.observe(d);d.addEventListener('toggle',()=>window.dispatchEvent(new Event('resize')));}});
+document.querySelectorAll('main > details').forEach(d=>{{io.observe(d);d.addEventListener('toggle',()=>window.dispatchEvent(new Event('resize')));}});
 </script></body></html>"""
     OUT.mkdir(exist_ok=True)
     (OUT / "report.html").write_text(page, encoding="utf-8")
