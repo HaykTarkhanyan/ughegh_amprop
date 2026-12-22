@@ -26,3 +26,8 @@ pending = [
   "From the morning: comments on hangover (must go out 31 December - 1 January), seasons, leap years; YouTube login to renew; publish.json for each",
 ]
 notes = "WebGL by CPU: about 1.7 frames a second for the whole box at 648 x 1152, less in the metro hall. The trial project has 16 CPUs in all; the thesis job used 8 of them."
+drafts = [
+  "MintCold_v2_draft.mp4 (1:18), BrainFreeze_v2_draft.mp4 (1:20), Luggage3D_v3_draft.mp4 (1:26), StoppedEscalator_v1_draft.mp4 (1:11), StainSpotlight_v1_draft.mp4 (1:06), 648 x 1152: each -14.1 or -14.2 LUFS, true peak -0.6 to -0.9 dBTP; review pages opened for Aik at 22:00",
+]
+cost = "Voice $0.096 and checks $0.018 since 17:00 (ledgers); two cloud boxes, 155 and 118 minutes, about $1.50 of trial credit at roughly $0.33 an hour; both deleted"
+commits = ["fb97d24", "1631aab", "fc4238e", "5e0dd7a", "121d1a4", "87768c3", "5bb775a", "this commit"]
