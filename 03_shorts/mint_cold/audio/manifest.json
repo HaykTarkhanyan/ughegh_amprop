@@ -1,0 +1,72 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "text": "Անանուխը սառը չէ։ Բերանդ էլ չի սառել։ Բայց ուղեղդ վստահ է, որ ցուրտ է։ Ինչպե՞ս է մի տերև նրան խաբում։",
+      "file": "hook.wav",
+      "seconds": 8.12,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "gate": {
+      "text": "Նյարդերիդ վրա փոքրիկ դարպասներ կան։ Երբ ջերմաստիճանն իջնում է մոտ 28 աստիճանից, դարպասը բացվում է, ու ուղեղն ստանում է լուր՝ «Ցուրտ է»։",
+      "file": "gate.wav",
+      "seconds": 8.7,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "menthol": {
+      "text": "Իսկ անանուխի մենթոլը կպնում է նույն դարպասին ու բացում այն առանց ցրտի։ Ջերմաստիճանը նույնն է, իսկ լուրը՝ «Ցուրտ է»։",
+      "file": "menthol.wav",
+      "seconds": 7.56,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "chili": {
+      "text": "Հիշո՞ւմ ես կծու պղպեղը։ Նույն հնարքն է, միայն հակառակ կողմից. պղպեղը բացում է տաքի դարպասը, անանուխը՝ ցրտինը։ Դարպասները գտնողներից երկուսը 2021-ին Նոբելյան մրցանակ ստացան։",
+      "file": "chili.wav",
+      "seconds": 13.08,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "nose": {
+      "text": "Փորձել են նաև քթով։ 18 հոգի մենթոլ շնչեցին։ Քթի ջերմաստիճանը չփոխվեց, բայց 16-ն ասացին, թե շնչելն ավելի հեշտացավ։",
+      "file": "nose.wav",
+      "seconds": 9.67,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "water": {
+      "text": "Դրա համար էլ անանուխից հետո ջուրն ավելի սառն է թվում։ Մենթոլից հետո դարպասն ավելի հեշտ է բացվում, և մի քիչ զովն էլ է բավական։",
+      "file": "water.wav",
+      "seconds": 7.68,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "sport": {
+      "text": "Մարզիկներն այս խաբեությունից օգտվում են։ 34 աստիճան շոգին մենթոլով բերանը ողողելով՝ 9 հոգուց 8-ն ավելի երկար հեծանիվ քշեց։ Բայց մարմինը նույնքան տաքանում էր։ Զովը միայն զգացողություն էր։",
+      "file": "sport.wav",
+      "seconds": 13.7,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "closing": {
+      "text": "Ուրեմն տերևը քեզ չի սառեցնում։ Այն ուղղակի սեղմում է ցրտի կոճակը։",
+      "file": "closing.wav",
+      "seconds": 4.63,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    }
+  }
+}

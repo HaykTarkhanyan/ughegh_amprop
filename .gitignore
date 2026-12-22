@@ -45,3 +45,6 @@ node_modules/
 
 # comment texts and commenters' names (analytics_report.py collect; DECISIONS #62): kept out of this public repo
 03_shorts/analytics/comments.json
+
+# the cloud box of the 3D Shorts (render/cloud/nbox.py)
+03_shorts/render/cloud/.nbox

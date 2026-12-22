@@ -1,45 +1,49 @@
 [
   {
     "key": "hook",
-    "text": "Ըստ դասագրքի՝ հարթ ճանապարհին ուսապարկ տանելը զրո աշխատանք է։ Ուրեմն ինչո՞ւ ես քրտնում, իսկ անիվներով ճամպրուկը գրեթե չես զգում։",
-    "pause_after": 1,
-    "visual": "Frame 0: a physics-textbook page with 'A = 0' circled, next to a sweating walker with a 20 kg backpack and a relaxed walker pulling a 20 kg suitcase."
+    "text": "100 կիլոգրամը սայլակով տանելը մարմնիդ համար գրեթե նույնն է, ինչ 20 կիլոգրամը՝ մեջքիդ։ Սա չափել են։ Ի՞նչ է անում անիվը, որ մեջքդ չի կարող։",
+    "screen": "100 կգ՝ անիվների վրա,|20 կգ՝ մեջքին",
+    "screen_small": "Haisman & Goldman, 1974",
+    "visual": "Two clay twins walk side by side: one with a heavy cart, one with a backpack; two effort meters end level."
   },
   {
-    "key": "arrows",
-    "text": "Ուսապարկը պահում ես դեպի վեր։ Քայլում ես դեպի առաջ։ Ֆիզիկայում աշխատանքն ուժ է՝ բազմապատկած ուժի ուղղությամբ անցած ճանապարհով։ Իսկ դեպի վեր դու չես շարժվում։ Ուրեմն աշխատանքը զրո է։",
-    "pause_after": 1.5,
-    "visual": "The walker with an up arrow (the force) and a forward arrow (the motion) at right angles (F220); the formula appears last and resolves to 0."
-  },
-  {
-    "key": "two_things",
-    "text": "Բայց դասագրքի «աշխատանքը» և մարմնի ծախսած էներգիան տարբեր բաներ են։ Մկաններն էներգիա են ծախսում, նույնիսկ երբ ուղղակի պահում են բեռը՝ առանց այն շարժելու։ Ծանր պայուսակը մեկնած ձեռքով մեկ րոպե պահիր, և կզգաս։",
-    "visual": "Left: the textbook line 'W = F · d · cos 90° = 0'. Right: an arm holding a bag perfectly still, a muscle icon and an energy meter that keeps draining; between them 'աշխատանք ≠ էներգիա'.",
-    "pause_after": 1.5
+    "key": "zero",
+    "text": "Տարօրինակն այն է, որ ըստ դասագրքի երկու դեպքում էլ բեռի վրա աշխատանքը զրո է։ Բեռը պահում ես դեպի վեր, իսկ գնում ես առաջ։ Այն ո՛չ բարձրացավ, ո՛չ իջավ։",
+    "visual": "Side view: a red arrow up under the backpack, a teal arrow forward, at a right angle; the sum A = 0."
   },
   {
     "key": "body",
-    "text": "Իսկ քայլելիս ավելանում է ևս մեկ բան։ Ամեն քայլի ժամանակ մի փոքր իջնում ու բարձրանում ես, և ոտքերի մկաններն ամեն անգամ նորից բարձրացնում են քեզ ու ուսապարկը։ Չափումները ցույց են տալիս՝ ուսապարկի ամեն ավելորդ կիլոգրամն ավելացնում է մոտավորապես նույնքան լրացուցիչ ջանք։",
-    "pause_after": 3,
-    "visual": "The showcase: the walker's centre of mass traced as a wavy line, the backpack riding the waves; each rise lights the knee and ankle; during the pause a cost-vs-load line rises straight."
+    "text": "Բայց մարմինդ անիվ չունի։ Ամեն քայլին 3-ից 5 սանտիմետր բարձրանում ու իջնում ես, և ուսապարկը՝ քեզ հետ։ Դրա մի մասի համար մկաններդ ամեն քայլին էներգիա են վճարում։",
+    "screen_small": "Orendurff et al., 2004",
+    "visual": "The walker leaves a glowing wave behind the hips; ghosts of earlier steps; a ruler on the wave."
+  },
+  {
+    "key": "bungee",
+    "text": "Ստուգել են։ 27 կիլոգրամանոց ուսապարկը կախեցին ռետինե պարաններից, որ քիչ ցատկի, ու քայլելն իսկապես հեշտացավ։",
+    "screen_small": "Rome et al., 2006",
+    "visual": "The backpack's load hangs in a frame on stretchy cords: the body bobs, the load floats level; the effort meter drops."
   },
   {
     "key": "wheels",
-    "text": "Անիվը երկուսն էլ քեզնից վերցնում է։ Չորս անիվով ճամպրուկի ամբողջ քաշը պահում է հատակը, երկու անիվով թեքվածինը՝ մեծ մասը, և այն չի բարձրանում ու իջնում քո քայլերի հետ։ Հարթ հատակին այն քաշելու համար պետք է ուժ, որ նրա քաշի ընդամենը մի քանի տոկոսն է։",
-    "pause_after": 1.5,
-    "visual": "The same walker pulling a four-wheel case: the case's path is a flat line while the walker still bobs; the floor carries the big weight arrow, the handle only a small force arrow. A small inset: a tilted two-wheel case, where the hand also carries a short weight arrow."
+    "text": "Անիվն այդ ցատկը համարյա վերացնում է։ Քաշը պահում է հատակը, և ճամպրուկը սահում է ուղիղ գծով։ 15 կիլոգրամանոց ճամպրուկը հարթ հատակին քաշելու համար բավական է մոտ կես կիլոգրամի ուժ։",
+    "screen_small": "Frank & Abel, 1989. հաշվարկը՝ մերը",
+    "visual": "Low camera by the turning wheels; a straight glowing line; floor arrows up, a tiny arrow at the handle beside an apple-sized weight."
   },
   {
     "key": "floor",
-    "text": "Բայց անիվը մի պայման ունի՝ հարթ հատակ։ Աստիճաններին, ավազին կամ քարե սալահատակին այն ցատկում է ու խրվում, և բեռը նորից քո ձեռքերում է։ Երևանի որոշ մայթերին ուսապարկը մինչև հիմա հաղթում է։",
-    "pause_after": 1,
-    "visual": "The flat line of the case turns jagged on steps, sand and cobbles; then a suitcase bouncing over an uneven Yerevan pavement while a backpacker strolls past."
+    "text": "Բայց անիվը հարթ հատակ է սիրում։ Փոքրիկ անիվի համար 1 սանտիմետրանոց քարի եզրը պատ է։ Քարե մայթին ու աստիճաններին ուսապարկը նորից հաղթում է։",
+    "visual": "Tuff paving: the case jolts and stops at an edge; the backpack twin overtakes, then climbs the stairs."
   },
   {
-    "key": "takeaway",
-    "text": "Դասագիրքը ճիշտ է՝ բեռի վրա աշխատանք չկա։ Բայց աշխատանքը զրո է, էներգիան՝ ոչ։",
-    "pause_after": 1,
-    "screen": "Աշխատանքը զրո է, էներգիան՝ ոչ",
-    "visual": "The textbook formula from the hook next to the muscle's energy meter, then the walker's wavy path; loops."
+    "key": "you",
+    "text": "Ու մի բան էլ։ 20 կիլոգրամի դեպքում սայլակը խնայեց էներգիայի ընդամենը 6-ից 9 տոկոսը։ Որովհետև ամենամեծ բեռը դու ինքդ ես։",
+    "screen_small": "Haisman & Goldman, 1974",
+    "visual": "A big balance: the suitcase on one pan flies up, the walker himself sits on the other and grins."
+  },
+  {
+    "key": "closing",
+    "text": "Այսինքն՝ օդանավակայանում՝ անիվ, Կոնդի աստիճաններին՝ ուսապարկ։ Իսկ ամենածանր բեռը, մեկ է, միշտ քեզ հետ է։",
+    "screen": "Ամենածանր բեռը|դու ինքդ ես",
+    "visual": "The twins wave: one on the airport floor, one at the top of the steps."
   }
 ]

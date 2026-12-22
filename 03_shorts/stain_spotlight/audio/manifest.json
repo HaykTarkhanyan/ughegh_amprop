@@ -1,0 +1,72 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Շապիկիդ սուրճի հետք կա, ու քեզ թվում է՝ բոլորը հենց դրան են նայում։ Իսկ իրականում քանի՞սն են նկատում։",
+      "file": "hook.wav",
+      "seconds": 6.0
+    },
+    "shirt": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Ամերիկացի ուսանողներին խնդրեցին հագնել ամոթալի շապիկ՝ երգիչ Բարրի Մանիլոուի մեծ դեմքով, ու մտնել սենյակ, որտեղ մարդիկ էին նստած։",
+      "file": "shirt.wav",
+      "seconds": 8.58
+    },
+    "guess": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Հետո հարցրին՝ նրանցից քանի՞սը կասի, թե ում նկարն էր շապիկիդ։ Ուսանողները կարծում էին՝ գրեթե կեսը՝ 46 տոկոսը։",
+      "file": "guess.wav",
+      "seconds": 8.04
+    },
+    "actual": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Իսկ իրականում՝ 23 տոկոսը։ Ճիշտ երկու անգամ քիչ։",
+      "file": "actual.wav",
+      "seconds": 3.95
+    },
+    "spot": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Հոգեբանները սա կոչում են լուսարձակի էֆեկտ։ Քեզ թվում է՝ լույսը միշտ քեզ վրա է։ Բայց շուրջդ ամեն մեկն էլ իր լուսարձակի տակ է։",
+      "file": "spot.wav",
+      "seconds": 9.1
+    },
+    "wait": {
+      "text": "Ու մի բան էլ։ Երբ մարդիկ 15 րոպե մենակ նստեցին այդ շապիկով, կարծում էին, թե ավելի քիչ մարդ կնկատի՝ ոչ թե 51, այլ 37 տոկոսը։ Ընտելանում ես, ու լույսը թուլանում է։",
+      "file": "wait.wav",
+      "seconds": 12.08,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "speech": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Սա ելույթի ժամանակ էլ է օգնում։ Մի փորձում մարդկանց ասացին, որ հուզմունքն այնքան չի երևում, որքան իրենց է թվում, ու նրանք ավելի լավ խոսեցին։",
+      "file": "speech.wav",
+      "seconds": 8.26
+    },
+    "closing": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Ուրեմն հետքը մաքրիր, բայց հանգիստ։ Մյուսները հիմա երևի իրենց հետքի մասին են մտածում։",
+      "file": "closing.wav",
+      "seconds": 5.29
+    }
+  }
+}

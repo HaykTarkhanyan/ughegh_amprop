@@ -1,0 +1,50 @@
+[
+  {
+    "key": "hook",
+    "text": "Շապիկիդ սուրճի հետք կա, ու քեզ թվում է՝ բոլորը հենց դրան են նայում։ Իսկ իրականում քանի՞սն են նկատում։",
+    "screen": "Բոլորը նայո՞ւմ են|շապիկիդ",
+    "visual": "A coffee splash lands on a white shirt; the world turns: a ring of people, all their eyes swing to the stain; a spotlight clicks on."
+  },
+  {
+    "key": "shirt",
+    "text": "Ամերիկացի ուսանողներին խնդրեցին հագնել ամոթալի շապիկ՝ երգիչ Բարրի Մանիլոուի մեծ դեմքով, ու մտնել սենյակ, որտեղ մարդիկ էին նստած։",
+    "screen_small": "Gilovich et al., 2000",
+    "visual": "A room with a long table, people facing the door; the door opens, a student in a T-shirt with a huge singer's face walks in and freezes."
+  },
+  {
+    "key": "guess",
+    "text": "Հետո հարցրին՝ նրանցից քանի՞սը կասի, թե ում նկարն էր շապիկիդ։ Ուսանողները կարծում էին՝ գրեթե կեսը՝ 46 տոկոսը։",
+    "screen_small": "Gilovich et al., 2000",
+    "visual": "A bubble over the student: a hall of 100 heads, 46 of them glow."
+  },
+  {
+    "key": "actual",
+    "text": "Իսկ իրականում՝ 23 տոկոսը։ Ճիշտ երկու անգամ քիչ։",
+    "screen_small": "Gilovich et al., 2000",
+    "visual": "Half of the glowing heads go out: 23 stay lit; the rest look at their papers."
+  },
+  {
+    "key": "spot",
+    "text": "Հոգեբանները սա կոչում են լուսարձակի էֆեկտ։ Քեզ թվում է՝ լույսը միշտ քեզ վրա է։ Բայց շուրջդ ամեն մեկն էլ իր լուսարձակի տակ է։",
+    "screen_small": "spotlight effect",
+    "visual": "A dark stage: one spotlight on the person; the camera pulls out and lights click on over everyone, each looking at themselves."
+  },
+  {
+    "key": "wait",
+    "text": "Ու մի բան էլ։ Երբ մարդիկ 15 րոպե մենակ նստեցին այդ շապիկով, կարծում էին, թե ավելի քիչ մարդ կնկատի՝ ոչ թե 51, այլ 37 տոկոսը։ Ընտելանում ես, ու լույսը թուլանում է։",
+    "screen_small": "Gilovich et al., 2000",
+    "visual": "The student alone on a chair, a big clock runs 15 minutes, the spotlight dims."
+  },
+  {
+    "key": "speech",
+    "text": "Սա ելույթի ժամանակ էլ է օգնում։ Մի փորձում մարդկանց ասացին, որ հուզմունքն այնքան չի երևում, որքան իրենց է թվում, ու նրանք ավելի լավ խոսեցին։",
+    "screen_small": "Savitsky & Gilovich, 2003",
+    "visual": "A speaker at a lectern: knees shake, the heart thumps; a note is passed; the shaking stops, the audience claps."
+  },
+  {
+    "key": "closing",
+    "text": "Ուրեմն հետքը մաքրիր, բայց հանգիստ։ Մյուսները հիմա երևի իրենց հետքի մասին են մտածում։",
+    "screen": "Մյուսներն իրենց|հետքն են նայում",
+    "visual": "The ring of people from the start, now each peeking at a stain on their own shirt."
+  }
+]

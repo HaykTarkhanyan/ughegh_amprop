@@ -63,6 +63,19 @@ Details: `03_shorts/README.md` (script rules, steps), `manim/README.md` + `manim
   `brain_kit.py` (chips, titles, `para`, bubbles, `KitScene.cut`, `cam_to`), `characters.py` (`Person`, `Brain`),
   and the index of every scene's drawings `manim/PROPS.md`.
 
+## 3D Shorts (the studio, DECISIONS #77)
+
+For topics with bodies, things or places (a person carrying a load, an escalator, the inside of a head). Diagrams, charts and text stay in
+Manim. Steps 1-5 above are the same; then, from `03_shorts/render/`:
+
+- `python sync_short.py <short>`; write `src/three/<Name>.tsx` (model: `BrainFreeze.tsx`, `Luggage.tsx`) and add it to `src/studio_index.tsx`. The
+  kit is `src/three/studio.tsx` (`Studio`, `shotAt`, `Toy`, `BrainToy`, `walk`, `climb`, `Arrow3`, `Tag`, `Swarm`, `Puff` ...), things are in
+  `props3.tsx`, the head's cross-section in `anatomy.tsx`. Look there before modelling anything.
+- `python check_cues.py`: every cue word exists once in its beat (a wrong one stops the whole bundle).
+- `python cloud/nbox.py up`, then `bash look.sh <short> <Id> 1:60:2.5 ...` (type check and frames, ~2 min), read `out/nbox/<short>/sheet.jpg`, fix, again.
+- `bash draft.sh <short> <Id> <Id>_v1_draft` for the draft with sound; `review_draft.py` for the page; `python cloud/nbox.py down` at the end.
+- Frame with `shotAt`: `c` is the point in the middle of the picture, `h` the metres that fill its 800 px. Dark stages: `bg` and `fogColor`.
+
 ## Backgrounds
 
 Default `flat` (plain cream, every published Short). Presets in `manim/backgrounds.py`: paper, dots, grid, notebook,

@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "include": ["src/studio_index.tsx", "src/dev/index.tsx"]
+}

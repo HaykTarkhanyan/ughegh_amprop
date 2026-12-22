@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 77. A 3D studio for Shorts that need depth: clay figures under studio light, full frame, rendered on a cloud box
+
+- **Date / status:** 2026-12-22, active (extends #71 and #72; #65's Manim default stays for topics that are diagrams, charts or text)
+- **Decision:** `render/src/three/studio.tsx` is the kit of every new 3D Short: soft shadows, room reflections, a jointed person (inverse kinematics for arms and legs, walking, climbing, sitting, faces), the brain mascot in 3D, shots framed by `shotAt` so the subject fills the shared layout's picture area, a cream fade under the captions. `props3.tsx` holds things (suitcase, backpack, escalator, floors), `anatomy.tsx` the clay cross-section of a head, `StudioShort.tsx` the frame (title, source card, captions from y 1270, end card, sound). Entry point `src/studio_index.tsx`. First five: `mint_cold`, `brain_freeze`, `luggage_wheels`, `stopped_escalator`, `stain_spotlight`. Frames and drafts render on `cloud/nbox.py`, a self-deleting VM.
+- **Why:** Aik: "dont be lazy on animations when needed do some nice 3d staff and so on - quality matters". The first three.js Shorts were bare spheres and tubes without shadows on an empty page. The laptop had 1.5 to 2.1 GB of free RAM and needed minutes for a type check; the box bundles in 0.6 s.
+- **Alternatives rejected:** Blender (not installed, a second pipeline, no word-timed scenes in code); Manim's 3D (no soft shadows or materials, slow); extending `kit3.tsx` (its Shorts would have changed under Aik's open review); ready-made character models (a look that is not ours, and no control over a lurch of 11 cm).
+- **What would change this:** Aik preferring the flat look after watching these five; software rendering taking too long for finals (then a GPU machine).
+
 ## 76. The analytics page opens with Claude's comment, and answered comment threads are folded away
 
 - **Date / status:** 2026-12-22, active (changes the comment list of #62)

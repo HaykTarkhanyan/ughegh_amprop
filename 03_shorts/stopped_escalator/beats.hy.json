@@ -1,0 +1,50 @@
+[
+  {
+    "key": "hook",
+    "text": "Շարժասանդուղքը կանգնած է։ Դու դա տեսնում ես։ Ու մեկ է, առաջին քայլին մարմինդ առաջ է գնում։ Ինչո՞ւ քեզ չի լսում։",
+    "screen": "Կանգնած է, բայց|դու օրորվում ես",
+    "visual": "A clay person walks onto a stopped escalator and lurches forward, arms out, eyes wide."
+  },
+  {
+    "key": "name",
+    "text": "Երևանի մետրոյում սա երևի զգացել ես։ Գիտության մեջ այն անուն էլ ունի՝ «կանգնած շարժասանդուղքի երևույթ»։",
+    "screen_small": "broken escalator phenomenon",
+    "visual": "The metro hall: three escalators, lamps; the sign «Չի աշխատում» on one."
+  },
+  {
+    "key": "sled",
+    "text": "14 հոգի մի քանի անգամ քայլեց շարժվող հարթակի վրա։ Հետո հարթակը կանգնեցրին ու ասացին՝ էլ չի շարժվի։ Բոլորը հասկացան ու հավատացին։",
+    "screen_small": "Reynolds & Bronstein, 2003",
+    "visual": "The lab: a platform on rails slides under each step; then a red lever, wedges under the wheels, a thumbs up."
+  },
+  {
+    "key": "sway",
+    "text": "Եվ բոլոր 14-ն էլ օրորվեցին։ Սովորաբար մարմինն առաջ է գնում միջինը 2 սանտիմետրից քիչ, իսկ այստեղ՝ ավելի քան 11։ Շատերն իրենք էլ զարմացան ու ծիծաղեցին։",
+    "screen_small": "Reynolds & Bronstein, 2003",
+    "visual": "The step onto the still platform in slow motion; a ghost of the normal step; a ruler: 2 cm, 11 cm; laughter."
+  },
+  {
+    "key": "why",
+    "text": "Որովհետև իմանալն ու շարժվելն առանձին են աշխատում։ Գլուխդ գիտի, որ սանդուղքը կանգնած է։ Իսկ մարմինդ սովոր է, որ այստեղ հատակը փախչում է, ու պատրաստվում է դրան։",
+    "screen_small": "Bronstein et al., 2009",
+    "visual": "The brain mascot holds a sign «կանգնած է»; the legs below have their own small control desk and press «առաջ»."
+  },
+  {
+    "key": "suppress",
+    "text": "Մի անգամ մարդկանց նույնիսկ զգուշացրին՝ հիմա կօրորվես, զսպիր քեզ։ Չօգնեց։",
+    "screen_small": "Bronstein et al., 2009",
+    "visual": "The person braces, jaw set, steps on, and lurches all the same."
+  },
+  {
+    "key": "place",
+    "text": "Բայց երբ մարդիկ քայլեցին ուրիշ տեղում կամ հետ-հետ, օրորվելն անհետացավ։ Մարմինը հիշում է հենց այդ տեղն ու այդ քայլը։",
+    "screen_small": "Reynolds & Bronstein, 2004",
+    "visual": "The same person walks on plain floor and walks backwards onto the platform: steady both times."
+  },
+  {
+    "key": "closing",
+    "text": "Ուրեմն կանգնած սանդուղքին օրորվելուց մի՛ ամաչիր։ Գլուխդ արդեն կանգնել է, մարմինդ՝ դեռ ոչ։",
+    "screen": "Գլուխդ կանգնել է,|մարմինդ՝ դեռ ոչ",
+    "visual": "Back on the metro escalator: the lurch, a laugh, and up the steps on foot."
+  }
+]

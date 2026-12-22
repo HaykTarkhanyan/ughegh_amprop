@@ -1,0 +1,181 @@
+"""Run a Node render command of this folder on a cloud box (cloud/nbox_startup.sh) instead of the laptop (DECISIONS #77).
+
+    python cloud/nbox.py up [--machine c2d-highcpu-8]     create the box (trial credit; deletes itself when idle or after 5 h)
+    python cloud/nbox.py run --short <short> [--out DIR] -- <command>     e.g. -- node stills3.mjs --gl swangle --out res Luggage 0:90:5
+    python cloud/nbox.py down                              delete the box
+
+`run` packs src/, the .mjs files, public/brand, public/sfx, the font and public/<short>/, waits for the result, prints the command's log and
+puts everything the command wrote to res/ into --out (default out/nbox/<short>). Its exit code is the command's.
+Runtime: up ~2 min until the first job starts; run: the command plus 20-60 s for upload and download.
+"""
+import argparse
+import json
+import re
+import secrets
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+from urllib.parse import quote
+
+HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE.parent / "tools"))
+from runlog import setup  # noqa: E402
+
+GCLOUD = r"C:\Users\hayk_\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"
+BUCKET, ZONE, STATE = "ughegh-render-313180", "europe-west1-b", HERE / "cloud" / ".nbox"
+TIMEOUT_S = 70 * 60
+log = setup("nbox")
+
+
+def g(*args: str, check: bool = True) -> subprocess.CompletedProcess:
+    r = subprocess.run([GCLOUD, *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if check and r.returncode:
+        raise RuntimeError(f"gcloud {' '.join(args[:4])} failed: {r.stderr.strip()[-600:]}")
+    return r
+
+
+# Storage calls go straight to the JSON API: one gcloud call took 35 s on a busy laptop (2026-12-22), a request takes under 1 s.
+_token = {"v": "", "t": 0.0}
+
+
+def api(url: str, data: bytes | None = None, missing_ok: bool = False) -> bytes | None:
+    if time.time() - _token["t"] > 2400:
+        _token.update(v=g("auth", "print-access-token").stdout.strip(), t=time.time())
+    req = urllib.request.Request(url, data=data, headers={"Authorization": f"Bearer {_token['v']}", "Content-Type": "application/octet-stream"})
+    for k in range(5):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                return resp.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404 and missing_ok:
+                return None
+            if e.code < 500 and e.code != 429:
+                raise RuntimeError(f"storage {e.code}: {e.read()[:300]!r}") from e
+            log.warning("storage %d, try %d", e.code, k + 1)
+        except (urllib.error.URLError, TimeoutError) as e:
+            log.warning("storage: %s, try %d", e, k + 1)
+        time.sleep(2 * (k + 1))
+    raise RuntimeError(f"storage did not answer: {url[:120]}")
+
+
+API = f"https://storage.googleapis.com/storage/v1/b/{BUCKET}/o"
+
+
+def put(name: str, f: Path) -> None:
+    api(f"https://storage.googleapis.com/upload/storage/v1/b/{BUCKET}/o?uploadType=media&name={quote(name, safe='')}", f.read_bytes())
+
+
+def get(name: str, missing_ok: bool = False) -> bytes | None:
+    return api(f"{API}/{quote(name, safe='')}?alt=media", missing_ok=missing_ok)
+
+
+def up(machine: str) -> None:
+    if STATE.exists():
+        raise SystemExit(f"{STATE} exists: a box is up ({STATE.read_text(encoding='utf-8').strip()}); run down first")
+    with tempfile.TemporaryDirectory() as d:
+        pkg = Path(d) / "pkg.tar.gz"
+        with tarfile.open(pkg, "w:gz") as t:
+            for f in ("package.json", "package-lock.json"):
+                t.add(HERE / f, f)
+        g("storage", "cp", str(pkg), f"gs://{BUCKET}/nbox/pkg.tar.gz")
+    name = f"nbox-{time.strftime('%m%d%H%M')}"
+    g("compute", "instances", "create", name, "--zone", ZONE, "--machine-type", machine, "--image-family", "debian-12", "--image-project", "debian-cloud",
+      "--boot-disk-size", "30GB", "--scopes", "storage-rw,logging-write", "--metadata", f"bucket={BUCKET},jobs=3,idle=25",
+      "--metadata-from-file", f"startup-script={HERE / 'cloud' / 'nbox_startup.sh'}", "--max-run-duration", "5h", "--instance-termination-action", "DELETE")
+    STATE.write_text(json.dumps({"vm": name, "t": time.time()}), encoding="utf-8")
+    log.info("%s is starting (%s)", name, machine)
+
+
+def down() -> None:
+    s = json.loads(STATE.read_text(encoding="utf-8"))
+    g("compute", "instances", "delete", s["vm"], "--zone", ZONE, "--quiet")
+    STATE.unlink()
+    log.info("%s deleted after %.0f min", s["vm"], (time.time() - s["t"]) / 60)
+
+
+def run(short: str, out: Path, cmd: list[str], shorts: list[str]) -> int:
+    if not STATE.exists():
+        raise SystemExit("no box is up: python cloud/nbox.py up")
+    t0, job = time.time(), f"{short}-{time.strftime('%H%M%S')}-{secrets.token_hex(2)}"
+    with tempfile.TemporaryDirectory() as d:
+        tar = Path(d) / "job.tar.gz"
+        sh = Path(d) / "cmd.sh"
+        # narrations carry their build id in the name: each is uploaded once and fetched by the box
+        fetch = ""
+        for x in shorts:
+            for f in sorted((HERE / "public" / x).glob("narration_*.wav")):
+                name = f"nbox/public/{x}/{f.name}"
+                if api(f"{API}/{quote(name, safe='')}", missing_ok=True) is None:
+                    put(name, f)
+                fetch += f"mkdir -p public/{x} && gcloud storage cp gs://{BUCKET}/{name} public/{x}/ --quiet 2>/dev/null\n"
+        sh.write_bytes((fetch + " ".join(f"'{c}'" for c in cmd) + "\n").encode())
+        with tarfile.open(tar, "w:gz") as t:
+            # of src/data only this Short's timeline: the studio entry (src/studio_index.tsx) needs no other (the data is 95% of src/)
+            data = [f"src/data/{x}.json" for x in shorts]
+            t.add(HERE / "src", "src", filter=lambda i: i if i.isdir() or not i.name.startswith("src/data/") or i.name in data else None)
+            for f in HERE.glob("tsconfig*.json"):
+                t.add(f, f.name)
+            t.add(HERE / "remotion.config.ts", "remotion.config.ts")
+            for f in HERE.glob("*.mjs"):
+                t.add(f, f.name)
+            for p in ("brand", "sfx", "NotoSansArmenian-Variable.ttf"):
+                t.add(HERE / "public" / p, f"public/{p}")
+            t.add(sh, "cmd.sh")
+        size = tar.stat().st_size / 1e6
+        put(f"nbox/jobs/{job}.tar.gz", tar)
+    log.info("%s sent (%.1f MB, %.0f s)", job, size, time.time() - t0)
+    done = f"nbox/done/{job}/"
+    shown = time.time()
+    while get(done + "rc.txt", missing_ok=True) is None:
+        if time.time() - t0 > TIMEOUT_S:
+            raise RuntimeError(f"{job}: no result after {TIMEOUT_S // 60} min")
+        if time.time() - shown > 45:
+            text = (get(done + "log.txt", missing_ok=True) or b"waiting").decode("utf-8", "replace")
+            log.info("%s %.0f s: %s", job, time.time() - t0, text.replace("\r", "\n").strip().splitlines()[-1][:140])
+            shown = time.time()
+        time.sleep(2)
+    out.mkdir(parents=True, exist_ok=True)
+    for it in json.loads(api(f"{API}?prefix={quote(done, safe='')}&fields=items(name)"))["items"]:
+        f = out / it["name"][len(done):]
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(get(it["name"]))
+    rc = int((out / "rc.txt").read_text())
+    text = (out / "log.txt").read_text(encoding="utf-8", errors="replace").replace("\r", "\n")
+    lines = [x for x in text.splitlines() if x.strip() and "THREE.Clock" not in x and "Rendered " not in x and "Encoded " not in x]
+    log.info("%s: exit %d, %.0f s in all -> %s\n%s", job, rc, time.time() - t0, out, "\n".join(lines[-25:]))
+    return rc
+
+
+def studio_shorts() -> list[str]:
+    """The Shorts src/studio_index.tsx imports (each needs its timeline and narration)."""
+    text = (HERE / "src" / "studio_index.tsx").read_text(encoding="utf-8")
+    return [re.search(r'from "\.\./data/(\w+)\.json"', (HERE / "src" / "three" / f"{m}.tsx").read_text(encoding="utf-8")).group(1)
+            for m in re.findall(r'from "\./three/(\w+)"', text) if m != "StudioShort"]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="do", required=True)
+    sub.add_parser("up").add_argument("--machine", default="c2d-highcpu-8")
+    sub.add_parser("down")
+    r = sub.add_parser("run")
+    r.add_argument("--short", required=True)
+    r.add_argument("--out", type=Path)
+    r.add_argument("cmd", nargs=argparse.REMAINDER)
+    a = ap.parse_args()
+    if a.do == "up":
+        up(a.machine)
+    elif a.do == "down":
+        down()
+    else:
+        cmd = a.cmd[1:] if a.cmd[:1] == ["--"] else a.cmd
+        raise SystemExit(run(a.short, a.out or HERE / "out" / "nbox" / a.short, cmd, studio_shorts()))
+
+
+if __name__ == "__main__":
+    main()

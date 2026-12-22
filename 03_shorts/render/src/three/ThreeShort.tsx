@@ -20,14 +20,16 @@ import { SubscribeEnd, TitleBar, endCardTiming, useT } from "../series/kit";
 import { LookCtx, lookOf } from "../series/looks";
 import { Sfx } from "../series/sfx";
 import type { Cue } from "../series/sfx";
-import { FONT, ramp } from "../theme";
-import { CAPTION_TOP, clamp01 } from "./kit3";
+import { ramp } from "../theme";
+import { CAPTION_TOP } from "./kit3";
+import { SourceCard } from "./SourceCard";
 import { DepthTwoEyes, depthCues } from "./DepthTwoEyes";
 import { PlaneEars, earCues } from "./PlaneEars";
 import { TwoCubes, cubeCues } from "./TwoCubes";
 
 export const THREE_FPS = 30;
-export type Timeline = ReturnType<typeof loadTimeline>;
+export type { Timeline } from "./SourceCard";
+import type { Timeline } from "./SourceCard";
 export type SceneProps = { S: Timeline };
 
 const make = (raw: unknown, short: string, Scene: React.FC<SceneProps>, cues: (S: Timeline) => Cue[]) => {
@@ -43,22 +45,6 @@ export const THREE_SHORTS = {
   two_cubes: make(TWO_CUBES, "two_cubes", TwoCubes, cubeCues),
 };
 export type ThreeShortId = keyof typeof THREE_SHORTS;
-
-// The "citation" format Hayk asked for on every Short: the source as a small white card with a paper icon. A port of
-// manim/brain_kit.py src_pill (26 px ink, weight 750, a 30 px teal sheet icon, no tab on the left).
-export const SourceCard: React.FC<{ text: string; on: number; y?: number }> = ({ text, on, y = 360 }) =>
-  on <= 0 ? null : (
-    <div style={{ position: "absolute", left: 60, width: 960, top: y, display: "flex", justifyContent: "center", opacity: clamp01(on * 1.5), transform: `translateY(${(1 - clamp01(on)) * 12}px)` }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 12, maxWidth: 900, padding: "9px 20px", background: "#FFFFFF", border: "3.5px solid #56B5AB", borderRadius: 22 }}>
-        <svg width={22} height={30} viewBox="-12 -16 24 32" style={{ flex: "none" }}>
-          <path d="M -11 -15 L 5 -15 L 11 -9 L 11 15 L -11 15 Z" fill="#FFFFFF" stroke="#1E9C8C" strokeWidth={3} strokeLinejoin="round" />
-          <path d="M 5 -15 L 5 -9 L 11 -9 Z" fill="#8FCEC6" stroke="#1E9C8C" strokeWidth={2} strokeLinejoin="round" />
-          {[-3, 3, 9].map((yy) => <line key={yy} x1={-6} y1={yy} x2={6} y2={yy} stroke="#1E9C8C" strokeWidth={2.5} strokeLinecap="round" />)}
-        </svg>
-        <span style={{ fontFamily: FONT, fontSize: 26, fontWeight: 750, color: "#2E2933", lineHeight: 1.2, textAlign: "center" }}>{text}</span>
-      </div>
-    </div>
-  );
 
 // a title shrinks to fit inside its 800 px brush on one line (a letter is up to 0.68 of the size wide), never under 34 px
 const titleSize = (text: string) => Math.max(34, Math.min(54, 1120 / Math.max(1, text.length)));

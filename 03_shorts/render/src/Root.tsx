@@ -23,7 +23,6 @@ import { ARENI_SHOE_FPS, ARENI_SHOE_FRAMES, AreniShoe } from "./series/AreniShoe
 import { DM_FPS, DM_FRAMES, Dmanisi } from "./series/Dmanisi";
 import { IKEA_FPS, IKEA_FRAMES, IkeaEffect } from "./series/IkeaEffect";
 import { LEAP_YEARS_FPS, LEAP_YEARS_FRAMES, LeapYears } from "./series/LeapYears";
-import { LUG_FPS, LUG_FRAMES, LuggageWheels } from "./series/LuggageWheels";
 import { MASHTOTS_FPS, MASHTOTS_FRAMES, Mashtots } from "./series/Mashtots";
 import { REG_FPS, REG_FRAMES, Regression } from "./series/Regression";
 import { MANIM_FPS, MANIM_SHORTS, ManimShort } from "./series/ManimShort";
@@ -57,7 +56,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Dmanisi" component={Dmanisi} durationInFrames={DM_FRAMES} fps={DM_FPS} width={1080} height={1920} />
     <Composition id="IkeaEffect" component={IkeaEffect} durationInFrames={IKEA_FRAMES} fps={IKEA_FPS} width={1080} height={1920} />
     <Composition id="LeapYears" component={LeapYears} durationInFrames={LEAP_YEARS_FRAMES} fps={LEAP_YEARS_FPS} width={1080} height={1920} />
-    <Composition id="LuggageWheels" component={LuggageWheels} durationInFrames={LUG_FRAMES} fps={LUG_FPS} width={1080} height={1920} />
     <Composition id="Mashtots" component={Mashtots} durationInFrames={MASHTOTS_FRAMES} fps={MASHTOTS_FPS} width={1080} height={1920} />
     <Composition id="Regression" component={Regression} durationInFrames={REG_FRAMES} fps={REG_FPS} width={1080} height={1920} />
     {/* three.js Shorts (DECISIONS #71): planned silent timelines until the narration exists */}

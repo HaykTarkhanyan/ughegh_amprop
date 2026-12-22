@@ -1,0 +1,72 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Շարժասանդուղքը կանգնած է։ Դու դա տեսնում ես։ Ու մեկ է, առաջին քայլին մարմինդ առաջ է գնում։ Ինչո՞ւ քեզ չի լսում։",
+      "file": "hook.wav",
+      "seconds": 7.45
+    },
+    "name": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Երևանի մետրոյում սա երևի զգացել ես։ Գիտության մեջ այն անուն էլ ունի՝ «կանգնած շարժասանդուղքի երևույթ»։",
+      "file": "name.wav",
+      "seconds": 7.52
+    },
+    "sled": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "14 հոգի մի քանի անգամ քայլեց շարժվող հարթակի վրա։ Հետո հարթակը կանգնեցրին ու ասացին՝ էլ չի շարժվի։ Բոլորը հասկացան ու հավատացին։",
+      "file": "sled.wav",
+      "seconds": 8.85
+    },
+    "sway": {
+      "text": "Եվ բոլոր 14-ն էլ օրորվեցին։ Սովորաբար մարմինն առաջ է գնում միջինը 2 սանտիմետրից քիչ, իսկ այստեղ՝ ավելի քան 11։ Շատերն իրենք էլ զարմացան ու ծիծաղեցին։",
+      "file": "sway.wav",
+      "seconds": 12.12,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "why": {
+      "text": "Որովհետև իմանալն ու շարժվելն առանձին են աշխատում։ Գլուխդ գիտի, որ սանդուղքը կանգնած է։ Իսկ մարմինդ սովոր է, որ այստեղ հատակը փախչում է, ու պատրաստվում է դրան։",
+      "file": "why.wav",
+      "seconds": 10.21,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "suppress": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Մի անգամ մարդկանց նույնիսկ զգուշացրին՝ հիմա կօրորվես, զսպիր քեզ։ Չօգնեց։",
+      "file": "suppress.wav",
+      "seconds": 5.53
+    },
+    "place": {
+      "text": "Բայց երբ մարդիկ քայլեցին ուրիշ տեղում կամ հետ-հետ, օրորվելն անհետացավ։ Մարմինը հիշում է հենց այդ տեղն ու այդ քայլը։",
+      "file": "place.wav",
+      "seconds": 7.94,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "closing": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Ուրեմն կանգնած սանդուղքին օրորվելուց մի՛ ամաչիր։ Գլուխդ արդեն կանգնել է, մարմինդ՝ դեռ ոչ։",
+      "file": "closing.wav",
+      "seconds": 6.27
+    }
+  }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "key": "hook",
+    "text": "Անանուխը սառը չէ։ Բերանդ էլ չի սառել։ Բայց ուղեղդ վստահ է, որ ցուրտ է։ Ինչպե՞ս է մի տերև նրան խաբում։",
+    "screen": "Անանուխը|սառը չէ",
+    "visual": "A mint leaf lands on the tongue of the clay face; breath freezes, frost grows round the head; a thermometer beside it stays at 36."
+  },
+  {
+    "key": "gate",
+    "text": "Նյարդերիդ վրա փոքրիկ դարպասներ կան։ Երբ ջերմաստիճանն իջնում է մոտ 28 աստիճանից, դարպասը բացվում է, ու ուղեղն ստանում է լուր՝ «Ցուրտ է»։",
+    "screen_small": "TRPM8; McKemy, 2005",
+    "visual": "The nerve ending's membrane in 3D: a channel of four parts with a pore. The thermometer falls to 28, the four parts turn and open, ions pour in, a pulse runs off to the brain."
+  },
+  {
+    "key": "menthol",
+    "text": "Իսկ անանուխի մենթոլը կպնում է նույն դարպասին ու բացում այն առանց ցրտի։ Ջերմաստիճանը նույնն է, իսկ լուրը՝ «Ցուրտ է»։",
+    "screen_small": "McKemy et al., 2002; Yin et al., 2018",
+    "visual": "The thermometer is back up. Four menthol molecules fly in and dock in four pockets at the sides; the gate opens; the same pulse."
+  },
+  {
+    "key": "chili",
+    "text": "Հիշո՞ւմ ես կծու պղպեղը։ Նույն հնարքն է, միայն հակառակ կողմից. պղպեղը բացում է տաքի դարպասը, անանուխը՝ ցրտինը։ Դարպասները գտնողներից երկուսը 2021-ին Նոբելյան մրցանակ ստացան։",
+    "screen_small": "Նոբելյան մրցանակ, 2021. Julius, Patapoutian",
+    "visual": "Two gates side by side, red and blue; a chili and a mint leaf each turn their key. A gold medal drops between them."
+  },
+  {
+    "key": "nose",
+    "text": "Փորձել են նաև քթով։ 18 հոգի մենթոլ շնչեցին։ Քթի ջերմաստիճանը չփոխվեց, բայց 16-ն ասացին, թե շնչելն ավելի հեշտացավ։",
+    "screen_small": "Lindemann et al., 2008",
+    "visual": "18 clay heads; the thermometer over them does not move; 16 of them light up and breathe out happy."
+  },
+  {
+    "key": "water",
+    "text": "Դրա համար էլ անանուխից հետո ջուրն ավելի սառն է թվում։ Մենթոլից հետո դարպասն ավելի հեշտ է բացվում, և մի քիչ զովն էլ է բավական։",
+    "screen_small": "Green, 1985; Mälkiä et al., 2007",
+    "visual": "A glass of water at 20 degrees; the gate stands ajar; a sip, and it swings wide open; the face shivers."
+  },
+  {
+    "key": "sport",
+    "text": "Մարզիկներն այս խաբեությունից օգտվում են։ 34 աստիճան շոգին մենթոլով բերանը ողողելով՝ 9 հոգուց 8-ն ավելի երկար հեծանիվ քշեց։ Բայց մարմինը նույնքան տաքանում էր։ Զովը միայն զգացողություն էր։",
+    "screen_small": "Mündel & Jones, 2010",
+    "visual": "The clay person on an exercise bike in the heat; a blue glow round the head, while the body's thermometer climbs all the same."
+  },
+  {
+    "key": "closing",
+    "text": "Ուրեմն տերևը քեզ չի սառեցնում։ Այն ուղղակի սեղմում է ցրտի կոճակը։",
+    "screen": "Տերևը սեղմում է|ցրտի կոճակը",
+    "visual": "A big blue button marked with a snowflake; the leaf floats down and presses it; frost and confetti; back to frame 0."
+  }
+]
