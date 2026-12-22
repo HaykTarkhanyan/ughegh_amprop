@@ -256,7 +256,7 @@ const groundGeo = (w: number, d: number, bump: number, name: string) => once(`gr
   g.computeVertexNormals();
   return g;
 });
-const snowMat = (crust: number, wet: number) => clay(hexMix(hexMix(SNOW, "#D3E0EA", wet), "#9FD3F2", crust), { rough: r10(0.95 - 0.6 * wet * (1 - crust) - 0.87 * crust), coat: r10(Math.max(crust, wet * 0.5)), env: 0.4 + r10(0.5 * wet + 1.0 * crust) });
+const snowMat = (crust: number, wet: number) => clay(hexMix(hexMix(SNOW, "#B9CFDF", wet), "#6FB2DC", crust), { rough: r10(0.95 - 0.6 * wet * (1 - crust) - 0.87 * crust), coat: r10(Math.max(crust, wet * 0.5)), env: 0.4 + r10(0.5 * wet + 1.0 * crust) });
 const capMat = (crust: number, wet: number) => painted(r10(0.95 - 0.4 * wet - 0.8 * crust), { coat: r10(crust), env: 0.4 + r10(0.9 * crust), tint: hexMix("#FFFFFF", "#B4DDF5", crust) });
 type StreetP = { snow?: number; crust?: number; wet?: number; lit?: number; rows?: number[]; opposite?: boolean; parked?: boolean };
 const Street: React.FC<StreetP> = ({ snow = 1, crust = 0, wet = 0, lit = 0.3, rows = [0], opposite, parked = true }) => {
@@ -293,8 +293,8 @@ const Street: React.FC<StreetP> = ({ snow = 1, crust = 0, wet = 0, lit = 0.3, ro
 };
 // light lying on the ice: soft streaks under the lit windows
 const streakGeo = () => once("streak", () => {
-  const g = new THREE.PlaneGeometry(1, 1, 12, 24).rotateX(-Math.PI / 2), P = g.attributes.position, c: number[] = [];
-  for (let i = 0; i < P.count; i++) { const u = Math.abs(P.getX(i) * 2), v = P.getZ(i) + 0.5, k = Math.pow(Math.max(0, 1 - u * u), 1.5) * Math.sin(Math.PI * Math.pow(clamp01(v), 0.6)); c.push(k, k, k); }
+  const g = new THREE.PlaneGeometry(1, 1, 24, 36).rotateX(-Math.PI / 2), P = g.attributes.position, c: number[] = [];
+  for (let i = 0; i < P.count; i++) { const u = Math.abs(P.getX(i) * 2), v = P.getZ(i) + 0.5, k = (Math.exp(-u * u * 4.5) - Math.exp(-4.5)) * Math.pow(Math.sin(Math.PI * Math.pow(clamp01(v), 0.55)), 1.6); c.push(k, k, k); }
   g.setAttribute("color", new THREE.Float32BufferAttribute(c, 3));
   return g;
 });
@@ -463,7 +463,7 @@ const Bed: React.FC<ShotP> = ({ t, T }) => {
   const { x, y, w, h, z } = WIN;
   const half = (w + 0.36) / 2;
   const ghost = clamp01(1 - open * 2.2);
-  const gx = lerp(-0.42, 0.34, clamp01(t / 4)), hop = 0.02 * Math.abs(Math.sin(t * 6));
+  const gx = lerp(-0.2, 0.3, clamp01(t / 3)), hop = 0.02 * Math.abs(Math.sin(t * 6));
   // flat and opaque, so its parts melt into one shadow
   const shade = once(`shade${r10(ghost)}`, () => new THREE.MeshBasicMaterial({ color: "#7F93C6", toneMapped: false, transparent: ghost < 0.97, opacity: r10(ghost) }));
   const st = Math.sin(t * 5), S2 = (a: [number, number], b: [number, number], q: number) => <Seg a={[a[0], a[1], 0]} b={[b[0], b[1], 0]} r={q} mat={shade} shadow={false} />;
@@ -474,8 +474,8 @@ const Bed: React.FC<ShotP> = ({ t, T }) => {
       <Sky c={SNOWY} />
       {open > 0.1 ? <Flakes t={t} box={[[x - 1.2, y - 1.1, z - 1.6], [x + 1.2, y + 1.2, z - 0.15]]} n={80} v={0.32} r={0.014} /> : null}
       {/* the wall round the window */}
-      <RBox at={[x - w / 2 - 1.5, 1.5, z]} size={[3, 4.4, 0.12]} r={0.01} mat={wall} /><RBox at={[x + w / 2 + 1.5, 1.5, z]} size={[3, 4.4, 0.12]} r={0.01} mat={wall} />
-      <RBox at={[x, y + h / 2 + 0.75, z]} size={[w + 0.02, 1.5, 0.12]} r={0.01} mat={wall} /><RBox at={[x, y - h / 2 - 0.75, z]} size={[w + 0.02, 1.5, 0.12]} r={0.01} mat={wall} />
+      <RBox at={[x - w / 2 - 1.5, 1.5, z]} size={[3, 4.4, 0.12]} r={0.0015} mat={wall} /><RBox at={[x + w / 2 + 1.5, 1.5, z]} size={[3, 4.4, 0.12]} r={0.0015} mat={wall} />
+      <RBox at={[x, y + h / 2 + 0.75, z]} size={[w + 0.02, 1.5, 0.12]} r={0.0015} mat={wall} /><RBox at={[x, y - h / 2 - 0.75, z]} size={[w + 0.02, 1.5, 0.12]} r={0.0015} mat={wall} />
       {[[0, h / 2, w + 0.16, 0.09], [0, -h / 2, w + 0.16, 0.09]].map(([dx, dy, a, b], i) => <RBox key={i} at={[x + dx, y + dy, z + 0.05]} size={[a, b, 0.14]} r={0.02} mat={clay("#FFFFFF", { rough: 0.5 })} />)}
       {[-w / 2, 0, w / 2].map((dx) => <RBox key={dx} at={[x + dx, y, z + 0.04]} size={[dx ? 0.09 : 0.055, h, 0.11]} r={0.02} mat={clay("#FFFFFF", { rough: 0.5 })} />)}
       <RBox at={[x, y - h / 2 - 0.06, z + 0.16]} size={[w + 0.34, 0.06, 0.3]} r={0.02} mat={clay("#FFFFFF", { rough: 0.5 })} />
@@ -555,35 +555,49 @@ const Dog: React.FC<{ at: V3; bark: number }> = ({ at, bark }) => {
 };
 
 // the line-up: a lit wall with height lines, three suspects in front of it; one lamp picks them out. lamp 0 nobody, 1 car, 2 brain, 3 snowflake
-const SX = [-1.02, 0.02, 1.2];
+const SX = [-1.0, 0.06, 1.16];
 const Lineup: React.FC<ShotP> = ({ t, T }) => {
-  const ph = t < T.cars.start - 0.2 ? 0 : t < T.brain.start - 0.6 ? 1 : t < T.sponge.start - 0.6 ? 2 : 3;
+  const ph = t < T.cars.start - 0.2 ? 0 : t < T.brain.start - 0.3 ? 1 : t < T.sponge.start - 0.3 ? 2 : 3;
   const t0 = [T.who, T.cars.start, T.brain.start, T.sponge.start][ph] - 0.25;
   const turn = [T.cars.start - 0.1, T.q2 - 0.15, T.q3 - 0.15];
   const on = SX.map((_, i) => (ph === i + 1 ? ramp(t, turn[i], 0.18) : ph === i + 2 && i < 2 ? 1 - ramp(t, turn[i + 1] - 0.05, 0.2) : 0));
   const zoom = ph === 0 ? 0 : 1;
   const px = ph === 0 ? 0 : SX[ph - 1];
-  const cam = shotAt(t, [{ at: 0, c: [0.02, 0.9, 0], h: 3.55, yaw: 0.1, pitch: 0.05 }, { at: t0, dur: 2.4, c: [0.02 + px * 0.05 * zoom, 0.88, 0], h: 3.45 - 0.1 * zoom, yaw: -0.05, pitch: 0.05 }]);
-  const wall = clay("#FFE6BE", { rough: 0.9, emissive: "#FFDDA6", glow: 0.62 });
-  const st1 = ph === 2 ? ramp(t, T.brain.start - 0.12, 0.16) : ph === 3 ? 1 : 0;
-  const st2 = ph === 3 ? ramp(t, T.sponge.start - 0.12, 0.16) : 0;
+  const cam = shotAt(t, [{ at: 0, c: [0.02, 0.9, 0], h: 3.5, yaw: 0.1, pitch: 0.05 }, { at: t0, dur: 2.4, c: [0.02 + px * 0.06 * zoom, 0.9, 0], h: 3.4 - 0.12 * zoom, yaw: -0.05, pitch: 0.05 }]);
+  const dim = ph === 0 ? 0 : ph === 1 ? ramp(t, turn[0], 0.25) : 1;
+  const wall = clay(hexMix("#FFE6BE", "#8FA0CF", dim), { rough: 0.9, emissive: hexMix("#FFDDA6", "#40548F", dim), glow: r10(0.6 - 0.2 * dim) });
+  const st1 = ph === 2 ? ramp(t, T.brain.start + 0.06, 0.16) : ph === 3 ? 1 : 0;
+  const st2 = ph === 3 ? ramp(t, T.sponge.start + 0.05, 0.16) : 0;
   const s1 = screenOf([SX[0], 0.62, 0.4], cam), s2 = screenOf([SX[1], 0.62, 0.4], cam);
   const nerv = Math.sin(t * 22) * 0.006;
   return (
     <>
       <Studio view={cam} at={[0, 0.8, 0]} area={2.8} floor={false} light={0.02} ambient={0.05} bg="#2E2B3D">
         <mesh position={[0, 1.6, -0.75]} material={wall}><planeGeometry args={[12, 7]} /></mesh>
-        <RBox at={[0, -0.05, 0.6]} size={[9, 0.1, 2.8]} r={0.02} mat={clay("#6B5A66", { rough: 0.6, emissive: "#6B5A66", glow: 0.25 })} />
+        <RBox at={[0, -1.5, 0.6]} size={[12, 3, 2.8]} r={0.02} mat={clay("#5E5570", { rough: 0.6, emissive: "#5E5570", glow: 0.22 })} />
         {[0.4, 0.8, 1.2, 1.6].map((y) => <RBox key={y} at={[0, y, -0.735]} size={[7, 0.014, 0.012]} r={0.004} mat={clay("#B98F5E", { emissive: "#B98F5E", glow: 0.35 })} shadow={false} />)}
+        {/* the lamp on its cord swings over the one who is questioned */}
+        {dim > 0.02 ? (() => {
+          const lx = ph === 1 ? SX[0] : ph === 2 ? lerp(SX[0], SX[1], ramp(t, turn[1] - 0.1, 0.35)) : lerp(SX[1], SX[2], ramp(t, turn[2] - 0.1, 0.35)), y = 2.35, k = r10(dim);
+          return (
+            <group position={[lx, 0, 0.1]}>
+              <Seg a={[0, y + 0.1, 0]} b={[0, y + 3, 0]} r={0.012} mat={clay("#1E1B28", { emissive: "#3A3548", glow: 0.5 })} shadow={false} />
+              <mesh position={[0, y, 0]} material={clay("#1E9C8C", { emissive: "#1E9C8C", glow: 0.35 })}><cylinderGeometry args={[0.05, 0.22, 0.2, 28]} /></mesh>
+              <Ball at={[0, y - 0.1, 0]} r={[0.12, 0.07, 0.12]} mat={clay("#FFF6D8", { emissive: "#FFEBAE", glow: 1.2 })} shadow={false} />
+              <mesh position={[0, (y - 0.1) / 2, 0]} renderOrder={5} material={once(`cone${k}`, () => new THREE.MeshBasicMaterial({ color: "#FFE3A0", transparent: true, opacity: 0.2 * k, blending: THREE.AdditiveBlending, depthWrite: false }))}><cylinderGeometry args={[0.16, 0.74, y - 0.1, 44, 1, true]} /></mesh>
+              <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]} material={once(`pool${k}`, () => new THREE.MeshBasicMaterial({ color: "#FFE3A0", transparent: true, opacity: 0.34 * k, depthWrite: false }))}><circleGeometry args={[0.74, 48]} /></mesh>
+            </group>
+          );
+        })() : null}
         {SX.map((x, i) => on[i] > 0.02 ? (
           <React.Fragment key={x}>
             <pointLight position={[x + 0.25, 1.55, 1.7]} intensity={9 * on[i]} distance={3.4} decay={1.3} color="#fff3df" />
             <pointLight position={[x - 0.5, 0.7, 1.2]} intensity={2.4 * on[i]} distance={2} decay={1.2} color="#dfeaff" />
           </React.Fragment>
         ) : null)}
-        <group position={[SX[0], 0 + (ph === 1 ? 0.02 * Math.abs(Math.sin(t * 8)) : 0), 0]} rotation={[0, -0.75, 0]}><Car at={[0, 0, 0]} color="#D9534F" scale={0.46} snow={0} /></group>
-        <BrainToy at={[SX[1] + (ph === 2 ? nerv : 0), 0, 0]} scale={0.98} pose={ph === 3 ? { face: { eyes: t > T.sponge.start ? 1 : 0.4, smile: 1, look: [0.8, 0] }, arms: [[-0.52, 0.22, 0.14], [0.52, 0.22, 0.14]], hop: 0.05 * Math.abs(Math.sin(t * 7)) } : { face: { eyes: 1, worry: 1, smile: ph === 2 ? -0.7 : 0, look: [ph === 2 ? Math.sin(t * 5) : 0, 0] }, arms: ph === 2 ? [[-0.2, -0.16, 0.34], [0.2, -0.16, 0.34]] : undefined }} />
-        <Thief at={[SX[2] + (ph === 3 ? nerv : 0), 0, 0]} yaw={ph === 3 ? -0.12 : 0} look={ph === 3 ? [Math.sin(t * 4) * 0.9, 0] : [0, 0]} grin={ph === 3 ? 0.4 : 1} loot={ph === 3 ? 0.55 * ramp(t, T.q3 + 0.15, 0.4) : 0} />
+        <group position={[SX[0], 0 + (ph === 1 ? 0.02 * Math.abs(Math.sin(t * 8)) : 0), 0]} rotation={[0, -0.75, 0]}><Car at={[0, 0, 0]} color="#D9534F" scale={0.52} snow={0} /></group>
+        <BrainToy at={[SX[1] + (ph === 2 ? nerv : 0), 0, 0]} scale={1.1} pose={ph === 3 ? { face: { eyes: t > T.sponge.start ? 1 : 0.4, smile: 1, look: [0.8, 0] }, arms: [[-0.52, 0.22, 0.14], [0.52, 0.22, 0.14]], hop: 0.05 * Math.abs(Math.sin(t * 7)) } : { face: { eyes: 1, worry: 1, smile: ph === 2 ? -0.7 : 0, look: [ph === 2 ? Math.sin(t * 5) : 0, 0] }, arms: ph === 2 ? [[-0.2, -0.16, 0.34], [0.2, -0.16, 0.34]] : undefined }} />
+        <Thief scale={1.08} at={[SX[2] + (ph === 3 ? nerv : 0), 0, 0]} yaw={ph === 3 ? -0.12 : 0} look={ph === 3 ? [Math.sin(t * 4) * 0.9, 0] : [0, 0]} grin={ph === 3 ? 0.4 : 1} loot={ph === 3 ? 0.55 * ramp(t, T.q3 + 0.15, 0.4) : 0} />
       </Studio>
       {ph === 0 ? SX.map((x, i) => <Tag key={x} p={[x, 1.42, 0]} view={cam} on={pop(t, T.who + 0.1 + 0.16 * i)} bg="#FFD43B" size={60}>?</Tag>) : null}
       <Stamp x={s1.x} y={s1.y} on={st1} color="#C2283C" size={ph === 3 ? 50 : 60}>քիչ է</Stamp>
@@ -693,17 +707,17 @@ const queueGeo = () => build("queue", () => Array.from({ length: 10 }, (_, i): P
 const Munich: React.FC<ShotP> = ({ t, T }) => {
   const pics = [pop(t, T.summer - 0.45), pop(t, T.winter - 0.5)];
   const cols = [ramp(t, T.summer + 0.05, 0.6), ramp(t, T.winter + 0.05, 0.6)];
-  const now = t < T.winter - 0.5 ? 0 : t < T.diff - 0.4 ? 1 : 2; // which picture the goggles show
+  const now = t < T.summer - 0.45 ? 2 : t < T.winter - 0.5 ? 0 : t < T.diff - 0.4 ? 1 : 2; // which picture the goggles show
   const run = (t - T.train + 0.45) / 1.7;
   const beat = (t * 1.6) % 1;
-  const cam = shotAt(t, [{ at: 0, c: [0, 1.22, 0.1], h: 2.7, yaw: 0.36, pitch: 0.1 }, { at: T.mun, dur: 1.5, c: [0, 1.26, 0.2], h: 3.3, yaw: 0.12, pitch: 0.1 }, { at: T.summer - 0.75, dur: 0.9, c: [0, 1.32, 0.2], h: 3.75, yaw: 0.05, pitch: 0.07 }, { at: T.winter, dur: 3.2, c: [0, 1.32, 0.2], h: 3.6, yaw: -0.07, pitch: 0.07 }]);
-  const PX = 1.33, PY = 2.02, HT = 0.86;
+  const cam = shotAt(t, [{ at: 0, c: [0, 1.22, 0.1], h: 2.7, yaw: 0.36, pitch: 0.1 }, { at: T.mun, dur: 1.5, c: [0, 1.26, 0.2], h: 3.3, yaw: 0.12, pitch: 0.1 }, { at: T.summer - 0.75, dur: 0.9, c: [0, 1.74, 0.1], h: 3.95, yaw: 0.05, pitch: 0.05 }, { at: T.winter, dur: 3.2, c: [0, 1.74, 0.1], h: 3.82, yaw: -0.06, pitch: 0.05 }]);
+  const PX = 0.79, PY = 2.93, CXX = 1.28, HT = 1.05;
   const wood = clay("#C98F54", { rough: 0.7 });
   return (
     <>
       <Studio view={cam} at={[0, 1, 0]} area={3.6} floor={false} fog={[7, 16]} light={2.0} ambient={0.9} bg="#E3DDF0">
         <RBox at={[0, -0.05, 0.6]} size={[14, 0.1, 8]} r={0.02} mat={clay("#CDB7A6", { rough: 0.7 })} />
-        <RBox at={[0, 2.4, -1.75]} size={[14, 5.2, 0.1]} r={0.02} mat={clay("#DDD5EC", { rough: 0.95 })} />
+        <RBox at={[0, 3.4, -1.75]} size={[14, 7.2, 0.1]} r={0.02} mat={clay("#DDD5EC", { rough: 0.95 })} />
         <RBox at={[0, 0.12, -1.68]} size={[14, 0.24, 0.06]} r={0.02} mat={clay("#F7F3FB", { rough: 0.8 })} />
         {/* the booth: a box lined with foam, open to us */}
         <group position={[0, 0, -0.4]} scale={0.9}>
@@ -714,16 +728,16 @@ const Munich: React.FC<ShotP> = ({ t, T }) => {
           <RBox at={[0, 0.38, -0.14]} size={[0.44, 0.54, 0.38]} r={0.05} mat={clay("#5B8DBE", { rough: 0.8 })} />
           <Toy at={[0, 0.16, -0.12]} scale={1.1} look={{ top: "#F2A541", hair: "#6B3A2E", style: "short", legs: "#4A5578", logo: false }} pose={{ hip: -0.335, feet: [{ p: [-0.1, 0, 0.4] }, { p: [0.1, 0, 0.4] }], arms: [{ to: [-0.12, 0.62, 0.3], pole: [-1, -0.4, -0.3] }, { to: [0.12, 0.62, 0.3], pole: [1, -0.4, -0.3] }], head: { yaw: now === 0 ? -0.22 * pics[0] : now === 1 ? 0.22 : 0, pitch: -0.05 }, face: { smile: 0.5 } }} onHead={
             <>
-              <RBox at={[0, 0.035, 0.185]} size={[0.31, 0.14, 0.11]} r={0.05} mat={gloss("#2B2530")} /><RBox at={[0, 0.035, 0.243]} size={[0.24, 0.075, 0.01]} r={0.02} mat={clay(now === 1 ? "#E4F2FD" : "#8FD07A", { emissive: now === 1 ? "#DCEFFC" : "#8FD07A", glow: now === 2 ? 0 : 0.8 })} shadow={false} />
+              <RBox at={[0, 0.035, 0.185]} size={[0.31, 0.14, 0.11]} r={0.05} mat={gloss("#2B2530")} /><RBox at={[0, 0.035, 0.243]} size={[0.24, 0.075, 0.01]} r={0.02} mat={clay(["#8FD07A", "#E4F2FD", "#55506A"][now], { emissive: ["#8FD07A", "#DCEFFC", "#000000"][now], glow: now === 2 ? 0 : 0.8 })} shadow={false} />
               <mesh position={[0, 0.02, 0]} material={gloss("#3B3642")} castShadow><torusGeometry args={[0.235, 0.022, 12, 40, Math.PI]} /></mesh>
               {[-1, 1].map((q) => <Ball key={q} at={[q * 0.225, 0.0, 0]} r={[0.05, 0.085, 0.075]} mat={gloss(SOUND)} />)}
-              {t > T.train && now < 2 ? [-1, 1].map((q) => <Arcs key={q} at={[q * (0.38 + 0.08 * beat), 0.0, 0.05]} dir={[q, 0, 0]} s={0.42} k={1 - 0.6 * beat} />) : null}
+              {t > T.train && t < T.diff - 0.3 ? [-1, 1].map((q) => <Arcs key={q} at={[q * (0.38 + 0.08 * beat), 0.0, 0.05]} dir={[q, 0, 0]} s={0.42} k={1 - 0.6 * beat} />) : null}
             </>
           } />
         </group>
         {/* what the goggles show, big: summer on the left, then winter on the right */}
         {[0, 1].map((w) => pics[w] <= 0.02 ? null : (
-          <group key={w} position={[(w ? 1 : -1) * PX, PY, -0.7]} scale={0.8 * pics[w] * (now === w ? 1.06 : 1)}>
+          <group key={w} position={[(w ? 1 : -1) * PX, PY, -0.7]} scale={1.0 * pics[w] * (now === w ? 1.05 : 1)}>
             <RBox at={[0, 0, 0]} size={[1.3, 1.3, 0.08]} r={0.05} mat={clay(now === w ? "#FFD43B" : "#3B3642", { rough: 0.5 })} />
             <RBox at={[0, 0.03, 0.045]} size={[1.16, 1.1, 0.01]} r={0.004} mat={clay(w ? "#B7D3EA" : "#9FD8F5", { rough: 0.9 })} shadow={false} /><RBox at={[0, -0.41, 0.06]} size={[1.16, 0.34, 0.05]} r={0.02} mat={clay(w ? "#FFFFFF" : "#8CCB6B", { rough: 0.9 })} shadow={false} />
             <Built g={treeGeo(w === 1)} at={[0, -0.36, 0.13]} scale={[1.02, 0.98, 0.7]} mat={painted(0.9)} />
@@ -731,7 +745,7 @@ const Munich: React.FC<ShotP> = ({ t, T }) => {
         ))}
         {/* how loud they said it was: two equal columns */}
         {[0, 1].map((w) => (
-          <group key={w} position={[(w ? 1 : -1) * PX, 0, -0.35]}>
+          <group key={w} position={[(w ? 1 : -1) * CXX, 0, -0.35]}>
             <RBox at={[0, 0.12, 0]} size={[0.62, 0.24, 0.5]} r={0.05} mat={clay("#FFFFFF", { rough: 0.6 })} />
             {cols[w] > 0.01 ? <mesh position={[0, 0.24 + (HT * cols[w]) / 2, 0]} scale={[0.4, HT * cols[w], 0.32]} geometry={BX(1, 1, 1)} material={clay(SOUND, { rough: 0.3, coat: 0.6, emissive: SOUND, glow: 0.25 })} castShadow /> : null}
           </group>
@@ -748,16 +762,16 @@ const Munich: React.FC<ShotP> = ({ t, T }) => {
           </group>
         ) : null}
         {/* ten more wait for their turn */}
-        <group position={[0, -0.36 + 0.02 * Math.abs(Math.sin(t * 2.2)), 1.9]}>
+        <group position={[0, -0.26 + 0.02 * Math.abs(Math.sin(t * 2.2)), 1.9]}>
           <Built g={queueGeo()} mat={painted(0.8)} />
           {Array.from({ length: 10 }, (_, i) => <MiniHead key={i} at={[(i - 4.5) * 0.37, 0.4, 0]} r={0.155} hair={["#4A3428", "#2C2430", "#8A5A35", "#B98A4E", "#6B3A2E"][i % 5]} color={["#F7CBA6", "#EDB98F", "#FAD8BA"][i % 3]} look={Math.PI + 0.35 * Math.sin(t * 0.9 + i * 1.7)} />)}
         </group>
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.p11 - 0.05) * (1 - ramp(t, T.diff - 0.35, 0.2))} bg="#FFD43B" size={54}>11 հոգի</Tag>
-      <Tag p={[-PX, PY - 0.56, -0.5]} view={cam} on={pop(t, T.summer)} size={36}>ամառ</Tag>
-      <Tag p={[PX, PY - 0.56, -0.5]} view={cam} on={pop(t, T.winter + 0.05)} size={36}>ձմեռ</Tag>
-      <Tag p={[0, 2.32, 0.2]} view={cam} on={pop(t, T.diff + 0.05)} bg="#FFD43B" size={84}>=</Tag>
-      <Tag x={540} y={236} on={pop(t, T.diff - 0.05)} bg="#FFD43B" size={50}>տարբերություն չկա</Tag>
+      <Tag p={[-PX, PY - 0.62, -0.5]} view={cam} on={pop(t, T.summer)} size={36}>ամառ</Tag>
+      <Tag p={[PX, PY - 0.62, -0.5]} view={cam} on={pop(t, T.winter + 0.05)} size={36}>ձմեռ</Tag>
+      <Tag p={[0, PY + 0.05, -0.4]} view={cam} on={pop(t, T.diff + 0.05)} bg="#FFD43B" size={60}>=</Tag>
+      <Tag x={540} y={236} on={pop(t, T.diff - 0.05)} bg="#FFD43B" size={48}>տարբերություն չգտնվեց</Tag>
     </>
   );
 };
@@ -813,7 +827,7 @@ const Pores: React.FC<ShotP> = ({ t, T }) => {
 const spikesGeo = () => build("spikes", () => [{ g: BX(1.3, 0.2, 1.0, 0.02), c: "#5B5670", at: [0, 0.1, 0] }, ...Array.from({ length: 7 * 5 }, (_, i): Part => ({ g: CY(0.13, 0.2, 4, 0.006), c: i % 2 ? "#68637F" : "#5B5670", at: [((i % 7) - 3) * 0.183, 0.29, (Math.floor(i / 7) - 2) * 0.19], rot: [0, Math.PI / 4, 0] }))]);
 // 5 cm of snow and 5 cm of studio foam: the same sound goes into both and stays there
 const Slabs: React.FC<ShotP> = ({ t, T }) => {
-  const cam = shotAt(t, [{ at: 0, c: [-0.7, 0.78, 0], h: 2.7, yaw: 0.3, pitch: 0.22 }, { at: T.some, dur: 2.0, c: [-0.62, 0.72, 0], h: 2.5, yaw: 0.12, pitch: 0.2 }, { at: T.foam - 0.75, dur: 1.0, c: [0.06, 0.8, 0], h: 3.75, yaw: 0.02, pitch: 0.19 }, { at: T.foam + 0.3, dur: 2.2, c: [0.06, 0.78, 0], h: 3.55, yaw: -0.1, pitch: 0.17 }]);
+  const cam = shotAt(t, [{ at: 0, c: [-0.7, 0.78, 0], h: 2.7, yaw: 0.3, pitch: 0.22 }, { at: T.some, dur: 2.0, c: [-0.62, 0.72, 0], h: 2.5, yaw: 0.12, pitch: 0.2 }, { at: T.foam - 0.75, dur: 1.0, c: [0.06, 0.8, 0], h: 3.75, yaw: 0.02, pitch: 0.19 }, { at: T.foam + 0.3, dur: 2.2, c: [0.06, 0.78, 0], h: 3.42, yaw: -0.08, pitch: 0.17 }]);
   const rain = (x: number, t0: number) => (
     <>
       {[0, 1, 2, 3].map((i) => {
@@ -928,7 +942,7 @@ const Trace: React.FC<{ x: number; y: number; on: number; title: string; snow: b
 const Alps: React.FC<ShotP> = ({ t, T }) => {
   const F1 = Math.min(T.fire, T.then - 1.75), F2 = T.white + 0.12;
   const snow = ramp(t, T.then - 0.05, 0.7, (x) => x * x * (3 - 2 * x));
-  const S: V3 = [-0.55, 2.35, 0.55], W: V3 = [4.65, 2.3, -0.5];
+  const S: V3 = [-0.55, 2.35, 0.55], W: V3 = [4.2, 2.2, -0.5];
   const fly = (F: number, back: boolean) => [0, 0.16].map((o, i) => {
     const u = (t - F - o) / 0.8;
     if (u < 0 || u > 2 || (!back && u > 1)) return null;
@@ -936,7 +950,7 @@ const Alps: React.FC<ShotP> = ({ t, T }) => {
     return <Arcs key={i} at={p} dir={d} s={out ? 1.35 - 0.25 * u : 1.1 - 0.35 * (u - 1)} k={(i ? 0.6 : 1) * clamp01(u * 8) * clamp01((2 - u) * 8)} />;
   });
   const thief = pop(t, F2 + 0.25), got = ramp(t, F2 + 0.72, 0.35);
-  const cam = shotAt(t, [{ at: 0, c: [0.7, 2.15, 0], h: 6.9, yaw: 0.22, pitch: 0.09 }, { at: T.guns.start - 0.1, dur: 4.2, c: [0.9, 2.1, 0], h: 6.3, yaw: 0.02, pitch: 0.09 }, { at: Math.max(T.echo - 0.35, F2 + 1.2), dur: 0.9, c: [4.35, 2.55, -0.3], h: 4.2, yaw: 0.06, pitch: 0.09 }, { at: T.gone + 0.6, dur: 3, c: [4.4, 2.5, -0.3], h: 3.8, yaw: 0.0, pitch: 0.09 }]);
+  const cam = shotAt(t, [{ at: 0, c: [0.8, 2.15, 0], h: 7.1, yaw: 0.2, pitch: 0.09 }, { at: T.guns.start - 0.1, dur: 4.2, c: [0.95, 2.1, 0], h: 6.65, yaw: 0.02, pitch: 0.09 }, { at: Math.max(T.echo - 0.35, F2 + 1.2), dur: 0.9, c: [3.95, 2.45, -0.3], h: 4.2, yaw: 0.06, pitch: 0.09 }, { at: T.gone + 0.6, dur: 3, c: [4.0, 2.4, -0.3], h: 3.8, yaw: 0.0, pitch: 0.09 }]);
   return (
     <>
       <Studio view={cam} at={[1.5, 1, -1]} area={8} floor={false} light={2.0} ambient={0.92} keyDir={[-7, 14, 12]} fog={[12, 46]} fogColor={snow > 0.5 ? "#E4ECF5" : "#DCEBF5"}>
@@ -952,7 +966,7 @@ const Alps: React.FC<ShotP> = ({ t, T }) => {
           <Seg a={[0, 0.45, 0]} b={[0, 1.35, 0]} r={0.018} mat={metal("#7D838D")} /><Ball at={[0, 1.47, 0]} r={0.12} mat={clay("#3B3642", { rough: 0.95 })} />
         </group>
         {t < T.then + 0.3 ? fly(F1, true) : fly(F2, false)}
-        {snow > 0.9 && thief > 0.02 ? <Thief at={[4.75, hillY(4.75, -0.3) - 1.5 * (1 - Math.min(1, thief)), -0.3]} yaw={-0.25} scale={1.55} sack={got > 0.5 ? "back" : "open"} loot={got} grin={1} look={[-0.8, 0]} wig={0.05 * Math.sin(t * 6)} /> : null}
+        {snow > 0.9 && thief > 0.02 ? <Thief at={[4.3, hillY(4.3, -0.3) - 1.5 * (1 - Math.min(1, thief)), -0.3]} yaw={-0.25} scale={1.55} sack={got > 0.5 ? "back" : "open"} loot={got} grin={1} look={[-0.8, 0]} wig={0.05 * Math.sin(t * 6)} /> : null}
         {snow > 0.3 ? <Flakes t={t} box={[[-4, 0, -4], [8, 7, 3]]} n={110} r={0.034} k={snow} /> : null}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.guns.start + 0.15)} bg="#FFD43B" size={50}>Ալպեր</Tag>
@@ -993,7 +1007,7 @@ const TwoWays: React.FC<ShotP> = ({ t, T }) => {
       </Studio>
       <Tag p={mix3(ENG, EAR, 0.42)} view={cam} dy={-78} on={pop(t, T.direct - 0.05)} bg="#FFD43B" size={46}>ուղիղ</Tag>
       <Tag p={[GX + 0.1, 0.05, 0.3]} view={cam} dy={72} on={pop(t, T.ground - 0.05) * (1 - muted)} bg="#FFD43B" size={46}>գետնից</Tag>
-      <Stamp x={screenOf([GX + 0.1, 0.05, 0.3], cam).x} y={screenOf([GX + 0.1, 0.05, 0.3], cam).y + 72} on={ramp(t, T.mute + 0.05, 0.18)} color="#C2283C" size={46} rot={-6}>խլացած է</Stamp>
+      <Stamp x={screenOf([GX + 0.1, 0.05, 0.3], cam).x} y={screenOf([GX + 0.1, 0.05, 0.3], cam).y + 72} on={ramp(t, T.mute + 0.05, 0.18)} color="#C2283C" size={46} rot={-6}>խլացված է</Stamp>
     </>
   );
 };
@@ -1002,7 +1016,7 @@ const Forty: React.FC<ShotP> = ({ t, T }) => {
   const HX = 22, CX = HX - 40, CZ = 0.5;
   const lost = t < T.five - 0.2 ? 0 : 7.5 * ramp(t, T.five - 0.2, 0.8) + 2.4 * Math.sin((t - T.five) * 2.4) * ramp(t, T.five + 0.4, 0.6);
   const wall = ramp(t, T.wall - 0.25, 0.6);
-  const cam = shotAt(t, [{ at: 0, c: [HX, 1.7, 0.5], h: 4.1, yaw: 1.5, pitch: 0.1, fov: 36 }, { at: T.calc - 0.1, dur: 6, c: [HX, 1.6, 0.5], h: 3.55, yaw: 1.55, pitch: 0.085, fov: 36 }]);
+  const cam = shotAt(t, [{ at: 0, c: [HX, 1.7, 0.5], h: 4.1, yaw: 1.63, pitch: 0.1, fov: 36 }, { at: T.calc - 0.1, dur: 6, c: [HX, 1.6, 0.5], h: 3.6, yaw: 1.575, pitch: 0.085, fov: 36 }]);
   const base: ToyPose = { head: { yaw: 0.3, roll: 0.08 }, face: { eyes: 1, look: [0.7, 0.1], smile: 0.6, brow: 0.6 } };
   const R: V3 = [HX, 0.2, 1.68];
   const n = (i: number): V3 => [R[0] + 0.1, R[1] + R1 - i * STEP, R[2] - 0.3];
@@ -1021,10 +1035,10 @@ const Forty: React.FC<ShotP> = ({ t, T }) => {
         <Swarm max={41} shadow={false} mat={clay("#6B6577", { rough: 0.8 })} pts={Array.from({ length: 41 }, (_, i) => ({ p: [CX + 2.2 + (HX - CX - 2.6) * (i / 40), 0.3, CZ] as V3, r: i / 40 <= run ? 0.045 : 0 }))} />
         {/* the sound comes up the street; its arcs are turned to us, or they would be seen edge on */}
         {[0, 1, 2, 3].map((i) => {
-          const per = 0.6, k = Math.floor(t / per) - i, u = (t - k * per) / 2.2;
+          const per = 0.8, k = Math.floor(t / per) - i, u = (t - k * per) / 2.2;
           if (u < 0 || u >= (wall > 0.5 ? 0.45 : 1)) return null;
           const e = 1 - Math.pow(1 - u, 1.6);
-          return <Arcs key={k} at={[lerp(CX + 2.5, HX - 0.6, e), lerp(1.7, 1.78, e), lerp(CZ - 0.6, -0.12, e)]} dir={[0, lerp(0.5, 0.02, e), -1]} face={[1, 0.08, 0]} s={lerp(2.9, 0.62, e)} k={clamp01(u * 8) * clamp01(((wall > 0.5 ? 0.45 : 1) - u) * 8)} />;
+          return <Arcs key={k} at={[lerp(CX + 5, HX - 0.6, e), lerp(1.35, 1.72, e), lerp(CZ - 1.5, 0.02, e)]} dir={[0, lerp(0.5, 0.02, e), -1]} face={[1, 0.08, 0]} s={lerp(2.0, 0.6, e)} k={clamp01(u * 8) * clamp01(((wall > 0.5 ? 0.45 : 1) - u) * 8)} />;
         })}
         {wall > 0.02 ? (
           <group position={[HX - 18, lerp(-4.6, 0, wall), 1.0]}>
@@ -1069,10 +1083,10 @@ const Crust: React.FC<ShotP> = ({ t, T }) => {
         {night > 0.05 ? <Ball at={[3.9, lerp(3.4, 6.15, night), -9]} r={0.5} mat={clay("#FFF6DC", { emissive: "#FFF1C9", glow: 0.9 })} shadow={false} /> : null}
         {night > 0.3 ? <><pointLight position={[-0.1, 2.7, -1.0]} intensity={7 * night} distance={7} decay={1.4} color="#ffd9a0" /><pointLight position={[-1.7, 3.0, 4.2]} intensity={5 * night} distance={9} decay={1.2} color="#cfe0ff" /></> : null}
         {/* the ice carries the light of windows, lamp and moon; fresh snow never does */}
-        {LIT.filter((q) => q.x > -9 && q.x < 5).map((q, i) => <Streak key={i} at={[q.x, 0.31 + 0.002 * i, q.f ? 1.9 : 0.35]} w={q.f ? 0.95 : 1.15} d={q.f ? 3.4 : 3.2} color="#FFB347" k={0.9 * crust * night} />)}
-        <Streak at={[-0.1, 0.33, 0.9]} w={0.7} d={4.6} color="#FFF0C8" k={crust * night} />
-        <Streak at={[-3.4, 0.335, 1.6]} w={1.5} d={5} color="#BFE2FF" k={0.9 * crust} />
-        <Streak at={[-1.2, 0.325, 1.6]} w={4.2} d={4.6} color="#FFFFFF" k={0.6 * wet * (1 - night)} />
+        {LIT.filter((q) => q.x > -9 && q.x < 5).map((q, i) => <Streak key={i} at={[q.x, 0.31 + 0.002 * i, q.f ? 1.9 : 0.35]} w={q.f ? 0.95 : 1.15} d={q.f ? 3.4 : 3.2} color="#FF9A3C" k={0.7 * crust * night} />)}
+        <Streak at={[-0.1, 0.33, 0.9]} w={0.7} d={4.6} color="#FFE2A6" k={0.8 * crust * night} />
+        <Streak at={[-3.4, 0.335, 1.6]} w={1.5} d={5} color="#9CCBF2" k={0.6 * crust} />
+        <Streak at={[-1.2, 0.325, 1.6]} w={5} d={5} color="#FFF1CF" k={0.3 * wet * (1 - night)} />
         {crust > 0.3 ? <Swarm max={16} shadow={false} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 1 })} pts={Array.from({ length: 16 }, (_, i) => ({ p: [-5.5 + 7.6 * random(`gx${i}`), 0.3, -1 + 4 * random(`gz${i}`)] as V3, r: 0.034 * crust * Math.pow(Math.max(0, Math.sin(t * 2.6 + i * 2.1)), 6) }))} /> : null}
         {/* drops from the balcony while it melts */}
         {wet > 0.2 && night < 0.6 ? Array.from({ length: 16 }, (_, i) => { const u = (t * 1.2 + random(`dr${i}`)) % 1; return <Ball key={i} at={[-6.4 + 9 * random(`dx${i}`), 4.8 * (1 - u * u) + 0.2, -3.0]} r={[0.03, 0.055, 0.03]} mat={gloss("#7CC8F0")} shadow={false} />; }) : null}
@@ -1092,7 +1106,7 @@ const NoEcho: React.FC<{ p: V3; view: View; on: number; side: 1 | -1; drift: num
   const q = screenOf(p, view);
   return (
     <svg width={170} height={190} viewBox="-85 -95 170 190" style={{ position: "absolute", left: q.x - 85 - side * 26 * drift, top: q.y - 95, opacity: clamp01(on), transform: `scaleX(${side})`, overflow: "visible" }}>
-      {[34, 60, 86].map((R) => <path key={R} d={`M ${62 - R * Math.cos(0.85)} ${-R * Math.sin(0.85)} A ${R} ${R} 0 0 0 ${62 - R * Math.cos(0.85)} ${R * Math.sin(0.85)}`} fill="none" stroke="#C2283C" strokeWidth={8} strokeLinecap="round" strokeDasharray="1 16" />)}
+      {["#FFFFFF", "#D01F38"].map((c, j) => [40, 74, 108].map((R) => <path key={`${c}${R}`} d={`M ${74 - R * Math.cos(0.8)} ${-R * Math.sin(0.8)} A ${R} ${R} 0 0 0 ${74 - R * Math.cos(0.8)} ${R * Math.sin(0.8)}`} fill="none" stroke={c} strokeWidth={j ? 10 : 22} strokeLinecap="round" strokeDasharray={j ? "1 19" : undefined} strokeOpacity={j ? 1 : 0.85} />))}
     </svg>
   );
 };
@@ -1109,7 +1123,7 @@ const Clap: React.FC<ShotP> = ({ t, T }) => {
   const pose: ToyPose = walking || outK <= 0 ? base : ear > 0.3 ? listening(base, 1) : { ...base, arms: [{ to: [-gap, 1.16, 0.37], pole: [-1, -0.6, 0] }, { to: [gap, 1.16, 0.37], pole: [1, -0.6, 0] }] };
   // where the echo should come back from there is only its dotted outline; then the thief pops out of the snow with the sack and tiptoes off
   const s0 = T.stole - 0.25, up = Math.min(1.05, pop(t, s0)), sneak = clamp01((t - s0 - 0.35) / 2.6);
-  const none = during(t, T.hear - 0.1, s0 + 0.9, 0.25);
+  const none = during(t, T.hear - 0.15, s0 + 0.2, 0.2);
   const cam = shotAt(t, [{ at: 0, c: [X, 2.35, -0.5], h: 6.1, yaw: 0.14, pitch: 0.09 }, { at: T.close.start - 0.1, dur: 1.9, c: [X, 1.6, 0], h: 4.3, yaw: 0.05, pitch: 0.09 }, { at: T.hear + 0.05, dur: 1.5, c: [X + 0.25, 2.5, -0.5], h: 6.1, yaw: -0.04, pitch: 0.09 }, { at: T.hear + 1.6, dur: 3, c: [X + 0.4, 2.5, -0.5], h: 5.9, yaw: -0.09, pitch: 0.09 }]);
   const u = after > 0 && after < 1.15 ? after / 1.15 : -1;
   return (
@@ -1128,7 +1142,7 @@ const Clap: React.FC<ShotP> = ({ t, T }) => {
       {t > s0 ? <Thief at={[lerp(X + 1.45, X + 2.55, sneak), 0.2 - 1.6 * (1 - up), 0.5]} yaw={0.4} scale={1.4} step={sneak * 7} loot={0.8} grin={1} look={[t % 1.5 > 0.8 ? -0.9 : 0.9, 0]} /> : null}
       <Flakes t={t} box={[[X - 5, 0, -3], [X + 5, 7.4, 3.4]]} n={200} v={0.7} r={0.036} />
     </Studio>
-    {[-1, 1].map((q) => <NoEcho key={q} p={[X + q * 1.35, 1.75, 0.5]} view={cam} on={none} side={q as 1 | -1} drift={clamp01((t - T.hear) / 1.6)} />)}
+    {[-1, 1].map((q) => <NoEcho key={q} p={[X + q * 1.6, 1.75, 0.5]} view={cam} on={none} side={q as 1 | -1} drift={clamp01((t - T.hear) / 1.6)} />)}
     </>
   );
 };
@@ -1137,7 +1151,7 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const t = useT();
   const T = times(S);
   const end = S.beats[S.beats.length - 1].words.slice(-1)[0].end + 0.6;
-  const plan: [number, React.FC<ShotP>][] = [[-1, Bed], [T.out0 - 0.15, Quiet], [T.who - 0.15, Lineup], [T.cars.start - 0.2, Lineup], [T.yes - 0.15, Iowa], [T.but - 0.15, Roadside], [T.brain.start - 0.5, Lineup], [T.mun - 0.15, Munich], [T.sponge.start - 0.35, Lineup],
+  const plan: [number, React.FC<ShotP>][] = [[-1, Bed], [T.out0 - 0.15, Quiet], [T.who - 0.15, Lineup], [T.cars.start - 0.2, Lineup], [T.yes - 0.15, Iowa], [T.but - 0.15, Roadside], [T.brain.start - 0.15, Lineup], [T.mun - 0.15, Munich], [T.sponge.start - 0.12, Lineup],
     [T.fresh - 0.15, Pores], [T.some - 0.15, Slabs], [T.guns.start - 0.1, Alps], [T.street.start - 0.1, TwoWays], [T.calc - 0.15, Forty], [T.ice.start - 0.1, Crust], [T.close.start - 0.1, Clap], [end + 0.25, Bed]];
   const quiet = T.cars.start - 0.2; // the line-up goes on over this one: no dip
   const dip = Math.max(...plan.slice(1).map(([c]) => (c === quiet ? 0 : 1 - Math.min(1, Math.abs(t - c) / 0.16))));
@@ -1158,8 +1172,8 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
 const cues = (S: Timeline): Cue[] => {
   const T = times(S);
   return [
-    { t: T.know, name: "swish" }, { t: T.out0 + 0.5, name: "whoosh" }, { t: T.who + 0.1, name: "pluck1" }, { t: T.cars.start - 0.1, name: "click" }, { t: T.third + 0.55, name: "pop" }, { t: T.db + 0.45, name: "pluck2" }, { t: T.brain.start - 0.05, name: "thud" },
-    { t: T.diff + 0.1, name: "ding" }, { t: T.sponge.start - 0.05, name: "thud" }, { t: Math.min(T.fire, T.then - 1.75), name: "thud" }, { t: T.white + 0.12, name: "thud", gain: 0.16 }, { t: T.mute + 0.05, name: "thud" }, { t: T.five, name: "pluck3" }, { t: T.clap + 0.18, name: "click" }, { t: T.stole + 0.3, name: "chime" },
+    { t: T.know, name: "swish" }, { t: T.out0 + 0.5, name: "whoosh" }, { t: T.who + 0.1, name: "pluck1" }, { t: T.third + 0.55, name: "pop" }, { t: T.db + 0.45, name: "pluck2" }, { t: T.brain.start + 0.1, name: "thud" },
+    { t: T.diff + 0.1, name: "ding" }, { t: T.sponge.start + 0.1, name: "thud" }, { t: Math.min(T.fire, T.then - 1.75), name: "thud" }, { t: T.white + 0.12, name: "thud", gain: 0.16 }, { t: T.mute + 0.05, name: "thud" }, { t: T.five, name: "pluck3" }, { t: T.clap + 0.18, name: "click" }, { t: T.stole + 0.3, name: "chime" },
   ];
 };
 export const SNOW_QUIET: StudioDef = { id: "SnowQuiet", short: "snow_quiet", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };

@@ -101,7 +101,46 @@ const Streaks: React.FC<{ t: number; n: number; path: (i: number, u: number) => 
     return stretched(path(i, u), path(i, Math.min(1, u + du)), r * Math.max(0.001, e * k));
   })} />
 );
-const heatMat = (a = 0.62) => fade("#FF7300", a, { emissive: "#FF6A00", glow: 0.8, rough: 0.7, env: 0.1 });
+// air: soft ribbons that flow along path(i, u), camera-facing, faded at their edges and ends
+const ribMat = (color: string) => keep(`rib|${color}`, () => new THREE.ShaderMaterial({
+  uniforms: { uC: { value: new THREE.Color(color) } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  vertexShader: "attribute vec4 aA; attribute vec4 aB; attribute vec3 aW; varying float vX; varying float vS; varying float vK; void main(){ vec4 a = modelViewMatrix * vec4(aA.xyz, 1.0); vec4 b = modelViewMatrix * vec4(aB.xyz, 1.0); vec2 d = b.xy / -b.z - a.xy / -a.z; float L = length(d); vec2 n = L < 1e-6 ? vec2(1.0, 0.0) : vec2(-d.y, d.x) / L; vec4 m = position.y < 0.5 ? a : b; m.xy += n * position.x * aW.x; vX = position.x; vS = mix(aA.w, aB.w, position.y); vK = mix(aW.y, aW.z, position.y); gl_Position = projectionMatrix * m; }",
+  fragmentShader: "uniform vec3 uC; varying float vX; varying float vS; varying float vK; void main(){ gl_FragColor = vec4(uC, vK * pow(1.0 - vX * vX, 1.3) * sin(3.14159 * vS));\n#include <colorspace_fragment>\n}",
+}));
+const SEG = 10;
+const Air: React.FC<{ t: number; n: number; path: (i: number, u: number) => V3; speed?: number; du?: number; w?: number; a?: number; color?: string; seed: string; k?: number }> = ({ t, n, path, speed = 1.2, du = 0.35, w = 0.013, a = 0.6, color = HEAT, seed, k = 1 }) => {
+  const N = n * SEG;
+  const mat = ribMat(color);
+  const mesh = useMemo(() => {
+    const g = new THREE.InstancedBufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3));
+    g.setIndex([0, 1, 2, 0, 2, 3]);
+    g.setAttribute("aA", new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4));
+    g.setAttribute("aB", new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4));
+    g.setAttribute("aW", new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3));
+    g.instanceCount = N;
+    const m = new THREE.Mesh(g, mat);
+    m.frustumCulled = false;
+    m.renderOrder = 6;
+    return m;
+  }, [mat, N]);
+  const [A, B, C] = ["aA", "aB", "aW"].map((q) => mesh.geometry.getAttribute(q) as THREE.InstancedBufferAttribute);
+  for (let i = 0; i < n; i++) {
+    // the ribbon's head runs from 0 to 1 + du, so it grows out of the start and runs out at the end
+    const head = (((random(`${seed}${i}`) + t * speed * rnd(`${seed}v${i}`, 0.88, 1.12)) % 1) + 1) % 1 * (1 + du);
+    for (let j = 0; j < SEG; j++) {
+      const s0 = j / SEG, s1 = (j + 1) / SEG;
+      const u0 = clamp01(head - du * (1 - s0)), u1 = clamp01(head - du * (1 - s1));
+      const p = path(i, u0), q = path(i, u1);
+      A.setXYZW(i * SEG + j, p[0], p[1], p[2], s0);
+      B.setXYZW(i * SEG + j, q[0], q[1], q[2], s1);
+      const on = u1 - u0 < 1e-4 ? 0 : a * clamp01(k);
+      C.setXYZ(i * SEG + j, w * rnd(`${seed}w${i}`, 0.7, 1.3), on * smooth((1 - u0) / 0.16), on * smooth((1 - u1) / 0.16));
+    }
+  }
+  A.needsUpdate = true; B.needsUpdate = true; C.needsUpdate = true;
+  return <primitive object={mesh} />;
+};
 
 // soft round puffs (mist, vapour, glow): camera-facing discs with a soft edge
 type Puffy = { p: V3; r: number; a: number };
@@ -243,7 +282,7 @@ const handDrops = (pose: HandPose, th: number) => keep(`drops|${pose}|${th}`, ()
   const g = handGeo(pose, th)[0];
   const p = g.getAttribute("position"), n = g.getAttribute("normal");
   const out: { p: V3; n: V3; r: number }[] = [];
-  for (let i = 0; i < 400 && out.length < 34; i++) {
+  for (let i = 0; i < 400 && out.length < 24; i++) {
     const j = Math.floor(random(`dp${pose}${i}`) * p.count);
     const q: V3 = [p.getX(j), p.getY(j), p.getZ(j)];
     if (q[2] < 0.03 || out.some((o) => v3(o.p).distanceTo(v3(q)) < 0.017)) continue;
@@ -258,7 +297,7 @@ export const Hand: React.FC<{ at: V3; q: THREE.Quaternion; th?: number; pose?: H
     <group position={at} quaternion={q} scale={scale}>
       <mesh geometry={skin} material={skinMat(temp)} castShadow receiveShadow />
       {wet > 0.02 ? <mesh geometry={wat} material={film(Math.min(1, wet * 1.2))} /> : null}
-      {wet > 0.02 ? <Inst geo={ball1()} mat={clay("#D3F0FF", { opacity: 0.72, rough: 0.03, coat: 1, env: 1.8 })} ms={D.map((d, i) => {
+      {wet > 0.02 ? <Inst geo={ball1()} mat={clay("#BCE5FC", { opacity: 0.5, rough: 0.02, coat: 1, env: 2 })} ms={D.map((d, i) => {
         const s = d.r * clamp01(wet * 1.9 - (0.9 * i) / D.length);
         return new THREE.Matrix4().compose(v3(add(d.p, d.n, 0.0018)), new THREE.Quaternion().setFromUnitVectors(YUP, v3(d.n)), new THREE.Vector3(s, s * 0.42, s * 1.15));
       })} /> : null}
@@ -293,9 +332,9 @@ const Forearm: React.FC<{ a: V3; b: V3; r?: number; r2?: number; heat: (z: numbe
   for (let s = 0, n = 0; s <= FORE_R; s++) for (let i = 0; i <= FORE_N; i++, n++) {
     const phi = (s / FORE_R) * Math.PI * 2;
     const z = i / FORE_N;
-    const rr = lerp(r, r2, z) * (1 + 0.06 * Math.sin(Math.PI * Math.min(1, z * 1.6)));
+    const rr = lerp(r, r2, z) * (1 + 0.06 * Math.sin(Math.PI * Math.min(1, z * 1.6))) * (1 - 0.14 * smooth((z - 0.88) / 0.12));
     pos.setXYZ(n, Math.sin(phi) * rr, Math.cos(phi) * rr, z * L);
-    nor.setXYZ(n, Math.sin(phi), Math.cos(phi), 0);
+    nor.setXYZ(n, Math.sin(phi), Math.cos(phi), 0.15 * smooth((z - 0.88) / 0.12));
     c.set(skinHex(heat(z, phi > Math.PI ? phi - 2 * Math.PI : phi)));
     col.setXYZ(n, c.r, c.g, c.b);
   }
@@ -337,7 +376,7 @@ const Spoon: React.FC<{ at: V3; rot?: V3; fill: number; scale?: number }> = ({ a
       <Tube name="spoon-handle" pts={[[0, -0.001, -SP.b + 0.001], [0, 0.002, -0.034], [0, 0.006, -0.055], [0, 0.007, -0.085], [0, 0.004, -0.112]]} r={0.0026} mat={steel} />
       <Ball at={[0, 0.0035, -0.112]} r={[0.006, 0.0022, 0.014]} mat={steel} />
       {fill > 0.05 ? <Ball at={[0, -SP.c + SP.c * h, 0]} r={[SP.a * rf * 0.99, 0.0016, SP.b * rf * 0.99]} mat={clay("#7CCBF7", { opacity: 0.86, rough: 0.02, coat: 1, env: 1.7 })} shadow={false} />
-        : fill > 0.001 ? [[0.0, 0.004], [-0.0042, -0.003], [0.0044, -0.002], [0.001, -0.0095]].map(([x, z], i) => <Ball key={i} at={[x, -SP.c * Math.sqrt(1 - (x / SP.a) ** 2 - (z / SP.b) ** 2) + 0.0012, z]} r={[0.0027, 0.0016, 0.0027]} mat={clay("#7CCBF7", { opacity: 0.9, rough: 0.02, coat: 1, env: 1.8 })} shadow={false} />) : null}
+        : fill > 0.001 ? [[-0.002, 0.0115], [-0.0088, 0.002], [0.003, 0.001], [-0.004, -0.009]].map(([x, z], i) => <Ball key={i} at={[x, -SP.c * Math.sqrt(1 - (x / SP.a) ** 2 - (z / SP.b) ** 2) + 0.0006, z]} r={[0.0036, 0.0019, 0.0036]} rot={[-z * 22, 0, x * 32]} mat={clay("#2F9BEF", { opacity: 0.92, rough: 0.02, coat: 1, env: 1.6 })} shadow={false} />) : null}
     </group>
   );
 };
@@ -379,7 +418,7 @@ const Washroom: React.FC = () => (
 
 // the ordinary wall dryer; its spout is a nose. eyes 0..1 opens them; no: it shakes its head. at: the middle of its back plate on the wall
 const SPOUT: V3 = [0, -0.21, 0.385]; // the outlet, from the plate
-const Dryer: React.FC<{ at: V3; eyes?: number; no?: number; t?: number; open?: number; coil?: number; look?: [number, number] }> = ({ at, eyes = 0, no = 0, t = 0, open = 0, coil = 1, look = [0, 0] }) => {
+const Dryer: React.FC<{ at: V3; eyes?: number; no?: number; t?: number; open?: number; coil?: number; look?: [number, number]; glad?: boolean }> = ({ at, glad, eyes = 0, no = 0, t = 0, open = 0, coil = 1, look = [0, 0] }) => {
   const shell = open > 0.02 ? fade("#F6F1E8", 1 - 0.9 * open, { rough: 0.2, coat: 0.7, env: 0.9 }) : gloss("#F6F1E8");
   const hot = Math.round(coil * 10) / 10;
   const ink = gloss("#2B2530");
@@ -409,7 +448,7 @@ const Dryer: React.FC<{ at: V3; eyes?: number; no?: number; t?: number; open?: n
           <Ball at={[0, 0, 0]} r={[0.036, 0.042 * eyes, 0.012]} mat={clay("#FFFFFF", { rough: 0.3 })} shadow={false} />
           <Ball at={[0.01 * look[0], 0.01 * look[1], 0.009]} r={[0.02, 0.025 * eyes, 0.009]} mat={ink} shadow={false} />
           <Ball at={[0.01 * look[0] + 0.007, 0.01 * look[1] + 0.009, 0.0165]} r={0.0055 * eyes} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.6 })} shadow={false} />
-          <Seg a={[-0.03, 0.058 + s * 0.01, 0]} b={[0.03, 0.058 - s * 0.01, 0]} r={0.0065 * eyes} mat={ink} shadow={false} />
+          <Seg a={[-0.03, (glad ? 0.068 : 0.058) + s * (glad ? 0.003 : 0.01), 0]} b={[0.03, (glad ? 0.068 : 0.058) - s * (glad ? 0.003 : 0.01), 0]} r={0.0065 * eyes} mat={ink} shadow={false} />
         </group>
       )) : null}
     </group>
@@ -437,9 +476,10 @@ const Station: React.FC<{ t: number; look?: ToyLook; temp: number; wet: number; 
   const path = (i: number, u: number): V3 => {
     const a = random(`${seed}a${i}`) * Math.PI * 2, q = 0.038 * Math.sqrt(random(`${seed}q${i}`));
     const x0 = N[0] + Math.cos(a) * q, z0 = N[2] + Math.sin(a) * q;
-    if (u < 0.6) return [x0 + Math.cos(a) * 0.02 * u, lerp(N[1] - 0.01, top, u / 0.6), z0 + Math.sin(a) * 0.05 * u];
-    const w = (u - 0.6) / 0.4;
-    return [x0 + Math.cos(a) * (0.012 + 0.2 * w), top + 0.02 * Math.sin(w * 3) + 0.05 * w * w, z0 + Math.sin(a) * (0.03 + 0.2 * w)];
+    // down to the hands, a round turn, then outwards
+    if (u < 0.5) return [x0, lerp(N[1] - 0.01, top + 0.06, u / 0.5), z0];
+    const q2 = (u - 0.5) / 0.5, b = 1 - q2;
+    return [x0 + Math.cos(a) * 0.17 * q2 * q2, b * b * (top + 0.06) + 2 * b * q2 * (top + 0.012) + q2 * q2 * (top + 0.035), z0 + Math.sin(a) * 0.2 * q2 * q2];
   };
   return (
     <group>
@@ -451,17 +491,17 @@ const Station: React.FC<{ t: number; look?: ToyLook; temp: number; wet: number; 
         return (
           <React.Fragment key={i}>
             <Cuff at={add(w.e, w.d, -0.006)} dir={w.d} color={look.sleeve ?? look.top ?? INKY.teal} />
-            <Hand at={w.c} q={aim([1, 0.04, i ? 0.1 : -0.1], up)} th={i ? -1 : 1} temp={temp} wet={wet} />
+            <Hand at={w.c} q={aim([1, 0.04, i ? 0.1 : -0.1], up)} th={i ? -1 : 1} temp={Math.min(0.85, temp)} wet={wet} />
           </React.Fragment>
         );
       })}
       {blow > 0.02 ? (
         <>
-          <Streaks t={t} n={44} seed={`${seed}st`} path={(i, u) => path(i, u * (wetK > 0.35 ? 0.62 : 1))} speed={1.5} du={0.24} r={0.0046} mat={heatMat()} k={blow} />
+          <Air t={t} n={26} seed={`${seed}st`} path={(i, u) => path(i, u * (wetK > 0.35 ? 0.6 : 1))} speed={1.15} du={0.45} w={0.0095} a={0.62} k={blow} />
           <Soft color={HEAT} pts={Array.from({ length: 12 }, (_, i) => { const u = (i / 12 + t * 1.3) % 1; return { p: [N[0], lerp(N[1] - 0.01, top, u), N[2]] as V3, r: 0.05 + 0.035 * u, a: 0.2 * blow }; })} />
         </>
       ) : null}
-      {wetK * vap > 0.05 ? <Soft pts={vapour(t, 30, `${seed}vp`, [0.08, hy + 0.045, 0.035], [0.14, 0.02, 0.26], 0.2, 0.027, wetK * blow * vap, 0.8)} color="#8CCBF8" /> : null}
+      {wetK * vap > 0.05 ? <Soft pts={vapour(t, 46, `${seed}vp`, [0.08, hy + 0.045, 0.035], [0.15, 0.02, 0.28], 0.17, 0.02, 0.8 * wetK * blow * vap, 0.75)} color="#8CCBF8" /> : null}
       {wet > 0.5 ? <Inst geo={ball1()} mat={clay("#A5DBFA", { opacity: 0.9, rough: 0.03, coat: 1, env: 1.7 })} ms={Array.from({ length: 5 }, (_, i) => {
         const u = (t * 0.75 + i * 0.37) % 1;
         const x = [0.115, 0.05, 0.13, 0.02, 0.09][i], z = [0.1, 0.12, -0.02, -0.05, 0.08][i];
@@ -546,8 +586,8 @@ const Hook: React.FC<P> = ({ t, T }) => {
   const cold = clamp01(1 - 1.5 * dryK);
   const view = shotAt(t, [
     { at: 0, c: [-0.1, 1.41, 0], h: 1.14, yaw: 0.16, pitch: 0.12 }, { at: 0.05, dur: T.blow - 0.1, c: [-0.1, 1.4, 0], h: 1.08, yaw: 0.02, pitch: 0.14 },
-    { at: T.cold - 0.55, dur: 0.85, c: [0.12, 1.12, 0.04], h: 0.45, yaw: 0.1, pitch: 0.34 }, { at: T.cold + 0.35, dur: 6, c: [0.12, 1.12, 0.04], h: 0.4, yaw: 0.34, pitch: 0.38 },
-    { at: T.warm - 0.5, dur: 1.0, c: [-0.08, 1.38, 0], h: 1.2, yaw: 0.1, pitch: 0.12 }, { at: T.what + 0.3, dur: 4, c: [-0.04, 1.42, 0], h: 1.14, yaw: -0.08, pitch: 0.1 },
+    { at: T.cold - 0.7, dur: 0.75, c: [0.15, 1.12, 0.04], h: 0.42, yaw: 0.02, pitch: 0.3 }, { at: T.cold + 0.1, dur: 6, c: [0.16, 1.115, 0.04], h: 0.37, yaw: 0.2, pitch: 0.36 },
+    { at: T.later + 0.05, dur: 0.95, c: [-0.08, 1.38, 0], h: 1.2, yaw: 0.1, pitch: 0.12 }, { at: T.what + 0.3, dur: 4, c: [-0.04, 1.42, 0], h: 1.14, yaw: -0.08, pitch: 0.1 },
   ]);
   const chat = cold > 0.4 ? 0.12 + 0.2 * Math.max(0, Math.sin(t * 32)) : 0;
   return (
@@ -558,7 +598,7 @@ const Hook: React.FC<P> = ({ t, T }) => {
           face={asks > 0.5 ? { eyes: 1, brow: nope > 0.3 ? 1 : 0.5, smile: 0.1, open: nope > 0.3 ? 0.35 : 0, look: [0.9, 0.5], blush: 0.4 } : cold > 0.4 ? { worry: 1, eyes: 0.95, smile: -1, open: chat, look: [0.6, -0.8], blush: 0.15 } : { smile: 1, eyes: 0.12, blush: 0.8 }}
           head={asks > 0.02 ? { yaw: 0.42 * asks, pitch: -0.22 * asks, roll: 0.12 * asks } : {}} eyes={ramp(t, T.what + 0.15, 0.3)} no={nope} dlook={[-1, -0.2]} />
       </Studio>
-      <Tag x={540} y={236} on={pop(t, T.later + 0.1) * (1 - ramp(t, T.what - 0.15, 0.2))} bg={HEAT} line={HEAT} ink="#fff" size={56}>նույն օդը</Tag>
+      <Tag x={540} y={236} on={pop(t, T.later + 0.75) * (1 - ramp(t, T.what - 0.15, 0.2))} bg={HEAT} line={HEAT} ink="#fff" size={56}>նույն օդը</Tag>
       <Tag p={[-0.37, 1.93, 0]} view={view} dx={6} on={pop(t, T.what + 0.05) * (1 - ramp(t, T.not - 0.05, 0.25))} size={84} bg="#FFD43B">?</Tag>
       <Tag p={[0.37, 1.72, 0]} view={view} dx={34} on={pop(t, T.not + 0.12)} size={64}>չէ</Tag>
     </>
@@ -607,9 +647,9 @@ const TwoDryers: React.FC<P> = ({ t, T }) => {
         <Dryer at={A} t={t} open={opened} coil={coil} />
         <JetDryer at={B} t={t} open={opened} />
         <Soft color={HEAT} pts={Array.from({ length: 10 }, (_, i) => { const u = (i / 10 + t * 1.2) % 1; return { p: [N[0], N[1] - 0.01 - 0.34 * u, N[2]] as V3, r: 0.05 + 0.05 * u, a: 0.22 * coil * (1 - 0.6 * u) }; })} />
-        <Streaks t={t} n={42} seed="ta" speed={1.3} du={0.26} r={0.0048} mat={coil > 0.3 ? heatMat() : fade("#DADFE4", 0.8)} path={(i, u) => { const a = random(`ta${i}`) * 6.28, q = 0.038 * Math.sqrt(random(`tq${i}`)); return [N[0] + Math.cos(a) * q * (1 + 1.4 * u), N[1] - 0.01 - 0.36 * u, N[2] + Math.sin(a) * q * (1 + 1.4 * u)]; }} />
+        <Air t={t} n={26} seed="ta" speed={1.05} du={0.45} w={0.011} a={0.62} color={coil > 0.3 ? HEAT : "#FFFFFF"} path={(i, u) => { const a = random(`ta${i}`) * 6.28, q = 0.038 * Math.sqrt(random(`tq${i}`)); return [N[0] + Math.cos(a) * q * (1 + 1.4 * u), N[1] - 0.01 - 0.36 * u, N[2] + Math.sin(a) * q * (1 + 1.4 * u)]; }} />
         {/* the jet: two thin sheets that meet in the trough */}
-        <Streaks t={t} n={44} seed="tb" speed={2.4} du={0.16} r={0.005} mat={heatMat()} path={(i, u) => { const s = i % 2 ? 1 : -1; const x = -0.125 + 0.25 * random(`tbx${i}`); return [B[0] + x, B[1] + 0.165 - 0.2 * u, B[2] + 0.171 + s * 0.045 * (1 - 0.75 * u)]; }} />
+        <Air t={t} n={40} seed="tb" speed={1.6} du={0.6} w={0.009} a={0.6} path={(i, u) => { const s = i % 2 ? 1 : -1; const x = -0.125 + 0.25 * random(`tbx${i}`); return [B[0] + x, B[1] + 0.165 - 0.2 * u, B[2] + 0.171 + s * 0.045 * (1 - 0.75 * u)]; }} />
         {gK > 0.02 ? <group position={[gA[0], gA[1] - 0.9 * (1 - Math.min(1, gK)), gA[2]]}><Gauge at={[0, 0, 0]} lo={LO} hi={HI} h={GH} v={vA} step={2} /></group> : null}
         {t > T.without - 0.5 ? <group position={[gB[0], gB[1] - 0.9 * (1 - Math.min(1, pop(t, T.without - 0.2))), gB[2]]}><Gauge at={[0, 0, 0]} lo={LO} hi={HI} h={GH} v={vB} step={2} /></group> : null}
         {/* your body: 37, a line across both scales */}
@@ -746,7 +786,7 @@ const Sevan: React.FC<P> = ({ t, T }) => {
     head: { yaw: sh * 6, pitch: 0.05 }, face: { worry: 1, smile: -1, open: 0.12 + 0.22 * Math.max(0, Math.sin(t * 31)), eyes: 0.9, blush: 0.2 },
   };
   const J = joints(pose);
-  const cold = Math.round((0.1 + 0.34 * smooth((t - T.sevan) / 2)) * 20) / 20;
+  const cold = Math.round((0.08 + 0.27 * smooth((t - T.sevan) / 2)) * 20) / 20;
   const skin = skinHex(-cold);
   const view = shotAt(t, [{ at: 0, c: [0.05, 0.92, -0.6], h: 3.3, yaw: 0.28, pitch: 0.12 }, { at: at0, dur: 3.4, c: [0, 1.12, 0], h: 1.75, yaw: -0.06, pitch: 0.07 }]);
   const wl: THREE.Material = clay("#7FBFE3", { opacity: 0.86, rough: 0.06, coat: 1, env: 1.3 });
@@ -767,7 +807,7 @@ const Sevan: React.FC<P> = ({ t, T }) => {
       <Puff name="sevan2" pts={PEAKS.map(([a, b]) => [a * 1.5 + 0.8, b * 1.5] as [number, number])} at={[-1.6, 0.3, -21]} depth={0.6} bevel={0.2} mat={clay("#B7C6CC", { rough: 0.95 })} shadow={false} />
       <Ball at={[1.15, 4.1, -15]} r={0.52} mat={clay("#FFE28A", { emissive: "#FFD95A", glow: 0.9 })} shadow={false} />
       {[[-1.9, 3.9, 0.42], [-1.35, 4.02, 0.52], [-0.8, 3.88, 0.38]].map(([a, b, r], i) => <Ball key={i} at={[a + 0.05 * t, b, -15]} r={[r * 1.2, r * 0.62, 0.3]} mat={clay("#FFFFFF", { rough: 0.9, emissive: "#FFFFFF", glow: 0.25 })} shadow={false} />)}
-      <Toy at={[0, y, z]} look={{ top: skin, legs: skin, shoes: skin, sleeve: skin, skin, hair: "#33241C", logo: false }} pose={pose}>
+      <Toy at={[0, y, z]} look={{ top: skinHex(-cold * 1.7), legs: skinHex(-cold * 2.5), shoes: skinHex(-cold * 2.7), sleeve: skinHex(-cold * 2.5), skin, hair: "#33241C", logo: false }} pose={pose}>
         {/* swimming trunks */}
         {J.legs.map((l, i) => <Seg key={i} a={l.h} b={arr(l.h.clone().lerp(l.mid, 0.62))} r={0.099} r2={0.09} mat={clay("#EC5A92", { rough: 0.75 })} />)}
         <Ball at={[0, J.hipY - 0.005, 0]} r={[0.182, 0.115, 0.142]} mat={clay("#EC5A92", { rough: 0.75 })} />
@@ -777,8 +817,8 @@ const Sevan: React.FC<P> = ({ t, T }) => {
         })} />
       </Toy>
       {/* the wind, and the water it takes along */}
-      <Streaks t={t} n={16} seed="wind" speed={0.9} du={0.14} r={0.009} mat={fade("#FFFFFF", 0.85, { emissive: "#FFFFFF", glow: 0.3 })} path={(i, u) => [lerp(-1.6, 1.7, u), 0.45 + 1.35 * random(`wy${i}`) + 0.05 * Math.sin(u * 7 + i), (i % 3 ? -1 : 1) * rnd(`wz${i}`, 0.35, 0.7)]} />
-      <Soft color="#FFFFFF" pts={Array.from({ length: 20 }, (_, i) => { const u = (random(`vz${i}`) + t * 0.6) % 1; return { p: [0.1 + 0.75 * u, y + 0.75 + 0.95 * random(`vy${i}`) + 0.2 * u, z + 0.14] as V3, r: 0.07 + 0.09 * u, a: 0.75 * Math.sin(Math.PI * u) }; })} />
+      <Air t={t} n={18} seed="wind" speed={0.5} du={0.4} w={0.014} a={0.85} color="#FFFFFF" path={(i, u) => [lerp(-1.6, 1.7, u), 0.45 + (i % 3 ? 1.35 : 0.6) * random(`wy${i}`) + 0.05 * Math.sin(u * 7 + i), (i % 3 ? -1 : 1) * rnd(`wz${i}`, 0.35, 0.7)]} />
+      <Soft color="#FFFFFF" pts={Array.from({ length: 20 }, (_, i) => { const u = (random(`vz${i}`) + t * 0.6) % 1; return { p: [0.1 + 0.75 * u, y + 0.75 + 0.95 * random(`vy${i}`) + 0.2 * u, z + 0.14] as V3, r: 0.045 + 0.06 * u, a: 0.6 * Math.sin(Math.PI * u) }; })} />
     </Studio>
   );
 };
@@ -833,7 +873,7 @@ const NineRoom: React.FC<P> = ({ t, T }) => {
 };
 // one of them: the right forearm on a rest, the fan 1 m away, a thermometer on the skin
 const SEAT: V3 = [0.4, 0, 0];
-const G1: V3 = [-0.62, 1.03, -0.42];
+const G1: V3 = [-0.57, 1.03, -0.42];
 const ArmTest: React.FC<P> = ({ t, T }) => {
   const warm = smooth((t - T.fan - 0.3) / Math.max(1, T.n38 - T.fan - 0.3));
   const spr = during(t, T.then + 0.05, T.sameFan + 0.1, 0.25);
@@ -845,15 +885,15 @@ const ArmTest: React.FC<P> = ({ t, T }) => {
   const W = wrists(pose, SEAT, 0)[0];
   const J = joints(pose);
   const up = Math.max(ramp(t, T.then - 0.15, 0.4) * (1 - ramp(t, T.sameFan + 0.2, 0.4)), 0);
-  const RS: V3 = [0.17, 0, -0.78];
+  const RS: V3 = [0.2, 0, -0.78];
   const hand: V3 = [lerp(-0.13, -0.12, up), lerp(1.08, 1.29, up), lerp(0.28, 0.36, up)];
   const noz: V3 = [RS[0] + hand[0] - 0.05, hand[1] + 0.03, RS[2] + hand[2] + 0.12];
   const view = shotAt(t, [
-    { at: 0, c: [-0.35, 1.0, 0], h: 2.35, yaw: 0.2, pitch: 0.12 }, { at: T.fan - 0.4, dur: 2.6, c: [-0.36, 1.02, 0], h: 2.15, yaw: 0.02, pitch: 0.12 },
-    { at: T.skinw - 0.1, dur: 1.0, c: [-0.09, 1.17, -0.1], h: 1.2, yaw: 0.02, pitch: 0.14 }, { at: T.then - 0.3, dur: 0.8, c: [-0.08, 1.2, -0.1], h: 1.24, yaw: 0.12, pitch: 0.16 },
-    { at: T.sameFan - 0.15, dur: 0.7, c: [-0.68, 1.12, 0], h: 1.75, yaw: 0.14, pitch: 0.1 }, { at: T.cools - 0.5, dur: 0.8, c: [-0.09, 1.15, -0.1], h: 1.16, yaw: -0.04, pitch: 0.16 }, { at: T.cools + 0.4, dur: 4, c: [-0.1, 1.14, -0.1], h: 1.1, yaw: 0.05, pitch: 0.16 },
+    { at: 0, c: [-0.5, 1.0, 0], h: 2.6, yaw: 0.2, pitch: 0.12 }, { at: T.fan - 0.4, dur: 2.6, c: [-0.5, 1.02, 0], h: 2.42, yaw: 0.02, pitch: 0.12 },
+    { at: T.skinw - 0.1, dur: 1.0, c: [-0.2, 1.17, -0.1], h: 1.26, yaw: 0.02, pitch: 0.14 }, { at: T.then - 0.3, dur: 0.8, c: [-0.14, 1.19, -0.1], h: 1.26, yaw: 0.12, pitch: 0.16 },
+    { at: T.sameFan - 0.15, dur: 0.7, c: [-0.62, 1.1, 0], h: 2.05, yaw: 0.1, pitch: 0.1 }, { at: T.cools - 0.5, dur: 0.8, c: [-0.2, 1.16, -0.1], h: 1.26, yaw: -0.04, pitch: 0.16 }, { at: T.cools + 0.4, dur: 4, c: [-0.2, 1.15, -0.1], h: 1.2, yaw: 0.05, pitch: 0.16 },
   ]);
-  const D: V3 = [-0.3, 2.0, -1.32];
+  const D: V3 = [-0.2, 2.02, -1.32];
   const dpx = Math.round((0.2 * 800) / (v3(view.pos).distanceTo(v3(view.look)) / 4.813) * 0.68);
   return (
     <>
@@ -876,7 +916,7 @@ const ArmTest: React.FC<P> = ({ t, T }) => {
         <Seg a={[G1[0], 0.02, G1[2] - 0.03]} b={[G1[0], G1[1], G1[2] - 0.03]} r={0.02} mat={metal()} />
         <Gauge at={G1} lo={30} hi={40} v={v} h={0.62} step={1} color={v < 34 ? COLD : HEAT} s={1} />
         <Fan at={[-1.5, 0, 0.08]} h={0.94} t={t} />
-        <Streaks t={t} n={40} seed="fan" speed={0.85} du={0.2} r={0.0062} mat={heatMat()} path={(i, u) => { const a = random(`fa${i}`) * 6.28, q = 0.2 * Math.sqrt(random(`fq${i}`)); const y = 0.94 + Math.sin(a) * q * (1 - 0.35 * u), z = 0.08 + Math.cos(a) * q * (1 - 0.4 * u); return [lerp(-1.38, 0.05, u), y + 0.02 * Math.sin(u * 9 + i), z]; }} />
+        <Air t={t} n={30} seed="fan" speed={0.62} du={0.34} w={0.017} a={0.5} path={(i, u) => { const a = random(`fa${i}`) * 6.28, q = 0.2 * Math.sqrt(random(`fq${i}`)); const y = 0.94 + Math.sin(a) * q * (1 - 0.35 * u), z = 0.08 + Math.cos(a) * q * (1 - 0.4 * u); return [lerp(-1.38, 0.05, u), y + 0.02 * Math.sin(u * 9 + i), z]; }} />
         {/* the researcher with the spray bottle */}
         <Toy at={RS} look={{ top: "#FFFFFF", hair: "#6B3A2E", style: "bun", logo: false }} pose={{ lean: 0.12 * up, arms: [{ to: hand, pole: [-1, -0.7, -0.2] }, { to: [0.16, 1.02, 0.25], pole: [1, -0.5, -0.2] }], head: { pitch: 0.3, yaw: -0.15 }, face: { smile: 0.7, eyes: 1, look: [0, -0.7], worry: 0.35 } }} onHead={<Glasses />} onTorso={<CoatFront shirt="#7FBFB4" />}>
           <CoatSkirt />
@@ -886,24 +926,21 @@ const ArmTest: React.FC<P> = ({ t, T }) => {
         {chill > 0.05 ? <Soft pts={vapour(t, 34, "av", [-0.14, 0.92, 0.1], [0.46, 0.02, 0.1], 0.2, 0.026, 0.95 * Math.min(1, chill * 3), 0.7)} color="#7CC3F7" /> : null}
       </Studio>
       <Tag p={add(D, [0, 0, 0.06])} view={view} on={1} bg="#241F2A" line="#241F2A" ink={HEAT} size={dpx}>40°</Tag>
-      <Tag p={[G1[0], gaugeY(G1, 30, 40, 0.62, v), G1[2]]} view={view} dx={-140} on={t < T.then - 0.1 ? pop(t, T.n38 - 0.15) : 0} bg={HEAT} line={HEAT} ink="#fff" size={64}>38°</Tag>
-      <Tag p={[G1[0], gaugeY(G1, 30, 40, 0.62, v), G1[2]]} view={view} dx={-140} on={pop(t, T.n31 - 0.15)} bg={COLD} line={COLD} ink="#fff" size={64}>31°</Tag>
-      <Tag x={540} y={236} on={pop(t, T.sameFan) * (1 - ramp(t, T.cools - 0.35, 0.2))} size={52}>{t < T.sameAir - 0.05 ? "նույն հովհարը" : "նույն օդը"}</Tag>
+      <Tag p={[G1[0], gaugeY(G1, 30, 40, 0.62, v), G1[2]]} view={view} dx={196} on={t < T.then - 0.1 ? pop(t, T.n38 - 0.15) : 0} bg={HEAT} line={HEAT} ink="#fff" size={64}>38°</Tag>
+      <Tag p={[G1[0], gaugeY(G1, 30, 40, 0.62, v), G1[2]]} view={view} dx={196} on={pop(t, T.n31 - 0.15)} bg={COLD} line={COLD} ink="#fff" size={64}>31°</Tag>
+      <Tag p={[G1[0], G1[1] - 0.03, G1[2]]} view={view} dy={36} on={t < T.sameFan - 0.1 ? pop(t, T.skinw) : pop(t, T.cools - 0.2)} size={40}>մաշկ</Tag>
+      <Tag x={400} y={236} on={pop(t, T.sameFan) * (1 - ramp(t, T.cools - 0.35, 0.2))} size={52}>{t < T.sameAir - 0.05 ? "նույն հովհարը" : "նույն օդը"}</Tag>
     </>
   );
 };
 
 // ---------------------------------------------------------------- under the dryer again
 const CLOSE_N: V3 = [0.055, 1.33, 0.01];
-const Under: React.FC<P & { late?: boolean }> = ({ t, T, late }) => {
-  const a = late ? T.when - 0.15 : T.dry.start;
-  const fill = late ? lerp(0.3, 0.034, smooth((t - a) / Math.max(0.6, T.few - a - 0.1))) : lerp(1, 0.42, smooth((t - T.dry.start - 0.4) / Math.max(1.5, T.maker - T.dry.start - 0.5)));
-  const wet = late ? fill * 1.1 : 0.45 + 0.55 * fill;
-  const temp = late ? lerp(-0.5, 1, smooth((t - a - 0.3) / Math.max(0.6, T.few - a))) : -0.85;
-  const S1: V3 = [0.13, 1.03, 0.225];
-  const view = late
-    ? shotAt(t, [{ at: 0, c: [0.1, 1.06, 0.1], h: 0.42, yaw: 0.2, pitch: 0.5 }, { at: a, dur: Math.max(1.2, T.few - a + 0.3), c: [0.125, 1.035, 0.18], h: 0.2, yaw: 0.02, pitch: 0.62 }])
-    : shotAt(t, [{ at: 0, c: [0.07, 1.15, 0.06], h: 0.6, yaw: 0.34, pitch: 0.34 }, { at: T.dry.start, dur: 5.5, c: [0.08, 1.12, 0.08], h: 0.46, yaw: 0.0, pitch: 0.38 }]);
+const S1: V3 = [0.12, 1.022, 0.185];
+const Under: React.FC<P> = ({ t, T }) => {
+  const fill = lerp(1, 0.42, smooth((t - T.dry.start - 0.4) / Math.max(1.5, T.maker - T.dry.start - 0.5)));
+  const wet = 0.45 + 0.55 * fill;
+  const view = shotAt(t, [{ at: 0, c: [0.07, 1.15, 0.06], h: 0.6, yaw: 0.34, pitch: 0.34 }, { at: T.dry.start, dur: 5.5, c: [0.08, 1.12, 0.08], h: 0.46, yaw: 0.0, pitch: 0.38 }]);
   const top = 1.062;
   const beads: { p: V3; r: number }[] = [], puffs: Puffy[] = [];
   for (let i = 0; i < 46; i++) {
@@ -918,28 +955,47 @@ const Under: React.FC<P & { late?: boolean }> = ({ t, T, late }) => {
       <Studio view={view} at={[0.08, 1.05, 0.03]} area={0.6} floor={false}>
         <Washroom />
         <Dryer at={[CLOSE_N[0], CLOSE_N[1] + 0.21, CLOSE_N[2] - 0.385]} t={t} />
-        <PairOfHands temp={temp} wet={wet} y={1.035} sh={temp < -0.3 ? 0.0016 * Math.sin(t * 41) : 0} />
+        <PairOfHands temp={-0.9} wet={wet} y={1.035} sh={0.0016 * Math.sin(t * 41)} />
         <Swarm pts={beads} max={46} mat={clay(HEAT, { rough: 0.35, emissive: HEAT, glow: 0.6 })} shadow={false} />
         <Soft color={HEAT} pts={Array.from({ length: 10 }, (_, i) => { const u = (i / 10 + t * 1.2) % 1; return { p: [CLOSE_N[0], lerp(CLOSE_N[1] - 0.02, top, u), CLOSE_N[2]] as V3, r: 0.055 + 0.03 * u, a: 0.16 }; })} />
         <Soft pts={puffs} color="#9AD3F9" />
         <Spoon at={S1} rot={[0, -Math.PI / 2 - 0.3, 0]} fill={fill} />
-        {/* what leaves the spoon goes up as vapour */}
-        {fill > 0.06 ? <Soft pts={vapour(t, 9, "sv", add(S1, [0, 0.006, 0]), [0.03, 0.002, 0.02], 0.1, 0.014, 0.9, 0.8)} color="#9AD3F9" /> : null}
+        <Soft pts={vapour(t, 9, "sv", add(S1, [0, 0.006, 0]), [0.03, 0.002, 0.02], 0.1, 0.014, 0.9, 0.8)} color="#9AD3F9" />
       </Studio>
-      {late ? <Tag x={540} y={236} on={pop(t, T.few - 0.35)} bg={COLD} line={COLD} ink="#fff" size={52}>մի քանի կաթիլ</Tag> : (
-        <>
-          <Tag p={[CLOSE_N[0], 1.24, 0]} view={view} dx={-250} on={pop(t, T.dheat - 0.1)} bg={HEAT} line={HEAT} ink="#fff" size={48}>տաքություն</Tag>
-          <Tag p={[CLOSE_N[0], 1.24, 0]} view={view} dx={270} on={pop(t, T.devap - 0.35)} bg={COLD} line={COLD} ink="#fff" size={48}>գոլորշի</Tag>
-        </>
-      )}
+      <Tag p={[CLOSE_N[0], 1.24, 0]} view={view} dx={-250} on={pop(t, T.dheat - 0.1)} bg={HEAT} line={HEAT} ink="#fff" size={48}>տաքություն</Tag>
+      <Tag p={[CLOSE_N[0], 1.24, 0]} view={view} dx={270} on={pop(t, T.devap - 0.35)} bg={COLD} line={COLD} ink="#fff" size={48}>գոլորշի</Tag>
     </>
   );
 };
-const UnderLate: React.FC<P> = (p) => <Under {...p} late />;
+// the last drops: the spoon runs empty beside the hand, and the hand turns warm
+const Drops: React.FC<P> = ({ t, T }) => {
+  const a = T.when - 0.1;
+  const fill = lerp(0.3, 0.034, smooth((t - a) / Math.max(0.6, T.few - 0.55 - a)));
+  const temp = lerp(-0.55, 0.8, smooth((t - a - 0.4) / Math.max(0.6, T.few - 0.1 - a)));
+  const wet = clamp01(fill * 2.4 - 0.08);
+  const H: V3 = [-0.045, 1.03, 0.1], SS: V3 = [0.178, 1.045, 0.115];
+  const d: V3 = [1, 0.04, 0.02];
+  const view = shotAt(t, [{ at: 0, c: [0.105, 1.055, 0.1], h: 0.36, yaw: 0.1, pitch: 0.6 }, { at: a, dur: Math.max(1.4, T.few + 0.3 - a), c: [0.148, 1.052, 0.105], h: 0.265, yaw: -0.02, pitch: 0.78 }]);
+  return (
+    <>
+      <Studio view={view} at={[0.08, 1.05, 0.1]} area={0.5} floor={false}>
+        <Washroom />
+        <Seg a={add(H, d, -0.036)} b={[-0.55, 0.97, 0.12]} r={0.046} r2={0.06} mat={clay(INKY.teal, { rough: 0.8 })} />
+        <Cuff at={add(H, d, -0.042)} dir={d} color={INKY.teal} />
+        <Hand at={H} q={aim(d, [0, -1, 0.12])} pose="flat" temp={temp} wet={wet} />
+        <Air t={t} n={16} seed="dl" speed={1.0} du={0.5} w={0.0075} a={0.42} path={(i, u) => { const x = rnd(`dx${i}`, 0.0, 0.12); return [lerp(0.03 + 0.5 * x, x, u), lerp(1.36, 1.07, u), 0.1 + rnd(`dz${i}`, -0.04, 0.04)]; }} />
+        <Spoon at={SS} rot={[0, -Math.PI / 2 + 0.35, 0]} fill={fill} />
+        {fill > 0.06 ? <Soft pts={vapour(t, 14, "dv", add(SS, [0, 0.006, 0]), [0.036, 0.002, 0.024], 0.07, 0.011, 0.9, 0.9)} color="#7CC3F7" /> : null}
+        {wet > 0.05 ? <Soft pts={vapour(t, 18, "dw", [0.06, 1.07, 0.1], [0.13, 0.004, 0.07], 0.09, 0.015, wet, 0.9)} color="#7CC3F7" /> : null}
+      </Studio>
+      <Tag x={540} y={300} on={pop(t, T.few - 0.5)} bg={COLD} line={COLD} ink="#fff" size={56}>մի քանի կաթիլ</Tag>
+    </>
+  );
+};
 
 // the maker's trials: three people at three dryers and an engineer with a clipboard
 const Trials: React.FC<P> = ({ t, T }) => {
-  const view = shotAt(t, [{ at: 0, c: [0.05, 1.12, 0], h: 2.35, yaw: 0.3, pitch: 0.12 }, { at: T.maker, dur: 3, c: [0.08, 1.15, 0], h: 2.12, yaw: 0.02, pitch: 0.1 }]);
+  const view = shotAt(t, [{ at: 0, c: [0.05, 1.12, 0], h: 2.6, yaw: 0.26, pitch: 0.12 }, { at: T.maker, dur: 3, c: [0.0, 1.13, 0], h: 2.4, yaw: 0.02, pitch: 0.1 }]);
   const looks: ToyLook[] = [NINE[0], NINE[3], NINE[8]];
   return (
     <>
@@ -990,6 +1046,8 @@ const Ward: React.FC<P> = ({ t, T }) => {
   ]);
   const breath = 0.006 * Math.sin(t * 2.4);
   const thumbs = ramp(t, T.mcool - 0.1, 0.45);
+  const ill: ToyPose = { feet: [{ p: [-0.1, 0.02, 0.02], pitch: 0.4 }, { p: [0.1, 0.02, 0.02], pitch: 0.4 }], arms: [thumbs > 0.02 ? { to: [lerp(-0.3, -0.33, thumbs), lerp(0.84, 0.98, thumbs), lerp(0.2, 0.56, thumbs)], pole: [-1, -0.6, 0] } : { swing: 0.05, out: 0.3, bend: 0.12 }, { swing: 0.05, out: 0.3, bend: 0.12 }], lean: 0.74, head: { yaw: -1.1, pitch: -0.05, roll: -0.32 }, face: cool > 0.55 ? { eyes: 0.9, smile: 0.9, look: [-0.3, 0.2], blush: 0.4 } : { eyes: 0.42, worry: 0.55, smile: -0.15, blush: 1, look: [-0.2, 0], sweat: t * 0.6 } };
+  const illArm = joints(ill).arms[0];
   // the patient lies along x, the head at the left (x < 0), the face up and turned to us
   const lie = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 1, 0)));
   const pipe = metal("#C2C8D0", { rough: 0.25 });
@@ -1016,30 +1074,30 @@ const Ward: React.FC<P> = ({ t, T }) => {
         {noz.map((x) => <React.Fragment key={x}><Seg a={[x, 1.86, -0.4]} b={[x, 1.8, -0.18]} r={0.014} mat={pipe} /><Seg a={[x, 1.81, -0.18]} b={[x, 1.76, -0.15]} r={0.022} mat={gloss("#7FBFB4")} /></React.Fragment>)}
         {/* patient, awake; a light sheet over hips and legs */}
         <group position={[0.88, BED_Y + 0.115 + breath, 0]} quaternion={lie}>
-          <Toy look={{ top: "#DDE7E2", legs: "#DDE7E2", shoes: "#FFFFFF", skin, hair: "#5A3A28", style: "short", logo: false }} pose={{ feet: [{ p: [-0.1, 0.02, 0.02], pitch: 0.4 }, { p: [0.1, 0.02, 0.02], pitch: 0.4 }], arms: [thumbs > 0.02 ? { to: [lerp(-0.3, -0.28, thumbs), lerp(0.84, 1.0, thumbs), lerp(0.1, 0.58, thumbs)], pole: [-1, -0.6, 0] } : { swing: 0.05, out: 0.3, bend: 0.12 }, { swing: 0.05, out: 0.3, bend: 0.12 }], lean: 0.52, head: { yaw: -1.05, pitch: -0.1, roll: 0.25 }, face: cool > 0.55 ? { eyes: 0.9, smile: 0.9, look: [-0.3, 0.2], blush: 0.4 } : { eyes: 0.42, worry: 0.55, smile: -0.15, blush: 1, look: [-0.2, 0], sweat: t * 0.6 } }}>
-            {thumbs > 0.1 ? <Hand at={[-0.28, 1.0, 0.615]} q={aim([0.2, 0.25, 1], [-0.95, 0.1, 0.1])} th={1} pose="thumb" /> : null}
+          <Toy look={{ top: "#A9D3C0", legs: "#A9D3C0", shoes: "#FFFFFF", skin, hair: "#5A3A28", style: "short", logo: false }} pose={ill}>
+            {thumbs > 0.02 ? <Hand at={arr(illArm.end.clone().add(illArm.end.clone().sub(illArm.mid).normalize().multiplyScalar(0.035)))} q={aim([-1, 0.1, 0.1], [0, 1, 0])} th={1} pose="thumb" /> : null}
           </Toy>
           <Seg a={[0, 0.86, 0.03]} b={[0, 0.3, 0.03]} r={0.19} r2={0.15} mat={clay("#FFFFFF", { rough: 0.9 })} />
         </group>
-        <RBox at={[-0.39, BED_Y + 0.13, 0]} size={[0.86, 0.045, 0.6]} r={0.02} rot={[0, 0, -0.52]} mat={clay("#CFDDE0", { rough: 0.7 })} />
-        <Seg a={[-0.7, BED_Y - 0.04, 0.2]} b={[-0.7, BED_Y + 0.27, 0.2]} r={0.018} mat={pipe} />
-        <RBox at={[-0.735, BED_Y + 0.27, 0]} size={[0.32, 0.1, 0.46]} r={0.045} rot={[0, 0, -0.52]} mat={clay("#FFFFFF", { rough: 0.9 })} />
+        <RBox at={[-0.33, BED_Y + 0.235, 0]} size={[0.8, 0.045, 0.6]} r={0.02} rot={[0, 0, -0.74]} mat={clay("#CFDDE0", { rough: 0.7 })} />
+        <Seg a={[-0.54, BED_Y - 0.04, 0.2]} b={[-0.54, BED_Y + 0.4, 0.2]} r={0.018} mat={pipe} />
+        <RBox at={[-0.66, BED_Y + 0.44, 0]} size={[0.34, 0.1, 0.46]} r={0.045} rot={[0, 0, -0.74]} mat={clay("#FFFFFF", { rough: 0.9 })} />
         {/* two warm blowers behind the bed */}
-        {[-0.62, 0.18].map((x) => <Fan key={x} at={[x, 0, -0.78]} h={1.3} t={t} s={1.05} yaw={0} color="#E9EDF0" />)}
-        {air > 0.02 ? <Streaks t={t} n={76} seed="ml" k={air} speed={0.95} du={0.24} r={0.0085} mat={heatMat(0.7)} path={(i, u) => { const x0 = i % 2 ? -0.62 : 0.18; const a = random(`ma${i}`) * 6.28, q = 0.21 * Math.sqrt(random(`mq${i}`)); return [x0 + Math.cos(a) * q * (1 + 0.8 * u), lerp(1.3 + Math.sin(a) * q, (i % 2 ? 1.2 : 1.0) + 0.16 * random(`mh${i}`), Math.min(1, u * 1.5)) + (u > 0.67 ? 0.5 * (u - 0.67) : 0), lerp(-0.68, 0.55, u)]; }} /> : null}
+        {[-1.0, 0.3].map((x) => <Fan key={x} at={[x, 0, -0.78]} h={1.4} t={t} s={1.05} yaw={0} color="#E9EDF0" />)}
+        {air > 0.02 ? <Air t={t} n={48} seed="ml" k={air} speed={0.75} du={0.42} w={0.019} a={0.6} path={(i, u) => { const x0 = i % 2 ? -1.0 : 0.3, x1 = i % 2 ? -0.45 : 0.22; const a = random(`ma${i}`) * 6.28, q = 0.21 * Math.sqrt(random(`mq${i}`)); return [lerp(x0, x1, Math.min(1, u * 1.4)) + Math.cos(a) * q * (1 + 0.5 * u), lerp(1.4 + Math.sin(a) * q, (i % 2 ? 1.22 : 1.0) + 0.2 * random(`mh${i}`), Math.min(1, u * 1.5)) + (u > 0.67 ? 0.5 * (u - 0.67) : 0), lerp(-0.68, 0.55, u)]; }} /> : null}
         {mist > 0.02 ? <Soft color="#8CCDF8" pts={Array.from({ length: 190 }, (_, i) => { const u = (random(`mm${i}`) + t * 1.0) % 1; const x = noz[i % 4]; return { p: [x + rnd(`mx${i}`, -0.3, 0.3) * u, lerp(1.76, x < -0.3 ? 1.2 : 0.98, u), lerp(-0.14, rnd(`mz${i}`, -0.12, 0.26), u)] as V3, r: 0.012 + 0.05 * u, a: 0.5 * mist * (1 - 0.6 * u) }; })} /> : null}
         {air * mist > 0.3 ? <Soft pts={vapour(t, 44, "mv", [-0.2, 1.0, 0.15], [1.5, 0.05, 0.3], 0.5, 0.05, 0.6 * air, 0.7)} color="#A5D6FA" /> : null}
         {/* the body's thermometer, no number: it goes down */}
         <group position={[1.13, 1.02, -0.36]}><Gauge at={[0, 0, 0]} lo={36} hi={42} v={lerp(41.4, 38.2, cool)} h={0.62} step={1} s={1} /></group>
         <Seg a={[1.13, 0.02, -0.4]} b={[1.13, 1.0, -0.4]} r={0.02} mat={pipe} />
-        <Toy at={[lerp(0.62, 0.86, ramp(t, T.there - 0.35, 0.8)), 0, lerp(0.62, 0.5, ramp(t, T.there - 0.35, 0.8))]} yaw={t < T.there - 0.3 ? 0 : -0.75 * ramp(t, T.there - 0.35, 0.8)} look={{ top: "#FFFFFF", hair: "#2C2430", style: "short", legs: "#5FA38F", logo: false }} pose={{ arms: [{ swing: 0.05, bend: 0.35 }, t < T.there - 0.2 ? { to: [0.2, 1.36 + 0.03 * Math.sin(t * 6), 0.33], pole: [1, -0.8, 0] } : { to: [0.1, 1.05, 0.28], pole: [1, -0.6, 0] }], head: { pitch: 0.08 * Math.max(0, Math.sin((t - T.docs) * 8)) * during(t, T.docs - 0.2, T.there) + 0.1 * ramp(t, T.there, 0.5), yaw: -0.25 * ramp(t, T.there, 0.5) }, face: { smile: 0.9, eyes: 1, brow: 0.3 } }} onTorso={<><CoatFront shirt="#7FBFB4" /><Stetho /></>}>
+        <Toy at={[lerp(0.62, 0.98, ramp(t, T.there - 0.35, 0.8)), 0, lerp(0.62, 0.5, ramp(t, T.there - 0.35, 0.8))]} yaw={t < T.there - 0.3 ? 0 : -0.75 * ramp(t, T.there - 0.35, 0.8)} look={{ top: "#FFFFFF", hair: "#2C2430", style: "short", legs: "#5FA38F", logo: false }} pose={{ arms: [{ swing: 0.05, bend: 0.35 }, t < T.there - 0.2 ? { to: [0.2, 1.36 + 0.03 * Math.sin(t * 6), 0.33], pole: [1, -0.8, 0] } : { to: [0.1, 1.05, 0.28], pole: [1, -0.6, 0] }], head: { pitch: 0.08 * Math.max(0, Math.sin((t - T.docs) * 8)) * during(t, T.docs - 0.2, T.there) + 0.1 * ramp(t, T.there, 0.5), yaw: -0.25 * ramp(t, T.there, 0.5) }, face: { smile: 0.9, eyes: 1, brow: 0.3 } }} onTorso={<><CoatFront shirt="#7FBFB4" /><Stetho /></>}>
           <CoatSkirt />
           {t < T.there - 0.2 ? <Hand at={[0.2, 1.4 + 0.03 * Math.sin(t * 6), 0.35]} q={aim([0, 0.35, 1], [1, 0.1, 0])} th={-1} pose="thumb" /> : null}
         </Toy>
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.there - 0.05)} size={46}>վերակազմություն</Tag>
       <Tag p={[noz[1], 1.72, -0.1]} view={view} dx={-6} dy={-58} on={pop(t, T.mist) * (1 - ramp(t, T.mair - 0.35, 0.2))} bg={COLD} line={COLD} ink="#fff" size={46}>ջուր</Tag>
-      <Tag p={[-0.22, 1.32, -0.6]} view={view} on={pop(t, T.mair) * (1 - ramp(t, T.mcool - 0.1, 0.2))} bg={HEAT} line={HEAT} ink="#fff" size={50}>տաք օդ</Tag>
+      <Tag p={[0.12, 0.76, 0.42]} view={view} dy={34} on={pop(t, T.mair) * (1 - ramp(t, T.mcool - 0.1, 0.2))} bg={HEAT} line={HEAT} ink="#fff" size={50}>տաք օդ</Tag>
     </>
   );
 };
@@ -1127,7 +1185,7 @@ const Home: React.FC<P> = ({ t, T }) => {
         <Hand at={A.c} q={aim(add(A.d, [0, -0.06, 0]), [0, 1, 0])} th={-1} pose="flat" />
         <Hand at={W[0].c} q={hold > 0.35 ? aim([0.5, 0.1, 1], [-1, 0.2, 0.3]) : aim([0.5 * rub, -0.75, 0.75], [0, 0.75, 0.75])} th={1} pose={hold > 0.35 ? "fist" : "point"} />
         {hold > 0.35 ? <HairDryer at={hd} q={hq} k={Math.round(k * 10) / 10} /> : null}
-        {k > 0.02 ? <Streaks t={t} n={34} seed="hdr" k={k} speed={1.3} du={0.26} r={0.0042} mat={heatMat()} path={(i, u) => {
+        {k > 0.02 ? <Air t={t} n={20} seed="hdr" k={k} speed={1.0} du={0.45} w={0.0095} a={0.6} path={(i, u) => {
           const a = random(`ha${i}`) * 6.28, q = 0.024 * Math.sqrt(random(`hq${i}`)) * (1 + 3.4 * u);
           const p = v3(outlet).lerp(v3(add(mid, [0, 0.055, 0])), Math.min(1, u * 1.25));
           const off = new THREE.Vector3(Math.cos(a) * q, Math.sin(a) * q, 0).applyQuaternion(hq);
@@ -1191,8 +1249,8 @@ const Finish: React.FC<P> = ({ t, T }) => {
   const k = smooth((t - T.lcold - 0.1) / Math.max(0.6, T.iwarm + 0.15 - T.lcold));
   const done = ramp(t, T.dried - 0.1, 0.35);
   const view = shotAt(t, [
-    { at: 0, c: [0.12, 1.13, 0.04], h: 0.46, yaw: 0.42, pitch: 0.36 }, { at: T.less, dur: Math.max(1, T.lcold - T.less + 0.2), c: [0.12, 1.12, 0.04], h: 0.4, yaw: 0.18, pitch: 0.38 },
-    { at: T.iwarm - 0.55, dur: 1.0, c: [-0.12, 1.38, 0], h: 1.16, yaw: 0.12, pitch: 0.12 }, { at: T.iwarm + 0.5, dur: 4, c: [-0.12, 1.38, 0], h: 1.08, yaw: 0.0, pitch: 0.11 },
+    { at: 0, c: [0.16, 1.12, 0.04], h: 0.41, yaw: 0.26, pitch: 0.34 }, { at: T.less, dur: Math.max(1, T.lcold - T.less + 0.2), c: [0.16, 1.115, 0.04], h: 0.36, yaw: 0.06, pitch: 0.36 },
+    { at: T.iwarm - 0.55, dur: 1.0, c: [-0.12, 1.45, 0], h: 1.2, yaw: 0.12, pitch: 0.12 }, { at: T.iwarm + 0.5, dur: 4, c: [-0.12, 1.44, 0], h: 1.14, yaw: 0.0, pitch: 0.11 },
   ]);
   const yaw = lerp(1.52, 0.35, smooth(done * 1.0));
   if (done > 0.02) {
@@ -1203,7 +1261,7 @@ const Finish: React.FC<P> = ({ t, T }) => {
     return (
       <Studio view={view} at={[0, 1.1, 0]} area={1.9} floor={false} fog={[9, 18]}>
         <Washroom />
-        <Dryer at={DRYER_AT} eyes={ramp(t, T.dried + 0.2, 0.25)} look={[-1, 0]} t={t} />
+        <Dryer at={DRYER_AT} eyes={ramp(t, T.dried + 0.2, 0.25)} look={[-1, 0]} t={t} glad />
         <Toy at={STAND} yaw={yaw} look={HERO} pose={pose} />
         {W.map((w, i) => {
           const f = (p: V3): V3 => arr(v3(p).applyAxisAngle(YUP, yaw));
@@ -1231,11 +1289,11 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const end = S.beats[S.beats.length - 1].words.slice(-1)[0].end + 0.6;
   // [from, picture], with a short cream dip between them
   const plan: [number, React.FC<P>][] = [[-1, Hook], [T.air.start - 0.05, TwoDryers], [T.water.start - 0.05, Wash], [T.evap - 0.15, SkinBlock], [T.sevan - 0.15, Sevan], [T.nine.start - 0.05, NineRoom], [T.fan - 0.15, ArmTest],
-    [T.dry.start - 0.05, Under], [T.maker - 0.1, Trials], [T.when - 0.1, UnderLate], [T.mecca.start - 0.05, Ward], [T.home.start - 0.05, Home], [T.close.start - 0.05, Shake], [T.less - 0.1, Finish], [end + 0.25, Hook]];
+    [T.dry.start - 0.05, Under], [T.maker - 0.1, Trials], [T.when - 0.1, Drops], [T.mecca.start - 0.05, Ward], [T.home.start - 0.05, Home], [T.close.start - 0.05, Shake], [T.less - 0.1, Finish], [end + 0.25, Hook]];
   const dip = Math.max(...plan.slice(1).map(([c]) => 1 - Math.min(1, Math.abs(t - c) / 0.16)));
   const shot = plan.filter(([c]) => t >= c).length - 1;
   const Sh = plan[shot][1];
-  const out = T.cold - 0.8;
+  const out = T.cold - 1.0;
   return (
     <>
       <Sh t={shot === plan.length - 1 ? Math.min(0.3, t - end - 0.25) : t} T={T} />

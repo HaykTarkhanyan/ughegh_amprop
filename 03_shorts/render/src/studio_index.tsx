@@ -7,5 +7,9 @@ import { ESCALATOR } from "./three/EscalatorStop";
 import { LUGGAGE } from "./three/Luggage";
 import { MINT_COLD } from "./three/MintCold";
 import { STAIN } from "./three/StainSpot";
+import { HAND_DRYER } from "./three/HandDryer";
+import { SNOW_QUIET } from "./three/SnowQuiet";
+import { TRAIN_EYES } from "./three/TrainEyes";
+import { WRINKLED } from "./three/WrinkledFingers";
 
-registerRoot(() => <>{[BRAIN_FREEZE, MINT_COLD, LUGGAGE, ESCALATOR, STAIN].map(studioComposition)}</>);
+registerRoot(() => <>{[BRAIN_FREEZE, MINT_COLD, LUGGAGE, ESCALATOR, STAIN, SNOW_QUIET, TRAIN_EYES, HAND_DRYER, WRINKLED].map(studioComposition)}</>);
