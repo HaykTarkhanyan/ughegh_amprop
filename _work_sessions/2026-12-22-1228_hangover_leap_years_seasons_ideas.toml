@@ -1,0 +1,36 @@
+title = "Three dated Shorts: hangover (new), leap years (new script and scene), seasons (all-Manim v3); 28 new topic ideas from one agent"
+date = "2026-12-22"
+time = "12:28"
+session_id = "e717e659-d679-4976-8492-e1fcb12a3992"
+areas = ["03_shorts/hangover", "03_shorts/leap_years", "03_shorts/seasons_tilt", "03_shorts/manim/scenes"]
+
+done = [
+  "Aik asked for next videos; suggested three tied to dates (N5 hangover, W3 seasons, C5 leap years) and he said 'do those 3 pls', plus an agent for new ideas",
+  "hangover: FACTS.md from NIAAA, Roberts 2022, Imai 2026, Mackus 2024 and Köchling 2019; 8-beat script (2:02), voiced, all-Manim scene on the shared layout",
+  "leap_years: script rewritten to open with Christmas on 6 January here and 19 January in Jerusalem (10 + 3 = 13 days); the 28 November script opened in 1582 and is in git. Offsets computed from Julian day numbers; voiced (1:54), new all-Manim scene",
+  "seasons_tilt: all-Manim, captions of the shared layout, the picture 11% smaller through the camera so it keeps clear of the right edge, sources as cards; script and voice unchanged",
+  "Transcription check of both new narrations: every word and number as written",
+  "One background agent: 28 ideas (9 dated, 8 Armenia, 6 from Aik's saved interests, 5 new formats) in 03_shorts/TOPIC_IDEAS_2026-12-22.md and topic_ideas_2026-12-22.json. Spot-checked: the Riemann proof story (arXiv 2611.38553), the St. Sargis and Vardavar dates",
+  "Board: N5, W6, A3 and L1 linked to their folders",
+]
+decided = [
+  "Read 'those 3' as the three dated topics, not the three drafts named in the same message (said so to Aik)",
+]
+files = [
+  "03_shorts/hangover/, 03_shorts/leap_years/{beats.hy.json,PLAN.md,episode.json,audio/}",
+  "03_shorts/manim/scenes/{hangover,leap_years,seasons_tilt}.py",
+  "03_shorts/TOPIC_IDEAS_2026-12-22.md, 03_shorts/topic_ideas_2026-12-22.json, 03_shorts/plan_board.json",
+]
+drafts = [
+  "Hangover_v1_draft.mp4 (2:03), LeapYears_v2_draft.mp4 (1:55), SeasonsTilt_v3_draft.mp4 (2:02): each -14.2 LUFS, peaks -0.5 to -0.9 dBFS; review pages opened for Aik with questions H1-H3, L1-L3, ST1-ST2",
+]
+pending = [
+  "Aik's comments on the three review pages and on the ideas page (TOPIC_IDEAS_2026-12-22.html)",
+  "Nobody has listened to the drafts: the transcription, the loudness and the frames were checked, not the sound cues",
+  "After approval: publish.json for each (none has one), finals on the render box, renew the YouTube login (publish.py auth youtube)",
+  "OC1 (St. Sargis, 23 January) has to be started by about 4 January if Aik wants it",
+]
+next = ["Hangover first: it has to be out on 31 December or 1 January", "Seasons for 3 January, leap years for 5-6 January"]
+box = "rbox-1222b (c2d-highcpu-8), about 21 minutes, about $0.12 of trial credit by the rate in the previous log; deleted, manim/.rbox removed"
+notes = "house_check's remaining warnings: elements that pop past the margin for a moment, and in seasons the skyline, which reaches past x 950 below y 900 although the picture was made 11% smaller."
+commits = ["fbc1d55", "this commit"]
