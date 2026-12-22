@@ -6,7 +6,7 @@
 //   tread     maybe like the grooves of a tyre (the question mark sits on the water); 20 people, a water tank, two time bars (100 and 88)
 //   twist     Berlin, 40 people: the bars are level; London, a museum hall with 516 visitors: three force meters (3.7, 3.1, 2.7 N, read off the paper's figure)
 //   race      two friends, two bowls, one clock: 2 minutes and 37
-//   closing   how: the nerve and the vessels light up; what for: two scientists argue in front of a giant fingertip
+//   closing   how: the nerve and the vessels light up; what for: two scientists argue in front of a giant hand
 // Colours: yellow = the nerve, blue = water, red = blood, teal = wrinkled fingers, grey = smooth fingers (cut nerve), pink = squeezing force.
 import React, { useMemo } from "react";
 import * as THREE from "three";
@@ -1077,8 +1077,8 @@ const PINCH = [{ n: 3.7, c: WATER, k: 0, wet: true, name: "թաց" }, { n: 3.1, 
 const NEWTON = 0.44;
 const Grip: Shot3 = ({ t, T }) => {
   const up = ramp(t, T.lessF - 0.5, 1.0);
-  const view = shotAt(t, [{ at: 0, c: [-0.2, 1.04, 0.2], h: 1.2, yaw: 0.2, pitch: 0.24 }, { at: T.w3 - 0.1, dur: 0.9, c: [-0.2, 1.06, 0.2], h: 1.0, yaw: 0.04, pitch: 0.2 }, { at: T.lessF - 0.4, dur: 0.9, c: [0, 0.98, 0], h: 3.1, yaw: 0.1, pitch: 0.09 }, { at: T.lessF + 0.5, dur: 3, c: [0, 0.98, 0], h: 2.95, yaw: -0.08, pitch: 0.07 }]);
-  const S = 0.56, d: V3 = [0.05, 1, 0], n: V3 = [-0.68, 0, 0.74];
+  const view = shotAt(t, [{ at: 0, c: [-0.2, 1.04, 0.2], h: 1.15, yaw: 0.2, pitch: 0.5 }, { at: T.w3 - 0.1, dur: 0.9, c: [-0.2, 1.06, 0.2], h: 0.86, yaw: 0.02, pitch: 0.46 }, { at: T.lessF - 0.4, dur: 0.9, c: [0, 0.98, 0], h: 3.1, yaw: 0.1, pitch: 0.09 }, { at: T.lessF + 0.5, dur: 3, c: [0, 0.98, 0], h: 2.95, yaw: -0.08, pitch: 0.07 }]);
+  const S = 0.56, d: V3 = [0.05, 1, 0], n: V3 = [-0.8, 0, 0.6];
   return (
     <>
       <Studio view={view} at={[0, 0.9, 0]} area={2.4} fog={[8, 15]}>
@@ -1097,9 +1097,9 @@ const Grip: Shot3 = ({ t, T }) => {
               </group>
               {/* thumb and index squeeze the gauge */}
               <Hand at={at} d={d} n={n} s={S} pose="pinch" k={p.k} cuff={p.c}>
-                {p.wet ? [0, 1, 2, 3, 4, 5].map((q) => { const w = tipP(q % 2, 0.3 + 0.12 * q, 0.55, "pinch"); return <Ball key={q} at={[w[0] + (q % 2 ? 0.1 : 0.115), w[1] - 0.05 * ((t * 0.5 + q * 0.3) % 1), w[2]]} r={[0.014, 0.036, 0.024]} mat={gloss(WATER, { opacity: 0.85 })} shadow={false} />; }) : null}
+                {p.wet && t > T.lessF - 0.4 ? [0, 1, 2, 3, 4, 5].map((q) => { const w = tipP(q % 2, 0.3 + 0.12 * q, 0.55, "pinch"); return <Ball key={q} at={[w[0] + (q % 2 ? 0.1 : 0.115), w[1] - 0.05 * ((t * 0.5 + q * 0.3) % 1), w[2]]} r={[0.014, 0.036, 0.024]} mat={gloss(WATER, { opacity: 0.85 })} shadow={false} />; }) : null}
               </Hand>
-              <RBox at={g} size={[0.18, 0.155, 0.16]} r={0.03} mat={metal()} /><RBox at={g} size={[0.188, 0.05, 0.168]} r={0.018} mat={gloss(FORCE)} />
+              <RBox at={g} size={[0.1, 0.16, 0.1]} r={0.03} mat={metal()} /><RBox at={g} size={[0.11, 0.05, 0.11]} r={0.018} mat={gloss(FORCE)} />
               <Arrow3 a={[g[0], g[1] + 0.24 + f, g[2]]} d={[0, -f, 0]} color={FORCE} r={0.026} />
               <Arrow3 a={[g[0], g[1] - 0.24 - f, g[2]]} d={[0, f, 0]} color={FORCE} r={0.026} />
             </group>
@@ -1107,7 +1107,7 @@ const Grip: Shot3 = ({ t, T }) => {
         })}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.w3 + 0.2)} bg={FORCE} ink="#fff" size={50}>սեղմելու ուժը</Tag>
-      {PINCH.map((p, i) => { const hot = i === 0 ? during(t, T.justWet - 0.1, T.race.start, 0.2) : i === 1 ? during(t, T.w3 - 0.1, T.lessF + 1.0, 0.2) : 0; return <Tag key={i} {...(t < T.lessF - 0.45 ? { x: 540, y: 1040 } : { p: [(i - 1) * 1.02, 0, 0.2] as V3, view, dy: 40 })} on={pop(t, i === 1 ? T.w3 - 0.15 : T.lessF - 0.1 + 0.15 * i) * (1 + 0.12 * hot)} bg={p.c} ink="#fff" size={44}>{p.name}</Tag>; })}
+      {PINCH.map((p, i) => { const hot = i === 0 ? during(t, T.justWet - 0.1, T.race.start, 0.2) : i === 1 ? during(t, T.w3 - 0.1, T.lessF + 1.0, 0.2) : 0; return <Tag key={i} {...(t < T.lessF + 0.1 ? { x: 540, y: 1040 } : { p: [(i - 1) * 1.02, 0, 0.2] as V3, view, dy: 40 })} on={pop(t, i === 1 ? T.w3 - 0.15 : T.lessF + 0.3 + 0.12 * i) * (1 + 0.12 * hot)} bg={p.c} ink="#fff" size={44}>{p.name}</Tag>; })}
     </>
   );
 };

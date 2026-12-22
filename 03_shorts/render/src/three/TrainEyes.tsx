@@ -398,6 +398,7 @@ const Inside: React.FC<{ t: number; T: Tm; mode: "calm" | "dot" | "whole" }> = (
   const pose = seat(-1, 0, { head: { yaw: -0.98 - headTurn } });
   const eye = eyeAt(headOf(pose.at, pose.yaw, pose.pose));
   const started = t > t0 - 0.02;
+  const free = clamp01(((dot ? 640 : 760) - screenOf(tree, cam).x) / 80); // the ring goes before it would pass over the head
   return (
     <>
       <Studio view={cam} at={[0, 0.9, 0.4]} area={3.4} floor={false} bg={SKY} keyDir={[-2.2, 5.5, -5.2]} light={2.2}>
@@ -408,8 +409,8 @@ const Inside: React.FC<{ t: number; T: Tm; mode: "calm" | "dot" | "whole" }> = (
         {started && (dot || mode === "calm") ? <Beam a={eye} b={target} r={0.0085} /> : null}
         {mode === "whole" ? <BrainToy at={[0.06, 0.757, -0.2]} yaw={Math.PI - 0.1} scale={0.5} pose={{ face: { eyes: t > T.dark + 0.1 && t < T.dark + 0.75 ? 0 : 1, smile: 1 }, arms: [[-0.5, 0.25, 0.1], [0.5, -0.1, 0.12]], hop: 0.03 * Math.abs(Math.sin(t * 6)) }} /> : null}
       </Studio>
-      {started && mode === "calm" ? <Ring p={tree} view={cam} r={118} on={during(t, t0, t0 + per - 0.1, 0.25)} /> : null}
-      {dot ? <Ring p={tree} view={cam} r={112} on={1 - lock} /> : null}
+      {started && mode === "calm" ? <Ring p={tree} view={cam} r={118} on={free * during(t, t0, t0 + per - 0.1, 0.25)} /> : null}
+      {dot ? <Ring p={tree} view={cam} r={112} on={free * (1 - lock)} /> : null}
       {dot ? <Ring p={P0} view={cam} r={62 + 8 * Math.sin(t * 5)} on={lock} /> : null}
       {dot ? <Tag p={P0} view={cam} dy={-118} on={pop(t, T.point - 0.05)} bg={GAZE} size={50}>կետ</Tag> : null}
       {mode === "whole" ? <Tag x={540} y={236} on={pop(t, T.you + 0.1)} size={52}>պատկերն ամբողջ է</Tag> : null}
