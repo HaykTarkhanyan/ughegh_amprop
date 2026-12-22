@@ -15,7 +15,7 @@ import { lerp } from "../theme";
 import { clamp01 } from "./kit3";
 import type { V3 } from "./kit3";
 import { ESC, Escalator, TileFloor } from "./props3";
-import { Arrow3, Ball, BrainToy, INKY, RBox, Seg, Studio, Tag, Toy, clay, climb, gloss, metal, shotAt, walk } from "./studio";
+import { Arrow3, Ball, BrainToy, INKY, Lathe, RBox, Seg, Studio, TOY, Tag, Toy, clay, climb, gloss, metal, shotAt, walk } from "./studio";
 import type { ToyLook, ToyPose } from "./studio";
 import { Title, pop, ramp } from "./StudioShort";
 import type { StudioDef } from "./StudioShort";
@@ -91,7 +91,7 @@ const OnStep: React.FC<{ t: number; at: number; k?: number; look?: ToyLook; face
 
 const Hook: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   const at = Math.max(2.4, T.step - 0.15);
-  const view = shotAt(t, [{ at: 0, c: [0.1, 0.95, 0], h: 2.9, yaw: -0.5, pitch: 0.12 }, { at: 0.2, dur: at - 0.2, c: [0.2, 0.98, 0], h: 2.5, yaw: -0.15, pitch: 0.1 }, { at: at + 0.05, dur: 0.7, c: [0.38, 1.05, 0], h: 1.95, yaw: 0.12, pitch: 0.06 }]);
+  const view = shotAt(t, [{ at: 0, c: [0.1, 0.9, 0], h: 2.9, yaw: -0.5, pitch: 0.3 }, { at: 0.2, dur: at - 0.2, c: [0.2, 0.9, 0], h: 2.6, yaw: -0.25, pitch: 0.32 }, { at: at + 0.05, dur: 0.7, c: [0.38, 0.92, 0], h: 2.2, yaw: -0.1, pitch: 0.34 }]);
   const u = t - at;
   return (
     <>
@@ -154,6 +154,21 @@ const Sled: React.FC<{ x: number; lit: boolean }> = ({ x, lit }) => (
     {[-2.4, -0.8, 0.8, 2.4].map((px) => <Seg key={px} a={[px, -0.2, -0.62]} b={[px, 0.92, -0.62]} r={0.018} mat={metal("#C2C8D0")} />)}
   </group>
 );
+const Researcher: React.FC<{ at: V3; yaw: number; t: number; talk: boolean }> = ({ at, yaw, t, talk }) => {
+  const coat = clay("#FFFFFF", { rough: 0.7 });
+  return (
+    <Toy at={at} yaw={yaw} look={{ top: "#FFFFFF", hair: "#8A5A35", style: "short", legs: "#4A5578", logo: false }} pose={{ arms: [{ to: [-0.3, 1.2 + 0.03 * Math.sin(t * 7), 0.36], pole: [-1, -0.6, 0] }, { to: [0.13, 1.03, 0.27], pole: [1, -0.4, -0.2] }], face: { open: talk ? 0.25 + 0.3 * Math.abs(Math.sin(t * 9)) : 0, smile: 0.7, eyes: 1 }, head: { yaw: -0.2 } }}
+      onHead={<>{[-1, 1].map((s) => <mesh key={s} position={[s * 0.075, 0.02, 0.193]} rotation={[0, s * 0.3, 0]} material={gloss("#2B2530")}><torusGeometry args={[0.046, 0.007, 10, 32]} /></mesh>)}<Seg a={[-0.03, 0.025, 0.204]} b={[0.03, 0.025, 0.204]} r={0.006} mat={gloss("#2B2530")} /></>}
+      onTorso={<><RBox at={[0, 0.33, 0.118]} size={[0.1, 0.17, 0.03]} r={0.012} mat={clay(INKY.teal)} />{[0.18, 0.1, 0.02].map((y) => <Ball key={y} at={[0.03, y, 0.135]} r={0.011} mat={clay("#9AA3AE")} shadow={false} />)}</>}>
+      <Lathe at={[0, 0.46, 0]} name="coat" pts={[[0.2, 0], [0.205, 0.02], [0.19, 0.2], [0.17, 0.42], [0.15, 0.43]]} mat={coat} />
+      <Seg a={[0.02, 0.49, 0.2]} b={[0.015, 0.86, 0.17]} r={0.006} mat={clay("#C9CED6")} shadow={false} />
+      <group position={[0.1, 1.06, 0.34]} rotation={[-0.7, 0.15, 0]}>
+        <RBox at={[0, 0, 0]} size={[0.23, 0.31, 0.016]} r={0.008} mat={clay(INKY.wood)} />
+        <RBox at={[0, -0.01, 0.011]} size={[0.2, 0.265, 0.006]} r={0.003} mat={clay("#FFFFFF")} />
+      </group>
+    </Toy>
+  );
+};
 const LAB_AT = -0.02; // where the first foot lands on the sled
 const Lab: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   // moving runs, one after another, from the start of the beat to «կանգնեցրին»
@@ -178,7 +193,7 @@ const Lab: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
             <Toy at={[-1.0, 0, 0.1]} yaw={0.7} look={HERO} pose={{ arms: [{ swing: 0.05, bend: 0.3 }, ok > 0.02 ? { to: [lerp(0.28, 0.27, ok), lerp(0.9, 1.28, ok), lerp(0.1, 0.34, ok)], pole: [1, -0.6, -0.1] } : { swing: 0.05, bend: 0.3 }], face: { smile: 0.9, eyes: 1 }, head: { yaw: 0.35, pitch: 0.12 * Math.max(0, Math.sin((t - T.belief) * 9)) * (t > T.belief - 0.3 ? 1 : 0) } }}>
               {ok > 0.5 ? <Seg a={[0.27, 1.3, 0.37]} b={[0.27, 1.42, 0.37]} r={0.024} mat={clay("#F7CBA6", { rough: 0.55 })} /> : null}
             </Toy>
-            <Toy at={[0.75, -0.2, 0.92]} yaw={-0.75} look={{ top: "#FFFFFF", hair: "#8D8D95", style: "bun", legs: "#6B6472" }} pose={{ arms: [{ to: [-0.3, 1.2 + 0.03 * Math.sin(t * 7), 0.36], pole: [-1, -0.6, 0] }, { swing: 0.1, bend: 1.3 }], face: { open: t > T.told - 0.2 && t < T.belief ? 0.25 + 0.3 * Math.abs(Math.sin(t * 9)) : 0, smile: 0.7, eyes: 1 }, head: { yaw: -0.2 } }} />
+            <Researcher at={[0.75, -0.2, 0.92]} yaw={-0.75} t={t} talk={t > T.told - 0.2 && t < T.belief} />
           </>
         )}
       </Studio>
@@ -197,27 +212,32 @@ const Sway: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   const a = arrive(at + u, at, LAB_AT, 1.05, 1);
   const g = arrive(at + u, at, LAB_AT, 0.9, 0.12);
   const laugh = ramp(t, T.laugh - 0.1, 0.4);
-  const bars = ramp(t, T.usual - 0.2, 0.5) * (1 - ramp(t, T.laugh - 0.3, 0.3));
-  const view = shotAt(t, [{ at: 0, c: [0.1, 0.95, 0], h: 2.7, yaw: 0.25, pitch: 0.1 }, { at: T.sway.start, dur: 3.5, c: [0.15, 0.95, 0], h: 2.25, yaw: -0.05, pitch: 0.08 }, { at: T.usual - 0.4, dur: 1, c: [0.12, 1.12, 0], h: 3.05, yaw: 0.03, pitch: 0.06 }, { at: T.laugh - 0.4, dur: 0.8, c: [0.05, 1.3, 0], h: 1.45, yaw: 0.2, pitch: 0.06 }]);
-  const two = ramp(t, T.two - 0.2, 0.4), el = ramp(t, T.eleven - 0.3, 0.6);
-  const PX = 0.115; // metres of bar per centimetre
+  const show = t >= T.usual - 0.45 && t < T.laugh - 0.35;
+  const view = shotAt(t, [{ at: 0, c: [0.1, 0.95, 0], h: 2.7, yaw: 0.25, pitch: 0.1 }, { at: T.sway.start, dur: 2.6, c: [0.15, 0.95, 0], h: 2.25, yaw: -0.05, pitch: 0.08 }, { at: T.usual - 0.45, dur: 1.1, c: [0.06, 1.27, 0], h: 1.25, yaw: 0, pitch: 0.03 }, { at: T.laugh - 0.35, dur: 0.8, c: [0.05, 1.3, 0], h: 1.45, yaw: 0.2, pitch: 0.06 }]);
+  // 1.8 and 11.4 cm at the shoulder, 0.45 m above the hip: the lean that gives them
+  const two = ramp(t, T.two - 0.3, 0.4), el = ramp(t, T.eleven - 0.55, 0.45);
+  const SH = 1.27, lean = (m: number) => Math.asin(m / TOY.sh);
+  const still: ToyPose = { hip: -0.012, feet: [{ p: [-0.09, 0, -0.03] }, { p: [0.09, 0, 0.1] }], head: { yaw: -0.2 } };
   return (
     <>
       <Studio view={view} at={[0.2, 0.8, 0]} area={2.8} fog={[8, 16]} floorY={-0.22}>
         <Sled x={0.62} lit={false} />
-        {laugh < 0.5 && u0 > -0.5 ? <Toy at={[g.x, 0, -0.2]} yaw={RIGHT} look={{ ghost: 0.55 }} pose={g.pose} /> : null}
-        <Toy at={[a.x, 0, 0.05]} yaw={lerp(RIGHT, 0.35, laugh)} look={HERO} pose={laugh > 0.02 ? { lean: 0.1 * Math.abs(Math.sin(t * 8)), arms: [{ to: [-0.1, 1.05, 0.22], pole: [-1, -0.4, 0] }, { swing: 0.05, bend: 0.3 }], face: { eyes: 0.08, open: 0.7 + 0.25 * Math.sin(t * 16), smile: 1, blush: 0.8 }, head: { pitch: -0.12, roll: 0.06 * Math.sin(t * 8) } } : { ...a.pose, face: shocked(a.u), head: { yaw: -0.3 } }} />
-        {bars > 0.02 ? (
-          <group position={[-0.62, 2.55, 0.1]}>
-            <RBox at={[-0.03, -0.34, 0]} size={[0.03, 0.62, 0.2]} r={0.01} mat={clay(INKY.dark)} />
-            {two > 0.02 ? <RBox at={[(1.8 * PX * two) / 2, -0.2, 0]} size={[Math.max(0.03, 1.8 * PX * two), 0.17, 0.17]} r={0.04} mat={gloss("#8FC3D6")} /> : null}
-            {el > 0.02 ? <RBox at={[(11.4 * PX * el) / 2, -0.48, 0]} size={[Math.max(0.03, 11.4 * PX * el), 0.17, 0.17]} r={0.04} mat={gloss(RED)} /> : null}
-          </group>
+        {!show && laugh < 0.5 && u0 > -0.5 ? <Toy at={[g.x, 0, -0.2]} yaw={RIGHT} look={{ ghost: 0.55 }} pose={g.pose} /> : null}
+        <Toy at={[a.x, 0, 0.05]} yaw={lerp(RIGHT, 0.35, laugh)} look={HERO} pose={laugh > 0.02 ? { lean: 0.04, hip: 0.012 * Math.abs(Math.sin(t * 9)) - 0.012, arms: [{ swing: 0.1, out: 0.3, bend: 0.9 }, { to: [0.2, 1.6, -0.06], pole: [1, 0.1, -0.2] }], face: { eyes: t > T.laugh + 0.5 ? 0.1 : 1, brow: 1, smile: 1, blush: 0.9 }, head: { roll: 0.05 * Math.sin(t * 9) } }
+          : show ? { ...still, lean: lean(0.018 + 0.096 * el), arms: [{ swing: -0.1 + 0.9 * el, out: 0.13 + 0.3 * el, bend: 0.3 }, { swing: 0.1 - 0.6 * el, out: 0.13 + 0.3 * el, bend: 0.3 }], face: el > 0.4 ? { open: 0.6, brow: 1, eyes: 1 } : { smile: 0.4, eyes: 1 } } : { ...a.pose, face: shocked(a.u), head: { yaw: -0.3 } }} />
+        {show ? (
+          <>
+            {el > 0.05 ? <Toy at={[a.x, 0, 0.0]} yaw={RIGHT} look={{ ghost: 0.5 }} pose={{ ...still, lean: lean(0.018) }} /> : null}
+            {/* where the shoulders rest, and how far they go */}
+            <Seg a={[a.x, 1.02, 0.36]} b={[a.x, 1.6, 0.36]} r={0.005} mat={clay(INKY.dark)} shadow={false} />
+            {two > 0.02 ? <RBox at={[a.x + 0.009 * two, SH + 0.1, 0.36]} size={[Math.max(0.004, 0.018 * two), 0.05, 0.02]} r={0.002} mat={gloss("#3FA9F5")} shadow={false} /> : null}
+            {el > 0.02 ? <RBox at={[a.x + 0.057 * el, SH, 0.36]} size={[Math.max(0.004, 0.114 * el), 0.05, 0.02]} r={0.004} mat={gloss(RED)} shadow={false} /> : null}
+          </>
         ) : null}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.all - 0.1) * (1 - ramp(t, T.usual - 0.4, 0.3))} bg={RED} line={RED} ink="#fff" size={58}>14-ից 14-ը</Tag>
-      <Tag p={[-0.62 + 1.8 * PX, 2.35, 0.2]} view={view} dx={150} on={pop(t, T.two) * bars} size={38} line="#8FC3D6">2 սմ-ից քիչ</Tag>
-      <Tag p={[-0.62 + 5.7 * PX, 2.07, 0.2]} view={view} on={pop(t, T.eleven) * bars} size={36} bg="transparent" line="transparent" ink="#fff">11 սմ-ից շատ</Tag>
+      {show ? <Tag p={[a.x, SH + 0.1, 0.36]} view={view} dx={-170} on={pop(t, T.two)} size={44} bg="#3FA9F5" line="#3FA9F5" ink="#fff">2 սմ-ից քիչ</Tag> : null}
+      {show ? <Tag p={[a.x, SH, 0.36]} view={view} dx={-180} dy={12} on={pop(t, T.eleven - 0.1)} size={44} bg={RED} line={RED} ink="#fff">11 սմ-ից շատ</Tag> : null}
     </>
   );
 };
@@ -228,12 +248,11 @@ const Why: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   const eager = ramp(t, T.runs - 0.2, 0.5);
   const view = shotAt(t, [{ at: 0, c: [0, 0.75, 0], h: 3.1, yaw: -0.3, pitch: 0.12 }, { at: T.why.start, dur: 9, c: [0, 0.8, 0], h: 2.8, yaw: 0.18, pitch: 0.1 }]);
   const w = walk(t * 1.6, 0.6, 0.03, 0.14);
-  const floor = eager * (t - T.runs) * 0.9;
   return (
     <>
       <Studio view={view} at={[0, 0.8, 0]} area={2.6} fog={[8, 16]}>
         {/* the head: calm, with its sign */}
-        <group position={[-0.72, 0, 0]}>
+        <group position={[-0.82, 0, 0]}>
           <BrainToy at={[0, 0, 0]} scale={1.25} yaw={0.2} pose={{ hop: 0.012 * Math.sin(t * 2.2), arms: [[-0.48, -0.12, 0.1], [0.36, lerp(-0.12, 0.12, know), 0.3]], face: { smile: 0.9, eyes: 1, look: [0.6, go > 0.3 ? -0.3 : 0], brow: go > 0.5 ? 0.6 : 0 } }}>
             <group position={[0.36, 0.12, 0.3]} scale={Math.max(0.001, know)}>
               <Seg a={[0, 0, 0]} b={[0, 0.42, 0]} r={0.016} mat={clay(INKY.wood)} />
@@ -241,37 +260,35 @@ const Why: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
             </group>
           </BrainToy>
         </group>
-        {/* the body: a pair of legs with a plan of its own, on a small stretch of belt */}
-        <group position={[0.72, 0, 0]} rotation={[0, -0.55, 0]}>
-          <RBox at={[0, -0.03, 0]} size={[1.0, 0.07, 0.8]} r={0.03} mat={clay("#E8DDD0", { rough: 0.5 })} />
-          <RBox at={[0, 0.002, 0]} size={[0.92, 0.014, 0.66]} r={0.005} mat={clay("#4B4553", { rough: 0.8 })} />
-          {[0, 1, 2, 3].map((i) => <RBox key={i} at={[((((i * 0.23 - floor) % 0.92) + 0.92) % 0.92) - 0.46, 0.011, 0]} size={[0.03, 0.004, 0.62]} r={0.001} mat={clay("#F2C230")} shadow={false} />)}
-          <Toy at={[0, 0.012, 0]} yaw={RIGHT * 0.85} look={{ ...HERO, only: "legs" }} pose={go > 0.4 ? { feet: w.feet, hip: w.hip - 0.02, lean: 0.12 + 0.12 * eager } : { hip: 0.004 * Math.sin(t * 2) }}>
+        {/* the body: a pair of legs with a plan of its own, on the escalator it remembers */}
+        <group position={[0.42, 0, 0]} scale={0.8}>
+          <Escalator run={0.35 * Math.max(0, t - T.body + 0.3) + 0.5 * eager * Math.max(0, t - T.runs)} n={5} bare />
+          <Toy at={[0.42, 0.01, 0]} yaw={RIGHT * 0.8} look={{ ...HERO, only: "legs" }} pose={go > 0.4 ? { feet: w.feet, hip: w.hip - 0.02, lean: 0.12 + 0.12 * eager } : { hip: 0.004 * Math.sin(t * 2) }}>
             <Ball at={[0, 0.9, 0]} r={[0.155, 0.05, 0.12]} mat={clay("#3F4E7A", { rough: 0.8 })} />
           </Toy>
         </group>
         {eager > 0.02 ? <Arrow3 a={[0.55, 1.12, 0.1]} d={[0.62, 0, 0]} k={eager} color={RED} r={0.035} /> : null}
       </Studio>
-      <Tag p={[-0.72 + 0.52, 1.52, 0.4]} view={view} dy={-6} on={know > 0.9 ? 1 : 0} bg="transparent" line="transparent" ink="#fff" size={34}>կանգնած է</Tag>
+      <Tag p={[-0.82 + 0.52, 1.52, 0.4]} view={view} dy={-6} on={know > 0.9 ? 1 : 0} bg="transparent" line="transparent" ink="#fff" size={34}>կանգնած է</Tag>
       <Tag p={[0.82, 1.36, 0.1]} view={view} on={pop(t, T.runs)} bg={RED} line={RED} ink="#fff" size={38}>հիմա կփախչի</Tag>
-      <Tag p={[-0.72, 0, 0.3]} view={view} dy={46} on={pop(t, T.why.start + 0.7)} size={40}>գլուխ</Tag>
-      <Tag p={[0.72, 0, 0.45]} view={view} dy={46} on={pop(t, T.why.start + 1.0)} size={40}>մարմին</Tag>
+      <Tag p={[-0.82, 0, 0.3]} view={view} dy={46} on={pop(t, T.why.start + 0.7)} size={40}>գլուխ</Tag>
+      <Tag p={[0.72, 0, 0.45]} view={view} dy={52} on={pop(t, T.why.start + 1.0)} size={40}>մարմին</Tag>
     </>
   );
 };
 
 const Brace: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
-  const at = T.no - 0.55;
+  const at = T.no - 0.45;
   const u = t - at;
-  const a = arrive(t, at, 0.22, 0.42, 0.9);
-  const view = shotAt(t, [{ at: 0, c: [-0.5, 1.15, 0], h: 2.1, yaw: 0.75, pitch: 0.06 }, { at: T.sup.start, dur: at - T.sup.start, c: [0.0, 1.1, 0], h: 2.05, yaw: 0.45 }, { at: at, dur: 0.6, c: [0.35, 1.08, 0], h: 1.9, yaw: 0.2 }]);
+  const a = arrive(t, at, LAB_AT, 0.36, 0.95);
+  const view = shotAt(t, [{ at: 0, c: [-0.2, 0.95, 0.2], h: 2.7, yaw: 0.45, pitch: 0.12 }, { at: T.sup.start, dur: 3.4, c: [0.0, 0.95, 0.2], h: 2.5, yaw: 0.12, pitch: 0.1 }, { at: at - 0.1, dur: 0.6, c: [0.1, 1.0, 0], h: 2.1, yaw: -0.05, pitch: 0.08 }]);
   const tense: ToyPose = u < 0 ? { ...a.pose, arms: [{ swing: 0.25, out: 0.3, bend: 1.5 }, { swing: 0.25, out: 0.3, bend: 1.5 }] } : a.pose;
   return (
     <>
-      <Studio view={view} at={[0.2, 1, 0]} area={2.8} floor={false} fog={[9, 18]}>
-        <Hall back={false} />
-        <Escalator run={0} n={9} />
-        <Toy at={[a.x, a.x < -0.05 ? 0 : 0.01, 0]} yaw={RIGHT} look={HERO} pose={{ ...tense, face: u < 0 ? { eyes: 0.6, worry: -0.9, smile: -0.5 } : shocked(u), head: { yaw: 0.15 } }} />
+      <Studio view={view} at={[0.2, 0.8, 0]} area={2.9} fog={[9, 18]} floorY={-0.22}>
+        <Sled x={0.62} lit={false} />
+        <Toy at={[a.x, 0, 0.05]} yaw={RIGHT} look={HERO} pose={{ ...tense, face: u < 0 ? { eyes: 0.6, worry: -0.9, smile: -0.5 } : shocked(u), head: { yaw: -0.2 } }} />
+        <Researcher at={[0.98, -0.2, 0.85]} yaw={-0.95} t={t} talk={t > T.warn - 0.5 && t < T.no - 0.5} />
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.warn - 0.1) * (1 - ramp(t, at, 0.25))} bg="#FFD43B" size={52}>զսպիր քեզ</Tag>
       <Tag x={540} y={236} on={pop(t, T.no + 0.05)} bg={RED} line={RED} ink="#fff" size={56}>չօգնեց</Tag>
@@ -311,7 +328,7 @@ const Close: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   const at = T.close.start + 0.9;
   const upAt = T.head + 0.2;
   const p = Math.max(0, (t - upAt) * 1.7);
-  const view = shotAt(t, [{ at: 0, c: [0.3, 1.05, 0], h: 2.4, yaw: -0.3, pitch: 0.1 }, { at: T.close.start, dur: 3, c: [0.4, 1.05, 0], h: 2.1, yaw: 0.1, pitch: 0.08 }, { at: upAt, dur: 2.2, c: [1.3, 1.5, 0], h: 2.7, yaw: 0.12, pitch: 0.1 }]);
+  const view = shotAt(t, [{ at: 0, c: [0.3, 0.92, 0], h: 2.6, yaw: -0.35, pitch: 0.3 }, { at: T.close.start, dur: 3, c: [0.4, 0.95, 0], h: 2.35, yaw: -0.1, pitch: 0.32 }, { at: upAt, dur: 2.2, c: [1.3, 1.45, 0], h: 2.9, yaw: -0.12, pitch: 0.28 }]);
   const a = arrive(t, at, 0.22, 0.95, 0.9);
   const laugh = ramp(t, T.shame - 0.2, 0.4);
   // on foot up the steps from the second one (they start to rise after the flat part)

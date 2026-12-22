@@ -43,7 +43,8 @@ export const HeadSection: React.FC<{ cold?: number; coldThroat?: number; ache?: 
       <Puff name="h-mouth" pts={MOUTH} at={[0, 0, 0.075]} depth={0.02} bevel={0.035} mat={clay("#A63B48", { rough: 0.7 })} />
       <group position={[0, tongueUp * 0.09, 0]}><Puff name="h-tongue" pts={TONGUE} at={[0, 0, 0.11]} depth={0.05} bevel={0.075} mat={clay("#E8707C", { rough: 0.45, coat: 0.3 })} /></group>
       <Tube name="palate" pts={PALATE} r={0.05} mat={clay(hex("#F4E7D3", "#4FB4F0", cold), { rough: 0.45, emissive: "#2F9BE8", glow: Math.round(cold * 10) / 16 })} />
-      <Tube name="throat" pts={THROAT} r={0.045} mat={clay(hex("#D9757C", "#4FB4F0", coldThroat), { rough: 0.45, emissive: "#2F9BE8", glow: Math.round(coldThroat * 10) / 16 })} />
+      <Tube name="throat" pts={THROAT} r={0.045} mat={clay("#D9757C", { rough: 0.45 })} />
+      {coldThroat > 0.02 ? <Tube name="throat-c" pts={THROAT} r={0.054} to={0.42 * coldThroat} mat={clay("#4FB4F0", { rough: 0.45, emissive: "#2F9BE8", glow: 0.6 })} /> : null}
       <RBoxTeeth />
       <group scale={brainScale}>
         <Puff name="h-stem" pts={STEM} at={[0, 0, 0.09]} depth={0.05} bevel={0.06} mat={clay("#F2B8A8", { rough: 0.55 })} />

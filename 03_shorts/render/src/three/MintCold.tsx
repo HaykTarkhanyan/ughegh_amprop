@@ -19,13 +19,13 @@ import { clamp01 } from "./kit3";
 import type { V3 } from "./kit3";
 import { Ball, BrainToy, INKY, Lathe, MiniHead, RBox, Seg, Studio, Swarm, Tag, Toy, Tube, clay, curveAt, gloss, metal, shotAt } from "./studio";
 import type { ToyPose, View } from "./studio";
+import { HeadSection, Nerve } from "./anatomy";
 import { Title, during, pop, ramp } from "./StudioShort";
 import type { StudioDef } from "./StudioShort";
 import type { Timeline } from "./SourceCard";
 import RAW from "../data/mint_cold.json";
 
 const COLD = "#3FA9F5";
-const ICE = "#DDF3FF";
 const MINT = "#3DAA6B";
 const HOT = "#E4502E";
 
@@ -149,9 +149,9 @@ const times = (S: Timeline) => ({
   gate: S.beat("gate"), doors: S.at("gate", "դարպասներ"), falls: S.at("gate", "իջնում"), n28: S.at("gate", "28"), opens: S.at("gate", "բացվում"), news: S.at("gate", "լուր՝"), says: S.at("gate", "Ցուրտ"),
   men: S.beat("menthol"), mol: S.at("menthol", "մենթոլը"), docks: S.at("menthol", "կպնում"), mopen: S.at("menthol", "բացում"), same: S.at("menthol", "Ջերմաստիճանը"), msays: S.at("menthol", "Ցուրտ"),
   chili: S.beat("chili"), pep: S.at("chili", "պղպեղը։"), hot: S.at("chili", "տաքի"), minty: S.at("chili", "անանուխը՝"), icy: S.at("chili", "ցրտինը"), nob: S.at("chili", "Նոբելյան"),
-  nose: S.beat("nose"), n18: S.at("nose", "18"), keep: S.at("nose", "չփոխվեց"), n16: S.at("nose", "16-ն"), easy: S.at("nose", "հեշտացավ"),
-  water: S.beat("water"), sip: S.at("water", "ջուրն"), ajar: S.at("water", "դարպասն"), little: S.at("water", "զովն"),
-  sport: S.beat("sport"), deg: S.at("sport", "34"), rinse: S.at("sport", "մենթոլով"), longer: S.at("sport", "երկար"), heats: S.at("sport", "տաքանում"), only: S.at("sport", "միայն"),
+  nose: S.beat("nose"), n18: S.at("nose", "18"), inNose: S.at("nose", "Քթի"), keep: S.at("nose", "չփոխվեց"), n16: S.at("nose", "16-ն"), easy: S.at("nose", "հեշտացավ"),
+  water: S.beat("water"), after: S.at("water", "անանուխից"), sip: S.at("water", "ջուրն"), ajar: S.at("water", "դարպասն"), little: S.at("water", "զովն"),
+  sport: S.beat("sport"), deg: S.at("sport", "34"), rinse: S.at("sport", "մենթոլով"), body: S.at("sport", "մարմինը"), feel: S.at("sport", "Զովը"), longer: S.at("sport", "երկար"), heats: S.at("sport", "տաքանում"), only: S.at("sport", "միայն"),
   close: S.beat("closing"), press: S.at("closing", "սեղմում"), end: S.beat("closing").end,
 });
 type Tm = ReturnType<typeof times>;
@@ -198,7 +198,7 @@ const Hook: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
 
 // the nerve: the gate below, the wire up, the brain on top
 const WIRE: V3[] = [[0, -1.15, 0.1], [-0.6, -1.45, 0.2], [-1.75, -1.0, 0.2], [-1.95, 0.4, 0.1], [-1.6, 1.7, 0], [-0.75, 2.05, 0]];
-const GateShot: React.FC<{ t: number; view: View; open: number; dock: number; level: number; pulse: number; told: number; temp: string; tempOn: number; hotNow?: boolean; says: number; mood?: "calm" | "wonder"; chillGlow?: number }> = ({ t, view, open, dock, level, pulse, told, temp, tempOn, hotNow, says, mood = "calm", chillGlow = 0 }) => (
+const GateShot: React.FC<{ t: number; view: View; open: number; dock: number; level: number; pulse: number; told: number; temp: string; tempOn: number; hotNow?: boolean; says: number; mood?: "calm" | "wonder"; chillGlow?: number; children?: React.ReactNode; tags?: React.ReactNode }> = ({ children, tags, t, view, open, dock, level, pulse, told, temp, tempOn, hotNow, says, mood = "calm", chillGlow = 0 }) => (
   <>
     <Studio view={view} at={[0, 0.4, 0]} area={3.4} floor={false} keyDir={[-2.6, 5, 5]}>
       <Gate open={open} dock={dock} t={t} />
@@ -207,10 +207,12 @@ const GateShot: React.FC<{ t: number; view: View; open: number; dock: number; le
       <BrainToy at={[0.12, 1.42, 0]} scale={1.35} yaw={0.05} pose={{ cold: told, hop: 0.03 * Math.abs(Math.sin(t * (told > 0.5 ? 22 : 2))) * (told > 0.5 ? 0.6 : 1), roll: told > 0.5 ? 0.02 * Math.sin(t * 40) : 0.03 * Math.sin(t * 1.4),
         arms: told > 0.5 ? [[-0.2, -0.1, 0.32], [0.2, -0.08, 0.32]] : mood === "wonder" ? [[-0.5, 0.2, 0.15], [0.5, 0.2, 0.15]] : undefined,
         face: told > 0.5 ? { worry: 1, open: 0.5, eyes: 1 } : { smile: 0.8, look: [0.2, -0.6] } }} />
-      <Thermo at={[1.5, -1.0, 1.35]} level={level} h={2.45} color={hotNow ? "#E3203F" : COLD} />
+      <Thermo at={[1.5, -0.6, 1.35]} level={level} h={2.1} color={hotNow ? "#E3203F" : COLD} />
       {chillGlow > 0.02 ? <Swarm shadow={false} mat={clay("#FFFFFF", { emissive: "#E6F5FF", glow: 0.5 })} pts={snow(80, "g", [4, 3.4, 1.6], t, 0.2).map((q) => ({ p: [q.p[0], q.p[1] - 0.6, q.p[2] + 0.4] as V3, r: q.r * 2 * chillGlow }))} /> : null}
+      {children}
     </Studio>
-    <Tag p={[1.5, 1.6, 1.35]} view={view} on={tempOn} size={46} line={hotNow ? "#E3203F" : COLD}>{temp}</Tag>
+    {tags}
+    <Tag p={[1.5, 1.6, 1.35]} view={view} dx={temp.length > 7 ? -70 : 0} on={tempOn} size={46} line={hotNow ? "#E3203F" : COLD}>{temp}</Tag>
     <Tag p={[1.2, 2.72, 0]} view={view} on={says} bg={COLD} line={COLD} ink="#fff" size={44}>Ցուրտ է</Tag>
   </>
 );
@@ -221,19 +223,24 @@ const GateBeats: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   if (w) {
     const o = 0.32 * ramp(t, T.ajar, 0.4) + 0.68 * ramp(t, T.little - 0.1, 0.4);
     const view = shotAt(t, [{ at: 0, c: [0, 0.62, 0], h: 4.4, yaw: 0.3, pitch: 0.3 }, { at: T.ajar - 0.6, dur: 4, c: [0, 0.6, 0], h: 4.2, yaw: -0.08, pitch: 0.34 }]);
-    const lv = lerp(0.72, 0.6, ramp(t, T.little - 0.5, 0.5));
-    return <GateShot t={t} view={view} open={o} dock={1} level={lv} pulse={loop(T.little + 0.1)} told={ramp(t, T.little + 0.8, 0.3)} temp="" tempOn={0} hotNow says={pop(t, T.little + 0.9)} />;
+    const lv = lerp(0.82, 0.62, ramp(t, T.little - 0.5, 0.5));
+    return <GateShot t={t} view={view} open={o} dock={1} level={lv} pulse={loop(T.little + 0.1)} told={ramp(t, T.little + 0.45, 0.25)} temp="մի քիչ զով" tempOn={pop(t, T.little - 0.1)} hotNow={lv > 0.7} says={pop(t, T.little + 0.55)} />;
   }
   if (!m) {
     const fall = ramp(t, T.falls - 0.2, 1.3);
     const o = ramp(t, T.opens - 0.15, 0.6);
-    const view = shotAt(t, [{ at: 0, c: [0, -0.1, 0], h: 2.9, yaw: 0.5, pitch: 0.62 }, { at: T.gate.start, dur: 2.6, c: [0.1, 0.1, 0], h: 3.4, yaw: 0.2, pitch: 0.45 }, { at: T.falls - 0.6, dur: 1.4, c: [0, 0.62, 0], h: 4.4, yaw: -0.05, pitch: 0.3 }, { at: T.opens - 0.3, dur: 4, c: [0, 0.62, 0], h: 4.3, yaw: 0.16, pitch: 0.36 }]);
-    return <GateShot t={t} view={view} open={o} dock={0} level={lerp(0.82, 0.42, fall)} pulse={loop(T.opens + 0.35)} told={ramp(t, T.opens + 1.35, 0.35)} temp="28°" tempOn={pop(t, T.n28)} hotNow={fall < 0.5} says={pop(t, T.says)} chillGlow={ramp(t, T.says, 0.4)} />;
+    const view = shotAt(t, [{ at: 0, c: [0.05, 0.25, 0], h: 2.6, yaw: 0.45, pitch: 0.5 }, { at: T.doors - 0.35, dur: 1.6, c: [0.1, 0.35, 0], h: 3.8, yaw: 0.2, pitch: 0.42 }, { at: T.falls - 0.6, dur: 1.4, c: [0, 0.62, 0], h: 4.4, yaw: -0.05, pitch: 0.3 }, { at: T.opens - 0.3, dur: 4, c: [0, 0.62, 0], h: 4.3, yaw: 0.16, pitch: 0.36 }]);
+    return <GateShot t={t} view={view} open={o} dock={0} level={lerp(0.82, 0.42, fall)} pulse={loop(T.opens + 0.35)} told={ramp(t, T.opens + 1.35, 0.35)} temp="28°" tempOn={pop(t, T.n28)} hotNow={fall < 0.5} says={pop(t, T.says)} chillGlow={ramp(t, T.says, 0.4)}
+      tags={<Tag p={[-0.75, 0.55, 0.6]} view={view} dx={-120} on={pop(t, T.doors + 0.1) * (1 - ramp(t, T.falls - 0.3, 0.3))} bg={COLD} line={COLD} ink="#fff" size={44}>դարպաս</Tag>} />;
   }
   const dock = ramp(t, T.mol - 0.1, T.docks - T.mol + 0.5);
   const o = ramp(t, T.mopen - 0.1, 0.6);
   const view = shotAt(t, [{ at: 0, c: [0, 0.4, 0], h: 3.6, yaw: -0.35, pitch: 0.5 }, { at: T.men.start, dur: 3.6, c: [0, 0.15, 0], h: 3.3, yaw: 0.25, pitch: 0.6 }, { at: T.mopen + 0.5, dur: 1.4, c: [0, 0.62, 0], h: 4.4, yaw: 0.05, pitch: 0.3 }]);
-  return <GateShot t={t} view={view} open={o} dock={Math.max(0.001, dock)} level={0.82} pulse={loop(T.mopen + 0.4)} told={ramp(t, T.same - 0.1, 0.35)} temp="նույնը" tempOn={pop(t, T.same)} hotNow says={pop(t, T.msays)} />;
+  return <GateShot t={t} view={view} open={o} dock={Math.max(0.001, dock)} level={0.82} pulse={loop(T.mopen + 0.4)} told={ramp(t, T.same - 0.1, 0.35)} temp="նույնը" tempOn={pop(t, T.same)} hotNow says={pop(t, T.msays)}
+      tags={<Tag p={[1.05, 2.42, 0.8]} view={view} dy={-46} on={pop(t, T.mol - 0.1) * (1 - ramp(t, T.mopen - 0.2, 0.3))} bg={MINT} line={MINT} ink="#fff" size={44}>մենթոլ</Tag>}>
+      {/* the leaf the molecules come from */}
+      {t < T.mopen + 0.2 ? <MintLeaf at={[1.55, 2.05, 0.8]} rot={[0.7, Math.PI - 0.25, 0.15 + 0.05 * Math.sin(t * 2)]} s={0.95 * ramp(t, T.men.start, 0.35) * (1 - ramp(t, T.mopen - 0.2, 0.35))} /> : null}
+    </GateShot>;
 };
 
 const Chili: React.FC<{ at: V3; rot?: V3; s?: number }> = ({ at, rot = [0, 0, 0], s = 1 }) => (
@@ -291,8 +298,8 @@ const Noses: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
           const br = (t * 0.6 + i * 0.13) % 1;
           return k <= 0.01 ? null : (
             <group key={i} position={[x, y, z]} scale={Math.max(0.01, k)}>
-              <MiniHead at={[0, 0.02 * Math.sin(t * 2.4 + i), 0]} r={0.23} hair={HAIRS[(i * 3) % 5]} mood={e > 0.5 ? "happy" : "ok"} tip={-0.12} look={0.12 * Math.sin(i * 2)} />
-              {e > 0.2 ? [0, 1, 2].map((q) => { const kk = (br + q / 3) % 1; return <Ball key={q} at={[0.03 * Math.sin(q * 3 + i), -0.02 - 0.05 * kk, 0.26 + 0.34 * kk]} r={0.05 * e * Math.sin(Math.PI * kk)} mat={clay("#9CD9FF", { opacity: 0.6, emissive: COLD, glow: 0.35 })} shadow={false} />; }) : null}
+              <MiniHead at={[0, 0.02 * Math.sin(t * 2.4 + i), 0]} r={0.23} hair={HAIRS[(i * 3) % 5]} nose color={NOT_EASIER.has(i) && t > T.n16 + 0.5 ? "#D3CCC6" : undefined} mood={e > 0.5 ? "happy" : "ok"} tip={-0.12} look={0.12 * Math.sin(i * 2)} />
+              {e > 0.2 ? [0, 1, 2, 3].map((q) => { const kk = (br + q / 4) % 1, sd = q % 2 ? 1 : -1; return <Ball key={q} at={[sd * 0.27 * (1 - kk) + sd * 0.015, 0.02 - 0.03 * kk + 0.05 * Math.sin(Math.PI * kk), 0.27 + 0.09 * Math.sin(Math.PI * kk)]} r={0.036 * e * Math.min(1, 3 * kk, 4 * (1 - kk))} mat={clay("#9CD9FF", { opacity: 0.6, emissive: COLD, glow: 0.35 })} shadow={false} />; }) : null}
             </group>
           );
         })}
@@ -300,27 +307,56 @@ const Noses: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
       </Studio>
       <Tag x={330} y={232} on={pop(t, T.n18)} size={54}>18 հոգի</Tag>
       <Tag x={735} y={232} on={pop(t, T.n16 - 0.1)} bg={COLD} line={COLD} ink="#fff" size={54}>{n}</Tag>
+      <Tag p={[-0.62, 1.55, -0.9]} view={view} dx={-95} on={pop(t, T.inNose)} size={40}>քիթ</Tag>
       <Tag p={[0, 1.87, -0.95]} view={view} on={pop(t, T.keep)} size={38} line="#E3203F">չփոխվեց</Tag>
     </>
   );
 };
 
-const Drink: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
-  const up = ramp(t, T.water.start + 0.5, 0.9);
-  const sip = ramp(t, T.sip - 0.1, 0.3);
-  const ch = ramp(t, T.sip + 0.5, 0.4);
-  const hand: V3 = [lerp(-0.36, -0.12, up), lerp(0.95, 1.38, up), lerp(0.3, 0.37, up)];
-  const view = shotAt(t, [{ at: 0, c: [0, 1.44, 0], h: 1.2, yaw: -0.35 }, { at: T.water.start, dur: 4, c: [0, 1.5, 0], h: 1.05, yaw: 0.1 }]);
+const Sniff: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
+  const up = ramp(t, T.nose.start - 0.1, 0.55);
+  const hand: V3 = [lerp(-0.3, -0.05, up), lerp(1.02, 1.29, up), lerp(0.32, 0.36, up)];
+  const view = shotAt(t, [{ at: 0, c: [0, 1.46, 0], h: 1.15, yaw: 0.35 }, { at: T.nose.start, dur: 2.2, c: [0, 1.5, 0], h: 0.92, yaw: 0.05 }]);
   return (
     <Studio view={view} at={[0, 1.3, 0]} area={1.7} fog={[6, 12]}>
-      <Toy look={{ top: "#8A6FC2", hair: "#2C2430", style: "bob" }} pose={{ arms: [{ to: hand, pole: [-1, -0.6, -0.1] }, ch > 0.1 ? { swing: 0.5, out: 0.6 + 0.05 * Math.sin(t * 30), bend: 1.4 } : { swing: 0.05, bend: 0.3 }], head: { pitch: -0.12 * sip, roll: ch * 0.02 * Math.sin(t * 40) }, face: { open: sip > 0.5 && ch < 0.5 ? 0.35 : ch * 0.8, eyes: ch > 0.5 ? 0.1 : 1, worry: ch, brow: ch, smile: 0.6, blush: 0.4 } }}>
-        <group position={[hand[0] + 0.03, hand[1] + 0.03, hand[2] + 0.06]} rotation={[0.75 * up * sip, 0, -0.12]}>
-          <Lathe at={[0, -0.09, 0]} name="tumbler" pts={[[0, 0], [0.05, 0.002], [0.056, 0.02], [0.066, 0.12], [0.072, 0.2], [0.068, 0.2], [0.06, 0.12], [0.05, 0.02], [0, 0.014]]} mat={clay("#E8F6FC", { opacity: 0.45, rough: 0.05, coat: 1, env: 1.4 })} />
-          <mesh position={[0, -0.018 - 0.02 * sip, 0]} material={clay("#7CC8F0", { opacity: 0.8, rough: 0.05, coat: 0.6 })}><cylinderGeometry args={[0.063, 0.052, 0.13 - 0.04 * sip, 32]} /></mesh>
+      <Toy look={{ top: "#5B8DEF", hair: "#6B3A2E", style: "short", logo: false }} pose={{ arms: [{ to: hand, pole: [-1, -0.6, -0.1] }, { swing: 0.05, bend: 0.3 }], head: { pitch: 0.06 - 0.12 * up * Math.max(0, Math.sin((t - T.nose.start) * 3)) }, face: { eyes: up > 0.8 ? 0.12 : 1, smile: 0.9, brow: 0.6 * up } }}>
+        <group position={[hand[0] + 0.03, hand[1] + 0.02, hand[2] + 0.06]}>
+          <Lathe at={[0, -0.06, 0]} name="balm" pts={[[0, 0], [0.062, 0.002], [0.07, 0.015], [0.07, 0.075], [0.06, 0.085], [0.05, 0.08], [0, 0.076]]} mat={gloss(MINT)} />
+          <MintLeaf at={[-0.05, 0.045, 0.03]} rot={[0.9, 0.2, 0.2]} s={0.13} />
         </group>
-        {ch > 0.05 ? <group position={[0, 1.2, 0.1]}><Swarm shadow={false} mat={clay("#FFFFFF", { emissive: "#E6F5FF", glow: 0.5 })} pts={snow(40, "d", [1.2, 0.9, 0.7], t).map((q) => ({ ...q, r: q.r * ch }))} /></group> : null}
+        <Swarm shadow={false} max={16} mat={clay("#A9E8C4", { opacity: 0.75, emissive: MINT, glow: 0.35 })} pts={Array.from({ length: 16 }, (_, i) => {
+          const k = (t * 0.8 + i / 16) % 1, sd = i % 2 ? 1 : -1;
+          return { p: [lerp(hand[0] + 0.03, sd * 0.015, k) + 0.045 * sd * Math.sin(Math.PI * k), lerp(hand[1] + 0.05, 1.475, k), lerp(hand[2] + 0.07, 0.235, k) + 0.05 * Math.sin(Math.PI * k)] as V3, r: 0.017 * up * Math.min(1, 4 * k, 5 * (1 - k)) };
+        })} />
       </Toy>
     </Studio>
+  );
+};
+
+const Drink: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
+  // first the leaf, then the same water as always
+  const put = ramp(t, T.water.start - 0.05, 0.5);
+  const gone = ramp(t, T.after + 0.05, 0.25);
+  const up = ramp(t, T.sip - 0.5, 0.5);
+  const sip = ramp(t, T.sip + 0.05, 0.25);
+  const ch = ramp(t, T.sip + 0.65, 0.35);
+  const leaf: V3 = [lerp(lerp(-0.4, -0.15, put), -0.34, gone), lerp(lerp(1.12, 1.41, put), 1.0, gone), lerp(0.36, 0.34, put)];
+  const hand: V3 = [lerp(0.36, 0.12, up), lerp(1.0, 1.38, up), lerp(0.32, 0.37, up)];
+  const view = shotAt(t, [{ at: 0, c: [0, 1.46, 0], h: 1.2, yaw: -0.25 }, { at: T.water.start, dur: 4, c: [0, 1.5, 0], h: 1.08, yaw: 0.1 }]);
+  return (
+    <>
+      <Studio view={view} at={[0, 1.3, 0]} area={1.7} fog={[6, 12]}>
+        <Toy look={{ top: "#8A6FC2", hair: "#2C2430", style: "bob" }} pose={{ arms: [ch > 0.1 ? { swing: 0.5, out: 0.6 + 0.05 * Math.sin(t * 30), bend: 1.4 } : { to: leaf, pole: [-1, -0.7, -0.1] }, { to: hand, pole: [1, -0.6, -0.1] }], head: { pitch: -0.12 * sip * (1 - ch), roll: ch * 0.02 * Math.sin(t * 40) }, face: { open: ch > 0.4 ? 0.8 : Math.max(during(t, T.water.start + 0.2, T.after + 0.2, 0.15) * 0.8, sip * 0.35), eyes: ch > 0.5 ? 0.1 : 1, worry: ch, brow: ch, smile: 0.6, blush: 0.4 } }}>
+          {gone < 0.95 ? <MintLeaf at={[leaf[0], leaf[1] + 0.03, leaf[2] + 0.02]} rot={[0.4, -0.3, 0.35]} s={0.3 * (1 - gone)} /> : null}
+          <group position={[hand[0] - 0.03, hand[1] + 0.03, hand[2] + 0.06]} rotation={[0.75 * up * sip * (1 - 0.8 * ch), 0, 0.12]}>
+            <Lathe at={[0, -0.09, 0]} name="tumbler" pts={[[0, 0], [0.05, 0.002], [0.056, 0.02], [0.066, 0.12], [0.072, 0.2], [0.068, 0.2], [0.06, 0.12], [0.05, 0.02], [0, 0.014]]} mat={clay("#E8F6FC", { opacity: 0.45, rough: 0.05, coat: 1, env: 1.4 })} />
+            <mesh position={[0, -0.018 - 0.02 * sip, 0]} material={clay("#7CC8F0", { opacity: 0.8, rough: 0.05, coat: 0.6 })}><cylinderGeometry args={[0.063, 0.052, 0.13 - 0.04 * sip, 32]} /></mesh>
+          </group>
+          {ch > 0.05 ? <group position={[0, 1.2, 0.1]}><Swarm shadow={false} mat={clay("#FFFFFF", { emissive: "#BFE4FF", glow: 0.7 })} pts={snow(40, "d", [1.2, 0.9, 0.7], t).map((q) => ({ ...q, r: q.r * 1.3 * ch }))} /></group> : null}
+        </Toy>
+      </Studio>
+      <Tag x={540} y={236} on={pop(t, T.sip - 0.3)} bg={COLD} line={COLD} ink="#fff" size={50}>ջուրը նույնն է</Tag>
+    </>
   );
 };
 
@@ -332,11 +368,13 @@ const Sport: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   const ped = (s: number): V3 => [s * 0.12, HUB[1] + R * Math.cos(w + (s > 0 ? Math.PI : 0)), HUB[2] + R * Math.sin(w + (s > 0 ? Math.PI : 0))];
   const cool = ramp(t, T.rinse, 0.6);
   const heat = lerp(0.35, 0.92, ramp(t, T.sport.start + 1, T.heats - T.sport.start));
-  const view = shotAt(t, [{ at: 0, c: [0.1, 1.0, 0.15], h: 2.35, yaw: 0.85, pitch: 0.1 }, { at: T.sport.start, dur: 7, c: [0.1, 1.05, 0.15], h: 2.15, yaw: 0.5 }, { at: T.heats - 0.8, dur: 2, c: [0.15, 1.12, 0.15], h: 1.95, yaw: 0.62 }]);
+  const view = shotAt(t, [{ at: 0, c: [0.1, 1.0, 0.15], h: 2.35, yaw: 0.85, pitch: 0.1 }, { at: T.sport.start, dur: 7, c: [0.1, 1.05, 0.15], h: 2.15, yaw: 0.5 }, { at: T.body - 0.4, dur: 1.6, c: [0.36, 1.05, 0.15], h: 2.15, yaw: 0.6 }]);
+  const cup = ramp(t, T.rinse - 0.5, 0.5) * (1 - ramp(t, T.rinse + 1.6, 0.5));
+  const both = ramp(t, T.body - 0.2, 0.5);
   const pose: ToyPose = {
     hip: 0.13, lean: 0.42, feet: [{ p: [ped(-1)[0], ped(-1)[1] - 0.02, ped(-1)[2]], pitch: 0.15 * Math.sin(w) }, { p: [ped(1)[0], ped(1)[1] - 0.02, ped(1)[2]], pitch: -0.15 * Math.sin(w) }],
-    arms: [{ to: [-0.16, 1.2, 0.56], pole: [-1, -0.5, -0.4] }, { to: [0.16, 1.2, 0.56], pole: [1, -0.5, -0.4] }], side: 0.03 * Math.sin(w), head: { pitch: -0.3 },
-    face: { open: 0.35, sweat: t * 0.9, smile: 0.8, eyes: 1, blush: 0.9, brow: 0.3 },
+    arms: [{ to: [lerp(-0.16, -0.1, cup), lerp(1.2, 1.5, cup), lerp(0.56, 0.68, cup)], pole: [-1, -0.5, -0.4] }, { to: [0.16, 1.2, 0.56], pole: [1, -0.5, -0.4] }], side: 0.03 * Math.sin(w), head: { pitch: -0.3 },
+    face: { open: cup > 0.5 ? 0.6 : 0.35, sweat: t * 0.9, smile: 0.8, eyes: 1, blush: 0.9, brow: 0.3 },
   };
   const frame = gloss("#3B3642"), acc = gloss("#F2A541");
   return (
@@ -344,10 +382,16 @@ const Sport: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
       <Studio view={view} at={[0, 0.9, 0.1]} area={2.2} fog={[8, 16]} keyColor="#ffe2b8" light={3.1}>
         <Toy look={{ top: "#F2A541", sleeve: "#F7CBA6", hair: "#4A3428", style: "short", legs: "#2E3A5C" }} pose={pose} onHead={cool > 0.02 ? (
           <>
-            <Ball at={[0, -0.09, 0.17]} r={[0.12, 0.085, 0.07]} mat={clay("#7CCBFF", { opacity: Math.round(cool * (5 + 2 * Math.sin(t * 4))) / 20, emissive: COLD, glow: 0.8 })} shadow={false} />
-            <Swarm shadow={false} max={12} mat={clay("#FFFFFF", { emissive: ICE, glow: 0.7 })} pts={Array.from({ length: 12 }, (_, i) => { const k = (t * 0.6 + i / 12) % 1; return { p: [0.12 * Math.sin(i * 2.4), -0.08 + 0.08 * Math.cos(i * 1.7), 0.2 + 0.34 * k] as V3, r: 0.018 * cool * (1 - k) }; })} />
+            <Swarm shadow={false} max={12} mat={clay("#6FC3FF", { opacity: 0.85, emissive: COLD, glow: 0.6 })} pts={Array.from({ length: 12 }, (_, i) => { const k = (t * 0.6 + i / 12) % 1; return { p: [0.05 * Math.sin(i * 2.4) * (1 + 1.6 * k), -0.09 + 0.05 * Math.cos(i * 1.7) * (1 + k), 0.25 + 0.34 * k] as V3, r: 0.021 * cool * Math.min(1, 5 * k) * (1 - k) }; })} />
           </>
-        ) : undefined} />
+        ) : undefined}>
+          {cup > 0.02 ? (
+            <group position={[lerp(-0.16, -0.08, cup), lerp(1.2, 1.55, cup), lerp(0.62, 0.72, cup)]} rotation={[-0.5 * cup, 0, 0]} scale={cup}>
+              <Lathe at={[0, -0.06, 0]} name="cup" pts={[[0, 0], [0.04, 0.002], [0.045, 0.02], [0.056, 0.12], [0.051, 0.12], [0.04, 0.02], [0, 0.014]]} mat={gloss(MINT)} />
+              <MintLeaf at={[0.02, 0.06, 0]} rot={[0, 0.4, 0.8]} s={0.12} />
+            </group>
+          ) : null}
+        </Toy>
         {/* the bike */}
         <Seg a={[0, 0.07, -0.42]} b={[0, 0.07, 0.72]} r={0.045} mat={frame} />
         {[-0.42, 0.72].map((z) => <Seg key={z} a={[-0.26, 0.05, z]} b={[0.26, 0.05, z]} r={0.045} mat={frame} />)}
@@ -365,13 +409,17 @@ const Sport: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
           </group>
         ))}
         <Thermo at={[0.72, 0.35, 0.5]} level={heat} h={1.45} />
+        {both > 0.02 ? <group position={[1.2, 0.35 - 1.8 * (1 - both), 0.18]}><Thermo at={[0, 0, 0]} level={heat} h={1.45} /></group> : null}
         {/* the hot sun behind */}
         <Ball at={[-1.05, 2.0, -0.9]} r={0.3} mat={clay("#FFC23B", { emissive: "#FF9D1F", glow: 0.75 })} shadow={false} />
         {Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2 + t * 0.3; return <Seg key={i} a={[-1.05 + 0.39 * Math.cos(a), 2.0 + 0.39 * Math.sin(a), -0.9]} b={[-1.05 + 0.5 * Math.cos(a), 2.0 + 0.5 * Math.sin(a), -0.9]} r={0.03} mat={clay("#FFC23B", { emissive: "#FF9D1F", glow: 0.7 })} shadow={false} />; })}
       </Studio>
-      <Tag p={[-0.62, 2.0, -0.9]} view={view} dx={90} on={pop(t, T.deg) * (1 - ramp(t, T.heats - 0.4, 0.3))} bg="#FFC23B" size={50}>34°</Tag>
-      <Tag x={400} y={236} on={pop(t, T.longer - 0.6) * (1 - ramp(t, T.heats - 0.6, 0.3))} bg={COLD} line={COLD} ink="#fff" size={54}>9-ից 8-ը</Tag>
-      <Tag p={[0.72, 1.9, 0.5]} view={view} on={pop(t, T.heats)} bg="#E3203F" line="#E3203F" ink="#fff" size={42}>մարմին</Tag>
+      <Tag p={[-0.62, 2.0, -0.9]} view={view} dx={90} on={pop(t, T.deg) * (1 - ramp(t, T.body - 0.5, 0.3))} bg="#FFC23B" size={50}>34°</Tag>
+      <Tag x={400} y={236} on={pop(t, T.longer - 0.6) * (1 - ramp(t, T.body - 0.4, 0.3))} bg={COLD} line={COLD} ink="#fff" size={54}>9-ից 8-ը</Tag>
+      <Tag p={[0.96, 1.92, 0.34]} view={view} on={pop(t, T.body)} bg="#E3203F" line="#E3203F" ink="#fff" size={42}>մարմին</Tag>
+      <Tag p={[0.72, 0.35, 0.5]} view={view} dy={36} dx={-30} on={pop(t, T.body + 0.3)} size={30}>մենթոլով</Tag>
+      <Tag p={[1.2, 0.35, 0.18]} view={view} dy={52} dx={22} on={pop(t, T.body + 0.45)} size={30}>առանց</Tag>
+      <Tag x={540} y={236} on={pop(t, T.feel)} bg={COLD} line={COLD} ink="#fff" size={46}>զովը՝ միայն զգացողություն</Tag>
     </>
   );
 };
@@ -406,24 +454,37 @@ const Button: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   );
 };
 
+const MWIRE: V3[] = [[0.44, -0.62, 0.33], [0.26, -0.74, 0.35], [0.02, -0.66, 0.37], [-0.14, -0.3, 0.38], [-0.2, 0.05, 0.38], [-0.14, 0.26, 0.4]];
+const PushIn: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
+  const t0 = T.gate.start - 0.05;
+  const view = shotAt(t, [{ at: 0, c: [0.05, -0.12, 0.1], h: 2.6, yaw: 0.1 }, { at: t0 + 0.25, dur: 1.15, c: [0.42, -0.6, 0.3], h: 0.42, yaw: -0.1 }]);
+  return (
+    <>
+      <Studio view={view} at={[0, 0, 0]} area={2.2} floor={false} keyDir={[-2.4, 3.6, 5.2]} light={2.3}>
+        <HeadSection brainFace={{ eyes: 1, smile: 0.5, look: [0.6, -0.8] }}>
+          <Nerve name="mint-in" pts={MWIRE} pulse={-1} r={0.022} />
+          <Ball at={MWIRE[0]} r={0.05} mat={gloss(COLD, { emissive: COLD, glow: 0.4 })} />
+        </HeadSection>
+      </Studio>
+      <Tag p={[0.0, -0.66, 0.4]} view={view} dx={-150} dy={40} on={pop(t, t0 + 0.12) * (1 - ramp(t, t0 + 0.6, 0.25))} bg="#FFD43B" size={42}>նյարդ</Tag>
+    </>
+  );
+};
+
 const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const t = useT();
   const T = times(S);
   const end = S.beats[S.beats.length - 1].words.slice(-1)[0].end + 0.6;
-  const cuts = [T.gate.start - 0.05, T.men.start - 0.05, T.chili.start - 0.05, T.nose.start - 0.05, T.water.start - 0.05, T.ajar - 0.65, T.sport.start - 0.05, T.close.start - 0.05, end + 0.25];
-  const dip = Math.max(...cuts.map((c) => 1 - Math.min(1, Math.abs(t - c) / 0.16)));
-  const shot = cuts.filter((c) => t >= c).length;
+  // [from, picture]
+  const plan: [number, React.FC<{ t: number; T: Tm }>][] = [[-1, Hook], [T.gate.start - 0.05, PushIn], [T.doors - 0.35, GateBeats], [T.men.start - 0.05, GateBeats], [T.chili.start - 0.05, TwoGates], [T.nose.start - 0.05, Sniff], [T.n18 - 0.45, Noses],
+    [T.water.start - 0.05, Drink], [T.ajar - 0.65, GateBeats], [T.sport.start - 0.05, Sport], [T.close.start - 0.05, Button], [end + 0.25, Hook]];
+  const dip = Math.max(...plan.slice(1).map(([c]) => 1 - Math.min(1, Math.abs(t - c) / 0.16)));
+  const shot = plan.filter(([c]) => t >= c).length - 1;
+  const Sh = plan[shot][1];
   const first = (on: number) => <Title text="Անանուխը|սառը չէ" on={on} size={84} />;
   return (
     <>
-      {shot === 0 ? <Hook t={t} T={T} /> : null}
-      {shot === 1 || shot === 2 || shot === 6 ? <GateBeats t={t} T={T} /> : null}
-      {shot === 3 ? <TwoGates t={t} T={T} /> : null}
-      {shot === 4 ? <Noses t={t} T={T} /> : null}
-      {shot === 5 ? <Drink t={t} T={T} /> : null}
-      {shot === 7 ? <Sport t={t} T={T} /> : null}
-      {shot === 8 ? <Button t={t} T={T} /> : null}
-      {shot === 9 ? <Hook t={Math.min(0.3, t - end - 0.25)} T={T} /> : null}
+      <Sh t={shot === plan.length - 1 ? Math.min(0.3, t - end - 0.25) : t} T={T} />
       <div style={{ position: "absolute", inset: 0, background: "#FFF7EE", opacity: clamp01(dip) }} />
       {t < T.gate.start ? first(1 - ramp(t, T.gate.start - 0.35, 0.3)) : null}
       {t > T.press - 0.2 ? <Title text="Տերևը սեղմում է|ցրտի կոճակը" on={ramp(t, T.press - 0.2, 0.4) * (1 - ramp(t, end, 0.25))} size={72} /> : null}
@@ -435,7 +496,7 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
 const cues = (S: Timeline): Cue[] => {
   const T = times(S);
   return [
-    { t: 1.6, name: "pop" }, { t: T.cold, name: "pluck1" }, { t: T.gate.start - 0.35, name: "whoosh" }, { t: T.opens, name: "thud" }, { t: T.says, name: "ding" }, { t: T.docks + 0.2, name: "click" }, { t: T.mopen + 0.1, name: "thud" },
+    { t: 1.6, name: "pop" }, { t: T.cold, name: "pluck1" }, { t: T.gate.start - 0.35, name: "whoosh" }, { t: T.opens, name: "thud" }, { t: T.says + 0.45, name: "ding" }, { t: T.docks + 0.2, name: "click" }, { t: T.mopen + 0.1, name: "thud" },
     { t: T.hot, name: "pluck1" }, { t: T.icy, name: "pluck2" }, { t: T.nob + 0.3, name: "ding" }, { t: T.n16 + 0.5, name: "pluck3" }, { t: T.little, name: "thud" }, { t: T.sport.start - 0.35, name: "whoosh" }, { t: T.heats, name: "pluck1" }, { t: T.press + 0.28, name: "chime" },
   ];
 };

@@ -119,7 +119,7 @@ export const Puff: React.FC<{ name: string; pts: [number, number][]; at?: V3; de
   return <mesh position={at} geometry={g} material={mat} castShadow={shadow} receiveShadow />;
 };
 // a small simple head for crowds (6 meshes)
-export const MiniHead: React.FC<{ at: V3; r?: number; color?: string; hair?: string; mood?: "ok" | "ouch" | "happy"; glow?: number; look?: number; tip?: number }> = ({ at, r = 0.2, color = PAPER.skin, hair = "#4A3428", mood = "ok", glow = 0, look = 0, tip = 0 }) => {
+export const MiniHead: React.FC<{ at: V3; r?: number; color?: string; hair?: string; mood?: "ok" | "ouch" | "happy"; glow?: number; look?: number; tip?: number; nose?: boolean }> = ({ at, nose, r = 0.2, color = PAPER.skin, hair = "#4A3428", mood = "ok", glow = 0, look = 0, tip = 0 }) => {
   const g = Math.round(glow * 10) / 10;
   const ink = gloss("#2B2530");
   return (
@@ -127,6 +127,7 @@ export const MiniHead: React.FC<{ at: V3; r?: number; color?: string; hair?: str
       <Ball at={[0, 0, 0]} r={[1, 1.04, 0.96]} mat={clay(color, { rough: 0.55, emissive: g > 0 ? "#E3203F" : "#000000", glow: g * 0.7 })} />
       <mesh geometry={once("mcap", () => new THREE.SphereGeometry(1.07, 28, 16, 0, Math.PI * 2, 0, 1.35))} material={clay(hair, { rough: 0.8 })} rotation={[-0.72, 0, 0]} castShadow />
       {[-1, 1].map((s) => mood === "ouch" ? <Seg key={s} a={[s * 0.24, 0.1, 0.93]} b={[s * 0.5, 0.16, 0.84]} r={0.045} mat={ink} shadow={false} /> : <Ball key={s} at={[s * 0.35, 0.12, 0.88]} r={[0.1, 0.14, 0.06]} mat={ink} shadow={false} />)}
+      {nose ? <Ball at={[0, -0.08, 0.98]} r={[0.13, 0.15, 0.14]} mat={clay(color, { rough: 0.5 })} shadow={false} /> : null}
       {mood === "ok" ? <Seg a={[-0.16, -0.36, 0.88]} b={[0.16, -0.36, 0.88]} r={0.035} mat={ink} shadow={false} /> : <mesh position={[0, -0.38, 0.86]} rotation={[0.35, 0, 0]} scale={5} geometry={mouthGeo(mood === "happy" ? 1 : -1)} material={ink} />}
     </group>
   );

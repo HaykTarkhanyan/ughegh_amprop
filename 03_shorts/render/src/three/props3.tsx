@@ -117,7 +117,8 @@ export const escPath = (s: number): [number, number] => { // a step's front edge
   const y = Math.max(0, s - ESC.flat) * (ESC.rise / ESC.depth);
   return [s, Math.min(y, (ESC.n - 3) * ESC.rise)];
 };
-export const Escalator: React.FC<{ run?: number; glow?: boolean; n?: number }> = ({ run = 0, n = ESC.n }) => {
+// bare: only the steps and the plate, no glass, rails or skirts
+export const Escalator: React.FC<{ run?: number; glow?: boolean; n?: number; bare?: boolean }> = ({ run = 0, n = ESC.n, bare }) => {
   const st = metal("#A9B0BA", { rough: 0.42, metal: 0.55 });
   const groove = metal("#7E8590", { rough: 0.5 });
   const edge = clay("#F2C230", { rough: 0.6 });
@@ -133,7 +134,7 @@ export const Escalator: React.FC<{ run?: number; glow?: boolean; n?: number }> =
         return (
           <group key={i} position={[x + ESC.depth / 2, y, 0]}>
             <RBox at={[0, -0.13, 0]} size={[ESC.depth - 0.006, 0.26, ESC.width]} r={0.012} mat={st} />
-            {Array.from({ length: 13 }, (_, k) => <RBox key={k} at={[0, 0.001, (k - 6) * 0.062]} size={[ESC.depth - 0.03, 0.008, 0.03]} r={0.003} mat={groove} shadow={false} />)}
+            <mesh geometry={grooves()} material={groove} receiveShadow />
             <RBox at={[-ESC.depth / 2 + 0.014, 0.002, 0]} size={[0.022, 0.012, ESC.width]} r={0.004} mat={edge} shadow={false} />
           </group>
         );
@@ -141,7 +142,7 @@ export const Escalator: React.FC<{ run?: number; glow?: boolean; n?: number }> =
       {/* landing plate with the comb */}
       <RBox at={[-0.62, -0.055, 0]} size={[1.24, 0.11, 1.3]} r={0.015} mat={metal("#8E959F", { rough: 0.5 })} />
       <RBox at={[-0.03, 0.004, 0]} size={[0.07, 0.014, ESC.width]} r={0.004} mat={edge} />
-      {[-1, 1].map((s) => (
+      {bare ? null : [-1, 1].map((s) => (
         <group key={s} position={[0, 0, s * (ESC.width / 2 + 0.09)]}>
           <mesh material={clay("#BFE3EA", { opacity: s > 0 ? 0.12 : 0.34, rough: 0.08, env: 1.2, side: THREE.DoubleSide })} position={[0, 0, 0]} geometry={glassPanel(L)} />
           <Tube name={`esc-rail${n}`} pts={rail} r={0.042} mat={clay("#26232B", { rough: 0.35, coat: 0.4 })} />
@@ -153,6 +154,25 @@ export const Escalator: React.FC<{ run?: number; glow?: boolean; n?: number }> =
   );
 };
 const shapes = new Map<string, THREE.BufferGeometry>();
+// the 13 ribs of a step as one plain shape: as rounded boxes of their own they took most of the time of a frame with three escalators
+const grooves = () => {
+  if (!shapes.has("grooves")) {
+    const pos: number[] = [], nor: number[] = [], idx: number[] = [];
+    for (let k = 0; k < 13; k++) {
+      const b = new THREE.BoxGeometry(ESC.depth - 0.03, 0.008, 0.03).translate(0, 0.001, (k - 6) * 0.062);
+      const n0 = pos.length / 3;
+      pos.push(...Array.from(b.attributes.position.array));
+      nor.push(...Array.from(b.attributes.normal.array));
+      idx.push(...Array.from((b.index as THREE.BufferAttribute).array).map((i) => i + n0));
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+    g.setIndex(idx);
+    shapes.set("grooves", g);
+  }
+  return shapes.get("grooves") as THREE.BufferGeometry;
+};
 const extrude = (key: string, pts: [number, number][], depth: number) => {
   if (!shapes.has(key)) {
     const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))), { depth, bevelEnabled: false });
