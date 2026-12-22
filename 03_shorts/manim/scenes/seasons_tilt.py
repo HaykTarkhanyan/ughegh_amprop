@@ -25,6 +25,7 @@ from manim import *  # noqa: F403  (manim first: paper's colour names must win o
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from paper import *  # noqa: E402,F403
 from characters import POSES, Person  # noqa: E402
+from brain_kit import src_pill  # noqa: E402
 
 ASSETS = SHORTS / "seasons_tilt" / "assets"
 SEED = 509
@@ -62,7 +63,7 @@ def ic(code: str, h: float) -> VMobject:
 
 
 def label_src(text: str, y: float = SRC_Y) -> VGroup:
-    return label(text, size=26, color=DIM, weight=650).move_to(P(540, y))
+    return src_pill(text, y=y)  # the source as a card, not grey text (Aik on several Shorts; 2026-12-22)
 
 
 def pill(text: str, fill: str, ink: str = INK, size: float = 30, weight: int = 750, line: str | None = None) -> VGroup:
@@ -302,6 +303,9 @@ def sun_xy(h_deg: float) -> tuple:
 
 class SeasonsTilt(ShortScene):
     SHORT = "seasons_tilt"
+    ALL_MANIM = True  # captions, end card and sound drawn here, no Remotion step (overlay.py, DECISIONS #64, #65)
+    HOUSE_LAYOUT = True  # captions from y 1270 (layout.py); the picture keeps its own layout, seen through SHRINK
+    SHRINK = 1.12  # the camera's resting frame: everything 11% smaller, further from the platforms' buttons
 
     # ---------------------------------------------------------------- space: the slanted orbit
     def make_space(self) -> dict:
@@ -447,7 +451,7 @@ class SeasonsTilt(ShortScene):
         jul_xy = (sun_x - APH * k, 660)
         top = Ellipse(width=px(2 * R), height=px(2 * R * np.sqrt(1 - 0.0167 ** 2)), stroke_color=INK,
                       stroke_width=sw(4)).move_to(P(cxo, 660))
-        src = label_src("NASA, Earth Fact Sheet")
+        src = label_src("NASA, Earth Fact Sheet", 215)
         self.play_at(T.start("distance") + 0.03, cam.animate(rate_func=rate_functions.ease_in_out_sine).restore(),
                      FadeOut(VGroup(a["vign"], a["person"], a["bub"], a["idea"], a["no"], a["pin"], a["yer"], a["ring"],
                                     h["q_jul"], h["q_jan"], h["umb"], h["snow"], h["tag"], a["src"])),
@@ -663,7 +667,7 @@ class SeasonsTilt(ShortScene):
         self.remove(*[m for m in t.values() if isinstance(m, Mobject)])
         g = self.make_ground()
         self.g = g
-        src = label_src("հաշվարկ՝ Երևան, հունիսի 21 և դեկտեմբերի 21, արեգակնային կեսօր")
+        src = label_src("հաշվարկ՝ Երևանի համար")
         sun = sun_m(46, rays=False).move_to(P(*sun_xy(0)))
         cam.restore()
         g["person"].alpha = 0.0
@@ -792,7 +796,7 @@ class SeasonsTilt(ShortScene):
         T = self.T
         g, y, s = self.g, self.yv, self.sp
         cam = self.camera.frame
-        src = label_src("հաշվարկ՝ 2026, հունիսի 21՝ 15 ժ 02 ր, դեկտեմբերի 21՝ 9 ժ 18 ր")
+        src = label_src("հաշվարկ՝ Երևան, 2026")
         paths_note = label("Արևի ուղիները՝ սխեմատիկ", 24, color=DIM, weight=650).move_to(P(540, 392))
         self.play_at(T.start("daylight") + 0.03, cam.animate(rate_func=rate_functions.ease_in_out_sine).restore(),
                      FadeOut(VGroup(*s.values(), y["src"], y["sun"], y["ghost"])), FadeIn(src), run_time=0.8)
@@ -954,4 +958,6 @@ class SeasonsTilt(ShortScene):
     BEATS = ["hook", "answer", "distance", "australia", "tilt", "yerevan", "spread", "daylight", "doubt", "takeaway"]
 
     def construct(self):
+        # every camera move in this scene is relative to this frame (scale, save_state, restore)
+        self.camera.frame.set(width=config.frame_width * self.SHRINK).move_to(P(540, 1023))
         self.run_beats(self.BEATS)

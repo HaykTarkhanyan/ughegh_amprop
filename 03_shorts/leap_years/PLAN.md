@@ -1,74 +1,47 @@
-# Short: Leap years and the 10 skipped dates - script and plan
+# Short: Why Christmas is on 6 January here and on 19 January in Jerusalem (leap years) - script and plan
 
-Revised for Hayk's review, 2026-11-28. Why-is-it-so strand. Script source: `beats.hy.json`.
-One idea: calendar drift and its repair. One extension: Armenian Apostolic feast calendars.
-No voice or animation generated.
+Rewritten on 2026-12-22 (topic C5; Aik: "do those 3 pls"), for posting around 6 January, or again before 19 January. The
+version of 28 November opened with 4 -> 15 October 1582 and came to the two Christmas dates only at the end, with
+pauses of 3 to 4 seconds; it is in git (commit 5de6cec and earlier). Script source: `beats.hy.json`. Drawn in Manim
+(all-Manim, shared layout). Strand: "why is it so".
 
 ## The idea in one paragraph
 
-Thursday October 4 turns into Friday October 15 in the first Gregorian-adopting jurisdictions. The opening
-makes that concrete puzzle visible at once; one continuous-day ribbon settles the date/time distinction without
-a second spoken recap. The missing cause now has scale: Julian excess is about 11 minutes per year, roughly one
-day in 128 years. The reform's ten-day adjustment has its own Nicaea reference, rather than being presented as an
-exact multiplication of a modern rounded rate. The leap-year rule and a viewer choice between 1900 and 2000 show
-the ongoing repair. The single doubt asks whether the new rule is perfect, ending with its much slower approximate
-26-second annual excess. The local extension retains the Church's 1923 adoption, Jerusalem's exception and the
-present January 6/19 correspondence for Nativity and Theophany.
+The same church celebrates the same feast on 6 January in Armenia and on 19 January in Jerusalem. The gap of 13 days
+comes from 11 minutes a year: the old calendar's year was that much too long, one day in 128 years, and by 1582 it had
+slipped about 10 days, so the reform skipped 10 dates and changed the leap-year rule. The old calendar kept its
+leap days in 1700, 1800 and 1900: three more days, 10 + 3 = 13. The Armenian Church changed over in 1923, the
+Jerusalem patriarchate did not. In 2100 the gap grows again, and from 2101 the date there would be 20 January.
 
 ## The script (Armenian)
 
 <!-- script:start -->
 
-9 beats, 1,374 characters (1,510 with numbers spelled out): ~99 s of speech, ~1:52 with pauses and the end tail, 10 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+8 beats, 1,370 characters (1,626 with numbers spelled out): ~103 s of speech, ~1:45 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Հոկտեմբերի 4-ից հետո՝ 15-ը։ Հինգշաբթիից հետո սովորական ուրբաթ էր։ Օրացույցից 10 ամսաթիվ էր անհետացել։
+**1. hook.** Հայաստանում Սուրբ Ծնունդը նշում ենք հունվարի 6-ին, իսկ Երուսաղեմի հայերը՝ հունվարի 19-ին։ Նույն եկեղեցին է, նույն տոնը, բայց արանքում 13 օր կա։ Մեղավորը տարեկան 11 րոպեն է։
 
-**2. calendar_jump.** Նոր տոմարին անցած երկրներում հոկտեմբերի 4-ի հաջորդ օրը գրեցին 15։ Հետևի՛ր ներքևի շարքին՝ շաբաթվա օրերն իրար են հաջորդում։ Փոխվել են ամսաթվերը, ժամացույցը շարունակում է գնալ։ *[pause 4 s]*
+**2. drift.** Հին՝ հուլյան օրացույցում տարին միջինում 365 օր ու 6 ժամ էր։ Իրականում այն մոտ 11 րոպեով կարճ է։ Մանրուք է, բայց 128 տարում մի ամբողջ օր է հավաքվում։ 16-րդ դարում օրացույցն արդեն մոտ 10 օր շեղվել էր եղանակներից։
 
-**3. drift.** Ինչո՞ւ այդպես արեցին։ Հուլյան օրացույցի տարին եղանակների շրջանից տարեկան մոտ 11 րոպե երկար էր։ Մեկ տարում քիչ է թվում։ Բայց մոտ 128 տարում մի ամբողջ օր է կուտակվում։ Ուղղման պահին վերացնում էին մոտ 10 օրվա շեղում։
+**3. jump.** 1582-ին Հռոմի պապ Գրիգոր 13-րդը որոշեց դա շտկել։ Հոկտեմբերի 4-ին մարդիկ քնեցին, իսկ առավոտյան հոկտեմբերի 15-ն էր։ Նոր օրացույցն ընդունած երկրներում 10 ամսաթիվ ուղղակի բաց թողեցին։ Շաբաթվա օրերը չխառնվեցին. հինգշաբթիից հետո ուրբաթ էր։
 
-**4. new_rule.** Մի անգամ ամսաթվերը փոխելը բավարար չէր։ Նոր՝ գրիգորյան օրացույցը փոխեց նաև նահանջ տարվա կանոնը։ 4-ի բաժանվող տարին սովորաբար նահանջ է։ Բայց 100-ի բաժանվող տարին նահանջ է միայն այն դեպքում, երբ բաժանվում է նաև 400-ի։
+**4. rule.** Որ նորից չշեղվի, փոխեցին նաև նահանջ տարվա կանոնը։ Առաջ ամեն չորրորդ տարին նահանջ էր։ Հիմա 1700-ը, 1800-ն ու 1900-ը նահանջ չեն, իսկ 2000-ը նահանջ է. հարյուրով վերջացող տարին պետք է բաժանվի նաև 400-ի։
 
-**5. centuries.** Փորձի՛ր այս երկուսը՝ 1900-ը և 2000-ը։ Ո՞րն է նահանջ։ *[pause 3 s]*
+**5. thirteen.** Իսկ հին օրացույցն այդ երեք տարում էլ մեկական օր ավելացրեց։ 10-ին գումարած 3՝ 13։ Ահա և մեր 13 օրը։
 
-**6. doubt.** 1900-ը՝ ոչ, 2000-ը՝ այո։ Ուրեմն օրացույցն արդեն կատարյա՞լ է։ Դեռ տարեկան մոտ 26 վայրկյանի տարբերություն կա։ Նախկին մոտ 11 րոպեի համեմատ շեղումը շատ ավելի դանդաղ է կուտակվում։
+**6. jerusalem.** Հայ առաքելական եկեղեցին նոր օրացույցին անցավ 1923-ին, իսկ Երուսաղեմի հայոց պատրիարքությունը մնաց հնին։ Այնտեղ էլ Ծնունդը հունվարի 6-ին է։ Պարզապես այդ օրը մեր օրացույցն արդեն 19-ն է ցույց տալիս։
 
-**7. armenian_calendar.** Նույն տարբերությունն այսօր էլ մեր տոների մեջ է երևում։ Հայ առաքելական եկեղեցին նոր տոմարն ընդունել է 1923-ին, իսկ Երուսաղեմի Հայոց պատրիարքությունը պահել է հուլյան օրացույցը։
+**7. future.** Նոր օրացույցն էլ կատարյալ չէ, բայց շեղվում է տարեկան ընդամենը մոտ 26 վայրկյան։ Իսկ հինը 2100-ին մի օր էլ կշեղվի։ Եթե ոչինչ չփոխվի, 2101-ից Երուսաղեմի հայերը Ծնունդը կնշեն հունվարի 20-ին։
 
-**8. christmas.** Էջմիածնում Սուրբ Ծնունդն ու Աստվածահայտնությունը հունվարի 6-ին են։ Երուսաղեմում էլ տոնի օրը հին տոմարով հունվարի 6-ն է։ Մեր օրացույցով հիմա դա հունվարի 19-ն է։ Երկու օրացույցները կողք կողքի կարդա՛։ *[pause 3 s]*
-
-**9. closing.** Օրացույցն ուղղում ենք, որ եղանակներից հետ չմնա։ Ժամանակը շարունակում է գնալ։
+**8. closing.** Տարեկան 11 րոպե։ Այսքան փոքր սխալն էլ բավական է, որ մի ամբողջ տոն տեղից շարժվի։
 
 <!-- script:end -->
 
-Armenian lint: **0 errors, 0 hints**, on both final `--style` runs over a temporary UTF-8 `.txt` outside
-the repository containing every `text`, `screen` and `screen_small` string. No hints retained. Checked
-terms against the glossary/owner decisions and read through the polish checklist. U1 singular address is retained;
-unanswered wording choices remain below. No rule-backed lint correction was needed in the revised text.
+## New in this version (checked 2026-12-22)
 
-Length: **9 beats, 1,374 characters (1,510 with numbers spelled out): ~99 s of speech, ~1:52 with pauses and the end tail, 10 s of them marked silent pauses.** This is the tool's planning estimate, not measured audio.
-
-Validation: **PASS**, `python tools/validate_episode.py leap_years --stage script`, exit 0.
-`python tools/plan_script.py leap_years` ran first from `03_shorts/`; the generated length line is above.
-Both unchanged tool entry points ran through a Python launcher with bytecode disabled and logging sent only
-to the console, so they created no log/cache files in the repository. No check was skipped or changed.
-
-## Revision (2026-11-28)
-
-- **Abstract opening / hook:** replaced the date-deletion headline with October 4 → 15 and Thursday → Friday.
-  The initial-adopter qualification is visible from frame 0; the date is the puzzle itself.
-- **Repeated doubt:** removed the second explanation that people did not lose lived time. The calendar
-  showcase handles that once. The one doubt now tests the script's repair claim: is the new calendar perfect?
-- **Drift without a number:** added about 11 minutes/year and one day/128 years. These make accumulated drift
-  tangible; the reform's ten-day correction is separately tied to its stated Nicaea reference on screen.
-- **Timid wording / repeated caveats:** states the well-supported calendar change and rule plainly. The
-  remaining-error comparison is qualified once, with approximate values also on screen.
-- **Good Armenian anchor:** retained the Church's 1923 adoption and current January 6/19 alignment; did not turn
-  a church-adoption source into a civil-calendar claim.
-- **Viewer action / closing:** answers to the century-year choice now follow its pause. All 10 seconds of
-  marked pauses have a task; the longest is on the calendar showcase. One spoken closing, on the moving clock.
-- **Terms:** preserves singular address (U1), established draft calendar words and unresolved S1-S3. No owner
-  wording choice was silently marked answered.
+- **10 + 3 = 13 and 20 January from 2101:** computed from Julian day numbers: 6 January in the old calendar falls on
+  16 January (1583), 17 (1701), 18 (1801), 19 (1901 to 2100) and 20 January (2101). On screen as «հաշվարկը՝ մերը».
+- **"365 days and 6 hours on average":** the Julian average of 365.25 days (USNO).
 
 ## Facts (checked)
 
@@ -106,36 +79,8 @@ quotation, exact historical equinox simulation or invented adoption map is used.
 - **Scope:** no British riots, perfect-calendar claim or December 25 conversion story. Historical names and
   publication years stay in `screen_small`; calendar years voiced here are the subject of the comparisons.
 
-## Animation plan (showcase)
+## Questions for Aik
 
-- **One showcase, `calendar_jump`:** frame 0 already contains the October 4/Thursday and October 15/Friday puzzle,
-  qualified as the initial adoption. Lift the ten intervening date labels while the weekday ribbon and clock
-  continue. In its **4 s** pause, the viewer follows the weekdays and counts the removed labels. Never fast-forward
-  the clock by ten days or invent an eyewitness scene.
-- **Cause and repair:** a seasonal ribbon and calendar ribbon gradually separate. Use about 11 minutes/year and
-  one day/128 years as an approximate scale, not an exact animation of dated equinoxes. Keep the ten-day reform
-  reference distinct. Build the 4/100/400 rule, then hold two unanswered year cards for the **3 s** choice pause;
-  only `doubt` reveals 1900 no / 2000 yes.
-- **One doubt:** show the remaining approximate 26 seconds/year against the earlier 11 minutes. It addresses
-  perfection of the repair, without replaying the calendar-jump explanation.
-- **Local extension:** branch the church calendar into Gregorian and Jerusalem Julian practice. The 1923 label
-  belongs to Church adoption. Align Jerusalem's January 6 Julian and January 19 Gregorian on the same day axis;
-  keep Etchmiadzin's Gregorian January 6 separate. The **3 s** pause lets the viewer read the aligned labels.
-- **Closing:** return to the moving clock. Voice says «Ժամանակը շարունակում է գնալ» on that same scene.
-  No summary card. **10 s total marked pauses**, longest 4 s. Every beat begins with its relevant object.
-
-## Images
-
-Optional sheet asset: [File:Inter-grav.jpg](https://commons.wikimedia.org/wiki/File:Inter-grav.jpg), **public domain**.
-Identify it as the bull's first page, not a picture of the date change. Calendar diagrams suffice; no assets
-downloaded. Recheck the credit panel if fetched.
-
-## Questions for Hayk
-
-- **S1, plain astronomical wording (still open):** keep «եղանակների շրջանը», or introduce «արևադարձային տարի»?
-  The glossary has no tropical-year entry. The intended meaning is the seasonal year, not a star-relative orbit.
-- **S2, calendar terms (still open):** approve «նահանջ տարի», «հուլյան օրացույց», «գրիգորյան օրացույց»?
-  The original closing personification «Օրացույցն է փորձում հասնել եղանակներին» is no longer used; no owner
-  decision on that wording is inferred.
-- **S3, local extension (still open):** keep the explicit 1923 adoption sentence and full combined-feast name?
-  Both remain. The precise ecclesiastical decree date is unverified and omitted.
+- **L1:** the new opening (the two Christmas dates) instead of 4 -> 15 October 1582: OK?
+- **L2:** calendar terms «նահանջ տարի», «հուլյան օրացույց» (open since November as S2): approve?
+- **L3:** «Երուսաղեմի հայերը» celebrate on the 19th: enough, or name the patriarchate already in the opening?

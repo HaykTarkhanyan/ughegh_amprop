@@ -48,7 +48,8 @@
   },
   {
    "id": "W6",
-   "title": "Why you cannot tickle yourself"
+   "title": "Why you cannot tickle yourself",
+   "folder": "tickle_self"
   },
   {
    "id": "B1",
@@ -95,7 +96,8 @@
   },
   {
    "id": "L1",
-   "title": "Why \"mama\" sounds alike in many languages"
+   "title": "Why \"mama\" sounds alike in many languages",
+   "folder": "mama_words"
   },
   {
    "id": "L4",
@@ -111,7 +113,8 @@
   },
   {
    "id": "A3",
-   "title": "Why songs get stuck in your head"
+   "title": "Why songs get stuck in your head",
+   "folder": "earworm"
   },
   {
    "id": "A5",
@@ -215,7 +218,8 @@
   {
    "id": "N5",
    "title": "Efficient ways to deal with a hangover",
-   "notes": "Hayk, 9 Dec 2026. Check the evidence first (which remedies are tested, which are folklore). Neighbour of the alcohol blackout Short (mem_blackout)."
+   "notes": "Hayk, 9 Dec 2026. Check the evidence first (which remedies are tested, which are folklore). Neighbour of the alcohol blackout Short (mem_blackout).",
+   "folder": "hangover"
   },
   {
    "id": "N6",

@@ -1,0 +1,51 @@
+[
+  {
+    "key": "hook",
+    "text": "Հունվարի 1-ի առավոտն է, ու գլուխդ պայթում է։ Ջո՞ւր խմես, մի բաժակ էլ գարեջո՞ւր, թե՞ խաշ ուտես։ Խումհարի ոչ մի դեղ գիտությունը դեռ չի ապացուցել։ Բայց երեքն էլ ստուգենք, խաշը՝ վերջում։",
+    "screen": "խումհար. ի՞նչն է օգնում",
+    "screen_small": "NIAAA (ԱՄՆ)",
+    "visual": "Frame 0: a person with a bad head at the New Year table (party hat askew, confetti), three contestants in front on numbered stands: a glass of water, a mug of beer, a bowl of khash with steam. Title 'խումհար. ի՞նչն է օգնում'. On each word its contestant jumps. On 'ոչ մի դեղ' an empty 'proven' medal slot stays empty. On 'վերջում' a cloche drops over the khash."
+  },
+  {
+    "key": "zero",
+    "text": "Սկսենք տարօրինակից։ Խումհարն ամենաուժեղն է ոչ թե այն ժամանակ, երբ հարբած ես, այլ երբ արյանդ մեջ ալկոհոլ համարյա չի մնացել։ Խնջույքն ավարտվել է, բայց մարմինդ դեռ հետևանքներն է մաքրում՝ բորբոքում, կիսատ քուն, գրգռված ստամոքս։",
+    "screen_small": "NIAAA (ԱՄՆ)",
+    "visual": "A night-to-morning axis: the alcohol curve (yellow) falls to zero while the hangover curve (pink) rises and peaks where alcohol reaches zero; tag 'սխեմա'. Then the brain mascot in an apron sweeps confetti; three bags labelled with the three consequences."
+  },
+  {
+    "key": "water",
+    "text": "Առաջինը ջուրն է։ Ասում են՝ գլուխդ ցավում է, որովհետև մարմինդ ջրազրկվել է։ Ճապոնիայում դա ստուգեցին։ 13 տղամարդ երկու երեկո նույնքան սակե խմեցին՝ մի երեկո առանց ջրի, մյուսը՝ մոտ մեկ լիտր ջրի հետ։ Գլխացավի ու սրտխառնոցի տարբերություն չգտան։ Փորձը փոքր էր, բայց հարցումներն էլ են նույնը հուշում. ջուրը ծարավդ կհագեցնի, իսկ խումհարը կմնա։",
+    "screen_small": "Imai et al., 2026; Mackus et al., 2024",
+    "visual": "Two evenings side by side: the same sake bottle, the right one plus a one-litre jug. 13 figures walk from left to right. Next day: two equal headache bars (drawn equal, tag 'սխեմա'). Stamp on the water card: 'ծարավ՝ այո, խումհար՝ ոչ'."
+  },
+  {
+    "key": "beer",
+    "text": "Երկրորդը գարեջուրն է։ Առավոտյան մի բաժակից կարող է մի քիչ թեթևանաս, բայց ոչ երկար։ Նոր ալկոհոլը կարող է խումհարը միայն ձգել։",
+    "screen_small": "NIAAA (ԱՄՆ)",
+    "visual": "The hangover curve again: a beer mug lands on it, the curve dips for a moment, then its tail stretches to the right like chewing gum. Stamp 'ձգում է'."
+  },
+  {
+    "key": "pills",
+    "text": "Իսկ դեղե՞րը, հրաշք փոշինե՞րը։ Գիտնականները հավաքեցին 21 փորձ՝ ընդամենը 386 մասնակցով։ Ոչ մի միջոց երկու անգամ չէր ստուգվել, և բոլոր ապացույցների որակը գնահատեցին շատ ցածր։ Ու մի զգուշացում. պարացետամոլն ալկոհոլի հետ կարող է վնասել լյարդը։",
+    "screen_small": "Roberts et al., 2022; NIAAA (ԱՄՆ)",
+    "visual": "21 small test cards deal out in a 7 x 3 grid, each with a different remedy mark; counter 21 փորձ, 386 մասնակից; a quality gauge falls to 'շատ ցածր'. Then a pill and a glass slide together over a liver: warning triangle."
+  },
+  {
+    "key": "khash",
+    "text": "Եվ վերջապես՝ խաշը։ Փնտրեցինք, բայց ոչ մի գիտական փորձ չգտանք։ Այսինքն՝ ապացուցված չէ ո՛չ որ օգնում է, ո՛չ էլ որ չի օգնում։ Պատկերացրու այդ փորձը. մարդկանց կեսին տալիս են խաշ, մյուս կեսին՝ կեղծ խաշ։ Կամավորներ կա՞ն։",
+    "visual": "The cloche lifts off the khash (chime). A magnifier over an empty results list: '0 փորձ'. The two stamps 'օգնում է' and 'չի օգնում' both bounce off. Then the imagined trial: two rows of volunteers, bowls 'խաշ' and 'կեղծ խաշ', garlic and lavash; hands go up on 'Կամավորներ'."
+  },
+  {
+    "key": "time",
+    "text": "Ուրեմն ի՞նչն է օգնում։ Ժամանակը։ Խումհարը կարող է մեկ օր տևել, երբեմն՝ ավելի, բայց անցնում է։ Խմիչքների հերթականությունն էլ չի փրկում։ 90 մասնակցով փորձում կապ չուներ՝ սկզբում գարեջո՞ւր էին խմել, թե՞ գինի։ Կարևորը քանակն է։",
+    "screen_small": "NIAAA (ԱՄՆ); Köchling et al., 2019",
+    "visual": "A clock takes the empty medal slot and the medal; its hands sweep a day while the person straightens. Then beer-wine and wine-beer swap places twice: the bars stay the same. Glasses stack up: one, three, six, and the headache grows with them.",
+    "pause_after": 0.8
+  },
+  {
+    "key": "closing",
+    "text": "Խաշը կեր, որովհետև համեղ է, ոչ թե որովհետև դեղ է։ Իսկ միակ հուսալի դեղը երեկ երեկոյան էր՝ մի բաժակ պակաս։",
+    "screen": "միակ հուսալի դեղը՝ մի բաժակ պակաս",
+    "visual": "The person eats khash, happy. Rewind to midnight: the row of glasses, a hand takes one away. Screen line. Loop to frame 0."
+  }
+]

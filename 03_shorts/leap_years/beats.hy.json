@@ -1,66 +1,51 @@
 [
   {
     "key": "hook",
-    "text": "Հոկտեմբերի 4-ից հետո՝ 15-ը։ Հինգշաբթիից հետո սովորական ուրբաթ էր։ Օրացույցից 10 ամսաթիվ էր անհետացել։",
-    "screen": "4 հոկտեմբերի → 15 հոկտեմբերի",
-    "screen_small": "USNO · Գրիգոր XIII, 1582 · նոր տոմարին առաջին անցման վայրերում",
-    "visual": "Frame 0 shows October 4 / Thursday beside October 15 / Friday on a continuous day ribbon. The source line immediately limits the claim to the initial Gregorian adopters. Calendar diagram, no historical characters or skipped lived time."
-  },
-  {
-    "key": "calendar_jump",
-    "text": "Նոր տոմարին անցած երկրներում հոկտեմբերի 4-ի հաջորդ օրը գրեցին 15։ Հետևի՛ր ներքևի շարքին՝ շաբաթվա օրերն իրար են հաջորդում։ Փոխվել են ամսաթվերը, ժամացույցը շարունակում է գնալ։",
-    "screen": "Հինգշաբթի → ուրբաթ",
-    "screen_small": "USNO · Գրիգոր XIII, 1582",
-    "visual": "Showcase starts on the same calendar and running clock. Lift the ten intervening date labels, retaining adjacent Thursday and Friday on an uninterrupted day axis. During the 4 s pause the viewer traces the weekday ribbon and counts ten removed labels. No invented clock reading or fast-forward through ten days.",
-    "pause_after": 4
+    "text": "Հայաստանում Սուրբ Ծնունդը նշում ենք հունվարի 6-ին, իսկ Երուսաղեմի հայերը՝ հունվարի 19-ին։ Նույն եկեղեցին է, նույն տոնը, բայց արանքում 13 օր կա։ Մեղավորը տարեկան 11 րոպեն է։",
+    "screen": "նույն տոնը՝ 13 օր տարբերությամբ",
+    "visual": "Frame 0: two calendar leaves side by side, Էջմիածին (6) and Երուսաղեմ (19), a small church on each, title above, a gap ruler '13 օր' between. On '11 րոպեն' a tiny clock with an 11-minute wedge drops into the gap."
   },
   {
     "key": "drift",
-    "text": "Ինչո՞ւ այդպես արեցին։ Հուլյան օրացույցի տարին եղանակների շրջանից տարեկան մոտ 11 րոպե երկար էր։ Մեկ տարում քիչ է թվում։ Բայց մոտ 128 տարում մի ամբողջ օր է կուտակվում։ Ուղղման պահին վերացնում էին մոտ 10 օրվա շեղում։",
-    "screen": "Մոտ 11 րոպե / տարի → մոտ 1 օր / 128 տարի",
-    "screen_small": "USNO · հաշվարկ՝ կլորացված տարվա երկարություններից · Գրիգոր XIII, 1582 · հենակետ՝ Նիկիայի ժողով",
-    "visual": "Frame 0 shows a calendar-year ribbon beside a seasonal cycle. Add approximately 11 minutes per year and one day per 128 years, derived from rounded modern year lengths. Label the reform's roughly ten-day correction separately as measured against its Nicaea reference. Do not multiply the modern rate from Caesar or pretend to simulate exact historical equinoxes."
+    "text": "Հին՝ հուլյան օրացույցում տարին միջինում 365 օր ու 6 ժամ էր։ Իրականում այն մոտ 11 րոպեով կարճ է։ Մանրուք է, բայց 128 տարում մի ամբողջ օր է հավաքվում։ 16-րդ դարում օրացույցն արդեն մոտ 10 օր շեղվել էր եղանակներից։",
+    "screen_small": "USNO; Inter gravissimas, 1582",
+    "visual": "Two ribbons, the seasons and the calendar, start aligned; the calendar ribbon is a hair longer each year and slides; the 11-minute wedges pour into a jar that fills to one day (128 տարի); day blocks stack up to 10."
   },
   {
-    "key": "new_rule",
-    "text": "Մի անգամ ամսաթվերը փոխելը բավարար չէր։ Նոր՝ գրիգորյան օրացույցը փոխեց նաև նահանջ տարվա կանոնը։ 4-ի բաժանվող տարին սովորաբար նահանջ է։ Բայց 100-ի բաժանվող տարին նահանջ է միայն այն դեպքում, երբ բաժանվում է նաև 400-ի։",
-    "screen": "4 · 100 · 400",
-    "screen_small": "USNO · Leap Years",
-    "visual": "Frame 0 shows a leap-day tile with the 4/100/400 branching tests. Reveal the century exception as spoken. This is the ongoing repair following the one-time calendar jump."
+    "key": "jump",
+    "text": "1582-ին Հռոմի պապ Գրիգոր 13-րդը որոշեց դա շտկել։ Հոկտեմբերի 4-ին մարդիկ քնեցին, իսկ առավոտյան հոկտեմբերի 15-ն էր։ Նոր օրացույցն ընդունած երկրներում 10 ամսաթիվ ուղղակի բաց թողեցին։ Շաբաթվա օրերը չխառնվեցին. հինգշաբթիից հետո ուրբաթ էր։",
+    "screen": "4 → 15",
+    "screen_small": "Inter gravissimas, 1582; USNO",
+    "visual": "The October 1582 page. On '4-ին' the moon passes over a sleeping person; ten date cells peel off and fly away, 15 slides next to 4; the weekday strip below stays unbroken: հինգշաբթի, ուրբաթ."
   },
   {
-    "key": "centuries",
-    "text": "Փորձի՛ր այս երկուսը՝ 1900-ը և 2000-ը։ Ո՞րն է նահանջ։",
-    "screen": "1900 · 2000",
-    "screen_small": "USNO · Leap Years",
-    "visual": "Frame 0 shows two year cards and the preceding rule. Keep answers hidden throughout the speech and 3 s choice pause. Reveal only at the start of the next beat.",
-    "pause_after": 3
+    "key": "rule",
+    "text": "Որ նորից չշեղվի, փոխեցին նաև նահանջ տարվա կանոնը։ Առաջ ամեն չորրորդ տարին նահանջ էր։ Հիմա 1700-ը, 1800-ն ու 1900-ը նահանջ չեն, իսկ 2000-ը նահանջ է. հարյուրով վերջացող տարին պետք է բաժանվի նաև 400-ի։",
+    "screen_small": "USNO",
+    "visual": "Four year cards 1700, 1800, 1900, 2000, each with a February 29 leaf. The new rule sweeps over: the first three lose the leaf (cross), 2000 keeps it (check, :400)."
   },
   {
-    "key": "doubt",
-    "text": "1900-ը՝ ոչ, 2000-ը՝ այո։ Ուրեմն օրացույցն արդեն կատարյա՞լ է։ Դեռ տարեկան մոտ 26 վայրկյանի տարբերություն կա։ Նախկին մոտ 11 րոպեի համեմատ շեղումը շատ ավելի դանդաղ է կուտակվում։",
-    "screen": "1900՝ ոչ · 2000՝ այո · մոտ 26 վայրկյան / տարի",
-    "screen_small": "USNO · մոտավոր համեմատություն՝ 365,2425 և 365,2422 օր",
-    "visual": "Frame 0 reveals the two answers and traces their routes through the rule. The single doubt beat compares approximate residual Gregorian drift with Julian drift. Keep the approximation visible; no inevitable future correction date."
+    "key": "thirteen",
+    "text": "Իսկ հին օրացույցն այդ երեք տարում էլ մեկական օր ավելացրեց։ 10-ին գումարած 3՝ 13։ Ահա և մեր 13 օրը։",
+    "screen": "10 + 3 = 13",
+    "visual": "The three lost leaves fly to the stack of 10 day blocks: 11, 12, 13. The stack turns on its side and fits exactly into the gap between 6 and 19 (chime)."
   },
   {
-    "key": "armenian_calendar",
-    "text": "Նույն տարբերությունն այսօր էլ մեր տոների մեջ է երևում։ Հայ առաքելական եկեղեցին նոր տոմարն ընդունել է 1923-ին, իսկ Երուսաղեմի Հայոց պատրիարքությունը պահել է հուլյան օրացույցը։",
-    "screen_small": "Մեծ Բրիտանիայի թեմ · 1923 · Արևմտյան Եվրոպայի պատվիրակություն · Երուսաղեմի բացառություն",
-    "visual": "Frame 0 shows an Armenian church-calendar page branching to Gregorian practice and Jerusalem's Julian practice. The voiced year is the church transition itself, not Armenia's civil adoption."
+    "key": "jerusalem",
+    "text": "Հայ առաքելական եկեղեցին նոր օրացույցին անցավ 1923-ին, իսկ Երուսաղեմի հայոց պատրիարքությունը մնաց հնին։ Այնտեղ էլ Ծնունդը հունվարի 6-ին է։ Պարզապես այդ օրը մեր օրացույցն արդեն 19-ն է ցույց տալիս։",
+    "screen_small": "armenianchurch.org.uk; armenian-church.eu",
+    "visual": "Two calendars on the same day axis: ours and the old one, shifted by the 13 blocks. A cursor moves along the axis: at 6 on ours Etchmiadzin lights; at 19 on ours the old one reads 6 and Jerusalem lights."
   },
   {
-    "key": "christmas",
-    "text": "Էջմիածնում Սուրբ Ծնունդն ու Աստվածահայտնությունը հունվարի 6-ին են։ Երուսաղեմում էլ տոնի օրը հին տոմարով հունվարի 6-ն է։ Մեր օրացույցով հիմա դա հունվարի 19-ն է։ Երկու օրացույցները կողք կողքի կարդա՛։",
-    "screen": "Հին տոմարի հունվարի 6 = նոր տոմարի հունվարի 19",
-    "screen_small": "Մայր Աթոռ, 2026 · ԱՄՆ Արևելյան թեմի ուխտագնացության ծրագիր, 2026",
-    "visual": "Frame 0 shows the two Jerusalem calendar labels aligned on one continuous-day axis; Etchmiadzin's Gregorian January 6 remains separate. During the 3 s pause the viewer reads across the aligned January 6 Julian / January 19 Gregorian labels. This is the present conversion, not a permanent 13-day difference.",
-    "pause_after": 3
+    "key": "future",
+    "text": "Նոր օրացույցն էլ կատարյալ չէ, բայց շեղվում է տարեկան ընդամենը մոտ 26 վայրկյան։ Իսկ հինը 2100-ին մի օր էլ կշեղվի։ Եթե ոչինչ չփոխվի, 2101-ից Երուսաղեմի հայերը Ծնունդը կնշեն հունվարի 20-ին։",
+    "screen_small": "USNO; հաշվարկը՝ մերը",
+    "visual": "Two wedges side by side: 11 րոպե and 26 վայրկյան. Then a 14th block drops on the stack at 2100 and the Jerusalem leaf flips from 19 to 20."
   },
   {
     "key": "closing",
-    "text": "Օրացույցն ուղղում ենք, որ եղանակներից հետ չմնա։ Ժամանակը շարունակում է գնալ։",
-    "screen": "Ժամանակը շարունակում է գնալ",
-    "visual": "Frame 0 returns to the continuously moving clock beside the corrected calendar ribbon. The voice says the closing screen line on the moving scene. No extra summary card."
+    "text": "Տարեկան 11 րոպե։ Այսքան փոքր սխալն էլ բավական է, որ մի ամբողջ տոն տեղից շարժվի։",
+    "screen": "11 րոպեն տոն է տեղից շարժել",
+    "visual": "The tiny clock with the wedge pushes the Jerusalem leaf along the axis from 6 to 19; the two churches light together. Loop to frame 0."
   }
 ]
