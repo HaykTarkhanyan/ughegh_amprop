@@ -6,14 +6,14 @@
  "narrator": "gemini-tts",
  "voice": "Sadaltager",
  "model": "gemini-3.8-flash-tts",
- "audio": "narration_20261222-180336-3684b4af.wav",
+ "audio": "narration_20261222-211938-3684b4af_48k.wav",
  "beats": [
   {
    "key": "hook",
    "text": "100 կիլոգրամը սայլակով տանելը մարմնիդ համար գրեթե նույնն է, ինչ 20 կիլոգրամը՝ մեջքիդ։ Սա չափել են։ Ի՞նչ է անում անիվը, որ մեջքդ չի կարող։",
    "screen": "100 կգ՝ անիվների վրա,|20 կգ՝ մեջքին",
    "screen_small": "Haisman & Goldman, 1974",
-   "visual": "Two clay twins walk side by side: one with a heavy cart, one with a backpack; two effort meters end level.",
+   "visual": "Two people on two treadmills: one pulls a cart with 100 kg of boxes, one carries a 20 kg backpack; two effort meters end level.",
    "start": 0.0,
    "end": 9.74,
    "words": [
@@ -328,7 +328,7 @@
   {
    "key": "zero",
    "text": "Տարօրինակն այն է, որ ըստ դասագրքի երկու դեպքում էլ բեռի վրա աշխատանքը զրո է։ Բեռը պահում ես դեպի վեր, իսկ գնում ես առաջ։ Այն ո՛չ բարձրացավ, ո՛չ իջավ։",
-   "visual": "Side view: a red arrow up under the backpack, a teal arrow forward, at a right angle; the sum A = 0.",
+   "visual": "Both walkers with «= 0» on their loads; then one of them: a red arrow up, a teal arrow forward.",
    "start": 9.86,
    "end": 20.15,
    "words": [
@@ -700,7 +700,7 @@
    "key": "body",
    "text": "Բայց մարմինդ անիվ չունի։ Ամեն քայլին 3-ից 5 սանտիմետր բարձրանում ու իջնում ես, և ուսապարկը՝ քեզ հետ։ Դրա մի մասի համար մկաններդ ամեն քայլին էներգիա են վճարում։",
    "screen_small": "Orendurff et al., 2004",
-   "visual": "The walker leaves a glowing wave behind the hips; ghosts of earlier steps; a ruler on the wave.",
+   "visual": "A glowing wave behind the hips, ghosts of earlier steps, a ruler; calves and knees flash at each step and a meter fills.",
    "start": 20.27,
    "end": 31.27,
    "words": [
@@ -1054,7 +1054,7 @@
    "key": "bungee",
    "text": "Ստուգել են։ 27 կիլոգրամանոց ուսապարկը կախեցին ռետինե պարաններից, որ քիչ ցատկի, ու քայլելն իսկապես հեշտացավ։",
    "screen_small": "Rome et al., 2006",
-   "visual": "The backpack's load hangs in a frame on stretchy cords: the body bobs, the load floats level; the effort meter drops.",
+   "visual": "The load hangs in a frame on yellow cords, seen from behind; the meter drops from 640 to 600 W, a mark shows where it stood.",
    "start": 31.39,
    "end": 40.2,
    "words": [
@@ -1272,7 +1272,7 @@
    "key": "wheels",
    "text": "Անիվն այդ ցատկը համարյա վերացնում է։ Քաշը պահում է հատակը, և ճամպրուկը սահում է ուղիղ գծով։ 15 կիլոգրամանոց ճամպրուկը հարթ հատակին քաշելու համար բավական է մոտ կես կիլոգրամի ուժ։",
    "screen_small": "Frank & Abel, 1989. հաշվարկը՝ մերը",
-   "visual": "Low camera by the turning wheels; a straight glowing line; floor arrows up, a tiny arrow at the handle beside an apple-sized weight.",
+   "visual": "The red wave of the body above the straight line of the case; low by the wheels, floor arrows up; half a kilo beside the case, a small arrow at the handle.",
    "start": 40.32,
    "end": 52.83,
    "words": [
@@ -1645,7 +1645,7 @@
   {
    "key": "floor",
    "text": "Բայց անիվը հարթ հատակ է սիրում։ Փոքրիկ անիվի համար 1 սանտիմետրանոց քարի եզրը պատ է։ Քարե մայթին ու աստիճաններին ուսապարկը նորից հաղթում է։",
-   "visual": "Tuff paving: the case jolts and stops at an edge; the backpack twin overtakes, then climbs the stairs.",
+   "visual": "The wheel meets a stone 1 cm higher, an arrow on its edge; the backpack twin passes, then climbs the stairs.",
    "start": 52.95,
    "end": 63.37,
    "words": [
@@ -1951,7 +1951,7 @@
    "key": "you",
    "text": "Ու մի բան էլ։ 20 կիլոգրամի դեպքում սայլակը խնայեց էներգիայի ընդամենը 6-ից 9 տոկոսը։ Որովհետև ամենամեծ բեռը դու ինքդ ես։",
    "screen_small": "Haisman & Goldman, 1974",
-   "visual": "A big balance: the suitcase on one pan flies up, the walker himself sits on the other and grins.",
+   "visual": "Cart and backpack at 20 kg, two meters: 391 and 418 W; then a big balance: the walker's side goes down.",
    "start": 63.49,
    "end": 73.1,
    "words": [
@@ -2423,8 +2423,8 @@
   "short_pages": []
  },
  "build": {
-  "id": "20261222-180336-3684b4af",
-  "script_sha": "de5c7dc8c93b6d6ed15a571a6ea5291be28f21a8ccc34985095d379a691a79be",
+  "id": "20261222-211938-3684b4af",
+  "script_sha": "b4dbcdf568c6c28257855861052c438bab2a829e526e30b2bda6165fca424f99",
   "manifest_sha": "275d2895ed5227ab89776b880b94852471ad9b0121f384d10b7bc373056def39",
   "audio_sha": "3684b4afa64bdb94cd8c9ae5a90e331a7b0951638271ee5f2c8ae319697e5525",
   "loudness": {
@@ -2443,7 +2443,7 @@
   },
   "aligned": {
    "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
-   "at": "2026-12-22T18:09:57"
+   "at": "2026-12-22T21:22:07"
   }
  }
 }

@@ -6,7 +6,7 @@
  "narrator": "gemini-tts",
  "voice": "Sadaltager",
  "model": "gemini-3.8-flash-tts",
- "audio": "narration_20261222-181022-1b43c31e.wav",
+ "audio": "narration_20261222-212216-1b43c31e_48k.wav",
  "beats": [
   {
    "key": "hook",
@@ -482,7 +482,7 @@
    "key": "sled",
    "text": "14 հոգի մի քանի անգամ քայլեց շարժվող հարթակի վրա։ Հետո հարթակը կանգնեցրին ու ասացին՝ էլ չի շարժվի։ Բոլորը հասկացան ու հավատացին։",
    "screen_small": "Reynolds & Bronstein, 2003",
-   "visual": "The lab: a platform on rails slides under each step; then a red lever, wedges under the wheels, a thumbs up.",
+   "visual": "The lab: a platform on rails slides under each step; then a researcher says it will not move any more; a thumbs up.",
    "start": 15.21,
    "end": 24.06,
    "words": [
@@ -768,7 +768,7 @@
    "key": "sway",
    "text": "Եվ բոլոր 14-ն էլ օրորվեցին։ Սովորաբար մարմինն առաջ է գնում միջինը 2 սանտիմետրից քիչ, իսկ այստեղ՝ ավելի քան 11։ Շատերն իրենք էլ զարմացան ու ծիծաղեցին։",
    "screen_small": "Reynolds & Bronstein, 2003",
-   "visual": "The step onto the still platform in slow motion; a ghost of the normal step; a ruler: 2 cm, 11 cm; laughter.",
+   "visual": "The lurch in slow motion with a ghost of the normal step; close up at the shoulder, true to scale: under 2 cm and over 11 cm; a grin.",
    "start": 24.18,
    "end": 36.3,
    "words": [
@@ -1102,7 +1102,7 @@
    "key": "why",
    "text": "Որովհետև իմանալն ու շարժվելն առանձին են աշխատում։ Գլուխդ գիտի, որ սանդուղքը կանգնած է։ Իսկ մարմինդ սովոր է, որ այստեղ հատակը փախչում է, ու պատրաստվում է դրան։",
    "screen_small": "Bronstein et al., 2009",
-   "visual": "The brain mascot holds a sign «կանգնած է»; the legs below have their own small control desk and press «առաջ».",
+   "visual": "The brain mascot holds a sign «կանգնած է»; beside it a pair of legs stands on an escalator that runs away under it.",
    "start": 36.42,
    "end": 46.63,
    "words": [
@@ -1454,7 +1454,7 @@
    "key": "suppress",
    "text": "Մի անգամ մարդկանց նույնիսկ զգուշացրին՝ հիմա կօրորվես, զսպիր քեզ։ Չօգնեց։",
    "screen_small": "Bronstein et al., 2009",
-   "visual": "The person braces, jaw set, steps on, and lurches all the same.",
+   "visual": "The lab again: the researcher warns, the person braces, steps on, and lurches all the same.",
    "start": 46.75,
    "end": 52.28,
    "words": [
@@ -2046,8 +2046,8 @@
   ]
  },
  "build": {
-  "id": "20261222-181022-1b43c31e",
-  "script_sha": "c6babb909b67f9a08124748e3c9dd02c25ba404647532fcbafc9b7c1512a8894",
+  "id": "20261222-212216-1b43c31e",
+  "script_sha": "501dbe300f5ecbc41d9861dd595b1dd17192706afe0e0e1b055e988ed2e6f095",
   "manifest_sha": "9d04b7ce9719e7e1dea450de38fadad94257f8c96dad88400ddf6e67acc11e87",
   "audio_sha": "1b43c31e32a03416daf1ea2b9b710c3df664f45257c37186f083bfefd100b201",
   "loudness": {
@@ -2066,7 +2066,7 @@
   },
   "aligned": {
    "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
-   "at": "2026-12-22T18:15:08"
+   "at": "2026-12-22T21:24:40"
   }
  }
 }

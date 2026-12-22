@@ -6,7 +6,7 @@
  "narrator": "gemini-tts",
  "voice": "Sadaltager",
  "model": "gemini-3.8-flash-tts",
- "audio": "narration_20261222-181539-07374299.wav",
+ "audio": "narration_20261222-212454-07374299_48k.wav",
  "beats": [
   {
    "key": "hook",
@@ -252,7 +252,7 @@
    "key": "shirt",
    "text": "Ամերիկացի ուսանողներին խնդրեցին հագնել ամոթալի շապիկ՝ երգիչ Բարրի Մանիլոուի մեծ դեմքով, ու մտնել սենյակ, որտեղ մարդիկ էին նստած։",
    "screen_small": "Gilovich et al., 2000",
-   "visual": "A room with a long table, people facing the door; the door opens, a student in a T-shirt with a huge singer's face walks in and freezes.",
+   "visual": "A student pulls on a T-shirt with a singer's big face and his name; a room, four people at a table, the door opens.",
    "start": 6.12,
    "end": 14.625,
    "words": [
@@ -492,7 +492,7 @@
    "key": "guess",
    "text": "Հետո հարցրին՝ նրանցից քանի՞սը կասի, թե ում նկարն էր շապիկիդ։ Ուսանողները կարծում էին՝ գրեթե կեսը՝ 46 տոկոսը։",
    "screen_small": "Gilovich et al., 2000",
-   "visual": "A bubble over the student: a hall of 100 heads, 46 of them glow.",
+   "visual": "The wearer looks at the four and wonders how many know the face; then the column of guesses grows to 46%, headed «ճանաչեցին նկարը».",
    "start": 14.745,
    "end": 22.785,
    "words": [
@@ -730,7 +730,7 @@
    "key": "actual",
    "text": "Իսկ իրականում՝ 23 տոկոսը։ Ճիշտ երկու անգամ քիչ։",
    "screen_small": "Gilovich et al., 2000",
-   "visual": "Half of the glowing heads go out: 23 stay lit; the rest look at their papers.",
+   "visual": "Beside it the teal column of what people really named: 23%, half as high; the student's face clears.",
    "start": 22.905,
    "end": 26.855,
    "words": [
@@ -1144,7 +1144,7 @@
    "key": "wait",
    "text": "Ու մի բան էլ։ Երբ մարդիկ 15 րոպե մենակ նստեցին այդ շապիկով, կարծում էին, թե ավելի քիչ մարդ կնկատի՝ ոչ թե 51, այլ 37 տոկոսը։ Ընտելանում ես, ու լույսը թուլանում է։",
    "screen_small": "Gilovich et al., 2000",
-   "visual": "The student alone on a chair, a big clock runs 15 minutes, the spotlight dims.",
+   "visual": "A wearer alone on a chair, a clock runs 15 minutes; beside them one who has just put the shirt on: the guesses are 37% and 51%, the light over the first one is weaker.",
    "start": 36.195,
    "end": 48.275,
    "words": [
@@ -1845,7 +1845,7 @@
   {
    "key": "closing",
    "text": "Ուրեմն հետքը մաքրիր, բայց հանգիստ։ Մյուսները հիմա երևի իրենց հետքի մասին են մտածում։",
-   "screen": "Մյուսներն իրենց|հետքն են նայում",
+   "screen": "Մյուսները երևի|իրենց հետքն են նայում",
    "visual": "The ring of people from the start, now each peeking at a stain on their own shirt.",
    "start": 56.775,
    "end": 62.065,
@@ -2033,8 +2033,8 @@
   ]
  },
  "build": {
-  "id": "20261222-181539-07374299",
-  "script_sha": "4192976d0f5e2e0df1cd4cff8d01fe4c044739dc30ed007e094ea6d0b2a3b1ee",
+  "id": "20261222-212454-07374299",
+  "script_sha": "bc612240db4989143f582ece4145c6d810d8f2bf4a404790065bde3c55354da9",
   "manifest_sha": "149346f6502268c18612a2fb07f8aa5c4b5b45ce1d36099d01ba76afade6040f",
   "audio_sha": "07374299d11ab0b197e73d8c9ae97d3b35f14781f333f0cf959277d1bd8dfe91",
   "loudness": {
@@ -2053,7 +2053,7 @@
   },
   "aligned": {
    "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
-   "at": "2026-12-22T18:20:20"
+   "at": "2026-12-22T21:26:39"
   }
  }
 }
