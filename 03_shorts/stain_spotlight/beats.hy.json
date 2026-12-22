@@ -15,13 +15,13 @@
     "key": "guess",
     "text": "Հետո հարցրին՝ նրանցից քանի՞սը կասի, թե ում նկարն էր շապիկիդ։ Ուսանողները կարծում էին՝ գրեթե կեսը՝ 46 տոկոսը։",
     "screen_small": "Gilovich et al., 2000",
-    "visual": "A bubble over the student: a hall of 100 heads, 46 of them glow."
+    "visual": "The four people at the table look up, a question mark over each; then the student thinks and the pink column of guesses grows to 46%."
   },
   {
     "key": "actual",
     "text": "Իսկ իրականում՝ 23 տոկոսը։ Ճիշտ երկու անգամ քիչ։",
     "screen_small": "Gilovich et al., 2000",
-    "visual": "Half of the glowing heads go out: 23 stay lit; the rest look at their papers."
+    "visual": "Beside it the teal column of what people really named: 23%, half as high; the student's face clears."
   },
   {
     "key": "spot",
@@ -33,7 +33,7 @@
     "key": "wait",
     "text": "Ու մի բան էլ։ Երբ մարդիկ 15 րոպե մենակ նստեցին այդ շապիկով, կարծում էին, թե ավելի քիչ մարդ կնկատի՝ ոչ թե 51, այլ 37 տոկոսը։ Ընտելանում ես, ու լույսը թուլանում է։",
     "screen_small": "Gilovich et al., 2000",
-    "visual": "The student alone on a chair, a big clock runs 15 minutes, the spotlight dims."
+    "visual": "The student alone on a chair, a big clock runs 15 minutes, the spotlight dims, the guess falls from 51% to 37%."
   },
   {
     "key": "speech",

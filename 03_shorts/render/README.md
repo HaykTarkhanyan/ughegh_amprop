@@ -85,6 +85,24 @@ the subscribe end card, the narration, the sound effects, one render command.
   --image-format=jpeg --crf=23 --x264-preset=veryfast --concurrency=4 --gl=angle`. A half-scale draft of the 82 s
   Short took about 3 minutes with swangle in a cloud container (no GPU).
 
+## The 3D studio (`src/studio_index.tsx`, DECISIONS #77)
+
+A second entry point, apart from `src/index.ts`, for Shorts with clay figures under studio light. Everything is a pure function of the frame.
+
+| File | What |
+|------|------|
+| `src/three/studio.tsx` | The kit: `Studio` (canvas, lights, floor), `shotAt` (camera), `Toy` (jointed person), `BrainToy`, `MiniHead`, `walk`, `climb`, `Tag` (label pinned to a 3D point), shapes and materials |
+| `src/three/props3.tsx`, `anatomy.tsx` | Suitcase, backpack, escalator, floors; the clay cross-section of a head |
+| `src/three/StudioShort.tsx` | The frame of a Short: title, source card, captions, end card, sound cues |
+| `src/three/{MintCold,BrainFreeze,Luggage,EscalatorStop,StainSpot}.tsx` | The first five; ids `MintCold`, `BrainFreeze`, `Luggage3D`, `StoppedEscalator`, `StainSpotlight` |
+| `check_cues.py` | Every cue word against the scripts, under 1 s. Run it before every upload: one wrong word stops all five |
+| `cloud/nbox.py` | The cloud box: `up`, `run`, `down`. WebGL by software (`--gl=swangle`), up to 3 jobs at once, powers off after 25 min idle |
+| `look.sh <short> <Id> <times>` | Type check and frames with a contact sheet in `out/nbox/<short>/`: 20-40 frames in 2-5 min |
+| `draft.sh <short> <Id> <name>` | The draft with sound at 648 x 1152 |
+
+Lessons of the first five: a beam of light on a dark stage needs additive blending, or it paints the person grey; labels keep their pixel size
+when the camera pulls back, so check them in the widest shot; nothing below y 1110, where the source card sits.
+
 ## Assets and licences
 
 - `public/NotoSansArmenian-Variable.ttf`: OFL (`../assets/fonts/OFL.txt`).

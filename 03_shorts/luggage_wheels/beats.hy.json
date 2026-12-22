@@ -4,7 +4,7 @@
     "text": "100 կիլոգրամը սայլակով տանելը մարմնիդ համար գրեթե նույնն է, ինչ 20 կիլոգրամը՝ մեջքիդ։ Սա չափել են։ Ի՞նչ է անում անիվը, որ մեջքդ չի կարող։",
     "screen": "100 կգ՝ անիվների վրա,|20 կգ՝ մեջքին",
     "screen_small": "Haisman & Goldman, 1974",
-    "visual": "Two clay twins walk side by side: one with a heavy cart, one with a backpack; two effort meters end level."
+    "visual": "Two people on two treadmills: one pulls a cart with 100 kg of boxes, one carries a 20 kg backpack; two effort meters end level."
   },
   {
     "key": "zero",
@@ -27,7 +27,7 @@
     "key": "wheels",
     "text": "Անիվն այդ ցատկը համարյա վերացնում է։ Քաշը պահում է հատակը, և ճամպրուկը սահում է ուղիղ գծով։ 15 կիլոգրամանոց ճամպրուկը հարթ հատակին քաշելու համար բավական է մոտ կես կիլոգրամի ուժ։",
     "screen_small": "Frank & Abel, 1989. հաշվարկը՝ մերը",
-    "visual": "Low camera by the turning wheels; a straight glowing line; floor arrows up, a tiny arrow at the handle beside an apple-sized weight."
+    "visual": "Low camera by the turning wheels; floor arrows hold the case up; it glides along a straight glowing line, a tiny arrow at the handle."
   },
   {
     "key": "floor",

@@ -127,26 +127,26 @@ const Twins: React.FC<{ t: number; T: Tm; still?: boolean }> = ({ t, T }) => {
   const ph = t * V;
   const a = walk(ph), b = walk(ph + 0.23);
   const k = ramp(t, T.meas - 0.2, 0.9);
-  const view = shotAt(t, [{ at: 0, c: [0.05, 0.5, 0], h: 3.55, yaw: 0.3, pitch: 0.42 }, { at: 0.2, dur: 7, c: [0.05, 0.55, 0], h: 3.35, yaw: -0.12, pitch: 0.36 }]);
+  const view = shotAt(t, [{ at: 0, c: [0.1, 0.42, 0], h: 3.95, yaw: 0.26, pitch: 0.52 }, { at: 0.2, dur: 7, c: [0.1, 0.55, 0], h: 3.75, yaw: -0.1, pitch: 0.48 }]);
   return (
     <>
       <Studio view={view} at={[0, 0.6, 0]} area={3.2} fog={[8, 18]} floorY={-0.13}>
-        <Belt z={1.05} shift={ph * STEP} />
-        <Belt z={-1.05} shift={ph * STEP} />
-        <Toy at={[0.95, 0, 1.05]} yaw={RIGHT} look={TWIN2} pose={{ ...a, lean: 0.12, arms: [{ to: [-0.17, 0.9, -0.16], pole: [-1, 0, -0.6] }, { to: [0.17, 0.9, -0.16], pole: [1, 0, -0.6] }], face: { smile: 0.8, eyes: 1 }, head: { yaw: -0.35 } }} />
-        <Cart at={[-0.35, 0, 1.05]} roll={ph * STEP} />
-        <Toy at={[0.3, 0, -1.05]} yaw={RIGHT} look={TWIN} pose={{ ...b, lean: 0.17, face: { smile: -0.4, worry: 0.7, sweat: t * 0.7, eyes: 1 }, head: { yaw: -0.35 } }} onTorso={<Backpack bounce={-0.012 * Math.cos((ph + 0.23) * Math.PI * 4)} />} />
+        <Belt z={1.4} shift={ph * STEP} w={1.1} />
+        <Belt z={-1.4} shift={ph * STEP} w={1.1} />
+        <Toy at={[0.95, 0, 1.4]} yaw={RIGHT} look={TWIN2} pose={{ ...a, lean: 0.12, arms: [{ to: [-0.17, 0.9, -0.16], pole: [-1, 0, -0.6] }, { to: [0.17, 0.9, -0.16], pole: [1, 0, -0.6] }], face: { smile: 0.8, eyes: 1 }, head: { yaw: -0.35 } }} />
+        <Cart at={[-0.35, 0, 1.4]} roll={ph * STEP} />
+        <Toy at={[0.3, 0, -1.4]} yaw={RIGHT} look={TWIN} pose={{ ...b, lean: 0.17, face: { smile: -0.4, worry: 0.7, sweat: t * 0.7, eyes: 1 }, head: { yaw: -0.35 } }} onTorso={<Backpack bounce={-0.012 * Math.cos((ph + 0.23) * Math.PI * 4)} />} />
         {k > 0.01 ? (
           <>
-            <Meter at={[1.55, 0, 1.45]} k={0.83 * k} color={RED} />
-            <Meter at={[1.55, 0, -0.75]} k={0.815 * k} color={RED} />
+            <Meter at={[1.55, 0, 1.8]} k={0.83 * k} color={RED} />
+            <Meter at={[1.55, 0, -1.1]} k={0.815 * k} color={RED} />
           </>
         ) : null}
       </Studio>
-      <Tag p={[-0.35, 1.42, 1.05]} view={view} on={pop(t, 0.1) > 0 ? 1 : 1} bg="#FFFFFF" size={46}>100 կգ</Tag>
-      <Tag p={[-0.12, 1.55, -1.05]} view={view} dx={-60} on={pop(t, T.t20 - 0.1)} bg="#FFFFFF" size={46}>20 կգ</Tag>
-      <Tag p={[1.55, 1.52, 1.45]} view={view} dx={-26} on={pop(t, T.meas + 0.6)} bg={RED} line={RED} ink="#fff" size={36}>425 Վտ</Tag>
-      <Tag p={[1.55, 1.52, -0.75]} view={view} dx={-26} on={pop(t, T.meas + 0.75)} bg={RED} line={RED} ink="#fff" size={36}>418 Վտ</Tag>
+      <Tag p={[-0.35, 1.42, 1.4]} view={view} on={pop(t, 0.1) > 0 ? 1 : 1} bg="#FFFFFF" size={46}>100 կգ</Tag>
+      <Tag p={[-0.12, 1.62, -1.4]} view={view} dx={-60} on={pop(t, T.t20 - 0.1)} bg="#FFFFFF" size={46}>20 կգ</Tag>
+      <Tag p={[1.55, 0, 1.8]} view={view} dx={-34} dy={32} on={pop(t, T.meas + 0.6)} bg={RED} line={RED} ink="#fff" size={36}>425 Վտ</Tag>
+      <Tag p={[1.55, 1.52, -1.1]} view={view} dx={-26} on={pop(t, T.meas + 0.75)} bg={RED} line={RED} ink="#fff" size={36}>418 Վտ</Tag>
     </>
   );
 };
@@ -154,7 +154,7 @@ const Twins: React.FC<{ t: number; T: Tm; still?: boolean }> = ({ t, T }) => {
 const Zero: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   const ph = t * V;
   const w = walk(ph, STEP, 0.006);
-  const view = shotAt(t, [{ at: 0, c: [0.05, 0.98, 0], h: 2.5, yaw: 0.28, pitch: 0.1 }, { at: T.zero.start, dur: 6, c: [0.12, 1.0, 0], h: 2.2, yaw: -0.05, pitch: 0.06 }]);
+  const view = shotAt(t, [{ at: 0, c: [0.25, 1.05, 0], h: 2.6, yaw: 0.28, pitch: 0.1 }, { at: T.zero.start, dur: 6, c: [0.3, 1.1, 0], h: 2.4, yaw: -0.05, pitch: 0.06 }]);
   const up = ramp(t, T.up - 0.2, 0.5), fw = ramp(t, T.fwd - 0.2, 0.5);
   const y = TOY.hip + 0.27;
   return (
@@ -162,12 +162,12 @@ const Zero: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
       <Studio view={view} at={[0, 0.9, 0]} area={2.4} fog={[8, 16]} floorY={-0.13}>
         <Belt z={0} shift={ph * STEP} len={3.2} />
         <Toy at={[0.1, 0, 0]} yaw={RIGHT} look={TWIN} pose={{ ...w, lean: 0.14, face: { smile: 0.2, eyes: 1 } }} onTorso={<Backpack />} />
-        <Arrow3 a={[-0.24, y + 0.32, 0.2]} d={[0, 0.72, 0]} k={up} color={RED} r={0.035} />
-        <Arrow3 a={[0.42, y - 0.02, 0.25]} d={[0.95, 0, 0]} k={fw} color={INKY.teal} r={0.035} />
+        <Arrow3 a={[-0.24, y + 0.32, 0.2]} d={[0, 0.5, 0]} k={up} color={RED} r={0.035} />
+        <Arrow3 a={[0.42, y - 0.02, 0.25]} d={[0.85, 0, 0]} k={fw} color={INKY.teal} r={0.035} />
         {t > T.flat - 0.2 ? <Trail t={t} speed={V * STEP} x0={-0.45} len={1.0} y={() => y + 0.02} z={0.1} color={INKY.teal} on={ramp(t, T.flat - 0.1, 0.9)} /> : null}
       </Studio>
-      <Tag p={[-0.24, y + 1.12, 0.2]} view={view} on={pop(t, T.up)} bg={RED} line={RED} ink="#fff" size={40}>ուժը՝ վեր</Tag>
-      <Tag p={[0.95, y - 0.02, 0.25]} view={view} dy={-62} on={pop(t, T.fwd)} bg={INKY.teal} line={INKY.teal} ink="#fff" size={40}>ճանապարհը՝ առաջ</Tag>
+      <Tag p={[-0.2, y + 0.95, 0.2]} view={view} on={pop(t, T.up)} bg={RED} line={RED} ink="#fff" size={40}>ուժը՝ վեր</Tag>
+      <Tag p={[0.86, y - 0.02, 0.25]} view={view} dy={-58} dx={-10} on={pop(t, T.fwd)} bg={INKY.teal} line={INKY.teal} ink="#fff" size={33}>ճանապարհը՝ առաջ</Tag>
       <Tag x={540} y={236} on={pop(t, T.work0)} bg="#FFD43B" size={60}>աշխատանքը = 0</Tag>
     </>
   );
@@ -192,9 +192,9 @@ const Wave: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
         </Toy>
         <Trail t={t} speed={speed} x0={0.42} len={2.3} y={(tt) => hipY(tt) + 0.02} z={0.24} color={INKY.pink} on={ramp(t, T.body.start + 0.6, 1.4)} />
         <Trail t={t} speed={speed} x0={0.1} len={1.95} y={(tt) => hipY(tt) + 0.36} z={0.1} color={RED} on={ramp(t, T.pack - 0.2, 1.0)} />
-        {ramp(t, T.cm - 0.2, 0.3) > 0.5 ? [1, -1].map((s) => <Seg key={s} a={[-1.62, TOY.hip - 0.014 + s * B, 0.24]} b={[-1.28, TOY.hip - 0.014 + s * B, 0.24]} r={0.012} mat={clay(INKY.dark)} />) : null}
+        {ramp(t, T.cm - 0.2, 0.3) > 0.5 ? [1, -1].map((s) => <Seg key={s} a={[-1.3, TOY.hip - 0.014 + s * B, 0.24]} b={[-0.98, TOY.hip - 0.014 + s * B, 0.24]} r={0.012} mat={clay(INKY.dark)} />) : null}
       </Studio>
-      <Tag p={[-1.45, TOY.hip, 0.24]} view={view} dy={92} on={pop(t, T.cm)} bg="#FFD43B" size={46}>3-5 սմ</Tag>
+      <Tag p={[-1.12, TOY.hip, 0.24]} view={view} dy={92} on={pop(t, T.cm)} bg="#FFD43B" size={46}>3-5 սմ</Tag>
     </>
   );
 };
@@ -213,10 +213,10 @@ const Bungee: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
         <Belt z={0} shift={ph * STEP} len={3.0} />
         <Toy at={[0.2, 0, 0]} yaw={RIGHT} look={TWIN} pose={{ ...w, lean: 0.1, face: { smile: t > T.easy ? 0.9 : 0, worry: t > T.easy ? 0 : 0.4, eyes: 1, brow: 0.2 } }} onTorso={<BungeePack dy={-bob * 1.05} free={free} />} />
         <Trail t={t} speed={V * STEP} x0={-0.38} len={1.15} y={(tt) => TOY.hip + 0.22 + (1 - 0.9 * free) * B * Math.cos((tt * V - 0.3) * Math.PI * 4)} z={0.15} color={free > 0.5 ? INKY.teal : RED} on={ramp(t, T.bungee.start + 0.4, 0.8)} />
-        <Meter at={[1.18, 0, 0.25]} k={eff} color={t > T.easy ? INKY.teal : RED} h={1.5} />
+        <Meter at={[0.86, 0, 0.3]} k={eff} color={t > T.easy ? INKY.teal : RED} h={1.5} />
       </Studio>
       <Tag x={330} y={236} on={pop(t, T.bungee.start + 0.6)} size={50}>27 կգ</Tag>
-      <Tag p={[1.18, 1.7, 0.25]} view={view} on={pop(t, T.easy)} bg={INKY.teal} line={INKY.teal} ink="#fff" size={42}>-40 Վտ</Tag>
+      <Tag p={[0.82, 1.7, 0.3]} view={view} on={pop(t, T.easy)} bg={INKY.teal} line={INKY.teal} ink="#fff" size={42}>-40 Վտ</Tag>
     </>
   );
 };
@@ -297,7 +297,7 @@ const Steps: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
 
 const Balance: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   const k = ramp(t, T.big - 0.2, 0.7);
-  const a = lerp(0, -0.3, k) + 0.05 * Math.exp(-2.2 * Math.max(0, t - T.big - 0.4)) * Math.sin((t - T.big) * 9) * (k > 0.9 ? 1 : 0);
+  const a = lerp(0, 0.3, k) + 0.05 * Math.exp(-2.2 * Math.max(0, t - T.big - 0.4)) * Math.sin((t - T.big) * 9) * (k > 0.9 ? 1 : 0);
   const L = 1.12;
   const PY = 1.95;
   const end = (s: number): V3 => [s * L * Math.cos(a), PY + s * L * Math.sin(a), 0];
@@ -333,7 +333,7 @@ const Balance: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
 const Close: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   const s = (t - T.close.start) * V * STEP * 0.9;
   const w = walk((t - T.close.start) * V * 0.9);
-  const view = shotAt(t, [{ at: 0, c: [-0.35, 0.95, 0.3], h: 2.7, yaw: 0.25, pitch: 0.14 }, { at: T.kond - 0.4, dur: 1.2, c: [0.55, 1.5, -0.6], h: 2.9, yaw: 0.02, pitch: 0.12 }, { at: T.heavy - 0.3, dur: 1.2, c: [0.15, 1.05, -0.2], h: 3.5, yaw: -0.05, pitch: 0.16 }]);
+  const view = shotAt(t, [{ at: 0, c: [-0.65, 0.9, 0.4], h: 2.5, yaw: 0.2, pitch: 0.12 }, { at: T.kond - 0.4, dur: 1.2, c: [0.6, 1.32, -0.6], h: 3.1, yaw: 0.02, pitch: 0.12 }, { at: T.heavy - 0.3, dur: 1.2, c: [0.15, 1.5, -0.2], h: 3.95, yaw: -0.05, pitch: 0.16 }]);
   const wave = (k: number) => ({ to: [0.36, 1.78 + 0.06 * Math.sin(t * 10 + k), 0.1] as V3, pole: [1, -0.3, 0] as V3 });
   const x = lerp(-1.35, -0.5, clamp01(s / 2.4));
   const moving = s < 2.4;

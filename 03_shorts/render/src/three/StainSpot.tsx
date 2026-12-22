@@ -16,7 +16,7 @@ import type { Cue } from "../series/sfx";
 import { lerp } from "../theme";
 import { clamp01 } from "./kit3";
 import type { V3 } from "./kit3";
-import { Ball, INKY, Lathe, MiniHead, RBox, Seg, Studio, Swarm, Tag, Toy, clay, gloss, metal, shotAt, walk } from "./studio";
+import { Arrow3, Ball, INKY, Lathe, MiniHead, RBox, Seg, Studio, Swarm, Tag, Toy, clay, gloss, metal, shotAt, walk } from "./studio";
 import type { ToyLook, ToyPose } from "./studio";
 import { Title, during, pop, ramp } from "./StudioShort";
 import type { StudioDef } from "./StudioShort";
@@ -54,16 +54,17 @@ const Stain: React.FC<{ k?: number; x?: number; y?: number }> = ({ k = 1, x = 0.
 // the embarrassing print: a singer's big face (our own cartoon)
 const Singer: React.FC<{ glow?: number }> = ({ glow = 0 }) => (
   <group position={[0, 0.27, 0.112]} scale={[1, 1, 0.34]}>
-    <RBox at={[0, 0, 0.02]} size={[0.24, 0.27, 0.06]} r={0.025} mat={clay("#7CC4E8", { rough: 0.7, emissive: "#7CC4E8", glow: Math.round(glow * 10) / 30 })} shadow={false} />
-    <MiniHead at={[0, -0.012, 0.07]} r={0.093} hair="#E8C46A" mood="happy" />
-    {[-1, 1].map((s) => <Ball key={s} at={[s * 0.088, -0.02, 0.05]} r={[0.026, 0.06, 0.05]} mat={clay("#E8C46A", { rough: 0.8 })} shadow={false} />)}
+    <Ball at={[0, 0, 0.0]} r={[0.158, 0.158, 0.05]} mat={clay("#8A6FC2", { rough: 0.7, emissive: "#8A6FC2", glow: Math.round(glow * 10) / 30 })} shadow={false} />
+    <Ball at={[0, 0.045, 0.035]} r={[0.128, 0.1, 0.06]} mat={clay("#E8B94A", { rough: 0.8 })} shadow={false} />
+    {[-1, 1].map((s) => <Ball key={s} at={[s * 0.1, -0.03, 0.045]} r={[0.036, 0.075, 0.05]} mat={clay("#E8B94A", { rough: 0.8 })} shadow={false} />)}
+    <MiniHead at={[0, -0.012, 0.09]} r={0.108} hair="#E8B94A" mood="happy" />
   </group>
 );
 const faceTo = (x: number, z: number, tx = 0, tz = 0) => Math.atan2(tx - x, tz - z);
 const Cone: React.FC<{ at: V3; r?: number; h?: number; k: number; dark?: boolean }> = ({ at, r = 0.62, h = 3.6, k, dark }) => k <= 0.02 ? null : (
   <group position={at}>
-    <mesh position={[0, h / 2, 0]} material={light(dark ? 0.3 : 0.26, k)}><cylinderGeometry args={[0.07, r, h, 48, 1, true]} /></mesh>
-    <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]} material={light(dark ? 0.75 : 0.5, k)}><circleGeometry args={[r, 56]} /></mesh>
+    <mesh position={[0, h / 2, 0]} material={light(dark ? 0.17 : 0.2, k, dark)}><cylinderGeometry args={[0.07, r, h, 48, 1, true]} /></mesh>
+    <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]} material={light(dark ? 0.5 : 0.5, k, dark)}><circleGeometry args={[r, 56]} /></mesh>
     <group position={[0, h, 0]}>
       <mesh position={[0, 0.09, 0]} material={clay("#3B3642", { rough: 0.4 })}><cylinderGeometry args={[0.07, 0.12, 0.24, 28]} /></mesh>
       <Ball at={[0, -0.02, 0]} r={[0.1, 0.03, 0.1]} mat={clay("#FFF2C4", { emissive: "#FFE9A0", glow: 1.2 * Math.max(0.1, Math.round(k * 10) / 10) })} shadow={false} />
@@ -71,10 +72,10 @@ const Cone: React.FC<{ at: V3; r?: number; h?: number; k: number; dark?: boolean
   </group>
 );
 const lights = new Map<string, THREE.MeshBasicMaterial>();
-const light = (o: number, k: number) => {
+const light = (o: number, k: number, add?: boolean) => {
   const a = Math.round(o * clamp01(k) * 60) / 60;
-  const key = String(a);
-  if (!lights.has(key)) lights.set(key, new THREE.MeshBasicMaterial({ color: "#FFE08A", transparent: true, opacity: a, side: THREE.DoubleSide, depthWrite: false }));
+  const key = `${a}${add ? "+" : ""}`;
+  if (!lights.has(key)) lights.set(key, new THREE.MeshBasicMaterial({ color: "#FFE08A", transparent: true, opacity: a, side: THREE.FrontSide, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending }));
   return lights.get(key) as THREE.MeshBasicMaterial;
 };
 const Chair: React.FC<{ at: V3; yaw?: number; color?: string }> = ({ at, yaw = 0, color = "#5B8DEF" }) => (
@@ -128,7 +129,7 @@ const Hook: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
           return { p: [lerp(0.1, 0.03, f) + (0.12 * (random(`cx${i}`) - 0.5)) * (0.4 + 6 * after), lerp(1.4, 1.11, f) + 0.1 * Math.sin(Math.PI * f) - 2.6 * after * after + 0.7 * after * random(`cy${i}`), lerp(0.4, 0.16, f) + after * 0.9 * random(`cz${i}`)] as V3, r: 0.008 + 0.014 * random(`cr${i}`) };
         })} /> : null}
       </Toy>
-      <Cone at={[0, 0, 0]} k={spot * (0.85 + 0.15 * Math.sin(t * 5))} />
+      <Cone at={[0, 0, 0]} h={2.3} k={spot * (0.85 + 0.15 * Math.sin(t * 5))} />
     </Studio>
   );
 };
@@ -144,7 +145,7 @@ const Room: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   const w = walk((z + 2.6) / 0.92);
   const view = fitting
     ? shotAt(t, [{ at: 0, c: [0, 1.25, 0], h: 1.5, yaw: -0.4 }, { at: T.shirt.start, dur: 5, c: [0, 1.28, 0], h: 1.15, yaw: 0.12 }])
-    : shotAt(t, [{ at: 0, c: [0, 0.95, -0.4], h: 3.5, yaw: 0.35, pitch: 0.3 }, { at: at - 0.7, dur: 4.5, c: [0, 0.95, -0.5], h: 3.05, yaw: -0.08, pitch: 0.24 }]);
+    : shotAt(t, [{ at: 0, c: [0, 0.95, -0.4], h: 3.5, yaw: 0.35, pitch: 0.36 }, { at: at - 0.7, dur: 4.5, c: [0, 0.95, -0.5], h: 3.05, yaw: -0.08, pitch: 0.36 }]);
   if (fitting) {
     const on = ramp(t, T.wear - 0.1, 0.35);
     return (
@@ -197,18 +198,42 @@ const Columns: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   const b = ramp(t, T.p23 - 0.5, 0.7);
   const real = t > T.actual.start - 0.05;
   const relief = ramp(t, T.p23 + 0.3, 0.5);
-  const view = shotAt(t, [{ at: 0, c: [-0.1, 0.98, 0], h: 2.9, yaw: 0.3, pitch: 0.12 }, { at: T.guess.start, dur: 6, c: [0.05, 0.98, 0], h: 2.75, yaw: -0.05, pitch: 0.1 }, { at: T.actual.start - 0.05, dur: 3, c: [0.15, 0.98, 0], h: 2.8, yaw: -0.22, pitch: 0.12 }]);
+  const view = shotAt(t, [{ at: 0, c: [0.05, 0.98, 0], h: 3.1, yaw: 0.3, pitch: 0.12 }, { at: T.guess.start, dur: 6, c: [0.1, 0.98, 0], h: 3.0, yaw: -0.05, pitch: 0.1 }, { at: T.actual.start - 0.05, dur: 3, c: [0.12, 0.98, 0], h: 3.0, yaw: -0.16, pitch: 0.12 }]);
   return (
     <>
       <Studio view={view} at={[0.1, 0.9, 0]} area={2.6} fog={[9, 18]}>
-        <Toy at={[-0.95, 0, 0.1]} yaw={0.35} look={{ ...HERO, top: "#FBFBFB", style: "short", hair: "#6B3A2E" }} pose={{ arms: real ? [{ swing: 0.1, out: 0.55 * (1 - relief) + 0.2, bend: 0.8 }, { swing: 0.1, out: 0.55, bend: 0.9 }] : [{ swing: 0.05, bend: 0.3 }, { to: [0.07, 1.36, 0.23], pole: [1, -0.9, 0.1] }], head: { yaw: 0.35, roll: real ? 0 : 0.1, pitch: -0.05 }, face: real ? { brow: 1, open: 0.55 * (1 - relief), smile: 0.9, eyes: 1, look: [0.8, 0] } : { worry: 0.9, smile: -0.5, eyes: 1, look: [0.8, 0.5], blush: 0.7 } }} onTorso={<Singer />} />
+        <Toy at={[-1.02, 0, 0.1]} yaw={0.35} look={{ ...HERO, top: "#FBFBFB", style: "short", hair: "#6B3A2E" }} pose={{ arms: real ? [{ swing: 0.1, out: 0.55 * (1 - relief) + 0.2, bend: 0.8 }, { swing: 0.1, out: 0.55, bend: 0.9 }] : [{ swing: 0.05, bend: 0.3 }, { to: [0.07, 1.36, 0.23], pole: [1, -0.9, 0.1] }], head: { yaw: 0.35, roll: real ? 0 : 0.1, pitch: -0.05 }, face: real ? { brow: 1, open: 0.55 * (1 - relief), smile: 0.9, eyes: 1, look: [0.8, 0] } : { worry: 0.9, smile: -0.5, eyes: 1, look: [0.8, 0.5], blush: 0.7 } }} onTorso={<Singer />} />
         <Column at={[0.12, 0, -0.15]} pct={46} color={FEAR} k={a} />
-        <Column at={[0.98, 0, -0.15]} pct={23} color={INKY.teal} k={b} />
+        <Column at={[1.14, 0, -0.15]} pct={23} color={INKY.teal} k={b} />
       </Studio>
       <Tag p={[0.12, 0.1 + 0.033 * 46 * a, -0.15]} view={view} dy={-52} on={pop(t, T.p46 - 0.1)} bg={FEAR} line={FEAR} ink="#fff" size={54}>46%</Tag>
-      <Tag p={[0.98, 0.1 + 0.033 * 23 * b, -0.15]} view={view} dy={-52} on={pop(t, T.p23)} bg={INKY.teal} line={INKY.teal} ink="#fff" size={54}>23%</Tag>
-      <Tag p={[0.12, 0, 0.35]} view={view} dy={38} on={pop(t, T.thought + 0.2)} size={33}>կարծում էին</Tag>
-      <Tag p={[0.98, 0, 0.35]} view={view} dy={38} on={pop(t, T.p23 + 0.2)} size={33}>իրականում</Tag>
+      <Tag p={[1.14, 0.1 + 0.033 * 23 * b, -0.15]} view={view} dy={-52} on={pop(t, T.p23)} bg={INKY.teal} line={INKY.teal} ink="#fff" size={54}>23%</Tag>
+      <Tag p={[0.12, 0, 0.35]} view={view} dy={38} on={pop(t, T.thought + 0.2)} size={31}>կարծում էին</Tag>
+      <Tag p={[1.14, 0, 0.35]} view={view} dy={38} on={pop(t, T.p23 + 0.2)} size={31}>իրականում</Tag>
+    </>
+  );
+};
+
+const Asked: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
+  const view = shotAt(t, [{ at: 0, c: [0, 0.98, -0.3], h: 3.2, yaw: 0.4, pitch: 0.16 }, { at: T.guess.start, dur: 5, c: [0, 0.98, -0.3], h: 2.85, yaw: -0.05, pitch: 0.12 }]);
+  const X = [-1.05, -0.35, 0.35, 1.05];
+  return (
+    <>
+      <Studio view={view} at={[0, 0.8, -0.3]} area={2.8} fog={[9, 18]}>
+        <RBox at={[0, 0.7, 0]} size={[2.9, 0.06, 0.72]} r={0.02} mat={clay("#F7F1E8", { rough: 0.5, coat: 0.2 })} />
+        {[-1.3, 1.3].map((x) => <RBox key={x} at={[x, 0.34, 0]} size={[0.07, 0.68, 0.5]} r={0.015} mat={clay("#B9B2BE")} />)}
+        {X.map((x, i) => {
+          const q = ramp(t, T.who - 0.2 + 0.16 * i, 0.3);
+          return (
+            <React.Fragment key={x}>
+              <Chair at={[x, 0, -0.57]} color={["#5B8DEF", "#F2A541", "#7FB069", "#E4738F"][i]} />
+              <Toy at={[x, 0, -0.57]} look={{ ...LOOKS[i + 1], logo: false }} pose={sit({ arms: [{ to: [-0.13, 0.79, 0.36], pole: [-1, -0.4, -0.3] }, q > 0.05 && i % 2 === 0 ? { to: [lerp(0.13, 0.07, q), lerp(0.79, 1.03, q), lerp(0.36, 0.23, q)], pole: [1, -0.9, 0.1] } : { to: [0.13, 0.79, 0.36], pole: [1, -0.4, -0.3] }], head: { roll: 0.12 * q * (i % 2 ? 1 : -1), pitch: lerp(0.3, -0.06, q), yaw: 0.12 * Math.sin(t * 1.4 + i) }, face: { eyes: 1, look: [q * (i % 2 ? 0.7 : -0.7), 0.9 * q], brow: 0.7 * q, smile: 0.1 } })} />
+              <RBox at={[x, 0.737, -0.07]} size={[0.24, 0.008, 0.32]} r={0.003} mat={clay("#FFFFFF")} rot={[0, 0.1 * (i - 1.5), 0]} />
+            </React.Fragment>
+          );
+        })}
+      </Studio>
+      {X.map((x, i) => <Tag key={x} p={[x, 1.6, -0.5]} view={view} dy={-34} on={pop(t, T.who - 0.1 + 0.16 * i)} bg="#FFD43B" size={56}>?</Tag>)}
     </>
   );
 };
@@ -223,7 +248,7 @@ const Stage: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   const people = STAGE.map(([x, z], i) => { const k = ramp(t, T.every - 0.25 + 0.11 * i, 0.22); on += k; return { x, z, k, i }; });
   return (
     <>
-      <Studio view={view} at={[0, 1, -0.8]} area={3.6} floor={false} bg={DARK} fog={[4, 11]} fogColor={DARK} light={0.35 + 0.95 * mine + 0.08 * on} ambient={0.22 + 0.05 * on} keyDir={[0.6, 7, 2.2]} keyColor="#ffe7b0">
+      <Studio view={view} at={[0, 1, -0.8]} area={3.6} floor={false} bg={DARK} fog={[4, 11]} fogColor={DARK} light={0.35 + 1.5 * mine + 0.08 * on} ambient={0.24 + 0.22 * mine + 0.03 * on} keyDir={[0.8, 5, 4]} keyColor="#ffe7b0">
         <RBox at={[0, -0.06, -1]} size={[12, 0.12, 9]} r={0.02} mat={clay("#3B3446", { rough: 0.6, coat: 0.2 })} />
         {far > 0.01 ? people.map(({ x, z, k, i }) => (
           <React.Fragment key={i}>
@@ -259,11 +284,11 @@ const Wait: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
           <Seg a={[0, 0, 0.045]} b={[0.27 * Math.sin(-M), 0.27 * Math.cos(-M), 0.045]} r={0.013} mat={clay(INKY.dark)} shadow={false} />
           <Seg a={[0, 0, 0.045]} b={[-0.12, 0.13, 0.045]} r={0.017} mat={clay(INKY.red)} shadow={false} />
         </group>
+        {t > T.p37 - 0.4 ? <Arrow3 a={[0.8, 0.86, 0]} d={[0, -0.26, 0]} k={ramp(t, T.p37 - 0.4, 0.3)} color={FEAR} r={0.028} /> : null}
       </Studio>
       <Tag p={[CL[0], CL[1] - 0.52, CL[2]]} view={view} on={pop(t, T.m15)} bg="#FFD43B" size={42}>15 րոպե</Tag>
-      <Tag x={390} y={1010} on={pop(t, T.p51)} bg={FEAR} line={FEAR} ink="#fff" size={54}>51%</Tag>
-      <Tag x={690} y={1010} on={pop(t, T.p37)} bg={INKY.teal} line={INKY.teal} ink="#fff" size={54}>37%</Tag>
-      <Tag x={540} y={1010} on={ramp(t, T.p37 - 0.1, 0.2)} bg="transparent" line="transparent" size={54}>›</Tag>
+      <Tag p={[0.8, 1.02, 0]} view={view} on={pop(t, T.p51)} bg={FEAR} line={FEAR} ink="#fff" size={54}>51%</Tag>
+      <Tag p={[0.8, 0.42, 0]} view={view} on={pop(t, T.p37)} bg={FEAR} line={FEAR} ink="#fff" size={46}>37%</Tag>
     </>
   );
 };
@@ -273,7 +298,7 @@ const Speech: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   const note = during(t, T.told - 0.4, T.told + 1.9, 0.35);
   const sh = (1 - calm) * Math.sin(t * 38);
   const good = ramp(t, T.better - 0.4, 0.5);
-  const view = shotAt(t, [{ at: 0, c: [0, 1.05, 0], h: 2.7, yaw: -0.35, pitch: 0.14 }, { at: T.speech.start, dur: 4, c: [0, 1.05, 0.1], h: 2.35, yaw: 0.05, pitch: 0.12 }, { at: T.better - 1.0, dur: 1.6, c: [0, 0.98, 0.3], h: 2.9, yaw: 0.2, pitch: 0.2 }]);
+  const view = shotAt(t, [{ at: 0, c: [0, 0.8, 0], h: 2.8, yaw: -0.35, pitch: 0.14 }, { at: T.speech.start, dur: 4, c: [0, 0.8, 0.1], h: 2.5, yaw: 0.05, pitch: 0.12 }, { at: T.better - 1.0, dur: 1.6, c: [0, 0.72, 0.3], h: 2.9, yaw: 0.2, pitch: 0.2 }]);
   const beat = 1 + (0.22 - 0.16 * calm) * Math.pow(Math.abs(Math.sin(t * lerp(6.5, 2.6, calm))), 5);
   return (
     <>
@@ -301,7 +326,8 @@ const Speech: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
           return (
             <group key={i} position={[x, 0.22 + 0.05 * clap, 1.05 + 0.5 * row]}>
               <MiniHead at={[0, 0.12, 0]} r={0.17} hair={["#4A3428", "#8A5A35", "#2C2430", "#B98A4E"][i % 4]} look={Math.PI} />
-              <Ball at={[0, -0.19, 0]} r={[0.2, 0.19, 0.13]} mat={clay(LOOKS[i].top ?? "#888888", { rough: 0.8 })} />
+              <Ball at={[0, 0.105, 0.035]} r={[0.172, 0.165, 0.15]} mat={clay(["#4A3428", "#8A5A35", "#2C2430", "#B98A4E"][i % 4], { rough: 0.85 })} />
+              <Ball at={[0, -0.22, 0]} r={[0.21, 0.23, 0.14]} mat={clay(LOOKS[i].top ?? "#888888", { rough: 0.8 })} />
               {good > 0.3 ? [-1, 1].map((s) => <Ball key={s} at={[s * lerp(0.15, 0.035, clap), 0.36, -0.08]} r={0.045} mat={clay("#F7CBA6")} />) : null}
             </group>
           );
@@ -339,9 +365,9 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const t = useT();
   const T = times(S);
   const end = S.beats[S.beats.length - 1].words.slice(-1)[0].end + 0.6;
-  const cuts = [T.shirt.start - 0.05, T.enter - 0.9, T.guess.start - 0.05, T.spot.start - 0.05, T.wait.start - 0.05, T.speech.start - 0.05, T.close.start - 0.05, end + 0.25];
+  const cuts = [T.shirt.start - 0.05, T.enter - 0.9, T.guess.start - 0.05, T.thought - 0.55, T.spot.start - 0.05, T.wait.start - 0.05, T.speech.start - 0.05, T.close.start - 0.05, end + 0.25];
   const dip = Math.max(...cuts.map((c) => 1 - Math.min(1, Math.abs(t - c) / 0.16)));
-  const shots = [Hook, Room, Room, Columns, Stage, Wait, Speech, Close];
+  const shots = [Hook, Room, Room, Asked, Columns, Stage, Wait, Speech, Close];
   const Sh = shots[cuts.filter((c) => t >= c).length];
   const first = (on: number) => <Title text="Բոլորը նայո՞ւմ են|շապիկիդ" on={on} size={74} />;
   return (
