@@ -9,36 +9,36 @@
   {
     "key": "zero",
     "text": "Տարօրինակն այն է, որ ըստ դասագրքի երկու դեպքում էլ բեռի վրա աշխատանքը զրո է։ Բեռը պահում ես դեպի վեր, իսկ գնում ես առաջ։ Այն ո՛չ բարձրացավ, ո՛չ իջավ։",
-    "visual": "Side view: a red arrow up under the backpack, a teal arrow forward, at a right angle; the sum A = 0."
+    "visual": "Both walkers with «= 0» on their loads; then one of them: a red arrow up, a teal arrow forward."
   },
   {
     "key": "body",
     "text": "Բայց մարմինդ անիվ չունի։ Ամեն քայլին 3-ից 5 սանտիմետր բարձրանում ու իջնում ես, և ուսապարկը՝ քեզ հետ։ Դրա մի մասի համար մկաններդ ամեն քայլին էներգիա են վճարում։",
     "screen_small": "Orendurff et al., 2004",
-    "visual": "The walker leaves a glowing wave behind the hips; ghosts of earlier steps; a ruler on the wave."
+    "visual": "A glowing wave behind the hips, ghosts of earlier steps, a ruler; calves and knees flash at each step and a meter fills."
   },
   {
     "key": "bungee",
     "text": "Ստուգել են։ 27 կիլոգրամանոց ուսապարկը կախեցին ռետինե պարաններից, որ քիչ ցատկի, ու քայլելն իսկապես հեշտացավ։",
     "screen_small": "Rome et al., 2006",
-    "visual": "The backpack's load hangs in a frame on stretchy cords: the body bobs, the load floats level; the effort meter drops."
+    "visual": "The load hangs in a frame on yellow cords, seen from behind; the meter drops from 640 to 600 W, a mark shows where it stood."
   },
   {
     "key": "wheels",
     "text": "Անիվն այդ ցատկը համարյա վերացնում է։ Քաշը պահում է հատակը, և ճամպրուկը սահում է ուղիղ գծով։ 15 կիլոգրամանոց ճամպրուկը հարթ հատակին քաշելու համար բավական է մոտ կես կիլոգրամի ուժ։",
     "screen_small": "Frank & Abel, 1989. հաշվարկը՝ մերը",
-    "visual": "Low camera by the turning wheels; floor arrows hold the case up; it glides along a straight glowing line, a tiny arrow at the handle."
+    "visual": "The red wave of the body above the straight line of the case; low by the wheels, floor arrows up; half a kilo beside the case, a small arrow at the handle."
   },
   {
     "key": "floor",
     "text": "Բայց անիվը հարթ հատակ է սիրում։ Փոքրիկ անիվի համար 1 սանտիմետրանոց քարի եզրը պատ է։ Քարե մայթին ու աստիճաններին ուսապարկը նորից հաղթում է։",
-    "visual": "Tuff paving: the case jolts and stops at an edge; the backpack twin overtakes, then climbs the stairs."
+    "visual": "The wheel meets a stone 1 cm higher, an arrow on its edge; the backpack twin passes, then climbs the stairs."
   },
   {
     "key": "you",
     "text": "Ու մի բան էլ։ 20 կիլոգրամի դեպքում սայլակը խնայեց էներգիայի ընդամենը 6-ից 9 տոկոսը։ Որովհետև ամենամեծ բեռը դու ինքդ ես։",
     "screen_small": "Haisman & Goldman, 1974",
-    "visual": "A big balance: the suitcase on one pan flies up, the walker himself sits on the other and grins."
+    "visual": "Cart and backpack at 20 kg, two meters: 391 and 418 W; then a big balance: the walker's side goes down."
   },
   {
     "key": "closing",

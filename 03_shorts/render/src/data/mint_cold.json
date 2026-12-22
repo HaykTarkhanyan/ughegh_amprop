@@ -6,7 +6,7 @@
  "narrator": "gemini-tts",
  "voice": "Sadaltager",
  "model": "gemini-3.8-flash-tts",
- "audio": "narration_20261222-174313-3dd25f8b.wav",
+ "audio": "narration_20261222-211443-3dd25f8b_48k.wav",
  "beats": [
   {
    "key": "hook",
@@ -272,7 +272,7 @@
    "key": "gate",
    "text": "Նյարդերիդ վրա փոքրիկ դարպասներ կան։ Երբ ջերմաստիճանն իջնում է մոտ 28 աստիճանից, դարպասը բացվում է, ու ուղեղն ստանում է լուր՝ «Ցուրտ է»։",
    "screen_small": "TRPM8; McKemy, 2005",
-   "visual": "The nerve ending's membrane in 3D: a channel of four parts with a pore. The thermometer falls to 28, the four parts turn and open, ions pour in, a pulse runs off to the brain.",
+   "visual": "A push-in through the clay head to a nerve in the tongue, then its membrane with a gate of four parts (label «դարպաս»); at 28 degrees it opens, a pulse runs to the brain, which puts on a hat.",
    "start": 8.24,
    "end": 16.94,
    "words": [
@@ -1142,7 +1142,7 @@
    "key": "nose",
    "text": "Փորձել են նաև քթով։ 18 հոգի մենթոլ շնչեցին։ Քթի ջերմաստիճանը չփոխվեց, բայց 16-ն ասացին, թե շնչելն ավելի հեշտացավ։",
    "screen_small": "Lindemann et al., 2008",
-   "visual": "18 clay heads; the thermometer over them does not move; 16 of them light up and breathe out happy.",
+   "visual": "A person sniffs a jar with mint; then 18 heads, air flows into the noses, the thermometer stays, two heads turn grey: they felt nothing.",
    "start": 37.94,
    "end": 47.51,
    "words": [
@@ -1374,7 +1374,7 @@
    "key": "water",
    "text": "Դրա համար էլ անանուխից հետո ջուրն ավելի սառն է թվում։ Մենթոլից հետո դարպասն ավելի հեշտ է բացվում, և մի քիչ զովն էլ է բավական։",
    "screen_small": "Green, 1985; Mälkiä et al., 2007",
-   "visual": "A glass of water at 20 degrees; the gate stands ajar; a sip, and it swings wide open; the face shivers.",
+   "visual": "First the leaf, then a sip from the same glass (label «ջուրը նույնն է») and a shiver; the gate stands ajar and a small step down of the thermometer opens it.",
    "start": 47.63,
    "end": 55.262,
    "words": [
@@ -1682,7 +1682,7 @@
    "key": "sport",
    "text": "Մարզիկներն այս խաբեությունից օգտվում են։ 34 աստիճան շոգին մենթոլով բերանը ողողելով՝ 9 հոգուց 8-ն ավելի երկար հեծանիվ քշեց։ Բայց մարմինը նույնքան տաքանում էր։ Զովը միայն զգացողություն էր։",
    "screen_small": "Mündel & Jones, 2010",
-   "visual": "The clay person on an exercise bike in the heat; a blue glow round the head, while the body's thermometer climbs all the same.",
+   "visual": "An exercise bike in the heat, a rinse from a cup, cool wisps at the mouth; two thermometers, with and without menthol, rise together.",
    "start": 55.382,
    "end": 69.082,
    "words": [
@@ -2200,8 +2200,8 @@
   "short_pages": []
  },
  "build": {
-  "id": "20261222-174313-3dd25f8b",
-  "script_sha": "049c531180954029f4cf03b834bd593679e665c731838ca52f733ef66ee1755b",
+  "id": "20261222-211443-3dd25f8b",
+  "script_sha": "0f7c30b511b939e937994c9f3fc7e1fa8e1442ce67b7cb69be9c89daec702eab",
   "manifest_sha": "1589460b9be165a6bf2a5133934786dfd7ef168d96cee09e06534e1124d08087",
   "audio_sha": "3dd25f8b99485ad957aad4a425537e799f71d227c7cdbf56db2b8a2beace45e5",
   "loudness": {
@@ -2220,7 +2220,7 @@
   },
   "aligned": {
    "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
-   "at": "2026-12-22T17:51:06"
+   "at": "2026-12-22T21:16:49"
   }
  }
 }

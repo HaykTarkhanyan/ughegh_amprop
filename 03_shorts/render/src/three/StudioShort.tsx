@@ -70,10 +70,11 @@ export const studioComposition = (d: StudioDef) => {
   const { S, EC, frames, silent } = load(d);
   const L = lookOf("paper");
   const cues = d.cues(S);
-  const Short: React.FC = () => (
+  // audioOnly: no picture, only the sound (resound.py puts it under a finished picture)
+  const Short: React.FC<{ audioOnly?: boolean }> = ({ audioOnly }) => (
     <LookCtx.Provider value={L}>
       <AbsoluteFill style={{ background: L.bg }}>
-        <d.Scene S={S} />
+        {audioOnly ? null : <d.Scene S={S} />}
         <div style={{ position: "absolute", left: 0, right: 0, top: 1120, bottom: 0, background: "linear-gradient(180deg, #FFF7EE00 0px, #FFF7EEE6 90px, #FFF7EE 130px)" }} />
         <Texts S={S} until={EC.from} own={d.ownTitle ?? []} />
         <Sequence from={Math.round(EC.from * FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
@@ -83,7 +84,7 @@ export const studioComposition = (d: StudioDef) => {
       </AbsoluteFill>
     </LookCtx.Provider>
   );
-  return <Composition key={d.id} id={d.id} component={Short} durationInFrames={frames} fps={FPS} width={1080} height={1920} />;
+  return <Composition key={d.id} id={d.id} component={Short} defaultProps={{ audioOnly: false }} durationInFrames={frames} fps={FPS} width={1080} height={1920} />;
 };
 
 // timing helpers for scenes: `during` is 1 between two times with soft edges; `beatOf` the running beat

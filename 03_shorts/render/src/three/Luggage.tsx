@@ -135,7 +135,7 @@ const Pair: React.FC<{ t: number; T: Tm; mode: "hook" | "zero" | "save" }> = ({ 
   const save = mode === "save";
   const k = mode === "zero" ? 0 : save ? ramp(t, T.you.start + 0.5, 0.9) : ramp(t, T.meas - 0.2, 0.9);
   const t0 = mode === "hook" ? 0.2 : save ? T.you.start : T.zero.start;
-  const dim = mode === "zero" ? 0.0 : 0.25; // room for the meters on the right
+  const dim = mode === "zero" ? 0.0 : 0.34; // room for the meters on the right
   const view = shotAt(t, [{ at: 0, c: [dim, 0.5, 0], h: 3.95, yaw: 0.26, pitch: 0.5 }, { at: t0, dur: 7, c: [dim, 0.62, 0], h: 3.8, yaw: -0.08, pitch: 0.46 }]);
   const cart = save ? 391 : 425, pack = 418;
   const W = (w: number) => (w / 510) * k;
@@ -149,8 +149,8 @@ const Pair: React.FC<{ t: number; T: Tm; mode: "hook" | "zero" | "save" }> = ({ 
         <Toy at={[0.1, 0, -1.4]} yaw={RIGHT} look={TWIN} pose={{ ...b, lean: 0.17, face: { smile: -0.4, worry: 0.7, sweat: t * 0.7, eyes: 1 }, head: { yaw: -0.35 } }} onTorso={<Backpack bounce={-0.012 * Math.cos((ph + 0.23) * Math.PI * 4)} />} />
         {k > 0.01 ? (
           <>
-            <Meter at={[1.32, 0, 0]} k={W(cart)} color={RED} cap={INKY.teal} />
-            <Meter at={[1.86, 0, 0]} k={W(pack)} color={RED} cap={ORANGE} />
+            <Meter at={[1.46, 0, 0]} k={W(cart)} color={RED} cap={INKY.teal} />
+            <Meter at={[2.02, 0, 0]} k={W(pack)} color={RED} cap={ORANGE} />
           </>
         ) : null}
       </Studio>
@@ -163,9 +163,9 @@ const Pair: React.FC<{ t: number; T: Tm; mode: "hook" | "zero" | "save" }> = ({ 
         </>
       ) : (
         <>
-          <Tag p={[1.59, 1.72, 0]} view={view} on={pop(t, (save ? T.you.start + 0.9 : T.meas) + 0.1)} bg="#FFFFFF" size={34}>էներգիա, Վտ</Tag>
-          <Tag p={[1.32, 0, 0]} view={view} dy={44} on={pop(t, save ? T.saved - 0.2 : T.meas + 0.6)} bg={INKY.teal} line={INKY.teal} ink="#fff" size={36}>{cart}</Tag>
-          <Tag p={[1.86, 0, 0]} view={view} dy={44} on={pop(t, save ? T.saved : T.meas + 0.75)} bg={ORANGE} line={ORANGE} size={36}>{pack}</Tag>
+          <Tag p={[1.7, 1.72, 0]} view={view} on={pop(t, (save ? T.you.start + 0.9 : T.meas) + 0.1)} bg="#FFFFFF" size={34}>էներգիա, Վտ</Tag>
+          <Tag p={[1.46, 0, 0]} view={view} dy={44} on={pop(t, save ? T.saved - 0.2 : T.meas + 0.6)} bg={INKY.teal} line={INKY.teal} ink="#fff" size={36}>{cart}</Tag>
+          <Tag p={[2.02, 0, 0]} view={view} dy={44} on={pop(t, save ? T.saved : T.meas + 0.75)} bg={ORANGE} line={ORANGE} size={36}>{pack}</Tag>
         </>
       )}
       {save ? <Tag x={540} y={236} on={pop(t, T.pct)} bg="#FFD43B" size={60}>միայն 6-9%</Tag> : null}
@@ -228,7 +228,7 @@ const Wave: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
         {ramp(t, T.cm - 0.2, 0.3) > 0.5 ? [1, -1].map((s) => <Seg key={s} a={[-1.3, TOY.hip - 0.014 + s * B, 0.24]} b={[-0.98, TOY.hip - 0.014 + s * B, 0.24]} r={0.012} mat={clay(INKY.dark)} />) : null}
         {pay > 0.02 ? <Meter at={[0.88, -1.8 * (1 - pay), 0.35]} k={fill} color={RED} h={1.45} /> : null}
       </Studio>
-      <Tag p={[0.88, 1.66, 0.35]} view={view} on={pop(t, T.musc)} size={38}>էներգիա</Tag>
+      <Tag p={[0.88, 1.96, 0.35]} view={view} on={pop(t, T.musc)} size={38}>էներգիա</Tag>
       <Tag p={[-1.12, TOY.hip, 0.24]} view={view} dy={92} on={pop(t, T.cm)} bg="#FFD43B" size={46}>3-5 սմ</Tag>
     </>
   );
@@ -251,7 +251,7 @@ const Bungee: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
         <Meter at={[0.86, 0, 0.3]} k={eff} color={t > T.easy ? INKY.teal : RED} h={1.5} mark={t > T.easy - 0.6 ? 0.9 : undefined} />
       </Studio>
       <Tag x={330} y={236} on={pop(t, T.bungee.start + 0.6)} size={50}>27 կգ</Tag>
-      <Tag p={[0.82, 1.7, 0.3]} view={view} on={pop(t, T.easy - 0.3)} bg={INKY.teal} line={INKY.teal} ink="#fff" size={42}>640-ից 600 Վտ</Tag>
+      <Tag p={[0.82, 1.98, 0.3]} view={view} dx={-90} on={pop(t, T.easy - 0.3)} bg={INKY.teal} line={INKY.teal} ink="#fff" size={40}>640-ից 600 Վտ</Tag>
     </>
   );
 };

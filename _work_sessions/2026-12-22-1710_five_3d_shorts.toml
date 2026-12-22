@@ -1,0 +1,28 @@
+title = "Five Shorts in 3D: mint, brain freeze, luggage or backpack, the stopped escalator, the coffee stain; a three.js studio and a cloud box for it"
+date = "2026-12-22"
+time = "17:10"
+session_id = "e717e659-d679-4976-8492-e1fcb12a3992"
+areas = ["03_shorts/mint_cold", "03_shorts/brain_freeze", "03_shorts/luggage_wheels", "03_shorts/stopped_escalator", "03_shorts/stain_spotlight", "03_shorts/render/src/three", "03_shorts/render/cloud"]
+
+asked = "Aik picked all the body and everyday-life ideas (NX2, NX4, NX11, NX12) and asked for one on why luggage is easier to carry than a backpack: 'dont be lazy on animations when needed do some nice 3d staff ... quality matters u can use 2 indep sonnet agents as well'"
+
+done = [
+  "FACTS.md for all five, written from the papers by two Sonnet agents; one of them found overstatements in the scripts, those lines were corrected and voiced again",
+  "Scripts, Gemini voice, aligned timelines; every number heard right in a transcription check (word by word, all 39 beats)",
+  "The 3D studio (DECISIONS #77): render/src/three/studio.tsx, props3.tsx, anatomy.tsx, StudioShort.tsx; entry point src/studio_index.tsx",
+  "cloud/nbox.py: a self-deleting box for WebGL by CPU; look.sh for frames, draft.sh for drafts, check_cues.py before every upload",
+  "Each agent then reviewed the Shorts it had not researched, as a first-time viewer (36 findings in all). Nearly all were worked in: meters drawn to scale, the forehead flares, 'not proven' over the head and not over an artery, the warning test back in the lab, two wearers for 51% and 37%",
+  "The old LuggageWheels composition is parked in _parked_compositions/ (its script and voice were replaced; both are in git)",
+  "Sound: Gemini's 24 kHz voice was upsampled badly by Remotion (true peak +1.7 dB on one syllable of mint_cold). sync_short.py now hands over 48 kHz; resound.py puts new sound under a finished picture",
+]
+decided = [
+  "Clay look, full frame, the shared layout; 3D only for topics with bodies, things or places (Manim stays the default)",
+  "Measured values only on screen; the reviewer's label 'water' for the second cyclist was not used, because the study's drink without menthol is not in FACTS.md: the labels say with and without menthol",
+]
+pending = [
+  "Aik's comments on the five review pages (questions MC1-2, BF1-3, LW1-3, SE1-2, ST3-4)",
+  "Nobody has listened to the drafts: transcription, loudness and frames were checked, not how the voice or the sound cues feel",
+  "Finals: 1080 x 1920 is 2.8 times the pixels of a draft, so about an hour or more of the box each",
+  "From the morning: comments on hangover (must go out 31 December - 1 January), seasons, leap years; YouTube login to renew; publish.json for each",
+]
+notes = "WebGL by CPU: about 1.7 frames a second for the whole box at 648 x 1152, less in the metro hall. The trial project has 16 CPUs in all; the thesis job used 8 of them."

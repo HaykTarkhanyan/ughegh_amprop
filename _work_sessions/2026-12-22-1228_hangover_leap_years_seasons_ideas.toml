@@ -5,7 +5,7 @@ session_id = "e717e659-d679-4976-8492-e1fcb12a3992"
 areas = ["03_shorts/hangover", "03_shorts/leap_years", "03_shorts/seasons_tilt", "03_shorts/manim/scenes"]
 
 done = [
-  "Aik asked for next videos; suggested three tied to dates (N5 hangover, W3 seasons, C5 leap years) and he said 'do those 3 pls', plus an agent for new ideas",
+  "Aik asked for next videos; suggested three tied to dates (N5 hangover, W3 seasons, C5 leap years) and they said 'do those 3 pls', plus an agent for new ideas",
   "hangover: FACTS.md from NIAAA, Roberts 2022, Imai 2026, Mackus 2024 and Köchling 2019; 8-beat script (2:02), voiced, all-Manim scene on the shared layout",
   "leap_years: script rewritten to open with Christmas on 6 January here and 19 January in Jerusalem (10 + 3 = 13 days); the 28 November script opened in 1582 and is in git. Offsets computed from Julian day numbers; voiced (1:54), new all-Manim scene",
   "seasons_tilt: all-Manim, captions of the shared layout, the picture 11% smaller through the camera so it keeps clear of the right edge, sources as cards; script and voice unchanged",

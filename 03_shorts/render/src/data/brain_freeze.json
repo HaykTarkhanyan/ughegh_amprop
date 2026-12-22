@@ -6,7 +6,7 @@
  "narrator": "gemini-tts",
  "voice": "Sadaltager",
  "model": "gemini-3.8-flash-tts",
- "audio": "narration_20261222-173632-cfd4b4cc.wav",
+ "audio": "narration_20261222-211700-cfd4b4cc_48k.wav",
  "beats": [
   {
    "key": "hook",
@@ -242,7 +242,7 @@
    "key": "trigger",
    "text": "Ցավն սկսվում է, երբ սառը դիպչում է քիմքիդ կամ կոկորդիդ հետևի պատին։ Մի փորձում 77 հոգի արագ սառցաջուր խմեցին, և կեսի գլուխը ցավեց։ Սովորաբար այն կես րոպե էլ չի տևում։",
    "screen_small": "ICHD-3; Hensel et al., 2019",
-   "visual": "Cut-away head from the side: the ice cream slides over the palate and the throat wall, both go blue. Then 77 heads, 39 of them flash.",
+   "visual": "The ice cream slides over the palate and past the back wall of the throat, both turn blue; 77 heads, a glass of ice water empties, 39 ache, the ache fades.",
    "start": 8.19,
    "end": 21.46,
    "words": [
@@ -634,7 +634,7 @@
    "key": "wires",
    "text": "Քիմքի ազդանշանն ուղեղ է հասնում եռորյակ նյարդով։ Նույն նյարդի մյուս ճյուղը գալիս է ճակատից։ Ըստ տարածված վարկածի՝ երկու ճյուղը հանդիպում են նույն կայարանում, ու ուղեղը չի հասկանում, թե ահազանգը որտեղից եկավ։ Ցավը նա «դնում է» ճակատիդ։",
    "screen_small": "վարկած. Edvinsson et al., 2020",
-   "visual": "Two glowing wires: palate -> station -> brain, forehead -> station. A blue pulse runs from the palate to the station; the brain mascot reads the address and lights the forehead red.",
+   "visual": "Two branches of one nerve meet at one station; a push-in to the forehead, which flares.",
    "start": 21.58,
    "end": 35.49,
    "words": [
@@ -1110,7 +1110,7 @@
    "key": "heart",
    "text": "Բժիշկները նման շփոթություն վաղուց գիտեն։ Սրտի ցավը երբեմն զգում են ձախ ձեռքում։",
    "screen_small": "Foreman et al., 2015",
-   "visual": "The clay person: the heart pulses red, the same pulse reaches the left arm, which glows.",
+   "visual": "The pain runs from the heart into the left arm, which glows.",
    "start": 35.61,
    "end": 40.865,
    "words": [
@@ -1274,7 +1274,7 @@
    "key": "doubt",
    "text": "Բայց սա դեռ ապացուցված չէ։ Նկատել են նաև, որ ցավի պահին ուղեղի մի զարկերակում արյունն ավելի է արագանում։ Որն է պատճառը, դեռ չգիտեն։",
    "screen_small": "Hensel et al., 2019",
-   "visual": "An artery in the brain: red cells speed up; a question mark sits on the station and on the artery.",
+   "visual": "The head again with a question mark on the station and «դեռ վարկած է»; then a brain artery whose blood speeds up.",
    "start": 40.985,
    "end": 50.03,
    "words": [
@@ -1580,7 +1580,7 @@
    "key": "pupil",
    "text": "Իսկ կարելի՞ է խուսափել։ Դա ստուգել է կանադացի մի աշակերտ, 8-րդ դասարանից։ 145 դպրոցական պաղպաղակ կերավ։ Արագ ուտողներից գլուխը ցավեց 27 տոկոսի մոտ, դանդաղ ուտողներից՝ 13։ Հոդվածը տպագրեց բրիտանական հայտնի բժշկական ամսագիրը։",
    "screen_small": "Kaczorowski & Kaczorowski, BMJ, 2002",
-   "visual": "A small pupil with a clipboard before two rows of eaters, fast and slow; two 3D bars rise: 27% and 13%; the journal lands on the desk.",
+   "visual": "An ice cream with question marks; the pupil with a clipboard; the fast pair has eaten up, the slow pair licks; 27% and 13%; the journal.",
    "start": 50.15,
    "end": 67.09,
    "words": [
@@ -2016,7 +2016,7 @@
    "key": "closing",
    "text": "Ուրեմն դանդաղ կեր։ Իսկ եթե ճակատդ ցավի, մի՛ վախեցիր. ուղեղդ չի սառել, պարզապես սխալ հասցե է ասում։",
    "screen": "Ուղեղդ չի սառել,|հասցեն է շփոթել",
-   "visual": "The person licks slowly and smiles; the brain mascot corrects the address label from forehead to palate.",
+   "visual": "A bite, a short ache, relief; the brain moves the label from the forehead to the palate.",
    "start": 67.21,
    "end": 75.36,
    "words": [
@@ -2254,8 +2254,8 @@
   ]
  },
  "build": {
-  "id": "20261222-173632-cfd4b4cc",
-  "script_sha": "d24486e3a8a393d4e76568b2c50d36e352eef80689eb1b03cdfd0920a20c33fc",
+  "id": "20261222-211700-cfd4b4cc",
+  "script_sha": "88dff013687259df25885887e84fba7e1c9a7e93f69f2da2a3d1208c1239096c",
   "manifest_sha": "83ce32e9bf5f9f0c0804997d4b062b751edb29e87a3f283b9d967565e526cbf8",
   "audio_sha": "cfd4b4cc8e27ea1c03663ed5ec1e23ca657bd987bb85b72ec4b7af1f92ba4af1",
   "loudness": {
@@ -2273,7 +2273,7 @@
   },
   "aligned": {
    "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
-   "at": "2026-12-22T17:41:45"
+   "at": "2026-12-22T21:19:28"
   }
  }
 }

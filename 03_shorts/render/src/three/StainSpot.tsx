@@ -238,7 +238,7 @@ const Asked: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
         })}
       </Studio>
       {X.map((x, i) => <Tag key={x} p={[x, 1.6, -0.5]} view={view} dy={-34} on={pop(t, T.who + 0.75 + 0.14 * i)} bg="#FFD43B" size={50}>?</Tag>)}
-      <Tag p={[-1.72, 1.86, 0.2]} view={view} dx={24} dy={-30} on={pop(t, T.who - 0.1)} size={44}>քանի՞սը</Tag>
+      <Tag p={[-1.72, 1.86, 0.2]} view={view} dx={10} dy={-92} on={pop(t, T.who - 0.1)} size={44}>քանի՞սը</Tag>
     </>
   );
 };
@@ -281,11 +281,11 @@ const Wait: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
       <Studio view={view} at={[0, 0.9, 0]} area={2.5} fog={[8, 16]}>
         <Chair at={[-0.2, 0, 0]} yaw={0.1} color="#F2A541" />
         <Toy at={[-0.2, 0, 0]} yaw={0.1} look={{ ...HERO, top: "#FBFBFB", style: "short", hair: "#6B3A2E" }} pose={sit({ lean: 0.1 * (1 - calm), feet: [{ p: [-0.1, 0.03 * (1 - calm) * Math.abs(Math.sin(t * 11)), 0.4] }, { p: [0.1, 0, 0.4] }], head: { pitch: 0.12 * (1 - calm), yaw: 0.25 * Math.sin(t * 0.9) }, face: calm > 0.5 ? { smile: 0.5, eyes: 1 } : { worry: 0.9, smile: -0.6, eyes: 1, look: [0.5, 0.3], blush: 0.8 } })} onTorso={<Singer />} />
-        <Cone at={[-0.2, 0, 0.12]} k={dim} r={0.66} h={3.0} />
+        <Cone at={[-0.2, 0, 0.12]} k={dim} r={0.62} h={2.55} />
         {two > 0.02 ? (
           <group position={[-1.18, -2.6 * (1 - two), 0.1]}>
             <Toy yaw={0.2} look={{ ...HERO, top: "#FBFBFB", hair: "#B98A4E" }} pose={{ arms: [{ swing: 0.1, out: 0.3, bend: 0.9 }, { swing: 0.1, out: 0.3, bend: 0.9 }], face: { worry: 1, smile: -0.8, eyes: 1, look: [Math.sin(t * 2.4), 0], blush: 1, sweat: t * 0.7 } }} onTorso={<Singer />} />
-            <Cone at={[0, 0, 0]} k={two} r={0.5} h={3.0} />
+            <Cone at={[0, 0, 0]} k={two} r={0.5} h={2.55} />
           </group>
         ) : null}
         <group position={CL} rotation={[0, -0.12, 0]}>
@@ -299,8 +299,8 @@ const Wait: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
       </Studio>
       <Tag p={[CL[0], CL[1] - 0.52, CL[2]]} view={view} on={pop(t, T.m15)} bg="#FFD43B" size={42}>15 րոպե</Tag>
       <Tag x={540} y={236} on={pop(t, T.carded)} bg="#FFD43B" size={46}>կարծում էին՝ կնկատի</Tag>
-      <Tag p={[-1.18, 1.9, 0.1]} view={view} dy={-10} on={pop(t, T.p51)} bg={FEAR} line={FEAR} ink="#fff" size={54}>51%</Tag>
-      <Tag p={[-0.2, 1.62, 0.1]} view={view} dy={-10} on={pop(t, T.p37)} bg={FEAR} line={FEAR} ink="#fff" size={54}>37%</Tag>
+      <Tag p={[-1.18, 2.0, 0.1]} view={view} dy={-10} on={pop(t, T.p51)} bg={FEAR} line={FEAR} ink="#fff" size={54}>51%</Tag>
+      <Tag p={[-0.2, 1.7, 0.1]} view={view} dy={-10} on={pop(t, T.p37)} bg={FEAR} line={FEAR} ink="#fff" size={54}>37%</Tag>
       <Tag p={[-1.18, 0, 0.5]} view={view} dy={18} on={pop(t, T.p51 - 0.1)} size={32}>անմիջապես</Tag>
     </>
   );

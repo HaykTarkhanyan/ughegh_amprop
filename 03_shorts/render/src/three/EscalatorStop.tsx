@@ -229,15 +229,15 @@ const Sway: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
           <>
             {el > 0.05 ? <Toy at={[a.x, 0, 0.0]} yaw={RIGHT} look={{ ghost: 0.5 }} pose={{ ...still, lean: lean(0.018) }} /> : null}
             {/* where the shoulders rest, and how far they go */}
-            <Seg a={[a.x, 1.02, 0.36]} b={[a.x, 1.6, 0.36]} r={0.005} mat={clay(INKY.dark)} shadow={false} />
+            <Seg a={[a.x, 1.02, 0.36]} b={[a.x, 1.43, 0.36]} r={0.006} mat={clay(INKY.dark)} shadow={false} />
             {two > 0.02 ? <RBox at={[a.x + 0.009 * two, SH + 0.1, 0.36]} size={[Math.max(0.004, 0.018 * two), 0.05, 0.02]} r={0.002} mat={gloss("#3FA9F5")} shadow={false} /> : null}
             {el > 0.02 ? <RBox at={[a.x + 0.057 * el, SH, 0.36]} size={[Math.max(0.004, 0.114 * el), 0.05, 0.02]} r={0.004} mat={gloss(RED)} shadow={false} /> : null}
           </>
         ) : null}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.all - 0.1) * (1 - ramp(t, T.usual - 0.4, 0.3))} bg={RED} line={RED} ink="#fff" size={58}>14-ից 14-ը</Tag>
-      {show ? <Tag p={[a.x, SH + 0.1, 0.36]} view={view} dx={-170} on={pop(t, T.two)} size={44} bg="#3FA9F5" line="#3FA9F5" ink="#fff">2 սմ-ից քիչ</Tag> : null}
-      {show ? <Tag p={[a.x, SH, 0.36]} view={view} dx={-180} dy={12} on={pop(t, T.eleven - 0.1)} size={44} bg={RED} line={RED} ink="#fff">11 սմ-ից շատ</Tag> : null}
+      {show ? <Tag p={[a.x, SH + 0.1, 0.36]} view={view} dx={-185} on={pop(t, T.two)} size={44} bg="#3FA9F5" line="#3FA9F5" ink="#fff">2 սմ-ից քիչ</Tag> : null}
+      {show ? <Tag p={[a.x, SH, 0.36]} view={view} dx={-192} dy={14} on={pop(t, T.eleven - 0.1)} size={44} bg={RED} line={RED} ink="#fff">11 սմ-ից շատ</Tag> : null}
     </>
   );
 };
@@ -278,7 +278,7 @@ const Why: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
 };
 
 const Brace: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
-  const at = T.no - 0.45;
+  const at = T.no - 0.12;
   const u = t - at;
   const a = arrive(t, at, LAB_AT, 0.36, 0.95);
   const view = shotAt(t, [{ at: 0, c: [-0.2, 0.95, 0.2], h: 2.7, yaw: 0.45, pitch: 0.12 }, { at: T.sup.start, dur: 3.4, c: [0.0, 0.95, 0.2], h: 2.5, yaw: 0.12, pitch: 0.1 }, { at: at - 0.1, dur: 0.6, c: [0.1, 1.0, 0], h: 2.1, yaw: -0.05, pitch: 0.08 }]);

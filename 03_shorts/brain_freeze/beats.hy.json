@@ -9,36 +9,36 @@
     "key": "trigger",
     "text": "Ցավն սկսվում է, երբ սառը դիպչում է քիմքիդ կամ կոկորդիդ հետևի պատին։ Մի փորձում 77 հոգի արագ սառցաջուր խմեցին, և կեսի գլուխը ցավեց։ Սովորաբար այն կես րոպե էլ չի տևում։",
     "screen_small": "ICHD-3; Hensel et al., 2019",
-    "visual": "Cut-away head from the side: the ice cream slides over the palate and the throat wall, both go blue. Then 77 heads, 39 of them flash."
+    "visual": "The ice cream slides over the palate and past the back wall of the throat, both turn blue; 77 heads, a glass of ice water empties, 39 ache, the ache fades."
   },
   {
     "key": "wires",
     "text": "Քիմքի ազդանշանն ուղեղ է հասնում եռորյակ նյարդով։ Նույն նյարդի մյուս ճյուղը գալիս է ճակատից։ Ըստ տարածված վարկածի՝ երկու ճյուղը հանդիպում են նույն կայարանում, ու ուղեղը չի հասկանում, թե ահազանգը որտեղից եկավ։ Ցավը նա «դնում է» ճակատիդ։",
     "screen_small": "վարկած. Edvinsson et al., 2020",
-    "visual": "Two glowing wires: palate -> station -> brain, forehead -> station. A blue pulse runs from the palate to the station; the brain mascot reads the address and lights the forehead red."
+    "visual": "Two branches of one nerve meet at one station; a push-in to the forehead, which flares."
   },
   {
     "key": "heart",
     "text": "Բժիշկները նման շփոթություն վաղուց գիտեն։ Սրտի ցավը երբեմն զգում են ձախ ձեռքում։",
     "screen_small": "Foreman et al., 2015",
-    "visual": "The clay person: the heart pulses red, the same pulse reaches the left arm, which glows."
+    "visual": "The pain runs from the heart into the left arm, which glows."
   },
   {
     "key": "doubt",
     "text": "Բայց սա դեռ ապացուցված չէ։ Նկատել են նաև, որ ցավի պահին ուղեղի մի զարկերակում արյունն ավելի է արագանում։ Որն է պատճառը, դեռ չգիտեն։",
     "screen_small": "Hensel et al., 2019",
-    "visual": "An artery in the brain: red cells speed up; a question mark sits on the station and on the artery."
+    "visual": "The head again with a question mark on the station and «դեռ վարկած է»; then a brain artery whose blood speeds up."
   },
   {
     "key": "pupil",
     "text": "Իսկ կարելի՞ է խուսափել։ Դա ստուգել է կանադացի մի աշակերտ, 8-րդ դասարանից։ 145 դպրոցական պաղպաղակ կերավ։ Արագ ուտողներից գլուխը ցավեց 27 տոկոսի մոտ, դանդաղ ուտողներից՝ 13։ Հոդվածը տպագրեց բրիտանական հայտնի բժշկական ամսագիրը։",
     "screen_small": "Kaczorowski & Kaczorowski, BMJ, 2002",
-    "visual": "A small pupil with a clipboard before two rows of eaters, fast and slow; two 3D bars rise: 27% and 13%; the journal lands on the desk."
+    "visual": "An ice cream with question marks; the pupil with a clipboard; the fast pair has eaten up, the slow pair licks; 27% and 13%; the journal."
   },
   {
     "key": "closing",
     "text": "Ուրեմն դանդաղ կեր։ Իսկ եթե ճակատդ ցավի, մի՛ վախեցիր. ուղեղդ չի սառել, պարզապես սխալ հասցե է ասում։",
     "screen": "Ուղեղդ չի սառել,|հասցեն է շփոթել",
-    "visual": "The person licks slowly and smiles; the brain mascot corrects the address label from forehead to palate."
+    "visual": "A bite, a short ache, relief; the brain moves the label from the forehead to the palate."
   }
 ]

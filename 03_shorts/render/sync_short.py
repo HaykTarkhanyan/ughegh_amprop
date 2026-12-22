@@ -1,7 +1,7 @@
 """Copy a short's built timeline and narration into the render project as one matched pair.
 
 Checks the build first (tools/validate_episode.py, stage "timeline": the timeline was made from the current script
-and audio). Then copies 03_shorts/<short>/build/narration.wav -> render/public/<short>/narration_<build id>.wav and
+and audio). Then copies 03_shorts/<short>/build/narration.wav -> render/public/<short>/narration_<build id>_48k.wav (resampled) and
 03_shorts/<short>/build/timeline.json -> render/src/data/<short>.json with its "audio" field set to that file name,
 so the composition can only play the audio its timeline was built from (Codex review X10, 2026-11-26). The audio is
 copied first and the timeline last, each through a temp file and a rename, so an interruption never leaves a timeline
@@ -15,7 +15,7 @@ import argparse
 import json
 import logging
 import os
-import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -46,9 +46,12 @@ def main():
     data_dir = HERE / "src" / "data"
     audio_dir.mkdir(parents=True, exist_ok=True)
     data_dir.mkdir(parents=True, exist_ok=True)
-    audio_name = f"narration_{tl['build']['id']}.wav"
+    # Gemini's voice is 24 kHz. Remotion's own upsampling adds images above 12 kHz to sharp sounds («Ց»: true peak +1.7 dB, 2026-12-22),
+    # so it gets the narration at 48 kHz, the rate of the finished video.
+    audio_name = f"narration_{tl['build']['id']}_48k.wav"
     tmp = audio_dir / (audio_name + ".tmp")
-    shutil.copyfile(build / "narration.wav", tmp)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(build / "narration.wav"), "-af", "aresample=48000:filter_size=64:cutoff=0.97",
+                    "-c:a", "pcm_s16le", "-f", "wav", str(tmp)], check=True)
     os.replace(tmp, audio_dir / audio_name)
     tl["audio"] = audio_name
     tmp = data_dir / f"{args.short}.json.tmp"
