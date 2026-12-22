@@ -764,7 +764,7 @@ const Lab: Shot3 = ({ t, T }) => {
   const grey = (q: number) => { const v = Math.round(clamp01(0.62 + q) * 100) / 100; const h = Math.round(v * 255).toString(16).padStart(2, "0"); return `#${h}${h}${h}`; };
   const flat = (hex: string) => once(`flat${hex}`, () => new THREE.MeshBasicMaterial({ color: hex, toneMapped: false }));
   const cam = shotAt(t, [{ at: 0, c: [0.5, 1.02, 0], h: 2.5, yaw: -0.66, pitch: 0.1 }, { at: T.trial - 0.1, dur: 5.4, c: [0.56, 1.06, 0], h: 2.28, yaw: -0.5, pitch: 0.07 }]);
-  const jumpK = Math.floor((t - T.trial) / 0.8) % 2;
+  const jumpK = Math.floor(Math.max(0, t - T.trial) / 0.8) % 2; // never negative: at one frame before the trial it picked a dot that does not exist
   const X = 0.62; // the screen, facing -x
   const pose: ToyPose = { hip: -0.33, lean: 0.12, feet: [{ p: [-0.1, 0, 0.4] }, { p: [0.1, 0, 0.4] }], arms: [{ to: [-0.14, 0.92, 0.42], pole: [-1, -0.4, -0.3] }, { to: [0.14, 0.92, 0.42], pole: [1, -0.4, -0.3] }], head: { yaw: -0.12 }, face: { smile: t > T.noticed - 0.1 ? 1 : 0, open: t > T.noticed - 0.1 ? 0.35 : 0 } };
   const at: V3 = [-0.42, 0, 0];

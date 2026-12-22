@@ -59,6 +59,11 @@ Everything is a pure function of the time `t` (seconds, `useT()`): no state, no 
 The laptop's GPU draws about 4 frames a second at draft size, the cloud box (no GPU) 0.6 to 1.7. Many small rounded boxes are slow (156 of them made one frame take 5 s): merge repeated small parts into one geometry, or use
 `Swarm`. Keep a shot under about 150 meshes. Transparent and very large surfaces cost most.
 
+## One bad frame stops the whole render
+
+Stills show some frames, a render needs all of them. Before a cue, `t - T.x` is negative: `Math.floor((t - T.x) / 0.8) % 2` is then -1, and `list[-1]` is
+undefined (`train_eyes`, frame 1,370 of 2,535). Write `Math.max(0, t - T.x)`, or `((k % n) + n) % n`, wherever a time picks from a list.
+
 ## Looking at it
 
     python check_cues.py <short>
