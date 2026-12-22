@@ -56,13 +56,14 @@ Everything is a pure function of the time `t` (seconds, `useT()`): no state, no 
 
 ## Speed
 
-The box draws by CPU. Many small rounded boxes are slow (156 of them made one frame take 5 s): merge repeated small parts into one geometry, or use
+The laptop's GPU draws about 4 frames a second at draft size, the cloud box (no GPU) 0.6 to 1.7. Many small rounded boxes are slow (156 of them made one frame take 5 s): merge repeated small parts into one geometry, or use
 `Swarm`. Keep a shot under about 150 meshes. Transparent and very large surfaces cost most.
 
 ## Looking at it
 
     python check_cues.py <short>
-    bash look.sh <short> <Id> 0.5 3 6.2 10:20:2 ...      # in the background; type check and frames, 2-5 min for 20 frames
+    bash look_local.sh <short> <Id> 0.5 3 6.2 10:20:2 ...    # in the background; type check and frames on the laptop's GPU, one job at a time
+    bash look.sh ...                                         # the same on the cloud box, when the laptop is busy (python cloud/nbox.py up first)
 
 `out/nbox/<short>/log.txt` starts with the type errors (there must be none); `sheet.jpg` is the contact sheet, `t012.00.jpg` single frames. Look at least
 twice, at moments when something happens. One look at a time, 15-25 frames.

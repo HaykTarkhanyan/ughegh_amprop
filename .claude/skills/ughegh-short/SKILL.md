@@ -72,8 +72,9 @@ Manim. Steps 1-5 above are the same; then, from `03_shorts/render/`:
   kit is `src/three/studio.tsx` (`Studio`, `shotAt`, `Toy`, `BrainToy`, `walk`, `climb`, `Arrow3`, `Tag`, `Swarm`, `Puff` ...), things are in
   `props3.tsx`, the head's cross-section in `anatomy.tsx`. Look there before modelling anything. How to draw with it: `render/STUDIO.md`.
 - `python check_cues.py`: every cue word exists once in its beat (a wrong one stops the whole bundle).
-- `python cloud/nbox.py up`, then `bash look.sh <short> <Id> 1:60:2.5 ...` (type check and frames, ~2 min), read `out/nbox/<short>/sheet.jpg`, fix, again.
-- `bash draft.sh <short> <Id> <Id>_v1_draft` for the draft with sound; `review_draft.py` for the page; `python cloud/nbox.py down` at the end.
+- `bash look_local.sh <short> <Id> 1:60:2.5 ...` in the background (type check and frames on the laptop's GPU, queued), read `out/nbox/<short>/sheet.jpg`, fix, again.
+- `bash draft_local.sh <short> <Id> <Id>_v1_draft` for the draft with sound (~10 min; DECISIONS #79); `review_draft.py` for the page. The cloud box
+  (`nbox.py up`, `look.sh`, `draft.sh`, `nbox.py down`) is five times slower: only when the laptop is busy.
 - Frame with `shotAt`: `c` is the point in the middle of the picture, `h` the metres that fill its 800 px. Dark stages: `bg` and `fogColor`.
 
 ## Backgrounds

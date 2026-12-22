@@ -98,7 +98,9 @@ A second entry point, apart from `src/index.ts`, for Shorts with clay figures un
 | `check_cues.py` | Every cue word against the scripts, under 1 s. Run it before every upload: one wrong word stops all five |
 | `cloud/nbox.py` | The cloud box: `up`, `run`, `down`. WebGL by software (`--gl=swangle`), up to 3 jobs at once, powers off after 25 min idle |
 | `look.sh <short> <Id> <times>` | Type check and frames with a contact sheet in `out/nbox/<short>/`: 20-40 frames in 2-5 min |
-| `draft.sh <short> <Id> <name>` | The draft with sound at 648 x 1152 |
+| `draft_local.sh <short> <Id> <name>` | The draft with sound at 648 x 1152 on the laptop's GPU: about 10 min for 80 s (DECISIONS #79) |
+| `draft.sh <short> <Id> <name>` | The same on the cloud box: an hour or more |
+| `resound.py <Id> <in.mp4> <out.mp4>` | New sound under a finished picture |
 
 Lessons of the first five: a beam of light on a dark stage needs additive blending, or it paints the person grey; labels keep their pixel size
 when the camera pulls back, so check them in the widest shot; nothing below y 1110, where the source card sits.

@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 79. 3D Shorts render on the laptop's own GPU, one job at a time; the cloud box is the reserve
+
+- **Date / status:** 2026-12-23, active (replaces the last sentence of #77's decision; #54's GCP finals stay for Manim and 2D Remotion)
+- **Decision:** Frames and drafts of studio Shorts are drawn here with `--gl=angle` through the render queue (`render/look_local.sh`, `render/draft_local.sh`, `manim/lock.py`). `cloud/nbox.py` stays for days on which the laptop is busy or low on RAM. Finals: first try here too, and measure.
+- **Why:** Measured on `train_eyes` at 648 x 1152: about 4 frames a second on the Iris Xe with 2 browser tabs, against 0.6 to 1.7 a second for the whole 8-CPU box, which draws WebGL without a GPU. A draft takes about 10 minutes here, over an hour there. RAM in use rose by about 1.5 GB (5.0 to 3.6 GB free).
+- **Alternatives rejected:** the cloud box as the default (5 times slower, takes a slot from the thesis runs, and #77 chose it on a guess: the laptop was short of RAM that evening, nobody timed its GPU); a rented GPU (money, and not needed).
+- **What would change this:** under about 2.5 GB of free RAM (then the box, or later); finals at 1080 x 1920 that take over an hour here.
+
 ## 78. A batch of 3D Shorts is drawn by parallel agents, one per Short, with the shared kit; the main session edits, voices and checks
 
 - **Date / status:** 2026-12-22, active (reopens #53 under its own condition; for a single Short #53 stays: the main session draws it)
