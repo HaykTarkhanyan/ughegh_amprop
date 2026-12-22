@@ -49,6 +49,7 @@ Everything is a pure function of the time `t` (seconds, `useT()`): no state, no 
 5. Whole body first, then the detail: a push-in tells the viewer where they are.
 6. Labels say what is counted ("they guessed", "really"), not only a number.
 7. Hands and tools do not sink into bodies. Beads read as beads, not as liquid: use flat or merged shapes.
+7b. No single finger, thumb or other rounded shaft standing alone: it reads as something else. Show the hand, nails visible.
 8. No picture stands still for over 4 seconds. Something that means something moves.
 9. One colour, one meaning, for the whole Short. Say it in the comment at the top of the file.
 10. Glass and light: transparent things wash out what is behind them; a beam on a dark stage needs additive blending.
