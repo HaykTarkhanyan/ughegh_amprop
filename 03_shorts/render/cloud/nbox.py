@@ -28,7 +28,7 @@ from runlog import setup  # noqa: E402
 
 GCLOUD = r"C:\Users\hayk_\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"
 BUCKET, ZONE, STATE = "ughegh-render-313180", "europe-west1-b", HERE / "cloud" / ".nbox"
-TIMEOUT_S = 70 * 60
+TIMEOUT_S = 150 * 60
 log = setup("nbox")
 
 
