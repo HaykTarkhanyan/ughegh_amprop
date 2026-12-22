@@ -1,5 +1,5 @@
 """Every S.at(beat, prefix[, nth]) of the studio scenes against the scripts: a missing or ambiguous word stops all of them at once in the browser.
-Usage (from 03_shorts/render/): python check_cues.py     (under 1 s)"""
+Usage (from 03_shorts/render/): python check_cues.py [<short>]     (under 1 s)"""
 import json
 import re
 import sys
@@ -10,7 +10,7 @@ bad = 0
 for f in sorted((HERE / "src" / "three").glob("*.tsx")):
     src = f.read_text(encoding="utf-8")
     m = re.search(r'from "\.\./data/(\w+)\.json"', src)
-    if not m or "StudioDef" not in src or f.name == "StudioShort.tsx":
+    if not m or "StudioDef" not in src or f.name == "StudioShort.tsx" or (sys.argv[1:] and m.group(1) != sys.argv[1]):
         continue
     beats = {b["key"]: b["text"].split() for b in json.loads((HERE.parent / m.group(1) / "beats.hy.json").read_text(encoding="utf-8"))}
     n = 0

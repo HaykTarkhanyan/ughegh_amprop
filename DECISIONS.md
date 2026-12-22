@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 78. A batch of 3D Shorts is drawn by parallel agents, one per Short, with the shared kit; the main session edits, voices and checks
+
+- **Date / status:** 2026-12-22, active (reopens #53 under its own condition; for a single Short #53 stays: the main session draws it)
+- **Decision:** For `snow_quiet`, `train_eyes`, `hand_dryer` and `wrinkled_fingers` one agent each writes the fact sheet and a draft script, and later draws the scene in its own file. The main session finishes the Armenian, pays for the voice, looks at every contact sheet, renders the drafts. The rules for drawing are in `03_shorts/render/STUDIO.md`; on the cloud box each Short has its own entry point (`src/one.tsx`, made by `cloud/nbox.py`), so a broken scene of one cannot stop the others.
+- **Why:** Aik: "I have claude limits pls in parallel work on 4 more videos". #53 named "Hayk asking for parallel agents again" as its trigger. What failed in #53 was an agent that read for ten minutes and wrote nothing; now there is a kit with five finished scenes to copy from, and a two-page guide.
+- **Alternatives rejected:** drawing all four in the main session (one after another, about an hour each today); agents for facts only (drawing is the longest part).
+- **What would change this:** scenes that need more repair than they saved; Aik preferring one hand for all.
+
 ## 77. A 3D studio for Shorts that need depth: clay figures under studio light, full frame, rendered on a cloud box
 
 - **Date / status:** 2026-12-22, active (extends #71 and #72; #65's Manim default stays for topics that are diagrams, charts or text)

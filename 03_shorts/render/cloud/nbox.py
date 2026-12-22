@@ -5,7 +5,7 @@
     python cloud/nbox.py run --short <short> [--out DIR] -- <command>     e.g. -- node stills3.mjs --gl swangle --out res Luggage 0:90:5
     python cloud/nbox.py down                              delete the box
 
-`run` packs src/, the .mjs files, public/brand, public/sfx, the font and public/<short>/, waits for the result, prints the command's log and
+`run` packs src/ with an entry point for this Short alone (src/one.tsx), the .mjs files, public/brand, public/sfx, the font and public/<short>/, waits for the result, prints the command's log and
 puts everything the command wrote to res/ into --out (default out/nbox/<short>). Its exit code is the command's.
 Runtime: up ~2 min until the first job starts; run: the command plus 20-60 s for upload and download.
 """
@@ -104,9 +104,10 @@ def down() -> None:
     log.info("%s deleted after %.0f min", s["vm"], (time.time() - s["t"]) / 60)
 
 
-def run(short: str, out: Path, cmd: list[str], shorts: list[str]) -> int:
+def run(short: str, out: Path, cmd: list[str]) -> int:
     if not STATE.exists():
         raise SystemExit("no box is up: python cloud/nbox.py up")
+    shorts, entry = [short], one_entry(short)
     t0, job = time.time(), f"{short}-{time.strftime('%H%M%S')}-{secrets.token_hex(2)}"
     with tempfile.TemporaryDirectory() as d:
         tar = Path(d) / "job.tar.gz"
@@ -121,7 +122,9 @@ def run(short: str, out: Path, cmd: list[str], shorts: list[str]) -> int:
                 fetch += f"mkdir -p public/{x} && gcloud storage cp gs://{BUCKET}/{name} public/{x}/ --quiet 2>/dev/null\n"
         sh.write_bytes((fetch + " ".join(f"'{c}'" for c in cmd) + "\n").encode())
         with tarfile.open(tar, "w:gz") as t:
-            # of src/data only this Short's timeline: the studio entry (src/studio_index.tsx) needs no other (the data is 95% of src/)
+            # of src/data only this Short's timeline (the data is 95% of src/); src/one.tsx exists only on the box
+            (Path(d) / "one.tsx").write_text(entry, encoding="utf-8")
+            t.add(Path(d) / "one.tsx", "src/one.tsx")
             data = [f"src/data/{x}.json" for x in shorts]
             t.add(HERE / "src", "src", filter=lambda i: i if i.isdir() or not i.name.startswith("src/data/") or i.name in data else None)
             for f in HERE.glob("tsconfig*.json"):
@@ -162,11 +165,15 @@ def fetch_job(job: str, out: Path, t0: float) -> int:
     return rc
 
 
-def studio_shorts() -> list[str]:
-    """The Shorts src/studio_index.tsx imports (each needs its timeline and narration)."""
-    text = (HERE / "src" / "studio_index.tsx").read_text(encoding="utf-8")
-    return [re.search(r'from "\.\./data/(\w+)\.json"', (HERE / "src" / "three" / f"{m}.tsx").read_text(encoding="utf-8")).group(1)
-            for m in re.findall(r'from "\./three/(\w+)"', text) if m != "StudioShort"]
+def one_entry(short: str) -> str:
+    """An entry point with this Short alone, so that a broken scene of another Short cannot stop it (several are drawn at once)."""
+    for f in sorted((HERE / "src" / "three").glob("*.tsx")):
+        text = f.read_text(encoding="utf-8")
+        name = re.search(r"export const (\w+): StudioDef", text)
+        if name and f'from "../data/{short}.json"' in text:
+            return (f'import {{ registerRoot }} from "remotion";\nimport "./theme";\nimport {{ studioComposition }} from "./three/StudioShort";\n'
+                    f'import {{ {name.group(1)} }} from "./three/{f.stem}";\n\nregisterRoot(() => <>{{studioComposition({name.group(1)})}}</>);\n')
+    raise SystemExit(f"no scene in src/three/ exports a StudioDef for {short} (it must import ../data/{short}.json)")
 
 
 def main() -> None:
@@ -190,7 +197,7 @@ def main() -> None:
         raise SystemExit(fetch_job(a.job, a.out, time.time()))
     else:
         cmd = a.cmd[1:] if a.cmd[:1] == ["--"] else a.cmd
-        raise SystemExit(run(a.short, a.out or HERE / "out" / "nbox" / a.short, cmd, studio_shorts()))
+        raise SystemExit(run(a.short, a.out or HERE / "out" / "nbox" / a.short, cmd))
 
 
 if __name__ == "__main__":

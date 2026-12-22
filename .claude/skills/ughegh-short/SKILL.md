@@ -70,7 +70,7 @@ Manim. Steps 1-5 above are the same; then, from `03_shorts/render/`:
 
 - `python sync_short.py <short>`; write `src/three/<Name>.tsx` (model: `BrainFreeze.tsx`, `Luggage.tsx`) and add it to `src/studio_index.tsx`. The
   kit is `src/three/studio.tsx` (`Studio`, `shotAt`, `Toy`, `BrainToy`, `walk`, `climb`, `Arrow3`, `Tag`, `Swarm`, `Puff` ...), things are in
-  `props3.tsx`, the head's cross-section in `anatomy.tsx`. Look there before modelling anything.
+  `props3.tsx`, the head's cross-section in `anatomy.tsx`. Look there before modelling anything. How to draw with it: `render/STUDIO.md`.
 - `python check_cues.py`: every cue word exists once in its beat (a wrong one stops the whole bundle).
 - `python cloud/nbox.py up`, then `bash look.sh <short> <Id> 1:60:2.5 ...` (type check and frames, ~2 min), read `out/nbox/<short>/sheet.jpg`, fix, again.
 - `bash draft.sh <short> <Id> <Id>_v1_draft` for the draft with sound; `review_draft.py` for the page; `python cloud/nbox.py down` at the end.
