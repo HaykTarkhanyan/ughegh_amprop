@@ -80,7 +80,7 @@ def get(name: str, missing_ok: bool = False) -> bytes | None:
     return api(f"{API}/{quote(name, safe='')}?alt=media", missing_ok=missing_ok)
 
 
-def up(machine: str) -> None:
+def up(machine: str, idle: int = 25) -> None:
     if STATE.exists():
         raise SystemExit(f"{STATE} exists: a box is up ({STATE.read_text(encoding='utf-8').strip()}); run down first")
     with tempfile.TemporaryDirectory() as d:
@@ -91,7 +91,7 @@ def up(machine: str) -> None:
         g("storage", "cp", str(pkg), f"gs://{BUCKET}/nbox/pkg.tar.gz")
     name = f"nbox-{time.strftime('%m%d%H%M')}"
     g("compute", "instances", "create", name, "--zone", ZONE, "--machine-type", machine, "--image-family", "debian-12", "--image-project", "debian-cloud",
-      "--boot-disk-size", "30GB", "--scopes", "storage-rw,logging-write", "--metadata", f"bucket={BUCKET},jobs=3,idle=25",
+      "--boot-disk-size", "30GB", "--scopes", "storage-rw,logging-write", "--metadata", f"bucket={BUCKET},jobs=3,idle={idle}",
       "--metadata-from-file", f"startup-script={HERE / 'cloud' / 'nbox_startup.sh'}", "--max-run-duration", "5h", "--instance-termination-action", "DELETE")
     STATE.write_text(json.dumps({"vm": name, "t": time.time()}), encoding="utf-8")
     log.info("%s is starting (%s)", name, machine)
@@ -179,7 +179,9 @@ def one_entry(short: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="do", required=True)
-    sub.add_parser("up").add_argument("--machine", default="c2d-highcpu-8")
+    u = sub.add_parser("up")
+    u.add_argument("--machine", default="c2d-highcpu-8")
+    u.add_argument("--idle", type=int, default=25, help="minutes without a job before it powers off")
     sub.add_parser("down")
     w = sub.add_parser("fetch")
     w.add_argument("job")
@@ -190,7 +192,7 @@ def main() -> None:
     r.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     if a.do == "up":
-        up(a.machine)
+        up(a.machine, a.idle)
     elif a.do == "down":
         down()
     elif a.do == "fetch":

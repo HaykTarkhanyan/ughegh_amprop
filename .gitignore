@@ -48,3 +48,5 @@ node_modules/
 
 # the cloud box of the 3D Shorts (render/cloud/nbox.py)
 03_shorts/render/cloud/.nbox
+03_shorts/render/src/one_*.tsx
+03_shorts/render/tsconfig.one_*.json

@@ -1,0 +1,50 @@
+[
+  {
+    "key": "hook",
+    "text": "Երկար մնացիր տաք ջրում, ու մատներդ կնճռոտվեցին։ Թվում է՝ մաշկը ջուր է ներծծել ու ուռել։ Բայց այդ կնճիռները մարմինդ ինքն է ստեղծում։",
+    "screen": "Մատներիդ կնճիռները|մարմինդ է ստեղծում",
+    "visual": "Frame 0: a clay person in a bathtub holds up one hand towards us, the fingertips large and deeply wrinkled, a surprised face behind it. On «ուռել» a ghost fingertip swells like a balloon and pops back; on «մարմինդ ինքն» a thin line of light runs from the head down the arm to the wrinkled tips."
+  },
+  {
+    "key": "mother",
+    "text": "Մի մայր բժշկին պատմեց, որ լողանալիս որդու մի քանի մատ չի կնճռոտվում. դրանց նյարդը վնասված էր։ Վիրահատությունից հետո կնճիռները կամաց-կամաց վերադարձան։",
+    "screen_small": "O'Riain, 1973",
+    "visual": "A bathroom: a boy in the tub, his mother beside it holding his hand. Close on the hand: some fingertips wrinkled, some smooth. The hand turns glassy and shows the nerves as threads; the one to the smooth fingers is dim and broken. The thread is joined and lights up, and wrinkles come back slowly from the palm towards the tips (that direction is in the paper). The mother smiles."
+  },
+  {
+    "key": "nerve",
+    "text": "Հետո ստուգեցին 24 հիվանդի. ոչ մի մատ, որի նյարդը կտրված էր, չկնճռոտվեց։ Միայն ջուրը չի հերիքում։",
+    "screen_small": "Phelps & Walker, 1977",
+    "visual": "A clinic: one patient at a table with a hand in a basin, a therapist watching. Pull back to 24 hands (4 by 6) over basins. In every hand the fingers of the cut nerve stay smooth, the other fingers wrinkle; a counter runs to 24 of 24. On the last sentence a drop of water alone lands on a smooth fingertip and nothing happens."
+  },
+  {
+    "key": "vessels",
+    "text": "Տաք ջրում նյարդը նեղացնում է մատիդ արյունատար անոթները, ու արյունը մոտ մեկ քառորդով պակաս է հոսում։ Մատիդ բարձիկը ներսից մի քիչ դատարկվում է, ու մաշկը ծալվում է, ինչպես խաղողը, երբ չամիչ է դառնում։",
+    "screen_small": "Wilder-Smith & Chow, 2003; Hsieh et al., 2006",
+    "visual": "From the person in the bath, a push-in along the arm to one fingertip, which opens in cross-section: skin, soft pad, bone, vessels. A pulse comes down the nerve, the vessels narrow, and of every four blood cells passing a gate one is missing (minus 25 to 28%, to scale). The pad sinks a little between the skin's anchor points and the skin folds. Beside it a grape turns into a raisin in the same rhythm."
+  },
+  {
+    "key": "tread",
+    "text": "Իսկ ինչի՞ համար։ Գուցե կնճիռներն անվադողի ակոսների պես ջուրը հեռացնում են, որ մատդ չսահի։ 20 հոգի ջրից գնդիկներ հանեց, և կնճռոտ մատներով 12 տոկոսով քիչ ժամանակ ծախսեց։",
+    "screen_small": "վարկած. Changizi et al., 2011; Kareklas et al., 2013",
+    "visual": "A wet tyre with grooves next to a wrinkled fingertip pressed on wet glass, water leaving through the folds; the question mark sits on that water, not on the finger. Then the lab: a person takes glass marbles out of a water tank with thumb and index finger and passes them through a hole to the other hand. Two time bars, smooth fingers 100, wrinkled fingers 88, to scale."
+  },
+  {
+    "key": "twist",
+    "text": "Բայց մեկ տարի անց Բեռլինում փորձը կրկնեցին 40 հոգով, ու կնճիռները չօգնեցին։ Հետո Լոնդոնում ստուգեցին 500-ից ավելի մարդու. կնճռոտ մատներին ավելի քիչ ուժ էր պետք, քան ուղղակի թաց մատներին։",
+    "screen_small": "Haseleu et al., 2014; Davis, 2021",
+    "visual": "The same tank and hole, now 40 people in two groups of 20; the two time bars end level and the 12% advantage disappears. Cut to a science museum hall, many children among the visitors: a visitor squeezes a small device between finger and thumb and pulls against a second one, following a line on a laptop. Three force meters to scale: wet 3.7, wrinkled 3.1, dry 2.7 newtons (read off the paper's Figure 2)."
+  },
+  {
+    "key": "race",
+    "text": "Մրցիր ընկերոջդ հետ. ո՞ւմ մատներն ավելի շուտ կկնճռոտվեն։ Մեկին 2 րոպեն է հերիք, մյուսին պետք է 37, ու երկուսն էլ առողջ են։",
+    "screen_small": "Martimiano et al., 2025",
+    "visual": "Two friends at a kitchen table, one hand each in a bowl of water, a big clock between them. The first lifts wrinkled fingers at 2 minutes and laughs; the clock runs on, the other's fingers wrinkle at 37. Both relaxed, thumbs up. Small label: 24 healthy adults, room-temperature water."
+  },
+  {
+    "key": "closing",
+    "text": "Թե ինչպես է մարմինդ դա անում, հիմնականում գիտենք։ Իսկ թե ինչի համար, դեռ վիճում են։",
+    "screen": "Ինչպես՝ գիտենք,|ինչի համար՝ վիճում են",
+    "visual": "Back in the bathtub of frame 0: the same raised hand. On the first sentence the nerve and the vessels light up inside it with a tick; on the second the tyre groove and a marble float up on the other side with a question mark. The person looks at the fingertips and shrugs."
+  }
+]

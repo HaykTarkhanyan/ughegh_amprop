@@ -1,0 +1,52 @@
+[
+  {
+    "key": "hook",
+    "text": "Գնացքով գնում ես Գյումրի ու նայում պատուհանից։ Թվում է՝ հայացքդ հանգիստ սահում է։ Իրականում աչքերդ ցատկում են, երբեմն՝ վայրկյանում 3 անգամ։",
+    "screen": "Աչքերդ ցատկում են,|բայց դու չգիտես",
+    "screen_small": "լաբորատոր չափում. Kanari et al., 2017",
+    "visual": "Frame 0: a big clay face at a train window, seen from outside through the glass, both eyes turned hard to one side, with two pale ghost irises and a short arrow showing the jump. Then the train is seen whole for a second (a carriage on a plain, Mount Aragats behind, a sign «Գյումրի») and the camera comes back to the face. The landscape slides past in the glass; the eyes glide with it and snap back, three snaps in one second on «3 անգամ», a small counter ticks 1, 2, 3."
+  },
+  {
+    "key": "follow",
+    "text": "Աչքդ ընտրում է մի ծառ ու սահում դրա հետ, որ պատկերը չլղոզվի։ Երբ ծառը հեռանում է, աչքդ կտրուկ հետ է թռչում ու բռնում հաջորդը։",
+    "screen_small": "Huang & Neuhauss, 2008",
+    "visual": "Inside the carriage, over the passenger's shoulder: a row of trees outside. Slow motion, tag «դանդաղեցված». A sight line from the eye hooks onto one tree and rides with it (the tree stays sharp, the rest is soft); at the edge of the window the line lets go, whips back in the direction of travel and hooks the next tree. Below, one clay eye repeats it and draws a saw-tooth line: long slope, short jump."
+  },
+  {
+    "key": "dot",
+    "text": "Փորձիր հակառակը. հայացքդ պահիր ապակու մի կետի վրա, ու մոտիկ ծառերը կլղոզվեն։ Սա նկարագրել է ֆիզիկոս Հելմհոլցը, դեռ շոգեքարշերի ժամանակ։",
+    "screen_small": "Helmholtz, 1867",
+    "visual": "The same window with one small dot on the glass. The sight line sticks to the dot, the eye stops, and the near trees smear into green bands while the far mountain stays sharp. On «Հելմհոլցը» the carriage turns into a wooden one of the 1860s with steam drifting past, a bearded man in a frock coat looks at the same dot; tag «նկարազարդում»."
+  },
+  {
+    "key": "mirror",
+    "text": "Ինչո՞ւ ցատկերդ չես նկատում։ Կանգնիր հայելու առաջ ու նայիր մեկ ձախ, մեկ աջ աչքիդ։ Շարժումը չես բռնի, որքան էլ փորձես։ Իսկ կողքինդ կտեսնի։",
+    "screen_small": "Dodge, 1900",
+    "visual": "A bathroom mirror, the passenger in front of it, a friend beside them. The sight line goes to the left eye in the mirror, then to the right one. In the mirror the eyes are only ever seen parked left or parked right, never in between (the in-between position is an empty dashed outline). Cut to the friend's view: the real eyes visibly sweep across; the friend raises the eyebrows and points."
+  },
+  {
+    "key": "dim",
+    "text": "Մի պատճառն այն է, որ ցատկի պահին ուղեղդ թուլացնում է տեսողությունդ։ Մի փորձում գծերը պիտի մոտ 10 անգամ ավելի ցայտուն լինեին, որ մարդիկ նկատեին։ Իսկ դու մթություն չես զգում։",
+    "screen_small": "Diamond et al., 2000",
+    "visual": "From the face into the open head: the brain mascot sits at a dimmer knob marked with an eye. An eye jumps, the mascot turns the knob down and straight up again. Then the lab: a person before a grey screen. Two bars grow beside it, to scale 1 : 10: the contrast needed with the eye at rest and during the jump. At the end the mascot winks: the passenger's view of the landscape has no gap."
+  },
+  {
+    "key": "friend",
+    "text": "Հիմա ստուգիր ընկերոջդ վրա։ Հեռախոսը պահիր նրա աչքերի դիմաց ու խնդրիր, որ հետևի գծերին։ Իսկ ինքդ նայիր նրա աչքերին։",
+    "screen_small": "Friedrich et al., 2023",
+    "pause_after": 4,
+    "visual": "THE SCREEN ITSELF IS THE TEST. The first second shows how: one clay person holds a phone up before a friend's face and looks over it at the friend's eyes. Then wide soft vertical stripes fill the whole frame and drift smoothly one way, through the rest of the beat and the 4 s pause, with no caption, mascot or fixed edge on top. 3 wide light-dark pairs across the frame, muted colours, no flashing, no change of direction (limits in FACTS.md)."
+  },
+  {
+    "key": "babies",
+    "text": "Բժիշկներն էլ են այսպես ստուգում։ 100 նորածնի շարժվող գծեր ցույց տվեցին, և 93-ի աչքերն արձագանքեցին։ Խոսել չգիտեն, բայց աչքերն ասում են՝ տեսնում եմ։",
+    "screen_small": "Gorman et al., 1957",
+    "visual": "A maternity ward of the 1950s: one crib, a doctor passes a band of stripes over it, the baby's eyes glide and jump. The camera rises: 100 cribs in a 10 x 10 grid, 93 of them light up, 7 stay grey; label «1,5 ժամից 5 օրական». Back to the one baby, a small speech bubble grows from the eyes, not from the mouth: «տեսնում եմ»."
+  },
+  {
+    "key": "closing",
+    "text": "Ուրեմն գնացքում նայիր դիմացինիդ աչքերին։ Քո ցատկերը չես տեսնի, իսկ նա կտեսնի։",
+    "screen": "Քո ցատկերը չես տեսնի,|իսկ նա կտեսնի",
+    "visual": "The carriage again, now two passengers sit face to face at the window. Both pairs of eyes glide and jump; each looks at the other and smiles. The camera moves to the outside of the glass, back to frame 0."
+  }
+]

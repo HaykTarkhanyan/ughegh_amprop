@@ -22,7 +22,7 @@ import type { Timeline } from "./SourceCard";
 export const FPS = 30;
 export const SOURCE_Y = 1118; // top of the card whose middle is at y 1150
 export const CAP_TOP = 1270;
-export type StudioDef = { id: string; short: string; raw: unknown; Scene: React.FC<{ S: Timeline }>; cues: (S: Timeline) => Cue[]; ownTitle?: string[] };
+export type StudioDef = { id: string; short: string; raw: unknown; Scene: React.FC<{ S: Timeline }>; cues: (S: Timeline) => Cue[]; ownTitle?: string[]; bare?: (S: Timeline) => [number, number][] };
 
 // a title in one or two lines ("line 1|line 2"), the last one on the highlighter, as manim's two_lines
 export const Title: React.FC<{ text: string; on: number; y?: number; size?: number; t?: number; t0?: number }> = ({ text, on, y = 168, size = 74 }) => {
@@ -60,6 +60,11 @@ const Texts: React.FC<{ S: Timeline; until: number; own: string[] }> = ({ S, unt
   );
 };
 
+const Unless: React.FC<{ spans: [number, number][]; children: React.ReactNode }> = ({ spans, children }) => {
+  const t = useT();
+  return spans.some(([a, b]) => t >= a && t < b) ? null : <>{children}</>;
+};
+
 const load = (d: StudioDef) => {
   const S = loadTimeline(d.raw, d.short, "portrait_v2");
   const EC = endCardTiming(S.beats);
@@ -70,15 +75,18 @@ export const studioComposition = (d: StudioDef) => {
   const { S, EC, frames, silent } = load(d);
   const L = lookOf("paper");
   const cues = d.cues(S);
+  const bare = d.bare?.(S) ?? []; // stretches in which the scene has the whole frame: no captions, no veil, no source card
   // audioOnly: no picture, only the sound (resound.py puts it under a finished picture)
   const Short: React.FC<{ audioOnly?: boolean }> = ({ audioOnly }) => (
     <LookCtx.Provider value={L}>
       <AbsoluteFill style={{ background: L.bg }}>
         {audioOnly ? null : <d.Scene S={S} />}
-        <div style={{ position: "absolute", left: 0, right: 0, top: 1120, bottom: 0, background: "linear-gradient(180deg, #FFF7EE00 0px, #FFF7EEE6 90px, #FFF7EE 130px)" }} />
-        <Texts S={S} until={EC.from} own={d.ownTitle ?? []} />
+        <Unless spans={bare}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 1120, bottom: 0, background: "linear-gradient(180deg, #FFF7EE00 0px, #FFF7EEE6 90px, #FFF7EE 130px)" }} />
+          <Texts S={S} until={EC.from} own={d.ownTitle ?? []} />
+          <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={L} top={CAP_TOP} />
+        </Unless>
         <Sequence from={Math.round(EC.from * FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
-        <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={L} top={CAP_TOP} />
         {silent ? null : <Audio src={staticFile(`${d.short}/${S.audio}`)} />}
         <Sfx cues={cues} />
       </AbsoluteFill>

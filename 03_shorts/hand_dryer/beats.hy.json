@@ -1,0 +1,50 @@
+[
+  {
+    "key": "hook",
+    "text": "Ձեռքերի չորանոցը տաք օդ է փչում, բայց ձեռքերդ սառչում են։ Մի քիչ հետո նույն օդը տաքացնում է։ Ի՞նչ փոխվեց։ Չորանոցը չէ։",
+    "screen": "Օդը տաք է,|ձեռքերդ՝ սառը",
+    "visual": "Frame 0: a clay person at a wall hand dryer in a public washroom, shoulders up, teeth chattering; the air stream out of the nozzle is orange, the wet hands under it are blue and shiny with water. Then the same hands under the same orange stream turn from blue to warm skin colour and the face relaxes. On «Չորանոցը չէ» the dryer shakes its body like a head: no."
+  },
+  {
+    "key": "air",
+    "text": "Կասես՝ դեռ չի տաքացել։ Սկզբում՝ գուցե։ Բայց չափել են. սովորական չորանոցի օդը մոտ 56 աստիճան էր, առանց տաքացուցիչի չորանոցինը՝ 39։ Երկուսն էլ քո մարմնից տաք են։",
+    "screen_small": "Redway & Fawdar, 2008",
+    "visual": "Two dryers side by side on a tiled wall: a classic one with a nozzle and a glowing coil inside, and a two-slit jet dryer whose cut-away shows a motor and no coil. A thermometer in each stream, one common scale: 56 and 39, with a line across both at 37 for the body (a small clay figure stands at that line). Both columns end above the line."
+  },
+  {
+    "key": "water",
+    "text": "Պատճառը ջուրն է։ Լվացվելուց հետո ձեռքերիդ մնում է մոտ մեկ թեյի գդալ։ Գոլորշիանալիս այն ջերմություն է վերցնում նաև մաշկիցդ։ Սևանից դուրս գալիս էլ դրանից ես մրսում։",
+    "screen_small": "Aisenberg et al., 2006 (արտոնագիր)",
+    "visual": "The wet hands large; the water on them gathers into one teaspoon beside them (6 g, true to scale with the hands) and spreads back as a film. Close up on the film: small puffs of vapour lift off, each one carrying an orange bead of heat, some beads taken from the air, some out of the skin, which turns blue below. Then the whole body: the same person walks out of a mountain lake in the sun, wet, hugging themselves."
+  },
+  {
+    "key": "nine",
+    "text": "9 հոգի նստած էր 40 աստիճան շոգ սենյակում, հովհարը փչում էր ձեռքին։ Մաշկը տաքացավ մինչև մոտ 38։ Հետո ջուր ցողեցին։ Նույն հովհարը, նույն օդը, բայց մաշկը սառեց մինչև 31։",
+    "screen_small": "McKenna et al., 2025",
+    "visual": "A bare climate chamber, wall display 40. Nine clay people (5 men, 4 women) for a moment, then one of them, upright on a chair, right forearm on a rest, a fan about 1 m away, a skin thermometer taped to the top of the forearm. The dry arm turns orange, the thermometer climbs from 36 to 38. A hand with a spray bottle wets the forearm; the fan does not change; the arm turns blue, the thermometer falls to 31. Scale from 30 to 40, linear."
+  },
+  {
+    "key": "dry",
+    "text": "Չորանոցի տակ էլ օդի տաքությունը նախ ջուրն է գոլորշիացնում։ Մի արտադրողի փորձերում մարդիկ տաքություն էին զգում, երբ գդալից մնում էր մի քանի կաթիլ։",
+    "screen_small": "Aisenberg et al., 2006 (արտոնագիր)",
+    "visual": "Back at the dryer. The orange beads of the air land on the water film and fly off with the vapour, hardly any reach the skin. The teaspoon beside the hands empties at the same pace: 6 g down to 0.2 g, which is about four drops in the bottom of the spoon. At that moment the beads start landing on bare skin and the hands turn warm; the face smiles."
+  },
+  {
+    "key": "mecca",
+    "text": "Այս հնարքը բժիշկներն էլ գիտեն։ Մեքքայում ջերմահարված ուխտավորների վրա ջուր էին ցողում ու տաք օդ փչում, որ սառեցնեն։",
+    "screen_small": "Weiner & Khogali, 1980",
+    "visual": "A treatment room in Mecca, tag «վերակազմություն» (no picture of the real bed was found). A patient lies on a special bed; nozzles spray a fine blue mist over the whole body, blowers push orange air over it; vapour carries the orange beads off; the body, red at first, slowly returns to skin colour. A doctor in a white coat watches the thermometer go down (no number). On «տաք օդ» a push-in to the orange stream of a blower: the same orange as the hand dryer's."
+  },
+  {
+    "key": "home",
+    "text": "Ստուգիր տանը. թևիդ մի քիչ ջուր քսիր ու հեռվից ֆենով փչիր։ Շուրջը կտաքանա, իսկ թաց տեղը զով կմնա, մինչև չորանա։",
+    "visual": "At home, a living room, not a bathroom: the person wets one spot on the forearm with a fingertip and holds a hair dryer at arm's length with the dry hand. The forearm close up in orange, the wet spot stays blue like a small island; the island shrinks as it dries and disappears into the orange."
+  },
+  {
+    "key": "closing",
+    "text": "Չորանոցից առաջ լավ թափ տուր ձեռքերդ. քիչ ջուր՝ քիչ ցուրտ։ Իսկ երբ տաքացար, ուրեմն չորացել ես։",
+    "screen": "Տաքացար,|ուրեմն չորացել ես",
+    "screen_small": "Aisenberg et al., 2006 (արտոնագիր)",
+    "visual": "The washroom again: the person shakes both hands over the sink, big drops fly, the level in the spoon beside them drops. Hands under the dryer: a short blue moment, then warm. Thumbs up, dry hands; the dryer switches off by itself. The last picture matches frame 0 for the loop."
+  }
+]

@@ -1,0 +1,8 @@
+# frames of a studio Short on this laptop's GPU, one job at a time (manim/lock.py queues them): for when the cloud quota is taken
+#   bash look_local.sh <short> <Id> <times...>      (same output as look.sh: out/nbox/<short>/log.txt and sheet.jpg)
+s=$1; id=$2; shift 2
+o=out/nbox/$s; mkdir -p $o
+python -X utf8 -c "
+import sys; sys.path.insert(0,'cloud'); import nbox, json
+open('src/one_$s.tsx','w',encoding='utf-8').write(nbox.one_entry('$s')); json.dump({'extends':'./tsconfig.json','include':['src/one_$s.tsx']},open('tsconfig.one_$s.json','w'))" || exit 1
+python ../manim/lock.py $s-look -- bash -c "npx tsc --noEmit -p tsconfig.one_$s.json | head -20 > $o/log.txt; node stills3.mjs --gl angle --scale 0.5 --cols 7 --out $o --entry src/one_$s.tsx $id $* 2>&1 | grep -v -e Clock -e swiftshader -e three.core >> $o/log.txt" > ../../logs/nb_$s.txt 2>&1; echo "rc $?" >> ../../logs/nb_$s.txt

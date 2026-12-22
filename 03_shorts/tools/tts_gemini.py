@@ -176,7 +176,15 @@ def say(args):
 def write_json_atomic(path: Path, data) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    os.replace(tmp, path)
+    for k in range(6):
+        try:
+            os.replace(tmp, path)
+            return
+        except PermissionError:
+            # a virus scanner or indexer holds the file for a moment (twice on 2026-12-22, each time after a paid call)
+            if k == 5:
+                raise
+            time.sleep(0.4 * (k + 1))
 
 
 def checked_spec(beats_file):

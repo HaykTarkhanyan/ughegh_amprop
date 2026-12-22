@@ -1,0 +1,50 @@
+[
+  {
+    "key": "hook",
+    "text": "Վարագույրը դեռ չես բացել, բայց արդեն գիտես՝ ձյուն է եկել։ Դրսում լուռ է։ Ո՞վ գողացավ փողոցի ձայնը։",
+    "screen": "Ո՞վ գողացավ|փողոցի ձայնը",
+    "visual": "Frame 0 (thumbnail): a clay person sits up in bed, hand cupped to the ear, eyes wide; the curtain is still closed, a pale snowy glow comes through it. On «ձյուն է եկել» the curtain slides open: a Yerevan street (pink tuff houses, parked cars) under fresh snow, flakes falling. On «Ո՞վ գողացավ» the sound waves over the street lift off like a loot sack and fly out of the frame; three dark suspect silhouettes appear on the window sill: a car, a brain, a snowflake."
+  },
+  {
+    "key": "cars",
+    "text": "Գուցե մեքենանե՞րն են քչացել։ Այո, ԱՄՆ-ի մի նահանգում ձնաբքի ժամանակ՝ գրեթե մեկ երրորդով։ Բայց միայն դրանից աղմուկը կպակասեր մեկուկես դեցիբելով. ականջը դա սովորաբար չի նկատում։",
+    "screen_small": "Knapp et al., 2000. դեցիբելը՝ մեր հաշվարկով",
+    "visual": "The car silhouette lights up. A label «Այովա». An Iowa interstate in a snowstorm seen from above, 100 toy cars; on «մեկ երրորդով» 29 of them fade out one by one, 71 stay (a label «−29%»). Beside the road stands the sound meter that comes back in beat 6 (a tall ruler, one step per decibel): its needle sinks by 1.5 steps, to scale. The clay listener shrugs. The car suspect gets a stamp «քիչ է»."
+  },
+  {
+    "key": "brain",
+    "text": "Գուցե ուղե՞ղդ է խաբում։ Մյունխենում 11 հոգի նույն գնացքները լսեցին՝ նայելով մեկ ամառային, մեկ ձյունոտ ծառի։ Տարբերություն չգտնվեց։",
+    "screen_small": "Patsouras et al., 2003",
+    "visual": "The brain mascot, hand on a big volume knob, looks caught. Cut to Munich: one sound-proof booth, a clay listener inside with headphones and video goggles, ten more waiting in line (11 in all); the same train passes in the headphones. Over the booth the picture the listener sees flips from a green summer tree to the bare tree in snow; the loudness bar stays level. The brain lets go of the knob, innocent."
+  },
+  {
+    "key": "sponge",
+    "text": "Մնում է ձյունը։ Թարմ ձյան 90 տոկոսից ավելին օդ է. ձայնը մտնում է փաթիլների արանքն ու մարում։ Որոշ ձայներ 5 սանտիմետր ձյունը կլանում է գրեթե լրիվ, ինչպես ստուդիայի սպունգը։",
+    "screen_small": "NSIDC. Maysenhölder & Mikonsaari, 2014",
+    "visual": "The snowflake silhouette lights up. From the street down to the snow on the ground, then a push-in into the layer: a cube of joined ice grains, more than nine tenths of it empty (to scale). A sound wave enters, winds through the gaps, shakes the air between the grains and dies out as a faint warm glow. Pull back: a 5 cm slab of snow and a 5 cm slab of studio foam side by side, the same wave goes into both and almost nothing comes out."
+  },
+  {
+    "key": "guns",
+    "text": "Ալպերում հրաձիգները նույն տեղից կրակեցին առանց ձյան, հետո՝ ձյունով։ Կրակոցը միայն մի քիչ թուլացավ։ Բայց արձագանքն անհետացավ։",
+    "screen_small": "Möhler et al., 2009",
+    "visual": "A label «Բավարիա». A green mountain plateau with dark forest slopes: riflemen of the local gun club in traditional dress with antique guns, a microphone on a stand. A shot; a ring of sound runs to the far slope and comes back as an echo 1.6 s later (real time); the microphone's trace shows a tall peak and then a small second one. The same place, the same men, now white: the shot's peak is only a little lower (2 dB, to scale), the ring reaches the snow and does not come back; where the second peak stood there is only a dotted outline."
+  },
+  {
+    "key": "street",
+    "text": "Փողոցում էլ ձայնը քեզ երկու ճանապարհով է հասնում՝ ուղիղ ու գետնից անդրադարձած։ Ձյունը երկրորդը խլացնում է։ Հաշվել են. 40 մետրից մեքենան 5-ից 10 դեցիբելով ցածր է լսվում, կարծես արանքում պատ լինի։",
+    "screen_small": "չափում և հաշվարկ. Iwase, 1997",
+    "visual": "The snowflake thief opens its sack: the echo is inside. The Yerevan street from the side, a car and the clay listener 40 m apart, to scale. Two paths light up: a straight one and one that bounces off the asphalt. Snow covers the ground (15 cm, to scale): the bounced path crumbles. The sound meter from beat 2 comes back: the needle sinks into a shaded band from 5 to 10 steps, next to the old mark of 1.5. On «պատ» a roadside noise wall rises between the car and the listener as a ghost outline, then melts back into the snow."
+  },
+  {
+    "key": "ice",
+    "text": "Բայց երբ ձյան երեսը հալչում ու նորից սառչում է, դառնում է հարթ ու պինդ, և ձայնը նորից անդրադառնում է գետնից։",
+    "screen_small": "NSIDC",
+    "visual": "The same street, a time-lapse: sun, the surface of the snow turns wet, night, it freezes into a shiny crust. The clay person steps on it, slips and yelps; the yelp hits the crust like a rubber ball and bounces back up; the bounced path from beat 6 lights up again."
+  },
+  {
+    "key": "closing",
+    "text": "Երբ թարմ ձյուն գա, դուրս արի, ծափ տուր ու լսիր։ Ձյունը գողացել է արձագանքը։",
+    "screen": "Ձյունը գողացել է|արձագանքը",
+    "visual": "Fresh snow falls over the crust. The clay person stands in the white yard in pyjamas and a hat, claps once: one ring of sound goes out over the snow and fades, nothing returns. The person smiles, the snowflake thief tiptoes past with its sack; back to the bed and the closed curtain of frame 0."
+  }
+]
