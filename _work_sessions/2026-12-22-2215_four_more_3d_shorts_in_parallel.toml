@@ -1,0 +1,31 @@
+title = "Four more 3D Shorts by four parallel agents: fresh snow, train window, hand dryer, wrinkled fingers; the laptop's GPU beats the cloud box"
+date = "2026-12-22"
+time = "22:15"
+session_id = "e717e659-d679-4976-8492-e1fcb12a3992"
+areas = ["03_shorts/snow_quiet", "03_shorts/train_eyes", "03_shorts/hand_dryer", "03_shorts/wrinkled_fingers", "03_shorts/render"]
+
+asked = "Aik: 'I have claude limits pls in parallel work on 4 more videos'. Topics chosen by Claude: N17, N8, N16 from Aik's saved notes, B2 from the board"
+
+done = [
+  "One agent per Short: FACTS.md with quotes, a draft script, later the 3D scene in its own file (DECISIONS #78). The main session edited the Armenian, paid for the voice, read every contact sheet and sent notes (about 40 in all), rendered and checked the drafts",
+  "Every number in the four narrations heard right in the transcription check",
+  "render/STUDIO.md: how to draw with the kit, with the lessons of all nine 3D Shorts",
+  "Drafts on the laptop's GPU at about 4 frames a second, five times the cloud box (DECISIONS #79, learning); the box was deleted after 68 minutes and the slot given back to the thesis session",
+  "Fixes on the way: one bad frame crashed the train render (negative index before a cue); the TTS tool survives a brief Windows file lock; every Short has its own entry point for renders",
+]
+facts_worth_knowing = [
+  "Snow: the 60 percent of Aik's note is one engineer's estimate; measured absorption runs from about 10 to almost 100 percent with the pitch. Not used",
+  "Train: the stripes are within the published limits for photosensitive viewers (3 pairs, 0.9 widths a second, 2.7 changes a second, soft colours)",
+  "Hand dryer: the teaspoon and the 'few drops' come from a manufacturer's patent and are marked «արտադրողի փորձեր»",
+  "Wrinkled fingers: what they are for is open; the video says so",
+]
+drafts = [
+  "SnowQuiet_v1 (1:24), TrainEyes_v1 (1:25), WrinkledFingers_v1 (1:27), HandDryer_v1 (1:22), 648 x 1152: -14.0 or -14.1 LUFS, true peak -0.1 to -0.8 dBTP; review pages opened at about 00:55",
+]
+pending = [
+  "Aik: SQ1-3, TE2, TE6, TE7, HD1-4, WF1-3 on the review pages. TE6 first: hold the train draft in front of a real friend",
+  "Nobody has listened to the drafts",
+  "38 or more drafts wait for Aik; nothing is scheduled. Hangover (31 December - 1 January), seasons (3 January) and leap years (5-6 January) have dates",
+  "Time a final (1080 x 1920) on the laptop's GPU before planning any",
+]
+cost = "Paid calls $0.32 (voice and transcription); cloud box 68 minutes, about $0.37 of trial credit; four agents, about 2.65 million tokens"

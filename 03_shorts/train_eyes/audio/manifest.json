@@ -37,36 +37,36 @@
       "seconds": 11.8
     },
     "dim": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Մի պատճառն այն է, որ ցատկի պահին ուղեղդ թուլացնում է տեսողությունդ։ Մի փորձում գծերը պիտի մոտ 10 անգամ ավելի ցայտուն լինեին, որ մարդիկ նկատեին։ Իսկ դու մթություն չես զգում։",
       "file": "dim.wav",
-      "seconds": 10.72,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 10.72
     },
     "friend": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Հիմա ստուգիր ընկերոջդ վրա։ Հեռախոսը պահիր նրա աչքերի դիմաց ու խնդրիր, որ հետևի գծերին։ Իսկ ինքդ նայիր նրա աչքերին։",
       "file": "friend.wav",
-      "seconds": 7.52,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 7.52
     },
     "babies": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Բժիշկներն էլ են այսպես ստուգում։ 100 նորածնի շարժվող գծեր ցույց տվեցին, և 93-ի աչքերն արձագանքեցին։ Խոսել չգիտեն, բայց աչքերն ասում են՝ տեսնում եմ։",
       "file": "babies.wav",
-      "seconds": 11.04,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 11.04
     },
     "closing": {
-      "text": "Ուրեմն գնացքում նայիր դիմացինիդ աչքերին։ Քո ցատկերը չես տեսնի, իսկ նա կտեսնի։",
-      "file": "closing.wav",
-      "seconds": 5.1,
       "voice": "Sadaltager",
       "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "style": "",
+      "text": "Ուրեմն գնացքում նայիր դիմացինիդ աչքերին։ Քո ցատկերը չես տեսնի, իսկ նա կտեսնի։",
+      "file": "closing.wav",
+      "seconds": 5.1
     }
   }
 }
