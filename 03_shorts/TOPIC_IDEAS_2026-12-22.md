@@ -358,3 +358,23 @@
 - **Source (high):** https://www.history.com/articles/automated-teller-machines
 - **Catch:** Simjian joked that only "prostitutes and gamblers" used it: a strong line, but second-hand, and Aik's call for this audience. Azerbaijani state outlets publish on "Armenian fabrications", so use neutral sources and stay fair. K10 (Churchill's brandy, offered before) would fit the series.
 - **Not checked:** the next candidates: Adamian and colour TV, Damadian and MRI, the green of the dollar
+
+## NX: second list, same day
+
+Aik: "suggest some other new ideas ill pick some". Compared with every earlier list. Light checks only (abstracts, Wikipedia, own sums); each needs the full fact check before a script.
+
+- **NX1. The word trick that always ends on the same word** (you play): start at any word in the first line, count its letters, jump that many words, repeat. The Kruskal count. Tested on our own scripts: in 2 of 3 texts all 8 starting words ended on the same word, in the third on two words. https://en.wikipedia.org/wiki/Kruskal_count
+- **NX2. Mint is not cold**: menthol opens the cold receptor, as chili opens the heat one. A sequel to spicy_food. https://doi.org/10.1038/nature719
+- **NX3. Which one is bouba, which one is kiki?** (you play): 25 languages tested, 22 Armenian speakers among them. https://doi.org/10.1098/rstb.2020.0390
+- **NX4. Why you stumble on a stopped escalator**, although you know it stands still. https://doi.org/10.1007/s00221-003-1444-2 (read only through summaries)
+- **NX5. Four cards, and almost everybody gets it wrong** (you play): under 10% solved it; with beer and age instead of letters and numbers most do. https://en.wikipedia.org/wiki/Wason_selection_task
+- **NX6. The watermelon that lost half its weight** (you play): 100 kg at 99% water dries to 98%: 50 kg are left. Own sum.
+- **NX7. One pupil changes class and both averages go up**: the Will Rogers phenomenon; in medicine, stage migration. Arithmetic.
+- **NX8. They closed a road and the traffic got faster**: Braess's paradox. https://en.wikipedia.org/wiki/Braess%27s_paradox (the city examples may have other causes)
+- **NX9. The tipster who was right six times in a row**: 6,400 messages, half say win and half say lose; after six matches 100 people saw only correct tips. Own sum.
+- **NX10. The horse that could do sums**: Clever Hans read its trainer's body, 1907. https://en.wikipedia.org/wiki/Clever_Hans
+- **NX11. Nobody noticed your stain**: the spotlight effect. https://doi.org/10.1037//0022-3514.78.2.211
+- **NX12. Why ice cream hurts your forehead**: brain freeze. https://en.wikipedia.org/wiki/Cold-stimulus_headache (mechanism to check)
+- **NX13. The Armenian Radio that answered everything**: the made-up broadcaster of the Soviet jokes. https://en.wikipedia.org/wiki/Radio_Yerevan_joke
+- **NX14. Read the year on a khachkar**: the letters were numbers, 1 to 9,000, without a zero. https://en.wikipedia.org/wiki/Armenian_numerals
+- **NX15. The 28 kg book saved in two halves**: the Homilies of Mush, for 24 April. https://old.evnreport.com/raw-unfiltered/where-are-our-manuscripts-stories-of-loss-and-survival (accounts of the rescue differ)
