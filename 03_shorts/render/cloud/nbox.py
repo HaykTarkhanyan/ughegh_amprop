@@ -1,5 +1,6 @@
 """Run a Node render command of this folder on a cloud box (cloud/nbox_startup.sh) instead of the laptop (DECISIONS #77).
 
+    python cloud/nbox.py fetch <job id> --out DIR        a watcher that died (the id is in its log): wait again, bring the files
     python cloud/nbox.py up [--machine c2d-highcpu-8]     create the box (trial credit; deletes itself when idle or after 5 h)
     python cloud/nbox.py run --short <short> [--out DIR] -- <command>     e.g. -- node stills3.mjs --gl swangle --out res Luggage 0:90:5
     python cloud/nbox.py down                              delete the box
@@ -46,14 +47,19 @@ _token = {"v": "", "t": 0.0}
 def api(url: str, data: bytes | None = None, missing_ok: bool = False) -> bytes | None:
     if time.time() - _token["t"] > 2400:
         _token.update(v=g("auth", "print-access-token").stdout.strip(), t=time.time())
-    req = urllib.request.Request(url, data=data, headers={"Authorization": f"Bearer {_token['v']}", "Content-Type": "application/octet-stream"})
     for k in range(5):
+        req = urllib.request.Request(url, data=data, headers={"Authorization": f"Bearer {_token['v']}", "Content-Type": "application/octet-stream"})
         try:
             with urllib.request.urlopen(req, timeout=120) as resp:
                 return resp.read()
         except urllib.error.HTTPError as e:
             if e.code == 404 and missing_ok:
                 return None
+            if e.code == 401 and k < 4:
+                # gcloud hands out its cached token, which may have only minutes left (2026-12-22: five waiting drafts died at once)
+                log.warning("the storage token has expired, asking for a new one (try %d)", k + 1)
+                _token.update(v=g("auth", "print-access-token").stdout.strip(), t=time.time())
+                continue
             if e.code < 500 and e.code != 429:
                 raise RuntimeError(f"storage {e.code}: {e.read()[:300]!r}") from e
             log.warning("storage %d, try %d", e.code, k + 1)
@@ -129,6 +135,11 @@ def run(short: str, out: Path, cmd: list[str], shorts: list[str]) -> int:
         size = tar.stat().st_size / 1e6
         put(f"nbox/jobs/{job}.tar.gz", tar)
     log.info("%s sent (%.1f MB, %.0f s)", job, size, time.time() - t0)
+    return fetch_job(job, out, t0)
+
+
+def fetch_job(job: str, out: Path, t0: float) -> int:
+    """Wait for a job that is on the box and bring its files. Safe to run again: the job itself does not depend on the watcher."""
     done = f"nbox/done/{job}/"
     shown = time.time()
     while get(done + "rc.txt", missing_ok=True) is None:
@@ -163,6 +174,9 @@ def main() -> None:
     sub = ap.add_subparsers(dest="do", required=True)
     sub.add_parser("up").add_argument("--machine", default="c2d-highcpu-8")
     sub.add_parser("down")
+    w = sub.add_parser("fetch")
+    w.add_argument("job")
+    w.add_argument("--out", type=Path, required=True)
     r = sub.add_parser("run")
     r.add_argument("--short", required=True)
     r.add_argument("--out", type=Path)
@@ -172,6 +186,8 @@ def main() -> None:
         up(a.machine)
     elif a.do == "down":
         down()
+    elif a.do == "fetch":
+        raise SystemExit(fetch_job(a.job, a.out, time.time()))
     else:
         cmd = a.cmd[1:] if a.cmd[:1] == ["--"] else a.cmd
         raise SystemExit(run(a.short, a.out or HERE / "out" / "nbox" / a.short, cmd, studio_shorts()))
