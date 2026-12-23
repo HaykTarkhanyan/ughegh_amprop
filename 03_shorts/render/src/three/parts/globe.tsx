@@ -21,6 +21,8 @@ const draw = (w: number, ink: Ink | null) => {
   const land = g.createLinearGradient(0, 0, 0, h);
   if (ink) for (const [lat, c] of [[90, ink.north ?? ink.land], [36, ink.north ?? ink.land], [25, ink.land], [-6, ink.land], [-17, ink.south ?? ink.land], [-90, ink.south ?? ink.land]] as const) land.addColorStop((90 - lat) / 180, c);
   for (const p of LAND as unknown as [number, number][][][]) {
+    // Fiji crosses the date line: drawn flat it becomes a line round the whole Earth
+    if (p[0].some((q, i) => i > 0 && Math.abs(q[0] - p[0][i - 1][0]) > 180 && Math.abs(q[1]) < 60)) continue;
     g.beginPath();
     for (const r of p) r.forEach(([l, a], i) => (i ? g.lineTo(X(l), Y(a)) : g.moveTo(X(l), Y(a))));
     const lat = p[0].reduce((s, q) => s + q[1], 0) / p[0].length, lon = p[0].reduce((s, q) => s + q[0], 0) / p[0].length, ice = lat < -62 || (lat > 66 && lon > -60 && lon < -18);

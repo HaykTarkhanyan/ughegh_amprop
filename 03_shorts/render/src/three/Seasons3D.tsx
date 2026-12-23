@@ -155,7 +155,7 @@ const Both: React.FC<ShotP> = ({ t, T }) => {
         </Globe>
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.summer - 0.1) * (1 - ramp(t, T.but - 0.1, 0.2))} size={58} bg="#FFD9A8">ամենուր ամա՞ռ</Tag>
-      <Call p={Y} view={cam} x={235} y={330} on={y} bg="#BFE0F7" size={48}>Երևան՝ ձմեռ</Call><Call p={A} view={cam} x={760} y={1056} on={a} bg="#FFD9A8" size={48}>Ավստրալիա՝ ամառ</Call>
+      <Call p={Y} view={cam} x={300} y={330} on={y} bg="#BFE0F7" size={48}>Երևան՝ ձմեռ</Call><Call p={A} view={cam} x={690} y={1056} on={a} bg="#FFD9A8" size={48}>Ավստրալիա՝ ամառ</Call>
     </>
   );
 };
@@ -247,7 +247,7 @@ const Spread: React.FC<ShotP> = ({ t, T }) => {
         {[-0.5, -0.25, 0, 0.25, 0.5].map((o) => { const s = (t * 1.6 + o * 2 + 1) % 1, d = lerp(4.4, 0.3, s), p = (q: number): V3 => [q * Math.cos(e) - o * Math.sin(e), q * Math.sin(e) + o * Math.cos(e), 0.46]; const a = p(d), b = p(d + 0.42); return b[1] > 0.02 ? <Seg key={o} a={[a[0], Math.max(0.02, a[1]), a[2]]} b={b} r={0.017} mat={clay("#FFE27A", { emissive: LIGHT, glow: 1 })} shadow={false} /> : null; })}
         {/* the ground it lights: the same light on 1.04 m or on 2.25 m */}
         <RBox at={[0, 0.02, 0]} size={[foot, 0.016, 0.9]} r={0.004} mat={clay(`#${new THREE.Color("#FFF0C8").lerp(new THREE.Color("#FFB90A"), Math.round(clamp01((dim - 0.35) / 0.65) * 12) / 12).getHexString()}`, { emissive: LIGHT, glow: Math.round(dim * 8) / 16 })} shadow={false} />
-        <Person at={[-1.75, 0, -0.75]} yaw={0.75} look={HERO} pose={{ arms: [{ swing: 0, bend: 0.2 }, { to: [0.34, 1.12, 0.3], pole: [1, -0.6, 0] }], face: { smile: 0.6, look: [0.6, -0.6] } }} hands={[null, { i: 1, dir: [0.7, -0.4, 0.6], up: [0, 1, 0.2], pose: "point" }]} />
+        <Person at={[-1.42, 0, -0.95]} yaw={0.75} look={HERO} pose={{ arms: [{ swing: 0, bend: 0.2 }, { to: [0.34, 1.12, 0.3], pole: [1, -0.6, 0] }], face: { smile: 0.6, look: [0.6, -0.6] } }} hands={[null, { i: 1, dir: [0.7, -0.4, 0.6], up: [0, 1, 0.2], pose: "point" }]} />
         {half2 ? <group position={[0, 0.05, 0]}><RBox at={[0, 0, 0]} size={[1.0, 0.03, 0.03]} r={0.01} mat={clay("#2E2933")} />{[-0.5, 0.5].map((x) => <RBox key={x} at={[x, 0, 0]} size={[0.03, 0.03, 0.94]} r={0.01} mat={clay("#2E2933")} />)}</group> : null}
       </Studio>
       <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}><path d={`M ${f0.x} ${f0.y + 34} L ${f1.x} ${f1.y + 34} M ${f0.x} ${f0.y + 16} L ${f0.x} ${f0.y + 52} M ${f1.x} ${f1.y + 16} L ${f1.x} ${f1.y + 52}`} stroke="#2E2933" strokeWidth={9} strokeLinecap="round" fill="none" /></svg>
@@ -258,13 +258,14 @@ const Spread: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 const Stick: React.FC<ShotP> = ({ t, T }) => {
-  const k = smooth((t - T.sdec + 0.15) / 1.1), e = lerp(EJ, ED, k), L = 1 / Math.tan(e), cam = shotAt(t, [{ at: 0, c: [-0.15, 0.62, 0], h: 2.6, yaw: 0.2, pitch: 0.3 }, { at: T.shadow - 0.1, dur: 4, c: [-0.2, 0.6, 0], h: 2.3, yaw: -0.05, pitch: 0.32 }, { at: T.sdec - 0.1, dur: 1.4, c: [-0.62, 0.62, 0], h: 3.1, yaw: 0.02, pitch: 0.34 }]);
-  const a = screenOf([0, 0.02, 0.3], cam), b = screenOf([-L, 0.02, 0.3], cam);
+  const k = smooth((t - T.sdec + 0.15) / 1.1), e = lerp(EJ, ED, k), L = 1 / Math.tan(e), cam = shotAt(t, [{ at: 0, c: [-0.12, 0.5, 0], h: 2.2, yaw: 0.2, pitch: 0.46 }, { at: T.shadow - 0.1, dur: 4, c: [-0.14, 0.48, 0], h: 1.95, yaw: -0.05, pitch: 0.5 }, { at: T.sdec - 0.1, dur: 1.4, c: [-0.72, 0.46, 0], h: 2.85, yaw: 0.02, pitch: 0.5 }]);
+  const a = screenOf([0, 0.02, 0.24], cam), b = screenOf([-L, 0.02, 0.24], cam);
   return (
     <>
-      <Studio view={cam} at={[-0.5, 0.4, 0]} area={3.2} floor={false} keyDir={keyOf(e)} {...DAYLIGHT} light={lerp(3, 4.6, k)}>
+      <Studio view={cam} at={[-0.7, 0.4, 0]} area={2.4} floor={false} keyDir={keyOf(e)} {...DAYLIGHT} light={lerp(3, 4.6, k)}>
         <Square snow={k > 0.5 ? 1 : 0} tiles bare />
-        <Seg a={[0, 0, 0]} b={[0, 0.985, 0]} r={0.028} mat={clay("#D7263D")} />{[0.2, 0.4, 0.6, 0.8].map((y, i) => <mesh key={y} position={[0, y + 0.0, 0]} material={clay("#FFFFFF")} castShadow><cylinderGeometry args={[0.0295, 0.0295, i % 2 ? 0.1 : 0.1, 24]} /></mesh>)}
+        <Seg a={[0, 0, 0]} b={[0, 0.96, 0]} r={0.042} mat={clay("#D7263D")} />
+        <RBox at={[-L / 2, 0.016, 0]} size={[L, 0.006, 0.084]} r={0.002} mat={clay(k > 0.5 ? "#76869F" : "#6E5A3C", { rough: 0.95, env: 0.2 })} shadow={false} />{[0.2, 0.4, 0.6, 0.8].map((y, i) => <mesh key={y} position={[0, y + 0.0, 0]} material={clay("#FFFFFF")} castShadow><cylinderGeometry args={[0.0435, 0.0435, 0.1, 28]} /></mesh>)}
         <Seg a={[1.4 * Math.cos(e), 1.4 * Math.sin(e) + 0.985, 0]} b={[-L, 0.02, 0]} r={0.008} mat={clay(LIGHT, { emissive: LIGHT, glow: 0.8 })} shadow={false} />
       </Studio>
       <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}><path d={`M ${a.x} ${a.y} L ${b.x} ${b.y} M ${a.x} ${a.y - 18} L ${a.x} ${a.y + 18} M ${b.x} ${b.y - 18} L ${b.x} ${b.y + 18}`} stroke={k > 0.5 ? DEC : JUNE} strokeWidth={12} strokeLinecap="round" fill="none" /></svg>
@@ -285,7 +286,7 @@ const Days: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0.8, 0]} area={2.8} floor={false} bg="#DCEBF6" keyDir={[S[0] * 2 + 0.5, Math.max(1.5, S[1] * 3), 4]}>
-        <RBox at={[0, 0.2, -0.5]} size={[4.3, 0.42, 1.1]} r={0.04} mat={clay(dec ? "#F1F5FA" : "#A9C56A", { rough: 0.95 })} />
+        <RBox at={[0, 0.2, -0.5]} size={[4.3, 0.42, 1.1]} r={0.04} mat={clay(dec ? "#E4EAF2" : "#8CA85A", { rough: 0.95 })} />
         <group position={[0, 0.41, -0.45]} scale={0.085}><Street snow={dec ? 1 : 0} lit={0.4} parked={false} /></group>
         {([[EJ, HOURS.j, JUNE, "j"], [ED, HOURS.d, DEC, "d"]] as const).map(([e, h, c, n]) => <Tube key={n} name={`se-day${n}`} pts={Array.from({ length: 25 }, (_, i) => path(e, h as unknown as number[], i / 24))} r={0.014} to={n === "j" ? Math.max(0.001, kj) : Math.max(0.001, kd)} mat={clay(c, { emissive: c, glow: 0.3 })} shadow={false} />)}
         {w || kj > 0 ? <Sun3 at={S} r={0.15} t={t} rays={12} /> : null}
@@ -300,7 +301,7 @@ const Days: React.FC<ShotP> = ({ t, T }) => {
 
 // ================================================================ how much each of the two changes: columns of light, true to scale
 const Columns: React.FC<ShotP> = ({ t, T }) => {
-  const g1 = smooth((t - T.dj1 + 0.2) / 0.9), g2 = smooth((t - T.dj1 - 0.6) / 0.9), g3 = smooth((t - T.tiltW + 0.3) / 0.9), g4 = smooth((t - T.x2 + 1.6) / 1.4), B = 0.62;
+  const g1 = smooth((t - T.changes + 0.1) / 0.9), g2 = smooth((t - T.dj1 + 0.1) / 0.9), g3 = smooth((t - T.tiltW + 0.3) / 0.9), g4 = smooth((t - T.x2 + 1.6) / 1.4), B = 0.62;
   const cam = shotAt(t, [{ at: 0, c: [0, 0.72, 0], h: 2.7, yaw: -0.26, pitch: 0.12 }, { at: T.doubt.start, dur: 9, c: [0, 0.74, 0], h: 2.45, yaw: 0.12, pitch: 0.12 }, { at: T.tiltW, dur: 5, c: [0.02, 0.76, 0], h: 2.45, yaw: -0.08 }]);
   const col = (x: number, h: number, k: number, c: string) => <group position={[x, 0, 0]}><mesh position={[0, 0.03, 0]} material={clay(c)} castShadow receiveShadow><cylinderGeometry args={[0.21, 0.23, 0.06, 40]} /></mesh>{k > 0.01 ? <mesh position={[0, 0.06 + (h * k) / 2, 0]} scale={[1, h * k, 1]} material={clay("#FFCE2E", { emissive: LIGHT, glow: 0.55, rough: 0.4, coat: 0.3 })} castShadow><cylinderGeometry args={[0.165, 0.165, 1, 40]} /></mesh> : null}</group>;
   return (
@@ -317,7 +318,7 @@ const Columns: React.FC<ShotP> = ({ t, T }) => {
 };
 const Measure: React.FC<ShotP> = ({ t, T }) => {
   const j = during(t, T.juneT - 0.15, T.far - 0.25, 0.35), e = lerp(ED, EJ, j), L = 1.78 / Math.tan(ED), tape = smooth((t - T.measure + 0.2) / 0.9);
-  const cam = shotAt(t, [{ at: 0, c: [-0.82, 0.8, 0], h: 4.9, yaw: -0.12, pitch: 0.2 }, { at: T.take.start, dur: 4, c: [-0.82, 0.85, 0], h: 4.75, yaw: 0.04, pitch: 0.22 }, { at: T.far - 0.3, dur: 2.6, c: [-0.8, 1.35, 0], h: 4.75, yaw: 0.0, pitch: 0.18 }]);
+  const cam = shotAt(t, [{ at: 0, c: [-0.82, 0.8, 0], h: 4.9, yaw: -0.12, pitch: 0.2 }, { at: T.take.start, dur: 4, c: [-0.82, 0.85, 0], h: 4.75, yaw: 0.04, pitch: 0.22 }, { at: T.far - 0.3, dur: 2.6, c: [-0.58, 1.35, 0], h: 5.0, yaw: 0.0, pitch: 0.18 }]);
   return (
     <Studio view={cam} at={[-0.9, 0.7, 0]} area={4.6} floor={false} keyDir={keyOf(e)} {...DAYLIGHT} light={lerp(4.4, 3.2, j)}>
       <Square snow={j > 0.5 ? 0 : 1} />

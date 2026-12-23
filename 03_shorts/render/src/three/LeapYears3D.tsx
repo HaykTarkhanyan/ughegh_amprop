@@ -312,7 +312,7 @@ const Watches: React.FC<ShotP> = ({ t, T }) => {
         <group position={[0.52, 0.34, 0]} scale={0.62 * (0.5 + 0.5 * a)}><mesh rotation={[Math.PI / 2, 0, 0]} material={gloss(NEW)} castShadow><cylinderGeometry args={[0.3, 0.3, 0.13, 56]} /></mesh><mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.012]} material={clay("#FFFDF6")}><cylinderGeometry args={[0.255, 0.255, 0.13, 56]} /></mesh><RBox at={[0, 0.36, 0]} size={[0.09, 0.12, 0.08]} r={0.02} mat={metal()} />
           {[-1, 1].map((q) => <Ball key={q} at={[q * 0.075, 0.03, 0.085]} r={[0.024, 0.034, 0.012]} mat={gloss("#2B2530")} shadow={false} />)}<Tube name="ly-hm" pts={[[-0.05, -0.06, 0.085], [0, -0.095, 0.088], [0.05, -0.06, 0.085]]} r={0.0085} mat={gloss("#2B2530")} shadow={false} /><Seg a={[0, 0, 0.09]} b={[0.19 * Math.sin(-an), 0.19 * Math.cos(-an), 0.09]} r={0.008} mat={clay(ERR)} shadow={false} /></group>
       </Studio>
-      <Tag x={305} y={400} on={1} size={48} bg="#FFE3B8">հին՝ 11 րոպե</Tag><Tag x={735} y={505} on={a} size={46} bg="#C8EBE2">նոր՝ մոտ 26 վայրկյան</Tag>
+      <Tag x={305} y={400} on={1} size={48} bg="#FFE3B8">հին՝ 11 րոպե</Tag><Tag x={655} y={505} on={a} size={46} bg="#C8EBE2">նոր՝ մոտ 26 վայրկյան</Tag>
       <Tag x={540} y={236} on={pop(t, T.perfect - 0.1)} size={50}>տարեկան սխալը</Tag>
     </>
   );
