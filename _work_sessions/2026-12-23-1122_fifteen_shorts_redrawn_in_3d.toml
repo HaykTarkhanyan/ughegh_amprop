@@ -1,0 +1,36 @@
+title = "Two cubes published; fifteen older 2D Shorts redrawn in the 3D studio, three of them for the New Year dates"
+date = "2026-12-23"
+time = "11:22"
+session_id = "e717e659-d679-4976-8492-e1fcb12a3992"
+areas = ["03_shorts/render", "03_shorts/hangover", "03_shorts/seasons_tilt", "03_shorts/leap_years", "03_shorts/two_cubes", "03_shorts/manim/lock.py"]
+
+asked = "Aik: 'redo - depth_two_eyes, plane_ears, two_cubes', 'if u notice some more imporvement points - do them as well -> quality matters', 'do 5 more and make improvements on the way', 'the 2 cubes video is lovely, publush it now everywhere and give me url', 'pls pick 7 more videos and work on improving them'"
+
+published = "Two cubes, 23 Dec 13:06-13:12: YouTube SUQyYyiCqeU, TikTok 7722423717002857750, Instagram DhSRo6vMpDK, Facebook 2569461006910076 (two_cubes/published.json)"
+
+done = [
+  "By the main session: depth_two_eyes v3, plane_ears v3, two_cubes v3 (final), blind_spot v5, hangover v2, seasons_tilt v4, leap_years v3; brain_freeze v3 and mint_cold v3 with the open head section",
+  "By helpers, two at a time, with one brief: sound_direction v3, tickle_self v3, dessert_room v2, hypnic_jerk v3; monty_hall v5, fear_two_roads v3; sleep_paralysis v3 and mem_doorway v2 (in work at the time of writing)",
+  "Script, voice and timelines unchanged in all of them (DECISIONS #81). Every finished draft was looked at with one frame a second; -14.1 LUFS",
+  "New shared parts: peep, ear, plane, person (real hands), globe (relief, real coastlines), paint (Armenian text on 3D things); Studio got `shade`; the eyes' highlight goes when the lids close",
+  "patch_draft.sh: re-renders a few seconds of a draft and splices them in (a minute instead of 7-10)",
+  "Publishing texts for hangover, seasons and leap years drafted at the end of their PLAN.md; not approved, so no publish.json",
+]
+problems = [
+  "Two renders ran at once (lock.py removed a fresh lock): fixed and tested, learning 1356",
+  "In the default light shadows on bright surfaces are invisible: rule 9d in STUDIO.md, learning 1355",
+  "stills3.mjs left 0.7 GB in Temp per look, 58 copies filled the disk: fixed; 55 copies of this session deleted, 13 old narrations saved to render/out/old_narrations, learning 1640",
+  "A wifi outage stopped one helper at 16:11; resumed with its context, nothing lost",
+]
+waiting_for_aik = [
+  "Comments on the drafts, dated ones first: hangover (H1-H4), seasons (ST2, ST3, ST6), leap years (L1-L4); then BS4 (test on a phone), HJ1 (say aloud that the dying-brain claim has no source), NT1, NT2, SD1, SD2, DR1, MH1, MH2, S2, FR3, FR6, FR7, FR10, FR11",
+  "D1: delete the 4 older Remotion bundles in Temp (12, 18, 18 and 22 Dec, 2.7 GB)?",
+]
+next = [
+  "Finals of the approved dated Shorts (1080p on the laptop, ~13 min each, then full-range to TV-range colour), publish.json, posting: hangover 31 Dec - 1 Jan, seasons 3 Jan, leap years 5-6 Jan",
+  "sleep_paralysis and mem_doorway: check the helper's scenes, drafts, plans",
+  "Kit check (kit_check.py after) once no scene is being changed; new parts into the picture catalogue parts.jpg",
+  "Dessert: take the one voice peak near 1:44 down in the final (true peak 0.0 dB in the draft)",
+  "Leap years final: the label «նոր՝ մոտ 26 վայրկյան» is already moved inwards in the code",
+]
+cost = "No paid calls. Claude account 2: 10% of the week used at 14:54"

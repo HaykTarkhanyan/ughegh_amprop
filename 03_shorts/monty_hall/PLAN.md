@@ -179,3 +179,17 @@ v3, is left out of the voice: it does not change 1/3 against 2/3 for the strateg
 - `count`: 3 դեպքից 2-ում սկզբում սխալ դուռ էիր ընտրել, և փոխելը փրկում է ընտրությունդ։ Փոխելիս շահելու հավանականությունը 2/3 է, մնալիս՝ 1/3։ Հնարավորությունդ կրկնապատկվեց։ Հաշվի՛ր շահող սլաքները։
 
 - `doubt`: Բայց այծ տեսնելը մի՞շտ է փոխելու պատճառ։ Եթե հաղորդավարը մրցանակի տեղը չգիտի, քո չընտրած դռներից մեկը պատահական է բացում ու պատահմամբ այծ է ցույց տալիս, մնում է 1/2 ու 1/2։ Նույն այծը, ուրիշ կանոն։ Մեր խաղում փոխելն օգնում է, որովհետև հաղորդավարն իմանալով է բացում դուռը։
+
+## Animation plan (v5, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v4. Scene:
+`render/src/three/MontyHall3D.tsx`, composition `MontyHall3D`.
+
+Yellow = the door you chose, blue = the other two, green = the car (a win), red = a loss.
+
+- **hook**: a show stage, three doors open on a car and two goats; they shut and are shuffled; you choose door 1. **host**: he knows (he reads his card), door 3 swings open: a goat says «Մե՜».
+- **choose**: stay or change. **half**: a crowd holds up 1/2; it is written on both doors and crossed out.
+- **first_guess** to **switch_win**: rewound to the start; the three equally likely cases stand one above the other as small stages with windows in the doors: 1/3 the car was behind your door, 2/3 a goat.
+  The host opens a goat door in every one; then everybody switches: the one right guess loses, the two wrong ones win the car.
+- **count**: two shelves, one car against two. **doubt**: the host with a blindfold: then it really is 1/2.
+- **more**: the other channel's video, named as before (link for `publish.json` in the section on v4). **takeaway**: how was the door opened?

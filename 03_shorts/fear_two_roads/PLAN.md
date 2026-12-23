@@ -321,3 +321,18 @@ takeaway**. Unchanged text: hook, taxi, long_pointer (the pictures of the last t
   on the time strip. Put one sentence of it into the voice as well (about 6 s)?
 - **FR9, the webinar 1 recording:** its YouTube link is not in the repository (needed for the description and the
   "Related video").
+
+## Animation plan (v3, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v2. Scene:
+`render/src/three/FearTwoRoads3D.tsx`, composition `FearTwoRoads3D`.
+
+Pink = the short road (almond, siren, body), teal = the long road (cortex, detective). `մոդել` is on every picture of the city.
+
+- **hook**: a dark figure with an axe in the doorway; light on: a dressing gown and a dustpan. The heart wins a race against the light bulb.
+- **city**: Burnett's book opens as a pop-up city: the thalamus is the main station, a courier runs down the short lane to the almond with its siren, taxis leave for the body;
+  at the same time a tram takes the long road to the cortex, where a detective compares the picture with memory: `խալաթ է`.
+- **evidence**: LeDoux' rats (the short road works without the auditory cortex), patients with electrodes, a ruler with 74 ms, marked «դեմքերի փորձ է, ոչ թե խալաթի».
+- **ancestors**: a rustle, one runs for nothing, the other goes to look and does not come back (a cloud of dust, no blood); the descendants carry the first one's siren. Faces in a house, a socket, a washing machine: `2 կետ + 1 կոր գիծ`.
+- **doubt**: more than two roads, still disputed; what is well founded is that reactions can start before the judgement. The balloon is marked `ցնցման ռեֆլեքս`, with the rats' 8 ms.
+- **takeaway**: better safe than sorry.
