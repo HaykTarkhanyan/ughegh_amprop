@@ -15,7 +15,7 @@ done = [
   "Fixes on the way: one bad frame crashed the train render (negative index before a cue); the TTS tool survives a brief Windows file lock; every Short has its own entry point for renders",
 ]
 library = [
-  "render/src/three/parts/: 14 files, about 1,570 lines moved word for word out of six scenes (eyes, two hands, crowds, a baby, air and steam, visible sound, a lamp, a winter street in Yerevan, a railway, a bathroom, everyday and lab things, labels, mesh merging). DECISIONS #80",
+  "render/src/three/parts/: 14 files, about 1,600 lines moved word for word out of six scenes (eyes, two hands, crowds, a baby, air and steam, visible sound, a lamp, a winter street in Yerevan, a railway, a bathroom, everyday and lab things, labels, mesh merging). DECISIONS #80",
   "render/PARTS.md is the index, render/parts.jpg shows all 32 entries; STUDIO.md and the ughegh-short skill send every new scene there first",
   "render/kit_check.py: 93 frames of all nine 3D Shorts before and after a change of the kit; after the move 92 were identical to the pixel, one had a label hairline in an untouched scene",
   "tools/non_essential/move_parts.mjs: the script that moved them, for the next time",
