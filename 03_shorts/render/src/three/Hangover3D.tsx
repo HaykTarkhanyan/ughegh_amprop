@@ -381,7 +381,7 @@ const TrialK: React.FC<ShotP> = ({ t, T }) => {
             <Person at={[x, 0, SEATZ]} look={look} pose={sit({ arms: [{ to: [-0.17, 0.82, 0.34], pole: [-1, -0.4, -0.2] }, hand > 0.02 ? { to: [lerp(0.17, 0.3, hand), lerp(0.82, 1.42 + 0.03 * Math.sin(t * 9 + i), hand), lerp(0.34, 0.05, hand)], pole: [1, -0.4, 0] } : { to: [0.17, 0.82, 0.34], pole: [1, -0.4, -0.2] }], head: { yaw: sad && up > 0.3 ? -0.5 : 0, pitch: 0.12 }, face: sad ? { smile: t > T.fake ? -0.9 : 0.1, worry: t > T.fake ? 0.9 : 0, look: [up > 0.3 ? -0.8 : 0, -0.6], brow: 0.3 } : { smile: 1, look: [0, -0.5], open: up * 0.4, blush: 0.6 } })}
               hands={[null, hand > 0.4 ? { i: 1, dir: [0.1, 1, 0.05], up: [0, 0.1, -1], pose: "open" } : null]} onHead={onTop(<Khum t={t + i} s={0.72} drum={0.8} />)} /></group>
         ); })}
-        {X.map((x, i) => <KhashBowl key={i} at={[x, TY, 0.08]} s={1.05 * pop(t, (i < 2 ? T.half1 : T.fake) - 0.15 + 0.1 * (i % 2))} t={t + i} fake={i > 1} />)}
+        {X.map((x, i) => <KhashBowl key={i} at={[x, TY, 0.08]} s={1.05 * pop(t, (i < 2 ? T.half1 : T.fake) - 0.15 + 0.1 * (i % 2))} t={t + i} fake={i > 1} steam={0.3} />)}
       </Studio>
       <Tag x={300} y={236} on={pop(t, T.half1 + 0.5)} size={54} bg="#FFD43B">խաշ</Tag><Tag x={770} y={236} on={pop(t, T.fake - 0.05)} size={54} bg="#E4DED4">կեղծ խաշ</Tag>
       <Tag x={540} y={1050} on={pop(t, T.volunteers)} size={58}>կամավորներ կա՞ն</Tag>
@@ -446,7 +446,7 @@ const Eat: React.FC<ShotP> = ({ t, T }) => {
       <Studio view={cam} at={[0, 0.9, -0.1]} area={2.2} floor={false} bg="#F2DFC8">
         <Room t={t} tidy /><Feast full={false} />
         {eat(0, 0, HERO)}{eat(1, -0.68, FRIENDS[0])}{eat(2, 0.68, FRIENDS[1])}
-        {[0, -0.68, 0.68].map((x) => <KhashBowl key={x} at={[x, TY, 0.1]} s={1.05} t={t + x} />)}
+        {[0, -0.68, 0.68].map((x) => <KhashBowl key={x} at={[x, TY, 0.1]} s={1.05} t={t + x} steam={0.28} />)}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.tasty - 0.05) * (0.98 + 0.04 * c)} size={74} bg="#FFD43B">համեղ է</Tag>
     </>

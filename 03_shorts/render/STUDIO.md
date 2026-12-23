@@ -56,6 +56,8 @@ Everything is a pure function of the time `t` (seconds, `useT()`): no state, no 
 9b. A cutaway: the plate of skin must lie lower than what is inside it (a `Puff` is `depth + 2 x bevel` thick, so its top is higher than its `at`). Look at every room of it
    close up: in the first head and the first ear the cavities were modelled but nobody could see them.
 9c. What has to be read stands up behind the action (an easel, a wall), not flat in front of it. Seen from above, lean a figure back or one sees only hair.
+9d. White on cream has no edge: white paper, snow or a tablecloth needs a coloured wall or ground behind it. When a shadow matters, give `Studio` `ambient` 0.5-0.7 and `shade` 0.85-0.9
+    and a ground that is not nearly white; in the default light a shadow on a bright surface is about 5 of 255 steps (`_learnings/2026-12-23-1355_bright_scenes_hide_shadows.md`).
 10. Glass and light: transparent things wash out what is behind them; a beam on a dark stage needs additive blending.
 
 ## Speed

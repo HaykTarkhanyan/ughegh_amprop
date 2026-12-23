@@ -57,7 +57,7 @@ const Stars: React.FC = () => <Swarm shadow={false} max={150} pts={Array.from({ 
 const Space: React.FC<{ view: React.ComponentProps<typeof Studio>["view"]; sun?: V3; children: React.ReactNode; dim?: number }> = ({ view, sun = [0, 0, 0], children, dim = 0.42 }) => (
   <Studio view={view} at={[0, 0, 0]} area={4} floor={false} bg={SPACE} light={0} ambient={dim}><pointLight position={sun} intensity={3.4} decay={0} color="#FFF0CF" /><Stars />{children}</Studio>
 );
-const RO = 1.62; // the drawn orbit
+const RO = 1.42; // the drawn orbit
 const orbitPts = (r: number): V3[] => Array.from({ length: 97 }, (_, i) => [r * Math.cos((i / 96) * Math.PI * 2), 0, r * Math.sin((i / 96) * Math.PI * 2)]);
 const Orbit: React.FC<{ r?: number; c?: string; name?: string; at?: V3; tube?: number }> = ({ r = RO, c = "#8FA0D8", name = "o", at = [0, 0, 0], tube = 0.0085 }) => <group position={at}><Tube name={`se-orb${name}`} pts={orbitPts(r)} r={tube} mat={clay(c, { emissive: c, glow: 0.5 })} shadow={false} /></group>;
 const Umbrella: React.FC<{ s?: number }> = ({ s = 1 }) => (
@@ -106,7 +106,7 @@ const Cold: React.FC<ShotP> = ({ t, T }) => {
         <Person at={[-0.25 + sh, 0, 0.3]} yaw={0.2} look={{ ...HERO, top: "#5B6BB5", logo: false }} pose={pose} onHead={<Hat />} onTorso={<Scarf />} hands={[{ i: 0, dir: [1, 0.15, 0.1], up: [0, 0.3, 1], pose: "flat" }, { i: 1, dir: [-1, 0.1, 0.1], up: [0, 0.3, 1], pose: "flat" }]} />
         <Flakes t={t} box={[[-4, 0, -2.6], [4, 5.2, 3]]} n={170} r={0.026} />
         {/* the wrong idea in a bubble: a big near Sun and a beach */}
-        {th > 0.02 ? <group position={[0.95, 2.15, 0.1]} scale={th}><Ball at={[0, 0, -0.12]} r={[0.62, 0.46, 0.06]} mat={clay("#FFFFFF", { rough: 0.9 })} /><Ball at={[-0.66, -0.42, -0.05]} r={0.085} mat={clay("#FFFFFF")} /><Ball at={[-0.8, -0.58, 0]} r={0.05} mat={clay("#FFFFFF")} /><Sun3 at={[-0.25, 0.08, 0.02]} r={0.17} t={t} rays={11} /><group position={[0.24, -0.27, 0.02]} rotation={[0.1, 0, 0]}><Umbrella s={0.42} /></group>
+        {th > 0.02 ? <group position={[0.84, 2.32, 0.1]} scale={1.16 * th}><Ball at={[0, 0, -0.12]} r={[0.62, 0.46, 0.06]} mat={clay("#FFFFFF", { rough: 0.9 })} /><Ball at={[-0.66, -0.42, -0.05]} r={0.085} mat={clay("#FFFFFF")} /><Ball at={[-0.8, -0.58, 0]} r={0.05} mat={clay("#FFFFFF")} /><Sun3 at={[-0.25, 0.08, 0.02]} r={0.17} t={t} rays={11} /><group position={[0.24, -0.27, 0.02]} rotation={[0.1, 0, 0]}><Umbrella s={0.42} /></group>
           {no > 0.02 ? <>{[[-1, 1], [1, 1]].map(([a, b], i) => <Seg key={i} a={[-0.36 * a * no, -0.3 * b * no, 0.32]} b={[0.36 * a * no, 0.3 * b * no, 0.32]} r={0.036} mat={clay("#D7263D", { emissive: "#D7263D", glow: 0.4 })} />)}</> : null}</group> : null}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.winter - 0.1) * (1 - ramp(t, T.so - 0.1, 0.2))} size={60} bg="#BFE0F7">Երևան՝ ձմեռ</Tag>
@@ -131,7 +131,7 @@ const Above: React.FC<ShotP> = ({ t, T }) => {
         {bars > 0.02 ? <group><RBox at={[x0 + (a147 * bars) / 2, 0, z1]} size={[a147 * bars, 0.1, 0.14]} r={0.03} mat={clay(DEC, { emissive: DEC, glow: 0.4 })} /><RBox at={[x0 + (a152 * bars) / 2, 0, z2]} size={[a152 * bars, 0.1, 0.14]} r={0.03} mat={clay(JUNE, { emissive: JUNE, glow: 0.4 })} />
           <RBox at={[x0 + a147 + (a152 - a147) / 2, 0.03, z1]} size={[(a152 - a147) * smooth((t - T.three + 0.5) / 0.4) + 0.001, 0.1, 0.14]} r={0.004} mat={clay("#FFD43B", { emissive: "#FFD43B", glow: 0.8 })} /></group> : null}
       </Space>
-      <Tag p={[0.72, 0, 0]} view={cam} dy={-52} on={g1 * (1 - bars)} size={44} bg="#BFE0F7">147 մլն կմ</Tag><Tag p={[-0.68, 0, 0]} view={cam} dy={-52} on={g2 * (1 - bars)} size={44} bg="#F9C6DA">152 մլն կմ</Tag>
+      <Tag p={[0.72, 0, 0]} view={cam} dy={-88} on={g1 * (1 - bars)} size={44} bg="#BFE0F7">147 մլն կմ</Tag><Tag p={[-0.68, 0, 0]} view={cam} dy={-88} on={g2 * (1 - bars)} size={44} bg="#F9C6DA">152 մլն կմ</Tag>
       <Tag p={jn} view={cam} dy={66} dx={-26} on={pop(t, T.n147 - 0.6)} size={38}>հունվար</Tag><Tag p={jl} view={cam} dy={66} dx={26} on={pop(t, T.n152 - 0.5)} size={38}>հուլիս</Tag>
       <Tag x={540} y={236} on={pop(t, T.circle - 0.05) * (1 - ramp(t, T.n147 - 0.3, 0.25))} size={56}>գրեթե շրջան</Tag>
       <Tag x={540} y={236} on={pop(t, T.three - 0.05)} size={64} bg="#FFD43B">տարբերությունը՝ մոտ 3%</Tag>
@@ -140,20 +140,18 @@ const Above: React.FC<ShotP> = ({ t, T }) => {
 };
 
 // ================================================================ one season for the whole planet?
-const half = (north: boolean) => once(`se-half${north}`, () => new THREE.SphereGeometry(1.045, 64, 32, 0, Math.PI * 2, north ? 0 : Math.PI / 2, Math.PI / 2));
+const HOT = { land: "#F4B33F", edge: "#C98A2C", sea: "#53C2DD" }, SPLIT = { land: "#8FC06A", north: "#F6FAFF", south: "#F4B33F", edge: "#8FA0B4" };
 const BEACH: [number, number][] = [[40, 44], [-25, 134], [22, 79], [55, 95], [5, 20], [-8, 112], [35, 110], [25, 45]];
 const Both: React.FC<ShotP> = ({ t, T }) => {
-  const hyp = smooth((t - T.all + 0.2) / 0.6) * (1 - smooth((t - T.but + 0.1) / 0.5)), real = smooth((t - T.but) / 0.7), y = pop(t, T.yw - 0.05), a = pop(t, T.aw - 0.05), spin = (-88 + 270) * RAD + 0.05 * Math.sin(t * 0.7);
+  const hyp = smooth((t - T.all + 0.2) / 0.6) * (t < T.but ? 1 : 0), real = smooth((t - T.but) / 0.7), y = pop(t, T.yw - 0.05), a = pop(t, T.aw - 0.05), spin = (-88 + 270) * RAD + 0.05 * Math.sin(t * 0.7);
   const cam = shotAt(t, [{ at: 0, c: [0, 0, 0], h: 3.1, yaw: -0.2, pitch: 0.12 }, { at: T.aus.start, dur: 5.5, c: [0, 0, 0], h: 2.65, yaw: 0.05, pitch: 0.14 }, { at: T.but, dur: 4.5, c: [0, 0.02, 0], h: 2.6, yaw: -0.08, pitch: 0.12 }]);
   const Y = globeWorld(YER[0], YER[1], [0, 0, 0], 1, spin), A = globeWorld(AUS[0], AUS[1], [0, 0, 0], 1, spin);
   return (
     <>
       <Studio view={cam} at={[0, 0, 0]} area={2.2} floor={false} bg="#E9F3FA" keyDir={[1.5, 3.4, 6]}>
-        <Globe r={1} spin={spin}>
+        <Globe r={1} spin={spin} ink={real > 0.02 ? SPLIT : undefined} over={real > 0.02 ? { ink: HOT, k: 1 - real } : { ink: HOT, k: hyp }}>
           {BEACH.map(([la, lo], i) => <Planted key={i} lat={la} lon={lo} s={0.34 * pop(t, T.all + 0.1 + 0.12 * i) * (1 - smooth((t - T.but + 0.1) / 0.3))} yaw={0.4 * i}><Umbrella /></Planted>)}
           <Planted lat={YER[0]} lon={YER[1]} s={0.46 * y}><Snowman /></Planted><Planted lat={AUS[0]} lon={AUS[1]} s={0.46 * a} yaw={0.3}><Umbrella /></Planted>
-          {hyp > 0.02 ? <mesh material={clay("#FF9A4E", { opacity: Math.round(hyp * 8) / 26, rough: 0.8 })}><sphereGeometry args={[1.045, 64, 40]} /></mesh> : null}
-          {real > 0.02 ? <><mesh geometry={half(true)} material={clay("#8CC4F5", { opacity: Math.round(real * 8) / 26, rough: 0.8 })} /><mesh geometry={half(false)} material={clay("#FF9A4E", { opacity: Math.round(real * 8) / 26, rough: 0.8 })} /></> : null}
         </Globe>
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.summer - 0.1) * (1 - ramp(t, T.but - 0.1, 0.2))} size={58} bg="#FFD9A8">ամենուր ամա՞ռ</Tag>
@@ -183,8 +181,7 @@ const Lap: React.FC<ShotP> = ({ t, T }) => {
   // the Earth goes once round between "the whole year" and "in June"; June is on the left, where the north leans to the Sun
   const an = t < T.june - 0.3 ? Math.PI - Math.PI * 2 * (1 - smooth((t - T.year + 0.3) / (T.june - T.year - 0.2))) : Math.PI - Math.PI * smooth((t - T.dec + 0.25) / 0.95);
   const at: V3 = [RO * Math.cos(an), 0, -RO * Math.sin(an) * 0.92], jun = t > T.june - 0.2 && t < T.dec - 0.2, dec = t > T.south - 0.6;
-  const cam = shotAt(t, [{ at: 0, c: [0, 0.05, 0], h: 3.4, yaw: 0.1, pitch: 0.4, fov: 34 }, { at: T.year, dur: 3, c: [0, 0.05, 0], h: 3.25, yaw: -0.06, pitch: 0.36 }, { at: T.june - 0.2, dur: 1.0, c: [-0.82, 0.05, 0], h: 2.05, yaw: 0.04, pitch: 0.16 }, { at: T.dec - 0.1, dur: 1.0, c: [0.82, 0.05, 0], h: 2.05, yaw: -0.04, pitch: 0.16 }]);
-  const nN = globeWorld(62, jun ? 0 : 180, at, 0.42, 0, TILT);
+  const cam = shotAt(t, [{ at: 0, c: [0, 0.05, 0], h: 3.4, yaw: 0.1, pitch: 0.4, fov: 34 }, { at: T.year, dur: 3, c: [0, 0.05, 0], h: 3.25, yaw: -0.06, pitch: 0.36 }, { at: T.june - 0.2, dur: 1.0, c: [-0.7, 0.05, 0], h: 2.05, yaw: 0.04, pitch: 0.16 }, { at: T.dec - 0.1, dur: 1.0, c: [0.7, 0.05, 0], h: 2.05, yaw: -0.04, pitch: 0.16 }]);
   return (
     <>
       <Space view={cam}>
@@ -197,7 +194,7 @@ const Lap: React.FC<ShotP> = ({ t, T }) => {
       </Space>
       <Tag x={540} y={236} on={pop(t, T.same - 0.1) * (1 - ramp(t, T.june - 0.2, 0.2))} size={56} bg="#FFD9A8">միշտ նույն կողմ</Tag>
       <Tag x={540} y={236} on={jun ? pop(t, T.june) : 0} size={64} bg={JUNE} ink="#FFFFFF" line="#FFFFFF">հունիս</Tag><Tag x={540} y={236} on={t > T.dec - 0.1 ? pop(t, T.dec) : 0} size={64} bg={DEC} ink="#FFFFFF" line="#FFFFFF">դեկտեմբեր</Tag>
-      <Tag p={nN} view={cam} dx={-60} dy={-70} on={jun ? pop(t, T.north) : 0} size={44} bg="#F9C6DA">հյուսիսը՝ դեպի Արև</Tag><Tag p={[at[0], at[1] - 0.45, 0]} view={cam} dy={70} on={dec ? pop(t, T.south) : 0} size={44} bg="#BFE0F7">հարավը՝ դեպի Արև</Tag>
+      <Tag x={540} y={1035} on={jun ? pop(t, T.north) : 0} size={50} bg="#F9C6DA">հյուսիսը՝ դեպի Արև</Tag><Tag x={540} y={1035} on={dec ? pop(t, T.south) : 0} size={50} bg="#BFE0F7">հարավը՝ դեպի Արև</Tag>
     </>
   );
 };
@@ -205,13 +202,14 @@ const Lap: React.FC<ShotP> = ({ t, T }) => {
 // ================================================================ the ground in Yerevan: one square, two noons
 const sunAt = (e: number, r: number, x = 0): V3 => [x + r * Math.cos(e), r * Math.sin(e), 0];
 const keyOf = (e: number): V3 => [9 * Math.cos(e), 9 * Math.sin(e), 0.0001];
-const Square: React.FC<{ snow: number; tiles?: boolean }> = ({ snow, tiles }) => (
+const DAYLIGHT = { ambient: 0.52, shade: 0.9, keyColor: "#FFF1D6" };
+const Square: React.FC<{ snow: number; tiles?: boolean; bare?: boolean; cool?: boolean }> = ({ snow, tiles, bare, cool }) => (
   <group>
     <Sky c={["#FFF4E4", "#D6EAF6", "#A8D2EE"]} to={["#F3EAF0", "#D3E2F2", "#B4CDE8"]} k={snow} />
-    <Ararat at={[-3.5, 0.6, -46]} s={0.3} />
-    <RBox at={[0, -0.1, -4]} size={[60, 0.2, 14]} r={0.02} mat={clay(snow > 0.5 ? "#F1F5FA" : "#D9C7A6", { rough: 0.95 })} />
-    <group position={[0, 0, -9.5]} scale={0.42}><Street snow={snow > 0.5 ? 1 : 0} lit={0.2} parked={false} /></group>
-    {tiles ? Array.from({ length: 9 }, (_, i) => [0, 1].map((j) => <RBox key={`${i}${j}`} at={[i - 4.5, 0.004, 0.5 - j]} size={[0.97, 0.02, 0.97]} r={0.008} mat={clay((i + j) % 2 ? "#EFE3CF" : "#E3D4BC", { rough: 0.95 })} />)) : null}
+    {bare ? null : <Ararat at={[-3.5, 0.6, -46]} s={0.3} />}
+    <RBox at={[0, -0.1, -4]} size={[60, 0.2, 14]} r={0.02} mat={clay(snow > 0.5 ? "#DCE4EE" : cool ? "#7F8FAE" : "#BFA57C", { rough: 0.95 })} />
+    {bare ? null : <group position={[0, 0, -9.5]} scale={0.42}><Street snow={snow > 0.5 ? 1 : 0} lit={0.2} parked={false} /></group>}
+    {tiles ? Array.from({ length: 9 }, (_, i) => [0, 1].map((j) => <RBox key={`${i}${j}`} at={[i - 4.5, 0.004, 0.5 - j]} size={[0.97, 0.02, 0.97]} r={0.008} mat={clay(snow > 0.5 ? ((i + j) % 2 ? "#E3EAF3" : "#D6DFEB") : cool ? ((i + j) % 2 ? "#8E9EBD" : "#8494B4") : (i + j) % 2 ? "#CDB48B" : "#BFA57C", { rough: 0.95 })} />)) : null}
   </group>
 );
 const Heights: React.FC<ShotP> = ({ t, T }) => {
@@ -221,7 +219,7 @@ const Heights: React.FC<ShotP> = ({ t, T }) => {
   const n = Math.round(e / RAD), arcP = (a: number, r: number): V3 => [r * Math.cos(a), r * Math.sin(a) + 0.02, -0.05], lb = screenOf(arcP(e / 2, 1.5), cam);
   return (
     <>
-      <Studio view={cam} at={[0.6, 0.6, 0]} area={4.4} floor={false} keyDir={keyOf(e)} light={3}>
+      <Studio view={cam} at={[0.6, 0.6, 0]} area={4.4} floor={false} keyDir={keyOf(e)} {...DAYLIGHT} light={3.2}>
         <Square snow={snow} />
         <Person at={[0, 0, 0]} yaw={Math.PI / 2 - 0.35} look={snow ? { ...HERO, top: "#5B6BB5", logo: false } : HERO} pose={pose} hands={[null, { i: 1, dir: [-0.8, 0.3, 0.1], up: [0, 1, 0.3], pose: "flat" }]} onHead={snow ? <Hat /> : undefined} onTorso={snow ? <Scarf /> : undefined} />
         <Sun3 at={sunAt(e, R)} r={0.24} t={t} />
@@ -236,15 +234,15 @@ const Heights: React.FC<ShotP> = ({ t, T }) => {
     </>
   );
 };
-const Beam: React.FC<{ e: number; w?: number; L?: number; o?: number }> = ({ e, w = 1, L = 5, o = 0.42 }) => <mesh position={[(L / 2) * Math.cos(e), (L / 2) * Math.sin(e), 0]} rotation={[0, 0, e]} material={once(`se-beam${o}`, () => new THREE.MeshBasicMaterial({ color: "#FFD23B", transparent: true, opacity: o, depthWrite: false, toneMapped: false }))}><boxGeometry args={[L, w, 0.9]} /></mesh>;
+const Beam: React.FC<{ e: number; w?: number; L?: number; o?: number }> = ({ e, w = 1, L = 7, o = 0.5 }) => <mesh position={[(L / 2) * Math.cos(e), (L / 2) * Math.sin(e), 0]} rotation={[0, 0, e]} material={once(`se-beam${o}`, () => new THREE.MeshBasicMaterial({ color: "#FFDF5E", transparent: true, opacity: o, depthWrite: false, toneMapped: false }))}><boxGeometry args={[L, w, 0.9]} /></mesh>;
 const Spread: React.FC<ShotP> = ({ t, T }) => {
   const k = t < T.beam ? smooth((t - T.spread.start - 0.2) / 1.0) : lerp(1 - smooth((t - T.beam + 0.1) / 0.5), 1, smooth((t - T.wide + 0.15) / 1.0)), e = lerp(EJ, ED, k), foot = 1 / Math.sin(e), dim = Math.sin(e) / Math.sin(EJ), half2 = t > T.less - 0.5;
   const cam = shotAt(t, [{ at: 0, c: [0.4, 0.85, 0], h: 3.5, yaw: -0.24, pitch: 0.3 }, { at: T.spread.start, dur: 5, c: [0.35, 0.8, 0], h: 3.2, yaw: 0.06, pitch: 0.32 }, { at: T.less - 1.5, dur: 3, c: [0.15, 0.6, 0], h: 2.9, yaw: -0.1, pitch: 0.42 }]);
   const f0 = screenOf([-foot / 2, 0.02, 0.62], cam), f1 = screenOf([foot / 2, 0.02, 0.62], cam);
   return (
     <>
-      <Studio view={cam} at={[0, 0.4, 0]} area={3.6} floor={false} keyDir={keyOf(e)} light={2.2}>
-        <Square snow={0} tiles />
+      <Studio view={cam} at={[0, 0.4, 0]} area={3.6} floor={false} keyDir={keyOf(e)} {...DAYLIGHT} light={2.2}>
+        <Square snow={0} tiles bare cool />
         <Beam e={e} />
         {[-0.5, -0.25, 0, 0.25, 0.5].map((o) => { const s = (t * 1.6 + o * 2 + 1) % 1, d = lerp(4.4, 0.3, s), p = (q: number): V3 => [q * Math.cos(e) - o * Math.sin(e), q * Math.sin(e) + o * Math.cos(e), 0.46]; const a = p(d), b = p(d + 0.42); return b[1] > 0.02 ? <Seg key={o} a={[a[0], Math.max(0.02, a[1]), a[2]]} b={b} r={0.017} mat={clay("#FFE27A", { emissive: LIGHT, glow: 1 })} shadow={false} /> : null; })}
         {/* the ground it lights: the same light on 1.04 m or on 2.25 m */}
@@ -264,8 +262,8 @@ const Stick: React.FC<ShotP> = ({ t, T }) => {
   const a = screenOf([0, 0.02, 0.3], cam), b = screenOf([-L, 0.02, 0.3], cam);
   return (
     <>
-      <Studio view={cam} at={[-0.5, 0.4, 0]} area={3.2} floor={false} keyDir={keyOf(e)} light={3.4} ambient={0.85}>
-        <Square snow={k > 0.5 ? 1 : 0} tiles />
+      <Studio view={cam} at={[-0.5, 0.4, 0]} area={3.2} floor={false} keyDir={keyOf(e)} {...DAYLIGHT} light={lerp(3, 4.6, k)}>
+        <Square snow={k > 0.5 ? 1 : 0} tiles bare />
         <Seg a={[0, 0, 0]} b={[0, 0.985, 0]} r={0.028} mat={clay("#D7263D")} />{[0.2, 0.4, 0.6, 0.8].map((y, i) => <mesh key={y} position={[0, y + 0.0, 0]} material={clay("#FFFFFF")} castShadow><cylinderGeometry args={[0.0295, 0.0295, i % 2 ? 0.1 : 0.1, 24]} /></mesh>)}
         <Seg a={[1.4 * Math.cos(e), 1.4 * Math.sin(e) + 0.985, 0]} b={[-L, 0.02, 0]} r={0.008} mat={clay(LIGHT, { emissive: LIGHT, glow: 0.8 })} shadow={false} />
       </Studio>
@@ -291,9 +289,9 @@ const Days: React.FC<ShotP> = ({ t, T }) => {
         <group position={[0, 0.41, -0.45]} scale={0.085}><Street snow={dec ? 1 : 0} lit={0.4} parked={false} /></group>
         {([[EJ, HOURS.j, JUNE, "j"], [ED, HOURS.d, DEC, "d"]] as const).map(([e, h, c, n]) => <Tube key={n} name={`se-day${n}`} pts={Array.from({ length: 25 }, (_, i) => path(e, h as unknown as number[], i / 24))} r={0.014} to={n === "j" ? Math.max(0.001, kj) : Math.max(0.001, kd)} mat={clay(c, { emissive: c, glow: 0.3 })} shadow={false} />)}
         {w || kj > 0 ? <Sun3 at={S} r={0.15} t={t} rays={12} /> : null}
-        {rod(-0.13, HOURS.j, JUNE, kj)}{rod(-0.4, HOURS.d, DEC, kd)}
+        {rod(-0.1, HOURS.j, JUNE, kj)}{rod(-0.44, HOURS.d, DEC, kd)}
       </Studio>
-      <Tag p={[X(13), -0.13, 0.42]} view={cam} on={pop(t, T.h15 - 0.1)} size={46} bg="#F9C6DA">15 ժամ</Tag><Tag p={[X(13), -0.4, 0.42]} view={cam} on={pop(t, T.h9 - 0.1)} size={46} bg="#BFE0F7">9 ժ 18 ր</Tag>
+      <Tag p={[X(13), -0.1, 0.42]} view={cam} on={pop(t, T.h15 - 0.1)} size={40} bg="#F9C6DA">15 ժամ</Tag><Tag p={[X(13), -0.44, 0.42]} view={cam} on={pop(t, T.h9 - 0.1)} size={40} bg="#BFE0F7">9 ժ 18 ր</Tag>
       <Tag x={540} y={236} on={pop(t, T.dj) * (t < T.weak - 0.2 ? 1 : 0)} size={58} bg={dec ? DEC : JUNE} ink="#FFFFFF" line="#FFFFFF">{dec ? "դեկտեմբեր" : "հունիս"}</Tag>
       <Tag x={540} y={236} on={pop(t, T.weak)} size={52} bg="#FFE9A8">ավելի թույլ + ավելի քիչ ժամ</Tag>
     </>
@@ -308,25 +306,25 @@ const Columns: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0.6, 0]} area={2.1} bg="#F2F6FB">
-        {col(-0.98, B, g1, JUNE)}{col(-0.46, B * 1.069, g2, DEC)}{col(0.44, B, g3, DEC)}{col(0.96, B * 2.155, g4, JUNE)}
-        {[[-0.98, -0.24, B], [0.44, 1.18, B]].map(([a, b, y], i) => { const k = i ? g4 : g2; return k > 0.5 ? Array.from({ length: 12 }, (_, j) => <Seg key={`${i}${j}`} a={[lerp(a, b, j / 12), 0.06 + y, 0.19]} b={[lerp(a, b, (j + 0.55) / 12), 0.06 + y, 0.19]} r={0.008} mat={clay("#2E2933")} shadow={false} />) : null; })}
+        {col(-1.08, B, g1, JUNE)}{col(-0.4, B * 1.069, g2, DEC)}{col(0.4, B, g3, DEC)}{col(1.08, B * 2.155, g4, JUNE)}
+        {[[-1.08, -0.2, B], [0.4, 1.28, B]].map(([a, b, y], i) => { const k = i ? g4 : g2; return k > 0.5 ? Array.from({ length: 12 }, (_, j) => <Seg key={`${i}${j}`} a={[lerp(a, b, j / 12), 0.06 + y, 0.19]} b={[lerp(a, b, (j + 0.55) / 12), 0.06 + y, 0.19]} r={0.008} mat={clay("#2E2933")} shadow={false} />) : null; })}
       </Studio>
-      {([[-0.98, "հուլիս", g1], [-0.46, "հունվար", g2], [0.44, "դեկտ.", g3], [0.96, "հունիս", g4]] as const).map(([x, s, k], i) => <Tag key={i} p={[x, 0, 0.25]} view={cam} dy={48} on={k} size={36}>{s}</Tag>)}
-      <Tag x={305} y={400} on={pop(t, T.p7 - 0.1)} size={64} bg="#FFE9A8">+ 7%</Tag><Tag x={775} y={330} on={pop(t, T.x2 + 0.1)} size={72} bg="#FFD43B">× 2,2</Tag>
+      {([[-1.08, "հուլիս", g1], [-0.4, "հունվար", g2], [0.4, "դեկտ.", g3], [1.08, "հունիս", g4]] as const).map(([x, s, k], i) => <Tag key={i} p={[x, 0, 0.25]} view={cam} dy={52} on={k} size={34}>{s}</Tag>)}
+      <Tag x={305} y={350} on={pop(t, T.p7 - 0.1)} size={64} bg="#FFE9A8">+ 7%</Tag><Tag x={775} y={350} on={pop(t, T.x2 + 0.1)} size={64} bg="#FFD43B">× 2,2</Tag>
       <Tag x={305} y={236} on={pop(t, T.changes - 0.1)} size={42}>հեռավորություն</Tag><Tag x={775} y={236} on={pop(t, T.tiltW - 0.05)} size={42}>թեքություն</Tag>
     </>
   );
 };
 const Measure: React.FC<ShotP> = ({ t, T }) => {
   const j = during(t, T.juneT - 0.15, T.far - 0.25, 0.35), e = lerp(ED, EJ, j), L = 1.78 / Math.tan(ED), tape = smooth((t - T.measure + 0.2) / 0.9);
-  const cam = shotAt(t, [{ at: 0, c: [-0.6, 1.0, 0], h: 4.4, yaw: -0.2, pitch: 0.14 }, { at: T.take.start, dur: 4, c: [-0.7, 1.05, 0], h: 4.2, yaw: 0.05, pitch: 0.16 }, { at: T.far - 0.3, dur: 2.6, c: [0.35, 1.5, 0], h: 4.9, yaw: 0.0, pitch: 0.08 }]);
+  const cam = shotAt(t, [{ at: 0, c: [-0.82, 0.8, 0], h: 4.9, yaw: -0.12, pitch: 0.2 }, { at: T.take.start, dur: 4, c: [-0.82, 0.85, 0], h: 4.75, yaw: 0.04, pitch: 0.22 }, { at: T.far - 0.3, dur: 2.6, c: [-0.8, 1.35, 0], h: 4.75, yaw: 0.0, pitch: 0.18 }]);
   return (
-    <Studio view={cam} at={[-0.7, 0.7, 0]} area={5} floor={false} keyDir={keyOf(e)} light={3.2}>
+    <Studio view={cam} at={[-0.9, 0.7, 0]} area={4.6} floor={false} keyDir={keyOf(e)} {...DAYLIGHT} light={lerp(4.4, 3.2, j)}>
       <Square snow={j > 0.5 ? 0 : 1} />
       <Person at={[0, 0, 0]} yaw={j > 0.5 ? 0.3 : -0.35} look={j > 0.5 ? HERO : { ...HERO, top: "#5B6BB5", logo: false }} pose={{ arms: [{ to: [-0.36, 0.98, 0.26], pole: [-1, -0.6, 0] }, { swing: 0.05, bend: 0.25 }], head: { pitch: t > T.far - 0.2 ? -0.05 : 0.2 }, face: { smile: 0.9, look: t > T.far ? [0.8, 0.2] : [-0.7, -0.6], blush: 0.7 } }} hands={[{ i: 0, dir: [-0.6, -0.5, 0.5], up: [0, 1, 0.3], pose: "point" }, null]} onHead={j > 0.5 ? undefined : <Hat />} onTorso={j > 0.5 ? undefined : <Scarf />} />
       {/* a tape along the winter shadow */}
       <RBox at={[-(L * tape) / 2, 0.012, 0.42]} size={[L * tape + 0.001, 0.012, 0.1]} r={0.003} mat={clay("#FFD43B")} shadow={false} />{Array.from({ length: Math.floor(L * tape * 4) }, (_, i) => <RBox key={i} at={[-(i + 1) * 0.25, 0.02, 0.42 - (i % 4 === 3 ? 0 : 0.022)]} size={[0.012, 0.004, i % 4 === 3 ? 0.09 : 0.045]} r={0.001} mat={clay("#2E2933")} shadow={false} />)}
-      <Sun3 at={sunAt(e, 2.95)} r={0.26} t={t} />
+      <Sun3 at={sunAt(e, 2.25)} r={0.24} t={t} />
       {j < 0.5 ? <Flakes t={t} box={[[-4, 0, -2], [4, 5, 2]]} n={90} r={0.022} /> : null}
     </Studio>
   );

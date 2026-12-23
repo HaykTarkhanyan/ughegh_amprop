@@ -97,6 +97,10 @@ const Guy: React.FC<{ at: V3; s?: number; yaw?: number; t: number; mood?: "sheep
   );
 };
 
+// a coloured wall close behind white pages, and a floor; SOFT keeps the light low enough for shadows to show
+const SOFT = { ambient: 0.68, shade: 0.85, keyDir: [2.6, 4.6, 6] as V3 };
+const Room: React.FC<{ c?: string; f?: string; z?: number }> = ({ c = "#BCD2E1", f = "#D9C3A0", z = -0.2 }) => <><RBox at={[0, 2, z - 0.05]} size={[9, 6, 0.1]} r={0.01} mat={clay(c, { rough: 0.95 })} /><RBox at={[0, -0.05, 1.8 + z]} size={[9, 0.1, 3.6]} r={0.01} mat={clay(f, { rough: 0.9 })} /></>;
+
 // ================================================================ hook
 const Two: React.FC<{ t: number; a6: number; a19: number; lit: number; pages: number }> = ({ t, a6, a19, lit, pages }) => (
   <group>
@@ -126,10 +130,11 @@ const Hook: React.FC<ShotP> = ({ t, T }) => {
 // ================================================================ the minutes add up
 const Rod: React.FC<ShotP> = ({ t, T }) => {
   const g = smooth((t - T.drift.start - 0.2) / 1.2), cut = smooth((t - T.really + 0.1) / 0.8), L = 2.0, e = 0.2;
-  const cam = shotAt(t, [{ at: 0, c: [0, 0.72, 0], h: 2.35, yaw: -0.28, pitch: 0.12 }, { at: T.drift.start, dur: 5, c: [0, 0.72, 0], h: 2.2, yaw: 0.06 }, { at: T.d11 - 0.4, dur: 1.0, c: [0.55, 0.72, 0], h: 1.6, yaw: 0.12 }]);
+  const cam = shotAt(t, [{ at: 0, c: [-0.05, 0.78, 0], h: 2.1, yaw: -0.22, pitch: 0.1 }, { at: T.drift.start, dur: 5, c: [-0.05, 0.78, 0], h: 1.95, yaw: 0.06 }, { at: T.d11 - 0.4, dur: 1.0, c: [0.55, 0.8, 0], h: 1.45, yaw: 0.12 }]);
   return (
     <>
-      <Studio view={cam} at={[0, 0.5, 0]} area={2}>
+      <Studio view={cam} at={[0, 0.7, 0]} area={2.4} floor={false} {...SOFT}>
+        <Room />
         <group position={[-L / 2, 0.98, 0]}><RBox at={[(L * g) / 2, 0, 0]} size={[L * g + 0.001, 0.2, 0.2]} r={0.05} mat={clay(OLD, { rough: 0.5, coat: 0.2 })} />{g > 0.95 ? <RBox at={[L - e / 2 + 0.002, 0, 0]} size={[e, 0.204, 0.204]} r={0.05} mat={clay(cut > 0.3 ? ERR : OLD, { rough: 0.45, coat: 0.3 })} /> : null}</group>
         <group position={[-L / 2, 0.55, 0]}>{cut > 0.02 ? <RBox at={[((L - e) * cut) / 2, 0, 0]} size={[(L - e) * cut, 0.2, 0.2]} r={0.05} mat={clay("#FFD43B", { emissive: "#FFC21A", glow: 0.25, rough: 0.5 })} /> : null}</group>
         <group position={[-L / 2 - 0.05, 0.55, 0.1]} scale={cut}><Ball at={[0, 0, 0]} r={0.13} mat={clay("#FFD43B", { emissive: "#FFC21A", glow: 0.9 })} />{Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2 + t * 0.4; return <Seg key={i} a={[0.17 * Math.cos(a), 0.17 * Math.sin(a), 0]} b={[0.225 * Math.cos(a), 0.225 * Math.sin(a), 0]} r={0.013} mat={clay("#FFD43B", { emissive: "#FFC21A", glow: 0.9 })} shadow={false} />; })}</group>
@@ -137,7 +142,7 @@ const Rod: React.FC<ShotP> = ({ t, T }) => {
         <Guy at={[L / 2 - e / 2, 1.08, 0]} s={0.55 * pop(t, T.d11 - 0.2)} t={t} />
       </Studio>
       <Tag p={[0.1, 1.22, 0]} view={cam} dy={-30} dx={-40} on={pop(t, T.d365 - 0.1)} size={48} bg="#FFE3B8">365 օր 6 ժամ</Tag>
-      <Tag p={[-0.05, 0.36, 0]} view={cam} dy={30} on={pop(t, T.really + 0.4)} size={42} bg="#FFF1B8">Արեգակի տարին</Tag>
+      <Tag p={[-0.05, 0.36, 0]} view={cam} dy={30} on={pop(t, T.really + 0.4)} size={42} bg="#FFF1B8">իրական տարին</Tag>
       <Tag x={540} y={236} on={pop(t, T.drift.start + 0.3)} size={48}>{t > T.d11 - 0.1 ? "մոտ 11 րոպեով կարճ է" : "հին՝ հուլյան օրացույց"}</Tag>
       <Tag x={870} y={1070} on={1} size={30} bg="#FFF7EE">սխեմա</Tag>
     </>
@@ -145,16 +150,17 @@ const Rod: React.FC<ShotP> = ({ t, T }) => {
 };
 const JAR: [number, number][] = [[0, 0], [0.25, 0], [0.28, 0.03], [0.28, 0.6], [0.22, 0.68], [0.22, 0.74], [0.245, 0.76], [0.245, 0.79], [0.205, 0.79], [0.205, 0.67], [0.26, 0.59], [0.26, 0.03], [0, 0.02]];
 const Jar: React.FC<ShotP> = ({ t, T }) => {
-  const u = clamp01((t - T.trifle) / (T.whole - T.trifle + 0.25)), yrs = Math.round(128 * smooth(u)), full = pop(t, T.whole + 0.25), ten = t > T.c16 - 0.2, n = ten ? 1 + Math.floor(clamp01((t - T.c16 - 0.1) / (T.ten - T.c16)) * 9.001) : 1;
-  const cam = shotAt(t, [{ at: 0, c: [0, 0.62, 0], h: 1.75, yaw: -0.24, pitch: 0.12 }, { at: T.trifle - 0.2, dur: 3.6, c: [0, 0.62, 0], h: 1.6, yaw: 0.1 }, { at: T.c16 - 0.3, dur: 1.2, c: [0, 0.72, 0], h: 2.3, yaw: -0.05, pitch: 0.12 }]);
-  const beads = Array.from({ length: 128 }, (_, i) => { const L = Math.floor(i / 16), a = (i % 16) * 2.4 + L * 0.9, r = 0.215 * Math.sqrt(((i % 16) + 0.5) / 16), y = 0.055 + L * 0.068, on = smooth((yrs - i) / 2), f = clamp01((yrs - i) / 5); return { p: [r * Math.cos(a), lerp(1.15, y, f * f), r * Math.sin(a)] as V3, r: 0.041 * on }; });
+  const u = clamp01((t - T.trifle) / (T.n128 - T.trifle + 0.35)), run = 133 * smooth(u), yrs = Math.min(128, Math.round(run)), full = pop(t, T.whole + 0.25), ten = t > T.c16 - 0.2, n = ten ? 1 + Math.floor(clamp01((t - T.c16 - 0.1) / (T.ten - T.c16)) * 9.001) : 1;
+  const cam = shotAt(t, [{ at: 0, c: [0, 0.56, 0], h: 1.6, yaw: -0.24, pitch: 0.12 }, { at: T.trifle - 0.2, dur: 3.6, c: [0, 0.56, 0], h: 1.42, yaw: 0.1 }, { at: T.c16 - 0.3, dur: 1.2, c: [0, 0.74, 0], h: 2.05, yaw: -0.05, pitch: 0.12 }]);
+  const beads = Array.from({ length: 128 }, (_, i) => { const L = Math.floor(i / 16), a = (i % 16) * 2.4 + L * 0.9, r = 0.215 * Math.sqrt(((i % 16) + 0.5) / 16), y = 0.055 + L * 0.068, on = smooth((run - i) / 2), f = clamp01((run - i) / 5); return { p: [r * Math.cos(a), lerp(1.15, y, f * f), r * Math.sin(a)] as V3, r: 0.041 * on }; });
   return (
     <>
-      <Studio view={cam} at={[0, 0.5, 0]} area={2.1}>
+      <Studio view={cam} at={[0, 0.6, 0]} area={2.4} floor={false} {...SOFT}>
+        <Room z={-0.45} />
         <group position={[ten ? -0.78 * smooth((t - T.c16 + 0.2) / 0.7) : 0, 0, 0]} scale={ten ? lerp(1, 0.72, smooth((t - T.c16 + 0.2) / 0.7)) : 1}>
           <Swarm pts={beads} mat={clay(ERR, { rough: 0.35, coat: 0.4 })} /><Lathe at={[0, 0, 0]} name="ly-jar" pts={JAR} mat={clay("#D9EEF6", { opacity: 0.32, rough: 0.04, coat: 1, env: 1.5 })} />
         </group>
-        {ten ? Array.from({ length: 10 }, (_, i) => <Page key={i} n="1" foot="օր" month="" band={ERR} at={[-0.18 + (i % 5) * 0.3, 0.98 - Math.floor(i / 5) * 0.4, 0.05]} rot={[0, -0.1, 0]} s={0.27 * (i < n ? pop(t, T.c16 + 0.0 + i * ((T.ten - T.c16) / 9)) : 0)} />) : <Page n="1" month="" foot="օր" band={ERR} at={[0, 0.42, 0.42]} s={0.42 * full} />}
+        {ten ? Array.from({ length: 10 }, (_, i) => <Page key={i} n="1" foot="օր" month="" band={ERR} at={[-0.2 + (i % 5) * 0.29, 1.05 - Math.floor(i / 5) * 0.42, 0.0]} rot={[0, -0.06, 0]} s={0.265 * (i < n ? pop(t, T.c16 + 0.0 + i * ((T.ten - T.c16) / 9)) : 0)} />) : <Page n="1" month="" foot="օր" band={ERR} at={[0, 0.42, 0.42]} s={0.42 * full} />}
       </Studio>
       <Tag x={540} y={236} on={1 - ramp(t, T.c16 - 0.2, 0.2)} size={66} bg={yrs >= 128 ? "#FBD5D2" : "#FFFFFF"}>{yrs} տարի</Tag>
       <Tag x={540} y={236} on={pop(t, T.c16)} size={56} bg="#FBD5D2">16-րդ դար՝ մոտ 10 օր</Tag>
@@ -205,16 +211,17 @@ const Sleep: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 const Dropped: React.FC<ShotP> = ({ t, T }) => {
-  const wk = t > T.week - 0.2, cam = shotAt(t, [{ at: 0, c: [0, 0.86, 0], h: 2.35, yaw: -0.22, pitch: 0.12 }, { at: T.dropped - 0.2, dur: 4.6, c: [0, 0.86, 0], h: 2.2, yaw: 0.08 }, { at: T.week - 0.2, dur: 3.6, c: [0, 0.9, 0], h: 1.9, yaw: -0.06 }]);
-  const X = (i: number) => (i - 5.5) * 0.235, close = smooth((t - T.gone - 0.6) / 0.8);
+  const wk = t > T.week - 0.2, cam = shotAt(t, [{ at: 0, c: [0, 0.82, 0], h: 2.2, yaw: -0.2, pitch: 0.1 }, { at: T.dropped - 0.2, dur: 4.6, c: [0, 0.82, 0], h: 2.05, yaw: 0.08 }, { at: T.week - 0.2, dur: 3.6, c: [0, 0.95, 0], h: 1.8, yaw: -0.06 }]);
+  const X = (i: number) => ((i % 6) - 2.5) * 0.35, Y = (i: number) => (i < 6 ? 1.3 : 0.84), close = smooth((t - T.gone + 0.1) / 0.8);
   return (
     <>
-      <Studio view={cam} at={[0, 0.6, 0]} area={2.1}>
+      <Studio view={cam} at={[0, 0.8, 0]} area={2.4} floor={false} {...SOFT}>
+        <Room />
         {wk ? <>
           <Page n="4" month="հոկտեմբեր" foot="հինգշաբթի" band={OLD} rings at={[-0.5, 0.95, 0]} s={0.78 * (1 + 0.07 * Math.sin(Math.PI * clamp01((t - T.thu) / 0.5)))} rot={[0, 0.12, 0]} /><Page n="15" month="հոկտեմբեր" foot="ուրբաթ" band={NEW} rings at={[0.5, 0.95, 0]} s={0.78 * (1 + 0.07 * Math.sin(Math.PI * clamp01((t - T.fri) / 0.5)))} rot={[0, -0.12, 0]} />
         </> : <>
-          <Page n="4" month="հոկ." band={OLD} at={[lerp(X(0), -0.3, close), 0.98, 0]} s={lerp(0.22, 0.52, close)} /><Page n="15" month="հոկ." band={NEW} at={[lerp(X(11), 0.3, close), 0.98, 0]} s={lerp(0.22, 0.52, close)} />
-          {Array.from({ length: 10 }, (_, i) => { const f = clamp01((t - T.n10 - 0.1 - i * 0.11) / 0.9), y = 0.98 - 0.92 * f * f; return <Page key={i} n={String(5 + i)} month="" band={ERR} cross={t > T.n10 - 0.05 + i * 0.05} at={[lerp(X(i + 1), 0.0 + 0.03 * (i - 5), smooth(f)), y, 0.05 + 0.4 * smooth(f)]} rot={[-1.2 * smooth(f), 0, 2.4 * f * (random(`dr${i}`) - 0.5)]} s={0.22 * (1 - smooth((f - 0.75) / 0.25) * 0.99)} />; })}
+          <Page n="4" month="հոկ." band={OLD} at={[lerp(X(0), -0.33, close), lerp(Y(0), 1.08, close), 0]} s={lerp(0.32, 0.6, close)} /><Page n="15" month="հոկ." band={NEW} at={[lerp(X(11), 0.33, close), lerp(Y(11), 1.08, close), 0]} s={lerp(0.32, 0.6, close)} />
+          {Array.from({ length: 10 }, (_, i) => { const f = clamp01((t - T.n10 - 0.1 - i * 0.11) / 0.9), y = Y(i + 1) - (Y(i + 1) - 0.12) * f * f; return <Page key={i} n={String(5 + i)} month="" band={ERR} cross={t > T.n10 - 0.05 + i * 0.05} at={[lerp(X(i + 1), 0.0 + 0.03 * (i - 5), smooth(f)), y, 0.02 + 0.43 * smooth(f)]} rot={[-1.2 * smooth(f), 0, 2.4 * f * (random(`dr${i}`) - 0.5)]} s={0.32 * (1 - 0.35 * smooth(f)) * (1 - smooth((f - 0.75) / 0.25) * 0.99)} />; })}
           <group position={[0, 0, 0.42]}><Lathe at={[0, 0, 0]} name="ly-bin" pts={[[0, 0], [0.19, 0], [0.25, 0.36], [0.235, 0.36], [0.18, 0.02], [0, 0.02]]} mat={clay("#8C93AB", { rough: 0.6 })} /></group></>}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.n10 - 0.05) * (wk ? 0 : 1)} size={60} bg="#FBD5D2">10 ամսաթիվ՝ բաց</Tag>
@@ -225,10 +232,10 @@ const Dropped: React.FC<ShotP> = ({ t, T }) => {
 
 // ================================================================ the rule
 const Fourth: React.FC<ShotP> = ({ t, T }) => {
-  const sh = Math.max(0, t - T.rule.start) * 0.34, cam = shotAt(t, [{ at: 0, c: [0, 0.66, 0], h: 2.2, yaw: -0.3, pitch: 0.16 }, { at: T.rule.start, dur: 7, c: [0, 0.68, 0], h: 2.0, yaw: 0.05 }]);
+  const sh = Math.max(0, t - T.rule.start) * 0.34, cam = shotAt(t, [{ at: 0, c: [0, 0.5, 0], h: 1.75, yaw: -0.3, pitch: 0.16 }, { at: T.rule.start, dur: 7, c: [0, 0.52, 0], h: 1.55, yaw: 0.05 }]);
   return (
     <>
-      <Studio view={cam} at={[0, 0.5, 0]} area={2.2}>
+      <Studio view={cam} at={[0, 0.5, 0]} area={2.2} bg="#F3E4C8">
         <RBox at={[0, 0.2, 0]} size={[4.4, 0.1, 0.55]} r={0.04} mat={clay("#6B6470")} />
         {Array.from({ length: 14 }, (_, i) => { const x = -1.5 + i * 0.42 - sh, y = 1573 + i, leap = y % 4 === 0, k = leap ? pop(t, T.fourth - 0.35 + 0.16 * ((i - 3) / 4)) : 0; return Math.abs(x) > 1.9 ? null : <group key={i} position={[x, 0.25, 0]}><RBox at={[0, 0.17, 0]} size={[0.36, 0.34, 0.36]} r={0.04} mat={clay(leap && t > T.before ? OLD : "#EFE3CF", { rough: 0.6 })} /><Words at={[0, 0.17, 0.182]} h={0.13} max={0.33}>{String(y)}</Words>{leap ? <Page n="29" month="փետրվար" band={OLD} at={[0, 0.56 + 0.02 * Math.sin(t * 5 + i), 0]} s={0.33 * k} /> : null}</group>; })}
         {[-1.4, -0.7, 0, 0.7, 1.4].map((x) => <mesh key={x} position={[x, 0.1, 0]} rotation={[Math.PI / 2, 0, 0]} material={metal()}><cylinderGeometry args={[0.075, 0.075, 0.58, 24]} /></mesh>)}
@@ -240,10 +247,10 @@ const Fourth: React.FC<ShotP> = ({ t, T }) => {
 const YEARS = [1700, 1800, 1900, 2000];
 const Centuries: React.FC<ShotP> = ({ t, T }) => {
   const at = [T.y17, T.y18, T.y19, T.y20], back = t > T.thirteen.start - 0.1, off = (i: number) => smooth((t - T.not + 0.45 - 0.14 * i) / 0.6), old = smooth((t - T.each + 0.3) / 0.7);
-  const cam = shotAt(t, [{ at: 0, c: [0, 0.82, 0], h: 2.6, yaw: -0.22, pitch: 0.1 }, { at: T.now - 0.3, dur: 6, c: [0, 0.84, 0], h: 2.4, yaw: 0.08 }, { at: T.hundred - 0.2, dur: 3.4, c: [0.2, 0.86, 0], h: 2.2, yaw: -0.06 }, { at: T.thirteen.start - 0.1, dur: 3, c: [0, 0.86, 0], h: 2.45, yaw: 0.06 }]);
+  const cam = shotAt(t, [{ at: 0, c: [0, 0.72, 0], h: 2.3, yaw: -0.22, pitch: 0.1 }, { at: T.now - 0.3, dur: 6, c: [0, 0.74, 0], h: 2.1, yaw: 0.08 }, { at: T.hundred - 0.2, dur: 3.4, c: [0.06, 0.76, 0], h: 2.05, yaw: -0.06 }, { at: T.thirteen.start - 0.1, dur: 3, c: [0, 0.76, 0], h: 2.1, yaw: 0.06 }]);
   return (
     <>
-      <Studio view={cam} at={[0, 0.6, 0]} area={2.2} bg={back ? "#FBF1E0" : undefined}>
+      <Studio view={cam} at={[0, 0.6, 0]} area={2.2} bg={back ? "#F3E4C8" : "#DCE9F2"}>
         {YEARS.map((y, i) => { const x = (i - 1.5) * 0.62, k = pop(t, at[i] - 0.1), gone = i < 3 && !back ? off(i) : 0, h = 0.62; return (
           <group key={y} position={[x, 0, 0]}>
             <mesh position={[0, (h * k) / 2, 0]} scale={[1, Math.max(0.01, k), 1]} material={clay(i < 3 ? "#EFE3CF" : "#CFE9DF", { rough: 0.7 })} castShadow receiveShadow><cylinderGeometry args={[0.24, 0.26, h, 40]} /></mesh>
@@ -253,19 +260,19 @@ const Centuries: React.FC<ShotP> = ({ t, T }) => {
         {!back ? <Tick at={[0.93 + 0.27, 1.3, 0.15]} s={1.0 * pop(t, T.y20 + 0.6) + 0.0001} /> : null}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.not - 0.2) * (1 - ramp(t, T.y20 - 0.2, 0.2))} size={56} bg="#FBD5D2">նահանջ չեն</Tag><Tag x={540} y={236} on={pop(t, T.y20) * (1 - ramp(t, T.hundred - 0.1, 0.2))} size={56} bg="#B9E8C6">2000՝ նահանջ</Tag>
-      <Tag x={540} y={236} on={pop(t, T.hundred) * (back ? 0 : 1)} size={60} bg="#FFD43B">{t > T.n400 - 0.2 ? "÷ 100 → նաև ÷ 400" : "÷ 100 →"}</Tag>
+      <Tag x={540} y={236} on={pop(t, T.hundred) * (back ? 0 : 1)} size={60} bg="#FFD43B">{t > T.n400 - 0.2 ? "÷ 100 → նաև ÷ 400" : "÷ 100"}</Tag>
       <Tag x={540} y={236} on={back ? pop(t, T.three - 0.1) : 0} size={54} bg="#FFE3B8">հինը՝ + 1, + 1, + 1 օր</Tag>
     </>
   );
 };
 const Sum: React.FC<ShotP> = ({ t, T }) => {
-  const j = smooth((t - T.t13 + 0.5) / 0.5), cam = shotAt(t, [{ at: 0, c: [0, 0.86, 0], h: 2.2, yaw: -0.2, pitch: 0.1 }, { at: T.t10 - 0.2, dur: 4, c: [0, 0.86, 0], h: 2.05, yaw: 0.1 }]);
-  const stack = (n: number, x: number, k: (i: number) => number, c: string) => Array.from({ length: n }, (_, i) => <RBox key={`${x}${i}`} at={[x + 0.012 * Math.sin(i * 4), 0.04 + i * 0.075, 0]} size={[0.52, 0.068 * Math.min(1, k(i)) + 0.001, 0.4]} r={0.012} rot={[0, 0.05 * Math.sin(i * 7), 0]} mat={clay(i % 2 ? "#FFFFFF" : c, { rough: 0.7 })} />);
+  const j = smooth((t - T.t13 + 0.5) / 0.5), cam = shotAt(t, [{ at: 0, c: [0, 0.6, 0], h: 1.75, yaw: -0.2, pitch: 0.12 }, { at: T.t10 - 0.2, dur: 4, c: [0, 0.6, 0], h: 1.6, yaw: 0.1 }]);
+  const stack = (n: number, x: number, k: (i: number) => number, c: string, c2: string) => Array.from({ length: n }, (_, i) => <RBox key={`${x}${i}`} at={[x + 0.012 * Math.sin(i * 4), 0.04 + i * 0.075, 0]} size={[0.52, 0.068 * Math.min(1, k(i)) + 0.001, 0.4]} r={0.012} rot={[0, 0.05 * Math.sin(i * 7), 0]} mat={clay(i % 2 ? c2 : c, { rough: 0.6 })} />);
   return (
     <>
-      <Studio view={cam} at={[0, 0.6, 0]} area={2}>
-        {stack(10, lerp(-0.55, 0, j), (i) => pop(t, T.t10 - 0.2 + 0.03 * i), ERR)}
-        <group position={[0, lerp(0, 0.75, j), 0]}>{stack(3, lerp(0.55, 0, j), (i) => pop(t, T.plus + 0.2 + 0.09 * i), OLD)}</group>
+      <Studio view={cam} at={[0, 0.6, 0]} area={2} bg="#DCE9F2">
+        {stack(10, lerp(-0.55, 0, j), (i) => pop(t, T.t10 - 0.2 + 0.03 * i), ERR, "#F59A92")}
+        <group position={[0, lerp(0, 0.75, j), 0]}>{stack(3, lerp(0.55, 0, j), (i) => pop(t, T.plus + 0.2 + 0.09 * i), OLD, "#F6CC86")}</group>
       </Studio>
       <Tag x={540} y={270} on={pop(t, T.t10 - 0.1)} size={92} bg={t > T.t13 - 0.1 ? "#FFD43B" : "#FFFFFF"}>{t > T.t13 - 0.1 ? "10 + 3 = 13" : t > T.plus ? "10 + 3" : "10"}</Tag>
     </>
@@ -300,7 +307,7 @@ const Watches: React.FC<ShotP> = ({ t, T }) => {
   const a = pop(t, T.s26 - 0.2), cam = shotAt(t, [{ at: 0, c: [0, 0.72, 0], h: 2.0, yaw: -0.24, pitch: 0.1 }, { at: T.future.start, dur: 5.4, c: [0, 0.74, 0], h: 1.8, yaw: 0.1 }]), an = -((t * 1.2) % (Math.PI * 2));
   return (
     <>
-      <Studio view={cam} at={[0, 0.6, 0]} area={1.8}>
+      <Studio view={cam} at={[0, 0.6, 0]} area={1.8} bg="#DCE9F2">
         <Guy at={[-0.5, 0, 0]} s={1.35} t={t} yaw={0.25} />
         <group position={[0.52, 0.34, 0]} scale={0.62 * (0.5 + 0.5 * a)}><mesh rotation={[Math.PI / 2, 0, 0]} material={gloss(NEW)} castShadow><cylinderGeometry args={[0.3, 0.3, 0.13, 56]} /></mesh><mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.012]} material={clay("#FFFDF6")}><cylinderGeometry args={[0.255, 0.255, 0.13, 56]} /></mesh><RBox at={[0, 0.36, 0]} size={[0.09, 0.12, 0.08]} r={0.02} mat={metal()} />
           {[-1, 1].map((q) => <Ball key={q} at={[q * 0.075, 0.03, 0.085]} r={[0.024, 0.034, 0.012]} mat={gloss("#2B2530")} shadow={false} />)}<Tube name="ly-hm" pts={[[-0.05, -0.06, 0.085], [0, -0.095, 0.088], [0.05, -0.06, 0.085]]} r={0.0085} mat={gloss("#2B2530")} shadow={false} /><Seg a={[0, 0, 0.09]} b={[0.19 * Math.sin(-an), 0.19 * Math.cos(-an), 0.09]} r={0.008} mat={clay(ERR)} shadow={false} /></group>
@@ -315,7 +322,7 @@ const Twenty: React.FC<ShotP> = ({ t, T }) => {
   const cam = shotAt(t, [{ at: 0, c: [0, 0.95, 0], h: 2.2, yaw: 0.2, pitch: 0.1 }, { at: T.oldOne - 0.2, dur: 4, c: [0, 0.96, 0], h: 2.0, yaw: -0.05 }, { at: T.y2101 - 0.35, dur: 4.5, c: [0, 1.02, 0], h: 2.1, yaw: 0.1 }]);
   return (
     <>
-      <Studio view={cam} at={[0, 0.8, 0]} area={2.1} floor={!late} bg={late ? "#FBEFD6" : undefined}>
+      <Studio view={cam} at={[0, 0.8, 0]} area={2.1} floor={!late} bg={late ? "#FBEFD6" : "#F3E4C8"}>
         {late ? <><RBox at={[0, -0.05, 0]} size={[7, 0.1, 5]} mat={clay("#E3CFA0", { rough: 0.95 })} /><Church at={[-0.55, 0, -0.2]} s={1.18} yaw={0.3} there lit={1} /><group position={[0.6, 1.15, 0.1]} rotation={[0.9 * Math.sin(Math.PI * f), -0.15, 0]}><Page n={f > 0.5 ? "20" : "19"} month="հունվար" foot="2101" band={f > 0.5 ? ERR : NEW} rings s={0.86} /></group></>
           : <><mesh position={[0, 0.31, 0]} material={clay("#EFE3CF", { rough: 0.7 })} castShadow receiveShadow><cylinderGeometry args={[0.42, 0.45, 0.62, 48]} /></mesh><Words at={[0, 0.34, 0.445]} h={0.27} max={0.78}>2100</Words><Page n="29" month="փետրվար" band={OLD} at={[0, 1.12 + 0.02 * Math.sin(t * 3), 0]} s={0.72 * add} /></>}
       </Studio>
@@ -325,7 +332,7 @@ const Twenty: React.FC<ShotP> = ({ t, T }) => {
 };
 const Push: React.FC<ShotP> = ({ t, T }) => {
   const u = smooth((t - T.close.start - 0.7) / (T.moves - T.close.start + 0.2)), x = lerp(-0.28, 0.32, u), sh = 0.006 * Math.sin(t * 40) * (u > 0 && u < 1 ? 1 : 0);
-  const cam = shotAt(t, [{ at: 0, c: [-0.1, 0.92, 0], h: 2.35, yaw: -0.24, pitch: 0.1 }, { at: T.close.start, dur: 6, c: [0.02, 0.92, 0], h: 2.2, yaw: 0.08 }]);
+  const cam = shotAt(t, [{ at: 0, c: [-0.1, 1.1, 0], h: 2.5, yaw: -0.24, pitch: 0.1 }, { at: T.close.start, dur: 6, c: [0.02, 1.16, 0], h: 2.4, yaw: 0.08 }]);
   return (
     <Studio view={cam} at={[0, 0.7, 0]} area={2.2} bg="#EEF3F6">
       <group position={[x + sh, 0, 0]}><RBox at={[0.32, 0.05, 0]} size={[1.15, 0.1, 0.7]} r={0.03} mat={clay("#C9A27A")} /><Church at={[0.32, 0.1, 0]} s={1.0} yaw={-0.2} lit={1} /><Page n={u < 0.25 ? "6" : String(Math.min(19, 6 + Math.round(13 * smooth((u - 0.2) / 0.75))))} month="հունվար" band={u > 0.9 ? ERR : NEW} rings at={[0.32, 1.72, 0.05]} s={0.5} /></group>

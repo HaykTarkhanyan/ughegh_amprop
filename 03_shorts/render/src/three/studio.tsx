@@ -206,7 +206,7 @@ export const Env: React.FC<{ k: number }> = ({ k }) => {
   return null;
 };
 // key light with soft shadows; `at` is the point it follows (the middle of the action), `area` the half-width it covers
-export const Key: React.FC<{ at: V3; area: number; k: number; dir: V3; color?: string }> = ({ at, area, k, dir, color = "#fff4e6" }) => {
+export const Key: React.FC<{ at: V3; area: number; k: number; dir: V3; color?: string; shade?: number }> = ({ at, area, k, dir, color = "#fff4e6", shade = 0.62 }) => {
   const target = useMemo(() => new THREE.Object3D(), []);
   target.position.set(...at);
   target.updateMatrixWorld();
@@ -215,14 +215,14 @@ export const Key: React.FC<{ at: V3; area: number; k: number; dir: V3; color?: s
       <primitive object={target} />
       <directionalLight
         key={area} target={target} position={[at[0] + dir[0], at[1] + dir[1], at[2] + dir[2]]} intensity={k} color={color} castShadow
-        shadow-mapSize={[2048, 2048]} shadow-radius={4} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-intensity={0.62}
+        shadow-mapSize={[2048, 2048]} shadow-radius={4} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-intensity={shade}
         shadow-camera-left={-area} shadow-camera-right={area} shadow-camera-top={area} shadow-camera-bottom={-area} shadow-camera-near={0.5} shadow-camera-far={40}
       />
     </>
   );
 };
-export type StudioProps = { view: View; children: React.ReactNode; at?: V3; area?: number; floor?: boolean; floorY?: number; light?: number; ambient?: number; keyDir?: V3; bg?: string; keyColor?: string; fog?: [number, number]; fogColor?: string };
-export const Studio: React.FC<StudioProps> = ({ view, children, at = [0, 0.8, 0], area = 3.2, floor = true, floorY = 0, light = 2.6, ambient = 1, keyDir = [3.2, 6.5, 4.6], bg, keyColor, fog, fogColor }) => {
+export type StudioProps = { view: View; children: React.ReactNode; at?: V3; area?: number; floor?: boolean; floorY?: number; light?: number; ambient?: number; keyDir?: V3; bg?: string; keyColor?: string; shade?: number; fog?: [number, number]; fogColor?: string };
+export const Studio: React.FC<StudioProps> = ({ view, children, at = [0, 0.8, 0], area = 3.2, floor = true, floorY = 0, light = 2.6, ambient = 1, keyDir = [3.2, 6.5, 4.6], bg, keyColor, shade, fog, fogColor }) => {
   const ready = useLogo();
   const dist = vec(view.pos).distanceTo(vec(view.look)); // fog starts fog[0] m behind the point the camera looks at
   return !ready ? null : (
@@ -235,7 +235,7 @@ export const Studio: React.FC<StudioProps> = ({ view, children, at = [0, 0.8, 0]
     {bg ? <color attach="background" args={[bg]} /> : null}
     {fog ? <fog attach="fog" args={[fogColor ?? bg ?? PAPER.bg, dist + fog[0], dist + fog[1]]} /> : null}
     <hemisphereLight args={["#ffffff", "#f0dcc4", 1.15 * ambient]} />
-    <Key at={at} area={area} k={light} dir={keyDir} color={keyColor} />
+    <Key at={at} area={area} k={light} dir={keyDir} color={keyColor} shade={shade} />
     <directionalLight position={[-5, 3.5, -4]} intensity={0.9 * ambient} color="#dff1ff" />
     {floor ? (
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[at[0], floorY, at[2]]} receiveShadow>
