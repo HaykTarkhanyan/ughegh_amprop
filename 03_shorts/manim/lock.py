@@ -63,6 +63,17 @@ def alive(pid: int) -> bool:
     return str(pid) in out
 
 
+def release(pid: str) -> bool:
+    """Remove the lock, but only if this process holds it."""
+    try:
+        if LOCK.read_text(encoding="utf-8").split()[:1] != [pid]:
+            return False
+        LOCK.unlink()
+        return True
+    except FileNotFoundError:
+        return False
+
+
 def acquire(label: str) -> None:
     last_note = 0.0
     t0 = time.time()
@@ -83,8 +94,10 @@ def acquire(label: str) -> None:
                 time.sleep(0.5)
                 continue
             if holder and holder[0].isdigit() and not alive(int(holder[0])):
-                print(f"[lock] removing a stale lock: {' '.join(holder)}", flush=True)
-                LOCK.unlink(missing_ok=True)
+                # alive() takes half a second: another waiter may have cleared this lock and taken a new one meanwhile, so
+                # remove it only if it is still the same (two renders ran at once on 2026-12-23)
+                if release(holder[0]):
+                    print(f"[lock] removed a stale lock: {' '.join(holder)}", flush=True)
                 continue
             if time.time() - last_note > 60:
                 print(f"[lock] waiting for: {' '.join(holder)}", flush=True)
@@ -109,7 +122,7 @@ def main() -> int:
     try:
         return subprocess.run([exe, *cmd[1:]]).returncode
     finally:
-        LOCK.unlink(missing_ok=True)
+        release(str(os.getpid()))
 
 
 if __name__ == "__main__":
