@@ -51,7 +51,8 @@ export const Eyes: React.FC<EyesP> = ({ yaw = 0, pitch = 0, open = 1, iris = BLU
             <mesh geometry={cap(r * 1.012, 0.52)} material={gloss("#1B2A44", { rough: 0.15, coat: 1 })} />
             <mesh geometry={cap(r * 1.02, 0.465)} material={gloss(col, { rough: 0.15, coat: 1, emissive: col, glow: 0.12 })} />
             <mesh geometry={cap(r * 1.028, 0.255)} material={gloss("#14111A", { rough: 0.08, coat: 1 })} />
-            <Ball at={[0.017, 0.021, r * 0.985]} r={0.0088} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.9 })} shadow={false} />
+            {/* the highlight stands out further than the lids, so it goes as they close */}
+            {open * each[i] > 0.3 ? <Ball at={[0.017, 0.021, r * 0.985]} r={0.0088 * clamp01((open * each[i] - 0.3) / 0.15)} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.9 })} shadow={false} /> : null}
           </group>
           {/* lids: half shells of skin; the upper one comes down to close */}
           <group rotation={[up, 0, 0]}>

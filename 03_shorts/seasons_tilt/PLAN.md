@@ -207,6 +207,22 @@ the pull-back of the doubt beat and the drop into the last scene.
 - **ST6, Ararat in the skyline:** drawn as two plain peaks behind the roofs. Fine, or a more recognisable Yerevan
   landmark as well (the Cascade, the TV tower)?
 
+## Animation plan (v4, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v3. Scene:
+`render/src/three/Seasons3D.tsx`, composition `Seasons3D`.
+
+Pink = June, blue = December, yellow = sunlight. **Computed, not drawn:** the orbit seen from above (eccentricity 0.0167), the Sun's height at noon in Yerevan, the
+footprint of the beam, every shadow (the light comes from that height), the hours of the day, the columns. The sizes of Sun and Earth are a scheme.
+
+- **hook**: the Sun, the Earth in July and in January. **answer**: `3 հունվարի`, then Yerevan in the snow; the wrong idea (a near Sun, a beach) in a bubble, crossed out.
+- **distance**: the orbit from above against a perfect circle; 147 and 152 million km as two rods.
+- **australia**: a globe with parasols everywhere, then the real one: a snowman in Yerevan, a parasol in Australia.
+- **tilt**: the axis leans by 23.44 degrees; eight arrows round the orbit, all parallel; June, December.
+- **yerevan**: one person, one street, the Sun at 73 and at 26 degrees. **spread**: a beam one metre wide lights 1.04 m or 2.25 m of ground; a metre stick with its shadow, 30 cm or 2 m.
+- **daylight**: two paths of the Sun over the town, two rods of 24 hours. **doubt**: columns of light, +7% against x 2.2.
+- **takeaway**: the hero measures the shadow, in winter and in June; the Sun is low.
+
 ## Publishing text (draft by Claude, 23 Dec 2026, not approved)
 
 - **When:** 3 January, the day the Earth is nearest to the Sun (USNO: 3 Jan 2027, 02:33 UT = 06:33 in Yerevan).

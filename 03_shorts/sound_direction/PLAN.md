@@ -78,3 +78,16 @@ in this scene only (`overlay.CAP_TOP = 1270`; shared default 1210).
 
 - 40 sound cues; the recipe asks for 8-14 (the other three new Shorts have 13-14): keep only the reveals.
 - Beat `level`: the low-sound ripples grow into big circles that cross the caption band (y 1190-1420) and run through the caption words at about 37 s. Keep them above y 1180 or fade them before they get there.
+
+## Animation plan (v3, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v2. Scene:
+`render/src/three/SoundSide.tsx`, composition `SoundDirection3D`.
+
+Blue = time, pink = loudness, purple = sound. The brain sits in the head with a stopwatch, seen through a round window.
+
+- **hook**: a friend snaps their fingers beside closed eyes; the hero points; from a ladder too. **time**: the click reaches one ear first; 700 against 15 microseconds, true to scale.
+- **level**: the sound shadow behind the head: a high zurna is shaded, a low dhol goes round. **vertical**: three friends left, right and above: both clues are silent.
+- **pinna**: a big ear, a bird, its sound bounces in the folds; three patterns in the brain's album (`սխեմա`).
+- **moulds**: the experiment with moulds in the ears (Hofman et al., 1998), a ring of loudspeakers in a sound-proof room, weeks, new ears learned, the old ones not forgotten.
+- **dogs**: two dogs, toys, 43% and 2% (Sommese et al., 2022), `վարկած`. **takeaway**: six people, six pairs of ears.

@@ -311,8 +311,8 @@ const Shelf: React.FC<ShotP> = ({ t, T }) => {
   const n = Math.round(386 * smooth((t - T.n386 + 0.5) / 1.1)), mag = during(t, T.magic - 0.1, T.n21 - 0.2, 0.3);
   return (
     <>
-      <Studio view={cam} at={[0, 0.9, 0]} area={2} floor={false} bg="#E8F0EE">
-        <RBox at={[0, -0.05, 0]} size={[6, 0.1, 4]} mat={clay("#CFDAD6")} /><RBox at={[0, 1.6, -0.5]} size={[6, 4, 0.1]} mat={clay("#DDE8E4")} />
+      <Studio view={cam} at={[0, 0.9, 0]} area={2.2} floor={false} bg="#A9C8BA" ambient={0.72} shade={0.85} keyDir={[2.6, 4.6, 6]}>
+        <RBox at={[0, -0.05, 0]} size={[6, 0.1, 4]} mat={clay("#C9A87E")} /><RBox at={[0, 1.6, -0.5]} size={[6, 4, 0.1]} mat={clay("#A9C8BA", { rough: 0.95 })} />
         {[0.42, 0.86, 1.3].map((y) => <RBox key={y} at={[0, y - 0.02, -0.2]} size={[1.84, 0.045, 0.34]} r={0.012} mat={clay("#FFFFFF")} />)}{[-0.93, 0.93].map((x) => <RBox key={x} at={[x, 0.9, -0.2]} size={[0.05, 1.5, 0.36]} r={0.014} mat={clay("#FFFFFF")} />)}
         {/* 21 trials, 21 different remedies, each on the shelf once */}
         {Array.from({ length: 21 }, (_, i) => <Jar key={i} i={i} at={[((i % 7) - 3) * 0.25, 1.3 - Math.floor(i / 7) * 0.44 + 0.003, -0.17]} s={(i < 3 ? 1 : pop(t, T.n21 - 0.3 + 0.045 * i)) * (1 + 0.12 * Math.sin(Math.PI * clamp01((t - T.twice + 0.4 - 0.05 * i) / 0.35)))} />)}
@@ -407,7 +407,7 @@ const TimeShot: React.FC<ShotP> = ({ t, T }) => {
 };
 const crowd = (o: number) => Array.from({ length: 45 }, (_, i) => ({ id: i + o * 45, x: (o ? 0.78 : -0.78) + ((i % 9) - 4) * 0.155, z: -Math.floor(i / 9) * 0.26, s: 0.42, yaw: 0 }));
 const Order: React.FC<ShotP> = ({ t, T }) => {
-  const n = pop(t, T.n90 - 0.1), first = pop(t, T.first - 0.15), am = smooth((t - T.amount + 0.4) / 0.6), g = Math.floor(clamp01((t - T.amount) / 1.3) * 6), cam = shotAt(t, [{ at: 0, c: [0, 0.62, -0.2], h: 2.3, yaw: -0.2, pitch: 0.2 }, { at: T.order - 0.2, dur: 6, c: [0, 0.6, -0.2], h: 2.2, yaw: 0.1, pitch: 0.2 }]);
+  const n = pop(t, T.n90 - 0.1), first = pop(t, T.order - 0.12), am = smooth((t - T.amount + 0.4) / 0.6), g = Math.floor(clamp01((t - T.amount) / 1.3) * 6), cam = shotAt(t, [{ at: 0, c: [0, 0.34, 0.2], h: 2.15, yaw: -0.2, pitch: 0.14 }, { at: T.order - 0.2, dur: 2.6, c: [0, 0.36, 0.2], h: 2.0, yaw: 0.0, pitch: 0.14 }, { at: T.n90 - 0.5, dur: 1.2, c: [0, 0.6, -0.2], h: 2.2, yaw: 0.1, pitch: 0.2 }]);
   if (am > 0.5) {
     const c2 = shotAt(t, [{ at: 0, c: [0.02, 0.72, 0], h: 1.95, yaw: 0.2, pitch: 0.08 }, { at: T.amount, dur: 2, c: [0.02, 0.74, 0], h: 1.8, yaw: -0.06 }]);
     return (
@@ -415,13 +415,13 @@ const Order: React.FC<ShotP> = ({ t, T }) => {
         <Studio view={c2} at={[0, 0.8, 0]} area={1.9}>
           <RBox at={[-0.38, 0.2, 0]} size={[1.05, 0.4, 0.5]} r={0.03} mat={clay("#E9D8C2")} />
           {Array.from({ length: 6 }, (_, i) => <Wine key={i} at={[-0.74 + (i % 3) * 0.31 + (i > 2 ? 0.12 : 0), 0.4, i > 2 ? -0.12 : 0.12]} s={2.5 * pop(t, T.amount - 0.05 + 0.2 * i)} c={AMBER} />)}
-          <Khum t={t} s={0.6 + 0.42 * Math.min(6, g + 0.5)} at={[0.62, 0, 0]} yaw={-0.25} />
+          <Khum t={t} s={0.6 + 0.35 * Math.min(6, g + 0.5)} at={[0.56, 0, 0]} yaw={-0.25} />
         </Studio>
         <Tag x={540} y={236} on={pop(t, T.qty - 0.1)} size={70} bg="#FFD43B">կարևորը քանակն է</Tag>
       </>
     );
   }
-  const pair = (x: number, swap: boolean) => <group position={[x, 0, 0.5]}>{[0, 1].map((k) => { const beer = (k === 0) !== swap; return <group key={k} position={[-0.26 + 0.5 * k, 0, 0]} scale={first * (k ? pop(t, T.first + 0.5) : 1)}>{beer ? <Beer at={[0, 0, 0]} s={1.7} t={t} /> : <Wine at={[0, 0, 0]} s={1.9} />}</group>; })}<Seg a={[-0.08, 0.14, 0]} b={[0.05 * first, 0.14, 0]} r={0.014} mat={clay("#2E2933")} /><mesh position={[0.075, 0.14, 0]} rotation={[0, 0, -Math.PI / 2]} material={clay("#2E2933")} scale={first}><coneGeometry args={[0.036, 0.07, 20]} /></mesh></group>;
+  const pair = (x: number, swap: boolean) => <group position={[x, 0, 0.5]}>{[0, 1].map((k) => { const beer = (k === 0) !== swap; return <group key={k} position={[-0.26 + 0.5 * k, 0, 0]} scale={first * (k ? pop(t, T.order + 0.45) : 1) * (1 + 0.16 * Math.sin(Math.PI * clamp01((t - T.first - 0.75 * k) / 0.5)))}>{beer ? <Beer at={[0, 0, 0]} s={1.7} t={t} /> : <Wine at={[0, 0, 0]} s={1.9} />}</group>; })}<Seg a={[-0.08, 0.14, 0]} b={[0.05 * first, 0.14, 0]} r={0.014} mat={clay("#2E2933")} /><mesh position={[0.075, 0.14, 0]} rotation={[0, 0, -Math.PI / 2]} material={clay("#2E2933")} scale={first}><coneGeometry args={[0.036, 0.07, 20]} /></mesh></group>;
   return (
     <>
       <Studio view={cam} at={[0, 0.5, -0.2]} area={2.2}>

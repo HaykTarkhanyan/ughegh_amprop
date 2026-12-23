@@ -73,3 +73,16 @@ the right; every source is the repo's `src_pill` card; captions sit 60 px lower 
 - NT2: The closing line «խուտուտը սիրում է անակնկալներ» is our own playful wording. Keep it?
 - NT3: Voice: Gemini TTS (about $0.03) or Hayk's own recording.
 - NT4: The Armenian lint (armenian-style-guide) is not installed on the cloud machine; please run it before the voice.
+
+## Animation plan (v3, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v2. Scene:
+`render/src/three/Tickle.tsx`, composition `TickleSelf3D`.
+
+Teal = what one does oneself (and what is expected), purple = somebody else, pink = the feeling. The head is a doll's house: the brain and a fortune-teller (the predictor) on the
+upper floor, the hands below.
+
+- **hook**: bored by the own hand, laughing under a friend's. **predictor**: a copy of the command goes to the fortune-teller, the forecast hand covers the real one, the feeling fades; with a friend's hand there is no letter.
+- **scanner**, **robots**: Blakemore's two experiments, a person between two robots with a sponge; a snail stands for the delay (100, 200, 300 ms), then the turned direction; columns (`սխեմա`); 2 of 16 noticed.
+- **fights**: two brothers, a finger press that grows by about 38% each turn; one's own press feels weaker; two halos.
+- **takeaway**: the brain runs a step ahead of the hand; tickling likes surprises.

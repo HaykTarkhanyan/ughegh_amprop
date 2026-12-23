@@ -85,6 +85,20 @@ quotation, exact historical equinox simulation or invented adoption map is used.
 - **L2:** calendar terms «նահանջ տարի», «հուլյան օրացույց» (open since November as S2): approve?
 - **L3:** «Երուսաղեմի հայերը» celebrate on the 19th: enough, or name the patriarchate already in the opening?
 
+## Animation plan (v3, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v2. Scene:
+`render/src/three/LeapYears3D.tsx`, composition `LeapYears3D`.
+
+Teal = the new calendar, amber = the old one, red = the error (minutes, and the days they become). The culprit is a **character**: a small clock with a red slice of 11 minutes.
+
+- **hook**: two churches on two islands (types, not portraits), snow here and cypresses there, 6 and 19 January, 13 pages between them; the clock looks guilty.
+- **drift**: a rod of 365 days and 6 hours, the real year is shorter by the red piece; 128 beads fill a jar, one a year, and make a day; ten such days by the 16th century.
+- **jump**: the pope turns the calendar; a man falls asleep on the 4th and wakes on the 15th; ten pages fall into a basket; Thursday, Friday.
+- **rule**: a belt of years, every fourth one amber; 1700, 1800, 1900 lose their 29 February, 2000 keeps it. **thirteen**: the old calendar kept those three: 10 + 3.
+- **jerusalem**: 1922 becomes 1923 here; there the old calendar and ours hang side by side: 6 = 19. **future**: 11 minutes beside 26 seconds; 2100; 20 January.
+- **closing**: the small clock pushes a whole church out of its place.
+
 ## Publishing text (draft by Claude, 23 Dec 2026, not approved)
 
 - **When:** 5 January evening or 6 January morning.

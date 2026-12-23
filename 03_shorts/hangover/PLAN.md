@@ -42,6 +42,23 @@ picture the trial with a placebo khash. What helps is time, and one glass less t
 - **H2:** «կեղծ խաշ» for a placebo khash: funny enough, or say «պլացեբո խաշ»?
 - **H3:** the closing line «միակ հուսալի դեղը երեկ երեկոյան էր՝ մի բաժակ պակաս»: keep?
 
+## Animation plan (v2, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v1. Scene:
+`render/src/three/Hangover3D.tsx`, composition `Hangover3D`.
+
+The hangover is a **character**: a small red creature that drums on the hero's head. What a remedy does is what it does to the creature: water leaves it
+as it is, beer makes it doze and then grow, time lets it shrink and leave, one glass less and it never comes.
+
+- **hook**: 1 January, the table after the party, the creature drums; water, beer and khash appear; stamp «դեռ ապացուցված չէ»; 1, 2, 3.
+- **zero**: two hills (`սխեմա`), alcohol at night, hangover by day; the hero walks from one to the other. The brain sweeps up: inflammation, half a night's sleep, a cross stomach.
+- **water**: the hero drinks; a Japanese inn with exactly 13 men, twice; two men, the same creature on both heads.
+- **beer**: a little lighter, then the creature grows.
+- **pills**: a shelf with exactly 21 different remedies, 386 counted up, stamp «որակը՝ շատ ցածր»; a liver with a face.
+- **khash**: the bowl as a star, the brain with a magnifying glass finds 0 trials; the imagined trial with real and `կեղծ խաշ`, only the hero volunteers.
+- **time**: a clock, a night passes, the creature shrinks; 90 people, beer first or wine first, the same; six glasses, the creature grows with each.
+- **closing**: friends eat khash; last night: the hand covers the glass and the creature disappears.
+
 ## Publishing text (draft by Claude, 23 Dec 2026, not approved)
 
 - **When:** 31 December evening or 1 January morning.
