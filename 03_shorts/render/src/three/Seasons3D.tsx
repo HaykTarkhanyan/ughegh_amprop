@@ -18,7 +18,7 @@ import type { Cue } from "../series/sfx";
 import { lerp } from "../theme";
 import { clamp01 } from "./kit3";
 import type { V3 } from "./kit3";
-import { Ball, H, INKY, Lathe, RBox, Seg, Studio, Swarm, Tag, Tube, W, clay, gloss, screenOf, shotAt } from "./studio";
+import { Ball, H, INKY, RBox, Seg, Studio, Swarm, Tag, Tube, W, clay, gloss, screenOf, shotAt } from "./studio";
 import type { ToyLook, ToyPose } from "./studio";
 import { Title, during, pop, ramp } from "./StudioShort";
 import type { StudioDef } from "./StudioShort";

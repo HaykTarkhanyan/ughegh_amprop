@@ -17,6 +17,9 @@ hidden under the skin) and nerves.
 | `peep.tsx` | `Peep`: a second camera in a card or a round window (what one eye sees, a face beside a diagram); `eyeCam`: the camera in a person's eye | depth_two_eyes |
 | `ear.tsx` | `EarSection`: the ear cut open; dots, drum, bones, arrows and tube follow from the pressures outside and inside | plane_ears |
 | `plane.tsx` | `Airplane`, `Cabin` with `PlaneSeat` (tray), `Clouds`, `PASSENGER` (how to sit), `AirDots` (air at a pressure) | plane_ears |
+| `person.tsx` | `Person`: the kit's person with real hands at the ends of the arms (`hands: [{dir, up, pose}]`, `palm`), things on the head or torso; `sit` | hangover |
+| `globe.tsx` | `Globe`: the Earth with raised continents (real coastlines), tilt, spin, axis rod; `onGlobe` (stand a thing on it), `globeWorld` (where a place is), `Sun3`, `TILT` | seasons_tilt |
+| `paint.tsx` | `Words`, `Page` (tear-off calendar page), `canvasMat`: Armenian text on 3D things; wrap the scene in `withFont` | leap_years |
 | `toyhand.tsx` | `Hand`, `Cuff`, `wrists`: a real hand on the kit's people (flat, open, fist, thumb, point; warm to cold; wet) | hand_dryer |
 | `bighand.tsx` | `BigHand`: a hand that fills the picture; fingertips wrinkle one by one; glassy with `HandNerves`; `HandWater` | wrinkled_fingers |
 | `folk.tsx` | `Folk`: 20 to 500 simple people in a few draws; `Copies`: one shape many times with its own colour | wrinkled_fingers |

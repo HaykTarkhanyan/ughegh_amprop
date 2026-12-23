@@ -76,10 +76,10 @@ const GLASS: [number, number][] = [[0, 0], [0.036, 0], [0.045, 0.14], [0.041, 0.
 const WaterGlass: React.FC<{ at: V3; s?: number; k?: number; c?: string }> = ({ at, s = 1, k = 0.8, c = WATER }) => <group position={at} scale={s}>{k > 0.03 ? <group scale={[1, k, 1]}><Lathe at={[0, 0.006, 0]} name="ho-wat" pts={[[0, 0], [0.032, 0], [0.041, 0.13], [0, 0.13]]} mat={clay(c, { opacity: 0.75, rough: 0.06, coat: 0.6 })} /></group> : null}<Lathe at={[0, 0, 0]} name="ho-glass" pts={GLASS} mat={clay("#D8EEF8", { opacity: 0.42, rough: 0.04, coat: 1, env: 1.5 })} /></group>;
 const Beer: React.FC<{ at: V3; s?: number; k?: number; t: number }> = ({ at, s = 1, k = 1, t }) => (
   <group position={at} scale={s}>
-    {k > 0.03 ? <group scale={[1, k, 1]}><Lathe at={[0, 0.012, 0]} name="ho-beer" pts={[[0, 0], [0.052, 0], [0.054, 0.15], [0, 0.15]]} mat={clay(AMBER, { opacity: 0.88, rough: 0.12, coat: 0.6, emissive: AMBER, glow: 0.15 })} /></group> : null}
+    {k > 0.03 ? <group scale={[1, k, 1]}><Lathe at={[0, 0.012, 0]} name="ho-beer" pts={[[0, 0], [0.052, 0], [0.054, 0.15], [0, 0.15]]} mat={clay("#EE9A1C", { rough: 0.2, coat: 0.6, emissive: AMBER, glow: 0.3 })} /></group> : null}
     {Array.from({ length: 11 }, (_, i) => <Ball key={i} at={[0.04 * Math.cos(i * 2.4) * (i ? 1 : 0), 0.012 + 0.15 * k + 0.012 + 0.012 * (i % 3), 0.04 * Math.sin(i * 2.4) * (i ? 1 : 0)]} r={0.021} mat={clay("#FFF8EA", { rough: 0.9 })} />)}
     <Swarm shadow={false} pts={Array.from({ length: 10 }, (_, i) => { const u = (t * 0.5 + i * 0.1) % 1; return { p: [0.035 * Math.cos(i * 2.1), 0.02 + 0.14 * u * k, 0.035 * Math.sin(i * 2.1)] as V3, r: 0.0035 }; })} mat={clay("#FFF3CF")} />
-    <Lathe at={[0, 0, 0]} name="ho-mug" pts={[[0, 0], [0.058, 0], [0.061, 0.18], [0.056, 0.18], [0.053, 0.012], [0, 0.012]]} mat={clay("#E8F3F8", { opacity: 0.35, rough: 0.05, coat: 1, env: 1.5 })} />
+    <Lathe at={[0, 0, 0]} name="ho-mug" pts={[[0, 0], [0.058, 0], [0.061, 0.18], [0.056, 0.18], [0.053, 0.012], [0, 0.012]]} mat={clay("#E8F3F8", { opacity: 0.18, rough: 0.05, coat: 1, env: 1.2 })} />
     <mesh position={[0.075, 0.095, 0]} material={clay("#D8E8F0", { opacity: 0.7, rough: 0.1, coat: 1 })}><torusGeometry args={[0.042, 0.011, 12, 32]} /></mesh>
   </group>
 );
@@ -90,7 +90,7 @@ const KhashBowl: React.FC<{ at: V3; s?: number; t: number; fake?: boolean; steam
     {fake ? <><RBox at={[0, 0.09, 0]} size={[0.13, 0.008, 0.09]} r={0.003} mat={clay("#FFFFFF")} /><Seg a={[-0.04, 0.096, 0.018]} b={[0.04, 0.096, -0.018]} r={0.006} mat={clay("#D7263D")} shadow={false} /><Seg a={[-0.04, 0.096, -0.018]} b={[0.04, 0.096, 0.018]} r={0.006} mat={clay("#D7263D")} shadow={false} /></> : <>
       <Seg a={[-0.06, 0.086, 0.01]} b={[0.03, 0.09, -0.04]} r={0.03} r2={0.022} mat={clay("#D9A98A", { rough: 0.5, coat: 0.3 })} /><Ball at={[0.055, 0.086, 0.045]} r={[0.036, 0.022, 0.026]} mat={clay("#CC9778", { rough: 0.5, coat: 0.3 })} />
       {Array.from({ length: 9 }, (_, i) => <Ball key={i} at={[0.1 * Math.cos(i * 2.6), 0.087, 0.1 * Math.sin(i * 2.6)]} r={[0.007, 0.003, 0.007]} mat={clay(i % 2 ? "#5FA04A" : "#FFF6E0")} shadow={false} />)}</>}
-    {!fake && steam > 0.02 ? <Soft pts={vapour(t, 20, "khash", [0, 0.14, 0], [0.2, 0.03, 0.14], 0.42, 0.055, 0.55 * steam, 0.5)} color="#FFFFFF" /> : null}
+    {!fake && steam > 0.02 && s > 0.6 ? <Soft pts={vapour(t, 40, "khash", [0, 0.13, 0], [0.2, 0.03, 0.12], 0.5, 0.085, 0.8 * steam * clamp01((s - 0.6) / 0.35), 0.4)} color="#FFFFFF" /> : null}
   </group>
 );
 const BottleW: React.FC<{ at: V3; c: string; s?: number; tilt?: number; label?: string }> = ({ at, c, s = 1, tilt = 0, label = "#F4EAD8" }) => (
@@ -178,8 +178,8 @@ const Curves: React.FC<ShotP> = ({ t, T }) => {
         </Person>
         <RBox at={[x, 0.012, 0.1]} size={[0.018, 0.024, 0.9]} r={0.004} mat={clay("#2E2933")} shadow={false} />
       </Studio>
-      <Tag p={[-0.62, 1.12, -0.15]} view={cam} dy={-20} on={pop(t, T.zero.start + 1.0)} size={44} bg="#FFE0A8">ալկոհոլն արյան մեջ</Tag>
-      <Tag p={[0.42, 1.0, 0]} view={cam} dy={-36} dx={40} on={pop(t, T.worst + 0.7)} size={48} bg="#FBD5D2">խումհար</Tag>
+      <Tag p={[-0.5, 1.34, -0.15]} view={cam} dy={-20} on={pop(t, T.zero.start + 1.0)} size={44} bg="#FFE0A8">ալկոհոլն արյան մեջ</Tag>
+      <Tag p={[0.42, 1.0, 0]} view={cam} dy={-40} dx={95} on={pop(t, T.worst + 0.7)} size={48} bg="#FBD5D2">խումհար</Tag>
       <Tag x={540} y={236} on={pop(t, T.gone - 0.1)} size={56}>ալկոհոլ՝ մոտ 0</Tag>
       <Tag x={870} y={1070} on={1} size={30} bg="#FFF7EE">սխեմա</Tag>
     </>
@@ -204,11 +204,11 @@ const Cleaning: React.FC<ShotP> = ({ t, T }) => {
           <group position={[-0.16, -0.04, 0.36]} rotation={[0.25, 0, -0.55 + 0.2 * sw]}><Seg a={[0, 0.42, 0]} b={[0, -0.36, 0]} r={0.018} mat={clay("#A87B50")} /><mesh position={[0, -0.42, 0]} material={clay("#E8C77E", { rough: 1 })} castShadow><coneGeometry args={[0.12, 0.2, 14]} /></mesh></group>
         </BrainToy>
         {/* what is left of the party */}
-        <group position={[-0.72, 1.12, 0]} scale={Math.min(1.05, pop(t, T.infl - 0.05))}><Ball at={[0, 0, 0]} r={0.15 + 0.012 * Math.sin(t * 7)} mat={clay(RED, { emissive: RED, glow: 0.5, rough: 0.4 })} />{Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * Math.PI * 2; return <Seg key={i} a={[0.18 * Math.cos(a), 0.18 * Math.sin(a), 0]} b={[0.235 * Math.cos(a), 0.235 * Math.sin(a), 0]} r={0.018} mat={clay("#FF8A6A", { emissive: "#FF6A4A", glow: 0.5 })} />; })}</group>
-        <group position={[0, 1.3, -0.2]} scale={Math.min(1.05, pop(t, T.sleep - 0.05))}>{[-1, 1].map((q) => <group key={q} position={[q * 0.035, 0, 0]} rotation={[0, 0, q * -0.12]}><Puff name={`ho-moon${q}`} pts={q < 0 ? [[-0.01, 0.17], [-0.12, 0.13], [-0.18, 0], [-0.12, -0.13], [-0.01, -0.17], [-0.05, -0.08], [-0.02, 0.0], [-0.06, 0.08]] : [[0.02, 0.17], [0.0, 0.1], [0.05, 0.02], [0.0, -0.06], [0.04, -0.17], [0.09, -0.15], [0.05, 0], [0.09, 0.15]]} at={[0, 0, -0.04]} depth={0.03} bevel={0.025} smooth={false} mat={clay("#FFE08A", { emissive: "#FFD43B", glow: 0.35 })} /></group>)}</group>
-        <Stomach at={[0.76, 1.08, 0]} s={0.75 * Math.min(1.05, pop(t, T.stom - 0.05))} t={t} />
+        <group position={[-0.74, 1.0, 0.1]} scale={Math.min(1.05, pop(t, T.infl - 0.05))}><Ball at={[0, 0, 0]} r={0.15 + 0.012 * Math.sin(t * 7)} mat={clay(RED, { emissive: RED, glow: 0.5, rough: 0.4 })} />{Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * Math.PI * 2; return <Seg key={i} a={[0.18 * Math.cos(a), 0.18 * Math.sin(a), 0]} b={[0.235 * Math.cos(a), 0.235 * Math.sin(a), 0]} r={0.018} mat={clay("#FF8A6A", { emissive: "#FF6A4A", glow: 0.5 })} />; })}</group>
+        <group position={[0, 1.42, -0.2]} scale={1.15 * Math.min(1.05, pop(t, T.sleep - 0.05))}>{[-1, 1].map((q) => <group key={q} position={[q * 0.035, 0, 0]} rotation={[0, 0, q * -0.12]}><Puff name={`ho-moon${q}`} pts={q < 0 ? [[-0.01, 0.17], [-0.12, 0.13], [-0.18, 0], [-0.12, -0.13], [-0.01, -0.17], [-0.05, -0.08], [-0.02, 0.0], [-0.06, 0.08]] : [[0.02, 0.17], [0.0, 0.1], [0.05, 0.02], [0.0, -0.06], [0.04, -0.17], [0.09, -0.15], [0.05, 0], [0.09, 0.15]]} at={[0, 0, -0.04]} depth={0.03} bevel={0.025} smooth={false} mat={clay("#FFE08A", { emissive: "#FFD43B", glow: 0.35 })} /></group>)}</group>
+        <Stomach at={[0.72, 0.98, 0.1]} s={0.78 * Math.min(1.05, pop(t, T.stom - 0.05))} t={t} />
       </Studio>
-      {lab([-0.72, 1.45, 0], T.infl, "բորբոքում")}{lab([0, 1.62, -0.2], T.sleep, "կիսատ քուն")}{lab([0.72, 1.48, 0], T.stom, "գրգռված ստամոքս")}
+      {lab([-0.68, 1.36, 0.1], T.infl, "բորբոքում")}{lab([0, 1.8, -0.2], T.sleep, "կիսատ քուն")}{lab([0.68, 1.4, 0.1], T.stom, "ստամոքս")}
     </>
   );
 };
@@ -319,7 +319,7 @@ const Shelf: React.FC<ShotP> = ({ t, T }) => {
         {mag > 0.02 ? <group position={[0.15, 0.52, 0.5]} scale={mag}><Lathe at={[0, 0, 0]} name="ho-pow" pts={[[0, 0], [0.16, 0], [0.12, 0.07], [0.05, 0.14], [0, 0.17]]} mat={clay("#FFFFFF", { rough: 1 })} /><Swarm shadow={false} pts={Array.from({ length: 18 }, (_, i) => { const u = (t * 0.6 + i / 18) % 1; return { p: [0.32 * Math.sin(i * 2.4) * (0.4 + u), 0.1 + 0.5 * u, 0.2 * Math.cos(i * 2.4)] as V3, r: 0.018 * Math.sin(Math.PI * u) }; })} mat={clay("#FFD43B", { emissive: "#FFD43B", glow: 0.9 })} /></group> : null}
         <BrainToy at={[0.95, 0, 0.55]} scale={0.6} yaw={-0.6} pose={{ arms: [[-0.52, 0.15 + 0.03 * Math.sin(t * 4), 0.15], [0.3, -0.02, 0.32]], face: { smile: t > T.quality ? -0.4 : 0.4, look: [-0.8, 0.6], brow: 0.5, worry: t > T.quality ? 0.5 : 0 } }}><group position={[0, 0.03, 0.1]} scale={1.35}><Glasses /></group></BrainToy>
       </Studio>
-      <Tag x={330} y={236} on={pop(t, T.n21 - 0.05) * (1 - ramp(t, T.twice - 0.3, 0.2))} size={60}>21 փորձ</Tag><Tag x={735} y={236} on={pop(t, T.n386 - 0.4) * (1 - ramp(t, T.twice - 0.3, 0.2))} size={60}>{n} մասնակից</Tag>
+      <Tag x={265} y={236} on={pop(t, T.n21 - 0.05) * (1 - ramp(t, T.twice - 0.3, 0.2))} size={54}>21 փորձ</Tag><Tag x={715} y={236} on={pop(t, T.n386 - 0.4) * (1 - ramp(t, T.twice - 0.3, 0.2))} size={54}>{n} մասնակից</Tag>
       <Tag x={540} y={236} on={pop(t, T.twice - 0.05) * (1 - ramp(t, T.quality - 0.2, 0.2))} size={52}>ամեն մեկը՝ 1 անգամ</Tag>
       {t > T.quality ? <Stamp x={540} y={236} on={pop(t, T.low - 0.35)} color="#C2283C" size={56} rot={-4}>որակը՝ շատ ցածր</Stamp> : null}
     </>
@@ -407,14 +407,14 @@ const TimeShot: React.FC<ShotP> = ({ t, T }) => {
 };
 const crowd = (o: number) => Array.from({ length: 45 }, (_, i) => ({ id: i + o * 45, x: (o ? 0.78 : -0.78) + ((i % 9) - 4) * 0.155, z: -Math.floor(i / 9) * 0.26, s: 0.42, yaw: 0 }));
 const Order: React.FC<ShotP> = ({ t, T }) => {
-  const n = pop(t, T.n90 - 0.1), first = pop(t, T.first - 0.15), am = smooth((t - T.amount + 0.4) / 0.6), g = Math.floor(clamp01((t - T.amount) / 1.3) * 6), cam = shotAt(t, [{ at: 0, c: [0, 0.72, -0.2], h: 2.3, yaw: -0.2, pitch: 0.2 }, { at: T.order - 0.2, dur: 6, c: [0, 0.72, -0.2], h: 2.15, yaw: 0.1, pitch: 0.2 }]);
+  const n = pop(t, T.n90 - 0.1), first = pop(t, T.first - 0.15), am = smooth((t - T.amount + 0.4) / 0.6), g = Math.floor(clamp01((t - T.amount) / 1.3) * 6), cam = shotAt(t, [{ at: 0, c: [0, 0.62, -0.2], h: 2.3, yaw: -0.2, pitch: 0.2 }, { at: T.order - 0.2, dur: 6, c: [0, 0.6, -0.2], h: 2.2, yaw: 0.1, pitch: 0.2 }]);
   if (am > 0.5) {
-    const c2 = shotAt(t, [{ at: 0, c: [0, 0.98, 0], h: 1.95, yaw: 0.2, pitch: 0.06 }, { at: T.amount, dur: 2, c: [0, 1.02, 0], h: 1.85, yaw: -0.06 }]);
+    const c2 = shotAt(t, [{ at: 0, c: [0.02, 0.72, 0], h: 1.95, yaw: 0.2, pitch: 0.08 }, { at: T.amount, dur: 2, c: [0.02, 0.74, 0], h: 1.8, yaw: -0.06 }]);
     return (
       <>
         <Studio view={c2} at={[0, 0.8, 0]} area={1.9}>
-          <RBox at={[-0.35, 0.35, 0]} size={[1.0, 0.7, 0.4]} r={0.03} mat={clay("#E9D8C2")} />
-          {Array.from({ length: 6 }, (_, i) => <Wine key={i} at={[-0.75 + (i % 3) * 0.27 + (i > 2 ? 0.1 : 0), 0.7, i > 2 ? -0.1 : 0.1]} s={1.75 * pop(t, T.amount - 0.05 + 0.2 * i)} c={AMBER} />)}
+          <RBox at={[-0.38, 0.2, 0]} size={[1.05, 0.4, 0.5]} r={0.03} mat={clay("#E9D8C2")} />
+          {Array.from({ length: 6 }, (_, i) => <Wine key={i} at={[-0.74 + (i % 3) * 0.31 + (i > 2 ? 0.12 : 0), 0.4, i > 2 ? -0.12 : 0.12]} s={2.5 * pop(t, T.amount - 0.05 + 0.2 * i)} c={AMBER} />)}
           <Khum t={t} s={0.6 + 0.42 * Math.min(6, g + 0.5)} at={[0.62, 0, 0]} yaw={-0.25} />
         </Studio>
         <Tag x={540} y={236} on={pop(t, T.qty - 0.1)} size={70} bg="#FFD43B">կարևորը քանակն է</Tag>
@@ -430,7 +430,7 @@ const Order: React.FC<ShotP> = ({ t, T }) => {
         <Khum t={t} s={0.95 * pop(t, T.noLink - 0.1)} at={[-0.78, 0.86, -0.4]} /><Khum t={t + 0.3} s={0.95 * pop(t, T.noLink)} at={[0.78, 0.86, -0.4]} />
       </Studio>
       <Tag x={540} y={236} on={n * (1 - ramp(t, T.noLink - 0.1, 0.2))} size={58}>90 մասնակից</Tag>
-      <Tag x={540} y={236} on={pop(t, T.noLink)} size={54}>հերթականությունը կապ չունի</Tag>
+      <Tag x={540} y={236} on={pop(t, T.noLink)} size={44}>հերթականությունը կապ չունի</Tag>
       <Tag x={540} y={560} on={pop(t, T.noLink + 0.2)} size={80} bg="#FFD43B">=</Tag>
     </>
   );
@@ -453,17 +453,17 @@ const Eat: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 const LastNight: React.FC<ShotP> = ({ t, T }) => {
-  const no = smooth((t - T.less + 0.35) / 0.5), pour = 1 - no, cam = shotAt(t, [{ at: 0, c: [0, 1.06, -0.2], h: 1.75, yaw: -0.24, pitch: 0.1 }, { at: T.only - 0.2, dur: 4.5, c: [0, 1.08, -0.2], h: 1.55, yaw: 0.06 }]);
-  const pose = sit({ arms: [{ to: [-0.2, 0.83, 0.36], pole: [-1, -0.5, 0] }, { to: [lerp(0.2, 0.05, no), lerp(0.84, 0.98, no), lerp(0.36, 0.44, no)], pole: [1, -0.6, 0] }], head: { yaw: 0.35 * no, roll: 0.05 * Math.sin(t * 2) }, face: { smile: 1, eyes: no > 0.5 ? 0.15 : 1, look: [0.6 * pour, -0.2], blush: 0.8 } });
+  const no = smooth((t - T.less + 0.35) / 0.5), pour = 1 - no, cam = shotAt(t, [{ at: 0, c: [0.2, 1.2, -0.2], h: 2.0, yaw: -0.24, pitch: 0.12 }, { at: T.only - 0.2, dur: 4.5, c: [0.22, 1.27, -0.2], h: 1.86, yaw: 0.04 }]);
+  const pose = sit({ arms: [{ to: [-0.2, 0.83, 0.36], pole: [-1, -0.5, 0] }, { to: [lerp(0.24, 0.3, no), lerp(0.84, 1.03, no), lerp(0.3, 0.4, no)], pole: [1, -0.5, 0] }], head: { yaw: 0.35 * no, roll: 0.05 * Math.sin(t * 2) }, face: { smile: 1, eyes: no > 0.5 ? 0.15 : 1, look: [0.6 * pour, -0.2], blush: 0.8 } });
   return (
     <Studio view={cam} at={[0, 1, -0.1]} area={2.1} floor={false} bg="#5E5784" light={2.1} ambient={0.8} keyColor="#ffe3bd">
       <Room t={t} night /><Feast />
       <Chair at={[0, 0, SEATZ]} color="#A87B50" />
-      <Person at={[0, 0, SEATZ]} look={HERO} pose={pose} hands={[{ i: 0, dir: [0.3, -0.1, 1], up: [0, 1, 0.1], pose: "flat" }, { i: 1, dir: no > 0.3 ? [-0.6, 0.05, 0.4] : [-0.3, -0.1, 1], up: [0, 1, 0], pose: "flat" }]} onHead={<group position={[0, 0.24, 0]} rotation={[0, 0, -0.12]}><mesh material={clay("#8A78A8")} castShadow position={[0, 0.12, 0]}><coneGeometry args={[0.11, 0.26, 28]} /></mesh><Ball at={[0, 0.26, 0]} r={0.03} mat={clay("#FFD43B")} /></group>} />
-      <Wine at={[-0.02, TY, -0.06]} s={1.5} c={AMBER} k={0} />
+      <Person at={[0, 0, SEATZ]} look={HERO} pose={pose} hands={[{ i: 0, dir: [0.3, -0.1, 1], up: [0, 1, 0.1], pose: "flat" }, { i: 1, dir: no > 0.3 ? [0.25, -0.12, 0.6] : [-0.3, -0.1, 1], up: [0, 1, 0], pose: "flat" }]} onHead={<group position={[0, 0.24, 0]} rotation={[0, 0, -0.12]}><mesh material={clay("#8A78A8")} castShadow position={[0, 0.12, 0]}><coneGeometry args={[0.11, 0.26, 28]} /></mesh><Ball at={[0, 0.26, 0]} r={0.03} mat={clay("#FFD43B")} /></group>} />
+      <Wine at={[0.36, TY, -0.06]} s={1.5} c={AMBER} k={0} />
       {/* the friend's bottle, turned away */}
-      <Person at={[0.66, 0, SEATZ + 0.02]} yaw={-0.7} look={FRIENDS[2]} pose={{ arms: [{ to: [lerp(-0.12, -0.2, no), lerp(1.12, 1.0, no), 0.4], pole: [-1, -0.6, 0] }, { swing: 0.1, bend: 0.3 }], face: { smile: 0.8, look: [-0.5, -0.4] } }} hands={[{ i: 0, dir: [0.2, 0.1, 1], up: [-0.6, 0.7, 0], pose: "open" }]}><group position={[lerp(-0.1, -0.18, no), lerp(1.14, 1.0, no), 0.5]} rotation={[lerp(1.75, 0.25, no), 0, 0.2]}><BottleW at={[0, -0.12, 0]} c="#2F5D3A" s={1.05} /></group></Person>
-      <Khum t={t} s={0.6 * (1 - smooth((t - T.less - 0.1) / 0.6))} at={[-0.62, TY, 0.18]} yaw={0.4} sad={no} drum={1 - no} />
+      <Person at={[0.84, 0, -0.46]} yaw={-0.78} look={FRIENDS[2]} pose={{ lean: 0.16, arms: [{ to: [0.02, lerp(1.18, 1.12, no), lerp(0.46, 0.34, no)], pole: [-1, -0.5, 0] }, { swing: 0.1, bend: 0.3 }], face: { smile: no > 0.5 ? 0.6 : 1, brow: no > 0.5 ? 0.8 : 0.1, look: [-0.3, -0.5] } }} hands={[{ i: 0, dir: [0.35, 0.1, 1], up: [-0.6, 0.7, 0], pose: "open" }]}><group position={[0.05, lerp(1.2, 1.1, no), lerp(0.56, 0.44, no)]} rotation={[lerp(1.95, 0.1, no), 0, 0]}><BottleW at={[0, -0.14, 0]} c="#2F5D3A" s={1.0} /></group></Person>
+      <Khum t={t} s={0.6 * (1 - smooth((t - T.less - 0.1) / 0.6))} at={[-0.52, TY, 0.2]} yaw={0.4} sad={no} drum={1 - no} />
     </Studio>
   );
 };
