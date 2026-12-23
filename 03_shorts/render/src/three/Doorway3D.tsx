@@ -70,7 +70,7 @@ const QMark: React.FC<{ at: V3; s: number; c?: string; yaw?: number; roll?: numb
 const BLADE: [number, number][] = [[-0.018, -0.02], [-0.024, 0.06], [-0.018, 0.15], [0.002, 0.225], [0.016, 0.15], [0.018, 0.0]];
 const dotsOf = (): V3[] => { // the outline of the scissors, as dots
   const out: V3[] = [];
-  for (const s of [-1, 1]) { const a = s * 0.24, rot = (x: number, y: number): V3 => [x * Math.cos(a) - y * Math.sin(a), 0.19 + x * Math.sin(a) + y * Math.cos(a), 0]; for (let i = 0; i < 9; i++) { const q = (i / 9) * Math.PI * 2; out.push(rot(-s * 0.012 + 0.048 * Math.cos(q), -0.142 + 0.048 * Math.sin(q))); } for (let i = 0; i < 6; i++) { out.push(rot(-0.021, 0.01 + i * 0.038)); if (i < 5) out.push(rot(0.017, 0.03 + i * 0.038)); } out.push(rot(0.001, 0.228)); }
+  for (const s of [-1, 1]) { const a = s * 0.24, rot = (x: number, y: number): V3 => [x * Math.cos(a) - y * Math.sin(a), 0.19 + x * Math.sin(a) + y * Math.cos(a), 0]; for (let i = 0; i < 9; i++) { const q = (i / 9) * Math.PI * 2; out.push(rot(-s * 0.012 + 0.048 * Math.cos(q), -0.142 + 0.048 * Math.sin(q))); } for (let i = 0; i < 6; i++) { out.push(rot(-0.021, 0.01 + i * 0.038)); if (i < 5) out.push(rot(0.017, 0.03 + i * 0.038)); } out.push(rot(0, -0.03), rot(-s * 0.005, -0.065)); out.push(rot(0.001, 0.228)); }
   return out;
 };
 const DOTS = dotsOf();
@@ -160,13 +160,12 @@ const flatGeo = () => build("md-flat", () => {
   p.push({ g: BX(0.58, 1.72, 0.6, 0.05), c: "#E9EEF1", at: [2.72, 0.88, -1.3] }, { g: BX(0.59, 0.012, 0.61), c: "#B4BEC7", at: [2.72, 1.2, -1.295] }, { g: CY(0.014, 0.3, 10), c: "#9AA5B1", at: [2.5, 1.4, -0.985] }, { g: CY(0.014, 0.4, 10), c: "#9AA5B1", at: [2.5, 0.9, -0.985] });
   return p;
 });
-const roofGeo = () => build("md-roof", () => [{ g: BX(6.3, 0.14, 3.0), c: "#FBF0DF", at: [0, 2.79, -0.2] }]);
 const Jazzve: React.FC<{ at: V3; t: number }> = ({ at, t }) => <group position={at}><Lathe at={[0, 0, 0]} name="md-jazz" pts={[[0, 0], [0.07, 0], [0.08, 0.02], [0.06, 0.08], [0.045, 0.11], [0.06, 0.14], [0.052, 0.14], [0, 0.12]]} mat={metal("#C27A44", { rough: 0.3 })} /><Seg a={[0.05, 0.12, 0]} b={[0.24, 0.17, 0.03]} r={0.011} mat={clay("#4A3428")} /><Soft color="#FFFFFF" pts={vapour(t, 7, "jz", [0, 0.17, 0], [0.05, 0.02, 0.05], 0.4, 0.05, 0.5)} /></group>;
 const Parcel: React.FC<{ at: V3; t?: number }> = ({ at }) => <group position={at}><RBox at={[0, 0.1, 0]} size={[0.34, 0.2, 0.26]} r={0.015} mat={clay("#7FA7C9", { rough: 0.7 })} /><RBox at={[0, 0.1, 0]} size={[0.045, 0.207, 0.267]} r={0.006} mat={clay("#FFFFFF")} /><RBox at={[0, 0.1, 0]} size={[0.347, 0.207, 0.045]} r={0.006} mat={clay("#FFFFFF")} /><Tube name="md-rib" pts={[[0, 0.21, 0], [0.06, 0.26, 0.04], [0.16, 0.24, 0.1], [0.22, 0.12, 0.16], [0.3, 0.02, 0.2], [0.42, 0.008, 0.16], [0.5, 0.008, 0.24]]} r={0.011} mat={clay("#FFFFFF")} /></group>;
 type FlatP = { t: number; face?: DoorFace | null; open?: number; parcel?: boolean; children?: React.ReactNode };
 const Flat: React.FC<FlatP> = ({ t, face = null, open = 1, parcel = true, children }) => (
   <>
-    <Built g={flatGeo()} /><Built g={roofGeo()} shadow={false} />
+    <Built g={flatGeo()} /><RBox at={[0, 2.79, -0.2]} size={[6.3, 0.14, 3.0]} r={0.01} mat={clay("#F8EAD6", { rough: 0.95, emissive: "#F3E3D0", glow: 0.42 })} shadow={false} />
     {/* the doorway: its frame crosses the way, the leaf stands open in the kitchen */}
     <group rotation={[0, Math.PI / 2, 0]}><Built g={frameGeo()} /></group>
     <group position={[0.06, 0.01, -0.47]} rotation={[0, (-Math.PI / 2) * (1 - open), 0]}><Leaf face={face} /></group>
@@ -190,7 +189,7 @@ const Hook: React.FC<ShotP> = ({ t, T }) => {
   const back = smooth((t - 0.1) / 0.22), x = t < 0.34 ? lerp(HX, -0.42, back) : lerp(-0.42, HX, clamp01((t - 0.34) / (T.freeze + 0.28 - 0.34))), fz = t < 0.12 || t > T.freeze + 0.24, w = walk((x + 0.42) / 0.86);
   const jolt = bump(t, T.freeze + 0.24, 0.3), think = smooth((t - T.what - 0.1) / 0.4), q = t < 0.12 ? 1 : pop(t, T.what - 0.05), ghost = t < 0.2 ? 1 : lerp(0, 1, smooth((t - T.freeze + 0.55) / 0.5));
   const pose: ToyPose = fz ? { ...FROZEN, hip: -0.02 - 0.03 * jolt, lean: 0.03 + 0.07 * jolt, arms: [FROZEN.arms![0], { to: mix3([0.31, 0.98, 0.16], [0.2, 1.62, 0.12], t < 0.12 ? 1 : think), pole: [1, 0.2, -0.2] }], face: { smile: -0.25, brow: 0.8, worry: 0.35 } } : { ...w, lean: 0.05, head: { yaw: -0.3 }, face: { smile: 0.6 } };
-  const cam = shotAt(t, [{ at: 0, c: [0.88, 1.7, 0], h: 2.2, yaw: 0.2, pitch: 0.05 }, { at: 0.4, dur: 1.6, c: [0.86, 1.62, 0], h: 2.35, yaw: 0.12 }, { at: T.what - 0.2, dur: 1.2, c: [1.2, 1.74, 0], h: 1.8, yaw: 0.04 }, { at: T.psy - 0.25, dur: 0.9, c: [0.36, 1.5, 0], h: 2.45, yaw: 0.2, pitch: 0.05 }]);
+  const cam = shotAt(t, [{ at: 0, c: [0.88, 1.8, 0], h: 2.2, yaw: 0.2, pitch: 0.05 }, { at: 0.4, dur: 1.6, c: [0.86, 1.7, 0], h: 2.35, yaw: 0.12 }, { at: T.what - 0.2, dur: 1.2, c: [1.2, 1.94, 0], h: 1.9, yaw: 0.04 }, { at: T.psy - 0.25, dur: 0.9, c: [0.36, 1.5, 0], h: 2.45, yaw: 0.2, pitch: 0.05 }]);
   const sus = smooth((t - T.susp + 0.35) / 0.4), pk = smooth((t - T.psy - 0.05) / 0.5), sw = Math.sin((t - T.susp) * 3.4);
   const pp: ToyPose = { lean: 0.22, twist: 0.1, arms: [{ to: [-0.2, 1.0, 0.24], pole: [-1, -0.5, 0] }, { to: [0.1 + 0.05 * sw, 1.34, 0.46], pole: [1, -0.8, 0] }], head: { yaw: 0.05 }, face: { smile: 0.2, brow: 0.7 } }, h = palmOf(pp, 1);
   return (
@@ -201,7 +200,7 @@ const Hook: React.FC<ShotP> = ({ t, T }) => {
           <Shelf at={[x, 2.14, 0.16]} t={t} w={0.62} things={[{ k: "sc", ghost }]} />
           <QMark at={[x + 0.46, 2.2, 0.2]} s={0.32 * q} roll={-0.12 + 0.06 * Math.sin(t * 3)} />
           {pk > 0.02 ? <Man at={[lerp(-1.6, -0.52, pk), 0, 0.74]} yaw={1.62} look={LADY} pose={{ ...pp, ...(pk < 0.98 ? { feet: walk(pk * 1.4).feet } : {}) }} eyes={{ yaw: 0.2, pitch: 0.02 }} onHead={<Glasses />} onTorso={<CoatFront shirt="#8FB7A6" />} hands={[{ i: 1, dir: [-0.6, 0.5, 0.6], up: [0.3, 0.2, 1], pose: "fist" }]}>
-            <CoatSkirt /><group position={[h[0] - 0.02, h[1] + 0.05, h[2] + 0.06]} rotation={[0, 0.15, 0]}><Seg a={[0, -0.12, 0]} b={[0, 0.06, 0]} r={0.017} mat={clay("#4A3428")} /><mesh position={[0, 0.17, 0]} material={metal("#C9CED6")} castShadow><torusGeometry args={[0.115, 0.015, 14, 44]} /></mesh><mesh position={[0, 0.17, 0]} material={clay("#D8F0FA", { opacity: 0.35, rough: 0.03, coat: 1, env: 1.6, side: THREE.DoubleSide })}><circleGeometry args={[0.11, 40]} /></mesh></group>
+            <CoatSkirt /><group position={[h[0] - 0.02, h[1] + 0.05, h[2] + 0.06]} rotation={[0, -1.05, 0]}><Seg a={[0, -0.12, 0]} b={[0, 0.06, 0]} r={0.017} mat={clay("#4A3428")} /><mesh position={[0, 0.17, 0]} material={metal("#C9CED6")} castShadow><torusGeometry args={[0.115, 0.015, 14, 44]} /></mesh><mesh position={[0, 0.17, 0]} material={clay("#D8F0FA", { opacity: 0.35, rough: 0.03, coat: 1, env: 1.6, side: THREE.DoubleSide })}><circleGeometry args={[0.11, 40]} /></mesh></group>
           </Man> : null}
         </Flat>
       </Home>
@@ -301,7 +300,7 @@ const foam = (k: number) => { const q = Math.round(clamp01(k) * 12) / 12; return
   g.clearRect(0, 0, 800, 800); g.save(); g.filter = q > 0 ? `blur(${(q * 26).toFixed(1)}px)` : "none"; g.globalAlpha = 1 - q; g.fillStyle = "#6B3F22"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "850 132px NotoArm"; LIST.forEach((s, i) => g.fillText(s, 400 + q * 40 * Math.sin(i * 2.2), 235 + i * 165 + q * 30, 600)); g.restore();
 }); };
 const Cappuccino: React.FC<ShotP> = ({ t, T }) => {
-  const melt = clamp01((t - T.then + 0.75) / 1.1), stir = t * 1.2, show = ramp(t, T.capp + 0.1, 0.5);
+  const melt = clamp01((t - T.then + 0.75) / 1.1), stir = t * 1.2, show = ramp(t, T.comp + 0.45, 0.6);
   const cam = shotAt(t, [{ at: 0, c: [0, 0.3, 0], h: 1.9, yaw: 0.35, pitch: 0.7 }, { at: T.comp, dur: 1.9, c: [0, 0.36, 0.02], h: 1.5, yaw: 0.12, pitch: 0.95 }, { at: T.written, dur: 3.4, c: [0, 0.38, 0.02], h: 1.28, yaw: -0.04, pitch: 1.08 }]);
   return (
     <>
@@ -372,7 +371,7 @@ const WEDGE: [number, number][] = [[-0.09, 0], [0.09, 0], [0.09, 0.15]], CROSS: 
 const Block: React.FC<{ i: number; at: V3; rot?: V3; s?: number; c?: string }> = ({ i, at, rot, s = 1, c }) => { const m = gloss(c ?? BLOCKC[i], { rough: 0.35 }); return <group position={at} rotation={rot} scale={s}>{i === 0 ? <RBox at={[0, 0, 0]} size={[0.15, 0.15, 0.15]} r={0.014} mat={m} /> : i === 1 ? <Ball at={[0, 0, 0]} r={0.085} mat={m} /> : i === 2 ? <mesh material={m} castShadow receiveShadow><cylinderGeometry args={[0.1, 0.1, 0.045, 44]} /></mesh> : i === 3 ? <Puff name="md-wed" pts={WEDGE} at={[0, -0.075, -0.06]} depth={0.1} bevel={0.01} smooth={false} mat={m} /> : i === 4 ? <Puff name="md-cro" pts={CROSS} at={[0, 0, -0.04]} depth={0.06} bevel={0.01} smooth={false} mat={m} /> : <mesh material={m} castShadow receiveShadow><cylinderGeometry args={[0.06, 0.06, 0.17, 44]} /></mesh>}</group>; };
 const BoxT: React.FC<{ at: V3; lid?: number; s?: number; yaw?: number; children?: React.ReactNode }> = ({ at, lid = 0, s = 1, yaw = 0, children }) => {
   const c = clay("#CBA877", { rough: 0.85 }), w = 0.52, d = 0.4, h = 0.26;
-  return <group position={at} rotation={[0, yaw, 0]} scale={s}><RBox at={[0, 0.012, 0]} size={[w, 0.024, d]} r={0.006} mat={c} />{[-1, 1].map((q) => <React.Fragment key={q}><RBox at={[(q * w) / 2, h / 2, 0]} size={[0.022, h, d]} r={0.006} mat={c} /><RBox at={[0, h / 2, (q * d) / 2]} size={[w, h, 0.022]} r={0.006} mat={c} /></React.Fragment>)}{children}{lid > 0.02 ? <group position={[0, h + 0.02 + 0.5 * (1 - lid), 0]}><RBox at={[0, 0, 0]} size={[w + 0.05, 0.05, d + 0.05]} r={0.01} mat={clay("#B78F5C", { rough: 0.85 })} /></group> : null}</group>;
+  return <group position={at} rotation={[0, yaw, 0]} scale={s}><RBox at={[0, 0.012, 0]} size={[w, 0.024, d]} r={0.006} mat={c} />{[-1, 1].map((q) => <React.Fragment key={q}><RBox at={[(q * w) / 2, h / 2, 0]} size={[0.022, h, d]} r={0.006} mat={c} /><RBox at={[0, h / 2, (q * d) / 2]} size={[w, h, 0.022]} r={0.006} mat={c} /></React.Fragment>)}{children}{lid > 0.02 ? <group position={[0.7 * (1 - lid), h + 0.02 + 0.3 * Math.sin(Math.PI * lid), 0]}><RBox at={[0, 0, 0]} size={[w + 0.05, 0.05, d + 0.05]} r={0.01} mat={clay("#B78F5C", { rough: 0.85 })} /></group> : null}</group>;
 };
 const SUBJ: ToyLook = { top: "#5F8FC2", hair: "#8A5A35", style: "bob", logo: false, skin: "#F3C6A0" };
 const Packing: React.FC<ShotP> = ({ t, T }) => {
@@ -412,7 +411,7 @@ const Carry: React.FC<ShotP> = ({ t, T }) => {
         {dots(PATH1, 1, second ? 1 : u, second ? "#C9BFB4" : "#5F8FC2")}{second ? dots(PATH2, 1, u, DOOR) : null}
         <Man at={q.p} yaw={mv ? q.yaw : second ? Math.PI / 2 : u >= 1 ? -Math.PI / 2 : 0.4} look={SUBJ} pose={pose} hands={[{ i: 0, dir: [0.3, 0, 1], up: [-1, 0.2, 0.2] }, { i: 1, dir: [-0.3, 0, 1], up: [1, 0.2, 0.2] }]}><BoxT at={[0, 0.94, 0.42]} lid={1} s={0.82} /></Man>
       </Studio>
-      <Tag x={540} y={236} on={pop(t, T.one - 0.05) * (1 - ramp(t, T.two - 0.25, 0.15))} size={56} bg="#CFE2D3">նույն սենյակ</Tag>
+      <Tag x={540} y={236} on={pop(t, T.carry + 0.1) * (1 - ramp(t, T.two - 0.1, 0.12))} size={56} bg="#CFE2D3">նույն սենյակ</Tag>
       <Tag x={540} y={236} on={pop(t, T.thru - 0.15)} size={56} bg="#D9CEF5">դռնով</Tag>
       <Tag x={880} y={1062} on={1} size={36}>սխեմա</Tag>
     </>
@@ -439,7 +438,7 @@ const Sums: React.FC<ShotP> = ({ t, T }) => {
 const Button: React.FC<{ at: V3; c: string; text: string; k?: number }> = ({ at, c, text, k = 0 }) => <group position={at} rotation={[0.8, 0, 0]}><RBox at={[0, 0.03, 0]} size={[0.42, 0.06, 0.26]} r={0.02} mat={clay("#3B3F57")} /><RBox at={[0, 0.075 - 0.03 * k, 0]} size={[0.36, 0.07, 0.2]} r={0.03} mat={gloss(c)} /><Words at={[0, 0.112 - 0.03 * k, 0.005]} rot={[-Math.PI / 2, 0, 0]} h={0.17} max={0.34} color="#FFFFFF">{text}</Words></group>;
 const WasIt: React.FC<ShotP> = ({ t, T }) => {
   const c = pop(t, T.red - 0.35), hov = Math.sin(t * 2.6), cam = shotAt(t, [{ at: 0, c: [0, 1.18, 0], h: 2.1, yaw: 0.25, pitch: 0.2 }, { at: T.ans, dur: 3.6, c: [0, 1.22, 0], h: 1.85, yaw: -0.06, pitch: 0.22 }]);
-  const pose = SITTER({ lean: 0.12, arms: [{ to: [-0.2, 1.02 + 0.03 * hov, 0.42], pole: [-1, 0, -0.3] }, { to: [0.2, 1.02 - 0.03 * hov, 0.42], pole: [1, 0, -0.3] }], head: { pitch: -0.06, roll: 0.08 * hov }, face: { smile: -0.15, brow: 0.7, worry: 0.3 } });
+  const pose = SITTER({ lean: 0.12, arms: [{ to: [-0.2, 1.02 + 0.03 * hov, 0.42], pole: [-1, -0.7, -0.4] }, { to: [0.2, 1.02 - 0.03 * hov, 0.42], pole: [1, -0.7, -0.4] }], head: { pitch: -0.06, roll: 0.08 * hov }, face: { smile: -0.15, brow: 0.7, worry: 0.3 } });
   return (
     <>
       <Studio view={cam} at={[0, 1, 0]} area={2.1} floor={false} bg="#BFD0E4" light={2.35} ambient={0.9} shade={0.78} keyDir={[-2.4, 4.6, 5]}>
@@ -458,9 +457,9 @@ const WasIt: React.FC<ShotP> = ({ t, T }) => {
 const TS = 0.148;
 const tilesGeo = (n: number) => build(`md-tiles${n}`, () => Array.from({ length: 100 }, (_, i) => ({ g: BX(TS - 0.018, TS - 0.018, 0.03, 0.012), c: i < n ? "#FFFFFF" : "#E4F0EA", at: [((i % 10) - 4.5) * TS, (Math.floor(i / 10) - 4.5) * TS, 0] as V3 })));
 const crossGeo = () => build("md-x", () => [{ g: BX(0.08, 0.02, 0.012, 0.004), c: "#FFFFFF", at: [0, 0, 0.026], rot: [0, 0, 0.78] }, { g: BX(0.08, 0.02, 0.012, 0.004), c: "#FFFFFF", at: [0, 0, 0.026], rot: [0, 0, -0.78] }, { g: BX(TS - 0.01, TS - 0.01, 0.036, 0.014), c: NEW, at: [0, 0, 0] }]);
-const Wrongs: React.FC<{ n: number; hot?: number; k: number }> = ({ n, hot = 99, k }) => <>{Array.from({ length: n }, (_, i) => { const a = clamp01(k * n - i), s = a <= 0 ? 0 : 0.6 + 0.4 * a + (i >= hot ? 0.1 : 0); return s <= 0 ? null : <Built key={i} g={crossGeo()} at={[((i % 10) - 4.5) * TS, (Math.floor(i / 10) - 4.5) * TS, 0.012 + (i >= hot ? 0.03 : 0)]} scale={s} />; })}</>;
+const Wrongs: React.FC<{ n: number; hot?: number; k: number }> = ({ n, hot = 99, k }) => <>{Array.from({ length: n }, (_, i) => { const a = clamp01(k * n - i), s = a <= 0 ? 0 : 0.6 + 0.4 * a + (i >= hot ? 0.16 : 0); return s <= 0 ? null : <Built key={i} g={crossGeo()} at={[((i % 10) - 4.5) * TS, (Math.floor(i / 10) - 4.5) * TS, 0.012 + (i >= hot ? 0.03 : 0)]} scale={s} />; })}</>;
 const Errors: React.FC<ShotP> = ({ t, T }) => {
-  const a = clamp01((t - T.same + 0.2) / (T.n23 - T.same + 0.5)), b = clamp01((t - T.thru2 + 0.1) / (T.n28 - T.thru2 + 0.35)), hot = t > T.n28 + 0.1 ? 23 : 99;
+  const a = clamp01((t - T.inbox - 0.5) / (T.n23 - T.inbox - 0.3)), b = clamp01((t - T.thru2 + 0.1) / (T.n28 - T.thru2 + 0.35)), hot = t > T.n28 + 0.1 ? 23 : 99;
   const cam = shotAt(t, [{ at: 0, c: [-0.5, 1.2, 0], h: 2.6, yaw: 0.2, pitch: 0.04 }, { at: T.inbox, dur: 2.2, c: [-0.92, 1.2, 0], h: 2.35, yaw: 0.05 }, { at: T.thru2 - 0.5, dur: 1.1, c: [0, 1.18, 0], h: 3.35, yaw: -0.05, pitch: 0.05 }]);
   return (
     <>
@@ -483,7 +482,6 @@ const stripGeo = () => build("md-strip", () => {
   const p: Part[] = [], walls = ["#C9C6E0", LIV, KIT], fl = ["#BCA58C", "#D7B08A", "#DDE4E6"];
   for (let i = 0; i < 3; i++) { const x = (i - 1) * RW; p.push({ g: BX(RW, 2.5, 0.08), c: walls[i], at: [x, 1.2, -1.24] }, { g: BX(RW, 0.08, 2.1), c: fl[i], at: [x, -0.05, -0.2] }, { g: BX(RW - 0.1, 0.1, 0.03), c: "#FFFFFF", at: [x, 0.05, -1.19] }); }
   for (const x of [-RW / 2, RW / 2]) p.push({ g: BX(0.1, 2.5, 0.72), c: "#EFE6D6", at: [x, 1.2, -0.86] }, { g: BX(0.1, 0.34, 1.1), c: "#EFE6D6", at: [x, 2.33, 0.02] });
-  for (const y of [2.68, -0.27]) { p.push({ g: BX(RW * 3 + 0.8, 0.36, 0.08), c: "#2E2933", at: [0, y, 0.84] }); for (let i = 0; i < 21; i++) p.push({ g: BX(0.2, 0.17, 0.02, 0.008), c: "#FFF7EE", at: [-4.2 + i * 0.42, y, 0.885] }); }
   // picture 1: a bed and a window with the sun
   p.push({ g: BX(1.3, 0.3, 0.7, 0.06), c: "#FFFDF6", at: [-RW - 0.2, 0.32, -0.8] }, { g: BX(0.9, 0.16, 0.74, 0.06), c: "#6E9CB8", at: [-RW, 0.46, -0.79] }, { g: BX(0.3, 0.12, 0.5, 0.05), c: "#FFFFFF", at: [-RW - 0.64, 0.52, -0.8] }, { g: BX(0.08, 0.7, 0.76, 0.03), c: "#B07848", at: [-RW - 0.88, 0.4, -0.8] }, { g: BX(0.7, 0.8, 0.03), c: "#FFFFFF", at: [-RW + 0.35, 1.55, -1.19] }, { g: BX(0.6, 0.7, 0.035), c: "#CFEAF7", at: [-RW + 0.35, 1.55, -1.185] }, { g: SP(0.13), c: "#FFE08A", at: [-RW + 0.4, 1.6, -1.165], s: [1, 1, 0.1] });
   // picture 2: the sofa and the parcel
@@ -492,6 +490,7 @@ const stripGeo = () => build("md-strip", () => {
   p.push({ g: BX(1.7, 0.8, 0.5, 0.015), c: "#F4EFE4", at: [RW + 0.35, 0.42, -0.94] }, { g: BX(1.74, 0.05, 0.54, 0.012), c: "#B98A62", at: [RW + 0.35, 0.84, -0.93] }, { g: BX(1.7, 0.44, 0.28, 0.015), c: "#F4EFE4", at: [RW + 0.35, 1.8, -1.06] }); for (let i = 0; i < 3; i++) p.push({ g: BX(0.5, 0.2, 0.02, 0.008), c: "#E6DECF", at: [RW - 0.2 + i * 0.55, 0.68, -0.685] }, { g: SP(0.02), c: "#9AA5B1", at: [RW - 0.2 + i * 0.55, 0.68, -0.665] }, { g: BX(0.5, 0.42, 0.02, 0.008), c: "#E6DECF", at: [RW - 0.2 + i * 0.55, 0.32, -0.685] });
   return p;
 });
+const barsGeo = () => build("md-bars", () => { const p: Part[] = []; for (const y of [2.68, -0.27]) { p.push({ g: BX(RW * 3 + 0.8, 0.36, 0.08), c: "#2E2933", at: [0, y, 0.84] }); for (let i = 0; i < 21; i++) p.push({ g: BX(0.2, 0.17, 0.02, 0.008), c: "#FFF7EE", at: [-4.2 + i * 0.42, y, 0.885] }); } return p; });
 const Clapper: React.FC<{ at: V3; s: number; open: number }> = ({ at, s, open }) => s <= 0.02 ? null : (
   <group position={at} scale={s}>
     <RBox at={[0, 0, 0]} size={[0.74, 0.5, 0.04]} r={0.015} mat={clay("#3A3446", { rough: 0.6 })} />{[0.1, -0.04, -0.18].map((y) => <RBox key={y} at={[0, y, 0.022]} size={[0.62, 0.014, 0.004]} r={0.001} mat={clay("#FFFFFF")} shadow={false} />)}
@@ -504,19 +503,20 @@ const Film: React.FC<ShotP> = ({ t, T }) => {
   const gone = smooth((t - T.step - 0.45) / 0.5), dim = smooth((t - T.prev + 0.1) / 0.8), snap = 1 - smooth((t - T.bound - 0.02) / 0.09), cl = pop(t, T.doorE - 0.2) * (1 - ramp(t, T.step - 0.1, 0.2)), look = smooth((t - T.hard) / 0.4);
   const w = walk((x + 4) / 0.8, 0.86), pose: ToyPose = moving ? { ...w, lean: 0.04, head: { yaw: -0.25 }, face: { smile: 0.6 } } : t > T.prev ? { arms: [{ swing: 0.05, bend: 0.3 }, { to: [0.2, 1.6, 0.12], pole: [1, 0.2, -0.2] }], head: { yaw: -0.95 * look, pitch: -0.05 }, face: { smile: -0.3, brow: 0.7, worry: 0.4 } } : { head: { yaw: -0.3 }, face: { smile: 0.3, brow: 0.7 } };
   const yaw = t > T.prev + 0.3 ? lerp(Math.PI / 2, 0.5, smooth((t - T.prev - 0.3) / 0.4)) : Math.PI / 2, sx = gone > 0 ? lerp(x, 0.62, smooth(gone * 1.2)) : x;
-  const cam = shotAt(t, [{ at: 0, c: [-RW + 0.2, 1.22, 0], h: 2.9, yaw: 0.12, pitch: 0.04 }, { at: T.cut, dur: 2.2, c: [-0.6, 1.2, 0], h: 4.7, yaw: 0.04 }, { at: T.series + 0.5, dur: 1.4, c: [0.85, 1.22, 0], h: 3.3, yaw: 0.14 }, { at: T.step - 0.1, dur: 1.6, c: [1.15, 1.22, 0], h: 3.35, yaw: 0.1 }]);
+  const cam = shotAt(t, [{ at: 0, c: [-RW + 0.2, 1.22, 0], h: 2.9, yaw: 0.12, pitch: 0.04 }, { at: T.cut, dur: 2.2, c: [-0.6, 1.2, 0], h: 4.7, yaw: 0.04 }, { at: T.series + 0.5, dur: 1.4, c: [1.3, 1.22, 0], h: 3.45, yaw: 0.1 }, { at: T.step - 0.1, dur: 1.6, c: [1.3, 1.22, 0], h: 3.35, yaw: 0.06 }]);
   const n = (i: number) => pop(t, T.eps - 0.25 + 0.3 * i);
   return (
     <>
       <Studio view={cam} at={[0, 1, 0]} area={4.4} floor={false} bg="#F3E3D0" light={2.35} ambient={0.92} shade={0.72} keyDir={[-2.0, 3.2, 6.4]}>
-        <Built g={stripGeo()} />
+        <Built g={stripGeo()} /><Built g={barsGeo()} shadow={false} />
         {[-D2, D2].map((q) => <group key={q} position={[q, 0, 0]} rotation={[0, Math.PI / 2, 0]}><Built g={frameGeo()} /></group>)}
         <Man at={[x, 0, 0]} yaw={yaw} pose={pose} eyes={{ yaw: t > T.prev ? -0.4 * look : 0, pitch: t > T.prev ? 0.2 : 0 }} hands={!moving && t > T.prev ? [{ i: 1, dir: [-0.5, 0.8, -0.1], up: [0.8, 0.3, 0.4], pose: "open" }] : undefined} />
-        <Shelf at={[x, 2.1, 0]} t={t} w={0.46} s={0.9} things={gone > 0.02 ? [{ k: "sc", ghost: 1 }] : [{ k: "sc" }]} />
-        {gone > 0.02 ? <Scissors at={[sx, lerp(2.1, 1.05, gone), -0.25]} s={0.95} ghost={0.35 * dim} glow={0.6 + 0.4 * Math.sin(t * 4)} roll={0.3 * gone} /> : null}
+        <Shelf at={[x, 2.02, 0]} t={t} w={0.5} s={0.8} things={gone > 0.02 ? [{ k: "sc", ghost: 1 }] : [{ k: "sc" }]} />
+        {gone > 0.02 ? <Scissors at={[sx, lerp(2.02, 1.05, gone), -0.25]} s={1} ghost={0.1 * dim} glow={0.6 + 0.4 * Math.sin(t * 4)} roll={0.3 * gone} /> : null}
         {dim > 0.02 ? <mesh position={[0, 1.2, 0.72]} material={fade("#2B2745", 0.68 * dim, { rough: 1, env: 0 })}><planeGeometry args={[RW - 0.02, 2.62]} /></mesh> : null}
         {dim > 0.02 ? <mesh position={[-RW, 1.2, 0.72]} material={fade("#2B2745", 0.82 * dim, { rough: 1, env: 0 })}><planeGeometry args={[RW - 0.02, 2.62]} /></mesh> : null}
-        <Clapper at={[D2 + 0.02, 1.5, 1.0]} s={1.2 * cl} open={snap} />
+        {dim > 0.02 ? <Soft color="#FFD45A" pts={[{ p: [0.62, 1.24, 0.78], r: 0.32 + 0.03 * Math.sin(t * 4), a: 0.4 * dim * (0.7 + 0.3 * Math.sin(t * 4)) }]} /> : null}
+        <Clapper at={[D2 + 0.66, 1.66, 1.0]} s={1.15 * cl} open={snap} />
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.epi.start + 0.15)} size={56}>վարկած</Tag>
       {[0, 1, 2].map((i) => <Tag key={i} p={[(i - 1) * RW, 2.68, 0.9]} view={cam} on={n(i) * (t < T.series + 1.2 || i > 0 ? 1 : 1 - ramp(t, T.series + 1.2, 0.3))} size={42} bg="#FFF7EE">դրվագ {i + 1}</Tag>)}
@@ -530,7 +530,7 @@ const rod = (a: V3, b: V3, r: number, r2: number, c: string): Part => { const A 
 const AU1: ToyLook = { top: "#FFFFFF", legs: "#4A5578", hair: "#C98A4A", style: "bob", logo: false }, AU2: ToyLook = { top: "#FFFFFF", legs: "#5B6B57", hair: "#3B2A20", style: "short", logo: false, skin: "#C98F66" };
 // k: how many doors are there; calm: the suspect is let go
 const FourDoors: React.FC<ShotP> = ({ t, T }) => {
-  const late = t > T.eff - 0.25, free = smooth((t - T.none + 0.35) / 0.4), op = (i: number) => (late ? 0.12 * free : 0.55 * during(t, T.four - 0.35 + 0.22 * i, T.four + 0.55 + 0.22 * i, 0.25));
+  const late = t > T.eff - 0.25, free = smooth((t - T.none + 0.35) / 0.4), op = (i: number) => (late ? 0.12 * free : 0.7 * during(t, T.four - 0.5 + 0.22 * i, T.four + 0.5 + 0.22 * i, 0.25));
   const cam = shotAt(t, [{ at: 0, c: [0, 1.22, 0], h: 2.75, yaw: 0.24, pitch: 0.1 }, { at: T.doubt.start, dur: 4.6, c: [0, 1.2, 0], h: 2.4, yaw: -0.05, pitch: 0.12 }, { at: T.eff - 0.25, c: [0, 1.12, 0.3], h: 2.2, yaw: -0.16, pitch: 0.1 }, { at: T.eff, dur: 2.8, c: [0, 1.1, 0.3], h: 1.95, yaw: 0.06 }]), nod = Math.sin(t * 4);
   return (
     <>
@@ -538,10 +538,11 @@ const FourDoors: React.FC<ShotP> = ({ t, T }) => {
         {plain("#D6E3C8", "#C9B08C", -1.0)}
         {([[-0.62, AU1, 0.16], [0.6, AU2, -0.16]] as [number, ToyLook, number][]).map(([x, look, y], i) => <Man key={i} at={[x, 0, -0.42]} yaw={y} look={look} pose={{ lean: 0.1, arms: [{ to: [-0.26, 0.9, 0.3], pole: [-1, -0.2, -0.3] }, { to: i ? [0.2, 1.3, 0.2] : [0.26, 0.9, 0.3], pole: [1, -0.5, -0.2] }], head: { pitch: 0.18 + 0.04 * nod * (i ? 1 : -1) }, face: { smile: late ? 0.1 : 0.6, brow: late ? 0.8 : 0.3 } }} eyes={{ pitch: -0.3, yaw: 0.3 * Math.sin(t * 1.7 + i) }} onHead={i ? null : <Glasses />} onTorso={<CoatFront shirt={i ? "#C98A4A" : "#5F8FC2"} />} hands={i ? [{ i: 1, dir: [-0.5, 0.75, 0.1], up: [0.3, 0.1, 1], pose: "fist" }] : undefined}><CoatSkirt /></Man>)}
         <Table at={[0, 0, 0.3]} w={2.5} d={0.7} h={0.74} color="#F1E8DA" />
-        {[0, 1, 2, 3].map((i) => <group key={i} position={[(i - 1.5) * 0.52, 0.74, 0.28]}><Door s={0.37 * (late ? 1 : pop(t, T.four - 0.55 + 0.17 * i))} open={op(i)} face={late ? { eyes: 1 - 0.85 * bump(t, T.none + 0.3 + 0.1 * i, 0.22), look: [0.8 * Math.sin(t * 3 + i) * (1 - free), 0.3 * free], brow: 0.6, smile: lerp(-0.5, 1, free), sweat: free < 0.5 ? t + i * 0.3 : 0 } : null} />
+        {[0, 1, 2, 3].map((i) => <group key={i} position={[(i - 1.5) * 0.5, 0.74, 0.32]}><Door s={0.3 * (late ? 1 : pop(t, T.doubt.start + 0.35 + 0.35 * i))} open={op(i)} face={late ? { eyes: 1 - 0.85 * bump(t, T.none + 0.3 + 0.1 * i, 0.22), look: [0.8 * Math.sin(t * 3 + i) * (1 - free), 0.3 * free], brow: 0.6, smile: lerp(-0.5, 1, free), sweat: free < 0.5 ? t + i * 0.3 : 0 } : null} />
           <RBox at={[0, 0.045, 0.2]} size={[0.16, 0.09, 0.03]} r={0.01} mat={clay("#FFFFFF")} /><Words at={[0, 0.045, 0.217]} h={0.085}>{`${i + 1}`}</Words></group>)}
         <Built g={rooGeo()} at={[1.13, 0.74 + 0.05 * Math.abs(Math.sin(t * 5)) * during(t, T.aus, T.aus + 1.2, 0.1), 0.3]} rot={[0, -0.5, 0]} scale={0.85} />
       </Studio>
+      <Tag x={540} y={236} on={late ? 0 : pop(t, T.doubt.start + 0.2) * (1 - ramp(t, T.four - 0.35, 0.15))} size={60}>2021</Tag>
       <Tag x={540} y={236} on={late ? 0 : pop(t, T.four - 0.2)} size={56}>4 այլ փորձ</Tag>
       <Tag x={540} y={236} on={late ? pop(t, T.none - 0.35) : 0} size={54}>ազդեցություն չգտան</Tag>
     </>
@@ -562,7 +563,7 @@ const Headset: React.FC = () => <group><RBox at={[0, 0.03, 0.2]} size={[0.33, 0.
 const VRL: ToyLook = { top: "#5F8FC2", hair: "#6B3A2E", style: "short", logo: false };
 const VR: React.FC<StudioProps> = (p) => <Studio floor={false} bg="#1A2044" light={1.9} ambient={0.8} shade={0.7} keyColor="#E6EEFF" keyDir={[-2.0, 5, 5.5]} at={[0, 1, 0]} area={2.6} {...p} />;
 const PutOn: React.FC<ShotP> = ({ t, T }) => {
-  const s = Math.sin(t * 1.8), cam = shotAt(t, [{ at: 0, c: [0.05, 1.5, 0], h: 1.3, yaw: 0.6, pitch: 0.04 }, { at: T.vr + 0.1, dur: 2.7, c: [0.3, 1.3, 0], h: 2.7, yaw: 0.22, pitch: 0.12 }]);
+  const s = Math.sin(t * 1.8), cam = shotAt(t, [{ at: 0, c: [0.05, 1.5, 0], h: 1.3, yaw: 0.6, pitch: 0.04 }, { at: T.vr + 0.1, dur: 2.7, c: [0.35, 1.12, 0], h: 2.6, yaw: 0.22, pitch: 0.12 }]);
   return (
     <VR view={cam}><Virtual sh={0.9 + 0.35 * Math.max(0, t - T.vr)} />
       <Man look={VRL} yaw={0.9 + 0.3 * s} pose={{ arms: [{ to: [-0.24, 1.2 + 0.05 * s, 0.38], pole: [-1, -0.5, -0.2] }, { to: [0.24, 1.24 - 0.06 * s, 0.38], pole: [1, -0.5, -0.2] }], head: { yaw: 0.35 * s, pitch: -0.05 }, face: { smile: 0.2, open: 0.35, brow: 0.6 } }} eyes={{ open: 1 }} onHead={<Headset />} hands={[{ i: 0, dir: [0.1, 0.5, 0.9], up: [-0.2, 0.8, -0.5] }, { i: 1, dir: [-0.1, 0.5, 0.9], up: [0.2, 0.8, -0.5] }]} />
@@ -572,17 +573,17 @@ const PutOn: React.FC<ShotP> = ({ t, T }) => {
 const CONE = (c: string) => <mesh position={[0, 0.13, 0]} material={gloss(c, { emissive: c, glow: 0.2 })} castShadow><coneGeometry args={[0.1, 0.24, 36]} /></mesh>;
 // counting backwards aloud on the way; behind the door a wrong thing is "recognised"
 const Loaded: React.FC<ShotP> = ({ t, T }) => {
-  const x0 = Math.max(0, t - T.only) * 0.8, stop = T.after + 0.35, sh = Math.min(x0, (stop - T.only) * 0.8) + 0.0, D = 2.9, base = (stop - T.only) * 0.8 - D - 0.75, S = sh - base, walking = t < stop, w = walk(sh / 0.8), ask = pop(t, T.after + 0.3), yes = pop(t, T.rec - 0.2);
-  const pose: ToyPose = walking ? { ...w, lean: 0.04, head: { yaw: -0.3 }, face: { smile: 0, open: t > T.count - 0.4 ? 0.25 + 0.3 * Math.abs(Math.sin(t * 7)) : 0, brow: 0.3 } } : { arms: [{ swing: 0, out: 0.14, bend: 0.3 }, { to: mix3([0.26, 0.9, 0.2], [0.3, 1.36, 0.32], Math.min(1, yes)), pole: [1, -0.7, -0.1] }], head: { yaw: 0.05 }, face: { smile: 0.8, brow: 0.6 } };
+  const V = 0.95, stop = T.after + 0.35, sh = Math.min(Math.max(0, t - T.only), stop - T.only) * V, D = 2.9, base = (stop - T.only) * V - D - 0.55, S = sh - base, walking = t < stop, w = walk(sh / 0.8), ask = pop(t, T.after + 0.3), yes = pop(t, T.rec - 0.2);
+  const pose: ToyPose = walking ? { ...w, lean: 0.04, head: { yaw: -0.3 }, face: { smile: 0, open: t > T.count - 0.4 ? 0.25 + 0.3 * Math.abs(Math.sin(t * 7)) : 0, brow: 0.3 } } : { arms: [{ swing: 0, out: 0.14, bend: 0.3 }, { to: mix3([0.26, 0.9, 0.2], [0.42, 1.24, 0.24], Math.min(1, yes)), pole: [0.6, -0.8, -0.1] }], head: { yaw: 0.05 }, face: { smile: 0.8, brow: 0.6 } };
   const cam = shotAt(t, [{ at: 0, c: [0.1, 1.4, 0], h: 2.7, yaw: 0.3, pitch: 0.08 }, { at: T.only, dur: 4, c: [0.15, 1.42, 0], h: 2.5, yaw: 0.1 }, { at: T.after + 0.2, dur: 1.2, c: [0.42, 1.5, 0], h: 2.2, yaw: 0.02 }]);
   return (
     <>
       <VR view={cam}><Virtual sh={S} />
-        <Man look={VRL} yaw={walking ? Math.PI / 2 : 0.75} pose={pose} onHead={<Headset />} hands={walking ? undefined : [{ i: 1, dir: [0.0, 1, 0.1], up: [0.9, 0.2, -0.2], pose: "thumb" }]} />
+        <Man look={VRL} yaw={walking ? Math.PI / 2 : 0.75} pose={pose} onHead={<Headset />} hands={walking ? undefined : [{ i: 1, dir: [0.9, 0.35, 0.3], up: [-0.2, 0.3, -0.9], pose: "open" }]} />
         <group position={[0, 2.14, 0]}><RBox at={[0, -0.022, 0]} size={[0.62, 0.044, 0.2]} r={0.014} mat={clay("#C98F5E", { rough: 0.6 })} /><group position={[-0.14, 0, 0]}>{CONE(KEEP)}</group></group>
         {ask > 0.02 ? <group position={[0.98, 1.66 + 0.02 * Math.sin(t * 2), 0.1]} scale={ask}><RBox at={[0, 0, -0.06]} size={[0.62, 0.66, 0.05]} r={0.05} mat={clay("#FFFFFF", { rough: 0.6 })} /><group position={[0, -0.16, 0.06]} scale={1.35}>{CONE("#4F8FD0")}</group></group> : null}
       </VR>
-      {[0, 1, 2, 3, 4].map((i) => { const a = T.count - 0.35 + 0.38 * i, u = clamp01((t - a) / 1.5); return u <= 0 || u >= 1 || t > stop + 0.2 ? null : <Tag key={i} p={[0.28 + 0.3 * u, 1.6 + 0.62 * u, 0.2]} view={cam} on={Math.min(1, u * 7) * Math.min(1, (1 - u) * 5)} size={52}>{57 - i}</Tag>; })}
+      {[0, 1, 2, 3, 4].map((i) => { const a = T.count - 0.45 + 0.46 * i, u = clamp01((t - a) / 1.45); return u <= 0 || u >= 1 || t > stop + 0.2 ? null : <Tag key={i} p={[0.34 + 0.78 * u, 1.58 + 0.66 * u, 0.2]} view={cam} on={Math.min(1, u * 7) * Math.min(1, (1 - u) * 5)} size={52}>{57 - i}</Tag>; })}
       <Tag x={540} y={236} on={pop(t, T.count - 0.15) * (1 - ramp(t, T.after - 0.1, 0.15))} size={54}>հետ է հաշվում</Tag>
       <Tag x={540} y={236} on={pop(t, T.wrong - 0.05)} size={52} bg="#FBC3D5">ավելի հաճախ՝ սխալ «այո»</Tag>
       <Tag p={[0.42, 1.98, 0.3]} view={cam} dx={-60} on={yes} size={60} bg={NEW} ink="#FFFFFF" line="#FFFFFF">այո</Tag>
@@ -590,8 +591,8 @@ const Loaded: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 const BusyHead: React.FC<ShotP> = ({ t, T }) => {
-  const u = clamp01((t - T.may + 0.1) / (T.but - T.may + 0.2)), x = lerp(-1.25, 0.72, u), mv = u < 1, w = walk((x + 1.3) / 0.8), wob = Math.sin(t * 8), q = pop(t, T.but - 0.1), up = smooth((t - T.but) / 0.4);
-  const cam = shotAt(t, [{ at: 0, c: [-0.8, 1.42, 0], h: 2.4, yaw: 0.3, pitch: 0.05 }, { at: T.may, dur: 3.0, c: [0.15, 1.5, 0], h: 2.45, yaw: 0.3 }, { at: T.but - 0.1, dur: 2.0, c: [0.35, 1.52, -0.1], h: 2.2, yaw: 0.26 }]);
+  const u = clamp01((t - T.may + 0.1) / (T.but - T.may + 0.2)), x = lerp(-1.25, 1.3, u), mv = u < 1, w = walk((x + 1.3) / 0.86), wob = Math.sin(t * 8), q = pop(t, T.but - 0.1), up = smooth((t - T.but) / 0.4);
+  const cam = shotAt(t, [{ at: 0, c: [-0.8, 1.42, 0], h: 2.4, yaw: 0.3, pitch: 0.05 }, { at: T.may, dur: 3.4, c: [0.5, 1.5, 0], h: 2.45, yaw: 0.22 }, { at: T.but - 0.1, dur: 2.0, c: [0.52, 1.46, -0.1], h: 2.3, yaw: 0.16 }]);
   return (
     <>
       <Home view={cam}>
@@ -599,7 +600,7 @@ const BusyHead: React.FC<ShotP> = ({ t, T }) => {
           <Man at={[x, 0, 0.16]} yaw={mv ? Math.PI / 2 : lerp(Math.PI / 2, 0.9, up)} pose={mv ? { ...w, lean: 0.06, head: { yaw: -0.25, pitch: -0.08 }, face: { smile: -0.4, brow: 0.6, worry: 0.6, sweat: t * 0.7 } } : { arms: [{ to: [-0.34, 1.0, 0.24], pole: [-1, -0.7, -0.3] }, { to: [0.34, 1.0, 0.24], pole: [1, -0.7, -0.3] }], head: { roll: 0.1, pitch: -0.05 }, face: { smile: -0.2, brow: 0.8, worry: 0.4 } }} eyes={{ pitch: 0.3, yaw: 0.35 * Math.sin(t * 5) }} hands={mv ? undefined : [{ i: 0, dir: [-0.7, 0.2, 0.7], up: [0.1, -1, 0.1] }, { i: 1, dir: [0.7, 0.2, 0.7], up: [-0.1, -1, 0.1] }]} />
           <Shelf at={[x, 2.14, 0.16]} t={t} w={0.9} things={[{ k: "note", roll: 0.08 * wob }, { k: "ball", dy: 0.02 * Math.max(0, wob) }, { k: "msg", s: 0.85 }, { k: "cup", roll: -0.06 * wob }]} />
         </Flat>
-        <QMark at={[-0.02, 2.62 - 0.36, 0.62]} s={0.62 * q} yaw={0.3} roll={0.05 * Math.sin(t * 3)} />
+        <QMark at={[-0.34, 1.62, 0.5]} s={0.55 * q} yaw={0.15} roll={0.05 * Math.sin(t * 3)} />
       </Home>
       <Tag x={540} y={236} on={q} size={62} bg="#FBC3D5">դեռ պարզ չէ</Tag>
     </>
@@ -612,7 +613,7 @@ const SayIt: React.FC<ShotP> = ({ t, T }) => {
   const pose: ToyPose = mv ? { ...w, lean: 0.04, head: { yaw: -0.3 }, face: { smile: 0.6, open: 0.6 * say, brow: 0.4 } } : u <= 0 ? { arms: [{ swing: 0.02, bend: 0.3 }, { to: [0.06, 1.5, 0.22], pole: [1, -0.6, 0] }], head: { yaw: 0.1, pitch: -0.05 }, face: { smile: 0.1, brow: 0.5 } }
     : { arms: [{ swing: 0.02, out: 0.15, bend: 0.3 }, { to: mix3([0.3, 0.92, 0.4], [0.33, 1.5, 0.2], held), pole: [1, -0.5, -0.2] }], head: { yaw: lerp(0, -0.35, look), pitch: -0.05 }, face: { smile: lerp(1, 0.2, look), brow: 0.6, blush: 0.6 } };
   const yaw = mv ? Math.PI / 2 : u <= 0 ? 0.5 : lerp(Math.PI / 2, 0.25, grab), hp = palmOf(pose, 1), glow = Math.max(0.15, ...M.map((m) => Math.exp(-Math.max(0, t - m) * 1.6) * (t > m ? 1 : 0)));
-  const cam = shotAt(t, [{ at: 0, c: [-1.35, 1.42, 0], h: 2.3, yaw: 0.25, pitch: 0.05 }, { at: T.adv.start, dur: 1.8, c: [-1.3, 1.46, 0], h: 2.15, yaw: 0.1 }, { at: T.m1 - 0.7, dur: 4.4, c: [0.75, 1.46, 0], h: 2.3, yaw: 0.2 }, { at: T.helps + 0.2, dur: 1.4, c: [1.25, 1.5, 0], h: 2.0, yaw: 0.0 }]);
+  const cam = shotAt(t, [{ at: 0, c: [-1.35, 1.42, 0], h: 2.3, yaw: 0.25, pitch: 0.05 }, { at: T.adv.start, dur: 1.8, c: [-1.3, 1.46, 0], h: 2.15, yaw: 0.1 }, { at: T.tryIt - 0.3, dur: 4.6, c: [0.95, 1.46, 0], h: 2.35, yaw: 0.18 }, { at: T.helps + 0.2, dur: 1.4, c: [1.25, 1.5, 0], h: 2.0, yaw: 0.0 }]);
   return (
     <>
       <Home view={cam}>
@@ -624,14 +625,14 @@ const SayIt: React.FC<ShotP> = ({ t, T }) => {
           {u <= 0 ? <QMark at={[-1.55, 2.2, 0.16]} s={0.26 * pop(t, T.adv.start + 0.1) * (1 - ramp(t, T.tryIt - 0.55, 0.15))} /> : null}
         </Flat>
       </Home>
-      {M.map((m, i) => { const q = clamp01((t - m + 0.05) / 1.0); return q <= 0 || q >= 1 ? null : <Tag key={i} p={[x + 0.42 - 0.2 * q, 1.62 + 0.58 * q, 0.3]} view={cam} on={Math.min(1, q * 6) * Math.min(1, (1 - q) * 4)} size={58} bg="#FFD43B">մկրատ</Tag>; })}
+      {M.map((m, i) => { const q = clamp01((t - m + 0.05) / 1.0); return q <= 0 || q >= 1 ? null : <Tag key={i} p={[x + 0.7 - 0.3 * q, 1.68 + 0.5 * q, 0.3]} view={cam} on={Math.min(1, q * 6) * Math.min(1, (1 - q) * 4)} size={58} bg="#FFD43B">մկրատ</Tag>; })}
     </>
   );
 };
 
 // ================================================================ pointer
 const Diver: React.FC<ShotP> = ({ t, T }) => {
-  const s = Math.sin(t * 1.6), cam = shotAt(t, [{ at: 0, c: [0, 1.1, 0], h: 2.5, yaw: -0.25, pitch: 0.02 }, { at: T.point.start, dur: 4, c: [0, 1.12, 0], h: 2.1, yaw: 0.1 }]), n = Math.floor(clamp01((t - T.point.start - 0.2) / 2.2) * 4.01);
+  const s = Math.sin(t * 1.6), cam = shotAt(t, [{ at: 0, c: [0.1, 1.2, 0], h: 2.3, yaw: -0.25, pitch: 0.02 }, { at: T.point.start, dur: 4, c: [0.12, 1.24, 0], h: 1.85, yaw: 0.1 }]), n = Math.floor(clamp01((t - T.point.start - 0.2) / 2.2) * 4.01);
   return (
     <>
       <Studio view={cam} at={[0, 1, 0]} area={2.4} floor={false} bg="#2A86A8" light={2.1} ambient={0.95} shade={0.6} keyColor="#E4FBFF" keyDir={[1.6, 7, 4]}>
@@ -663,7 +664,6 @@ const Cab: React.FC<ShotP> = ({ t, T }) => {
       {Array.from({ length: 7 }, (_, i) => <RBox key={i} at={[-4.5 + frac(i / 7 - sh / 9) * 9, -0.005, 0.95]} size={[0.6, 0.012, 0.08]} r={0.004} mat={clay("#FFFFFF")} />)}
       <group position={[-0.15, b, 0]}><Built g={cabGeo()} />
         <group position={[0.24, 1.07, 0.47]} rotation={[0, 0.35, 0.04 * Math.sin(t * 5)]} scale={0.72}><HeadMesh look={{ hair: "#D9D4CE", style: "short" }} f={{ smile: 1, brow: 0.6, blush: 0.6 }} /><Lathe at={[0, 0.12, -0.01]} name="md-flat" pts={[[0.23, 0], [0.225, 0.04], [0.15, 0.09], [0, 0.1]]} mat={clay("#6C6A5A", { rough: 0.95 })} /><RBox at={[0, 0.13, 0.21]} size={[0.24, 0.02, 0.14]} r={0.01} mat={clay("#6C6A5A", { rough: 0.95 })} /></group>
-        <RBox at={[0.12, 1.1, 0.502]} size={[1.42, 0.03, 0.012]} r={0.004} mat={clay("#26232F")} shadow={false} />
         {/* his brain on the roof, the back part (the hippocampus) lit up */}
         <group position={[-0.32, 1.36, 0.05]} scale={0.86 * g}><BrainToy yaw={0.45} pose={{ face: { smile: 1, brow: 0.5, look: [0.4, 0.1] }, arms: [[-0.48, 0.05, 0.1], [0.5, 0.3 + 0.04 * Math.sin(t * 8), 0.12]] }}><Ball at={[-0.3, -0.06, -0.02]} r={[0.17 * big, 0.12 * big, 0.17 * big]} mat={gloss(KEEP, { emissive: "#FFB300", glow: 0.35 })} /></BrainToy></group>
       </group>
@@ -708,7 +708,7 @@ const Family: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 const FewThings: React.FC<ShotP> = ({ t, T }) => {
-  const a = [T.stm2 + 0.05, T.stm2 + 0.45, T.stm2 + 0.85], cam = shotAt(t, [{ at: 0, c: [1.2, 1.5, 0], h: 2.1, yaw: 0.2, pitch: 0.04 }, { at: T.stm2, dur: 3.2, c: [1.2, 1.6, 0], h: 1.75, yaw: 0.04 }]), s = Math.sin(t * 2);
+  const a = [T.stm2 + 0.05, T.stm2 + 0.45, T.stm2 + 0.85], cam = shotAt(t, [{ at: 0, c: [1.2, 1.62, 0], h: 2.1, yaw: 0.2, pitch: 0.04 }, { at: T.stm2, dur: 3.2, c: [1.2, 1.86, 0], h: 1.86, yaw: 0.04 }]), s = Math.sin(t * 2);
   return (
     <Home view={cam} at={[1.2, 1, 0]} area={2.6}>
       <Flat t={t}>

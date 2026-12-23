@@ -10,7 +10,7 @@ published = "Two cubes, 23 Dec 13:06-13:12: YouTube SUQyYyiCqeU, TikTok 77224237
 
 done = [
   "By the main session: depth_two_eyes v3, plane_ears v3, two_cubes v3 (final), blind_spot v5, hangover v2, seasons_tilt v4, leap_years v3; brain_freeze v3 and mint_cold v3 with the open head section",
-  "By helpers, two at a time, with one brief: sound_direction v3, tickle_self v3, dessert_room v2, hypnic_jerk v3; monty_hall v5, fear_two_roads v3; sleep_paralysis v3 and mem_doorway v2 (in work at the time of writing)",
+  "By helpers, two at a time, with one brief: sound_direction v3, tickle_self v3, dessert_room v2, hypnic_jerk v3; monty_hall v5, fear_two_roads v3; sleep_paralysis v3 and mem_doorway v2",
   "Script, voice and timelines unchanged in all of them (DECISIONS #81). Every finished draft was looked at with one frame a second; -14.1 LUFS",
   "New shared parts: peep, ear, plane, person (real hands), globe (relief, real coastlines), paint (Armenian text on 3D things); Studio got `shade`; the eyes' highlight goes when the lids close",
   "patch_draft.sh: re-renders a few seconds of a draft and splices them in (a minute instead of 7-10)",
@@ -28,7 +28,7 @@ waiting_for_aik = [
 ]
 next = [
   "Finals of the approved dated Shorts (1080p on the laptop, ~13 min each, then full-range to TV-range colour), publish.json, posting: hangover 31 Dec - 1 Jan, seasons 3 Jan, leap years 5-6 Jan",
-  "sleep_paralysis and mem_doorway: check the helper's scenes, drafts, plans",
+  "sleep_paralysis and mem_doorway: look at the two last drafts (one frame a second), open their pages",
   "Kit check (kit_check.py after) once no scene is being changed; new parts into the picture catalogue parts.jpg",
   "Dessert: take the one voice peak near 1:44 down in the final (true peak 0.0 dB in the draft)",
   "Leap years final: the label «նոր՝ մոտ 26 վայրկյան» is already moved inwards in the code",

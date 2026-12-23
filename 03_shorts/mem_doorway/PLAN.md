@@ -277,3 +277,16 @@ The findings of `CODEX_FACTCHECK.md`, each checked against its source, and what 
   (it is the book's image, not part of the argument), then the `episodes` beat can lose its last sentence.
 - **MD11, «մեկ նույն սենյակում, մեկ էլ դռնով՝ հարևան սենյակ»:** spoken wording for "once within the same room,
   once through a doorway into the next room". Clear when heard once?
+
+## Animation plan (v2, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v1. Scene:
+`render/src/three/Doorway3D.tsx`, composition `MemDoorway3D`.
+
+A flat cut open like a doll's house. **What one has in mind lies on a small shelf above the head**; the violet door is the suspect and has a face.
+
+- **hook**: somebody stands in the kitchen, the shelf is empty, a psychologist questions the door; then the errand from the start: scissors for a present.
+- **memory**: Burnett's book; 3 to 5 things fit on the shelf; a cappuccino's foam (the book's comparison); a phone call pushes the scissors off (`հնարավոր բացատրություն`).
+- **study**: Radvansky et al., 2011: 60 students, a coloured block in a box, the same way within a room or through a door; errors of 100 answers: 23 and 28.
+- **episodes**: the rooms become a film strip, the door is the cut (`վարկած`). **doubt**: McFadyen et al., 2021: four experiments, no effect found; only when counting backwards more often a wrong `այո`: `դեռ պարզ չէ`.
+- **advice**: say it on the way: «մկրատ» three times. **pointer**: a diver, a London cab. **takeaway**: the whole family forgets; few things fit at a time.

@@ -295,3 +295,17 @@ long_pointer, takeaway**. Unchanged: hook, mismatch.
   the term you use, or «երազների փուլում», «ռեմ քնի ժամանակ»?
 - **SP9, the webinar 1 recording:** its YouTube link is not in the repository (needed for the description and the
   "Related video").
+
+## Animation plan (v3, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v2. Scene:
+`render/src/three/SleepParalysis3D.tsx`, composition `SleepParalysis3D`.
+
+Night blue, a girl in a brass bed under a carpet. **Colour = the muscles are on, stone grey = they are off**: her sleeves and the patchwork quilt turn to stone. Nobody else is ever in the
+room: what seems to be somebody is a coat on its stand (Aik cut the part about a stranger from the script; two sentences still name the feeling).
+
+- **hook**: she wakes, turns to stone, the coat seems to look at her. **khipilik**: a pop-up book with a grandfather and the spirit on his chest; Fuseli in clay before his `«Մղձավանջ», 1781` (`նկարազարդում՝ ըստ կտավի`).
+- **switch**: the spirit bursts; the brain at a big switch; a dream of football plays while the body lies still; eyes and breath go on.
+- **mismatch**: a bunk bed: consciousness sleeps above, the muscles (a strongman) below; usually both wake together, sometimes only the upper one. Fear and the living coat are tagged `հնարավոր բացատրություն`; the lamp goes on, it is a coat.
+- **numbers**: a hundred beds: about 8, then 28 awake; a third field, Norway 2026, 18.8% (FACTS). **doctor**: morning, regular hours, not on the back, when to see a doctor.
+- **pointer**: a dolphin with half a brain asleep, a jellyfish in a nightcap. **takeaway**: the strongman wakes a little late.
