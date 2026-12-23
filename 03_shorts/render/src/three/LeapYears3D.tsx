@@ -251,10 +251,10 @@ const Centuries: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0.6, 0]} area={2.2} bg={back ? "#F3E4C8" : "#DCE9F2"}>
-        {YEARS.map((y, i) => { const x = (i - 1.5) * 0.62, k = pop(t, at[i] - 0.1), gone = i < 3 && !back ? off(i) : 0, h = 0.62; return (
+        {YEARS.map((y, i) => { const x = (i - 1.5) * 0.62, k = pop(t, at[i] - 0.1), st = smooth((t - T.now + 0.3 - 0.07 * i) / 0.35), gone = i < 3 && !back ? off(i) : 0, h = 0.62; return (
           <group key={y} position={[x, 0, 0]}>
-            <mesh position={[0, (h * k) / 2, 0]} scale={[1, Math.max(0.01, k), 1]} material={clay(i < 3 ? "#EFE3CF" : "#CFE9DF", { rough: 0.7 })} castShadow receiveShadow><cylinderGeometry args={[0.24, 0.26, h, 40]} /></mesh>
-            {k > 0.5 ? <Words at={[0, 0.34, 0.255]} h={0.17} max={0.44}>{String(y)}</Words> : null}
+            <mesh position={[0, (h * st) / 2, 0]} scale={[1, Math.max(0.01, st), 1]} material={clay(i < 3 ? "#EFE3CF" : "#CFE9DF", { rough: 0.7 })} castShadow receiveShadow><cylinderGeometry args={[0.24, 0.26, h, 40]} /></mesh>
+            {st > 0.6 ? <Words at={[0, 0.34, 0.255]} h={0.17} max={0.44}>{String(y)}</Words> : null}
             {!back || i < 3 ? <group position={[0.5 * gone * (i - 1), h + 0.36 + 0.5 * gone, 0.6 * gone]} rotation={[0.8 * gone, 0, 0.7 * gone * (i - 1.2)]}><Page n="29" month="փետր." band={back ? OLD : i < 3 ? ERR : NEW} s={0.44 * (back ? old * (1 + 0.1 * Math.sin(Math.PI * clamp01((t - T.each - 0.15 * i) / 0.5))) : k * (1 - gone))} /></group> : null}
           </group>); })}
         {!back ? <Tick at={[0.93 + 0.27, 1.3, 0.15]} s={1.0 * pop(t, T.y20 + 0.6) + 0.0001} /> : null}
@@ -296,8 +296,8 @@ const Wall: React.FC<ShotP> = ({ t, T }) => {
           <group position={[0.62, 1.2, 0.05]} rotation={[0.9 * Math.sin(Math.PI * sw), -0.15, 0]}><Page n={sw > 0.5 ? "1923" : "1922"} month="օրացույց" foot={sw > 0.5 ? "նոր" : "հին"} band={sw > 0.5 ? NEW : OLD} rings s={0.82} /></group>
           <Flakes t={t} box={[[-1.6, 0, -0.8], [1.6, 2.6, 1]]} n={70} r={0.016} v={0.4} /></>}
       </Studio>
-      <Tag x={540} y={236} on={right ? 0 : pop(t, T.jerusalem.start + 0.3)} size={52}>Հայաստան</Tag><Tag x={540} y={236} on={right ? pop(t, T.stayed) : 0} size={52} bg="#FFE3B8">Երուսաղեմ՝ հին օրացույցով</Tag>
-      <Tag x={795} y={1040} on={right ? pop(t, T.n19 - 0.05) : 0} size={56} bg="#FFD43B">նույն օրն է</Tag>
+      <Tag x={540} y={236} on={right ? 0 : pop(t, T.jerusalem.start + 0.3)} size={52}>Հայաստան</Tag><Tag x={540} y={236} on={right ? pop(t, T.stayed) * (1 - ramp(t, T.n19 - 0.25, 0.2)) : 0} size={52} bg="#FFE3B8">Երուսաղեմ՝ հին օրացույցով</Tag>
+      <Tag x={540} y={236} on={right ? pop(t, T.n19 - 0.05) : 0} size={64} bg="#FFD43B">նույն օրն է</Tag>
     </>
   );
 };
@@ -312,7 +312,7 @@ const Watches: React.FC<ShotP> = ({ t, T }) => {
         <group position={[0.52, 0.34, 0]} scale={0.62 * (0.5 + 0.5 * a)}><mesh rotation={[Math.PI / 2, 0, 0]} material={gloss(NEW)} castShadow><cylinderGeometry args={[0.3, 0.3, 0.13, 56]} /></mesh><mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.012]} material={clay("#FFFDF6")}><cylinderGeometry args={[0.255, 0.255, 0.13, 56]} /></mesh><RBox at={[0, 0.36, 0]} size={[0.09, 0.12, 0.08]} r={0.02} mat={metal()} />
           {[-1, 1].map((q) => <Ball key={q} at={[q * 0.075, 0.03, 0.085]} r={[0.024, 0.034, 0.012]} mat={gloss("#2B2530")} shadow={false} />)}<Tube name="ly-hm" pts={[[-0.05, -0.06, 0.085], [0, -0.095, 0.088], [0.05, -0.06, 0.085]]} r={0.0085} mat={gloss("#2B2530")} shadow={false} /><Seg a={[0, 0, 0.09]} b={[0.19 * Math.sin(-an), 0.19 * Math.cos(-an), 0.09]} r={0.008} mat={clay(ERR)} shadow={false} /></group>
       </Studio>
-      <Tag x={305} y={400} on={1} size={48} bg="#FFE3B8">հին՝ 11 րոպե</Tag><Tag x={775} y={400} on={a} size={48} bg="#C8EBE2">նոր՝ մոտ 26 վայրկյան</Tag>
+      <Tag x={305} y={400} on={1} size={48} bg="#FFE3B8">հին՝ 11 րոպե</Tag><Tag x={735} y={505} on={a} size={46} bg="#C8EBE2">նոր՝ մոտ 26 վայրկյան</Tag>
       <Tag x={540} y={236} on={pop(t, T.perfect - 0.1)} size={50}>տարեկան սխալը</Tag>
     </>
   );
