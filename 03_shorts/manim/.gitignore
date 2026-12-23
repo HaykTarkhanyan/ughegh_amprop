@@ -1,5 +1,7 @@
 media/
 .venv/
 .render.lock
+.types.lock
+*.line/
 .prep_done
 .rbox

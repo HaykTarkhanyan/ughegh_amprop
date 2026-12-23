@@ -6,30 +6,36 @@ import fs from "node:fs";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
+import { pubOne } from "./pub_one.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i < 0 ? def : args.splice(i, 2)[1]; };
-const entry = opt("entry", "src/index.ts"), scale = Number(opt("scale", "0.5")), gl = opt("gl", "angle"), cols = Number(opt("cols", "6")), outArg = opt("out", "");
+const entry = opt("entry", "src/index.ts"), scale = Number(opt("scale", "0.5")), gl = opt("gl", "angle"), cols = Number(opt("cols", "6")), outArg = opt("out", ""), tabs = opt("tabs", "3"), look = opt("look", "");
 const [id, ...ts] = args;
 const out = outArg || path.join("out", "stills3", id ?? "x");
 if (!id || ts.length === 0) throw new Error("give a composition and at least one time");
 const times = ts.flatMap((a) => { if (!a.includes(":")) return [Number(a)]; const [x, y, s] = a.split(":").map(Number); return Array.from({ length: Math.floor((y - x) / s + 1e-6) + 1 }, (_, i) => x + i * s); });
 const t0 = Date.now();
-const serveUrl = await bundle({ entryPoint: path.resolve(entry), rspack: true });
+const one = /one_(\w+)\.tsx$/.exec(entry)?.[1], publicDir = one ? pubOne(one) : undefined; // one Short alone needs 15 MB of public/, not all 450
+const serveUrl = await bundle({ entryPoint: path.resolve(entry), rspack: true, publicDir });
 // the bundle in Temp holds a full copy of public/ (0.7 GB): gone when this script ends, also after an error (58 of them had filled the disk on 2026-12-23)
 process.on("exit", () => { if (path.basename(serveUrl).startsWith("remotion-webpack-bundle-")) fs.rmSync(serveUrl, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); });
 console.log(`bundled in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-const chromiumOptions = { gl };
+const chromiumOptions = { gl }, inputProps = look ? { look: Number(look) } : {}; // --look 1: without the finish of look.tsx
 const browser = await openBrowser("chrome", { chromiumOptions });
-const composition = await selectComposition({ serveUrl, id, puppeteerInstance: browser, chromiumOptions });
+const composition = await selectComposition({ serveUrl, id, inputProps, puppeteerInstance: browser, chromiumOptions });
 fs.mkdirSync(out, { recursive: true });
-const files = [];
-for (const t of times) {
-  const frame = Math.min(composition.durationInFrames - 1, Math.max(0, Math.round(t * composition.fps)));
-  const f = path.join(out, `t${t.toFixed(2).padStart(6, "0")}.jpg`);
-  await renderStill({ composition, serveUrl, output: f, frame, scale, imageFormat: "jpeg", jpegQuality: 90, puppeteerInstance: browser, chromiumOptions, overwrite: true, onBrowserLog: (l) => { if (l.type === "error" || l.type === "warning") console.log(`[${l.type}] ${l.text.slice(0, 300)}`); } });
-  files.push(f);
-}
+const files = times.map((t) => path.join(out, `t${t.toFixed(2).padStart(6, "0")}.jpg`));
+let next = 0;
+// three pages at once; a picture that hangs (the laptop slept) fails after two minutes instead of blocking the queue
+const worker = async () => {
+  while (next < times.length) {
+    const i = next++;
+    const frame = Math.min(composition.durationInFrames - 1, Math.max(0, Math.round(times[i] * composition.fps)));
+    await renderStill({ composition, serveUrl, inputProps, output: files[i], frame, scale, imageFormat: "jpeg", jpegQuality: 90, puppeteerInstance: browser, chromiumOptions, overwrite: true, timeoutInMilliseconds: 120000, onBrowserLog: (l) => { if (l.type === "error" || l.type === "warning") console.log(`[${l.type}] ${l.text.slice(0, 300)}`); } });
+  }
+};
+await Promise.all(Array.from({ length: Math.min(Number(tabs), times.length) }, worker));
 await browser.close({ silent: true });
 const list = path.join(out, "sheet.txt");
 fs.writeFileSync(list, files.map((f) => `file '${path.resolve(f).replaceAll("\\", "/")}'`).join("\n"));

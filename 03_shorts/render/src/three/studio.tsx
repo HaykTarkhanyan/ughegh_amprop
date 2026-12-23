@@ -21,6 +21,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { FONT } from "../theme";
 import { PAPER, clamp01 } from "./kit3";
+import { Creases, LOOK } from "./look";
 import type { V3 } from "./kit3";
 
 export const W = 1080;
@@ -221,8 +222,9 @@ export const Key: React.FC<{ at: V3; area: number; k: number; dir: V3; color?: s
     </>
   );
 };
-export type StudioProps = { view: View; children: React.ReactNode; at?: V3; area?: number; floor?: boolean; floorY?: number; light?: number; ambient?: number; keyDir?: V3; bg?: string; keyColor?: string; shade?: number; fog?: [number, number]; fogColor?: string };
-export const Studio: React.FC<StudioProps> = ({ view, children, at = [0, 0.8, 0], area = 3.2, floor = true, floorY = 0, light = 2.6, ambient = 1, keyDir = [3.2, 6.5, 4.6], bg, keyColor, shade, fog, fogColor }) => {
+export type StudioProps = { view: View; children: React.ReactNode; at?: V3; area?: number; floor?: boolean; floorY?: number; light?: number; ambient?: number; keyDir?: V3; bg?: string; keyColor?: string; shade?: number; fog?: [number, number]; fogColor?: string; creases?: number };
+export const Studio: React.FC<StudioProps> = ({ view, children, at = [0, 0.8, 0], area = 3.2, floor = true, floorY = 0, light = 2.6, ambient = 1, keyDir = [3.2, 6.5, 4.6], bg, keyColor, shade, fog, fogColor, creases = 1 }) => {
+  const amb = LOOK >= 2 ? ambient * 0.9 : ambient, sh = shade ?? (LOOK >= 2 ? 0.78 : 0.62);
   const ready = useLogo();
   const dist = vec(view.pos).distanceTo(vec(view.look)); // fog starts fog[0] m behind the point the camera looks at
   return !ready ? null : (
@@ -231,12 +233,13 @@ export const Studio: React.FC<StudioProps> = ({ view, children, at = [0, 0.8, 0]
     gl={{ antialias: true, alpha: true, toneMapping: THREE.NeutralToneMapping, toneMappingExposure: 1.0 }} camera={{ fov: view.fov, near: 0.05, far: 200 }}
   >
     <Cam v={view} />
-    <Env k={0.5 * ambient} />
+    <Env k={0.5 * amb} />
+    {LOOK >= 2 && creases > 0 ? <Creases k={creases} /> : null}
     {bg ? <color attach="background" args={[bg]} /> : null}
     {fog ? <fog attach="fog" args={[fogColor ?? bg ?? PAPER.bg, dist + fog[0], dist + fog[1]]} /> : null}
-    <hemisphereLight args={["#ffffff", "#f0dcc4", 1.15 * ambient]} />
-    <Key at={at} area={area} k={light} dir={keyDir} color={keyColor} shade={shade} />
-    <directionalLight position={[-5, 3.5, -4]} intensity={0.9 * ambient} color="#dff1ff" />
+    <hemisphereLight args={["#ffffff", "#f0dcc4", 1.15 * amb]} />
+    <Key at={at} area={area} k={light} dir={keyDir} color={keyColor} shade={sh} />
+    <directionalLight position={[-5, 3.5, -4]} intensity={0.9 * amb} color="#dff1ff" />
     {floor ? (
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[at[0], floorY, at[2]]} receiveShadow>
         <planeGeometry args={[60, 60]} />

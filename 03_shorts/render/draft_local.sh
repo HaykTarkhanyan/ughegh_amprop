@@ -5,4 +5,5 @@ python -X utf8 -c "
 import sys; sys.path.insert(0,'cloud'); import nbox
 open('src/one_$s.tsx','w',encoding='utf-8').write(nbox.one_entry('$s'))" || exit 1
 mkdir -p out/drafts/$s/nbox_$name
-python ../manim/lock.py $s-draft -- npx remotion render src/one_$s.tsx $id out/drafts/$s/nbox_$name/$name.mp4 --scale=0.6 --image-format=jpeg --jpeg-quality=92 --crf=19 --concurrency=2 --gl=angle --timeout=120000 > ../../logs/draftl_$s.txt 2>&1; echo "rc $?" >> ../../logs/draftl_$s.txt
+node pub_one.mjs $s > /dev/null || exit 1
+python ../manim/lock.py $s-draft -- npx remotion render src/one_$s.tsx $id out/drafts/$s/nbox_$name/$name.mp4 --scale=0.6 --image-format=jpeg --jpeg-quality=92 --crf=19 --concurrency=2 --gl=angle --public-dir=out/pub/$s --timeout=120000 > ../../logs/draftl_$s.txt 2>&1; echo "rc $?" >> ../../logs/draftl_$s.txt

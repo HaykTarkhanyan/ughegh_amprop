@@ -13,6 +13,7 @@ Render box (DECISIONS #47): while the file manim/.rbox exists (the GCE render bo
 without taking the local lock (the box renders several at once). SHORTS_CUES_ONLY=1 runs, SHORTS_REMOTE=0, and
 every other command (Remotion, timelines) stay local and take the lock as before.
 """
+import ctypes
 import json
 import os
 import shutil
@@ -22,7 +23,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-LOCK = HERE / ".render.lock"
+LOCK = HERE / f".{os.environ.get('LOCK_NAME', 'render')}.lock"  # LOCK_NAME=types: a second queue, for type checks (1 GB of RAM each)
 RBOX = HERE / ".rbox"
 GCLOUD = r"C:\Users\hayk_\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"
 GONE = {"STOPPING", "STOPPED", "TERMINATED", "SUSPENDING", "SUSPENDED"}
@@ -58,9 +59,26 @@ def remote_manim_args(cmd: list[str]) -> list[str] | None:
 
 
 def alive(pid: int) -> bool:
-    # os.kill(pid, 0) would terminate the process on Windows, so ask tasklist instead
-    out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True).stdout
-    return str(pid) in out
+    # os.kill(pid, 0) would terminate the process on Windows. Until 2026-12-24 this asked tasklist: half a second of CPU for every waiter, every three seconds
+    k = ctypes.windll.kernel32
+    h = k.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+    if not h:
+        return False
+    code = ctypes.c_ulong()
+    ok = k.GetExitCodeProcess(h, ctypes.byref(code))
+    k.CloseHandle(h)
+    return bool(ok) and code.value == 259  # STILL_ACTIVE
+
+
+def first_in_line(me: Path) -> bool:
+    """Tickets are files `<rank>_<time>_<pid>` in a folder beside the lock: the smallest name of a living process goes next (RANK=0..9, default 5)."""
+    for f in sorted(me.parent.glob("*_*_*")):
+        if f == me:
+            return True
+        if alive(int(f.name.rsplit("_", 1)[1])):
+            return False
+        f.unlink(missing_ok=True)
+    return True
 
 
 def release(pid: str) -> bool:
@@ -77,11 +95,22 @@ def release(pid: str) -> bool:
 def acquire(label: str) -> None:
     last_note = 0.0
     t0 = time.time()
+    line = LOCK.with_suffix(".line")
+    line.mkdir(exist_ok=True)
+    ticket = line / f"{os.environ.get('RANK', '5')}_{time.time_ns()}_{os.getpid()}"
+    ticket.touch()
     while True:
+        if not first_in_line(ticket):
+            if time.time() - last_note > 60:
+                print(f"[lock] number {sorted(x.name for x in line.iterdir()).index(ticket.name) + 1} in line", flush=True)
+                last_note = time.time()
+            time.sleep(1.5)
+            continue
         try:
             fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
             os.write(fd, f"{os.getpid()} {label} {time.strftime('%H:%M:%S')}".encode())
             os.close(fd)
+            ticket.unlink(missing_ok=True)
             if time.time() - t0 > 1:
                 print(f"[lock] got it after {time.time() - t0:.0f} s", flush=True)
             return
@@ -94,7 +123,7 @@ def acquire(label: str) -> None:
                 time.sleep(0.5)
                 continue
             if holder and holder[0].isdigit() and not alive(int(holder[0])):
-                # alive() takes half a second: another waiter may have cleared this lock and taken a new one meanwhile, so
+                # another waiter may have cleared this lock and taken a new one meanwhile, so
                 # remove it only if it is still the same (two renders ran at once on 2026-12-23)
                 if release(holder[0]):
                     print(f"[lock] removed a stale lock: {' '.join(holder)}", flush=True)

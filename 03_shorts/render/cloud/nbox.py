@@ -1,7 +1,7 @@
 """Run a Node render command of this folder on a cloud box (cloud/nbox_startup.sh) instead of the laptop (DECISIONS #77).
 
     python cloud/nbox.py fetch <job id> --out DIR        a watcher that died (the id is in its log): wait again, bring the files
-    python cloud/nbox.py up [--machine c2d-highcpu-8]     create the box (trial credit; deletes itself when idle or after 5 h)
+    python cloud/nbox.py up [--machine c2d-highcpu-8] [--jobs 3] [--hours 5]     create the box (trial credit; deletes itself when idle or after 5 h)
     python cloud/nbox.py run --short <short> [--out DIR] -- <command>     e.g. -- node stills3.mjs --gl swangle --out res Luggage 0:90:5
     python cloud/nbox.py down                              delete the box
 
@@ -80,7 +80,7 @@ def get(name: str, missing_ok: bool = False) -> bytes | None:
     return api(f"{API}/{quote(name, safe='')}?alt=media", missing_ok=missing_ok)
 
 
-def up(machine: str, idle: int = 25) -> None:
+def up(machine: str, idle: int = 25, jobs: int = 3, hours: int = 5) -> None:
     if STATE.exists():
         raise SystemExit(f"{STATE} exists: a box is up ({STATE.read_text(encoding='utf-8').strip()}); run down first")
     with tempfile.TemporaryDirectory() as d:
@@ -91,8 +91,8 @@ def up(machine: str, idle: int = 25) -> None:
         g("storage", "cp", str(pkg), f"gs://{BUCKET}/nbox/pkg.tar.gz")
     name = f"nbox-{time.strftime('%m%d%H%M')}"
     g("compute", "instances", "create", name, "--zone", ZONE, "--machine-type", machine, "--image-family", "debian-12", "--image-project", "debian-cloud",
-      "--boot-disk-size", "30GB", "--scopes", "storage-rw,logging-write", "--metadata", f"bucket={BUCKET},jobs=3,idle={idle}",
-      "--metadata-from-file", f"startup-script={HERE / 'cloud' / 'nbox_startup.sh'}", "--max-run-duration", "5h", "--instance-termination-action", "DELETE")
+      "--boot-disk-size", "30GB", "--scopes", "storage-rw,logging-write", "--metadata", f"bucket={BUCKET},jobs={jobs},idle={idle}",
+      "--metadata-from-file", f"startup-script={HERE / 'cloud' / 'nbox_startup.sh'}", "--max-run-duration", f"{hours}h", "--instance-termination-action", "DELETE")
     STATE.write_text(json.dumps({"vm": name, "t": time.time()}), encoding="utf-8")
     log.info("%s is starting (%s)", name, machine)
 
@@ -125,7 +125,7 @@ def run(short: str, out: Path, cmd: list[str]) -> int:
             # of src/data only this Short's timeline (the data is 95% of src/); src/one.tsx exists only on the box
             (Path(d) / "one.tsx").write_text(entry, encoding="utf-8")
             t.add(Path(d) / "one.tsx", "src/one.tsx")
-            data = [f"src/data/{x}.json" for x in shorts]
+            data = [f"src/data/{x}.json" for x in shorts] + data_of(short)
             t.add(HERE / "src", "src", filter=lambda i: i if i.isdir() or not i.name.startswith("src/data/") or i.name in data else None)
             for f in HERE.glob("tsconfig*.json"):
                 t.add(f, f.name)
@@ -165,6 +165,24 @@ def fetch_job(job: str, out: Path, t0: float) -> int:
     return rc
 
 
+def data_of(short: str) -> list[str]:
+    """Every src/data file the scene reaches through its imports (the globe's coastlines, a demo's numbers, another scene's timeline)."""
+    todo, seen, out = [HERE / "src" / "three" / re.search(r'"\./three/([\w/]+)"', one_entry(short).split("StudioShort", 1)[1]).group(1)], set(), set()
+    while todo:
+        f = next((x for x in (todo[0].with_name(todo[0].name + e) for e in (".tsx", ".ts")) if x.exists()), None)
+        todo.pop(0)
+        if f is None or f in seen:
+            continue
+        seen.add(f)
+        for i in re.findall(r'from "(\.[^"]+)"', f.read_text(encoding="utf-8")):
+            q = (f.parent / i).resolve()
+            if q.suffix == ".json":
+                out.add(q.relative_to(HERE).as_posix())
+            else:
+                todo.append(q)
+    return sorted(out)
+
+
 def one_entry(short: str) -> str:
     """An entry point with this Short alone, so that a broken scene of another Short cannot stop it (several are drawn at once)."""
     for f in sorted((HERE / "src" / "three").glob("*.tsx")):
@@ -182,6 +200,8 @@ def main() -> None:
     u = sub.add_parser("up")
     u.add_argument("--machine", default="c2d-highcpu-8")
     u.add_argument("--idle", type=int, default=25, help="minutes without a job before it powers off")
+    u.add_argument("--jobs", type=int, default=3, help="jobs at once")
+    u.add_argument("--hours", type=int, default=5, help="deletes itself after this long at the latest")
     sub.add_parser("down")
     w = sub.add_parser("fetch")
     w.add_argument("job")
@@ -192,7 +212,7 @@ def main() -> None:
     r.add_argument("cmd", nargs=argparse.REMAINDER)
     a = ap.parse_args()
     if a.do == "up":
-        up(a.machine, a.idle)
+        up(a.machine, a.idle, a.jobs, a.hours)
     elif a.do == "down":
         down()
     elif a.do == "fetch":
