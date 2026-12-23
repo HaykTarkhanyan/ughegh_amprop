@@ -14,5 +14,16 @@ import { WRINKLED } from "./three/WrinkledFingers";
 import { PLANE_EARS } from "./three/PlaneEars3D";
 import { TWO_CUBES } from "./three/TwoCubes3D";
 import { TWO_EYES } from "./three/TwoEyes";
+import { BLIND_SPOT } from "./three/BlindSpot3D";
+import { DESSERT } from "./three/Dessert";
+import { HANGOVER } from "./three/Hangover3D";
+import { HYPNIC } from "./three/Hypnic";
+import { LEAP_YEARS } from "./three/LeapYears3D";
+import { SEASONS } from "./three/Seasons3D";
+import { SOUND_SIDE } from "./three/SoundSide";
+import { TICKLE } from "./three/Tickle";
 
-registerRoot(() => <>{[BRAIN_FREEZE, MINT_COLD, LUGGAGE, ESCALATOR, STAIN, SNOW_QUIET, TRAIN_EYES, HAND_DRYER, WRINKLED, TWO_EYES, PLANE_EARS, TWO_CUBES].map(studioComposition)}</>);
+registerRoot(() => <>{[
+  BRAIN_FREEZE, MINT_COLD, LUGGAGE, ESCALATOR, STAIN, SNOW_QUIET, TRAIN_EYES, HAND_DRYER, WRINKLED, TWO_EYES, PLANE_EARS, TWO_CUBES,
+  BLIND_SPOT, DESSERT, HANGOVER, HYPNIC, LEAP_YEARS, SEASONS, SOUND_SIDE, TICKLE,
+].map(studioComposition)}</>);

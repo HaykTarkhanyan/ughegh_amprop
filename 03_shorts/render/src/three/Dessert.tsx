@@ -641,8 +641,8 @@ const Two: React.FC<ShotP> = ({ t, T }) => {
         {done > 0.1 ? <Level x0={-0.24} x1={0.24} y={H + 0.004} z={0.48} on={clamp01(done)} /> : null}
       </Studio>
       <Tag p={[0, 1.75, 0.36]} view={cam} on={done} size={60} bg="#FFD9C4" line={CAL}>+60% կալորիա</Tag>
-      <Tag x={262} y={1035} on={pop(t, T.diff - 0.4)} size={46}>4 տարբեր</Tag>
-      <Tag x={812} y={1035} on={pop(t, T.whenS)} size={43}>4 անգամ նույնը</Tag>
+      <Tag x={278} y={1035} on={pop(t, T.diff - 0.4)} size={40}>4 տարբեր</Tag>
+      <Tag x={742} y={1035} on={pop(t, T.whenS)} size={40}>4 անգամ նույնը</Tag>
     </>
   );
 };
