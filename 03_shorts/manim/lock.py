@@ -134,6 +134,16 @@ def acquire(label: str) -> None:
             time.sleep(3)
 
 
+MIN_FREE_GB = 12.0  # Aik, 2026-12-24: "make sure that storage doesnt get full"
+
+
+def enough_disk(label: str) -> None:
+    """No render starts on a disk that is nearly full: a draft needs up to 0.5 GB, a bundle of the whole public/ 0.7 GB."""
+    free = shutil.disk_usage(HERE).free / 1e9
+    if free < MIN_FREE_GB:
+        raise SystemExit(f"[lock] ERROR {label}: only {free:.1f} GB of disk space free, a render needs {MIN_FREE_GB:.0f}. Nothing was rendered. Tell the main session; do not delete anything yourself.")
+
+
 def main() -> int:
     if "--" not in sys.argv or sys.argv.index("--") != 2:
         raise SystemExit(__doc__)
@@ -149,6 +159,7 @@ def main() -> int:
         raise SystemExit(f"command not found: {cmd[0]}")
     acquire(label)
     try:
+        enough_disk(label)
         return subprocess.run([exe, *cmd[1:]]).returncode
     finally:
         release(str(os.getpid()))
