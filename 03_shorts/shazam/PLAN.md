@@ -215,3 +215,18 @@ question SZ4).
   replace the concert anecdote if you prefer history to the joke.
 - **SZ7, length:** the estimate is close to the top of the 1:45-2:30 range. The first cut, if one is needed, is the
   noise beat's middle sentence or the «Նույն աստղը կա հազարավոր երգերում» clause.
+
+## Animation plan (v5, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v4. Scene:
+`render/src/three/Shazam3D.tsx`, composition `Shazam3D`.
+
+Yellow = the song's stars, pink = the clip and its fingerprints, grey = noise, teal = found. **Computed** from the same synthetic duduk-like tune as before (`shazam/build/demo.json`, packed
+into `render/src/data/shazam_demo.json`): the relief, 46 stars, the 12 that noise puts out, 28 grey dots, the clip, 100 pairs, the votes (19 against 2), 13 of 17 stars that coincide, live only 4 of 17.
+
+- **hook**: a cafe at night, a phone held up, the song is the sky above it. **picture**: a duduk player before a board; loudness is height, so the melody becomes a mountain range with yellow ridges.
+- **stars**: only the summits get a star, the mountains sink, the board becomes the night sky; a telescope; `համաստեղությունների քարտեզ`.
+- **noise**: talk and a cup throw grey dots at the board, 12 stars go out, the others stay where they are. **search**: a sheet of glass with the clip's stars slides over the song and fits; then a library without end, a billion seconds.
+- **pairs**: two stars and the time between them, three numbers; one star is in every song (`սխեմա`), the pair in one; fingerprints go into a card catalogue: song Բ, 0:47.
+- **match**: fingerprints fly from the phone onto two piles; the glass lands at 0:47. **live**: the recording beside the live tune; the concert: behind the curtain a tape recorder turns (`նկարազարդում`).
+- **takeaway**: the sky again.

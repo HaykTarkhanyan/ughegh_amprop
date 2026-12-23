@@ -39,7 +39,7 @@ const times = (S: Timeline) => ({
   m300: S.at("hook", "300"), micro: S.at("hook", "միկրովայրկյանում"), mill: S.at("hook", "միլիոնական"), phone: S.at("hook", "Հեռախոսիդ"),
   travel: S.beat("travel_time"), place: S.at("travel_time", "Տեղդ"), cmp: S.at("travel_time", "համեմատում"), sent: S.at("travel_time", "ուղարկել"), came: S.at("travel_time", "հասել"), way: S.at("travel_time", "Ճանապարհի"), dist: S.at("travel_time", "հեռավորությունը"),
   orbit: S.beat("orbit"), pace: S.at("orbit", "տեմպով"), motion: S.at("orbit", "Շարժումն"), slow: S.at("orbit", "դանդաղեցնում"), grav: S.at("orbit", "ուղեծրի"), diff: S.at("orbit", "տարբերությունն"), fast: S.at("orbit", "արագացնում"), two: S.at("orbit", "Երկու"), opp: S.at("orbit", "հակառակ"),
-  show: S.beat("clock_showcase"), n7: S.at("clock_showcase", "7"), n45: S.at("clock_showcase", "45"), look: S.at("clock_showcase", "Մեծ"), unc: S.at("clock_showcase", "Չուղղված"), n38: S.at("clock_showcase", "38"), sig: S.at("clock_showcase", "ազդանշանի"), ign: S.at("clock_showcase", "անտեսել"),
+  show: S.beat("clock_showcase"), n7: S.at("clock_showcase", "7"), n45: S.at("clock_showcase", "45"), look: S.at("clock_showcase", "Մեծ"), unc: S.at("clock_showcase", "Չուղղված"), n38: S.at("clock_showcase", "38"), that: S.at("clock_showcase", "Այդ"), sig: S.at("clock_showcase", "ազդանշանի"), ign: S.at("clock_showcase", "անտեսել"),
   rec: S.beat("receiver"), perfect: S.at("receiver", "կատարյալ"), n4: S.at("receiver", "4"), spot: S.at("receiver", "տեղդ"), dev: S.at("receiver", "շեղումը"), only: S.at("receiver", "Այսինքն"),
   doubt: S.beat("doubt"), no: S.at("doubt", "Ոչ"), common: S.at("doubt", "ընդհանուր"), pass: S.at("doubt", "անցնել"), only2: S.at("doubt", "միայն"), prec: S.at("doubt", "Ճշգրիտ"), corr: S.at("doubt", "ուղղումները"),
   real: S.beat("corrections"), period: S.at("corrections", "պարբերաբար"), rate: S.at("corrections", "տեմպը"), changes: S.at("corrections", "փոփոխությունները"), dot: S.at("corrections", "Քարտեզի"), whole: S.at("corrections", "ամբողջ"),
@@ -226,7 +226,20 @@ const DialShot: React.FC<ShotP> = ({ t, T }) => {
       </Studio>
       <Tag p={sn} view={cam} dy={-150} dx={20} on={again ? pop(t, a7) : pop(t, T.n7 - 0.1)} size={58} bg="#BFE0F7">− 7</Tag><Tag p={[1.05, 0.05, 0.4]} view={cam} dy={-265} dx={-10} on={again ? pop(t, a45) : pop(t, T.n45 - 0.1)} size={58} bg="#FFD9A8">+ 45</Tag>
       <Tag x={540} y={236} on={pop(t, T.show.start + 0.3) * (1 - ramp(t, T.n38 - 0.3, 0.2))} size={46}>{t > T.unc - 0.1 ? "չուղղված ժամացույցը" : "օրական, միկրովայրկյան"}</Tag><Tag x={540} y={236} on={pop(t, T.n38 - 0.1)} size={54} bg="#FFD43B">օրական մոտ + 38 միկրովայրկյան</Tag>
-      <Tag x={540} y={338} on={pop(t, T.sig - 0.1) * (1 - ramp(t, T.show.end + 0.1, 0.25))} size={42} bg="#FFE9A8">1 միկրովայրկյանում լույսը՝ 300 մ</Tag>
+    </>
+  );
+};
+
+// the same way of the signal as before: here the microseconds count
+const Way: React.FC<ShotP> = ({ t, T }) => {
+  const A: V3 = [1.2, 2.42, -0.1], B: V3 = [-0.78, 1.32, 0.22], no = pop(t, T.ign - 0.1), cam = shotAt(t, [{ at: 0, c: [0.2, 1.5, 0], h: 3.5, yaw: -0.1, pitch: 0.03 }, { at: T.that, dur: 5, c: [0.2, 1.52, 0], h: 3.2, yaw: 0.08 }]);
+  return (
+    <>
+      <Studio view={cam} at={[0, 1, 0]} area={4} floor={false} ambient={0.62} shade={0.85} light={3} keyDir={[4, 6.4, 4]}>
+        <Ground /><Person at={[-0.8, 0, 0]} yaw={0.3} look={HERO} pose={{ ...LOOKP, face: { smile: 0.4, look: [0, -0.4], brow: 0.4 } }} hands={[{ i: 0, dir: [0.35, 0.3, 1], up: [0, 1, 0], pose: "flat" }, { i: 1, dir: [-0.35, 0.3, 1], up: [0, 1, 0], pose: "flat" }]}><HandPhone at={[0, 1.2, 0.4]} /></Person>
+        <Sat at={A} s={0.56} roll={-0.42} hand={turns(t, [[T.that - 2, 0.5]])} mood={no > 0.5 ? "worry" : "ok"} /><Signal a={[A[0] - 0.1, A[1] - 0.25, A[2]]} b={B} t={t} on={1} r={0.036} c="#FFB300" />
+      </Studio>
+      <Tag x={540} y={236} on={pop(t, T.sig - 0.1)} size={46} bg="#FFE9A8">1 միկրովայրկյանում լույսը՝ 300 մ</Tag><Tag p={A} view={cam} dy={-150} dx={-70} on={pop(t, T.that + 0.2)} size={50} bg="#FFD43B">+ 38</Tag><Tag x={540} y={1050} on={no} size={46}>անտեսել չի լինի</Tag>
     </>
   );
 };
@@ -335,7 +348,7 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const t = useT();
   const T = times(S);
   const end = T.end + 0.6;
-  const plan: [number, React.FC<ShotP>][] = [[-1, Hook], [T.travel.start - 0.05, Travel], [T.orbit.start - 0.05, Orbit], [T.show.start - 0.05, DialShot], [T.rec.start - 0.05, Receiver], [T.doubt.start - 0.05, DoubtShot], [T.prec - 0.2, Fix], [T.real.start - 0.05, Real], [T.dot - 0.25, Behind], [T.close.start - 0.08, Close], [end + 0.25, Hook]];
+  const plan: [number, React.FC<ShotP>][] = [[-1, Hook], [T.travel.start - 0.05, Travel], [T.orbit.start - 0.05, Orbit], [T.show.start - 0.05, DialShot], [T.that - 0.12, Way], [T.show.end + 0.15, DialShot], [T.rec.start - 0.05, Receiver], [T.doubt.start - 0.05, DoubtShot], [T.prec - 0.2, Fix], [T.real.start - 0.05, Real], [T.dot - 0.25, Behind], [T.close.start - 0.08, Close], [end + 0.25, Hook]];
   const dip = Math.max(...plan.slice(1).map(([c]) => 1 - Math.min(1, Math.abs(t - c) / 0.14)));
   const shot = plan.filter(([c]) => t >= c).length - 1;
   const Sh = plan[shot][1], back = shot === plan.length - 1;

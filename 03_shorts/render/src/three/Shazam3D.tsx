@@ -61,14 +61,14 @@ const CW = 2.5, CH = 1.42, X = (t: number) => ((t - 40) / 18 - 0.5) * CW, Y = (f
 const ry = (i: number, j: number) => parseInt(D.relief[j * D.nx + i], 16) / 15;
 const STRIPS = 28;
 const strip = (s: number) => once(`sz-rel${s}`, () => {
-  const i0 = Math.floor((s * (D.nx - 1)) / STRIPS), i1 = Math.floor(((s + 1) * (D.nx - 1)) / STRIPS), n = i1 - i0 + 1, pos: number[] = [], col: number[] = [], idx: number[] = [], a = new THREE.Color("#2C5C7C"), b = new THREE.Color("#3FC7B0"), c = new THREE.Color("#FFE27A"), q = new THREE.Color();
-  for (let j = 0; j < D.ny; j++) for (let i = i0; i <= i1; i++) { const h = 0.5 * ry(i, j) + 0.125 * (ry(Math.max(0, i - 1), j) + ry(Math.min(D.nx - 1, i + 1), j) + ry(i, Math.max(0, j - 1)) + ry(i, Math.min(D.ny - 1, j + 1))); pos.push((i / (D.nx - 1) - 0.5) * CW, (0.5 - j / (D.ny - 1)) * CH, h); if (h < 0.4) q.copy(a).lerp(b, h / 0.4); else q.copy(b).lerp(c, (h - 0.4) / 0.6); col.push(q.r, q.g, q.b); }
+  const i0 = Math.floor((s * (D.nx - 1)) / STRIPS), i1 = Math.floor(((s + 1) * (D.nx - 1)) / STRIPS), n = i1 - i0 + 1, pos: number[] = [], col: number[] = [], idx: number[] = [], a = new THREE.Color("#20275C"), b = new THREE.Color("#27B8A6"), c = new THREE.Color("#FFD93B"), q = new THREE.Color();
+  for (let j = 0; j < D.ny; j++) for (let i = i0; i <= i1; i++) { const h = Math.min(1, 1.55 * (0.5 * ry(i, j) + 0.125 * (ry(Math.max(0, i - 1), j) + ry(Math.min(D.nx - 1, i + 1), j) + ry(i, Math.max(0, j - 1)) + ry(i, Math.min(D.ny - 1, j + 1))))); pos.push((i / (D.nx - 1) - 0.5) * CW, (0.5 - j / (D.ny - 1)) * CH, h); if (h < 0.34) q.copy(a).lerp(b, h / 0.34); else q.copy(b).lerp(c, Math.min(1, (h - 0.34) / 0.4)); col.push(q.r, q.g, q.b); }
   for (let j = 0; j < D.ny - 1; j++) for (let i = 0; i < n - 1; i++) { const p = j * n + i; idx.push(p, p + n, p + 1, p + 1, p + n, p + n + 1); }
   const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals();
   return g;
 });
-const reliefMat = () => once("sz-relm", () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, emissive: "#1D3F55", emissiveIntensity: 0.35, side: THREE.DoubleSide }));
-const Relief: React.FC<{ k: number; upto?: number }> = ({ k, upto = 1 }) => k <= 0.01 ? null : <group position={[0, 0, 0.012 - 0.03 * (1 - k)]} scale={[1, 1, 0.24 * k]}>{Array.from({ length: STRIPS }, (_, s) => (s + 1) / STRIPS <= upto + 0.001 ? <mesh key={s} geometry={strip(s)} material={reliefMat()} castShadow receiveShadow /> : null)}</group>;
+const reliefMat = () => once("sz-relm", () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, emissive: "#26304F", emissiveIntensity: 0.5, side: THREE.DoubleSide }));
+const Relief: React.FC<{ k: number; upto?: number }> = ({ k, upto = 1 }) => k <= 0.01 ? null : <group position={[0, 0, 0.012 - 0.03 * (1 - k)]} scale={[1, 1, 0.3 * k]}>{Array.from({ length: STRIPS }, (_, s) => (s + 1) / STRIPS <= upto + 0.001 ? <mesh key={s} geometry={strip(s)} material={reliefMat()} castShadow receiveShadow /> : null)}</group>;
 const Board: React.FC<{ at?: V3; s?: number; rot?: V3; frame?: boolean; children?: React.ReactNode }> = ({ at = [0, 0, 0], s = 1, rot = [0, 0, 0], frame = true, children }) => s <= 0.01 ? null : (
   <group position={at} rotation={rot} scale={s}><RBox at={[0, 0, -0.03]} size={[CW + 0.1, CH + 0.1, 0.06]} r={0.03} mat={clay(BOARD, { rough: 0.7 })} />{frame ? <>{[-1, 1].map((q) => <React.Fragment key={q}><RBox at={[q * (CW / 2 + 0.07), 0, -0.01]} size={[0.06, CH + 0.2, 0.12]} r={0.02} mat={clay("#C99B6B")} /><RBox at={[0, q * (CH / 2 + 0.07), -0.01]} size={[CW + 0.2, 0.06, 0.12]} r={0.02} mat={clay("#C99B6B")} /></React.Fragment>)}</> : null}{children}</group>
 );
@@ -101,14 +101,14 @@ const Two: React.FC<{ t: number; x: number; z: number; talk: number }> = ({ t, x
 // ================================================================ hook: the cafe under the song
 const Hook: React.FC<ShotP> = ({ t, T }) => {
   const w = smooth((t - T.sky + 0.5) / 1.4), ok = pop(t, T.finds - 0.05), hold = 0.012 * Math.sin(t * 2.2), many = smooth((t - T.many + 0.3) / 0.8), first = t < 0.02 ? 1 : smooth(t / 0.6 + 0.6);
-  const cam = shotAt(t, [{ at: 0, c: [0.05, 1.42, 0], h: 3.55, yaw: -0.12, pitch: 0.03 }, { at: 0, dur: 6, c: [0.05, 1.42, 0], h: 3.3, yaw: 0.06 }, { at: T.noisy - 0.3, dur: 1.2, c: [0.18, 1.2, 0], h: 3.0, yaw: 0.02 }, { at: T.finds - 0.2, dur: 1.2, c: [-0.08, 1.44, 0], h: 3.35, yaw: -0.05 }]);
+  const cam = shotAt(t, [{ at: 0, c: [0.05, 1.66, 0], h: 3.6, yaw: -0.12, pitch: 0.03 }, { at: 0, dur: 6, c: [0.05, 1.64, 0], h: 3.4, yaw: 0.06 }, { at: T.noisy - 0.3, dur: 1.2, c: [0.18, 1.2, 0], h: 3.0, yaw: 0.02 }, { at: T.finds - 0.2, dur: 1.2, c: [-0.08, 1.44, 0], h: 3.35, yaw: -0.05 }]);
   return (
     <>
       <Studio view={cam} at={[0, 1, 0]} area={3} floor={false} bg={NIGHT} light={2.1} ambient={0.72} keyColor="#FFE2B8" keyDir={[-2.5, 5, 5]}>
         <RBox at={[0, -0.05, -0.4]} size={[9, 0.1, 4.6]} r={0.01} mat={clay("#6B4A3A", { rough: 0.85 })} />
         {/* other songs, far behind; the one that plays, in front of them */}
         <Swarm shadow={false} max={260} pts={Array.from({ length: 260 }, (_, i) => ({ p: [(random(`hx${i}`) - 0.5) * 15, 1.6 + random(`hy${i}`) * 6.4, -7] as V3, r: (0.018 + 0.026 * random(`hr${i}`)) * (0.7 + 0.5 * many) }))} mat={glow("#AEB8F2", 0.8)} />
-        <group position={[0.05, 2.42, -1.1]} scale={1.22}><Stars p={D.kept} t={t} r={0.027} on={(i) => lerp(0.75, 1.25, clamp01(w * 1.6 - (X(D.kept[i][0]) / CW + 0.5) * 0.6)) * first} /><Figure k={Math.max(0.999 * (t < 0.02 ? 1 : 0), t < T.sky - 0.4 ? 1 : w)} c="#FFF3C2" />{ok > 0.3 ? <Rings p={D.clip_hit} c={FOUND} s={ok * 1.2} /> : null}</group>
+        <group position={[0.05, 2.36, -1.1]} scale={1.16}><Stars p={D.kept} t={t} r={0.036} on={(i) => lerp(0.75, 1.25, clamp01(w * 1.6 - (X(D.kept[i][0]) / CW + 0.5) * 0.6)) * first} /><Figure k={Math.max(0.999 * (t < 0.02 ? 1 : 0), t < T.sky - 0.4 ? 1 : w)} c="#FFF3C2" />{ok > 0.3 ? <Rings p={D.clip_hit} c={FOUND} s={ok * 1.2} /> : null}</group>
         <group position={[-0.72, 0, 0.35]}><Chair at={[0, 0, 0]} yaw={0.5} color="#8C5A3C" /><Person yaw={0.5} look={HERO} pose={seated({ arms: [{ to: [-0.14, 0.76, 0.3], pole: [-1, -0.4, -0.3] }, { to: [0.32, 1.42 + hold, 0.22], pole: [1, -0.4, -0.2] }], head: { pitch: -0.2, yaw: 0.1 }, face: { smile: 0.9, look: [0.3, 0.7] } })} hands={[null, { i: 1, dir: [0.1, 1, 0.15], up: [0, 0, 1], pose: "flat" }]}><PhoneB at={[0.34, 1.58 + hold, 0.25]} rot={[-0.25, -0.35, -0.05]} s={1.1} ok={ok} /></Person></group>
         <Table at={[-0.18, 0, 0.75]} w={0.7} d={0.5} h={0.7} color="#E9D2B4" /><Cup at={[-0.28, 0.72, 0.8]} /><Two t={t} x={1.22} z={-0.35} talk={1} />
         {t > T.noisy - 0.5 && t < T.finds ? <><Bubble at={[0.72, 1.72, -0.2]} t={t} s={pop(t, T.noisy - 0.3)} /><Bubble at={[1.55, 1.78, -0.2]} t={t + 1} flip s={pop(t, T.noisy)} /></> : null}
@@ -123,7 +123,7 @@ const Hook: React.FC<ShotP> = ({ t, T }) => {
 const Picture: React.FC<ShotP> = ({ t, T }) => {
   const up = clamp01((t - T.draw + 0.2) / (T.duduk + 1.4 - T.draw)), px = lerp(-CW / 2, CW / 2, up), hot = smooth((t - T.loud + 0.2) / 0.8), B: V3 = [0.12, 1.62, -0.45], done = t > T.duduk - 0.4;
   const cam = shotAt(t, [{ at: 0, c: [-0.3, 1.05, 0.1], h: 2.5, yaw: 0.22, pitch: 0.04 }, { at: T.pic.start, dur: 2.2, c: [0, 1.3, 0], h: 3.0, yaw: 0.05, pitch: 0.03 }, { at: T.loud - 0.5, dur: 1.8, c: [0.15, 1.5, 0], h: 2.35, yaw: -0.72, pitch: 0.2 }, { at: T.duduk - 0.5, dur: 1.8, c: [0, 1.28, 0], h: 2.95, yaw: 0.16, pitch: 0.05 }, { at: T.name - 0.2, dur: 1.4, c: [0.05, 1.42, 0], h: 2.7, yaw: -0.04, pitch: 0.08 }]);
-  const g = (p: V3) => screenOf([B[0] + p[0], B[1] + p[1], B[2] + p[2]], cam), L0 = g([-CW / 2 - 0.05, -CH / 2 + 0.12, 0.05]), L1 = g([-CW / 2 - 0.05, CH / 2 - 0.12, 0.05]), TT = g([0, -CH / 2 - 0.2, 0.05]);
+  const g = (p: V3) => screenOf([B[0] + p[0], B[1] + p[1], B[2] + p[2]], cam), L0 = g([CW / 2 - 0.28, -CH / 2 + 0.14, 0.05]), L1 = g([CW / 2 - 0.28, CH / 2 - 0.14, 0.05]), TT = g([0, -CH / 2 - 0.2, 0.05]);
   return (
     <>
       <Studio view={cam} at={[0, 1, 0]} area={2.8} floor={false} bg="#D8E3F0" ambient={0.75} shade={0.8} keyDir={[-4.4, 5, 5]}><RBox at={[0, -0.05, 0]} size={[9, 0.1, 5]} mat={clay("#C9A882", { rough: 0.85 })} /><RBox at={[0, 1.9, -0.95]} size={[9, 4.2, 0.08]} mat={clay("#C3D3E4", { rough: 0.95 })} />
@@ -131,7 +131,7 @@ const Picture: React.FC<ShotP> = ({ t, T }) => {
         {[-0.8, 0.8].map((x) => <Seg key={x} a={[B[0] + x, 0, -0.35]} b={[B[0] + x * 0.8, 0.86, -0.5]} r={0.03} mat={clay("#C99B6B")} />)}
         <Player at={[-0.92, 0, 0.62]} yaw={0.55} t={t} s={0.92} on={up < 0.999 || done ? 1 : 0} />
       </Studio>
-      <Tag x={TT.x + 60} y={TT.y + 10} on={pop(t, T.timeW) * (1 - ramp(t, T.loud - 0.5, 0.25))} size={44}>ժամանակը →</Tag><Tag x={L1.x + 70} y={L1.y + 10} on={pop(t, T.high - 0.1) * (1 - ramp(t, T.loud - 0.5, 0.25))} size={42} bg="#FFE9A8">բարձր ↑</Tag><Tag x={L0.x + 160} y={L0.y - 5} on={pop(t, T.low - 0.1) * (1 - ramp(t, T.loud - 0.5, 0.25))} size={42} bg="#CFE6F5">ցածր ↓</Tag>
+      <Tag x={TT.x + 60} y={TT.y + 10} on={pop(t, T.timeW) * (1 - ramp(t, T.loud - 0.5, 0.25))} size={44}>ժամանակը →</Tag><Tag x={L1.x} y={L1.y} on={pop(t, T.high - 0.1) * (1 - ramp(t, T.loud - 0.5, 0.25))} size={42} bg="#FFE9A8">բարձր ↑</Tag><Tag x={L0.x} y={L0.y} on={pop(t, T.low - 0.1) * (1 - ramp(t, T.loud - 0.5, 0.25))} size={42} bg="#CFE6F5">ցածր ↓</Tag>
       <Tag x={540} y={236} on={pop(t, T.pic.start + 0.4) * (1 - ramp(t, T.loud - 0.4, 0.2))} size={50}>ձայնը՝ նկարված</Tag><Tag x={540} y={236} on={pop(t, T.loud) * (1 - ramp(t, T.duduk - 0.4, 0.2))} size={50} bg="#FFD43B">ուժեղ = վառ ու բարձր</Tag><Tag x={540} y={236} on={pop(t, T.duduk - 0.1)} size={54}>{t > T.name - 0.1 ? "սպեկտրոգրամ" : "դուդուկի մեղեդի"}</Tag><Model />
     </>
   );
@@ -145,7 +145,7 @@ const StarsShot: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 1, 0]} area={2.8} floor={false} bg={bg} ambient={lerp(0.75, 0.62, sky)} shade={0.8} keyDir={[-4.4, 5, 5]} light={lerp(2.6, 1.8, sky)}><RBox at={[0, -0.05, 0]} size={[9, 0.1, 5]} mat={clay(sky > 0.5 ? "#3C3F6E" : "#C9A882", { rough: 0.85 })} />{sky < 0.5 ? <RBox at={[0, 1.9, -0.95]} size={[9, 4.2, 0.08]} mat={clay("#C3D3E4", { rough: 0.95 })} /> : null}
-        <Board at={B}><Relief k={1.25 * (1 - sink)} /><Stars p={D.stars} t={t} r={0.029} z={lerp(0.27, 0.05, sink)} on={n} /><Figure k={fig} c="#FFF3C2" z={0.05} />{sink > 0.05 && sink < 0.98 ? <Swarm shadow={false} max={60} pts={Array.from({ length: 60 }, (_, i) => ({ p: [(random(`fx${i}`) - 0.5) * CW, lerp(0, -1.7, clamp01(sink * 1.3 - 0.3 * random(`fd${i}`))) + (random(`fy${i}`) - 0.5) * CH, 0.12 + 0.2 * random(`fz${i}`)] as V3, r: 0.02 * (1 - sink) }))} mat={clay("#3FC7B0")} /> : null}</Board>
+        <Board at={B}><Relief k={1.25 * (1 - sink)} /><Stars p={D.stars} t={t} r={0.029} z={lerp(0.4, 0.05, sink)} on={n} /><Figure k={fig} c="#FFF3C2" z={0.05} />{sink > 0.05 && sink < 0.98 ? <Swarm shadow={false} max={60} pts={Array.from({ length: 60 }, (_, i) => ({ p: [(random(`fx${i}`) - 0.5) * CW, lerp(0, -1.7, clamp01(sink * 1.3 - 0.3 * random(`fd${i}`))) + (random(`fy${i}`) - 0.5) * CH, 0.12 + 0.2 * random(`fz${i}`)] as V3, r: 0.02 * (1 - sink) }))} mat={clay("#3FC7B0")} /> : null}</Board>
         {[-0.8, 0.8].map((x) => <Seg key={x} a={[B[0] + x, 0, -0.4]} b={[B[0] + x * 0.8, 0.9, -0.55]} r={0.03} mat={clay("#C99B6B")} />)}
         {sky > 0.3 ? <group scale={smooth((sky - 0.3) / 0.5)}><Telescope at={[-0.5, 0, 0.62]} aim={0.72} /><Person at={[-0.98, 0, 0.62]} yaw={1.15} look={HERO} pose={{ lean: 0.12, arms: [{ to: [0.02, 1.0, 0.32], pole: [-1, -0.6, 0] }, { to: [0.16, 1.02, 0.32], pole: [1, -0.6, 0] }], head: { pitch: -0.32 }, face: { smile: 0.9, look: [0, 0.7], brow: 0.6 } }} /></group> : null}
       </Studio>
@@ -163,8 +163,8 @@ const Noise: React.FC<ShotP> = ({ t, T }) => {
     <>
       <Studio view={cam} at={[0, 1, 0]} area={3} floor={false} bg={NIGHT} light={2.1} ambient={0.75} keyColor="#FFE2B8" keyDir={[-2.5, 5, 5]}><RBox at={[0, -0.05, -0.4]} size={[9, 0.1, 4.6]} mat={clay("#6B4A3A", { rough: 0.85 })} />
         <Board at={[B[0] + shake, B[1], B[2]]} s={1.06}><Stars p={D.kept} t={t} r={0.029} on={() => 1 + pulse} /><Stars p={D.lost} t={t} r={0.029} on={gone} />{t > T.erase - 0.9 ? D.lost.map((p, i) => gone(i) < 0.6 ? <mesh key={i} geometry={ringG()} position={[X(p[0]), Y(p[1]), 0.03]} scale={0.55} material={clay("#6A74A8")} /> : null) : null}<Figure k={t > T.rest - 0.1 ? clamp01((t - T.rest + 0.1) / 1.2) : 0} c="#FFF3C2" />
-          <Swarm shadow={false} max={40} pts={all.map((p, i) => ({ p: [X(p[0]), Y(p[1]), 0.04] as V3, r: 0.021 * smooth((t - at(i) - 0.55) / 0.15) + 0.0001 }))} mat={clay(NOISE, { emissive: NOISE, glow: 0.25 })} /></Board>
-        <Swarm shadow={false} max={40} pts={all.map((p, i) => { const u = clamp01((t - at(i)) / 0.65), a = src(i), b: V3 = [B[0] + X(p[0]) * 1.06, B[1] + Y(p[1]) * 1.06, B[2] + 0.05]; return { p: [lerp(a[0], b[0], u), lerp(a[1], b[1], u) + 0.25 * Math.sin(Math.PI * u), lerp(a[2], b[2], u)] as V3, r: u > 0 && u < 1 ? 0.028 : 0.0001 }; })} mat={clay(NOISE, { emissive: NOISE, glow: 0.3 })} />
+          <Swarm shadow={false} max={40} pts={all.map((p, i) => ({ p: [X(p[0]), Y(p[1]), 0.04] as V3, r: 0.03 * smooth((t - at(i) - 0.55) / 0.15) + 0.0001 }))} mat={clay("#C6CDE2", { emissive: "#C6CDE2", glow: 0.35 })} /></Board>
+        <Swarm shadow={false} max={40} pts={all.map((p, i) => { const u = clamp01((t - at(i)) / 0.65), a = src(i), b: V3 = [B[0] + X(p[0]) * 1.06, B[1] + Y(p[1]) * 1.06, B[2] + 0.05]; return { p: [lerp(a[0], b[0], u), lerp(a[1], b[1], u) + 0.25 * Math.sin(Math.PI * u), lerp(a[2], b[2], u)] as V3, r: u > 0 && u < 1 ? 0.04 : 0.0001 }; })} mat={clay("#C6CDE2", { emissive: "#C6CDE2", glow: 0.45 })} />
         <Two t={t} x={0.36} z={0.45} talk={tk && t < T.cups ? 1 : 0.15} />{cl > 0 ? <><Cup at={[0.27 + 0.035 * cl, 0.95, 0.7]} s={1.25} tilt={-0.35 * cl} /><Cup at={[0.5 - 0.035 * cl, 0.95, 0.7]} s={1.25} tilt={0.35 * cl} /></> : null}
         {tk && t < T.mic ? <><Bubble at={[-0.42, 1.66, 0.55]} t={t} s={pop(t, T.talk - 0.1) * 1.1} /><Bubble at={[1.12, 1.68, 0.55]} t={t + 1} flip s={pop(t, T.talk + 0.25) * 1.1} /></> : null}
         <PhoneB at={[-1.12, 0.92, 0.6]} rot={[-0.2, 0.3, 0.06 + shake * 4]} s={2.1 * pop(t, T.mic - 0.2) + 0.0001} />
@@ -211,7 +211,7 @@ const printMat = () => canvasMat("sz-print", 256, 256, (g) => { g.strokeStyle = 
 const PrintCard: React.FC<{ at: V3; s?: number; rot?: V3 }> = ({ at, s = 1, rot = [0, 0, 0] }) => s <= 0.01 ? null : <group position={at} rotation={rot} scale={s}><RBox at={[0, 0, 0]} size={[0.3, 0.3, 0.03]} r={0.014} mat={clay("#FFF3F8")} /><RBox at={[0, 0, -0.006]} size={[0.33, 0.33, 0.026]} r={0.013} mat={clay(CLIP)} /><mesh position={[0, 0, 0.0165]} material={printMat()}><planeGeometry args={[0.27, 0.27]} /></mesh></group>;
 const Pairs: React.FC<ShotP> = ({ t, T }) => {
   const B: V3 = [0, 1.5, -0.3], all = clamp01((t - T.pairW + 0.3) / 1.1), foc = smooth((t - T.three + 0.6) / 0.7), a: V3 = [X(ONE.a[0]), Y(ONE.a[1]), 0.06], b: V3 = [X(ONE.b[0]), Y(ONE.b[1]), 0.06], mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], l1 = smooth((t - T.f1 + 0.2) / 0.4), l2 = smooth((t - T.f2 + 0.2) / 0.4), l3 = smooth((t - T.dt + 0.2) / 0.5);
-  const cam = shotAt(t, [{ at: 0, c: [0, 1.5, 0], h: 2.5, yaw: 0.1, pitch: 0.05 }, { at: T.pr.start, dur: 2.6, c: [0, 1.5, 0], h: 2.35, yaw: -0.04 }, { at: T.three - 0.6, dur: 1.4, c: [B[0] + mid[0], B[1] + mid[1] - 0.02, 0], h: 1.02, yaw: 0.02, pitch: 0.02 }]), S = (p: V3) => screenOf([B[0] + p[0], B[1] + p[1], B[2] + p[2]], cam), sa = S(a), sb = S(b);
+  const cam = shotAt(t, [{ at: 0, c: [0, 1.5, 0], h: 2.5, yaw: 0.1, pitch: 0.05 }, { at: T.pr.start, dur: 2.6, c: [0, 1.5, 0], h: 2.35, yaw: -0.04 }, { at: T.three - 0.6, dur: 1.4, c: [B[0] + mid[0], B[1] + mid[1] - 0.12, 0], h: 1.12, yaw: 0.02, pitch: 0.02 }]), S = (p: V3) => screenOf([B[0] + p[0], B[1] + p[1], B[2] + p[2]], cam), sa = S(a), sb = S(b);
   return (
     <>
       <Studio view={cam} at={[0, 1.4, 0]} area={2.2} floor={false} bg="#C9D6EC" ambient={0.8} keyDir={[-3.4, 5, 6]}>
@@ -221,7 +221,7 @@ const Pairs: React.FC<ShotP> = ({ t, T }) => {
             <Beam a={[a[0] - 0.05, a[1], 0.05]} b={[a[0] - 0.3, a[1], 0.05]} r={0.006} k={l1} color="#FFE9A8" /><Beam a={[b[0] + 0.05, b[1], 0.05]} b={[b[0] + 0.3, b[1], 0.05]} r={0.006} k={l2} color="#FFE9A8" /></> : null}</Board>
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.pairW - 0.1) * (1 - ramp(t, T.three - 0.3, 0.2))} size={54} bg="#FFD3E3">զույգ-զույգ</Tag><Tag x={540} y={236} on={pop(t, T.three - 0.1)} size={56} bg="#FFD43B">զույգը = 3 թիվ</Tag>
-      <Tag x={Math.max(215, sa.x - 210)} y={sa.y - 62} on={pop(t, T.f1 - 0.05)} size={42} bg="#FFE9A8">1. բարձրություն</Tag><Tag x={Math.min(860, sb.x + 150)} y={sb.y - 66} on={pop(t, T.f2 - 0.05)} size={42} bg="#FFE9A8">2. բարձրություն</Tag><Tag x={(sa.x + sb.x) / 2} y={sa.y + 265} on={pop(t, T.dt - 0.05)} size={42} bg="#CFEBFA">3. ժամանակը միջև</Tag><Model />
+      <Tag x={Math.max(215, sa.x - 210)} y={sa.y - 62} on={pop(t, T.f1 - 0.05)} size={42} bg="#FFE9A8">1. բարձրություն</Tag><Tag x={Math.min(860, sb.x + 150)} y={sb.y - 66} on={pop(t, T.f2 - 0.05)} size={42} bg="#FFE9A8">2. բարձրություն</Tag><Tag x={(sa.x + sb.x) / 2} y={Math.min(1010, S([a[0], a[1] - 0.24, 0.05]).y + 62)} on={pop(t, T.dt - 0.05)} size={42} bg="#CFEBFA">3. ժամանակը միջև</Tag><Model />
     </>
   );
 };
@@ -232,7 +232,7 @@ const Rare: React.FC<ShotP> = ({ t, T }) => {
       <Studio view={cam} at={[0, 1, 0]} area={2.2} floor={false} bg="#C9D6EC" ambient={0.8} shade={0.8} keyDir={[-3.4, 5, 6]}><RBox at={[0, 1.4, -0.12]} size={[8, 5, 0.1]} mat={clay("#B9C9E2", { rough: 0.95 })} />
         {P.map((p, i) => { const keep = i === 7; return <group key={i} position={p} scale={0.17 * (keep ? 1 + 0.35 * r : 1) * pop(t, T.same - 0.15 + 0.04 * i)}><Board>{Array.from({ length: 11 }, (_, k) => <Ball key={k} at={[(random(`rx${i}${k}`) - 0.5) * CW * 0.9, (random(`rz${i}${k}`) - 0.5) * CH * 0.86, 0.05]} r={0.045} mat={fade(STAR, keep ? 1 : 1 - 0.6 * r, { emissive: STAR, glow: 0.8 })} shadow={false} />)}<Ball at={[-0.3, 0.12, 0.07]} r={0.1} mat={fade(CLIP, keep ? 1 : lerp(1, 0.35, r), { emissive: CLIP, glow: 1 })} shadow={false} />{keep ? <><Beam a={[-0.3, 0.12, 0.07]} b={[0.45, 0.42, 0.07]} r={0.03} k={r} color={CLIP} /><Ball at={[0.45, 0.42, 0.07]} r={0.1 * r + 0.001} mat={glow(CLIP, 1)} shadow={false} /></> : null}</Board></group>; })}
       </Studio>
-      <Tag x={540} y={236} on={pop(t, T.same) * (1 - ramp(t, T.rare - 1.2, 0.2))} size={48}>մեկ աստղը՝ հազարավոր երգերում</Tag><Tag x={540} y={236} on={pop(t, T.rare - 0.9)} size={46} bg="#FFD3E3">զույգը՝ մոտ 1 000 000 անգամ հազվադեպ</Tag><Tag x={870} y={1078} on={1} size={30} bg="#FFF7EE">սխեմա</Tag>
+      <Tag x={540} y={236} on={pop(t, T.same) * (1 - ramp(t, T.rare - 1.2, 0.2))} size={48}>մեկ աստղը՝ հազարավոր երգերում</Tag><Tag x={540} y={236} on={pop(t, T.rare - 0.9)} size={41} bg="#FFD3E3">զույգը՝ մոտ 1 000 000 անգամ հազվադեպ</Tag><Tag x={870} y={1078} on={1} size={30} bg="#FFF7EE">սխեմա</Tag>
     </>
   );
 };
@@ -255,7 +255,7 @@ const Catalogue: React.FC<ShotP> = ({ t, T }) => {
 const NB = D.board["Բ"][1], NA = D.board["Ա"][1];
 const Votes: React.FC<ShotP> = ({ t, T }) => {
   const N = NA + NB, order = Array.from({ length: N }, (_, i) => (i === 3 || i === 11 ? "a" : "b")), at = (i: number) => (i < 4 ? T.hint - 0.4 + i * 0.85 : lerp(T.this1 + 1.0, T.manyH + 1.6, (i - 4) / (N - 5))), slot = (i: number) => order.slice(0, i).filter((q) => q === order[i]).length;
-  const cam = shotAt(t, [{ at: 0, c: [-0.3, 0.95, 0], h: 2.4, yaw: 0.2, pitch: 0.06 }, { at: T.mt.start, dur: 3, c: [0, 1.0, 0], h: 2.6, yaw: 0.02, pitch: 0.1 }, { at: T.manyH, dur: 3, c: [0.08, 1.02, 0], h: 2.5, yaw: -0.08, pitch: 0.12 }]), cnt = (q: string) => order.filter((o, i) => o === q && t > at(i) + 0.6).length;
+  const cam = shotAt(t, [{ at: 0, c: [-0.3, 0.95, 0], h: 2.4, yaw: 0.2, pitch: 0.06 }, { at: T.mt.start, dur: 3, c: [0, 0.84, 0], h: 2.6, yaw: 0.02, pitch: 0.1 }, { at: T.manyH, dur: 3, c: [0.08, 0.88, 0], h: 2.5, yaw: -0.08, pitch: 0.12 }]), cnt = (q: string) => order.filter((o, i) => o === q && t > at(i) + 0.6).length;
   return (
     <>
       <Studio view={cam} at={[0, 0.9, 0]} area={2.4} floor={false} bg="#DCE6F5" ambient={0.78} shade={0.85} keyDir={[-3, 5, 5]}><RBox at={[0, -0.05, 0]} size={[8, 0.1, 5]} mat={clay("#C9B8D8", { rough: 0.85 })} />
@@ -321,7 +321,7 @@ const Close: React.FC<ShotP> = ({ t, T }) => {
   return (
     <Studio view={cam} at={[0, 1, 0]} area={3} floor={false} bg={NIGHT} light={2.1} ambient={0.72} keyColor="#FFE2B8" keyDir={[-2.5, 5, 5]}><RBox at={[0, -0.05, -0.4]} size={[9, 0.1, 4.6]} mat={clay("#3C3F6E", { rough: 0.85 })} />
       <Swarm shadow={false} max={200} pts={Array.from({ length: 200 }, (_, i) => ({ p: [(random(`cx${i}`) - 0.5) * 15, 1.4 + random(`cy${i}`) * 6.4, -7] as V3, r: 0.018 + 0.024 * random(`cz${i}`) }))} mat={glow("#AEB8F2", 0.8)} />
-      <group position={[0, 1.98, -0.9]} scale={1.12}><Stars p={D.kept} t={t} r={0.029} /><Figure k={k} c="#FFF3C2" /></group>
+      <group position={[0, 1.98, -0.9]} scale={1.12}><Stars p={D.kept} t={t} r={0.036} /><Figure k={k} c="#FFF3C2" /></group>
       <Person at={[-0.55, 0, 0.35]} yaw={0.5} look={HERO} pose={{ arms: [{ swing: 0.05, bend: 0.2 }, { to: [0.26, 1.2, 0.3], pole: [1, -0.6, 0] }], head: { pitch: -0.3, yaw: 0.1 }, face: { smile: 0.9, look: [0.3, 0.8], blush: 0.6 } }} hands={[null, { i: 1, dir: [0, 1, 0.2], up: [0, 0, 1], pose: "flat" }]}><PhoneB at={[0.27, 1.36, 0.33]} rot={[-0.2, -0.3, 0]} ok={1} /></Person>
       <group position={[0.62, 0, 0.3]}><Telescope at={[0, 0, 0]} aim={2.3} /></group>
     </Studio>
