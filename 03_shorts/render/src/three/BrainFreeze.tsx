@@ -122,7 +122,7 @@ const Section: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0, 0]} area={2.2} floor={false} keyDir={[-2.4, 3.6, 5.2]} light={2.3}>
-        <HeadSection cold={cold} coldThroat={coldT} ache={ache * (0.8 + 0.2 * Math.sin(t * 8))} brainFace={bf} tongueUp={during(t, T.trig.start, T.exp) * (0.5 + 0.5 * Math.sin(t * 4))}>
+        <HeadSection open cold={cold} coldThroat={coldT} ache={ache * (0.8 + 0.2 * Math.sin(t * 8))} brainFace={bf} tongueUp={during(t, T.trig.start, T.exp) * (0.5 + 0.5 * Math.sin(t * 4))}>
           {slide > 0 && slide < 0.985 ? lumps.map((l, i) => {
             const p = curveAt(SWALLOW, Math.max(0, slide - l.d));
             return <Ball key={i} at={[p.x + l.o[0] * 0.05, p.y + l.o[1] * 0.05, p.z + l.o[2] * 0.06]} r={l.r * (slide > 0.55 ? 0.75 : 1)} mat={clay(i % 2 ? ICE : "#FBC3D0", { rough: 0.45, coat: 0.3 })} />;

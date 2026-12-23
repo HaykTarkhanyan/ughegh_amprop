@@ -53,6 +53,9 @@ Everything is a pure function of the time `t` (seconds, `useT()`): no state, no 
 7b. No single finger, thumb or other rounded shaft standing alone: it reads as something else. Show the hand, nails visible.
 8. No picture stands still for over 4 seconds. Something that means something moves.
 9. One colour, one meaning, for the whole Short. Say it in the comment at the top of the file.
+9b. A cutaway: the plate of skin must lie lower than what is inside it (a `Puff` is `depth + 2 x bevel` thick, so its top is higher than its `at`). Look at every room of it
+   close up: in the first head and the first ear the cavities were modelled but nobody could see them.
+9c. What has to be read stands up behind the action (an easel, a wall), not flat in front of it. Seen from above, lean a figure back or one sees only hair.
 10. Glass and light: transparent things wash out what is behind them; a beam on a dark stage needs additive blending.
 
 ## Speed

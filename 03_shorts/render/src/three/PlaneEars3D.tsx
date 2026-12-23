@@ -437,7 +437,7 @@ const Gauged: React.FC<ShotP> = ({ t, T }) => {
   const D: V3 = [-0.34, -0.26, 0.5];
   return (
     <Studio view={cam} at={[0, 0, 0]} area={3} floor={false}>
-      <HeadSection brainFace={{ eyes: 1, smile: 0.8, look: [-0.4, -0.7 + 1.6 * col], brow: col }} />
+      <HeadSection open brainFace={{ eyes: 1, smile: 0.8, look: [-0.4, -0.7 + 1.6 * col], brow: col }} />
       <group position={D} scale={g}>
         <mesh rotation={[Math.PI / 2, 0, 0]} material={metal("#D2A64C")} castShadow><cylinderGeometry args={[0.34, 0.34, 0.08, 56]} /></mesh>
         <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.012]} material={clay("#FFFFFF", { rough: 0.4 })}><cylinderGeometry args={[0.3, 0.3, 0.08, 56]} /></mesh>

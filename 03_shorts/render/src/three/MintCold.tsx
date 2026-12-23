@@ -461,7 +461,7 @@ const PushIn: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   return (
     <>
       <Studio view={view} at={[0, 0, 0]} area={2.2} floor={false} keyDir={[-2.4, 3.6, 5.2]} light={2.3}>
-        <HeadSection brainFace={{ eyes: 1, smile: 0.5, look: [0.6, -0.8] }}>
+        <HeadSection open brainFace={{ eyes: 1, smile: 0.5, look: [0.6, -0.8] }}>
           <Nerve name="mint-in" pts={MWIRE} pulse={-1} r={0.022} />
           <Ball at={MWIRE[0]} r={0.05} mat={gloss(COLD, { emissive: COLD, glow: 0.4 })} />
         </HeadSection>

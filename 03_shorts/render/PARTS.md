@@ -6,7 +6,8 @@ says what is in it.
 ## The kit: `studio.tsx`, `props3.tsx`, `anatomy.tsx`
 
 People (`Toy`, `walk`, `climb`, `joints`), the mascot `BrainToy`, crowds of heads `MiniHead`, shapes (`Ball RBox Seg Lathe Tube Puff Arrow3 Swarm`), materials
-(`clay gloss metal fade`), the camera `shotAt`, labels `Tag`; suitcase, backpack, escalator, tiles, paving; the head's cross-section and nerves.
+(`clay gloss metal fade`), the camera `shotAt`, labels `Tag`; suitcase, backpack, escalator, tiles, paving; the head's cross-section (`HeadSection open`: with mouth, nose and throat as rooms; without `open` they are
+hidden under the skin) and nerves.
 
 ## The library: `parts/`
 

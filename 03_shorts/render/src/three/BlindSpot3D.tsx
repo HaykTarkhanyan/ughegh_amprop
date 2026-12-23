@@ -62,6 +62,7 @@ const Strip: React.FC<{ line?: number }> = ({ line = 0 }) => (
 );
 // under the strip the picture's middle is at y 850, 110 px lower than the camera's own
 const low = (c: V3, h: number): V3 => [c[0], c[1] + (110 * h) / 800, c[2]];
+const head = (x: number, h: number, z = 0): V3 => [x, 1.87 - (128 * h) / 800, z]; // the top of the hair (1.87 m) lands at y 612
 
 // ================================================================ the whole eyeball (looks to +z), its nerve and the patch on its back
 const NERVE: V3[] = [[0.3, 0.02, -0.88], [0.42, 0.03, -1.25], [0.62, 0.02, -1.6], [0.98, -0.02, -1.95]];
@@ -74,21 +75,21 @@ const Eyeball: React.FC<{ glow?: number }> = ({ glow = 0 }) => (
     <Ball at={[0.24, 0.3, 0.97]} r={0.1} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.9 })} shadow={false} />
     {Array.from({ length: 9 }, (_, i) => { const a = 0.4 + i * 0.7, b = 0.16 * Math.sin(i * 5); const p = (k: number): V3 => { const th = lerp(2.6, 1.55 + 0.3 * random(`v${i}`), k), f = a + b * Math.sin(k * 7); return [1.003 * Math.sin(th) * Math.cos(f), 1.003 * Math.sin(th) * Math.sin(f), 1.003 * Math.cos(th)]; }; return <Tube key={i} name={`bs-vein${i}`} pts={[0, 0.25, 0.5, 0.75, 1].map(p)} r={0.012} mat={clay("#E88A8A", { rough: 0.6 })} shadow={false} />; })}
     <Tube name="bs-nerve" pts={NERVE} r={0.17} mat={clay("#FFE08A", { rough: 0.5 })} />
-    <mesh position={[0.285, 0.02, -0.955]} rotation={[0, 0.29, 0]} material={clay(BLIND, { rough: 0.4, emissive: BLIND, glow: Math.round(glow * 8) / 8 })}><torusGeometry args={[0.235, 0.062, 16, 48]} /></mesh>
+    <mesh position={[0.285, 0.02, -0.955]} rotation={[0, 0.29, 0]} material={clay(BLIND, { rough: 0.4, emissive: BLIND, glow: Math.round(glow * 8) / 8 })}><torusGeometry args={[0.25, 0.085, 16, 48]} /></mesh>
   </group>
 );
 const Hook: React.FC<ShotP> = ({ t, T }) => {
   const k = smooth((t - T.zero + 0.55) / 1.05), h = 3.2;
   const cam = shotAt(t, [{ at: 0, c: low([0, 0, 0], h), h, yaw: 0.12, pitch: 0.1 }]);
-  return <><Studio view={cam} at={[0, 0, 0]} area={2.6} floor={false}><group rotation={[0.1 * k, (0.25 + 2.55 * 1) * k - 0.12 + 0.08 * Math.sin(t * 5) * (1 - k), 0]}><Eyeball glow={k * (0.7 + 0.3 * Math.sin(t * 7))} /></group></Studio><Strip /></>;
+  return <><Studio view={cam} at={[0, 0, 0]} area={2.6} floor={false}><group rotation={[0.1 * k, 3.12 * k - 0.12 + 0.08 * Math.sin(t * 5) * (1 - k), 0]}><Eyeball glow={k * (0.7 + 0.3 * Math.sin(t * 7))} /></group></Studio><Strip /></>;
 };
 
 // ================================================================ somebody with a phone
 const Phone: React.FC<{ at: V3; s?: number; yaw?: number; w?: number; h?: number }> = ({ at, s = 1, yaw = 0, w = 0.15, h = 0.3 }) => (
   <group position={at} rotation={[0, yaw, 0]} scale={s}>
     <RBox at={[0, 0, 0]} size={[w, h, 0.018]} r={0.016} mat={gloss("#2E2933")} />
-    <RBox at={[0, 0, 0.0085]} size={[w - 0.016, h - 0.024, 0.004]} r={0.0015} mat={clay("#FFF7EE", { emissive: "#FFF7EE", glow: 0.35 })} shadow={false} />
-    <RBox at={[0, h * 0.17, 0.0115]} size={[w - 0.028, h * 0.13, 0.002]} r={0.0008} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.4 })} shadow={false} />
+    <RBox at={[0, 0, 0.0085]} size={[w - 0.026, h - 0.036, 0.004]} r={0.0015} mat={clay("#CFE3F2", { emissive: "#CFE3F2", glow: 0.3 })} shadow={false} />
+    <RBox at={[0, h * 0.17, 0.0115]} size={[w - 0.036, h * 0.13, 0.002]} r={0.0008} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.4 })} shadow={false} />
     <Ball at={[-w * 0.3, h * 0.17, 0.0135]} r={[0.0075, 0.0075, 0.002]} mat={clay(INK)} shadow={false} />
     <RBox at={[w * 0.3, h * 0.17, 0.0135]} size={[0.018, 0.0048, 0.002]} r={0.0008} mat={clay(INK)} shadow={false} /><RBox at={[w * 0.3, h * 0.17, 0.0135]} size={[0.0048, 0.018, 0.002]} r={0.0008} mat={clay(INK)} shadow={false} />
   </group>
@@ -112,8 +113,8 @@ const WithPhone: React.FC<{ up: number; reach: number; shut?: number; face?: Toy
 const HERE: React.FC = () => <group><Ararat at={[-0.05, -0.05, 0]} s={0.05} />{[[-1.0, 0.62, "#E6AE9E"], [-0.72, 0.5, "#DB9583"], [0.95, 0.56, "#EBBBA8"]].map(([x, h, c], i) => <group key={i} position={[x as number, 0, 0.16]}><RBox at={[0, (h as number) / 2, 0]} size={[0.26, h as number, 0.16]} r={0.012} mat={clay(c as string)} />{[0, 1, 2].map((j) => [-0.06, 0.06].map((q) => <RBox key={`${j}${q}`} at={[q, 0.12 + 0.14 * j, 0.082]} size={[0.055, 0.08, 0.006]} r={0.002} mat={clay("#FFE9B0")} shadow={false} />))}</group>)}</group>;
 const FARAWAY: React.FC = () => <group><mesh position={[-0.5, 0.42, 0]} rotation={[0, Math.PI / 4, 0]} material={clay("#E8C77E")} castShadow><coneGeometry args={[0.66, 0.84, 4]} /></mesh><mesh position={[0.2, 0.26, 0.05]} rotation={[0, Math.PI / 4, 0]} material={clay("#DDB868")} castShadow><coneGeometry args={[0.42, 0.52, 4]} /></mesh><Tube name="bs-palm" pts={[[0.86, 0, 0.1], [0.9, 0.35, 0.1], [0.84, 0.72, 0.1]]} r={0.04} mat={clay("#A87B50")} />{Array.from({ length: 7 }, (_, i) => { const a = (i / 7) * Math.PI * 2; return <Tube key={i} name={`bs-leaf${i}`} pts={[[0.84, 0.72, 0.1], [0.84 + 0.2 * Math.cos(a), 0.83, 0.1 + 0.2 * Math.sin(a)], [0.84 + 0.38 * Math.cos(a), 0.66, 0.1 + 0.38 * Math.sin(a)]]} r={0.028} mat={clay("#5FA04A")} />; })}</group>;
 const Setup: React.FC<ShotP> = ({ t, T }) => {
-  const up = smooth((t - T.hold) / 0.9), reach = lerp(0.35, 1, smooth((t - T.arm + 0.2) / 0.8)), h0 = 1.62, h1 = 1.28, turn = Math.PI * smooth((t - T.away + 0.3) / 0.7), back = 1 - smooth((t - T.dot + 0.4) / 0.6);
-  const cam = shotAt(t, [{ at: 0, c: low([0.16, 1.18, 0], h0), h: h0, yaw: 0.3, pitch: 0.08 }, { at: T.dot - 0.3, dur: 3.4, c: low([0.2, 1.3, 0], h1 + 0.1), h: h1 + 0.1, yaw: 0.52 }, { at: T.hold - 0.2, dur: 4.5, c: low([0.28, 1.42, 0], h1), h: h1, yaw: 0.36 }]);
+  const up = smooth((t - T.hold) / 0.9), reach = lerp(0.35, 1, smooth((t - T.arm + 0.2) / 0.8)), h0 = 1.75, h1 = 1.3, turn = Math.PI * smooth((t - T.away + 0.3) / 0.7), back = 1 - smooth((t - T.dot + 0.4) / 0.6);
+  const cam = shotAt(t, [{ at: 0, c: head(0.16, h0), h: h0, yaw: 0.3, pitch: 0.06 }, { at: T.dot - 0.3, dur: 3.4, c: head(0.2, h1 + 0.1), h: h1 + 0.1, yaw: 0.52 }, { at: T.hold - 0.2, dur: 4.5, c: head(0.28, h1), h: h1, yaw: 0.36 }]);
   const lab = (a: number, b: number) => pop(t, a) * (1 - ramp(t, b, 0.25)), a0 = screenOf([0.24, 1.36, 0.05], cam), a1 = screenOf([0.24 + 0.33 * reach + 0.02, 1.36, 0.05], cam);
   return (
     <>
@@ -123,8 +124,8 @@ const Setup: React.FC<ShotP> = ({ t, T }) => {
         <WithPhone up={up} reach={reach} beam={smooth((t - T.level + 0.2) / 0.6)} />
       </Studio>
       <Strip />
-      <Tag x={STRIP.dot + 50} y={626} on={lab(T.dot + 0.5, T.hold - 0.2)} size={52}>կետը</Tag>
-      <Tag x={STRIP.cross - 50} y={626} on={lab(T.cross + 0.3, T.hold - 0.2)} size={52}>խաչը</Tag>
+      <Tag x={STRIP.dot + 50} y={318} on={lab(T.dot + 0.5, T.hold - 0.2)} size={52}>կետը</Tag>
+      <Tag x={STRIP.cross - 50} y={318} on={lab(T.cross + 0.3, T.hold - 0.2)} size={52}>խաչը</Tag>
       {t > T.arm - 0.2 ? <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: ramp(t, T.arm, 0.3) }}><g stroke={INK} strokeWidth={9} strokeLinecap="round" fill="none"><path d={`M ${a0.x} ${a0.y + 60} L ${a1.x} ${a1.y + 60} M ${a0.x + 18} ${a0.y + 42} L ${a0.x} ${a0.y + 60} L ${a0.x + 18} ${a0.y + 78} M ${a1.x - 18} ${a1.y + 42} L ${a1.x} ${a1.y + 60} L ${a1.x - 18} ${a1.y + 78}`} /></g></svg> : null}
       <Tag x={(a0.x + a1.x) / 2 + 40} y={a0.y + 140} on={pop(t, T.arm + 0.1)} size={48}>պարզած ձեռք</Tag>
     </>
@@ -134,8 +135,8 @@ const Setup: React.FC<ShotP> = ({ t, T }) => {
 // ================================================================ the mirror: your right eye is on the right
 const Mirror: React.FC<{ t: number; shut: number; look: number; stop: number }> = ({ t: now, shut, look, stop }) => {
   const t = Math.min(now, stop); // the whole picture stands still while the viewer tests
-  const k = smooth((t - shut) / 0.55), g = smooth((t - look + 0.1) / 0.45), h = 1.0;
-  const cam = shotAt(t, [{ at: 0, c: low([0, 1.5, 0], h), h, yaw: -0.08, pitch: 0.03 }, { at: shut - 0.6, dur: Math.max(0.5, stop - shut + 0.5), c: low([0, 1.5, 0], h - 0.04), h: h - 0.04, yaw: 0.02 }]);
+  const k = smooth((t - shut) / 0.55), g = smooth((t - look + 0.1) / 0.45), h = 1.3;
+  const cam = shotAt(t, [{ at: 0, c: low([0, 1.505, 0], h), h, yaw: -0.08, pitch: 0.03 }, { at: shut - 0.6, dur: Math.max(0.5, stop - shut + 0.5), c: low([0, 1.505, 0], h - 0.04), h: h - 0.04, yaw: 0.02 }]);
   const pose: ToyPose = { arms: [{ swing: 0, bend: 0.2 }, { to: [lerp(0.3, 0.165, k), lerp(0.95, 1.4, k), lerp(0.1, 0.27, k)], pole: [1, -0.9, -0.2] }], face: { smile: 0.4, brow: 0.2 } };
   const w = wrists(pose, [0, 0, 0], 0)[1];
   return (
@@ -158,13 +159,13 @@ const LineTest: React.FC<ShotP> = ({ t, T }) => <><Mirror t={t} shut={T.shut2 + 
 const Notice: React.FC<ShotP> = ({ t, T }) => {
   const peek = during(t, T.dont - 0.1, T.keep - 0.15, 0.2), go = t > T.dist - 0.1 ? 0.5 + 0.5 * Math.cos(((t - T.dist + 0.1) / 1.35) * Math.PI) : 1, dep = t > T.screen - 0.4, h = 1.22;
   const reach = dep ? 0.75 : lerp(0.0, 1, go), dev = pop(t, T.screen - 0.1), you = pop(t, T.you - 0.05);
-  const cam = shotAt(t, [{ at: 0, c: low([0.28, 1.42, 0], h), h, yaw: 0.62, pitch: 0.12 }, { at: T.notice.start, dur: 5, c: low([0.28, 1.42, 0], h - 0.08), h: h - 0.08, yaw: 0.42 }, { at: T.screen - 0.7, dur: 1.2, c: low([0.38, 1.32, 0], h + 0.32), h: h + 0.32, yaw: 0.3 }]);
+  const cam = shotAt(t, [{ at: 0, c: head(0.28, h), h, yaw: 0.62, pitch: 0.1 }, { at: T.notice.start, dur: 5, c: head(0.28, h - 0.06), h: h - 0.06, yaw: 0.42 }, { at: T.screen - 0.7, dur: 1.2, c: head(0.5, h + 0.34), h: h + 0.34, yaw: 0.3 }]);
   const q = screenOf([0.36, 1.6, -0.04], cam);
   return (
     <>
       <Studio view={cam} at={[0.2, 1, 0]} area={2.2}>
         <WithPhone up={1} reach={reach} shut={1} beam={1} beamTo={peek > 0.5 ? "dot" : "cross"} face={you > 0.4 ? { smile: 1, blush: 0.7 } : { smile: 0.4 }} />
-        <Phone at={[0.84, 1.2, 0.1]} yaw={-0.1} s={1.05 * dev} /><Phone at={[1.16, 1.27, -0.02]} yaw={-0.15} s={1.05 * pop(t, T.screen + 0.15)} w={0.36} h={0.46} />
+        <Phone at={[0.84, 1.28, 0.1]} yaw={0.1} s={1.1 * dev} /><Phone at={[1.16, 1.36, -0.02]} yaw={0.05} s={1.1 * pop(t, T.screen + 0.15)} w={0.34} h={0.46} />
       </Studio>
       <Strip />
       {peek > 0.3 ? <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: clamp01(peek) }}><g stroke={BAD} strokeWidth={17} strokeLinecap="round"><line x1={q.x - 42} y1={q.y - 42} x2={q.x + 42} y2={q.y + 42} /><line x1={q.x + 42} y1={q.y - 42} x2={q.x - 42} y2={q.y + 42} /></g></svg> : null}
@@ -190,7 +191,7 @@ const lip = (r: number, tube: number, a: number, b: number) => once(`bs-lip${r}|
 const bowlGeo = (r: number) => once(`bs-bowl${r}`, () => new THREE.SphereGeometry(r, 72, 44, Math.PI, Math.PI));
 const irisGeo = () => once("bs-iris", () => new THREE.TorusGeometry(0.42, 0.075, 14, 60, Math.PI).rotateX(-Math.PI / 2).rotateZ(Math.PI / 2));
 const pulse = (i: number, t: number, t0: number, d = 1.1) => clamp01((t - t0 - 0.35 * random(`pu${i}`)) / d);
-const CutEye: React.FC<{ t: number; wall?: number; cells?: number; threads?: number; sig?: number; cable?: number; spot?: number; dark?: number }> = ({ t, wall = 1, cells = 1, threads = 1, sig = -1, cable = 1, spot = 0, dark = 0 }) => {
+const CutEye: React.FC<{ t: number; wall?: number; cells?: number; threads?: number; sig?: number; cable?: number; spot?: number; dark?: number; front?: boolean }> = ({ front = true, t, wall = 1, cells = 1, threads = 1, sig = -1, cable = 1, spot = 0, dark = 0 }) => {
   const white = clay("#FFFFFF", { rough: 0.4, coat: 0.4 }), q8 = (x: number) => Math.round(clamp01(x) * 8) / 8;
   const grow = (a: number) => clamp01(cells * 1.6 - 0.6 * (Math.abs(a) / 1.6));
   return (
@@ -199,10 +200,10 @@ const CutEye: React.FC<{ t: number; wall?: number; cells?: number; threads?: num
       <mesh geometry={bowlGeo(0.985)} material={clay("#F6B79C", { rough: 0.75, side: THREE.BackSide, emissive: "#F28A6A", glow: q8(wall * 0.35) })} receiveShadow />
       {[[TH + 0.1, Math.PI - 0.5], [Math.PI + 0.5, Math.PI * 2 + TH - 0.1]].map(([a, b], i) => <group key={i}><mesh geometry={lip(1.045, 0.058, a, b)} material={white} castShadow receiveShadow /><mesh geometry={lip(0.975, 0.026, a, b)} material={clay("#C4574A", { rough: 0.6 })} /></group>)}
       {/* cornea, iris, lens */}
-      <mesh geometry={lip(0.56, 0.036, Math.PI - 1.02, Math.PI + 1.02)} position={[-0.585, 0, 0]} material={clay("#BFE2F2", { rough: 0.1, coat: 1, opacity: 0.8 })} />
+      {front ? <><mesh geometry={lip(0.56, 0.036, Math.PI - 1.02, Math.PI + 1.02)} position={[-0.585, 0, 0]} material={clay("#BFE2F2", { rough: 0.1, coat: 1, opacity: 0.8 })} />
       <mesh geometry={irisGeo()} position={[-0.79, 0, 0]} material={gloss("#A8672F")} castShadow />
       {[-1, 1].map((s) => <Seg key={s} a={[-0.84, s * 0.5, 0.0]} b={[-0.78, s * 0.2, 0.0]} r={0.05} r2={0.03} mat={gloss("#A8672F")} />)}
-      <Ball at={[LENS[0], 0, -0.02]} r={[0.135, 0.3, 0.27]} mat={clay("#DFF3FB", { opacity: 0.8, rough: 0.05, coat: 1, env: 1.3 })} />
+      <Ball at={[LENS[0], 0, -0.02]} r={[0.135, 0.3, 0.27]} mat={clay("#DFF3FB", { opacity: 0.8, rough: 0.05, coat: 1, env: 1.3 })} /></> : null}
       {/* the cells that sense light: along the cut edge and over the bowl; none at the exit */}
       {cells > 0.01 ? <>
         <Inst geo={ball1()} mat={clay(CELL, { rough: 0.45 })} ms={ANG.filter((_, i) => i % 3 !== 1).map((a) => stretched(at(a, 0.965, 0.01), at(a, 0.965 - 0.1 * grow(a) - 0.001, 0.01), 0.021 * grow(a) + 1e-4))} shadow />
@@ -225,16 +226,17 @@ const hitOf = (dotY: number, x: number): V3 => { // where the ray from the mark 
 const MARK = 0.33; // dot and cross, in eye units
 const Anatomy: React.FC<ShotP> = ({ t, T }) => {
   const open = smooth((t - T.ana.start - 0.35) / 0.9), late = t > T.ifDot - 0.35, px = lerp(-2.12, -1.68, smooth((t - T.ifDot - 0.3) / (T.falls - T.ifDot + 0.1))), P = hitOf(-MARK, px), F = hitOf(0, px), onSpot = Math.abs(Math.atan2(P[1], P[0]) - TH) < 0.06, dark = late && onSpot ? 1 : 0;
-  const cam = shotAt(t, [{ at: 0, c: [0.3, -0.05, 0], h: 2.55, yaw: -0.55, pitch: 0.12 }, { at: T.ana.start + 0.1, dur: 2.6, c: [0.34, 0.05, 0], h: 2.45, yaw: 0.0, pitch: 0.06 }, { at: T.retina, dur: 4.4, c: [0.5, 0.05, 0], h: 2.2, yaw: 0.2 }, { at: T.signal, dur: 2.4, c: [0.5, 0.2, 0], h: 2.6, yaw: -0.06 }, { at: T.all, dur: 3.2, c: [0.8, 0.22, 0], h: 1.5, yaw: 0.12 }, { at: T.there - 0.3, dur: 1.7, c: [0.98, 0.24, 0], h: 0.72, yaw: -0.16, pitch: 0.1 }, { at: T.ifDot - 0.4, dur: 1.1, c: [-0.02, 0.06, 0], h: 2.75, yaw: 0.0, pitch: 0.05 }, { at: T.falls + 0.2, dur: 2.5, c: [0.05, 0.06, 0], h: 2.6, yaw: 0.08 }]);
+  const cam = shotAt(t, [{ at: 0, c: [0.3, -0.05, 0], h: 2.55, yaw: -0.95, pitch: 0.12 }, { at: T.ana.start + 0.1, dur: 1.7, c: [0.34, 0.05, 0], h: 2.45, yaw: 0.0, pitch: 0.06 }, { at: T.retina, dur: 4.4, c: [0.5, 0.05, 0], h: 2.2, yaw: 0.2 }, { at: T.signal, dur: 2.4, c: [0.5, 0.2, 0], h: 2.6, yaw: -0.06 }, { at: T.all, dur: 3.2, c: [0.8, 0.22, 0], h: 1.5, yaw: 0.12 }, { at: T.there - 0.3, dur: 1.7, c: [0.98, 0.24, 0], h: 0.72, yaw: -0.16, pitch: 0.1 }, { at: T.ifDot - 0.4, dur: 1.1, c: [-0.02, 0.06, 0], h: 2.75, yaw: 0.0, pitch: 0.05 }, { at: T.falls + 0.2, dur: 2.5, c: [0.05, 0.06, 0], h: 2.6, yaw: 0.08 }]);
   const w = (p: V3): V3 => [EYE0[0] + p[0] * RS, EYE0[1] + p[1] * RS, p[2] * RS], lab = (a: number, b: number) => pop(t, a) * (1 - ramp(t, b, 0.25));
   return (
     <>
       <Studio view={cam} at={[0.3, 0, 0]} area={2.4} floor={false}>
         <group position={EYE0} scale={RS}>
-          <CutEye t={t} wall={during(t, T.retina - 0.1, T.cells + 0.6, 0.35)} cells={smooth((t - T.cells + 0.4) / 1.3)} threads={smooth((t - T.signal - 0.2) / 1.5)} cable={smooth((t - T.threads - 0.1) / 0.9)} sig={t > T.all - 0.2 && !late ? T.all : t > T.threads ? T.threads - 0.1 : -1} spot={pop(t, T.none - 0.5)} dark={dark} />
+          <CutEye t={t} front={open > 0.3} wall={during(t, T.retina - 0.1, T.cells + 0.6, 0.35)} cells={smooth((t - T.cells + 0.4) / 1.3)} threads={smooth((t - T.signal - 0.2) / 1.5)} cable={smooth((t - T.threads - 0.1) / 0.9)} sig={t > T.all - 0.2 && !late ? T.all : t > T.threads ? T.threads - 0.1 : -1} spot={pop(t, T.none - 0.5)} dark={dark} />
           {/* the lid of the box: the front half goes away to the viewer */}
           {open < 0.98 ? <group position={[0, -0.6 * open, 2.4 * open]} rotation={[0.9 * open, 0, 0]} scale={1 - 0.35 * open}>
-            <mesh geometry={once("bs-front", () => new THREE.SphereGeometry(1.1, 64, 40, 0, Math.PI))} material={clay("#FFFFFF", { rough: 0.3, coat: 0.6, opacity: Math.round((1 - smooth(open * 1.4 - 0.3)) * 20) / 20 })} castShadow={false} /></group> : null}
+            <mesh geometry={once("bs-front", () => new THREE.SphereGeometry(1.1, 64, 40, 0, Math.PI))} material={clay("#FFFFFF", { rough: 0.3, coat: 0.6, opacity: Math.round((1 - smooth(open * 1.4 - 0.3)) * 20) / 20 })} castShadow={false} />
+            {open < 0.45 ? <group rotation={[0, -Math.PI / 2, 0]} scale={1.1}><mesh geometry={cap(1.012, 0.53)} material={gloss("#4A2C14", { coat: 1 })} /><mesh geometry={cap(1.02, 0.475)} material={gloss("#A8672F", { coat: 1, emissive: "#A8672F", glow: 0.12 })} /><mesh geometry={cap(1.028, 0.24)} material={gloss("#14111A", { rough: 0.08, coat: 1 })} /></group> : null}</group> : null}
           {late ? <group>
             <RBox at={[px - 0.06, -MARK / 2, 0]} size={[0.09, 0.95, 0.5]} r={0.04} mat={gloss("#2E2933")} /><RBox at={[px - 0.012, -MARK / 2, 0]} size={[0.02, 0.86, 0.42]} r={0.008} mat={clay("#FFF7EE", { emissive: "#FFF7EE", glow: 0.3 })} />
             <Ball at={[px + 0.01, -MARK, 0.05]} r={[0.03, 0.062, 0.062]} mat={clay(INK)} /><RBox at={[px + 0.01, 0, 0.05]} size={[0.03, 0.13, 0.034]} r={0.01} mat={clay(INK)} /><RBox at={[px + 0.01, 0, 0.05]} size={[0.03, 0.034, 0.13]} r={0.01} mat={clay(INK)} />
@@ -277,10 +279,10 @@ const Gapped: React.FC<{ x: number; side: -1 | 1; r?: number; label?: number; bl
   return <>{blank && r > 2 ? <div style={{ position: "absolute", left: hx - r - 6, top: hy - r - 6, width: 2 * r + 12, height: 2 * r + 12, borderRadius: "50%", background: "repeating-linear-gradient(45deg, #EC5A92 0 9px, #F9C6DA 9px 22px)" }} /> : null}<div style={holeMask(hx, hy, r)}>{children}</div></>;
 };
 const Views: React.FC<ShotP> = ({ t, T }) => {
-  const k = smooth((t - T.missed + 0.1) / 1.1), sh = smooth((t - T.closed + 0.15) / 0.5), xl = lerp(300, 540, k), xr = lerp(780, 540, k) + 700 * smooth((t - T.closed - 0.1) / 0.6), both = t > T.sees - 0.2 && t < T.closed;
-  const p = smooth((t - T.filled + 0.35) / 1.5), brain = t > T.paint - 0.35, h = 1.15, hB = 1.75, full = pop(t, T.sees);
-  const cam = brain ? shotAt(t, [{ at: 0, c: low([0, 0.42, 0], hB * 2.05), h: hB, yaw: 0 }]) : shotAt(t, [{ at: 0, c: [0, 1.6 + (235 * h) / 800, 0], h, yaw: -0.06, pitch: 0.02 }, { at: T.fill.start, dur: 8, c: [0, 1.6 + (235 * h) / 800, 0], h, yaw: 0.06 }]);
-  const hx = xl - VIEW.dx, hy = VIEW.y + VIEW.dy, tip = p > 0.02 && p < 0.98 ? { x: hx + VIEW.r * 0.8 * Math.sin(p * 24), y: hy - VIEW.r + 2 * VIEW.r * p } : { x: hx + 90, y: hy + 120 };
+  const apart = smooth((t - T.two + 0.15) / 0.7), k = smooth((t - T.missed + 0.1) / 1.1), sh = smooth((t - T.closed + 0.15) / 0.5), xl = lerp(540, lerp(300, 540, k), apart), xr = lerp(540, lerp(780, 540, k), apart) + 700 * smooth((t - T.closed - 0.1) / 0.6), both = t > T.sees - 0.2 && t < T.closed;
+  const p = smooth((t - T.filled + 0.35) / 1.5), brain = t > T.paint - 0.35, h = 1.5, hB = 2.5, full = pop(t, T.sees);
+  const cam = brain ? shotAt(t, [{ at: 0, c: [0, 0.97 + 0.1525 * hB, 0], h: hB, yaw: 0 }]) : shotAt(t, [{ at: 0, c: [0, 1.87 + 0.1525 * h, 0], h, yaw: -0.06, pitch: 0.02 }, { at: T.fill.start, dur: 8, c: [0, 1.87 + 0.1525 * h, 0], h, yaw: 0.06 }]);
+  const gap = VIEW.r * smooth((t - T.two - 0.55) / 0.45), hx = xl - VIEW.dx, hy = VIEW.y + VIEW.dy, tip = p > 0.02 && p < 0.98 ? { x: hx + VIEW.r * 0.8 * Math.sin(p * 24), y: hy - VIEW.r + 2 * VIEW.r * p } : { x: hx + 90, y: hy + 120 };
   return (
     <>
       <Studio view={cam} at={[0, brain ? 0.4 : 1.4, 0]} area={1.6} floor={false}>
@@ -288,11 +290,11 @@ const Views: React.FC<ShotP> = ({ t, T }) => {
           : <EyePerson look={HERO} pose={{ face: { smile: 0.5, brow: sh > 0.5 ? 0.4 : 0.1 } }} eyes={{ each: [1 - sh, 1], pitch: 0.25, yaw: 0.12 * Math.sin(t * 1.5) * (1 - k) }} />}
       </Studio>
       {/* the right eye's view lies under the left one's: through the left gap one sees what the right eye sees */}
-      {!brain ? <Gapped x={xr} side={1} blank><Window t={t} x={xr} line="#2F8FD6" star on={pop(t, T.two)} /></Gapped> : null}
+      {!brain ? <Gapped x={xr} side={1} r={gap} blank><Window t={t} x={xr} line="#2F8FD6" star /></Gapped> : null}
       {brain ? <div style={{ position: "absolute", inset: 0 }}><div style={{ position: "absolute", left: hx - VIEW.r - 6, top: hy - VIEW.r - 6, width: 2 * VIEW.r + 12, height: 2 * VIEW.r + 12, borderRadius: "50%", background: "repeating-linear-gradient(45deg, #EC5A92 0 9px, #F9C6DA 9px 22px)" }} /><div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 ${Math.max(0, H - (hy - VIEW.r + 2 * VIEW.r * p))}px 0)` }}><Window t={t} x={xl} line="#EC5A92" /></div></div> : null}
-      <Gapped x={xl} side={-1} blank={!brain && (k < 0.5 || t > T.closed + 0.3)}><Window t={t} x={xl} line="#EC5A92" star on={t < T.two ? 1 : 1} /></Gapped>
+      <Gapped x={xl} side={-1} r={gap} blank={!brain && (k < 0.5 || t > T.closed + 0.3)}><Window t={t} x={xl} line={apart < 0.05 ? INK : "#EC5A92"} star /></Gapped>
       {brain ? <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}><g transform={`translate(${tip.x} ${tip.y}) rotate(28)`}><rect x={-20} y={-14} width={40} height={42} rx={9} fill="#F2C230" stroke={INK} strokeWidth={5} /><rect x={-16} y={26} width={32} height={20} fill="#B9C0C9" stroke={INK} strokeWidth={5} /><rect x={-9} y={44} width={18} height={150} rx={9} fill="#A87B50" stroke={INK} strokeWidth={5} /></g></svg> : null}
-      <Tag x={xl} y={398} on={pop(t, T.two + 0.2) * (1 - k)} size={40} bg="#F9C6DA">ձախ աչք</Tag><Tag x={xr} y={398} on={pop(t, T.two + 0.35) * (1 - k)} size={40} bg="#BFE0F7">աջ աչք</Tag>
+      <Tag x={xl} y={398} on={pop(t, T.two + 0.45) * (1 - k)} size={40} bg="#F9C6DA">ձախ աչք</Tag><Tag x={xr} y={398} on={pop(t, T.two + 0.6) * (1 - k)} size={40} bg="#BFE0F7">աջ աչք</Tag>
       <Tag x={540} y={236} on={pop(t, T.hole - 0.1) * (1 - ramp(t, T.two - 0.15, 0.2))} size={60} bg="#F9C6DA">ո՞ւր է անցքը</Tag>
       <Tag x={540} y={236} on={(both ? full : 0)} size={56} bg="#B9E8C6">անցք չկա</Tag>
       <Tag x={540} y={236} on={pop(t, T.closed) * (1 - ramp(t, T.paint - 0.35, 0.2))} size={56}>մի աչքով</Tag>
@@ -312,6 +314,7 @@ const Painted: React.FC<{ k: number }> = ({ k }) => (
       return c > 0.01 ? <group key={i}><RBox at={[x, (y0 + WALLH.y - c) / 2, z]} size={[SW, WALLH.y - c - y0, 0.012]} r={0.004} mat={m} /><RBox at={[x, (y1 + WALLH.y + c) / 2, z]} size={[SW, y1 - WALLH.y - c, 0.012]} r={0.004} mat={m} />{k > 0.02 ? <RBox at={[x, WALLH.y + c - c * k, z - 0.002]} size={[SW, Math.max(0.01, 2 * c * k), 0.012]} r={0.004} mat={clay("#27AD9B", { rough: 0.7 })} /> : null}</group> : <RBox key={i} at={[x, (y0 + y1) / 2, z]} size={[SW, y1 - y0, 0.012]} r={0.004} mat={m} />;
     })}
     {k > 0.02 ? <mesh position={[WALLH.x, WALLH.y, 0.05]} rotation={[Math.PI / 2, 0, 0]} material={clay("#FFF3DC", { rough: 0.9 })}><cylinderGeometry args={[WALLH.r * 0.99, WALLH.r * 0.99, 0.03, 48]} /></mesh> : null}
+    {k < 0.98 ? <mesh position={[WALLH.x, WALLH.y, 0.012]} rotation={[Math.PI / 2, 0, 0]} material={clay("#F9C6DA", { rough: 0.9 })}><cylinderGeometry args={[WALLH.r * 1.04, WALLH.r * 1.04, 0.014, 48]} /></mesh> : null}
     {[-0.9, 0.9].map((x) => <Seg key={x} a={[x, 0.9, -0.04]} b={[x, 0.02, -0.5]} r={0.028} mat={clay("#A87B50")} />)}
   </group>
 );
@@ -366,9 +369,9 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
       <Sh t={shot === plan.length - 1 ? Math.min(0.3, t - end - 0.25) : t} T={T} />
       {/* between shots with the strip the cut's soft dip stays under it */}
       <div style={{ position: "absolute", left: 0, right: 0, top: strip && t < T.ana.start - 0.3 ? 570 : 0, bottom: 0, background: "#FFF7EE", opacity: clamp01(dip) }} />
-      {t < T.setup.start + 0.4 ? <Title text={HOOK} on={1 - ramp(t, T.setup.start - 0.1, 0.35)} size={76} /> : null}
-      {t > T.take.start ? <Title text={CLOSE} on={ramp(t, T.take.start + 0.1, 0.4) * (1 - ramp(t, end, 0.25))} size={76} /> : null}
-      {t > end + 0.3 ? <Title text={HOOK} on={ramp(t, end + 0.3, 0.4)} size={76} /> : null}
+      {t < T.setup.start + 0.4 ? <Title text={HOOK} on={1 - ramp(t, T.setup.start - 0.1, 0.35)} size={74} y={138} /> : null}
+      {t > T.take.start ? <Title text={CLOSE} on={ramp(t, T.take.start + 0.1, 0.4) * (1 - ramp(t, end, 0.25))} size={74} y={138} /> : null}
+      {t > end + 0.3 ? <Title text={HOOK} on={ramp(t, end + 0.3, 0.4)} size={74} y={138} /> : null}
     </>
   );
 };

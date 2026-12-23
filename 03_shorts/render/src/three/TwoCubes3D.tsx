@@ -354,7 +354,7 @@ const Trick: React.FC<ShotP> = ({ t, T }) => {
         <Host t={t} at={[0.98, 0, 0.0]} yaw={-0.4} s={0.6} pose={{ hop: 0.09 * joy * Math.abs(Math.sin(t * 5)), roll: 0, arms: joy > 0.3 ? [[-0.5, 0.38, 0.1], [0.5, 0.38, 0.1]] : undefined, face: { smile: 0.3 + 0.7 * joy, open: 0.45 * joy, look: [-0.8, -0.1], brow: 0.8 } }} />
         <Easel w={SHEET.w} h={SHEET.h} y={1.3} k={smooth((t - T.all + 0.8) / 0.5)}><Sheet lost={3} back={all} now={now ? Number(now.d) : 0} sum={t >= T.all + 0.5 ? 2 : 1} /></Easel>
       </Studio>
-      <Tag x={540} y={236} on={pop(t, T.is9 - 0.1) * (1 - ramp(t, T.all + 0.5, 0.25))} size={60} bg={HI}>շրջված 6-ը 9 է</Tag>
+      <Tag x={540} y={236} on={pop(t, T.is9 - 0.1) * (1 - ramp(t, T.all - 1.0, 0.2))} size={60} bg={HI}>շրջված 6-ը 9 է</Tag>
     </>
   );
 };
