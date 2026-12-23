@@ -84,3 +84,12 @@ quotation, exact historical equinox simulation or invented adoption map is used.
 - **L1:** the new opening (the two Christmas dates) instead of 4 -> 15 October 1582: OK?
 - **L2:** calendar terms «նահանջ տարի», «հուլյան օրացույց» (open since November as S2): approve?
 - **L3:** «Երուսաղեմի հայերը» celebrate on the 19th: enough, or name the patriarchate already in the opening?
+
+## Publishing text (draft by Claude, 23 Dec 2026, not approved)
+
+- **When:** 5 January evening or 6 January morning.
+- **Title:** «Նույն տոնը՝ 13 օր տարբերությամբ»
+- **Caption:** Հայաստանում Սուրբ Ծնունդը նշում ենք հունվարի 6-ին, իսկ Երուսաղեմի հայերը՝ հունվարի 19-ին։ Նույն եկեղեցին է, նույն տոնը, բայց արանքում 13 օր կա։ Մեղավորը տարեկան 11 րոպեն է։
+- **Hashtags:** #Shorts #ուղեղամպրոպ #ՍուրբԾնունդ #օրացույց #Երուսաղեմ
+- **Links:** Նահանջ տարիներ (USNO) https://aa.usno.navy.mil/faq/leap_years ; Գրիգոր 13-րդի կոնդակը, 1582 https://en.wikisource.org/wiki/Translation:Inter_gravissimas ; Հայ եկեղեցու տոները և Երուսաղեմի օրացույցը https://www.armenian-church.eu/en/holidays/ ; Հայ եկեղեցին և 1923 թվականը https://www.armenianchurch.org.uk/our-faith
+- **Notes:** 13 օրվա և 2101 թվականի հաշվարկը մերն է։

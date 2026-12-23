@@ -206,3 +206,13 @@ the pull-back of the doubt beat and the drop into the last scene.
   The source line names 3 January 2027; it changes with the year.
 - **ST6, Ararat in the skyline:** drawn as two plain peaks behind the roofs. Fine, or a more recognisable Yerevan
   landmark as well (the Cascade, the TV tower)?
+
+## Publishing text (draft by Claude, 23 Dec 2026, not approved)
+
+- **When:** 3 January, the day the Earth is nearest to the Sun (USNO: 3 Jan 2027, 02:33 UT = 06:33 in Yerevan).
+- **Title:** «Ե՞րբ ենք Արեգակին ամենամոտը»
+- **Caption, only if it goes out on 3 January:** Այսօր՝ հունվարի 3-ին, Երկիրն Արեգակին ավելի մոտ է, քան տարվա ցանկացած այլ օր։ Բայց Երևանում ձմեռ է։ Ինչպե՞ս է դա հնարավոր՝ տեսանյութում։ Կեսօրին չափիր ստվերդ, հունիսին՝ նորից։
+- **Caption for any other day:** Ե՞րբ է Երկիրն Արեգակին ամենամոտը՝ հուլիսի՞ն, թե՞ հունվարին։ Պատասխանը շատերին է զարմացնում։ Կեսօրին չափիր ստվերդ, հունիսին՝ նորից։
+- **Hashtags:** #Shorts #ուղեղամպրոպ #տարվաեղանակներ #աստղագիտություն #ձմեռ
+- **Links:** Ինչո՞ւ են փոխվում եղանակները (NASA Space Place) https://spaceplace.nasa.gov/seasons/en/ ; Երկրի տվյալները (NASA) https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html ; Երբ ենք ամենամոտը (USNO) https://aa.usno.navy.mil/calculated/seasons?year=2027&tz=0&tz_sign=-1&tz_label=false&dst=false&submit=Get+Data
+- **Notes:** Երևանի անկյունների, ստվերի ու ցերեկվա տևողության հաշվարկը մերն է։ Լույսի համեմատությունը կեսօրվա համար է և մթնոլորտը հաշվի չի առնում։

@@ -41,3 +41,12 @@ picture the trial with a placebo khash. What helps is time, and one glass less t
 - **H1:** «խումհար» for hangover (the dictionary word, also Matevosyan's title), or the everyday «պախմել»?
 - **H2:** «կեղծ խաշ» for a placebo khash: funny enough, or say «պլացեբո խաշ»?
 - **H3:** the closing line «միակ հուսալի դեղը երեկ երեկոյան էր՝ մի բաժակ պակաս»: keep?
+
+## Publishing text (draft by Claude, 23 Dec 2026, not approved)
+
+- **When:** 31 December evening or 1 January morning.
+- **Title:** «Խումհար՝ ի՞նչն է օգնում»
+- **Caption:** Ջո՞ւր խմես, մի բաժակ էլ գարեջո՞ւր, թե՞ խաշ ուտես։ Խումհարի ոչ մի դեղ գիտությունը դեռ չի ապացուցել, բայց երեքն էլ ստուգեցինք՝ խաշը վերջում։ Իսկ դու ի՞նչ ես անում հունվարի 1-ի առավոտյան։ Գրիր մեկնաբանություններում։
+- **Hashtags:** #Shorts #ուղեղամպրոպ #խումհար #Ամանոր #խաշ
+- **Links:** Խումհար (NIAAA, ԱՄՆ) https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/hangovers ; 21 փորձի ամփոփում (Roberts et al., 2022) https://doi.org/10.1111/add.15786 ; Ջուրն ու սակեն (Imai et al., 2026) https://doi.org/10.3389/fphar.2026.1852528 ; Խումհար և ջրազրկում (Mackus et al., 2024) https://doi.org/10.1016/j.alcohol.2024.07.006 ; Գարեջուր, թե գինի (Köchling et al., 2019) https://doi.org/10.1093/ajcn/nqy309
+- **Notes:** Խումհարի ժամանակ ուշադրությունն ու շարժումների համաձայնեցումը թուլանում են, այնպես որ մեքենա մի՛ վարիր։ / Սակեի փորձը ֆինանսավորել է խմիչքն արտադրող ընկերությունը (Sanwa Shurui)։
