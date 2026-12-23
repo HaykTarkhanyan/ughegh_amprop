@@ -170,3 +170,24 @@ The angle of the blind spot in the eye drawing is wider than the real ~15 degree
 - `line_test`: Հիմա կետի ու խաչի միջով գիծ անցկացնենք։ Կրկին աջ աչքդ փակի՛ր, ձախով նայի՛ր խաչին ու հեռավորությունը փոխի՛ր։ Երբ կետն անհետանա, գիծը կարող է շարունակական թվալ։
 
 - `doubt`: Մի՞թե ուղեղը լրացնելիս պարզում է՝ այդ տեղում իրականում ինչ կա։ Ոչ։ Շրջապատից լրացնելը թաքնված առարկայի մանրամասները վերականգնել չէ։ Փորձը ցույց է տալիս, որ պատկերը կարող է ամբողջական թվալ՝ առանց այդ մասից լույսի ազդանշանի։
+
+## Animation plan (v5, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: "do 5 more and make improvements on the way" (older drafts redone in the 3D style, DECISIONS #81). Script and voice of v4 are unchanged. Scene:
+`render/src/three/BlindSpot3D.tsx`, composition `BlindSpot3D`; it replaces the Manim scene.
+
+**Kept from v4 to the pixel:** the test strip. Dot and cross 750 px apart (x 165 and 915, y 470), flat, never moved, dimmed or erased. From «Հեռախոսը» (showcase) and
+«մոտեցրո՛ւ» (line_test) to the end of the pause everything but the caption's highlight stands still. S4 (a check on a real phone) is still open.
+
+- **hook**: a big eyeball looks at us under the strip and turns round: on its back, where the nerve leaves, the pink patch.
+- **local_setup**: somebody with a phone, Ararat behind them; on «հեռու» the backdrop turns to pyramids. Eye height, arm straight.
+- **showcase**: a mirror under the strip (your right eye is on the right): the hand covers it, the other eye turns to the cross. Then nothing moves.
+- **notice**: a glance at the dot is crossed out; the phone comes nearer and goes farther; three things the distance depends on.
+- **anatomy** (Aik on v3: "better explained and animated"): the eye opens like a box; cells grow along the wall, a thread from each, all run to one exit and leave as a cable to
+  the mascot; close to the exit: no cells, `կույր բիծ`. A phone comes nearer: the ray of the cross stays, the ray of the dot walks along the wall and goes dark on the exit
+  (rays through the lens are computed; the spot is drawn at 26° instead of ~15°, tagged «սխեմա»).
+- **filling**: the two views, each with its gap at another place; laid on each other the gaps are gone; one eye shuts, the gap is back; a brush paints it over.
+- **line_test**: the same mirror, the line goes through dot and cross before the test starts.
+- **doubt**: the mascot paints the stripes on over a hole in the wall; the camera goes behind the wall: a star nobody knows of.
+- **takeaway**: the mascot paints beside the eye, the strip above them.
+

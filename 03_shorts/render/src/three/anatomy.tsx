@@ -30,14 +30,15 @@ export const BROW: V3 = [0.8, 0.6, 0.24];
 
 const hex = (a: string, b: string, k: number) => `#${new THREE.Color(a).lerp(new THREE.Color(b), Math.round(k * 20) / 20).getHexString()}`;
 export type BrainFace = { eyes?: number; look?: [number, number]; smile?: number; open?: number; brow?: number };
-export const HeadSection: React.FC<{ cold?: number; coldThroat?: number; ache?: number; brainFace?: BrainFace | null; skin?: string; children?: React.ReactNode; brainScale?: number; tongueUp?: number }> = ({
-  cold = 0, coldThroat = 0, ache = 0, brainFace = {}, skin = PAPER.skin, children, brainScale = 1, tongueUp = 0,
+export const HeadSection: React.FC<{ cold?: number; coldThroat?: number; ache?: number; brainFace?: BrainFace | null; skin?: string; children?: React.ReactNode; brainScale?: number; tongueUp?: number; open?: boolean }> = ({
+  cold = 0, coldThroat = 0, ache = 0, brainFace = {}, skin = PAPER.skin, children, brainScale = 1, tongueUp = 0, open = false,
 }) => {
+  // open: the skin's plate lies lower, so the light inside, the mouth and the nose are seen as rooms (without it they are hidden under the skin's surface)
   const f = brainFace ?? {};
   const ink = gloss("#2B2530");
   return (
     <group>
-      <Puff name="h-out" pts={OUT} at={[0, 0, -0.42]} depth={0.36} bevel={0.13} mat={clay(skin, { rough: 0.6 })} />
+      <Puff name="h-out" pts={OUT} at={[0, 0, open ? -0.55 : -0.42]} depth={0.36} bevel={0.13} mat={clay(skin, { rough: 0.6 })} />
       <Puff name="h-in" pts={OUT.map(([x, y]) => [x * 0.93 - 0.01, y < -1.5 ? y : y * 0.945] as [number, number])} at={[0, 0, 0.06]} depth={0.012} bevel={0.03} mat={clay("#F6D9C4", { rough: 0.8 })} shadow={false} />
       <Puff name="h-nose" pts={NOSE} at={[0, 0, 0.075]} depth={0.02} bevel={0.035} mat={clay("#E79A93", { rough: 0.7 })} />
       <Puff name="h-mouth" pts={MOUTH} at={[0, 0, 0.075]} depth={0.02} bevel={0.035} mat={clay("#A63B48", { rough: 0.7 })} />
