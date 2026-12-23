@@ -4,7 +4,8 @@ time = "22:15"
 session_id = "e717e659-d679-4976-8492-e1fcb12a3992"
 areas = ["03_shorts/snow_quiet", "03_shorts/train_eyes", "03_shorts/hand_dryer", "03_shorts/wrinkled_fingers", "03_shorts/render"]
 
-asked = "Aik: 'I have claude limits pls in parallel work on 4 more videos'. Topics chosen by Claude: N17, N8, N16 from Aik's saved notes, B2 from the board"
+asked = "Aik: 'I have claude limits pls in parallel work on 4 more videos'. Topics chosen by Claude: N17, N8, N16 from Aik's saved notes, B2 from the board. At 02:20: 'this new style of animations is soo good, u did a great job, write session log and so on, u can also store some reusable staff if it makes sense'"
+verdict = "Aik likes the 3D clay style (noted in DECISIONS #77). No comments on single drafts yet"
 
 done = [
   "One agent per Short: FACTS.md with quotes, a draft script, later the 3D scene in its own file (DECISIONS #78). The main session edited the Armenian, paid for the voice, read every contact sheet and sent notes (about 40 in all), rendered and checked the drafts",
@@ -12,6 +13,12 @@ done = [
   "render/STUDIO.md: how to draw with the kit, with the lessons of all nine 3D Shorts",
   "Drafts on the laptop's GPU at about 4 frames a second, five times the cloud box (DECISIONS #79, learning); the box was deleted after 68 minutes and the slot given back to the thesis session",
   "Fixes on the way: one bad frame crashed the train render (negative index before a cue); the TTS tool survives a brief Windows file lock; every Short has its own entry point for renders",
+]
+library = [
+  "render/src/three/parts/: 14 files, about 1,570 lines moved word for word out of six scenes (eyes, two hands, crowds, a baby, air and steam, visible sound, a lamp, a winter street in Yerevan, a railway, a bathroom, everyday and lab things, labels, mesh merging). DECISIONS #80",
+  "render/PARTS.md is the index, render/parts.jpg shows all 32 entries; STUDIO.md and the ughegh-short skill send every new scene there first",
+  "render/kit_check.py: 93 frames of all nine 3D Shorts before and after a change of the kit; after the move 92 were identical to the pixel, one had a label hairline in an untouched scene",
+  "tools/non_essential/move_parts.mjs: the script that moved them, for the next time",
 ]
 facts_worth_knowing = [
   "Snow: the 60 percent of Aik's note is one engineer's estimate; measured absorption runs from about 10 to almost 100 percent with the pitch. Not used",
@@ -28,4 +35,5 @@ pending = [
   "41 drafts wait for Aik; nothing is scheduled. Hangover (31 December - 1 January), seasons (3 January) and leap years (5-6 January) have dates",
   "Time a final (1080 x 1920) on the laptop's GPU before planning any",
 ]
+interrupted = "The session broke off at about 02:40 before the library was committed; checked, committed and finished on 23 December from 11:18"
 cost = "Paid calls $0.09 (voice and transcription); cloud box 68 minutes, about $0.37 of trial credit; four agents, about 2.65 million tokens"

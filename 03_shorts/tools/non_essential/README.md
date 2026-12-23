@@ -21,6 +21,7 @@ Maintained and reusable, but not needed to make an episode. Run everything from 
 | `music_research.py` | Reads saved Bandcamp album and Google Drive folder pages, prints a page's visible text, profiles track loudness every 10 s. Used in the music search (`_knowledge/short_videos/music_research_2026-11-27.md`). |
 | `swap_meta_token.py` | Replaces `META_PAGE_TOKEN` with a new Page token from the extended user token on the clipboard, after checking its scopes and one Instagram insights call; keeps a backup of `api_keys.env`, logs no token. Run when the Meta token loses access (data access ends 2027-03-05) or the app gets a new permission. Added 2026-12-09 (the `instagram_manage_insights` swap). |
 | `make_sfx.py` | Rebuilds `render/public/sfx/` (the Shorts' sound effects) from the unpacked Kenney "Interface Sounds" and "Impact Sounds" packs (CC0) plus a synthesized whoosh; rerun to swap or re-level an effect (~2 s). |
+| `move_parts.mjs` | Moves components with all their helpers from 3D scenes into the shared library `render/src/three/parts/`, word for word, from a JSON plan (2026-12-23, DECISIONS #80). Rerun when several parts of a finished scene should become shared; a single small part is quicker by hand |
 
 ## History
 
