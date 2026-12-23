@@ -50,3 +50,8 @@ Four more bundles (2.2 GB, 20 Dec) are in an old Claude scratch folder:
   source share one copy. This also saves the bundling time.
 - Give each render a public folder with only that short's files (`--public-dir`), so a leftover costs a few MB.
   `render/cloud/nbox.py` already packs only one short's folder for the cloud.
+
+---
+**Handled 23 Dec 2026, 16:40:** the cause was `render/stills3.mjs` (it bundles by itself and never cleaned up), fixed there and in `kit_check.mjs`; the 13 takes are in
+`03_shorts/render/out/old_narrations/`, checksums compared; this session's own leftover bundles deleted. Left for the owner: 4 older bundles (4, 7, 10 and 22 Dec, 2.7 GB) and the four in the
+scratch folder `339499906680`. See `_learnings/2026-12-23-1640_stills_script_filled_the_disk.md`.

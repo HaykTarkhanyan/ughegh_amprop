@@ -8,6 +8,8 @@ const [out, ids = ""] = process.argv.slice(2), step = 8;
 if (!out) throw new Error("give an output folder");
 const t0 = Date.now(), sec = () => ((Date.now() - t0) / 1000).toFixed(0);
 const serveUrl = await bundle({ entryPoint: path.resolve("src/studio_index.tsx"), rspack: true });
+// the bundle in Temp holds a full copy of public/ (0.7 GB): gone when this script ends, also after an error (58 of them had filled the disk on 2026-12-23)
+process.on("exit", () => { if (path.basename(serveUrl).startsWith("remotion-webpack-bundle-")) fs.rmSync(serveUrl, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); });
 const chromiumOptions = { gl: "angle" };
 const browser = await openBrowser("chrome", { chromiumOptions });
 const comps = await getCompositions(serveUrl, { puppeteerInstance: browser, chromiumOptions });

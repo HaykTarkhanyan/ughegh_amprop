@@ -16,6 +16,8 @@ if (!id || ts.length === 0) throw new Error("give a composition and at least one
 const times = ts.flatMap((a) => { if (!a.includes(":")) return [Number(a)]; const [x, y, s] = a.split(":").map(Number); return Array.from({ length: Math.floor((y - x) / s + 1e-6) + 1 }, (_, i) => x + i * s); });
 const t0 = Date.now();
 const serveUrl = await bundle({ entryPoint: path.resolve(entry), rspack: true });
+// the bundle in Temp holds a full copy of public/ (0.7 GB): gone when this script ends, also after an error (58 of them had filled the disk on 2026-12-23)
+process.on("exit", () => { if (path.basename(serveUrl).startsWith("remotion-webpack-bundle-")) fs.rmSync(serveUrl, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); });
 console.log(`bundled in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 const chromiumOptions = { gl };
 const browser = await openBrowser("chrome", { chromiumOptions });
