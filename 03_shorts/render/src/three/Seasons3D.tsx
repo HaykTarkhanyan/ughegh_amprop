@@ -134,7 +134,7 @@ const Above: React.FC<ShotP> = ({ t, T }) => {
       <Tag p={[0.72, 0, 0]} view={cam} dy={-88} on={g1 * (1 - bars)} size={44} bg="#BFE0F7">147 մլն կմ</Tag><Tag p={[-0.68, 0, 0]} view={cam} dy={-88} on={g2 * (1 - bars)} size={44} bg="#F9C6DA">152 մլն կմ</Tag>
       <Tag p={jn} view={cam} dy={66} dx={-26} on={pop(t, T.n147 - 0.6)} size={38}>հունվար</Tag><Tag p={jl} view={cam} dy={66} dx={26} on={pop(t, T.n152 - 0.5)} size={38}>հուլիս</Tag>
       <Tag x={540} y={236} on={pop(t, T.circle - 0.05) * (1 - ramp(t, T.n147 - 0.3, 0.25))} size={56}>գրեթե շրջան</Tag>
-      <Tag x={540} y={236} on={pop(t, T.three - 0.05)} size={64} bg="#FFD43B">տարբերությունը՝ մոտ 3%</Tag>
+      <Tag x={540} y={236} on={pop(t, T.diff + 0.35)} size={64} bg="#FFD43B">տարբերությունը՝ մոտ 3%</Tag>
     </>
   );
 };
@@ -293,6 +293,7 @@ const Days: React.FC<ShotP> = ({ t, T }) => {
         {rod(-0.1, HOURS.j, JUNE, kj)}{rod(-0.44, HOURS.d, DEC, kd)}
       </Studio>
       <Tag p={[X(13), -0.1, 0.42]} view={cam} on={pop(t, T.h15 - 0.1)} size={40} bg="#F9C6DA">15 ժամ</Tag><Tag p={[X(13), -0.44, 0.42]} view={cam} on={pop(t, T.h9 - 0.1)} size={40} bg="#BFE0F7">9 ժ 18 ր</Tag>
+      <Tag x={540} y={236} on={pop(t, T.day.start + 0.3) * (1 - ramp(t, T.dj - 0.25, 0.2))} size={56} bg="#FFE9A8">ցերեկվա տևողությունը</Tag>
       <Tag x={540} y={236} on={pop(t, T.dj) * (t < T.weak - 0.2 ? 1 : 0)} size={58} bg={dec ? DEC : JUNE} ink="#FFFFFF" line="#FFFFFF">{dec ? "դեկտեմբեր" : "հունիս"}</Tag>
       <Tag x={540} y={236} on={pop(t, T.weak)} size={52} bg="#FFE9A8">ավելի թույլ + ավելի քիչ ժամ</Tag>
     </>
@@ -301,18 +302,18 @@ const Days: React.FC<ShotP> = ({ t, T }) => {
 
 // ================================================================ how much each of the two changes: columns of light, true to scale
 const Columns: React.FC<ShotP> = ({ t, T }) => {
-  const g1 = smooth((t - T.changes + 0.1) / 0.9), g2 = smooth((t - T.dj1 + 0.1) / 0.9), g3 = smooth((t - T.tiltW + 0.3) / 0.9), g4 = smooth((t - T.x2 + 1.6) / 1.4), B = 0.62;
+  const g1 = smooth((t - T.doubt.start - 0.1) / 0.8), g2 = smooth((t - T.doubt.start - 0.5) / 0.8), plus = smooth((t - T.dj1 + 0.1) / 0.9), g3 = smooth((t - T.tiltW + 0.3) / 0.9), g4 = smooth((t - T.x2 + 1.6) / 1.4), B = 0.62;
   const cam = shotAt(t, [{ at: 0, c: [0, 0.72, 0], h: 2.7, yaw: -0.26, pitch: 0.12 }, { at: T.doubt.start, dur: 9, c: [0, 0.74, 0], h: 2.45, yaw: 0.12, pitch: 0.12 }, { at: T.tiltW, dur: 5, c: [0.02, 0.76, 0], h: 2.45, yaw: -0.08 }]);
   const col = (x: number, h: number, k: number, c: string) => <group position={[x, 0, 0]}><mesh position={[0, 0.03, 0]} material={clay(c)} castShadow receiveShadow><cylinderGeometry args={[0.21, 0.23, 0.06, 40]} /></mesh>{k > 0.01 ? <mesh position={[0, 0.06 + (h * k) / 2, 0]} scale={[1, h * k, 1]} material={clay("#FFCE2E", { emissive: LIGHT, glow: 0.55, rough: 0.4, coat: 0.3 })} castShadow><cylinderGeometry args={[0.165, 0.165, 1, 40]} /></mesh> : null}</group>;
   return (
     <>
       <Studio view={cam} at={[0, 0.6, 0]} area={2.1} bg="#F2F6FB">
-        {col(-1.08, B, g1, JUNE)}{col(-0.4, B * 1.069, g2, DEC)}{col(0.4, B, g3, DEC)}{col(1.08, B * 2.155, g4, JUNE)}
-        {[[-1.08, -0.2, B], [0.4, 1.28, B]].map(([a, b, y], i) => { const k = i ? g4 : g2; return k > 0.5 ? Array.from({ length: 12 }, (_, j) => <Seg key={`${i}${j}`} a={[lerp(a, b, j / 12), 0.06 + y, 0.19]} b={[lerp(a, b, (j + 0.55) / 12), 0.06 + y, 0.19]} r={0.008} mat={clay("#2E2933")} shadow={false} />) : null; })}
+        {col(-1.08, B, g1, JUNE)}{col(-0.4, B * lerp(1, 1.069, plus), g2, DEC)}{col(0.4, B, g3, DEC)}{col(1.08, B * 2.155, g4, JUNE)}
+        {[[-1.08, -0.2, B], [0.4, 1.28, B]].map(([a, b, y], i) => { const k = i ? g4 : plus; return k > 0.3 ? Array.from({ length: 12 }, (_, j) => <Seg key={`${i}${j}`} a={[lerp(a, b, j / 12), 0.06 + y, 0.19]} b={[lerp(a, b, (j + 0.55) / 12), 0.06 + y, 0.19]} r={0.008} mat={clay("#2E2933")} shadow={false} />) : null; })}
       </Studio>
       {([[-1.08, "հուլիս", g1], [-0.4, "հունվար", g2], [0.4, "դեկտ.", g3], [1.08, "հունիս", g4]] as const).map(([x, s, k], i) => <Tag key={i} p={[x, 0, 0.25]} view={cam} dy={52} on={k} size={34}>{s}</Tag>)}
       <Tag x={305} y={350} on={pop(t, T.p7 - 0.1)} size={64} bg="#FFE9A8">+ 7%</Tag><Tag x={775} y={350} on={pop(t, T.x2 + 0.1)} size={64} bg="#FFD43B">× 2,2</Tag>
-      <Tag x={305} y={236} on={pop(t, T.changes - 0.1)} size={42}>հեռավորություն</Tag><Tag x={775} y={236} on={pop(t, T.tiltW - 0.05)} size={42}>թեքություն</Tag>
+      <Tag x={305} y={350} on={pop(t, T.doubt.start + 1.0) * (1 - ramp(t, T.changes - 0.1, 0.2))} size={64}>?</Tag><Tag x={305} y={236} on={pop(t, T.doubt.start + 0.3)} size={42}>հեռավորություն</Tag><Tag x={775} y={236} on={pop(t, T.tiltW - 0.05)} size={42}>թեքություն</Tag>
     </>
   );
 };
