@@ -230,8 +230,7 @@ const DrinkWater: React.FC<ShotP> = ({ t, T }) => {
         {dry > 0.02 ? [0, 1, 2, 3].map((i) => { const u = (t * 0.55 + i * 0.25) % 1; return <Lathe key={i} at={[(i - 1.5) * 0.3, 1.25 + 0.4 * u, -0.1]} name="ho-drop" pts={[[0, -0.05], [0.032, -0.035], [0.036, -0.012], [0.02, 0.028], [0, 0.062]]} scale={[dry * (1 - u), dry * (1 - u), dry * (1 - u)]} mat={clay(WATER, { rough: 0.1, coat: 1, opacity: 0.85 })} />; }) : null}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.dry) * (again ? 0 : 1)} size={56} bg="#BFE4F9">ջրազրկվա՞ծ</Tag>
-      <Tag x={300} y={1040} on={again ? pop(t, T.quench) : 0} size={50} bg="#BFE4F9">ծարավը՝ անցավ</Tag>
-      <Tag x={770} y={1040} on={again ? pop(t, T.stays - 0.3) : 0} size={50} bg="#FBD5D2">խումհարը՝ ոչ</Tag>
+      <Tag x={540} y={1040} on={again ? pop(t, T.stays - 0.3) : 0} size={52} bg="#F9C6C6">խումհարը մնում է</Tag>
     </>
   );
 };

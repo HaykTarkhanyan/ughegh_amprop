@@ -42,7 +42,8 @@ picture the trial with a placebo khash. What helps is time, and one glass less t
 - **H2:** «կեղծ խաշ» for a placebo khash: funny enough, or say «պլացեբո խաշ»?
 - **H3:** the closing line «միակ հուսալի դեղը երեկ երեկոյան էր՝ մի բաժակ պակաս»: keep?
 - **H5 (23 Dec):** the voice says «ջուրը ծարավդ կհագեցնի» and the screen «ծարավը՝ անցավ» while the source card names Mackus et al., 2024, whose review found the water drunk during a hangover
-  unrelated to changes in thirst (FACTS, "Wording to watch"). Suggested: keep the voice as an everyday statement, take the label off the screen. Or a new line: «ջուր խմիր ծարավի համար, խումհարը կմնա».
+  unrelated to changes in thirst (FACTS, "Wording to watch"). Suggested: keep the voice as an everyday statement, take the label off the screen. Or a new line: «ջուր խմիր ծարավի համար, խումհարը կմնա». **Done 23 Dec, 21:20** (Aik: "don't ask questions"): the voice stays, the label is
+  gone, the screen says «խումհարը մնում է», which the review supports.
 
 ## Animation plan (v2, 3D studio, 2026-12-23)
 

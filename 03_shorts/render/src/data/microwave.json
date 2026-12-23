@@ -6,7 +6,7 @@
  "narrator": "gemini-tts",
  "voice": "Sadaltager",
  "model": "gemini-3.8-flash-tts",
- "audio": "narration_20261206-202604-cdedbad9.wav",
+ "audio": "narration_20261206-202604-cdedbad9_48k.wav",
  "beats": [
   {
    "key": "hook",
