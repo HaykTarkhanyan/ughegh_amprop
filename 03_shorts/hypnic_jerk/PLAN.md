@@ -296,3 +296,16 @@ dying, handover, known, takeaway**. Unchanged text: hook (its picture got a chip
   "Related video").
 - **HJ9, the ancestor in the tree:** an ape-like figure tagged «նկարազարդում» inside a card tagged «վարկած 1». Is
   that enough distance from "this is how it was"?
+
+## Animation plan (v3, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v2. Scene:
+`render/src/three/Hypnic.tsx`, composition `HypnicJerk3D`.
+
+Night blue, one sleeper in pyjamas, a cat on the blanket. The blanket is computed from the body under it, so it flies up with the jolt.
+
+- **hook**: asleep, the jolt, the cat flies. **common**: a house cut open, a sleeper in every room, they jolt one after another.
+- **what**: a phone falls on the face (the arm goes limp); day becomes night over the bed, a short signal runs through the muscles; sometimes one leg only, sometimes a fall, a flash or a bang.
+- **why**: a shrug, then three explanations on three scales (how much stands behind each is our reading of FACTS): the tree (`չստուգված վարկած`, ancestors and chimpanzees),
+  the control room (`տարածված պնդում`: the brain takes the slowing body for dying), the library (`ենթադրություն`: the switch between waking and sleep is unsteady).
+- **triggers**: coffee, stress, hard training; harmless; when to see a doctor. **takeaway**: the house again: very many people jolt, and why, we do not know yet.

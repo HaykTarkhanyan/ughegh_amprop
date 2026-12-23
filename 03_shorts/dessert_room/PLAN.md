@@ -280,3 +280,17 @@ takeaway**. Unchanged text: hook, stomach, hormones, experiment (its picture cha
 - **DR9, the takeaway is 44 characters (about 3 s)** while its picture needs about 5 s. Leave the rest to the tail
   before the end card, or lengthen the line, for example with «Հաջորդ անգամ, երբ կուշտ փորով գաթա ուզես, հիշիր՝»
   in front?
+
+## Animation plan (v2, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v1. Scene:
+`render/src/three/Dessert.tsx`, composition `DessertRoom3D`.
+
+Pink hearts = how much one wants a food (direction only, `սխեմա`), blue = full, purple = ghrelin, green = leptin.
+
+- **hook**: the feast, a skewer refused, grandmother's gata accepted, a little door opens in the belly. **stomach**: the body cut open, the stomach stretches and reports; it stands on the lowest rung of a long ladder.
+- **hormones**: ghrelin with a megaphone, leptin counts the stores; the brain is the judge.
+- **oxford**: Rolls et al., 1981: eight foods with eight hearts, only the eaten one sinks. Then khorovats against gata, savoury against sweet.
+- **variety**: 48 people, four dishes or four times the same: +60% (one trial); Burnett's guess and the wedding table are marked `ենթադրություն`, `գուցե`.
+- **mice**: Minère et al., 2025: the same cells brake eating and switch on the way to sugar (`մկներ`, `սխեմա`); 30 people in a scanner; whether the way is the same in people is open.
+- **takeaway**: the room is in the stomach, the appetite in the head.
