@@ -1,6 +1,6 @@
 // Frames of a composition at given times, bundled once (for looking at a 3D Short while it is built), and a contact sheet.
 // Usage (from 03_shorts/render/): node stills3.mjs [--entry src/index.ts] [--scale 0.5] [--out DIR] [--cols 6] <Composition> <seconds> [<seconds> ...]
-//   or a range: from:to:step, e.g. 0:30:2.5. ~10 s to bundle, then about 1 s a frame on the laptop's GPU (--gl swangle on a VM).
+//   or 1,2.5,4 or a range: from:to:step, e.g. 0:30:2.5. ~10 s to bundle, then about 1 s a frame on the laptop's GPU (--gl swangle on a VM).
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -11,10 +11,13 @@ import { pubOne } from "./pub_one.mjs";
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i < 0 ? def : args.splice(i, 2)[1]; };
 const entry = opt("entry", "src/index.ts"), scale = Number(opt("scale", "0.5")), gl = opt("gl", "angle"), cols = Number(opt("cols", "6")), outArg = opt("out", ""), tabs = opt("tabs", "3"), look = opt("look", ""), props = JSON.parse(opt("props", "{}"));
-const [id, ...ts] = args;
+const [id, ...raw] = args, ts = raw.flatMap((a) => a.split(",")).filter(Boolean);
 const out = outArg || path.join("out", "stills3", id ?? "x");
 if (!id || ts.length === 0) throw new Error("give a composition and at least one time");
 const times = ts.flatMap((a) => { if (!a.includes(":")) return [Number(a)]; const [x, y, s] = a.split(":").map(Number); return Array.from({ length: Math.floor((y - x) / s + 1e-6) + 1 }, (_, i) => x + i * s); });
+if (!times.every(Number.isFinite)) throw new Error(`not a time: ${ts.join(" ")}`);
+// the sheet of the last look is set aside first, so that after a crash nobody takes it for the new one (2026-12-24)
+if (fs.existsSync(path.join(out, "sheet.jpg"))) fs.renameSync(path.join(out, "sheet.jpg"), path.join(out, "sheet_before.jpg"));
 const t0 = Date.now();
 const one = /one_(\w+)\.tsx$/.exec(entry)?.[1], publicDir = one ? pubOne(one) : undefined; // one Short alone needs 15 MB of public/, not all 450
 const serveUrl = await bundle({ entryPoint: path.resolve(entry), rspack: true, publicDir });

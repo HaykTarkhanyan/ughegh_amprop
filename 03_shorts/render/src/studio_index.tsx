@@ -26,9 +26,12 @@ import { FEAR_TWO_ROADS } from "./three/FearTwoRoads3D";
 import { MEM_DOORWAY } from "./three/Doorway3D";
 import { MONTY_HALL } from "./three/MontyHall3D";
 import { SLEEP_PARALYSIS } from "./three/SleepParalysis3D";
+import { GPS_EINSTEIN } from "./three/Gps3D";
+import { MICROWAVE } from "./three/Microwave3D";
+import { SHAZAM } from "./three/Shazam3D";
 
 registerRoot(() => <>{[
   BRAIN_FREEZE, MINT_COLD, LUGGAGE, ESCALATOR, STAIN, SNOW_QUIET, TRAIN_EYES, HAND_DRYER, WRINKLED, TWO_EYES, PLANE_EARS, TWO_CUBES,
   BLIND_SPOT, DESSERT, HANGOVER, HYPNIC, LEAP_YEARS, SEASONS, SOUND_SIDE, TICKLE,
-  FEAR_TWO_ROADS, MEM_DOORWAY, MONTY_HALL, SLEEP_PARALYSIS,
+  FEAR_TWO_ROADS, MEM_DOORWAY, MONTY_HALL, SLEEP_PARALYSIS, GPS_EINSTEIN, MICROWAVE, SHAZAM,
 ].map(studioComposition)}</>);
