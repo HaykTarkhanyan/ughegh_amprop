@@ -139,7 +139,7 @@ const Spacing: React.FC<ShotP> = ({ t, T }) => {
     <>
       <Studio view={cam} at={[0, 0.2, 0]} area={1.9} floor={false} bg="#AEBBC9" {...LIT}><RBox at={[0, -0.03, 0]} size={[7, 0.06, 5]} mat={clay("#AEBBC9", { rough: 0.45, metal: 0.2 })} />
         <Choc k={1} steam={0} t={t} z={-0.02} />
-        {[-HALF, 0, HALF].map((x, i) => { const s = i < 2 ? p1 : wh; return s > 0.02 ? <mesh key={i} position={[x, 0.11, -0.02]} rotation={[-Math.PI / 2, 0, 0]} material={glow(HOT, 0.9)}><torusGeometry args={[0.18 * s + 0.012 * Math.sin(t * 5), 0.013, 10, 48]} /></mesh> : null; })}
+        {[-HALF, 0, HALF].map((x, i) => { const s = i < 2 ? p1 : wh; return s > 0.02 ? <mesh key={i} position={[x, 0.16, -0.02]} rotation={[-Math.PI / 2, 0, 0]} material={glow(HOT, 0.9)}><torusGeometry args={[0.18 * s + 0.012 * Math.sin(t * 5), 0.013, 10, 48]} /></mesh> : null; })}
         {h1 > 0.02 ? <Swarm shadow={false} max={90} pts={Array.from({ length: 90 }, (_, i) => { const x = lerp(-HALF, h2 > 0.02 ? lerp(0, HALF, h2) : lerp(-HALF, 0, h1), i / 89); return { p: [x, 0.16, -0.62 - ys(x)] as V3, r: 0.018 }; })} mat={glow(WAVE, 1)} /> : null}
         <Rule y={0.02} z={0.42} />
       </Studio>
@@ -215,7 +215,7 @@ const Depth: React.FC<ShotP> = ({ t, T }) => {
 // ================================================================ the model and a real demonstration
 const Doubt: React.FC<ShotP> = ({ t, T }) => {
   const HM = 7.1 * CM, r2 = smooth((t - T.meas + 0.5) / 0.6), no = pop(t, T.no - 0.1), cam = shotAt(t, [{ at: 0, c: [0, 0.1, -0.35], h: 2.35, yaw: -0.14, pitch: 0.84, fov: 26 }, { at: T.doubt.start, dur: 4, c: [0, 0.1, -0.35], h: 2.1, yaw: 0.02, pitch: 0.88 }, { at: T.meas - 0.5, dur: 1.2, c: [0, 0.1, 0.24], h: 2.3, yaw: 0, pitch: 0.9 }]);
-  const bar = (z: number, half: number, k: number) => <group position={[0, 0, z]}><Choc k={k} half={half} z={0} />{[-half / 2 - half / 2, 0].map((x, i) => <mesh key={i} position={[x, 0.11, 0]} rotation={[-Math.PI / 2, 0, 0]} material={glow(HOT, 0.9)}><torusGeometry args={[0.18, 0.012, 10, 48]} /></mesh>)}</group>;
+  const bar = (z: number, half: number, k: number) => <group position={[0, 0, z]}><Choc k={k} half={half} z={0} />{[-half / 2 - half / 2, 0].map((x, i) => <mesh key={i} position={[x, 0.16, 0]} rotation={[-Math.PI / 2, 0, 0]} material={glow(HOT, 0.9)}><torusGeometry args={[0.18, 0.012, 10, 48]} /></mesh>)}</group>;
   return (
     <>
       <Studio view={cam} at={[0, 0.2, 0]} area={2.1} floor={false} bg="#AEBBC9" {...LIT}><RBox at={[0, -0.03, 0]} size={[7, 0.06, 6]} mat={clay("#AEBBC9", { rough: 0.45, metal: 0.2 })} />{bar(-0.62, HALF, 1)}{r2 > 0.02 ? <group position={[2.6 * (1 - r2), 0, 0]}>{bar(0.62, HM, 1)}</group> : null}</Studio>
