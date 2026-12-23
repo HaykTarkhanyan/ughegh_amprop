@@ -489,9 +489,9 @@ const Bracket: React.FC<{ view: View; x: number; y0: number; y1: number; k: numb
 };
 const Worlds: React.FC<ShotP> = ({ t, T }) => {
   const full: { c: V3; h: number } = { c: [-0.25, 2.68, 0], h: 6.25 };
-  const low: V3 = [-0.05, WY[1] - 0.05, 0];
+  
   const cam = shotAt(t, [{ at: 0, c: [0.1, WY[0] + 0.8, 0], h: 4.2, yaw: 0.06, pitch: 0.07 }, { at: T.guess + 0.05, dur: 1.0, ...full, yaw: 0.0 }, { at: T.wrong - 0.2, dur: 2.6, c: [-0.25, 2.66, 0], h: 6.2, yaw: -0.05 }, { at: T.news.start, dur: 1.6, ...full, yaw: 0.05 },
-    { at: T.rightN - 0.25, dur: 0.5, c: [0, WY[0] + 0.4, 0], h: 5.2, yaw: 0.03 }, { at: T.wrongN - 0.2, dur: 0.6, c: low, h: 5.6, yaw: -0.03 }, { at: T.always - 0.2, dur: 0.8, ...full, yaw: 0 }, { at: T.if1 - 0.45, dur: 0.9, c: [0.05, WY[0] + 0.8, 0], h: 5.3, yaw: 0.07 }, { at: T.sw1 + 0.1, dur: 1.0, c: [0.5, WY[0] + 0.8, 0], h: 4.5, yaw: -0.04 }, { at: T.of1 - 0.35, dur: 0.8, ...full, yaw: 0 },
+    { at: T.rightN - 0.25, dur: 0.5, c: [0, WY[0] + 0.4, 0], h: 5.2, yaw: 0.03 }, { at: T.wrongN - 0.2, dur: 0.55, c: [-0.15, 1.5, 0], h: 5.2, yaw: -0.03 }, { at: T.always - 0.2, dur: 0.8, ...full, yaw: 0 }, { at: T.if1 - 0.45, dur: 0.9, c: [0.05, WY[0] + 0.8, 0], h: 5.3, yaw: 0.07 }, { at: T.sw1 + 0.1, dur: 1.0, c: [0.5, WY[0] + 0.8, 0], h: 4.5, yaw: -0.04 }, { at: T.of1 - 0.35, dur: 0.8, ...full, yaw: 0 },
     { at: T.win.start - 0.05, dur: 1.1, c: [-0.5, 1.5, 0], h: 4.75, yaw: 0.06 }, { at: T.otherG - 0.2, dur: 0.9, c: [0.45, 1.5, 0], h: 4.75, yaw: -0.03 }, { at: T.rest - 0.35, dur: 0.8, c: [0.4, 1.5, 0], h: 4.65, yaw: 0.04 }, { at: T.sw2 + 0.15, dur: 0.8, ...full, yaw: 0 }]);
   const look = smooth((t - T.guess - 1.05) / 0.45); // the blinds go up: only we may look
   return (
@@ -531,7 +531,7 @@ const Worlds: React.FC<ShotP> = ({ t, T }) => {
         })}
       </Studio>
       {/* the first case steps back while the other two are told */}
-      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 350, background: "linear-gradient(180deg, #AA2F4F 0px, #AA2F4F 285px, #AA2F4F00 345px)", opacity: ramp(t, T.win.start + 0.35, 0.5) * (1 - ramp(t, T.sw2 + 0.2, 0.4)) }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 350, background: "linear-gradient(180deg, #AA2F4F 0px, #AA2F4F 285px, #AA2F4F00 345px)", opacity: Math.max(ramp(t, T.win.start + 0.35, 0.5) * (1 - ramp(t, T.sw2 + 0.2, 0.4)), ramp(t, T.wrongN - 0.05, 0.35) * (1 - ramp(t, T.always - 0.2, 0.3))) }} />
       <Frac view={cam} t={t} T={T} />
       <Tag x={540} y={236} on={lab(t, T.guess + 0.35, T.wrong - 0.2)} size={42}>3 հավասարահավանական դեպք</Tag>
       <Tag x={540} y={236} on={lab(t, T.wrong - 0.05, T.news.end - 6.2)} size={42} bg={LOSE_L}>սխալվել՝ 2 անգամ ավելի հավանական</Tag>
@@ -627,7 +627,7 @@ const Secret: React.FC<ShotP> = ({ t, T }) => {
     <>
       <Show t={t} view={cam} area={2.4} at={[0.6, 1.2, 0.8]}>
         {BXS.map((x, i) => <Booth key={i} at={[x, 0, 0]} n={i + 1} sign={0} col={i ? "other" : "pick"} t={t} bulbs={i ? 1 : 2} />)}
-        <Host at={at} pose={pose} blind={1 - off} eyes={off < 0.35 ? SHUT : { each: [1, 1 - wink] }} hands={[{ i: 0, dir: k > 0.5 ? [0.75, 0.6, 0.1] : [0.3, 0.9, 0.2], up: k > 0.5 ? [-0.2, -0.1, 1] : [-1, 0.2, 0], pose: k > 0.5 ? "open" : "fist" }, { i: 1, dir: [-0.75, 0.55, 0.2], up: [0.3, 0.2, 1], pose: "open" }]}>{k > 0.2 ? <Card at={[w[0] + 0.05, w[1] + 0.17, w[2] + 0.02]} rot={[-0.35, 0.12, 0.05]} s={0.95 * pop(t, T.secret + 0.75)} /> : null}</Host>
+        <Host at={at} pose={pose} blind={1 - off} eyes={off < 0.35 ? SHUT : { each: [1, 1 - wink] }} hands={[{ i: 0, dir: k > 0.5 ? [0.75, 0.6, 0.1] : [0.3, 0.9, 0.2], up: k > 0.5 ? [-0.2, -0.1, 1] : [-1, 0.2, 0], pose: k > 0.5 ? "open" : "fist" }, { i: 1, dir: [-0.75, 0.55, 0.2], up: [0.3, 0.2, 1], pose: "open" }]}>{k > 0.85 ? <Card at={[w[0] + 0.05, w[1] + 0.17, w[2] + 0.02]} rot={[-0.35, 0.12, 0.05]} s={0.95 * pop(t, T.secret + 1.0)} /> : null}</Host>
       </Show>
       <Tag x={540} y={236} on={pop(t, T.heKnows - 0.35)} size={66} bg={WIN_L}>գիտի → 1/3 ու 2/3</Tag>
     </>

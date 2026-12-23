@@ -182,7 +182,7 @@ const quiltGeo = () => build("fr-quilt", () => {
 const BEDAT: V3 = [-1.0, 0, -0.35], BEDYAW = Math.PI / 2 - 0.62;
 type BedP = { t: number; up: number; face: ToyPose["face"]; yaw?: number; pitch?: number; roll?: number; eyes?: EyesP; shake?: number; hands?: [V3, V3] | null; heart?: number; hz?: number; children?: React.ReactNode; lean?: number };
 const InBed: React.FC<BedP> = ({ t, up, face, yaw = 0.12, pitch = 0, roll = 0, eyes, shake = 0, hands, heart = 0, hz = 2, children, lean = -0.06 }) => {
-  const sh = shake * 0.008 * Math.sin(t * 47), top = lerp(0.82, 1.17, up), h = hands ?? [[-0.13 + sh, top - 0.015, 0.31], [0.13 + sh, top - 0.015, 0.31]];
+  const sh = shake * 0.008 * Math.sin(t * 47), top = lerp(0.82, 1.17, up), h = hands ?? [[-0.115 + sh, top + 0.0, 0.235], [0.115 + sh, top + 0.0, 0.235]];
   const pose: ToyPose = { hip: 0.63 - 0.842, lean, feet: [{ p: [-0.11, 0.5, 0.77], pitch: -1.35 }, { p: [0.11, 0.5, 0.77], pitch: -1.35 }], arms: [{ to: h[0], pole: [-1, -0.7, 0] }, { to: h[1], pole: [1, -0.7, 0] }], head: { yaw: yaw + sh * 2, pitch, roll }, face };
   const b = 1 + 0.32 * beatK(t, hz);
   return (
@@ -480,7 +480,7 @@ const Rank: React.FC<{ k?: number; t: number; go?: [number, number, number]; up?
   <group position={RANK} scale={k}>
     <RBox at={[0, 0.015, 0]} size={[2.7, 0.03, 0.62]} r={0.01} mat={clay("#8F899A", { rough: 0.9 })} />
     {[0, 1, 2].map((i) => { const u = go[i], p: V3 = [-0.86 + 0.86 * i + (i === 2 ? 4.5 : i === 1 ? 1.2 : -2.6) * u, 0.02, 0.02 + (i === 2 ? 0.4 : i === 1 ? 3.4 : 1.6) * u * u]; return <Taxi key={i} at={p} s={0.72} yaw={i === 2 ? -0.1 * u : i === 1 ? -1.2 * smooth(u * 2) : u > 0.02 ? Math.PI + 0.5 * u : 0} hop={0.06 * up * Math.abs(Math.sin(t * 13 + i))} />; })}
-    <Seg a={[1.42, 0, -0.1]} b={[1.42, 0.85, -0.1]} r={0.025} mat={clay("#3B3642")} /><RBox at={[1.42, 0.95, -0.1]} size={[0.52, 0.27, 0.05]} r={0.03} rot={[-0.3, 0, 0]} mat={gloss(SIG)} /><Words at={[1.42, 0.956, -0.068]} rot={[-0.3, 0, 0]} h={0.24}>ՏԱՔՍԻ</Words>
+    <Seg a={[-1.5, 0, 0.05]} b={[-1.5, 0.85, 0.05]} r={0.025} mat={clay("#3B3642")} /><RBox at={[-1.5, 0.95, 0.05]} size={[0.52, 0.27, 0.05]} r={0.03} rot={[-0.3, 0, 0]} mat={gloss(SIG)} /><Words at={[-1.5, 0.956, 0.082]} rot={[-0.3, 0, 0]} h={0.24}>ՏԱՔՍԻ</Words>
   </group>
 );
 // the eye and the ear at the edge of the book, each with a track to the station
@@ -953,7 +953,7 @@ const LionDay: React.FC<ShotP> = ({ t, T }) => {
         <Bush at={BSH} shake={t < T.second ? 1 : 0} t={t} s={1.08} /><Rock />
         {gone ? <><Spear a={[-0.5, 0.03, 0.5]} b={[0.3, 0.05, 0.72]} /><group position={[-0.3, 0.05, 0.95]} rotation={[-0.4, 0.4, 0.2]}><Seg a={[-0.11, 0, 0]} b={[0.11, 0, 0]} r={0.022} mat={clay("#FFF9EC")} />{[-1, 1].map((q) => <React.Fragment key={q}><Ball at={[q * 0.125, 0.022, 0]} r={0.032} mat={clay("#FFF9EC")} /><Ball at={[q * 0.125, -0.022, 0]} r={0.032} mat={clay("#FFF9EC")} /></React.Fragment>)}</group></>
           : <Curious at={[0.22, shock ? 0.1 * bump(t, T.lion2, 0.3) : 0, 0.35]} yaw={0.75} pose={{ lean: shock ? -0.18 : 0.14, arms: shock ? [{ to: [-0.36, 1.62, 0.12], pole: [-1, 0, 0] }, { to: [0.36, 1.62, 0.12], pole: [1, 0, 0] }] : [{ to: [-0.26, 0.98, 0.14], pole: [-1, -0.7, 0] }, { to: [0.05, 1.12, 0.44], pole: [1, -0.6, 0] }], head: { yaw: 0.2 }, face: shock ? { open: 1, brow: 1, worry: 0.6 } : { smile: 0.8, brow: 0.6 } }} eyes={{ yaw: 0.35 }} hands={[{ i: 0, dir: [0, 1, 0.1], up: [-0.3, 0, -1], pose: shock ? "open" : "fist" }, { i: 1, dir: shock ? [0, 1, 0.1] : [0, 0.2, 1], up: [0.3, shock ? 0 : 1, -1], pose: "open" }]} />}
-        {puff > 0 && puff < 1 ? <Soft color="#F1DBAE" pts={Array.from({ length: 22 }, (_, i) => { const a = i * 2.4, q = 0.2 + 0.7 * puff; return { p: [0.3 + Math.cos(a) * q * 0.8, 0.75 + Math.sin(a) * q * 0.75, 0.75] as V3, r: 0.34 + 0.22 * puff, a: 0.98 * (1 - puff * puff) }; })} /> : null}
+        {puff > 0 && puff < 1 ? <Soft color="#F1DBAE" pts={Array.from({ length: 22 }, (_, i) => { const a = i * 2.4, q = Math.sqrt((i + 1) / 22) * (0.55 + 0.55 * puff); return { p: [0.25 + Math.cos(a) * q * 0.62, 0.92 + Math.sin(a) * q * 0.95, 0.75] as V3, r: (0.16 + 0.16 * random(`pf${i}`)) * (0.5 + 1.1 * puff), a: 0.95 * (1 - puff * puff) }; })} /> : null}
       </Wild>
       <Tag x={540} y={236} on={lab(t, T.really - 0.05, T.second - 0.1)} size={62} bg={ALARM_L}>առյուծ է</Tag>
       <Tag x={540} y={236} on={pop(t, T.gone - 0.25)} size={58}>չվերադարձավ</Tag>
