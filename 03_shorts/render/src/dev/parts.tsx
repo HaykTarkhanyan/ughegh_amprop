@@ -1,5 +1,5 @@
 // The picture catalogue of src/three/parts/ (and the older props): one part a second.
-//   python ../manim/lock.py parts -- node stills3.mjs --gl angle --cols 6 --out out/nbox/parts --entry src/dev/parts.tsx Parts 0:35:1
+//   python ../manim/lock.py parts -- node stills3.mjs --gl angle --cols 6 --out out/nbox/parts39 --entry src/dev/parts.tsx Parts 0:38:1
 // then `python src/dev/parts_sheet.py` makes parts.jpg. A new part gets a line in ITEMS and in PARTS.md.
 import React from "react";
 import { AbsoluteFill, Composition, registerRoot, useCurrentFrame } from "remotion";
@@ -17,6 +17,9 @@ import { BigHand, HandNerves, HandWater } from "../three/parts/bighand";
 import { EyePerson, Ring, aimEyes, headOf } from "../three/parts/eyes";
 import { EarSection } from "../three/parts/ear";
 import { Folk } from "../three/parts/folk";
+import { Globe, Sun3, TILT } from "../three/parts/globe";
+import { Page, Words, withFont } from "../three/parts/paint";
+import { Person } from "../three/parts/person";
 import { Peep, eyeCam } from "../three/parts/peep";
 import { AirDots, Airplane, Cabin, PASSENGER } from "../three/parts/plane";
 import type { Body } from "../three/parts/folk";
@@ -70,10 +73,13 @@ const ITEMS: Item[] = [
   { name: "Escalator, Paving", from: "props3", shot: { c: [0.8, 0.8, 0], h: 3.6, yaw: -0.35, pitch: 0.3 }, draw: () => <><Escalator n={7} /><group position={[-0.4, 0, 1.6]}><Paving shift={0} from={-1} to={1.6} nz={4} /></group></> },
   { name: "IceCream, MintLeaf", from: "BrainFreeze, MintCold", shot: { c: [0, 0.4, 0], h: 1.2, yaw: 0.2, pitch: 0.2 }, draw: () => <><IceCream at={[-0.25, 0.05, 0]} scale={1.4} /><MintLeaf at={[0.08, 0.4, 0]} rot={[0.6, 0.2, 0.1]} s={0.42} /></> },
   { name: "Tag, Num, Stamp, Call", from: "studio, parts/labels", shot: { c: [0, 0.6, 0], h: 1.8 }, draw: () => <group position={[0, 0.3, 0]}><Bowl at={[0, 0, 0]} /></group>, over: (v) => <><Tag x={540} y={420} on={1} bg="#FFD43B" size={54}>Tag</Tag><Num p={[-0.6, 0.6, 0]} view={v} on={1} size={60}>Num</Num><Stamp x={800} y={620} on={1} color="#C2283C" size={70}>Stamp</Stamp><Call p={[0.1, 0.42, 0]} view={v} x={360} y={960} on={1} bg="#fff" size={48}>Call</Call></> },
+  { name: "Person", from: "parts/person", shot: { c: [0.05, 1.0, 0], h: 1.9, yaw: 0.1 }, draw: () => <Person yaw={0.25} look={HERO} pose={{ arms: [{ to: [-0.2, 1.08, 0.3], pole: [-1, -0.6, 0] }, { to: [0.4, 1.45, 0.2], pole: [1, -0.6, 0] }], face: { smile: 0.9 } }} hands={[{ i: 0, dir: [0.5, 0.1, 1], up: [0, 1, 0], pose: "flat" }, { i: 1, dir: [0.25, 1, 0.1], up: [0, 0, 1], pose: "open" }]} /> },
+  { name: "Globe, Sun3, onGlobe", from: "parts/globe", shot: { c: [0.05, 0, 0], h: 2.9, yaw: 0, pitch: 0.1 }, draw: (t) => <><Globe at={[0.35, 0, 0]} r={0.85} lean={TILT} spin={3.4} rod /><Sun3 at={[-1.05, 0.75, -0.3]} r={0.2} t={t} /></>, studio: { floor: false, bg: "#DCEBF6", keyDir: [-5, 3.4, 5] } },
+  { name: "Page, Words, canvasMat", from: "parts/paint", shot: { c: [0, 0.75, 0], h: 1.8, yaw: 0.1 }, draw: () => <><Page n="6" month="հունվար" band="#1E9C8C" rings at={[-0.4, 0.85, 0]} rot={[0, 0.2, 0]} s={0.7} /><Page n="19" month="հունվար" foot="ուրբաթ" band="#E0443E" rings at={[0.42, 0.85, 0]} rot={[0, -0.2, 0]} s={0.7} /><Words at={[0, 0.2, 0.3]} h={0.24}>օրացույց</Words></>, studio: { bg: "#DCE9F2" } },
 ];
 export const LAST = ITEMS.length - 1;
 
-const Parts: React.FC = () => {
+const Parts: React.FC = withFont(() => {
   const f = useCurrentFrame(), i = Math.min(LAST, Math.floor(f / 30)), t = 1.3 + i * 0.37;
   const it = ITEMS[i], view = shotAt(1, [{ at: 0, ...it.shot }]);
   return (
@@ -86,5 +92,5 @@ const Parts: React.FC = () => {
       </div>
     </AbsoluteFill>
   );
-};
+});
 registerRoot(() => <Composition id="Parts" component={Parts} durationInFrames={ITEMS.length * 30} fps={30} width={1080} height={1920} />);

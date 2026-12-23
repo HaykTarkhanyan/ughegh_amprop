@@ -40,7 +40,12 @@ hidden under the skin) and nerves.
 curve that draws itself), fir trees and hills. `TrainEyes.tsx`: the striped test pattern, `SawPanel`, `EyeCard`. `WrinkledFingers.tsx`: `FingerCut` (fingertip cross-section), tyre,
 grape to raisin, Brandenburg Gate, museum hall. `StainSpot.tsx`: `Ring` of staring people, `Columns`. `EscalatorStop.tsx`: metro `Hall`, `Sled`, `Researcher`. `Luggage.tsx`: `Cart`,
 `Balance`, `Trail`. `TwoEyes.tsx`: a wall of books, `Specs` (3D glasses), a headset, `Fish`, pens, `Sector` (an angle on the page). `PlaneEars3D.tsx`: `Bag` that swells, `Bottle` that
-crumples, `Massif` with a lake and a road, otoscope, baby's bottle and dummy. `TwoCubes3D.tsx`: `Cube` that unfolds, `glyph` (Armenian letters on 3D faces), `Desk`, `Window`, `Easel`. `BrainFreeze.tsx`: `IceCream`, artery, `HEART_L`. `MintCold.tsx`: `Gate` in its membrane, `MintLeaf`, `Thermo`, exercise bike.
+crumples, `Massif` with a lake and a road, otoscope, baby's bottle and dummy. `TwoCubes3D.tsx`: `Cube` that unfolds, `glyph` (Armenian letters on 3D faces), `Desk`, `Window`, `Easel`. `Hypnic.tsx`: `Bed` with a `Blanket`
+computed from the body, `Cat`, `Bedroom`, a `House` cut open, `NTitle` (a title for dark walls). `SleepParalysis3D.tsx`: `Quilt` + `Sleeper` + `lie`, `Beds` (100 people), a pop-up `Book`, `Dolphin`, `Sea`.
+`Doorway3D.tsx`: a flat as a doll's house, a `Door` with a face, `Shelf` (what one has in mind), `Headset`. `FearTwoRoads3D.tsx`: a pop-up `City` with a short and a long `Road`, `Lion`, `Rat`, `Balloon`, `Taxi`, `Tram`.
+`MontyHall3D.tsx`: `Stage`, `Booth` (a door that opens), `Goat`, `Car`, `Host`. `Tickle.tsx`: the head as a doll's house, robots, `Dial`, `Snail`. `SoundSide.tsx`: `HeadRoom`, a big ear, `Pup`, a foam lab.
+`Dessert.tsx`: `BodyCut`, `Mouse`, `Gata`, `Skewer`, a carpet. `Hangover3D.tsx`: `Khum` (the creature), a table after a party, `KhashBowl`. `LeapYears3D.tsx`: `Church`, `Guy` (a clock), `Room` + `SOFT` (light in which shadows show).
+`Seasons3D.tsx`: `Square` (ground with true shadows), `Snowman`, `Umbrella`. `BrainFreeze.tsx`: `IceCream`, artery, `HEART_L`. `MintCold.tsx`: `Gate` in its membrane, `MintLeaf`, `Thermo`, exercise bike.
 
 ## Adding a part
 

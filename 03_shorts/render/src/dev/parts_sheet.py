@@ -1,10 +1,10 @@
-"""out/nbox/parts/t*.jpg (frames of src/dev/parts.tsx) -> parts.jpg, the picture catalogue of PARTS.md. Run from 03_shorts/render/. Under 2 s."""
+"""out/nbox/parts39/t*.jpg (frames of src/dev/parts.tsx) -> parts.jpg, the picture catalogue of PARTS.md. Run from 03_shorts/render/. Under 2 s."""
 from pathlib import Path
 
 from PIL import Image
 
 COLS, W = 8, 270
-fs = sorted(Path("out/nbox/parts36").glob("t*.jpg"), key=lambda f: float(f.stem[1:]))
+fs = sorted(Path("out/nbox/parts39").glob("t*.jpg"), key=lambda f: float(f.stem[1:]))
 ims = [Image.open(f) for f in fs]
 h = int(ims[0].height * W / ims[0].width)
 top, bottom = int(h * 0.1), int(h * 0.8)

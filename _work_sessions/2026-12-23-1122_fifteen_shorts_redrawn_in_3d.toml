@@ -23,13 +23,13 @@ problems = [
   "A wifi outage stopped one helper at 16:11; resumed with its context, nothing lost",
 ]
 waiting_for_aik = [
-  "Comments on the drafts, dated ones first: hangover (H1-H4), seasons (ST2, ST3, ST6), leap years (L1-L4); then BS4 (test on a phone), HJ1 (say aloud that the dying-brain claim has no source), NT1, NT2, SD1, SD2, DR1, MH1, MH2, S2, FR3, FR6, FR7, FR10, FR11",
+  "Comments on the drafts, dated ones first: hangover (H1-H5), seasons (ST2, ST3, ST6), leap years (L1-L4); then BS4 (test on a phone), HJ1 (say aloud that the dying-brain claim has no source), SP5, SP8, SP11, MD2, MD3, NT1, NT2, SD1, SD2, DR1, MH1, MH2, S2, FR3, FR6, FR7, FR10, FR11",
   "D1: delete the 4 older Remotion bundles in Temp (12, 18, 18 and 22 Dec, 2.7 GB)?",
 ]
 next = [
   "Finals of the approved dated Shorts (1080p on the laptop, ~13 min each, then full-range to TV-range colour), publish.json, posting: hangover 31 Dec - 1 Jan, seasons 3 Jan, leap years 5-6 Jan",
-  "sleep_paralysis and mem_doorway: look at the two last drafts (one frame a second), open their pages",
-  "Kit check (kit_check.py after) once no scene is being changed; new parts into the picture catalogue parts.jpg",
+  "Hangover H5: if Aik agrees, take the label «ծարավը՝ անցավ» off the screen before the final (patch_draft.sh for the draft)",
+  "Kit check of 23 Dec, 20:09: 88 of 93 frames unchanged (one by a hairline), 5 of brain freeze differ on purpose (open head). A new baseline (kit_check.py before) is due before the next change of the kit",
   "Dessert: take the one voice peak near 1:44 down in the final (true peak 0.0 dB in the draft)",
   "Leap years final: the label «նոր՝ մոտ 26 վայրկյան» is already moved inwards in the code",
 ]
