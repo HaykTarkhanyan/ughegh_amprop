@@ -35,8 +35,8 @@
   "strand": "thinking error",
   "layout": "portrait_v2",
   "beats": 12,
-  "planned_s": 154,
-  "script_sha": "6bce3be3c43b",
+  "planned_s": 151,
+  "script_sha": "beca8c3e1e9d",
   "approved_sha": "bd39ec720f7a",
   "narration": {
    "narrator": "gemini-tts",
@@ -65,8 +65,8 @@
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 9,
-  "planned_s": 111,
-  "script_sha": "a2c07afaf137",
+  "planned_s": 101,
+  "script_sha": "1d572156cf71",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
@@ -82,6 +82,21 @@
   "beats": 10,
   "planned_s": 143,
   "script_sha": "4650949af4da",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "brain_freeze",
+  "title": "Why ice cream hurts your forehead",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 7,
+  "planned_s": 75,
+  "script_sha": "88dff0136872",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
@@ -300,6 +315,36 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "hand_dryer",
+  "title": "Why a hand dryer feels cold first, then warm",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 77,
+  "script_sha": "62bde2ce3a38",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "hangover",
+  "title": "Do hangover cures work? (water, beer, khash)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 117,
+  "script_sha": "186745af6c24",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "haunted_house",
   "title": "Why people pay to be scared (the haunted house)",
   "strand": "why is it so",
@@ -391,12 +436,12 @@
  },
  {
   "folder": "leap_years",
-  "title": "Leap years and the 10 skipped dates",
+  "title": "Why Christmas is on 6 January here and on 19 January in Jerusalem (leap years)",
   "strand": "why is it so",
-  "layout": "portrait",
-  "beats": 9,
-  "planned_s": 112,
-  "script_sha": "f15a9732cea7",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 105,
+  "script_sha": "2d781eeb047e",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
@@ -421,12 +466,12 @@
  },
  {
   "folder": "luggage_wheels",
-  "title": "Why a wheeled suitcase is easier than a backpack",
+  "title": "Why a load is easier on wheels than on your back",
   "strand": "why is it so",
-  "layout": "portrait",
-  "beats": 7,
-  "planned_s": 102,
-  "script_sha": "5f209c7d47ff",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 78,
+  "script_sha": "b4dbcdf568c6",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
@@ -585,6 +630,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "mint_cold",
+  "title": "Why mint feels cold",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 73,
+  "script_sha": "0f7c30b511b9",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "minute_60",
   "title": "Why a minute has 60 seconds",
   "strand": "why is it so",
@@ -619,9 +679,9 @@
   "title": "Monty Hall: the right answer drew protest letters",
   "strand": "why is it so",
   "layout": "portrait_v2",
-  "beats": 9,
-  "planned_s": 119,
-  "script_sha": "d1298945f0d2",
+  "beats": 12,
+  "planned_s": 98,
+  "script_sha": "5721a57233c2",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
@@ -754,9 +814,9 @@
   "title": "Why the QWERTY layout won (messier than the slow-typists myth)",
   "strand": "why is it so",
   "layout": "portrait_v2",
-  "beats": 8,
-  "planned_s": 110,
-  "script_sha": "ff2590e50a8e",
+  "beats": 9,
+  "planned_s": 130,
+  "script_sha": "7981742c8d37",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
@@ -840,6 +900,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "snow_quiet",
+  "title": "Why it is quieter after fresh snow",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 77,
+  "script_sha": "697c3e0499b7",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "sound_direction",
   "title": "how we know where a sound comes from (and why dogs tilt their heads)",
   "strand": "why is it so",
@@ -885,6 +960,36 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "stain_spotlight",
+  "title": "Fewer people see your stain than you think",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 65,
+  "script_sha": "bc612240db49",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "stopped_escalator",
+  "title": "Why you lurch on a stopped escalator",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 66,
+  "script_sha": "501dbe300f5e",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "tickle_self",
   "title": "why you can't (quite) tickle yourself",
   "strand": "why is it so",
@@ -915,6 +1020,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "train_eyes",
+  "title": "Why your eyes jump at a train window",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 79,
+  "script_sha": "3240bec5627c",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "two_cubes",
   "title": "Two cubes that show every day of the month",
   "strand": "why is it so",
@@ -922,12 +1042,12 @@
   "beats": 9,
   "planned_s": 122,
   "script_sha": "cc92a09ef721",
-  "approved_sha": null,
+  "approved_sha": "cc92a09ef721",
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
   },
-  "status": "script waiting for review"
+  "status": "approved"
  },
  {
   "folder": "waiting",
@@ -952,6 +1072,21 @@
   "beats": 9,
   "planned_s": 122,
   "script_sha": "f0aaab72d5fa",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "wrinkled_fingers",
+  "title": "Why fingers wrinkle in water",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 81,
+  "script_sha": "9ae92ea1625d",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",

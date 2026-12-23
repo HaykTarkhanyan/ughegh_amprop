@@ -1,0 +1,37 @@
+{
+ "approved": "Aik, 2026-12-23: v3 (3D studio) approved ('the 2 cubes video is lovely, publush it now everywhere and give me url'); title = the title on screen, caption from the script's own lines, hashtags, sources and note by Claude, posted at once on his order",
+ "video": "render/out/final/TwoCubes_final.mp4",
+ "title": "Երկու խորանարդ, 31 օր",
+ "caption": "Երկու խորանարդով կարելի է ցույց տալ ամսվա ցանկացած օրը՝ 1-ից մինչև 31-ը։ Բայց ամեն խորանարդ ունի ընդամենը 6 նիստ, իսկ թվանշանները 10 են։ Ինչպե՞ս է դա ստացվում՝ տեսանյութում։ Թվերը կարելի է դասավորել 10 ձևով, մենք մեկը ցույց տվեցինք։ Գտիր մյուսներից մեկը և գրիր մեկնաբանություններում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#գլուխկոտրուկ",
+  "#օրացույց",
+  "#մաթեմատիկա"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Մարտին Գարդների լուծումը (Problem of the Week)",
+   "https://pleacher.com/handley/probweek/a022502.html"
+  ],
+  [
+   "Երկու խորանարդով օրացույց (Wikipedia)",
+   "https://en.wikipedia.org/wiki/Two-cube_calendar"
+  ],
+  [
+   "Բրիտանական արտոնագիր GB 831572 (J. S. Singleton, հայտը՝ 1957)",
+   "https://patents.google.com/patent/GB831572A/en"
+  ],
+  [
+   "Ամիսների հայերեն կրճատումները (Unicode CLDR)",
+   "https://cldr.unicode.org/"
+  ]
+ ],
+ "notes": [
+  "Ամիսների հաշվարկը մերն է և վերաբերում է Unicode CLDR-ի կրճատումներին (հնվ, փտվ, մրտ, ...)։ Այլ կրճատումների դեպքում խնդիրն էլ ուրիշ կլիներ։"
+ ]
+}

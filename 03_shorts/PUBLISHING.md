@@ -297,6 +297,19 @@ still link its long video on Facebook. Rule: a Facebook reel's text goes without
 Facebook may turn into links; the link post left in a month goes to a Short whose sources matter. First used on
 bulls_cows: the chip still said "1 link left" with that text in the box.
 
+- **Two cubes Short «Երկու խորանարդ, 31 օր» (2026-12-23, the first published 3D Short, no long video):** final
+  `render/out/final/TwoCubes_final.mp4` (1080x1920, 134.3 s, 38.6 MB), rendered on the laptop's GPU in about 13 min. Aik saw the v3 draft and
+  said "publush it now everywhere"; posted by Claude in Playwright on all four between 13:06 and 13:12 Yerevan time.
+  - **Colour range:** a render with `--image-format=jpeg` comes out as full-range `yuvj420p` (bt470bg); converted before the upload with ffmpeg
+    (`scale=in_range=full:out_range=limited:out_color_matrix=bt709,format=yuv420p`, tags bt709 / tv, crf 15, faststart) to what the earlier finals are.
+  - YouTube: in YouTube Studio's upload window (`/videos/upload?d=ud`), since the API token had expired. Studio asked "Verify it's you": the
+    channel password, then "Tap Yes" with a number on Aik's phone. Checks took about 5 min, then Public. The AI question now names four cases (a real
+    person, altered real footage, a realistic scene, AI music): "No"; its small print also mentions "realistic sounds". https://youtube.com/shorts/SUQyYyiCqeU
+  - TikTok: hashtags typed by keyboard and picked from the list, all four; check "No issues found"; posted at once.
+    https://www.tiktok.com/@ugheghamprop/video/7722423717002857750
+  - Facebook and Instagram: one reel in Business Suite, "Share now", first suggested thumbnail (frame 0); live after 2-3 min; links from the Graph API
+    (`/{page}/video_reels`, `/{ig}/media`). https://www.facebook.com/reel/2569461006910076/ , https://www.instagram.com/reel/DhSRo6vMpDK/
+
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 
 1. A dedicated channel email with two-step login (its address and passwords go into `key_info.toml`, never into this
