@@ -12,7 +12,10 @@ People (`Toy`, `walk`, `climb`, `joints`), the mascot `BrainToy`, crowds of head
 
 | File | What | First used in |
 |------|------|---------------|
-| `eyes.tsx` | `EyePerson`: a person with big eyes that turn; `aimEyes` (look at a point), `Beam` (line of sight), `Ring` (round what is looked at) | train_eyes |
+| `eyes.tsx` | `EyePerson`: a person with big eyes that turn; `aimEyes` (look at a point; `cross` turns both to the nose, `each` winks), `Beam` (line of sight), `Ring` (round what is looked at) | train_eyes |
+| `peep.tsx` | `Peep`: a second camera in a card or a round window (what one eye sees, a face beside a diagram); `eyeCam`: the camera in a person's eye | depth_two_eyes |
+| `ear.tsx` | `EarSection`: the ear cut open; dots, drum, bones, arrows and tube follow from the pressures outside and inside | plane_ears |
+| `plane.tsx` | `Airplane`, `Cabin` with `PlaneSeat` (tray), `Clouds`, `PASSENGER` (how to sit), `AirDots` (air at a pressure) | plane_ears |
 | `toyhand.tsx` | `Hand`, `Cuff`, `wrists`: a real hand on the kit's people (flat, open, fist, thumb, point; warm to cold; wet) | hand_dryer |
 | `bighand.tsx` | `BigHand`: a hand that fills the picture; fingertips wrinkle one by one; glassy with `HandNerves`; `HandWater` | wrinkled_fingers |
 | `folk.tsx` | `Folk`: 20 to 500 simple people in a few draws; `Copies`: one shape many times with its own colour | wrinkled_fingers |
@@ -32,7 +35,8 @@ People (`Toy`, `walk`, `climb`, `joints`), the mascot `BrainToy`, crowds of head
 `HandDryer.tsx`: `Dryer` with a face, `Washroom`, `Sink`, `JetDryer`. `SnowQuiet.tsx`: `Thief` (snowflake with a sack), `Lineup` (police lamp), `Ruler` (decibels), `Trace` (a
 curve that draws itself), fir trees and hills. `TrainEyes.tsx`: the striped test pattern, `SawPanel`, `EyeCard`. `WrinkledFingers.tsx`: `FingerCut` (fingertip cross-section), tyre,
 grape to raisin, Brandenburg Gate, museum hall. `StainSpot.tsx`: `Ring` of staring people, `Columns`. `EscalatorStop.tsx`: metro `Hall`, `Sled`, `Researcher`. `Luggage.tsx`: `Cart`,
-`Balance`, `Trail`. `BrainFreeze.tsx`: `IceCream`, artery, `HEART_L`. `MintCold.tsx`: `Gate` in its membrane, `MintLeaf`, `Thermo`, exercise bike.
+`Balance`, `Trail`. `TwoEyes.tsx`: a wall of books, `Specs` (3D glasses), a headset, `Fish`, pens, `Sector` (an angle on the page). `PlaneEars3D.tsx`: `Bag` that swells, `Bottle` that
+crumples, `Massif` with a lake and a road, otoscope, baby's bottle and dummy. `TwoCubes3D.tsx`: `Cube` that unfolds, `glyph` (Armenian letters on 3D faces), `Desk`, `Window`, `Easel`. `BrainFreeze.tsx`: `IceCream`, artery, `HEART_L`. `MintCold.tsx`: `Gate` in its membrane, `MintLeaf`, `Thermo`, exercise bike.
 
 ## Adding a part
 

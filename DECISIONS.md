@@ -2,6 +2,15 @@
 
 Newest at the top.
 
+## 81. The three early three.js Shorts are redrawn in the 3D studio with their old voices
+
+- **Date / status:** 2026-12-23, active (replaces the look of #71 and #72; the checked cube faces of #72 stay)
+- **Decision:** `depth_two_eyes`, `plane_ears` and `two_cubes` get new scenes (`TwoEyes.tsx`, `PlaneEars3D.tsx`, `TwoCubes3D.tsx`; v3 drafts) in the style of #77. Script, voice and timeline stay as they were. The old scenes and `ThreeShort.tsx` stay until Aik has approved a v3, then they go.
+- **Why:** Aik, 2026-12-23: "redo" these three, after a list of the drafts in the older style; and "if u notice some more improvement points - do them as well -> quality matters". They are about real depth and real solids, the thing the studio is good at.
+- **Pictures that are computed, not drawn:** each eye's picture comes from a camera in that eye, so the finger's jump and the sameness of Ararat are true; the ear is driven by one pressure function; a date the cubes cannot show stops the render.
+- **Alternatives rejected:** a new script and voice (nothing was wrong with them, and the timing work would start again); keeping v2 and adding shadows (the figures, sets and camera are what was missing).
+- **What would change this:** Aik prefers a v2; or a viewer cannot follow the two eye pictures.
+
 ## 80. The best parts of the 3D scenes live in a shared library, `render/src/three/parts/`, with a picture catalogue
 
 - **Date / status:** 2026-12-23, active

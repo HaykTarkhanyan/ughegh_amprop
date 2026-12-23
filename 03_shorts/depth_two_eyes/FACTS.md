@@ -38,13 +38,14 @@ cues (size, overlap, perspective, haze, motion parallax) keep working. The scrip
 | 8 | With one eye the world is not flat; the same cues still work | DP: monocular cues | high |
 | 9 | The second eye adds precision up close, where the hands work | DP: stereopsis is most useful at near distances; phrased loosely on purpose (no number) | high (as phrased) |
 | 10 | The two-pens test: touching two pen tips quickly is harder with one eye closed | MEL (grasping cylinders with one eye is less accurate on average, not a sure miss; MEL did not test two pen tips, so the evidence for this task is indirect); the pens test is a common demo. The voice and the title say "harder"; the miss in the picture is tagged as an example | medium (indirect evidence) |
-| 11 | The two lines of sight make a big angle on a near object and a small one on a far one | Geometry. The scene draws the true angle for eyes 6.2 cm apart: about 15° at 23 cm, about 41° at 8 cm, close to 0° for a mountain | high |
+| 11 | The two lines of sight make a big angle on a near object and a small one on a far one | Geometry. The scene (v3) draws the true angle for eyes 6.2 cm apart: 24° at about 14 cm, 50° at about 7 cm, 5° at about 70 cm, close to 0° for a mountain | high |
 
 ## Numbers on screen
 
 - `մոտ 6 սմ` (claim 2); the source line gives the survey means as 6,2-6,4 սմ.
-- The angle tag (claim 11): computed in the scene from the finger's distance, `2·atan(3.1 սմ / distance)`; the
-  distance tag shows the same distance in cm. `անկյուն ≈ 0°` in the far beat.
+- The angle tag (claim 11): computed in the scene from the distance, `2·atan(3.1 սմ / distance)`; `մոտ 14 սմ` is the finger's distance in the same
+  scale (the figure's eyes are 16 cm apart, so 1 m of the scene is 38.75 cm). `անկյունը՝ մոտ 0°` in the far beat.
+- The eye pictures are rendered from the two eye positions, so the finger's jump is the true one.
 
 ## Left out
 

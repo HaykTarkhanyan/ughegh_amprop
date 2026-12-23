@@ -190,7 +190,7 @@ export const shotAt = (t: number, keys: Shot[]): View => {
   const d = (k.h * (H / 800)) / (2 * Math.tan((k.fov * Math.PI) / 360));
   return { look: k.c, fov: k.fov, pos: [k.c[0] + d * Math.sin(k.yaw) * Math.cos(k.pitch), k.c[1] + d * Math.sin(k.pitch), k.c[2] + d * Math.cos(k.yaw) * Math.cos(k.pitch)] };
 };
-const Env: React.FC<{ k: number }> = ({ k }) => {
+export const Env: React.FC<{ k: number }> = ({ k }) => {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const tex = useMemo(() => {
@@ -206,7 +206,7 @@ const Env: React.FC<{ k: number }> = ({ k }) => {
   return null;
 };
 // key light with soft shadows; `at` is the point it follows (the middle of the action), `area` the half-width it covers
-const Key: React.FC<{ at: V3; area: number; k: number; dir: V3; color?: string }> = ({ at, area, k, dir, color = "#fff4e6" }) => {
+export const Key: React.FC<{ at: V3; area: number; k: number; dir: V3; color?: string }> = ({ at, area, k, dir, color = "#fff4e6" }) => {
   const target = useMemo(() => new THREE.Object3D(), []);
   target.position.set(...at);
   target.updateMatrixWorld();
@@ -291,7 +291,7 @@ const logoLoad = () =>
     logoTex.colorSpace = THREE.SRGBColorSpace;
     logoTex.anisotropy = 8;
   }));
-const useLogo = () => {
+export const useLogo = () => {
   const [ready, setReady] = useState(false);
   const [handle] = useState(() => delayRender("shirt logo"));
   useEffect(() => { logoLoad().then(() => { setReady(true); continueRender(handle); }).catch((e) => cancelRender(e)); }, [handle]);

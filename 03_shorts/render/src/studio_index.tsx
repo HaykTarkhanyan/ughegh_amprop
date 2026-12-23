@@ -11,5 +11,8 @@ import { HAND_DRYER } from "./three/HandDryer";
 import { SNOW_QUIET } from "./three/SnowQuiet";
 import { TRAIN_EYES } from "./three/TrainEyes";
 import { WRINKLED } from "./three/WrinkledFingers";
+import { PLANE_EARS } from "./three/PlaneEars3D";
+import { TWO_CUBES } from "./three/TwoCubes3D";
+import { TWO_EYES } from "./three/TwoEyes";
 
-registerRoot(() => <>{[BRAIN_FREEZE, MINT_COLD, LUGGAGE, ESCALATOR, STAIN, SNOW_QUIET, TRAIN_EYES, HAND_DRYER, WRINKLED].map(studioComposition)}</>);
+registerRoot(() => <>{[BRAIN_FREEZE, MINT_COLD, LUGGAGE, ESCALATOR, STAIN, SNOW_QUIET, TRAIN_EYES, HAND_DRYER, WRINKLED, TWO_EYES, PLANE_EARS, TWO_CUBES].map(studioComposition)}</>);

@@ -61,7 +61,8 @@ easily than in.
 ## Numbers on screen
 
 - `սրահում՝ մինչև 2400 մ` (claim 4; the source line gives 8000 ft = 2438 m).
-- The altitude scale: Zvartnots 865 m, Sevan 1900 m, cabin band 1800-2400 m.
+- The altitude scale (v3): the plane's slice starts at Zvartnots, 865 m; Boeing 787 about 1800 m (1,829 m, CP); Sevan 1900 m; up to about 2400 m. Yerevan about 990 m.
+- The dots are an illustration: the drawing lowers them to 0.62, the air pressure at 2,400 m is about 0.75 of sea level and 0.83 of Zvartnots.
 
 ## Left out
 

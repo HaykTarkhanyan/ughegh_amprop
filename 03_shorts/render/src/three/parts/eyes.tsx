@@ -30,15 +30,15 @@ export const Beam: React.FC<{ a: V3; b: V3; r?: number; k?: number; color?: stri
 // ================================================================ real eyes on the kit's heads (head radius 0.2; goes into Toy onHead)
 export const EYE = { x: 0.08, y: 0.03, z: 0.142, r: 0.062 };
 export const cap = (r: number, th: number) => once(`cap|${r}|${th}`, () => new THREE.SphereGeometry(r, 40, 18, 0, Math.PI * 2, 0, th).rotateX(Math.PI / 2)); // its pole on +z
-export type EyesP = { yaw?: number; pitch?: number; open?: number; iris?: string; skin?: string; ghosts?: number[]; arrow?: number; lash?: boolean };
-export const Eyes: React.FC<EyesP> = ({ yaw = 0, pitch = 0, open = 1, iris = BLUE, skin = "#F7CBA6", ghosts = [], arrow = 0, lash = true }) => {
+export type EyesP = { yaw?: number; pitch?: number; open?: number; iris?: string; skin?: string; ghosts?: number[]; arrow?: number; lash?: boolean; cross?: number; each?: [number, number]; irises?: [string, string] };
+// cross: how far (radians) each eye turns to the nose, for something near; each: openness of the eye at x < 0 and at x > 0 (a wink); irises: a colour for each
+export const Eyes: React.FC<EyesP> = ({ yaw = 0, pitch = 0, open = 1, iris = BLUE, skin = "#F7CBA6", ghosts = [], arrow = 0, lash = true, cross = 0, each = [1, 1], irises }) => {
   const { r } = EYE;
-  const up = -lerp(-0.72, 0.76, clamp01(open));
   const white = gloss("#FFFFFF", { rough: 0.18, coat: 1, env: 0.7 });
   const lid = clay(skin, { rough: 0.55 });
   return (
     <group>
-      {[-1, 1].map((s) => (
+      {[-1, 1].map((s) => { const i = s < 0 ? 0 : 1, up = -lerp(-0.72, 0.76, clamp01(open * each[i])), col = irises?.[i] ?? iris; return (
         <group key={s} position={[s * EYE.x, EYE.y, EYE.z]}>
           <Ball at={[0, 0, 0]} r={r} mat={white} />
           {ghosts.map((g, i) => (
@@ -47,9 +47,9 @@ export const Eyes: React.FC<EyesP> = ({ yaw = 0, pitch = 0, open = 1, iris = BLU
               <mesh geometry={cap(r * 1.012, 0.25)} material={fade("#17141C", 0.3)} />
             </group>
           ))}
-          <group rotation={[-pitch, yaw, 0, "YXZ"]}>
+          <group rotation={[-pitch, yaw - s * cross, 0, "YXZ"]}>
             <mesh geometry={cap(r * 1.012, 0.52)} material={gloss("#1B2A44", { rough: 0.15, coat: 1 })} />
-            <mesh geometry={cap(r * 1.02, 0.465)} material={gloss(iris, { rough: 0.15, coat: 1, emissive: iris, glow: 0.12 })} />
+            <mesh geometry={cap(r * 1.02, 0.465)} material={gloss(col, { rough: 0.15, coat: 1, emissive: col, glow: 0.12 })} />
             <mesh geometry={cap(r * 1.028, 0.255)} material={gloss("#14111A", { rough: 0.08, coat: 1 })} />
             <Ball at={[0.017, 0.021, r * 0.985]} r={0.0088} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.9 })} shadow={false} />
           </group>
@@ -60,7 +60,7 @@ export const Eyes: React.FC<EyesP> = ({ yaw = 0, pitch = 0, open = 1, iris = BLU
           </group>
           <group rotation={[0.86, 0, 0]}><mesh geometry={once("lidL", () => new THREE.SphereGeometry(EYE.r * 1.08, 40, 20, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2))} material={lid} /></group>
         </group>
-      ))}
+      ); })}
       {arrow > 0.02 ? <Arrow3 a={[-0.125, 0.17, 0.25]} d={[0.25, 0, 0]} color={GAZE} k={arrow} r={0.0115} /> : null}
     </group>
   );

@@ -48,27 +48,22 @@ descent. The local anchor: the drive from Yerevan up to Sevan climbs about 900 m
 Armenian lint: run on 2026-12-20, 0 errors. Also checked by hand for `-ն` before a
 vowel, Armenian punctuation (« », ։, ՝, ՞ on the stressed vowel), digits for numbers and no Latin in the voice.
 
-## Animation plan (three.js)
+## Animation plan (v3, 3D studio, 2026-12-23)
 
-One scene, `render/src/three/PlaneEars.tsx`. Reworked after Hayk's visual review (2026-12-20): the ear fills the top
-three quarters of the picture, the bars and pills live in the band under it, nothing important in the right sidebar
-zone, hard cuts land on the beat's first frame.
+Redrawn in the new 3D style (Aik, 23 Dec; DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v2. Scene:
+`render/src/three/PlaneEars3D.tsx`, composition `PlaneEars3D`. New shared parts: `parts/ear.tsx` (the ear cut open), `parts/plane.tsx` (airliner, cabin, air as dots).
 
-- **hook**: a stylised plane descends; cut to a cutaway of the ear: canal, drum, middle-ear pocket, soft teal tube to
-  the throat, squeezed shut (no hinged flap: a real tube has none). The drum is pressed in (red); `օդ` on the pocket.
-- **pocket**: air dots inside and outside the drum; the parts get names; the tube opens on «կուլ» and «հորանջում».
-- **cabin**: the plane climbs on the right; on the left an altitude scale (Zvartnots 865 m, Sevan 1900 m, the cabin
-  band up to 2400 m) with a dot rising.
-- **climb**: back to the ear. Two bars under it, `դրսում` and `ականջում` (air pressure); the outside bar shrinks, the
-  drum bulges out (`թմբկաթաղանթը դուրս`); on «չիպսի» a sealed chips bag puffs up beside the bars; on «Ավելորդ» the tube
-  opens, dots leave, the bars match, the drum flattens.
-- **descent**: the outside bar grows back, the drum bows in (red, `թմբկաթաղանթը ներս`); on «շիշը» a capped bottle
-  crumples as the outside bar grows; the tube stays squeezed shut (`սեղմված է`).
-- **early**: the descent starts over: the pressure-difference bar and the drum grow together, the tube stays shut; on
-  «վաղ» both go back to the start of the descent, marked `վաղ`.
-- **fix**: four pills (swallow, yawn, gum, pinched nose) in the band under the ear; early in the
-  descent, while the difference is small, each opens the tube and the pocket fills.
-- **takeaway**: the ear shrinks away; the altitude scale comes back in the middle with a road from Yerevan to Sevan;
-  end card.
+Blue = the air outside, orange = the air behind the drum, red = pain. One function of time (`pressures`) drives the dots, the drum, the three little bones, the arrow
+and the tube, so they cannot contradict each other. The number of dots is exaggerated (1 on the ground, 0.62 in flight; really about 0.8), the heights are true.
 
-Layout: `kit3.tsx` (title y 190, source card y 300, picture y 420-1280, captions from y 1300, key items left of x 940).
+- **hook**: a passenger holds an ear; no plug in it (crossed out); into the ear: the air behind the drum glows.
+- **pocket**: drum, middle ear, the tube to the throat; it opens on a swallow and on a yawn (the face beside it does both).
+- **cabin**: the dots in the cabin get fewer; a slice of the plane with the passenger rises beside a mountain with a ruler: Sevan (1900 m), Boeing 787 about 1800 m,
+  others up to about 2400 m.
+- **climb**: the plane climbs before Ararat; the drum bends out; a bag of chips swells on the tray; the extra air leaves through the tube, the drum springs back.
+- **descent**: the other way round; a bottle crumples on the tray; out through the tube is easy, against air from the throat it squeezes shut; the flight as a line: fine on
+  the way up, sore on the way down.
+- **early**: the difference grows, swallowing does not help any more (crossed out); the plane goes back to the start of the descent, a flag `վաղ`.
+- **fix**: water, a yawn, gum with a bubble, a pinched nose with a gentle blow (and what it does inside); red cheeks, `ուժ մի՛ տուր`; a doctor with an otoscope; a baby
+  with a bottle, then a dummy.
+- **takeaway**: the drive from Yerevan to Sevan, `+ մոտ 900 մ`; a pressure gauge in the head; the column of air that stands on it.

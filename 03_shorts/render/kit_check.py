@@ -3,7 +3,8 @@
 Usage (from 03_shorts/render/, one job at a time through manim/lock.py):
     python kit_check.py before        # then change the kit
     python kit_check.py after         # renders again and compares; exit 1 if a frame differs
-Runtime: about 2-3 min each for nine Shorts (a frame every 8 s) on the laptop's GPU.
+"after" renders only the Shorts that "before" has, so new ones do not disturb it. Runtime: about 5 min each for nine Shorts (a frame every 8 s) on the
+laptop's GPU.
 """
 import subprocess
 import sys
@@ -19,7 +20,8 @@ def main() -> None:
     which = sys.argv[1] if len(sys.argv) > 1 else ""
     if which not in ("before", "after"):
         raise SystemExit(__doc__)
-    r = subprocess.run([sys.executable, "../manim/lock.py", f"kit-{which}", "--", "node", "kit_check.mjs", str(OUT / which)], cwd=HERE)
+    ids = [",".join(sorted({f.name.rsplit("_", 1)[0] for f in (OUT / "before").glob("*.png")}))] if which == "after" else []
+    r = subprocess.run([sys.executable, "../manim/lock.py", f"kit-{which}", "--", "node", "kit_check.mjs", str(OUT / which), *ids], cwd=HERE)
     if r.returncode or which == "before":
         raise SystemExit(r.returncode)
     a, b = ({f.name: f for f in (OUT / w).glob("*.png")} for w in ("before", "after"))

@@ -44,29 +44,22 @@ the hands work.
 Armenian lint: run on 2026-12-20, 0 errors. Also checked by hand for `-ն` before a
 vowel, Armenian punctuation (« », ։, ՝, ՞ on the stressed vowel), digits for numbers and no Latin in the voice.
 
-## Animation plan (three.js)
+## Animation plan (v3, 3D studio, 2026-12-23)
 
-One scene, `render/src/three/DepthTwoEyes.tsx`; the camera moves between shots. Reworked after Hayk's visual review
-(2026-12-20): bigger picture, explicit angle, nothing important in the right sidebar zone.
+Aik, 23 Dec: redo this one, `plane_ears` and `two_cubes` in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json`
+still describe v2. Scene: `render/src/three/TwoEyes.tsx`, composition `TwoEyes3D`.
 
-- **hook**: a stylised head seen from above and in front, a raised finger. A pink line from the left eye and a teal one
-  from the right meet at the finger. Two "eye pictures" under the head, each under its own eye as the camera shows it
-  (the head faces us, so its left eye is on the screen's right), show the finger jump as the eyes take turns. A closed
-  eye's picture is a light grey sheet with a closed-eye mark and `փակ`.
-- **angle**: the camera comes closer; a ruler between the eyes (the title says `մոտ 6 սմ`); the lines run down between
-  the two pictures.
-- **brain**: the right-eye picture shows both fingers at once (`տարբերություն`). On «անկյուն» an arc appears at the
-  finger with the true angle in degrees and the distance in cm; on «մոտեցրու» the finger comes in and the angle grows
-  from about 15° to about 41°.
-- **stereo**: from behind the head: one card per eye, each with the same cube as that eye would see it (its true perspective
-  projection), a divider, and the cube the brain builds from them, beyond the cards.
-- **far**: from behind the head toward a two-peaked mountain; the lines are almost parallel, `անկյուն ≈ 0°`; cue tags
-  `չափ`, `ծածկում`, `մշուշ`; a near and a far tree of the same size.
-- **one_eye**: side view; one eye closed, one line to the mug on a table; then both eyes and a soft near-zone glow.
-- **pens**: same side view. One eye: the top pen comes down 3.5 cm in front of the bottom one (`օրինակ՝ վրիպում`). On «Հիմա»
-  both eyes open and the tips meet (`դիպավ`).
-- **takeaway**: back to the first shot; the word `խորություն` rises and fades before the end card.
+The idea of the picture: **the two pictures are really rendered**, by a camera inside each eye of the figure (`parts/peep.tsx`). So the finger jumps by the true amount,
+and Ararat really looks the same to both eyes. Pink = left eye, blue = right eye, orange = the difference between them.
 
-Layout: `kit3.tsx` (title y 190, source card y 300, picture y 420-1280, captions from y 1300, key items left of
-x 940). Colours from the `paper` look: background #FFF7EE, ink #2E2933, pink #EC5A92 (left eye), teal #1E9C8C
-(right eye).
+- **hook**: a face with a finger in front of it, the two lines of sight, both eye pictures. Then the finger goes up, one eye shuts, and the viewer looks out of the eyes
+  themselves: the finger jumps along the bookshelf, three times more in the pause.
+- **angle**: a ruler (true to scale) between the pupils, `մոտ 6 սմ`; the two lines from above, the camera goes round behind the head, the two pictures.
+- **brain**: the mascot slides the pictures on each other: the gap (`տարբերություն`), `մոտ 14 սմ`. From above: the angle at the finger (24°), at a friend's face (5°),
+  at the finger near the nose (50°).
+- **stereo**: two flat cards with Wheatstone's trick (each is the true drawing for that eye), they turn once to show they are flat, slide together, a solid cube comes out.
+  A cinema with pink and blue glasses, a fish swims out of the screen; a headset.
+- **far**: Ararat from a hill, two parallel lines, `մոտ 0°`; the two pictures with `≈`; then two yellow trees of the same size (`չափ`), a house behind a tree (`ծածկում`), haze.
+- **one_eye**: on «հա՞րթ է» the whole room folds flat into a picture frame, on «Ոչ» it springs back; the second eye opens and the hand puts a block on a tower.
+- **pens**: two misses with one eye (`օրինակ՝ վրիպում`), one touch with two (`դիպավ`).
+- **takeaway**: two flat pictures become one that grows out of its frame.

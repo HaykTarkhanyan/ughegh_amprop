@@ -62,33 +62,22 @@ Armenian lint: run on 2026-12-21, 0 errors (one hint left as it is: «մենք �
 the contrast with «Գտիր»). Transcription check of the voice: every number and letter name heard as written
 (`audio/transcripts.json`).
 
-## Animation plan (three.js, v2)
+## Animation plan (v3, 3D studio, 2026-12-23)
 
-One scene, `render/src/three/TwoCubes.tsx`; the camera never moves, so labels in HTML and the 3D faces share page
-coordinates. The cubes are modelled for real: every face has one glyph at a fixed place and orientation, a date is
-shown by turning each cube to its face, and the code throws if a date cannot be shown (so the picture cannot cheat).
+Redrawn in the new 3D style (Aik, 23 Dec; DECISIONS #81). Script and voice are unchanged. Scene: `render/src/three/TwoCubes3D.tsx`, composition `TwoCubes3D`. The logic
+of v2 is kept to the letter: every face has one glyph at a fixed place, and the code throws if a date cannot be shown. So are Aik's rules from v1: the cubes keep their
+places until the swap, digits appear on the faces instead of flying, no motion that means nothing.
 
-- **hook**: frame 0 = the title and two cubes on a wooden stand showing 25 (teal on the left, pink on the right). They
-  only turn in place: 01 on «1-ից». «6 նիստ» under the right cube on «6 նիստ», the ten digits 0-9 in a row on «10».
-- **problem**: 05 on «զրո հինգ». Under the left cube 0 1 2 3 (all it ever needs); under the right cube six empty
-  slots, its faces. On «բոլոր 10» 0-5 fill the slots and 6, 7, 8, 9 turn red in the row. 2 s pause, nothing moves.
-- **insight**: the cubes turn to 13; on «տեղերով» they change places in one slow arc and read 31 without turning. On «12
-  նիստ» they open into two crosses with 12 empty faces.
-- **doubles / zero / stuck**: 11 and 22 chips, then 1 and 2 appear on both crosses; 0 on both (the nine pairs 01-09, the
-  teal cross's six faces pulse once); 3-5 and 6-8 appear, the 9 turns red in the row; the 31-day sheet with 9, 19, 29
-  red and dashed, `31 − 3 = 28 օր`.
-- **trick**: the cubes close on 16; on «շրջիր» the teal cube turns half a turn, 19, the face yellow; 9, 19, 29 fill
-  yellow, `28 + 3 = 31 օր`; in the pause the cubes run through 09, 25, 30, 29, each outlined on the sheet.
-- **months**: three grey cubes that never change places: հնվ, դեկ, the 12 names, `18 տառ, 18 նիստ`. On «որևէ» they
-  read հսկ (the ս where ո is needed, tinted red), the four months these cubes miss go red, `8 ամիս 12-ից`; on
-  «հայտնվում» the third cube turns to show its ո next to կ, both red. On «շրջիր» the middle cube turns its ս over: հոկ,
-  yellow; `12 ամիս 12-ից`, the four months go yellow.
-- **close**: the day cubes open again: 0, 1, 2 on both, «?» on the other six, `10 ձև`. They close on 06, the 6 turns
-  into 9 on «գլխիվայր», and during the end card they move up and end on 31.
+Painted wooden cubes on a desk by a snowy window, the mascot beside them (it thinks, despairs, jumps, and stands on its head at the end). Pink and teal are the two day
+cubes, yellow is a face read upside down, red is what does not fit.
 
-Colours: pink and teal are the two day cubes, yellow is a face read upside down, red is what does not fit. Layout:
-`kit3.tsx` (title y 190, source card y 300, picture y 420-1280, captions from y 1300); the picture is centred on
-x 490, left of the frame's middle, and nothing reaches past x 940 (the right-hand rail).
+- **hook**: 25 on the stand, 01 on «1-ից»; on «6 նիստ» the right cube lifts off and turns once; ten digit tiles on «10».
+- **problem**: four teal tiles under the left cube; six empty places under the right one, 0-5 fill them, 6 7 8 9 are left over in red. Then a still picture for the pause.
+- **insight**: 13 becomes 31 by a swap alone; the cubes open on the desk, the camera goes above them: 12 empty faces.
+- **doubles, zero, stuck**: from above; the paper sheet loses 9, 19 and 29, `31 - 3 = 28 օր`.
+- **trick**: close to the 6, half a turn, a yellow 9; the sheet on an easel is full; 09, 25, 30, 29 as proof.
+- **months**: three wooden cubes with letters, the 12 names on the easel; հսկ fails, ս turned over is ո: հոկ, 12 of 12.
+- **close**: the open cubes with question marks; 06 becomes 09, and the mascot stands on its head.
 
 ## Open questions for Aik (NT1, NT2, ...)
 

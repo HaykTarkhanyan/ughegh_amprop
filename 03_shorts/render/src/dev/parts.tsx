@@ -1,5 +1,5 @@
 // The picture catalogue of src/three/parts/ (and the older props): one part a second.
-//   python ../manim/lock.py parts -- node stills3.mjs --gl angle --cols 6 --out out/nbox/parts --entry src/dev/parts.tsx Parts 0:31:1
+//   python ../manim/lock.py parts -- node stills3.mjs --gl angle --cols 6 --out out/nbox/parts --entry src/dev/parts.tsx Parts 0:35:1
 // then `python src/dev/parts_sheet.py` makes parts.jpg. A new part gets a line in ITEMS and in PARTS.md.
 import React from "react";
 import { AbsoluteFill, Composition, registerRoot, useCurrentFrame } from "remotion";
@@ -15,7 +15,10 @@ import { Baby, Cot } from "../three/parts/baby";
 import { Bathroom, soak } from "../three/parts/bath";
 import { BigHand, HandNerves, HandWater } from "../three/parts/bighand";
 import { EyePerson, Ring, aimEyes, headOf } from "../three/parts/eyes";
+import { EarSection } from "../three/parts/ear";
 import { Folk } from "../three/parts/folk";
+import { Peep, eyeCam } from "../three/parts/peep";
+import { AirDots, Airplane, Cabin, PASSENGER } from "../three/parts/plane";
 import type { Body } from "../three/parts/folk";
 import { Call, Num, Stamp } from "../three/parts/labels";
 import { Cone } from "../three/parts/light";
@@ -59,6 +62,10 @@ const ITEMS: Item[] = [
   { name: "Bathroom, soak", from: "parts/bath", shot: { c: [0, 1.0, 0], h: 2.3, yaw: 0.15, pitch: 0.12 }, draw: (t) => <><Bathroom t={t} /><Toy look={HERO} pose={soak({ face: { smile: 0.8 } })} /></>, studio: { floor: false } },
   { name: "Tiles", from: "parts/things", shot: { c: [0, 1, 0], h: 2.4, yaw: 0.3, pitch: 0.2 }, draw: () => <><Tiles at={[0, 1.2, -0.5]} w={3} h={2.4} /><Tiles at={[0, 0, 0.6]} w={3} h={2.2} s={0.4} floor seed="f" /></> },
   { name: "Folk", from: "parts/folk", shot: { c: [0, 0.8, -1.2], h: 5.0, pitch: 0.3 }, draw: () => <Folk people={CROWD} />, studio: { area: 5 } },
+  { name: "EarSection", from: "parts/ear", shot: { c: [0, -0.05, 0.1], h: 2.9, yaw: -0.1 }, draw: (t) => <EarSection t={t} out={1} inner={0.7} pain={0.5} />, studio: { floor: false } },
+  { name: "Cabin, PlaneSeat, AirDots", from: "parts/plane", shot: { c: [0, 1.0, 0], h: 1.9, yaw: 0.5 }, draw: (t) => <Cabin t={t} seats={[-1, 0]}><Toy yaw={Math.PI / 2} look={HERO} pose={{ ...PASSENGER, face: { smile: 0.7 } }} /><AirDots seed="cat" n={40} p={0.8} box={[[-1, 0.8, 0.3], [0.8, 1.8, 0.6]]} t={t} color="#2F8FD6" /></Cabin>, studio: { floor: false, bg: "#EFEAE0" } },
+  { name: "Airplane", from: "parts/plane", shot: { c: [0, 1.2, 0], h: 4.6, yaw: 0.4, pitch: 0.2 }, draw: () => <Airplane at={[0, 1.2, 0]} pitch={0.15} />, studio: { area: 5 } },
+  { name: "Peep, eyeCam", from: "parts/peep", shot: { c: [0, 0.9, 0], h: 2.1, yaw: 0.4 }, draw: () => <Toy look={HERO} />, over: () => <Peep x={760} y={940} w={330} h={250} line="#EC5A92" view={eyeCam([0.08, 1.6, 0.15], [0.05, -0.25, 1], 50)}><Toy at={[0, 0, 1.6]} yaw={Math.PI} look={{ top: "#F2A541", style: "bob", logo: false }} /></Peep> },
   { name: "Suitcase, Backpack, TileFloor", from: "props3", shot: { c: [0, 0.8, 0], h: 2.1, yaw: 0.5 }, draw: () => <><TileFloor nx={6} nz={5} size={0.6} /><Suitcase at={[-0.6, 0, 0.1]} /><Toy at={[0.45, 0, 0]} yaw={2.4} look={{ top: "#F2A541", hair: "#4A3428" }} onTorso={<Backpack />} /></> },
   { name: "Escalator, Paving", from: "props3", shot: { c: [0.8, 0.8, 0], h: 3.6, yaw: -0.35, pitch: 0.3 }, draw: () => <><Escalator n={7} /><group position={[-0.4, 0, 1.6]}><Paving shift={0} from={-1} to={1.6} nz={4} /></group></> },
   { name: "IceCream, MintLeaf", from: "BrainFreeze, MintCold", shot: { c: [0, 0.4, 0], h: 1.2, yaw: 0.2, pitch: 0.2 }, draw: () => <><IceCream at={[-0.25, 0.05, 0]} scale={1.4} /><MintLeaf at={[0.08, 0.4, 0]} rot={[0.6, 0.2, 0.1]} s={0.42} /></> },
