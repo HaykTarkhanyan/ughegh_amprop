@@ -71,15 +71,14 @@ const Oven: React.FC<{ lit?: number; hz?: string; children?: React.ReactNode; pa
   );
 };
 // a bar of chocolate that melts by `k` where the field is strong; `half` = distance of the hot spots
-const Choc: React.FC<{ k: number; half?: number; y?: number; z?: number; n?: number; steam?: number; t?: number; face?: boolean }> = ({ k, half = HALF, y = 0.03, z = 0.1, n = 11, steam = 0, t = 0, face }) => {
+const Choc: React.FC<{ k: number; half?: number; y?: number; z?: number; n?: number; steam?: number; t?: number }> = ({ k, half = HALF, y = 0.03, z = 0.1, n = 11, steam = 0, t = 0 }) => {
   const c = 0.205, L = n * c, hot = (x: number) => Math.cos((x / half) * Math.PI) ** 2; // a hot spot in the middle, as in the field above
   const spots = Array.from({ length: 9 }, (_, i) => (i - 4) * half).filter((x) => Math.abs(x) < L / 2 - 0.05);
   return (
     <group position={[0, y, z]}>
       <RBox at={[0, 0.012, 0]} size={[L + 0.03, 0.03, 2 * c + 0.03]} r={0.012} mat={gloss("#5A3220")} />
       {Array.from({ length: n * 2 }, (_, i) => { const x = (Math.floor(i / 2) - (n - 1) / 2) * c, m = q10(k * hot(x) * 1.25); return <RBox key={i} at={[x, 0.03 + 0.05 * (1 - 0.8 * m), (i % 2 ? 1 : -1) * c * 0.5]} size={[c - 0.02 + 0.018 * m, 0.1 * (1 - 0.8 * m) + 0.004, c - 0.02 + 0.018 * m]} r={0.022} mat={clay(m > 0.45 ? "#4B2413" : "#6E4128", { rough: 0.55 - 0.45 * m, coat: 0.2 + 0.8 * m })} />; })}
-      {spots.map((x, i) => <React.Fragment key={i}><Ball at={[x, 0.028, 0]} r={[0.02 + 0.15 * k, 0.034 * k + 0.001, 0.02 + 0.235 * k]} mat={gloss("#3F1C0E", { rough: 0.08, coat: 1 })} />{k > 0.4 ? <Ball at={[x + 0.03 * Math.sin(i * 4), 0.005, 0.24 + 0.05 * k]} r={[0.07 * k, 0.018, 0.075 * k]} mat={gloss("#3F1C0E", { rough: 0.08, coat: 1 })} /> : null}{steam > 0.02 ? <group position={[x, 0, 0]}><Soft pts={vapour(t + i, 9, `mc${i}`, [0, 0.12, 0], [0.12, 0.03, 0.12], 0.36, 0.05, 0.75 * steam, 0.45)} color="#FFFFFF" /></group> : null}</React.Fragment>)}
-      {face ? [-1, 1].map((q) => <group key={q} position={[q * 0.13, 0.055, 0.215]}><Ball at={[0, 0, 0]} r={[0.028, 0.036, 0.014]} mat={clay("#FFFFFF")} shadow={false} /><Ball at={[0, 0.004, 0.01]} r={[0.014, 0.018, 0.008]} mat={gloss("#17141C")} shadow={false} /></group>) : null}
+      {spots.map((x, i) => <React.Fragment key={i}><Ball at={[x, 0.028, 0]} r={[0.02 + 0.15 * k, 0.034 * k + 0.001, 0.02 + 0.235 * k]} mat={gloss("#3F1C0E", { rough: 0.08, coat: 1 })} />{k > 0.4 ? <Ball at={[x + 0.02 * Math.sin(i * 4), 0.004, 0.19]} r={[0.135 * k, 0.014, 0.125 * k]} mat={gloss("#3F1C0E", { rough: 0.08, coat: 1 })} /> : null}{steam > 0.02 ? <group position={[x, 0, 0]}><Soft pts={vapour(t + i, 9, `mc${i}`, [0, 0.12, 0], [0.12, 0.03, 0.12], 0.36, 0.05, 0.75 * steam, 0.45)} color="#FFFFFF" /></group> : null}</React.Fragment>)}
     </group>
   );
 };
@@ -90,16 +89,16 @@ const Model: React.FC<{ on?: number }> = ({ on = 1 }) => <Tag x={860} y={1078} o
 // ================================================================ hook
 const Hook: React.FC<ShotP> = ({ t, T }) => {
   const k = t < 0.02 ? 1 : lerp(0.72, 1, smooth(t / T.some)), wv = smooth((t - T.inv + 0.3) / 0.6);
-  const cam = shotAt(t, [{ at: 0, c: [0, 0.34, 0], h: 2.55, yaw: -0.2, pitch: 0.36 }, { at: 0, dur: 4.6, c: [0, 0.34, 0], h: 2.35, yaw: 0.06, pitch: 0.4 }, { at: T.some - 0.2, dur: 1.6, c: [0.1, 0.16, 0.1], h: 1.75, yaw: 0.14, pitch: 0.46 }, { at: T.inv - 0.3, dur: 1.2, c: [0, 0.42, 0], h: 2.35, yaw: -0.05, pitch: 0.22 }]);
+  const cam = shotAt(t, [{ at: 0, c: [0, 0.32, 0], h: 2.3, yaw: -0.16, pitch: 0.44 }, { at: 0, dur: 4.6, c: [0, 0.3, 0], h: 2.12, yaw: 0.06, pitch: 0.48 }, { at: T.some - 0.2, dur: 1.6, c: [0.1, 0.16, 0.1], h: 1.75, yaw: 0.14, pitch: 0.46 }, { at: T.inv - 0.3, dur: 1.2, c: [0, 0.42, 0], h: 2.35, yaw: -0.05, pitch: 0.22 }]);
   return (
     <>
       <Studio view={cam} at={[0, 0.4, 0]} area={2.4} floor={false} bg="#BFDCD3" {...LIT}><Counter />
-        <Oven><Choc k={k} steam={0.9} t={t} face={wv < 0.2} />
+        <Oven><Choc k={k} steam={0.9} t={t} />
           {wv > 0.02 ? <Curve f={(x) => Math.sin(phase(x)) * Math.cos(OMEGA * t) * Math.sin(phase(0))} y={0.72} z={0.1} amp={0.3 * wv} c={WAVE} r={0.026} /> : null}
           {wv > 0.3 ? Array.from({ length: 5 }, (_, i) => { const x = (i - 2) * HALF; return <Beam key={i} a={[x, 0.72, 0.1]} b={[x, 0.2, 0.1]} r={0.012} k={smooth((t - T.trace + 0.2 - 0.08 * i) / 0.4)} color={HOT} />; }) : null}
         </Oven>
       </Studio>
-      <Tag x={540} y={400} on={pop(t, T.still - 0.4) * (1 - ramp(t, T.some - 0.1, 0.2))} size={48}>տեղից չի շարժվում</Tag>
+      <Tag x={540} y={236} on={pop(t, T.still - 0.4) * (1 - ramp(t, T.some - 0.1, 0.2))} size={48}>տեղից չի շարժվում</Tag>
       <Model />
     </>
   );
@@ -134,7 +133,7 @@ const Bracket: React.FC<{ a: V3; b: V3; view: ReturnType<typeof shotAt>; on: num
 const Rule: React.FC<{ y: number; z: number; L?: number }> = ({ y, z, L = 28 }) => <group position={[0, y, z]}><RBox at={[0, 0, 0]} size={[L * CM + 0.1, 0.03, 0.2]} r={0.01} mat={clay("#F6D67A", { rough: 0.6 })} />{Array.from({ length: L + 1 }, (_, i) => <RBox key={i} at={[(i - L / 2) * CM, 0.017, -0.1 + (i % 5 === 0 ? 0.055 : 0.035)]} size={[0.009, 0.004, i % 5 === 0 ? 0.1 : 0.06]} r={0.001} mat={clay("#2E2933")} shadow={false} />)}</group>;
 const Spacing: React.FC<ShotP> = ({ t, T }) => {
   const p1 = pop(t, T.two - 0.1), h1 = smooth((t - T.half + 0.4) / 0.7), h2 = smooth((t - T.one + 0.1) / 0.8), wh = smooth((t - T.n12 + 0.5) / 0.6), pause = t > T.space.end + 0.1, alt = pause ? Math.floor((t - T.space.end) / 0.75) % 3 : -1;
-  const cam = shotAt(t, [{ at: 0, c: [0, 0.12, 0.15], h: 2.3, yaw: -0.16, pitch: 0.8, fov: 26 }, { at: T.space.start, dur: 4, c: [0, 0.12, 0.2], h: 1.95, yaw: 0.02, pitch: 0.86 }, { at: T.half - 0.4, dur: 1.4, c: [-0.02, 0.14, 0.2], h: 1.62, yaw: 0, pitch: 0.86 }]);
+  const cam = shotAt(t, [{ at: 0, c: [0, 0.12, 0.15], h: 2.3, yaw: -0.16, pitch: 0.8, fov: 26 }, { at: T.space.start, dur: 4, c: [0, 0.12, 0.2], h: 1.95, yaw: 0.02, pitch: 0.86 }, { at: T.half - 0.4, dur: 1.4, c: [0, 0.14, 0.3], h: 1.66, yaw: 0, pitch: 0.86 }]);
   const A: V3 = [-HALF, 0.1, 0.36], B: V3 = [0, 0.1, 0.36], C: V3 = [HALF, 0.1, 0.36], ys = (x: number) => 0.24 * Math.cos((x / HALF) * Math.PI) * Math.cos(OMEGA * 0.5 * t);
   return (
     <>
@@ -142,12 +141,12 @@ const Spacing: React.FC<ShotP> = ({ t, T }) => {
         <Choc k={1} steam={0} t={t} z={-0.02} />
         {[-HALF, 0, HALF].map((x, i) => { const s = i < 2 ? p1 : wh; return s > 0.02 ? <mesh key={i} position={[x, 0.11, -0.02]} rotation={[-Math.PI / 2, 0, 0]} material={glow(HOT, 0.9)}><torusGeometry args={[0.18 * s + 0.012 * Math.sin(t * 5), 0.013, 10, 48]} /></mesh> : null; })}
         {h1 > 0.02 ? <Swarm shadow={false} max={90} pts={Array.from({ length: 90 }, (_, i) => { const x = lerp(-HALF, h2 > 0.02 ? lerp(0, HALF, h2) : lerp(-HALF, 0, h1), i / 89); return { p: [x, 0.16, -0.62 - ys(x)] as V3, r: 0.018 }; })} mat={glow(WAVE, 1)} /> : null}
-        <Rule y={0.02} z={0.62} />
+        <Rule y={0.02} z={0.42} />
       </Studio>
-      <Bracket a={A} b={B} view={cam} on={h1} c={alt === 1 ? "#F0B6AC" : HOT} dy={26} /><Bracket a={B} b={C} view={cam} on={h2} c={alt === 0 ? "#F0B6AC" : HOT} dy={26} /><Bracket a={[-HALF, 0.1, 0.36]} b={[HALF, 0.1, 0.36]} view={cam} on={wh} c="#2E2933" dy={300} />
-      <Tag x={(screenOf(A, cam).x + screenOf(B, cam).x) / 2} y={screenOf(A, cam).y + 92} on={pop(t, T.n6 - 0.2) * (alt === 0 ? 1.1 : 1)} size={48} bg="#FBD0C8">մոտ 6 սմ</Tag><Tag x={(screenOf(B, cam).x + screenOf(C, cam).x) / 2} y={screenOf(B, cam).y + 92} on={pop(t, T.one + 0.5) * (alt === 1 ? 1.1 : 1)} size={48} bg="#FBD0C8">մոտ 6 սմ</Tag>
-      <Tag x={540} y={screenOf(B, cam).y + 372} on={pop(t, T.n12 - 0.1) * (alt === 2 ? 1.08 : 1)} size={54} bg="#FFD43B">մոտ 12 սմ</Tag><Tag x={540} y={236} on={pop(t, T.half - 0.1)} size={54} bg="#FFE9A8">{t > T.one + 0.3 ? "ամբողջ ալիքը" : "կես ալիքը"}</Tag>
-      <Model on={t < T.n12 - 0.2 ? 1 : 0} />
+      <Bracket a={A} b={B} view={cam} on={h1} c={alt === 1 ? "#F0B6AC" : HOT} dy={92} /><Bracket a={B} b={C} view={cam} on={h2} c={alt === 0 ? "#F0B6AC" : HOT} dy={92} /><Bracket a={[-HALF, 0.1, 0.36]} b={[HALF, 0.1, 0.36]} view={cam} on={wh} c="#2E2933" dy={232} />
+      <Tag x={(screenOf(A, cam).x + screenOf(B, cam).x) / 2} y={screenOf(A, cam).y + 158} on={pop(t, T.n6 - 0.2) * (alt === 0 ? 1.1 : 1)} size={44} bg="#FBD0C8">≈ 6 սմ</Tag><Tag x={(screenOf(B, cam).x + screenOf(C, cam).x) / 2} y={screenOf(B, cam).y + 158} on={pop(t, T.one + 0.5) * (alt === 1 ? 1.1 : 1)} size={44} bg="#FBD0C8">≈ 6 սմ</Tag>
+      <Tag x={540} y={screenOf(B, cam).y + 296} on={pop(t, T.n12 - 0.1) * (alt === 2 ? 1.08 : 1)} size={48} bg="#FFD43B">≈ 12 սմ</Tag><Tag x={540} y={236} on={pop(t, T.half - 0.1)} size={54} bg="#FFE9A8">{t > T.one + 0.3 ? "ամբողջ ալիքը" : "կես ալիքը"}</Tag>
+      <Tag x={845} y={330} on={1} size={30} bg="#FFF7EE">մոդելավորում</Tag>
     </>
   );
 };
@@ -187,7 +186,7 @@ const Freq: React.FC<ShotP> = ({ t, T }) => {
         {[-1, 1].map((q) => <React.Fragment key={q}>{[-1, 1].map((z) => <Seg key={z} a={[q * 0.95, 0, z * 0.42]} b={[q * 0.78, 1.85, 0]} r={0.035} mat={clay("#C9553F")} />)}</React.Fragment>)}<Seg a={[-0.85, 1.85, 0]} b={[0.85, 1.85, 0]} r={0.04} mat={clay("#C9553F")} />
         <group position={[0, 1.85, 0]} rotation={[sw, 0, 0]}>{[-0.24, 0.24].map((x) => <Seg key={x} a={[x, 0, 0]} b={[x, -1.18, 0]} r={0.012} mat={metal()} />)}<RBox at={[0, -1.2, 0]} size={[0.62, 0.05, 0.26]} r={0.02} mat={clay("#F2C230")} /><Mol at={[0, -0.95, 0]} a={0} s={1.25} /></group>
       </Studio>
-      <Tag x={540} y={236} on={pop(t, T.res - 0.1)} size={46}>ջրի հատուկ ռեզոնա՞նս</Tag><Stamp x={540} y={640} on={pop(t, T.notRes - 0.15)} color="#D7263D" size={92} rot={-9}>ո՛չ</Stamp>
+      <Tag x={540} y={236} on={pop(t, T.res - 0.1)} size={46}>ջրի հատուկ ռեզոնա՞նս</Tag><Stamp x={770} y={560} on={pop(t, T.notRes - 0.15)} color="#D7263D" size={92} rot={-9}>ո՛չ</Stamp>
     </>
   ) : (
     <>
@@ -196,7 +195,7 @@ const Freq: React.FC<ShotP> = ({ t, T }) => {
     </>
   );
 };
-const cutMat = () => canvasMat("mw-cut", 768, 768, (g) => { const r = g.createRadialGradient(384, 384, 20, 384, 384, 384); r.addColorStop(0, "#F6E3A6"); r.addColorStop(0.42, "#F5D488"); r.addColorStop(0.7, "#F3A95C"); r.addColorStop(0.9, "#E9693C"); r.addColorStop(1, "#C94A2C"); g.fillStyle = r; g.beginPath(); g.arc(384, 384, 384, 0, 7); g.fill(); });
+const cutMat = () => canvasMat("mw-cut", 768, 768, (g) => { const r = g.createRadialGradient(384, 384, 20, 384, 384, 384); r.addColorStop(0, "#F6E3A6"); r.addColorStop(0.42, "#F5D488"); r.addColorStop(0.68, "#EE9550"); r.addColorStop(0.88, "#DC5530"); r.addColorStop(1, "#B93A22"); g.fillStyle = r; g.beginPath(); g.arc(384, 384, 384, 0, 7); g.fill(); });
 const Depth: React.FC<ShotP> = ({ t, T }) => {
   const k = smooth((t - T.choice - 0.3) / 1.4), cam = shotAt(t, [{ at: 0, c: [0, 0.85, 0], h: 2.4, yaw: -0.3, pitch: 0.08 }, { at: T.choice - 0.3, dur: 5, c: [0, 0.85, 0], h: 2.1, yaw: 0.1 }]);
   return (
@@ -206,7 +205,7 @@ const Depth: React.FC<ShotP> = ({ t, T }) => {
         <group position={[0, 0.82, 0]} rotation={[0, 0, 0]}><mesh scale={[0.92, 0.68, 0.5]} material={clay("#B98A52", { rough: 0.9 })} castShadow><sphereGeometry args={[1, 56, 36, Math.PI, Math.PI, 0, Math.PI]} /></mesh></group>
         <mesh position={[0, 0.82, 0.72]} scale={[1.68, 1.22, 1]} material={cutMat()}><planeGeometry args={[1, 1]} /></mesh>
         <mesh position={[0, 0.06, 0]} material={clay("#FFFFFF")} castShadow receiveShadow><cylinderGeometry args={[1.15, 0.9, 0.08, 64]} /></mesh>
-        {Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2 + 0.31, u = (t * 0.55 + i * 0.13) % 1, R = lerp(1.32, 0.42, u), f = R > 0.92 ? 1 : clamp01((R - 0.36) / 0.56); return <Seg key={i} a={[R * Math.cos(a) * 0.98, 0.82 + R * 0.74 * Math.sin(a), 0.78]} b={[(R - 0.13) * Math.cos(a) * 0.98, 0.82 + (R - 0.13) * 0.74 * Math.sin(a), 0.78]} r={0.006 + 0.024 * f * k} mat={glow(WAVE, 1)} shadow={false} />; })}
+        {Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2 + 0.31, u = (t * 0.55 + i * 0.13) % 1, R = lerp(1.32, 0.42, u), f = R > 0.92 ? 1 : clamp01((R - 0.36) / 0.56); return <Seg key={i} a={[R * Math.cos(a) * 0.98, 0.82 + R * 0.74 * Math.sin(a), 0.78]} b={[(R - 0.17) * Math.cos(a) * 0.98, 0.82 + (R - 0.17) * 0.74 * Math.sin(a), 0.78]} r={0.008 + 0.036 * f * k} mat={glow(R > 0.95 ? WAVE : "#FFF3B0", 1.1)} shadow={false} />; })}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.deep - 0.5)} size={52} bg="#FFD43B">օգտակար խորություն</Tag><Tag x={860} y={1078} on={1} size={30} bg="#FFF7EE">սխեմա</Tag>
     </>
@@ -215,7 +214,7 @@ const Depth: React.FC<ShotP> = ({ t, T }) => {
 
 // ================================================================ the model and a real demonstration
 const Doubt: React.FC<ShotP> = ({ t, T }) => {
-  const HM = 7.1 * CM, r2 = smooth((t - T.meas + 0.5) / 0.6), no = pop(t, T.no - 0.1), cam = shotAt(t, [{ at: 0, c: [0, 0.1, -0.35], h: 2.35, yaw: -0.14, pitch: 0.84, fov: 26 }, { at: T.doubt.start, dur: 4, c: [0, 0.1, -0.35], h: 2.1, yaw: 0.02, pitch: 0.88 }, { at: T.meas - 0.5, dur: 1.2, c: [0, 0.1, 0.04], h: 2.2, yaw: 0, pitch: 0.9 }]);
+  const HM = 7.1 * CM, r2 = smooth((t - T.meas + 0.5) / 0.6), no = pop(t, T.no - 0.1), cam = shotAt(t, [{ at: 0, c: [0, 0.1, -0.35], h: 2.35, yaw: -0.14, pitch: 0.84, fov: 26 }, { at: T.doubt.start, dur: 4, c: [0, 0.1, -0.35], h: 2.1, yaw: 0.02, pitch: 0.88 }, { at: T.meas - 0.5, dur: 1.2, c: [0, 0.1, 0.24], h: 2.3, yaw: 0, pitch: 0.9 }]);
   const bar = (z: number, half: number, k: number) => <group position={[0, 0, z]}><Choc k={k} half={half} z={0} />{[-half / 2 - half / 2, 0].map((x, i) => <mesh key={i} position={[x, 0.11, 0]} rotation={[-Math.PI / 2, 0, 0]} material={glow(HOT, 0.9)}><torusGeometry args={[0.18, 0.012, 10, 48]} /></mesh>)}</group>;
   return (
     <>
@@ -227,13 +226,13 @@ const Doubt: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 const Shapes: React.FC<ShotP> = ({ t, T }) => {
-  const O: [number, number, number, string][] = [[-1.32, 0.96, 0.62, "a"], [0, 0.78, 0.92, "b"], [1.28, 0.62, 0.56, "c"]], cam = shotAt(t, [{ at: 0, c: [0, 0.4, 0], h: 3.3, yaw: -0.2, pitch: 0.42 }, { at: T.shape - 0.2, dur: 5, c: [0, 0.38, 0], h: 3.05, yaw: 0.06, pitch: 0.46 }]);
+  const O: [number, number, number, string][] = [[-1.14, 0.86, 0.6, "a"], [0, 0.74, 0.92, "b"], [1.03, 0.62, 0.56, "c"]], cam = shotAt(t, [{ at: 0, c: [-0.1, 0.4, 0], h: 2.95, yaw: -0.16, pitch: 0.36 }, { at: T.shape - 0.2, dur: 5, c: [-0.1, 0.38, 0], h: 2.72, yaw: 0.05, pitch: 0.4 }]);
   return (
     <>
       <Studio view={cam} at={[0, 0.4, 0]} area={2.8} floor={false} bg="#BFDCD3" {...LIT}><Counter />
         {O.map(([x, w, h, s], j) => <group key={s} position={[x, 0, 0]} scale={pop(t, T.shape - 0.15 + 0.22 * j)}><group scale={[1, 1, 0.8]}><Oven panel={false} w={w} h={h} lit={0.3} /></group>
           {j === 0 ? <group scale={0.4}><Choc k={1} n={9} /></group> : j === 1 ? <><mesh position={[0, 0.05, 0.05]} material={clay("#FFFFFF")} castShadow><cylinderGeometry args={[0.32, 0.24, 0.05, 40]} /></mesh><Ball at={[0, 0.16, 0.05]} r={[0.24, 0.13, 0.2]} mat={clay("#D9A35C", { rough: 0.9 })} /></> : <><mesh position={[0, 0.12, 0.05]} material={clay("#5B8DEF")} castShadow><cylinderGeometry args={[0.13, 0.11, 0.22, 36]} /></mesh><mesh position={[0, 0.225, 0.05]} material={gloss("#8A5A34")}><cylinderGeometry args={[0.115, 0.115, 0.02, 36]} /></mesh></>}
-          {Array.from({ length: 5 }, (_, i) => { const u = random(`${s}x${i}`) - 0.5, v = random(`${s}y${i}`), k = 0.7 + 0.3 * Math.sin(t * 4 + i); return <Ball key={i} at={[u * w * 0.82, 0.12 + v * (h - 0.25), 0.36]} r={(0.05 + 0.06 * random(`${s}r${i}`)) * k} mat={clay(HOT, { opacity: 0.45, emissive: HOT, glow: 0.6 })} shadow={false} />; })}</group>)}
+          {Array.from({ length: 5 }, (_, i) => { const u = random(`${s}x${i}`) - 0.5, v = random(`${s}y${i}`), k = 0.7 + 0.3 * Math.sin(t * 4 + i); return <Ball key={i} at={[u * w * 0.82, 0.12 + v * (h - 0.25), 0.36]} r={(0.07 + 0.07 * random(`${s}r${i}`)) * k} mat={clay(HOT, { opacity: 0.45, emissive: HOT, glow: 0.6 })} shadow={false} />; })}</group>)}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.shape)} size={48}>{t > T.spread - 0.1 ? "ջերմությունն էլ է տարածվում" : t > T.food - 0.1 ? "ուտելիքն էլ է ուրիշ" : "ձևն ուրիշ է"}</Tag>
     </>
@@ -250,7 +249,7 @@ const fieldAt = (x: number, z: number) => SPOTS.reduce((s, [a, b, r, k]) => s + 
 const PIECES: [number, number][] = [...Array.from({ length: 9 }, (_, i) => [0.56, (i / 9) * Math.PI * 2 + 0.25] as [number, number]), ...Array.from({ length: 4 }, (_, i) => [0.24, (i / 4) * Math.PI * 2 + 0.6] as [number, number])];
 const SPIN = 0.92, MARK = 3;
 const turned = (t: number, T: Tm) => SPIN * Math.max(0, t - T.spins + 0.3);
-const warm = (i: number, t: number, T: Tm) => { const t0 = T.tolma + 0.2, n = 70; if (t <= t0) return 0; let s = 0; const dt = (t - t0) / n; for (let j = 0; j < n; j++) { const a = PIECES[i][1] - turned(t0 + (j + 0.5) * dt, T); s += fieldAt(PIECES[i][0] * Math.cos(a), PIECES[i][0] * Math.sin(a)) * dt; } return 1 - Math.exp(-s / 3.4); };
+const warm = (i: number, t: number, T: Tm) => { const t0 = T.tolma + 0.2, n = 70; if (t <= t0) return 0; let s = 0; const dt = (t - t0) / n; for (let j = 0; j < n; j++) { const a = PIECES[i][1] - turned(t0 + (j + 0.5) * dt, T); s += fieldAt(PIECES[i][0] * Math.cos(a), PIECES[i][0] * Math.sin(a)) * dt; } return 1 - Math.exp(-s / 6.2); };
 const Tolma: React.FC<{ k: number; flag?: boolean }> = ({ k, flag }) => { const h = Math.round(k * 12) / 12, c = `#${new THREE.Color("#6E9440").lerp(new THREE.Color("#B8562A"), h * 0.75).getHexString()}`; return (
   <group><Seg a={[-0.08, 0.07, 0]} b={[0.08, 0.07, 0]} r={0.066} mat={clay(c, { rough: 0.6, coat: 0.3, emissive: "#FF4A1A", glow: 0.55 * h })} />{[-0.05, 0.01, 0.07].map((x) => <mesh key={x} position={[x, 0.07, 0]} rotation={[0, Math.PI / 2 + 0.35, 0]} material={clay("#54732F")}><torusGeometry args={[0.067, 0.004, 8, 28]} /></mesh>)}
     {flag ? <><Seg a={[0, 0.12, 0]} b={[0, 0.42, 0]} r={0.009} mat={clay("#F4EAD8")} /><RBox at={[0.075, 0.37, 0]} size={[0.15, 0.1, 0.008]} r={0.003} mat={glow("#FFD43B", 0.35)} /></> : null}</group>
@@ -264,19 +263,20 @@ const Plate: React.FC<{ t: number; T: Tm; field?: number }> = ({ t, T, field = 1
 ); };
 const Turn: React.FC<ShotP> = ({ t, T }) => {
   const a = PIECES[MARK][1] - turned(t, T), now = clamp01(fieldAt(PIECES[MARK][0] * Math.cos(a), PIECES[MARK][0] * Math.sin(a))), end = t > T.soft - 0.3, fol = t > T.follow - 0.2, p = t > T.turnB.end + 0.2, tm = PIECES.map((_, i) => warm(i, t, T));
-  const cam = shotAt(t, [{ at: 0, c: [0, 0.35, 0], h: 2.5, yaw: -0.2, pitch: 0.4 }, { at: T.turnB.start, dur: 3.4, c: [0, 0.2, 0], h: 2.2, yaw: 0.02, pitch: 0.72 }, { at: T.follow - 0.2, dur: 1.2, c: [0.0, 0.12, 0.02], h: 1.95, yaw: 0.04, pitch: 0.84 }, { at: T.soft - 0.3, dur: 5, c: [0, 0.1, 0.05], h: 2.0, yaw: -0.05, pitch: 0.8 }]);
+  const cam = shotAt(t, [{ at: 0, c: [0, 0.35, 0], h: 2.5, yaw: -0.2, pitch: 0.4 }, { at: T.turnB.start, dur: 3.4, c: [0, 0.2, 0], h: 2.2, yaw: 0.02, pitch: 0.72 }, { at: T.follow - 0.2, dur: 1.2, c: [0.0, 0.12, 0.3], h: 2.02, yaw: 0.04, pitch: 0.86 }, { at: T.soft - 0.3, dur: 5, c: [0, 0.1, 0.32], h: 2.05, yaw: -0.05, pitch: 0.84 }]);
   return (
     <>
       <Studio view={cam} at={[0, 0.3, 0]} area={2} floor={false} bg="#BFDCD3" {...LIT}><Counter /><Oven lit={0.7}><Plate t={t} T={T} field={smooth((t - T.spins + 0.2) / 0.8)} /></Oven></Studio>
       <Tag x={540} y={236} on={pop(t, T.tolma - 0.1) * (1 - ramp(t, T.spins - 0.3, 0.2))} size={56} bg="#CFE3B0">տոլմա</Tag><Tag x={540} y={236} on={(fol && !end ? 1 : 0) * pop(t, T.follow - 0.1)} size={52} bg={now > 0.42 ? "#FBD0C8" : "#CFE6F5"}>{now > 0.42 ? "ուժեղ դաշտում" : "թույլ դաշտում"}</Tag>
       <Tag x={540} y={236} on={end ? pop(t, T.soft - 0.2) : 0} size={48} bg="#FFD43B">{t > T.same - 0.3 ? "բայց ամեն տեղ նույնը չէ" : "տաքացումն ավելի մեղմ է"}</Tag>
-      {fol ? <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>{tm.map((k, i) => <g key={i}><rect x={245 + i * 46} y={1070 - 150 * k} width={34} height={150 * k + 4} rx={8} fill={i === MARK ? "#F2B705" : "#E8432E"} stroke="#2E2933" strokeWidth={i === MARK ? 5 : 0} opacity={p || end ? 1 : i === MARK ? 1 : 0.45} /></g>)}<path d="M 232 1076 L 850 1076" stroke="#2E2933" strokeWidth={5} strokeLinecap="round" /></svg> : null}
-      <Tag x={860} y={1112} on={fol ? 1 : 0} size={28} bg="#FFF7EE">նկարազարդում</Tag>
+      {fol ? <><div style={{ position: "absolute", left: 190, top: 872, width: 700, height: 226, borderRadius: 30, background: "#FFFDF8", border: "5px solid #2E2933", opacity: pop(t, T.follow - 0.1) > 0.5 ? 1 : 0 }} /><svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>{tm.map((k, i) => <rect key={i} x={226 + i * 49} y={1080 - 175 * k} width={36} height={175 * k + 2} rx={7} fill={i === MARK ? "#FFC61A" : "#E8432E"} stroke="#2E2933" strokeWidth={i === MARK ? 5 : 0} opacity={p || end || i === MARK ? 1 : 0.5} />)}</svg>
+        <Tag x={540} y={872} on={pop(t, T.follow - 0.05)} size={34}>ամեն կտորի տաքացումը</Tag></> : null}
+      <Tag x={845} y={330} on={fol ? 1 : 0} size={30} bg="#FFF7EE">նկարազարդում</Tag>
     </>
   );
 };
 const Close: React.FC<ShotP> = ({ t, T }) => {
-  const cam = shotAt(t, [{ at: 0, c: [0.25, 0.92, 0], h: 3.7, yaw: 0.2, pitch: 0.16 }, { at: T.close.start, dur: 4, c: [0.25, 0.98, 0], h: 3.5, yaw: -0.02, pitch: 0.18 }]);
+  const cam = shotAt(t, [{ at: 0, c: [0.25, 0.92, 0], h: 3.7, yaw: 0.2, pitch: 0.16 }, { at: T.close.start, dur: 4, c: [0.12, 0.92, 0], h: 3.15, yaw: -0.02, pitch: 0.2 }]);
   return (
     <Studio view={cam} at={[0.2, 0.6, 0]} area={3} floor={false} bg="#BFDCD3" {...LIT}><Counter />
       <Person at={[-1.05, -0.72, 0.95]} yaw={0.85} look={HERO} pose={{ lean: 0.1, arms: [{ to: [-0.12, 1.02, 0.3], pole: [-1, -0.6, 0] }, { to: [0.2, 1.15, 0.34], pole: [1, -0.6, 0] }], face: { smile: 1, look: [0.4, -0.2], blush: 0.7 } }} hands={[{ i: 0, dir: [0.5, 0.1, 1], up: [0, 1, 0], pose: "flat" }, { i: 1, dir: [0.3, 0.2, 1], up: [0, 1, 0], pose: "flat" }]} />

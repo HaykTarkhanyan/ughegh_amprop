@@ -157,3 +157,18 @@ orbital photography. Diagrams suffice and no assets were downloaded.
 - **S4, new wording:** approve the compact hook «Լույսը՝ մոտ 300 մետր մեկ միկրովայրկյանում» and closing
   «նույնիսկ ժամանակի տեմպն են հաշվում»? The physical scale is checked; the phrasing is an owner choice.
 
+## Animation plan (v4, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v3. Scene:
+`render/src/three/Gps3D.tsx`, composition `GpsEinstein3D`.
+
+Yellow = light and signals, blue = motion (slower), orange = the difference in gravity (faster), violet = the satellites' clocks, teal = the Earth's clock, pink = the phone's own clock.
+No size of an error on the map is shown anywhere (see the facts above).
+
+- **hook**: a phone as a doll's house with a clay Einstein in it; in front of it light runs along a ruler of 300 m. New title: «Էյնշտեյնը|հեռախոսիդ մեջ».
+- **travel_time**: somebody in Yerevan, Ararat behind the street; `ուղարկվեց`, `հասավ`; the way of the signal becomes a tape measure.
+- **orbit**: the Earth's clock stands on the globe, the other sits in a satellite; streaks of motion slow its hand, the difference in gravity (arrows, `սխեմա`) speeds it up.
+- **clock_showcase**: a dial with 4 degrees a microsecond: a snail pulls the hand back by 7, a hare forward by 45, it stops at 38; once more in the pause.
+- **receiver**: four satellites, two answers at once: `տեղդ` with three axes, and the error of the phone's clock (it wears a plaster). **doubt**: 38 is not that error; a common error flows into the phone's clock, the pin stays (`պարզեցված դեպք`); then Einstein sets the satellite's clock with a spanner.
+- **corrections**: an orbit that is no circle, a line for the general pace and a wave for the periodic part; behind the dot on the map: the phone turns round, gears, Einstein at the crank.
+- **closing**: the same street.

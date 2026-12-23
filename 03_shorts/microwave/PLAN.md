@@ -151,3 +151,17 @@ Spencer's original apparatus. The chocolate display is an original tagged model;
 - **S4, new wave terms:** approve «կանգուն ալիք», «ալիքի երկարություն», «տաք կետ», «ռեզոնանս»?
   The glossary has «ալիքի հավասարում», but no matching entries for these physical concepts.
 
+## Animation plan (v4, 3D studio, 2026-12-23)
+
+Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v3. Scene:
+`render/src/three/Microwave3D.tsx`, composition `Microwave3D`.
+
+Yellow = the microwaves, red = strong field and heat, blue = weak field. **Computed, not drawn**: the two running waves and their sum (five half waves between the walls), the melting (the square
+of that sum), all centimetres (6.12 cm is one half wave), the heat of every tolma (summed up along its way through one fixed uneven field). `մոդելավորում` stays on screen where it is a model.
+
+- **hook**: an oven cut open, chocolate that lies still melts in spots; then the wave shows itself above its footprints. The title is now a question: «Ինչո՞ւ է շոկոլադը|կետերով հալվում».
+- **field**: a wave, its echo from the metal wall, and the sum of the two that stands still; the chocolate melts under its bellies. **spacing**: a ruler: ≈ 6 cm, ≈ 6 cm, ≈ 12 cm; the three light up in turn in the pause.
+- **water**: molecules with faces try to turn with the field and bump into their neighbours, the room warms from blue to orange; ions join in (`պարզեցված պատկեր`).
+- **frequency**: 2.45 on the display; a molecule on a swing for resonance, stamped `ո՛չ`; a cut potato: the waves fade on their way in (`սխեմա`).
+- **doubt**: the model's bar (≈ 6) above the demonstration's (7.1); three ovens with other shapes and food. **turntable**: tolma on a turning plate, one piece with a flag, a small chart of how warm each piece is.
+- **closing**: the hero in front of the oven.
