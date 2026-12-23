@@ -10,7 +10,7 @@ import { pubOne } from "./pub_one.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i < 0 ? def : args.splice(i, 2)[1]; };
-const entry = opt("entry", "src/index.ts"), scale = Number(opt("scale", "0.5")), gl = opt("gl", "angle"), cols = Number(opt("cols", "6")), outArg = opt("out", ""), tabs = opt("tabs", "3"), look = opt("look", "");
+const entry = opt("entry", "src/index.ts"), scale = Number(opt("scale", "0.5")), gl = opt("gl", "angle"), cols = Number(opt("cols", "6")), outArg = opt("out", ""), tabs = opt("tabs", "3"), look = opt("look", ""), props = JSON.parse(opt("props", "{}"));
 const [id, ...ts] = args;
 const out = outArg || path.join("out", "stills3", id ?? "x");
 if (!id || ts.length === 0) throw new Error("give a composition and at least one time");
@@ -21,7 +21,7 @@ const serveUrl = await bundle({ entryPoint: path.resolve(entry), rspack: true, p
 // the bundle in Temp holds a full copy of public/ (0.7 GB): gone when this script ends, also after an error (58 of them had filled the disk on 2026-12-23)
 process.on("exit", () => { if (path.basename(serveUrl).startsWith("remotion-webpack-bundle-")) fs.rmSync(serveUrl, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); });
 console.log(`bundled in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-const chromiumOptions = { gl }, inputProps = look ? { look: Number(look) } : {}; // --look 1: without the finish of look.tsx
+const chromiumOptions = { gl }, inputProps = { ...props, ...(look ? { look: Number(look) } : {}) }; // --look 1: without the finish of look.tsx
 const browser = await openBrowser("chrome", { chromiumOptions });
 const composition = await selectComposition({ serveUrl, id, inputProps, puppeteerInstance: browser, chromiumOptions });
 fs.mkdirSync(out, { recursive: true });

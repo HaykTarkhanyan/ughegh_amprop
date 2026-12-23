@@ -2,6 +2,15 @@
 
 Newest at the top.
 
+## 82. Every studio picture gets a finish: soft warm creases where things touch (`render/src/three/look.tsx`, "look 2")
+
+- **Date / status:** 2026-12-24, active
+- **Decision:** `Studio` lays ambient occlusion (three.js `GTAOPass`, its own normal and depth pictures) in a warm dark tone over the finished picture; ambient light is 10% lower and shadows are a little darker by default (0.78 instead of 0.62). Settings: radius 24 cm, thickness 21 cm, 32 samples, strength 0.88. `--look 1` renders the old picture.
+- **Why:** Aik, 2026-12-24: "a lot of nicer quality". In the old light everything floated a little: hands on tables, clocks on walls, trees on the ground had no dark line where they touch. One change in the kit lifts every Short at once.
+- **Why over the picture and not through a post-processing chain:** the chain would tone-map the background colours a second time, and the page's cream would no longer match the canvas. The normal picture stays as it is, to the pixel, under the creases.
+- **Alternatives rejected:** thickness 0.7 (stripes and a halo round a tree a metre in front of the wall); creases on transparent things (smoke and glass got outlines); a new lighting set for every scene (30 scenes by hand).
+- **What would change this:** Aik prefers the cleaner old look; drafts that take more than twice as long; flicker of the creases in moving pictures.
+
 ## 81. The three early three.js Shorts are redrawn in the 3D studio with their old voices
 
 - **Date / status:** 2026-12-23, active (replaces the look of #71 and #72; the checked cube faces of #72 stay)

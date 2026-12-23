@@ -9,14 +9,17 @@ import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 
 export const LOOK: number = Number((getInputProps() as { look?: number }).look ?? 2);
 
+// for trying settings: --props '{"ao":{"radius":0.2}}' of stills3.mjs
+const TRY = ((getInputProps() as { ao?: Record<string, number> }).ao ?? {}) as Record<string, number>;
 const clear = (m: THREE.Material | THREE.Material[]) => (Array.isArray(m) ? m : [m]).every((x) => (x.transparent && x.type !== "ShadowMaterial") || (x as THREE.MeshBasicMaterial).isMeshBasicMaterial);
-export const Creases: React.FC<{ k?: number; radius?: number }> = ({ k = 1, radius = 0.26 }) => {
+export const Creases: React.FC<{ k?: number; radius?: number }> = ({ k = 1, radius = 0.24 }) => {
   const gl = useThree((s) => s.gl), scene = useThree((s) => s.scene), camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const { ao, quad, mat } = useMemo(() => {
     const v = gl.getDrawingBufferSize(new THREE.Vector2()), a = new GTAOPass(scene, camera, v.x, v.y);
     a.output = GTAOPass.OUTPUT.Off;
-    a.updateGtaoMaterial({ radius, distanceExponent: 1.4, thickness: 0.7, scale: 1.15, samples: 16, distanceFallOff: 1, screenSpaceRadius: false });
-    a.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, radiusExponent: 1.4, rings: 2, samples: 16 });
+    a.updateGtaoMaterial({ radius: TRY.radius ?? radius, distanceExponent: TRY.exp ?? 1.4, thickness: TRY.thick ?? 0.21, scale: TRY.scale ?? 1.15, samples: TRY.samples ?? 32, distanceFallOff: TRY.fall ?? 1, screenSpaceRadius: false });
+    a.updatePdMaterial({ lumaPhi: 10, depthPhi: TRY.dphi ?? 2, normalPhi: 3, radius: TRY.pr ?? 8, radiusExponent: TRY.pe ?? 1.4, rings: TRY.rings ?? 3, samples: TRY.ps ?? 24 });
+    // thickness 0.21: what stands more than 21 cm in front of a wall gives it no crease (0.7 drew stripes round a tree a metre before the wall); 32 samples: five directions, no banding
     // glass, smoke, beams, painted text, the sky and glowing lines neither get nor give creases
     const p = a as unknown as { _overrideVisibility: () => void; _restoreVisibility: () => void };
     let off: THREE.Object3D[] = [];
@@ -37,7 +40,7 @@ export const Creases: React.FC<{ k?: number; radius?: number }> = ({ k = 1, radi
     gl.render(scene, camera);
     ao.camera = camera;
     ao.render(gl, null as unknown as THREE.WebGLRenderTarget, null as unknown as THREE.WebGLRenderTarget, 0, false);
-    mat.uniforms.tAO.value = ao.pdRenderTarget.texture; mat.uniforms.uK.value = k;
+    mat.uniforms.tAO.value = ao.pdRenderTarget.texture; mat.uniforms.uK.value = k * (TRY.k ?? 0.88);
     const auto = gl.autoClear; gl.autoClear = false; gl.setRenderTarget(null); quad.render(gl); gl.autoClear = auto;
   }, 1);
   return null;

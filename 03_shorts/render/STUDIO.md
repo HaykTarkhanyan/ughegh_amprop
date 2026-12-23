@@ -58,6 +58,8 @@ Everything is a pure function of the time `t` (seconds, `useT()`): no state, no 
 9c. What has to be read stands up behind the action (an easel, a wall), not flat in front of it. Seen from above, lean a figure back or one sees only hair.
 9d. White on cream has no edge: white paper, snow or a tablecloth needs a coloured wall or ground behind it. When a shadow matters, give `Studio` `ambient` 0.5-0.7 and `shade` 0.85-0.9
     and a ground that is not nearly white; in the default light a shadow on a bright surface is about 5 of 255 steps (`_learnings/2026-12-23-1355_bright_scenes_hide_shadows.md`).
+9e. The finish (`src/three/look.tsx`, since 24 December 2026): every `Studio` gets soft warm creases where things touch or come within 24 cm of each other. So let things touch: feet on the ground, books on the table, objects in
+    hands, a clock on the wall. `creases={0}` for a pure diagram, `creases={0.5}` for half. Transparent things (glass, smoke, beams, painted text) take no part. `--look 1` of `stills3.mjs` shows the picture without it.
 10. Glass and light: transparent things wash out what is behind them; a beam on a dark stage needs additive blending.
 
 ## Speed
