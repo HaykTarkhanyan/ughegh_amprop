@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 80. The best parts of the 3D scenes live in a shared library, `render/src/three/parts/`, with a picture catalogue
+
+- **Date / status:** 2026-12-23, active
+- **Decision:** Fourteen files of parts (eyes, two hands, crowds, a baby, air and steam, visible sound, a lamp, a Yerevan street in winter, a railway, a bathroom, everyday things and lab clothes, labels, mesh merging) were moved out of the scenes that first needed them; those scenes now import them. Index: `render/PARTS.md`; pictures: `render/parts.jpg`. `render/kit_check.py` renders 93 fixed frames of all studio Shorts before and after a change and compares pixels.
+- **Why:** Aik, 2026-12-23: "u can also store some reusable staff if it makes sense". The same things had been built more than once in one evening: a hand twice, a chair twice, a white coat three times. The move was done by a script that follows every dependency and copies the code word for word.
+- **Alternatives rejected:** only an index of where things are (Manim's `PROPS.md` way: a scene cannot import from another scene without its data file); moving everything (dryer, thief, tyre: used once, listed in the index instead); merging the two hands into one (one fits the kit's people, the other fills the picture).
+- **What would change this:** parts that nobody imports after ten more Shorts; a part changed for one Short that breaks another in spite of the check.
+
 ## 79. 3D Shorts render on the laptop's own GPU, one job at a time; the cloud box is the reserve
 
 - **Date / status:** 2026-12-23, active (replaces the last sentence of #77's decision; #54's GCP finals stay for Manim and 2D Remotion)
@@ -20,7 +28,7 @@ Newest at the top.
 
 ## 77. A 3D studio for Shorts that need depth: clay figures under studio light, full frame, rendered on a cloud box
 
-- **Date / status:** 2026-12-22, active (extends #71 and #72; #65's Manim default stays for topics that are diagrams, charts or text)
+- **Date / status:** 2026-12-22, active (extends #71 and #72; #65's Manim default stays for topics that are diagrams, charts or text); revisited 2026-12-23: Aik likes the look ("this new style of animations is soo good")
 - **Decision:** `render/src/three/studio.tsx` is the kit of every new 3D Short: soft shadows, room reflections, a jointed person (inverse kinematics for arms and legs, walking, climbing, sitting, faces), the brain mascot in 3D, shots framed by `shotAt` so the subject fills the shared layout's picture area, a cream fade under the captions. `props3.tsx` holds things (suitcase, backpack, escalator, floors), `anatomy.tsx` the clay cross-section of a head, `StudioShort.tsx` the frame (title, source card, captions from y 1270, end card, sound). Entry point `src/studio_index.tsx`. First five: `mint_cold`, `brain_freeze`, `luggage_wheels`, `stopped_escalator`, `stain_spotlight`. Frames and drafts render on `cloud/nbox.py`, a self-deleting VM.
 - **Why:** Aik: "dont be lazy on animations when needed do some nice 3d staff and so on - quality matters". The first three.js Shorts were bare spheres and tubes without shadows on an empty page. The laptop had 1.5 to 2.1 GB of free RAM and needed minutes for a type check; the box bundles in 0.6 s.
 - **Alternatives rejected:** Blender (not installed, a second pipeline, no word-timed scenes in code); Manim's 3D (no soft shadows or materials, slow); extending `kit3.tsx` (its Shorts would have changed under Aik's open review); ready-made character models (a look that is not ours, and no control over a lurch of 11 cm).

@@ -93,6 +93,8 @@ A second entry point, apart from `src/index.ts`, for Shorts with clay figures un
 |------|------|
 | `src/three/studio.tsx` | The kit: `Studio` (canvas, lights, floor), `shotAt` (camera), `Toy` (jointed person), `BrainToy`, `MiniHead`, `walk`, `climb`, `Tag` (label pinned to a 3D point), shapes and materials |
 | `src/three/props3.tsx`, `anatomy.tsx` | Suitcase, backpack, escalator, floors; the clay cross-section of a head |
+| `src/three/parts/`, `PARTS.md`, `parts.jpg` | The library of reusable parts, its index and its picture catalogue (DECISIONS #80) |
+| `kit_check.py before`, `after` | Did a change of the kit change a finished Short? 93 frames, pixel by pixel |
 | `src/three/StudioShort.tsx` | The frame of a Short: title, source card, captions, end card, sound cues |
 | `src/three/{MintCold,BrainFreeze,Luggage,EscalatorStop,StainSpot}.tsx` | The first five; ids `MintCold`, `BrainFreeze`, `Luggage3D`, `StoppedEscalator`, `StainSpotlight` |
 | `check_cues.py` | Every cue word against the scripts, under 1 s. Run it before every upload: one wrong word stops all five |

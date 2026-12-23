@@ -9,7 +9,6 @@
 //   closing   the ring again: everybody studies a stain of their own
 // Colours: brown = the stain, yellow = attention (the spotlight), pink = what you fear, teal = what is there.
 import React from "react";
-import * as THREE from "three";
 import { random } from "remotion";
 import { useT } from "../series/kit";
 import type { Cue } from "../series/sfx";
@@ -22,6 +21,10 @@ import { Title, during, pop, ramp } from "./StudioShort";
 import type { StudioDef } from "./StudioShort";
 import type { Timeline } from "./SourceCard";
 import RAW from "../data/stain_spotlight.json";
+import { Chair } from "./parts/things";
+import { Cone } from "./parts/light";
+
+
 
 const COFFEE = "#6B3F22";
 const FEAR = "#EC5A92";
@@ -62,31 +65,6 @@ const Singer: React.FC<{ glow?: number }> = ({ glow = 0 }) => (
   </group>
 );
 const faceTo = (x: number, z: number, tx = 0, tz = 0) => Math.atan2(tx - x, tz - z);
-const Cone: React.FC<{ at: V3; r?: number; h?: number; k: number; dark?: boolean }> = ({ at, r = 0.62, h = 3.6, k, dark }) => k <= 0.02 ? null : (
-  <group position={at}>
-    <mesh position={[0, h / 2, 0]} material={light(dark ? 0.17 : 0.2, k, dark)}><cylinderGeometry args={[0.07, r, h, 48, 1, true]} /></mesh>
-    <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]} material={light(dark ? 0.5 : 0.5, k, dark)}><circleGeometry args={[r, 56]} /></mesh>
-    <group position={[0, h, 0]}>
-      <mesh position={[0, 0.09, 0]} material={clay("#3B3642", { rough: 0.4 })}><cylinderGeometry args={[0.07, 0.12, 0.24, 28]} /></mesh>
-      <Ball at={[0, -0.02, 0]} r={[0.1, 0.03, 0.1]} mat={clay("#FFF2C4", { emissive: "#FFE9A0", glow: 1.2 * Math.max(0.1, Math.round(k * 10) / 10) })} shadow={false} />
-    </group>
-  </group>
-);
-const lights = new Map<string, THREE.MeshBasicMaterial>();
-const light = (o: number, k: number, add?: boolean) => {
-  const a = Math.round(o * clamp01(k) * 60) / 60;
-  const key = `${a}${add ? "+" : ""}`;
-  if (!lights.has(key)) lights.set(key, new THREE.MeshBasicMaterial({ color: "#FFE08A", transparent: true, opacity: a, side: THREE.FrontSide, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending }));
-  return lights.get(key) as THREE.MeshBasicMaterial;
-};
-const Chair: React.FC<{ at: V3; yaw?: number; color?: string }> = ({ at, yaw = 0, color = "#5B8DEF" }) => (
-  <group position={at} rotation={[0, yaw, 0]}>
-    <RBox at={[0, 0.42, 0]} size={[0.46, 0.05, 0.44]} r={0.022} mat={clay(color, { rough: 0.6 })} />
-    <RBox at={[0, 0.76, -0.21]} size={[0.44, 0.36, 0.045]} r={0.022} mat={clay(color, { rough: 0.6 })} />
-    {[-0.19, 0.19].map((x) => [-0.18, 0.18].map((z) => <Seg key={`${x}${z}`} a={[x, 0.02, z]} b={[x, 0.41, z]} r={0.014} mat={metal()} />))}
-    {[-0.17, 0.17].map((x) => <Seg key={x} a={[x, 0.42, -0.2]} b={[x, 0.7, -0.215]} r={0.014} mat={metal()} />)}
-  </group>
-);
 const sit = (extra: ToyPose = {}): ToyPose => ({ hip: -0.335, feet: [{ p: [-0.1, 0, 0.4] }, { p: [0.1, 0, 0.4] }], arms: [{ to: [-0.12, 0.62, 0.3], pole: [-1, -0.4, -0.3] }, { to: [0.12, 0.62, 0.3], pole: [1, -0.4, -0.3] }], ...extra });
 
 // ---------------------------------------------------------------- the ring of people

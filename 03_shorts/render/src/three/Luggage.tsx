@@ -21,6 +21,8 @@ import { Title, during, pop, ramp } from "./StudioShort";
 import type { StudioDef } from "./StudioShort";
 import type { Timeline } from "./SourceCard";
 import RAW from "../data/luggage_wheels.json";
+import { Belt, Stairs, Meter } from "./parts/things";
+
 
 const TWIN: ToyLook = { top: "#F2A541", hair: "#4A3428", legs: "#3F4E7A" };
 const TWIN2: ToyLook = { top: INKY.teal, hair: "#4A3428", legs: "#3F4E7A" };
@@ -75,21 +77,6 @@ const Cart: React.FC<{ at: V3; roll: number; empty?: boolean }> = ({ at, roll, e
     </group>
   );
 };
-const Belt: React.FC<{ z: number; shift: number; w?: number; len?: number }> = ({ z, shift, w = 1.2, len = 3.9 }) => (
-  <group position={[0, 0, z]}>
-    <RBox at={[0, -0.075, 0]} size={[len, 0.11, w]} r={0.05} mat={clay("#E8DDD0", { rough: 0.5, coat: 0.2 })} />
-    <RBox at={[0, -0.02, 0]} size={[len - 0.14, 0.03, w - 0.16]} r={0.012} mat={clay("#4B4553", { rough: 0.8 })} />
-    {Array.from({ length: 14 }, (_, i) => {
-      const x = ((((i * 0.28 - shift) % (len - 0.3)) + (len - 0.3)) % (len - 0.3)) - (len - 0.3) / 2;
-      return <RBox key={i} at={[x, -0.0035, 0]} size={[0.026, 0.003, w - 0.2]} r={0.001} mat={clay("#6E6776", { rough: 0.8 })} shadow={false} />;
-    })}
-  </group>
-);
-const Stairs: React.FC<{ n: number; rise: number; depth: number; w?: number }> = ({ n, rise, depth, w = 1.5 }) => (
-  <group>
-    {Array.from({ length: n }, (_, i) => <RBox key={i} at={[(i + 0.5) * depth + ((n - i - 1) * depth) / 2, (i + 0.5) * rise, 0]} size={[(n - i) * depth, rise - 0.004, w]} r={0.02} mat={clay(["#D9A491", "#CF9583", "#E2B4A2"][i % 3], { rough: 0.95, env: 0.35 })} />)}
-  </group>
-);
 // a load that hangs in a frame on rubber cords (Rome et al., 2006). dy: how far the load sits from its rest place in the frame
 const BungeePack: React.FC<{ dy: number; free: number }> = ({ dy, free }) => {
   const rod = metal("#8E959F", { rough: 0.4 });
@@ -115,14 +102,6 @@ const Trail: React.FC<{ t: number; speed: number; y: (t: number) => number; z?: 
     const d = (i / 96) * len;
     return { p: [x0 - d, y(t - d / speed), z] as V3, r: 0.026 * (1 - 0.6 * (i / 96)) };
   })} />
-);
-const Meter: React.FC<{ at: V3; k: number; color: string; h?: number; cap?: string; mark?: number }> = ({ at, k, color, h = 1.3, cap = INKY.dark, mark }) => (
-  <group position={at}>
-    <RBox at={[0, h / 2, 0]} size={[0.2, h, 0.2]} r={0.09} mat={clay("#FFFFFF", { opacity: 0.4, rough: 0.1, coat: 1, env: 1.2 })} />
-    <RBox at={[0, 0.03 + (k * (h - 0.06)) / 2, 0]} size={[0.13, Math.max(0.03, k * (h - 0.06)), 0.13]} r={0.05} mat={gloss(color, { emissive: color, glow: 0.2 })} />
-    <RBox at={[0, 0.0, 0]} size={[0.28, 0.06, 0.28]} r={0.025} mat={clay(cap)} />
-    {mark ? <RBox at={[0, 0.03 + mark * (h - 0.06), 0]} size={[0.3, 0.018, 0.24]} r={0.006} mat={clay(INKY.dark)} /> : null}
-  </group>
 );
 
 const V = 0.95; // strides a second

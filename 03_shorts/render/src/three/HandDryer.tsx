@@ -22,11 +22,14 @@ import { Title, during, pop, ramp } from "./StudioShort";
 import type { StudioDef } from "./StudioShort";
 import type { Timeline } from "./SourceCard";
 import RAW from "../data/hand_dryer.json";
+import { HEAT, keep, smooth, rnd, v3, Inst, ball1, YUP, stretched, Streaks, Air, Soft, vapour } from "./parts/air";
+import type { Puffy } from "./parts/air";
+import { SKIN, mixHex, skinHex, film, arr, add, aimHand, Hand, Cuff, wrists } from "./parts/toyhand";
+import { Spoon, Tiles, Gauge, gaugeY, Fan, Glasses, CoatSkirt, CoatFront, SprayBottle, seated, Stetho, HairDryer } from "./parts/things";
 
-const HEAT = "#FF7F11";
+
+
 const COLD = "#3FA9F5";
-const WATER = "#9AD8FA";
-const SKIN = "#F7CBA6";
 const HERO: ToyLook = { top: INKY.teal, hair: "#4A3428", legs: "#4A5578" };
 
 const times = (S: Timeline) => ({
@@ -41,278 +44,8 @@ const times = (S: Timeline) => ({
 });
 type Tm = ReturnType<typeof times>;
 type P = { t: number; T: Tm };
-
-// ---------------------------------------------------------------- small tools
-const kept = new Map<string, unknown>();
-const keep = <X,>(key: string, make: () => X): X => {
-  if (!kept.has(key)) kept.set(key, make());
-  return kept.get(key) as X;
-};
-const mixHex = (a: string, b: string, k: number) => keep(`mix|${a}|${b}|${k.toFixed(2)}`, () => `#${new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString()}`);
-// skin from cold (-1, blue) over its own colour (0) to warm (1, orange)
-// (through a pale pink and a lavender: skin mixed straight with blue turns grey)
-const skinHex = (k: number, base = SKIN) => {
-  const q = Math.round(Math.max(-1, Math.min(1, k)) * 20) / 20;
-  const stops: [number, string][] = q < 0 ? [[0, base], [0.3, "#F1CDCB"], [0.6, "#C6CDF1"], [1, "#86BBF5"]] : [[0, base], [0.5, "#FDB981"], [1, "#FF9A4E"]];
-  const a = Math.abs(q);
-  const i = Math.max(1, stops.findIndex(([x]) => x >= a - 1e-6));
-  return mixHex(stops[i - 1][1], stops[i][1], (a - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]));
-};
-const skinMat = (k: number) => clay(skinHex(k), { rough: 0.5, coat: 0.12 });
-const film = (k: number) => fade(WATER, 0.3 * k, { rough: 0.03, coat: 1, env: 1.7 });
-const smooth = (x: number) => { const q = clamp01(x); return q * q * (3 - 2 * q); };
-const rnd = (s: string, a = 0, b = 1) => a + (b - a) * random(s);
-const v3 = (p: V3) => new THREE.Vector3(...p);
-const arr = (v: THREE.Vector3): V3 => [v.x, v.y, v.z];
-const add = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
-// local +z along dir, local +y as near to up as possible
-const aim = (dir: V3, up: V3) => {
-  const z = v3(dir).normalize();
-  const x = v3(up).cross(z).normalize();
-  return new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, z.clone().cross(x), z));
-};
 // a world point in the frame of a person who stands at `at` with `yaw`, and back
 const loc = (p: V3, at: V3, yaw: number): V3 => arr(v3(p).sub(v3(at)).applyAxisAngle(new THREE.Vector3(0, 1, 0), -yaw));
-const glob = (p: THREE.Vector3, at: V3, yaw: number): V3 => arr(p.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw).add(v3(at)));
-
-const Inst: React.FC<{ geo: THREE.BufferGeometry; mat: THREE.Material; ms: THREE.Matrix4[]; shadow?: boolean }> = ({ geo, mat, ms, shadow = false }) => {
-  const n = Math.max(1, ms.length);
-  const mesh = useMemo(() => { const m = new THREE.InstancedMesh(geo, mat, n); m.frustumCulled = false; return m; }, [geo, mat, n]);
-  const zero = new THREE.Matrix4().makeScale(0, 0, 0);
-  for (let i = 0; i < n; i++) mesh.setMatrixAt(i, ms[i] ?? zero);
-  mesh.instanceMatrix.needsUpdate = true;
-  mesh.castShadow = shadow;
-  mesh.receiveShadow = shadow;
-  return <primitive object={mesh} />;
-};
-const ball1 = () => keep("ball1", () => new THREE.SphereGeometry(1, 18, 14));
-const YUP = new THREE.Vector3(0, 1, 0);
-const stretched = (a: V3, b: V3, r: number) => {
-  const d = v3(b).sub(v3(a));
-  const L = d.length();
-  const q = L < 1e-6 ? new THREE.Quaternion() : new THREE.Quaternion().setFromUnitVectors(YUP, d.clone().divideScalar(L));
-  return new THREE.Matrix4().compose(v3(a).add(v3(b)).multiplyScalar(0.5), q, new THREE.Vector3(r, L / 2 + r, r));
-};
-// moving streaks (air): streak i runs along path(i, u), u 0..1
-const Streaks: React.FC<{ t: number; n: number; path: (i: number, u: number) => V3; speed?: number; du?: number; r?: number; mat: THREE.Material; seed: string; k?: number }> = ({ t, n, path, speed = 1.2, du = 0.12, r = 0.006, mat, seed, k = 1 }) => k <= 0.02 ? null : (
-  <Inst geo={ball1()} mat={mat} ms={Array.from({ length: n }, (_, i) => {
-    const u = (((random(`${seed}${i}`) + t * speed * rnd(`${seed}v${i}`, 0.85, 1.15)) % 1) + 1) % 1;
-    const e = Math.min(1, u / 0.1, (1 - u) / 0.25);
-    return stretched(path(i, u), path(i, Math.min(1, u + du)), r * Math.max(0.001, e * k));
-  })} />
-);
-// air: soft ribbons that flow along path(i, u), camera-facing, faded at their edges and ends
-const ribMat = (color: string) => keep(`rib|${color}`, () => new THREE.ShaderMaterial({
-  uniforms: { uC: { value: new THREE.Color(color) } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
-  vertexShader: "attribute vec4 aA; attribute vec4 aB; attribute vec3 aW; varying float vX; varying float vS; varying float vK; void main(){ vec4 a = modelViewMatrix * vec4(aA.xyz, 1.0); vec4 b = modelViewMatrix * vec4(aB.xyz, 1.0); vec2 d = b.xy / -b.z - a.xy / -a.z; float L = length(d); vec2 n = L < 1e-6 ? vec2(1.0, 0.0) : vec2(-d.y, d.x) / L; vec4 m = position.y < 0.5 ? a : b; m.xy += n * position.x * aW.x; vX = position.x; vS = mix(aA.w, aB.w, position.y); vK = mix(aW.y, aW.z, position.y); gl_Position = projectionMatrix * m; }",
-  fragmentShader: "uniform vec3 uC; varying float vX; varying float vS; varying float vK; void main(){ gl_FragColor = vec4(uC, vK * pow(1.0 - vX * vX, 1.3) * sin(3.14159 * vS));\n#include <colorspace_fragment>\n}",
-}));
-const SEG = 10;
-const Air: React.FC<{ t: number; n: number; path: (i: number, u: number) => V3; speed?: number; du?: number; w?: number; a?: number; color?: string; seed: string; k?: number }> = ({ t, n, path, speed = 1.2, du = 0.35, w = 0.013, a = 0.6, color = HEAT, seed, k = 1 }) => {
-  const N = n * SEG;
-  const mat = ribMat(color);
-  const mesh = useMemo(() => {
-    const g = new THREE.InstancedBufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3));
-    g.setIndex([0, 1, 2, 0, 2, 3]);
-    g.setAttribute("aA", new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4));
-    g.setAttribute("aB", new THREE.InstancedBufferAttribute(new Float32Array(N * 4), 4));
-    g.setAttribute("aW", new THREE.InstancedBufferAttribute(new Float32Array(N * 3), 3));
-    g.instanceCount = N;
-    const m = new THREE.Mesh(g, mat);
-    m.frustumCulled = false;
-    m.renderOrder = 6;
-    return m;
-  }, [mat, N]);
-  const [A, B, C] = ["aA", "aB", "aW"].map((q) => mesh.geometry.getAttribute(q) as THREE.InstancedBufferAttribute);
-  for (let i = 0; i < n; i++) {
-    // the ribbon's head runs from 0 to 1 + du, so it grows out of the start and runs out at the end
-    const head = (((random(`${seed}${i}`) + t * speed * rnd(`${seed}v${i}`, 0.88, 1.12)) % 1) + 1) % 1 * (1 + du);
-    for (let j = 0; j < SEG; j++) {
-      const s0 = j / SEG, s1 = (j + 1) / SEG;
-      const u0 = clamp01(head - du * (1 - s0)), u1 = clamp01(head - du * (1 - s1));
-      const p = path(i, u0), q = path(i, u1);
-      A.setXYZW(i * SEG + j, p[0], p[1], p[2], s0);
-      B.setXYZW(i * SEG + j, q[0], q[1], q[2], s1);
-      const on = u1 - u0 < 1e-4 ? 0 : a * clamp01(k);
-      C.setXYZ(i * SEG + j, w * rnd(`${seed}w${i}`, 0.7, 1.3), on * smooth((1 - u0) / 0.16), on * smooth((1 - u1) / 0.16));
-    }
-  }
-  A.needsUpdate = true; B.needsUpdate = true; C.needsUpdate = true;
-  return <primitive object={mesh} />;
-};
-
-// soft round puffs (mist, vapour, glow): camera-facing discs with a soft edge
-type Puffy = { p: V3; r: number; a: number };
-const softMat = (color: string) => keep(`soft|${color}`, () => new THREE.ShaderMaterial({
-  uniforms: { uC: { value: new THREE.Color(color) } }, transparent: true, depthWrite: false,
-  vertexShader: "attribute vec4 aP; attribute float aA; varying vec2 vU; varying float vA; void main(){ vec4 m = modelViewMatrix * vec4(aP.xyz, 1.0); m.xy += position.xy * aP.w; vU = position.xy; vA = aA; gl_Position = projectionMatrix * m; }",
-  fragmentShader: "uniform vec3 uC; varying vec2 vU; varying float vA; void main(){ float d = dot(vU, vU); if (d > 1.0) discard; gl_FragColor = vec4(uC, vA * pow(1.0 - d, 1.5));\n#include <colorspace_fragment>\n}",
-}));
-const Soft: React.FC<{ pts: Puffy[]; color?: string }> = ({ pts, color = "#BFE4FB" }) => {
-  const n = Math.max(1, pts.length);
-  const mat = softMat(color);
-  const mesh = useMemo(() => {
-    const g = new THREE.InstancedBufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3));
-    g.setIndex([0, 1, 2, 0, 2, 3]);
-    g.setAttribute("aP", new THREE.InstancedBufferAttribute(new Float32Array(n * 4), 4));
-    g.setAttribute("aA", new THREE.InstancedBufferAttribute(new Float32Array(n), 1));
-    g.instanceCount = n;
-    const m = new THREE.Mesh(g, mat);
-    m.frustumCulled = false;
-    m.renderOrder = 5;
-    return m;
-  }, [mat, n]);
-  const aP = mesh.geometry.getAttribute("aP") as THREE.InstancedBufferAttribute;
-  const aA = mesh.geometry.getAttribute("aA") as THREE.InstancedBufferAttribute;
-  for (let i = 0; i < n; i++) { const q = pts[i]; aP.setXYZW(i, q?.p[0] ?? 0, q?.p[1] ?? 0, q?.p[2] ?? 0, q ? Math.max(0, q.r) : 0); aA.setX(i, q ? clamp01(q.a) : 0); }
-  aP.needsUpdate = true;
-  aA.needsUpdate = true;
-  return <primitive object={mesh} />;
-};
-// vapour rising from a place: n puffs over a box, k its strength
-const vapour = (t: number, n: number, seed: string, at: V3, box: V3, rise: number, r: number, k: number, speed = 0.55): Puffy[] => Array.from({ length: n }, (_, i) => {
-  const u = (random(`${seed}${i}`) + t * speed * rnd(`${seed}v${i}`, 0.8, 1.2)) % 1;
-  return { p: [at[0] + (rnd(`${seed}x${i}`) - 0.5) * box[0] + 0.12 * rise * Math.sin(u * 5 + i), at[1] + (rnd(`${seed}y${i}`) - 0.5) * box[1] + u * rise, at[2] + (rnd(`${seed}z${i}`) - 0.5) * box[2]], r: r * (0.5 + 0.9 * u), a: 0.6 * k * Math.sin(Math.PI * u) };
-});
-
-// ---------------------------------------------------------------- the hand: one smooth clay skin over palm, fingers and thumb
-// Local frame: the wrist ball at the origin, fingers along +z, the back of the hand up (+y), the thumb on side th (the right hand has th = 1).
-type HandPose = "flat" | "open" | "fist" | "thumb" | "point";
-const POSES: Record<HandPose, { curl: [number, number, number, number]; spread: number; thumb: [number, number, number] }> = {
-  flat: { curl: [0.1, 0.12, 0.14, 0.2], spread: 0.085, thumb: [0.8, 0.45, -0.1] },
-  open: { curl: [0.26, 0.3, 0.34, 0.42], spread: 0.1, thumb: [0.85, 0.5, -0.25] },
-  fist: { curl: [1.55, 1.6, 1.6, 1.6], spread: 0, thumb: [0.35, -0.5, -0.75] },
-  thumb: { curl: [1.55, 1.6, 1.6, 1.6], spread: 0, thumb: [1.5, 1.6, 0] },
-  point: { curl: [0.08, 1.6, 1.6, 1.6], spread: 0, thumb: [0.35, -0.5, -0.75] },
-};
-type Cone = [number, number, number, number, number, number, number, number]; // a, b, ra, rb
-const bones = (pose: HandPose, th: number) => {
-  const { curl, spread, thumb } = POSES[pose];
-  const fingers: Cone[][] = [0.071, 0.081, 0.075, 0.058].map((L, i) => {
-    const yaw = th * (1.5 - i) * spread;
-    let p = new THREE.Vector3(th * (0.0395 - i * 0.0264), 0.004 - 0.003 * Math.abs(i - 1.2), 0.082 - 0.005 * Math.abs(i - 1));
-    const out: Cone[] = [];
-    let a = 0;
-    [0.7, 1.0, 0.75].forEach((w, j) => {
-      a += curl[i] * w;
-      const d = new THREE.Vector3(Math.sin(yaw) * Math.cos(a), -Math.sin(a), Math.cos(yaw) * Math.cos(a)).multiplyScalar(L * [0.46, 0.3, 0.24][j]);
-      const q = p.clone().add(d);
-      const r = [0.0131, 0.0124, 0.0118, 0.0112];
-      const s = i === 3 ? 0.9 : 1;
-      out.push([p.x, p.y, p.z, q.x, q.y, q.z, r[j] * s, r[j + 1] * s]);
-      p = q;
-    });
-    return out;
-  });
-  const [o1, o2, dn] = thumb;
-  const b0 = new THREE.Vector3(th * 0.034, -0.008, 0.026);
-  const dir = (o: number, dy: number, L: number) => new THREE.Vector3(th * Math.sin(o), dy, Math.cos(o)).normalize().multiplyScalar(L);
-  const b1 = b0.clone().add(dir(o1, dn, 0.044));
-  const b2 = b1.clone().add(dir(o2, dn * 0.7, 0.038));
-  fingers.push([[b0.x, b0.y, b0.z, b1.x, b1.y, b1.z, 0.02, 0.0155], [b1.x, b1.y, b1.z, b2.x, b2.y, b2.z, 0.0155, 0.0135]]);
-  return fingers;
-};
-const smin = (a: number, b: number, k: number) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
-const coneD = (x: number, y: number, z: number, c: Cone) => {
-  const bx = c[3] - c[0], by = c[4] - c[1], bz = c[5] - c[2];
-  const px = x - c[0], py = y - c[1], pz = z - c[2];
-  const h = Math.min(1, Math.max(0, (px * bx + py * by + pz * bz) / (bx * bx + by * by + bz * bz)));
-  return Math.hypot(px - bx * h, py - by * h, pz - bz * h) - (c[6] + (c[7] - c[6]) * h);
-};
-const handField = (pose: HandPose, th: number) => {
-  const B = bones(pose, th);
-  return (x: number, y: number, z: number) => {
-    const qx = Math.abs(x) - 0.029, qy = Math.abs(y + 0.001) - 0.004, qz = Math.abs(z - 0.051) - 0.022;
-    const palm = Math.hypot(Math.max(qx, 0), Math.max(qy, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qy, qz), 0) - 0.0225;
-    let f = 1;
-    for (let i = 0; i < 4; i++) for (const c of B[i]) f = i === 0 && f === 1 ? coneD(x, y, z, c) : smin(f, coneD(x, y, z, c), 0.0035);
-    let d = smin(palm, f, 0.013);
-    for (const c of B[4]) d = smin(d, coneD(x, y, z, c), 0.014);
-    return smin(d, Math.hypot(x, y, z) - 0.0545, 0.028);
-  };
-};
-// naive surface nets: the surface f = iso as quads with smooth normals
-const nets = (f: (x: number, y: number, z: number) => number, lo: V3, hi: V3, s: number, isos: number[]) => {
-  const [nx, ny, nz] = [0, 1, 2].map((a) => Math.ceil((hi[a] - lo[a]) / s) + 1);
-  const V = new Float32Array(nx * ny * nz);
-  const id = (i: number, j: number, k: number) => i + nx * (j + ny * k);
-  for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) V[id(i, j, k)] = f(lo[0] + i * s, lo[1] + j * s, lo[2] + k * s);
-  return isos.map((iso) => {
-    const cell = new Int32Array(nx * ny * nz).fill(-1);
-    const pos: number[] = [], nor: number[] = [], idx: number[] = [];
-    for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
-      let m = 0, c = 0, sx = 0, sy = 0, sz = 0;
-      const val = (q: number) => V[id(i + (q & 1), j + ((q >> 1) & 1), k + (q >> 2))] - iso;
-      for (let q = 0; q < 8; q++) if (val(q) < 0) m |= 1 << q;
-      if (m === 0 || m === 255) continue;
-      for (let q = 0; q < 8; q++) for (const bit of [1, 2, 4]) {
-        if (q & bit) continue;
-        const a = val(q), b = val(q | bit);
-        if (a < 0 === b < 0) continue;
-        const u = a / (a - b);
-        sx += (q & 1) + (bit === 1 ? u : 0); sy += ((q >> 1) & 1) + (bit === 2 ? u : 0); sz += (q >> 2) + (bit === 4 ? u : 0);
-        c++;
-      }
-      cell[id(i, j, k)] = pos.length / 3;
-      const x = lo[0] + (i + sx / c) * s, y = lo[1] + (j + sy / c) * s, z = lo[2] + (k + sz / c) * s;
-      const e = 0.0012;
-      const n = new THREE.Vector3(f(x + e, y, z) - f(x - e, y, z), f(x, y + e, z) - f(x, y - e, z), f(x, y, z + e) - f(x, y, z - e)).normalize();
-      pos.push(x, y, z);
-      nor.push(n.x, n.y, n.z);
-    }
-    const quad = (a: number, b: number, c: number, d: number, flip: boolean) => { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (flip) idx.push(a, c, b, a, d, c); else idx.push(a, b, c, a, c, d); };
-    for (let k = 1; k < nz - 1; k++) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) {
-      const a = V[id(i, j, k)] - iso < 0;
-      if (a !== V[id(i + 1, j, k)] - iso < 0) quad(cell[id(i, j - 1, k - 1)], cell[id(i, j, k - 1)], cell[id(i, j, k)], cell[id(i, j - 1, k)], !a);
-      if (a !== V[id(i, j + 1, k)] - iso < 0) quad(cell[id(i - 1, j, k - 1)], cell[id(i - 1, j, k)], cell[id(i, j, k)], cell[id(i, j, k - 1)], !a);
-      if (a !== V[id(i, j, k + 1)] - iso < 0) quad(cell[id(i - 1, j - 1, k)], cell[id(i, j - 1, k)], cell[id(i, j, k)], cell[id(i - 1, j, k)], !a);
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
-    g.setIndex(idx);
-    return g;
-  });
-};
-const handGeo = (pose: HandPose, th: number) => keep(`hand|${pose}|${th}`, () => nets(handField(pose, th), [-0.12, -0.1, -0.066], [0.12, 0.066, 0.186], 0.0032, [0, 0.0024]));
-// where the drops sit: points of the skin with their normals
-const handDrops = (pose: HandPose, th: number) => keep(`drops|${pose}|${th}`, () => {
-  const g = handGeo(pose, th)[0];
-  const p = g.getAttribute("position"), n = g.getAttribute("normal");
-  const out: { p: V3; n: V3; r: number }[] = [];
-  for (let i = 0; i < 400 && out.length < 24; i++) {
-    const j = Math.floor(random(`dp${pose}${i}`) * p.count);
-    const q: V3 = [p.getX(j), p.getY(j), p.getZ(j)];
-    if (q[2] < 0.03 || out.some((o) => v3(o.p).distanceTo(v3(q)) < 0.017)) continue;
-    out.push({ p: q, n: [n.getX(j), n.getY(j), n.getZ(j)], r: 0.0035 + 0.0045 * random(`dr${i}`) });
-  }
-  return out;
-});
-export const Hand: React.FC<{ at: V3; q: THREE.Quaternion; th?: number; pose?: HandPose; temp?: number; wet?: number; scale?: number }> = ({ at, q, th = 1, pose = "open", temp = 0, wet = 0, scale = 1 }) => {
-  const [skin, wat] = handGeo(pose, th);
-  const D = handDrops(pose, th);
-  return (
-    <group position={at} quaternion={q} scale={scale}>
-      <mesh geometry={skin} material={skinMat(temp)} castShadow receiveShadow />
-      {wet > 0.02 ? <mesh geometry={wat} material={film(Math.min(1, wet * 1.2))} /> : null}
-      {wet > 0.02 ? <Inst geo={ball1()} mat={clay("#BCE5FC", { opacity: 0.5, rough: 0.02, coat: 1, env: 2 })} ms={D.map((d, i) => {
-        const s = d.r * clamp01(wet * 1.9 - (0.9 * i) / D.length);
-        return new THREE.Matrix4().compose(v3(add(d.p, d.n, 0.0018)), new THREE.Quaternion().setFromUnitVectors(YUP, v3(d.n)), new THREE.Vector3(s, s * 0.42, s * 1.15));
-      })} /> : null}
-    </group>
-  );
-};
-// a rolled cuff round the wrist
-const Cuff: React.FC<{ at: V3; dir: V3; color: string; r?: number }> = ({ at, dir, color, r = 0.047 }) => (
-  <mesh position={at} quaternion={aim(dir, Math.abs(dir[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0])} material={clay(color, { rough: 0.8 })} castShadow receiveShadow><torusGeometry args={[r, 0.0155, 14, 36]} /></mesh>
-);
-// the wrists of a posed person in the world: centre of the hand ball and the forearm's direction
-const wrists = (pose: ToyPose, at: V3, yaw: number) => joints(pose).arms.map((a) => {
-  const d = a.end.clone().sub(a.mid).normalize();
-  return { c: glob(a.end.clone().add(d.clone().multiplyScalar(0.035)), at, yaw), e: glob(a.end, at, yaw), m: glob(a.mid, at, yaw), d: arr(d.applyAxisAngle(YUP, yaw)) };
-});
 
 // a bare forearm from a to b whose colour can differ from place to place: heat(z 0..1 along, a angle round, 0 = up) -1..1
 const FORE_N = 56, FORE_R = 40;
@@ -339,7 +72,7 @@ const Forearm: React.FC<{ a: V3; b: V3; r?: number; r2?: number; heat: (z: numbe
     col.setXYZ(n, c.r, c.g, c.b);
   }
   pos.needsUpdate = true; nor.needsUpdate = true; col.needsUpdate = true;
-  return <mesh geometry={g} material={keep("foremat", () => new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, clearcoat: 0.12, envMapIntensity: 0.55 }))} position={a} quaternion={aim(arr(v3(b).sub(v3(a))), up)} castShadow receiveShadow />;
+  return <mesh geometry={g} material={keep("foremat", () => new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, clearcoat: 0.12, envMapIntensity: 0.55 }))} position={a} quaternion={aimHand(arr(v3(b).sub(v3(a))), up)} castShadow receiveShadow />;
 };
 // a glossy patch of water on that forearm: centre z (0..1), angle, half length and half width in metres
 const Patch: React.FC<{ a: V3; b: V3; z: number; phi: number; len: number; wid: number; r?: number; r2?: number; up?: V3 }> = ({ a, b, z, phi, len, wid, r = 0.058, r2 = 0.048, up = [0, 1, 0] }) => {
@@ -358,56 +91,8 @@ const Patch: React.FC<{ a: V3; b: V3; z: number; phi: number; len: number; wid: 
   }
   pos.needsUpdate = true;
   g.computeVertexNormals();
-  return <mesh geometry={g} material={clay("#BDE7FD", { opacity: 0.62, rough: 0.02, coat: 1, env: 1.9, side: THREE.DoubleSide })} position={a} quaternion={aim(arr(v3(b).sub(v3(a))), up)} />;
+  return <mesh geometry={g} material={clay("#BDE7FD", { opacity: 0.62, rough: 0.02, coat: 1, env: 1.9, side: THREE.DoubleSide })} position={a} quaternion={aimHand(arr(v3(b).sub(v3(a))), up)} />;
 };
-
-// ---------------------------------------------------------------- things
-// a teaspoon of the real size (bowl 31 x 45 mm, 5.5 ml): fill = share of its water by volume; below 0.05 the water is four drops of 0.05 ml
-const SP = { a: 0.0155, b: 0.0225, c: 0.0078 };
-const Spoon: React.FC<{ at: V3; rot?: V3; fill: number; scale?: number }> = ({ at, rot = [0, 0, 0], fill, scale = 1 }) => {
-  let h = 0;
-  for (let i = 0, lo = 0, hi = 1; i < 18; i++) { h = (lo + hi) / 2; if ((3 * h * h - h * h * h) / 2 < fill) lo = h; else hi = h; }
-  const rf = Math.sqrt(Math.max(0, 1 - (1 - h) * (1 - h)));
-  const steel = metal("#CDD3DA", { rough: 0.2, side: THREE.DoubleSide });
-  return (
-    <group position={at} rotation={rot} scale={scale}>
-      <mesh scale={[SP.a, SP.c, SP.b]} geometry={keep("spoonbowl", () => new THREE.SphereGeometry(1, 48, 24, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2))} material={steel} castShadow receiveShadow />
-      <mesh scale={[SP.a, 0.6, SP.b]} rotation={[0, 0, 0]} geometry={keep("spoonrim", () => new THREE.TorusGeometry(1, 0.035, 10, 60).rotateX(Math.PI / 2).scale(1, 0.05, 1))} material={steel} />
-      <Tube name="spoon-handle" pts={[[0, -0.001, -SP.b + 0.001], [0, 0.002, -0.034], [0, 0.006, -0.055], [0, 0.007, -0.085], [0, 0.004, -0.112]]} r={0.0026} mat={steel} />
-      <Ball at={[0, 0.0035, -0.112]} r={[0.006, 0.0022, 0.014]} mat={steel} />
-      {fill > 0.05 ? <Ball at={[0, -SP.c + SP.c * h, 0]} r={[SP.a * rf * 0.99, 0.0016, SP.b * rf * 0.99]} mat={clay("#7CCBF7", { opacity: 0.86, rough: 0.02, coat: 1, env: 1.7 })} shadow={false} />
-        : fill > 0.001 ? [[-0.002, 0.0115], [-0.0088, 0.002], [0.003, 0.001], [-0.004, -0.009]].map(([x, z], i) => <Ball key={i} at={[x, -SP.c * Math.sqrt(1 - (x / SP.a) ** 2 - (z / SP.b) ** 2) + 0.0006, z]} r={[0.0036, 0.0019, 0.0036]} rot={[-z * 22, 0, x * 32]} mat={clay("#2F9BEF", { opacity: 0.92, rough: 0.02, coat: 1, env: 1.6 })} shadow={false} />) : null}
-    </group>
-  );
-};
-
-// tiles as one piece of geometry in the xy plane, centred at the origin, facing +z
-const tileGeo = (w: number, h: number, s: number, seed: string, tone: [string, string]) => keep(`tile|${w}|${h}|${s}|${seed}`, () => {
-  const pos: number[] = [], nor: number[] = [], col: number[] = [], idx: number[] = [];
-  const nx = Math.round(w / s), ny = Math.round(h / s);
-  const c = new THREE.Color();
-  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
-    const b = new THREE.BoxGeometry(s - 0.007, s - 0.007, 0.014).translate((i - nx / 2 + 0.5) * s, (j - ny / 2 + 0.5) * s, 0.007);
-    const n0 = pos.length / 3;
-    pos.push(...Array.from(b.attributes.position.array));
-    nor.push(...Array.from(b.attributes.normal.array));
-    c.set(tone[0]).lerp(new THREE.Color(tone[1]), random(`${seed}${i}|${j}`));
-    for (let k = 0; k < b.attributes.position.count; k++) col.push(c.r, c.g, c.b);
-    idx.push(...Array.from((b.index as THREE.BufferAttribute).array).map((x) => x + n0));
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
-  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-  g.setIndex(idx);
-  return g;
-});
-const Tiles: React.FC<{ at: V3; w: number; h: number; s?: number; floor?: boolean; tone?: [string, string]; grout?: string; seed?: string }> = ({ at, w, h, s = 0.2, floor, tone = ["#D6EADF", "#C4DDD0"], grout = "#F4FAF6", seed = "w" }) => (
-  <group position={at} rotation={floor ? [-Math.PI / 2, 0, 0] : [0, 0, 0]}>
-    <mesh geometry={tileGeo(w, h, s, `${seed}${tone[0]}`, tone)} material={keep("tilemat", () => new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.32, clearcoat: 0.35, clearcoatRoughness: 0.2, envMapIntensity: 0.6 }))} receiveShadow />
-    <mesh position={[0, 0, 0.001]} material={clay(grout, { rough: 0.9 })} receiveShadow><planeGeometry args={[w, h]} /></mesh>
-  </group>
-);
 const Washroom: React.FC = () => (
   <>
     <Tiles at={[0, 2.0, -0.36]} w={5.2} h={4} />
@@ -491,7 +176,7 @@ const Station: React.FC<{ t: number; look?: ToyLook; temp: number; wet: number; 
         return (
           <React.Fragment key={i}>
             <Cuff at={add(w.e, w.d, -0.006)} dir={w.d} color={look.sleeve ?? look.top ?? INKY.teal} />
-            <Hand at={w.c} q={aim([1, 0.04, i ? 0.1 : -0.1], up)} th={i ? -1 : 1} temp={Math.min(0.85, temp)} wet={wet} />
+            <Hand at={w.c} q={aimHand([1, 0.04, i ? 0.1 : -0.1], up)} th={i ? -1 : 1} temp={Math.min(0.85, temp)} wet={wet} />
           </React.Fragment>
         );
       })}
@@ -512,68 +197,11 @@ const Station: React.FC<{ t: number; look?: ToyLook; temp: number; wet: number; 
   );
 };
 
-// a straight thermometer with a linear scale: lo..hi over h metres, standing on `at` (its bulb below the scale)
-const Gauge: React.FC<{ at: V3; lo: number; hi: number; v: number; h: number; step?: number; color?: string; s?: number }> = ({ at, lo, hi, v, h, step = 1, color = HEAT, s = 1 }) => {
-  const y = (x: number) => 0.13 * s + ((x - lo) / (hi - lo)) * h;
-  const n = Math.round((hi - lo) / step);
-  return (
-    <group position={at}>
-      <RBox at={[0.01 * s, (y(hi) + 0.02) / 2, -0.045 * s]} size={[0.27 * s, y(hi) + 0.17 * s, 0.03 * s]} r={0.014 * s} mat={clay(INKY.dark, { rough: 0.5 })} />
-      <RBox at={[0.01 * s, (y(hi) + 0.02) / 2, -0.03 * s]} size={[0.24 * s, y(hi) + 0.14 * s, 0.03 * s]} r={0.014 * s} mat={clay("#FFFFFF", { rough: 0.5 })} />
-      <Seg a={[-0.03 * s, 0.05 * s, 0]} b={[-0.03 * s, y(hi) + 0.01 * s, 0]} r={0.03 * s} mat={clay("#D9E2E8", { rough: 0.3 })} />
-      <Ball at={[-0.03 * s, 0.035 * s, 0.004 * s]} r={0.05 * s} mat={gloss(color)} />
-      <Seg a={[-0.03 * s, 0.04 * s, 0.004 * s]} b={[-0.03 * s, Math.max(0.06 * s, y(v) - 0.02 * s), 0.004 * s]} r={0.031 * s} mat={gloss(color, { emissive: color, glow: 0.3 })} />
-      <Inst geo={keep("tick", () => new THREE.BoxGeometry(1, 1, 1))} mat={clay(INKY.dark)} ms={Array.from({ length: n + 1 }, (_, i) => {
-        const big = i % 5 === 0;
-        return new THREE.Matrix4().compose(new THREE.Vector3((big ? 0.04 : 0.032) * s, y(lo + i * step), -0.012 * s), new THREE.Quaternion(), new THREE.Vector3((big ? 0.055 : 0.034) * s, 0.006 * s, 0.006 * s));
-      })} />
-    </group>
-  );
-};
-const gaugeY = (at: V3, lo: number, hi: number, h: number, v: number, s = 1) => at[1] + 0.13 * s + ((v - lo) / (hi - lo)) * h;
-
 const Chair: React.FC<{ at: V3; yaw?: number; color?: string }> = ({ at, yaw = 0, color = "#8E9BB0" }) => (
   <group position={at} rotation={[0, yaw, 0]}>
     <RBox at={[0, 0.42, 0.02]} size={[0.46, 0.05, 0.44]} r={0.022} mat={clay(color, { rough: 0.6 })} />
     <RBox at={[0, 0.76, -0.2]} size={[0.44, 0.36, 0.045]} r={0.022} mat={clay(color, { rough: 0.6 })} />
     {[-0.19, 0.19].map((x) => <React.Fragment key={x}><Seg a={[x, 0.02, 0.2]} b={[x, 0.41, 0.2]} r={0.014} mat={metal()} /><Seg a={[x, 0.02, -0.18]} b={[x, 0.7, -0.2]} r={0.014} mat={metal()} /></React.Fragment>)}
-  </group>
-);
-// a standing fan that blows along +x; hub at y h
-const Fan: React.FC<{ at: V3; h?: number; t: number; s?: number; yaw?: number; color?: string }> = ({ at, h = 0.95, t, s = 1, yaw = Math.PI / 2, color = "#F4EFE6" }) => (
-  <group position={at} rotation={[0, yaw, 0]}>
-    <Lathe at={[0, 0, -0.06]} name="fanbase" pts={[[0, 0.05], [0.05, 0.05], [0.13, 0.035], [0.19, 0.012], [0.19, 0], [0, 0]]} mat={gloss(color)} />
-    <Seg a={[0, 0.03, -0.06]} b={[0, h, -0.06]} r={0.018} mat={metal("#C2C8D0")} />
-    <group position={[0, h, 0]} scale={s}>
-      <Seg a={[0, 0, -0.14]} b={[0, 0, -0.03]} r={0.06} mat={gloss(color)} />
-      <group rotation={[0, 0, t * 17]}>
-        {[0, 1, 2, 3].map((i) => <group key={i} rotation={[0, 0, (i * Math.PI) / 2]}><Ball at={[0.02, 0.115, 0.03]} r={[0.062, 0.1, 0.008]} rot={[0, 0.45, 0.25]} mat={clay("#7FBFB4", { rough: 0.35, coat: 0.4 })} /></group>)}
-        <Ball at={[0, 0, 0.04]} r={[0.04, 0.04, 0.03]} mat={gloss("#7FBFB4")} />
-      </group>
-      {[[0.255, 0.012, 0.0], [0.24, 0.006, 0.07], [0.16, 0.005, 0.082], [0.08, 0.005, 0.086]].map(([R, r, z], i) => <mesh key={i} position={[0, 0, z]} material={metal("#D5DAE0", { rough: 0.25 })} castShadow><torusGeometry args={[R, r, 10, 56]} /></mesh>)}
-      <Inst geo={keep("wire", () => new THREE.CylinderGeometry(0.0032, 0.0032, 1, 8))} mat={metal("#D5DAE0", { rough: 0.25 })} ms={Array.from({ length: 24 }, (_, i) => {
-        const a = (i / 24) * Math.PI * 2;
-        const p = (r: number, z: number) => new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, z);
-        const A = p(0.04, 0.086), B = p(0.24, 0.07);
-        return new THREE.Matrix4().compose(A.clone().add(B).multiplyScalar(0.5), new THREE.Quaternion().setFromUnitVectors(YUP, B.clone().sub(A).normalize()), new THREE.Vector3(1, A.distanceTo(B), 1));
-      })} />
-    </group>
-  </group>
-);
-const Glasses: React.FC = () => <>{[-1, 1].map((s) => <mesh key={s} position={[s * 0.075, 0.02, 0.193]} rotation={[0, s * 0.3, 0]} material={gloss("#2B2530")}><torusGeometry args={[0.046, 0.007, 10, 32]} /></mesh>)}<Seg a={[-0.03, 0.025, 0.204]} b={[0.03, 0.025, 0.204]} r={0.006} mat={gloss("#2B2530")} /></>;
-const CoatSkirt: React.FC<{ color?: string }> = ({ color = "#FFFFFF" }) => (
-  <>
-    <Lathe at={[0, 0.46, 0]} name="hd-coat" pts={[[0.2, 0], [0.205, 0.02], [0.19, 0.2], [0.17, 0.42], [0.15, 0.43]]} mat={clay(color, { rough: 0.7, side: THREE.DoubleSide })} />
-    <Seg a={[0.02, 0.49, 0.2]} b={[0.015, 0.86, 0.17]} r={0.006} mat={clay("#C9CED6")} shadow={false} />
-  </>
-);
-const CoatFront: React.FC<{ shirt: string }> = ({ shirt }) => <><RBox at={[0, 0.33, 0.118]} size={[0.1, 0.17, 0.03]} r={0.012} mat={clay(shirt)} />{[0.18, 0.1, 0.02].map((y) => <Ball key={y} at={[0.03, y, 0.135]} r={0.011} mat={clay("#9AA3AE")} shadow={false} />)}</>;
-const SprayBottle: React.FC<{ at: V3; rot?: V3 }> = ({ at, rot }) => (
-  <group position={at} rotation={rot}>
-    <Lathe at={[0, -0.15, 0]} name="spray" pts={[[0, 0], [0.036, 0.002], [0.042, 0.015], [0.042, 0.09], [0.034, 0.118], [0.016, 0.135], [0.015, 0.15], [0, 0.15]]} mat={clay("#8FD3F7", { opacity: 0.8, rough: 0.08, coat: 1, env: 1.3 })} />
-    <RBox at={[0.012, 0.018, 0]} size={[0.075, 0.036, 0.032]} r={0.012} mat={gloss("#FFFFFF")} />
-    <Seg a={[0.05, 0.02, 0]} b={[0.066, 0.02, 0]} r={0.009} mat={gloss("#D8DEE5")} />
-    <Seg a={[0.032, 0.004, 0]} b={[0.026, -0.038, 0]} r={0.0065} mat={gloss("#D8DEE5")} />
   </group>
 );
 
@@ -686,7 +314,7 @@ const PairOfHands: React.FC<{ y?: number; temp: number; wet: number; turn?: numb
         <React.Fragment key={i}>
           <Seg a={add(c, d, -0.036)} b={[far[0], far[1] - 0.05, far[2]]} r={0.046} r2={0.06} mat={clay(INKY.teal, { rough: 0.8 })} />
           <Cuff at={add(c, d, -0.042)} dir={d} color={INKY.teal} />
-          <Hand at={c} q={aim([1, 0.02, -s * 0.06], [0, -Math.cos(turn), s * Math.sin(turn)])} th={i ? -1 : 1} temp={temp} wet={wet} />
+          <Hand at={c} q={aimHand([1, 0.02, -s * 0.06], [0, -Math.cos(turn), s * Math.sin(turn)])} th={i ? -1 : 1} temp={temp} wet={wet} />
         </React.Fragment>
       );
     })}
@@ -829,7 +457,6 @@ const NINE: ToyLook[] = [
   { top: "#E4738F", style: "bun", hair: "#2C2430" }, { top: "#6C7A9C", style: "short", hair: "#4A3428" }, { top: "#7FB069", style: "bob", hair: "#B98A4E" },
   { top: "#C9A2D8", style: "short", hair: "#6B3A2E" }, { top: "#4F8F86", style: "bun", hair: "#8A5A35" }, { top: "#B8566B", style: "short", hair: "#2C2430" },
 ].map((l) => ({ ...l, logo: false } as ToyLook));
-const seated = (extra: ToyPose = {}): ToyPose => ({ hip: -0.335, feet: [{ p: [-0.1, 0, 0.4] }, { p: [0.1, 0, 0.4] }], arms: [{ to: [-0.12, 0.62, 0.3], pole: [-1, -0.4, -0.3] }, { to: [0.12, 0.62, 0.3], pole: [1, -0.4, -0.3] }], ...extra });
 const Chamber: React.FC<{ zb?: number }> = ({ zb = -2.1 }) => (
   <>
     {[-2, -1, 0, 1, 2].map((i) => <RBox key={i} at={[i * 1.24, 2.2, zb]} size={[1.215, 4.4, 0.08]} r={0.02} mat={clay(i % 2 ? "#EFE9E1" : "#F4EFE8", { rough: 0.6, coat: 0.15 })} />)}
@@ -906,7 +533,7 @@ const ArmTest: React.FC<P> = ({ t, T }) => {
         </Toy>
         <Forearm a={W.m} b={W.e} heat={(z) => temp * smooth(z * 2.2 + 0.1)} />
         {wet > 0.02 ? <Seg a={add(W.m, W.d, 0.03)} b={W.e} r={0.0615} r2={0.0515} mat={film(0.95 * wet)} shadow={false} /> : null}
-        <Hand at={W.c} q={aim(add(W.d, [0, -0.05, 0]), [0, 1, 0])} pose="flat" temp={temp} wet={wet} />
+        <Hand at={W.c} q={aimHand(add(W.d, [0, -0.05, 0]), [0, 1, 0])} pose="flat" temp={temp} wet={wet} />
         {/* the rest, the sensor and its wire */}
         <RBox at={[-0.12, 0.735, 0.1]} size={[0.62, 0.05, 0.3]} r={0.024} mat={clay("#A9B4C6", { rough: 0.8 })} />
         <Seg a={[-0.1, 0.02, 0.1]} b={[-0.1, 0.72, 0.1]} r={0.022} mat={metal()} />
@@ -982,7 +609,7 @@ const Drops: React.FC<P> = ({ t, T }) => {
         <Washroom />
         <Seg a={add(H, d, -0.036)} b={[-0.55, 0.97, 0.12]} r={0.046} r2={0.06} mat={clay(INKY.teal, { rough: 0.8 })} />
         <Cuff at={add(H, d, -0.042)} dir={d} color={INKY.teal} />
-        <Hand at={H} q={aim(d, [0, -1, 0.12])} pose="flat" temp={temp} wet={wet} />
+        <Hand at={H} q={aimHand(d, [0, -1, 0.12])} pose="flat" temp={temp} wet={wet} />
         <Air t={t} n={16} seed="dl" speed={1.0} du={0.5} w={0.0075} a={0.42} path={(i, u) => { const x = rnd(`dx${i}`, 0.0, 0.12); return [lerp(0.03 + 0.5 * x, x, u), lerp(1.36, 1.07, u), 0.1 + rnd(`dz${i}`, -0.04, 0.04)]; }} />
         <Spoon at={SS} rot={[0, -Math.PI / 2 + 0.35, 0]} fill={fill} />
         {fill > 0.06 ? <Soft pts={vapour(t, 14, "dv", add(SS, [0, 0.006, 0]), [0.036, 0.002, 0.024], 0.07, 0.011, 0.9, 0.9)} color="#7CC3F7" /> : null}
@@ -1023,15 +650,6 @@ const Trials: React.FC<P> = ({ t, T }) => {
     </>
   );
 };
-
-// ---------------------------------------------------------------- the treatment room
-const Stetho: React.FC = () => (
-  <>
-    <Tube name="stetho" r={0.011} mat={clay("#3B3642", { rough: 0.4 })} pts={[[-0.075, 0.49, 0.02], [-0.085, 0.42, 0.115], [-0.045, 0.3, 0.15], [0, 0.26, 0.153], [0.045, 0.3, 0.15], [0.085, 0.42, 0.115], [0.075, 0.49, 0.02]]} />
-    <Seg a={[0, 0.26, 0.153]} b={[0, 0.17, 0.15]} r={0.01} mat={clay("#3B3642", { rough: 0.4 })} />
-    <Ball at={[0, 0.155, 0.155]} r={[0.028, 0.028, 0.012]} mat={metal("#D5DAE0", { rough: 0.2 })} />
-  </>
-);
 const BED_Y = 0.74;
 const Ward: React.FC<P> = ({ t, T }) => {
   const mist = ramp(t, T.mist - 0.2, 0.5);
@@ -1075,7 +693,7 @@ const Ward: React.FC<P> = ({ t, T }) => {
         {/* patient, awake; a light sheet over hips and legs */}
         <group position={[0.88, BED_Y + 0.115 + breath, 0]} quaternion={lie}>
           <Toy look={{ top: "#A9D3C0", legs: "#A9D3C0", shoes: "#FFFFFF", skin, hair: "#5A3A28", style: "short", logo: false }} pose={ill}>
-            {thumbs > 0.02 ? <Hand at={arr(illArm.end.clone().add(illArm.end.clone().sub(illArm.mid).normalize().multiplyScalar(0.035)))} q={aim([-1, 0.1, 0.1], [0, 1, 0])} th={1} pose="thumb" /> : null}
+            {thumbs > 0.02 ? <Hand at={arr(illArm.end.clone().add(illArm.end.clone().sub(illArm.mid).normalize().multiplyScalar(0.035)))} q={aimHand([-1, 0.1, 0.1], [0, 1, 0])} th={1} pose="thumb" /> : null}
           </Toy>
           <Seg a={[0, 0.86, 0.03]} b={[0, 0.3, 0.03]} r={0.19} r2={0.15} mat={clay("#FFFFFF", { rough: 0.9 })} />
         </group>
@@ -1092,7 +710,7 @@ const Ward: React.FC<P> = ({ t, T }) => {
         <Seg a={[1.13, 0.02, -0.4]} b={[1.13, 1.0, -0.4]} r={0.02} mat={pipe} />
         <Toy at={[lerp(0.62, 0.98, ramp(t, T.there - 0.35, 0.8)), 0, lerp(0.62, 0.5, ramp(t, T.there - 0.35, 0.8))]} yaw={t < T.there - 0.3 ? 0 : -0.75 * ramp(t, T.there - 0.35, 0.8)} look={{ top: "#FFFFFF", hair: "#2C2430", style: "short", legs: "#5FA38F", logo: false }} pose={{ arms: [{ swing: 0.05, bend: 0.35 }, t < T.there - 0.2 ? { to: [0.2, 1.36 + 0.03 * Math.sin(t * 6), 0.33], pole: [1, -0.8, 0] } : { to: [0.1, 1.05, 0.28], pole: [1, -0.6, 0] }], head: { pitch: 0.08 * Math.max(0, Math.sin((t - T.docs) * 8)) * during(t, T.docs - 0.2, T.there) + 0.1 * ramp(t, T.there, 0.5), yaw: -0.25 * ramp(t, T.there, 0.5) }, face: { smile: 0.9, eyes: 1, brow: 0.3 } }} onTorso={<><CoatFront shirt="#7FBFB4" /><Stetho /></>}>
           <CoatSkirt />
-          {t < T.there - 0.2 ? <Hand at={[0.2, 1.4 + 0.03 * Math.sin(t * 6), 0.35]} q={aim([0, 0.35, 1], [1, 0.1, 0])} th={-1} pose="thumb" /> : null}
+          {t < T.there - 0.2 ? <Hand at={[0.2, 1.4 + 0.03 * Math.sin(t * 6), 0.35]} q={aimHand([0, 0.35, 1], [1, 0.1, 0])} th={-1} pose="thumb" /> : null}
         </Toy>
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.there - 0.05)} size={46}>վերակազմություն</Tag>
@@ -1106,19 +724,6 @@ function stretchedY(a: V3, b: V3) {
   const L = d.length();
   return new THREE.Matrix4().compose(v3(a).add(v3(b)).multiplyScalar(0.5), new THREE.Quaternion().setFromUnitVectors(YUP, d.divideScalar(L)), new THREE.Vector3(1, L, 1));
 }
-
-// ---------------------------------------------------------------- at home
-const HairDryer: React.FC<{ at: V3; q: THREE.Quaternion; k: number }> = ({ at, q, k }) => (
-  <group position={at} quaternion={q}>
-    {/* blows along +z; the grip goes down */}
-    <Seg a={[0, 0, -0.045]} b={[0, 0, 0.03]} r={0.048} mat={gloss("#8A6FC2")} />
-    <mesh position={[0, 0, 0.1]} rotation={[Math.PI / 2, 0, 0]} material={gloss("#8A6FC2")} castShadow><cylinderGeometry args={[0.032, 0.045, 0.12, 36]} /></mesh>
-    <mesh position={[0, 0, 0.162]} material={clay(INKY.dark)} castShadow><torusGeometry args={[0.031, 0.006, 10, 32]} /></mesh>
-    <mesh position={[0, 0, 0.158]} material={clay("#4A2B1C", { emissive: HEAT, glow: 0.8 * k })}><circleGeometry args={[0.029, 28]} /></mesh>
-    <Seg a={[0, -0.03, -0.012]} b={[0, -0.16, -0.035]} r={0.02} mat={gloss("#6E55A3")} />
-    <RBox at={[0, -0.065, 0.008]} size={[0.014, 0.03, 0.01]} r={0.004} mat={clay("#FFFFFF")} />
-  </group>
-);
 const HS: V3 = [0.02, 0, -0.25];
 const Home: React.FC<P> = ({ t, T }) => {
   const dip = during(t, T.home.start + 0.15, T.arm - 0.1, 0.3);
@@ -1149,7 +754,7 @@ const Home: React.FC<P> = ({ t, T }) => {
   };
   const mid = arr(v3(A.m).lerp(v3(A.e), zc));
   const aimAt = v3(mid).sub(v3(W[0].c)).normalize();
-  const hq = aim(arr(aimAt), [0, 1, 0]);
+  const hq = aimHand(arr(aimAt), [0, 1, 0]);
   const hd: V3 = add(W[0].c, arr(new THREE.Vector3(0, 0.1, 0.02).applyQuaternion(hq)));
   const outlet = add(hd, arr(aimAt), 0.165);
   const view = shotAt(t, [
@@ -1182,8 +787,8 @@ const Home: React.FC<P> = ({ t, T }) => {
         </Toy>
         <Forearm a={A.m} b={A.e} heat={heat} />
         {spot > 0.03 ? <Patch a={A.m} b={A.e} z={zc} phi={ph} len={0.034 * Math.sqrt(spot)} wid={0.026 * Math.sqrt(spot)} /> : null}
-        <Hand at={A.c} q={aim(add(A.d, [0, -0.06, 0]), [0, 1, 0])} th={-1} pose="flat" />
-        <Hand at={W[0].c} q={hold > 0.35 ? aim([0.5, 0.1, 1], [-1, 0.2, 0.3]) : aim([0.5 * rub, -0.75, 0.75], [0, 0.75, 0.75])} th={1} pose={hold > 0.35 ? "fist" : "point"} />
+        <Hand at={A.c} q={aimHand(add(A.d, [0, -0.06, 0]), [0, 1, 0])} th={-1} pose="flat" />
+        <Hand at={W[0].c} q={hold > 0.35 ? aimHand([0.5, 0.1, 1], [-1, 0.2, 0.3]) : aimHand([0.5 * rub, -0.75, 0.75], [0, 0.75, 0.75])} th={1} pose={hold > 0.35 ? "fist" : "point"} />
         {hold > 0.35 ? <HairDryer at={hd} q={hq} k={Math.round(k * 10) / 10} /> : null}
         {k > 0.02 ? <Air t={t} n={20} seed="hdr" k={k} speed={1.0} du={0.45} w={0.0095} a={0.6} path={(i, u) => {
           const a = random(`ha${i}`) * 6.28, q = 0.024 * Math.sqrt(random(`hq${i}`)) * (1 + 3.4 * u);
@@ -1234,7 +839,7 @@ const Shake: React.FC<P> = ({ t, T }) => {
         {W.map((w, i) => (
           <React.Fragment key={i}>
             <Cuff at={add(w.e, w.d, -0.006)} dir={w.d} color={INKY.teal} />
-            <Hand at={w.c} q={aim([i ? -0.08 : 0.08, -0.62 + (i ? -1 : 1) * 0.35 * Math.cos(ph) * on, 1], [0, 1, 0.5])} th={i ? -1 : 1} pose="flat" temp={-0.25 * wet} wet={wet} />
+            <Hand at={w.c} q={aimHand([i ? -0.08 : 0.08, -0.62 + (i ? -1 : 1) * 0.35 * Math.cos(ph) * on, 1], [0, 1, 0.5])} th={i ? -1 : 1} pose="flat" temp={-0.25 * wet} wet={wet} />
           </React.Fragment>
         ))}
         <Lathe at={[0.05, 0.6, 0.1]} name="basin2" pts={[[0, 0.012], [0.1, 0.014], [0.24, 0.05], [0.32, 0.14], [0.335, 0.215], [0.345, 0.22], [0.355, 0.215], [0.34, 0.13], [0.25, 0.02], [0.12, 0], [0, 0]]} scale={[1, 1, 0.8]} mat={gloss("#FFFFFF", { side: THREE.DoubleSide })} />
@@ -1268,7 +873,7 @@ const Finish: React.FC<P> = ({ t, T }) => {
           return (
             <React.Fragment key={i}>
               <Cuff at={add(w.e, w.d, -0.006)} dir={w.d} color={INKY.teal} />
-              {i === 0 ? <Hand at={w.c} q={aim(f([0.55, 0.12, 0.8]), f([-0.82, 0, 0.55]))} th={1} pose="thumb" temp={0.5} /> : <Hand at={w.c} q={aim(f([0.15, 0.85, 0.5]), f([0, 0.5, -0.85]))} th={-1} pose="flat" temp={0.5} />}
+              {i === 0 ? <Hand at={w.c} q={aimHand(f([0.55, 0.12, 0.8]), f([-0.82, 0, 0.55]))} th={1} pose="thumb" temp={0.5} /> : <Hand at={w.c} q={aimHand(f([0.15, 0.85, 0.5]), f([0, 0.5, -0.85]))} th={-1} pose="flat" temp={0.5} />}
             </React.Fragment>
           );
         })}

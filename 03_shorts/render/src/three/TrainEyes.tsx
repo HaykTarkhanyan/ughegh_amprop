@@ -13,28 +13,31 @@
 // right, so the glide goes left and the snap right. Seen from inside, over a shoulder (camera at -z), +x is on the left: the landscape runs to
 // the right there, as it really does. Rails and foreground of the outside view run to -x too.
 // Colours: orange = where an eye looks (sight line, ring, dot, jump arrow, and the babies who responded). Nothing else is orange.
-import React, { useMemo } from "react";
+import React from "react";
 import * as THREE from "three";
 import { random } from "remotion";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { useT } from "../series/kit";
 import type { Cue } from "../series/sfx";
 import { FONT, lerp } from "../theme";
 import { clamp01 } from "./kit3";
 import type { V3 } from "./kit3";
-import { Arrow3, Ball, BrainToy, INKY, Lathe, RBox, Seg, Studio, Swarm, Tag, Toy, Tube, clay, fade, gloss, joints, metal, screenOf, shotAt } from "./studio";
-import type { Face, ToyLook, ToyPose, View } from "./studio";
+import { Arrow3, Ball, BrainToy, INKY, Lathe, RBox, Seg, Studio, Swarm, Tag, Toy, Tube, clay, fade, gloss, metal, screenOf, shotAt } from "./studio";
+import type { Face, ToyLook, ToyPose } from "./studio";
 import { Title, during, pop, ramp } from "./StudioShort";
 import type { StudioDef } from "./StudioShort";
 import type { Timeline } from "./SourceCard";
 import RAW from "../data/train_eyes.json";
+import { GAZE, BLUE, once, v3, Beam, EyePerson, headOf, eyeAt, aimEyes, Ring } from "./parts/eyes";
+import { Many, merge, blob, rr, plate, Plate, crown, trunk, GREENS, row, mount, mountMat, sky, GY, Land, Carriage, Glass, Steam, Loco } from "./parts/rail";
+import type { R4 } from "./parts/rail";
+import { babyAt, BABY, Cot } from "./parts/baby";
 
-const GAZE = "#FF9A1F";
+
+
 const SKY = "#D9EEF6";
 const HERO: ToyLook = { top: INKY.teal, hair: "#4A3428" };
 const FRIEND: ToyLook = { top: "#EC5A92", hair: "#8A3B2A", style: "bob", skin: "#FAD8BA", legs: "#5B4A78", logo: false };
-const BLUE = "#2F8FD6";
 const BROWN = "#8A5A2B";
 
 const times = (S: Timeline) => ({
@@ -49,12 +52,7 @@ const times = (S: Timeline) => ({
 });
 type Tm = ReturnType<typeof times>;
 type Shot3 = React.FC<{ t: number; T: Tm }>;
-
-// ================================================================ small tools
-const store = new Map<string, unknown>();
-const once = <A,>(k: string, make: () => A): A => { if (!store.has(k)) store.set(k, make()); return store.get(k) as A; };
 const ease = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
-const v3 = (p: THREE.Vector3): V3 => [p.x, p.y, p.z];
 
 // the saw-tooth of the eye: +1 (toward +x) gliding evenly to -1, then a quick snap back. u = seconds since a snap ended
 const saw = (u: number, per: number, jump: number) => {
@@ -62,289 +60,11 @@ const saw = (u: number, per: number, jump: number) => {
   const g = per - jump;
   return k < g ? 1 - (2 * k) / g : -1 + 2 * ease((k - g) / jump);
 };
-
-// many equal things in one draw, each with its place, size, turn and tint
-type Inst = { p: V3; s?: number | V3; ry?: number; c?: string };
-const Many: React.FC<{ geo: THREE.BufferGeometry; mat: THREE.Material; items: Inst[]; max: number; shadow?: boolean }> = ({ geo, mat, items, max, shadow = true }) => {
-  const mesh = useMemo(() => {
-    const m = new THREE.InstancedMesh(geo, mat, max);
-    m.frustumCulled = false;
-    m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(max * 3).fill(1), 3);
-    return m;
-  }, [geo, mat, max]);
-  const M = new THREE.Matrix4();
-  const Q = new THREE.Quaternion();
-  for (let i = 0; i < max; i++) {
-    const q = items[i];
-    const s = q ? q.s ?? 1 : 0;
-    Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), q?.ry ?? 0);
-    M.compose(new THREE.Vector3(...(q ? q.p : ([0, 0, 0] as V3))), Q, typeof s === "number" ? new THREE.Vector3(s, s, s) : new THREE.Vector3(...s));
-    mesh.setMatrixAt(i, M);
-    if (q?.c) mesh.setColorAt(i, once(`col${q.c}`, () => new THREE.Color(q.c)));
-  }
-  mesh.instanceMatrix.needsUpdate = true;
-  if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
-  mesh.castShadow = shadow;
-  mesh.receiveShadow = true;
-  return <primitive object={mesh} />;
-};
-const merge = (gs: THREE.BufferGeometry[]) => mergeGeometries(gs.map((g) => (g.index ? g.toNonIndexed() : g))) as THREE.BufferGeometry;
-const blob = (x: number, y: number, z: number, rx: number, ry = rx, rz = rx) => new THREE.SphereGeometry(1, 16, 12).scale(rx, ry, rz).translate(x, y, z);
-
-// a rounded rectangle with rounded holes, pushed out along z (walls with windows, frames)
-type R4 = [number, number, number, number, number];
-const rr = (q: THREE.Path, [x0, y0, x1, y1, r]: R4) => {
-  q.moveTo(x0 + r, y0); q.lineTo(x1 - r, y0); q.absarc(x1 - r, y0 + r, r, -Math.PI / 2, 0, false); q.lineTo(x1, y1 - r); q.absarc(x1 - r, y1 - r, r, 0, Math.PI / 2, false);
-  q.lineTo(x0 + r, y1); q.absarc(x0 + r, y1 - r, r, Math.PI / 2, Math.PI, false); q.lineTo(x0, y0 + r); q.absarc(x0 + r, y0 + r, r, Math.PI, Math.PI * 1.5, false);
-};
-const plate = (key: string, outer: R4, holes: R4[], depth: number, bevel = 0.012) =>
-  once(`plate|${key}`, () => {
-    const s = new THREE.Shape();
-    rr(s, outer);
-    for (const h of holes) { const p = new THREE.Path(); rr(p, h); s.holes.push(p); }
-    return new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: bevel > 0, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 3, curveSegments: 14 }).translate(0, 0, -depth / 2);
-  });
-const Plate: React.FC<{ geo: THREE.BufferGeometry; mat: THREE.Material; at?: V3; rot?: V3 }> = ({ geo, mat, at = [0, 0, 0], rot }) => <mesh geometry={geo} material={mat} position={at} rotation={rot} castShadow receiveShadow />;
-
-// a thin straight rod in one unit geometry (a sight line)
-const Beam: React.FC<{ a: V3; b: V3; r?: number; k?: number; color?: string }> = ({ a, b, r = 0.008, k = 1, color = GAZE }) => {
-  const A = new THREE.Vector3(...a), D = new THREE.Vector3(...b).sub(A);
-  const L = D.length() * clamp01(k);
-  if (L < 0.005) return null;
-  D.normalize();
-  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), D);
-  return <mesh position={A.addScaledVector(D, L / 2)} quaternion={q} scale={[r, L, r]} geometry={once("beam", () => new THREE.CylinderGeometry(1, 1, 1, 16))} material={clay(color, { emissive: color, glow: 0.55, rough: 0.4 })} />;
-};
-
-// ================================================================ real eyes on the kit's heads (head radius 0.2; goes into Toy onHead)
-const EYE = { x: 0.08, y: 0.03, z: 0.142, r: 0.062 };
-const cap = (r: number, th: number) => once(`cap|${r}|${th}`, () => new THREE.SphereGeometry(r, 40, 18, 0, Math.PI * 2, 0, th).rotateX(Math.PI / 2)); // its pole on +z
-type EyesP = { yaw?: number; pitch?: number; open?: number; iris?: string; skin?: string; ghosts?: number[]; arrow?: number; lash?: boolean };
-const Eyes: React.FC<EyesP> = ({ yaw = 0, pitch = 0, open = 1, iris = BLUE, skin = "#F7CBA6", ghosts = [], arrow = 0, lash = true }) => {
-  const { r } = EYE;
-  const up = -lerp(-0.72, 0.76, clamp01(open));
-  const white = gloss("#FFFFFF", { rough: 0.18, coat: 1, env: 0.7 });
-  const lid = clay(skin, { rough: 0.55 });
-  return (
-    <group>
-      {[-1, 1].map((s) => (
-        <group key={s} position={[s * EYE.x, EYE.y, EYE.z]}>
-          <Ball at={[0, 0, 0]} r={r} mat={white} />
-          {ghosts.map((g, i) => (
-            <group key={i} rotation={[-pitch, g, 0, "YXZ"]}>
-              <mesh geometry={cap(r * 1.006, 0.5)} material={fade(iris, 0.3)} />
-              <mesh geometry={cap(r * 1.012, 0.25)} material={fade("#17141C", 0.3)} />
-            </group>
-          ))}
-          <group rotation={[-pitch, yaw, 0, "YXZ"]}>
-            <mesh geometry={cap(r * 1.012, 0.52)} material={gloss("#1B2A44", { rough: 0.15, coat: 1 })} />
-            <mesh geometry={cap(r * 1.02, 0.465)} material={gloss(iris, { rough: 0.15, coat: 1, emissive: iris, glow: 0.12 })} />
-            <mesh geometry={cap(r * 1.028, 0.255)} material={gloss("#14111A", { rough: 0.08, coat: 1 })} />
-            <Ball at={[0.017, 0.021, r * 0.985]} r={0.0088} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.9 })} shadow={false} />
-          </group>
-          {/* lids: half shells of skin; the upper one comes down to close */}
-          <group rotation={[up, 0, 0]}>
-            <mesh geometry={once("lidU", () => new THREE.SphereGeometry(EYE.r * 1.09, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2))} material={lid} castShadow />
-            {lash ? <mesh rotation={[Math.PI / 2, 0, 0]} geometry={once("lash", () => new THREE.TorusGeometry(EYE.r * 1.088, 0.0034, 10, 60, 2.3).rotateZ((Math.PI - 2.3) / 2))} material={gloss("#2B2530")} /> : null}
-          </group>
-          <group rotation={[0.86, 0, 0]}><mesh geometry={once("lidL", () => new THREE.SphereGeometry(EYE.r * 1.08, 40, 20, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2))} material={lid} /></group>
-        </group>
-      ))}
-      {arrow > 0.02 ? <Arrow3 a={[-0.125, 0.17, 0.25]} d={[0.25, 0, 0]} color={GAZE} k={arrow} r={0.0115} /> : null}
-    </group>
-  );
-};
-// the small ink eyes of the kit are shut and hidden under the hair (elevation 1.25), its brows go above the eyeballs
-const faceFor = (f: Face = {}): Face => {
-  const brow = 1.8 + (f.brow ?? 0) * 0.8;
-  return { ...f, eyes: 0, brow, look: [0, 1.15 / 0.12] };
-};
-const Person: React.FC<{ at?: V3; yaw?: number; scale?: number; look: ToyLook; pose: ToyPose; eyes?: EyesP; children?: React.ReactNode; onTorso?: React.ReactNode; onHead?: React.ReactNode }> = ({ eyes = {}, pose, onHead, look, ...p }) => (
-  <Toy {...p} look={look} pose={{ ...pose, face: faceFor(pose.face) }} onHead={<><Eyes skin={look.skin} {...eyes} />{onHead}</>} />
-);
-// where a person's head is in the world, and what the eyes must do to look at a point
-const headOf = (at: V3, yaw: number, pose: ToyPose, scale = 1) => {
-  const J = joints(pose);
-  const h = pose.head ?? {};
-  return new THREE.Matrix4().makeTranslation(...at).multiply(new THREE.Matrix4().makeRotationY(yaw)).multiply(new THREE.Matrix4().makeScale(scale, scale, scale))
-    .multiply(new THREE.Matrix4().makeTranslation(J.head.x, J.head.y, J.head.z)).multiply(J.M).multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(h.pitch ?? 0, h.yaw ?? 0, h.roll ?? 0, "YXZ")));
-};
-const eyeAt = (m: THREE.Matrix4, s = 0, out = 0.07): V3 => v3(new THREE.Vector3(s * EYE.x, EYE.y, EYE.z + out).applyMatrix4(m));
-const aim = (m: THREE.Matrix4, p: V3) => {
-  const q = new THREE.Vector3(...p).applyMatrix4(m.clone().invert()).sub(new THREE.Vector3(0, EYE.y, EYE.z));
-  return { yaw: Math.max(-0.62, Math.min(0.62, Math.atan2(q.x, q.z))), pitch: Math.max(-0.45, Math.min(0.4, Math.atan2(q.y, Math.hypot(q.x, q.z)))) };
-};
-
-// ================================================================ the landscape: outside is +z, everything runs to -x by `s` metres
-const crown = () => once("crown", () => merge([blob(0, 1.95, 0, 0.78), blob(0.5, 1.62, 0.12, 0.54), blob(-0.52, 1.68, -0.1, 0.56), blob(0.08, 2.5, 0.05, 0.52), blob(-0.12, 1.75, 0.45, 0.5)]));
-const poplar = () => once("poplar", () => merge([blob(0, 2.2, 0, 0.42, 1.55, 0.42), blob(0.16, 1.55, 0.1, 0.36, 0.95, 0.36), blob(-0.15, 1.8, -0.06, 0.36, 1.1, 0.36)]));
-const trunk = () => once("trunk", () => new THREE.CylinderGeometry(0.09, 0.14, 1.5, 12).translate(0, 0.7, 0));
-const GREENS = ["#5FA04A", "#6FB054", "#4F9048", "#83B84E", "#5C9C5A"];
-const row = (key: string, s: number, D: number, half: number, jit = 0) => {
-  const out: { i: number; x: number; r: number }[] = [];
-  for (let i = Math.ceil((s - half) / D); i <= Math.floor((s + half) / D); i++) out.push({ i, r: random(`${key}r${i}`), x: i * D - s + (random(`${key}${i}`) - 0.5) * jit });
-  return out;
-};
-// mountains as one height field with painted snow. Aragats: a broad shield with four tops; Ararat: a great cone and a small one
-const mount = (name: "aragats" | "ararat") =>
-  once(`mt|${name}`, () => {
-    const g = new THREE.PlaneGeometry(120, 44, 220, 60).rotateX(-Math.PI / 2);
-    const p = g.attributes.position as THREE.BufferAttribute;
-    const col = new Float32Array(p.count * 3);
-    const cone = (d: number, w: number, h: number, q: number) => h * Math.pow(Math.max(0, 1 - d / w), q);
-    const low = new THREE.Color("#A9BBCB"), mid = new THREE.Color("#8FA6C0"), snow = new THREE.Color("#FFFFFF");
-    for (let i = 0; i < p.count; i++) {
-      const x = p.getX(i), z = p.getZ(i);
-      const n = Math.sin(x * 1.7 + z * 0.9) * 0.5 + Math.sin(x * 3.9 - z * 2.1) * 0.3 + Math.sin(x * 0.7 + 2) * 0.4;
-      let h: number;
-      if (name === "aragats") {
-        h = 7.6 * Math.exp(-((x / 24) ** 2) - ((z / 11) ** 2));
-        for (const [cx, hh, w] of [[-7.5, 3.4, 5.5], [-1.5, 2.6, 4.4], [3.6, 2.9, 4.6], [9, 2.0, 4.6]]) h = Math.max(h, 7.6 * Math.exp(-((x / 24) ** 2) - ((z / 11) ** 2)) + cone(Math.hypot(x - cx, z * 0.8), w, hh, 1.15));
-      } else h = Math.max(cone(Math.hypot(x + 4, z), 26, 17, 1.55), cone(Math.hypot(x - 23, z), 15, 10, 1.35), 1.4 * Math.exp(-((x / 40) ** 2) - ((z / 12) ** 2)));
-      h += n * 0.32 * clamp01(h / 3);
-      p.setY(i, h);
-      const line = name === "aragats" ? 7.6 : 9.2;
-      const c = low.clone().lerp(mid, clamp01(h / line)).lerp(snow, clamp01((h - line + n * 0.9) * 1.3));
-      col.set([c.r, c.g, c.b], i * 3);
-    }
-    g.setAttribute("color", new THREE.BufferAttribute(col, 3));
-    g.computeVertexNormals();
-    return g;
-  });
-const mountMat = () => once("mountMat", () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, envMapIntensity: 0.4 }));
-const sky = () => once("sky", () => {
-  const g = new THREE.PlaneGeometry(500, 160, 1, 24);
-  const p = g.attributes.position as THREE.BufferAttribute;
-  const col = new Float32Array(p.count * 3);
-  const a = new THREE.Color("#FFF4DF"), b = new THREE.Color("#CBE8F4"), c = new THREE.Color("#9ED3EC");
-  for (let i = 0; i < p.count; i++) { const h = p.getY(i); const q = h < 14 ? a.clone().lerp(b, clamp01(h / 14)) : b.clone().lerp(c, clamp01((h - 14) / 40)); col.set([q.r, q.g, q.b], i * 3); }
-  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
-  return new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, fog: false, toneMapped: false, side: THREE.DoubleSide }));
-});
-const GY = -1; // the ground outside; the carriage floor is y 0
-type LandP = { s: number; peak?: "aragats" | "ararat" | "none"; peakAt?: V3; peakK?: number; smear?: number; front?: number; poles?: boolean; half?: number };
-const Land: React.FC<LandP> = ({ s, peak = "aragats", peakAt = [0, GY - 0.6, 98], peakK = 1, smear = 0, front = 0, poles = true, half = 9 }) => {
-  const white = clay("#FFFFFF", { rough: 0.85, env: 0.4 });
-  const sm = Math.round(clamp01(smear) * 10) / 10;
-  const near = row("n", s, 2.3, half, 0.7);
-  const mid = row("m", s, 3.1, half * 2.4, 1.6);
-  const far = row("f", s, 3.4, half * 4.4, 2.4);
-  const patches = row("p", s, 5.2, half * 4, 2);
-  const solid = sm < 0.99 ? (sm > 0.01 ? fade("#FFFFFF", 1 - sm, { rough: 0.85, env: 0.4 }) : white) : null;
-  return (
-    <group>
-      <primitive object={sky()} position={[0, GY, 126]} />
-      {peak === "none" ? null : <mesh geometry={mount(peak)} material={mountMat()} position={[peakAt[0] - s * 0.012, peakAt[1], peakAt[2]]} scale={peakK} />}
-      <mesh position={[0, GY - 0.05, 60 - front / 2]} material={clay("#BFCB7E", { rough: 1, env: 0.3 })} receiveShadow><boxGeometry args={[300, 0.1, 120 + front]} /></mesh>
-      <Many max={70} geo={once("patch", () => new RoundedBoxGeometry(1, 0.06, 1, 2, 0.028))} mat={white} shadow={false} items={patches.flatMap(({ i, x, r }) => [
-        { p: [x, GY + 0.0, 9.5 + 3 * r] as V3, s: [4.6, 1, 3.2] as V3, c: ["#E2CE79", "#A9C56A", "#CFCB7A", "#93B65F"][((i % 4) + 4) % 4] },
-        { p: [x + 2, GY + 0.0, 21 + 5 * r] as V3, s: [6, 1, 5] as V3, c: ["#A9C56A", "#E8D68A", "#93B65F", "#D8CF80"][((i % 4) + 4) % 4] },
-      ])} />
-      {solid ? (
-        <>
-          <Many max={14} geo={trunk()} mat={sm > 0.01 ? fade("#8A5F3F", 1 - sm) : clay("#8A5F3F", { rough: 0.9 })} items={near.map(({ x, r }) => ({ p: [x, GY, 5 + 0.5 * r] as V3, s: 0.95 + 0.2 * r }))} />
-          <Many max={14} geo={crown()} mat={solid} items={near.map(({ i, x, r }) => ({ p: [x, GY, 5 + 0.5 * r] as V3, s: 0.95 + 0.2 * r, ry: r * 6, c: GREENS[((i % 5) + 5) % 5] }))} />
-        </>
-      ) : null}
-      {sm > 0.01 ? (
-        // the same trees for an eye that stands still: each one drawn out along the way it moves
-        <>
-          <Many max={14} geo={once("smC", () => merge([blob(0, 1.95, 0, 2.3, 0.62, 0.3), blob(0.4, 1.55, 0.1, 2.5, 0.42, 0.3), blob(-0.3, 2.35, 0, 1.9, 0.34, 0.3)]))} mat={fade("#FFFFFF", 0.62 * sm, { rough: 1, env: 0.3 })} shadow={false} items={near.map(({ i, x, r }) => ({ p: [x, GY, 5 + 0.5 * r] as V3, c: GREENS[((i % 5) + 5) % 5] }))} />
-          <Many max={14} geo={once("smT", () => blob(0, 0.75, 0, 2.2, 0.5, 0.2))} mat={fade("#A98563", 0.34 * sm, { rough: 1, env: 0.3 })} shadow={false} items={near.map(({ x, r }) => ({ p: [x, GY, 5 + 0.5 * r] as V3 }))} />
-        </>
-      ) : null}
-      <Many max={24} geo={poplar()} mat={white} items={mid.map(({ i, x, r }) => ({ p: [x, GY, 15 + 2 * r] as V3, s: 0.9 + 0.35 * r, c: GREENS[((i * 3) % 5 + 5) % 5] }))} />
-      <Many max={34} geo={crown()} mat={white} shadow={false} items={far.map(({ i, x, r }) => ({ p: [x, GY, 33 + 5 * r] as V3, s: 1.0 + 0.5 * r, c: ["#7FA878", "#8DB37F", "#739E78"][((i % 3) + 3) % 3] }))} />
-      {poles ? <Many max={6} geo={once("pole", () => merge([new THREE.CylinderGeometry(0.055, 0.07, 4.4, 12).translate(0, 2.2, 0), new THREE.BoxGeometry(0.9, 0.07, 0.07).rotateY(Math.PI / 2).translate(0, 4.0, 0)]))} mat={sm > 0.01 ? fade("#8B7A6B", 1 - 0.8 * sm) : clay("#8B7A6B", { rough: 0.9 })} items={row("w", s, 8.5, half).map(({ x }) => ({ p: [x, GY, 3.4] as V3 }))} /> : null}
-    </group>
-  );
-};
-
-// ================================================================ the carriage: its window wall is z 0, the room is z < 0, the floor y 0
-const WIN: R4 = [-1.25, 0.86, 1.25, 1.72, 0.13];
-const CAR = { half: 5.1, depth: 2.6 };
-const Car: React.FC<{ s?: number; wood?: boolean; outside?: boolean; back?: boolean; seats?: boolean; rack?: boolean }> = ({ s = 0, wood, outside, back, seats = true, rack }) => {
-  const body = wood ? clay("#A9713F", { rough: 0.55, coat: 0.2 }) : clay("#FBEBD2", { rough: 0.5, coat: 0.3 });
-  const band = wood ? clay("#7E4E2A", { rough: 0.55, coat: 0.2 }) : gloss("#C8453F");
-  const cloth = wood ? clay("#7B3342", { rough: 0.95 }) : clay("#44699A", { rough: 0.9 });
-  const dark = clay("#3B3642", { rough: 0.5 });
-  const wins: R4[] = [WIN, [-4.5, 0.86, -1.95, 1.72, 0.13], [1.95, 0.86, 4.5, 1.72, 0.13]];
-  return (
-    <group>
-      <Plate geo={rack ? plate("wallIn", [-CAR.half, -0.12, CAR.half, 4.6, 0.12], wins, 0.08) : plate("wall", [-CAR.half, -0.12, CAR.half, 2.2, 0.12], wins, 0.08)} mat={body} />
-      {rack ? (
-        <group position={[0, 2.02, -0.24]}>
-          {[-0.2, -0.07, 0.06].map((z) => <Seg key={z} a={[-3, 0, z]} b={[3, 0, z]} r={0.013} mat={metal()} />)}
-          {[-1.5, 0, 1.5].map((x) => <Seg key={x} a={[x, 0, -0.2]} b={[x, 0, 0.18]} r={0.013} mat={metal()} />)}
-          <RBox at={[0.62, 0.17, -0.05]} size={[0.72, 0.3, 0.3]} r={0.05} mat={clay("#B5763C", { rough: 0.6, coat: 0.2 })} />
-          {[0.42, 0.82].map((x) => <RBox key={x} at={[x, 0.17, -0.05]} size={[0.05, 0.31, 0.31]} r={0.02} mat={clay("#7E4E2A", { rough: 0.6 })} />)}
-          <Ball at={[-0.75, 0.15, -0.04]} r={[0.32, 0.15, 0.15]} mat={clay("#7C9A5B", { rough: 0.95 })} />
-          <Seg a={[-1.0, 0.24, -0.12]} b={[-0.5, 0.24, -0.12]} r={0.014} mat={clay("#5D7543")} />
-        </group>
-      ) : null}
-      {wins.map((w, i) => <Plate key={i} geo={plate(`frame${i}`, [w[0] - 0.05, w[1] - 0.05, w[2] + 0.05, w[3] + 0.05, 0.17], [[w[0] + 0.012, w[1] + 0.012, w[2] - 0.012, w[3] - 0.012, 0.12]], 0.13, 0.01)} mat={wood ? metal("#C9A04A", { rough: 0.35 }) : dark} />)}
-      {outside ? (
-        <>
-          <RBox at={[0, 0.3, 0.05]} size={[CAR.half * 2 - 0.1, 0.62, 0.05]} r={0.02} mat={band} />
-          <RBox at={[0, 0.69, 0.05]} size={[CAR.half * 2 - 0.1, 0.05, 0.05]} r={0.02} mat={wood ? metal("#C9A04A") : gloss("#FFFFFF")} />
-          {wins.slice(1).map((w, i) => <RBox key={i} at={[(w[0] + w[2]) / 2, 1.29, -0.02]} size={[2.5, 0.84, 0.03]} r={0.012} mat={gloss(wood ? "#F1D9A2" : "#A9D3DF", { env: 1.2 })} />)}
-          <RBox at={[0, 2.32, -CAR.depth / 2]} size={[CAR.half * 2 + 0.16, 0.42, CAR.depth + 0.22]} r={0.2} mat={wood ? clay("#5A4A44", { rough: 0.6 }) : clay("#8E9AA6", { rough: 0.45, coat: 0.3 })} />
-          {[-1, 1].map((q) => <RBox key={q} at={[q * (CAR.half - 0.03), 1.0, -CAR.depth / 2]} size={[0.08, 2.3, CAR.depth]} r={0.03} mat={body} />)}
-          <RBox at={[0, -0.3, -CAR.depth / 2]} size={[CAR.half * 2 - 0.5, 0.26, 2.2]} r={0.05} mat={dark} />
-          {[-3.7, -2.7, 2.7, 3.7].map((x) => (
-            <group key={x} position={[x, GY + 0.42, -0.22]} rotation={[0, 0, -s / 0.4]}>
-              <mesh rotation={[Math.PI / 2, 0, 0]} material={metal("#6E7580", { rough: 0.4 })} castShadow><cylinderGeometry args={[0.4, 0.4, 0.14, 36]} /></mesh>
-              {[0, 1, 2].map((j) => <RBox key={j} at={[0, 0, 0.08]} size={[0.68, 0.07, 0.03]} rot={[0, 0, (j * Math.PI) / 3]} r={0.012} mat={metal("#C6CCD4")} />)}
-              <Ball at={[0, 0, 0.08]} r={0.09} mat={metal("#C6CCD4")} />
-            </group>
-          ))}
-          <mesh position={[0, GY - 0.02, -1.3]} material={clay("#B9A899", { rough: 1 })} receiveShadow><boxGeometry args={[90, 0.12, 3.6]} /></mesh>
-          {[-0.2, -2.4].map((z) => <RBox key={z} at={[0, GY + 0.07, z]} size={[90, 0.07, 0.08]} r={0.02} mat={metal("#8D949E")} />)}
-          <Many max={60} geo={once("tie", () => new RoundedBoxGeometry(0.26, 0.09, 3.1, 2, 0.03))} mat={clay("#7B6250", { rough: 0.95 })} items={row("t", s, 0.72, 17).map(({ x }) => ({ p: [x, GY + 0.02, -1.3] as V3 }))} />
-        </>
-      ) : null}
-      <RBox at={[0, -0.05, -CAR.depth / 2]} size={[CAR.half * 2 - 0.1, 0.1, CAR.depth]} r={0.02} mat={clay(wood ? "#8D6A4A" : "#C9BBB0", { rough: 0.7 })} />
-      {back ? <RBox at={[0, 1.05, -CAR.depth]} size={[CAR.half * 2, 2.3, 0.06]} r={0.02} mat={clay(wood ? "#B98A5A" : "#F2DFC6", { rough: 0.8 })} /> : null}
-      {seats ? [-1, 1].map((q) => (
-        <group key={q}>
-          <RBox at={[q * 1.02, 0.36, -0.74]} size={[0.56, 0.17, 1.14]} r={0.07} mat={cloth} />
-          <RBox at={[q * 1.32, 0.84, -0.74]} size={[0.15, 0.98, 1.14]} r={0.07} mat={cloth} />
-          <RBox at={[q * 1.29, 1.2, -0.74]} size={[0.13, 0.2, 0.62]} r={0.06} mat={clay(wood ? "#F1E3CC" : "#F6EFE3", { rough: 0.9 })} />
-          <RBox at={[q * 1.02, 0.14, -0.74]} size={[0.42, 0.26, 1.0]} r={0.03} mat={dark} />
-        </group>
-      )) : null}
-      {/* the table under the window, a glass of tea on it */}
-      <RBox at={[0, 0.74, -0.24]} size={[0.62, 0.035, 0.42]} r={0.016} mat={wood ? clay("#6E4426", { rough: 0.5, coat: 0.3 }) : clay("#F4EADC", { rough: 0.4, coat: 0.4 })} />
-      <Seg a={[0, 0.02, -0.12]} b={[0, 0.72, -0.12]} r={0.022} mat={metal()} />
-      <group position={[0.235, 0.758, -0.32]}>
-        <Lathe at={[0, 0, 0]} name="tea" pts={[[0, 0], [0.028, 0.002], [0.032, 0.012], [0.03, 0.05], [0.035, 0.095], [0, 0.095]]} mat={gloss("#B5541C", { opacity: 0.9 })} />
-        <mesh position={[0, 0.022, 0]} material={metal("#C6CCD4")}><cylinderGeometry args={[0.037, 0.037, 0.04, 28, 1, true]} /></mesh>
-        <mesh position={[0.045, 0.028, 0]} material={metal("#C6CCD4")}><torusGeometry args={[0.018, 0.004, 8, 24]} /></mesh>
-      </group>
-    </group>
-  );
-};
 // a passenger at the window. side -1: sits at x -0.95 and faces the way the train goes (+x); side 1: opposite, faces back. k 0: looks out, 1: looks at the other one
 const seat = (side: -1 | 1, k: number, more: ToyPose = {}): { at: V3; yaw: number; pose: ToyPose } => ({
   at: [side * 0.95, 0, -0.62], yaw: -side * (Math.PI / 2),
   pose: { hip: -0.33, lean: 0.07, twist: side * 0.55 * (1 - k), feet: [{ p: [-0.1, 0, 0.36] }, { p: [0.1, 0, 0.36] }], arms: [{ to: [-0.12, 0.64, 0.3], pole: [-1, -0.4, -0.3] }, { to: [0.12, 0.64, 0.3], pole: [1, -0.4, -0.3] }], ...more, head: { yaw: side * lerp(0.98, 0.3, k), pitch: 0, ...more.head } },
 });
-const treeLine = () => once("treeLine", () => {
-  const s = new THREE.Shape(Array.from({ length: 72 }, (_, i) => { const a = (i / 72) * Math.PI * 2; const q = 0.78 + 0.1 * Math.abs(Math.sin(a * 3 + 0.4)); return new THREE.Vector2(Math.cos(a) * q, 1.7 + Math.sin(a) * q); }));
-  return merge([new THREE.ShapeGeometry(s), new THREE.PlaneGeometry(0.18, 1.0).translate(0, 0.5, 0)]);
-});
-// what the glass gives back: pale trees that run left past the face
-const Glass: React.FC<{ s: number; k?: number }> = ({ s, k = 1 }) => (
-  <group position={[0, 0, 0.012]}>
-    <mesh position={[0, 1.29, 0]} material={fade("#CFEAF3", 0.1 * k, { rough: 0.05, env: 1 })}><planeGeometry args={[2.46, 0.84]} /></mesh>
-    {row("g", s, 0.62, 1.0, 0.2).map(({ i, x, r }) => <mesh key={i} position={[x, 0.98, 0.002]} scale={[0.15 + 0.03 * r, 0.16 + 0.05 * r, 1]} geometry={treeLine()} material={fade("#7FB98A", 0.16 * k, { rough: 1, env: 0 })} />)}
-  </group>
-);
-
-const Ring: React.FC<{ p: V3; view: View; r: number; on?: number }> = ({ p, view, r, on = 1 }) => {
-  const q = screenOf(p, view);
-  return on <= 0.01 ? null : <div style={{ position: "absolute", left: q.x - r, top: q.y - r, width: 2 * r, height: 2 * r, borderRadius: "50%", border: `10px solid ${GAZE}`, boxSizing: "border-box", opacity: clamp01(on), boxShadow: "0 0 0 4px #FFFFFFB0" }} />;
-};
 
 // ================================================================ shots
 const HERO_SEAT = seat(-1, 0);
@@ -360,8 +80,8 @@ const Out: Shot3 = ({ t, T }) => {
     <>
       <Studio view={cam} at={[0, 0.6, -0.6]} area={lerp(2.2, 6.4, pull > 0.02 ? 1 : 0)} floor={false} bg={SKY} keyDir={[3.2, 6.5, 6.2]}>
         <group position={[0, 0, -2.6]} scale={[1, 1, -1]}><Land s={s} peak="ararat" peakAt={[-21, GY - 0.3, 74]} peakK={0.46} front={60} half={10} /></group>
-        <Car s={s} outside back />
-        <Person {...HERO_SEAT} look={HERO} eyes={{ yaw: 0.36 * g, ghosts: ghost ? [0.02, 0.36] : [], arrow: ghost ? 1 : 0 }} />
+        <Carriage s={s} outside back />
+        <EyePerson {...HERO_SEAT} look={HERO} eyes={{ yaw: 0.36 * g, ghosts: ghost ? [0.02, 0.36] : [], arrow: ghost ? 1 : 0 }} />
         <Glass s={s} />
         <Many max={16} geo={once("bush", () => merge([blob(0, 0.16, 0, 0.26, 0.2), blob(0.22, 0.12, 0.05, 0.18, 0.15), blob(-0.2, 0.1, 0, 0.17, 0.13)]))} mat={clay("#FFFFFF", { rough: 0.9 })} items={row("b", s, 1.5, 9, 0.9).map(({ i, x, r }) => ({ p: [x, GY, 1.5 + 1.6 * r] as V3, s: 0.8 + 0.6 * r, c: GREENS[((i % 5) + 5) % 5] }))} />
       </Studio>
@@ -403,8 +123,8 @@ const Inside: React.FC<{ t: number; T: Tm; mode: "calm" | "dot" | "whole" }> = (
     <>
       <Studio view={cam} at={[0, 0.9, 0.4]} area={3.4} floor={false} bg={SKY} keyDir={[-2.2, 5.5, -5.2]} light={2.2}>
         <Land s={s} smear={smear} half={9} peakAt={[mode === "calm" ? -4 : 2, GY - 0.6, 98]} />
-        <Car rack />
-        <Person {...pose} look={HERO} eyes={{ ...aim(headOf(pose.at, pose.yaw, pose.pose), target) }} />
+        <Carriage rack />
+        <EyePerson {...pose} look={HERO} eyes={{ ...aimEyes(headOf(pose.at, pose.yaw, pose.pose), target) }} />
         {dot ? <Ball at={P0} r={[0.032, 0.032, 0.014]} mat={clay(GAZE, { emissive: GAZE, glow: 0.5 })} /> : null}
         {started && (dot || mode === "calm") ? <Beam a={eye} b={target} r={0.0085} /> : null}
         {mode === "whole" ? <BrainToy at={[0.06, 0.757, -0.2]} yaw={Math.PI - 0.1} scale={0.5} pose={{ face: { eyes: t > T.dark + 0.1 && t < T.dark + 0.75 ? 0 : 1, smile: 1 }, arms: [[-0.5, 0.25, 0.1], [0.5, -0.1, 0.12]], hop: 0.03 * Math.abs(Math.sin(t * 6)) }} /> : null}
@@ -434,8 +154,8 @@ const EyesClose: Shot3 = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[-0.9, 1.2, -0.5]} area={1.2} floor={false} bg="#EBD9C2" keyDir={[2.2, 4.5, 6.2]}>
-        <Car back />
-        <Person {...HERO_SEAT} look={HERO} eyes={{ yaw: 0.38 * g * (t < T.jump - 0.1 ? 0.7 : 1), ghosts: base === 1 && since < 0.13 ? [-0.38, -0.12, 0.14] : [], arrow: base * flash }} />
+        <Carriage back />
+        <EyePerson {...HERO_SEAT} look={HERO} eyes={{ yaw: 0.38 * g * (t < T.jump - 0.1 ? 0.7 : 1), ghosts: base === 1 && since < 0.13 ? [-0.38, -0.12, 0.14] : [], arrow: base * flash }} />
         <Glass s={s} k={0.4} />
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.sec) * (1 - ramp(t, T.three - 0.15, 0.15))} size={58}>1 վայրկյանում</Tag>
@@ -501,7 +221,7 @@ const Follow: Shot3 = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 1.1, 0.5]} area={1.9} fog={[7, 14]} keyDir={[2.6, 6.2, 3.6]}>
-        <Person look={HERO} pose={pose} eyes={aim(H, target)} />
+        <EyePerson look={HERO} pose={pose} eyes={aimEyes(H, target)} />
         {/* the window of the carriage */}
         <Plate geo={plate("dioWin", [-0.98, 1.06, 0.98, 2.2, 0.14], [[-0.9, 1.14, 0.9, 2.12, 0.1]], 0.05)} mat={clay("#FBEBD2", { rough: 0.5, coat: 0.3 })} at={[0, 0, 0.44]} />
         <RBox at={[0, 0.88, 1.0]} size={[2.95, 0.1, 0.86]} r={0.045} mat={clay("#E8D8C0", { rough: 0.8 })} />
@@ -519,46 +239,6 @@ const Follow: Shot3 = ({ t, T }) => {
     </>
   );
 };
-
-// ---------------------------------------------------------------- Helmholtz and his train (1867)
-const Steam: React.FC<{ from: V3; t: number; n?: number; k?: number; up?: number }> = ({ from, t, n = 26, k = 1, up = 1.5 }) => (
-  <Swarm max={n} mat={clay("#FFFFFF", { rough: 1, env: 0.5, emissive: "#FFFFFF", glow: 0.12 })} shadow={false} pts={Array.from({ length: n }, (_, i) => {
-    const a = (t * 0.42 + i / n) % 1;
-    return { p: [from[0] - a * 7.5 * k + 0.3 * (random(`sx${i}`) - 0.5), from[1] + (Math.sqrt(a) * up + 0.35 * (random(`sy${i}`) - 0.5) * a * 2) * k, from[2] + 0.6 * a * (random(`sz${i}`) - 0.5) * k] as V3, r: (0.13 + 0.5 * a) * k * (0.7 + 0.5 * random(`sr${i}`)) * clamp01(a * 12) * clamp01((1 - a) * 3) };
-  })} />
-);
-const Loco: React.FC<{ s: number }> = ({ s }) => {
-  const iron = clay("#2F4A46", { rough: 0.4, coat: 0.5 });
-  const brass = metal("#D2A64C", { rough: 0.3 });
-  const black = clay("#2B2830", { rough: 0.5, coat: 0.3 });
-  const tube = (x: number, r: number, len: number, mat: THREE.Material) => <mesh position={[x, 0.95, -1.3]} rotation={[0, 0, Math.PI / 2]} material={mat} castShadow><cylinderGeometry args={[r, r, len, 40]} /></mesh>;
-  const wh = 0.62;
-  const a = -s / wh;
-  return (
-    <group position={[5.5, 0, 0]}>
-      <RBox at={[0.75, 0.75, -1.3]} size={[1.25, 1.75, 2.0]} r={0.08} mat={iron} />
-      <RBox at={[0.75, 1.72, -1.3]} size={[1.65, 0.12, 2.35]} r={0.05} mat={black} />
-      <RBox at={[0.75, 1.18, -0.29]} size={[0.62, 0.5, 0.03]} r={0.012} mat={gloss("#F6D98A", { emissive: "#F6D98A", glow: 0.2 })} />
-      {tube(2.95, 0.62, 3.2, iron)}
-      {[1.75, 2.75, 3.75].map((x) => <group key={x}>{tube(x, 0.64, 0.09, brass)}</group>)}
-      {tube(4.75, 0.66, 0.5, black)}
-      <Ball at={[5.02, 0.95, -1.3]} r={[0.05, 0.5, 0.5]} mat={black} />
-      <Lathe at={[4.7, 1.5, -1.3]} name="chimney" pts={[[0, 0], [0.17, 0], [0.16, 0.5], [0.2, 0.72], [0.31, 0.86], [0.31, 0.93], [0.2, 0.94], [0, 0.9]]} mat={black} />
-      <Lathe at={[2.9, 1.48, -1.3]} name="dome" pts={[[0, 0], [0.27, 0], [0.26, 0.24], [0.16, 0.42], [0, 0.46]]} mat={brass} />
-      <RBox at={[2.6, 0.08, -1.3]} size={[5.0, 0.16, 1.9]} r={0.05} mat={gloss("#A8322F")} />
-      <Ball at={[5.25, 1.72, -1.3]} r={0.15} mat={clay("#FFF0B8", { emissive: "#FFE08A", glow: 0.7 })} />
-      {[1.2, 2.55, 3.9].map((x) => (
-        <group key={x} position={[x, GY + wh + 0.06, -0.2]}>
-          <mesh material={gloss("#A8322F")} castShadow><torusGeometry args={[wh - 0.06, 0.06, 12, 44]} /></mesh>
-          {[0, 1, 2, 3].map((j) => <Seg key={j} a={[Math.cos(a + (j * Math.PI) / 4) * 0.55, Math.sin(a + (j * Math.PI) / 4) * 0.55, 0]} b={[-Math.cos(a + (j * Math.PI) / 4) * 0.55, -Math.sin(a + (j * Math.PI) / 4) * 0.55, 0]} r={0.024} mat={gloss("#A8322F")} />)}
-          <Ball at={[0, 0, 0.05]} r={0.1} mat={brass} />
-        </group>
-      ))}
-      <Seg a={[1.2 + 0.3 * Math.cos(a), GY + wh + 0.06 + 0.3 * Math.sin(a), -0.08]} b={[3.9 + 0.3 * Math.cos(a), GY + wh + 0.06 + 0.3 * Math.sin(a), -0.08]} r={0.05} mat={metal("#C6CCD4")} />
-      <RBox at={[-0.25, 0.0, -1.3]} size={[0.5, 0.12, 0.3]} r={0.03} mat={black} />
-    </group>
-  );
-};
 const HELM: ToyLook = { top: "#33313B", hair: "#6B5A4E", style: "short", skin: "#F3C6A2", legs: "#4B4A55", shoes: "#2B2830", logo: false };
 const Helm: Shot3 = ({ t, T }) => {
   const s = t * 2.6;
@@ -572,10 +252,10 @@ const Helm: Shot3 = ({ t, T }) => {
     <>
       <Studio view={cam} at={[wide ? 3 : -0.4, 0.6, -0.6]} area={wide ? 8.6 : 1.9} floor={false} bg={SKY} keyDir={[3.2, 6.5, 6.2]}>
         <group position={[0, 0, -2.6]} scale={[1, 1, -1]}><Land s={s} front={60} half={12} poles={false} peak="none" /></group>
-        <Car s={s} wood outside back />
+        <Carriage s={s} wood outside back />
         <Loco s={s} />
         <Steam from={[10.2, 2.45, -1.3]} t={t} n={34} k={1.25} />
-        <Person {...pose} look={HELM} eyes={{ ...aim(H, P0), iris: "#5E7F9A", open: 0.86 }} onHead={
+        <EyePerson {...pose} look={HELM} eyes={{ ...aimEyes(H, P0), iris: "#5E7F9A", open: 0.86 }} onHead={
           <>
             {[-1, 1].map((q) => <Seg key={q} a={[q * 0.016, -0.066, 0.196]} b={[q * 0.072, -0.082, 0.176]} r={0.0165} mat={beard} />)}
             <Tube name="beard" pts={[[-0.186, 0.02, 0.02], [-0.176, -0.07, 0.06], [-0.12, -0.145, 0.11], [0, -0.178, 0.135], [0.12, -0.145, 0.11], [0.176, -0.07, 0.06], [0.186, 0.02, 0.02]]} r={0.036} mat={beard} />
@@ -654,7 +334,7 @@ const Mirror: Shot3 = ({ t, T }) => {
   const H = headOf(at, Math.PI, pose);
   const flip = (p: V3): V3 => [p[0], p[1], -p[2]];
   const tgt: V3 = side === 0 ? [0, 1.6, 0] : flip(eyeAt(H, -side, 0.06)); // the person's own +x is the world's -x here
-  const you = <Person at={at} yaw={Math.PI} look={HERO} pose={pose} eyes={{ yaw: -side * 0.36 + (side === 0 ? 0.1 : 0.06), pitch: 0 }} />;
+  const you = <EyePerson at={at} yaw={Math.PI} look={HERO} pose={pose} eyes={{ yaw: -side * 0.36 + (side === 0 ? 0.1 : 0.06), pitch: 0 }} />;
   return (
     <>
       <Studio view={cam} at={[0.2, 1.2, 0]} area={2.4} floor={false} bg="#F6E3D2" keyDir={[2.4, 4.6, 5]}>
@@ -687,8 +367,8 @@ const Beside: Shot3 = ({ t, T }) => {
     <>
       <Studio view={cam} at={[0.2, 1.2, 0.5]} area={2.2} floor={false} bg="#F6E3D2" keyDir={[-1.4, 4.4, -5]}>
         <Bath wall={false} />
-        <Person at={[0, 0, MZ]} yaw={Math.PI} look={HERO} pose={pose} eyes={{ yaw: 0.42 * g, ghosts: moving ? [-0.42, 0, 0.42].filter((q) => Math.abs(q - 0.42 * g) > 0.15) : [] }} />
-        <Person at={fAt} yaw={fYaw} look={FRIEND} pose={fp} eyes={{ ...aim(F, eyeAt(H)), iris: BROWN }} />
+        <EyePerson at={[0, 0, MZ]} yaw={Math.PI} look={HERO} pose={pose} eyes={{ yaw: 0.42 * g, ghosts: moving ? [-0.42, 0, 0.42].filter((q) => Math.abs(q - 0.42 * g) > 0.15) : [] }} />
+        <EyePerson at={fAt} yaw={fYaw} look={FRIEND} pose={fp} eyes={{ ...aimEyes(F, eyeAt(H)), iris: BROWN }} />
         <Beam a={eyeAt(F)} b={eyeAt(H, 0.3, 0.05)} r={0.006} k={ramp(t, T.beside + 0.1, 0.3)} />
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.sees - 0.15)} bg={GAZE} size={56}>տեսնում է</Tag>
@@ -782,7 +462,7 @@ const Lab: Shot3 = ({ t, T }) => {
         {one > 0.05 ? Array.from({ length: 8 }, (_, i) => <mesh key={i} position={[X + 0.004, 1.27, -0.21 + i * 0.06]} rotation={[0, -Math.PI / 2, 0]} material={flat(grey(i % 2 ? c : -c))}><planeGeometry args={[0.06, 0.44]} /></mesh>) : null}
         {dots.map((d, i) => <Ball key={i} at={d} r={[0.008, 0.022, 0.022]} mat={clay(i === jumpK ? GAZE : "#FFFFFF", i === jumpK ? { emissive: GAZE, glow: 0.5 } : {})} shadow={false} />)}
         <Beam a={eyeAt(H)} b={dots[jumpK]} r={0.0065} />
-        <Person at={at} yaw={Math.PI / 2} look={{ top: "#8A6FC2", hair: "#2C2430", style: "bun", logo: false }} pose={pose} eyes={{ ...aim(H, dots[jumpK]), iris: BROWN }} />
+        <EyePerson at={at} yaw={Math.PI / 2} look={{ top: "#8A6FC2", hair: "#2C2430", style: "bun", logo: false }} pose={pose} eyes={{ ...aimEyes(H, dots[jumpK]), iris: BROWN }} />
         <RBox at={[-0.44, 0.38, 0]} size={[0.44, 0.1, 0.44]} r={0.045} mat={clay("#5B8DEF", { rough: 0.7 })} />
         <Seg a={[-0.44, 0.04, 0]} b={[-0.44, 0.34, 0]} r={0.035} mat={metal()} />
         <mesh position={[-0.44, 0.025, 0]} material={metal()}><cylinderGeometry args={[0.24, 0.26, 0.04, 36]} /></mesh>
@@ -854,8 +534,8 @@ const PhoneShot: Shot3 = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 1.2, 0]} area={1.8} fog={[7, 14]} keyDir={pov ? [5, 5.5, 2.6] : [-1.6, 6, 5]}>
-        <Person at={hAt} yaw={Math.PI / 2} look={HERO} pose={hp} eyes={pov ? aim(H, [1.2, 1.55, 0]) : aim(H, eyeAt(F))} />
-        {pov ? null : <Person at={fAt} yaw={-Math.PI / 2} look={FRIEND} pose={fp} eyes={{ yaw: up > 0.9 ? -0.34 * g : aim(F, eyeAt(H)).yaw, pitch: up > 0.9 ? -0.14 : 0, iris: BROWN }} />}
+        <EyePerson at={hAt} yaw={Math.PI / 2} look={HERO} pose={hp} eyes={pov ? aimEyes(H, [1.2, 1.55, 0]) : aimEyes(H, eyeAt(F))} />
+        {pov ? null : <EyePerson at={fAt} yaw={-Math.PI / 2} look={FRIEND} pose={fp} eyes={{ yaw: up > 0.9 ? -0.34 * g : aimEyes(F, eyeAt(H)).yaw, pitch: up > 0.9 ? -0.14 : 0, iris: BROWN }} />}
         <group position={pc}>
           <RBox at={[0, 0, 0]} size={[0.018, PHONE.h, PHONE.w]} r={0.008} mat={clay("#2B2830", { rough: 0.3, coat: 0.7 })} />
           <mesh position={[0.0105, 0, 0]} rotation={[0, Math.PI / 2, 0]} material={StripeMat("ph", STR.pairs, STR.pairs * strShift(t, T))}><planeGeometry args={[PHONE.w - 0.012, PHONE.h - 0.014]} /></mesh>
@@ -867,56 +547,6 @@ const PhoneShot: Shot3 = ({ t, T }) => {
     </>
   );
 };
-
-// ---------------------------------------------------------------- the ward
-const babyAt = (az: number, el: number, lift = 0): V3 => [Math.sin(az) * Math.cos(el) * (0.226 + lift), Math.sin(el) * (0.206 + lift), Math.cos(az) * Math.cos(el) * (0.2 + lift)];
-// a round head, simple dark eyes with a highlight; `look` -1..1 slides them along the face
-const Baby: React.FC<{ look?: number; up?: number; mouth?: number; smile?: number }> = ({ look = 0, up = 0, mouth = 0, smile = 0.4 }) => {
-  const skin = clay("#FCD6C0", { rough: 0.55 });
-  const hair = clay("#B98A5E", { rough: 0.7 });
-  const ink = gloss("#2B2530", { rough: 0.15 });
-  return (
-    <group>
-      <Ball at={[0, 0, 0]} r={[0.226, 0.206, 0.2]} mat={skin} />
-      {[-1, 1].map((q) => <Ball key={q} at={[q * 0.222, -0.015, 0]} r={[0.03, 0.042, 0.032]} mat={skin} />)}
-      {[-1, 1].map((q) => <Ball key={`c${q}`} at={babyAt(q * 0.62, -0.36, -0.038)} r={[0.07, 0.058, 0.05]} mat={clay("#FBC1B3", { rough: 0.6 })} />)}
-      <Ball at={babyAt(0, -0.16, 0.002)} r={[0.0165, 0.0135, 0.014]} mat={skin} />
-      {[-1, 1].map((q) => {
-        const az = q * 0.42 + 0.2 * look, el = 0.06 + 0.16 * up;
-        const p = babyAt(az, el, 0.001);
-        return (
-          <group key={`e${q}`}>
-            <Ball at={p} r={[0.034, 0.041, 0.014]} rot={[-el, az, 0]} mat={ink} shadow={false} />
-            <Ball at={babyAt(az + 0.05, el + 0.085, 0.014)} r={0.0115} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.8 })} shadow={false} />
-            <Ball at={babyAt(az - 0.055, el - 0.07, 0.013)} r={0.0055} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.5 })} shadow={false} />
-            <Seg a={babyAt(q * 0.3, 0.42, 0.003)} b={babyAt(q * 0.5, 0.44, 0.003)} r={0.0055} mat={hair} shadow={false} />
-          </group>
-        );
-      })}
-      {mouth > 0.05 ? <Ball at={babyAt(0, -0.42, 0.0)} r={[0.016 + 0.01 * mouth, 0.006 + 0.022 * mouth, 0.01]} mat={gloss("#A83B4B")} shadow={false} />
-        : <Tube name={`bm${Math.round(smile * 4)}`} pts={[[-0.034, 0.012 * smile, 0], [0, -0.012 * smile, 0.004], [0.034, 0.012 * smile, 0]].map(([x, y, z]) => { const c = babyAt(0, -0.42, 0.002); return [c[0] + x, c[1] + y, c[2] + z] as V3; })} r={0.0062} mat={clay("#B4525E")} shadow={false} />}
-      {/* a hint of hair: one curl and a little down */}
-      <Tube name="babycurl" pts={[[-0.05, 0.185, 0.06], [0.0, 0.225, 0.075], [0.045, 0.215, 0.085], [0.04, 0.18, 0.105], [0.008, 0.183, 0.112], [0.012, 0.2, 0.105]]} r={0.011} mat={hair} />
-      <mesh geometry={once("babydown", () => new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, 0.75))} material={hair} scale={[0.23, 0.21, 0.204]} rotation={[-0.3, 0, 0]} />
-    </group>
-  );
-};
-type BabyP = React.ComponentProps<typeof Baby>;
-const BABY = { at: [0, 1.03, -0.22] as V3, tilt: -0.92, k: 0.9 };
-const Cot: React.FC<BabyP> = (p) => (
-  <group>
-    <RBox at={[0, 0.72, 0.06]} size={[0.74, 0.22, 1.12]} r={0.09} mat={clay("#FFFFFF", { rough: 0.45, coat: 0.3 })} />
-    <RBox at={[0, 0.82, 0.06]} size={[0.62, 0.1, 1.0]} r={0.045} mat={clay("#DCEFF3", { rough: 0.9 })} />
-    <RBox at={[0, 0.88, -0.24]} size={[0.5, 0.1, 0.34]} r={0.05} rot={[0.25, 0, 0]} mat={clay("#FFFFFF", { rough: 0.95 })} />
-    {[-0.3, 0.3].map((x) => [-0.42, 0.52].map((z) => <Seg key={`${x}${z}`} a={[x, 0.06, z]} b={[x, 0.66, z]} r={0.02} mat={metal()} />))}
-    {[-0.3, 0.3].map((x) => [-0.42, 0.52].map((z) => <Ball key={`w${x}${z}`} at={[x, 0.045, z]} r={0.045} mat={clay("#3B3642")} />))}
-    <group position={BABY.at} rotation={[BABY.tilt, 0, 0]} scale={BABY.k}><Baby {...p} /></group>
-    <Ball at={[0, 0.915, 0.06]} r={[0.17, 0.1, 0.19]} mat={clay("#FFE7BE", { rough: 0.95 })} />
-    <Ball at={[0, 0.9, 0.34]} r={[0.16, 0.115, 0.3]} mat={clay("#F6C6D0", { rough: 0.95 })} />
-    <RBox at={[0, 0.875, 0.37]} size={[0.58, 0.1, 0.62]} r={0.05} mat={clay("#F6C6D0", { rough: 0.95 })} />
-    <RBox at={[0, 0.905, 0.1]} size={[0.59, 0.075, 0.12]} r={0.035} mat={clay("#FFFFFF", { rough: 0.95 })} />
-  </group>
-);
 const Ward: Shot3 = ({ t, T }) => {
   const u = t - T.babies.start;
   const g = saw(u, 0.95, 0.1);
@@ -1021,11 +651,11 @@ const Two: Shot3 = ({ t, T }) => {
   const cam = shotAt(t, [{ at: 0, c: [0, 1.27, -0.5], h: 1.22, yaw: 0.16, pitch: 0.03 }, { at: T.close.start, dur: 2.7, c: [0.02, 1.28, -0.5], h: 1.12, yaw: -0.07 }, { at: T.yours - 0.2, dur: 1.5, c: [0.02, 1.28, -0.5], h: 1.1, yaw: 0.06 }, { at: T.he + 0.1, dur: 1.3, c: [0, 1.16, -0.2], h: 2.55, yaw: 0.12, pitch: 0.05 }]);
   return (
     <Studio view={cam} at={[0, 0.9, -0.5]} area={2.2} floor={false} bg={SKY} keyDir={[1.6, 4.6, 6.8]}>
-      <Car s={s} outside back seats={false} />
+      <Carriage s={s} outside back seats={false} />
       {[-1, 1].map((q) => <RBox key={q} at={[q * 1.02, 0.86, -0.72]} size={[0.16, 1.0, 1.1]} r={0.07} mat={clay("#44699A", { rough: 0.9 })} />)}
       {[-1, 1].map((q) => <RBox key={q} at={[q * 0.99, 1.24, -0.72]} size={[0.14, 0.2, 0.6]} r={0.06} mat={clay("#F6EFE3", { rough: 0.9 })} />)}
-      <Person {...h} look={HERO} eyes={mix(a, aim(H, eyeAt(F)), gh)} />
-      <Person {...f} look={FRIEND} eyes={{ ...mix(b, aim(F, eyeAt(H)), gf), iris: BROWN }} />
+      <EyePerson {...h} look={HERO} eyes={mix(a, aimEyes(H, eyeAt(F)), gh)} />
+      <EyePerson {...f} look={FRIEND} eyes={{ ...mix(b, aimEyes(F, eyeAt(H)), gf), iris: BROWN }} />
       {a > 0.6 ? <Beam a={eyeAt(H)} b={eyeAt(F, -0.6, 0.055)} r={0.0065} k={ramp(t, T.opEyes - 0.55, 0.3)} /> : null}
       {b > 0.6 ? <Beam a={eyeAt(F)} b={eyeAt(H, 0.6, 0.055)} r={0.0065} k={ramp(t, T.he - 0.4, 0.3)} /> : null}
     </Studio>

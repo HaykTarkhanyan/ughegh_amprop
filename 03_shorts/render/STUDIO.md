@@ -1,8 +1,8 @@
 # Drawing a Short in the 3D studio
 
 For whoever draws a scene (DECISIONS #77, #78). The kit is `src/three/studio.tsx`; things are in `props3.tsx`, the head's cross-section in
-`anatomy.tsx`. Best models to copy from: `src/three/BrainFreeze.tsx` (body, head section, crowd, experiment), `StainSpot.tsx` (rooms, light),
-`Luggage.tsx` (walking, meters, arrows).
+`anatomy.tsx`, and a library of ready parts in `src/three/parts/`: **look at `parts.jpg` and `PARTS.md` before you model anything**. Best models to copy from:
+`src/three/SnowQuiet.tsx` (a story, a street, visible sound), `TrainEyes.tsx` (eyes, moving landscape), `BrainFreeze.tsx` (structure, head section, experiment).
 
 ## The scene file
 
@@ -36,6 +36,7 @@ Everything is a pure function of the time `t` (seconds, `useT()`): no state, no 
   mouth reads as pain or shock.
 - `walk(phase)`, `climb(p, rise, depth)`, `joints(pose)` (where shoulders, elbows, hands and knees are, to put things on them).
 - `BrainToy` (the mascot), `MiniHead` (crowds; `nose` if breathing matters), `HeadSection` and `Nerve` (inside the head).
+- The kit's people have balls for hands and small eyes: for close-ups take `Hand` or `BigHand` and `EyePerson` from `parts/`.
 - Shapes: `Ball RBox Seg` (capsule) `Lathe Tube` (`from`, `to` draw a part of it) `Puff` (flat outline with a soft edge) `Arrow3 Swarm` (many balls in one draw).
   `Lathe`, `Tube`, `Puff` cache by `name`: another shape needs another name.
 - Materials: `clay gloss metal fade`. They are cached by their options, so round every animated number (`Math.round(k * 10) / 10`) or thousands pile up.

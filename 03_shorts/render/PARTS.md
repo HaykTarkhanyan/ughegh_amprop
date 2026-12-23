@@ -1,0 +1,42 @@
+# What is already built in 3D: look here before modelling
+
+Picture catalogue: `parts.jpg` (every row below, numbered). How to draw: `STUDIO.md`. Import from `src/three/...`; the props are typed, the first line of each file
+says what is in it.
+
+## The kit: `studio.tsx`, `props3.tsx`, `anatomy.tsx`
+
+People (`Toy`, `walk`, `climb`, `joints`), the mascot `BrainToy`, crowds of heads `MiniHead`, shapes (`Ball RBox Seg Lathe Tube Puff Arrow3 Swarm`), materials
+(`clay gloss metal fade`), the camera `shotAt`, labels `Tag`; suitcase, backpack, escalator, tiles, paving; the head's cross-section and nerves.
+
+## The library: `parts/`
+
+| File | What | First used in |
+|------|------|---------------|
+| `eyes.tsx` | `EyePerson`: a person with big eyes that turn; `aimEyes` (look at a point), `Beam` (line of sight), `Ring` (round what is looked at) | train_eyes |
+| `toyhand.tsx` | `Hand`, `Cuff`, `wrists`: a real hand on the kit's people (flat, open, fist, thumb, point; warm to cold; wet) | hand_dryer |
+| `bighand.tsx` | `BigHand`: a hand that fills the picture; fingertips wrinkle one by one; glassy with `HandNerves`; `HandWater` | wrinkled_fingers |
+| `folk.tsx` | `Folk`: 20 to 500 simple people in a few draws; `Copies`: one shape many times with its own colour | wrinkled_fingers |
+| `baby.tsx` | `Baby`, `Cot` | train_eyes |
+| `air.tsx` | `Air` (ribbons of moving air), `Soft` + `vapour` (steam, mist, glow of heat), `Streaks` | hand_dryer |
+| `sound.tsx` | `Arcs`, `Train`, `Dash`: sound one can see, travelling along a path | snow_quiet |
+| `light.tsx` | `Cone`: a lamp with its beam, for light and dark stages | stain_spotlight |
+| `winter.tsx` | `Street` (pink tuff houses, bare or snowed over, thawed, frozen, day, night), `Ararat`, `Sky`, `Flakes`, `Car`, `Dog`, `Hat`, `Scarf` | snow_quiet |
+| `rail.tsx` | `Land` (landscape sliding past with depth, Aragats or Ararat), `Carriage` (inside, outside), `Loco`, `Steam`, `Glass` | train_eyes |
+| `bath.tsx` | `Bathroom` with a tub of foam, `soak` (the pose in it) | wrinkled_fingers |
+| `things.tsx` | `Gauge` (thermometer with a scale), `Meter`, `Clock` with a sector, `Fan`, `HairDryer`, `Spoon`, `SprayBottle`, `Table`, `Bowl`, `Chair` + `seated`, `Stairs`, `Belt` (treadmill), `Tiles`, `Tick`; clothes: `Glasses`, `CoatSkirt`, `CoatFront`, `Stetho` | hand_dryer, stain_spotlight, luggage_wheels, wrinkled_fingers |
+| `labels.tsx` | `Call` (a label with a line to its thing), `Stamp` (rotated rubber stamp), `Num` (plain text at a 3D point) | snow_quiet, wrinkled_fingers |
+| `merge.tsx` | `build`, `Built`: many coloured parts melted into one mesh, the way to keep a big scene fast | snow_quiet |
+
+## Still inside one Short, but good to copy
+
+`HandDryer.tsx`: `Dryer` with a face, `Washroom`, `Sink`, `JetDryer`. `SnowQuiet.tsx`: `Thief` (snowflake with a sack), `Lineup` (police lamp), `Ruler` (decibels), `Trace` (a
+curve that draws itself), fir trees and hills. `TrainEyes.tsx`: the striped test pattern, `SawPanel`, `EyeCard`. `WrinkledFingers.tsx`: `FingerCut` (fingertip cross-section), tyre,
+grape to raisin, Brandenburg Gate, museum hall. `StainSpot.tsx`: `Ring` of staring people, `Columns`. `EscalatorStop.tsx`: metro `Hall`, `Sled`, `Researcher`. `Luggage.tsx`: `Cart`,
+`Balance`, `Trail`. `BrainFreeze.tsx`: `IceCream`, artery, `HEART_L`. `MintCold.tsx`: `Gate` in its membrane, `MintLeaf`, `Thermo`, exercise bike.
+
+## Adding a part
+
+1. Take it over when a second Short needs it, or when it is clearly general. Move it word for word, with a first line that says what it is.
+2. Add a line here and one in `src/dev/parts.tsx`; render the catalogue (commands at the top of that file).
+3. Changing the kit or a part can change finished Shorts: `python kit_check.py before`, change, `python kit_check.py after` (93 frames of nine Shorts, about 5 minutes
+   each time; it fails if a picture differs).
