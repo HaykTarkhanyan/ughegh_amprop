@@ -1,25 +1,39 @@
-title = "The road to Amberd where cars roll uphill: new Short from idea to draft; channel texts name every platform"
+title = "The road to Amberd from idea to final; covers for every Short; Instagram account disabled after an automated visit"
 date = 2026-12-24
 time = "12:47"
 session_id = "e717e659-d679-4976-8492-e1fcb12a3992"
-areas = ["03_shorts/amberd_road", "03_shorts/render/src/three/AmberdRoad3D.tsx", "03_shorts/PUBLISHING.md"]
+areas = ["03_shorts/amberd_road", "03_shorts/covers", "03_shorts/render", "03_shorts/tools", "03_shorts/PUBLISHING.md", "DECISIONS.md", "_learnings"]
 done = [
-  "Topic AM3 (Aik: 'i like 2'): facts, script, voice, 3D scene and draft v1 (1:41), review page opened",
-  "Found the place on the satellite photo from two videos: 40.4009 N, 44.2306 E, about 2.5 km after the turn-off to Amberd; Wikipedia's marker is elsewhere",
-  "Slope from four height maps (measure/slope.py): about 6 percent before the spot, 0 to 2 percent down at the spot, no climb on any of them",
-  "Draft checked: every second looked at, no flashes, longest still 1.6 s, -14.1 LUFS, voice transcribed and compared with the script",
-  "Channel texts (Aik): YouTube description and links, Facebook links now have Instagram and TikTok; no Notion there",
-  "Aik approved v1 with two changes (neutral = նեյտրալի վրա, Aragats at the start); final rendered, checked: render/out/final/AmberdRoad_final.mp4",
-  "Telegram channel description: the four platforms instead of Notion (one change, allowed by Aik)",
-  "Instagram: looked at one reel on instagram.com; its edit window has no cover, so the 11 old covers stay",
-  "Covers for all 12 Shorts (DECISIONS #85): set and checked on YouTube and Facebook for the 11 published ones",
+  "NEW SHORT, the road to Amberd (topic AM3, Aik: 'i like 2'): facts, script, voice, 3D scene, draft v1, final. Aik: 'the video is good, great job', with two changes (neutral = «նեյտրալի վրա», Aragats named at the start); only the first clip was recorded again",
+  "Its place was found on the satellite photo from two videos (40.4009 N, 44.2306 E, about 2.5 km after the turn-off to Amberd; Wikipedia's marker is elsewhere); slope from four height maps: about 6 percent before the spot, 0 to 2 percent down at the spot, no climb on any (measure/slope.py, relief.py)",
+  "Final checked: 3,102 frames, no flashes, longest still 1.9 s, -14.1 LUFS; the label «նեյտրալ» touched the edge, 51 frames rendered again and put in without a visible join. render/out/final/AmberdRoad_final.mp4, 1:43. Nobody has listened to it from start to end",
+  "COVERS (DECISIONS #85, Aik: 'selected by us instead of just randomly'): tools/make_covers.py, 12 covers in covers/, set and compared on YouTube (Studio) and Facebook (tools/set_facebook_covers.py) for the 11 published Shorts. TikTok and Instagram take none on a computer after posting",
+  "Covers are now required (Aik: 'in future all shorts get a cover image'): publish.py refuses a vertical video without one, the hand-off folders carry it, shorts.py next asks for it, steps in README, PUBLISHING, CONVENTIONS and the skill; 97 tests pass",
+  "Channel texts (Aik: name all platforms, no Notion): YouTube, Facebook links, Telegram description (one change, allowed by Aik)",
+  "INSTAGRAM LOST: @ugheghamprop locked at 16:03 and permanently disabled at 17:08, after an automated look at one reel at 15:28 that Claude had recommended (DECISIONS #86, learning 1740). No appeal button, the message only points to a court or similar",
+  "Everything for posting by hand is in render/out/handoff/instagram_by_hand (12 videos with cover and caption, bio, profile picture; local only)",
+  "The finished agent 'Redraw qwerty and mem_face_name' was still waiting for a leftover shell: stopped, its work was committed",
+  "Two tasks in kachayt, project Ugheghamprop",
 ]
 pending = [
-  "Aik: posting the Amberd road: 'not yet' on 24 December (Q4), is the place right (AR1)",
-  "Aik: Q2 replace the Notion link in six video descriptions of 2025? Q3 spelling of TikTok in Armenian",
-  "INSTAGRAM: @ugheghamprop permanently disabled at 17:08 (DECISIONS #86, _learnings/2026-12-24-1740_*): Aik looks by hand for an appeal button; no automation on Meta until Aik decides",
+  "Aik: Q4 when the Amberd road goes out ('not yet' on 24 December) and whether title and caption in amberd_road/publish.json are fine; AR1 is the place right",
+  "Aik: Instagram, screenshot of the message and data download; a complaint at User Rights (free, low chances, within six months) is possible, Claude writes the text",
+  "Aik: Q8 the links to the disabled Instagram account on YouTube, Telegram (Claude, after a yes) and Facebook (by hand)",
+  "Aik: how Facebook goes on: Business Suite and the Page are not automated until Aik decides (DECISIONS #86)",
+  "Aik: Q2 the Notion link in six video descriptions of 2025; Q3 spelling of TikTok in Armenian («Թիքթոք» is on YouTube now)",
+  "Aik: review of the 18 drafts of the night; first the dated ones: hangover (31 December), seasons_tilt (3 January), leap_years (5-6 January)",
 ]
-next = ["Post the Amberd road with its cover", "30 December: count the numbers of two_cubes after 7 days"]
-files = ["03_shorts/amberd_road/", "03_shorts/render/src/three/AmberdRoad3D.tsx", "03_shorts/render/src/data/amberd_relief.json", "03_shorts/render/PARTS.md", "03_shorts/PUBLISHING.md"]
-commits = ["1f3c5b2", "3393344", "c61452b", "98af251"]
-notes = "Aik does nothing on the phone: the 11 old Instagram covers and the Instagram links stay as they are. Cost: voice about $0.021, voice check about $0.005, no cloud. The number 'all 20' told to Aik earlier was wrong: 16 of 20 saw a climb, 4 level (Experiment 1); the experiment in which everybody was fooled had 8 people."
+next = [
+  "Post the Amberd road on YouTube and TikTok with its cover when Aik says so",
+  "Each approved draft: final (render/final_local.sh), cover, publish.json",
+  "30 December: count two_cubes after 7 days (python tools/analytics_report.py collect, with --skip instagram=<reason>)",
+]
+files = ["03_shorts/amberd_road/", "03_shorts/covers/", "03_shorts/render/src/three/AmberdRoad3D.tsx", "03_shorts/render/src/three/studio.tsx", "03_shorts/render/src/three/StudioShort.tsx", "03_shorts/render/cover_raw.sh", "03_shorts/render/final_local.sh", "03_shorts/render/patch_final.sh",
+  "03_shorts/tools/make_covers.py", "03_shorts/tools/set_facebook_covers.py", "03_shorts/tools/publish.py", "03_shorts/tools/shorts.py", "03_shorts/tests/", "03_shorts/PUBLISHING.md", "_learnings/2026-12-24-1740_instagram_disabled_after_automated_visit.md"]
+commits = ["1f3c5b2", "3393344", "c61452b", "98af251", "9a39c37", "2cfc0b4", "182a501", "1b9174d", "8726389", "d850810", "4229d8a", "da495c4"]
+notes = """
+Views on the morning of 24 December: Instagram 8,979 of 19,847 (45 percent), YouTube 8,869, Facebook 1,394, TikTok 605 (without two_cubes, which had 1,504 there by the afternoon).
+Cost: voice and voice check about $0.03, nothing in the cloud.
+Corrected on the way: 'all 20 people were fooled' (it is 16 of 20; the experiment in which everybody was fooled had 8 people); 'covers can be changed only on the phone' was first said without looking.
+Aik does nothing on the phone for the channel, if it can be avoided.
+"""

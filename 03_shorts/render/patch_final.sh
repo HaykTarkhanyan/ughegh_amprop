@@ -1,0 +1,6 @@
+# put frames a..b, rendered again, into a finished final: bash patch_final.sh <short> <Id> <Name> <a> <b>
+set -eo pipefail
+s=$1; id=$2; n=$3; a=$4; b=$5; cd /c/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/render; o=out/final; full=$o/${n}_final_fullrange.mp4
+python ../manim/lock.py $s-FINALpatch -- npx remotion render src/one_$s.tsx $id $o/${n}_patch.mp4 --frames=$a-$b --muted --image-format=jpeg --jpeg-quality=95 --crf=12 --concurrency=2 --gl=angle --timeout=120000 --public-dir=out/pub/$s >> ../../logs/final_$s.txt 2>&1
+ffmpeg -v error -y -i $full -i $o/${n}_patch.mp4 -filter_complex "[0:v]trim=start_frame=0:end_frame=$a,setpts=PTS-STARTPTS[x];[1:v]setpts=PTS-STARTPTS[y];[0:v]trim=start_frame=$((b+1)),setpts=PTS-STARTPTS[z];[x][y][z]concat=n=3:v=1:a=0,fps=30,scale=in_range=full:out_range=limited:out_color_matrix=bt709,format=yuv420p[v]" -map "[v]" -map 0:a -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -crf 15 -preset fast -c:a copy -movflags +faststart $o/${n}_final_p.mp4
+ffprobe -v error -count_packets -select_streams v -show_entries stream=width,height,color_range,nb_read_packets:format=duration,size -of default=nw=1 $o/${n}_final_p.mp4
