@@ -1,0 +1,60 @@
+[
+ {
+  "key": "hook",
+  "text": "Ամբերդի ճանապարհին մեքենան դնում ես չեզոք փոխանցման վրա, ու այն սկսում է գլորվել։ Դեպի վեր։",
+  "screen": "Մեքենան գլորվում է|դեպի վեր",
+  "screen_small": "նկարազարդում",
+  "pause_after": 1,
+  "visual": "Night-free, bright: the road to Amberd by the gorge; the car rolls towards the crest, the hero runs beside it."
+ },
+ {
+  "key": "magnet",
+  "text": "Շիշն էլ է վեր գլորվում, ջուրն էլ է վեր հոսում։ Ասում են՝ գետնի տակ մագնիս կա։ Բայց մագնիսը չի քաշում ո՛չ պլաստիկե շիշը, ո՛չ էլ ջուրը։",
+  "visual": "Bottle, puddle; the ground cut open with a giant horseshoe magnet that pulls in vain."
+ },
+ {
+  "key": "map",
+  "text": "Այդ տեղը գտանք արբանյակային քարտեզի վրա ու նայեցինք բարձրությունները։ Սկզբում ճանապարհը կտրուկ իջնում է՝ 100 մետրի վրա մոտ 6 մետր։ Իսկ հենց այդ տեղում՝ մոտ 1 մետր։ 4 քարտեզից ոչ մեկը վերելք ցույց չի տալիս։",
+  "screen_small": "հաշվարկը մերն է՝ NASA SRTM, ASTER, Copernicus",
+  "visual": "A satellite over the relief of the slope; the road as a ribbon, two measuring sticks: 6 m, 1 m; four maps nod."
+ },
+ {
+  "key": "turn",
+  "text": "Ուրեմն մեքենան դեպի ներքև է գլորվում։ Սխալվում է աչքդ։",
+  "pause_after": 1,
+  "visual": "The car on the ribbon seen exactly from the side: down. The eye blushes."
+ },
+ {
+  "key": "lab",
+  "text": "Իտալացի հոգեբանները սեղանի վրա նույնպիսի ճանապարհ սարքեցին՝ կտրուկ, մեղմ ու նորից կտրուկ։ Ամբողջն իջնում էր։ Բայց 20 հոգուց 16-ին թվաց, թե մեղմ մասը բարձրանում է, իսկ մյուս 4-ին՝ թե հարթ է։ Որ իջնում է, ոչ ոք չտեսավ։",
+  "screen_small": "Bressan et al., Psychological Science, 2003",
+  "visual": "Three hinged boards on a table, a peephole, 20 people with paddles: 16 up, 4 level, 0 down."
+ },
+ {
+  "key": "tape",
+  "text": "Հետո այդ «վերելքին» կպչուն ժապավենի գլանակ դրեցին, ու այն «բարձրացավ»։ Մարդիկ զարմանում էին, ոմանք՝ նույնիսկ վախենում։",
+  "visual": "The roll of tape climbs; one person hides behind the table."
+ },
+ {
+  "key": "why",
+  "text": "Ինչո՞ւ է այդպես։ Ուղեղդ թեքությունը չափում է հորիզոնով, իսկ սարերում այն չի երևում։ Կտրուկ զառիվայրը քեզ ավելի հարթ է թվում, քան կա։ Դրա համար կողքի մեղմ զառիվայրն արդեն վերելք է թվում։",
+  "visual": "The brain with a spirit level looks for the horizon, the mountains stand in the way; it takes the steep road for the floor."
+ },
+ {
+  "key": "tilt",
+  "text": "Հիմա նկարը թեքենք այնքան, որ հորիզոնն ուղիղ լինի։ Տեսնո՞ւմ ես։ Ճանապարհն իջնում է։",
+  "pause_after": 1.5,
+  "visual": "The whole picture turns in its frame until the far horizon lies level; the same car, now plainly downhill."
+ },
+ {
+  "key": "others",
+  "text": "Այսպիսի տեղեր աշխարհում 20-ից ավելի են հաշվել։ Որտեղ թեքությունը չափել են, այն միշտ հակառակն է եղել։",
+  "visual": "A globe with small cars; a spirit level is laid on each, each flips."
+ },
+ {
+  "key": "closing",
+  "text": "Ամբերդ գնալիս ստուգիր հեռախոսիդ հարթաչափով։ Ջուրը գիտի, թե որն է ներքևը։ Աչքդ՝ ոչ միշտ։",
+  "screen": "Ջուրը գիտի, որն է ներքևը։|Աչքդ՝ ոչ միշտ",
+  "visual": "By the roadside, not in the road: the phone's level, a trickle of water that runs the right way; the fortress."
+ }
+]
