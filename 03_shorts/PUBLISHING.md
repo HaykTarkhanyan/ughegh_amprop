@@ -172,6 +172,10 @@ which `ugheghamprop` satisfies.
   `@user9746359968330`, made through the disabled Facebook login, holds the email); taking it over by password reset
   failed twice with "Maximum number of attempts reached", the second time after an hour with one fresh code, so not
   the request rate; Google login is a separate identity, so it made a fresh account. The old one stays orphaned.
+- **Every channel names the others (2026-12-24, Aik: "mention all platforms and to not mention notion"):** YouTube: description and Links now have Instagram («Ինստագրամ»), TikTok («Թիքթոք», spelling not confirmed),
+  Telegram, Facebook and the feedback form; Facebook: About > Links has YouTube, Telegram, TikTok, Instagram. TikTok: unchanged, 65 of the 80 characters are Aik's sentence, no room for links. Telegram: its channel
+  description still has the Notion link; our Telegram code is read-only, so Aik gets the text. Instagram: links only in the phone app. Six videos of 2025 still link to Notion in their own descriptions: 8SLsOBWbuGs,
+  5MtsvgpeOHU, rzH59KVBhHw, O2jyzAW0RoQ, yIoV0wVEw98, 1EaplK9GonY.
 - **LinkedIn:** no Page for the channel (DECISIONS #35); Hayk shares selected videos from his own profile.
 
 ## Published videos
