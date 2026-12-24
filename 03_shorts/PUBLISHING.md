@@ -174,7 +174,7 @@ which `ugheghamprop` satisfies.
   the request rate; Google login is a separate identity, so it made a fresh account. The old one stays orphaned.
 - **Every channel names the others (2026-12-24, Aik: "mention all platforms and to not mention notion"):** YouTube: description and Links now have Instagram («Ինստագրամ»), TikTok («Թիքթոք», spelling not confirmed),
   Telegram, Facebook and the feedback form; Facebook: About > Links has YouTube, Telegram, TikTok, Instagram. TikTok: unchanged, 65 of the 80 characters are Aik's sentence, no room for links. Telegram: its channel
-  description still has the Notion link; our Telegram code is read-only, so Aik gets the text. Instagram: links only in the phone app. Six videos of 2025 still link to Notion in their own descriptions: 8SLsOBWbuGs,
+  description still has the Notion link; our Telegram code is read-only, so Aik gets the text. Instagram: links only in the phone app, so left out (Aik does nothing on the phone). Six videos of 2025 still link to Notion in their own descriptions: 8SLsOBWbuGs,
   5MtsvgpeOHU, rzH59KVBhHw, O2jyzAW0RoQ, yIoV0wVEw98, 1EaplK9GonY.
 - **LinkedIn:** no Page for the channel (DECISIONS #35); Hayk shares selected videos from his own profile.
 
@@ -189,7 +189,8 @@ which `ugheghamprop` satisfies.
 | Instagram | Business Suite: Thumbnail > Upload image | only in the phone app: the reel > ... > Edit > Cover. Business Suite has "Edit reel" switched off for Instagram, and instagram.com is not automated (the lock of 6 December) |
 | TikTok | Edit cover > Upload cover | "once a day and within the first 7 days of posting" (its own words), and on the web only another frame of the film plus stickers, no upload |
 
-Done on 2026-12-24 for the 11 Shorts published until then: YouTube and Facebook (all compared with our files). TikTok unchanged. Instagram waits for Aik's phone.
+Done on 2026-12-24 for the 11 Shorts published until then: YouTube and Facebook (all compared with our files). TikTok and Instagram keep their old covers: Aik likes the new ones "but i dont wanna do anything on the phone" (24 December), and the only other way,
+deleting and posting again, would lose views and likes. So no step of ours may need the phone app: a cover goes up with the video, in Business Suite.
 
 ## Published videos
 

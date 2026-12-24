@@ -14,11 +14,10 @@ done = [
 ]
 pending = [
   "Aik: texts and time for posting the Amberd road (Q4), is the place right (AR1)",
-  "Aik: Instagram covers of the 11 old Shorts, only possible in the phone app",
-  "Aik: Telegram channel description still links to Notion (text was put on the clipboard), Instagram links only in the phone app",
+  "Aik: Telegram channel description still links to Notion (may Claude change it with the Telethon session? asked, Q6)",
   "Aik: Q2 replace the Notion link in six video descriptions of 2025? Q3 spelling of TikTok in Armenian",
 ]
 next = ["Post the Amberd road with its cover", "30 December: count the numbers of two_cubes after 7 days"]
 files = ["03_shorts/amberd_road/", "03_shorts/render/src/three/AmberdRoad3D.tsx", "03_shorts/render/src/data/amberd_relief.json", "03_shorts/render/PARTS.md", "03_shorts/PUBLISHING.md"]
 commits = ["1f3c5b2", "3393344", "c61452b", "98af251"]
-notes = "Cost: voice about $0.021, voice check about $0.005, no cloud. The number 'all 20' told to Aik earlier was wrong: 16 of 20 saw a climb, 4 level (Experiment 1); the experiment in which everybody was fooled had 8 people."
+notes = "Aik does nothing on the phone: the 11 old Instagram covers and the Instagram links stay as they are. Cost: voice about $0.021, voice check about $0.005, no cloud. The number 'all 20' told to Aik earlier was wrong: 16 of 20 saw a climb, 4 level (Experiment 1); the experiment in which everybody was fooled had 8 people."
