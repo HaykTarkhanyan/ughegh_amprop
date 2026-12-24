@@ -45,22 +45,18 @@ picture the trial with a placebo khash. What helps is time, and one glass less t
   unrelated to changes in thirst (FACTS, "Wording to watch"). Suggested: keep the voice as an everyday statement, take the label off the screen. Or a new line: «ջուր խմիր ծարավի համար, խումհարը կմնա». **Done 23 Dec, 21:20** (Aik: "don't ask questions"): the voice stays, the label is
   gone, the screen says «խումհարը մնում է», which the review supports.
 
-## Animation plan (v2, 3D studio, 2026-12-23)
+## Animation plan (v3, 3D studio, 2026-12-24)
 
-Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v1. Scene:
-`render/src/three/Hangover3D.tsx`, composition `Hangover3D`.
-
-The hangover is a **character**: a small red creature that drums on the hero's head. What a remedy does is what it does to the creature: water leaves it
-as it is, beer makes it doze and then grow, time lets it shrink and leave, one glass less and it never comes.
-
-- **hook**: 1 January, the table after the party, the creature drums; water, beer and khash appear; stamp «դեռ ապացուցված չէ»; 1, 2, 3.
-- **zero**: two hills (`սխեմա`), alcohol at night, hangover by day; the hero walks from one to the other. The brain sweeps up: inflammation, half a night's sleep, a cross stomach.
-- **water**: the hero drinks; a Japanese inn with exactly 13 men, twice; two men, the same creature on both heads.
-- **beer**: a little lighter, then the creature grows.
-- **pills**: a shelf with exactly 21 different remedies, 386 counted up, stamp «որակը՝ շատ ցածր»; a liver with a face.
-- **khash**: the bowl as a star, the brain with a magnifying glass finds 0 trials; the imagined trial with real and `կեղծ խաշ`, only the hero volunteers.
-- **time**: a clock, a night passes, the creature shrinks; 90 people, beer first or wine first, the same; six glasses, the creature grows with each.
-- **closing**: friends eat khash; last night: the hand covers the glass and the creature disappears.
+The hangover is a lodger: a small red creature that moves in with a suitcase and a dhol, makes itself at home, and packs its bag when the time has come. 25 shots.
+- **0-13 s:** 1 January, the head on the table; everything jumps to the drum; a lid drops on the khash.
+- **13-29 s:** it waits at the party, moves in while the alcohol tube empties, the brain cleans up.
+- **29-52 s:** thirst as a desert; a Japanese inn cut open (13 men, each twice), the same inn as a model on a desk; the bath, the creature under an umbrella.
+- **52-61 s:** it hugs the beer, naps, stretches from the first into the second of January.
+- **61-78 s:** the powder stall, 21 jars, 386 people in a stadium, a shelf that tilts, the liver as a boiler room.
+- **78-94 s:** the khash is revealed; an empty drawer (no study); scales that stay level; a khash of cardboard.
+- **94-110 s:** it packs and leaves; a shell game before 90 people (one crowd: the trial had groups of 31, 31 and 28, not 45 + 45 as v2 showed); every glass makes it bigger.
+- **110-119 s:** the family at the khash; then last night again: a hand covers the glass, and the creature turns back into the snow.
+Weakest by the director's own judgement: the shots of 45-61 s share one setting; 87-94 and 110-114 s are heavy to render.
 
 ## Publishing text (draft by Claude, 23 Dec 2026, not approved)
 

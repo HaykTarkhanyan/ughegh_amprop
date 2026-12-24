@@ -206,22 +206,19 @@ the pull-back of the doubt beat and the drop into the last scene.
   The source line names 3 January 2027; it changes with the year.
 - **ST6, Ararat in the skyline:** drawn as two plain peaks behind the roofs. Fine, or a more recognisable Yerevan
   landmark as well (the Cascade, the TV tower)?
+- ST7 (24 Dec): the video goes out on 3 January, but the call says «Դեկտեմբերի կեսօրին չափիր ստվերդ», which would be eleven months away. «Ձմռան կեսօրին» would fit (one sentence of new voice, under 1 cent)?
 
-## Animation plan (v4, 3D studio, 2026-12-23)
+## Animation plan (v5, 3D studio, 2026-12-24)
 
-Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v3. Scene:
-`render/src/three/Seasons3D.tsx`, composition `Seasons3D`.
-
-Pink = June, blue = December, yellow = sunlight. **Computed, not drawn:** the orbit seen from above (eccentricity 0.0167), the Sun's height at noon in Yerevan, the
-footprint of the beam, every shadow (the light comes from that height), the hours of the day, the columns. The sizes of Sun and Earth are a scheme.
-
-- **hook**: the Sun, the Earth in July and in January. **answer**: `3 հունվարի`, then Yerevan in the snow; the wrong idea (a near Sun, a beach) in a bubble, crossed out.
-- **distance**: the orbit from above against a perfect circle; 147 and 152 million km as two rods.
-- **australia**: a globe with parasols everywhere, then the real one: a snowman in Yerevan, a parasol in Australia.
-- **tilt**: the axis leans by 23.44 degrees; eight arrows round the orbit, all parallel; June, December.
-- **yerevan**: one person, one street, the Sun at 73 and at 26 degrees. **spread**: a beam one metre wide lights 1.04 m or 2.25 m of ground; a metre stick with its shadow, 30 cm or 2 m.
-- **daylight**: two paths of the Sun over the town, two rods of 24 hours. **doubt**: columns of light, +7% against x 2.2.
-- **takeaway**: the hero measures the shadow, in winter and in June; the Sun is low.
+One hero, his dog and a Sun with a face lead through the whole Short; space has a Milky Way, the night side of the Earth has city lights. Every angle, footprint, shadow and hour is computed and was checked against FACTS.md again.
+- **0-12 s:** two small planets beside the Sun, the July hero under a parasol, the January hero with a snowman; the page "3 հունվար"; a snowy street in Yerevan.
+- **12-23 s:** the Earth draws its orbit; an astronaut on the Moon compares 147 and 152 million km: 3 percent.
+- **23-34 s:** if distance made the summer, there would be parasols everywhere; instead snow in Yerevan and summer in Australia.
+- **34-53 s:** a school globe is pulled over by 23.44 degrees; eight Earths, all tilted the same way; the hero stands at noon on Yerevan's real place.
+- **53-82 s:** June and December as two different days (73 and 26 degrees); 14 x 7 drops of light fall on 1.04 m or on 2.25 m, a sunflower between them; the dog and the stick (30 cm, 2 m).
+- **82-94 s:** a street from sunrise to sunset, 15 h 02 min against 9 h 18 min.
+- **94-118 s:** two glass tubes of light (+7 %, x 2.2); the dog runs a tape along the noon shadow.
+Weakest by the director's own judgement: 12.5-14 s is sparse; the hero is small and sideways at 45-50 s.
 
 ## Publishing text (draft by Claude, 23 Dec 2026, not approved)
 
