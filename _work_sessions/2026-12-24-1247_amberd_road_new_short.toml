@@ -17,6 +17,7 @@ done = [
 pending = [
   "Aik: posting the Amberd road: 'not yet' on 24 December (Q4), is the place right (AR1)",
   "Aik: Q2 replace the Notion link in six video descriptions of 2025? Q3 spelling of TikTok in Armenian",
+  "INSTAGRAM: @ugheghamprop permanently disabled at 17:08 (DECISIONS #86, _learnings/2026-12-24-1740_*): Aik looks by hand for an appeal button; no automation on Meta until Aik decides",
 ]
 next = ["Post the Amberd road with its cover", "30 December: count the numbers of two_cubes after 7 days"]
 files = ["03_shorts/amberd_road/", "03_shorts/render/src/three/AmberdRoad3D.tsx", "03_shorts/render/src/data/amberd_relief.json", "03_shorts/render/PARTS.md", "03_shorts/PUBLISHING.md"]

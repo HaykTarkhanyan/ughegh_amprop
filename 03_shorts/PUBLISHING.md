@@ -158,6 +158,8 @@ which `ugheghamprop` satisfies.
   15:48. Likely trigger: a day-old account, two API uploads and an automated read of the Reels grid; since then
   Instagram is never read with Playwright (Analytics section). A second lock can be final ("you won't be able to
   appeal again").
+  **Permanently disabled (24 December 2026, 17:08 Yerevan):** second "Confirm you're human" at 16:03, then "your account has been permanently disabled" (account integrity, no post named). What happened before it:
+  `_learnings/2026-12-24-1740_instagram_disabled_after_automated_visit.md`.
 - **Channel Gmail forwarding** (2026-12-05): Settings > Forwarding and POP/IMAP forwards a copy of all incoming mail to
   Hayk's main Gmail and keeps the copy in the channel inbox (Google asked for a phone confirmation first).
 - **Old accounts found on the channel Gmail (2026-12-05):** a person-type Facebook profile «Ուղեղ Ամպրոպ», warned
@@ -443,7 +445,7 @@ scheduling"). One slot, four platforms, three ways:
    scheduling dropped it or the switch was off is unknown. After it goes live, check the public page (logged out) for
    `aigcLabelType`; the only fix is to delete and repost (Hayk left spicy_food unlabelled, Q2).
 
-**Facebook + Instagram by Claude in Business Suite (DECISIONS #70, first done 2026-12-12 for four Shorts):** first look at
+**PAUSED since 24 December 2026, Instagram disabled, Facebook waits for Aik's word (DECISIONS #86).** **Facebook + Instagram by Claude in Business Suite (DECISIONS #70, first done 2026-12-12 for four Shorts):** first look at
 `business.facebook.com/latest/posts/scheduled_posts?asset_id=1558681767321520`, so nothing is scheduled twice; then the reel composer, per video:
 1. "Post to" already holds the Page and @ugheghamprop. "Add Video" opens the file chooser (Playwright's file-upload tool takes it).
 2. Text: a synthetic `paste` event on the textbox keeps line breaks and recognises every hashtag; press Space to close the suggestions.
@@ -501,7 +503,7 @@ question with plots ... make it reusable". The steps, every time:
      channel. Not proven as the cause (the account was a day old and had posted twice through the API), but a second
      lock can mean a permanent ban with no appeal. Hayk reads the reel views in the app, or the Meta app gets
      `instagram_manage_insights` so the API gives them.
-     **Since 2026-12-08 allowed again, lightly** (Hayk, after the account was verified: "for insta - u can check it
+     **Never again, not even one page (DECISIONS #86): the account was permanently disabled on 24 December 2026 after an automated visit.** What was allowed from 8 to 24 December (Hayk, after the account was verified: "for insta - u can check it
      as well now we verified"): one load of the profile's Reels tab, https://www.instagram.com/ugheghamprop/reels/ ,
      where each thumbnail link (`a[href*="/reel/"]`) carries the view count as its text; no scrolling while every
      reel fits on screen, no clicking through reels, no repeated reads in one session. The reel viewer itself

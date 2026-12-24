@@ -2,6 +2,15 @@
 
 Newest at the top.
 
+## 86. No automation on Instagram, ever; Meta's other pages pause until Aik decides
+
+- **Date / status:** 2026-12-24, active; supersedes the "allowed again, lightly" of 8 December (PUBLISHING.md) and, for Instagram, #70
+- **Decision:** Claude never opens instagram.com with an automated browser and does not post there. Business Suite and the Facebook Page are not automated either until Aik says how to go on.
+- **Why:** @ugheghamprop was permanently disabled on 24 December, about 100 minutes after an automated visit to one reel (`_learnings/2026-12-24-1740_instagram_disabled_after_automated_visit.md`). The cause is not proven,
+  but it was the second time in 19 days that a lock followed automated visits.
+- **Alternatives rejected:** going on carefully (that is what was done today); a new account at once (Meta removes accounts made to get around a ban, and the Page and Aik's own profile are in the same portfolio).
+- **What would change this:** the account restored after an appeal: then by hand only, or through the official API with Aik's OK.
+
 ## 85. Every Short gets a cover made for the grid: big title and one picture inside the 3:4 middle
 
 - **Date / status:** 2026-12-24, active
