@@ -92,6 +92,9 @@ def cover(c: dict) -> Image.Image:
 def main() -> None:
     spec = json.loads((DONE / "covers.json").read_text(encoding="utf-8"))
     names = sys.argv[1:] or list(spec)
+    unknown = [n for n in names if n not in spec]
+    if unknown:
+        raise SystemExit(f"not in covers/covers.json: {', '.join(unknown)}. Add an entry (title, and video + at + crop + bg, or raw); this tool's docstring shows both kinds")
     for n in names:
         im = cover(spec[n])
         im.save(DONE / f"{n}.jpg", quality=92)

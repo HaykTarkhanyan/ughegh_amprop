@@ -182,11 +182,14 @@ which `ugheghamprop` satisfies.
 
 `covers/covers.json` -> `python tools/make_covers.py <short>` -> `covers/<short>.jpg` (and `render/out/covers/grid.jpg`, the profile as the grids show it). `publish.json` gets `"thumbnail": "covers/<short>.jpg"`.
 
+**No Short goes out without its cover** (Aik, 24 December: "in future all shorts get a cover image"): `publish.py` (plan, post, tiktok, texts) refuses a vertical video without a 1080 x 1920 cover before anything is
+uploaded, puts `cover.jpg` into the TikTok hand-off folder, and `shorts.py next` lists "make its cover" between the final and the schedule. Aik sees the cover together with the final.
+
 | Platform | While posting | After posting |
 |---|---|---|
 | YouTube | `publish.py post` sets `thumbnail` | Studio > the Short > Details > Thumbnail > Upload file (tall JPEG accepted); check `i.ytimg.com/vi/<id>/hqdefault.jpg` (`oardefault.jpg` keeps YouTube's own frame) |
-| Facebook | Business Suite: Thumbnail > Upload image | any time: `python tools/set_facebook_covers.py <short>` (Graph API, reads the result back) |
-| Instagram | Business Suite: Thumbnail > Upload image | only in the phone app: the reel > ... > Edit > Cover. Business Suite has "Edit reel" switched off for Instagram; instagram.com > the reel > ... > Manage post > Edit has caption, tags, location, collaborators and the AI label, **no cover** (looked once on 24 December with Aik's OK, one reel, nothing changed, no warning) |
+| Facebook | Business Suite: Thumbnail > Upload image (tried on 24 December up to the preview, then discarded) | any time: `python tools/set_facebook_covers.py <short>` (Graph API, reads the result back) |
+| Instagram | the same field of the same composer; look at the grid after the first post, the Instagram half is not proven yet | only in the phone app: the reel > ... > Edit > Cover. Business Suite has "Edit reel" switched off for Instagram; instagram.com > the reel > ... > Manage post > Edit has caption, tags, location, collaborators and the AI label, **no cover** (looked once on 24 December with Aik's OK, one reel, nothing changed, no warning) |
 | TikTok | Edit cover > Upload cover | "once a day and within the first 7 days of posting" (its own words), and on the web only another frame of the film plus stickers, no upload |
 
 Done on 2026-12-24 for the 11 Shorts published until then: YouTube and Facebook (all compared with our files). TikTok and Instagram keep their old covers: Aik likes the new ones "but i dont wanna do anything on the phone" (24 December), and the only other way,
@@ -444,14 +447,15 @@ scheduling"). One slot, four platforms, three ways:
 `business.facebook.com/latest/posts/scheduled_posts?asset_id=1558681767321520`, so nothing is scheduled twice; then the reel composer, per video:
 1. "Post to" already holds the Page and @ugheghamprop. "Add Video" opens the file chooser (Playwright's file-upload tool takes it).
 2. Text: a synthetic `paste` event on the textbox keeps line breaks and recognises every hashtag; press Space to close the suggestions.
-   No links (Facebook's monthly limit). Thumbnail: the first suggestion (frame 0); Meta may preselect another.
+   No links (Facebook's monthly limit). **Thumbnail: "Upload image" (the tab), then "Upload image" inside it, `covers/<short>.jpg`, until it shows with a blue tick** (DECISIONS #85);
+   it cannot be added to an Instagram reel later.
 3. Next (Edit: change nothing; the length must be the full video) > Next (Share). There is no AI-label switch here.
 4. Schedule: separate date and time fields for Facebook and Instagram, with the PC's zone next to them ("Europe/Vienna" = Munich
    time on 12 Dec; in Armenia enter Yerevan time as it is). Date as mm/dd/yyyy + Enter, then
    hours, minutes, A or P. Read both rows back, then Schedule; the dialog "Reel scheduled" confirms, and the scheduled list shows two rows per video.
 
 **TikTok by Claude in Playwright (DECISIONS #69, first done 2026-12-12 for four Shorts):** `tiktokstudio/upload`, one video at a time.
-1. Set the file on `input[type=file]`, wait for "Uploaded".
+1. Set the file on `input[type=file]`, wait for "Uploaded". **Then the cover: Edit cover > Upload cover > `covers/<short>.jpg`** (DECISIONS #85), and check it in the profile preview: later TikTok takes no picture of ours.
 2. Description: select all, delete, then a synthetic `paste` event (a `DataTransfer` with the text) on `.public-DraftEditor-content`;
    the counter must equal the text's length. Not the Windows clipboard: Hayk may be pasting from it.
 3. Hashtags with the keyboard, about 170 ms per letter (typed at full speed, letters get lost). When the suggestion list offers exactly
@@ -465,7 +469,7 @@ scheduling"). One slot, four platforms, three ways:
 **A scheduled TikTok post cannot be edited**, not even its time: delete it and upload again.
 
 **A week at once (first done 2026-12-12 for 14-19 Dec):** `post <short> --platforms youtube --schedule ...` for each, then one
-folder `render/out/handoff/_week_<first day>/` with `<n>_<day>_<HHMM Munich>_<short>.mp4` and the caption as `.txt`, all captions
+folder `render/out/handoff/_week_<first day>/` with `<n>_<day>_<HHMM Munich>_<short>.mp4`, its cover as `.jpg` and the caption as `.txt`, all captions
 on the clipboard history (Win+V), and the Business Suite reel composer
 (`https://business.facebook.com/latest/reels_composer/?asset_id=1558681767321520`, Facebook and Instagram preselected) and
 TikTok Studio's upload page opened for Hayk. Analytics leaves a scheduled YouTube video out until its `publish_at`.

@@ -44,6 +44,11 @@ Recurring choices, written down once they have been made twice.
 - `visible on=<n->` hides emoji and mascots (since 2026-10-21) but not a plain `\includegraphics`; for photos and memes use `\onslide` outside TikZ.
 - Check a frame for cut-off content on its last overlay: `Overfull \vbox` in the log catches text, but not TikZ overlays drawn past the edge.
 
+## Shorts covers (03_shorts, DECISIONS #85)
+- Every Short gets a cover before it is posted, and it goes up with the video on all four platforms: `covers/covers.json` + `python tools/make_covers.py <short>`; `publish.py` refuses a Short without one.
+- Two short title lines, the last on the highlighter; one strong picture; nothing that must be read outside y 288-1640; a background colour that differs from its neighbours in `render/out/covers/grid.jpg`.
+- Aik sees the cover together with the final. No step may need the phone app.
+
 ## Shorts review pages (03_shorts)
 
 - A draft's review page (`tools/non_essential/review_draft.py`) embeds the full-quality render itself, not a shrunk

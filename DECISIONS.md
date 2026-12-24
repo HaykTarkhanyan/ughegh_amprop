@@ -6,7 +6,8 @@ Newest at the top.
 
 - **Date / status:** 2026-12-24, active
 - **Decision:** `tools/make_covers.py` builds one 1080 x 1920 cover per Short from `covers/covers.json`: the title in 2 short lines (the last on the highlighter) and one picture of the film on a card over a colour of its own, or, for
-  3D Shorts, the bare scene in full height (`render/cover_raw.sh`). Title and picture stay in y 288-1640. The cover goes up with the video; a new Short is not posted without one.
+  3D Shorts, the bare scene in full height (`render/cover_raw.sh`). Title and picture stay in y 288-1640. The cover goes up with the video. A new Short is not posted without one: `publish.py` refuses it before any upload
+  (Aik, the same day: "in future all shorts get a cover image"), and Aik sees the cover together with the final.
 - **Why:** Aik: "when you go to this grid view, it shows like 1 frame per picture. I would like that to be selected by us". Cut as Instagram and TikTok cut it (3:4 middle, y 240-1680), our frame 0 lost its first title line
   (it stands at y 168), showed a half-faded caption in the middle and nothing in the lower third; YouTube had picked frames from the middle of the films.
 - **Alternatives rejected:** picking a better frame (every frame has the empty caption third, and the title is outside the grid's cut); moving the titles of the films down (18 finished drafts, and in the feed the top is right).

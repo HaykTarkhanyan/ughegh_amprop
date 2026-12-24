@@ -12,5 +12,6 @@
   "long_video": "zero_knowledge",
   "ai_voice": true,
   "made_for_kids": false,
-  "youtube_category": 27
+  "youtube_category": 27,
+  "thumbnail": "covers/zero_knowledge_short.jpg"
 }

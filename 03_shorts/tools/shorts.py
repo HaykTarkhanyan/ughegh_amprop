@@ -4,7 +4,7 @@ Everything is read from the files, like the tracker: published.json, the final i
 comments on their review pages, episodes.json (approvals), and the release order of plan_board.json.
 
     AIK     a final to approve, or a draft to watch (all its comments are worked in)
-    CLAUDE  open comments, or an approved Short to finish or schedule
+    CLAUDE  open comments, or an approved Short to finish, to give its cover (DECISIONS #85) or to schedule
     LATER   drafts in the old Remotion look (redrawn in Manim when their turn comes, DECISIONS #65), and scripts
             without a draft
     A Short Aik dropped ("dropped": "<date, why>" in its episode.json) is only counted; its files stay.
@@ -77,7 +77,7 @@ def state(name: str, approved: str | None, three: str, now: datetime) -> dict:
         first = min(datetime.fromisoformat(c["createdAt"].replace("Z", "+00:00")) for c in comments)
         row |= {"turn": "claude", "todo": f"work in {len(comments)} comment(s)", "days": (now - first.astimezone()).days}
     elif final:
-        row |= {"turn": "claude" if ok else "aik", "todo": "schedule the final" if ok else "approve the final",
+        row |= {"turn": "claude" if ok else "aik", "todo": ("schedule the final" if (SHORTS / "covers" / f"{name}.jpg").exists() else "make its cover (tools/make_covers.py), then schedule") if ok else "approve the final",
                 "days": age(final.stat().st_mtime), "file": final}
     elif drafts and ((SHORTS / "manim" / "scenes" / f"{name}.py").exists() or f"data/{name}.json" in three):
         row |= {"turn": "claude" if ok else "aik", "todo": "render the final" if ok else f"watch {drafts[-1].name}",

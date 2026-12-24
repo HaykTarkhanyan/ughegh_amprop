@@ -181,6 +181,8 @@ class Turns(Tree):
         self.assertEqual(self.turn("older"), ("aik", "watch S_v1_draft.mp4"))
         self.put("render/out/final/S_final.mp4")
         self.assertEqual(self.turn(), ("aik", "approve the final"))
+        self.assertEqual(self.turn(self.sha), ("claude", "make its cover (tools/make_covers.py), then schedule"))  # DECISIONS #85
+        self.put("covers/s.jpg")
         self.assertEqual(self.turn(self.sha), ("claude", "schedule the final"))
         self.put("s/episode.json", {"dropped": "2026-12-22"})
         self.assertEqual(self.turn(self.sha)[0], "dropped")

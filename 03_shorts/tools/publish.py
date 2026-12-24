@@ -26,7 +26,8 @@ Per episode, <short>/publish.json (no secrets, tracked in git):
      "long_video": "zero_knowledge", "ai_voice": true, "ai_label": false, "made_for_kids": false,
      "youtube_category": 27,
      "chapters": [["beat_key", "title"], ...], "links": [["label", "https://..."], ...],
-     "thumbnail": "zero_knowledge/thumbnail.jpg"}   (YouTube custom thumbnail; needs a verified channel)
+     "thumbnail": "covers/zero_knowledge_short.jpg"}   (the cover on every platform; a vertical video without a 1080x1920 one is
+     refused before anything is uploaded, DECISIONS #85: tools/make_covers.py makes it)
 Results go to <short>/published.json (ids, URLs, times). A Short points to its long video from
 <long_video>/published.json: on YouTube its YouTube URL, on Facebook the Facebook copy (YouTube if there is none), on
 Instagram and TikTok, where caption links are not clickable, «Երկար տեսանյութը մեր էջում է։» if the long video is
@@ -51,6 +52,7 @@ from datetime import datetime
 from pathlib import Path
 
 import requests
+from PIL import Image
 
 SHORTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SHORTS / "tools"))
@@ -132,6 +134,19 @@ def probe(video):
                          capture_output=True, text=True, check=True).stdout
     j = json.loads(out)
     return float(j["format"]["duration"]), j["streams"][0]["width"], j["streams"][0]["height"]
+
+
+def need_cover(m, w, h):
+    """Every Short goes out with its own cover, made for the profile grids (DECISIONS #85). Called before anything is uploaded or handed off."""
+    if h <= w:
+        return  # a landscape long video: its thumbnail is optional here
+    how = (f"add {m['short']} to covers/covers.json, run `python tools/make_covers.py {m['short']}`, show it to Aik, "
+           f"then put \"thumbnail\": \"covers/{m['short']}.jpg\" into publish.json (PUBLISHING.md, Covers)")
+    if not m.get("thumbnail_path"):
+        raise SystemExit(f"{m['short']}: no cover. {how}")
+    with Image.open(m["thumbnail_path"]) as im:
+        if im.size != (1080, 1920):
+            raise SystemExit(f"{m['short']}: the cover {m['thumbnail_path'].name} is {im.width}x{im.height}, a Short needs 1080x1920. {how}")
 
 
 def published(short):
@@ -348,6 +363,11 @@ def fb_post(short, m, sched):
         route = "videos"
     record(short, "facebook", {"id": vid, "route": route, "url": f"https://www.facebook.com/{page}/videos/{vid}",
                                "scheduled": sched, "at": datetime.now().astimezone().isoformat()})
+    if m.get("thumbnail_path"):
+        with m["thumbnail_path"].open("rb") as f:
+            graph("POST", f"{GRAPH}/{vid}/thumbnails", data={"is_preferred": "true", "access_token": token},
+                  files={"source": (m["thumbnail_path"].name, f, "image/jpeg")})
+        log.info(f"Facebook cover set from {m['thumbnail_path'].name}")
 
 
 def ig_post(short, m):
@@ -378,10 +398,11 @@ def ig_post(short, m):
 # ---------- TikTok: a hand-off folder, uploaded by Hayk in TikTok Studio (Q34) ----------
 TIKTOK_STEPS = """Upload in TikTok Studio (web), about 2 minutes:
 1. tiktok.com/tiktokstudio/upload, choose {video}.
-2. Description: paste caption.txt (links are not clickable on TikTok; the video's own pointer beat names the long video).
-3. Content disclosure > "AI-generated content": {ai}.
-4. Schedule if wanted (up to 10 days ahead), otherwise post.
-5. Afterwards: put the TikTok link into {short}/published.json under "tiktok" (url, at), by hand or ask Claude.
+2. Cover: Edit cover > Upload cover > cover.jpg. Now, not later: after posting TikTok takes no picture of ours (DECISIONS #85).
+3. Description: paste caption.txt (links are not clickable on TikTok; the video's own pointer beat names the long video).
+4. Content disclosure > "AI-generated content": {ai}.
+5. Schedule if wanted (up to 10 days ahead), otherwise post.
+6. Afterwards: put the TikTok link into {short}/published.json under "tiktok" (url, at), by hand or ask Claude.
 Video: {w}x{h}, {dur:.0f} s, {mb:.1f} MB.
 """
 
@@ -389,6 +410,7 @@ Video: {w}x{h}, {dur:.0f} s, {mb:.1f} MB.
 def tiktok_handoff(short):
     m = load_meta(short)
     dur, w, h = probe(m["video_path"])
+    need_cover(m, w, h)
     text = text_for(m, "tiktok")
     if len(text) > TIKTOK_CAPTION_MAX:
         raise SystemExit(f"TikTok caption is {len(text)} characters, the limit is {TIKTOK_CAPTION_MAX}")
@@ -396,14 +418,17 @@ def tiktok_handoff(short):
     out.mkdir(parents=True, exist_ok=True)
     video = out / f"{short}.mp4"
     shutil.copy2(m["video_path"], video)
+    if m.get("thumbnail_path"):
+        shutil.copy2(m["thumbnail_path"], out / "cover.jpg")
     (out / "caption.txt").write_text(text + "\n", encoding="utf-8")
     ai = "ON" if m["ai_label"] else "leave it OFF (DECISIONS #68)"
     (out / "README.txt").write_text(TIKTOK_STEPS.format(video=video.name, ai=ai, short=short, w=w, h=h, dur=dur,
                                                         mb=video.stat().st_size / 1e6), encoding="utf-8")
-    log.info(f"TikTok hand-off ready: {out} (video, caption.txt, README.txt)")
+    log.info(f"TikTok hand-off ready: {out} (video, cover.jpg, caption.txt, README.txt)")
 
 
 HAND_CHECKLIST = """Hand upload of {short}: {video} ({kind}, {dur:.0f} s, {w}x{h}). AI label: {ai}.
+The cover, on every platform and while posting: {thumb} (Instagram and TikTok take none afterwards, DECISIONS #85).
 Upload the long video first, so Shorts can point to it; after each upload log the link with
     python tools/publish.py record {short} <youtube|facebook|instagram|tiktok> <url> [--privacy unlisted]
 and run `texts` again for the next Short. What each site needed on 2026-12-05 (PUBLISHING.md, "Published videos"):
@@ -418,17 +443,17 @@ YouTube Studio (Create > Upload videos)
 
 Facebook Page (facebook.com/reels/create while acting as the Page; Business Suite's composer has no AI label)
 - Edit step: facebook.txt in "Describe your reel". Settings step: "Add AI label" only if the AI label is on.
-- Every video becomes a Reel. Thumbnail of a long video: open the reel > ... > Edit reel > Choose a thumbnail.
+- Every video becomes a Reel. Cover: afterwards `python tools/set_facebook_covers.py {short}`, or the reel > ... > Edit reel > Choose a thumbnail.
 
 Instagram (instagram.com > New post > Post; Business Suite's trim tool caps Instagram videos at 60 s)
-- Crop: Original. Edit step: Cover photo (the YouTube thumbnail for a long video). Caption: instagram.txt.
+- Crop: Original. Edit step: Cover photo > the cover above (it cannot be changed on a computer later). Caption: instagram.txt.
 - "Add AI label" only if the AI label is on. End the caption with a space so a hashtag suggestion cannot replace the last tag, and check it.
 - Escape inside the composer asks "Discard post?": answer Cancel.
 
 TikTok (tiktok.com/tiktokstudio/upload; log in with "Continue with Google" as the channel Gmail, no password)
 - Caption: tiktok.txt, but type each hashtag by hand: the editor turns "#" into a picker, and pasted hashtags vanish.
 - Show more > "AI-generated content" (confirm "Turn on") if the AI label is on.
-- Cover: Edit cover > Upload cover; the profile grid crops it to a 3:4 centre, so a 16:9 thumbnail loses its edges.
+- Cover: Edit cover > Upload cover > the cover above; the profile grid crops it to a 3:4 centre, so a 16:9 thumbnail loses its edges.
 - Post after "Content check lite" finishes (about 10 minutes).
 """
 
@@ -437,6 +462,7 @@ def write_texts(short):
     """Paste-ready texts for every platform plus the hand-upload checklist, in render/out/handoff/<short>/texts/."""
     m = load_meta(short)
     dur, w, h = probe(m["video_path"])
+    need_cover(m, w, h)
     texts = {"youtube_title.txt": m["title"], "youtube_description.txt": text_for(m, "youtube"),
              "facebook.txt": text_for(m, "facebook"), "instagram.txt": text_for(m, "instagram"),
              "tiktok.txt": text_for(m, "tiktok")}
@@ -484,6 +510,9 @@ def record_hand_upload(short, platform, url, privacy=None):
 def plan(short, platforms, privacy, sched):
     m = load_meta(short)
     dur, w, h = probe(m["video_path"])
+    need_cover(m, w, h)
+    if m.get("thumbnail_path"):
+        log.info(f"cover: {m['thumbnail_path'].name}")
     log.info(f"{short}: {m['video_path'].name}, {w}x{h}, {dur:.1f} s, {m['video_path'].stat().st_size / 1e6:.1f} MB, "
              f"AI voice {m['ai_voice']}, AI label {m['ai_label']}")
     for p in platforms:
@@ -501,6 +530,8 @@ def plan(short, platforms, privacy, sched):
         elif p == "instagram":
             if sched:
                 raise SystemExit("Instagram's publishing API cannot schedule: post it without --schedule at the time")
+            if m.get("thumbnail_path"):
+                log.warning("Instagram's API route cannot send our cover (it wants a public link): post in Business Suite, which takes the file (DECISIONS #70, #85)")
             log.info(f"Reel, share to feed, AI label {m['ai_label']}; caption:\n{text_for(m, 'instagram')}")
     return m
 
@@ -569,6 +600,9 @@ def main():
         if a.command == "post":
             if not a.yes:
                 log.info("dry run: add --yes to post")
+            elif "instagram" in platforms and m.get("thumbnail_path"):
+                raise SystemExit("nothing posted: Instagram's API route would lose the cover, and Instagram takes none afterwards. "
+                                 "Use --platforms youtube and post Facebook and Instagram in Business Suite (DECISIONS #70, #85)")
             else:
                 for p in platforms:
                     log.info(f"posting to {p}")

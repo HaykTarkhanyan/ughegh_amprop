@@ -93,6 +93,8 @@ PATH, and `npm ci` in `render/`. Offline tests: `python -m unittest discover -s 
 7. Status: `python tools/episodes.py` rebuilds `episodes.json` (beats, planned length, script hash, narration,
    approval) and the review page `review_queue_picker.html`; after Hayk approves a script,
    `python tools/episodes.py --approve <short>` records the approved hash.
+8. Cover, before anything is posted (DECISIONS #85): an entry in `covers/covers.json`, `python tools/make_covers.py <short>`, `"thumbnail": "covers/<short>.jpg"` in `publish.json`; Aik sees it with the
+   final. `tools/publish.py` refuses a Short without one. Where it goes on each platform: `PUBLISHING.md`, "Covers".
 
 ## Folders
 

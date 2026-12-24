@@ -104,6 +104,18 @@ class PublishTextTest(unittest.TestCase):
         with self.assertRaises(SystemExit):
             publish.record_hand_upload("no_such_episode", "youtube", "https://youtu.be/YT")
 
+    def test_a_short_needs_its_cover(self):
+        def jpg(name, size):
+            f = self.root / name
+            publish.Image.new("RGB", size, "white").save(f)
+            return f
+        with self.assertRaisesRegex(SystemExit, "no cover"):
+            publish.need_cover(self.m, 1080, 1920)
+        with self.assertRaisesRegex(SystemExit, "1280x720"):
+            publish.need_cover(self.m | {"thumbnail_path": jpg("wide.jpg", (1280, 720))}, 1080, 1920)
+        publish.need_cover(self.m | {"thumbnail_path": jpg("tall.jpg", (1080, 1920))}, 1080, 1920)
+        publish.need_cover(self.m, 1920, 1080)  # a long landscape video may go without
+
     def test_instagram_caption_limit(self):
         self.m["caption"] = "ա" * (publish.IG_CAPTION_MAX + 1)
         with self.assertRaises(SystemExit):
