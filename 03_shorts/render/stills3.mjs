@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
-import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
+import { openBrowser, renderFrames, selectComposition } from "@remotion/renderer";
 import { pubOne } from "./pub_one.mjs";
 
 const args = process.argv.slice(2);
@@ -29,16 +29,19 @@ const browser = await openBrowser("chrome", { chromiumOptions });
 const composition = await selectComposition({ serveUrl, id, inputProps, puppeteerInstance: browser, chromiumOptions });
 fs.mkdirSync(out, { recursive: true });
 const files = times.map((t) => path.join(out, `t${t.toFixed(2).padStart(6, "0")}.jpg`));
-let next = 0;
-// three pages at once; a picture that hangs (the laptop slept) fails after two minutes instead of blocking the queue
-const worker = async () => {
-  while (next < times.length) {
-    const i = next++;
-    const frame = Math.min(composition.durationInFrames - 1, Math.max(0, Math.round(times[i] * composition.fps)));
-    await renderStill({ composition, serveUrl, inputProps, output: files[i], frame, scale, imageFormat: "jpeg", jpegQuality: 90, puppeteerInstance: browser, chromiumOptions, overwrite: true, timeoutInMilliseconds: 120000, onBrowserLog: (l) => { if (l.type === "error" || l.type === "warning") console.log(`[${l.type}] ${l.text.slice(0, 300)}`); } });
-  }
-};
-await Promise.all(Array.from({ length: Math.min(Number(tabs), times.length) }, worker));
+// The pages stay open and go from picture to picture like in a film. Until 2026-12-24 every picture was a renderStill of its own: a new page, all shaders and shapes built again
+// (65 pictures: 946 s on the cloud box). A picture that hangs (the laptop slept) fails after two minutes instead of blocking the queue.
+const frameOf = (t) => Math.min(composition.durationInFrames - 1, Math.max(0, Math.round(t * composition.fps)));
+const frames = [...new Set(times.map(frameOf))].sort((a, b) => a - b);
+const t1 = Date.now();
+let done = 0;
+await renderFrames({
+  composition, serveUrl, inputProps, frames, outputDir: null, imageFormat: "jpeg", jpegQuality: 90, scale, concurrency: Math.min(Number(tabs), frames.length), muted: true, puppeteerInstance: browser, chromiumOptions, timeoutInMilliseconds: 120000,
+  onStart: () => {},
+  onFrameUpdate: () => { done++; if (done % 10 === 0) console.log(`${done} of ${frames.length} pictures, ${((Date.now() - t1) / 1000).toFixed(0)} s, about ${(((Date.now() - t1) / done) * (frames.length - done) / 1000).toFixed(0)} s left`); },
+  onFrameBuffer: (buffer, frame) => { times.forEach((t, i) => { if (frameOf(t) === frame) fs.writeFileSync(files[i], buffer); }); },
+  onBrowserLog: (l) => { if (l.type === "error" || l.type === "warning") console.log(`[${l.type}] ${l.text.slice(0, 300)}`); },
+});
 await browser.close({ silent: true });
 const list = path.join(out, "sheet.txt");
 fs.writeFileSync(list, files.map((f) => `file '${path.resolve(f).replaceAll("\\", "/")}'`).join("\n"));

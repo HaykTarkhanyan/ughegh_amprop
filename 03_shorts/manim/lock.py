@@ -139,6 +139,8 @@ def cloud_look(label: str, cmd: list[str]) -> int | None:
     """Pictures of a studio Short (look_local.sh) are drawn on the cloud box while render/cloud/.nbox exists (DECISIONS #83): the laptop stays cool and nobody waits in line.
     None = not such a job, no box, or the box gave no answer in 25 minutes: then the laptop does it as before."""
     render = HERE.parent / "render"
+    if label.endswith("-types") and os.environ.get("SHORTS_REMOTE") != "0" and (render / "cloud" / ".nbox").exists():
+        return 0  # look_local.sh checks the types before it draws; on the box that is the first line of the same job (types.sh alone has the label -tsc and stays here)
     m = re.search(r"node stills3\.mjs (.*?) --out (\S+) --entry src/one_\w+\.tsx (.+?) 2>&1", cmd[-1]) if label.endswith("-look") else None
     if m is None or os.environ.get("SHORTS_REMOTE") == "0" or not (render / "cloud" / ".nbox").exists():
         return None
@@ -148,7 +150,7 @@ def cloud_look(label: str, cmd: list[str]) -> int | None:
     types = (out / "log.txt").read_text(encoding="utf-8", errors="replace") if (out / "log.txt").exists() else ""  # look_local.sh has put the type errors there
     if (out / "sheet.jpg").exists():
         (out / "sheet.jpg").replace(out / "sheet_before.jpg")
-    line = f"node stills3.mjs {m[1].replace('--gl angle', '--gl swangle')} --out res --entry src/one.tsx {m[3]} 2>&1 | grep -v -e Clock -e swiftshader -e three.core; exit ${{PIPESTATUS[0]}}"
+    line = f"npx tsc --noEmit -p tsconfig.one.json | head -20; node stills3.mjs {m[1].replace('--gl angle', '--gl swangle')} --out res --entry src/one.tsx {m[3]} 2>&1 | grep -v -e Clock -e swiftshader -e three.core; exit ${{PIPESTATUS[0]}}"
     print(f"[lock] {label}: drawn on the cloud box", flush=True)
     try:
         rc = nbox.run(label.removesuffix("-look"), out, ["bash", "-c", line])
