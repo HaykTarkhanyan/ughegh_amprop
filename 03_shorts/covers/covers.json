@@ -1,0 +1,136 @@
+{
+ "zero_knowledge_short": {
+  "title": "Ինչպե՞ս ստուգել|գաղտնիքը",
+  "bg": "#CDBDF2",
+  "video": "ZkShort.mp4",
+  "at": 32,
+  "crop": [
+   470,
+   560,
+   560,
+   396
+  ]
+ },
+ "pilot_survivorship": {
+  "title": "Փրկվածի|մոլորություն",
+  "bg": "#A9D8F0",
+  "video": "Survivorship.mp4",
+  "at": 24.5,
+  "crop": [
+   40,
+   386,
+   1000,
+   690
+  ]
+ },
+ "motion_sickness": {
+  "title": "Ինչո՞ւ է ճանապարհին|սիրտդ խառնում",
+  "bg": "#9ADBC9",
+  "video": "MotionSickness.mp4",
+  "at": 54,
+  "crop": [
+   60,
+   350,
+   960,
+   770
+  ]
+ },
+ "kids_tv": {
+  "title": "Ինչո՞ւ է երեխան|«անջատվում»",
+  "bg": "#FFC9A3",
+  "video": "KidsTv.mp4",
+  "at": 43,
+  "crop": [
+   0,
+   330,
+   1080,
+   830
+  ]
+ },
+ "spicy_food": {
+  "title": "Ինչո՞ւ ենք|սիրում կծուն",
+  "bg": "#FF9E8F",
+  "video": "SpicyFood.mp4",
+  "at": 41,
+  "crop": [
+   30,
+   420,
+   980,
+   700
+  ]
+ },
+ "bulls_cows": {
+  "title": "Կովիկներ ու|ցուլիկներ",
+  "bg": "#B9E08A",
+  "video": "BullsCows_final.mp4",
+  "at": 1.2,
+  "crop": [
+   90,
+   420,
+   900,
+   580
+  ]
+ },
+ "noise_cancelling": {
+  "title": "Ձայն + ձայն|= լռություն",
+  "bg": "#A9D8F0",
+  "video": "NoiseCancelling.mp4",
+  "at": 5,
+  "crop": [
+   0,
+   440,
+   1080,
+   740
+  ]
+ },
+ "decoy_popcorn": {
+  "title": "Միջին չափը,|որ ոչ ոք չի գնում",
+  "bg": "#F9B8C8",
+  "video": "Decoy_final.mp4",
+  "at": 2.5,
+  "crop": [
+   0,
+   360,
+   1080,
+   760
+  ]
+ },
+ "yawning": {
+  "title": "Ինչո՞ւ է հորանջը|վարակիչ",
+  "bg": "#CDBDF2",
+  "video": "Yawning_final.mp4",
+  "at": 4.2,
+  "crop": [
+   110,
+   420,
+   860,
+   560
+  ]
+ },
+ "own_voice": {
+  "title": "Ըխք, էս ինչ ա|ձենս",
+  "bg": "#9ADBC9",
+  "video": "OwnVoice_final.mp4",
+  "at": 8.5,
+  "crop": [
+   70,
+   380,
+   940,
+   640
+  ]
+ },
+ "two_cubes": {
+  "title": "Երկու խորանարդ,|31 օր",
+  "raw": "two_cubes_1215.jpg",
+  "halo": "#FFFFFF"
+ },
+ "amberd_road": {
+  "title": "Մեքենան գլորվում է|դեպի վեր",
+  "raw": "amberd_road_248.jpg",
+  "zoom": 1.3,
+  "centre": [
+   0.47,
+   0.56
+  ]
+ }
+}

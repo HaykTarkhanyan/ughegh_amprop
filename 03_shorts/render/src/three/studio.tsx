@@ -27,7 +27,10 @@ import type { V3 } from "./kit3";
 export const W = 1080;
 export const H = 1920;
 // the picture's optical centre on the page: the camera looks at a point that lands here, not on the frame's middle
-export const PIC_CY = 740;
+export let PIC_CY = 740;
+// cover pictures (the `cover` prop of StudioShort) put it lower, where the platforms' grids look; nothing else may call setCover
+export const COVER = { on: false }; // on: no titles and no labels that are fixed to the page
+export const setCover = (cy: number) => { PIC_CY = cy; COVER.on = true; };
 
 export const INKY = { ...PAPER, floor: "#F6E9D9", steel: "#B9C0C9", dark: "#3B3642", wood: "#D9B48A", red: "#D7263D", sky: "#CFE8F3" };
 
@@ -255,7 +258,7 @@ export const Studio: React.FC<StudioProps> = ({ view, children, at = [0, 0.8, 0]
 export const Tag: React.FC<{ p?: P3; view?: View; x?: number; y?: number; on: number; children: React.ReactNode; bg?: string; ink?: string; size?: number; dy?: number; dx?: number; line?: string }> = ({
   p, view, x, y, on, children, bg = "#FFFFFF", ink = PAPER.ink, size = 38, dy = 0, dx = 0, line,
 }) => {
-  if (on <= 0.01) return null;
+  if (on <= 0.01 || (COVER.on && !p)) return null;
   const s = p && view ? screenOf(p, view) : { x: x ?? W / 2, y: y ?? 600 };
   return (
     <div style={{ position: "absolute", left: s.x + dx, top: s.y + dy, transform: `translate(-50%,-50%) scale(${Math.min(on, 1.12)})`, opacity: clamp01(on * 2), fontFamily: FONT, fontSize: size, fontWeight: 850, color: ink,

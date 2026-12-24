@@ -17,6 +17,7 @@ import type { Cue } from "../series/sfx";
 import { FONT, pop, ramp } from "../theme";
 import { clamp01 } from "./kit3";
 import { SourceCard } from "./SourceCard";
+import { COVER, setCover } from "./studio";
 import type { Timeline } from "./SourceCard";
 
 export const FPS = 30;
@@ -24,9 +25,10 @@ export const SOURCE_Y = 1118; // top of the card whose middle is at y 1150
 export const CAP_TOP = 1270;
 export type StudioDef = { id: string; short: string; raw: unknown; Scene: React.FC<{ S: Timeline }>; cues: (S: Timeline) => Cue[]; ownTitle?: string[]; bare?: (S: Timeline) => [number, number][] };
 
+// cover pictures (tools/make_covers.py): the bare scene at one frame, no title, captions, sources or veil, its middle at y `cy`: --props {"cover":{"cy":1080}}
 // a title in one or two lines ("line 1|line 2"), the last one on the highlighter, as manim's two_lines
 export const Title: React.FC<{ text: string; on: number; y?: number; size?: number; t?: number; t0?: number }> = ({ text, on, y = 168, size = 74 }) => {
-  if (on <= 0.01) return null;
+  if (on <= 0.01 || COVER.on) return null;
   const lines = text.split("|");
   const fit = (s: string) => Math.min(size, 1190 / Math.max(1, s.length * 0.98));
   return (
@@ -77,7 +79,9 @@ export const studioComposition = (d: StudioDef) => {
   const cues = d.cues(S);
   const bare = d.bare?.(S) ?? []; // stretches in which the scene has the whole frame: no captions, no veil, no source card
   // audioOnly: no picture, only the sound (resound.py puts it under a finished picture)
-  const Short: React.FC<{ audioOnly?: boolean }> = ({ audioOnly }) => (
+  const Short: React.FC<{ audioOnly?: boolean; cover?: { cy: number } | null }> = ({ audioOnly, cover }) => {
+    if (cover) { setCover(cover.cy); return <AbsoluteFill style={{ background: L.bg }}><d.Scene S={S} /></AbsoluteFill>; }
+    return (
     <LookCtx.Provider value={L}>
       <AbsoluteFill style={{ background: L.bg }}>
         {audioOnly ? null : <d.Scene S={S} />}
@@ -91,8 +95,9 @@ export const studioComposition = (d: StudioDef) => {
         <Sfx cues={cues} />
       </AbsoluteFill>
     </LookCtx.Provider>
-  );
-  return <Composition key={d.id} id={d.id} component={Short} defaultProps={{ audioOnly: false }} durationInFrames={frames} fps={FPS} width={1080} height={1920} />;
+    );
+  };
+  return <Composition key={d.id} id={d.id} component={Short} defaultProps={{ audioOnly: false, cover: null }} durationInFrames={frames} fps={FPS} width={1080} height={1920} />;
 };
 
 // timing helpers for scenes: `during` is 1 between two times with soft edges; `beatOf` the running beat

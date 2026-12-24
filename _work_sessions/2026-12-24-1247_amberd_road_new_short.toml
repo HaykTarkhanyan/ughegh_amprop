@@ -9,13 +9,16 @@ done = [
   "Slope from four height maps (measure/slope.py): about 6 percent before the spot, 0 to 2 percent down at the spot, no climb on any of them",
   "Draft checked: every second looked at, no flashes, longest still 1.6 s, -14.1 LUFS, voice transcribed and compared with the script",
   "Channel texts (Aik): YouTube description and links, Facebook links now have Instagram and TikTok; no Notion there",
+  "Aik approved v1 with two changes (neutral = նեյտրալի վրա, Aragats at the start); final rendered, checked: render/out/final/AmberdRoad_final.mp4",
+  "Covers for all 12 Shorts (DECISIONS #85): set and checked on YouTube and Facebook for the 11 published ones",
 ]
 pending = [
-  "Aik: review of AmberdRoad v1 (AR1 is the place right, AR2 neutral gear wording, AR3 closing line)",
+  "Aik: texts and time for posting the Amberd road (Q4), is the place right (AR1)",
+  "Aik: Instagram covers of the 11 old Shorts, only possible in the phone app",
   "Aik: Telegram channel description still links to Notion (text was put on the clipboard), Instagram links only in the phone app",
   "Aik: Q2 replace the Notion link in six video descriptions of 2025? Q3 spelling of TikTok in Armenian",
 ]
-next = ["After Aik's comments: fixes, final render, publish.json", "30 December: count the numbers of two_cubes after 7 days"]
+next = ["Post the Amberd road with its cover", "30 December: count the numbers of two_cubes after 7 days"]
 files = ["03_shorts/amberd_road/", "03_shorts/render/src/three/AmberdRoad3D.tsx", "03_shorts/render/src/data/amberd_relief.json", "03_shorts/render/PARTS.md", "03_shorts/PUBLISHING.md"]
 commits = ["1f3c5b2", "3393344", "c61452b", "98af251"]
 notes = "Cost: voice about $0.021, voice check about $0.005, no cloud. The number 'all 20' told to Aik earlier was wrong: 16 of 20 saw a climb, 4 level (Experiment 1); the experiment in which everybody was fooled had 8 people."

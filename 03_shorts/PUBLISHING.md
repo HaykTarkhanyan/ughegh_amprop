@@ -178,6 +178,19 @@ which `ugheghamprop` satisfies.
   5MtsvgpeOHU, rzH59KVBhHw, O2jyzAW0RoQ, yIoV0wVEw98, 1EaplK9GonY.
 - **LinkedIn:** no Page for the channel (DECISIONS #35); Hayk shares selected videos from his own profile.
 
+## Covers (DECISIONS #85, checked on 2026-12-24)
+
+`covers/covers.json` -> `python tools/make_covers.py <short>` -> `covers/<short>.jpg` (and `render/out/covers/grid.jpg`, the profile as the grids show it). `publish.json` gets `"thumbnail": "covers/<short>.jpg"`.
+
+| Platform | While posting | After posting |
+|---|---|---|
+| YouTube | `publish.py post` sets `thumbnail` | Studio > the Short > Details > Thumbnail > Upload file (tall JPEG accepted); check `i.ytimg.com/vi/<id>/hqdefault.jpg` (`oardefault.jpg` keeps YouTube's own frame) |
+| Facebook | Business Suite: Thumbnail > Upload image | any time: `python tools/set_facebook_covers.py <short>` (Graph API, reads the result back) |
+| Instagram | Business Suite: Thumbnail > Upload image | only in the phone app: the reel > ... > Edit > Cover. Business Suite has "Edit reel" switched off for Instagram, and instagram.com is not automated (the lock of 6 December) |
+| TikTok | Edit cover > Upload cover | "once a day and within the first 7 days of posting" (its own words), and on the web only another frame of the film plus stickers, no upload |
+
+Done on 2026-12-24 for the 11 Shorts published until then: YouTube and Facebook (all compared with our files). TikTok unchanged. Instagram waits for Aik's phone.
+
 ## Published videos
 
 - **Zero-knowledge proofs, long video (YouTube, uploaded 2026-12-05 15:34 CET, public 15:45):**
