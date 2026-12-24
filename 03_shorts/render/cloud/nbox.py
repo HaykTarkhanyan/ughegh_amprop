@@ -164,7 +164,9 @@ def fetch_job(job: str, out: Path, t0: float) -> int:
             text = (get(done + "log.txt", missing_ok=True) or b"waiting").decode("utf-8", "replace")
             log.info("%s %.0f s: %s", job, time.time() - t0, text.replace("\r", "\n").strip().splitlines()[-1][:140])
             shown = time.time()
-        time.sleep(2)
+        if not STATE.exists() and time.time() - t0 > 60:
+            raise RuntimeError(f"{job}: the box was deleted while this job waited; nobody will do it")  # 2026-12-24: an agent waited 70 minutes for a box that was gone
+        time.sleep(5)
     out.mkdir(parents=True, exist_ok=True)
     for it in json.loads(api(f"{API}?prefix={quote(done, safe='')}&fields=items(name)"))["items"]:
         f = out / it["name"][len(done):]
