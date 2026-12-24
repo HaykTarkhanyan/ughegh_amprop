@@ -7,18 +7,20 @@ areas = ["03_shorts/render", "03_shorts/manim/lock.py", "03_shorts/<14 Shorts>/P
 done = [
   "Aik, 01:31: 'pls do many parallel agents and a lot of nicer quality'. Fourteen agents, one Short each (two did two), plus three more second directors at 05:09.",
   "Second directors' passes: hangover v3 (a lodger with a suitcase and a dhol), seasons_tilt v5 (one hero, his dog, a Sun with a face), leap_years v4 (a clock with a guilty face).",
-  "Redrawn from 2D to 3D: spotify_shuffle v3, earworm v3, waiting v5, simpson v5, london_bombs v4, mem_fair_share v3, bayes_test v6, qwerty v6, mem_face_name v3, mama_words v3, birthday_paradox v4; mem_crash_word v2 in progress.",
+  "Second directors, second wave: monty_hall v6 (a look behind the set), sleep_paralysis v4 (the body as a house), fear_two_roads v4 (a city at night).",
+  "Redrawn from 2D to 3D: spotify_shuffle v3, earworm v3, waiting v5, simpson v5, london_bombs v4, mem_fair_share v3, bayes_test v6, qwerty v6, mem_face_name v3, mama_words v3, birthday_paradox v4; mem_crash_word v2. london_bombs v4 was redrawn too, then dropped by Aik (24 Dec, 10:56).",
   "shazam v5: a third pass by the main session (cafe, gallery of skies, archivist).",
   "The finish (look.tsx, DECISIONS #82): soft warm creases where things touch, on every Studio, at half resolution.",
   "Looks ten times faster: renderFrames with a list of frames instead of one renderStill per picture; small public folder; type checks in a queue of their own; a fair queue (learning 2026-12-24-0430).",
   "Kit bug found by an agent and fixed: useLogo said 'ready' before the canvas was in the page (empty pictures after a jump, possibly the first frame after a cut).",
+  "All 18 drafts rendered (15 to 25 minutes each), looked at with one frame a second, searched for empty frames, flashes and still stretches (none longer than 2.1 s), sound -14.0 to -14.1 LUFS.",
+  "Numbers of 24 Dec 11:00: two cubes after 22 h: Instagram 1,239 views (4th of 12 reels), 34 s average watch time; YouTube 286; Facebook 80; TikTok gave no numbers.",
   "PC load (Aik: not at 100% for long): one render at a time with one page (about 16%); cloud box tried and given up (DECISIONS #83, #84); two stuck or noisy programs of other sessions found together with those sessions.",
   "Disk (Aik: 'make sure that storage doesnt get full'): no render below 12 GB free, a watcher that wakes the session below 20 GB, 0.8 GB of leftovers removed.",
 ]
 pending = [
-  "Drafts still rendering one after the other (scratchpad/drafts_todo.txt, drafts_run.sh); each gets a per-second check and a review page.",
-  "Agents still running at 06:30: mem_crash_word, london_bombs (making the scene lighter: 0.4 frames a second), monty_hall, sleep_paralysis, fear_two_roads (second directors).",
-  "look_local.sh: 'set -o pipefail' could not be put in while agents had the file open.",
+  "Aik's review: 18 drafts, overview page 03_shorts/render/out/drafts/overview_2026-12-24.html (three pictures, questions and a link to each review page).",
+  "out/drafts holds every draft twice (nbox_<name>/ for patch_draft.sh and the finished copy); the first can go after the approval.",
 ]
 next = [
   "Aik reviews: the dated ones first (hangover 31 Dec-1 Jan, seasons 3 Jan, leap years 5-6 Jan), then finals, publish.json, posting.",
@@ -26,7 +28,7 @@ next = [
   "Parts worth moving into parts/: Pal (a person in two draws), Citizens, Pegs, Guests, Man with real hands, Beard, Rock, Worm, Juke, Singer, Church inside, Yard with umbrella.",
 ]
 files = ["03_shorts/render/src/three/*.tsx", "03_shorts/render/src/three/look.tsx", "03_shorts/render/stills3.mjs", "03_shorts/render/draft_parts.sh", "03_shorts/manim/lock.py", "DECISIONS.md #82-#84"]
-commits = ["57305e3..90684de"]
+commits = ["57305e3..6d1bc8f and the one with this log"]
 notes = [
   "Weekly limit of the Claude account: 19% at 01:30, 48% at 05:58 (shared with two other sessions). No new agents after that.",
   "Cloud: 97 minutes of one c2d-highcpu-8 on the trial credit. No paid calls.",
