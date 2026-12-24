@@ -1,6 +1,6 @@
 # Short: the road to Amberd where cars roll uphill
 
-Started 24 Dec 2026 (Aik: "i like 2"). Topic AM3 of `TOPIC_IDEAS_2026-12-22.md`. 3D studio, scene `render/src/three/AmberdRoad3D.tsx` (to come).
+Started 24 Dec 2026 (Aik: "i like 2"). Topic AM3 of `TOPIC_IDEAS_2026-12-22.md`. 3D studio, scene `render/src/three/AmberdRoad3D.tsx`, composition `AmberdRoad3D`.
 
 ## The idea in one paragraph
 
@@ -34,6 +34,23 @@ heights from four maps. The one picture of the Short: the whole frame turns unti
 **10. closing.** Ամբերդ գնալիս ստուգիր հեռախոսիդ հարթաչափով։ Ջուրը գիտի, թե որն է ներքևը։ Աչքդ՝ ոչ միշտ։
 
 <!-- script:end -->
+
+## The picture
+
+One world for the hook, the bottle, the water and the tilt: everything in it goes down to the right, 13 degrees around and 3.5 degrees at the spot. The whole picture is turned by 11 degrees round the
+line of sight, as the eye does when it takes the slope for the floor; then the gentle part climbs. In the tilt beat the finished picture is turned back by the same 11 degrees, and Ararat, which stood
+crooked, stands upright. Orange = what the eye sees, blue = what is really so.
+
+| Beat | Picture | Measured or drawn |
+|---|---|---|
+| hook, magnet | cabriolet Zhiguli in neutral, bottle, water; magnet under the road; the magnet lifts nails, not the bottle, not the water | drawn, the tag says the slope is enlarged (really about 6 % and 1 %) |
+| map | relief round the place, contour lines every 20 m, the road and its height profile; four maps with their numbers | measured: SRTM grid and profile (`measure/relief.py`), heights x6 (tag); slopes from `measure/slope.json` |
+| turn | the car on the real profile; the eye blushes | profile measured |
+| lab, tape | three boards, 3 / 1.5 / 3 % downhill drawn five times steeper (tag); 16 up, 4 level, 0 down; the tape through the hole | numbers from the paper (Experiment 1), people and room drawn |
+| why | the brain with a level at the horizon, mountains hide it; blue = as it is, orange = as it seems, both turned by 11 degrees | possible explanation of the authors, drawn |
+| tilt | the hook's picture in a frame, turned 11 degrees | same model, nothing changed but the hills sink away |
+| others | 22 pins = the 22 places of the paper's first footnote; a spirit level turns the arrows | places real (rounded), slopes drawn |
+| closing | phone level, water and the eye on a wall by the road, Amberd behind | drawn |
 
 ## Questions for Aik
 
