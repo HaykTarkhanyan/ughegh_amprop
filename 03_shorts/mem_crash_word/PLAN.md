@@ -319,4 +319,19 @@ The findings of `CODEX_FACTCHECK.md`, each checked against its source, and what 
   and it concerns the speed estimates, not the glass. Keep it in the voice, move it to the description, or drop it?
 - **MC13, «Մեկ բառից հետո ապակի «հիշողներն» ավելի շատ էին»:** the result of the second experiment in one line. Or
   «... ավելի շատ մարդ էր ասում, որ ապակի է տեսել»?
+- MC-3D1 (24 Dec): labels to check: «չհարցրին» (the group that was not asked), «որը որտեղի՞ց է», «փոխվում է միայն բայը».
+- MC-3D2 (24 Dec): in the court «հիշել» has no object; «... «հիշել» նրան՝ գորգոնզոլայի կողքին» would be clearer (one sentence of new voice).
+
+## Animation plan (v2, 3D studio, 2026-12-24)
+
+Memory is a small model town under a glass dome inside the head; every word that comes in through the ear may rebuild it. The crash in the first shot shows no broken glass and gives no speed.
+- **0-6 s:** two cars touch before the cheese shop; a policeman asks the viewer for the speed; the word on the sign is «ջախջախվեցին».
+- **6-23 s:** it was a film: Elizabeth Loftus, her students, a machine that asks the same question with other verbs.
+- **23-42 s:** the answers as columns, 51 against 66 km/h, for the same strip of film; the four staged crashes: real speed and mean guess.
+- **42-53 s:** 1974 and the repetition of 2021; the head opens: the model, the eyes as windows, the ear as a horn.
+- **53-82 s:** 150 students, a week later: "did you see broken glass?" There was none; 6, 7 and 16 of 50 say yes.
+- **82-96 s:** the hypothesis: what was seen and what was heard end up in one model.
+- **96-125 s:** a court (an invented example): the question puts the accused into the cheese shop; memory as evidence, to be asked early and without hints.
+- **125-150 s:** the patient with the mirror star, the long video; the model comes apart and is built again with every retelling.
+Weakest by the director's own judgement: the pink splinters are small; the shots with the patient are plain.
 

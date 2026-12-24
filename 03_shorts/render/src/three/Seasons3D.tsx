@@ -617,7 +617,7 @@ const Stick: React.FC<ShotP> = ({ t, T }) => {
             <Pup at={[-0.66, 0, -0.3]} yaw={-0.25} t={t} pant={1} s={0.95} sit up={0.05} /></>}
       </Studio>
       <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}><path d={`M ${a.x} ${a.y} L ${b.x} ${b.y} M ${a.x} ${a.y - 18} L ${a.x} ${a.y + 18} M ${b.x} ${b.y - 18} L ${b.x} ${b.y + 18}`} stroke={dec ? DEC : JUNE} strokeWidth={12} strokeLinecap="round" fill="none" /></svg>
-      <Tag x={(a.x + b.x) / 2} y={a.y + 80} on={dec ? pop(t, T.s2 - 0.15) : pop(t, T.s30 - 0.4)} size={66} bg={dec ? "#BFE0F7" : "#F9C6DA"}>{L < 0.95 ? `${Math.round(L * 100)} սմ` : `${(Math.round(L * 10) / 10).toString().replace(".", ",")} մ`}</Tag>
+      <Tag x={(a.x + b.x) / 2} y={a.y + 80} on={dec ? pop(t, T.s2 - 0.15) : pop(t, T.s30 - 0.4)} size={66} bg={dec ? "#BFE0F7" : "#F9C6DA"}>{!dec ? `${Math.round(100 / Math.tan(EJ))} սմ` : L < 0.95 ? `${Math.round(L * 100)} սմ` : `${(Math.round(L * 10) / 10).toString().replace(".", ",")} մ`}</Tag>
       <Tag p={[0, 0.62, 0]} view={cam} dx={dec ? -92 : 92} on={pop(t, T.stick - 0.2)} size={50}>1 մ</Tag>
       <Tag x={540} y={236} on={pop(t, T.shadow + 0.2)} size={56} bg={dec ? DEC : JUNE} ink="#FFFFFF" line="#FFFFFF">{dec ? "դեկտեմբերի ստվերը" : "հունիսի ստվերը"}</Tag>
       <Puffed k={sw} />
