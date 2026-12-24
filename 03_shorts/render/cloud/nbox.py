@@ -120,7 +120,7 @@ def run(short: str, out: Path, cmd: list[str]) -> int:
     if not STATE.exists():
         raise SystemExit("no box is up: python cloud/nbox.py up")
     shorts, entry = [short], one_entry(short)
-    t0, job = time.time(), f"{short}-{time.strftime('%H%M%S')}-{secrets.token_hex(2)}"
+    t0, job = time.time(), f"z{time.strftime('%m%d%H%M%S')}-{short}-{secrets.token_hex(2)}"  # the box takes jobs in the order of their names: first come, first served
     with tempfile.TemporaryDirectory() as d:
         tar = Path(d) / "job.tar.gz"
         sh = Path(d) / "cmd.sh"

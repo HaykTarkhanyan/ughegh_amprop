@@ -137,16 +137,26 @@ def acquire(label: str) -> None:
 
 def cloud_look(label: str, cmd: list[str]) -> int | None:
     """Pictures of a studio Short (look_local.sh) are drawn on the cloud box while render/cloud/.nbox exists (DECISIONS #83): the laptop stays cool and nobody waits in line.
-    None = not such a job, no box, or the box gave no answer in 25 minutes: then the laptop does it as before."""
+    None = not such a job, no box, or the box gave no answer in 75 minutes: then the laptop does it as before."""
     render = HERE.parent / "render"
-    if label.endswith("-types") and os.environ.get("SHORTS_REMOTE") != "0" and (render / "cloud" / ".nbox").exists():
+    # The laptop's graphics chip draws a picture in about 1 s at low load, the box (no such chip) in 14 s: so the box only takes what would have to wait here behind more than two others.
+    # look_local.sh asks twice, first for the types, then for the pictures: the first answer decides for both.
+    where = HERE / f".cloud-{label.rsplit('-', 1)[0]}"
+    if label.endswith("-types"):
+        waiting = [f for f in (HERE / ".render.line").glob("*_*_*") if alive(int(f.name.rsplit("_", 1)[1]))]
+        where.unlink(missing_ok=True)
+        if len(waiting) > 2 and os.environ.get("SHORTS_REMOTE") != "0" and (render / "cloud" / ".nbox").exists():
+            where.touch()
+    if label.endswith(("-types", "-look")) and not where.exists():
+        return None
+    if label.endswith("-types"):
         return 0  # look_local.sh checks the types before it draws; on the box that is the first line of the same job (types.sh alone has the label -tsc and stays here)
     m = re.search(r"node stills3\.mjs (.*?) --out (\S+) --entry src/one_\w+\.tsx (.+?) 2>&1", cmd[-1]) if label.endswith("-look") else None
     if m is None or os.environ.get("SHORTS_REMOTE") == "0" or not (render / "cloud" / ".nbox").exists():
         return None
     sys.path.insert(0, str(render / "cloud"))
     import nbox
-    out, nbox.TIMEOUT_S = render / m[2], 25 * 60
+    out, nbox.TIMEOUT_S = render / m[2], 75 * 60  # the wait in the box's own line counts too
     types = (out / "log.txt").read_text(encoding="utf-8", errors="replace") if (out / "log.txt").exists() else ""  # look_local.sh has put the type errors there
     if (out / "sheet.jpg").exists():
         (out / "sheet.jpg").replace(out / "sheet_before.jpg")

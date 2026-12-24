@@ -5,3 +5,4 @@ media/
 *.line/
 .prep_done
 .rbox
+.cloud-*

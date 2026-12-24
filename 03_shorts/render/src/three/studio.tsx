@@ -294,10 +294,14 @@ const logoLoad = () =>
     logoTex.colorSpace = THREE.SRGBColorSpace;
     logoTex.anisotropy = 8;
   }));
+let logoDone = false;
 export const useLogo = () => {
-  const [ready, setReady] = useState(false);
-  const [handle] = useState(() => delayRender("shirt logo"));
-  useEffect(() => { logoLoad().then(() => { setReady(true); continueRender(handle); }).catch((e) => cancelRender(e)); }, [handle]);
+  // Every shot has a canvas of its own, so this runs again at every cut. The picture may be taken only after the canvas is in the page: `continueRender` in an effect of the render that
+  // has `ready`, never beside `setReady` (until 2026-12-24 it was: pictures without any 3D after a jump, and the first frame after a cut of a film could be empty).
+  const [ready, setReady] = useState(logoDone);
+  const [handle] = useState(() => (logoDone ? null : delayRender("shirt logo")));
+  useEffect(() => { if (!ready) logoLoad().then(() => { logoDone = true; setReady(true); }).catch((e) => cancelRender(e)); }, [ready]);
+  useEffect(() => { if (ready && handle !== null) continueRender(handle); }, [ready, handle]);
   return ready;
 };
 const logoMat = () => once("logo", () => new THREE.MeshStandardMaterial({ map: logoTex, transparent: true, roughness: 0.8 }));
