@@ -3,7 +3,6 @@
 //   or 1,2.5,4 or a range: from:to:step, e.g. 0:30:2.5. ~10 s to bundle, then about 1 s a frame on the laptop's GPU (--gl swangle on a VM).
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderFrames, selectComposition } from "@remotion/renderer";
@@ -11,7 +10,7 @@ import { pubOne } from "./pub_one.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(`--${name}`); return i < 0 ? def : args.splice(i, 2)[1]; };
-const entry = opt("entry", "src/index.ts"), scale = Number(opt("scale", "0.5")), gl = opt("gl", "angle"), cols = Number(opt("cols", "6")), outArg = opt("out", ""), tabs = opt("tabs", gl === "angle" ? "1" : "3"), look = opt("look", ""), props = JSON.parse(opt("props", "{}"));
+const entry = opt("entry", "src/index.ts"), scale = Number(opt("scale", "0.5")), gl = opt("gl", "angle"), cols = Number(opt("cols", "6")), outArg = opt("out", ""), tabs = opt("tabs", gl === "angle" ? "1" : "3") /* one page on the laptop: about 16% of its processor (Aik, 2026-12-24: the PC must not stay at 100%) */, look = opt("look", ""), props = JSON.parse(opt("props", "{}"));
 const [id, ...raw] = args, ts = raw.flatMap((a) => a.split(",")).filter(Boolean);
 const out = outArg || path.join("out", "stills3", id ?? "x");
 if (!id || ts.length === 0) throw new Error("give a composition and at least one time");
@@ -19,8 +18,6 @@ const times = ts.flatMap((a) => { if (!a.includes(":")) return [Number(a)]; cons
 if (!times.every(Number.isFinite)) throw new Error(`not a time: ${ts.join(" ")}`);
 // the sheet of the last look is set aside first, so that after a crash nobody takes it for the new one (2026-12-24)
 if (fs.existsSync(path.join(out, "sheet.jpg"))) fs.renameSync(path.join(out, "sheet.jpg"), path.join(out, "sheet_before.jpg"));
-// on the laptop: one page and low priority, the browser inherits it (Aik, 2026-12-24: the PC must not stay at 100%)
-if (gl === "angle") os.setPriority(os.constants.priority.PRIORITY_BELOW_NORMAL);
 const t0 = Date.now();
 const one = /one_(\w+)\.tsx$/.exec(entry)?.[1], publicDir = one ? pubOne(one) : undefined; // one Short alone needs 15 MB of public/, not all 450
 const serveUrl = await bundle({ entryPoint: path.resolve(entry), rspack: true, publicDir });

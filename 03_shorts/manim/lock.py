@@ -202,6 +202,12 @@ def main() -> int:
     acquire(label)
     try:
         enough_disk(label)
+        if re.search(r"-(draft\d*|sound)$", label):
+            # draft_parts.sh starts this with low priority, for the wait. The render itself gets the normal one: when other programs fill the processor, a low one leaves it half a frame a
+            # second instead of 3 (2026-12-24), and it needs only about 16% of the PC
+            k = ctypes.windll.kernel32
+            k.GetCurrentProcess.restype = ctypes.c_void_p
+            k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()), 0x20)
         return subprocess.run([exe, *cmd[1:]]).returncode
     finally:
         release(str(os.getpid()))
