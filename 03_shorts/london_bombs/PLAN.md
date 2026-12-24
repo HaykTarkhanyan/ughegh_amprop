@@ -139,8 +139,7 @@ record in the production credits. No new licence verification is claimed here be
   the editor's concern; no owner approval is inferred.
 - **S4, new spoken designation:** keep «ֆաու-1» for V-1? The source line keeps `V-1` and attack years.
   This spelling is a wording question, not a glossary-backed decision.
-- LB3D-1 (24 Dec): labels to check: «պատահակա՞ն», «հարված՝ քառակուսում», «հարավ՝ ավելի խիտ», «լրացուցիչ կուտակումներ չգտան».
-- LB3D-2 (24 Dec): the voice says «միջին խտությունը»; clearer would be «հարվածների միջին խտությունը» (new voice for one sentence).
+- LB1 (24 Dec): labels to check: «պատահակա՞ն», «հարված՝ քառակուսում», «հարավ՝ ավելի խիտ», «լրացուցիչ կուտակումներ չգտան».
 
 ## Animation plan (v4, 3D studio, 2026-12-24)
 
