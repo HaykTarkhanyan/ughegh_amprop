@@ -10,11 +10,12 @@ done = [
   "Draft checked: every second looked at, no flashes, longest still 1.6 s, -14.1 LUFS, voice transcribed and compared with the script",
   "Channel texts (Aik): YouTube description and links, Facebook links now have Instagram and TikTok; no Notion there",
   "Aik approved v1 with two changes (neutral = նեյտրալի վրա, Aragats at the start); final rendered, checked: render/out/final/AmberdRoad_final.mp4",
+  "Telegram channel description: the four platforms instead of Notion (one change, allowed by Aik)",
+  "Instagram: looked at one reel on instagram.com; its edit window has no cover, so the 11 old covers stay",
   "Covers for all 12 Shorts (DECISIONS #85): set and checked on YouTube and Facebook for the 11 published ones",
 ]
 pending = [
-  "Aik: texts and time for posting the Amberd road (Q4), is the place right (AR1)",
-  "Aik: Telegram channel description still links to Notion (may Claude change it with the Telethon session? asked, Q6)",
+  "Aik: posting the Amberd road: 'not yet' on 24 December (Q4), is the place right (AR1)",
   "Aik: Q2 replace the Notion link in six video descriptions of 2025? Q3 spelling of TikTok in Armenian",
 ]
 next = ["Post the Amberd road with its cover", "30 December: count the numbers of two_cubes after 7 days"]
