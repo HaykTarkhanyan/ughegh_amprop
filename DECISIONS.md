@@ -2,9 +2,18 @@
 
 Newest at the top.
 
+## 84. Everything of the studio is drawn on the laptop's graphics chip, one job at a time and gently; the cloud box only as overflow
+
+- **Date / status:** 2026-12-24, active; supersedes #83 except for the half-resolution creases
+- **Decision:** Looks are rendered as a film with gaps (`renderFrames` with a list of frames), one browser page, below-normal priority; drafts in pieces of 30 s take turns with them in one fair line (`manim/lock.py`). The cloud box draws a look only when it is up and more than six jobs wait here.
+- **Why:** With the pages kept open a picture takes 1-2 s on the laptop and 14 s on the box (c2d-highcpu-8, no graphics chip, three jobs side by side). The Shazam draft stood at 424 of 4,510 frames after 25 minutes on the box, 2 h 14 min to go; on the laptop a draft runs at 3-4 frames a second. One such render takes about 16% of the laptop's processor.
+- **What kept the PC at 100% that night** was mostly something else: Windows Defender (21-25%), checking over 200 tiny processes in 20 seconds from four Claude sessions, and one stuck script. Found and mostly fixed in the other sessions.
+- **Alternatives rejected:** #83 as it was; more than one page (faster by a third, but the PC gets loud and hot); drafts in the cloud over night (the processors were worth more to another session of Aik's).
+- **What would change this:** a cloud machine with a graphics chip; Aik working on the PC while a render disturbs them.
+
 ## 83. Looks and their type checks run on the cloud box, drafts stay on the laptop's graphics chip but gently
 
-- **Date / status:** 2026-12-24, active
+- **Date / status:** 2026-12-24, superseded by #84 the same night
 - **Decision:** While `render/cloud/.nbox` exists, `manim/lock.py` sends every picture job of a studio Short (`look_local.sh`) to the box (c2d-highcpu-8, trial credit) with the type check in the same job; no agent has to know. If the box does not answer within 25 minutes, the laptop draws the job and says so. Drafts (`draft_parts.sh`) use the laptop's GPU with one page and below-normal priority, in pieces of 30 s. The creases of the finish (#82) are computed at half the picture's resolution.
 - **Why:** Aik, 2026-12-24: "I would prefer if you could use [the cloud] ... so that you don't keep the PC on 100% CPU or something for too long." With 13 drawing agents the laptop stood at 99-100%, and eight jobs waited in line for 20 minutes.
 - **Measured the same night:** 54 pictures took 446 s on the box, 59 took 209 s on the laptop. Six pictures of Shazam on the box, two other jobs beside it: 54 s without the finish, 123 s with it, 76 s with the creases at half resolution (mean difference 0.15 to 0.48 of 255). Sending a job fell from 34-46 s to 5-11 s when all processes share one access token.
