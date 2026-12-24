@@ -76,3 +76,20 @@ clustering illusion with data; this one is its everyday version, so it avoids Po
   expectation? Now: top = human.
 - **NS2.** The jobs beat paraphrases the 2005 line from BetaNews. Keep it, or drop the beat to save ~10 s?
 - **NS3.** Voice: TTS as usual, or your own reading?
+
+## Animation plan (v3, 3D studio, 2026-12-24)
+
+Songs are small singers (four artists with five songs each), the service is a jukebox with a face. Every random row comes from a seeded generator; the row of the quiz is the one of FACTS.md (Python, seed 509), rebuilt in the code.
+- **0-22 s:** the listener on the sofa between three copies of one singer; an engineer turns the dial down; protest; the press; two halves of a record.
+- **22-46 s:** the choir of 20; a row made by hand and one made by chance: which is random? The clumps give chance away; the brain as a detective; only about 1 of 87 shuffles has no repeat.
+- **46-65 s:** the concert hall: with 19 neighbours four are the same singer on average; the same count on the rack.
+- **65-84 s:** people want an even spread; coins that change sides too often; most take 60 percent of changes for the most random row; red strings on the wall: no pattern there.
+- **84-109 s:** the workshop; grey painted with dots; each artist's songs spread out on running lanes, every step a little different.
+- **109-139 s:** 2005: less random so that it feels more random; today: several orders, songs heard lately come later; pure chance can be switched on.
+- **139-150 s:** clumps come from chance, the pattern from us: stars and their figures.
+Weakest by the director's own judgement: four shots use similar racks; small figures in the pause of the quiz.
+
+## Questions for Aik
+- SP1-3D (24 Dec): labels to check: «հաջորդը՝ էլի՞ նա», «հավասար ցրված».
+- SP2-3D (24 Dec): the voice says «երգերն ավելի ուշ են»; clearer: «ավելի ուշ են հնչում» (one sentence of new voice).
+
