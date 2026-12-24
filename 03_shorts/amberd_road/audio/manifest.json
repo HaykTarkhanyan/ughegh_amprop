@@ -5,84 +5,84 @@
   "style": "",
   "beats": {
     "hook": {
-      "text": "Ամբերդի ճանապարհին մեքենան դնում ես չեզոք փոխանցման վրա, ու այն սկսում է գլորվել։ Դեպի վեր։",
+      "text": "Արագածի լանջին՝ Ամբերդի ճանապարհին, մեքենան դնում ես նեյտրալի վրա, ու այն սկսում է գլորվել։ Դեպի վեր։",
       "file": "hook.wav",
-      "seconds": 6.39,
+      "seconds": 8.18,
       "voice": "Sadaltager",
       "model": "gemini-3.8-flash-tts",
       "style": ""
     },
     "magnet": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Շիշն էլ է վեր գլորվում, ջուրն էլ է վեր հոսում։ Ասում են՝ գետնի տակ մագնիս կա։ Բայց մագնիսը չի քաշում ո՛չ պլաստիկե շիշը, ո՛չ էլ ջուրը։",
       "file": "magnet.wav",
-      "seconds": 10.44,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 10.44
     },
     "map": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Այդ տեղը գտանք արբանյակային քարտեզի վրա ու նայեցինք բարձրությունները։ Սկզբում ճանապարհը կտրուկ իջնում է՝ 100 մետրի վրա մոտ 6 մետր։ Իսկ հենց այդ տեղում՝ մոտ 1 մետր։ 4 քարտեզից ոչ մեկը վերելք ցույց չի տալիս։",
       "file": "map.wav",
-      "seconds": 14.86,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 14.86
     },
     "turn": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Ուրեմն մեքենան դեպի ներքև է գլորվում։ Սխալվում է աչքդ։",
       "file": "turn.wav",
-      "seconds": 3.54,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 3.54
     },
     "lab": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Իտալացի հոգեբանները սեղանի վրա նույնպիսի ճանապարհ սարքեցին՝ կտրուկ, մեղմ ու նորից կտրուկ։ Ամբողջն իջնում էր։ Բայց 20 հոգուց 16-ին թվաց, թե մեղմ մասը բարձրանում է, իսկ մյուս 4-ին՝ թե հարթ է։ Որ իջնում է, ոչ ոք չտեսավ։",
       "file": "lab.wav",
-      "seconds": 18.85,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 18.85
     },
     "tape": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Հետո այդ «վերելքին» կպչուն ժապավենի գլանակ դրեցին, ու այն «բարձրացավ»։ Մարդիկ զարմանում էին, ոմանք՝ նույնիսկ վախենում։",
       "file": "tape.wav",
-      "seconds": 8.46,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 8.46
     },
     "why": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Ինչո՞ւ է այդպես։ Ուղեղդ թեքությունը չափում է հորիզոնով, իսկ սարերում այն չի երևում։ Կտրուկ զառիվայրը քեզ ավելի հարթ է թվում, քան կա։ Դրա համար կողքի մեղմ զառիվայրն արդեն վերելք է թվում։",
       "file": "why.wav",
-      "seconds": 12.06,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 12.06
     },
     "tilt": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Հիմա նկարը թեքենք այնքան, որ հորիզոնն ուղիղ լինի։ Տեսնո՞ւմ ես։ Ճանապարհն իջնում է։",
       "file": "tilt.wav",
-      "seconds": 5.24,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 5.24
     },
     "others": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
       "text": "Այսպիսի տեղեր աշխարհում 20-ից ավելի են հաշվել։ Որտեղ թեքությունը չափել են, այն միշտ հակառակն է եղել։",
       "file": "others.wav",
-      "seconds": 7.08,
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "seconds": 7.08
     },
     "closing": {
-      "text": "Ամբերդ գնալիս ստուգիր հեռախոսիդ հարթաչափով։ Ջուրը գիտի, թե որն է ներքևը։ Աչքդ՝ ոչ միշտ։",
-      "file": "closing.wav",
-      "seconds": 5.83,
       "voice": "Sadaltager",
       "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "style": "",
+      "text": "Ամբերդ գնալիս ստուգիր հեռախոսիդ հարթաչափով։ Ջուրը գիտի, թե որն է ներքևը։ Աչքդ՝ ոչ միշտ։",
+      "file": "closing.wav",
+      "seconds": 5.83
     }
   }
 }

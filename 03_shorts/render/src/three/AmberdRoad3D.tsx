@@ -43,7 +43,7 @@ const rad = Math.PI / 180;
 const bump = (t: number, at: number, d: number) => { const u = (t - at) / d; return u <= 0 || u >= 1 ? 0 : Math.sin(Math.PI * u); };
 
 const times = (S: Timeline) => ({
-  hook: S.beat("hook"), neutral: S.at("hook", "չեզոք"), starts: S.at("hook", "սկսում"), toward: S.at("hook", "Դեպի"), up: S.at("hook", "վեր"),
+  hook: S.beat("hook"), neutral: S.at("hook", "նեյտրալի"), starts: S.at("hook", "սկսում"), toward: S.at("hook", "Դեպի"), up: S.at("hook", "վեր"),
   mag: S.beat("magnet"), bottle: S.at("magnet", "Շիշն"), water: S.at("magnet", "ջուրն"), say: S.at("magnet", "Ասում"), under: S.at("magnet", "գետնի"), is: S.at("magnet", "մագնիս", 0), but: S.at("magnet", "Բայց"), plastic: S.at("magnet", "պլաստիկե"), nor: S.at("magnet", "ո՛չ", 1), wat2: S.at("magnet", "ջուրը"),
   map: S.beat("map"), found: S.at("map", "գտանք"), sat: S.at("map", "արբանյակային"), looked: S.at("map", "նայեցինք"), heights: S.at("map", "բարձրությունները"), first: S.at("map", "Սկզբում"), steep: S.at("map", "կտրուկ"), m100: S.at("map", "100"), m6: S.at("map", "6"), here: S.at("map", "հենց"), m1: S.at("map", "1", 1), four: S.at("map", "4"), none: S.at("map", "ոչ"), rise: S.at("map", "վերելք"),
   turn: S.beat("turn"), down: S.at("turn", "ներքև"), wrong: S.at("turn", "Սխալվում"), eye: S.at("turn", "աչքդ"),
@@ -223,9 +223,9 @@ const lookH = (x: number, up = 1.9): V3 => [x, -Math.tan(ROLL) * x + up, 0];
 const carX = (t: number, t0: number) => { const u = Math.max(0, t - t0); return -4.3 + 0.62 * u * u; };
 
 const Hook: React.FC<ShotP> = ({ t, T }) => {
-  const t0 = T.starts - 0.25, x = carX(t, t0), hand = ramp(t, T.neutral - 0.75, 0.5), joy = ramp(t, T.neutral + 0.95, 0.45), gear = smooth((t - T.neutral - 0.15) / 0.3), k = smooth((t - t0) / 3.6);
+  const t0 = T.starts - 0.25, x = t < t0 ? -4.3 - 1.3 * Math.pow(1 - clamp01(t / 2.5), 2) : carX(t, t0), PX = -2.7, pin: V3 = [PX, hillY(PX, -13) - 0.05, -13], here = 1 - ramp(t, T.neutral - 1.05, 0.25), hand = ramp(t, T.neutral - 0.75, 0.5), joy = ramp(t, T.neutral + 0.95, 0.45), gear = smooth((t - T.neutral - 0.15) / 0.3), k = smooth((t - t0) / 3.6);
   const lev: V3 = [-4.05, ry(-4.05) + 1.12, 0];
-  const cam = shotAt(t, [{ at: 0, c: lookH(-2.6, 1.25), h: 6.6, yaw: 0.12, pitch: 0.055 }, { at: T.neutral - 0.95, dur: 0.85, c: lev, h: 1.25, yaw: -0.12, pitch: 0.52 }, { at: T.neutral + 0.85, dur: 0.8, c: lookH(-2.2, 1.35), h: 7.2, yaw: 0.02, pitch: 0.055 }]);
+  const cam = shotAt(t, [{ at: 0, c: lookH(-3.4, 1.25), h: 6.9, yaw: 0.1, pitch: 0.055 }, { at: 0.02, dur: 2.95, c: lookH(-2.55, 1.2), h: 6.2, yaw: 0.02, pitch: 0.055 }, { at: T.neutral - 0.95, dur: 0.85, c: lev, h: 1.25, yaw: -0.12, pitch: 0.52 }, { at: T.neutral + 0.85, dur: 0.8, c: lookH(-2.2, 1.35), h: 7.2, yaw: 0.02, pitch: 0.055 }]);
   const v: View = k > 0 ? shotAt(t, [{ at: 0, c: lookH(lerp(-2.2, 2.7, k), lerp(1.35, 1.6, k)), h: lerp(7.2, 7.6, k), yaw: lerp(0.02, -0.1, k), pitch: 0.055 }]) : cam, view = k > 0 && t > T.neutral + 1.65 ? v : cam;
   const run = (x + 4.3) / 0.3, a = ramp(t, T.toward, 0.7), p: V3 = [x - 0.6, ry(x) + 2.15, 0];
   return (
@@ -234,11 +234,12 @@ const Hook: React.FC<ShotP> = ({ t, T }) => {
         <Rolled view={view}>
           <Land view={view} />
           <OnRoad x={x}><Zhiguli roll={run} gear={gear}><Crew t={t} hand={hand} joy={joy} ears={clamp01((t - t0) / 1.5)} /></Zhiguli></OnRoad>
-          <Tail x={x} t={t} k={clamp01((t - t0 - 0.5) / 1)} />
+          <Tail x={x} t={t} k={clamp01((t - t0 - 0.5) / 1)} />{here > 0.02 ? <group position={pin} rotation={[0, 0, -ROLL]}><Pin at={[0, 0.06 * Math.abs(Math.sin(t * 3.2)), 0]} s={1.7 * here} /></group> : null}
           {a > 0.02 ? <group position={p} rotation={[0, 0, slope(x)]}><Arrow3 a={[0, 0, 0]} d={[2.6, 0, 0]} color={SEEN} k={a} r={0.13} /></group> : null}
         </Rolled>
       </Studio>
-      <Tag p={rolled([lev[0] + 0.35, lev[1] + 0.05, 0], view)} view={view} on={during(t, T.neutral + 0.2, T.neutral + 1.15, 0.18)} dx={130} dy={-190} size={72}>չեզոք</Tag>
+      <Tag p={rolled([pin[0], pin[1] + 0.6, pin[2]], view)} view={view} on={here} dx={194} size={48}>Արագած</Tag>
+      <Tag p={rolled([lev[0] + 0.35, lev[1] + 0.05, 0], view)} view={view} on={during(t, T.neutral + 0.2, T.neutral + 1.15, 0.18)} dx={130} dy={-190} size={72}>նեյտրալ</Tag>
     </>
   );
 };

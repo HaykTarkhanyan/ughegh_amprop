@@ -11,9 +11,9 @@ heights from four maps. The one picture of the Short: the whole frame turns unti
 
 <!-- script:start -->
 
-10 beats, 1,271 characters (1,294 with numbers spelled out): ~88 s of speech, ~1:34 with pauses and the end tail, 3.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+10 beats, 1,281 characters (1,304 with numbers spelled out): ~89 s of speech, ~1:35 with pauses and the end tail, 3.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Ամբերդի ճանապարհին մեքենան դնում ես չեզոք փոխանցման վրա, ու այն սկսում է գլորվել։ Դեպի վեր։ *[pause 1 s]*
+**1. hook.** Արագածի լանջին՝ Ամբերդի ճանապարհին, մեքենան դնում ես նեյտրալի վրա, ու այն սկսում է գլորվել։ Դեպի վեր։ *[pause 1 s]*
 
 **2. magnet.** Շիշն էլ է վեր գլորվում, ջուրն էլ է վեր հոսում։ Ասում են՝ գետնի տակ մագնիս կա։ Բայց մագնիսը չի քաշում ո՛չ պլաստիկե շիշը, ո՛չ էլ ջուրը։
 
@@ -51,6 +51,11 @@ crooked, stands upright. Orange = what the eye sees, blue = what is really so.
 | tilt | the hook's picture in a frame, turned 11 degrees | same model, nothing changed but the hills sink away |
 | others | 22 pins = the 22 places of the paper's first footnote; a spirit level turns the arrows | places real (rounded), slopes drawn |
 | closing | phone level, water and the eye on a wall by the road, Amberd behind | drawn |
+
+## Aik's review of v1 (24 Dec 2026)
+
+"the video is good, great job", with two changes: «նեյտրալի վրա» instead of «չեզոք փոխանցման վրա» (AR2), and Aragats named at the start («Արագածի լանջին՝ Ամբերդի ճանապարհին»). Only the first clip was
+recorded again; the car now drives up and stops while the voice says it, and a pin on the slope says «Արագած». The final is rendered from this. Posting texts: `publish.json` (proposal).
 
 ## Questions for Aik
 

@@ -1,0 +1,38 @@
+{
+ "approved": "Aik, 2026-12-24: video approved ('the video is good, great job') with two changes of the first sentence (neutral = «նեյտրալի վրա», Aragats named at the start); title, caption, hashtags, sources and notes are Claude's proposal, NOT approved yet",
+ "video": "render/out/final/AmberdRoad_final.mp4",
+ "title": "Արագածի լանջին մեքենան գլորվում է դեպի վեր",
+ "caption": "Ամբերդի ճանապարհին մեքենան դնում ես նեյտրալի վրա, ու այն սկսում է գլորվել դեպի վեր։ Մագնի՞ս է, թե՞ մի ուրիշ բան։ Այդ տեղը գտանք արբանյակային քարտեզի վրա ու նայեցինք բարձրությունները։ Իսկ դու եղե՞լ ես այնտեղ։ Գրիր մեկնաբանություններում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#Արագած",
+  "#Ամբերդ",
+  "#Հայաստան"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Հակագրավիտացիոն բլուրները տեսողական պատրանք են (Bressan et al., 2003)",
+   "https://doi.org/10.1111/1467-9280.02451"
+  ],
+  [
+   "Նույն հոդվածի ամբողջական տեքստը",
+   "https://zenodo.org/records/1006741"
+  ],
+  [
+   "Երկրի բարձրությունների քարտեզը (NASA SRTM)",
+   "https://www.earthdata.nasa.gov/data/instruments/srtm"
+  ],
+  [
+   "Ամբերդի ճանապարհը (OpenStreetMap)",
+   "https://www.openstreetmap.org/way/187998840"
+  ]
+ ],
+ "notes": [
+  "Ամբերդի ճանապարհի թեքությունը հաշվել ենք 4 բաց քարտեզով, տեղում չենք չափել։ Նկարներում թեքությունը մեծացված է։",
+  "Եթե ուզում ես ինքդ փորձել, մեքենան ճանապարհի մեջտեղում մի՛ կանգնեցրու։"
+ ]
+}

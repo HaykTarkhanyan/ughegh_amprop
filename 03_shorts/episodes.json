@@ -1,5 +1,20 @@
 [
  {
+  "folder": "amberd_road",
+  "title": "the road to Amberd where cars roll uphill",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 10,
+  "planned_s": 95,
+  "script_sha": "02d301c0cd2b",
+  "approved_sha": "02d301c0cd2b",
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "approved"
+ },
+ {
   "folder": "anchoring_wheel",
   "title": "Anchoring: from a wheel of fortune to proposed prison sentences",
   "strand": "why is it so",

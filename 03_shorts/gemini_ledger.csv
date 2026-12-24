@@ -306,3 +306,4 @@ datetime,model,video,tokens_in,tokens_out,usd_est
 2026-12-24T13:37:55,gemini-3.8-flash,tts_check_tilt.wav,179,56,0.0003
 2026-12-24T13:38:00,gemini-3.8-flash,tts_check_others.wav,225,53,0.0004
 2026-12-24T13:38:05,gemini-3.8-flash,tts_check_closing.wav,194,57,0.0004
+2026-12-24T14:06:23,gemini-3.8-flash,tts_check_hook.wav,253,60,0.0004

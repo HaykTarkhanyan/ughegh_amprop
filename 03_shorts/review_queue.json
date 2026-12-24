@@ -1,7 +1,7 @@
 {
   "title": "Shorts: scripts waiting for review",
   "subtitle": "Tick 'approve' (voice + animation can start) or 'needs changes' for each script. Comment on details on that short's PLAN.html page. Every script was revised after the Codex review (2026-11-26); approvals name the script hash.",
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "warning": "Nothing is voiced or animated until approved here (Q17). Approving costs about $0.05 of TTS per short. After approving, run: python tools/episodes.py --approve <folder>.",
   "tags": {
     "ok": {
@@ -190,325 +190,325 @@
           "title": "Not in the release plan yet",
           "items": [
             {
-              "id": "A19-24b456",
+              "id": "A19-02d301",
+              "title": "Approve: the road to Amberd where cars roll uphill (amberd_road, 10 beats, ~1:35, script 02d301)",
+              "exclusive": "amberd_road",
+              "note": "No summary written; see amberd_road/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A20-24b456",
               "title": "Approve: Anchoring: from a wheel of fortune to proposed prison sentences (anchoring_wheel, 9 beats, ~1:58, script 24b456)",
               "exclusive": "anchoring_wheel",
               "note": "No summary written; see anchoring_wheel/PLAN.md",
               "detail": []
             },
             {
-              "id": "A20-aebaa0",
+              "id": "A21-aebaa0",
               "title": "Approve: Areni-1's oldest known surviving leather shoe (areni_shoe, 8 beats, ~1:40, script aebaa0)",
               "exclusive": "areni_shoe",
               "note": "No summary written; see areni_shoe/PLAN.md",
               "detail": []
             },
             {
-              "id": "A21-733879",
+              "id": "A22-733879",
               "title": "Approve: The birthday paradox (23 people, 253 pairs) (birthday_paradox, 8 beats, ~2:13, script 733879)",
               "exclusive": "birthday_paradox",
               "note": "No summary written; see birthday_paradox/PLAN.md",
               "detail": []
             },
             {
-              "id": "A22-1d5721",
+              "id": "A23-1d5721",
               "title": "Approve: The blind spot: a patch that detects no light (blind_spot, 9 beats, ~1:41, script 1d5721)",
               "exclusive": "blind_spot",
               "note": "No summary written; see blind_spot/PLAN.md",
               "detail": []
             },
             {
-              "id": "A23-465094",
+              "id": "A24-465094",
               "title": "Approve: Bohr's beer: the benefit and the imaginary pipe (bohr_beer, 10 beats, ~2:23, script 465094)",
               "exclusive": "bohr_beer",
               "note": "No summary written; see bohr_beer/PLAN.md",
               "detail": []
             },
             {
-              "id": "A24-88dff0",
+              "id": "A25-88dff0",
               "title": "Approve: Why ice cream hurts your forehead (brain_freeze, 7 beats, ~1:15, script 88dff0)",
               "exclusive": "brain_freeze",
               "note": "No summary written; see brain_freeze/PLAN.md",
               "detail": []
             },
             {
-              "id": "A25-c8783e",
+              "id": "A26-c8783e",
               "title": "Approve: How two eyes give you depth (depth_two_eyes, 8 beats, ~1:31, script c8783e)",
               "exclusive": "depth_two_eyes",
               "note": "No summary written; see depth_two_eyes/PLAN.md",
               "detail": []
             },
             {
-              "id": "A26-9a0724",
+              "id": "A27-9a0724",
               "title": "Approve: Why there is always room for dessert (dessert_room, 10 beats, ~2:18, script 9a0724)",
               "exclusive": "dessert_room",
               "note": "No summary written; see dessert_room/PLAN.md",
               "detail": []
             },
             {
-              "id": "A27-b2649e",
+              "id": "A28-b2649e",
               "title": "Approve: Diminishing returns: water, repetition and confidence (diminishing_returns, 5 beats, ~1:12, script b2649e)",
               "exclusive": "diminishing_returns",
               "note": "No summary written; see diminishing_returns/PLAN.md",
               "detail": []
             },
             {
-              "id": "A28-1cffe8",
+              "id": "A29-1cffe8",
               "title": "Approve: why songs get stuck in your head (earworms) (earworm, 9 beats, ~1:57, script 1cffe8)",
               "exclusive": "earworm",
               "note": "No summary written; see earworm/PLAN.md",
               "detail": []
             },
             {
-              "id": "A29-c8ef1f",
+              "id": "A30-c8ef1f",
               "title": "Approve: The dressing gown that looks like an axe murderer (fear's two roads) (fear_two_roads, 11 beats, ~2:28, script c8ef1f)",
               "exclusive": "fear_two_roads",
               "note": "No summary written; see fear_two_roads/PLAN.md",
               "detail": []
             },
             {
-              "id": "A30-e02fcf",
+              "id": "A31-e02fcf",
               "title": "Approve: Glasses, contact lenses and age-related long sight (glasses_lenses, 10 beats, ~2:45, script e02fcf)",
               "exclusive": "glasses_lenses",
               "note": "No summary written; see glasses_lenses/PLAN.md",
               "detail": []
             },
             {
-              "id": "A31-ea064c",
+              "id": "A32-ea064c",
               "title": "Approve: GPS clock corrections and the size of a microsecond (gps_einstein, 8 beats, ~1:56, script ea064c)",
               "exclusive": "gps_einstein",
               "note": "No summary written; see gps_einstein/PLAN.md",
               "detail": []
             },
             {
-              "id": "A32-62bde2",
+              "id": "A33-62bde2",
               "title": "Approve: Why a hand dryer feels cold first, then warm (hand_dryer, 8 beats, ~1:17, script 62bde2)",
               "exclusive": "hand_dryer",
               "note": "No summary written; see hand_dryer/PLAN.md",
               "detail": []
             },
             {
-              "id": "A33-186745",
+              "id": "A34-186745",
               "title": "Approve: Do hangover cures work? (water, beer, khash) (hangover, 8 beats, ~1:57, script 186745)",
               "exclusive": "hangover",
               "note": "No summary written; see hangover/PLAN.md",
               "detail": []
             },
             {
-              "id": "A34-375460",
+              "id": "A35-375460",
               "title": "Approve: Why people pay to be scared (the haunted house) (haunted_house, 12 beats, ~2:33, script 375460)",
               "exclusive": "haunted_house",
               "note": "No summary written; see haunted_house/PLAN.md",
               "detail": []
             },
             {
-              "id": "A35-c9bf2c",
+              "id": "A36-c9bf2c",
               "title": "Approve: what a statue horse's legs say (horse_statue_legs, 12 beats, ~2:37, script c9bf2c)",
               "exclusive": "horse_statue_legs",
               "note": "No summary written; see horse_statue_legs/PLAN.md",
               "detail": []
             },
             {
-              "id": "A36-ec3023",
+              "id": "A37-ec3023",
               "title": "Approve: The jolt of \"falling\" as you fall asleep (hypnic jerk) (hypnic_jerk, 10 beats, ~2:04, script ec3023)",
               "exclusive": "hypnic_jerk",
               "note": "No summary written; see hypnic_jerk/PLAN.md",
               "detail": []
             },
             {
-              "id": "A37-b2bf08",
+              "id": "A38-b2bf08",
               "title": "Approve: Karsh and Churchill's cigar (karsh_portrait, 11 beats, ~1:45, script b2bf08)",
               "exclusive": "karsh_portrait",
               "note": "No summary written; see karsh_portrait/PLAN.md",
               "detail": []
             },
             {
-              "id": "A38-2d781e",
+              "id": "A39-2d781e",
               "title": "Approve: Why Christmas is on 6 January here and on 19 January in Jerusalem (leap years) (leap_years, 8 beats, ~1:45, script 2d781e)",
               "exclusive": "leap_years",
               "note": "No summary written; see leap_years/PLAN.md",
               "detail": []
             },
             {
-              "id": "A39-a5f822",
+              "id": "A40-a5f822",
               "title": "Approve: London V-1 impacts: three hits here, none there (london_bombs, 8 beats, ~1:59, script a5f822)",
               "exclusive": "london_bombs",
               "note": "No summary written; see london_bombs/PLAN.md",
               "detail": []
             },
             {
-              "id": "A40-93e52f",
+              "id": "A41-93e52f",
               "title": "Approve: why \"mama\" sounds alike in many languages (mama_words, 10 beats, ~2:05, script 93e52f)",
               "exclusive": "mama_words",
               "note": "No summary written; see mama_words/PLAN.md",
               "detail": []
             },
             {
-              "id": "A41-407db0",
+              "id": "A42-407db0",
               "title": "Approve: The face on Mars, and why the brain adds faces (pareidolia) (mars_face, 8 beats, ~2:24, script 407db0)",
               "exclusive": "mars_face",
               "note": "No summary written; see mars_face/PLAN.md",
               "detail": []
             },
             {
-              "id": "A42-203d80",
+              "id": "A43-203d80",
               "title": "Approve: Awake all evening, gone in the morning (the alcohol blackout) (mem_blackout, 9 beats, ~2:30, script 203d80)",
               "exclusive": "mem_blackout",
               "note": "No summary written; see mem_blackout/PLAN.md",
               "detail": []
             },
             {
-              "id": "A43-924b07",
+              "id": "A44-924b07",
               "title": "Approve: One word in the question can change what you report (mem_crash_word, 10 beats, ~2:28, script 924b07)",
               "exclusive": "mem_crash_word",
               "note": "No summary written; see mem_crash_word/PLAN.md",
               "detail": []
             },
             {
-              "id": "A44-cad359",
+              "id": "A45-cad359",
               "title": "Approve: \"Why did I come in here?\" and the door that gets the blame (mem_doorway, 9 beats, ~2:26, script cad359)",
               "exclusive": "mem_doorway",
               "note": "No summary written; see mem_doorway/PLAN.md",
               "detail": []
             },
             {
-              "id": "A45-75c7b3",
+              "id": "A46-75c7b3",
               "title": "Approve: The face is familiar, the name is gone (mem_face_name, 9 beats, ~2:24, script 75c7b3)",
               "exclusive": "mem_face_name",
               "note": "No summary written; see mem_face_name/PLAN.md",
               "detail": []
             },
             {
-              "id": "A46-0cc8ad",
+              "id": "A47-0cc8ad",
               "title": "Approve: Everyone's shares often add up to more than 100% (mem_fair_share, 7 beats, ~2:17, script 0cc8ad)",
               "exclusive": "mem_fair_share",
               "note": "No summary written; see mem_fair_share/PLAN.md",
               "detail": []
             },
             {
-              "id": "A47-33ad07",
+              "id": "A48-33ad07",
               "title": "Approve: Chocolate reveals microwave hot spots (microwave, 8 beats, ~1:54, script 33ad07)",
               "exclusive": "microwave",
               "note": "No summary written; see microwave/PLAN.md",
               "detail": []
             },
             {
-              "id": "A48-0f7c30",
+              "id": "A49-0f7c30",
               "title": "Approve: Why mint feels cold (mint_cold, 8 beats, ~1:13, script 0f7c30)",
               "exclusive": "mint_cold",
               "note": "No summary written; see mint_cold/PLAN.md",
               "detail": []
             },
             {
-              "id": "A49-255579",
+              "id": "A50-255579",
               "title": "Approve: Monkeys catch a fear of snakes, not of flowers (monkey_snakes, 9 beats, ~2:33, script 255579)",
               "exclusive": "monkey_snakes",
               "note": "No summary written; see monkey_snakes/PLAN.md",
               "detail": []
             },
             {
-              "id": "A50-5721a5",
+              "id": "A51-5721a5",
               "title": "Approve: Monty Hall: the right answer drew protest letters (monty_hall, 12 beats, ~1:38, script 5721a5)",
               "exclusive": "monty_hall",
               "note": "No summary written; see monty_hall/PLAN.md",
               "detail": []
             },
             {
-              "id": "A51-6dc1e5",
+              "id": "A52-6dc1e5",
               "title": "Approve: The student who jumped to the ceiling for points (superstition from coincidence) (pigeon_superstition, 8 beats, ~2:31, script 6dc1e5)",
               "exclusive": "pigeon_superstition",
               "note": "No summary written; see pigeon_superstition/PLAN.md",
               "detail": []
             },
             {
-              "id": "A52-d7464f",
+              "id": "A53-d7464f",
               "title": "Approve: Why your ears block on a plane (plane_ears, 8 beats, ~1:56, script d7464f)",
               "exclusive": "plane_ears",
               "note": "No summary written; see plane_ears/PLAN.md",
               "detail": []
             },
             {
-              "id": "A53-0b62d9",
+              "id": "A54-0b62d9",
               "title": "Approve: Seasons come from the tilt, not the distance (the winter Sun is not far, it is low) (seasons_tilt, 10 beats, ~1:53, script 0b62d9)",
               "exclusive": "seasons_tilt",
               "note": "No summary written; see seasons_tilt/PLAN.md",
               "detail": []
             },
             {
-              "id": "A54-782b43",
+              "id": "A55-782b43",
               "title": "Approve: How Shazam recognises a song (every song is a starry sky) (shazam, 9 beats, ~2:21, script 782b43)",
               "exclusive": "shazam",
               "note": "No summary written; see shazam/PLAN.md",
               "detail": []
             },
             {
-              "id": "A55-d77706",
+              "id": "A56-d77706",
               "title": "Approve: Sleep paralysis: awake, eyes open, unable to move (sleep_paralysis, 8 beats, ~2:12, script d77706)",
               "exclusive": "sleep_paralysis",
               "note": "No summary written; see sleep_paralysis/PLAN.md",
               "detail": []
             },
             {
-              "id": "A56-697c3e",
+              "id": "A57-697c3e",
               "title": "Approve: Why it is quieter after fresh snow (snow_quiet, 8 beats, ~1:17, script 697c3e)",
               "exclusive": "snow_quiet",
               "note": "No summary written; see snow_quiet/PLAN.md",
               "detail": []
             },
             {
-              "id": "A57-851675",
+              "id": "A58-851675",
               "title": "Approve: how we know where a sound comes from (and why dogs tilt their heads) (sound_direction, 8 beats, ~2:02, script 851675)",
               "exclusive": "sound_direction",
               "note": "No summary written; see sound_direction/PLAN.md",
               "detail": []
             },
             {
-              "id": "A58-401869",
+              "id": "A59-401869",
               "title": "Approve: Spotify shuffle, less random on purpose (spotify_shuffle, 11 beats, ~2:24, script 401869)",
               "exclusive": "spotify_shuffle",
               "note": "No summary written; see spotify_shuffle/PLAN.md",
               "detail": []
             },
             {
-              "id": "A59-bc6122",
+              "id": "A60-bc6122",
               "title": "Approve: Fewer people see your stain than you think (stain_spotlight, 8 beats, ~1:05, script bc6122)",
               "exclusive": "stain_spotlight",
               "note": "No summary written; see stain_spotlight/PLAN.md",
               "detail": []
             },
             {
-              "id": "A60-501dbe",
+              "id": "A61-501dbe",
               "title": "Approve: Why you lurch on a stopped escalator (stopped_escalator, 8 beats, ~1:06, script 501dbe)",
               "exclusive": "stopped_escalator",
               "note": "No summary written; see stopped_escalator/PLAN.md",
               "detail": []
             },
             {
-              "id": "A61-76ee85",
+              "id": "A62-76ee85",
               "title": "Approve: why you can't (quite) tickle yourself (tickle_self, 8 beats, ~2:18, script 76ee85)",
               "exclusive": "tickle_self",
               "note": "No summary written; see tickle_self/PLAN.md",
               "detail": []
             },
             {
-              "id": "A62-ec8369",
+              "id": "A63-ec8369",
               "title": "Approve: The toast and the spotlight (social anxiety, the spotlight effect) (toast_spotlight, 10 beats, ~2:32, script ec8369)",
               "exclusive": "toast_spotlight",
               "note": "No summary written; see toast_spotlight/PLAN.md",
               "detail": []
             },
             {
-              "id": "A63-3240be",
+              "id": "A64-3240be",
               "title": "Approve: Why your eyes jump at a train window (train_eyes, 8 beats, ~1:19, script 3240be)",
               "exclusive": "train_eyes",
               "note": "No summary written; see train_eyes/PLAN.md",
-              "detail": []
-            },
-            {
-              "id": "A64-cc92a0",
-              "title": "Approve: Two cubes that show every day of the month (two_cubes, 9 beats, ~2:02, script cc92a0)",
-              "exclusive": "two_cubes",
-              "note": "No summary written; see two_cubes/PLAN.md",
               "detail": []
             },
             {
@@ -663,325 +663,325 @@
           "title": "Not in the release plan yet",
           "items": [
             {
-              "id": "C19-24b456",
+              "id": "C19-02d301",
+              "title": "Needs changes: the road to Amberd where cars roll uphill (amberd_road, 10 beats, ~1:35, script 02d301)",
+              "exclusive": "amberd_road",
+              "note": "Leave comments on amberd_road/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C20-24b456",
               "title": "Needs changes: Anchoring: from a wheel of fortune to proposed prison sentences (anchoring_wheel, 9 beats, ~1:58, script 24b456)",
               "exclusive": "anchoring_wheel",
               "note": "Leave comments on anchoring_wheel/PLAN.html",
               "detail": []
             },
             {
-              "id": "C20-aebaa0",
+              "id": "C21-aebaa0",
               "title": "Needs changes: Areni-1's oldest known surviving leather shoe (areni_shoe, 8 beats, ~1:40, script aebaa0)",
               "exclusive": "areni_shoe",
               "note": "Leave comments on areni_shoe/PLAN.html",
               "detail": []
             },
             {
-              "id": "C21-733879",
+              "id": "C22-733879",
               "title": "Needs changes: The birthday paradox (23 people, 253 pairs) (birthday_paradox, 8 beats, ~2:13, script 733879)",
               "exclusive": "birthday_paradox",
               "note": "Leave comments on birthday_paradox/PLAN.html",
               "detail": []
             },
             {
-              "id": "C22-1d5721",
+              "id": "C23-1d5721",
               "title": "Needs changes: The blind spot: a patch that detects no light (blind_spot, 9 beats, ~1:41, script 1d5721)",
               "exclusive": "blind_spot",
               "note": "Leave comments on blind_spot/PLAN.html",
               "detail": []
             },
             {
-              "id": "C23-465094",
+              "id": "C24-465094",
               "title": "Needs changes: Bohr's beer: the benefit and the imaginary pipe (bohr_beer, 10 beats, ~2:23, script 465094)",
               "exclusive": "bohr_beer",
               "note": "Leave comments on bohr_beer/PLAN.html",
               "detail": []
             },
             {
-              "id": "C24-88dff0",
+              "id": "C25-88dff0",
               "title": "Needs changes: Why ice cream hurts your forehead (brain_freeze, 7 beats, ~1:15, script 88dff0)",
               "exclusive": "brain_freeze",
               "note": "Leave comments on brain_freeze/PLAN.html",
               "detail": []
             },
             {
-              "id": "C25-c8783e",
+              "id": "C26-c8783e",
               "title": "Needs changes: How two eyes give you depth (depth_two_eyes, 8 beats, ~1:31, script c8783e)",
               "exclusive": "depth_two_eyes",
               "note": "Leave comments on depth_two_eyes/PLAN.html",
               "detail": []
             },
             {
-              "id": "C26-9a0724",
+              "id": "C27-9a0724",
               "title": "Needs changes: Why there is always room for dessert (dessert_room, 10 beats, ~2:18, script 9a0724)",
               "exclusive": "dessert_room",
               "note": "Leave comments on dessert_room/PLAN.html",
               "detail": []
             },
             {
-              "id": "C27-b2649e",
+              "id": "C28-b2649e",
               "title": "Needs changes: Diminishing returns: water, repetition and confidence (diminishing_returns, 5 beats, ~1:12, script b2649e)",
               "exclusive": "diminishing_returns",
               "note": "Leave comments on diminishing_returns/PLAN.html",
               "detail": []
             },
             {
-              "id": "C28-1cffe8",
+              "id": "C29-1cffe8",
               "title": "Needs changes: why songs get stuck in your head (earworms) (earworm, 9 beats, ~1:57, script 1cffe8)",
               "exclusive": "earworm",
               "note": "Leave comments on earworm/PLAN.html",
               "detail": []
             },
             {
-              "id": "C29-c8ef1f",
+              "id": "C30-c8ef1f",
               "title": "Needs changes: The dressing gown that looks like an axe murderer (fear's two roads) (fear_two_roads, 11 beats, ~2:28, script c8ef1f)",
               "exclusive": "fear_two_roads",
               "note": "Leave comments on fear_two_roads/PLAN.html",
               "detail": []
             },
             {
-              "id": "C30-e02fcf",
+              "id": "C31-e02fcf",
               "title": "Needs changes: Glasses, contact lenses and age-related long sight (glasses_lenses, 10 beats, ~2:45, script e02fcf)",
               "exclusive": "glasses_lenses",
               "note": "Leave comments on glasses_lenses/PLAN.html",
               "detail": []
             },
             {
-              "id": "C31-ea064c",
+              "id": "C32-ea064c",
               "title": "Needs changes: GPS clock corrections and the size of a microsecond (gps_einstein, 8 beats, ~1:56, script ea064c)",
               "exclusive": "gps_einstein",
               "note": "Leave comments on gps_einstein/PLAN.html",
               "detail": []
             },
             {
-              "id": "C32-62bde2",
+              "id": "C33-62bde2",
               "title": "Needs changes: Why a hand dryer feels cold first, then warm (hand_dryer, 8 beats, ~1:17, script 62bde2)",
               "exclusive": "hand_dryer",
               "note": "Leave comments on hand_dryer/PLAN.html",
               "detail": []
             },
             {
-              "id": "C33-186745",
+              "id": "C34-186745",
               "title": "Needs changes: Do hangover cures work? (water, beer, khash) (hangover, 8 beats, ~1:57, script 186745)",
               "exclusive": "hangover",
               "note": "Leave comments on hangover/PLAN.html",
               "detail": []
             },
             {
-              "id": "C34-375460",
+              "id": "C35-375460",
               "title": "Needs changes: Why people pay to be scared (the haunted house) (haunted_house, 12 beats, ~2:33, script 375460)",
               "exclusive": "haunted_house",
               "note": "Leave comments on haunted_house/PLAN.html",
               "detail": []
             },
             {
-              "id": "C35-c9bf2c",
+              "id": "C36-c9bf2c",
               "title": "Needs changes: what a statue horse's legs say (horse_statue_legs, 12 beats, ~2:37, script c9bf2c)",
               "exclusive": "horse_statue_legs",
               "note": "Leave comments on horse_statue_legs/PLAN.html",
               "detail": []
             },
             {
-              "id": "C36-ec3023",
+              "id": "C37-ec3023",
               "title": "Needs changes: The jolt of \"falling\" as you fall asleep (hypnic jerk) (hypnic_jerk, 10 beats, ~2:04, script ec3023)",
               "exclusive": "hypnic_jerk",
               "note": "Leave comments on hypnic_jerk/PLAN.html",
               "detail": []
             },
             {
-              "id": "C37-b2bf08",
+              "id": "C38-b2bf08",
               "title": "Needs changes: Karsh and Churchill's cigar (karsh_portrait, 11 beats, ~1:45, script b2bf08)",
               "exclusive": "karsh_portrait",
               "note": "Leave comments on karsh_portrait/PLAN.html",
               "detail": []
             },
             {
-              "id": "C38-2d781e",
+              "id": "C39-2d781e",
               "title": "Needs changes: Why Christmas is on 6 January here and on 19 January in Jerusalem (leap years) (leap_years, 8 beats, ~1:45, script 2d781e)",
               "exclusive": "leap_years",
               "note": "Leave comments on leap_years/PLAN.html",
               "detail": []
             },
             {
-              "id": "C39-a5f822",
+              "id": "C40-a5f822",
               "title": "Needs changes: London V-1 impacts: three hits here, none there (london_bombs, 8 beats, ~1:59, script a5f822)",
               "exclusive": "london_bombs",
               "note": "Leave comments on london_bombs/PLAN.html",
               "detail": []
             },
             {
-              "id": "C40-93e52f",
+              "id": "C41-93e52f",
               "title": "Needs changes: why \"mama\" sounds alike in many languages (mama_words, 10 beats, ~2:05, script 93e52f)",
               "exclusive": "mama_words",
               "note": "Leave comments on mama_words/PLAN.html",
               "detail": []
             },
             {
-              "id": "C41-407db0",
+              "id": "C42-407db0",
               "title": "Needs changes: The face on Mars, and why the brain adds faces (pareidolia) (mars_face, 8 beats, ~2:24, script 407db0)",
               "exclusive": "mars_face",
               "note": "Leave comments on mars_face/PLAN.html",
               "detail": []
             },
             {
-              "id": "C42-203d80",
+              "id": "C43-203d80",
               "title": "Needs changes: Awake all evening, gone in the morning (the alcohol blackout) (mem_blackout, 9 beats, ~2:30, script 203d80)",
               "exclusive": "mem_blackout",
               "note": "Leave comments on mem_blackout/PLAN.html",
               "detail": []
             },
             {
-              "id": "C43-924b07",
+              "id": "C44-924b07",
               "title": "Needs changes: One word in the question can change what you report (mem_crash_word, 10 beats, ~2:28, script 924b07)",
               "exclusive": "mem_crash_word",
               "note": "Leave comments on mem_crash_word/PLAN.html",
               "detail": []
             },
             {
-              "id": "C44-cad359",
+              "id": "C45-cad359",
               "title": "Needs changes: \"Why did I come in here?\" and the door that gets the blame (mem_doorway, 9 beats, ~2:26, script cad359)",
               "exclusive": "mem_doorway",
               "note": "Leave comments on mem_doorway/PLAN.html",
               "detail": []
             },
             {
-              "id": "C45-75c7b3",
+              "id": "C46-75c7b3",
               "title": "Needs changes: The face is familiar, the name is gone (mem_face_name, 9 beats, ~2:24, script 75c7b3)",
               "exclusive": "mem_face_name",
               "note": "Leave comments on mem_face_name/PLAN.html",
               "detail": []
             },
             {
-              "id": "C46-0cc8ad",
+              "id": "C47-0cc8ad",
               "title": "Needs changes: Everyone's shares often add up to more than 100% (mem_fair_share, 7 beats, ~2:17, script 0cc8ad)",
               "exclusive": "mem_fair_share",
               "note": "Leave comments on mem_fair_share/PLAN.html",
               "detail": []
             },
             {
-              "id": "C47-33ad07",
+              "id": "C48-33ad07",
               "title": "Needs changes: Chocolate reveals microwave hot spots (microwave, 8 beats, ~1:54, script 33ad07)",
               "exclusive": "microwave",
               "note": "Leave comments on microwave/PLAN.html",
               "detail": []
             },
             {
-              "id": "C48-0f7c30",
+              "id": "C49-0f7c30",
               "title": "Needs changes: Why mint feels cold (mint_cold, 8 beats, ~1:13, script 0f7c30)",
               "exclusive": "mint_cold",
               "note": "Leave comments on mint_cold/PLAN.html",
               "detail": []
             },
             {
-              "id": "C49-255579",
+              "id": "C50-255579",
               "title": "Needs changes: Monkeys catch a fear of snakes, not of flowers (monkey_snakes, 9 beats, ~2:33, script 255579)",
               "exclusive": "monkey_snakes",
               "note": "Leave comments on monkey_snakes/PLAN.html",
               "detail": []
             },
             {
-              "id": "C50-5721a5",
+              "id": "C51-5721a5",
               "title": "Needs changes: Monty Hall: the right answer drew protest letters (monty_hall, 12 beats, ~1:38, script 5721a5)",
               "exclusive": "monty_hall",
               "note": "Leave comments on monty_hall/PLAN.html",
               "detail": []
             },
             {
-              "id": "C51-6dc1e5",
+              "id": "C52-6dc1e5",
               "title": "Needs changes: The student who jumped to the ceiling for points (superstition from coincidence) (pigeon_superstition, 8 beats, ~2:31, script 6dc1e5)",
               "exclusive": "pigeon_superstition",
               "note": "Leave comments on pigeon_superstition/PLAN.html",
               "detail": []
             },
             {
-              "id": "C52-d7464f",
+              "id": "C53-d7464f",
               "title": "Needs changes: Why your ears block on a plane (plane_ears, 8 beats, ~1:56, script d7464f)",
               "exclusive": "plane_ears",
               "note": "Leave comments on plane_ears/PLAN.html",
               "detail": []
             },
             {
-              "id": "C53-0b62d9",
+              "id": "C54-0b62d9",
               "title": "Needs changes: Seasons come from the tilt, not the distance (the winter Sun is not far, it is low) (seasons_tilt, 10 beats, ~1:53, script 0b62d9)",
               "exclusive": "seasons_tilt",
               "note": "Leave comments on seasons_tilt/PLAN.html",
               "detail": []
             },
             {
-              "id": "C54-782b43",
+              "id": "C55-782b43",
               "title": "Needs changes: How Shazam recognises a song (every song is a starry sky) (shazam, 9 beats, ~2:21, script 782b43)",
               "exclusive": "shazam",
               "note": "Leave comments on shazam/PLAN.html",
               "detail": []
             },
             {
-              "id": "C55-d77706",
+              "id": "C56-d77706",
               "title": "Needs changes: Sleep paralysis: awake, eyes open, unable to move (sleep_paralysis, 8 beats, ~2:12, script d77706)",
               "exclusive": "sleep_paralysis",
               "note": "Leave comments on sleep_paralysis/PLAN.html",
               "detail": []
             },
             {
-              "id": "C56-697c3e",
+              "id": "C57-697c3e",
               "title": "Needs changes: Why it is quieter after fresh snow (snow_quiet, 8 beats, ~1:17, script 697c3e)",
               "exclusive": "snow_quiet",
               "note": "Leave comments on snow_quiet/PLAN.html",
               "detail": []
             },
             {
-              "id": "C57-851675",
+              "id": "C58-851675",
               "title": "Needs changes: how we know where a sound comes from (and why dogs tilt their heads) (sound_direction, 8 beats, ~2:02, script 851675)",
               "exclusive": "sound_direction",
               "note": "Leave comments on sound_direction/PLAN.html",
               "detail": []
             },
             {
-              "id": "C58-401869",
+              "id": "C59-401869",
               "title": "Needs changes: Spotify shuffle, less random on purpose (spotify_shuffle, 11 beats, ~2:24, script 401869)",
               "exclusive": "spotify_shuffle",
               "note": "Leave comments on spotify_shuffle/PLAN.html",
               "detail": []
             },
             {
-              "id": "C59-bc6122",
+              "id": "C60-bc6122",
               "title": "Needs changes: Fewer people see your stain than you think (stain_spotlight, 8 beats, ~1:05, script bc6122)",
               "exclusive": "stain_spotlight",
               "note": "Leave comments on stain_spotlight/PLAN.html",
               "detail": []
             },
             {
-              "id": "C60-501dbe",
+              "id": "C61-501dbe",
               "title": "Needs changes: Why you lurch on a stopped escalator (stopped_escalator, 8 beats, ~1:06, script 501dbe)",
               "exclusive": "stopped_escalator",
               "note": "Leave comments on stopped_escalator/PLAN.html",
               "detail": []
             },
             {
-              "id": "C61-76ee85",
+              "id": "C62-76ee85",
               "title": "Needs changes: why you can't (quite) tickle yourself (tickle_self, 8 beats, ~2:18, script 76ee85)",
               "exclusive": "tickle_self",
               "note": "Leave comments on tickle_self/PLAN.html",
               "detail": []
             },
             {
-              "id": "C62-ec8369",
+              "id": "C63-ec8369",
               "title": "Needs changes: The toast and the spotlight (social anxiety, the spotlight effect) (toast_spotlight, 10 beats, ~2:32, script ec8369)",
               "exclusive": "toast_spotlight",
               "note": "Leave comments on toast_spotlight/PLAN.html",
               "detail": []
             },
             {
-              "id": "C63-3240be",
+              "id": "C64-3240be",
               "title": "Needs changes: Why your eyes jump at a train window (train_eyes, 8 beats, ~1:19, script 3240be)",
               "exclusive": "train_eyes",
               "note": "Leave comments on train_eyes/PLAN.html",
-              "detail": []
-            },
-            {
-              "id": "C64-cc92a0",
-              "title": "Needs changes: Two cubes that show every day of the month (two_cubes, 9 beats, ~2:02, script cc92a0)",
-              "exclusive": "two_cubes",
-              "note": "Leave comments on two_cubes/PLAN.html",
               "detail": []
             },
             {
