@@ -1,0 +1,21 @@
+title = "The road to Amberd where cars roll uphill: new Short from idea to draft; channel texts name every platform"
+date = 2026-12-24
+time = "12:47"
+session_id = "e717e659-d679-4976-8492-e1fcb12a3992"
+areas = ["03_shorts/amberd_road", "03_shorts/render/src/three/AmberdRoad3D.tsx", "03_shorts/PUBLISHING.md"]
+done = [
+  "Topic AM3 (Aik: 'i like 2'): facts, script, voice, 3D scene and draft v1 (1:41), review page opened",
+  "Found the place on the satellite photo from two videos: 40.4009 N, 44.2306 E, about 2.5 km after the turn-off to Amberd; Wikipedia's marker is elsewhere",
+  "Slope from four height maps (measure/slope.py): about 6 percent before the spot, 0 to 2 percent down at the spot, no climb on any of them",
+  "Draft checked: every second looked at, no flashes, longest still 1.6 s, -14.1 LUFS, voice transcribed and compared with the script",
+  "Channel texts (Aik): YouTube description and links, Facebook links now have Instagram and TikTok; no Notion there",
+]
+pending = [
+  "Aik: review of AmberdRoad v1 (AR1 is the place right, AR2 neutral gear wording, AR3 closing line)",
+  "Aik: Telegram channel description still links to Notion (text was put on the clipboard), Instagram links only in the phone app",
+  "Aik: Q2 replace the Notion link in six video descriptions of 2025? Q3 spelling of TikTok in Armenian",
+]
+next = ["After Aik's comments: fixes, final render, publish.json", "30 December: count the numbers of two_cubes after 7 days"]
+files = ["03_shorts/amberd_road/", "03_shorts/render/src/three/AmberdRoad3D.tsx", "03_shorts/render/src/data/amberd_relief.json", "03_shorts/render/PARTS.md", "03_shorts/PUBLISHING.md"]
+commits = ["1f3c5b2", "3393344", "c61452b", "98af251"]
+notes = "Cost: voice about $0.021, voice check about $0.005, no cloud. The number 'all 20' told to Aik earlier was wrong: 16 of 20 saw a climb, 4 level (Experiment 1); the experiment in which everybody was fooled had 8 people."
