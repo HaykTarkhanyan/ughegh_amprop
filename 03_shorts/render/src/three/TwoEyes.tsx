@@ -97,7 +97,7 @@ const shelfGeo = () => build("2e-shelf", () => {
 const Shelf: React.FC<{ at: V3; yaw?: number; scale?: V3 }> = ({ at, yaw = 0, scale }) => <Built g={shelfGeo()} at={at} rot={[0, yaw, 0]} scale={scale} />;
 const Seen: React.FC<{ pose: ToyPose }> = ({ pose }) => {
   const w = handOf(pose);
-  return <><Shelf at={[0, 0, 2.6]} /><RBox at={[0, -0.03, 2]} size={[6, 0.06, 4]} mat={clay("#EAD9C4")} /><Seg a={w.m} b={w.e} r={0.054} r2={0.044} mat={clay(INKY.teal, { rough: 0.8 })} /><RightHand pose={pose} /></>;
+  return <><Shelf at={[0, 0, 2.6]} /><RBox at={[0, -0.03, 7]} size={[6, 0.06, 14]} mat={clay("#EAD9C4")} /><Seg a={w.m} b={w.e} r={0.054} r2={0.044} mat={clay(INKY.teal, { rough: 0.8 })} /><RightHand pose={pose} /></>;
 };
 const POVLIGHT: V3 = [1.8, 4.6, -4.2];
 const NAME = ["աջ աչք", "ձախ աչք"];
@@ -350,7 +350,7 @@ const Cinema: React.FC<ShotP> = ({ t, T }) => {
   const fish: V3 = [lerp(-1.75, -0.12, u), lerp(1.38, 1.74, u) + 0.06 * Math.sin(t * 2.5), lerp(-0.8, 0.28, u)];
   return (
     <Studio view={cam} at={[0, 0.8, -0.6]} area={3} floor={false} bg="#3A3558" light={2.2} ambient={0.75}>
-      <RBox at={[0, -0.05, -0.8]} size={[9, 0.1, 7]} mat={clay("#544D78")} />
+      <RBox at={[0, -0.05, 4.85]} size={[9, 0.1, 18.3]} mat={clay("#544D78")} />
       {seen ? <><RBox at={[-1.95, 1.45, -0.7]} size={[0.08, 2.2, 3.3]} r={0.03} mat={clay("#22203A")} />
       <RBox at={[-1.9, 1.45, -0.7]} size={[0.04, 2.0, 3.1]} r={0.015} mat={clay("#6CC6E8", { emissive: "#4FB4E0", glow: 0.75 })} /></> : null}
       {(seen ? [0, 1, 2, 3] : []).map((k) => <Ball key={k} at={[-1.87, 0.55, -1.9 + k * 0.8]} r={[0.03, 0.22 + 0.1 * (k % 2), 0.18]} mat={clay("#3E9FC4", { emissive: "#2F86B0", glow: 0.5 })} shadow={false} />)}
@@ -569,4 +569,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.depth + 0.1, name: "chime" }, { t: T.haze - 0.2, name: "whoosh" }, { t: T.flatQ - 0.05, name: "thud" }, { t: T.no, name: "pop" }, { t: T.hands + 0.2, name: "click" }, { t: T.both + 0.5, name: "ding" }, { t: T.third + 0.5, name: "chime" },
   ];
 };
-export const TWO_EYES: StudioDef = { id: "TwoEyes3D", short: "depth_two_eyes", raw: RAW, Scene, cues, ownTitle: ["hook", "angle", "brain", "stereo", "far", "one_eye", "pens", "takeaway"] };
+export const TWO_EYES: StudioDef = { id: "TwoEyes3D", short: "depth_two_eyes", page: ["#F4EFFB", "#CDBFEA"], raw: RAW, Scene, cues, ownTitle: ["hook", "angle", "brain", "stereo", "far", "one_eye", "pens", "takeaway"] };

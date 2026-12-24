@@ -138,7 +138,7 @@ const Room: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   }
   return (
     <Studio view={view} at={[0, 0.8, -0.3]} area={3.0} floor={false} fog={[9, 18]}>
-      <RBox at={[0, -0.05, 0]} size={[5.4, 0.1, 5.6]} r={0.02} mat={clay("#E3C39A", { rough: 0.7 })} />
+      <RBox at={[0, -0.05, 5.6]} size={[5.4, 0.1, 16.8]} r={0.02} mat={clay("#E3C39A", { rough: 0.7 })} />
       {/* back wall with a door */}
       <RBox at={[-1.62, 1.35, -2.0]} size={[2.1, 2.7, 0.12]} r={0.02} mat={clay("#DCE9E4", { rough: 0.9 })} />
       <RBox at={[1.62, 1.35, -2.0]} size={[2.1, 2.7, 0.12]} r={0.02} mat={clay("#DCE9E4", { rough: 0.9 })} />
@@ -232,7 +232,7 @@ const Stage: React.FC<{ t: number; T: Tm }> = ({ t, T }) => {
   return (
     <>
       <Studio view={view} at={[0, 1, -0.8]} area={3.6} floor={false} bg={DARK} fog={[4, 11]} fogColor={DARK} light={0.35 + 1.5 * mine + 0.08 * on} ambient={0.24 + 0.22 * mine + 0.03 * on} keyDir={[0.8, 5, 4]} keyColor="#ffe7b0">
-        <RBox at={[0, -0.06, -1]} size={[12, 0.12, 9]} r={0.02} mat={clay("#3B3446", { rough: 0.6, coat: 0.2 })} />
+        <RBox at={[0, -0.06, 4.25]} size={[12, 0.12, 19.5]} r={0.02} mat={clay("#3B3446", { rough: 0.6, coat: 0.2 })} />
         {far > 0.01 ? people.map(({ x, z, k, i }) => (
           <React.Fragment key={i}>
             <Toy at={[x, 0, z]} yaw={-x * 0.12} look={{ ...LOOKS[i], logo: false }} pose={{ arms: k > 0.5 ? (i % 2 ? [{ to: [-0.1, 1.1, 0.2], pole: [-1, -0.5, 0] }, { swing: 0.05, bend: 0.3 }] : [{ swing: 0.1, out: 0.3, bend: 1.2 }, { swing: 0.1, out: 0.3, bend: 1.2 }]) : undefined, head: { pitch: 0.38 * k }, face: { eyes: 1, worry: 0.9 * k, look: [0, -1], smile: -0.2 } }} />
@@ -380,4 +380,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.name - 0.4, name: "click" }, { t: T.every, name: "click" }, { t: T.every + 0.45, name: "click" }, { t: T.m15, name: "tick" }, { t: T.p37, name: "ding" }, { t: T.better, name: "ding" }, { t: T.others, name: "chime" },
   ];
 };
-export const STAIN: StudioDef = { id: "StainSpotlight", short: "stain_spotlight", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };
+export const STAIN: StudioDef = { id: "StainSpotlight", short: "stain_spotlight", page: ["#F6F0FA", "#D3C2E6"], raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };

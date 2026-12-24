@@ -137,7 +137,7 @@ const Spacing: React.FC<ShotP> = ({ t, T }) => {
   const A: V3 = [-HALF, 0.1, 0.36], B: V3 = [0, 0.1, 0.36], C: V3 = [HALF, 0.1, 0.36], ys = (x: number) => 0.24 * Math.cos((x / HALF) * Math.PI) * Math.cos(OMEGA * 0.5 * t);
   return (
     <>
-      <Studio view={cam} at={[0, 0.2, 0]} area={1.9} floor={false} bg="#AEBBC9" {...LIT}><RBox at={[0, -0.03, 0]} size={[7, 0.06, 5]} mat={clay("#AEBBC9", { rough: 0.45, metal: 0.2 })} />
+      <Studio view={cam} at={[0, 0.2, 0]} area={1.9} floor={false} bg="#AEBBC9" {...LIT}><RBox at={[0, -0.03, 5.75]} size={[7, 0.06, 16.5]} mat={clay("#AEBBC9", { rough: 0.45, metal: 0.2 })} />
         <Choc k={1} steam={0} t={t} z={-0.02} />
         {[-HALF, 0, HALF].map((x, i) => { const s = i < 2 ? p1 : wh; return s > 0.02 ? <mesh key={i} position={[x, 0.16, -0.02]} rotation={[-Math.PI / 2, 0, 0]} material={glow(HOT, 0.9)}><torusGeometry args={[0.18 * s + 0.012 * Math.sin(t * 5), 0.013, 10, 48]} /></mesh> : null; })}
         {h1 > 0.02 ? <Swarm shadow={false} max={90} pts={Array.from({ length: 90 }, (_, i) => { const x = lerp(-HALF, h2 > 0.02 ? lerp(0, HALF, h2) : lerp(-HALF, 0, h1), i / 89); return { p: [x, 0.16, -0.62 - ys(x)] as V3, r: 0.018 }; })} mat={glow(WAVE, 1)} /> : null}
@@ -218,7 +218,7 @@ const Doubt: React.FC<ShotP> = ({ t, T }) => {
   const bar = (z: number, half: number, k: number) => <group position={[0, 0, z]}><Choc k={k} half={half} z={0} />{[-half / 2 - half / 2, 0].map((x, i) => <mesh key={i} position={[x, 0.16, 0]} rotation={[-Math.PI / 2, 0, 0]} material={glow(HOT, 0.9)}><torusGeometry args={[0.18, 0.012, 10, 48]} /></mesh>)}</group>;
   return (
     <>
-      <Studio view={cam} at={[0, 0.2, 0]} area={2.1} floor={false} bg="#AEBBC9" {...LIT}><RBox at={[0, -0.03, 0]} size={[7, 0.06, 6]} mat={clay("#AEBBC9", { rough: 0.45, metal: 0.2 })} />{bar(-0.62, HALF, 1)}{r2 > 0.02 ? <group position={[2.6 * (1 - r2), 0, 0]}>{bar(0.62, HM, 1)}</group> : null}</Studio>
+      <Studio view={cam} at={[0, 0.2, 0]} area={2.1} floor={false} bg="#AEBBC9" {...LIT}><RBox at={[0, -0.03, 5.5]} size={[7, 0.06, 17]} mat={clay("#AEBBC9", { rough: 0.45, metal: 0.2 })} />{bar(-0.62, HALF, 1)}{r2 > 0.02 ? <group position={[2.6 * (1 - r2), 0, 0]}>{bar(0.62, HM, 1)}</group> : null}</Studio>
       <Bracket a={[-HALF, 0.1, -0.3]} b={[0, 0.1, -0.3]} view={cam} on={1} c={HOT} dy={18} /><Bracket a={[-HM, 0.1, 0.94]} b={[0, 0.1, 0.94]} view={cam} on={smooth((t - T.n71 + 0.4) / 0.6)} c="#2E2933" dy={18} />
       <Tag x={screenOf([-HALF / 2, 0.1, -0.3], cam).x} y={screenOf([0, 0.1, -0.3], cam).y + 80} on={pop(t, T.doubt.start + 0.2)} size={44} bg="#FBD0C8">մոդելը՝ մոտ 6 սմ</Tag><Tag x={screenOf([-HM / 2, 0.1, 0.94], cam).x + 40} y={screenOf([0, 0.1, 0.94], cam).y + 80} on={pop(t, T.n71 - 0.1)} size={44} bg="#FFD43B">չափել են՝ 7,1 սմ</Tag>
       <Tag x={540} y={236} on={pop(t, T.doubt.start + 0.5) * (1 - ramp(t, T.no - 0.1, 0.15))} size={52}>ամեն վառարանո՞ւմ</Tag><Tag x={540} y={236} on={no * (1 - ramp(t, T.meas - 0.4, 0.2))} size={64} bg="#FBD0C8">ոչ</Tag>

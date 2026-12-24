@@ -399,5 +399,5 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.wheels.start - 0.35, name: "whoosh" }, { t: T.half, name: "ding" }, { t: T.wall - 0.05, name: "thud" }, { t: T.stairs - 0.5, name: "whoosh" }, { t: T.because + 0.2, name: "thud" }, { t: T.heavy, name: "chime" },
   ];
 };
-export const LUGGAGE: StudioDef = { id: "Luggage3D", short: "luggage_wheels", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };
+export const LUGGAGE: StudioDef = { id: "Luggage3D", short: "luggage_wheels", page: ["#FBF3E4", "#EACB97"], raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };
 export { CASE, during };

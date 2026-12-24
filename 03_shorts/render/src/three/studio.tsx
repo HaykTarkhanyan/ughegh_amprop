@@ -31,6 +31,9 @@ export let PIC_CY = 740;
 // cover pictures (the `cover` prop of StudioShort) put it lower, where the platforms' grids look; nothing else may call setCover
 export const COVER = { on: false }; // on: no titles and no labels that are fixed to the page
 export const setCover = (cy: number) => { PIC_CY = cy; COVER.on = true; };
+// full-height picture (the `full` prop of StudioShort, DECISIONS #87): the centre lower and everything `zoom` times larger
+let PIC_ZOOM = 1;
+export const setFull = (cy: number, zoom: number) => { PIC_CY = cy; PIC_ZOOM = zoom; };
 
 export const INKY = { ...PAPER, floor: "#F6E9D9", steel: "#B9C0C9", dark: "#3B3642", wood: "#D9B48A", red: "#D7263D", sky: "#CFE8F3" };
 
@@ -162,6 +165,7 @@ const applyView = (c: THREE.PerspectiveCamera, v: View) => {
   c.aspect = W / H;
   c.near = 0.05;
   c.far = 200;
+  c.zoom = PIC_ZOOM;
   c.position.set(...v.pos);
   c.lookAt(...v.look);
   c.setViewOffset(W, H, 0, H / 2 - PIC_CY, W, H); // the looked-at point lands on y PIC_CY

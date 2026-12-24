@@ -310,7 +310,7 @@ const Computer: React.FC<ShotP> = ({ t, T }) => {
 // ================================================================ fair test
 const LABC = "#A9CBC1";
 const labGeo = () => build("fn-lab", () => {
-  const o: Part[] = [{ g: BX(11, 5.6, 0.1), c: LABC, at: [0, 2.8, -1.9] }, { g: BX(11, 1.0, 0.06), c: "#8DB3A8", at: [0, 0.5, -1.84] }, { g: BX(11, 0.06, 0.1, 0.02), c: "#D5E8E1", at: [0, 1.02, -1.82] }, { g: BX(11, 0.1, 7), c: "#C9AE8A", at: [0, -0.05, 1.2] }];
+  const o: Part[] = [{ g: BX(11, 5.6, 0.1), c: LABC, at: [0, 2.8, -1.9] }, { g: BX(11, 1.0, 0.06), c: "#8DB3A8", at: [0, 0.5, -1.84] }, { g: BX(11, 0.06, 0.1, 0.02), c: "#D5E8E1", at: [0, 1.02, -1.82] }, { g: BX(11, 0.1, 16.3), c: "#C9AE8A", at: [0, -0.05, 5.85] }];
   for (let i = 0; i < 22; i++) o.push({ g: BX(0.4, 0.74, 0.02), c: "#9FC2B7", at: [-4.6 + 0.46 * i, 0.5, -1.81] });
   for (const y of [1.72, 2.26]) { o.push({ g: BX(1.5, 0.045, 0.26, 0.01), c: "#8A5A3A", at: [1.35, y, -1.7] }); for (let i = 0; i < 9; i++) { const k = random(`lb${y}${i}`), x = 0.72 + 0.15 * i; if (k > 0.55) o.push({ g: BX(0.055, 0.28 + 0.06 * (i % 3), 0.18, 0.008), c: ["#C7785E", "#3E7C8A", "#D9A93F", "#7E6BA6"][i % 4], at: [x, y + 0.17 + 0.03 * (i % 3), -1.7] }, { g: BX(0.05, 0.3, 0.18, 0.008), c: ["#5B8DBE", "#A2434F", "#E3DCCB"][i % 3], at: [x + 0.06, y + 0.17, -1.7] }); else if (k > 0.2) o.push({ g: CY(0.045, 0.16, 18), c: ["#8FD3C4", "#F2B56B", "#B9A3DB"][i % 3], at: [x, y + 0.1, -1.7] }, { g: CY(0.025, 0.08, 14), c: "#E9F2F0", at: [x, y + 0.22, -1.7] }); } }
   o.push({ g: CY(0.17, 0.36, 24, 0.22), c: "#D9775A", at: [-1.75, 0.18, -1.45] }); for (let i = 0; i < 11; i++) { const a = i * 2.4, r = 0.18 + 0.04 * (i % 3); o.push(stick([-1.75, 0.34, -1.45], [-1.75 + Math.cos(a) * r, 1.05 + 0.1 * (i % 4), -1.45 + Math.sin(a) * r], 0.012, 0.01, "#5E8A4A"), { g: new THREE.SphereGeometry(1, 12, 10), c: i % 2 ? "#4F9048" : "#76B25E", at: [-1.75 + Math.cos(a) * r * 1.35, 1.15 + 0.1 * (i % 4), -1.45 + Math.sin(a) * r], s: [0.13, 0.2, 0.05], rot: [0, a, -0.6 * Math.cos(a)] }); }
@@ -440,7 +440,7 @@ const Loaf: React.FC<{ at: V3; rot?: V3; s?: number; dull?: boolean }> = ({ at, 
 const SMITH: ToyLook = { top: "#B9583F", hair: "#2C2430", style: "short", legs: "#4F4552", shoes: "#3B322D", logo: false, skin: "#EDB98F" }, DARB: ToyLook = { ...SMITH, top: "#3F4A6B" };
 // a stone wall with tongs, horseshoes and hammers
 const forgeGeo = () => build("fn-forge", () => {
-  const o: Part[] = [{ g: BX(9, 6, 0.1), c: "#6F7B8B", at: [0, 2, -1.42] }, { g: BX(9, 0.1, 5), c: "#8A7460", at: [0, -0.05, 0.6] }];
+  const o: Part[] = [{ g: BX(9, 6, 0.1), c: "#6F7B8B", at: [0, 2, -1.42] }, { g: BX(9, 0.1, 15.9), c: "#8A7460", at: [0, -0.05, 6.05] }];
   for (let r = 0; r < 14; r++) for (let i = 0; i < 9; i++) { const w = 0.4 + 0.12 * random(`fw${r}${i}`); o.push({ g: BX(0.46, 0.22, 0.05, 0.02), c: ["#8794A5", "#7C899A", "#939FAF", "#808A98"][Math.floor(random(`fc${r}${i}`) * 4)], at: [-2.2 + 0.52 * i + (r % 2) * 0.26, 0.12 + 0.25 * r, -1.36], s: [w / 0.46, 1, 1] }); }
   o.push({ g: BX(1.2, 0.06, 0.05, 0.01), c: "#6B4529", at: [-0.62, 2.02, -1.3] }); for (let i = 0; i < 4; i++) { const x = -1.08 + 0.3 * i; if (i % 2) o.push({ g: new THREE.TorusGeometry(0.085, 0.02, 10, 26, Math.PI * 1.4), c: "#4F5866", at: [x, 1.86, -1.28], rot: [0, 0, -0.63 + Math.PI * 0.8] }); else o.push({ g: BX(0.03, 0.34, 0.03, 0.008), c: "#A4774C", at: [x, 1.8, -1.28] }, { g: BX(0.15, 0.08, 0.06, 0.015), c: "#4F5866", at: [x, 1.98, -1.27] }); }
   return o;
@@ -492,7 +492,7 @@ const Oven: React.FC<{ at: V3; s?: number; k?: number; t: number; yaw?: number }
 const BAKER: ToyLook = { ...STR, top: "#FFFFFF", legs: "#6C7A9C" };
 const BK = "#8DB4C8";
 const bakeGeo = () => build("fn-bake", () => {
-  const o: Part[] = [{ g: BX(9, 6, 0.1), c: BK, at: [0, 2, -1.52] }, { g: BX(9, 0.1, 5), c: "#B98A5E", at: [0, -0.05, 0.6] }];
+  const o: Part[] = [{ g: BX(9, 6, 0.1), c: BK, at: [0, 2, -1.52] }, { g: BX(9, 0.1, 15.9), c: "#B98A5E", at: [0, -0.05, 6.05] }];
   for (let r = 0; r < 7; r++) for (let i = 0; i < 20; i++) o.push({ g: BX(0.2, 0.2, 0.02, 0.01), c: random(`bt${r}${i}`) > 0.8 ? "#8FB9CC" : random(`bu${r}${i}`) > 0.5 ? "#E9F2F5" : "#DCEAF0", at: [-2.1 + 0.215 * i, 0.12 + 0.215 * r, -1.455] });
   o.push({ g: BX(9, 0.06, 0.06, 0.01), c: "#6F9FB5", at: [0, 1.62, -1.45] });
   // copper pans, wheat in a jar
@@ -565,7 +565,7 @@ const Portrait: React.FC<ShotP> = ({ t, T }) => {
 };
 const MUM: ToyLook = { top: "#C7785E", hair: "#4A3428", style: "bob", legs: "#5A4B7C", logo: false, skin: "#F7CBA6" };
 const nurseryGeo = () => build("fn-nursery", () => {
-  const o: Part[] = [{ g: BX(10, 5.6, 0.1), c: "#8FA8D6", at: [0, 2.8, -1.6] }, { g: BX(10, 0.9, 0.05), c: "#E9EEF8", at: [0, 0.45, -1.53] }, { g: BX(10, 0.05, 0.08, 0.015), c: "#FFFFFF", at: [0, 0.92, -1.51] }, { g: BX(10, 0.1, 6), c: "#C9A57E", at: [0, -0.05, 1.2] }, { g: CY(1.25, 0.014, 56), c: "#F2D9A0", at: [0, 0.007, 0.4] }, { g: CY(1.05, 0.016, 56), c: "#F7E8C4", at: [0, 0.009, 0.4] }];
+  const o: Part[] = [{ g: BX(10, 5.6, 0.1), c: "#8FA8D6", at: [0, 2.8, -1.6] }, { g: BX(10, 0.9, 0.05), c: "#E9EEF8", at: [0, 0.45, -1.53] }, { g: BX(10, 0.05, 0.08, 0.015), c: "#FFFFFF", at: [0, 0.92, -1.51] }, { g: BX(10, 0.1, 15.8), c: "#C9A57E", at: [0, -0.05, 6.1] }, { g: CY(1.25, 0.014, 56), c: "#F2D9A0", at: [0, 0.007, 0.4] }, { g: CY(1.05, 0.016, 56), c: "#F7E8C4", at: [0, 0.009, 0.4] }];
   for (let i = 0; i < 34; i++) { const x = -3 + 6 * random(`nx${i}`), y = 1.05 + 2.2 * random(`ny${i}`), r = 0.03 + 0.03 * random(`nr${i}`); for (const a of [0, 0.785]) o.push({ g: BX(1, 1, 0.01), c: i % 3 ? "#F7E8C4" : "#C3D2F0", at: [x, y, -1.545], s: [r, r, 1], rot: [0, 0, a] }); }
   // a shelf with a bear, a ball, a boat
   o.push({ g: BX(0.9, 0.045, 0.24, 0.01), c: "#FFFFFF", at: [-0.92, 1.92, -1.42] }); const S = (r: number) => new THREE.SphereGeometry(r, 18, 14);
@@ -592,7 +592,7 @@ const Letters: React.FC<ShotP> = ({ t, T }) => {
 };
 // the first meeting: a party
 const partyGeo = () => build("fn-party", () => {
-  const o: Part[] = [{ g: BX(11, 5.6, 0.1), c: "#A28DC6", at: [0, 2.8, -1.9] }, { g: BX(11, 0.1, 7), c: "#B98A5E", at: [0, -0.05, 1.2] }, { g: BX(11, 0.9, 0.05), c: "#7F69A6", at: [0, 0.45, -1.83] }, { g: BX(11, 0.06, 0.09, 0.02), c: "#D8CBEA", at: [0, 0.93, -1.81] }];
+  const o: Part[] = [{ g: BX(11, 5.6, 0.1), c: "#A28DC6", at: [0, 2.8, -1.9] }, { g: BX(11, 0.1, 16.3), c: "#B98A5E", at: [0, -0.05, 5.85] }, { g: BX(11, 0.9, 0.05), c: "#7F69A6", at: [0, 0.45, -1.83] }, { g: BX(11, 0.06, 0.09, 0.02), c: "#D8CBEA", at: [0, 0.93, -1.81] }];
   const L = 17; for (let i = 0; i < L; i++) { const u = i / (L - 1), x = lerp(-2.6, 2.6, u), y = 2.62 - 0.32 * Math.sin(Math.PI * u) - 0.05 * Math.sin(u * 20); o.push({ g: new THREE.ConeGeometry(0.11, 0.22, 3).rotateX(Math.PI), c: ["#E5695B", "#5B8DEF", "#7FB069", "#F2A541"][i % 4], at: [x, y - 0.12, -1.6], s: [1, 1, 0.2] }); if (i) o.push(stick([lerp(-2.6, 2.6, (i - 1) / (L - 1)), 2.62 - 0.32 * Math.sin((Math.PI * (i - 1)) / (L - 1)) - 0.05 * Math.sin(((i - 1) / (L - 1)) * 20), -1.6], [x, y, -1.6], 0.01, 0.01, "#8D7F8B")); }
   return o;
 });
@@ -758,7 +758,7 @@ const List: React.FC<ShotP> = ({ t, T }) => {
 };
 const Glove: React.FC<{ at: V3; rot: V3; c?: string }> = ({ at, rot, c = "#C9503F" }) => <group position={at} rotation={rot}><Puff name="fn-glove" pts={[[-0.07, -0.16], [0.07, -0.16], [0.085, -0.02], [0.16, 0.05], [0.14, 0.1], [0.08, 0.06], [0.085, 0.18], [0.03, 0.24], [-0.05, 0.23], [-0.09, 0.15], [-0.085, 0]]} depth={0.03} bevel={0.03} mat={clay(c, { rough: 0.95 })} /><RBox at={[0, -0.17, 0.045]} size={[0.17, 0.07, 0.1]} r={0.025} mat={clay("#F4EFE6", { rough: 0.95 })} /></group>;
 const bedGeo = () => build("fn-bedroom", () => {
-  const o: Part[] = [{ g: BX(10, 6, 0.1), c: "#9FB0D0", at: [0, 2, -1.72] }, { g: BX(10, 0.1, 6), c: "#B98A5E", at: [0, -0.05, 0.6] }, { g: BX(2.6, 0.014, 1.7, 0.005), c: "#C7785E", at: [0.1, 0.007, 0.5] }, { g: BX(2.4, 0.016, 1.5, 0.005), c: "#E3A07E", at: [0.1, 0.009, 0.5] }, { g: BX(10, 0.12, 0.05), c: "#E3E9F5", at: [0, 0.06, -1.65] }];
+  const o: Part[] = [{ g: BX(10, 6, 0.1), c: "#9FB0D0", at: [0, 2, -1.72] }, { g: BX(10, 0.1, 16.4), c: "#B98A5E", at: [0, -0.05, 5.8] }, { g: BX(2.6, 0.014, 1.7, 0.005), c: "#C7785E", at: [0.1, 0.007, 0.5] }, { g: BX(2.4, 0.016, 1.5, 0.005), c: "#E3A07E", at: [0.1, 0.009, 0.5] }, { g: BX(10, 0.12, 0.05), c: "#E3E9F5", at: [0, 0.06, -1.65] }];
   for (let i = 0; i < 26; i++) o.push({ g: BX(0.09, 5, 0.008), c: "#A9B9D6", at: [-3.2 + 0.26 * i, 2.5, -1.668] });
   // a coat rack with a coat, a hat and a scarf
   o.push(stick([1.35, 0.03, -1.2], [1.35, 1.95, -1.2], 0.028, 0.022, "#8A5A3A"), { g: CY(0.2, 0.03, 26), c: "#8A5A3A", at: [1.35, 0.02, -1.2] }, stick([1.35, 1.8, -1.2], [1.15, 1.9, -1.12], 0.014, 0.012, "#8A5A3A"), stick([1.35, 1.8, -1.2], [1.55, 1.9, -1.12], 0.014, 0.012, "#8A5A3A"), { g: BX(0.36, 0.86, 0.16, 0.07), c: "#5B8DBE", at: [1.16, 1.42, -1.08] }, { g: BX(0.13, 0.7, 0.05, 0.02), c: "#E5695B", at: [1.52, 1.5, -1.08] }, { g: new THREE.SphereGeometry(0.15, 20, 14), c: "#C9503F", at: [1.35, 1.99, -1.2], s: [1, 0.7, 1] });

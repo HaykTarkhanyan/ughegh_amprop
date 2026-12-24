@@ -240,7 +240,7 @@ const Lamp: React.FC<{ at: V3; on?: number }> = ({ at, on = 0 }) => (
     <mesh position={[0, 0.33, 0]} material={clay("#FFE9BE", { emissive: "#FFCF6B", glow: r10(1.15 * on), side: THREE.DoubleSide })} castShadow><cylinderGeometry args={[0.08, 0.15, 0.19, 36, 1, true]} /></mesh>
   </group>
 );
-const floorGeo = () => build("sp-floor", () => { const p: Part[] = [{ g: BX(12, 0.1, 12), c: "#4A4356", at: [0, -0.056, 1.5] }]; for (let i = 0; i < 26; i++) p.push({ g: BX(0.31, 0.02, 9, 0.006), c: ["#6D5A68", "#75616C", "#665462"][i % 3], at: [-4 + 0.32 * i, -0.01, 2] }); return p; });
+const floorGeo = () => build("sp-floor", () => { const p: Part[] = [{ g: BX(12, 0.1, 18.5), c: "#4A4356", at: [0, -0.056, 4.75] }]; for (let i = 0; i < 26; i++) p.push({ g: BX(0.31, 0.02, 9, 0.006), c: ["#6D5A68", "#75616C", "#665462"][i % 3], at: [-4 + 0.32 * i, -0.01, 2] }); return p; });
 // what makes it a room: a round rug, slippers, the door and photographs on the left wall, a wardrobe
 const decorGeo = () => build("sp-decor", () => {
   const p: Part[] = [{ g: CY(0.62, 0.014, 48), c: "#8E3E58", at: [-0.98, 0.008, 0.62] }, { g: CY(0.52, 0.016, 48), c: "#E9D3A6", at: [-0.98, 0.009, 0.62] }, { g: CY(0.44, 0.018, 48), c: "#B8566E", at: [-0.98, 0.01, 0.62] }];
@@ -304,7 +304,7 @@ const Gobo: React.FC<{ at: V3; dir: V3; w?: number; h?: number; roll?: number }>
   return <mesh geometry={g} quaternion={q} position={[at[0] + 0.55 * d.x, at[1] + 0.55 * d.y, at[2] + 0.55 * d.z]} castShadow frustumCulled={false} material={once("sp-gobom", () => new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, colorWrite: false, depthWrite: false, side: THREE.DoubleSide }))} />;
 };
 // dark corners, a cold tone at night, a warm one by day; under the labels
-const Grade: React.FC<{ night?: number; c?: string }> = ({ night = 1, c = "10,14,44" }) => <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 1300, background: `radial-gradient(78% 56% at 50% 54%, rgba(${c},0) 45%, rgba(${c},${lerp(0.16, 0.62, night).toFixed(3)}) 100%)` }} />;
+const Grade: React.FC<{ night?: number; c?: string }> = ({ night = 1, c = "10,14,44" }) => <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 1920, background: `radial-gradient(78% 56% at 50% 54%, rgba(${c},0) 45%, rgba(${c},${lerp(0.16, 0.62, night).toFixed(3)}) 100%)` }} />;
 type NightP = StudioProps & { day?: number; pane?: [number, number] | null; grade?: number };
 const Night: React.FC<NightP> = ({ day = 0, pane = [0.74, 1.05], grade, children, ...p }) => {
   const at = p.at ?? [0, 0.85, -0.42], dir = p.keyDir ?? [2.5, 4.6, 4.4];
@@ -428,7 +428,7 @@ const sleepyGrandpa = (t: number, choke: number): ToyPose => { const snore = (1 
 const BEDAT: V3 = [0.02, 0, 0.14];
 // on the table round the book: a pomegranate, spectacles, a cup of tea
 const tableGeo = () => build("sp-tale-table", () => {
-  const p: Part[] = [{ g: BX(9, 0.08, 6, 0.02), c: "#6B4938", at: [0, -0.12, 0.2] }]; for (let i = 0; i < 9; i++) p.push({ g: BX(9, 0.084, 0.01), c: "#523527", at: [0, -0.119, -2.2 + i * 0.6] });
+  const p: Part[] = [{ g: BX(9, 0.08, 16.8, 0.02), c: "#6B4938", at: [0, -0.12, 5.6] }]; for (let i = 0; i < 26; i++) p.push({ g: BX(9, 0.084, 0.01), c: "#523527", at: [0, -0.119, -2.2 + i * 0.6] });
   p.push({ g: RND(1, 26), c: "#B3304A", at: [-1.72, 0.12, 1.0], s: [0.22, 0.2, 0.22] }, ...[0, 1, 2, 3, 4].map((i): Part => ({ g: CY(0.035, 0.09, 8, 0.004), c: "#C9485E", at: [-1.72 + 0.045 * Math.cos(i * 1.26), 0.33, 1.0 + 0.045 * Math.sin(i * 1.26)], rot: [0.35 * Math.sin(i * 1.26), 0, -0.35 * Math.cos(i * 1.26)] })));
   p.push({ g: RND(1, 22), c: "#A62A42", at: [-1.98, 0.09, 0.62], s: [0.19, 0.17, 0.19] });
   for (const s of [-1, 1]) p.push({ g: new THREE.TorusGeometry(0.13, 0.014, 10, 34), c: BRASS, at: [-1.0 + s * 0.16, -0.06, 1.46], rot: [Math.PI / 2, 0, 0] }); p.push({ g: CY(0.01, 0.1, 8), c: BRASS, at: [-1.0, -0.06, 1.46], rot: [0, 0, Math.PI / 2] });
@@ -522,8 +522,8 @@ const Nightmare: React.FC<{ t: number; wink?: number; look?: [number, number] }>
 const FR: V3 = [0.12, 1.42, 0];
 // a painter's room by candlelight: a window with the moon, studies on the wall, jars with brushes
 const atelierGeo = () => build("sp-atelier", () => {
-  const p: Part[] = [{ g: BX(12, 5, 0.1), c: "#5A4650", at: [0, 2.4, -0.95] }, { g: BX(12, 1.0, 0.05), c: "#493741", at: [0, 0.5, -0.89] }, { g: BX(12, 0.06, 0.09), c: "#6E5661", at: [0, 1.02, -0.87] }, { g: BX(12, 0.1, 7), c: "#6B4A38", at: [0, -0.05, 1.6] }];
-  for (let i = 0; i < 10; i++) p.push({ g: BX(12, 0.004, 0.014), c: "#523729", at: [0, 0.001, -0.8 + 0.5 * i] });
+  const p: Part[] = [{ g: BX(12, 5, 0.1), c: "#5A4650", at: [0, 2.4, -0.95] }, { g: BX(12, 1.0, 0.05), c: "#493741", at: [0, 0.5, -0.89] }, { g: BX(12, 0.06, 0.09), c: "#6E5661", at: [0, 1.02, -0.87] }, { g: BX(12, 0.1, 15.9), c: "#6B4A38", at: [0, -0.05, 6.05] }];
+  for (let i = 0; i < 28; i++) p.push({ g: BX(12, 0.004, 0.014), c: "#523729", at: [0, 0.001, -0.8 + 0.5 * i] });
   for (const [x, y, r, k] of [[-1.42, 1.95, 0.08, 0], [-1.86, 1.62, -0.06, 1], [-1.38, 1.42, -0.04, 2], [1.72, 1.9, 0.06, 1], [1.66, 1.42, -0.07, 0]] as [number, number, number, number][]) p.push({ g: BX(0.36, 0.44, 0.012), c: "#EADBBE", at: [x, y, -0.89], rot: [0, 0, r] }, { g: SP(1), c: ["#8A5A4A", "#6A5A54", "#7A6A8A"][k], at: [x, y + 0.02, -0.88], s: [0.1, 0.13, 0.006] }, { g: SP(1), c: "#B99A7A", at: [x + 0.03, y - 0.13, -0.88], s: [0.12, 0.03, 0.006] });
   // a small table with jars
   p.push({ g: BX(0.62, 0.05, 0.44, 0.015), c: "#8D5B3C", at: [1.42, 0.78, 0.86] }); for (const [x, z] of [[1.16, 0.7], [1.68, 0.7], [1.16, 1.02], [1.68, 1.02]]) p.push({ g: CY(0.02, 0.76, 10), c: "#74492F", at: [x, 0.38, z] });
@@ -1171,7 +1171,7 @@ const WhyDiffer: React.FC<ShotP> = ({ t, T }) => {
 };
 // too little sleep, an upside-down day: behind the window sun and moon chase each other while she works on; the cat sleeps on the books
 const deskGeo = () => build("sp-desk", () => {
-  const p: Part[] = [{ g: BX(12, 5, 0.1), c: "#ffffff", at: [0, 2.4, -1.25] }, { g: BX(12, 0.12, 0.05), c: "#E6DFEA", at: [0, 0.06, -1.18] }, { g: BX(12, 0.1, 6), c: "#A9866E", at: [0, -0.05, 1.4] }];
+  const p: Part[] = [{ g: BX(12, 5, 0.1), c: "#ffffff", at: [0, 2.4, -1.25] }, { g: BX(12, 0.12, 0.05), c: "#E6DFEA", at: [0, 0.06, -1.18] }, { g: BX(12, 0.1, 15.6), c: "#A9866E", at: [0, -0.05, 6.2] }];
   for (const [x, y, w] of [[-1.3, 1.72, 0.8], [-1.3, 1.28, 0.8]]) { p.push({ g: BX(w, 0.035, 0.24, 0.008), c: "#A9764C", at: [x, y, -1.07] }); let q = x - w / 2 + 0.04; for (let i = 0; q < x + w / 2 - 0.1; i++) { const b = 0.045 + 0.03 * random(`dw${y}${i}`), h = 0.2 + 0.1 * random(`dh${y}${i}`); p.push({ g: BX(Math.round(b * 100) / 100, Math.round(h * 50) / 50, 0.16, 0.005), c: ["#C9654B", "#5F93AE", "#8DAA74", "#E0B565", "#7E6BA6", "#EDE3D0"][Math.floor(random(`dc${y}${i}`) * 6)], at: [q + b / 2, y + 0.018 + h / 2, -1.07] }); q += b + 0.006; } }
   // notes on the wall, a pile of books, crumpled paper
   for (const [x, y, c, r] of [[1.06, 1.76, "#FFE27A", 0.08], [1.26, 1.7, "#F7B0C4", -0.06], [1.12, 1.54, "#BFE8E1", -0.1], [1.32, 1.5, "#FFE27A", 0.05]] as [number, number, string, number][]) p.push({ g: BX(0.15, 0.15, 0.01), c, at: [x, y, -1.19], rot: [0, 0, r] });
@@ -1298,8 +1298,8 @@ const Again: React.FC<ShotP> = ({ t, T }) => {
 const DOC: ToyLook = { top: "#FFFFFF", legs: "#3E6E97", shoes: "#FFFFFF", skin: "#EDB98F", hair: "#6B3A2E", style: "bun", logo: false };
 // a doctor's room: a window with a garden, a chart of a night, a desk lamp, a plant
 const officeGeo = () => build("sp-office", () => {
-  const p: Part[] = [{ g: BX(12, 5, 0.1), c: "#A9CFC4", at: [0, 2.4, -1.25] }, { g: BX(12, 0.95, 0.05), c: "#86B5A9", at: [0, 0.47, -1.19] }, { g: BX(12, 0.06, 0.08), c: "#E4F1ED", at: [0, 0.97, -1.17] }, { g: BX(12, 0.1, 6), c: "#D8C3A5", at: [0, -0.05, 1.4] }];
-  for (let i = 0; i < 8; i++) p.push({ g: BX(12, 0.004, 0.014), c: "#C2AB8B", at: [0, 0.001, -1.0 + 0.5 * i] });
+  const p: Part[] = [{ g: BX(12, 5, 0.1), c: "#A9CFC4", at: [0, 2.4, -1.25] }, { g: BX(12, 0.95, 0.05), c: "#86B5A9", at: [0, 0.47, -1.19] }, { g: BX(12, 0.06, 0.08), c: "#E4F1ED", at: [0, 0.97, -1.17] }, { g: BX(12, 0.1, 15.6), c: "#D8C3A5", at: [0, -0.05, 6.2] }];
+  for (let i = 0; i < 28; i++) p.push({ g: BX(12, 0.004, 0.014), c: "#C2AB8B", at: [0, 0.001, -1.0 + 0.5 * i] });
   p.push({ g: BX(0.96, 0.76, 0.04, 0.01), c: "#FFFFFF", at: [0, 1.78, -1.19] }, { g: BX(0.86, 0.66, 0.045), c: "#22345E", at: [0, 1.78, -1.19] });
   // a night in steps on the chart, a moon
   let x = -0.36; for (const [w, y] of [[0.1, 0.12], [0.12, -0.06], [0.1, -0.2], [0.12, -0.04], [0.1, 0.06], [0.12, -0.1], [0.08, 0.1]]) { p.push({ g: BX(w, 0.022, 0.05), c: "#7FE0D0", at: [x + w / 2, 1.78 + y, -1.186] }); x += w; } p.push({ g: RND(1, 18), c: "#FFF6D6", at: [0.3, 2.0, -1.165], s: [0.06, 0.06, 0.012] });

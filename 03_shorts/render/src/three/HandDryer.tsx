@@ -917,4 +917,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.n38, name: "pluck3" }, { t: T.sprayed - 0.2, name: "swish" }, { t: T.n31, name: "ding" }, { t: T.few - 0.2, name: "pop" }, { t: T.mair, name: "whoosh" }, { t: T.shake, name: "swish" }, { t: T.dried, name: "chime" },
   ];
 };
-export const HAND_DRYER: StudioDef = { id: "HandDryer", short: "hand_dryer", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };
+export const HAND_DRYER: StudioDef = { id: "HandDryer", short: "hand_dryer", page: ["#EEF6F6", "#B9D9DA"], raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };

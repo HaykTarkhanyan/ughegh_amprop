@@ -17,14 +17,24 @@ import type { Cue } from "../series/sfx";
 import { FONT, pop, ramp } from "../theme";
 import { clamp01 } from "./kit3";
 import { SourceCard } from "./SourceCard";
-import { COVER, setCover } from "./studio";
+import { COVER, setCover, setFull } from "./studio";
 import type { Timeline } from "./SourceCard";
 
 export const FPS = 30;
 export const SOURCE_Y = 1118; // top of the card whose middle is at y 1150
 export const CAP_TOP = 1270;
-export type StudioDef = { id: string; short: string; raw: unknown; Scene: React.FC<{ S: Timeline }>; cues: (S: Timeline) => Cue[]; ownTitle?: string[]; bare?: (S: Timeline) => [number, number][] };
+const FULL_CAP_TOP = 1320, FULL_SOURCE_Y = 1244; // full height: the captions lower (Aik, 2026-12-25), the source card still right above them
+export type StudioDef = { id: string; short: string; raw: unknown; Scene: React.FC<{ S: Timeline }>; cues: (S: Timeline) => Cue[]; ownTitle?: string[]; bare?: (S: Timeline) => [number, number][]; classic?: boolean; page?: [string, string] };
 
+// Full height (DECISIONS #87; Aik, 2026-12-25: "full height animations and captions are on top of them"): no veil, the picture's centre at y `cy`, everything `zoom` times
+// larger, captions on the picture. The default; `classic: true` in a StudioDef keeps the cream area below (published before). Other numbers for a try: --props {"full":{"cy":840,"zoom":1.2,"cap":"pop"}}.
+// cap: "pop" white with a dark outline, "plate" today's look on a cream box.
+type Full = { cy: number; zoom: number; cap: "pop" | "plate"; top?: number };
+const FULL: Full = { cy: 800, zoom: 1.15, cap: "pop" }; // the 800 px picture area becomes x 80-1000, y 340-1260
+// the page behind scenes that draw no room of their own (`page` in the StudioDef: the colour at the top, the colour at the bottom); a plain cream frame looks empty at full height
+const PAGE: [string, string] = ["#FFF7EE", "#F1D8BC"];
+const pageOf = ([a, b]: [string, string]) => `radial-gradient(70% 36% at 50% 41%, rgba(255,255,255,0.75), rgba(255,255,255,0)), linear-gradient(180deg, ${a} 0%, ${a} 18%, ${b} 100%)`;
+const POP_CAP = { style: "pop", ink: "#FFFFFF", hi: "#FFD43B", hiInk: "#FFD43B", shadow: "0 5px 14px rgba(46,41,51,0.45)", stroke: "#2E2933", strokeW: 13, grow: 0.03 } as const;
 // cover pictures (tools/make_covers.py): the bare scene at one frame, no title, captions, sources or veil, its middle at y `cy`: --props {"cover":{"cy":1080}}
 // a title in one or two lines ("line 1|line 2"), the last one on the highlighter, as manim's two_lines
 export const Title: React.FC<{ text: string; on: number; y?: number; size?: number; t?: number; t0?: number }> = ({ text, on, y = 168, size = 74 }) => {
@@ -43,7 +53,7 @@ export const Title: React.FC<{ text: string; on: number; y?: number; size?: numb
   );
 };
 
-const Texts: React.FC<{ S: Timeline; until: number; own: string[] }> = ({ S, until, own }) => {
+const Texts: React.FC<{ S: Timeline; until: number; own: string[]; sourceY: number }> = ({ S, until, own, sourceY }) => {
   const t = useT();
   return (
     <>
@@ -54,7 +64,7 @@ const Texts: React.FC<{ S: Timeline; until: number; own: string[] }> = ({ S, unt
         return (
           <React.Fragment key={b.key}>
             {b.screen && !own.includes(b.key) ? <Title text={b.screen} on={on} /> : null}
-            {b.screen_small ? <SourceCard text={b.screen_small} on={on} y={SOURCE_Y} /> : null}
+            {b.screen_small ? <SourceCard text={b.screen_small} on={on} y={sourceY} /> : null}
           </React.Fragment>
         );
       })}
@@ -79,16 +89,17 @@ export const studioComposition = (d: StudioDef) => {
   const cues = d.cues(S);
   const bare = d.bare?.(S) ?? []; // stretches in which the scene has the whole frame: no captions, no veil, no source card
   // audioOnly: no picture, only the sound (resound.py puts it under a finished picture)
-  const Short: React.FC<{ audioOnly?: boolean; cover?: { cy: number } | null }> = ({ audioOnly, cover }) => {
+  const Short: React.FC<{ audioOnly?: boolean; cover?: { cy: number } | null; full?: Full | null }> = ({ audioOnly, cover, full }) => {
+    if (full) setFull(full.cy, full.zoom);
     if (cover) { setCover(cover.cy); return <AbsoluteFill style={{ background: L.bg }}><d.Scene S={S} /></AbsoluteFill>; }
     return (
     <LookCtx.Provider value={L}>
-      <AbsoluteFill style={{ background: L.bg }}>
+      <AbsoluteFill style={{ background: full ? pageOf(d.page ?? PAGE) : L.bg }}>
         {audioOnly ? null : <d.Scene S={S} />}
         <Unless spans={bare}>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 1120, bottom: 0, background: "linear-gradient(180deg, #FFF7EE00 0px, #FFF7EEE6 90px, #FFF7EE 130px)" }} />
-          <Texts S={S} until={EC.from} own={d.ownTitle ?? []} />
-          <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={L} top={CAP_TOP} />
+          {full ? null : <div style={{ position: "absolute", left: 0, right: 0, top: 1120, bottom: 0, background: "linear-gradient(180deg, #FFF7EE00 0px, #FFF7EEE6 90px, #FFF7EE 130px)" }} />}
+          <Texts S={S} until={EC.from} own={d.ownTitle ?? []} sourceY={full ? FULL_SOURCE_Y : SOURCE_Y} />
+          <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={full?.cap === "pop" ? { ...L, cap: POP_CAP } : L} top={full ? full.top ?? FULL_CAP_TOP : CAP_TOP} plate={full?.cap === "plate" ? "rgba(255,247,238,0.9)" : undefined} />
         </Unless>
         <Sequence from={Math.round(EC.from * FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
         {silent ? null : <Audio src={staticFile(`${d.short}/${S.audio}`)} />}
@@ -97,7 +108,7 @@ export const studioComposition = (d: StudioDef) => {
     </LookCtx.Provider>
     );
   };
-  return <Composition key={d.id} id={d.id} component={Short} defaultProps={{ audioOnly: false, cover: null }} durationInFrames={frames} fps={FPS} width={1080} height={1920} />;
+  return <Composition key={d.id} id={d.id} component={Short} defaultProps={{ audioOnly: false, cover: null, full: d.classic ? null : FULL }} durationInFrames={frames} fps={FPS} width={1080} height={1920} />;
 };
 
 // timing helpers for scenes: `during` is 1 between two times with soft edges; `beatOf` the running beat

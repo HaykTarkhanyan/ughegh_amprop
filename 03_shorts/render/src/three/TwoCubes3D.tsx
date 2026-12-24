@@ -464,4 +464,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.out + 0.3, name: "thud" }, { t: T.flip + 0.75, name: "chime" }, { t: T.all + 0.4, name: "ding" }, { t: T.clash + 0.4, name: "thud" }, { t: T.mflip + 0.8, name: "chime" }, { t: T.last + 0.6, name: "click" },
   ];
 };
-export const TWO_CUBES: StudioDef = { id: "TwoCubes3D", short: "two_cubes", raw: RAW, Scene: Ready, cues, ownTitle: ["hook", "problem", "insight", "doubles", "zero", "stuck", "trick", "months", "close"] };
+export const TWO_CUBES: StudioDef = { id: "TwoCubes3D", short: "two_cubes", classic: true, raw: RAW, Scene: Ready, cues, ownTitle: ["hook", "problem", "insight", "doubles", "zero", "stuck", "trick", "months", "close"] };

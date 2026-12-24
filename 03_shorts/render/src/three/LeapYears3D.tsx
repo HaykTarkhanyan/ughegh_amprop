@@ -243,7 +243,7 @@ const Stage: React.FC<{ t: number; sep?: number; lit?: number; back?: number; wi
     <SkyWall stops={NIGHT} stars={150} moon={[990, 380]} at={[-6, 2.6, back - 1.5]} w={12} /><SkyWall stops={DUSK} sun={[34, 392]} at={[6, 2.6, back - 1.5]} w={12} />
     <Ararat at={[-1.6 * sep, -0.05, back - 1.35]} s={0.036} />
     <Built g={town()} at={[0, -0.02, back - 0.85]} />
-    <RBox at={[-6, -0.06, 0]} size={[12, 0.12, 8]} r={0.01} mat={clay("#A9BCE4", { rough: 0.95 })} /><RBox at={[6, -0.06, 0]} size={[12, 0.12, 8]} r={0.01} mat={clay("#E2B57C", { rough: 0.9 })} />
+    <RBox at={[-6, -0.06, 5]} size={[12, 0.12, 18]} r={0.01} mat={clay("#A9BCE4", { rough: 0.95 })} /><RBox at={[6, -0.06, 5]} size={[12, 0.12, 18]} r={0.01} mat={clay("#E2B57C", { rough: 0.9 })} />
     {[[-0.35, 0.9], [-1.1, 1.2], [-1.9, 0.8]].map(([x, r], i) => <Ball key={i} at={[x * sep - 0.3, -0.08, back - 0.35]} r={[r * 0.7, 0.17, 0.35]} mat={clay("#C3D2F0", { rough: 0.95 })} />)}
     <Church at={[-sep, 0, back]} s={wide} yaw={0.22} snow lit={lit} /><Church at={[sep, 0, back]} s={wide} yaw={-0.22} there lit={lit} />
     <Fir at={[-sep - 0.72, 0, back + 0.1]} s={0.95} /><Fir at={[-0.2, 0, back - 0.15]} s={0.7} /><Cypress at={[sep + 0.72, 0, back + 0.1]} s={0.95} /><Cypress at={[0.2, 0, back - 0.15]} s={0.75} />
@@ -348,7 +348,7 @@ const Nave: React.FC<{ t: number; there: number; w: View4; up?: number; children
     <mesh position={[0, 0.95, -2.2]} material={clay("#EBD9BC", { rough: 0.95, side: THREE.BackSide })} receiveShadow><cylinderGeometry args={[0.98, 0.98, 1.95, 40, 1, true, Math.PI / 2, Math.PI]} /></mesh>
     <mesh position={[0, 1.85, -2.2]} material={clay("#2E4A86", { rough: 0.9, side: THREE.BackSide })} receiveShadow><sphereGeometry args={[0.985, 40, 20, Math.PI, Math.PI, 0, Math.PI / 2]} /></mesh>
     <Swarm shadow={false} mat={clay(GOLD, { emissive: "#FFC94A", glow: 0.6 })} r={0.016} pts={Array.from({ length: 34 }, (_, i) => { const a = Math.PI * (1.06 + 0.88 * random(`apa${i}`)), e = 0.12 + 1.1 * random(`ape${i}`), R = 0.96; return { p: [-R * Math.cos(a) * Math.cos(e), 1.85 + R * Math.sin(e), -2.2 + R * Math.sin(a) * Math.cos(e)] as V3 }; })} />
-    <RBox at={[0, -0.06, 0]} size={[7, 0.12, 7]} r={0.01} mat={clay("#A9805F", { rough: 0.7, coat: 0.15 })} /><Built shadow={false} g={build("ly-carpet", () => [{ g: BX(0.9, 0.012, 3.6), c: "#8E3550", at: [0, 0.008, 0.1] }, { g: BX(0.78, 0.014, 3.5), c: "#E9D3A8", at: [0, 0.009, 0.1] }, { g: BX(0.72, 0.016, 3.44), c: "#7A2C45", at: [0, 0.01, 0.1] }])} />
+    <RBox at={[0, -0.06, 5.25]} size={[7, 0.12, 17.5]} r={0.01} mat={clay("#A9805F", { rough: 0.7, coat: 0.15 })} /><Built shadow={false} g={build("ly-carpet", () => [{ g: BX(0.9, 0.012, 3.6), c: "#8E3550", at: [0, 0.008, 0.1] }, { g: BX(0.78, 0.014, 3.5), c: "#E9D3A8", at: [0, 0.009, 0.1] }, { g: BX(0.72, 0.016, 3.44), c: "#7A2C45", at: [0, 0.01, 0.1] }])} />
     <Flames t={t} s={0.9} glow={0.16} pts={[-0.42, -0.28, 0.28, 0.42].map((x) => [x, 1.12, -2.7] as V3)} />
     {[-1.72, 1.5].map((x) => <group key={x} position={[x, 0, -1.0]}><Built g={tray()} /><Flames t={t + x} s={0.6} glow={0.09} pts={TRAY} /><pointLight position={[0, 1.2, 0.2]} intensity={0.9} distance={2.4} color="#FFB45E" /></group>)}
     <Chandelier t={t} /><pointLight position={[0, 2.3, -0.7]} intensity={2.4} distance={4.5} color="#FFC27A" />
@@ -377,7 +377,7 @@ const Caught: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0.6, 0]} area={1.7} floor={false} bg="#1C1836" light={lerp(0.35, 2.3, on)} ambient={lerp(0.3, 0.5, on)} shade={0.9} keyDir={[1.7, 1.5, 4.6]}>
-        <RBox at={[0, 2, -1.05]} size={[9, 5, 0.1]} r={0.01} mat={clay("#574F94", { rough: 0.95 })} /><RBox at={[0, -0.05, 1]} size={[9, 0.1, 5]} r={0.01} mat={clay("#6A62A8", { rough: 0.9 })} />
+        <RBox at={[0, 2, -1.05]} size={[9, 5, 0.1]} r={0.01} mat={clay("#574F94", { rough: 0.95 })} /><RBox at={[0, -0.05, 6.25]} size={[9, 0.1, 15.5]} r={0.01} mat={clay("#6A62A8", { rough: 0.9 })} />
         <Built g={build("ly-bricks", () => Array.from({ length: 90 }, (_, i): Part => { const r = Math.floor(i / 10); return { g: BX(0.4, 0.15, 0.03, 0.01), c: hexMix("#574F94", i % 3 ? "#6A62AA" : "#4A437F", 0.7), at: [-2.05 + (i % 10) * 0.45 + (r % 2 ? 0.22 : 0), 0.12 + r * 0.2, -1.0] }; }))} />
         <Cone at={[0, 0, 0]} r={0.75} h={2.6} k={on} dark />
         <Guy at={[0, 0, 0]} s={1.42} t={t} mood="shock" look={[0.15 * Math.sin(t * 9), 0.1]} yaw={0.05 * Math.sin(t * 13)} glow={0.3 + 0.9 * e * (0.6 + 0.4 * Math.sin(t * 8))} hands={[[-0.4, 0.27, 0.08], [0.4, 0.27, 0.08]]} />
@@ -500,7 +500,7 @@ const Late: React.FC<ShotP> = ({ t, T }) => {
       <Studio view={cam} at={[0, 0.7, 0]} area={2.4} floor={false} bg="#B9DDF3" shade={0.75}>
         <SkyWall stops={SPRING} at={[0, 2.6, -6]} w={16} h={8} />
         {[[-2.6, 2.3, 1.1], [0.4, 2.9, 0.95], [3.0, 2.2, 1.25]].map(([hx, w, h], i) => <Ball key={i} at={[hx, -0.1, -4.8]} r={[w, h, 0.9]} mat={clay(["#9CC57E", "#8AB86E", "#A8CC86"][i], { rough: 1 })} shadow={false} />)}
-        <RBox at={[0, -0.06, 0]} size={[14, 0.12, 9.6]} r={0.01} mat={clay("#A5C97C", { rough: 1 })} /><RBox at={[0, -0.045, 0.2]} size={[14, 0.1, 0.95]} r={0.01} mat={clay("#DCC198", { rough: 1 })} />
+        <RBox at={[0, -0.06, 4.6]} size={[14, 0.12, 18.8]} r={0.01} mat={clay("#A5C97C", { rough: 1 })} /><RBox at={[0, -0.045, 0.2]} size={[14, 0.1, 0.95]} r={0.01} mat={clay("#DCC198", { rough: 1 })} />
         <Built g={village()} />
         <Built g={build("ly-fence", () => Array.from({ length: 22 }, (_, i): Part[] => [{ g: BX(0.045, 0.34, 0.03, 0.008), c: "#B58F68", at: [-3.0 + i * 0.28, 0.17, -1.5] }, ...(i % 2 ? [] : [{ g: BX(0.6, 0.035, 0.02), c: "#A67F59", at: [-2.9 + i * 0.28, 0.24, -1.49] as V3 }])]).flat())} />
         <Swarm mat={clay("#FFFFFF", { rough: 0.9 })} r={0.02} pts={Array.from({ length: 40 }, (_, i) => ({ p: [(random(`dx${i}`) - 0.5) * 5, 0.02, -1.2 + 0.6 * random(`dz${i}`)] as V3 }))} />
@@ -534,7 +534,7 @@ const Pope: React.FC<ShotP> = ({ t, T }) => {
     <>
       <Studio view={cam} at={[0, 0.9, 0]} area={2.1} floor={false} bg="#EFE3D6" shade={0.8} keyDir={[2.2, 4.6, 5]}>
         <RBox at={[0, 1.8, -1.35]} size={[8, 5, 0.1]} mat={clay("#D8BF9C", { rough: 0.95 })} />
-        <Built g={build("ly-hall", () => [...Array.from({ length: 24 }, (_, i): Part => ({ g: BX(0.5, 0.02, 0.5), c: (i + Math.floor(i / 8)) % 2 ? "#F1E4D0" : "#B98A72", at: [-1.75 + (i % 8) * 0.5, 0.0, -0.9 + Math.floor(i / 8) * 0.5] })), { g: BX(8, 0.1, 5), c: "#B98A72", at: [0, -0.062, 0.6] }, { g: BX(8, 0.14, 0.05), c: "#8A5F48", at: [0, 0.07, -1.28] }, { g: BX(8, 0.08, 0.06), c: "#F1E1C2", at: [0, 2.75, -1.28] }, ...[-1.62, 1.68].flatMap((x): Part[] => [{ g: CY(0.15, 2.5, 22), c: "#F6EBD8", at: [x, 1.35, -1.05] }, { g: BX(0.44, 0.14, 0.44, 0.02), c: "#EAD9BC", at: [x, 0.07, -1.05] }, { g: BX(0.42, 0.12, 0.42, 0.02), c: "#EAD9BC", at: [x, 2.66, -1.05] }])])} />
+        <Built g={build("ly-hall", () => [...Array.from({ length: 24 }, (_, i): Part => ({ g: BX(0.5, 0.02, 0.5), c: (i + Math.floor(i / 8)) % 2 ? "#F1E4D0" : "#B98A72", at: [-1.75 + (i % 8) * 0.5, 0.0, -0.9 + Math.floor(i / 8) * 0.5] })), { g: BX(8, 0.1, 15.9), c: "#B98A72", at: [0, -0.062, 6.05] }, { g: BX(8, 0.14, 0.05), c: "#8A5F48", at: [0, 0.07, -1.28] }, { g: BX(8, 0.08, 0.06), c: "#F1E1C2", at: [0, 2.75, -1.28] }, ...[-1.62, 1.68].flatMap((x): Part[] => [{ g: CY(0.15, 2.5, 22), c: "#F6EBD8", at: [x, 1.35, -1.05] }, { g: BX(0.44, 0.14, 0.44, 0.02), c: "#EAD9BC", at: [x, 0.07, -1.05] }, { g: BX(0.42, 0.12, 0.42, 0.02), c: "#EAD9BC", at: [x, 2.66, -1.05] }])])} />
         <group position={[0.42, 1.72, -1.29]}><Pane at={[0, 0, 0]} w={0.86} h={1.1} k="rome" frame="#EAD9BC" /></group>
         {/* the drape, and who hides behind it */}
         <Built g={build("ly-drape", () => Array.from({ length: 13 }, (_, i): Part => ({ g: CY(0.075, 2.5, 12, 0.055), c: i % 2 ? "#7E2F49" : "#94405B", at: [-1.24 + i * 0.09, 1.62, -1.12 + 0.04 * (i % 2)] })).concat([{ g: BX(1.4, 0.1, 0.16, 0.03), c: GOLD, at: [-0.72, 2.72, -1.08] }]))} />
@@ -572,7 +572,7 @@ const Bed: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0.9, -0.2]} area={2.1} floor={false} bg={day ? "#F4E6D2" : "#2D3566"} light={lerp(1.0, 2.5, m)} ambient={lerp(0.52, 0.95, m)} keyColor={day ? "#FFEBCB" : "#A9BCFF"} shade={0.8} keyDir={[2.6, 4.4, 4.6]}>
-        <RBox at={[0, -0.05, 0]} size={[7, 0.1, 6]} mat={clay("#9A7253", { rough: 0.8 })} /><RBox at={[0, 1.9, -1.35]} size={[8, 5, 0.1]} mat={clay("#EBD9BC", { rough: 0.95 })} />
+        <RBox at={[0, -0.05, 5.5]} size={[7, 0.1, 17]} mat={clay("#9A7253", { rough: 0.8 })} /><RBox at={[0, 1.9, -1.35]} size={[8, 5, 0.1]} mat={clay("#EBD9BC", { rough: 0.95 })} />
         <Built g={build("ly-beams", () => [...[-1.75, 1.75].map((x): Part => ({ g: BX(0.15, 4, 0.1, 0.02), c: "#7A5236", at: [x, 1.9, -1.28] })), { g: BX(8, 0.15, 0.1, 0.02), c: "#7A5236", at: [0, 2.72, -1.28] }, { g: BX(8, 0.14, 0.1, 0.02), c: "#7A5236", at: [0, 0.75, -1.28] }, stick([-1.75, 0.8, -1.28], [-1.2, 2.7, -1.28], 0.06, 0.06, "#7A5236"), stick([1.75, 0.8, -1.28], [1.3, 2.7, -1.28], 0.06, 0.06, "#7A5236")])} />
         <Pane at={[0.92, 1.98, -1.29]} w={0.6} h={0.7} k={day ? "day" : "moon"} />
         <Turn at={[-0.42, 1.9, -1.22]} rot={[0, 0.04, 0]} k={flip} s={0.68}><Page n={flip > 0.5 ? "15" : "4"} month="հոկտեմբեր" foot={flip > 0.5 ? "ուրբաթ" : "հինգշաբթի"} band={flip > 0.5 ? NEW : OLD} rings s={0.68} /></Turn>
@@ -608,7 +608,7 @@ const Shop: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0.9, 0]} area={2.2} floor={false} creases={0.6} bg="#E9D7BB" shade={0.8} keyDir={[1.8, 4.6, 5.2]}>
-        <RBox at={[0, 1.9, -1.35]} size={[8, 5, 0.1]} mat={clay("#B7C2B4", { rough: 0.95 })} /><RBox at={[0, -0.05, 0]} size={[8, 0.1, 6]} mat={clay("#A97F5C", { rough: 0.8 })} />
+        <RBox at={[0, 1.9, -1.35]} size={[8, 5, 0.1]} mat={clay("#B7C2B4", { rough: 0.95 })} /><RBox at={[0, -0.05, 5.5]} size={[8, 0.1, 17]} mat={clay("#A97F5C", { rough: 0.8 })} />
         <Built g={build("ly-shopb", () => [...[-1.9, 1.9].map((x): Part => ({ g: BX(0.16, 4.4, 0.12, 0.02), c: "#7A5236", at: [x, 1.9, -1.26] })), { g: BX(8, 0.16, 0.14, 0.02), c: "#7A5236", at: [0, 2.8, -1.26] }, ...Array.from({ length: 15 }, (_, i): Part => ({ g: BX(8, 0.012, 0.03), c: "#8E6848", at: [0, 0.004, -1.2 + i * 0.26] })), ...Array.from({ length: 9 }, (_, i): Part => ({ g: BX(0.3, 0.38, 0.01), c: i % 2 ? "#FFF6E2" : "#FBEBCB", at: [-1.65 + i * 0.41, 2.5, -1.05], rot: [0.05, 0, 0.05 * (i % 3 - 1)] })), ...Array.from({ length: 9 }, (_, i): Part => ({ g: BX(0.2, 0.02, 0.012), c: "#A89880", at: [-1.65 + i * 0.41, 2.54, -1.04], rot: [0.05, 0, 0.05 * (i % 3 - 1)] })), { g: BX(8, 0.012, 0.012), c: "#6B5030", at: [0, 2.7, -1.05] }])} />
         <Built g={press()} at={[-1.35, 0, -0.72]} rot={[0, 0.4, 0]} />
         {/* the month on its board */}
@@ -643,7 +643,7 @@ const March: React.FC<ShotP> = ({ t, T }) => {
     <>
       <Studio view={cam} at={[0, 0.6, 0]} area={2.0} floor={false} bg="#F6D9B0" shade={0.75}>
         <SkyWall stops={["#8FB9DE", "#F3DDBE", "#F7C99A"]} at={[0, 2.4, -5]} w={14} />
-        <RBox at={[0, -0.06, 0]} size={[12, 0.12, 9]} r={0.01} mat={clay("#CDB493", { rough: 0.95 })} />
+        <RBox at={[0, -0.06, 4.75]} size={[12, 0.12, 18.5]} r={0.01} mat={clay("#CDB493", { rough: 0.95 })} />
         <Built shadow={false} g={build("ly-cobble", () => Array.from({ length: 150 }, (_, i): Part => { const r = Math.floor(i / 18); return { g: SP(1), c: ["#BFA482", "#D6BE9C", "#B4997A"][i % 3], at: [-2.1 + (i % 18) * 0.25 + (r % 2 ? 0.12 : 0), 0.0, -0.65 + r * 0.2], s: [0.11, 0.022, 0.085] }; }))} />
         <Built g={build("ly-row", () => [...hut(-1.75, -1.75, 1.05, 1.05, "#F1DFC2", "#B8664A"), ...hut(-0.62, -1.9, 1.0, 1.25, "#E6C9A2", "#A6573E"), ...hut(0.5, -1.75, 1.08, 1.0, "#F4E5CC", "#BF7050"), ...hut(1.65, -1.85, 1.0, 1.2, "#EBD0A8", "#A6573E")])} scale={1.05} />
         <Built g={build("ly-flags", () => Array.from({ length: 19 }, (_, i): Part => { const u = i / 18, x = lerp(-1.9, 1.9, u); return { g: CY(0.075, 0.15, 3, 0.002), c: ["#E39A2B", "#FFF6E2", "#4E86B8"][i % 3], at: [x, 1.74 - 0.2 * Math.sin(Math.PI * ((u * 2) % 1)), -1.0], rot: [Math.PI, 0.5, 0] }; }))} />
@@ -691,7 +691,7 @@ const Ages: React.FC<ShotP> = ({ t, T }) => {
     <>
       <Studio view={cam} at={[0, 0.8, 0]} area={2.3} floor={false} creases={0.7} bg={back ? "#C98A2E" : "#2E8E82"} shade={0.8} keyDir={[2, 4.6, 5]}>
         <Built g={drapes()} mat={painted(0.95, { tint: hexMix("#3FA596", "#E5AA4C", amb) })} />
-        <RBox at={[0, -0.06, 0.4]} size={[8, 0.12, 5]} r={0.01} mat={clay("#C99A68", { rough: 0.7, coat: 0.2 })} /><Built shadow={false} g={build("ly-boards", () => Array.from({ length: 22 }, (_, i): Part => ({ g: BX(0.012, 0.01, 4.6), c: "#A97B4E", at: [-2.4 + i * 0.23, 0.002, 0.5] })))} />
+        <RBox at={[0, -0.06, 5.95]} size={[8, 0.12, 16.1]} r={0.01} mat={clay("#C99A68", { rough: 0.7, coat: 0.2 })} /><Built shadow={false} g={build("ly-boards", () => Array.from({ length: 22 }, (_, i): Part => ({ g: BX(0.012, 0.01, 4.6), c: "#A97B4E", at: [-2.4 + i * 0.23, 0.002, 0.5] })))} />
         <Swarm shadow={false} mat={clay("#FFE6A0", { emissive: "#FFC94A", glow: 1.1 })} pts={Array.from({ length: 23 }, (_, i) => { const u = i / 22; return { p: [lerp(-1.9, 1.9, u), 2.5 - 0.22 * Math.sin(Math.PI * ((u * 3) % 1)), -0.9] as V3, r: 0.034 + 0.006 * Math.sin(t * 5 + i * 2) }; })} />
         {YEARS.map((y, i) => <group key={y} position={[X4(i), 0, 0]}><Slabs y={y} hot={back ? 0 : hot} /><group position={[0, 0.1, 0.38]} rotation={[-0.16, 0, 0]}><RBox at={[0, 0, 0]} size={[0.5, 0.22, 0.04]} r={0.02} mat={clay("#FFFFFF", { rough: 0.7 })} /><Words at={[0, 0, 0.0215]} h={0.2} max={0.46}>{String(y)}</Words></group></group>)}
         {YEARS.map((y, i) => <YearMan key={y} i={i} t={t} sad={i < 3 ? smooth((off(i) - 0.5) / 0.4) * (1 - smooth((give(i) - 0.7) / 0.3)) : 0} reach={i < 3 ? Math.sin(Math.PI * clamp01(off(i) * 1.1)) * 0.95 : 0} joy={i === 3 ? (back ? 0 : smooth((t - T.y20 - 0.35) / 0.3) * (1 - smooth((t - T.hundred + 0.2) / 0.4))) : smooth((give(i) - 0.75) / 0.25)} />)}
@@ -735,7 +735,7 @@ const Switch: React.FC<ShotP> = ({ t, T }) => {
     <>
       <Studio view={cam} at={[0, 0.8, -0.2]} area={2.4} floor={false} bg="#C9DDF0" light={2.3} ambient={0.85} shade={0.75} keyDir={[2.4, 4.4, 5]}>
         <SkyWall stops={DAWN} at={[0, 2.6, -4]} w={14} /><Ararat at={[1.1, -0.1, -3.8]} s={0.052} />
-        <RBox at={[0, -0.06, 0]} size={[12, 0.12, 8]} r={0.01} mat={clay("#D8E3F3", { rough: 0.95 })} />{[[-2.2, 1.1], [2.2, 1.3], [0.9, 0.8]].map(([x, r], i) => <Ball key={i} at={[x, -0.08, -1.9]} r={[r, 0.24, 0.5]} mat={clay("#E9F0FA", { rough: 0.95 })} />)}
+        <RBox at={[0, -0.06, 5]} size={[12, 0.12, 18]} r={0.01} mat={clay("#D8E3F3", { rough: 0.95 })} />{[[-2.2, 1.1], [2.2, 1.3], [0.9, 0.8]].map(([x, r], i) => <Ball key={i} at={[x, -0.08, -1.9]} r={[r, 0.24, 0.5]} mat={clay("#E9F0FA", { rough: 0.95 })} />)}
         <Church at={[-0.62, 0, -1.15]} s={1.36} yaw={0.26} snow lit={0.9} /><Fir at={[-1.72, 0, -0.9]} s={1.1} /><Fir at={[0.55, 0, -1.7]} s={1.0} /><Fir at={[1.75, 0, -1.3]} s={1.25} />
         <Souls list={crowd} t={t} hop={sw > 0.6 ? 0.045 : 0} />
         <Who at={[0.06, 0, 0.22]} scale={0.8} yaw={0.12} look={VEGH} pose={pose} eyes={{ yaw: 0.35 * reach }} hands={[{ i: 0, dir: [0.4, 0.3, 0.8], up: [-0.5, 0.2, 0.7], pose: "flat" }, { i: 1, dir: [0.5, 0.5, 0.6], up: [0.4, 0.4, -0.7], pose: reach > 0.4 ? "open" : "flat" }]} onHead={<><Beard c="#3A2C28" L={0.06} /><Hood c="#322E3F" point /></>}><Robe c="#3B3749" /><Seg a={[0, 1.2, 0.155]} b={[0, 0.96, 0.2]} r={0.006} mat={metal(GOLD)} /><Gem at={[0, 0.93, 0.215]} /></Who>
@@ -765,7 +765,7 @@ const Lantern: React.FC<{ at: V3; t: number }> = ({ at, t }) => <group position=
 const Court: React.FC<{ t: number; later?: boolean; church?: V3; children?: React.ReactNode }> = ({ t, later, church = [0.62, 0, -1.15], children }) => (
   <group>
     <SkyWall stops={later ? LATER : DUSK} stars={later ? 60 : 0} at={[0, 2.8, -4.4]} w={14} h={8} />
-    <RBox at={[0, -0.06, 0]} size={[12, 0.12, 9]} r={0.01} mat={clay("#D9B67E", { rough: 0.9 })} />
+    <RBox at={[0, -0.06, 4.75]} size={[12, 0.12, 18.5]} r={0.01} mat={clay("#D9B67E", { rough: 0.9 })} />
     <Built shadow={false} g={build("ly-pave", () => Array.from({ length: 84 }, (_, i): Part => { const r = Math.floor(i / 12); return { g: BX(0.36, 0.02, 0.27, 0.008), c: hexMix("#D9B67E", i % 3 ? "#EBD0A0" : "#C39C63", 0.7), at: [-2.1 + (i % 12) * 0.38 + (r % 2 ? 0.19 : 0), 0.0, -0.95 + r * 0.29] }; }))} />
     <Built g={arcade()} at={[0, 0, -2.0]} /><RBox at={[0, 0.9, -2.35]} size={[4.6, 1.8, 0.1]} r={0.01} mat={clay("#7A5240", { rough: 0.95 })} />
     <Church at={church} s={1.36} yaw={church[0] > 0 ? -0.26 : 0.26} there lit={1} />
@@ -814,7 +814,7 @@ const Phone: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 1.1, 0]} area={1.8} floor={false} bg="#E3C48F" light={2.4} ambient={0.85} shade={0.8} keyDir={[2.2, 3.8, 5]} keyColor="#FFEBCB">
-        <RBox at={[0, 1.8, -0.75]} size={[8, 5, 0.1]} r={0.01} mat={clay("#DDBF8A", { rough: 0.95 })} /><RBox at={[0, -0.05, 0]} size={[8, 0.1, 4]} mat={clay("#C9A46C", { rough: 0.9 })} />
+        <RBox at={[0, 1.8, -0.75]} size={[8, 5, 0.1]} r={0.01} mat={clay("#DDBF8A", { rough: 0.95 })} /><RBox at={[0, -0.05, 6]} size={[8, 0.1, 16]} mat={clay("#C9A46C", { rough: 0.9 })} />
         <Built g={build("ly-ashlar", () => Array.from({ length: 70 }, (_, i): Part => { const r = Math.floor(i / 7); return { g: BX(0.58, 0.27, 0.05, 0.02), c: hexMix("#DDBF8A", i % 3 === 0 ? "#C9A46C" : i % 3 === 1 ? "#F0DAAE" : "#D9B57C", 0.6), at: [-1.86 + (i % 7) * 0.62 + (r % 2 ? 0.3 : 0), 0.16 + r * 0.31, -0.7] }; }))} />
         <Lantern at={[1.02, 2.1, -0.4]} t={t} /><Lantern at={[-1.08, 2.1, -0.4]} t={t + 1} />
         <group position={[-0.1, 1.84, -0.62]} rotation={[0.03 * Math.sin(t * 1.5), 0, 0]}><Page n="6" month="հունվար" foot="հին" band={OLD} rings s={0.62} /></group>
@@ -871,7 +871,7 @@ const Y2100: React.FC<ShotP> = ({ t, T }) => {
     <>
       <Studio view={cam} at={[0, 0.8, 0]} area={2.2} floor={false} bg="#8E6FC0" shade={0.75} light={2.4} ambient={0.85}>
         <SkyWall stops={LATER} stars={70} at={[0, 2.8, -4.6]} w={15} h={8} /><Built g={skyline()} at={[0, -0.1, -2.6]} mat={painted(0.5, { env: 0.8, coat: 0.3 })} />
-        <RBox at={[0, -0.06, 0]} size={[12, 0.12, 9]} r={0.01} mat={clay("#B9A8DC", { rough: 0.5, coat: 0.3 })} /><Built shadow={false} g={build("ly-neon", () => Array.from({ length: 7 }, (_, i): Part => ({ g: BX(12, 0.012, 0.03), c: "#E6DDFA", at: [0, 0.004, -1.4 + i * 0.42] })))} />
+        <RBox at={[0, -0.06, 4.75]} size={[12, 0.12, 18.5]} r={0.01} mat={clay("#B9A8DC", { rough: 0.5, coat: 0.3 })} /><Built shadow={false} g={build("ly-neon", () => Array.from({ length: 7 }, (_, i): Part => ({ g: BX(12, 0.012, 0.03), c: "#E6DDFA", at: [0, 0.004, -1.4 + i * 0.42] })))} />
         <Pod at={[lerp(-2.4, 1.9, ((t - T.oldOne + 1) * 0.24) % 1), 2.0, -1.6]} c="#F2A541" /><Pod at={[lerp(2.2, -2.2, ((t - T.oldOne + 2.2) * 0.2) % 1), 1.62, -1.3]} yaw={Math.PI} c="#5FBFD0" s={0.8} />
         {/* thirteen days so far, and one more */}
         <group position={[-0.72, 0, 0.15]}><RBox at={[0, 0.05, 0]} size={[0.72, 0.1, 0.6]} r={0.03} mat={clay("#F3EEFF", { rough: 0.5 })} />

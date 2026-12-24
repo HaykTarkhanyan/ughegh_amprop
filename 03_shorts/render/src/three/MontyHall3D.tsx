@@ -434,7 +434,7 @@ const Tv: React.FC<{ at: V3; yaw?: number; s?: number; t: number; who?: boolean 
     {who ? <Pal who="op" pose="op" at={[0, 0, 0.98]} yaw={Math.PI} hy={0.1 * Math.sin(t)} /> : null}
   </group>
 );
-const Dusk: React.FC<{ k?: number; c?: string }> = ({ k = 0.5, c = "38,8,34" }) => <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 1300, background: `linear-gradient(180deg, rgba(${c},${(0.55 * k).toFixed(3)}) 0px, rgba(${c},0) 420px), radial-gradient(82% 56% at 50% 54%, rgba(${c},0) 52%, rgba(${c},${(0.75 * k).toFixed(3)}) 100%)` }} />;
+const Dusk: React.FC<{ k?: number; c?: string }> = ({ k = 0.5, c = "38,8,34" }) => <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 1920, background: `linear-gradient(180deg, rgba(${c},${(0.55 * k).toFixed(3)}) 0px, rgba(${c},0) 420px), radial-gradient(82% 56% at 50% 54%, rgba(${c},0) 52%, rgba(${c},${(0.75 * k).toFixed(3)}) 100%)` }} />;
 type ShowP = StudioProps & { t: number; dim?: number; truss?: boolean; pit?: boolean; up?: number; beams?: BeamS[]; dusk?: number };
 const Show: React.FC<ShowP> = ({ t, children, dim = 0, truss = true, pit, up = 0, beams, dusk, ...p }) => {
   const on = (i: number) => (i + Math.floor(t * 4)) % 2 === 0, all = [...RIM, ...FOOT], bs = beams ?? [-1.24, 0, 1.24].map((x): BeamS => ({ to: [x, 0, 0.4], k: 0.8 }));
@@ -795,7 +795,7 @@ const REW: React.FC<ShotP> = ({ t, T }) => {
 const MON: V3 = [0.02, 2.02, -1.5], MW = 1.86, MH = 1.42;
 const SIDE: [number, number, number][] = [[-1.46, 2.5, 0], [-1.46, 1.98, 1], [-1.46, 1.46, 2], [1.5, 2.5, 3], [1.5, 1.98, 4], [1.5, 1.46, 5], [-0.94, 3.06, 6], [0.02, 3.06, 7], [0.98, 3.06, 8]];
 const roomGeo = () => build("mh-room", () => {
-  const o: Part[] = [{ g: BX(9, 6, 0.1), c: "#2E3560", at: [0, 2.4, -1.75] }, { g: BX(9, 0.1, 5), c: "#262B4E", at: [0, -0.05, 0.6] }, { g: BX(MW + 0.16, MH + 0.16, 0.14, 0.04), c: "#171A2E", at: [MON[0], MON[1], MON[2] - 0.08] }];
+  const o: Part[] = [{ g: BX(9, 6, 0.1), c: "#2E3560", at: [0, 2.4, -1.75] }, { g: BX(9, 0.1, 15.9), c: "#262B4E", at: [0, -0.05, 6.05] }, { g: BX(MW + 0.16, MH + 0.16, 0.14, 0.04), c: "#171A2E", at: [MON[0], MON[1], MON[2] - 0.08] }];
   SIDE.forEach(([x, y]) => o.push({ g: BX(0.86, 0.48, 0.12, 0.03), c: "#171A2E", at: [x, y, -1.56] }));
   for (const x of [-3.6, -2.6, 2.6, 3.6]) o.push({ g: BX(0.7, 4.4, 0.4, 0.04), c: "#3C447A", at: [x, 2.2, -1.5] });
   // the desk: a sloping board full of keys
@@ -949,7 +949,7 @@ const Swap: React.FC<ShotP & { win?: boolean }> = ({ t, T, win }) => {
 
 // ================================================================ switch_win: behind the set. What the audience does not see: a goat behind your door, and the host who knows which of the other two he must not open
 const flatGeo = () => build("mh-flat", () => {
-  const wood = "#B9A08E", bat = "#8A6A58", o: Part[] = [{ g: BX(9, 2.4, 0.05), c: wood, at: [0, 3.5, -0.12] }, { g: BX(12, 0.1, 9), c: "#4E3B46", at: [0, -0.05, -2] }, { g: BX(12, 0.1, 5), c: "#DDA878", at: [0, -0.05, 2.6] }];
+  const wood = "#B9A08E", bat = "#8A6A58", o: Part[] = [{ g: BX(9, 2.4, 0.05), c: wood, at: [0, 3.5, -0.12] }, { g: BX(12, 0.1, 9), c: "#4E3B46", at: [0, -0.05, -2] }, { g: BX(12, 0.1, 13.9), c: "#DDA878", at: [0, -0.05, 7.05] }];
   for (const s of [-1, 1]) o.push({ g: BX(3, 2.4, 0.05), c: wood, at: [s * 3.38, 1.2, -0.12] }, limb([s * 2.5, 2.9, -0.2], [s * 2.5, 0.02, -1.5], 0.04, 0.04, bat), limb([s * 2.5, 0.05, -0.2], [s * 2.5, 0.05, -1.55], 0.04, 0.04, bat), { g: BX(0.5, 0.18, 0.3, 0.08), c: "#7A6A58", at: [s * 2.5, 0.14, -1.45] }, { g: BX(0.46, 0.16, 0.28, 0.07), c: "#8A7962", at: [s * 2.46, 0.3, -1.42] });
   for (const y of [2.44, 3.5, 4.55]) o.push({ g: BX(9, 0.09, 0.07), c: bat, at: [0, y, -0.18] });
   for (let i = 0; i < 9; i++) o.push({ g: BX(0.08, 2.3, 0.06), c: bat, at: [-4 + i, 3.5, -0.17] });
@@ -1117,7 +1117,7 @@ const Secret: React.FC<ShotP> = ({ t, T }) => {
 
 // ================================================================ more: the other channel's video in your living room
 const denGeo = () => build("mh-den", () => {
-  const o: Part[] = [{ g: BX(12, 8, 0.1), c: "#6F9C9B", at: [0, 2.5, -1.9] }, { g: BX(12, 1.0, 0.06), c: "#5C8685", at: [0, 0.5, -1.83] }, { g: BX(12, 0.06, 0.1, 0.02), c: "#8DB6B2", at: [0, 1.02, -1.81] }, { g: BX(12, 0.1, 6), c: "#B98A62", at: [0, -0.05, 0] }, { g: CY(2.1, 0.02, 60), c: "#E9D3AE", at: [0, 0.01, 0.1], s: [1, 1, 0.6] }, { g: CY(1.9, 0.024, 60), c: "#C2577A", at: [0, 0.01, 0.1], s: [1, 1, 0.6] }];
+  const o: Part[] = [{ g: BX(12, 8, 0.1), c: "#6F9C9B", at: [0, 2.5, -1.9] }, { g: BX(12, 1.0, 0.06), c: "#5C8685", at: [0, 0.5, -1.83] }, { g: BX(12, 0.06, 0.1, 0.02), c: "#8DB6B2", at: [0, 1.02, -1.81] }, { g: BX(12, 0.1, 17), c: "#B98A62", at: [0, -0.05, 5.5] }, { g: CY(2.1, 0.02, 60), c: "#E9D3AE", at: [0, 0.01, 0.1], s: [1, 1, 0.6] }, { g: CY(1.9, 0.024, 60), c: "#C2577A", at: [0, 0.01, 0.1], s: [1, 1, 0.6] }];
   o.push({ g: BX(3.4, 0.42, 0.5, 0.04), c: "#8E5F3D", at: [0, 0.24, -1.5] }, { g: BX(0.9, 0.3, 0.02), c: "#A9764C", at: [-1.05, 0.24, -1.25] }, { g: BX(0.9, 0.3, 0.02), c: "#A9764C", at: [0, 0.24, -1.25] }, { g: BX(0.9, 0.3, 0.02), c: "#A9764C", at: [1.05, 0.24, -1.25] });
   const BK = ["#C9654B", "#5F93AE", "#8DAA74", "#E0B565", "#7E6BA6", "#EDE3D0"];
   for (const s of [-1, 1]) { o.push({ g: BX(0.9, 3.4, 0.34, 0.02), c: "#8E5F3D", at: [s * 2.72, 1.7, -1.66] }); for (let r = 0; r < 5; r++) { o.push({ g: BX(0.8, 0.56, 0.3), c: "#5E3D28", at: [s * 2.72, 0.42 + r * 0.66, -1.6] }); for (let i = 0; i < 9; i++) { const h = 0.3 + 0.2 * random(`mb${s}${r}${i}`); o.push({ g: BX(0.07, Math.round(h * 50) / 50, 0.2, 0.006), c: BK[Math.floor(random(`mc${s}${r}${i}`) * 6)], at: [s * 2.72 - 0.34 + i * 0.082, 0.14 + r * 0.66 + h / 2, -1.5] }); } } }

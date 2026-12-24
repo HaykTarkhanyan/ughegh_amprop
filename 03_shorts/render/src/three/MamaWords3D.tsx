@@ -378,7 +378,7 @@ const Search: React.FC<ShotP> = ({ t, T }) => {
   const chew = 0.25 + 0.22 * Math.sin(t * 11), page = ((t * 1.9) % 1) * (1 - no);
   return (
     <Studio view={cam} at={[0.1, 0.9, 0]} area={2.2} floor={false} bg="#4F6F78" {...SOFT}>
-      <Built g={booksGeo()} at={[0, 0, -1.25]} /><RBox at={[0, -0.05, 0.6]} size={[7, 0.1, 5]} mat={clay("#8A6A50")} />
+      <Built g={booksGeo()} at={[0, 0, -1.25]} /><RBox at={[0, -0.05, 6.05]} size={[7, 0.1, 15.9]} mat={clay("#8A6A50")} />
       <Table at={[0.1, 0, 0]} w={2.6} d={0.85} color="#C99767" />
       {[["#C65B4E", 0.07], ["#4E7FA8", 0.055], ["#5E9A72", 0.08], ["#D9A24A", 0.06], ["#8A5F7A", 0.07]].reduce<{ y: number; el: React.ReactNode[] }>((a, [c, d], i) => ({ y: a.y + (d as number), el: [...a.el, <Tome key={i} at={[-1.0 + 0.02 * (i % 2), a.y + (d as number) / 2, 0.02]} rot={[-Math.PI / 2, 0, 0.12 * (i % 3) - 0.1]} size={[0.36, 0.27, d as number]} c={c as string} />] }), { y: 0.74, el: [] }).el}
       {[["#5E9A72", 0.07], ["#C65B4E", 0.06]].map(([c, d], i) => <Tome key={i} at={[0.2, 0.775 + i * 0.065, 0.06]} rot={[-Math.PI / 2, 0, 0.3 - 0.4 * i]} size={[0.34, 0.25, d as number]} c={c as string} />)}
@@ -612,7 +612,7 @@ const Give: React.FC<ShotP> = ({ t, T }) => {
 // ================================================================ why «մ» for the mother: a guess
 const Basket: React.FC<{ at: V3; s?: number }> = ({ at, s = 1 }) => <group position={at} scale={s}><Lathe at={[0, 0, 0]} name="mw-bask" pts={[[0, 0], [0.16, 0], [0.235, 0.17], [0.245, 0.2], [0.23, 0.205], [0.15, 0.02], [0, 0.02]]} mat={clay("#D9A866", { rough: 0.9, side: THREE.DoubleSide })} />{[0.045, 0.1, 0.155].map((y, i) => <mesh key={y} position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]} material={clay(i % 2 ? "#C08A4C" : "#E8C088", { rough: 0.9 })}><torusGeometry args={[0.181 + (y - 0.045) * 0.44, 0.013, 8, 48]} /></mesh>)}</group>;
 const PILE: V3[] = [[-0.09, 0.14, 0.06], [0.06, 0.13, 0.08], [0.0, 0.14, -0.08], [0.12, 0.15, -0.04], [-0.12, 0.17, -0.05], [-0.03, 0.25, 0.07], [0.09, 0.26, 0.05], [0.02, 0.27, -0.06], [-0.1, 0.28, 0.01], [0.02, 0.37, 0.02]];
-const Park: React.FC = () => <><Backdrop c={DAY} y={1.4} h={8} /><Hills /><Trees /><RBox at={[0, -0.06, -1]} size={[18, 0.1, 12]} r={0.01} mat={clay("#A5CB84", { rough: 1 })} /><Swarm mat={clay("#FFFFFF", { rough: 0.9 })} shadow={false} pts={Array.from({ length: 34 }, (_, i) => ({ p: [(random(`fx${i}`) - 0.5) * 5, 0.012, -2.4 + 3.6 * random(`fz${i}`)] as V3, r: 0.018 + 0.012 * random(`fr${i}`) }))} /><Cloud at={[-1.9, 2.75, -6]} s={1.1} id={7} /><Cloud at={[2.0, 3.0, -6.5]} s={1.3} id={9} /></>;
+const Park: React.FC = () => <><Backdrop c={DAY} y={1.4} h={8} /><Hills /><Trees /><RBox at={[0, -0.06, 3.5]} size={[18, 0.1, 21]} r={0.01} mat={clay("#A5CB84", { rough: 1 })} /><Swarm mat={clay("#FFFFFF", { rough: 0.9 })} shadow={false} pts={Array.from({ length: 34 }, (_, i) => ({ p: [(random(`fx${i}`) - 0.5) * 5, 0.012, -2.4 + 3.6 * random(`fz${i}`)] as V3, r: 0.018 + 0.012 * random(`fr${i}`) }))} /><Cloud at={[-1.9, 2.75, -6]} s={1.1} id={7} /><Cloud at={[2.0, 3.0, -6.5]} s={1.3} id={9} /></>;
 const Rain: React.FC<ShotP> = ({ t, T }) => {
   const s0 = T.nasal.start, X = 0.5, land = (i: number) => s0 + 0.35 + i * ((T.toMom + 0.25 - s0 - 0.35) / 9), one = T.often + 0.1, full = pop(t, T.toMom);
   const cam = shotAt(t, [{ at: 0, c: [0, 1.08, 0], h: 2.4, yaw: 0.12, pitch: 0.04 }, { at: s0 - 0.1, dur: 3.8, c: [0, 1.1, 0], h: 2.16, yaw: -0.06, pitch: 0.05 }]);
@@ -640,7 +640,7 @@ const Linguist: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0.9, 0]} area={2.0} floor={false} bg="#4F6F78" {...SOFT}>
-        <Built g={booksGeo()} at={[0, 0, -1.35]} /><RBox at={[0, -0.05, 0.6]} size={[7, 0.1, 5]} mat={clay("#8A6A50")} />
+        <Built g={booksGeo()} at={[0, 0, -1.35]} /><RBox at={[0, -0.05, 6.05]} size={[7, 0.1, 15.9]} mat={clay("#8A6A50")} />
         <Table at={[0, 0, 0.08]} w={1.8} d={0.8} color="#A8754A" />
         <Person at={[-0.2, 0, -0.5]} look={{ top: "#6E7486", legs: "#4C4A58", hair: "#A8A29B", style: "short", logo: false }} pose={pose} hands={[{ i: 0, dir: [0.1, -0.35, 1], up: [0, 1, 0.3], pose: "open" }, up > 0.3 ? { i: 1, dir: [-0.35, 0.9, 0.1], up: [0.3, 0.1, 1], pose: "open" } : { i: 1, dir: [-0.1, -0.35, 1], up: [0, 1, 0.3], pose: "open" }]} onHead={<Glasses />} onTorso={<><RBox at={[0, 0.36, 0.115]} size={[0.11, 0.18, 0.03]} r={0.012} mat={clay("#FFFFFF")} /><RBox at={[0, 0.35, 0.132]} size={[0.035, 0.17, 0.014]} r={0.006} mat={clay("#8A3B46")} /></>} />
         {/* a typewriter */}
@@ -813,7 +813,7 @@ const NextDoor: React.FC<ShotP> = ({ t, T }) => {
       <Studio view={cam} at={[theirs && !ours ? RX : RX / 2, 0.8, 0]} area={ours && theirs ? 2.9 : 2.1} floor={false} bg="#BFDDEE" {...SOFT}>
         <Backdrop c={DAY} y={1.2} h={9} /><group position={[RX / 2, -0.17, 0]}><Hills /><Trees at={[0, 0, 0.4]} /></group><Cloud at={[-0.6, 2.95, -4]} s={1} id={2} /><Cloud at={[2.9, 3.05, -4.4]} s={1.2} id={5} />
         <Shell />
-        <RBox at={[RX / 2, -0.32, 0]} size={[24, 0.3, 16]} r={0.02} mat={clay("#A5CB84", { rough: 1 })} />
+        <RBox at={[RX / 2, -0.32, 3]} size={[24, 0.3, 22]} r={0.02} mat={clay("#A5CB84", { rough: 1 })} />
         <Room2 x={0} wall="#8FC2C9" floor="#D3AC80" sofa={["#E9A892", "#F3C3B0"]}>{ours ? <>
           <Person at={[-0.42, 0, -0.28]} look={MOM} pose={sit({ arms: [LAP(0), LAP(1)], head: { yaw: 0.3 }, face: { smile: 1, look: [0.5, -0.4] } })} onTorso={<Sign w="մամա" at={[0, 0.25, 0.178]} />} />
           <Tot at={[0.14, 0.44, -0.2]} s={0.64} yaw={-0.3} mouth={0.8 * flap(t, T.georgia.start + 0.2, 6, 0.3)} kick={0.6} arms={[[-0.25, 0.4, 0.2], [0.23, 0.25, 0.22]]} look={[-0.5, 0.3]} /></> : null}</Room2>
@@ -929,7 +929,7 @@ const Alike: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0.9, 0]} area={1.8} floor={false} bg="#7FB7B9" {...SOFT}>
-        <Built g={booksGeo()} at={[0, 0, -1.15]} /><RBox at={[0, -0.05, 0.6]} size={[7, 0.1, 5]} mat={clay("#8A6A50")} /><Soft pts={[{ p: [0, 1.75, -0.8], r: 1.0, a: 0.4 }]} color="#FFE3AE" /><Table at={[0, 0, 0.25]} w={1.9} d={0.6} color="#E2BC8E" />
+        <Built g={booksGeo()} at={[0, 0, -1.15]} /><RBox at={[0, -0.05, 6.05]} size={[7, 0.1, 15.9]} mat={clay("#8A6A50")} /><Soft pts={[{ p: [0, 1.75, -0.8], r: 1.0, a: 0.4 }]} color="#FFE3AE" /><Table at={[0, 0, 0.25]} w={1.9} d={0.6} color="#E2BC8E" />
         <Person at={[0, 0, -0.35]} look={HERO} pose={pose} hands={shr > 0.4 ? [{ i: 0, dir: [-0.6, 0.35, 0.7], up: [0, -1, 0.4], pose: "open" }, { i: 1, dir: [0.6, 0.35, 0.7], up: [0, -1, 0.4], pose: "open" }] : [{ i: 0, dir: [0.9, -0.1, 0.35], up: [0, 1, 0.3], pose: "flat" }, { i: 1, dir: [-0.9, -0.1, 0.35], up: [0, 1, 0.3], pose: "flat" }]} />
         {wordAt("մամա", [-X, 0.74 + 0.075, 0.3], 0.15).map((q, i) => <Blk key={i} ch={"մամա"[i]} at={q} s={0.15 * pop(t, s0 + 0.05 * i - 0.1)} />)}
         <StoneWord w="մայր" at={[X, 0.74 + 0.085, 0.3]} s={0.16} />
@@ -954,7 +954,7 @@ const Heirs: React.FC<ShotP> = ({ t, T }) => {
     <Studio view={cam} at={[-0.3, 0.8, -0.8]} area={3.4} floor={false} bg="#FBCF9C" ambient={0.78} shade={0.8} keyColor="#FFE2B4" keyDir={[-3.4, 5, 4.2]}>
       <Backdrop c={EVE} y={2.4} h={11} z={-30} /><mesh geometry={mount("ararat")} material={mountMat()} position={[2.2, -1.2, -26]} rotation={[0, Math.PI, 0]} scale={0.3} /><Soft pts={[{ p: [-4.2, 1.5, -24], r: 4.2, a: 0.8 }]} color="#FFE7A8" /><Ball at={[-4.1, 1.45, -23]} r={0.8} mat={clay("#FFD977", { emissive: "#FFC94A", glow: 1.2 })} shadow={false} />
       <Trees list={[{ at: [2.7, 0, -5.5], s: 0.5, c: "#8FA65A" }, { at: [3.6, 0, -8], s: 0.5, p: true, c: "#7E9A52" }, { at: [-3.9, 0, -8.5], s: 0.55, p: true, c: "#8FA65A" }, { at: [2.9, 0, -9], s: 0.45, p: true, c: "#8FA65A" }]} /><Wheat />
-      <RBox at={[0, -0.06, -4]} size={[24, 0.1, 16]} r={0.01} mat={clay("#B9BE7A", { rough: 1 })} />
+      <RBox at={[0, -0.06, 1]} size={[24, 0.1, 26]} r={0.01} mat={clay("#B9BE7A", { rough: 1 })} />
       {[[-3.6, -7.5, 2.6], [0.4, -8.6, 3.2], [3.8, -7.4, 2.5]].map(([x, z, r], q) => <Ball key={q} at={[x, -r * 0.74, z]} r={[r * 1.5, r, r]} mat={clay(["#A6B06C", "#98A766", "#ADB673"][q], { rough: 1 })} shadow={false} />)}
       {LINE.map((m, q) => { const near = Math.max(0, 1 - Math.abs(u - q) * 1.2), nod = 0.16 * near; return <Mum key={q} at={m.p} s={m.s} yaw={LINEYAW} skin="#F2C49E" hair={m.hair} dress={m.dress} cut={m.cut} scarf={m.scarf} eyes={q === i ? 0 : 1} nod={nod} arms={[[-0.17, lerp(0.72, 0.9, near), 0.3 + 0.08 * near], [0.17, lerp(0.72, 0.9, near), 0.3 + 0.08 * near]]} />; })}
       <Person at={[0, 0, 0]} yaw={0.12} look={MOM} pose={{ arms: [{ to: [-0.2, lerp(0.86, 0.93, k), 0.3], pole: [-1, -0.5, -0.1] }, { to: [0.2, lerp(0.86, 0.93, k), 0.3], pole: [1, -0.5, -0.1] }], head: { pitch: 0.1, yaw: lerp(-0.7, 0.25, k) }, face: { smile: 1, look: [lerp(-0.6, 0.4, k), -0.3], brow: 0.5, blush: 0.6 } }} hands={[{ i: 0, dir: [0.35, 0.1, 1], up: [-0.6, 0.7, 0], pose: "open" }, { i: 1, dir: [-0.35, 0.1, 1], up: [0.6, 0.7, 0], pose: "open" }]} />

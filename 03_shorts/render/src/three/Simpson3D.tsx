@@ -442,7 +442,7 @@ const Theatre: React.FC<ShotP & { who: 0 | 1 }> = ({ t, T, who }) => {
   return (
     <>
       <Studio view={cam} at={[0, 1.1, 0]} area={2} floor={false} bg={TEAM_L[who]} {...SOFT}>
-        <RBox at={[0, 1.6, -1.6]} size={[8, 4.4, 0.1]} mat={clay(hexMix(TEAM_L[who], h, 0.2), { rough: 0.8 })} /><RBox at={[0, -0.05, 0]} size={[8, 0.1, 5]} mat={clay(hexMix(TEAM_L[who], TEAM_D[who], 0.4), { rough: 0.7 })} />
+        <RBox at={[0, 1.6, -1.6]} size={[8, 4.4, 0.1]} mat={clay(hexMix(TEAM_L[who], h, 0.2), { rough: 0.8 })} /><RBox at={[0, -0.05, 5.75]} size={[8, 0.1, 16.5]} mat={clay(hexMix(TEAM_L[who], TEAM_D[who], 0.4), { rough: 0.7 })} />
         <Built g={build(`si-tl${who}`, () => Array.from({ length: 44 }, (_, i) => ({ g: BX(0.44, 0.44, 0.02, 0.01), c: i % 3 ? hexMix(TEAM_L[who], h, 0.1) : hexMix(TEAM_L[who], h, 0.3), at: [((i % 11) - 5) * 0.46, 0.4 + Math.floor(i / 11) * 0.46, -1.54] as V3 })))} />
         {/* the lamp, the monitor with a pulse, a drip */}
         <group position={[X - 0.1, 2.42, -0.35]}><Seg a={[0, 0, 0]} b={[0, 1.4, 0]} r={0.03} mat={metal()} /><mesh material={gloss("#F4F7FA")} castShadow><cylinderGeometry args={[0.42, 0.5, 0.1, 44]} /></mesh>{[0, 1, 2, 3, 4, 5].map((i) => <Ball key={i} at={[0.29 * Math.cos(i * 1.047), -0.05, 0.29 * Math.sin(i * 1.047)]} r={[0.1, 0.025, 0.1]} mat={clay("#FFF7D8", { emissive: "#FFF0B0", glow: 1 })} shadow={false} />)}</group>
@@ -895,7 +895,7 @@ const Gates: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 1, 2]} area={6.5} floor={false} bg="#BFE0F2" keyDir={[5, 11, 9]}>
-        <Campus t={t}><RBox at={[0, 0.0, 3]} size={[12, 0.06, 9]} r={0.02} mat={clay("#E6D6B6", { rough: 0.95 })} /><Built g={wallG()} />
+        <Campus t={t}><RBox at={[0, 0.0, 6.25]} size={[12, 0.06, 15.5]} r={0.02} mat={clay("#E6D6B6", { rough: 0.95 })} /><Built g={wallG()} />
           {[gateRate(EASY), gateRate(HARD)].map((r, i) => <group key={i} position={[GXC[i], 2.3, 0.32]}><RBox at={[0, 0, 0]} size={[1.5, 0.66, 0.06]} r={0.025} mat={clay("#2B3458")} /><Words at={[0, 0.0, 0.034]} h={0.62} color={i ? "#FF9C8F" : "#9DE3B4"}>{`${Math.round(100 * r)}%`}</Words></group>)}
           <Pegs list={mk(0)} stones={false} caps /><Pegs list={mk(1)} stones={false} long caps /></Campus>
       </Studio>
@@ -926,7 +926,7 @@ const Puppets: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 1.4, 0]} area={2.6} floor={false} bg="#39406B" light={2.7} ambient={0.75} shade={0.85} keyDir={[1.6, 3.6, 6.4]}>
-        <RBox at={[0, 1.8, -1.2]} size={[9, 5.4, 0.1]} mat={clay("#4A528A", { rough: 0.95 })} /><RBox at={[0, -0.05, 0]} size={[9, 0.1, 5]} mat={clay("#8B5A3A", { rough: 0.7 })} />
+        <RBox at={[0, 1.8, -1.2]} size={[9, 5.4, 0.1]} mat={clay("#4A528A", { rough: 0.95 })} /><RBox at={[0, -0.05, 5.75]} size={[9, 0.1, 16.5]} mat={clay("#8B5A3A", { rough: 0.7 })} />
         {/* the little theatre */}
         <RBox at={[0, 0.3, 0]} size={[3.1, 0.6, 1.3]} r={0.04} mat={clay("#E0A948", { rough: 0.6, coat: 0.2 })} /><RBox at={[0, 0.62, 0]} size={[3.2, 0.06, 1.4]} r={0.02} mat={clay("#FFF3D6")} /><RBox at={[0, 1.35, -0.6]} size={[2.9, 1.5, 0.05]} r={0.01} mat={clay("#CFE6F3", { rough: 0.95 })} />
         {[-1, 1].map((q) => <group key={q}><RBox at={[q * 1.48, 1.35, 0.1]} size={[0.16, 1.5, 0.9]} r={0.03} mat={clay("#E0A948", { rough: 0.6, coat: 0.2 })} />{[0, 1, 2].map((i) => <Seg key={i} a={[q * (1.33 - i * 0.09), 2.05, 0.3 + 0.03 * (i % 2)]} b={[q * (1.36 - i * 0.05), 0.68, 0.3 + 0.03 * (i % 2)]} r={0.062} mat={clay(i % 2 ? "#33507E" : "#3F6196", { rough: 0.95 })} />)}</group>)}

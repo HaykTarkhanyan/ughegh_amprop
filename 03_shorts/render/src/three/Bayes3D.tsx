@@ -330,7 +330,7 @@ const JARS = ["#E79BB0", "#8FC7A8", "#B9A4F2", "#F0C27E"];
 const Clinic: React.FC<{ dark?: number; bare?: boolean; wall?: string; low?: boolean }> = ({ dark = 0, bare, wall = "#BFE0D2", low }) => (
   <group>
     <RBox at={[0, 1.9, -1.75]} size={[9, 4.4, 0.1]} r={0.01} mat={clay(dark > 0.5 ? "#4A4E86" : wall, { rough: 0.95 })} /><RBox at={[0, 0.5, -1.68]} size={[9, 1.0, 0.06]} r={0.01} mat={clay(dark > 0.5 ? "#3C3F70" : "#8FBFAC", { rough: 0.9 })} /><RBox at={[0, 1.02, -1.66]} size={[9, 0.05, 0.08]} r={0.01} mat={clay("#F6FBF8")} />
-    <RBox at={[0, -0.05, 0.6]} size={[9, 0.1, 5]} r={0.01} mat={clay(dark > 0.5 ? "#5E5A86" : "#D0B392", { rough: 0.85 })} />
+    <RBox at={[0, -0.05, 6.05]} size={[9, 0.1, 15.9]} r={0.01} mat={clay(dark > 0.5 ? "#5E5A86" : "#D0B392", { rough: 0.85 })} />
     {bare ? null : <>
       <group position={low ? [1.5, 1.3, -1.67] : [-1.25, 1.85, -1.67]}><RBox at={[0, 0, 0]} size={[1.2, 1.1, 0.03]} r={0.01} mat={clay("#BFE3F5", { emissive: "#BFE3F5", glow: 0.35 })} />{[[-0.18, 0.62, 0.52], [0.3, 0.42, 0.34]].map(([x, w, h], i) => <group key={i} position={[x, -0.52, 0.02]}><mesh position={[0, h / 2, 0]} material={clay("#98A6D6")} scale={[1, 1, 0.05]}><coneGeometry args={[w, h, 40]} /></mesh><mesh position={[0, h * 0.8, 0.006]} material={clay("#FFFFFF")} scale={[1, 1, 0.06]}><coneGeometry args={[w * 0.4, h * 0.4, 40]} /></mesh></group>)}{[[0, 0.57, 1.32, 0.08], [0, -0.57, 1.4, 0.1], [-0.62, 0, 0.08, 1.2], [0.62, 0, 0.08, 1.2], [0, 0, 0.05, 1.1]].map(([x, y, w, h], i) => <RBox key={i} at={[x, y, 0.05]} size={[w, h, i === 1 ? 0.2 : 0.09]} r={0.02} mat={clay("#FFFFFF", { rough: 0.5 })} />)}</group>
       <group position={low ? [-0.92, 1.42, -1.66] : [1.2, 1.85, -1.66]}><RBox at={[0, 0, -0.01]} size={[0.62, 0.86, 0.03]} r={0.012} mat={clay("#FFFFFF")} /><mesh position={[0, 0, 0.012]} material={chart()}><planeGeometry args={[0.56, 0.78]} /></mesh></group>
@@ -435,7 +435,7 @@ const Doctors: React.FC<ShotP> = ({ t, T }) => {
     <>
       <Studio view={cam} at={[0, 2, -3]} area={6.5} floor={false} bg="#2F6A70" keyDir={[5, 13, 12]} ambient={0.75} shade={0.8}>
         <RBox at={[0, 4.5, -8.6]} size={[22, 13, 0.2]} r={0.02} mat={clay("#3D7F84", { rough: 0.95 })} />{[-6.4, 6.4].map((x) => <RBox key={x} at={[x, 4.5, -4]} size={[0.3, 13, 12]} r={0.02} mat={clay("#347076", { rough: 0.95 })} />)}{[-3.4, 0, 3.4].map((x) => <Ball key={x} at={[x, 7.9, -6]} r={[0.5, 0.18, 0.5]} mat={clay("#FFF2C4", { emissive: "#FFE9A0", glow: 0.9 })} shadow={false} />)}
-        <Built g={hallGeo()} /><RBox at={[0, -0.05, 3]} size={[16, 0.1, 6]} r={0.02} mat={clay("#7E5640")} />
+        <Built g={hallGeo()} /><RBox at={[0, -0.05, 7]} size={[16, 0.1, 14]} r={0.02} mat={clay("#7E5640")} />
         <Citizens people={people} hi={t < T.study + 0.4} />
         {people.filter((p) => RIGHTS.has(p.id)).map((p) => { const k = rev(p.id); return k < 0.03 ? null : <group key={p.id} position={[p.x + 0.27, (p.y ?? 0) + 2.0, p.z + 0.1]} scale={0.62 * k}><mesh rotation={[Math.PI / 2, 0, 0]} material={gloss(WIN, { emissive: WIN, glow: 0.3 })} castShadow><cylinderGeometry args={[0.36, 0.36, 0.06, 24]} /></mesh><mesh geometry={once("by-tick", () => build("by-tickg", () => [stick([-0.17, 0.01, 0.05], [-0.04, -0.13, 0.05], 0.045, 0.045, "#fff"), stick([-0.04, -0.13, 0.05], [0.19, 0.16, 0.05], 0.045, 0.045, "#fff")]))} material={clay("#FFFFFF")} /></group>; })}
       </Studio>
@@ -457,7 +457,7 @@ const Depends: React.FC<ShotP> = ({ t, T }) => {
   const cam = shotAt(t, [{ at: 0, c: [-0.05, 1.32, 0.2], h: 2.3, yaw: 0.24, pitch: 0.28 }, { at: T.dep - 0.2, dur: 2.6, c: [0, 1.4, 0.1], h: 2.75, yaw: 0.05, pitch: 0.26 }, { at: T.p50 - 0.3, dur: 3.2, c: [0, 1.38, 0.1], h: 2.62, yaw: -0.07, pitch: 0.29 }]);
   return (
     <Studio view={cam} at={[0, 1.1, 0.3]} area={2.6} floor={false} bg="#F0CFA8" ambient={0.75} shade={0.85}>
-      <RBox at={[0, 2.2, -1.1]} size={[9, 5, 0.1]} r={0.01} mat={clay("#F0C99C", { rough: 0.95 })} /><RBox at={[0, 0.45, -1.04]} size={[9, 0.95, 0.06]} r={0.01} mat={clay("#C27E5C", { rough: 0.9 })} /><RBox at={[0, 0.95, -1.02]} size={[9, 0.06, 0.1]} r={0.02} mat={clay("#FFF3E2")} /><RBox at={[0, -0.05, 1]} size={[9, 0.1, 5]} r={0.01} mat={clay("#A8705A", { rough: 0.7 })} />
+      <RBox at={[0, 2.2, -1.1]} size={[9, 5, 0.1]} r={0.01} mat={clay("#F0C99C", { rough: 0.95 })} /><RBox at={[0, 0.45, -1.04]} size={[9, 0.95, 0.06]} r={0.01} mat={clay("#C27E5C", { rough: 0.9 })} /><RBox at={[0, 0.95, -1.02]} size={[9, 0.06, 0.1]} r={0.02} mat={clay("#FFF3E2")} /><RBox at={[0, -0.05, 6.25]} size={[9, 0.1, 15.5]} r={0.01} mat={clay("#A8705A", { rough: 0.7 })} />
       {[-1.5, 1.5].map((x) => <group key={x} position={[x, 2.6, -0.95]}><Seg a={[0, 0, 0]} b={[0, 0, 0.18]} r={0.025} mat={metal("#D2A64C")} /><Ball at={[0, 0.06, 0.24]} r={0.14} mat={clay("#FFF2C4", { emissive: "#FFDF8A", glow: 0.9 })} shadow={false} /></group>)}
       <Board at={[0, 2.5, -0.9]} s={0.9} t={t} flips={flips} small={small} />
       {/* the table leans to the viewer, so that the crowd on it can be counted */}
@@ -803,7 +803,7 @@ const BayesMan: React.FC<{ t: number; at: V3; yaw: number; write: number }> = ({
 };
 const Study: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   const books = build("by-books", () => { const o: Part[] = [{ g: BX(1.5, 3, 0.05), c: "#5B3B2A", at: [0, 1.5, -0.15] }]; for (let r = 0; r < 6; r++) { o.push({ g: BX(1.5, 0.05, 0.32), c: "#7B5238", at: [0, 0.1 + 0.5 * r, 0] }); let x = -0.7; for (let i = 0; x < 0.64; i++) { const w = 0.05 + 0.05 * random(`bk${r}${i}`), h = 0.28 + 0.13 * random(`bh${r}${i}`); o.push({ g: BX(Math.round(w * 100) / 100, Math.round(h * 50) / 50, 0.22, 0.008), c: ["#8E4A3C", "#4E6B5A", "#B98A4E", "#3F5A7A", "#D8C6A4", "#6B4A6E"][Math.floor(random(`bc${r}${i}`) * 6)], at: [x + w / 2, 0.125 + 0.5 * r + h / 2, -0.02] }); x += w + 0.01; } } for (const q of [-1, 1]) o.push({ g: BX(0.06, 3.05, 0.34), c: "#7B5238", at: [q * 0.76, 1.5, 0] }); return o; });
-  return <><RBox at={[0, 2, -1.3]} size={[9, 5, 0.1]} r={0.01} mat={clay("#B8655A", { rough: 0.95 })} /><RBox at={[0, -0.05, 0.6]} size={[9, 0.1, 4.4]} r={0.01} mat={clay("#8A5F45", { rough: 0.7 })} />{[-2.2, 2.2].map((x) => <Built key={x} g={books} at={[x, 0, -1.05]} />)}{children}</>;
+  return <><RBox at={[0, 2, -1.3]} size={[9, 5, 0.1]} r={0.01} mat={clay("#B8655A", { rough: 0.95 })} /><RBox at={[0, -0.05, 6.2]} size={[9, 0.1, 15.6]} r={0.01} mat={clay("#8A5F45", { rough: 0.7 })} />{[-2.2, 2.2].map((x) => <Built key={x} g={books} at={[x, 0, -1.05]} />)}{children}</>;
 };
 const Blackboard: React.FC<ShotP> = ({ t, T }) => {
   const on = smooth((t - T.bayes + 0.3) / 0.6), w = clamp01((t - T.formula.start - 0.1) / 0.4) * (1 - smooth((t - T.start + 0.9) / 0.4)), cam = shotAt(t, [{ at: 0, c: [0.3, 1.45, -0.6], h: 2.7, yaw: 0.26, pitch: 0.05 }, { at: T.formula.start, dur: 2.8, c: [0.1, 1.55, -0.7], h: 2.4, yaw: 0.0 }]);
@@ -851,7 +851,7 @@ const Show: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 1.2, 0.4]} area={3.2} floor={false} bg="#6A3E8E" ambient={0.75} shade={0.85}>
-        <RBox at={[0, -0.05, 1.5]} size={[12, 0.1, 6]} r={0.02} mat={clay("#8A5F79")} /><RBox at={[0, 0.35, -0.5]} size={[5.4, 0.7, 1.9]} r={0.05} mat={clay("#C98F5F")} />
+        <RBox at={[0, -0.05, 6.25]} size={[12, 0.1, 15.5]} r={0.02} mat={clay("#8A5F79")} /><RBox at={[0, 0.35, -0.5]} size={[5.4, 0.7, 1.9]} r={0.05} mat={clay("#C98F5F")} />
         {Array.from({ length: 17 }, (_, i) => <Seg key={i} a={[-4.8 + 0.6 * i, 0, -1.55 - 0.06 * (i % 2)]} b={[-4.8 + 0.6 * i, 5, -1.55 - 0.06 * (i % 2)]} r={0.34} mat={clay(i % 2 ? "#7B4AA0" : "#6F4194", { rough: 0.95 })} />)}
         <Lathe at={[0, 0.7, -0.3]} name="by-ped" pts={[[0, 0], [0.62, 0], [0.62, 0.06], [0.5, 0.12], [0.48, 0.68], [0.58, 0.74], [0.58, 0.8], [0, 0.8]]} mat={clay("#F4E2D0")} />
         <Tester at={[0, 1.5, -0.3]} s={1.2} t={t} mood={ask ? "sheepish" : "proud"} look={ask ? -1 : 0.6 * Math.sin(t * 2)} swing={0.16 * Math.sin(t * 5) * (ask ? 0.3 : 1)} />

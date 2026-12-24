@@ -281,7 +281,7 @@ const Office: Shot3 = ({ t, T }) => {
   return (
     <Studio view={view} at={[0, 0.9, 0]} area={2.2} floor={false}>
       <RBox at={[0, 1.8, -1.3]} size={[8, 4, 0.1]} r={0.02} mat={clay("#E2EEE6", { rough: 0.9 })} shadow={false} />
-      <RBox at={[0, -0.05, 0]} size={[8, 0.1, 4]} r={0.02} mat={clay("#EAD3B8", { rough: 0.6 })} />
+      <RBox at={[0, -0.05, 6]} size={[8, 0.1, 16]} r={0.02} mat={clay("#EAD3B8", { rough: 0.6 })} />
       {/* a cabinet with a red cross, an eye chart */}
       <RBox at={[1.12, 1.62, -1.17]} size={[0.62, 0.62, 0.16]} r={0.04} mat={clay("#FFFFFF", { rough: 0.5 })} />
       <RBox at={[1.12, 1.62, -1.08]} size={[0.3, 0.1, 0.02]} r={0.01} mat={gloss(BLOOD)} /><RBox at={[1.12, 1.62, -1.08]} size={[0.1, 0.3, 0.02]} r={0.01} mat={gloss(BLOOD)} />
@@ -346,7 +346,7 @@ const Clinic: Shot3 = ({ t, T }) => {
   return (
     <Studio view={view} at={[0, 0.8, 0]} area={2} floor={false}>
       <RBox at={[0, 1.8, -1.5]} size={[8, 4, 0.1]} r={0.02} mat={clay("#DDE7F2", { rough: 0.9 })} shadow={false} />
-      <RBox at={[0, -0.05, 0]} size={[8, 0.1, 4]} r={0.02} mat={clay("#E9E2D8", { rough: 0.6 })} />
+      <RBox at={[0, -0.05, 6]} size={[8, 0.1, 16]} r={0.02} mat={clay("#E9E2D8", { rough: 0.6 })} />
       <Table at={[0, 0, 0.2]} w={1.5} />
       <Bowl at={[-0.14, 0.74, 0.18]} s={1.35} color="#BFE3EA" />
       <Toy at={[-0.14, 0, -0.34]} look={{ top: "#8FB4E3", hair: "#2C2430", style: "short", logo: false }} pose={{ hip: -0.3, feet: [{ p: [-0.1, 0, 0.4] }, { p: [0.1, 0, 0.4] }], arms: [{ to: [-0.06, 0.94, 0.47], pole: [-1, -0.3, 0] }, { to: [0.24, 0.8, 0.36], pole: [1, -0.4, 0] }], head: { pitch: 0.25 }, face: { eyes: 1, look: [0, -0.8], smile: 0.3 } }} />
@@ -398,7 +398,7 @@ const OnlyWater: Shot3 = ({ t, T }) => {
   return (
     <>
       <Studio view={view} at={[0, 0.4, 0]} area={1.8} floor={false}>
-        <RBox at={[0, -0.05, 0]} size={[8, 0.1, 8]} r={0.02} mat={clay("#E9D6BC", { rough: 0.6 })} />
+        <RBox at={[0, -0.05, 5]} size={[8, 0.1, 18]} r={0.02} mat={clay("#E9D6BC", { rough: 0.6 })} />
         <Lathe at={[0, 0, 0]} name="bigbowl" pts={[[0, 0], [0.45, 0.01], [0.74, 0.18], [0.86, 0.5], [0.9, 0.54], [0.84, 0.545], [0.78, 0.46], [0.68, 0.2], [0.4, 0.08], [0, 0.07]]} mat={gloss("#FFFFFF")} />
         <mesh position={[0, 0.25, 0]} material={gloss("#8FD0F2", { rough: 0.1 })} receiveShadow><cylinderGeometry args={[0.76, 0.62, 0.26, 64]} /></mesh>
         <BigHand at={at} d={d} n={n} s={S} k={[1, 0, 0, 1, 1]} tint={{ 1: "#B5B0CC", 2: "#B5B0CC" }} glass cuff="#8FB4E3"><HandNerves cut={[1, 2]} pulse={t} /></BigHand>
@@ -555,7 +555,7 @@ const Lab: Shot3 = ({ t, T }) => {
     <>
       <Studio view={view} at={[0, 0.9, -0.3]} area={2.4} floor={false}>
         <RBox at={[0, 1.9, -2.3]} size={[9, 4.4, 0.1]} r={0.02} mat={clay("#DFEAE4", { rough: 0.9 })} shadow={false} />
-        <RBox at={[0, -0.05, 0]} size={[9, 0.1, 5]} r={0.02} mat={clay("#E9DDCB", { rough: 0.6 })} />
+        <RBox at={[0, -0.05, 5.75]} size={[9, 0.1, 16.5]} r={0.02} mat={clay("#E9DDCB", { rough: 0.6 })} />
         <RBox at={[0, 0.2, -1.75]} size={[4.8, 0.42, 0.5]} r={0.03} mat={clay("#C9D8D0", { rough: 0.8 })} /><RBox at={[0, 0.06, -1.2]} size={[4.8, 0.12, 0.55]} r={0.03} mat={clay("#C9D8D0", { rough: 0.8 })} />
         <Folk people={ROWS20} hop={(i) => 0.02 * Math.abs(Math.sin(t * 3 + i))} />
         <TankTest t={t} look={{ top: "#F2A541", hair: "#2C2430", style: "bob", logo: false }} />
@@ -637,7 +637,7 @@ const London: Shot3 = ({ t, T }) => {
   return (
     <>
       <Studio view={view} at={[0, 0.8, -3]} area={7.5} floor={false} fog={[16, 34]} bg="#FFF7EE">
-        <RBox at={[0, -0.05, -5]} size={[24, 0.1, 20]} r={0.02} mat={clay("#EBDCC8", { rough: 0.5, coat: 0.2 })} />
+        <RBox at={[0, -0.05, -0.5]} size={[24, 0.1, 29]} r={0.02} mat={clay("#EBDCC8", { rough: 0.5, coat: 0.2 })} />
         <RBox at={[0, 3.6, -13.2]} size={[24, 7.4, 0.3]} r={0.02} mat={clay("#EAD9C2", { rough: 0.9 })} shadow={false} />
         {[-6, 0, 6].map((x) => <React.Fragment key={x}><mesh geometry={arch()} position={[x, 1.6, -13.05]} scale={[1.75, 1.35, 1]} material={clay("#FFFFFF", { rough: 0.7 })} /><mesh geometry={arch()} position={[x, 1.75, -12.98]} scale={[1.55, 1.28, 1]} material={clay("#BFE3F5", { rough: 0.3, emissive: "#BFE3F5", glow: 0.3 })} /></React.Fragment>)}
         {/* the clock tower behind the middle window */}
@@ -739,7 +739,7 @@ const Race: Shot3 = ({ t, T }) => {
     <>
       <Studio view={view} at={[0, 1.0, -0.2]} area={2.2} floor={false}>
         <RBox at={[0, 1.9, -1.3]} size={[8, 4.4, 0.1]} r={0.02} mat={clay("#FBE7C8", { rough: 0.9 })} shadow={false} />
-        <RBox at={[0, -0.05, 0]} size={[8, 0.1, 4]} r={0.02} mat={clay("#E3C39A", { rough: 0.7 })} />
+        <RBox at={[0, -0.05, 6]} size={[8, 0.1, 16]} r={0.02} mat={clay("#E3C39A", { rough: 0.7 })} />
         {/* a kitchen: shelf with cups, a window */}
         <RBox at={[1.25, 1.75, -1.12]} size={[0.8, 0.05, 0.26]} r={0.02} mat={clay("#B98457", { rough: 0.7 })} />
         {[0.98, 1.22, 1.46].map((x, i) => <Lathe key={x} at={[x, 1.775, -1.12]} name="cup" pts={[[0, 0], [0.06, 0.003], [0.07, 0.03], [0.075, 0.15], [0.068, 0.15], [0.062, 0.03], [0, 0.02]]} mat={gloss(["#E4738F", "#58B7A8", "#F2C230"][i])} />)}
@@ -817,4 +817,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.quarter, name: "tick" }, { t: T.out - 0.1, name: "pop" }, { t: T.p12, name: "ding" }, { t: T.nohelp, name: "thud" }, { t: T.lessF + 0.3, name: "pluck3" }, { t: T.m2, name: "pluck1" }, { t: T.m37, name: "pluck2" }, { t: T.know, name: "chime" },
   ];
 };
-export const WRINKLED: StudioDef = { id: "WrinkledFingers", short: "wrinkled_fingers", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };
+export const WRINKLED: StudioDef = { id: "WrinkledFingers", short: "wrinkled_fingers", page: ["#EAF6FA", "#AFD5E3"], raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };

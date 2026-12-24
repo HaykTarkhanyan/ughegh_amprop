@@ -300,7 +300,7 @@ const Theatre: React.FC<{ guests: Guest[] }> = ({ guests }) => (
     <Many geo={once("bd-seat", () => fuse([BX(0.175, 0.3, 0.045, 0.03).clone().translate(0, 0.24, -0.1), BX(0.17, 0.05, 0.2, 0.02).clone().translate(0, 0.12, 0.0)]))} mat={clay("#B8574A", { rough: 0.85 })} items={Array.from({ length: ROW * COL }, (_, i) => { const q = seatAt(Math.floor(i / COL), i % COL); return { m: mat4([q[0], q[1], q[2]]) }; })} />
     <Guests bust list={guests} />
     {[-1, 1].map((q) => <group key={q}>{Array.from({ length: 6 }, (_, i) => <Ball key={i} at={[q * (2.62 + 0.13 * i), 1.6, 0.25 + 0.07 * (i % 2)]} r={[0.1, 2.6, 0.12]} mat={clay(i % 2 ? "#3F6E86" : "#4B7E97", { rough: 0.9 })} />)}<Soft pts={[{ p: [q * 2.2, 2.35, -2.6], r: 0.8, a: 0.7 }]} color="#FFD08A" /></group>)}
-    <RBox at={[0, -0.05, 1.8]} size={[10, 0.1, 3.9]} r={0.01} mat={clay("#A8754A", { rough: 0.7 })} /><Many geo={once("bd-plank", () => BX(10, 0.004, 0.016))} mat={clay("#8A5C38")} shadow={false} items={Array.from({ length: 12 }, (_, i) => ({ m: mat4([0, 0.001, 0.05 + i * 0.3]) }))} />
+    <RBox at={[0, -0.05, 6.925]} size={[10, 0.1, 14.15]} r={0.01} mat={clay("#A8754A", { rough: 0.7 })} /><Many geo={once("bd-plank", () => BX(10, 0.004, 0.016))} mat={clay("#8A5C38")} shadow={false} items={Array.from({ length: 12 }, (_, i) => ({ m: mat4([0, 0.001, 0.05 + i * 0.3]) }))} />
     <Bulbs a={[-2.6, 3.1, -0.4]} b={[2.6, 3.1, -0.4]} n={26} sag={0.12} r={0.03} />
   </>
 );
@@ -413,7 +413,7 @@ const Enter: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 1.1, 0.2]} area={2.4} floor={false} bg={WALL} {...SOFT}>
-        <RBox at={[0, 2.2, -0.35]} size={[9, 6, 0.1]} r={0.01} mat={clay("#E9DCF0", { rough: 0.95 })} /><Many geo={once("bd-stripe2", () => BX(0.13, 6, 0.004))} mat={clay("#DDCDEA", { rough: 0.95 })} shadow={false} items={Array.from({ length: 17 }, (_, i) => ({ m: mat4([(i - 8) * 0.3, 2.6, -0.298]) }))} /><RBox at={[0, 0.05, -0.28]} size={[9, 0.1, 0.05]} r={0.012} mat={clay("#FFFFFF")} /><Plant at={[1.42, 0, -0.02]} s={0.85} /><Bulbs a={[-1.7, 2.75, -0.2]} b={[1.7, 2.75, -0.2]} n={20} sag={0.07} r={0.022} /><Sunlight at={[0.35, 0.18, -0.29]} s={0.8} k={0.4} /><RBox at={[0, -0.05, 1.6]} size={[9, 0.1, 4]} r={0.01} mat={clay("#B98A68", { rough: 0.9 })} />
+        <RBox at={[0, 2.2, -0.35]} size={[9, 6, 0.1]} r={0.01} mat={clay("#E9DCF0", { rough: 0.95 })} /><Many geo={once("bd-stripe2", () => BX(0.13, 6, 0.004))} mat={clay("#DDCDEA", { rough: 0.95 })} shadow={false} items={Array.from({ length: 17 }, (_, i) => ({ m: mat4([(i - 8) * 0.3, 2.6, -0.298]) }))} /><RBox at={[0, 0.05, -0.28]} size={[9, 0.1, 0.05]} r={0.012} mat={clay("#FFFFFF")} /><Plant at={[1.42, 0, -0.02]} s={0.85} /><Bulbs a={[-1.7, 2.75, -0.2]} b={[1.7, 2.75, -0.2]} n={20} sag={0.07} r={0.022} /><Sunlight at={[0.35, 0.18, -0.29]} s={0.8} k={0.4} /><RBox at={[0, -0.05, 6.8]} size={[9, 0.1, 14.4]} r={0.01} mat={clay("#B98A68", { rough: 0.9 })} />
         {/* the door they come through */}
         <group position={[-1.36, 0, -0.27]}><RBox at={[0, 0.42, 0]} size={[0.5, 0.86, 0.04]} r={0.015} mat={clay("#FFFFFF")} /><RBox at={[0, 0.4, 0.015]} size={[0.4, 0.8, 0.03]} r={0.01} mat={clay("#6E5A8C")} /><group position={[-0.2, 0.4, 0.035]} rotation={[0, -1.15, 0]}><RBox at={[0.2, 0, 0]} size={[0.4, 0.8, 0.03]} r={0.01} mat={clay("#C98B5E")} /><Ball at={[0.35, 0, 0.03]} r={0.02} mat={metal("#D2A64C")} /></group></group>
         <YearWall at={[0, WY, -0.2]} look={(d) => { const q = taken.get(d) ?? 0, a = DRAW.indexOf(d), k = q ? bump(t, land(a), 0.4) : 0; return { c: sweepC(d) ? (q > 1 ? HIT : q ? FREE : "#FFFDF6") : "#A999C6", h: q ? 0.05 + 0.05 * k + (q > 1 ? 0.035 : 0) : 0.024 + [T.f364, T.f363, T.f362].reduce((m, x) => m + 0.05 * Math.max(0, 1 - Math.abs((t - x) * 260 - (d % 31) * 4 - Math.floor(d / 31) * 5) / 26), 0) }; }} />
@@ -445,7 +445,7 @@ const Tower: React.FC<ShotP> = ({ t, T }) => {
     <>
       <Studio view={cam} at={[0, 1.2, 0]} area={3.2} floor={false} bg="#BFE3F3" {...SOFT}>
         <Backdrop c={DAY} y={2.2} h={9} /><Hills z={-6} /><Tree at={[-2.2, 0, -2.4]} s={0.75} /><Tree at={[2.3, 0, -2.2]} s={0.8} c="#5E9A50" /><Tree at={[-0.9, 0, -3.4]} s={0.62} p c="#7FB866" /><Tree at={[1.6, 0, -3.6]} s={0.66} p /><AirBalloon at={[-1.15 + 0.12 * (t - s0), 2.35 + 0.16 * (t - s0), -2.2]} s={0.62} />
-        <RBox at={[0, -0.06, 3]} size={[14, 0.12, 12]} r={0.02} mat={clay("#A9C98A", { rough: 0.95 })} />
+        <RBox at={[0, -0.06, 5.5]} size={[14, 0.12, 17]} r={0.02} mat={clay("#A9C98A", { rough: 0.95 })} />
         <RBox at={[-0.82, hn / 2, 0]} size={[1.02, Math.max(0.02, Math.round(hn * 100) / 100), 1.1]} r={0.008} mat={clay("#F3E9DB", { rough: 0.7 })} />
         <Guests list={list} />
         <Many geo={once("bd-slab", () => BX(0.62, 9 * 0.0062 * 0.86, 0.62, 0.014))} mat={clay("#FFFFFF", { rough: 0.5, coat: 0.2 })} items={Array.from({ length: 50 }, (_, i) => ({ m: i <= slab ? mat4([0.8 + 0.012 * Math.sin(i * 2.3), (Math.min(i + 0.5, pairs(nf) / 9 - 0.5)) * 9 * u, 0], [0, 0.05 * Math.sin(i * 1.7), 0]) : mat4([0, 0, 0], [0, 0, 0], 0.0001), c: i % 2 ? FREE : "#5FA5E4" }))} />
@@ -502,7 +502,7 @@ const Cup: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0, 0]} area={tiny ? 3.3 : 1.2} floor={false} bg="#79BB66" {...SOFT}>
-        <Built g={pitchG()} mat={painted(0.95)} />{tiny ? <><RBox at={[0, 0.12, -2.25]} size={[6.4, 0.3, 0.06]} r={0.01} mat={clay("#3F6FB0")} />{[0, 1, 2, 3, 4].map((q) => <RBox key={q} at={[0, 0.14 + 0.22 * q, -2.65 - 0.4 * q]} size={[7.4, 0.5 + 0.44 * q, 0.42]} r={0.01} mat={clay(q % 2 ? "#8E9CC0" : "#A5B2D2")} />)}<Folk people={FANS} hop={(i) => 0.07 * Math.max(0, Math.sin(t * 5 + FANS[i].x * 1.6))} /></> : null}<RBox at={[0, -0.09, 0]} size={[16, 0.05, 14]} r={0.01} mat={clay("#79BB66", { rough: 1 })} />
+        <Built g={pitchG()} mat={painted(0.95)} />{tiny ? <><RBox at={[0, 0.12, -2.25]} size={[6.4, 0.3, 0.06]} r={0.01} mat={clay("#3F6FB0")} />{[0, 1, 2, 3, 4].map((q) => <RBox key={q} at={[0, 0.14 + 0.22 * q, -2.65 - 0.4 * q]} size={[7.4, 0.5 + 0.44 * q, 0.42]} r={0.01} mat={clay(q % 2 ? "#8E9CC0" : "#A5B2D2")} />)}<Folk people={FANS} hop={(i) => 0.07 * Math.max(0, Math.sin(t * 5 + FANS[i].x * 1.6))} /></> : null}<RBox at={[0, -0.09, 3.5]} size={[16, 0.05, 21]} r={0.01} mat={clay("#79BB66", { rough: 1 })} />
         {t < T.russia + 1.2 ? <Football at={[lerp(-1.4, 0.95, smooth((t - s0 + 0.1) / 1.5)), 0.17 + 0.25 * Math.abs(Math.sin((t - s0) * 4.2)) * Math.max(0, 1 - (t - s0) / 1.5), 1.3]} r={0.17 * (1 - smooth((t - T.russia - 0.3) / 0.7))} rot={[0, 0, -(t - s0) * 7]} /> : null}
         <Many geo={once("bd-mat", () => BX(0.445, 0.03, 0.54, 0.012))} mat={clay("#FFFFFF", { rough: 0.8 })} items={teams.map(({ x, z, a, hit }) => ({ m: mat4([x, 0.008, z + 0.05], [0, 0, 0], [a, 1, a]), c: hit > 0.5 ? HIT : "#F7F1E4" }))} />
         <Many geo={once("bd-riser", () => fuse([BX(0.41, 0.045, 0.14, 0).clone().translate(0, 0.045, -0.035), BX(0.41, 0.045, 0.07, 0).clone().translate(0, 0.09, -0.07)]))} mat={clay("#FFFFFF", { rough: 0.8 })} items={teams.map(({ x, z, a, hit }) => ({ m: mat4([x, 0, z], [0, 0, 0], a), c: hit > 0.5 ? "#F7A6C4" : "#E6DDCB" }))} />
@@ -525,7 +525,7 @@ const Twins: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0.9, 0]} area={2.0} floor={false} bg="#BFE0F2" {...SOFT}>
-        <RBox at={[0, -0.05, 0]} size={[12, 0.1, 7]} r={0.01} mat={clay("#79BB66", { rough: 1 })} />
+        <RBox at={[0, -0.05, 5.25]} size={[12, 0.1, 17.5]} r={0.01} mat={clay("#79BB66", { rough: 1 })} />
         <RBox at={[0, 0.95, -2.4]} size={[9, 1.0, 0.3]} r={0.02} mat={clay("#7E93B8")} />{[0, 1, 2].map((r) => <group key={r} position={[0, 1.1 + 0.42 * r, -2.7 - 0.5 * r]}><Folk people={Array.from({ length: 21 }, (_, i) => ({ x: (i - 10) * 0.36 + 0.1 * (r % 2), z: 0, y: 0.03 * Math.abs(Math.sin(t * 5 + i * 1.3 + r)), s: 0.62, id: i + r * 21 + 700 }))} /></group>)}
         {([-1, 1] as const).map((q) => <Person key={q} at={[q * X, 0, 0]} yaw={-q * 0.12} look={lk} pose={pose(q)} hands={q < 0 ? [{ i: 0, dir: [-0.2, 0.9, 0.4], up: [0, 0.3, -1], pose: "open" }] : [{ i: 1, dir: [0.2, 0.9, 0.4], up: [0, 0.3, -1], pose: "open" }]} />)}
         <Football at={[0.0, 0.13, 0.42]} r={0.13} rot={[0.4, t, 0]} />
@@ -550,7 +550,7 @@ const Ward: React.FC<ShotP> = ({ t, T }) => {
     <>
       <Studio view={cam} at={[0, 0.5, -0.2]} area={2.4} floor={false} bg="#A9CFCF" {...SOFT}>
         <RBox at={[0, 1.8, -1.7]} size={[10, 5, 0.1]} r={0.01} mat={clay("#A9CFCF", { rough: 0.95 })} /><RBox at={[0, 0.36, -1.63]} size={[10, 0.74, 0.04]} r={0.01} mat={clay("#DDEBE4", { rough: 0.9 })} /><RBox at={[0, 0.75, -1.61]} size={[10, 0.05, 0.06]} r={0.014} mat={clay("#FFFFFF")} />
-        <RBox at={[0, -0.05, 0.8]} size={[10, 0.1, 5]} r={0.01} mat={clay("#D7B48C", { rough: 0.8 })} /><Many geo={once("bd-tile", () => BX(0.012, 0.004, 5))} mat={clay("#C29C74")} shadow={false} items={Array.from({ length: 17 }, (_, i) => ({ m: mat4([(i - 8) * 0.335 + 0.1675, 0.001, 0.8]) }))} />
+        <RBox at={[0, -0.05, 6.15]} size={[10, 0.1, 15.7]} r={0.01} mat={clay("#D7B48C", { rough: 0.8 })} /><Many geo={once("bd-tile", () => BX(0.012, 0.004, 5))} mat={clay("#C29C74")} shadow={false} items={Array.from({ length: 17 }, (_, i) => ({ m: mat4([(i - 8) * 0.335 + 0.1675, 0.001, 0.8]) }))} />
         {[-1.95, 1.95].map((x) => <group key={x} position={[x, 1.65, -1.63]}><RBox at={[0, 0, 0]} size={[0.8, 1.1, 0.03]} r={0.01} mat={clay("#CDEBFA", { emissive: "#CDEBFA", glow: 0.4 })} />{[[0, 0.55, 0.92, 0.07], [0, -0.56, 0.98, 0.08], [-0.4, 0, 0.07, 1.1], [0.4, 0, 0.07, 1.1], [0, 0, 0.035, 1.1], [0, 0.12, 0.8, 0.035]].map(([a, b, c, d], i) => <RBox key={i} at={[a, b, 0.045]} size={[c, d, 0.05]} r={0.012} mat={clay("#FFFFFF")} />)}</group>)}<Sunlight at={[-1.5, 0.012, -0.9]} s={1.9} k={0.3} flat /><Plant at={[-1.65, 0, -1.2]} s={1.25} />
         {Array.from({ length: 7 }, (_, i) => <Page key={i} n={String(i + 1)} band={i === 6 ? "#E58A4E" : "#7E6BB5"} rings at={[(i - 3) * 0.375, 1.4 + 0.03 * bump(t, T.equal + 0.05 * i, 0.4), -1.52]} s={0.3} />)}
         <Many geo={once("bd-tub", () => fuse([BX(0.27, 0.1, 0.36, 0.035), BX(0.02, 0.3, 0.02).clone().translate(0.11, -0.2, 0.14), BX(0.02, 0.3, 0.02).clone().translate(-0.11, -0.2, 0.14), BX(0.02, 0.3, 0.02).clone().translate(0.11, -0.2, -0.14), BX(0.02, 0.3, 0.02).clone().translate(-0.11, -0.2, -0.14)]))} mat={clay("#FFFFFF", { rough: 0.45, coat: 0.3 })} items={cots.map((q) => ({ m: M(q, [0, 0.36, 0]) }))} />

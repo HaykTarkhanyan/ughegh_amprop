@@ -142,9 +142,9 @@ const Door: React.FC<{ at?: V3; yaw?: number; s?: number; open?: number; face?: 
 // ================================================================ the flat: a living room (x < 0), a kitchen (x > 0), the doorway between them at x 0
 const LIV = "#C3D8C9", KIT = "#BDD6E6";
 const flatGeo = () => build("md-flat", () => {
-  const p: Part[] = [{ g: BX(6.3, 0.18, 3.0), c: "#A87C66", at: [0, -0.11, -0.2] }];
-  for (let i = 0; i < 10; i++) p.push({ g: BX(0.288, 0.02, 2.9, 0.005), c: ["#D7B08A", "#CFA67E", "#DDB994"][i % 3], at: [-2.86 + 0.3 * i, -0.01, -0.2] });
-  for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) p.push({ g: BX(0.29, 0.02, 0.29), c: (i + j) % 2 ? "#F4F1EA" : "#A9C3CF", at: [0.18 + 0.3 * i, -0.01, -1.5 + 0.29 * j] });
+  const p: Part[] = [{ g: BX(6.3, 0.18, 11), c: "#A87C66", at: [0, -0.11, 3.8] }];
+  for (let i = 0; i < 10; i++) p.push({ g: BX(0.288, 0.02, 10.9, 0.005), c: ["#D7B08A", "#CFA67E", "#DDB994"][i % 3], at: [-2.86 + 0.3 * i, -0.01, 3.8] });
+  for (let i = 0; i < 10; i++) for (let j = 0; j < 37; j++) p.push({ g: BX(0.29, 0.02, 0.29), c: (i + j) % 2 ? "#F4F1EA" : "#A9C3CF", at: [0.18 + 0.3 * i, -0.01, -1.5 + 0.29 * j] });
   p.push({ g: BX(3.1, 2.72, 0.08), c: LIV, at: [-1.55, 1.36, -1.66] }, { g: BX(3.1, 2.72, 0.08), c: KIT, at: [1.55, 1.36, -1.66] }, { g: BX(0.12, 2.72, 2.9), c: LIV, at: [-3.08, 1.36, -0.2] }, { g: BX(0.12, 2.72, 2.9), c: KIT, at: [3.08, 1.36, -0.2] });
   p.push({ g: BX(0.12, 2.72, 1.14), c: "#EFE6D6", at: [0, 1.36, -1.05] }, { g: BX(0.12, 0.56, 1.1), c: "#EFE6D6", at: [0, 2.44, 0.02] }, { g: BX(2.98, 0.12, 0.03), c: "#FFFFFF", at: [-1.55, 0.06, -1.6] }, { g: BX(2.98, 0.12, 0.03), c: "#FFFFFF", at: [1.55, 0.06, -1.6] });
   // the living room: a sofa, two pictures, a rug, a plant
@@ -244,7 +244,7 @@ const Accused: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0.9, 0]} area={2.2} floor={false} bg={NIGHTB} light={1.7} ambient={0.75} shade={0.8} keyDir={[-1.6, 5, 5]}>
-        <RBox at={[0, 2, -1.1]} size={[12, 6, 0.1]} r={0.02} mat={clay(NIGHTB, { rough: 0.95 })} /><RBox at={[0, -0.05, 1]} size={[12, 0.1, 6]} r={0.02} mat={clay("#3C3658", { rough: 0.8 })} />
+        <RBox at={[0, 2, -1.1]} size={[12, 6, 0.1]} r={0.02} mat={clay(NIGHTB, { rough: 0.95 })} /><RBox at={[0, -0.05, 6]} size={[12, 0.1, 16]} r={0.02} mat={clay("#3C3658", { rough: 0.8 })} />
         {/* a big shelf on two brackets, the mascot on it: short-term memory */}
         <RBox at={[0, 0.5, 0]} size={[2.1, 0.09, 0.56]} r={0.03} mat={clay("#C98F5E", { rough: 0.6 })} />{[-0.8, 0.8].map((x) => <Seg key={x} a={[x, 0.46, 0.05]} b={[x, 0.05, -0.75]} r={0.03} mat={clay("#B07848")} />)}
         <group position={[-0.62, 0.55, -0.02]} rotation={[0, 0.3, 0]} scale={bk}><RBox at={[0, 0.42, 0]} size={[0.6, 0.82, 0.12]} r={0.015} mat={clay("#237C70", { rough: 0.6 })} /><mesh position={[0, 0.42, 0.0625]} material={cover()} receiveShadow><planeGeometry args={[0.575, 0.79]} /></mesh><RBox at={[0.01, 0.42, 0]} size={[0.6, 0.79, 0.1]} r={0.004} mat={clay("#FFF8EA")} /></group>
@@ -305,7 +305,7 @@ const Cappuccino: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0.2, 0]} area={1.6} floor={false} bg="#8FB3BE" light={2.3} ambient={0.88} shade={0.8} keyDir={[-2.2, 5, 2.4]}>
-        <RBox at={[0, -0.06, 0]} size={[8, 0.1, 8]} r={0.02} mat={clay("#8FB3BE", { rough: 0.9 })} />
+        <RBox at={[0, -0.06, 5]} size={[8, 0.1, 18]} r={0.02} mat={clay("#8FB3BE", { rough: 0.9 })} />
         <Lathe at={[0, 0, 0]} name="md-sauc" pts={[[0, 0.01], [0.3, 0.01], [0.55, 0.05], [0.74, 0.1], [0.75, 0.115], [0.55, 0.075], [0.3, 0.035], [0, 0.03]]} mat={gloss("#FFFFFF")} />
         <Lathe at={[0, 0.03, 0]} name="md-bigcup" pts={[[0, 0], [0.25, 0], [0.3, 0.03], [0.42, 0.16], [0.5, 0.36], [0.505, 0.38], [0.485, 0.38], [0.4, 0.18], [0.25, 0.05], [0, 0.04]]} mat={gloss("#FFFFFF")} />
         <mesh position={[0.56, 0.26, 0.06]} rotation={[0, 0.1, 0]} material={gloss("#FFFFFF")} castShadow><torusGeometry args={[0.1, 0.03, 14, 36]} /></mesh>
@@ -342,7 +342,7 @@ const Questioned: React.FC<ShotP> = ({ t, T }) => {
   const on = smooth((t - T.door.start - 0.1) / 0.3), cam = shotAt(t, [{ at: 0, c: [0, 1.12, 0], h: 2.9, yaw: 0.3, pitch: 0.04 }, { at: T.door.start, dur: 2.6, c: [0, 1.22, 0], h: 2.35, yaw: -0.05 }]);
   return (
     <Studio view={cam} at={[0, 1, 0]} area={2.4} floor={false} bg={NIGHTB} light={1.7} ambient={0.75} shade={0.8} keyDir={[-1.6, 5, 5]}>
-      <RBox at={[0, 2.5, -1.5]} size={[12, 7, 0.1]} r={0.02} mat={clay(NIGHTB, { rough: 0.95 })} /><RBox at={[0, -0.05, 1]} size={[12, 0.1, 6]} r={0.02} mat={clay("#3C3658", { rough: 0.8 })} />
+      <RBox at={[0, 2.5, -1.5]} size={[12, 7, 0.1]} r={0.02} mat={clay(NIGHTB, { rough: 0.95 })} /><RBox at={[0, -0.05, 6]} size={[12, 0.1, 16]} r={0.02} mat={clay("#3C3658", { rough: 0.8 })} />
       <Door open={0.03 + 0.03 * Math.sin(t * 9) * smooth((t - T.q) / 0.2)} face={{ look: [0.9 * Math.sin((t - T.door.start) * 3.2), 0.1], brow: 0.8, smile: -0.5, sweat: t * 0.9, eyes: 1 - 0.9 * bump(t, T.q + 0.75, 0.2) }} />
       <Cone at={[0, 0, 0.35]} r={0.95} h={3.0} k={on} dark />
     </Studio>
@@ -355,7 +355,7 @@ const Sixty: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0.9, -1.2]} area={3.8} floor={false} bg="#C9DAD6" light={2.4} ambient={0.92} shade={0.75} keyDir={[-2.6, 5, 5.5]}>
-        <RBox at={[0, 3, -5]} size={[20, 9, 0.1]} r={0.02} mat={clay("#C9DAD6", { rough: 0.95 })} /><RBox at={[0, -0.05, 0]} size={[20, 0.1, 12]} r={0.02} mat={clay("#D3BE9E", { rough: 0.8 })} />
+        <RBox at={[0, 3, -5]} size={[20, 9, 0.1]} r={0.02} mat={clay("#C9DAD6", { rough: 0.95 })} /><RBox at={[0, -0.05, 4]} size={[20, 0.1, 20]} r={0.02} mat={clay("#D3BE9E", { rough: 0.8 })} />
         {[1, 2, 3, 4, 5].map((r) => <RBox key={r} at={[0.05, r * 0.08 - 0.02, -0.9 - r * 0.55 - 0.02]} size={[4.9, r * 0.16, 0.54]} r={0.02} mat={clay("#B9A283", { rough: 0.9 })} />)}
         <Folk people={people} hop={(i) => 0.05 * Math.max(0, Math.sin(t * 5 + i * 1.7)) * (i % 3 === 0 ? 1 : 0)} />
         <Man at={[-0.75, 0, 0.35]} yaw={0.3} look={PROF} pose={{ arms: [{ swing: 0, out: 0.14, bend: 0.3 }, { to: [0.36, 1.44 + 0.02 * wv, 0.2], pole: [1, -0.4, -0.2] }], head: { yaw: -0.1 }, face: { smile: 0.8, brow: 0.4 } }} eyes={{ yaw: -0.1 }} onHead={<Glasses />} onTorso={<CoatFront shirt="#5F8FC2" />} hands={[{ i: 1, dir: [0.5, 0.6, 0.1], up: [-0.4, 0.5, -0.8], pose: "open" }]}><CoatSkirt /></Man>
@@ -553,7 +553,7 @@ const Glow: React.FC<{ a: V3; b: V3; c?: string; r?: number }> = ({ a, b, c = NE
 // a virtual world: a grid for a floor, rooms of light, a door every 4 metres; sh: how far one has walked
 const Virtual: React.FC<{ sh: number }> = ({ sh }) => (
   <>
-    <RBox at={[0, -0.06, 0]} size={[16, 0.1, 9]} r={0.02} mat={clay("#232A52", { rough: 0.8 })} />
+    <RBox at={[0, -0.06, 4.75]} size={[16, 0.1, 18.5]} r={0.02} mat={clay("#232A52", { rough: 0.8 })} />
     {Array.from({ length: 9 }, (_, i) => <Glow key={`z${i}`} a={[-6, 0, -2.4 + i * 0.6]} b={[6, 0, -2.4 + i * 0.6]} r={0.006} c="#4A73B8" />)}{Array.from({ length: 21 }, (_, i) => { const x = -6 + frac(i / 20 - sh / 12) * 12; return <Glow key={`x${i}`} a={[x, 0, -2.4]} b={[x, 0, 2.4]} r={0.006} c="#4A73B8" />; })}
     {[-1, 0, 1, 2].map((k) => { const x = k * 4.4 + 2.9 - sh; return Math.abs(x) > 6.5 ? null : <group key={k} position={[x, 0, 0]}>{[[[0, 0, -2.4], [0, 2.7, -2.4]], [[0, 2.7, -2.4], [0, 2.7, 0.62]], [[0, 2.7, 0.62], [0, 0, 0.62]]].map(([a, b], i) => <Glow key={i} a={a as V3} b={b as V3} />)}<group rotation={[0, Math.PI / 2, 0]}><Built g={frameGeo()} /></group>{[[[0.02, 0, -0.56], [0.02, 2.17, -0.56]], [[0.02, 2.17, -0.56], [0.02, 2.17, 0.56]], [[0.02, 2.17, 0.56], [0.02, 0, 0.56]]].map(([a, b], i) => <Glow key={`d${i}`} a={a as V3} b={b as V3} c="#B79CFF" r={0.018} />)}</group>; })}
     <Glow a={[-6, 2.7, -2.4]} b={[6, 2.7, -2.4]} />
@@ -660,7 +660,7 @@ const Cab: React.FC<ShotP> = ({ t, T }) => {
   const sh = Math.max(0, t - T.andW) * 0.9, b = 0.012 * Math.sin(t * 17), g = pop(t, T.taxi - 0.25), big = pop(t, T.brainW - 0.2), cam = shotAt(t, [{ at: 0, c: [0, 1.25, 0], h: 2.9, yaw: 0.3, pitch: 0.05 }, { at: T.andW, dur: 3.2, c: [0, 1.32, 0], h: 2.6, yaw: 0.12 }]);
   return (
     <Studio view={cam} at={[0, 1, 0]} area={2.8} floor={false} bg="#D3E4EC" light={2.35} ambient={0.92} shade={0.75} keyDir={[-2.4, 4.6, 5.4]}>
-      <Built g={londonGeo()} at={[1.0 - sh, 0, 0]} /><Built g={londonGeo()} at={[1.0 - sh + 7.2 + 1.2, 0, 0]} /><RBox at={[0, -0.06, 0]} size={[24, 0.1, 9]} r={0.02} mat={clay("#8D93A0", { rough: 0.9 })} /><RBox at={[0, 0.0, -1.1]} size={[24, 0.12, 0.6]} r={0.02} mat={clay("#CFCBD2", { rough: 0.9 })} />
+      <Built g={londonGeo()} at={[1.0 - sh, 0, 0]} /><Built g={londonGeo()} at={[1.0 - sh + 7.2 + 1.2, 0, 0]} /><RBox at={[0, -0.06, 4.75]} size={[24, 0.1, 18.5]} r={0.02} mat={clay("#8D93A0", { rough: 0.9 })} /><RBox at={[0, 0.0, -1.1]} size={[24, 0.12, 0.6]} r={0.02} mat={clay("#CFCBD2", { rough: 0.9 })} />
       {Array.from({ length: 7 }, (_, i) => <RBox key={i} at={[-4.5 + frac(i / 7 - sh / 9) * 9, -0.005, 0.95]} size={[0.6, 0.012, 0.08]} r={0.004} mat={clay("#FFFFFF")} />)}
       <group position={[-0.15, b, 0]}><Built g={cabGeo()} />
         <group position={[0.24, 1.07, 0.47]} rotation={[0, 0.35, 0.04 * Math.sin(t * 5)]} scale={0.72}><HeadMesh look={{ hair: "#D9D4CE", style: "short" }} f={{ smile: 1, brow: 0.6, blush: 0.6 }} /><Lathe at={[0, 0.12, -0.01]} name="md-flat" pts={[[0.23, 0], [0.225, 0.04], [0.15, 0.09], [0, 0.1]]} mat={clay("#6C6A5A", { rough: 0.95 })} /><RBox at={[0, 0.13, 0.21]} size={[0.24, 0.02, 0.14]} r={0.01} mat={clay("#6C6A5A", { rough: 0.95 })} /></group>

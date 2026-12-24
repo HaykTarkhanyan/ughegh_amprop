@@ -500,4 +500,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.hot, name: "pluck1" }, { t: T.icy, name: "pluck2" }, { t: T.nob + 0.3, name: "ding" }, { t: T.n16 + 0.5, name: "pluck3" }, { t: T.little, name: "thud" }, { t: T.sport.start - 0.35, name: "whoosh" }, { t: T.heats, name: "pluck1" }, { t: T.press + 0.28, name: "chime" },
   ];
 };
-export const MINT_COLD: StudioDef = { id: "MintCold", short: "mint_cold", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };
+export const MINT_COLD: StudioDef = { id: "MintCold", short: "mint_cold", page: ["#EAF7F0", "#ACDCC6"], raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };

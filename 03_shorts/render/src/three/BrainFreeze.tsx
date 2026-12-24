@@ -401,5 +401,5 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.meet, name: "pluck3" }, { t: T.put, name: "thud" }, { t: T.arm, name: "ding" }, { t: T.pupil.start - 0.35, name: "whoosh" }, { t: T.p27, name: "pluck1" }, { t: T.p13, name: "pluck2" }, { t: T.pub + 0.35, name: "thud" }, { t: T.wrong + 0.35, name: "chime" },
   ];
 };
-export const BRAIN_FREEZE: StudioDef = { id: "BrainFreeze", short: "brain_freeze", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };
+export const BRAIN_FREEZE: StudioDef = { id: "BrainFreeze", short: "brain_freeze", page: ["#EAF4FA", "#B5D6E8"], raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };
 export { MINTY };

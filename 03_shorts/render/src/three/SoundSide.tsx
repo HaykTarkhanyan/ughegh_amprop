@@ -148,7 +148,7 @@ const Snaps: React.FC<{ at: V3; t: number; list: number[]; to: V3; s?: number; d
 
 // ================================================================ the living room (cool and pale, so that people and dogs stand out)
 const homeGeo = () => build("sd-home", () => {
-  const o: Part[] = [{ g: BX(9, 5.4, 0.1), c: "#D5E4E4", at: [0, 2.7, -1.75] }, { g: BX(9, 0.14, 0.05, 0.01), c: "#FFFFFF", at: [0, 0.07, -1.68] }, { g: BX(9, 0.1, 6), c: "#E6D2B8", at: [0, -0.05, 0.9] }];
+  const o: Part[] = [{ g: BX(9, 5.4, 0.1), c: "#D5E4E4", at: [0, 2.7, -1.75] }, { g: BX(9, 0.14, 0.05, 0.01), c: "#FFFFFF", at: [0, 0.07, -1.68] }, { g: BX(9, 0.1, 16.1), c: "#E6D2B8", at: [0, -0.05, 5.95] }];
   for (let i = 0; i < 8; i++) o.push({ g: BX(9, 0.004, 0.012), c: "#D2BA9B", at: [0, 0.001, -1.4 + 0.62 * i] });
   // a window, a picture, a shelf with books
   o.push({ g: BX(1.15, 1.45, 0.08, 0.02), c: "#FFFFFF", at: [1.55, 1.95, -1.68] }, { g: BX(1.0, 1.3, 0.08), c: "#BFE0F2", at: [1.55, 1.95, -1.66] }, { g: BX(0.05, 1.3, 0.1), c: "#FFFFFF", at: [1.55, 1.95, -1.65] }, { g: BX(1.0, 0.05, 0.1), c: "#FFFFFF", at: [1.55, 2.1, -1.65] }, { g: BX(1.3, 0.05, 0.22, 0.015), c: "#FFFFFF", at: [1.55, 1.2, -1.6] });
@@ -597,7 +597,7 @@ const Turn: React.FC<ShotP> = ({ t, T }) => {
 // ================================================================ the moulds
 const COAT: ToyLook = { top: "#FFFFFF", hair: "#6B3A2E", style: "bun", logo: false };
 const foamGeo = () => build("sd-foam", () => {
-  const o: Part[] = [{ g: BX(7, 5, 0.1), c: "#5F6E84", at: [0, 2.2, -1.5] }, { g: BX(7, 0.1, 4), c: "#8C99AB", at: [0, -0.05, 0.3] }], c4 = once("sd-pyr", () => new THREE.ConeGeometry(0.2, 0.26, 4).rotateY(Math.PI / 4).rotateX(Math.PI / 2));
+  const o: Part[] = [{ g: BX(7, 5, 0.1), c: "#5F6E84", at: [0, 2.2, -1.5] }, { g: BX(7, 0.1, 15.7), c: "#8C99AB", at: [0, -0.05, 6.15] }], c4 = once("sd-pyr", () => new THREE.ConeGeometry(0.2, 0.26, 4).rotateY(Math.PI / 4).rotateX(Math.PI / 2));
   for (let i = 0; i < 24; i++) for (let j = 0; j < 17; j++) o.push({ g: c4, c: (i + j) % 2 ? "#74849B" : "#69798F", at: [-3.25 + i * 0.285, 0.14 + j * 0.285, -1.33] });
   return o;
 });
@@ -931,4 +931,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.shell - 0.1, name: "ding" }, { t: T.put + 0.9, name: "pop" }, { t: T.works, name: "chime" }, { t: T.p43, name: "pluck3" }, { t: T.hypo, name: "thud" }, { t: T.just, name: "chime" },
   ];
 };
-export const SOUND_SIDE: StudioDef = { id: "SoundDirection3D", short: "sound_direction", raw: RAW, Scene, cues, ownTitle: ["hook", "time", "level", "cone", "pinna", "molds", "dogs", "takeaway"] };
+export const SOUND_SIDE: StudioDef = { id: "SoundDirection3D", short: "sound_direction", page: ["#FBF1E6", "#EBCBA9"], raw: RAW, Scene, cues, ownTitle: ["hook", "time", "level", "cone", "pinna", "molds", "dogs", "takeaway"] };

@@ -153,7 +153,7 @@ const Hook: React.FC<ShotP> = ({ t, T }) => {
 
 // ================================================================ in Yerevan
 const Ground: React.FC = () => (
-  <group><Sky c={["#FFF4E4", "#D6EAF6", "#A8D2EE"]} /><Ararat at={[-3.5, 0.6, -46]} s={0.3} /><RBox at={[0, -0.1, -4]} size={[60, 0.2, 14]} r={0.02} mat={clay("#C9B08A", { rough: 0.95 })} /><group position={[0, 0, -9.5]} scale={0.42}><Street snow={0} lit={0.2} parked={false} /></group></group>
+  <group><Sky c={["#FFF4E4", "#D6EAF6", "#A8D2EE"]} /><Ararat at={[-3.5, 0.6, -46]} s={0.3} /><RBox at={[0, -0.1, 1.5]} size={[60, 0.2, 25]} r={0.02} mat={clay("#C9B08A", { rough: 0.95 })} /><group position={[0, 0, -9.5]} scale={0.42}><Street snow={0} lit={0.2} parked={false} /></group></group>
 );
 const HandPhone: React.FC<{ at: V3; rot?: V3 }> = ({ at, rot = [-0.5, 0, 0] }) => <group position={at} rotation={rot}><RBox at={[0, 0, 0]} size={[0.13, 0.24, 0.02]} r={0.01} mat={gloss("#2B2F45")} /><RBox at={[0, 0, -0.011]} size={[0.112, 0.21, 0.004]} r={0.002} mat={glow("#CFE8F3", 0.4)} shadow={false} /></group>;
 const LOOKP = { arms: [{ to: [-0.06, 1.12, 0.32], pole: [-1, -0.7, 0] }, { to: [0.07, 1.12, 0.32], pole: [1, -0.7, 0] }] as [{ to: V3; pole: V3 }, { to: V3; pole: V3 }], head: { pitch: 0.28 } };

@@ -106,7 +106,7 @@ const Fore: React.FC<{ at: V3; dir: V3; up: V3; pose: string; th?: number; s?: n
 // ================================================================ the living room, cool and pale
 const HOMEBG = "#D9E3EA";
 const homeGeo = () => build("tk-home", () => {
-  const o: Part[] = [{ g: BX(9, 5.4, 0.1), c: HOMEBG, at: [0, 2.7, -1.6] }, { g: BX(9, 0.14, 0.05, 0.01), c: "#FFFFFF", at: [0, 0.07, -1.53] }, { g: BX(9, 0.1, 6), c: "#E6D2B8", at: [0, -0.05, 1.0] }];
+  const o: Part[] = [{ g: BX(9, 5.4, 0.1), c: HOMEBG, at: [0, 2.7, -1.6] }, { g: BX(9, 0.14, 0.05, 0.01), c: "#FFFFFF", at: [0, 0.07, -1.53] }, { g: BX(9, 0.1, 16), c: "#E6D2B8", at: [0, -0.05, 6] }];
   for (let i = 0; i < 26; i++) o.push({ g: BX(0.05, 5.2, 0.006), c: "#CFDBE4", at: [-4 + 0.32 * i, 2.7, -1.547] });
   // a sofa and two pictures
   o.push({ g: BX(2.5, 0.36, 0.7, 0.09), c: "#9DB4C6", at: [0, 0.36, -1.1] }, { g: BX(2.5, 0.7, 0.24, 0.09), c: "#8FA8BC", at: [0, 0.72, -1.38] }, { g: BX(0.26, 0.6, 0.74, 0.09), c: "#8FA8BC", at: [-1.3, 0.42, -1.1] }, { g: BX(0.26, 0.6, 0.74, 0.09), c: "#8FA8BC", at: [1.3, 0.42, -1.1] });
@@ -279,7 +279,7 @@ const NoPred: React.FC<ShotP> = ({ t, T }) => {
 // ================================================================ the scanner and its two pictures
 const LABBG = "#DCE8EA";
 const labGeo = () => build("tk-lab", () => {
-  const o: Part[] = [{ g: BX(9, 5, 0.1), c: LABBG, at: [0, 2.5, -1.5] }, { g: BX(9, 0.1, 6), c: "#C3CFD6", at: [0, -0.05, 1.0] }, { g: BX(9, 0.06, 0.04), c: "#A9C6C8", at: [0, 1.05, -1.44] }];
+  const o: Part[] = [{ g: BX(9, 5, 0.1), c: LABBG, at: [0, 2.5, -1.5] }, { g: BX(9, 0.1, 16), c: "#C3CFD6", at: [0, -0.05, 6] }, { g: BX(9, 0.06, 0.04), c: "#A9C6C8", at: [0, 1.05, -1.44] }];
   for (let i = 0; i < 12; i++) o.push({ g: BX(0.012, 5, 0.01), c: "#C9D8DB", at: [-3.9 + 0.7 * i, 2.5, -1.445] });
   for (let i = 0; i < 9; i++) o.push({ g: BX(9, 0.004, 0.01), c: "#B4C2CA", at: [0, 0.001, -1.2 + 0.5 * i] });
   o.push({ g: BX(1.1, 0.04, 0.3, 0.01), c: "#FFFFFF", at: [1.15, 1.85, -1.34] }, { g: BX(1.1, 0.04, 0.3, 0.01), c: "#FFFFFF", at: [-1.25, 1.85, -1.34] });
@@ -689,7 +689,7 @@ const Ahead: React.FC<ShotP> = ({ t, T }) => {
   const wrap = (x: number, L: number) => ((((x % L) + L) % L) - L / 2);
   return (
     <Studio view={cam} at={[0, 0.6, 0]} area={2.3} floor={false} bg="#DDEBF1">
-      <RBox at={[0, -0.05, 0]} size={[9, 0.1, 3.2]} mat={clay("#C9765A", { rough: 0.95 })} />
+      <RBox at={[0, -0.05, 6.2]} size={[9, 0.1, 15.6]} mat={clay("#C9765A", { rough: 0.95 })} />
       {[-0.5, 0.5].map((z) => <RBox key={z} at={[0, 0.002, z]} size={[9, 0.008, 0.035]} r={0.003} mat={clay("#FFFFFF")} shadow={false} />)}
       {Array.from({ length: 9 }, (_, i) => <RBox key={i} at={[wrap(i * 0.8 - s, 7.2), 0.003, -0.85]} size={[0.32, 0.008, 0.07]} r={0.003} mat={clay("#F0D9CC")} shadow={false} />)}
       <RBox at={[0, 0.12, -1.6]} size={[9, 0.24, 0.1]} r={0.02} mat={clay("#A9C56A", { rough: 1 })} />

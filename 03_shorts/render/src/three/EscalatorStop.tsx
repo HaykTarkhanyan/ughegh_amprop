@@ -379,4 +379,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.two, name: "pluck1" }, { t: T.eleven, name: "pluck3" }, { t: T.knows, name: "pop" }, { t: T.runs, name: "pluck2" }, { t: T.no, name: "thud" }, { t: T.gone, name: "ding" }, { t: T.head, name: "chime" },
   ];
 };
-export const ESCALATOR: StudioDef = { id: "StoppedEscalator", short: "stopped_escalator", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };
+export const ESCALATOR: StudioDef = { id: "StoppedEscalator", short: "stopped_escalator", page: ["#EFF3F8", "#BCCBE0"], raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };

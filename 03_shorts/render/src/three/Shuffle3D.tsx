@@ -366,7 +366,7 @@ const Bib: React.FC = () => <><RBox at={[0, 0.27, 0.128]} size={[0.2, 0.22, 0.03
 // ================================================================ the living room in the evening
 const DENW = "#2E5264";
 const denGeo = () => build("ss-den", () => {
-  const o: Part[] = [{ g: BX(14, 7, 0.1), c: DENW, at: [0, 3.4, -1.75] }, { g: BX(14, 0.95, 0.06), c: "#254555", at: [0, 0.48, -1.68] }, { g: BX(14, 0.05, 0.1, 0.015), c: "#3F6A7E", at: [0, 0.97, -1.66] }, { g: BX(14, 0.12, 0.1, 0.02), c: "#1E3946", at: [0, 0.06, -1.65] }, { g: BX(14, 0.1, 8), c: "#B77B52", at: [0, -0.05, 2.2] }];
+  const o: Part[] = [{ g: BX(14, 7, 0.1), c: DENW, at: [0, 3.4, -1.75] }, { g: BX(14, 0.95, 0.06), c: "#254555", at: [0, 0.48, -1.68] }, { g: BX(14, 0.05, 0.1, 0.015), c: "#3F6A7E", at: [0, 0.97, -1.66] }, { g: BX(14, 0.12, 0.1, 0.02), c: "#1E3946", at: [0, 0.06, -1.65] }, { g: BX(14, 0.1, 15.8), c: "#B77B52", at: [0, -0.05, 6.1] }];
   for (let i = 0; i < 18; i++) o.push({ g: BX(14, 0.004, 0.012), c: "#9C6440", at: [0, 0.001, -1.5 + i * 0.32] });
   for (let i = 0; i < 26; i++) o.push({ g: BX(0.012, 0.004, 0.31), c: "#9C6440", at: [-3.6 + random(`pk${i}`) * 7.2, 0.0012, -1.34 + (i % 13) * 0.32] });
   // the window: night, a moon, roofs
@@ -421,7 +421,7 @@ const Meet: React.FC<ShotP> = ({ t }) => {
 // ---------------------------------------------------------------- the workshop
 const WORKW = "#86A79C";
 const workGeo = () => build("ss-work", () => {
-  const o: Part[] = [{ g: BX(14, 7, 0.1), c: WORKW, at: [0, 3.4, -1.3] }, { g: BX(14, 0.1, 8), c: "#C39C73", at: [0, -0.05, 2.6] }, { g: BX(14, 0.14, 0.08, 0.02), c: "#6B8C82", at: [0, 0.07, -1.22] }, { g: BX(2.7, 1.5, 0.05, 0.02), c: "#D9BD94", at: [0.2, 2.35, -1.22] }];
+  const o: Part[] = [{ g: BX(14, 7, 0.1), c: WORKW, at: [0, 3.4, -1.3] }, { g: BX(14, 0.1, 15.4), c: "#C39C73", at: [0, -0.05, 6.3] }, { g: BX(14, 0.14, 0.08, 0.02), c: "#6B8C82", at: [0, 0.07, -1.22] }, { g: BX(2.7, 1.5, 0.05, 0.02), c: "#D9BD94", at: [0.2, 2.35, -1.22] }];
   for (let i = 0; i < 9; i++) o.push({ g: BX(14, 0.004, 0.014), c: "#A9835C", at: [0, 0.001, -1.1 + i * 0.5] });
   for (let i = 0; i < 17; i++) for (let j = 0; j < 9; j++) o.push({ g: CY(0.012, 0.01, 8), c: "#A98C62", at: [-1.08 + i * 0.16, 1.71 + j * 0.16, -1.193], rot: [Math.PI / 2, 0, 0] });
   const st = "#AEB8C2", rd = "#C9503F";
@@ -537,7 +537,7 @@ const Protest: React.FC<ShotP> = ({ t, T }) => {
 // ---------------------------------------------------------------- the press conference
 const PRESSW = "#4E6E9A";
 const pleat = (key: string, w: number, h: number, f = 8.5, d = 0.07) => once(`ss-pl-${key}`, () => { const g = new THREE.PlaneGeometry(w, h, Math.round(w * 34), 1), P = g.attributes.position; for (let i = 0; i < P.count; i++) { const x = P.getX(i); P.setZ(i, d * Math.sin(x * f) + d * 0.35 * Math.sin(x * f * 2.2 + 1)); } g.computeVertexNormals(); return g; });
-const Hall: React.FC<{ c: string; floor: string; z?: number }> = ({ c, floor, z = -1.4 }) => <><mesh geometry={pleat("w", 12, 8)} position={[0, 3.9, z]} material={clay(c, { rough: 0.85 })} receiveShadow /><RBox at={[0, -0.05, 2.4]} size={[14, 0.1, 8.4]} r={0.02} mat={clay(floor, { rough: 0.7, coat: 0.15 })} /></>;
+const Hall: React.FC<{ c: string; floor: string; z?: number }> = ({ c, floor, z = -1.4 }) => <><mesh geometry={pleat("w", 12, 8)} position={[0, 3.9, z]} material={clay(c, { rough: 0.85 })} receiveShadow /><RBox at={[0, -0.05, 6.1]} size={[14, 0.1, 15.8]} r={0.02} mat={clay(floor, { rough: 0.7, coat: 0.15 })} /></>;
 const Mics: React.FC<{ at: V3 }> = ({ at }) => <group position={at}>{[-0.26, -0.13, 0, 0.13, 0.26].map((x, i) => <group key={x}><Seg a={[x * 0.6, 0, 0]} b={[x, 0.2 + 0.03 * (i % 2), 0.06]} r={0.012} mat={clay("#3B3642")} /><Ball at={[x, 0.25 + 0.03 * (i % 2), 0.07]} r={[0.042, 0.05, 0.042]} mat={i % 2 ? clay("#6A6474", { rough: 0.9 }) : metal("#A9B2BE")} /><RBox at={[x, 0.17 + 0.03 * (i % 2), 0.075]} size={[0.075, 0.06, 0.05]} r={0.012} mat={clay(["#C9503F", "#F3E9D8", "#3E7C8A", "#F3E9D8", "#C9503F"][i])} /></group>)}</group>;
 const Press: React.FC<ShotP> = ({ t, T }) => {
   const say = pop(t, T.saysR - 0.1), sh = smooth((t - T.saysR + 0.35) / 0.35);
@@ -664,7 +664,7 @@ const Row: React.FC<RowP> = ({ seq, y0, face, hop, yaw, side, turn, shift = 0, l
 const mixC = (a: string, b: string, k: number) => `#${new THREE.Color(a).lerp(new THREE.Color(b), Math.round(clamp01(k) * 10) / 10).getHexString()}`;
 const Racks: React.FC<Omit<StudioProps, "children"> & { children?: React.ReactNode; top?: Partial<RowP> | null; low?: Partial<RowP> | null }> = ({ top = {}, low = {}, children, ...p }) => (
   <Studio at={[0, 1.4, 0]} area={2.6} floor={false} bg={RACKW} light={2.6} ambient={0.88} shade={0.72} keyDir={[-2.2, 4.4, 6.4]} {...p}>
-    <mesh geometry={pleat("rack", 12, 9, 5, 0.05)} position={[0, 3.4, -0.9]} material={clay(RACKW, { rough: 0.9 })} receiveShadow /><RBox at={[0, -0.3, 1.6]} size={[14, 0.1, 5]} r={0.02} mat={clay("#B98457", { rough: 0.6 })} />
+    <mesh geometry={pleat("rack", 12, 9, 5, 0.05)} position={[0, 3.4, -0.9]} material={clay(RACKW, { rough: 0.9 })} receiveShadow /><RBox at={[0, -0.3, 6.55]} size={[14, 0.1, 14.9]} r={0.02} mat={clay("#B98457", { rough: 0.6 })} />
     {[-1.86, 2.06].map((x) => <RBox key={x} at={[x, 1.35, -0.4]} size={[0.09, 3.3, 0.1]} r={0.03} mat={clay(WOOD)} />)}
     {top ? <Row seq={BYHAND} y0={TOPY} {...top} /> : null}{low ? <Row seq={CHANCE} y0={0} {...low} /> : null}
     {children}
@@ -724,7 +724,7 @@ const Suspect: React.FC<ShotP> = ({ t, T }) => {
 const CV = 0.292, CC = 11, coverAt = (i: number): V3 => [-1.76 + (i % CC) * CV, 2.93 - Math.floor(i / CC) * CV, -0.93];
 const drawCover = (g: CanvasRenderingContext2D, s: Art[], x: number, y: number, w: number) => { g.fillStyle = "#FFF6E6"; g.fillRect(x, y, w, w); const m = w * 0.09, c = (w - 2 * m) / 10, h = (w - 2 * m - w * 0.06) / 2; s.forEach((a, i) => { g.fillStyle = COL[a].c; g.fillRect(x + m + (i % 10) * c - 0.4, y + m + Math.floor(i / 10) * (h + w * 0.06), c + 0.8, h); }); };
 const coverMat = (i: number, px = 100) => canvasMat(`ss-cv${i}|${px}`, px, px, (g) => drawCover(g, TRIES[i], 0, 0, px));
-const shopGeo = () => build("ss-shop", () => { const o: Part[] = [{ g: BX(14, 8, 0.1), c: "#B5675A", at: [0, 3.6, -1.05] }, { g: BX(14, 0.1, 8), c: "#8A6A52", at: [0, -0.05, 2.6] }, { g: BX(3.44, 2.56, 0.04, 0.02), c: "#7A4038", at: [-0.3, 1.91, -0.99] }]; for (let r = 0; r < 8; r++) o.push({ g: BX(3.3, 0.018, 0.07, 0.006), c: "#E3B98C", at: [-0.3, 2.93 - r * CV - 0.143, -0.95] }); for (let i = 0; i < 7; i++) { const x = -2.55 + i * 0.75, c = ["#C96A4C", "#E9DCC8", "#7FA6A0", "#D9A65B", "#93A7BC", "#E9DCC8", "#C96A4C"][i]; o.push({ g: CY(0.3, 0.02, 40), c: "#221E29", at: [x, 3.62, -0.98], rot: [Math.PI / 2, 0, 0] }, { g: CY(0.22, 0.024, 36), c: "#3A3445", at: [x, 3.62, -0.98], rot: [Math.PI / 2, 0, 0] }, { g: CY(0.205, 0.028, 36), c: "#221E29", at: [x, 3.62, -0.98], rot: [Math.PI / 2, 0, 0] }, { g: CY(0.11, 0.032, 26), c, at: [x, 3.62, -0.98], rot: [Math.PI / 2, 0, 0] }); }
+const shopGeo = () => build("ss-shop", () => { const o: Part[] = [{ g: BX(14, 8, 0.1), c: "#B5675A", at: [0, 3.6, -1.05] }, { g: BX(14, 0.1, 15.4), c: "#8A6A52", at: [0, -0.05, 6.3] }, { g: BX(3.44, 2.56, 0.04, 0.02), c: "#7A4038", at: [-0.3, 1.91, -0.99] }]; for (let r = 0; r < 8; r++) o.push({ g: BX(3.3, 0.018, 0.07, 0.006), c: "#E3B98C", at: [-0.3, 2.93 - r * CV - 0.143, -0.95] }); for (let i = 0; i < 7; i++) { const x = -2.55 + i * 0.75, c = ["#C96A4C", "#E9DCC8", "#7FA6A0", "#D9A65B", "#93A7BC", "#E9DCC8", "#C96A4C"][i]; o.push({ g: CY(0.3, 0.02, 40), c: "#221E29", at: [x, 3.62, -0.98], rot: [Math.PI / 2, 0, 0] }, { g: CY(0.22, 0.024, 36), c: "#3A3445", at: [x, 3.62, -0.98], rot: [Math.PI / 2, 0, 0] }, { g: CY(0.205, 0.028, 36), c: "#221E29", at: [x, 3.62, -0.98], rot: [Math.PI / 2, 0, 0] }, { g: CY(0.11, 0.032, 26), c, at: [x, 3.62, -0.98], rot: [Math.PI / 2, 0, 0] }); }
   for (let i = 0; i < 3; i++) { const x = -1.3 + i * 1.05; o.push({ g: BX(0.96, 0.42, 0.5, 0.03), c: "#A9704A", at: [x, 0.24, -0.5] }); for (let k = 0; k < 13; k++) o.push({ g: BX(0.82, 0.36, 0.016), c: ["#E9DCC8", "#C96A4C", "#7FA6A0", "#D9A65B", "#93A7BC", "#B98A74"][(k * 5 + i) % 6], at: [x, 0.4 + 0.02 * random(`sh${i}${k}`), -0.7 + k * 0.032], rot: [-0.12, 0, 0] }); } return o; });
 const Shop: React.FC<ShotP> = ({ t, T }) => {
   const n = Math.max(0, Math.min(87, Math.floor(((t - T.real - 0.15) / 2.35) * 87))), f = smooth((t - T.n87 - 0.45) / 0.65), ring = pop(t, T.n87 + 0.15), to: V3 = [-0.42, 1.72, 0.15], P = mix3(coverAt(CLEAN), to, f), s = lerp(0.27, 1.34, f);
@@ -826,7 +826,7 @@ const Party: React.FC<ShotP> = ({ t, T }) => {
     <>
       <Studio view={cam} at={[0, 0.6, -0.4]} area={2.9} floor={false} bg={CLUBW} light={2.4} ambient={0.8} shade={0.75} keyDir={[-2.2, 5.8, 4]}>
         <mesh geometry={pleat("club", 12, 8, 6, 0.06)} position={[0, 3.9, -2.6]} material={clay(CLUBW, { rough: 0.9 })} receiveShadow />
-        <RBox at={[0, -0.06, 1.2]} size={[14, 0.1, 9]} r={0.02} mat={clay("#1B2C42", { rough: 0.4, coat: 0.3 })} />
+        <RBox at={[0, -0.06, 5.35]} size={[14, 0.1, 17.3]} r={0.02} mat={clay("#1B2C42", { rough: 0.4, coat: 0.3 })} />
         <Copies geo={once("ss-tile", () => new THREE.BoxGeometry(0.4, 0.05, 0.4))} mat={clay("#FFFFFF", { rough: 0.35, coat: 0.4 })} shadow={false} items={Array.from({ length: 63 }, (_, i) => { const x = i % 9, z = Math.floor(i / 9), on = (x + z + Math.floor(t * 2.5)) % 2; return { p: [(x - 4) * 0.42, 0.02, 0.75 - z * 0.42] as V3, c: on ? "#E9DCC4" : "#7C94A8" }; })} />
         <group position={[0.2, 3.0, -0.8]} rotation={[0, t * 0.8, 0]}><mesh geometry={once("ss-disco", () => new THREE.IcosahedronGeometry(0.3, 3).toNonIndexed())} material={metal("#DDE6EE", { rough: 0.12 })} /><Seg a={[0, 0.3, 0]} b={[0, 1.6, 0]} r={0.008} mat={clay(DARK)} /></group>
         {Array.from({ length: 24 }, (_, i) => <mesh key={i} position={[mod(random(`cl${i}`) * 7 + t * 0.4, 7) - 3.5, 0.9 + 2.6 * random(`cm${i}`), -2.48]} material={clay("#BFE3EE", { emissive: "#CFEFFA", glow: 0.55 })}><circleGeometry args={[0.05, 12]} /></mesh>)}
@@ -876,7 +876,7 @@ const Toss: React.FC<ShotP> = ({ t, T }) => {
     </>
   );
 };
-const labGeo = () => build("ss-lab", () => { const o: Part[] = [{ g: BX(14, 8, 0.1), c: "#A9C9C6", at: [0, 3.8, -1.05] }, { g: BX(14, 0.1, 8), c: "#D9CDB8", at: [0, -0.05, 2.6] }, { g: BX(14, 0.14, 0.08), c: "#7FA5A2", at: [0, 0.07, -0.97] }, { g: BX(14, 0.5, 0.02), c: "#93B8B5", at: [0, 0.4, -0.99] }]; for (const [x, w] of [[-2.25, 0.5], [2.35, 0.5]]) { for (let r = 0; r < 3; r++) { o.push({ g: BX(0.7, 0.04, 0.26), c: "#FFFFFF", at: [x, 1.3 + r * 0.6, -0.86] }); for (let i = 0; i < 4; i++) o.push({ g: CY(0.05 + 0.012 * (i % 2), 0.2 + 0.06 * random(`lb${x}${r}${i}`), 14), c: ["#C96A4C", "#7FA6A0", "#E9DCC8", "#93A7BC"][(i + r) % 4], at: [x - 0.24 + i * 0.16 * (w / 0.5), 1.44 + r * 0.6, -0.86] }); } } return o; });
+const labGeo = () => build("ss-lab", () => { const o: Part[] = [{ g: BX(14, 8, 0.1), c: "#A9C9C6", at: [0, 3.8, -1.05] }, { g: BX(14, 0.1, 15.4), c: "#D9CDB8", at: [0, -0.05, 6.3] }, { g: BX(14, 0.14, 0.08), c: "#7FA5A2", at: [0, 0.07, -0.97] }, { g: BX(14, 0.5, 0.02), c: "#93B8B5", at: [0, 0.4, -0.99] }]; for (const [x, w] of [[-2.25, 0.5], [2.35, 0.5]]) { for (let r = 0; r < 3; r++) { o.push({ g: BX(0.7, 0.04, 0.26), c: "#FFFFFF", at: [x, 1.3 + r * 0.6, -0.86] }); for (let i = 0; i < 4; i++) o.push({ g: CY(0.05 + 0.012 * (i % 2), 0.2 + 0.06 * random(`lb${x}${r}${i}`), 14), c: ["#C96A4C", "#7FA6A0", "#E9DCC8", "#93A7BC"][(i + r) % 4], at: [x - 0.24 + i * 0.16 * (w / 0.5), 1.44 + r * 0.6, -0.86] }); } } return o; });
 const BAL = [2.32, 1.02]; // the parapets' middles; people stand 0.17 lower behind them
 const VOTERS = Array.from({ length: 13 }, (_, i) => { const up = i % 2 === 0; return { up, stays: i === 6, x0: -1.32 + (i >> 1) * (up ? 0.44 : 0.52), x1: -1.36 + i * 0.226, z0: -0.72 - 0.16 * ((i >> 1) % 2), z1: -0.66 - 0.2 * (i % 2), id: i + 210 }; });
 const Study: React.FC<ShotP> = ({ t, T }) => {
@@ -915,7 +915,7 @@ const Board: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 1.5, -0.2]} area={2.6} floor={false} bg="#3E4A3F" light={2.4} ambient={0.74} shade={0.85} keyColor="#FFE2B0" keyDir={[1.4 + 0.5 * Math.sin(t * 2), 5.4, 4.6]}>
-        <RBox at={[0, 3.4, -1.1]} size={[14, 7, 0.1]} r={0.02} mat={clay("#3E4A3F", { rough: 0.95 })} /><RBox at={[0, -0.05, 2]} size={[14, 0.1, 7]} r={0.02} mat={clay("#6E5442")} />
+        <RBox at={[0, 3.4, -1.1]} size={[14, 7, 0.1]} r={0.02} mat={clay("#3E4A3F", { rough: 0.95 })} /><RBox at={[0, -0.05, 6.25]} size={[14, 0.1, 15.5]} r={0.02} mat={clay("#6E5442")} />
         <RBox at={[0, 2.05, -0.98]} size={[3.3, 2.14, 0.1]} r={0.03} mat={clay(WOOD2)} /><RBox at={[0, 2.05, -0.95]} size={[3.14, 1.98, 0.08]} r={0.02} mat={clay("#C08F5F", { rough: 1 })} />
         {PHOTOS.map((q, i) => <group key={i} position={q.p} rotation={[0, 0, q.r]}><RBox at={[0, 0, 0]} size={[0.44, 0.5, 0.014]} r={0.005} mat={clay("#FFFDF6")} /><RBox at={[0, 0.03, 0.006]} size={[0.38, 0.38, 0.014]} r={0.004} mat={clay("#A9BEC4")} /><group position={[0, -0.16, 0.025]} scale={[0.72, 0.72, 0.22]}><Built g={headGeo(q.a)} mat={SKINM()} shadow={false} /><Built g={faceGeo(q.a === "A" ? "sing" : "calm", q.a)} mat={painted(0.35, { coat: 0.4 })} shadow={false} /></group></group>)}
         {([[-0.58, 1.38, 0.3, 0.24, 0.1], [0.42, 1.34, 0.26, 0.3, -0.12], [0.86, 2.4, 0.2, 0.2, 0.15]] as number[][]).map(([x, y, w, h, r], i) => <group key={i} position={[x, y, -0.88]} rotation={[0, 0, r]}><RBox at={[0, 0, 0]} size={[w, h, 0.012]} r={0.004} mat={clay("#FFF3C9")} />{[0, 1, 2].map((k) => <RBox key={k} at={[-0.02 * k, h * 0.28 - k * h * 0.26, 0.008]} size={[w * (0.72 - 0.12 * k), 0.014, 0.004]} r={0.001} mat={clay("#6E6676")} shadow={false} />)}</group>)}
@@ -961,7 +961,7 @@ const dither = (w: number, h: number, f: (x: number, y: number) => number): numb
 const mountain = (x: number, y: number) => { const u = x / 96, v = y / 66, big2 = 0.2 + 1.5 * Math.abs(u - 0.62) + 0.03 * Math.sin(u * 40), small = 0.46 + 1.75 * Math.abs(u - 0.24) + 0.02 * Math.sin(u * 50), sun = Math.hypot((u - 0.22) * 1.45, v - 0.2) < 0.11; if (v > 0.86) return 0.32 + 0.12 * Math.sin(u * 22); if (v > big2) return v < big2 + 0.17 ? 0.97 : 0.28 + 0.75 * (v - big2) * (u > 0.62 ? 0.4 : 1); if (v > small) return v < small + 0.1 ? 0.95 : 0.36 + 0.5 * (v - small); return sun ? 1 : 0.5 + 0.38 * v; };
 const pictureMat = () => canvasMat("ss-ararat", 1152, 792, (g) => { g.fillStyle = "#FBF7EF"; g.fillRect(0, 0, 1152, 792); g.fillStyle = "#1E1A24"; dither(96, 66, mountain).forEach((b, i) => { if (!b) { g.beginPath(); g.arc((i % 96) * 12 + 6, Math.floor(i / 96) * 12 + 6, 6.1, 0, 7); g.fill(); } }); });
 const GALW = "#A4574C";
-const galGeo = () => build("ss-gal", () => { const o: Part[] = [{ g: BX(14, 8, 0.1), c: GALW, at: [0, 3.8, -1.3] }, { g: BX(14, 0.1, 8), c: "#9A6E4B", at: [0, -0.05, 2.5] }, { g: BX(14, 0.24, 0.08, 0.02), c: "#7E3E36", at: [0, 0.12, -1.22] }, { g: BX(14, 0.05, 0.07), c: "#C98A6E", at: [0, 0.98, -1.22] }]; for (let i = 0; i < 12; i++) o.push({ g: BX(14, 0.004, 0.012), c: "#7F583A", at: [0, 0.001, -1.1 + i * 0.42] }); return o; });
+const galGeo = () => build("ss-gal", () => { const o: Part[] = [{ g: BX(14, 8, 0.1), c: GALW, at: [0, 3.8, -1.3] }, { g: BX(14, 0.1, 15.5), c: "#9A6E4B", at: [0, -0.05, 6.25] }, { g: BX(14, 0.24, 0.08, 0.02), c: "#7E3E36", at: [0, 0.12, -1.22] }, { g: BX(14, 0.05, 0.07), c: "#C98A6E", at: [0, 0.98, -1.22] }]; for (let i = 0; i < 12; i++) o.push({ g: BX(14, 0.004, 0.012), c: "#7F583A", at: [0, 0.001, -1.1 + i * 0.42] }); return o; });
 const Goldframe: React.FC<{ at: V3; w: number; h: number; children?: React.ReactNode; yaw?: number }> = ({ at, w, h, children, yaw = 0 }) => <group position={at} rotation={[0, yaw, 0]}>{[[0, h / 2 + 0.06, w + 0.24, 0.13], [0, -h / 2 - 0.06, w + 0.24, 0.13], [-w / 2 - 0.06, 0, 0.13, h + 0.1], [w / 2 + 0.06, 0, 0.13, h + 0.1]].map(([x, y, a, b], i) => <RBox key={i} at={[x, y, 0.02]} size={[a, b, 0.09]} r={0.035} mat={metal(GOLD, { rough: 0.35 })} />)}{children}</group>;
 const Gallery: React.FC<StudioProps> = ({ children, ...p }) => <Studio at={[0, 1.4, -0.3]} area={2.7} floor={false} bg={GALW} light={2.6} ambient={0.82} shade={0.78} keyColor="#FFF0D8" keyDir={[-1.6, 5.2, 5.2]} {...p}><Built g={galGeo()} mat={painted(0.8)} />{children}</Studio>;
 const Bulb: React.FC<{ at: V3; s: number }> = ({ at, s }) => s <= 0.02 ? null : <group position={at} scale={s}><Ball at={[0, 0.06, 0]} r={[0.095, 0.105, 0.095]} mat={clay("#FFF0B8", { emissive: "#FFD75A", glow: 1.2 })} shadow={false} /><mesh position={[0, -0.065, 0]} material={metal("#AEB6C2")}><cylinderGeometry args={[0.045, 0.04, 0.07, 20]} /></mesh></group>;
@@ -1017,7 +1017,7 @@ const fadeGrey = (a: number) => clay("#A7A4AA", { rough: 0.95, opacity: Math.rou
 // ================================================================ spread: four lanes, nearly equal steps, a start by chance; then one line
 const LX = 2.95, laneX = (p: number) => (p - 0.53) * LX, laneZ = (r: number) => 0.93 - r * 0.62;
 const trackGeo = () => build("ss-track", () => {
-  const o: Part[] = [{ g: BX(16, 0.1, 2.76), c: "#C8644A", at: [0, -0.05, 0] }, { g: BX(16, 0.08, 9), c: "#86B567", at: [0, -0.07, 2.4] }, { g: BX(16, 0.1, 1.2), c: "#97C276", at: [0, -0.06, -1.9] }];
+  const o: Part[] = [{ g: BX(16, 0.1, 2.76), c: "#C8644A", at: [0, -0.05, 0] }, { g: BX(16, 0.08, 16.1), c: "#86B567", at: [0, -0.07, 5.95] }, { g: BX(16, 0.1, 1.2), c: "#97C276", at: [0, -0.06, -1.9] }];
   for (let i = 0; i < 5; i++) o.push({ g: BX(16, 0.006, 0.035), c: "#FFF6E8", at: [0, 0.003, 1.24 - i * 0.62] });
   o.push({ g: BX(0.05, 0.007, 2.5), c: "#FFF6E8", at: [laneX(0), 0.003, 0] });
   for (let r = 0; r < 4; r++) o.push({ g: BX(16, 0.34, 0.6), c: r % 2 ? "#D9CDB8" : "#C9BBA2", at: [0, 0.17 + r * 0.34, -2.75 - r * 0.6] });
@@ -1147,7 +1147,7 @@ const Three: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 1.4, 0]} area={2.6} floor={false} bg="#31566B" light={2.6} ambient={0.88} shade={0.74} keyDir={[-2.2, 4.6, 6.2]}>
-        <mesh geometry={pleat("three", 12, 9, 5, 0.05)} position={[0, 3.6, -0.9]} material={clay("#31566B", { rough: 0.9 })} receiveShadow /><RBox at={[0, -0.2, 1.6]} size={[14, 0.1, 5]} r={0.02} mat={clay("#B98457", { rough: 0.6 })} />
+        <mesh geometry={pleat("three", 12, 9, 5, 0.05)} position={[0, 3.6, -0.9]} material={clay("#31566B", { rough: 0.9 })} receiveShadow /><RBox at={[0, -0.2, 6.55]} size={[14, 0.1, 14.9]} r={0.02} mat={clay("#B98457", { rough: 0.6 })} />
         <Juke at={[0, JY0, -0.85]} s={JS} second={1} f={{ look: best > 0.3 ? [0.1, -0.5] : [0.5 * Math.sin(t * 2.6), -0.75 - 0.12 * lookR], lid: best > 0.3 ? 0 : 0.12, brow: best > 0.3 ? 0.9 : 0.1, worry: best > 0.3 ? 0 : -0.4, smile: best > 0.3 ? 1 : 0, open: best > 0.3 ? 0.45 : 0 }} stir={ramp(t, T.newM, 0.3) * (1 - ramp(t, T.several + 1.4, 0.5))} spin={t * 1.2} arms={[[-1.94 / JS, (OY(0) + 0.5 - JY0) / JS + 0.03 * Math.sin(t * 3), 0.7], hand]} hand={["open", "point"]} aim={[[0.5, -0.6, 0.6], [-1, -0.04, 0.12]]} />
         {ORDERS.map((o, r) => { const me = r === BEST, hot = scan === r || (me && best > 0.2), d = me ? 0 : dim; return (
           <group key={r} position={[0, OY(r), -0.45 * d]}>

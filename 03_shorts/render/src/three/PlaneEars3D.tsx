@@ -480,4 +480,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.drumIn, name: "thud" }, { t: T.hard, name: "thud" }, { t: T.soon, name: "ding" }, { t: T.noForce, name: "thud" }, { t: T.bottle - 0.1, name: "pop" }, { t: T.weight, name: "chime" },
   ];
 };
-export const PLANE_EARS: StudioDef = { id: "PlaneEars3D", short: "plane_ears", raw: RAW, Scene, cues, ownTitle: ["hook", "pocket", "cabin", "climb", "descent", "early", "fix", "takeaway"] };
+export const PLANE_EARS: StudioDef = { id: "PlaneEars3D", short: "plane_ears", page: ["#EDF5FB", "#B8D3EA"], raw: RAW, Scene, cues, ownTitle: ["hook", "pocket", "cabin", "climb", "descent", "early", "fix", "takeaway"] };

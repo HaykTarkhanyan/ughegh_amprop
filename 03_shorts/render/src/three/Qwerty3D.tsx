@@ -232,7 +232,7 @@ const Snail: React.FC<{ at: V3; t: number; s?: number; spin?: number; right?: bo
 
 // ================================================================ rooms
 const roomGeo = (wall: string, low: string, rail: string) => build(`qw-room${wall}${low}`, () => {
-  const o: Part[] = [{ g: BX(10, 5.6, 0.1), c: wall, at: [0, 2.8, -1.7] }, { g: BX(10, 1.0, 0.06), c: low, at: [0, 0.5, -1.62] }, { g: BX(10, 0.07, 0.1, 0.02), c: rail, at: [0, 1.03, -1.6] }, { g: BX(10, 0.1, 6), c: "#D9B98F", at: [0, -0.05, 1.2] }];
+  const o: Part[] = [{ g: BX(10, 5.6, 0.1), c: wall, at: [0, 2.8, -1.7] }, { g: BX(10, 1.0, 0.06), c: low, at: [0, 0.5, -1.62] }, { g: BX(10, 0.07, 0.1, 0.02), c: rail, at: [0, 1.03, -1.6] }, { g: BX(10, 0.1, 15.8), c: "#D9B98F", at: [0, -0.05, 6.1] }];
   for (let i = 0; i < 21; i++) o.push({ g: BX(0.36, 0.72, 0.02), c: rail, at: [-4.4 + 0.44 * i, 0.5, -1.592] }, { g: BX(0.3, 0.66, 0.02), c: low, at: [-4.4 + 0.44 * i, 0.5, -1.585] });
   for (let i = 0; i < 8; i++) o.push({ g: BX(10, 0.004, 0.012), c: "#C5A277", at: [0, 0.001, -1.4 + 0.5 * i] });
   return o;
@@ -316,7 +316,7 @@ const Loft: React.FC<LoftP> = ({ tools = true, day = 1, win = -1.45, print = 1.0
   );
 };
 // every shot gets light from the window's side and darker corners, under the labels
-export const Grade: React.FC<{ night?: number; from?: number }> = ({ night = 0, from = 18 }) => <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 1300, background: `radial-gradient(75% 52% at ${from}% 20%, rgba(255,240,196,${(0.36 * (1 - night)).toFixed(3)}) 0%, rgba(255,240,196,0) 70%), radial-gradient(78% 58% at 50% 52%, rgba(44,26,66,0) 52%, rgba(44,26,66,${lerp(0.26, 0.42, night).toFixed(3)}) 100%)` }} />;
+export const Grade: React.FC<{ night?: number; from?: number }> = ({ night = 0, from = 18 }) => <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 1920, background: `radial-gradient(75% 52% at ${from}% 20%, rgba(255,240,196,${(0.36 * (1 - night)).toFixed(3)}) 0%, rgba(255,240,196,0) 70%), radial-gradient(78% 58% at 50% 52%, rgba(44,26,66,0) 52%, rgba(44,26,66,${lerp(0.26, 0.42, night).toFixed(3)}) 100%)` }} />;
 const Set: React.FC<StudioProps & { night?: number; from?: number }> = ({ night = 0, from, children, ...p }) => <><Studio {...p}>{children}</Studio><Grade night={night} from={from} /></>;
 const Shop: React.FC<StudioProps & { night?: number; from?: number }> = ({ children, night = 0, ...p }) => <Set at={[0, 1, 0]} area={2.2} floor={false} bg={WALL.wall} light={lerp(2.5, 0.75, night)} ambient={lerp(0.8, 0.3, night)} shade={0.78} keyColor={night > 0.5 ? "#A9B8FF" : "#FFF0D8"} keyDir={[-2.8, 5.6, 5.2]} night={night} {...p}>{children}</Set>;
 // books, floor to ceiling
@@ -324,7 +324,7 @@ export const booksGeo = (tone: string[]) => build(`qw-books${tone[0]}`, () => {
   const o: Part[] = [{ g: BX(7, 3.4, 0.05), c: "#6B4529", at: [0, 1.7, -1.62] }];
   for (let r = 0; r < 7; r++) { const y = 0.1 + r * 0.46; o.push({ g: BX(7, 0.05, 0.34, 0.01), c: "#8A5A3A", at: [0, y, -1.45] }); let x = -2.6; for (let i = 0; x < 2.6; i++) { const w = 0.055 + 0.05 * random(`qb${r}${i}`), h = 0.26 + 0.12 * random(`qh${r}${i}`), tilt = random(`qt${r}${i}`) > 0.9 ? 0.16 : 0; if (random(`qg${r}${i}`) > 0.09) o.push({ g: BX(Math.round(w * 100) / 100, Math.round(h * 50) / 50, 0.22, 0.008), c: tone[Math.floor(random(`qc${r}${i}`) * tone.length)], at: [x + w / 2, y + 0.025 + h / 2, -1.44], rot: [0, 0, tilt] }); x += w + 0.008 + (tilt ? 0.06 : 0); } }
   for (const x of [-2.1, -0.7, 0.7, 2.1]) o.push({ g: BX(0.07, 3.4, 0.36, 0.01), c: "#8A5A3A", at: [x, 1.7, -1.45] });
-  o.push({ g: BX(10, 0.1, 6), c: "#B98A5E", at: [0, -0.05, 1.2] }, { g: BX(3.4, 0.012, 2.2, 0.004), c: "#A2434F", at: [0, 0.006, 0.4] }, { g: BX(3.1, 0.014, 1.9, 0.004), c: "#C26A6A", at: [0, 0.008, 0.4] }, { g: BX(2.9, 0.016, 1.7, 0.004), c: "#A2434F", at: [0, 0.009, 0.4] });
+  o.push({ g: BX(10, 0.1, 15.8), c: "#B98A5E", at: [0, -0.05, 6.1] }, { g: BX(3.4, 0.012, 2.2, 0.004), c: "#A2434F", at: [0, 0.006, 0.4] }, { g: BX(3.1, 0.014, 1.9, 0.004), c: "#C26A6A", at: [0, 0.008, 0.4] }, { g: BX(2.9, 0.016, 1.7, 0.004), c: "#A2434F", at: [0, 0.009, 0.4] });
   return o;
 });
 export const pileGeo = (n: number) => build(`qw-pile${n}`, () => Array.from({ length: n }, (_, i): Part => ({ g: BX(0.3 - 0.02 * (i % 3), 0.05, 0.22, 0.008), c: ["#3E7C8A", "#D9A93F", "#7B3342", "#4E5F4A", "#7E6BA6"][i % 5], at: [0.012 * ((i * 7) % 5) - 0.02, 0.028 + 0.052 * i, 0], rot: [0, 0.3 * Math.sin(i * 2.3), 0] })));
@@ -632,7 +632,7 @@ const SameDots: React.FC<ShotP> = ({ t, T }) => {
 
 // ================================================================ remington: a factory belt
 const facGeo = () => build("qw-factory", () => {
-  const o: Part[] = [{ g: BX(12, 6, 0.1), c: "#7C93A8", at: [0, 3, -1.9] }, { g: BX(12, 0.1, 6), c: "#B9A48C", at: [0, -0.05, 1.0] }];
+  const o: Part[] = [{ g: BX(12, 6, 0.1), c: "#7C93A8", at: [0, 3, -1.9] }, { g: BX(12, 0.1, 16), c: "#B9A48C", at: [0, -0.05, 6] }];
   for (let r = 0; r < 24; r++) for (let i = 0; i < 9; i++) if (random(`fb${r}${i}`) > 0.55) o.push({ g: BX(0.42, 0.18, 0.02), c: random(`fc${r}${i}`) > 0.5 ? "#6F879D" : "#8AA0B3", at: [-2.3 + i * 0.55 + (r % 2) * 0.27, 0.1 + r * 0.22, -1.845] });
   for (const x of [-1.5, 0, 1.5]) { o.push({ g: BX(0.96, 1.1, 0.06), c: "#E9EEF1", at: [x, 1.95, -1.83] }, { g: ARCH(0.48, 0.06), c: "#E9EEF1", at: [x, 2.5, -1.83] }, { g: BX(0.82, 1.06, 0.06), c: "#CFE9F5", at: [x, 1.96, -1.82] }, { g: ARCH(0.41, 0.06), c: "#CFE9F5", at: [x, 2.5, -1.82] });
     for (const d of [-0.2, 0.2]) o.push({ g: BX(0.03, 1.4, 0.05), c: "#E9EEF1", at: [x + d, 2.1, -1.8] }); for (const y of [1.7, 2.1, 2.5]) o.push({ g: BX(0.84, 0.03, 0.05), c: "#E9EEF1", at: [x, y, -1.8] }); }
@@ -866,7 +866,7 @@ const Office: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Set view={cam} at={[0, 1, -0.9]} area={3.6} floor={false} bg="#D3DEE8" light={2.5} ambient={0.88} shade={0.7} keyDir={[-2.6, 6, 5]}>
-        <RBox at={[0, -0.05, -1]} size={[14, 0.1, 9]} mat={clay("#C5D0DB", { rough: 0.9 })} /><RBox at={[0, 2.5, -4.2]} size={[14, 6, 0.1]} mat={clay("#D3DEE8", { rough: 0.95 })} /><Built g={townGeo()} />{[-1.9, 0, 1.9].map((x) => [0.4, -1.2, -2.7].map((z) => <group key={`${x}${z}`} position={[x * (0.55 - 0.12 * z), 3.0, z]}><Seg a={[0, 0.1, 0]} b={[0, 1.5, 0]} r={0.008} mat={clay("#5A5472")} shadow={false} /><mesh material={clay("#F2A541", { rough: 0.4, coat: 0.4, side: THREE.DoubleSide })}><cylinderGeometry args={[0.05, 0.2, 0.16, 32, 1, true]} /></mesh><Ball at={[0, -0.05, 0]} r={0.055} mat={clay("#FFF6DC", { emissive: "#FFE2A0", glow: 1.3 })} shadow={false} /></group>))}<Beam at={[-3.2, 3.4, -2.2]} w={1.3} dx={1.9} len={3.4} k={0.22} />
+        <RBox at={[0, -0.05, 4.25]} size={[14, 0.1, 19.5]} mat={clay("#C5D0DB", { rough: 0.9 })} /><RBox at={[0, 2.5, -4.2]} size={[14, 6, 0.1]} mat={clay("#D3DEE8", { rough: 0.95 })} /><Built g={townGeo()} />{[-1.9, 0, 1.9].map((x) => [0.4, -1.2, -2.7].map((z) => <group key={`${x}${z}`} position={[x * (0.55 - 0.12 * z), 3.0, z]}><Seg a={[0, 0.1, 0]} b={[0, 1.5, 0]} r={0.008} mat={clay("#5A5472")} shadow={false} /><mesh material={clay("#F2A541", { rough: 0.4, coat: 0.4, side: THREE.DoubleSide })}><cylinderGeometry args={[0.05, 0.2, 0.16, 32, 1, true]} /></mesh><Ball at={[0, -0.05, 0]} r={0.055} mat={clay("#FFF6DC", { emissive: "#FFE2A0", glow: 1.3 })} shadow={false} /></group>))}<Beam at={[-3.2, 3.4, -2.2]} w={1.3} dx={1.9} len={3.4} k={0.22} />
         <Folk people={BACK.map(([x, z], i) => ({ x, z: z - 0.34, id: i + 3, yaw: Math.atan2(-x, 2.4 - z * 0.2) * 0.9 * stare }))} hop={(i) => 0.012 * Math.sin(t * 11 + i * 2)} />
         {BACK.map(([x, z], i) => <group key={i} position={[x, 0, z]}><Built g={deskGeo("#C2CEDC")} /><Built g={slabGeo(YEL)} at={[0, 0.98, 0.0]} rot={[0.12, 0, 0]} /><Sign at={[0, 0.68, 0.24]} flip={0} s={pulse(i)} /></group>)}
         {CREW.map((c, i) => <group key={i} position={[c.x, 0, 0]}><Built g={deskGeo("#C2CEDC")} /><Built g={slabGeo(YEL)} at={[0, 0.98, 0.04]} rot={[0.12, 0, 0]} /><Sign at={[0, 0.68, 0.24]} flip={0} s={pulse(i + 2)} /><People at={[0, 0, -0.42]} look={c.look} pose={mate(i as 0 | 1)} eyes={{ yaw: (i ? -0.35 : 0.35) * stare, pitch: -0.15 }} hands={[flat(0), flat(1)]} /></group>)}

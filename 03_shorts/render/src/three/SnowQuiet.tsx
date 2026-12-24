@@ -412,7 +412,7 @@ const Munich: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 1, 0]} area={3.6} floor={false} fog={[7, 16]} light={2.0} ambient={0.9} bg="#E3DDF0">
-        <RBox at={[0, -0.05, 0.6]} size={[14, 0.1, 8]} r={0.02} mat={clay("#CDB7A6", { rough: 0.7 })} />
+        <RBox at={[0, -0.05, 5.3]} size={[14, 0.1, 17.4]} r={0.02} mat={clay("#CDB7A6", { rough: 0.7 })} />
         <RBox at={[0, 3.4, -1.75]} size={[14, 7.2, 0.1]} r={0.02} mat={clay("#DDD5EC", { rough: 0.95 })} />
         <RBox at={[0, 0.12, -1.68]} size={[14, 0.24, 0.06]} r={0.02} mat={clay("#F7F3FB", { rough: 0.8 })} />
         {/* the booth: a box lined with foam, open to us */}

@@ -386,7 +386,7 @@ const Walk1: React.FC<ShotP> = ({ t, T }) => {
 
 // the airport's director at a model of the airport: no rocket for the cases, he pulls the corridor out like an accordion
 const officeGeo = () => build("wt-office", () => {
-  const o: Part[] = [{ g: BX(12, 4.6, 0.2), c: "#F2CE93", at: [0, 2.3, -2.1] }, { g: BX(12, 0.9, 0.24), c: "#C98F56", at: [0, 0.45, -2.08] }, { g: BX(12, 0.07, 0.3, 0.02), c: "#A86F45", at: [0, 0.92, -2.06] }, { g: BX(12, 0.1, 9), c: "#A9764B", at: [0, -0.05, 1.5] }];
+  const o: Part[] = [{ g: BX(12, 4.6, 0.2), c: "#F2CE93", at: [0, 2.3, -2.1] }, { g: BX(12, 0.9, 0.24), c: "#C98F56", at: [0, 0.45, -2.08] }, { g: BX(12, 0.07, 0.3, 0.02), c: "#A86F45", at: [0, 0.92, -2.06] }, { g: BX(12, 0.1, 17), c: "#A9764B", at: [0, -0.05, 5.5] }];
   for (let i = -7; i < 8; i++) o.push({ g: BX(0.76, 0.02, 9), c: i % 2 ? "#B9845A" : "#B07B51", at: [i * 0.78, 0.0, 1.5] });
   o.push({ g: BX(1.7, 1.3, 0.1, 0.02), c: "#FFFFFF", at: [-1.75, 1.95, -1.98] }, { g: BX(1.5, 1.1, 0.12), c: "#BFE3F6", at: [-1.75, 1.95, -1.97] }, { g: BX(0.06, 1.1, 0.14), c: "#FFFFFF", at: [-1.75, 1.95, -1.96] }, { g: BX(1.5, 0.3, 0.13), c: "#A9C58B", at: [-1.75, 1.56, -1.968] });
   o.push({ g: BX(1.9, 1.25, 0.05, 0.02), c: "#2F62A8", at: [1.35, 1.98, -1.97] }); // a blueprint
@@ -424,7 +424,7 @@ const Office: React.FC<ShotP> = ({ t, T }) => {
 };
 // the long corridor: company, windows, something to see
 const corrGeo = () => build("wt-corr", () => {
-  const o: Part[] = [{ g: BX(36, 0.85, 0.2), c: "#F08F6A", at: [0, 0.42, -1.3] }, { g: BX(36, 0.08, 0.32, 0.02), c: "#FFFFFF", at: [0, 0.88, -1.27] }, { g: BX(36, 1.6, 0.2), c: "#FCE3CF", at: [0, 3.75, -1.3] }, { g: BX(36, 0.12, 0.3, 0.02), c: "#FFFFFF", at: [0, 2.94, -1.27] }, { g: BX(36, 0.05, 7), c: "#8FA9C6", at: [0, -0.03, 1.6] }, { g: BX(36, 0.012, 0.5), c: GO, at: [0, 0.0, -0.02] }];
+  const o: Part[] = [{ g: BX(36, 0.85, 0.2), c: "#F08F6A", at: [0, 0.42, -1.3] }, { g: BX(36, 0.08, 0.32, 0.02), c: "#FFFFFF", at: [0, 0.88, -1.27] }, { g: BX(36, 1.6, 0.2), c: "#FCE3CF", at: [0, 3.75, -1.3] }, { g: BX(36, 0.12, 0.3, 0.02), c: "#FFFFFF", at: [0, 2.94, -1.27] }, { g: BX(36, 0.05, 15.9), c: "#8FA9C6", at: [0, -0.03, 6.05] }, { g: BX(36, 0.012, 0.5), c: GO, at: [0, 0.0, -0.02] }];
   for (let i = -9; i <= 9; i++) { o.push({ g: BX(0.1, 2.1, 0.16, 0.02), c: "#FFFFFF", at: [i * 2, 1.9, -1.3] }, { g: BX(0.3, 0.014, 0.08), c: "#FFFFFF", at: [i * 2 + 0.2, 0.004, -0.02], rot: [0, 0.6, 0] }, { g: BX(0.3, 0.014, 0.08), c: "#FFFFFF", at: [i * 2 + 0.2, 0.004, -0.15], rot: [0, -0.6, 0] }); if (i % 2 === 0) o.push(...([{ g: BX(0.9, 0.08, 0.36, 0.02), c: "#5F86B5", at: [i * 2 + 1, 0.42, -0.98] }, { g: BX(0.06, 0.4, 0.3), c: "#4A6D99", at: [i * 2 + 0.68, 0.2, -0.98] }, { g: BX(0.06, 0.4, 0.3), c: "#4A6D99", at: [i * 2 + 1.32, 0.2, -0.98] }] as Part[])); }
   return o;
 });
@@ -523,7 +523,7 @@ const Archive: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} floor={false} bg="#6E5646" at={[0, 1.1, lerp(-0.6, -2.8, inn)]} area={2.8} ambient={0.8} light={2.5} keyDir={[2.4, 5.5, 5.5]}>
-        <RBox at={[0, -0.05, 0]} size={[9, 0.1, 9]} r={0.02} mat={clay("#9C6F4E")} /><RBox at={[0, 3.35, -1.62]} size={[9, 1.4, 0.3]} r={0.02} mat={clay("#A88468")} />
+        <RBox at={[0, -0.05, 4.75]} size={[9, 0.1, 18.5]} r={0.02} mat={clay("#9C6F4E")} /><RBox at={[0, 3.35, -1.62]} size={[9, 1.4, 0.3]} r={0.02} mat={clay("#A88468")} />
         <Built g={shelfWall("dustL", 2.6, 2.65, DUST, -2.42)} at={[0, 0, -1.6]} /><Built g={shelfWall("dustR", 2.6, 2.65, DUST, 2.42, "#8C6B52", "#A9805F", "b")} at={[0, 0, -1.6]} />
         <group position={[2.62 * open, 1.5, -1.34]}><Built g={boardGeo()} />{Array.from({ length: 6 }, (_, i) => q(i) > 0.02 && t < T.still + 1.4 ? <group key={i} position={[-0.86 + (i % 3) * 0.52, i < 3 ? 0.42 : -0.32, 0.1]} scale={Math.min(1.1, q(i))}><Words h={0.36} color="#D7263D">?</Words></group> : null)}
           <group position={[0.84, 0.02, 0.09]}><Page n="?" month="" s={0.62 * (0.94 + 0.06 * Math.min(1, pop(t, T.when - 0.1)))} rot={[0, 0, 0.03 * Math.sin(t * 12) * during(t, T.when - 0.1, T.when + 0.7)]} rings ink="#D7263D" /></group></group>
@@ -571,7 +571,7 @@ const Dough: React.FC<{ at: V3; r: number; yaw?: number; sag?: number; wide?: nu
   return <group position={at} rotation={[0, yaw, 0]} scale={r}><mesh geometry={g} material={painted(0.35, { coat: 0.4 })} castShadow receiveShadow frustumCulled={false} />{hand(hour, 0.42, 0.045, INK, 0.1)}{hand(min, 0.7, 0.034, "#D7263D", 0.125)}<Ball at={dough(0, 0, 0.13, sag, wide)} r={0.065} mat={clay("#D7263D")} shadow={false} /></group>;
 };
 const roomGeo = () => build("wt-room", () => {
-  const o: Part[] = [{ g: BX(12, 4.6, 0.2), c: "#B8B0DE", at: [0, 2.3, -1.3] }, { g: BX(12, 1.05, 0.24), c: "#8C82BE", at: [0, 0.52, -1.28] }, { g: BX(12, 0.07, 0.3, 0.02), c: "#F3EFFB", at: [0, 1.07, -1.26] }, { g: BX(12, 0.1, 8), c: "#B07B51", at: [0, -0.06, 1.8] }];
+  const o: Part[] = [{ g: BX(12, 4.6, 0.2), c: "#B8B0DE", at: [0, 2.3, -1.3] }, { g: BX(12, 1.05, 0.24), c: "#8C82BE", at: [0, 0.52, -1.28] }, { g: BX(12, 0.07, 0.3, 0.02), c: "#F3EFFB", at: [0, 1.07, -1.26] }, { g: BX(12, 0.1, 16.2), c: "#B07B51", at: [0, -0.06, 5.9] }];
   for (let i = -7; i < 8; i++) o.push({ g: BX(0.76, 0.02, 8), c: i % 2 ? "#C48F62" : "#BB8658", at: [i * 0.78, 0.0, 1.8] });
   o.push({ g: BX(1.34, 1.34, 0.08, 0.02), c: "#FFFFFF", at: [-1.95, 1.95, -1.18] }, { g: BX(1.18, 1.18, 0.09), c: "#BFE3F6", at: [-1.95, 1.95, -1.175] }, { g: BX(1.18, 0.34, 0.1), c: "#A9C58B", at: [-1.95, 1.53, -1.174] }, { g: BX(0.06, 1.18, 0.11), c: "#FFFFFF", at: [-1.95, 1.95, -1.17] }, { g: BX(1.5, 0.07, 0.2, 0.02), c: "#FFFFFF", at: [-1.95, 1.27, -1.12] });
   return o;
@@ -615,7 +615,7 @@ const Sagging: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 const labGeo = () => build("wt-lab", () => {
-  const o: Part[] = [{ g: BX(12, 4.6, 0.2), c: "#A9D3D2", at: [0, 2.3, -1.5] }, { g: BX(12, 0.1, 8), c: "#7E99A8", at: [0, -0.06, 1.6] }, { g: BX(12, 0.16, 0.26), c: "#7FB3B4", at: [0, 0.08, -1.46] }, { g: BX(2.6, 0.06, 0.34, 0.01), c: "#FFFFFF", at: [-0.9, 2.12, -1.25] }, { g: BX(2.3, 1.3, 0.06, 0.02), c: "#FFFFFF", at: [1.6, 1.75, -1.38] }, { g: BX(2.16, 1.16, 0.07), c: "#F4FAFA", at: [1.6, 1.75, -1.377] }];
+  const o: Part[] = [{ g: BX(12, 4.6, 0.2), c: "#A9D3D2", at: [0, 2.3, -1.5] }, { g: BX(12, 0.1, 16.4), c: "#7E99A8", at: [0, -0.06, 5.8] }, { g: BX(12, 0.16, 0.26), c: "#7FB3B4", at: [0, 0.08, -1.46] }, { g: BX(2.6, 0.06, 0.34, 0.01), c: "#FFFFFF", at: [-0.9, 2.12, -1.25] }, { g: BX(2.3, 1.3, 0.06, 0.02), c: "#FFFFFF", at: [1.6, 1.75, -1.38] }, { g: BX(2.16, 1.16, 0.07), c: "#F4FAFA", at: [1.6, 1.75, -1.377] }];
   for (let i = 0; i < 6; i++) { const x = -1.95 + i * 0.42, c = ["#F2C230", "#D8574A", "#8A6FC2", "#4F74B5", "#F28C38", "#2FA39A"][i], h = 0.22 + 0.1 * (i % 3); if (i % 2) o.push({ g: CY(0.1, h * 0.8, 24, 0.03), c, at: [x, 2.15 + h * 0.4, -1.25] }, { g: CY(0.03, 0.14, 16), c: "#E6F3F5", at: [x, 2.15 + h * 0.8 + 0.06, -1.25] }); else o.push({ g: CY(0.075, h, 24), c, at: [x, 2.15 + h / 2, -1.25] }, { g: CY(0.08, 0.03, 24), c: "#F4F7FA", at: [x, 2.165 + h, -1.25] }); }
   for (let i = 0; i < 5; i++) o.push({ g: SP(0.05), c: "#4F74B5", at: [0.85 + i * 0.36, 1.45 + 0.13 * i, -1.33], s: [1, 1, 0.3] }, { g: SP(0.05), c: "#EE4F8B", at: [0.85 + i * 0.36, 1.55 + 0.19 * i, -1.33], s: [1, 1, 0.3] });
   o.push({ g: BX(1.9, 0.02, 0.02), c: INK, at: [1.6, 1.3, -1.33] }, { g: BX(0.02, 0.9, 0.02), c: INK, at: [0.66, 1.75, -1.33] });
@@ -662,7 +662,7 @@ const sheepBody = (c: string) => build(`wt-sheep-${c}`, () => { const o: Part[] 
 const sheepHead = () => build("wt-sheepH", () => [{ g: SP(1), c: "#4A3E45", at: [0, 0, 0.06], s: [0.1, 0.105, 0.15], rot: [0.35, 0, 0] }, { g: SP(1), c: "#F4EEE2", at: [0, 0.1, -0.01], s: [0.11, 0.075, 0.09] }, ...[-1, 1].flatMap((s): Part[] => [{ g: SP(1), c: "#4A3E45", at: [s * 0.15, 0.03, -0.01], s: [0.08, 0.026, 0.04], rot: [0, 0, -s * 0.35] }, { g: SP(1), c: "#FFFFFF", at: [s * 0.052, 0.045, 0.145], s: [0.03, 0.034, 0.02] }, { g: SP(1), c: "#17141C", at: [s * 0.052, 0.043, 0.163], s: [0.014, 0.018, 0.01] }])]);
 const Sheep: React.FC<{ at: V3; yaw?: number; t: number; i: number; s?: number }> = ({ at, yaw = 0, t, i, s = 1 }) => <group position={[at[0], at[1] + 0.035 * Math.abs(Math.sin(t * 7 + i * 1.3)), at[2]]} rotation={[0.05 * Math.sin(t * 7 + i * 1.3), yaw, 0]} scale={s}><Built g={sheepBody(i % 4 === 2 ? "#CDB79B" : "#F2EADB")} mat={painted(0.95)} /><group position={[0, 0.72, 0.36]} rotation={[0.08 * Math.sin(t * 5 + i), 0.5 * Math.sin(t * 1.7 + i * 2.1), 0]}><Built g={sheepHead()} mat={painted(0.8)} /></group></group>;
 const truckGeo = () => build("wt-truck", () => [{ g: BX(2.5, 1.75, 1.36, 0.05), c: "#4F74B5", at: [-0.6, 1.36, 0] }, ...Array.from({ length: 6 }, (_, i): Part => ({ g: BX(0.05, 1.6, 1.4), c: "#45679F", at: [-1.6 + i * 0.4, 1.36, 0] })), { g: BX(0.9, 1.3, 1.26, 0.12), c: "#E8743B", at: [1.2, 1.05, 0] }, { g: BX(0.5, 0.42, 1.3, 0.06), c: "#3C4E63", at: [1.35, 1.35, 0] }, { g: BX(3.6, 0.16, 1.2), c: "#3B4452", at: [-0.1, 0.42, 0] }, ...[-1.4, -0.6, 1.2].flatMap((x) => [-0.6, 0.6].map((z): Part => ({ g: CY(0.34, 0.22, 26), c: "#2F2C36", at: [x, 0.34, z], rot: [Math.PI / 2, 0, 0] }))), ...[-1.4, -0.6, 1.2].flatMap((x) => [-0.6, 0.6].flatMap((z): Part[] => [{ g: CY(0.19, 0.24, 20), c: "#E3E9F0", at: [x, 0.34, z], rot: [Math.PI / 2, 0, 0] }, { g: CY(0.07, 0.26, 14), c: "#8C93AB", at: [x, 0.34, z], rot: [Math.PI / 2, 0, 0] }]))]);
-const fieldGeo = () => build("wt-field", () => { const o: Part[] = [{ g: BX(60, 0.1, 40), c: "#9CC06C", at: [0, -0.09, -10] }, { g: BX(60, 0.06, 3.0), c: "#77737F", at: [0, -0.03, 0] }]; for (let i = -10; i < 11; i++) o.push({ g: BX(1.3, 0.012, 0.1), c: "#F5EFE6", at: [i * 2.7, 0.004, 1.0] }); for (const [x, z, a, b] of [[-14, -20, 10, 2.4], [3, -25, 13, 1.7], [18, -19, 9, 2.4]]) o.push({ g: SP(1), c: x > 0 ? "#8DB55E" : "#A9C97A", at: [x, -0.4, z], s: [a, b, 5] }); return o; });
+const fieldGeo = () => build("wt-field", () => { const o: Part[] = [{ g: BX(60, 0.1, 44), c: "#9CC06C", at: [0, -0.09, -8] }, { g: BX(60, 0.06, 3.0), c: "#77737F", at: [0, -0.03, 0] }]; for (let i = -10; i < 11; i++) o.push({ g: BX(1.3, 0.012, 0.1), c: "#F5EFE6", at: [i * 2.7, 0.004, 1.0] }); for (const [x, z, a, b] of [[-14, -20, 10, 2.4], [3, -25, 13, 1.7], [18, -19, 9, 2.4]]) o.push({ g: SP(1), c: x > 0 ? "#8DB55E" : "#A9C97A", at: [x, -0.4, z], s: [a, b, 5] }); return o; });
 const Flock: React.FC<ShotP> = ({ t, T }) => {
   const see2 = t > T.exp - 0.2, z = smooth((t - T.exp - 0.1) / 0.35);
   const cam = see2 ? shotAt(t, [{ at: 0, c: [3.0, 1.0, 0.2], h: 2.95, yaw: -0.3, pitch: 0.16 }, { at: T.exp - 0.2, dur: 1.7, c: [3.15, 0.95, 0.3], h: 2.7, yaw: -0.08, pitch: 0.15 }]) : shotAt(t, [{ at: 0, c: [-1.0, 1.05, 0.4], h: 2.9, yaw: 0.36, pitch: 0.1 }, { at: T.rul.start, c: [-1.0, 1.05, 0.4], h: 2.9 }, { at: T.unexp - 0.1, dur: 2.0, c: [-0.8, 1.05, 0.4], h: 2.55, yaw: 0.12 }]);
@@ -683,7 +683,7 @@ const Flock: React.FC<ShotP> = ({ t, T }) => {
 };
 // the shop: a queue, a till, and one who only needs a minute
 const shopGeo = () => build("wt-shop", () => {
-  const o: Part[] = [{ g: BX(12, 4.4, 0.2), c: "#F6D9A8", at: [0, 2.2, -1.75] }, { g: BX(12, 0.1, 8), c: "#7E93A6", at: [0, -0.06, 1.6] }, { g: BX(12, 0.5, 0.3), c: "#D8574A", at: [0, 2.95, -1.6] }];
+  const o: Part[] = [{ g: BX(12, 4.4, 0.2), c: "#F6D9A8", at: [0, 2.2, -1.75] }, { g: BX(12, 0.1, 16.4), c: "#7E93A6", at: [0, -0.06, 5.8] }, { g: BX(12, 0.5, 0.3), c: "#D8574A", at: [0, 2.95, -1.6] }];
   for (let i = -9; i < 10; i++) for (let j = 0; j < 8; j++) o.push({ g: BX(0.62, 0.02, 0.62), c: (i + j) % 2 ? "#8EA3B5" : "#97ACBD", at: [i * 0.63, 0, -1.4 + j * 0.63] });
   for (let r = 0; r < 5; r++) { const y = 0.12 + r * 0.52; o.push({ g: BX(8.4, 0.05, 0.42, 0.01), c: "#FFFFFF", at: [-0.6, y, -1.42] }); let x = -4.7; for (let i = 0; x < 3.4; i++) { const w = 0.1 + 0.12 * random(`gw${r}${i}`), h = 0.18 + 0.2 * random(`gh${r}${i}`), c = BRIGHT[Math.floor(random(`gc${r}${i}`) * 7)], k = Math.floor(random(`gk${r}${i}`) * 3); if (k === 0) o.push({ g: BX(Math.round(w * 50) / 50, Math.round(h * 50) / 50, 0.24, 0.01), c, at: [x + w / 2, y + 0.03 + h / 2, -1.4] }); else if (k === 1) o.push({ g: CY(0.055, 0.2, 14), c, at: [x + w / 2, y + 0.13, -1.38] }, { g: CY(0.022, 0.1, 10), c: "#F4F7FA", at: [x + w / 2, y + 0.28, -1.38] }); else o.push({ g: CY(0.075, 0.17, 16), c, at: [x + w / 2, y + 0.11, -1.38] }, { g: CY(0.077, 0.05, 16), c: "#FFFFFF", at: [x + w / 2, y + 0.11, -1.38] }); x += w + 0.035; } }
   o.push({ g: BX(1.5, 0.86, 0.72, 0.03), c: "#2FA39A", at: [1.75, 0.43, 0.25] }, { g: BX(1.6, 0.06, 0.82, 0.02), c: "#F4F7FA", at: [1.75, 0.89, 0.25] }, { g: BX(0.95, 0.03, 0.42), c: "#3B4460", at: [1.5, 0.92, 0.25] }, { g: BX(0.3, 0.26, 0.24, 0.03), c: "#3B4452", at: [2.3, 1.06, 0.2] }, { g: BX(0.24, 0.15, 0.02), c: "#BFE3F6", at: [2.2, 1.24, 0.22], rot: [0, -0.9, 0] });
@@ -921,7 +921,7 @@ const Maze: React.FC<ShotP> = ({ t, T }) => {
 };
 // inside: a glowing cave, a dragon, buttons to hit
 const caveGeo = () => build("wt-cave", () => {
-  const o: Part[] = [{ g: BX(14, 0.1, 9), c: "#4A3F78", at: [0, -0.05, 0] }, { g: BX(14, 5, 0.3), c: "#54488C", at: [0, 2.5, -2.4] }];
+  const o: Part[] = [{ g: BX(14, 0.1, 18.5), c: "#4A3F78", at: [0, -0.05, 4.75] }, { g: BX(14, 5, 0.3), c: "#54488C", at: [0, 2.5, -2.4] }];
   for (let i = 0; i < 34; i++) { const x = -6 + (i % 17) * 0.75, y = i < 17 ? 0.35 : 3.6 + 0.35 * random(`cv${i}`); o.push({ g: SP(1), c: ["#5F529C", "#6A5CAA", "#4E4384"][i % 3], at: [x, y, -2.1 + 0.2 * random(`cw${i}`)], s: [0.62, 0.45 + 0.4 * random(`cu${i}`), 0.45] }); }
   for (let i = 0; i < 9; i++) o.push({ g: CY(0.02, 0.5 + 0.5 * random(`st${i}`), 14, 0.17), c: "#6A5CAA", at: [-4 + i * 1.0, 3.35, -1.7] });
   for (let i = 0; i < 9; i++) o.push({ g: BX(1.4, 0.02, 0.62), c: i % 2 ? "#7B6CBC" : "#8474C6", at: [-5.6 + i * 1.42, 0.005, 0.1] });

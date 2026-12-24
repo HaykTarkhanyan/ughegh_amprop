@@ -31,7 +31,7 @@ export const PortraitCaptions: React.FC<{ pages: Page[]; end: number; hi?: strin
 // and a small spring zoom, outlined text, words still to come dimmed), "marker" (a highlighter swipe under it) or
 // "classic" (colour only). Spacing is margin only and highlights are drawn behind the word without changing its box,
 // so the drawn lines are the lines build_timeline.py measured. The highlight stays on a word until the next one starts.
-export const CaptionsV2: React.FC<{ pages: Page[]; end: number; look: Look; top?: number }> = ({ pages, end, look, top = 1210 }) => {
+export const CaptionsV2: React.FC<{ pages: Page[]; end: number; look: Look; top?: number; plate?: string }> = ({ pages, end, look, top = 1210, plate }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -46,6 +46,7 @@ export const CaptionsV2: React.FC<{ pages: Page[]; end: number; look: Look; top?
   });
   return (
     <div style={{ position: "absolute", left: 160, width: 760, top, textAlign: "center", opacity: appear, transform: `translateY(${(1 - appear) * 16}px)` }}>
+      {plate ? <div style={{ position: "absolute", inset: "-14px 0 -18px", borderRadius: 34, background: plate, zIndex: -2 }} /> : null}
       {page.words.map((w, k) => {
         const on = k === cur;
         const kIn = on ? Math.min(1, Math.max(0, (t - w.start + 0.02) / 0.1)) : 0;
@@ -62,9 +63,9 @@ export const CaptionsV2: React.FC<{ pages: Page[]; end: number; look: Look; top?
           behind = <span style={{ position: "absolute", left: -10, top: "50%", height: "42%", width: `calc((100% + 20px) * ${kIn})`, borderRadius: 10, background: cs.hi, zIndex: -1, transform: "rotate(-1.5deg)" }} />;
         } else if (cs.style === "pop") {
           style.color = on ? cs.hi : cs.ink;
-          style.WebkitTextStroke = `8px ${cs.stroke ?? "#000"}`;
+          style.WebkitTextStroke = `${cs.strokeW ?? 8}px ${cs.stroke ?? "#000"}`;
           style.paintOrder = "stroke fill";
-          style.transform = `scale(${on ? 1 + 0.07 * Math.min(1.2, pop(t, w.start - 0.02, 16, 0.45)) : 1})`;
+          style.transform = `scale(${on ? 1 + (cs.grow ?? 0.07) * Math.min(1.2, pop(t, w.start - 0.02, 16, 0.45)) : 1})`;
         } else {
           style.color = on ? cs.hi : cs.ink;
         }

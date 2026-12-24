@@ -18,9 +18,10 @@ Everything is a pure function of the time `t` (seconds, `useT()`): no state, no 
 
 ## The frame (1080 x 1920)
 
-- Title y 168-340 (`Title`, only hook and closing), or one `Tag` at `x={540} y={236}` in the other beats. Picture x 140-940, y 340-1110. The source card
-  sits at y 1150, captions start at y 1270: nothing of yours below y 1110.
-- `shotAt(t, [{ at, dur?, c, h, yaw?, pitch?, fov? }, ...])`: the point `c` lands in the middle of the picture (y 740), `h` metres fill 800 px. A key
+- **The picture fills the whole height (DECISIONS #87).** Title y 168-340 (`Title`, only hook and closing), or one `Tag` at `x={540} y={236}` in the other beats. What matters stays in x 80-1000, y 340-1230. The source card sits at y 1270,
+  the captions stand on the picture from y 1320 to 1510. Below that only surroundings: floor, ground, sky, table. Nothing to read there, but nothing empty either: floors reach to z 9 or so, tables have a cloth or legs, and the look of
+  every shot is checked down to y 1920.
+- `shotAt(t, [{ at, dur?, c, h, yaw?, pitch?, fov? }, ...])`: the point `c` lands in the middle of the picture (y 800), `h` metres fill 920 px. A key
   with `dur` moves there, without it cuts. Let the camera drift slowly in every shot; a move that shows something is better than a cut.
 - `Tag` is a label with a fixed pixel size, pinned to a 3D point (`p`, `view`, `dx`, `dy`) or to the screen (`x`, `y`). Check it in the widest and the
   tightest view: it must not cover a face, another tag or the thing it names. Sizes 40-60; under 30 nobody reads it on a phone.

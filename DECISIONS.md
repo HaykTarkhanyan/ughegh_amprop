@@ -2,6 +2,18 @@
 
 Newest at the top.
 
+## 87. 3D Shorts fill the whole height; the captions stand on the picture
+
+- **Date / status:** 2026-12-25, active; changes #73 for the 3D studio Shorts (the Manim Shorts keep it)
+- **Decision:** No cream area under the picture any more. The picture's centre is at y 800 (was 740) and everything is 1.15 times larger; the captions are white with a dark outline, the spoken word yellow, from y 1320 (was 1270),
+  the source card right above them at y 1244. It is the default of `render/src/three/StudioShort.tsx` (`FULL`); `classic: true` in a `StudioDef` keeps the old layout (two_cubes, published before). Every 3D Short without a full render gets it, and
+  the road to Amberd is rendered again.
+- **Why:** Aik: "maybe we should try to do full height animations and captions are one top of them", then "A is nice, also maybe we place subtitles a bit lower" on a mock-up. The scenes were always drawn in full height and a cream veil hid everything
+  below y 1120, about 40% of the frame.
+- **Measured:** 1.15 and y 800 put the old picture area (y 340-1140) on y 340-1260, so titles and labels at the top stay clear. On YouTube's page the channel name and title take the last 180 px of the player; two caption lines end at y 1510.
+- **Alternatives rejected:** B, the captions in a cream box (hides more of the picture); captions from y 1340 or lower (the published numbers for TikTok's own caption go up to 480 px from the bottom, not measured by us).
+- **What would change this:** the second caption line covered on a real phone; a scene whose lower third distracts from the words.
+
 ## 86. No automation on Instagram, ever; Meta's other pages pause until Aik decides
 
 - **Date / status:** 2026-12-24, active; supersedes the "allowed again, lightly" of 8 December (PUBLISHING.md) and, for Instagram, #70

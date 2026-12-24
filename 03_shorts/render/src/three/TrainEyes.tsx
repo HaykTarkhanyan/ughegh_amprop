@@ -307,7 +307,7 @@ const Bath: React.FC<{ wall?: boolean }> = ({ wall = true }) => (
         <RBox at={[-0.65, 1.52, 2.47]} size={[0.44, 0.68, 0.05]} r={0.024} mat={clay("#EC5A92", { rough: 0.95 })} />
       </>
     )}
-    <RBox at={[0.3, -0.06, 0.6]} size={[7, 0.1, 5]} r={0.02} mat={clay("#E9DCCB", { rough: 0.6 })} />
+    <RBox at={[0.3, -0.06, 6.05]} size={[7, 0.1, 15.9]} r={0.02} mat={clay("#E9DCCB", { rough: 0.6 })} />
   </group>
 );
 const EyeCard: React.FC<{ x: number; y: number; look?: number; on: number; empty?: boolean }> = ({ x, y, look = 0, on, empty }) => on <= 0.01 ? null : (
@@ -557,7 +557,7 @@ const Ward: Shot3 = ({ t, T }) => {
       <Studio view={cam} at={[0, 0.9, 0]} area={1.9} floor={false} bg="#DCEBE6" keyDir={[2.6, 5.6, 5]}>
         <RBox at={[0, 1.6, -2.4]} size={[9, 4.2, 0.1]} r={0.02} mat={clay("#E9F3EE", { rough: 0.9 })} />
         <RBox at={[0, 0.5, -2.34]} size={[9, 1.1, 0.06]} r={0.02} mat={clay("#A9CFC4", { rough: 0.6, coat: 0.2 })} />
-        <RBox at={[0, -0.06, 0]} size={[9, 0.1, 6]} r={0.02} mat={clay("#E3D8C8", { rough: 0.5, coat: 0.3 })} />
+        <RBox at={[0, -0.06, 5.5]} size={[9, 0.1, 17]} r={0.02} mat={clay("#E3D8C8", { rough: 0.5, coat: 0.3 })} />
         <RBox at={[-1.35, 2.0, -2.3]} size={[0.9, 1.0, 0.06]} r={0.03} mat={gloss("#CFEAF3", { env: 1.1 })} />
         <Cot look={g} up={0.8} mouth={0.3} />
         {/* the doctor holds a band; its stripes run to -x, the way the baby's eyes glide */}
@@ -618,7 +618,7 @@ const BabySays: Shot3 = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} at={[0, 0.9, 0]} area={1.5} floor={false} bg="#DCEBE6" keyDir={[2.6, 5.6, 5]}>
-        <RBox at={[0, -0.06, 0]} size={[9, 0.1, 6]} r={0.02} mat={clay("#E3D8C8", { rough: 0.5, coat: 0.3 })} />
+        <RBox at={[0, -0.06, 5.5]} size={[9, 0.1, 17]} r={0.02} mat={clay("#E3D8C8", { rough: 0.5, coat: 0.3 })} />
         <Cot look={g} up={t < T.see - 0.1 ? 0.5 : -0.1} mouth={babble} smile={1} />
       </Studio>
       {t < T.but + 0.2 ? <Tag x={mo.x + 215} y={mo.y + 60} on={pop(t, T.talk + 0.05) * (1 - ramp(t, T.but - 0.05, 0.2))} size={64}>...</Tag> : null}
@@ -691,4 +691,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.left, name: "tick" }, { t: T.right, name: "tick" }, { t: T.sees, name: "ding" }, { t: T.hop + 0.05, name: "click" }, { t: T.ten + 0.4, name: "thud" }, { t: T.react, name: "chime" }, { t: T.see - 0.4, name: "pop" }, { t: T.willSee, name: "ding" },
   ];
 };
-export const TRAIN_EYES: StudioDef = { id: "TrainEyes", short: "train_eyes", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"], bare: (S) => { const T = times(S); return [[T.stripes, T.babies.start]]; } };
+export const TRAIN_EYES: StudioDef = { id: "TrainEyes", short: "train_eyes", page: ["#F2F6E9", "#C6DAA6"], raw: RAW, Scene, cues, ownTitle: ["hook", "closing"], bare: (S) => { const T = times(S); return [[T.stripes, T.babies.start]]; } };

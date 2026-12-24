@@ -29,7 +29,7 @@ export type Look = {
   brush?: string; // brush-stroke colour behind titles (paper look)
   labelShadow: string; // text-shadow for labels on this background
   sticker?: string; // a light edge around the end card's mascot image, for dark looks where its dark lines vanish
-  cap: { style: CapStyle; ink: string; hi: string; hiInk: string; shadow: string; stroke?: string; dimFuture?: number };
+  cap: { style: CapStyle; ink: string; hi: string; hiInk: string; shadow: string; stroke?: string; strokeW?: number; grow?: number; dimFuture?: number };
 };
 
 export const LOOKS: Record<string, Look> = {

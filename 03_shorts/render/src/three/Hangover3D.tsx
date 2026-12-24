@@ -208,7 +208,7 @@ const frameGeo = () => build("hk-frame", () => {
   return p;
 });
 const curtGeo = () => build("hk-curt", () => [...[-1, 1].flatMap((q) => Array.from({ length: 5 }, (_, i): Part => ({ g: CY(0.05, 1.66, 12, 0.044), c: i % 2 ? "#F2C25A" : "#E9B143", at: [WX + q * (WW / 2 + 0.07 + i * 0.07), WY - 0.05, WZ + 0.13 + 0.018 * (i % 2)] }))), stick([WX - 1.1, WY + 0.8, WZ + 0.14], [WX + 1.1, WY + 0.8, WZ + 0.14], 0.018, 0.018, "#8A5F3F"), { g: SP(0.035), c: "#8A5F3F", at: [WX - 1.1, WY + 0.8, WZ + 0.14] }, { g: SP(0.035), c: "#8A5F3F", at: [WX + 1.1, WY + 0.8, WZ + 0.14] }]);
-const floorGeo = () => build("hk-floor", () => Array.from({ length: 44 }, (_, i): Part => ({ g: BX(0.222, 0.1, 6.4), c: ["#C98F5E", "#D19A69", "#C38857", "#D6A273"][i % 4], at: [-4.8 + i * 0.226, -0.05, 1.3] })));
+const floorGeo = () => build("hk-floor", () => Array.from({ length: 44 }, (_, i): Part => ({ g: BX(0.222, 0.1, 15.9), c: ["#C98F5E", "#D19A69", "#C38857", "#D6A273"][i % 4], at: [-4.8 + i * 0.226, -0.05, 6.05] })));
 const roofGeo = () => build("hk-roofs", () => [[-1.5, 0.5, 0.62, "#DB9583"], [-0.98, 0.66, 0.5, "#E6AE9E"], [-0.46, 0.44, 0.56, "#EBBBA8"], [0.1, 0.6, 0.54, "#D28D86"], [0.66, 0.4, 0.58, "#E6AE9E"], [1.2, 0.62, 0.52, "#DB9583"], [1.75, 0.5, 0.6, "#EBBBA8"]].flatMap(([x, h, w, c]): Part[] => { const X = WX + (x as number), H = h as number, W = w as number; return [{ g: BX(W, H + 0.8, 0.4), c: c as string, at: [X, 1.0 + (H - 0.8) / 2, -3.1] }, { g: BX(W + 0.05, 0.075, 0.46, 0.03), c: "#F6FAFD", at: [X, 1.0 + H + 0.03, -3.1] }, { g: BX(0.07, 0.16, 0.07), c: "#B9776A", at: [X + 0.12, 1.0 + H + 0.12, -3.1] }, { g: BX(0.09, 0.04, 0.09, 0.015), c: "#F6FAFD", at: [X + 0.12, 1.0 + H + 0.21, -3.1] }]; }));
 const paneGeo = () => build("hk-panes", () => Array.from({ length: 21 }, (_, i): Part => ({ g: BX(0.075, 0.11, 0.01), c: "#FFFFFF", at: [WX - 1.6 + (i % 14) * 0.255, 1.16 + 0.2 * Math.floor(i / 7) * 0.8 - (i % 3) * 0.05, -2.895] })));
 const DAYSKY: [string, string, string] = ["#FDE7CE", "#CFE4F2", "#8FC2E6"], NIGHTSKY: [string, string, string] = ["#4A5796", "#2E3A78", "#1A2352"];
@@ -517,7 +517,7 @@ const Japan: React.FC<ShotP> = ({ t, T }) => {
 // the trial was small: the whole inn is a model on a desk; the surveys pile up beside it and say the same
 const COAT = "#FFFFFF";
 const officeGeo = () => build("hk-office", () => {
-  const p: Part[] = [{ g: BX(9, 4.6, 0.1), c: "#E9B9A2", at: [0, 2.2, -1.6] }, { g: BX(9, 0.1, 6), c: "#B9825A", at: [0, -0.05, 0.6] }];
+  const p: Part[] = [{ g: BX(9, 4.6, 0.1), c: "#E9B9A2", at: [0, 2.2, -1.6] }, { g: BX(9, 0.1, 16.4), c: "#B9825A", at: [0, -0.05, 5.8] }];
   for (const y of [1.28, 1.74, 2.2, 2.66]) { p.push({ g: BX(3.6, 0.045, 0.3), c: "#8A5A3A", at: [0, y, -1.42] }); for (let i = 0; i < 40; i++) { if (random(`of${y}${i}`) < 0.16) continue; const h = 0.26 + 0.1 * random(`oh${y}${i}`); p.push({ g: BX(0.066, h, 0.2, 0.008), c: ["#5B8DEF", "#7FA36B", "#F2C230", "#8A78A8", "#F4EAD8", "#58B7A8", "#6C7A9C"][Math.floor(random(`oc${y}${i}`) * 7)], at: [-1.72 + i * 0.088, y + 0.022 + h / 2, -1.4], rot: [0, 0, random(`ot${y}${i}`) < 0.1 ? 0.12 : 0] }); } }
   return p;
 });
@@ -654,7 +654,7 @@ const Stall: React.FC<ShotP> = ({ t, T }) => {
   const cam = shotAt(t, [{ at: 0, c: [0, 1.3, 0], h: 2.4, yaw: 0.3, pitch: 0.06 }, { at: T.pills.start - 0.1, dur: 2.4, c: [0.02, 1.24, 0.1], h: 1.95, yaw: -0.02, pitch: 0.08 }]);
   return (
     <Studio view={cam} at={[0, 1, 0]} area={2.3} floor={false} bg="#3A2E66" light={2.4} ambient={0.75} keyColor="#ffe3bd">
-      <Sky c={["#6A4E9C", "#46387E", "#2A2358"]} /><RBox at={[0, -0.05, 0.6]} size={[12, 0.1, 6]} r={0.02} mat={clay("#5C4B78", { rough: 0.95 })} /><Swarm shadow={false} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 1 })} pts={Array.from({ length: 40 }, (_, i) => ({ p: [lerp(-5, 5, random(`sx${i}`)), lerp(2.2, 6, random(`sy2${i}`)), -5] as V3, r: 0.02 + 0.02 * random(`ss${i}`) }))} />
+      <Sky c={["#6A4E9C", "#46387E", "#2A2358"]} /><RBox at={[0, -0.05, 5.8]} size={[12, 0.1, 16.4]} r={0.02} mat={clay("#5C4B78", { rough: 0.95 })} /><Swarm shadow={false} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 1 })} pts={Array.from({ length: 40 }, (_, i) => ({ p: [lerp(-5, 5, random(`sx${i}`)), lerp(2.2, 6, random(`sy2${i}`)), -5] as V3, r: 0.02 + 0.02 * random(`ss${i}`) }))} />
       <Built g={stallGeo()} mat={painted(0.7)} /><Swarm shadow={false} mat={clay("#FFE08A", { emissive: "#FFD45A", glow: 1.4 })} pts={Array.from({ length: 13 }, (_, i) => ({ p: [-1.35 + i * 0.225, 2.06 + 0.02 * Math.sin(i * 2), 0.62] as V3, r: 0.034 * (Math.sin(t * 6 + i * 1.6) > -0.2 ? 1 : 0.7) }))} />
       {Array.from({ length: 14 }, (_, i) => <Built key={i} g={jarGeo((i * 5) % 21)} at={[-1.05 + (i % 7) * 0.35, i < 7 ? 1.3 : 1.68, -0.7]} mat={jarMat()} />)}{[[-0.02, 3], [0.2, 11], [1.12, 6]].map(([x, i]) => <Built key={x} g={jarGeo(i)} at={[x, 0.86, 0.12]} scale={1.15} mat={jarMat()} />)}
       <Guy at={[0.42, 0, -0.38]} yaw={-0.1} look={{ top: "#4B3A8C", legs: "#2E2650", hair: "#2C2430", style: "short", logo: false }} pose={pose} eyes={{ yaw: -0.3, open: 1 }} hands={[{ i: 0, dir: dirP, up: [-0.5, 0.6, -0.2], pose: "open" }, { i: 1, dir: [0.6, 0.6, 0.5], up: [-0.2, 0.6, -0.4], pose: "open" }]}
@@ -671,7 +671,7 @@ const Stall: React.FC<ShotP> = ({ t, T }) => {
 };
 const labGeo = () => build("hk-lab", () => {
   const p: Part[] = [{ g: BX(9, 4.8, 0.1), c: "#9CC9B4", at: [0, 2.3, -0.62] }, { g: BX(9, 0.95, 0.03), c: "#7FB49D", at: [0, 0.47, -0.56] }, { g: BX(9, 0.05, 0.05), c: "#EAF5EF", at: [0, 0.96, -0.55] }];
-  for (let i = 0; i < 15; i++) for (let j = 0; j < 7; j++) p.push({ g: BX(0.596, 0.1, 0.596), c: (i + j) % 2 ? "#E3D7C6" : "#C9B69F", at: [-4.2 + i * 0.6, -0.05, -0.3 + j * 0.6] });
+  for (let i = 0; i < 15; i++) for (let j = 0; j < 22; j++) p.push({ g: BX(0.596, 0.1, 0.596), c: (i + j) % 2 ? "#E3D7C6" : "#C9B69F", at: [-4.2 + i * 0.6, -0.05, -0.3 + j * 0.6] });
   return p;
 });
 const rackGeo = () => build("hk-rack", () => [...[0.42, 0.88, 1.34].map((y): Part => ({ g: BX(1.86, 0.045, 0.32, 0.012), c: "#FFFFFF", at: [0, y - 0.023, 0] })), ...[-0.93, 0.93].flatMap((x): Part[] => [{ g: BX(0.05, 1.66, 0.34, 0.012), c: "#F3F1EC", at: [x, 0.83, 0] }]), { g: BX(1.9, 0.05, 0.34, 0.012), c: "#FFFFFF", at: [0, 1.7, 0] }, { g: BX(1.82, 1.36, 0.02), c: "#DCEBE3", at: [0, 1.04, -0.15] }]);
@@ -702,7 +702,7 @@ const Shelf: React.FC<ShotP> = ({ t, T }) => {
 const SEATS = Array.from({ length: 22 * 92 }, (_, i) => { const r = Math.floor(i / 92), j = i % 92; return { r, x: (j - 45.5) * 0.27 + (r % 2) * 0.13, d: Math.hypot((j - 45.5) * 0.27, (r - 5.5) * 0.62) }; });
 const FULL = [...SEATS].sort((a, b) => a.d - b.d).slice(0, 386);
 const seatP = (r: number): [number, number] => [0.42 + r * 0.2, -r * 0.36];
-const standGeo = () => build("hk-stand", () => [...Array.from({ length: 22 }, (_, r): Part => ({ g: BX(27, 0.42 + r * 0.2 - 0.16, 0.36), c: r % 2 ? "#8FA0B8" : "#9DADC4", at: [0, (0.42 + r * 0.2 - 0.16) / 2, -r * 0.36] })), { g: BX(27, 0.45, 0.08), c: "#F4F6FA", at: [0, 0.22, 0.42] }, { g: BX(27, 0.05, 0.12), c: "#5B8DEF", at: [0, 0.46, 0.42] }, { g: BX(60, 0.04, 9), c: "#6FAE62", at: [0, -0.03, 5] }, ...Array.from({ length: 6 }, (_, i): Part => ({ g: BX(4.4, 0.042, 9), c: "#7DBB6E", at: [-22 + i * 8.8, -0.028, 5] })), { g: BX(60, 0.045, 0.09), c: "#FFFFFF", at: [0, -0.02, 1.35] }]);
+const standGeo = () => build("hk-stand", () => [...Array.from({ length: 22 }, (_, r): Part => ({ g: BX(27, 0.42 + r * 0.2 - 0.16, 0.36), c: r % 2 ? "#8FA0B8" : "#9DADC4", at: [0, (0.42 + r * 0.2 - 0.16) / 2, -r * 0.36] })), { g: BX(27, 0.45, 0.08), c: "#F4F6FA", at: [0, 0.22, 0.42] }, { g: BX(27, 0.05, 0.12), c: "#5B8DEF", at: [0, 0.46, 0.42] }, { g: BX(60, 0.04, 13.5), c: "#6FAE62", at: [0, -0.03, 7.25] }, ...Array.from({ length: 6 }, (_, i): Part => ({ g: BX(4.4, 0.042, 9), c: "#7DBB6E", at: [-22 + i * 8.8, -0.028, 5] })), { g: BX(60, 0.045, 0.09), c: "#FFFFFF", at: [0, -0.02, 1.35] }]);
 const Crowd: React.FC<ShotP> = ({ t, T }) => {
   const n = Math.round(386 * smooth((t - T.n386 + 0.35) / 0.9)), cam = shotAt(t, [{ at: 0, c: [0, 1.75, -1.4], h: 2.6, yaw: -0.16, pitch: 0.12 }, { at: T.only - 0.15, dur: 2.5, c: [0, 1.9, -2.2], h: 8.6, yaw: 0.1, pitch: 0.2 }]);
   return (
@@ -719,7 +719,7 @@ const Crowd: React.FC<ShotP> = ({ t, T }) => {
 };
 // the liver's boiler room: a pill from one pipe, alcohol from the other
 const boilerGeo = () => build("hk-boiler", () => {
-  const p: Part[] = [{ g: BX(8, 4.4, 0.1), c: "#7E3F4C", at: [0, 2.1, -0.9] }, { g: BX(8, 0.1, 5), c: "#5C3440", at: [0, -0.05, 0.6] }];
+  const p: Part[] = [{ g: BX(8, 4.4, 0.1), c: "#7E3F4C", at: [0, 2.1, -0.9] }, { g: BX(8, 0.1, 15.9), c: "#5C3440", at: [0, -0.05, 6.05] }];
   for (let r = 0; r < 16; r++) for (let i = 0; i < 15; i++) if (random(`bk${r}${i}`) < 0.55) p.push({ g: BX(0.36, 0.17, 0.02), c: ["#8E4A57", "#894453", "#99525F"][i % 3], at: [-2.7 + i * 0.38 + (r % 2) * 0.19, 0.1 + r * 0.19, -0.845] });
   const pipe = (a: V3, b: V3, r: number, c: string) => p.push(stick(a, b, r, r, c)), joint = (x: number, y: number, z: number, r: number, c: string) => p.push({ g: SP(r), c, at: [x, y, z] });
   const cu = "#D08A4E", gr = "#8E98AE";
@@ -784,7 +784,7 @@ const KhashStar: React.FC<ShotP> = ({ t, T }) => {
 // the catalogue: the drawer for khash trials is empty
 const DW = 0.36, DH = 0.25, DC = 9, DR = 12, dAt = (c: number, r: number): V3 => [(c - 4) * DW, 0.16 + r * DH, 0];
 const cabGeo = () => build("hk-cab", () => {
-  const p: Part[] = [{ g: BX(DC * DW + 0.12, DR * DH + 0.14, 0.5), c: "#6E4427", at: [0, 0.03 + (DR * DH) / 2, -0.29] }, { g: BX(9, 0.1, 5), c: "#A06B45", at: [0, -0.05, 1] }, { g: BX(9, 4.8, 0.1), c: "#5E7F86", at: [0, 2.3, -0.62] }];
+  const p: Part[] = [{ g: BX(DC * DW + 0.12, DR * DH + 0.14, 0.5), c: "#6E4427", at: [0, 0.03 + (DR * DH) / 2, -0.29] }, { g: BX(9, 0.1, 15.5), c: "#A06B45", at: [0, -0.05, 6.25] }, { g: BX(9, 4.8, 0.1), c: "#5E7F86", at: [0, 2.3, -0.62] }];
   for (let c = 0; c < DC; c++) for (let r = 0; r < DR; r++) { if (c === 4 && r === 4) { p.push({ g: BX(DW - 0.03, DH - 0.03, 0.02), c: "#2E1C12", at: [dAt(c, r)[0], dAt(c, r)[1], -0.035] }); continue; } const [x, y] = dAt(c, r); p.push({ g: BX(DW - 0.03, DH - 0.03, 0.05, 0.012), c: (c + r) % 2 ? "#B57A48" : "#A96F40", at: [x, y, -0.02] }, { g: BX(0.15, 0.06, 0.012), c: "#F4EAD8", at: [x, y + 0.045, 0.008] }, { g: SP(1), c: "#D9A93C", at: [x, y - 0.045, 0.022], s: [0.03, 0.015, 0.02] }); }
   return p;
 });
@@ -835,7 +835,7 @@ const Scales: React.FC<ShotP> = ({ t, T }) => {
 // the trial one would need: half get khash, half get cardboard
 const hallGeo = () => build("hk-hall", () => {
   const p: Part[] = [{ g: BX(9, 4.8, 0.1), c: "#B7D6DC", at: [0, 2.3, -1.75] }, { g: BX(9, 1.0, 0.04), c: "#8DBAC4", at: [0, 0.5, -1.69] }, { g: BX(9, 0.05, 0.06), c: "#FFFFFF", at: [0, 1.02, -1.68] }];
-  for (let i = 0; i < 15; i++) for (let j = 0; j < 8; j++) p.push({ g: BX(0.596, 0.1, 0.596), c: (i + j) % 2 ? "#F1EADF" : "#C7D6D8", at: [-4.2 + i * 0.6, -0.05, -1.5 + j * 0.6] });
+  for (let i = 0; i < 15; i++) for (let j = 0; j < 24; j++) p.push({ g: BX(0.596, 0.1, 0.596), c: (i + j) % 2 ? "#F1EADF" : "#C7D6D8", at: [-4.2 + i * 0.6, -0.05, -1.5 + j * 0.6] });
   for (const x of [-1.35, 1.35]) { p.push({ g: BX(1.1, 1.05, 0.05), c: "#FFFFFF", at: [x, 1.95, -1.68] }); for (const q of [-1, 1]) for (const r of [-1, 1]) p.push({ g: BX(0.47, 0.44, 0.02), c: "#DDF1FB", at: [x + q * 0.255, 1.95 + r * 0.245, -1.65] }); }
   p.push({ g: BX(1.1, 0.04, 0.22), c: "#A87B50", at: [0, 2.05, -1.58] }, { g: CY(0.12, 0.2, 24), c: "#C9CED6", at: [-0.3, 2.17, -1.56] }, { g: CY(0.09, 0.15, 24), c: "#D08A4E", at: [0.02, 2.145, -1.56] }, { g: CY(0.14, 0.12, 24), c: "#C9CED6", at: [0.33, 2.13, -1.56] });
   return p;
@@ -899,7 +899,7 @@ const TimeShot: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 // the shell game: beer first or wine first, the creature shuffles them, it makes no difference
-const benchGeo = () => build("hk-bench", () => [{ g: BX(10, 5.2, 0.1), c: "#4F7F8A", at: [0, 2.4, -2.9] }, { g: BX(10, 0.1, 6), c: "#B9825A", at: [0, -0.05, 0.2] }, ...Array.from({ length: 6 }, (_, r): Part => ({ g: BX(4.0, 0.3 + r * 0.24, 0.32), c: r % 2 ? "#C99A6A" : "#D9AB7A", at: [0, (0.3 + r * 0.24) / 2, -0.95 - r * 0.32] })), ...[-1, 1].flatMap((q): Part[] => [{ g: BX(0.9, 1.5, 0.05), c: "#FFFFFF", at: [q * 1.7, 3.05, -2.83] }, { g: BX(0.78, 1.38, 0.03), c: "#2E3A78", at: [q * 1.7, 3.05, -2.8] }, { g: BX(0.05, 1.4, 0.05), c: "#FFFFFF", at: [q * 1.7, 3.05, -2.79] }])]);
+const benchGeo = () => build("hk-bench", () => [{ g: BX(10, 5.2, 0.1), c: "#4F7F8A", at: [0, 2.4, -2.9] }, { g: BX(10, 0.1, 16.8), c: "#B9825A", at: [0, -0.05, 5.6] }, ...Array.from({ length: 6 }, (_, r): Part => ({ g: BX(4.0, 0.3 + r * 0.24, 0.32), c: r % 2 ? "#C99A6A" : "#D9AB7A", at: [0, (0.3 + r * 0.24) / 2, -0.95 - r * 0.32] })), ...[-1, 1].flatMap((q): Part[] => [{ g: BX(0.9, 1.5, 0.05), c: "#FFFFFF", at: [q * 1.7, 3.05, -2.83] }, { g: BX(0.78, 1.38, 0.03), c: "#2E3A78", at: [q * 1.7, 3.05, -2.8] }, { g: BX(0.05, 1.4, 0.05), c: "#FFFFFF", at: [q * 1.7, 3.05, -2.79] }])]);
 const NINETY = Array.from({ length: 90 }, (_, i) => { const r = Math.floor(i / 15); return { id: i + 300, x: ((i % 15) - 7) * 0.256, y: 0.3 + r * 0.24, z: -0.93 - r * 0.32, s: 0.43 }; });
 const Shell: React.FC<ShotP> = ({ t, T }) => {
   const D = 0.36, t0 = T.order + 0.05, k = clamp01((t - t0) / (D * 7)) * 7, phi = Math.PI * (Math.floor(k) + smooth(frac(k))), done = t > T.saves - 0.1, wide = t > T.n90 - 0.5, Ks = 1.5, C: V3 = [0, TY, 0.18], g = (a: number): V3 => [0.3 * Math.cos(a), TY, 0.42 + 0.11 * Math.sin(a)], b = g(phi), w = g(phi + Math.PI), toH = (p: V3): V3 => [(p[0] - C[0]) / Ks, 0.2, (p[2] - C[2]) / Ks - 0.02], bl = b[0] < 0, shrug = done ? smooth((t - T.saves + 0.1) / 0.25) : 0, hB = 0.09 * Math.sin(Math.PI * clamp01((t - T.first - 0.35) / 0.4)), hW = 0.09 * Math.sin(Math.PI * clamp01((t - T.first - 1.4) / 0.4));
