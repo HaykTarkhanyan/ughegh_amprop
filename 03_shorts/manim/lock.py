@@ -199,6 +199,9 @@ def main() -> int:
     exe = shutil.which(cmd[0])
     if exe is None:
         raise SystemExit(f"command not found: {cmd[0]}")
+    if label.endswith("-sound"):  # the sound of a draft needs no graphics chip: it stands in the line of the type checks
+        global LOCK
+        LOCK = HERE / ".types.lock"
     acquire(label)
     try:
         enough_disk(label)
