@@ -203,3 +203,20 @@ Fully in Manim on the shared layout (centred, picture inside x 140-940, source c
 **Cut or replaced lines, kept here word for word so they can come back:**
 
 - `hook`: Ստուգվում ես հազվադեպ հիվանդության համար։ Թեստը 99 տոկոսով ճշգրիտ է, և պատասխանը դրական է։ Ո՞րն է հավանականությունը, որ իսկապես հիվանդ ես։
+
+## Animation plan (v6, 3D studio, 2026-12-24)
+
+A town square with 1,000 people, each a small person with a face; red caps are ill, blue ones healthy, a yellow card with a plus is a positive test. All counts and percentages are computed in the code (92 %, 63 %, 9 % for one ill in 10, 60, 1,000 with a test of 99 % on both sides).
+- **0-10 s:** the swab, a test machine with a face, the fright.
+- **10-31 s:** everybody says "99 %!"; the 160 doctors; a table with a lever: the rarer the disease, the lower the board.
+- **31-67 s:** the thousand; ten ill; two medals, 99 % for the ill and 99 % for the healthy; the gate; 990 healthy, one in a hundred with a false alarm: a grandmother holds the card.
+- **67-92 s:** the twenty positives stand on the steps, the board falls from 99 to 50 %; 99 rings of healthy people around one of ill ones.
+- **92-108 s:** dusk, one ill in a thousand: eleven cards, 1 of 11.
+- **108-136 s:** the second test; a lottery drum for two false alarms in a row; relief; HIV as the case where doctors always test again.
+- **136-150 s:** Bayes at the blackboard, a glass tube of belief; the question to ask: how rare is what we are looking for?
+Weakest by the director's own judgement: the square from above comes often; the scales are brief.
+
+## Questions for Aik
+- BT1 (24 Dec): labels to check: «կերպարը՝ պայմանական», «այլ դեպք», «սովորաբար՝ ոչ ոք», «հիվանդները՝ նորից դրական».
+- BT2 (24 Dec): the voice says the answer depends on how rare the disease is; strictly also on what "99 %" means. Add «և թեստի ճշգրտությունից» (one sentence of new voice)?
+
