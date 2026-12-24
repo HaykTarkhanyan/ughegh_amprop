@@ -98,7 +98,9 @@ def acquire(label: str) -> None:
     t0 = time.time()
     line = LOCK.with_suffix(".line")
     line.mkdir(exist_ok=True)
-    ticket = line / f"{os.environ.get('RANK', '5')}_{time.time_ns()}_{os.getpid()}"
+    # a piece of a draft (draft_parts.sh, 3-4 min) stands in line as if it had come six minutes earlier: drafts get on, and the looks of others get in between
+    piece = re.search(r"-draft\d+$", label) is not None
+    ticket = line / f"{'5' if piece else os.environ.get('RANK', '5')}_{time.time_ns() - (360 * 10**9 if piece else 0)}_{os.getpid()}"
     ticket.touch()
     while True:
         if not first_in_line(ticket):
