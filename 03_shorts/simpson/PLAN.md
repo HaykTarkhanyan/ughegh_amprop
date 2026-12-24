@@ -169,3 +169,19 @@ Fixes by finding ID (CODEX_REVIEW.md):
 **Cut beats, kept here word for word so they can come back:**
 
 - `covid`: Իսկ 2020 թվականի սկզբին Իտալիայում կորոնավիրուսով վարակվածների մեջ մահացածների բաժինն ընդհանուր առմամբ ավելի մեծ էր, քան Չինաստանում, թեև ամեն տարիքային խմբում ավելի փոքր էր։ Պատճառը՝ Իտալիայում վարակվածներն ավելի տարեց էին։ (source line: von Kügelgen et al., 2021)
+
+## Animation plan (v5, 3D studio, 2026-12-24)
+
+Two surgeons compete for one patient: green (open surgery) and violet (a small hole in the skin). The kidney stones are characters, small golden ones and big red ones. All counts come from the table of the study: 350 + 350 patients, 87 / 263 against 270 / 80.
+- **0-21 s:** the patient is pulled from both sides; 78 against 83 of a hundred; on the podium the loser wears both medals: better for small stones, better for big ones, worse in total.
+- **21-45 s:** the BMJ of 1986, the two operations, two stands with 350 people each, everybody with their stone on the head.
+- **45-67 s:** sorted by size: 93 against 87, 73 against 69, and still 78 against 83.
+- **67-99 s:** rewind to before the treatment: the big stones went to green (263 of 343), the small ones to violet (270 of 357); one surgeon is buried in boulders, the other lies in the sun; the race; see-saws show the weighted average.
+- **99-123 s:** Berkeley 1973: 45 against 30 of a hundred; in 4 of 6 departments women were ahead; most women applied where few were admitted.
+- **123-150 s:** the stone as a puppeteer; the brain with two blenders; a race with equal loads; "this is no proof yet": other years, no random groups; the podium with both loads.
+Weakest by the director's own judgement: 49-61 s is mostly crowds and numbers; the scoreboard returns five times.
+
+## Questions for Aik
+- U-i (24 Dec): labels to check: «բուժումից առաջ», «6-ից 4-ում՝ կանայք», «սա դեռ ապացույց չէ».
+- U-j (24 Dec): the voice says «օգնում է 93 տոկոսին», an effect that the end calls unproven; exact would be «քարից ազատվել է 93 տոկոսը». And «կշռավորված միջին» could get «ընդհանուրը ձգվում է դեպի մեծ խումբը» (one sentence each).
+

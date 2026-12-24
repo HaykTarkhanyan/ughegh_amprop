@@ -29,9 +29,17 @@ import { SLEEP_PARALYSIS } from "./three/SleepParalysis3D";
 import { GPS_EINSTEIN } from "./three/Gps3D";
 import { MICROWAVE } from "./three/Microwave3D";
 import { SHAZAM } from "./three/Shazam3D";
+import { LONDON_BOMBS } from "./three/LondonBombs3D";
+import { MEM_FAIR_SHARE } from "./three/FairShare3D";
+import { BAYES_TEST } from "./three/Bayes3D";
+import { QWERTY } from "./three/Qwerty3D";
+import { MEM_FACE_NAME } from "./three/FaceName3D";
+import { SIMPSON } from "./three/Simpson3D";
+import { EARWORM } from "./three/Earworm3D";
 
 registerRoot(() => <>{[
   BRAIN_FREEZE, MINT_COLD, LUGGAGE, ESCALATOR, STAIN, SNOW_QUIET, TRAIN_EYES, HAND_DRYER, WRINKLED, TWO_EYES, PLANE_EARS, TWO_CUBES,
   BLIND_SPOT, DESSERT, HANGOVER, HYPNIC, LEAP_YEARS, SEASONS, SOUND_SIDE, TICKLE,
   FEAR_TWO_ROADS, MEM_DOORWAY, MONTY_HALL, SLEEP_PARALYSIS, GPS_EINSTEIN, MICROWAVE, SHAZAM,
+  LONDON_BOMBS, MEM_FAIR_SHARE, BAYES_TEST, QWERTY, MEM_FACE_NAME, SIMPSON, EARWORM,
 ].map(studioComposition)}</>);

@@ -73,3 +73,21 @@ spotify_shuffle is a thinking-error one).
 - **NE2.** «ականջի որդ»: keep this calque, or use only the scientific term and "earworm" on screen?
 - **NE3.** Voice: Gemini TTS as usual, or your own reading? Then re-time from the real narration.
 - **NE4.** Length: the script runs about 2 minutes. If it should be shorter, the trigger beat (cues) is the easiest cut.
+
+## Animation plan (v3, 3D studio, 2026-12-24)
+
+The earworm is a green worm with headphones; the hair is the lid of a music box, and under it the worm lives on a record.
+- **0-14 s:** 3:17 at night in bed; shower, bus; the scratch in the record; two names for it.
+- **14-22 s:** Finland, a sauna: nine of ten lids are open.
+- **22-40 s:** the silent library; bridges of piano keys with a gap: in a known song the brain walks on; the auditory cortex on the screen.
+- **40-56 s:** a toy train: only a short piece of the song goes round and round.
+- **56-68 s:** what wakes it: a song heard in a shop, one word on the street, nothing at all.
+- **68-85 s:** 3,000 people; the arena; familiar shape, repeated notes (an invented melody).
+- **85-110 s:** what helps: chewing gum, backgammon; a sudoku that is too hard brings it back.
+- **110-120 s:** the brain has fallen asleep beside the stop button.
+Weakest by the director's own judgement: at 1:03 he walks in front of the woman; the people in the back in Finland are plain figures.
+
+## Questions for Aik
+- NE-3D1 (24 Dec): the closing title says «Ուղեղդ մոռացել է կանգնեցնել երգը», the voice «երբեմն մոռանում է». Fine as a title?
+- NE-3D2 (24 Dec): labels to check: «զբաղված է», «ծով» (the example word).
+
