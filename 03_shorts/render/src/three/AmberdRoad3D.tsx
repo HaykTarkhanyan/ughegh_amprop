@@ -239,7 +239,7 @@ const Hook: React.FC<ShotP> = ({ t, T }) => {
         </Rolled>
       </Studio>
       <Tag p={rolled([pin[0], pin[1] + 0.6, pin[2]], view)} view={view} on={here} dx={194} size={48}>Արագած</Tag>
-      <Tag p={rolled([lev[0] + 0.35, lev[1] + 0.05, 0], view)} view={view} on={during(t, T.neutral + 0.2, T.neutral + 1.15, 0.18)} dx={130} dy={-190} size={72}>նեյտրալ</Tag>
+      <Tag p={rolled([lev[0] + 0.35, lev[1] + 0.05, 0], view)} view={view} on={during(t, T.neutral + 0.2, T.neutral + 1.15, 0.18)} dx={84} dy={-190} size={66}>նեյտրալ</Tag>
     </>
   );
 };
