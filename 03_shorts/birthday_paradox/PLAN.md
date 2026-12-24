@@ -194,3 +194,18 @@ Nothing on people entering, chips, markers of the chart or the lens.
   not 23, so it is not in the script. Want it checked properly and added to the football beat?
 - **BP5, names on screen:** the chip names Ronaldo («Ռոնալդուն և թիմակիցը, 5 փետրվարի»). Fine, or no real names?
 - **BP6, month initials** on the grid («հնվ», «փտվ», ...): your preferred short forms?
+- BP7 (24 Dec): labels to check: «ազատ է N օր», «253 մարդ = 253 զույգ», «ևս 253 մարդ».
+- BP8 (24 Dec): the voice says «Նույն 253 փորձը՝ ընդամենը 23 հոգով»; pairs are not independent, so exact would be «Գրեթե նույնքան փորձ՝ ընդամենը 23 հոգով» (one sentence of new voice).
+
+## Animation plan (v4, 3D studio, 2026-12-24)
+
+Probability is a long cake: pink icing is "somebody shares a birthday", blue is "all different", the mark in the middle is one half. All numbers are computed in the code.
+- **0-19 s:** a party with 23 guests, 51 %; the doubt: my own 22 pairs give only 6 %.
+- **19-46 s:** a theatre: 253 people for a match with me; the big wheel: 23 people and a thread from everybody to everybody are 253 pairs.
+- **46-79 s:** guests come through a door one by one and take a day on the wall of 365; blue shrinks from 100 to 49 %.
+- **79-97 s:** the tower of pairs; classes of 30, 50 and 70: 71, 97 and 99.9 %.
+- **97-114 s:** the 32 squads of the World Cup 2018; twins.
+- **114-126 s:** cradles: some days have more births; a loupe on the cake: 50.7 becomes 51.0 %.
+- **126-135 s:** the party again: coincidences are not rare when there are many pairs.
+Weakest by the director's own judgement: 46-77 s stays in one room; the squads are tiny on a phone.
+

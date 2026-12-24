@@ -32,10 +32,10 @@ import { babyAt } from "./parts/baby";
 import { BX, Built, CY, SP, build, once } from "./parts/merge";
 import type { Part } from "./parts/merge";
 import { Inst, Soft } from "./parts/air";
-import { crown, mount, mountMat, poplar, trunk } from "./parts/rail";
+import { crown, mount, mountMat, trunk } from "./parts/rail";
 import { Copies } from "./parts/folk";
 import { Glasses, Table } from "./parts/things";
-import { Stamp } from "./parts/labels";
+import { Call, Stamp } from "./parts/labels";
 import { Peep } from "./parts/peep";
 import RAW from "../data/mama_words.json";
 
@@ -71,7 +71,7 @@ type ShotP = { t: number; T: Tm };
 // ================================================================ life and places
 let NOW = 0; // the time of the frame, set once by the scene: blinking and breathing follow it
 const blink = (seed: number) => { const per = 2.9 + 1.7 * random(`bl${seed}`), k = (NOW + 7 * random(`bo${seed}`)) % per; return k < 0.15 ? Math.abs(k / 0.075 - 1) : 1; };
-const Person: React.FC<PersonP> = (q) => { const f = q.pose.face ?? {}, e = f.eyes ?? 1, sd = (q.at?.[0] ?? 0) * 3.1 + (q.look.top?.length ?? 0) + (q.look.style?.length ?? 0); return <Person0 {...q} pose={{ ...q.pose, hip: (q.pose.hip ?? 0) + 0.0035 * Math.sin(NOW * 2.1 + sd), face: { ...f, eyes: e > 0.45 ? e * Math.max(0.06, blink(sd)) : e } }} />; };
+const Person: React.FC<PersonP> = (q) => { const f = q.pose.face ?? {}, e = f.eyes ?? 1, sd = (q.at?.[0] ?? 0) * 3.1 + (q.look.top?.length ?? 0) + (q.look.style?.length ?? 0); return <Person0 {...q} pose={{ ...q.pose, hip: (q.pose.hip ?? 0) + 0.0035 * Math.sin(NOW * 2.1 + sd), face: { ...f, worry: f.worry ?? 0.28, eyes: e > 0.45 ? e * Math.max(0.06, blink(sd)) : e } }} />; };
 const gradMat = (stops: [number, string][]) => once(`mw-gr|${JSON.stringify(stops)}`, () => { const c = document.createElement("canvas"); c.width = 4; c.height = 512; const g = c.getContext("2d") as CanvasRenderingContext2D, l = g.createLinearGradient(0, 0, 0, 512); for (const [k, q] of stops) l.addColorStop(k, q); g.fillStyle = l; g.fillRect(0, 0, 4, 512); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshBasicMaterial({ map: t, fog: false, toneMapped: false, depthWrite: false }); });
 // a painted sky far behind; the stops run from the top of the picture to its bottom
 const Backdrop: React.FC<{ c: [number, string][]; y?: number; h?: number; z?: number }> = ({ c, y = 1, h = 9, z = -14 }) => <mesh position={[0, y, z]} scale={[40, h, 1]} material={gradMat(c)} renderOrder={-20}><planeGeometry args={[1, 1]} /></mesh>;
@@ -79,9 +79,9 @@ const NIGHT: [number, string][] = [[0, "#1B2358"], [0.35, "#2F3C8C"], [0.7, "#6E
 const Cloud: React.FC<{ at: V3; s?: number; c?: string; face?: boolean; id?: number }> = ({ at, s = 1, c = "#FFFFFF", face, id = 0 }) => { const m = clay(c, { rough: 0.95 }); return <group position={[at[0] + 0.05 * Math.sin(NOW * 0.6 + id), at[1] + 0.015 * Math.sin(NOW * 1.1 + id), at[2]]} scale={s}>{[[0, 0, 0, 0.3], [0.3, -0.06, 0.02, 0.22], [-0.31, -0.06, 0.02, 0.23], [0.14, 0.15, -0.04, 0.22], [-0.14, 0.13, -0.04, 0.2], [0.52, -0.12, 0, 0.13], [-0.52, -0.12, 0, 0.13]].map(([x, y, z, q], i) => <Ball key={i} at={[x, y, z]} r={[q, q * 0.86, q * 0.72]} mat={m} />)}
   {face ? <>{[-1, 1].map((q) => <group key={q}><Ball at={[q * 0.1, 0.02, 0.21]} r={[0.022, 0.03 * Math.max(0.1, blink(id + 3)), 0.012]} mat={gloss("#2B2530")} shadow={false} /><Ball at={[q * 0.175, -0.045, 0.2]} r={[0.032, 0.02, 0.01]} mat={clay("#F4A3B4")} shadow={false} /></group>)}<Tube name="mw-clm" pts={[[-0.04, -0.04, 0.215], [0, -0.065, 0.22], [0.04, -0.04, 0.215]]} r={0.0085} mat={gloss("#2B2530")} shadow={false} /></> : null}</group>; };
 const TREES: { at: V3; s: number; p?: boolean; c: string }[] = [{ at: [-2.3, 0, -3.2], s: 0.62, c: "#6FA85A" }, { at: [2.2, 0, -3.0], s: 0.66, c: "#5E9A50" }, { at: [-1.15, 0, -4.6], s: 0.6, p: true, c: "#7FB866" }, { at: [1.1, 0, -4.8], s: 0.62, p: true, c: "#6FA85A" }, { at: [-3.2, 0, -4.4], s: 0.8, c: "#7FB866" }, { at: [3.3, 0, -4.6], s: 0.8, c: "#7FB866" }];
-const Trees: React.FC<{ list?: typeof TREES; at?: V3 }> = ({ list = TREES, at = [0, 0, 0] }) => <group position={at}>{list.map((q, i) => <group key={i} position={q.at} scale={q.s} rotation={[0, i * 1.7, 0.012 * Math.sin(NOW * 1.4 + i)]}><mesh geometry={trunk()} material={clay("#8A5F3F", { rough: 0.9 })} castShadow /><mesh geometry={q.p ? poplar() : crown()} material={clay(q.c, { rough: 0.9 })} castShadow receiveShadow /></group>)}</group>;
+const Trees: React.FC<{ list?: typeof TREES; at?: V3 }> = ({ list = TREES, at = [0, 0, 0] }) => <group position={at}>{list.map((q, i) => <group key={i} position={q.at} scale={q.s} rotation={[0, i * 1.7, 0.012 * Math.sin(NOW * 1.4 + i)]}><mesh geometry={trunk()} material={clay("#8A5F3F", { rough: 0.9 })} castShadow /><mesh geometry={crown()} scale={q.p ? [0.8, 1.12, 0.8] : [1, 1, 1]} material={clay(q.c, { rough: 0.9 })} castShadow receiveShadow /></group>)}</group>;
 const Hills: React.FC<{ c?: [string, string, string]; z?: number }> = ({ c = ["#9CC486", "#8FBA7A", "#A9CC92"], z = -7 }) => <>{[[-4.2, 3.2], [0.4, 3.9], [4.4, 3.1]].map(([x, q], i) => <Ball key={i} at={[x, -q * 0.62, z - (i % 2)]} r={[q * 1.5, q, q]} mat={clay(c[i], { rough: 1 })} shadow={false} />)}</>;
-const Plant: React.FC<{ at: V3; s?: number }> = ({ at, s = 1 }) => <group position={at} scale={s}><Lathe at={[0, 0, 0]} name="mw-pot" pts={[[0, 0], [0.12, 0], [0.165, 0.27], [0.18, 0.27], [0.18, 0.31], [0.15, 0.31], [0, 0.28]]} mat={clay("#D98C6A", { rough: 0.8 })} />{Array.from({ length: 10 }, (_, i) => { const a = i * 2.4, q = 0.13 + 0.035 * (i % 3), h = 0.66 + 0.09 * (i % 4), w = 0.02 * Math.sin(NOW * 1.3 + i); return <Seg key={i} a={[0, 0.28, 0]} b={[Math.cos(a) * q * 2 + w, h, Math.sin(a) * q * 1.6]} r={0.011} r2={0.05} mat={clay(i % 2 ? "#5FA04A" : "#7DB862", { rough: 0.8 })} />; })}</group>;
+const Plant: React.FC<{ at: V3; s?: number }> = ({ at, s = 1 }) => <group position={at} scale={s}><Lathe at={[0, 0, 0]} name="mw-pot" pts={[[0, 0], [0.12, 0], [0.165, 0.27], [0.18, 0.27], [0.18, 0.31], [0.15, 0.31], [0, 0.28]]} mat={clay("#D98C6A", { rough: 0.8 })} />{Array.from({ length: 12 }, (_, i) => { const a = i * 2.4, lean = 0.2 + 0.075 * i, h = 0.42 - 0.012 * i, w = 0.02 * Math.sin(NOW * 1.3 + i); return <group key={i} position={[0, 0.27, 0]} rotation={[0, a, 0]}><group rotation={[lean + w, 0, 0]}><Seg a={[0, 0, 0]} b={[0, h, 0]} r={0.0085} mat={clay("#5C8F48")} /><Ball at={[0, h + 0.09, 0.012]} r={[0.085, 0.145, 0.012]} rot={[0.35, 0, 0]} mat={clay(["#5FA04A", "#7DB862", "#4F9048"][i % 3], { rough: 0.7 })} /></group></group>; })}</group>;
 const Frame: React.FC<{ at: V3; w?: number; h?: number; c?: string; kind?: "hill" | "heart" | "sun" }> = ({ at, w = 0.42, h = 0.34, c = "#C99767", kind = "hill" }) => <group position={at}><RBox at={[0, 0, 0]} size={[w, h, 0.03]} r={0.008} mat={clay(c, { rough: 0.6 })} /><RBox at={[0, 0, 0.012]} size={[w - 0.06, h - 0.06, 0.02]} r={0.005} mat={clay("#FFF8EA")} />{kind === "heart" ? <Love at={[0, 0, 0.03]} s={h * 0.45} /> : kind === "sun" ? <Ball at={[0, 0, 0.024]} r={[h * 0.22, h * 0.22, 0.01]} mat={clay("#F5C76B")} shadow={false} /> : <><Ball at={[-w * 0.12, -h * 0.2, 0.022]} r={[w * 0.22, h * 0.2, 0.01]} mat={clay("#8FBA7A")} shadow={false} /><Ball at={[w * 0.16, -h * 0.22, 0.022]} r={[w * 0.18, h * 0.15, 0.012]} mat={clay("#6FA85A")} shadow={false} /><Ball at={[w * 0.16, h * 0.16, 0.022]} r={[h * 0.09, h * 0.09, 0.008]} mat={clay("#F5C76B")} shadow={false} /></>}</group>;
 // the light of a window, lying on a wall: four slanted panes
 const paneGeo = () => once("mw-pane", () => { const g: number[] = [], q = (x: number, y: number) => [x + 0.32 * y, y, 0]; for (const [x, y] of [[0, 0], [0.36, 0], [0, 0.4], [0.36, 0.4]]) { const a = q(x, y), b = q(x + 0.32, y), c = q(x + 0.32, y + 0.36), d = q(x, y + 0.36); g.push(...a, ...b, ...c, ...a, ...c, ...d); } const o = new THREE.BufferGeometry(); o.setAttribute("position", new THREE.Float32BufferAttribute(g, 3)); return o; });
@@ -137,7 +137,7 @@ const StoneWord: React.FC<{ w: string; at: V3; s: number; c?: string; ink?: stri
 const Say: React.FC<{ w: string; x: number; y: number; tip?: [number, number]; on: number; size?: number; ghost?: boolean; q?: boolean }> = ({ w, x, y, tip, on, size = 50, ghost, q }) => {
   if (on <= 0.02) return null;
   const n = [...w].length + (q ? 1 : 0), bw = n * size * 1.1 + size * 0.62, bh = size * 1.62, k = Math.min(on, 1.1);
-  const tail = (inset: number) => { if (!tip) return ""; const L0 = Math.hypot(tip[0] - x, tip[1] - y) || 1, cut = Math.max(0.35, 1 - 46 / L0), dx = (tip[0] - x) * cut, dy = (tip[1] - y) * cut, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, b = size * 0.36 - inset, e = 1 - inset * 0.05; return `${x + nx * b},${y + ny * b} ${x + dx * e},${y + dy * e} ${x - nx * b},${y - ny * b}`; };
+  const tail = (inset: number) => { if (!tip) return ""; const L0 = Math.hypot(tip[0] - x, tip[1] - y) || 1, cut = Math.max(0.5, 1 - 40 / L0), dx = (tip[0] - x) * cut, dy = (tip[1] - y) * cut, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, b = size * 0.36 - inset, e = 1 - inset * 0.05; return `${x + nx * b},${y + ny * b} ${x + dx * e},${y + dy * e} ${x - nx * b},${y - ny * b}`; };
   return (
     <div style={{ position: "absolute", inset: 0, transformOrigin: `${tip ? tip[0] : x}px ${tip ? tip[1] : y}px`, transform: `scale(${k})`, opacity: clamp01(on * 2) * (ghost ? 0.9 : 1) }}>
       {tip ? <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}><polygon points={tail(0)} fill="#FFFFFF" stroke={INK} strokeWidth={5} strokeLinejoin="round" /></svg> : null}
@@ -303,7 +303,7 @@ const World: React.FC<{ t: number; kid: (i: number) => KidS; mums?: number; wave
         <Seg a={L.pin} b={[L.at[0], L.at[1] - 0.03, L.at[2]]} r={0.022} mat={metal("#D2A64C")} /><Ball at={L.pin} r={0.04} mat={gloss(RED)} />
         <mesh position={[L.at[0], L.at[1] - 0.025, L.at[2]]} material={clay("#FFF6E8", { rough: 0.7 })} castShadow receiveShadow><cylinderGeometry args={[0.33, 0.29, 0.05, 48]} /></mesh>
         <Tot at={[L.at[0], L.at[1] + (k.hop ?? 0), L.at[2] + 0.03]} s={KS} yaw={FACEY[i] * 0.6} who={p.who} mouth={k.mouth} eyes={k.eyes} look={k.look} roll={k.roll} brow={k.brow} smile={k.smile ?? 0.8} arms={k.arms ?? UPARMS} kick={0.5 + 0.3 * Math.sin(t * 3 + i)} />
-        <Mum at={[L.at[0] + [-0.23, 0.2, 0.27][i], L.at[1] - 0.72 + 0.52 * smooth(mums) + 0.09 * wave, L.at[2] - 0.2]} s={0.62 * clamp01(mums * 3)} yaw={FACEY[i] * 0.6} skin={p.skin} hair={p.hair} dress={p.dress} cut={p.cut} eyes={0} nod={0.12} roll={0.06 * Math.sin(t * 2 + i)} arms={[[-0.33, 0.95, 0.3], [0.33, 0.95, 0.3]]} />
+        <Mum at={[L.at[0] + [-0.23, 0.26, 0.27][i], L.at[1] - 0.72 + 0.52 * smooth(mums) + 0.09 * wave, L.at[2] - 0.2]} s={0.62 * clamp01(mums * 3)} yaw={FACEY[i] * 0.6} skin={p.skin} hair={p.hair} dress={p.dress} cut={p.cut} eyes={0} nod={0.12} roll={0.06 * Math.sin(t * 2 + i)} arms={[[-0.33, 0.95, 0.3], [0.33, 0.95, 0.3]]} />
       </group>
     ); })}
     {thread > 0.01 ? THREADS.map((pts, i) => { const g = 0.5 * smooth(torn) + 0.0; return torn > 0.01 ? <group key={i}><Tube name={`mw-th${i}`} pts={pts} r={0.021} to={0.5 - g * 0.86} mat={clay("#FF8F7C", { emissive: "#FF6A55", glow: 0.35 })} /><Tube name={`mw-th${i}`} pts={pts} r={0.021} from={0.5 + g * 0.86} mat={clay("#FF8F7C", { emissive: "#FF6A55", glow: 0.35 })} /></group> : <Tube key={i} name={`mw-th${i}`} pts={pts} r={0.021} to={smooth(thread * 1.6 - i * 0.3)} mat={clay("#FF8F7C", { emissive: "#FF6A55", glow: 0.35 })} />; }) : null}
@@ -320,7 +320,9 @@ const Space: React.FC = () => <><Backdrop c={NIGHT} y={0.3} h={11} z={-6} /><Sof
 const mouthPx = (i: number, cam: ReturnType<typeof shotAt>): [number, number] => { const L = LEDGE[i].at, p = screenOf(totMouth([L[0], L[1], L[2] + 0.03], KS, FACEY[i] * 0.6), cam); return [p.x, p.y]; };
 const NAMEP = LEDGE.map((L): V3 => [L.at[0], L.at[1] - 0.1, L.at[2] + 0.33]);
 const Names: React.FC<{ cam: ReturnType<typeof shotAt>; on: number }> = ({ cam, on }) => <>{PLACES.map((p, i) => <Tag key={i} p={NAMEP[i]} view={cam} dy={22} on={on} size={38}>{p.name}</Tag>)}</>;
-const BUB: [number, number][] = [[250, 60], [120, -205], [-205, -80]]; // the bubbles, from the mouths
+const BUB: [number, number][] = [[250, 60], [-52, -212], [-205, -80]]; // the bubbles, from the mouths
+
+const TIPS = (px: [number, number][], i: number): [number, number] => (i === 1 ? [px[1][0] - 6, px[1][1] - 74] : px[i]);
 
 const Hook: React.FC<ShotP> = ({ t, T }) => {
   const cam = shotAt(t, [{ at: 0, c: [0.03, 0.62, 0], h: 2.66, yaw: -0.05, pitch: 0.2 }, { at: 0, dur: 4.4, c: [0.03, 0.62, 0], h: 2.56, yaw: 0.05, pitch: 0.2 }, { at: T.but, dur: 2.2, c: [0.0, 0.5, 0], h: 2.6, yaw: -0.04, pitch: 0.24 }, { at: T.how - 0.2, dur: 2.2, c: [0, 0.75, 0], h: 2.75, yaw: 0.03, pitch: 0.14 }]);
@@ -335,7 +337,7 @@ const Hook: React.FC<ShotP> = ({ t, T }) => {
       </Studio>
       <Names cam={cam} on={1 - ramp(t, T.how - 0.1, 0.3)} />
       {torn > 0 && torn < 1.01 && t < T.how - 0.1 ? THREADS.map((p, i) => { const s = screenOf(p[2], cam); return <Cross key={i} x={s.x} y={s.y} k={clamp01((t - T.not - 0.05 * i) / 0.3)} r={34} />; }) : null}
-      {fly < 0.98 ? [0, 1, 2].map((i) => { const b: [number, number] = [px[i][0] + BUB[i][0], px[i][1] + BUB[i][1]], e: [number, number] = [540, 400]; return <Say key={i} w="մամա" x={lerp(b[0], e[0], fly)} y={lerp(b[1], e[1], fly)} tip={fly < 0.05 ? px[i] : undefined} on={1 + 0.09 * (bump(t, starts[i] - 0.05, 0.4) + bump(t, T.mama + 0.05 * i, 0.45))} size={48} />; }) : null}
+      {fly < 0.98 ? [0, 1, 2].map((i) => { const b: [number, number] = [px[i][0] + BUB[i][0], px[i][1] + BUB[i][1]], e: [number, number] = [540, 400]; return <Say key={i} w="մամա" x={lerp(b[0], e[0], fly)} y={lerp(b[1], e[1], fly)} tip={fly < 0.05 ? TIPS(px, i) : undefined} on={1 + 0.09 * (bump(t, starts[i] - 0.05, 0.4) + bump(t, T.mama + 0.05 * i, 0.45))} size={48} />; }) : null}
       {fly >= 0.98 ? <Say w="մամա" x={540} y={400} on={1 + 0.12 * bump(t, T.how + 0.88, 0.4) + 0.06 * bump(t, T.three, 0.5)} size={48 + 30 * smooth((t - T.how - 0.85) / 0.3)} q /> : null}
     </>
   );
@@ -353,7 +355,7 @@ const Born: React.FC<ShotP> = ({ t, T }) => {
           {g ? null : [0, 1, 2].map((i) => { const L = LEDGE[i].at, from = totMouth([L[0], L[1], L[2] + 0.03], KS, FACEY[i] * 0.6); return <Hop key={i} w="մամա" from={from} to={[L[0] + (i === 1 ? 0.02 : 0), L[1] - 0.1, L[2] + 0.42]} t={t} t0={t0 + each[i] + 0.1} s={0.165} />; })}
         </World>
       </Studio>
-      {g ? [0, 1, 2].map((i) => <Say key={i} w={words[k]} x={px[i][0] + BUB[i][0]} y={px[i][1] + BUB[i][1]} tip={px[i]} on={pop(t, t0 + 0.1 + 0.05 * i) * (1 + 0.08 * bump(t, t0 + 0.1 + per * Math.floor(Math.max(0, t - t0 - 0.1) / per), 0.35))} size={48} />) : null}
+      {g ? [0, 1, 2].map((i) => <Say key={i} w={words[k]} x={px[i][0] + BUB[i][0]} y={px[i][1] + BUB[i][1]} tip={TIPS(px, i)} on={pop(t, t0 + 0.1 + 0.05 * i) * (1 + 0.08 * bump(t, t0 + 0.1 + per * Math.floor(Math.max(0, t - t0 - 0.1) / per), 0.35))} size={48} />) : null}
       <Tag x={540} y={236} on={g ? pop(t, T.same3 - 0.6) : pop(t, T.sep - 0.1)} size={54}>{g ? "նույն վանկերը" : "ամեն տեղ՝ առանձին"}</Tag>
     </>
   );
@@ -570,7 +572,7 @@ const Idle: React.FC<ShotP> = ({ t, T }) => {
         <Teddy at={[0.62, 0.02, 0.12]} yaw={-0.75} s={0.92} /><Duck at={[-0.58, 0.02, 0.16]} yaw={0.85} s={1.05} />
         {lick > 0.05 ? <Swarm max={7} shadow={false} mat={gloss("#DFF3FC", { opacity: 0.8 })} pts={Array.from({ length: 7 }, (_, i) => { const u = (x * 2 + i / 7) % 1; return { p: [(random(`sp${i}`) - 0.5) * 0.16 * (0.4 + u), 0.44 - 0.02 * i * 0.4 + 0.08 * u, 0.24 + 0.06 * u] as V3, r: 0.012 * Math.sin(Math.PI * u) }; })} /> : null}
       </Studio>
-      <Say w="մամա" x={px.x + 170} y={px.y - 275} tip={[px.x + 60, px.y - 30]} on={q1} size={52} q /><Say w="մամա" x={px.x - 170} y={px.y - 275} tip={[px.x - 60, px.y - 30]} on={q2} size={52} q />
+      <Say w="մամա" x={px.x + 205} y={px.y - 262} tip={[px.x + 112, px.y + 14]} on={q1} size={52} q /><Say w="մամա" x={px.x - 205} y={px.y - 262} tip={[px.x - 112, px.y + 14]} on={q2} size={52} q />
       <Tag x={540} y={236} on={pop(t, T.isB - 0.05)} size={66}>թոթովանք</Tag>
     </>
   );
@@ -585,7 +587,7 @@ const Give: React.FC<ShotP> = ({ t, T }) => {
   const X = 0.52, hear = smooth((t - T.mama3 + 0.1) / 0.35), melt = smooth((t - T.decides + 0.15) / 0.4), rep = t > T.rep - 0.5 && t < T.so ? 1 : 0, wear = smooth((t - T.becomes - 0.25) / 0.5), lean = smooth((t - T.big + 0.6) / 0.6);
   const cam = shotAt(t, [{ at: 0, c: [0, 0.86, 0], h: 2.05, yaw: 0.14, pitch: 0.1 }, { at: T.parents.start - 0.1, dur: 2.6, c: [0, 0.86, 0], h: 1.86, yaw: 0, pitch: 0.1 }, { at: T.mum - 0.25, dur: 0.9, c: [-0.27, 0.84, 0], h: 1.38, yaw: 0.1, pitch: 0.07 }, { at: T.so - 0.2, dur: 1.0, c: [-0.08, 0.78, 0.1], h: 1.62, yaw: -0.02, pitch: 0.14 }]);
   const by: V3 = [0, 0.44, 0.02], bs = 0.64, bm = totMouth(by, bs), m = Math.max(flap(t, T.mama3 - 0.08, 2, 0.3), t > T.so && t < T.becomes ? 0.6 * flap(t, T.so + 0.1, 5, 0.3) : 0), tap = 0.03 * Math.sin(t * 9) * rep;
-  const mum: ToyPose = sit({ lean: 0.1 * lean * (1 - melt), side: -0.1 * lean, arms: [melt > 0.1 && wear < 0.3 ? { to: [lerp(-0.16, 0.0, melt), lerp(0.64, 0.83 + tap, melt), lerp(0.28, 0.2, melt)], pole: [-1, -0.7, 0.1] } : LAP(0), LAP(1)], head: { yaw: 0.42 * lean * (1 - 0.55 * melt), roll: -0.1 * lean - 0.08 * melt, pitch: 0.12 * lean }, face: { worry: 0.22, smile: 1, open: hear > 0.4 && melt < 0.6 ? 0.6 : 0.5 * flap(t, T.rep - 0.35, 5, 0.3) * rep, brow: hear, blush: 0.4 + 0.5 * melt, eyes: melt > 0.9 && t < T.rep - 0.4 ? 0.06 : 1, look: [0.7 * lean, -0.5 * lean] } });
+  const mum: ToyPose = sit({ lean: 0.1 * lean * (1 - melt), side: -0.1 * lean, arms: [melt > 0.1 && wear < 0.3 ? { to: [lerp(-0.16, 0.0, melt), lerp(0.64, 0.83 + tap, melt), lerp(0.28, 0.2, melt)], pole: [-1, -0.7, 0.1] } : LAP(0), LAP(1)], head: { yaw: 0.42 * lean * (1 - 0.55 * melt), roll: -0.1 * lean - 0.08 * melt, pitch: 0.12 * lean }, face: { worry: 0.3, smile: 1, open: hear > 0.4 && melt < 0.6 ? 0.6 : 0.5 * flap(t, T.rep - 0.35, 5, 0.3) * rep, brow: hear, blush: 0.4 + 0.5 * melt, eyes: melt > 0.9 && t < T.rep - 0.4 ? 0.06 : 1, look: [0.7 * lean, -0.5 * lean] } });
   const sad = smooth((t - T.decides) / 0.5), dad: ToyPose = sit({ lean: 0.12 * lean * (1 - sad), side: 0.1 * lean * (1 - sad), arms: [LAP(0), LAP(1)], head: { yaw: -0.42 * lean, roll: 0.1 * lean, pitch: 0.12 * lean + 0.06 * sad }, face: { smile: sad > 0.5 ? (t > T.so ? 0.6 : -0.5) : 0.9, worry: sad > 0.5 && t < T.so ? 0.9 : 0.22, brow: hear * (1 - sad), look: [-0.7 * lean, -0.4 * lean] } });
   const gather = smooth((t - T.becomes + 0.15) / 0.45), tb: V3 = [0, 0.475, 0.72], s = 0.13;
   const chest: V3 = [-X + 0.03, 0.8, 0.13];
@@ -597,11 +599,11 @@ const Give: React.FC<ShotP> = ({ t, T }) => {
         <Person at={[-X, 0, -0.06]} look={MOM} pose={mum} hands={[melt > 0.1 && wear < 0.3 ? { i: 0, dir: [0.95, 0.4, 0.1], up: [-0.1, 0.1, 1], pose: "flat" } : { i: 0, dir: [0.2, -0.15, 1], up: [0, 1, 0.2], pose: "flat" }, { i: 1, dir: [-0.2, -0.15, 1], up: [0, 1, 0.2], pose: "flat" }]} onTorso={wear >= 1 ? <Sign w="մամա" at={[0, 0.25, 0.178]} s={1} /> : undefined} />
         <Person at={[X, 0, -0.06]} look={DAD} pose={dad} hands={[{ i: 0, dir: [0.2, -0.15, 1], up: [0, 1, 0.2], pose: "flat" }, { i: 1, dir: [-0.2, -0.15, 1], up: [0, 1, 0.2], pose: "flat" }]} onHead={<Whiskers c={DAD.hair ?? "#2C2430"} />} />
         <Tot at={by} s={bs} mouth={m} smile={0.7} turn={0.2 * Math.sin(t * 1.3)} look={[0.3 * Math.sin(t * 1.1), t > T.so ? -0.7 : 0]} brow={0.3} kick={0.6} roll={0.05 * Math.sin(t * 2.3)} arms={[[-0.23, 0.25 + 0.1 * m, 0.22], [0.23, 0.25 + 0.1 * m, 0.22]]} />
-        {gather <= 0 ? <Hop w="մամա" from={bm} to={tb} t={t} t0={T.mama3} s={s} mess={1} /> : wear < 1 ? <Sign w="մամա" str={wear > 0.5} at={mix3([0, 0.475 + 0.42 * Math.sin((Math.PI / 2) * gather), 0.72], [chest[0], chest[1], chest[2] + 0.0], wear)} s={lerp(1.15, 1, wear) * (0.6 + 0.4 * gather)} /> : null}
+        {gather <= 0 ? <Hop w="մամա" from={bm} to={tb} t={t} t0={T.mama3} s={s} mess={1} /> : wear < 1 ? <Sign w="մամա" str={wear > 0.5} at={mix3([0, 0.475 + 0.13 * Math.sin((Math.PI / 2) * gather), 0.78], [chest[0], chest[1], chest[2] + 0.0], wear)} s={lerp(1.15, 1, wear) * (0.6 + 0.4 * gather)} /> : null}
         {[0, 1, 2].map((i) => { const u = clamp01((t - T.decides - 0.1 - 0.22 * i) / 1.6); return u > 0 && u < 1 ? <Love key={i} at={[-X + 0.24 * (i - 1) + 0.04 * Math.sin(t * 4 + i), 1.38 + 0.42 * u, 0.12]} s={0.17 * Math.sin(Math.PI * Math.min(1, u * 1.1 + 0.05))} rot={[0, 0, 0.25 * (1 - i)]} /> : null; })}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.mean - 0.05) * (1 - ramp(t, T.mama3 - 0.2, 0.2))} size={54}>իմաստը տալիս են մեծերը</Tag>
-      <Say w="մամա" x={600} y={385} tip={[430, 575]} on={(pop(t, T.rep - 0.35) + 0.1 * bump(t, T.rep + 0.3, 0.4)) * (1 - ramp(t, T.so - 0.15, 0.2))} size={56} />
+      <Say w="մամա" x={600} y={385} tip={[548, 535]} on={(pop(t, T.rep - 0.35) + 0.1 * bump(t, T.rep + 0.3, 0.4)) * (1 - ramp(t, T.so - 0.15, 0.2))} size={56} />
       <Stamp x={540} y={262} on={clamp01((t - T.becomes - 0.55) / 0.22)} color="#1E9C8C" size={92}>բառ</Stamp>
     </>
   );
@@ -658,11 +660,11 @@ const Lamp: React.FC<{ at: V3 }> = ({ at }) => <group position={at}><Lathe at={[
 const Feed: React.FC<ShotP> = ({ t, T }) => {
   const suck = Math.sin(t * 8), hum = smooth((t - T.noseN + 0.1) / 0.3), cant = pop(t, T.cant - 0.1) * (1 - ramp(t, T.noseN - 0.15, 0.2));
   const cam = shotAt(t, [{ at: 0, c: [0.02, 0.98, 0], h: 1.75, yaw: 0.35, pitch: 0.1 }, { at: T.milk - 0.15, dur: 1.5, c: [0.0, 0.92, 0.1], h: 1.2, yaw: 0.2, pitch: 0.12 }, { at: T.cant - 0.6, dur: 1.1, c: [-0.13, 1.0, 0.26], h: 0.58, yaw: 0.08, pitch: 0.08 }, { at: T.noseN, dur: 2.2, c: [-0.13, 1.04, 0.26], h: 0.62, yaw: -0.04, pitch: 0.08 }]);
-  const pose: ToyPose = sit({ arms: [{ to: [-0.27, 0.84, 0.24], pole: [-1, -0.5, -0.1] }, { to: [0.13, 0.92, 0.42], pole: [1, -0.5, 0] }], head: { pitch: 0.3, yaw: -0.22, roll: 0.06 }, face: { smile: 0.8, eyes: 0.5, look: [-0.4, -0.9] } });
+  const pose: ToyPose = sit({ arms: [{ to: [-0.27, 0.84, 0.24], pole: [-1, -0.5, -0.1] }, { to: [0.13, 0.92, 0.42], pole: [1, -0.5, 0] }], head: { pitch: 0.3, yaw: -0.22, roll: 0.06 }, face: { smile: 1, eyes: 0.95, worry: 0.55, brow: 0.35, blush: 0.75, look: [-0.7, -1.1] } });
   const hd: V3 = [-0.2, 0.96, 0.24], hq: V3 = [-0.42, 0.12, 0.3];
   // the nose of the tilted head, for what comes out of it
   const M = new THREE.Matrix4().compose(new THREE.Vector3(...hd), new THREE.Quaternion().setFromEuler(new THREE.Euler(...hq)), new THREE.Vector3(0.62, 0.62, 0.62)), at = (p: V3): V3 => { const v = new THREE.Vector3(...p).applyMatrix4(M); return [v.x, v.y, v.z]; };
-  const n0 = at([0.03, -0.03, 0.235]), path: V3[] = [n0, [n0[0] - 0.035, n0[1] + 0.05, n0[2] + 0.07], [n0[0] - 0.12, n0[1] + 0.11, n0[2] + 0.06], [n0[0] - 0.17, n0[1] + 0.2, n0[2] + 0.03], [n0[0] - 0.12, n0[1] + 0.31, n0[2]]];
+  const n0 = at([0.03, -0.03, 0.235]), path: V3[] = [n0, [n0[0] - 0.012, n0[1] + 0.055, n0[2] + 0.06], [n0[0] - 0.045, n0[1] + 0.125, n0[2] + 0.06], [n0[0] - 0.1, n0[1] + 0.185, n0[2] + 0.04], [n0[0] - 0.15, n0[1] + 0.225, n0[2] + 0.02]];
   return (
     <>
       <Studio view={cam} at={[0, 0.8, 0]} area={1.7} floor={false} bg="#4A6B86" light={1.75} ambient={0.62} shade={0.8} keyColor="#FFDFB0" keyDir={[3.4, 4.6, 3.6]}>
@@ -672,11 +674,11 @@ const Feed: React.FC<ShotP> = ({ t, T }) => {
           <Seg a={[-0.1, 0.82, 0.26]} b={[0.2, 0.72, 0.3]} r={0.105} r2={0.08} mat={clay("#FFE7BE", { rough: 0.95 })} />
           <group position={[hd[0], hd[1], hd[2] + 0.0]} rotation={hq} scale={0.62}>
             <TotHead who={OUR} press={1} eyes={t > T.mmm - 0.2 ? -1 : 0.75} smile={0} puff={0.35 + 0.35 * suck} look={[0.3, 0.3]} brow={0.2} />
-            <group position={[0.004, -0.092, 0.212 + 0.004 * suck]} rotation={[Math.PI / 2 - 0.35, 0, -0.42]}><Bottle s={1.25} milk={0.8} /></group>
+            <group position={[0.004, -0.092, 0.212 + 0.004 * suck]} rotation={[Math.PI / 2 + 0.12, 0, -0.62]}><Bottle s={1.12} milk={1.0} /></group>
           </group>
         </Person>
         <group position={[0, 0, -0.06]}><Flow path={path} t={t} k={hum} front={smooth((t - T.noseN + 0.05) / 0.7)} color={NOSE} n={22} sp={0.55} r={0.0085} amp={0.009} />
-          {[0, 1, 2].map((i) => { const k = pop(t, T.mmm - 0.05 + 0.16 * i); return <Blk key={i} ch="մ" at={[-0.385 + 0.083 * i, 1.235 + 0.012 * Math.sin(t * 5 + i), 0.3]} s={0.078 * k} rot={[-0.05, 0.05, 0.08 * Math.sin(t * 5 + i)]} />; })}</group>
+          {[0, 1, 2].map((i) => { const k = pop(t, T.mmm - 0.05 + 0.16 * i); return <Blk key={i} ch="մ" at={[-0.39 + 0.085 * i, 1.255 + 0.012 * Math.sin(t * 5 + i), 0.3]} s={0.078 * k} rot={[-0.05, 0.05, 0.08 * Math.sin(t * 5 + i)]} />; })}</group>
       </Studio>
       <Tag x={540} y={236} on={cant} size={54} bg="#FBE3E3">բերանը չի կարող բացել</Tag>
       <Tag x={540} y={236} on={pop(t, T.noseN)} size={60} bg="#BFDDF5">քթով՝ «մմմ»</Tag>
@@ -685,7 +687,7 @@ const Feed: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 const cribGeo = () => build("mw-crib", () => { const o: Part[] = [], w = "#FFFDF6"; for (const z of [-0.32, 0.32]) { o.push({ g: BX(1.0, 0.06, 0.05, 0.012), c: w, at: [0, 0.72, z] }, { g: BX(1.0, 0.06, 0.05, 0.012), c: w, at: [0, 0.22, z] }); for (let i = 0; i < 9; i++) o.push({ g: CY(0.013, 0.46, 10), c: w, at: [-0.4 + i * 0.1, 0.47, z] }); } for (const x of [-0.5, 0.5]) { for (const z of [-0.32, 0.32]) o.push({ g: BX(0.06, 0.86, 0.06, 0.012), c: "#E9B98C", at: [x, 0.43, z] }, { g: SP(0.042), c: "#E9B98C", at: [x, 0.88, z] }); o.push({ g: BX(0.045, 0.06, 0.62, 0.012), c: w, at: [x, 0.72, 0] }, { g: BX(0.045, 0.06, 0.62, 0.012), c: w, at: [x, 0.22, 0] }); } o.push({ g: BX(0.94, 0.12, 0.58, 0.03), c: "#CFE3EE", at: [0, 0.3, 0] }); return o; });
-const Call: React.FC<ShotP> = ({ t, T }) => {
+const Crib: React.FC<ShotP> = ({ t, T }) => {
   const s0 = T.acc, turn = smooth((t - T.turns - 0.1) / 0.6), come = smooth((t - T.toMom2) / 0.8), cam = shotAt(t, [{ at: 0, c: [0.02, 0.92, 0], h: 2.15, yaw: 0.2, pitch: 0.1 }, { at: s0 - 0.1, dur: 3.4, c: [0.02, 0.92, 0], h: 1.85, yaw: -0.03, pitch: 0.1 }]);
   const by: V3 = [-0.42, 0.36, 0.02], bs = 0.74, m = t < T.turns - 0.05 ? 0 : flap(t, T.turns, 7, 0.27), px = screenOf(totMouth(by, bs), cam), mama = t > T.turns - 0.05;
   const mp: ToyPose = { lean: 0.22 * come, arms: turn < 0.5 ? [{ to: [-0.15, 1.0, 0.34], pole: [-1, -0.5, 0] }, { to: [0.15, 1.0, 0.34], pole: [1, -0.5, 0] }] : [{ to: [-0.17, lerp(1.0, 1.02, come), lerp(0.34, 0.46, come)], pole: [-1, -0.5, 0] }, { to: [0.17, lerp(1.0, 1.02, come), lerp(0.34, 0.46, come)], pole: [1, -0.5, 0] }], head: { pitch: 0.12 * come }, face: { smile: 1, open: 0.5 * come, brow: 0.8 * turn, look: [0, -0.4] } };
@@ -710,23 +712,23 @@ const inkGeo = () => once("mw-wink", () => { const g = [-0.18, 0, 0.18].map((z, 
 // word cards that fly like butterflies: two wings each
 const Flutter: React.FC<{ list: { p: V3; yaw: number; s: number; f: number }[]; color: string }> = ({ list, color }) => {
   const ms = list.flatMap(({ p, yaw, s, f }) => [0, 1].map((q) => { const m = new THREE.Matrix4().makeTranslation(...p); m.multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(0.55, yaw, 0, "YXZ"))); m.multiply(new THREE.Matrix4().makeRotationZ((q ? 1 : -1) * 0 + (q ? Math.PI - 0.2 - f : 0.2 + f))); return m.multiply(new THREE.Matrix4().makeScale(s, s * (q ? -1 : 1), s)); }));
-  return <><Inst geo={wingGeo()} mat={clay(color, { rough: 0.7, side: THREE.DoubleSide })} ms={ms} shadow /><Inst geo={inkGeo()} mat={clay("#FFFFFF", { rough: 0.7, side: THREE.DoubleSide })} ms={ms} /></>;
+  return <><Inst geo={wingGeo()} mat={clay(color, { rough: 0.7, side: THREE.DoubleSide, emissive: color, glow: 0.45 })} ms={ms} shadow /><Inst geo={inkGeo()} mat={clay("#FFFFFF", { rough: 0.7, side: THREE.DoubleSide, emissive: "#FFFFFF", glow: 0.5 })} ms={ms} /></>;
 };
 const MOMC = "#9A7DD0", DADC = "#7FB262";
 const NETP: [number, number][] = [[0.21, 0], [0.205, 0.16], [0.17, 0.36], [0.09, 0.54], [0.02, 0.6]];
 const Net: React.FC<ShotP> = ({ t, T }) => {
   const s0 = T.count.start, G: V3 = [0.45, 0.76, -0.4], R = 0.64, go = T.mur, sw = t > go ? Math.sin((t - go) * 3.4) : 0.2 * Math.sin(t * 2), n = 40;
   const cam = shotAt(t, [{ at: 0, c: [0.1, 0.98, 0], h: 2.6, yaw: 0.2, pitch: 0.1 }, { at: s0 - 0.1, dur: 3, c: [0.05, 0.98, 0], h: 2.3, yaw: 0.05, pitch: 0.1 }, { at: T.world, dur: 4.6, c: [0.05, 1.0, 0], h: 2.15, yaw: -0.08, pitch: 0.12 }]);
-  const mouthN: V3 = [-0.02 + 0.26 * sw, 1.62 + 0.13 * Math.cos((t - go) * 6.8) * (t > go ? 1 : 0), 0.42];
+  const mouthN: V3 = [0.17 + 0.16 * sw, 1.84 + 0.1 * Math.cos((t - go) * 6.8) * (t > go ? 1 : 0), 0.42];
   const count = Math.round(1072 * smooth((t - T.coll + 0.2) / (T.n1072 + 0.35 - T.coll)));
   const list = Array.from({ length: n }, (_, i) => {
     const a = go + 0.3 + (i / n) * (T.n1072 + 0.6 - go), born = s0 - 0.6 + random(`b${i}`) * 1.4, u = clamp01((t - a + 1.1) / 1.1), th = random(`th${i}`) * 6.28, ph = 0.15 + random(`ph${i}`) * 1.2, r = R + 0.12 + 0.5 * smooth((t - born) / 1.5) * (0.35 + 0.65 * random(`r${i}`));
     const w = th + t * (0.5 + 0.4 * random(`sp${i}`)), home: V3 = [G[0] + r * Math.cos(ph) * Math.cos(w), G[1] + r * Math.sin(ph) + 0.08 * Math.sin(t * 5 + i), G[2] + 0.25 + r * Math.cos(ph) * Math.sin(w) * 0.8];
     const p = mix3(home, [mouthN[0], mouthN[1] - 0.05, mouthN[2]], smooth(u)); p[1] += 0.18 * Math.sin(Math.PI * u);
-    return { p, yaw: w + 1.2, s: (t > a ? 0 : 0.115) * clamp01((t - born) / 0.4) * (1 - 0.35 * u), f: 0.55 + 0.5 * Math.sin(t * 17 + i * 1.7), m: i % 2 };
+    return { p, yaw: w + 1.2, s: (t > a ? 0 : 0.15) * clamp01((t - born) / 0.4) * (1 - 0.35 * u), f: 0.55 + 0.5 * Math.sin(t * 17 + i * 1.7), m: i % 2 };
   });
-  const pose: ToyPose = { twist: 0.25 * sw, side: -0.06 * sw, arms: [{ to: [-0.02 + 0.1 * sw, 1.02, 0.36], pole: [-1, -0.6, 0] }, { to: [0.2 + 0.16 * sw, 1.18, 0.38], pole: [1, -0.6, 0] }], head: { yaw: 0.35 + 0.2 * sw, pitch: -0.12 }, face: { smile: 1, open: t > go ? 0.35 : 0, brow: 0.6, look: [0.6, 0.5] } };
-  const px = -0.62, h1: V3 = [px - 0.02 + 0.1 * sw, 1.02, 0.42], ax = new THREE.Vector3(mouthN[0], mouthN[1], mouthN[2]).sub(new THREE.Vector3(...h1)).normalize(), qn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), ax);
+  const pose: ToyPose = { twist: 0.25 * sw, side: -0.06 * sw, arms: [{ to: [0.0 + 0.1 * sw, 1.06, 0.36], pole: [-1, -0.6, 0] }, { to: [0.24 + 0.14 * sw, 1.3, 0.36], pole: [1, -0.6, 0] }], head: { yaw: 0.4 + 0.2 * sw, pitch: -0.2 }, face: { smile: 1, open: t > go ? 0.35 : 0, brow: 0.6, look: [0.6, 0.5] } };
+  const px = -0.62, h1: V3 = [px + 0.0 + 0.1 * sw, 1.06, 0.42], ax = new THREE.Vector3(mouthN[0], mouthN[1], mouthN[2]).sub(new THREE.Vector3(...h1)).normalize(), ringQ = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0.8, 0.72 + 0.15 * sw, 0.42).normalize());
   const rim: V3 = [mouthN[0] - ax.x * 0.2, mouthN[1] - ax.y * 0.2, mouthN[2] - ax.z * 0.2];
   return (
     <>
@@ -737,8 +739,8 @@ const Net: React.FC<ShotP> = ({ t, T }) => {
         <Person at={[px, 0, 0.06]} look={{ top: "#D8C3A0", legs: "#5C5648", hair: "#6B4A35", style: "short", logo: false }} pose={pose} hands={[{ i: 0, dir: [0.75, 0.5, 0.4], up: [-0.3, 0.3, 0.9], pose: "fist" }, { i: 1, dir: [0.3, 0.7, 0.5], up: [0.6, -0.1, 0.8], pose: "fist" }]} onHead={<Glasses />} onTorso={<RBox at={[0, 0.36, 0.115]} size={[0.1, 0.17, 0.03]} r={0.012} mat={clay("#FFFFFF")} />} />
         {/* the net: a stick, a ring, a bag of gauze */}
         <Seg a={[h1[0] - ax.x * 0.25, h1[1] - ax.y * 0.25, h1[2] - ax.z * 0.25]} b={rim} r={0.016} mat={clay("#B98556")} />
-        <group position={mouthN} quaternion={qn}><group rotation={[0, 1.0, 0]}><mesh material={clay("#C65B4E", { rough: 0.5 })} castShadow><torusGeometry args={[0.21, 0.014, 10, 44]} /></mesh>
-          <group rotation={[-Math.PI / 2 - 0.25 - 0.12 * Math.sin(t * 6), 0, 0]}><Lathe at={[0, 0, 0]} name="mw-net" pts={NETP} mat={clay("#FFFFFF", { opacity: 0.32, side: THREE.DoubleSide, rough: 0.9 })} /><mesh geometry={once("mw-netw", () => new THREE.LatheGeometry(new THREE.SplineCurve(NETP.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(11), 20))} material={once("mw-netm", () => new THREE.MeshBasicMaterial({ color: "#FFFFFF", wireframe: true }))} /></group></group></group>
+        <group position={mouthN} quaternion={ringQ}><group><mesh material={clay("#C65B4E", { rough: 0.5 })} castShadow><torusGeometry args={[0.21, 0.014, 10, 44]} /></mesh>
+          <group rotation={[-Math.PI / 2 - 0.12 * Math.sin(t * 6), 0, 0]}><Lathe at={[0, 0, 0]} name="mw-net" pts={NETP} mat={clay("#FFFFFF", { opacity: 0.32, side: THREE.DoubleSide, rough: 0.9 })} /><mesh geometry={once("mw-netw", () => new THREE.LatheGeometry(new THREE.SplineCurve(NETP.map(([x, y]) => new THREE.Vector2(x, y))).getPoints(11), 20))} material={once("mw-netm", () => new THREE.MeshBasicMaterial({ color: "#FFFFFF", wireframe: true }))} /></group></group></group>
         <Flutter color={MOMC} list={list.filter((b) => b.m === 0)} /><Flutter color={DADC} list={list.filter((b) => b.m === 1)} />
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.anth) * (1 - ramp(t, T.coll - 0.3, 0.2))} size={56}>Ջորջ Մերդոք</Tag>
@@ -756,7 +758,7 @@ const Hundred: React.FC<{ at: V3; n: number; k: number; built: number; hot: stri
   const box = () => once("mw-cell", () => { const g = BX(1, 1, 1, 0.12); return g; });
   return (
     <>
-      <Copies geo={box()} mat={clay("#FFFFFF", { rough: 0.55, coat: 0.2 })} items={Array.from({ length: 100 }, (_, i) => { const p = cell(i), d = drop(i), on = i < lit, b = on ? 0.03 * Math.max(0, 1 - Math.abs(lit - i) / 5) : 0; return { p: [p[0], p[1] + d.y, p[2] + b] as V3, s: d.s * CS * 0.94, c: on ? hot : "#E4DCD3" }; })} />
+      <Copies geo={box()} mat={clay("#FFFFFF", { rough: 0.55, coat: 0.2 })} items={Array.from({ length: 100 }, (_, i) => { const p = cell(i), d = drop(i), on = i < lit, b = on ? 0.03 * Math.max(0, 1 - Math.abs(lit - i) / 5) : 0; return { p: [p[0], p[1] + d.y, p[2] + b] as V3, s: d.s * CS * 0.94, c: on ? hot : (i + Math.floor(i / 10)) % 2 ? "#F6E3C6" : "#EAD0AC" }; })} />
       {["մ", "ն"].map((ch, q) => <Copies key={ch} geo={once("mw-cf", () => new THREE.PlaneGeometry(0.8, 0.8))} mat={glyphMat(ch, "#FFFFFF")} shadow={false} items={Array.from({ length: 50 }, (_, j) => { const i = j * 2 + q, p = cell(i), on = i < lit, b = on ? 0.03 * Math.max(0, 1 - Math.abs(lit - i) / 5) : 0; return { p: [p[0], p[1], p[2] + CS * 0.475 + b] as V3, s: on ? CS : 0, c: "#FFFFFF" }; })} />)}
     </>
   );
@@ -773,8 +775,8 @@ const Share: React.FC<ShotP> = ({ t, T }) => {
       <Studio view={cam} at={[0, 0.7, 0]} area={2.0} floor={false} bg="#F0C9A6" {...SOFT}>
         <Nursery z={-1.0} wall="#EDBE97" panel="#FBE8D2" floor="#C58E68" /><Rug at={[0, 0, 0.15]} r={1.25} c="#F9E3C4" c2="#D9826C" />
         <Hundred at={[-X, 0, 0]} n={SHARE.mom} k={k1} built={b1} hot={NOSE} /><Hundred at={[X, 0, 0]} n={SHARE.dad} k={k2} built={b2} hot={NOSE} />
-        <Person at={[-X, top + 0.5 * (1 - pop(t, T.mot + 0.35)) , -0.09]} scale={PS} look={MOM} pose={sitTop({ arms: [{ to: [-0.19, 0.6, 0.2], pole: [-1, -0.3, -0.4] }, k1 > 0.5 && !gift ? { to: [0.34, 1.35 + 0.05 * Math.sin(t * 8), 0.1], pole: [1, -0.4, 0] } : { to: [0.19, 0.6, 0.2], pole: [1, -0.3, -0.4] }], head: { yaw: gift ? 0.5 : 0, pitch: 0.05 }, face: { smile: 1, open: k1 > 0.5 && !gift ? 0.45 : 0, look: gift ? [0.6, 0] : [0, k1 > 0.2 ? -0.6 : 0], brow: 0.5 } })} />
-        {b2 > 0.4 ? <Person at={[X, top + 0.5 * (1 - pop(t, T.fat + 0.4)), -0.09]} scale={PS} look={DAD} pose={sitTop({ arms, head: { yaw: 0, pitch: gift && t < T.tL ? -0.15 : 0.1 }, face: { smile: gift ? 1 : k2 > 0.5 ? -0.5 : 0.5, open: gift ? 0.4 : 0, worry: k2 > 0.5 && !gift ? 0.8 : 0, look: gift && t < T.tL ? [0, 0.7] : [0, -0.6], brow: gift ? 0.7 : 0 } })} onHead={<Whiskers c={DAD.hair ?? "#2C2430"} />} /> : null}
+        <Person at={[-X, top + 0.22 * (1 - pop(t, T.mot + 0.35)) , -0.09]} scale={PS} look={MOM} pose={sitTop({ arms: [{ to: [-0.19, 0.6, 0.2], pole: [-1, -0.3, -0.4] }, k1 > 0.5 && !gift ? { to: [0.34, 1.35 + 0.05 * Math.sin(t * 8), 0.1], pole: [1, -0.4, 0] } : { to: [0.19, 0.6, 0.2], pole: [1, -0.3, -0.4] }], head: { yaw: gift ? 0.5 : 0, pitch: 0.05 }, face: { smile: 1, open: k1 > 0.5 && !gift ? 0.45 : 0, look: gift ? [0.6, 0] : [0, k1 > 0.2 ? -0.6 : 0], brow: 0.5 } })} />
+        {b2 > 0.4 ? <Person at={[X, top + 0.22 * (1 - pop(t, T.fat + 0.4)), -0.09]} scale={PS} look={DAD} pose={sitTop({ arms, head: { yaw: 0, pitch: gift && t < T.tL ? -0.15 : 0.1 }, face: { smile: gift ? 1 : k2 > 0.5 ? -0.5 : 0.5, open: gift ? 0.4 : 0, worry: k2 > 0.5 && !gift ? 0.8 : 0, look: gift && t < T.tL ? [0, 0.7] : [0, -0.6], brow: gift ? 0.7 : 0 } })} onHead={<Whiskers c={DAD.hair ?? "#2C2430"} />} /> : null}
         {drops.map(([ch, a], i) => { const u = clamp01((t - a + 0.35) / 0.4); return u <= 0 ? null : <Blk key={i} ch={ch} at={[X + [-0.075, 0.075, -0.07, 0.08][i], lerp(1.9, top + PS * 0.68 + (i < 2 ? 0.115 : 0.0), u * u), 0.13 + (i < 2 ? 0.0 : 0.0)]} s={0.118} rot={[(1 - u) * 3, 0.12 * (i % 2 ? 1 : -1), 0]} />; })}
       </Studio>
       <Tag p={[-X, WH * 0.27, 0.06]} view={cam} dx={0} dy={0} on={pop(t, T.p55 + 0.15) * (1 - ramp(t, T.fathers - 0.2, 0.2))} size={74} bg="#BFDDF5">55%</Tag>
@@ -911,8 +913,8 @@ const Root: React.FC<ShotP> = ({ t, T }) => {
           {t > T.arm2 - 0.3 && R > 0.01 ? <Stone ch="պ" back="հ" at={[up[0], up[1] + 0.07 * Math.sin(Math.PI * flip), up[2] + 0.1 * (1 - dock) + 0.02]} s={sR * lerp(1.35, 1, dock) * (1 + 0.08 * bump(t, T.hayr2, 0.5))} turn={Math.PI * flip} ink="#D9600A" /> : null}</> : null}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.inh - 0.1) * (1 - ramp(t, T.mat - 0.55, 0.2))} size={62} bg="#FFD43B">ժառանգություն</Tag>
-      <Tag x={300} y={236} on={pop(t, T.mat - 0.45) * (t > T.old - 0.1 && t < T.lat2 ? 0 : 1)} size={46}>լատիներեն</Tag><Tag x={760} y={236} on={pop(t, T.mat - 0.3) * (t > T.old - 0.1 && t < T.lat2 ? 0 : 1)} size={46}>հայերեն</Tag>
-      <Tag p={[0.62, -0.8, 0.5]} view={cam} dx={0} dy={0} on={pop(t, T.old + 0.35) * (1 - ramp(t, T.lat2 + 0.1, 0.2))} size={48} bg="#FFE3A8">նույն հին արմատը</Tag>
+      <Tag x={300} y={236} on={pop(t, T.mat - 0.45) * (t < T.old - 0.1 ? 1 : ramp(t, T.lat2 + 0.95, 0.3))} size={46}>լատիներեն</Tag><Tag x={760} y={236} on={pop(t, T.mat - 0.3) * (t < T.old - 0.1 ? 1 : ramp(t, T.lat2 + 0.95, 0.3))} size={46}>հայերեն</Tag>
+      <Call p={[0, -0.66, 0.6]} view={cam} x={540} y={640} on={pop(t, T.old + 0.3) * (1 - ramp(t, T.lat2 + 0.05, 0.2))} bg="#FFE3A8" size={54}>նույն հին արմատը</Call>
       <Tag x={540} y={1020} on={pop(t, T.pp + 0.05)} size={80} bg="#FFE3A8"><span style={{ color: "#D9600A" }}>պ</span> → <span style={{ color: "#1E7A6D", opacity: t > T.hh - 0.05 ? 1 : 0.15 }}>հ</span></Tag>
     </>
   );
@@ -921,14 +923,14 @@ const Root: React.FC<ShotP> = ({ t, T }) => {
 // ================================================================ close
 const Alike: React.FC<ShotP> = ({ t, T }) => {
   const s0 = T.close.start, th = smooth((t - s0 - 0.3) / 0.7), torn = clamp01((t - T.kin2 - 0.05) / 0.35), g = 0.5 * smooth(torn), cam = shotAt(t, [{ at: 0, c: [0, 1.08, 0], h: 1.75, yaw: -0.12, pitch: 0.1 }, { at: s0, dur: 3, c: [0, 1.1, 0], h: 1.6, yaw: 0.05, pitch: 0.1 }]);
-  const X = 0.48, y = 0.84, pts: V3[] = [[-X, y + 0.12, 0.2], [-0.36, y + 0.55, 0.2], [0, y + 0.76, 0.2], [0.36, y + 0.55, 0.2], [X, y + 0.12, 0.2]], look = Math.sin((t - s0) * 3.2);
-  const pose: ToyPose = { hip: -0.33, feet: [{ p: [-0.1, 0, 0.36] }, { p: [0.1, 0, 0.36] }], arms: [{ to: [-0.11, 0.84, 0.36], pole: [-1, -0.4, -0.2] }, { to: [0.11, 0.84, 0.36], pole: [1, -0.4, -0.2] }], head: { yaw: 0.62 * look * (1 - torn), pitch: 0.12 }, face: { look: [0.6 * look * (1 - torn), -0.7 * (1 - torn)], brow: 0.5 + 0.5 * torn, smile: torn > 0.3 ? 0 : 0.4, open: 0.4 * bump(t, T.kin2 + 0.05, 0.8) } };
+  const X = 0.48, y = 0.84, pts: V3[] = [[-X, y + 0.06, 0.3], [-0.42, y + 0.55, 0.25], [0, y + 0.8, 0.2], [0.42, y + 0.55, 0.25], [X, y + 0.06, 0.3]], look = Math.sin((t - s0) * 3.2), shr = smooth((t - T.kin2 - 0.1) / 0.35);
+  const pose: ToyPose = { hip: -0.33, feet: [{ p: [-0.1, 0, 0.36] }, { p: [0.1, 0, 0.36] }], arms: [{ to: [lerp(-0.11, -0.36, shr), lerp(0.84, 1.08, shr), lerp(0.36, 0.28, shr)], pole: [-1, -0.6, -0.2] }, { to: [lerp(0.11, 0.36, shr), lerp(0.84, 1.08, shr), lerp(0.36, 0.28, shr)], pole: [1, -0.6, -0.2] }], head: { roll: -0.12 * shr, yaw: 0.62 * look * (1 - torn), pitch: 0.12 }, face: { look: [0.6 * look * (1 - torn), -0.7 * (1 - torn)], brow: 0.5 + 0.5 * torn, smile: torn > 0.3 ? 0 : 0.4, open: 0.4 * bump(t, T.kin2 + 0.05, 0.8) } };
   const p = screenOf(pts[2], cam);
   return (
     <>
       <Studio view={cam} at={[0, 0.9, 0]} area={1.8} floor={false} bg="#7FB7B9" {...SOFT}>
         <Built g={booksGeo()} at={[0, 0, -1.15]} /><RBox at={[0, -0.05, 0.6]} size={[7, 0.1, 5]} mat={clay("#8A6A50")} /><Soft pts={[{ p: [0, 1.75, -0.8], r: 1.0, a: 0.4 }]} color="#FFE3AE" /><Table at={[0, 0, 0.25]} w={1.9} d={0.6} color="#E2BC8E" />
-        <Person at={[0, 0, -0.35]} look={HERO} pose={pose} hands={[{ i: 0, dir: [0.9, -0.1, 0.35], up: [0, 1, 0.3], pose: "flat" }, { i: 1, dir: [-0.9, -0.1, 0.35], up: [0, 1, 0.3], pose: "flat" }]} />
+        <Person at={[0, 0, -0.35]} look={HERO} pose={pose} hands={shr > 0.4 ? [{ i: 0, dir: [-0.6, 0.35, 0.7], up: [0, -1, 0.4], pose: "open" }, { i: 1, dir: [0.6, 0.35, 0.7], up: [0, -1, 0.4], pose: "open" }] : [{ i: 0, dir: [0.9, -0.1, 0.35], up: [0, 1, 0.3], pose: "flat" }, { i: 1, dir: [-0.9, -0.1, 0.35], up: [0, 1, 0.3], pose: "flat" }]} />
         {wordAt("մամա", [-X, 0.74 + 0.075, 0.3], 0.15).map((q, i) => <Blk key={i} ch={"մամա"[i]} at={q} s={0.15 * pop(t, s0 + 0.05 * i - 0.1)} />)}
         <StoneWord w="մայր" at={[X, 0.74 + 0.085, 0.3]} s={0.16} />
         {torn > 0 ? torn < 1 ? <><Tube name="mw-kin" pts={pts} r={0.012} to={0.5 - g * 0.95} mat={clay("#FF8F7C", { emissive: "#FF6A55", glow: 0.35 })} /><Tube name="mw-kin" pts={pts} r={0.012} from={0.5 + g * 0.95} mat={clay("#FF8F7C", { emissive: "#FF6A55", glow: 0.35 })} /></> : null : <Tube name="mw-kin" pts={pts} r={0.012} to={th} mat={clay("#FF8F7C", { emissive: "#FF6A55", glow: 0.35 })} />}
@@ -941,11 +943,11 @@ const Alike: React.FC<ShotP> = ({ t, T }) => {
 // mothers back through time; the stone goes from hand to hand to the one with the baby
 const LINE: { p: V3; s: number; dress: string; cut: "scarf" | "braids" | "bun" | "long"; hair: string; scarf?: string }[] = [
   { p: [-1.75, 0, -3.6], s: 0.98, dress: "#8C7BA6", cut: "scarf", hair: "#4A3428", scarf: "#EADFCB" }, { p: [-1.28, 0, -2.65], s: 1, dress: "#7A64B5", cut: "braids", hair: "#2C2430" }, { p: [-0.84, 0, -1.75], s: 1, dress: "#A67FC9", cut: "scarf", hair: "#4A3428", scarf: "#F3C9BE" }, { p: [-0.42, 0, -0.9], s: 1.02, dress: "#6F5AA8", cut: "bun", hair: "#8C8791" }];
-const LINEYAW = 0.72;
+const LINEYAW = 0.42;
 const Wheat: React.FC = () => <Inst geo={once("mw-wheat", () => new THREE.ConeGeometry(0.012, 0.3, 5).translate(0, 0.15, 0))} mat={clay("#E3B65A", { rough: 0.9 })} ms={Array.from({ length: 420 }, (_, i) => { const x = -4 + 8 * random(`wx${i}`), z = -9 + 8.6 * random(`wz${i}`), on = Math.abs(x - z * 0.48) > 0.55 && Math.hypot(x, z) > 1.1; return new THREE.Matrix4().compose(new THREE.Vector3(x, 0, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0.1 * Math.sin(i), 0, 0.12 * Math.sin(NOW * 1.6 + x * 1.3))), new THREE.Vector3(1, on ? 0.7 + 0.8 * random(`wh${i}`) : 0.0001, 1)); })} />;
 const Heirs: React.FC<ShotP> = ({ t, T }) => {
   const s0 = T.mayr5, HOPS = 4, u = clamp01((t - s0 - 0.05) / (T.anc + 0.35 - s0)) * HOPS, i = Math.min(HOPS - 1, Math.floor(u)), f = smooth((u - i) * 1.25), done = u >= HOPS - 0.01;
-  const hand = (k: number): V3 => k < 4 ? [LINE[k].p[0] + 0.38 * Math.sin(LINEYAW), 1.0, LINE[k].p[2] + 0.36 * Math.cos(LINEYAW)] : [0.03, 1.02, 0.4], at = mix3(hand(i), hand(i + 1), f); at[1] += 0.12 * Math.sin(Math.PI * f);
+  const hand = (k: number): V3 => k < 4 ? [LINE[k].p[0] + 0.03, 1.0, LINE[k].p[2] + 0.42] : [0.03, 1.02, 0.4], at = mix3(hand(i), hand(i + 1), f); at[1] += 0.12 * Math.sin(Math.PI * f);
   const cam = shotAt(t, [{ at: 0, c: [-0.95, 1.0, -1.8], h: 3.1, yaw: 0.02, pitch: 0.1 }, { at: s0 - 0.1, dur: 2.7, c: [0.1, 0.94, -0.3], h: 2.15, yaw: -0.12, pitch: 0.1 }]);
   const st = lerp(0.115, 0.13, u / HOPS), k = clamp01(u - 3.2);
   return (
@@ -971,7 +973,7 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   NOW = t;
   const T = times(S);
   const end = T.end + 0.6;
-  const plan: [number, React.FC<ShotP>][] = [[-1, Hook], [T.mouth.start - 0.06, Search], [T.easy - 0.15, Jaw], [T.sounds.start - 0.08, TryIt], [T.close1 - 0.15, Speak], [T.babble.start - 0.15, Band], [T.isB - 0.3, Idle], [T.parents.start - 0.06, Give], [T.nasal.start - 0.06, Rain], [T.ling - 0.15, Linguist], [T.milk - 0.15, Feed], [T.acc - 0.15, Call],
+  const plan: [number, React.FC<ShotP>][] = [[-1, Hook], [T.mouth.start - 0.06, Search], [T.easy - 0.15, Jaw], [T.sounds.start - 0.08, TryIt], [T.close1 - 0.15, Speak], [T.babble.start - 0.15, Band], [T.isB - 0.3, Idle], [T.parents.start - 0.06, Give], [T.nasal.start - 0.06, Rain], [T.ling - 0.15, Linguist], [T.milk - 0.15, Feed], [T.acc - 0.15, Crib],
     [T.count.start - 0.06, Net], [T.mot - 0.15, Share], [T.georgia.start - 0.06, NextDoor], [T.kids - 0.15, Born], [T.but2 - 0.12, NextDoor], [T.arm.start - 0.06, Carved], [T.mill - 0.3, Root], [T.close.start - 0.06, Alike], [T.mama5 - 0.15, Born], [T.mayr5 - 0.3, Heirs], [end + 0.25, Hook]];
   const dip = Math.max(...plan.slice(1).map(([c]) => 1 - Math.min(1, Math.abs(t - c) / 0.14)));
   const shot = plan.filter(([c]) => t >= c).length - 1;

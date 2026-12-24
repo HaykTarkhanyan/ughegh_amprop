@@ -68,3 +68,20 @@ similar words are not always relatives; "mama" came from the mouth, «մայր»
 - MW3: The Armenian lint did not run in this session; please read the script once before the voice.
 - MW4: Voice: Gemini TTS or your own recording; then a real timeline and re-render.
 - MW5: The draft runs 2:09 with the end card (about 2:05 of voice at the planned pace). Fine, or trim the count beat?
+
+## Animation plan (v3, 3D studio, 2026-12-24)
+
+Letters are toy blocks: babies babble with light blocks, the inherited words «մայր» and «հայր» are carved stones that go from hand to hand.
+- **0-13 s:** three babies on the globe, three languages, the same «մամա»; no borrowing: the dictionaries.
+- **13-39 s:** wind-up teeth show the jaw; a mouth cut open: lips closed and the nose open is «մ», the jaw opens «ա»; without the nose «պա»; babbling at about seven months, also to a teddy bear.
+- **39-79 s:** the parents take it for themselves; Roman Jakobson's idea, stamped «վարկած»: the full mouth can only hum; George Murdock's net with 1,072 words.
+- **79-90 s:** 55 % of the words for mother have m or n, 15 % of those for father.
+- **90-104 s:** the Georgian neighbours, where «მამა» is the father: grown-ups decide.
+- **104-125 s:** «մայր» and «հայր» are something else: a tree with one old root, Latin mater and pater.
+- **125-135 s:** a line of mothers passes the stone on to the youngest.
+Weakest by the director's own judgement: the walls of 55 and 15 % look like a diagram; 1:58-2:01 is quiet.
+
+## Questions for Aik
+- MW-3D1 (24 Dec): labels to check: «ինչո՞ւ մայրիկին», «ամեն տեղ՝ առանձին»; names «Ռոման Յակոբսոն», «Ջորջ Մերդոք».
+- MW-3D2 (24 Dec): the ending sets «մամա» (from the mouth) against «մայր» (from the ancestors), but where the Armenian «մամա» comes from is disputed. Keep it, or soften the sentence?
+

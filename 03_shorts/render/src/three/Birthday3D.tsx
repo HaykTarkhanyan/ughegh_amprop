@@ -1,11 +1,11 @@
 // birthday_paradox: 23 people, and more likely than not two share a birthday (03_shorts/birthday_paradox: script, PLAN.md, FACTS.md). 3D studio (DECISIONS #77, #81).
-//   hook      a party of 23, a long cake: the icing is the probability, the little flag its half; two guests hold up the same page of the calendar
-//   yourself  one thinks of oneself: 22 threads, no match, a slice of 6%; it would take 253 others to pass the flag
+//   hook      a party of 23, a long cake: the icing is the probability, the white ribbon its half; two guests hold up the same page of the calendar
+//   yourself  one thinks of oneself: 22 threads, no match, his 6% of the cake on a plate; to pass the half it takes a theatre of 253 seats, all taken
 //   pairs     the 23 ride a big wheel at a night fair; the first throws 22 threads, the second 21 ... 253 threads: as many tries as with 253 people
 //   enter     they come in one by one and mark their day on a wall of 365; the blue icing (all different) shrinks to 49%
 //   grows     people one by one, pairs as a tower; a class of 30, then 50, then 70
 //   football  32 squads of 23 on one pitch, 16 of them with a shared day; in one they are twins
-//   honest    the days are not equal (a scheme); under the glass the pink edge moves from 50,7% to 51,0%
+//   honest    a ward with cradles for seven days, not equally many (a scheme); under the glass the pink edge moves from 50,7% to 51,0%
 //   takeaway  the party again: everybody shows a page
 // Colours: pink = a match, blue = all different so far / a pair not matched, yellow = you. Nobody wears these colours but the hero's hat.
 // Every number is computed below (P, pairs), except Berresford's 1977 value and the World Cup tally (FACTS.md 11-13).
@@ -27,9 +27,8 @@ import { Person as Person0 } from "./parts/person";
 import type { PersonP } from "./parts/person";
 import { Folk } from "./parts/folk";
 import type { Body } from "./parts/folk";
-import { Baby, Cot } from "./parts/baby";
 import { Soft } from "./parts/air";
-import { crown, poplar, trunk } from "./parts/rail";
+import { crown, trunk } from "./parts/rail";
 import { BX, Built, build, once, painted } from "./parts/merge";
 import type { Part } from "./parts/merge";
 import { Table } from "./parts/things";
@@ -78,8 +77,8 @@ const gradMat = (stops: [number, string][]) => once(`bd-gr|${JSON.stringify(stop
 const Backdrop: React.FC<{ c: [number, string][]; y?: number; h?: number; z?: number }> = ({ c, y = 1, h = 9, z = -14 }) => <mesh position={[0, y, z]} scale={[40, h, 1]} material={gradMat(c)} renderOrder={-20}><planeGeometry args={[1, 1]} /></mesh>;
 const NIGHT: [number, string][] = [[0, "#141A48"], [0.35, "#27337C"], [0.65, "#5A56AE"], [0.85, "#A184C6"], [1, "#E0A9B8"]], DAY: [number, string][] = [[0, "#7FC4E8"], [0.45, "#BFE3F3"], [0.75, "#EAF5F4"], [1, "#FFF6E4"]];
 const Hills: React.FC<{ z?: number }> = ({ z = -7 }) => <>{[[-4.2, 3.2], [0.4, 3.9], [4.4, 3.1]].map(([x, q], i) => <Ball key={i} at={[x, -q * 0.62, z - (i % 2)]} r={[q * 1.5, q, q]} mat={clay(["#9CC486", "#8FBA7A", "#A9CC92"][i], { rough: 1 })} shadow={false} />)}</>;
-const Tree: React.FC<{ at: V3; s?: number; p?: boolean; c?: string }> = ({ at, s = 0.6, p: tall, c = "#6FA85A" }) => <group position={at} scale={s} rotation={[0, at[0] * 2, 0.012 * Math.sin(NOW * 1.4 + at[0])]}><mesh geometry={trunk()} material={clay("#8A5F3F", { rough: 0.9 })} castShadow /><mesh geometry={tall ? poplar() : crown()} material={clay(c, { rough: 0.9 })} castShadow receiveShadow /></group>;
-const Plant: React.FC<{ at: V3; s?: number }> = ({ at, s = 1 }) => <group position={at} scale={s}><Lathe at={[0, 0, 0]} name="bd-pot" pts={[[0, 0], [0.12, 0], [0.165, 0.27], [0.18, 0.27], [0.18, 0.31], [0.15, 0.31], [0, 0.28]]} mat={clay("#D98C6A", { rough: 0.8 })} />{Array.from({ length: 10 }, (_, i) => { const a = i * 2.4, q = 0.13 + 0.035 * (i % 3), h = 0.66 + 0.09 * (i % 4), w = 0.02 * Math.sin(NOW * 1.3 + i); return <Seg key={i} a={[0, 0.28, 0]} b={[Math.cos(a) * q * 2 + w, h, Math.sin(a) * q * 1.6]} r={0.011} r2={0.05} mat={clay(i % 2 ? "#5FA04A" : "#7DB862", { rough: 0.8 })} />; })}</group>;
+const Tree: React.FC<{ at: V3; s?: number; p?: boolean; c?: string }> = ({ at, s = 0.6, p: tall, c = "#6FA85A" }) => <group position={at} scale={s} rotation={[0, at[0] * 2, 0.012 * Math.sin(NOW * 1.4 + at[0])]}><mesh geometry={trunk()} material={clay("#8A5F3F", { rough: 0.9 })} castShadow /><mesh geometry={crown()} scale={tall ? [0.8, 1.12, 0.8] : [1, 1, 1]} material={clay(c, { rough: 0.9 })} castShadow receiveShadow /></group>;
+const Plant: React.FC<{ at: V3; s?: number }> = ({ at, s = 1 }) => <group position={at} scale={s}><Lathe at={[0, 0, 0]} name="bd-pot" pts={[[0, 0], [0.12, 0], [0.165, 0.27], [0.18, 0.27], [0.18, 0.31], [0.15, 0.31], [0, 0.28]]} mat={clay("#D98C6A", { rough: 0.8 })} />{Array.from({ length: 12 }, (_, i) => { const a = i * 2.4, lean = 0.2 + 0.075 * i, h = 0.42 - 0.012 * i, w = 0.02 * Math.sin(NOW * 1.3 + i); return <group key={i} position={[0, 0.27, 0]} rotation={[0, a, 0]}><group rotation={[lean + w, 0, 0]}><Seg a={[0, 0, 0]} b={[0, h, 0]} r={0.0085} mat={clay("#5C8F48")} /><Ball at={[0, h + 0.09, 0.012]} r={[0.085, 0.145, 0.012]} rot={[0.35, 0, 0]} mat={clay(["#5FA04A", "#7DB862", "#4F9048"][i % 3], { rough: 0.7 })} /></group></group>; })}</group>;
 const paneGeo = () => once("bd-pane", () => { const g: number[] = [], q = (x: number, y: number) => [x + 0.32 * y, y, 0]; for (const [x, y] of [[0, 0], [0.36, 0], [0, 0.4], [0.36, 0.4]]) { const a = q(x, y), b = q(x + 0.32, y), c = q(x + 0.32, y + 0.36), d = q(x, y + 0.36); g.push(...a, ...b, ...c, ...a, ...c, ...d); } const o = new THREE.BufferGeometry(); o.setAttribute("position", new THREE.Float32BufferAttribute(g, 3)); return o; });
 const Sunlight: React.FC<{ at: V3; s?: number; k?: number; flat?: boolean }> = ({ at, s = 1, k = 0.3, flat }) => <mesh position={at} rotation={flat ? [-Math.PI / 2, 0, 0] : [0, 0, 0]} scale={s} geometry={paneGeo()} material={once(`bd-pn${k}`, () => new THREE.MeshBasicMaterial({ color: "#FFF1CC", transparent: true, opacity: k, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }))} />;
 // a string of bulbs from a to b, hanging `sag`; they twinkle
@@ -175,7 +174,7 @@ const LongCake: React.FC<{ at?: V3; L?: number; p: number; t: number; candles?: 
     <group position={at} rotation={[0, yaw, 0]} scale={s}>
       <RBox at={[0, 0.008, 0]} size={[L + 0.14, 0.022, 0.44]} r={0.01} mat={gloss("#FFFFFF")} />
       <RBox at={[0, 0.062, 0]} size={[L, 0.09, 0.31]} r={0.015} mat={clay("#E2AE68", { rough: 0.95 })} /><RBox at={[0, 0.114, 0]} size={[L + 0.006, 0.024, 0.318]} r={0.01} mat={clay("#FFF6E2", { rough: 0.7 })} /><RBox at={[0, 0.152, 0]} size={[L, 0.06, 0.31]} r={0.012} mat={clay("#E2AE68", { rough: 0.95 })} />
-      {ice(x0 - 0.01, x0 + p * L, pinkM)}{ice(x0 + p * L, -x0 + 0.01, blueM)}
+      {p > 0.0005 ? ice(x0 - 0.01, p > 0.9995 ? -x0 + 0.01 : x0 + p * L, pinkM) : null}{p < 0.9995 ? ice(p > 0.0005 ? x0 + p * L : x0 - 0.01, -x0 + 0.01, blueM) : null}
       <Many geo={once("bd-drip", () => caps(0.0225, 0.03))} mat={clay("#FFFFFF", { rough: 0.35, coat: 0.5 })} items={drips} />
       <Many geo={once("bd-blob", () => fuse([ball(0, 0, 0, 0.028, 0.02, 0.028, 12, 9), ball(0, 0.02, 0, 0.017, 0.015, 0.017, 10, 8)]))} mat={clay("#FFFDF6", { rough: 0.6 })} items={Array.from({ length: Math.round(L * 11) }, (_, i) => ({ m: mat4([x0 + ((i + 0.5) / Math.round(L * 11)) * L, 0.228, 0.125]) }))} />
       {candles ? <><Many geo={once("bd-cand", () => new THREE.CylinderGeometry(0.0125, 0.0125, 0.13, 10).translate(0, 0.065, 0))} mat={clay("#FFFFFF", { rough: 0.5 })} items={Array.from({ length: candles }, (_, i) => ({ m: mat4([x0 + ((i + 0.5) / candles) * L, top, 0]), c: ["#FFF3D6", "#E58A4E", "#8FC48A"][i % 3] }))} />
@@ -211,11 +210,11 @@ const Steps: React.FC = () => <><RBox at={[0, 0.16, -0.66]} size={[2.75, 0.32, 0
 const DATES: Record<number, [string, string]> = { [PA]: ["21", "սեպտեմբեր"], [PB]: ["21", "սեպտեմբեր"], 0: ["3", "մայիս"], 18: ["8", "մարտ"], 21: ["30", "նոյեմբեր"] };
 const Party: React.FC<ShotP> = ({ t, T }) => {
   const fin = t > T.take.start - 0.2, wave = (i: number) => (fin ? T.h23 - 0.1 : 0.05) + 0.05 * i, order = (i: number) => { const p = SPOT[i]; return Math.round((p[0] + 1.1) / DX) * 1.0 + (p[2] < -0.8 ? 0 : p[2] < -0.3 ? 0.4 : 0.8); };
-  const found = fin ? T.day2 - 0.1 : T.two - 0.05, on = fin ? smooth((t - found) / 0.35) : t < 1.6 ? 1 - smooth((t - 1.1) / 0.4) : smooth((t - found) / 0.35), web = fin ? smooth((t - T.many + 0.25) / 0.9) : 0, act = fin ? on : t > T.two - 0.3 ? on : 0;
+  const found = fin ? T.day2 - 0.1 : T.two - 0.05, on = fin ? smooth((t - found) / 0.35) : t < 1.6 ? 1 - smooth((t - 1.1) / 0.4) : smooth((t - found) / 0.35), web = fin ? smooth((t - T.many + 0.25) / 0.9) : 0, act = on;
   const p = fin ? match(N) : t < 1.6 ? lerp(match(N), 0, smooth((t - 1.1) / 0.5)) : match(N) * smooth((t - T.prob + 0.1) / (T.half - T.prob + 0.35)), over = p > 0.5 ? 1 : 0;
   const cam = fin ? shotAt(t, [{ at: 0, c: [0, 1.12, 0], h: 2.62, yaw: 0.09, pitch: 0.07 }, { at: T.take.start, dur: 6.5, c: [0, 1.16, 0], h: 2.52, yaw: -0.05, pitch: 0.08 }]) : shotAt(t, [{ at: 0, c: [0, 1.1, 0], h: 2.42, yaw: -0.05, pitch: 0.07 }, { at: 0.2, dur: 4, c: [0, 1.1, 0], h: 2.36, yaw: 0.05, pitch: 0.08 }, { at: T.half - 0.5, dur: 1.2, c: [0.0, 0.74, 0.3], h: 2.1, yaw: 0.0, pitch: 0.1 }]);
-  const list: Guest[] = SPOT.map((q, i) => { const pr = i === PA || i === PB, h = 0.11 * bump(t, wave(order(i)), 0.42) + (pr ? 0.09 * act * Math.abs(Math.sin((t - found) * 7)) * (t - found < 1.6 ? 1 : 0.3) : 0) + 0.008 * Math.sin(t * 3 + i * 1.3); const ask = fin ? smooth((t - T.ask - 0.03 * i) / 0.3) : 0; return { p: q, id: i, s: PS, hop: Math.max(0, h), up: pr ? Math.max(on, ask * 0.0) : fin && DATES[i] ? ask : 0, open: pr ? 0.9 * act : fin && i === 0 ? 0.5 * bump(t, T.ask, 1.2) : over && !fin && t > T.half ? 0.5 : 0, hat: i % 3 === 0 || i === 0 ? 1 : i % 5 === 1 ? 1 : 0, turn: pr ? (i === PA ? 0.5 : -0.5) * act : act > 0.4 ? Math.max(-0.5, Math.min(0.5, (0 - q[0]) * 0.5)) * 0.7 : 0.18 * Math.sin(t * 0.9 + i * 2.1), nod: act > 0.4 && !pr ? -0.16 : 0 }; });
-  const hold = (i: number): V3 => { const q = headAt(list[i], 0.62); return [q[0], q[1], q[2] + 0.06]; }, A = hold(PA), B = hold(PB);
+  const list: Guest[] = SPOT.map((q, i) => { const pr = i === PA || i === PB, h = 0.11 * bump(t, wave(order(i)), 0.42) + (pr ? 0.055 * act * Math.abs(Math.sin((t < 1.6 && !fin ? t + 0.22 : t - found) * 7)) * (t - found < 1.6 ? 1 : 0.3) : 0) + 0.008 * Math.sin(t * 3 + i * 1.3); const ask = fin ? smooth((t - T.ask - 0.03 * i) / 0.3) : 0; return { p: q, id: i, s: PS, hop: Math.max(0, h), up: pr ? Math.max(on, ask * 0.0) : fin && DATES[i] ? ask : 0, open: pr ? 0.9 * act : fin && i === 0 ? 0.5 * bump(t, T.ask, 1.2) : over && !fin && t > T.half ? 0.5 : 0, hat: i % 3 === 0 || i === 0 ? 1 : i % 5 === 1 ? 1 : 0, turn: pr ? (i === PA ? 0.5 : -0.5) * act : act > 0.4 ? Math.max(-0.5, Math.min(0.5, (0 - q[0]) * 0.5)) * 0.7 : 0.18 * Math.sin(t * 0.9 + i * 2.1), nod: act > 0.4 && !pr ? -0.16 : 0 }; });
+  const hold = (i: number): V3 => { const q = headAt(list[i], 0.55); return [q[0], q[1], q[2] + 0.06]; }, A = hold(PA), B = hold(PB);
   const arc = Array.from({ length: 15 }, (_, i): V3 => { const u = i / 14, q = mix3(A, B, u); return [q[0], q[1] - 0.02 + 0.16 * Math.sin(Math.PI * u), q[2] - 0.02]; });
   const cake: V3 = [0, 0.46, 0.55];
   return (
@@ -232,7 +231,7 @@ const Party: React.FC<ShotP> = ({ t, T }) => {
         <LongCake at={cake} L={2.0} p={p} t={t} candles={N} glow={over ? 0.5 + 0.5 * Math.sin(t * 7) : 0} />
         <Confetti at={[0, 1.7, 0.2]} t={t} t0={fin ? found + 0.15 : T.half + 0.35} n={70} s={1.2} seed="pa" />
       </Studio>
-      {fin ? null : list.map((g, i) => { const k = order(i), a = wave(k), s = screenOf(headAt(g, 0.36), cam), rk = SPOT.map((_, j) => j).sort((x, y) => order(x) - order(y)).indexOf(i) + 1, o = clamp01((t - a - 0.1) / 0.12) * (1 - ramp(t, T.room + 0.45, 0.3)); return o <= 0.02 ? null : <div key={i} style={{ position: "absolute", left: s.x, top: s.y, transform: `translate(-50%,-50%) scale(${o})`, background: "#FFFFFF", border: `4px solid ${INK}`, borderRadius: 30, minWidth: 46, textAlign: "center", padding: "0 6px", fontFamily: "NotoArm, sans-serif", fontWeight: 900, fontSize: 32, color: INK, lineHeight: 1.25 }}>{rk}</div>; })}
+      {fin ? null : list.map((g, i) => { const k = order(i), a = wave(k), s = screenOf(headAt(g, 0.36), cam), rk = SPOT.map((_, j) => j).sort((x, y) => order(x) - order(y)).indexOf(i) + 1, o = clamp01((t - a - 0.1) / 0.12) * (1 - ramp(t, T.room + 0.45, 0.3)); return o <= 0.02 ? null : <div key={i} style={{ position: "absolute", left: s.x + (i === PA ? -34 : i === PB ? 34 : 0), top: s.y + (i === PA || i === PB ? 34 : 0), transform: `translate(-50%,-50%) scale(${o})`, background: "#FFFFFF", border: `4px solid ${INK}`, borderRadius: 30, minWidth: 46, textAlign: "center", padding: "0 6px", fontFamily: "NotoArm, sans-serif", fontWeight: 900, fontSize: 32, color: INK, lineHeight: 1.25 }}>{rk}</div>; })}
       {fin ? null : <Tag p={[lerp(-1, 1, p), cake[1] + 0.2, 0.75]} view={cam} dy={172} on={pop(t, T.half + 0.05)} size={76} bg="#FBC7DB">{pct(match(N))}</Tag>}
     </>
   );
@@ -244,12 +243,12 @@ const others = (t: number, o: Partial<Guest> = {}): Guest[] => SPOT.slice(1).map
 const Doubt: React.FC<ShotP> = ({ t, T }) => {
   const self = smooth((t - T.self + 0.2) / 0.4), no = 0.22 * Math.sin((t - T.you.start) * 9) * (1 - ramp(t, T.because - 0.1, 0.3));
   const cam = shotAt(t, [{ at: 0, c: [0, 1.32, 0.5], h: 1.5, yaw: -0.16, pitch: 0.05 }, { at: T.you.start - 0.05, dur: 3.3, c: [0, 1.44, 0.5], h: 1.2, yaw: 0.08, pitch: 0.04 }]);
-  const pose: ToyPose = { arms: [{ to: [lerp(-0.12, -0.02, self), lerp(1.02, 1.17, self), lerp(0.24, 0.2, self)], pole: [-1, -0.5, 0] }, { swing: 0.05, out: 0.16, bend: 0.25 }], head: { yaw: no, roll: 0.09 - 0.12 * self, pitch: 0.02 }, face: { smile: self > 0.5 ? 0.5 : -0.5, worry: self > 0.5 ? 0 : 0.8, brow: 0.4 + 0.5 * self, look: [self > 0.5 ? 0 : 0.5, self > 0.5 ? 0 : 0.4] } };
+  const pose: ToyPose = { arms: [{ to: [lerp(-0.12, -0.02, self), lerp(1.02, 1.17, self), lerp(0.24, 0.2, self)], pole: [-1, -0.5, 0] }, { to: [lerp(0.05, 0.24, self), lerp(1.33, 1.02, self), lerp(0.25, 0.24, self)], pole: [1, -0.7, 0.1] }], head: { yaw: no, roll: 0.09 - 0.12 * self, pitch: 0.02 }, face: { smile: self > 0.5 ? 0.5 : -0.5, worry: self > 0.5 ? 0 : 0.8, brow: 0.4 + 0.5 * self, look: [self > 0.5 ? 0 : 0.5, self > 0.5 ? 0 : 0.4] } };
   return (
     <>
       <Studio view={cam} at={[0, 1.1, 0.4]} area={1.9} floor={false} bg={WALL} {...SOFT}>
         <PartyRoom t={t} z={-1.6} /><group position={[0, 0, -0.4]}><Steps /></group><Guests list={others(t)} />
-        <Person at={[0, 0, 0.6]} look={HERO} pose={pose} hands={[{ i: 0, dir: [0.9, 0.35, 0.1], up: [-0.1, 0.1, 1], pose: "flat" }  ]} onHead={<PartyHat />} />
+        <Person at={[0, 0, 0.6]} look={HERO} pose={pose} hands={[{ i: 0, dir: [0.9, 0.35, 0.1], up: [-0.1, 0.1, 1], pose: "flat" }, { i: 1, dir: self > 0.5 ? [-0.3, 0.75, 0.5] : [-0.55, 0.8, 0.1], up: self > 0.5 ? [0, -0.4, 1] : [0.4, 0.2, 0.9], pose: "open" }]} onHead={<PartyHat />} />
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.self - 0.1)} size={84} bg={YOU}>դու</Tag>
     </>
@@ -273,33 +272,51 @@ const Fan: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 const Slice: React.FC<ShotP> = ({ t, T }) => {
-  const k = smooth((t - T.small + 0.5) / 0.9), sad = smooth((t - T.small) / 0.4), p = mine(N - 1) * k, L = 1.7;
-  const cam = shotAt(t, [{ at: 0, c: [0, 1.12, 0], h: 1.95, yaw: 0.12, pitch: 0.14 }, { at: T.chance - 0.1, dur: 2.4, c: [-0.02, 1.1, 0], h: 1.8, yaw: 0, pitch: 0.16 }, { at: T.six - 0.6, dur: 1.2, c: [-0.32, 1.06, 0.1], h: 1.36, yaw: 0.1, pitch: 0.16 }]);
-  const pose: ToyPose = { lean: 0.16 * k, arms: [{ to: [-0.26, 0.84, 0.34], pole: [-1, -0.4, -0.2] }, { to: [0.26, 0.84, 0.34], pole: [1, -0.4, -0.2] }], head: { pitch: 0.2, yaw: -0.42 * k }, face: { look: [-0.7 * k, -0.6], smile: lerp(0.6, -0.7, sad), worry: sad, brow: 0.5 } };
+  const q = mine(N - 1), k = smooth((t - T.chance - 0.35) / 0.7), cut = t > T.six - 0.55, fly = smooth((t - T.six + 0.5) / 0.75), sad = smooth((t - T.six + 0.1) / 0.4), L = 1.7, y = 0.74;
+  const cam = shotAt(t, [{ at: 0, c: [0, 1.12, 0], h: 1.95, yaw: 0.14, pitch: 0.14 }, { at: T.chance - 0.1, dur: 1.9, c: [-0.1, 1.08, 0], h: 1.75, yaw: 0, pitch: 0.16 }, { at: T.six - 0.7, dur: 1.0, c: [-0.14, 1.22, 0.05], h: 1.18, yaw: 0.12, pitch: 0.1 }]);
+  const plate: V3 = [-0.27, 1.06, 0.13], home: V3 = [-L / 2 + (q * L) / 2, y, 0.34], sl = mix3(home, plate, fly); sl[1] += 0.2 * Math.sin(Math.PI * fly);
+  const pose: ToyPose = { lean: 0.1 * k * (1 - fly), arms: [{ to: [lerp(-0.26, -0.2, fly), lerp(0.84, 1.03, fly), lerp(0.36, 0.36, fly)], pole: [-1, -0.7, -0.1] }, { to: [lerp(0.26, 0.2, fly), 0.86, 0.36], pole: [1, -0.4, -0.2] }], head: { pitch: 0.16, yaw: lerp(-0.42 * k, -0.4, fly), roll: 0.1 * sad }, face: { look: [-0.6, -0.8], smile: lerp(0.7, -0.8, sad), worry: sad, brow: lerp(0.6, 0.2, sad), eyes: 1 } };
   return (
     <>
       <Studio view={cam} at={[0, 1.0, 0]} area={1.8} floor={false} bg={WALL} {...SOFT}>
-        <PartyRoom t={t} z={-1.3} /><Table at={[0, 0, 0.28]} w={2.2} d={0.6} color="#FFF6EC" />
-        <Person at={[0, 0, -0.33]} look={HERO} pose={pose} hands={[{ i: 0, dir: [0.1, -0.3, 1], up: [0, 1, 0.3], pose: "flat" }, { i: 1, dir: [-0.1, -0.3, 1], up: [0, 1, 0.3], pose: "flat" }]} onHead={<PartyHat />} />
-        <LongCake at={[0, 0.74, 0.34]} L={L} p={p} t={t} glow={0.4 * k} />
+        <PartyRoom t={t} z={-1.3} /><Table at={[0, 0, 0.28]} w={2.2} d={0.6} color="#D9A77C" />
+        <Gift at={[0.82, 0.74, 0.12]} s={0.16} c="#7FB069" yaw={0.4} />
+        <Person at={[0, 0, -0.33]} look={HERO} pose={pose} hands={[fly > 0.4 ? { i: 0, dir: [-0.15, 0.05, 1], up: [0, -1, 0], pose: "open" } : { i: 0, dir: [0.1, -0.3, 1], up: [0, 1, 0.3], pose: "flat" }, { i: 1, dir: [-0.1, -0.3, 1], up: [0, 1, 0.3], pose: "flat" }]} onHead={<PartyHat />} />
+        {cut ? <><LongCake at={[(q * L) / 2, y, 0.34]} L={L * (1 - q)} p={0} t={t} flag={false} /><LongCake at={sl} L={q * L} s={lerp(1, 1.15, fly)} p={1} t={t} flag={false} /></> : <LongCake at={[0, y, 0.34]} L={L} p={q * k} t={t} glow={0.4 * k} />}
       </Studio>
-      <Tag p={[-L / 2 + 0.05, 0.98, 0.5]} view={cam} dy={-110} dx={50} on={pop(t, T.six - 0.1)} size={92} bg="#FBC7DB">{pct(mine(N - 1))}</Tag>
+      <Tag x={300} y={430} on={pop(t, T.six - 0.05)} size={96} bg="#FBC7DB">{pct(q)}</Tag>
     </>
   );
 };
+const ROW = 11, COL = 23; // 11 x 23 = 253 seats, just as many as are needed
+const seatAt = (r: number, c: number): V3 => { const x = (c - 11) * 0.205; return [x, 0.12 + r * 0.165, -0.55 - r * 0.42 + 0.028 * x * x]; };
+const ORDER = Array.from({ length: ROW * COL }, (_, i) => i).sort((a, b) => Math.floor(a / COL) * 0.05 + random(`od${a}`) - Math.floor(b / COL) * 0.05 - random(`od${b}`));
+const Theatre: React.FC<{ guests: Guest[] }> = ({ guests }) => (
+  <>
+    <RBox at={[0, 2.6, -5.6]} size={[9, 6, 0.1]} r={0.01} mat={clay("#3C3670", { rough: 0.95 })} />
+    <Many geo={once("bd-panel", () => BX(0.36, 1.5, 0.06, 0.03))} mat={clay("#4B4488", { rough: 0.9 })} shadow={false} items={Array.from({ length: 13 }, (_, i) => ({ m: mat4([(i - 6) * 0.5, 3.0, -5.52]) }))} />
+    {Array.from({ length: ROW }, (_, r) => <RBox key={r} at={[0, r * 0.165 - 0.45, -0.62 - r * 0.42]} size={[6.4, 1.0, 0.44]} r={0.01} mat={clay(r % 2 ? "#5B3F63" : "#634669", { rough: 0.95 })} />)}
+    <RBox at={[0, 0.14, -0.22]} size={[5.4, 0.34, 0.06]} r={0.02} mat={clay("#6E4E3A", { rough: 0.5, coat: 0.3 })} /><RBox at={[0, 0.32, -0.22]} size={[5.45, 0.035, 0.09]} r={0.014} mat={metal("#D2A64C")} />
+    <Many geo={once("bd-seat", () => fuse([BX(0.175, 0.3, 0.045, 0.03).clone().translate(0, 0.24, -0.1), BX(0.17, 0.05, 0.2, 0.02).clone().translate(0, 0.12, 0.0)]))} mat={clay("#B8574A", { rough: 0.85 })} items={Array.from({ length: ROW * COL }, (_, i) => { const q = seatAt(Math.floor(i / COL), i % COL); return { m: mat4([q[0], q[1], q[2]]) }; })} />
+    <Guests bust list={guests} />
+    {[-1, 1].map((q) => <group key={q}>{Array.from({ length: 6 }, (_, i) => <Ball key={i} at={[q * (2.62 + 0.13 * i), 1.6, 0.25 + 0.07 * (i % 2)]} r={[0.1, 2.6, 0.12]} mat={clay(i % 2 ? "#3F6E86" : "#4B7E97", { rough: 0.9 })} />)}<Soft pts={[{ p: [q * 2.2, 2.35, -2.6], r: 0.8, a: 0.7 }]} color="#FFD08A" /></group>)}
+    <RBox at={[0, -0.05, 1.8]} size={[10, 0.1, 3.9]} r={0.01} mat={clay("#A8754A", { rough: 0.7 })} /><Many geo={once("bd-plank", () => BX(10, 0.004, 0.016))} mat={clay("#8A5C38")} shadow={false} items={Array.from({ length: 12 }, (_, i) => ({ m: mat4([0, 0.001, 0.05 + i * 0.3]) }))} />
+    <Bulbs a={[-2.6, 3.1, -0.4]} b={[2.6, 3.1, -0.4]} n={26} sag={0.12} r={0.03} />
+  </>
+);
 const Flood: React.FC<ShotP> = ({ t, T }) => {
   const s0 = T.toHalf - 0.1, k = (N - 1) + (NEED - N + 1) * smooth((t - s0 - 0.35) / (T.people - s0 - 0.35)), done = t > T.people;
-  const cam = shotAt(t, [{ at: 0, c: [0, 1.0, 1.4], h: 2.4, yaw: 0.06, pitch: 0.2 }, { at: s0, dur: 3.4, c: [0, 1.0, 0.4], h: 4.45, yaw: 0.0, pitch: 0.2 }]);
-  const crowd: Body[] = Array.from({ length: NEED }, (_, i) => { const r = 10 - Math.floor(i / 23), c = i % 23, u = clamp01((k - i) / 9); return { x: (c - 11) * 0.196 + 0.03 * (random(`fx${i}`) - 0.5), z: -2.1 + r * 0.29, s: 0.52 * Math.min(1, u * 1.4), y: (10 - r) * 0.085 + 0.35 * Math.sin(Math.PI * u) * (u < 1 ? 1 : 0), id: i + 40, yaw: 0.2 * Math.sin(i) }; });
-  const wow = smooth((t - T.need + 0.4) / 0.5);
-  const pose: ToyPose = { arms: [{ to: [-0.24, lerp(0.95, 1.36, wow), 0.16], pole: [-1, -0.4, 0] }, { to: [0.24, lerp(0.95, 1.36, wow), 0.16], pole: [1, -0.4, 0] }], head: { yaw: 0.5 * Math.sin((t - s0) * 2.2) * (1 - 0.3 * wow) }, face: { brow: 1, open: 0.7 * wow, smile: 0, look: [0.7 * Math.sin((t - s0) * 2.2), 0] } };
+  const cam = shotAt(t, [{ at: 0, c: [0, 0.98, 0.9], h: 2.0, yaw: 0.16, pitch: 0.1 }, { at: s0, dur: 3.3, c: [0, 1.0, -0.4], h: 4.0, yaw: -0.03, pitch: 0.13 }]);
+  const crowd: Guest[] = ORDER.map((i, n) => { const u = clamp01((k - n) / 7), q = seatAt(Math.floor(i / COL), i % COL); return { p: [q[0], q[1] - 0.16, q[2]] as V3, id: n + 30, s: 0.43 * Math.min(1, u * 1.4), hop: 0.4 * Math.sin(Math.PI * u) * (u < 1 ? 1 : 0) + (done ? 0.035 * Math.abs(Math.sin(t * 6 + q[0] * 2)) : 0), turn: 0.2 * Math.sin(t * 0.7 + n * 1.9), up: done ? 0.85 * bump(t, T.people + 0.05 * Math.abs(q[0]), 0.9) : 0 }; });
+  const wow = smooth((t - T.need + 0.4) / 0.5), sc = 0.78;
+  const pose: ToyPose = { arms: [{ to: [-0.24, lerp(1.0, 1.4, wow), 0.17], pole: [-1, -0.4, 0] }, { to: [0.24, lerp(1.0, 1.4, wow), 0.17], pole: [1, -0.4, 0] }], head: { yaw: 0.6 * Math.sin((t - s0) * 2.2) }, face: { brow: 1, open: 0.75 * wow, smile: 0, look: [0.8 * Math.sin((t - s0) * 2.2), 0] } };
   return (
     <>
-      <Studio view={cam} at={[0, 0.5, -0.2]} area={3.6} floor={false} bg={WALL} {...SOFT}>
-        <RBox at={[0, 2.2, -3.2]} size={[14, 6, 0.1]} r={0.01} mat={clay(WALL, { rough: 0.95 })} /><RBox at={[0, -0.05, 2]} size={[14, 0.1, 14]} r={0.01} mat={clay("#B98A68", { rough: 0.9 })} />
-        <Folk people={crowd} />
-        <Person at={[0, 0, 1.75]} scale={0.72} look={HERO} pose={pose} hands={wow > 0.3 ? [{ i: 0, dir: [0.35, 0.9, 0], up: [-1, 0.3, 0.3], pose: "open" }, { i: 1, dir: [-0.35, 0.9, 0], up: [1, 0.3, 0.3], pose: "open" }] : []} onHead={<PartyHat />} />
-        <LongCake at={[0, 0.02, 2.4]} L={2.0} s={1.35} p={mine(k)} t={t} glow={done ? 0.5 + 0.5 * Math.sin(t * 7) : 0} />
+      <Studio view={cam} at={[0, 0.6, -0.8]} area={3.4} floor={false} bg="#2C2757" ambient={0.66} shade={0.72} light={2.4} keyColor="#FFE6C2" keyDir={[1.8, 5, 6]}>
+        <Theatre guests={crowd} />
+        <Person at={[0, 0, 0.75]} scale={sc} look={HERO} pose={pose} hands={wow > 0.3 ? [{ i: 0, dir: [0.35, 0.9, 0], up: [-1, 0.3, 0.3], pose: "open" }, { i: 1, dir: [-0.35, 0.9, 0], up: [1, 0.3, 0.3], pose: "open" }] : [{ i: 0, dir: [0.2, 0.2, 1], up: [-0.6, 0.8, 0], pose: "open" }, { i: 1, dir: [-0.2, 0.2, 1], up: [0.6, 0.8, 0], pose: "open" }]} onHead={<PartyHat />} />
+        <RBox at={[0, 0.2, 1.22]} size={[2.5, 0.05, 0.5]} r={0.015} mat={clay("#E8D3B8", { rough: 0.7 })} />{[-1.1, 1.1].map((x) => <RBox key={x} at={[x, 0.09, 1.22]} size={[0.07, 0.18, 0.36]} r={0.015} mat={clay("#8A5C38")} />)}
+        <LongCake at={[0, 0.225, 1.22]} L={2.2} p={mine(k)} t={t} glow={done ? 0.5 + 0.5 * Math.sin(t * 7) : 0} />
       </Studio>
       <Tag x={540} y={236} on={pop(t, s0 + 0.2)} size={78} bg={done ? YOU : "#FFFFFF"}>ևս {Math.round(k)} մարդ</Tag>
     </>
@@ -348,15 +365,15 @@ const Ring: React.FC<ShotP> = ({ t, T }) => {
   const thrower = t < T.first - 0.1 ? -1 : t < T.second - 0.1 ? 0 : t < sweep0 ? 1 : Math.min(22, 2 + Math.floor(((t - sweep0) / (sweep * 0.86)) * 20)), run = t < T.get + 0.6 ? thrower : -1;
   const cmp = smooth((t - T.same + 0.3) / 0.8), out = smooth((t - T.only + 0.1) / 0.9), low = cmp * (1 - out);
   const guests = sit23(t, rot, (i) => ({ hat: i === HEROSEAT ? 1 - leave : 0, up: i === run ? 0.9 : lit.has(i) ? 0.8 : full && t > T.p253 && t < T.p253 + 0.9 ? 0.8 : 0, open: i === run ? 0.7 : lit.has(i) ? 0.9 : 0, hop: (i === run ? 0.03 : 0) + 0.035 * bump(t, i === 0 ? T.first : i === 1 ? T.second : -9, 0.4) + (full ? 0.03 * bump(t, T.p253 + 0.02 * i, 0.4) : 0) }));
-  const cam = shotAt(t, [{ at: 0, c: [SEAT[HEROSEAT][0], SEAT[HEROSEAT][1] + 0.16, 0], h: 0.95, yaw: 0, pitch: 0.03 }, { at: T.pairs.start, dur: 1.0, c: [SEAT[HEROSEAT][0], SEAT[HEROSEAT][1] + 0.2, 0], h: 0.86, yaw: 0.05, pitch: 0.03 }, { at: T.notYou - 0.05, dur: 1.1, c: [0, 0.05, 0], h: 2.5, yaw: 0.06, pitch: 0.03 }, { at: T.first, dur: 6, c: [0, 0.05, 0], h: 2.4, yaw: -0.1, pitch: 0.03 }, { at: T.get, dur: 2.6, c: [0, 0.04, 0], h: 2.42, yaw: 0.05, pitch: 0.03 }, { at: T.same - 0.3, dur: 1.0, c: [0, -0.52, 0.3], h: 3.3, yaw: 0, pitch: 0.13 }, { at: T.only - 0.1, dur: 1.2, c: [0, 0.03, 0], h: 2.45, yaw: 0.02, pitch: 0.04 }, { at: T.p23 + 0.6, dur: 1.6, c: [0, 0.03, 0], h: 2.35, yaw: -0.07, pitch: 0.04 }]);
-  const crowd: Body[] = low > 0.01 ? Array.from({ length: NEED }, (_, i) => { const r = Math.floor(i / 23), c = i % 23, u = clamp01(cmp * 1.6 - (c / 23) * 0.6) * (1 - clamp01(out * 1.6 - (c / 23) * 0.6)); return { x: (c - 11) * 0.108, z: 0.55 + (10 - r) * 0.145, y: -1.86 + (10 - r) * 0.075 + 0.12 * Math.sin(Math.PI * u) * (u < 1 ? 1 : 0), s: 0.28 * u, id: i + 40 }; }) : [];
+  const cam = shotAt(t, [{ at: 0, c: [SEAT[HEROSEAT][0], SEAT[HEROSEAT][1] + 0.16, 0], h: 0.95, yaw: 0, pitch: 0.03 }, { at: T.pairs.start, dur: 1.0, c: [SEAT[HEROSEAT][0], SEAT[HEROSEAT][1] + 0.2, 0], h: 0.86, yaw: 0.05, pitch: 0.03 }, { at: T.notYou - 0.05, dur: 1.1, c: [0, 0.05, 0], h: 2.5, yaw: 0.06, pitch: 0.03 }, { at: T.first, dur: 6, c: [0, 0.05, 0], h: 2.4, yaw: -0.1, pitch: 0.03 }, { at: T.get, dur: 2.6, c: [0, 0.04, 0], h: 2.42, yaw: 0.05, pitch: 0.03 }, { at: T.same - 0.3, dur: 1.0, c: [0, -0.42, 0.3], h: 3.35, yaw: 0.04, pitch: 0.12 }, { at: T.only - 0.1, dur: 1.2, c: [0, 0.03, 0], h: 2.45, yaw: 0.02, pitch: 0.04 }, { at: T.p23 + 0.6, dur: 1.6, c: [0, 0.03, 0], h: 2.35, yaw: -0.07, pitch: 0.04 }]);
+  const crowd: Guest[] = low > 0.01 ? Array.from({ length: NEED }, (_, i) => { const r = Math.floor(i / 23), c = i % 23, u = clamp01(cmp * 1.6 - (c / 23) * 0.6) * (1 - clamp01(out * 1.6 - (c / 23) * 0.6)); return { p: [(c - 11) * 0.112 + (r % 2 ? 0.03 : -0.03), -1.88 + r * 0.08, 1.75 - r * 0.17] as V3, hop: 0.12 * Math.sin(Math.PI * u) * (u < 1 ? 1 : 0) + 0.02 * Math.abs(Math.sin(t * 5 + c * 0.6)), s: 0.27 * u, id: i + 30, up: 0.8 * bump(t, T.tries + 0.03 * c, 0.9) }; }) : [];
   const txt = t < T.p21 - 0.15 ? `${N - 1}` : t < sweep0 + 0.15 ? `${N - 1} + ${N - 2}` : `${drawn} զույգ`;
   return (
     <>
       <Studio view={cam} at={[0, -0.2, 0.2]} area={2.5} floor={false} bg="#27337C" ambient={0.72} light={2.2} shade={0.7} keyColor="#FFE3C0" keyDir={[1.6, 3.2, 6]}>
         <Fair />
         <Hoop rot={rot} guests={guests} lines={t < T.count ? [...mineL, ...fl.map((f) => ({ a: HOLES[f.a], b: HOLES[f.b], k: f.k, c: "#FF7FB4", r: 0.014 }))] : lines} />
-        {low > 0.01 ? <Folk people={crowd} /> : null}
+        {low > 0.01 ? <Guests list={crowd} /> : null}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.enough + 0.2) * (1 - ramp(t, T.count - 0.2, 0.2))} size={60} bg="#FBC7DB">ցանկացած երկուսը</Tag>
       <Tag x={540} y={236} on={pop(t, T.p22 - 0.1) * (1 - ramp(t, T.same - 0.35, 0.2))} size={full ? 84 : 72} bg={full ? "#BFDCF6" : "#FFFFFF"}>{txt}</Tag>
@@ -385,10 +402,12 @@ const Enter: React.FC<ShotP> = ({ t, T }) => {
   const WY = 1.93, CY0 = 0.87, slow = (i: number) => (i < 4 || i === LASTN ? 0.95 : 0.5), fly = (i: number) => (i < 4 || i === LASTN ? 0.5 : 0.34);
   const land = (i: number) => arrive(i, T) + slow(i) + fly(i);
   const spot = (i: number): V3 => { const r = i < 12 ? 0 : 1, k = r ? i - 12 : i, w = r ? 11 : 12; return [((w - 1) / 2 - k) * 0.178, 0, r ? 0.72 : 0.42]; };
-  const list: Guest[] = SPOT.map((_, i) => { const a = arrive(i, T), u = clamp01((t - a) / slow(i)), q = spot(i), p = mix3([-1.42, 0, 0.1], q, smooth(u)), hit = i === 6 || i === 5, hh = hit ? bump(t, land(6), 0.9) : 0; return { p, id: (i + 1) % N, s: t < a - 0.02 ? 0 : 0.43, hop: 0.05 * Math.abs(Math.sin(u * slow(i) * 11)) * (u < 1 ? 1 : 0) + 0.12 * hh + 0.04 * bump(t, T.p51 + 0.015 * i, 0.4), up: Math.max(u >= 1 ? bump(t, a + slow(i) - 0.1, 0.5) : 0, hh, t > T.name ? 0.7 * bump(t, T.name + 0.03 * i, 1.0) : 0), open: hit ? 0.9 * clamp01(hh * 1.5) : 0, yaw: u < 1 ? 1.0 * (1 - u) : 0, turn: u >= 1 ? 0.2 * Math.sin(t * 0.8 + i * 2) : 0, nod: t > land(i) - 0.5 && t < land(i) + 0.3 ? -0.25 : 0 }; });
+  const list: Guest[] = SPOT.map((_, i) => { const a = arrive(i, T), u = clamp01((t - a) / slow(i)), q = spot(i), p = mix3([-1.42, 0, 0.1], q, smooth(u)), hit = i === 6 || i === 5, hh = hit ? bump(t, land(6), 0.9) : 0; return { p, hat: i % 3 === 0 || i === LASTN ? 1 : 0, id: (i + 1) % N, s: t < a - 0.02 ? 0 : 0.43, hop: 0.05 * Math.abs(Math.sin(u * slow(i) * 11)) * (u < 1 ? 1 : 0) + 0.12 * hh + 0.04 * bump(t, T.p51 + 0.015 * i, 0.4), up: Math.max(i === 0 || i === LASTN ? 0.9 * bump(t, a + 0.1, 0.9) : 0, u >= 1 ? bump(t, a + slow(i) - 0.1, 0.5) : 0, hh, t > T.name ? 0.7 * bump(t, T.name + 0.03 * i, 1.0) : 0), open: hit ? 0.9 * clamp01(hh * 1.5) : (i === 0 || i === LASTN) && u < 1 ? 0.6 : t > T.p51 && t < T.p51 + 1.6 ? 0.6 : 0, yaw: u < 1 ? 1.0 * (1 - u) : 0, turn: u >= 1 ? 0.2 * Math.sin(t * 0.8 + i * 2) : 0, nod: t > land(i) - 0.5 && t < land(i) + 0.3 ? -0.25 : 0 }; });
   const taken = new Map<number, number>(); DRAW.forEach((d, i) => { if (t > land(i)) taken.set(d, (taken.get(d) ?? 0) + 1); });
   const n = Array.from({ length: N }, (_, i) => clamp01((t - land(i) + 0.15) / 0.3)).reduce((a, b) => a + b, 0), all = differ(Math.max(1, n)), inside = DRAW.filter((_, i) => t > land(i)).length;
-  const cam = shotAt(t, [{ at: 0, c: [0, 1.75, 0], h: 2.7, yaw: 0.12, pitch: 0.04 }, { at: T.enter.start, dur: 1.8, c: [0, 1.17, 0], h: 2.58, yaw: 0.04, pitch: 0.05 }, { at: T.noHit, dur: 9, c: [0, 1.15, 0], h: 2.5, yaw: -0.05, pitch: 0.05 }, { at: T.free, dur: 6, c: [0, 1.15, 0], h: 2.5, yaw: 0.05, pitch: 0.05 }, { at: T.e23 + 0.3, dur: 3.4, c: [0, 1.14, 0.1], h: 2.46, yaw: 0, pitch: 0.06 }, { at: T.name - 0.3, dur: 1.6, c: [0, 1.36, 0], h: 2.98, yaw: 0.03, pitch: 0.05 }]);
+  const wide = { c: [0, 1.15, 0] as V3, h: 2.5, pitch: 0.05 };
+  const cam = shotAt(t, [{ at: 0, c: [-0.3, 2.0, 0], h: 1.35, yaw: 0.3, pitch: 0.05 }, { at: T.enter.start - 0.1, dur: 1.7, c: [0, 1.95, 0], h: 2.0, yaw: 0.05, pitch: 0.03 }, { at: T.people2 - 0.1, dur: 0.75, c: [-0.95, 0.55, 0.2], h: 1.12, yaw: 0.22, pitch: 0.08 }, { at: T.people2 + 0.95, dur: 0.95, ...wide, yaw: 0.06 }, { at: T.e2 + 0.75, dur: 0.8, c: [0.14, 1.88, 0], h: 1.42, yaw: -0.12, pitch: 0.02 }, { at: T.e3 - 0.25, dur: 0.8, c: [0.12, 0.62, 0.3], h: 1.35, yaw: 0.1, pitch: 0.08 }, { at: T.e3 + 0.75, dur: 0.8, ...wide, yaw: -0.04 }, { at: T.e4 + 0.2, dur: 2.0, c: [0, 1.32, 0], h: 2.1, yaw: 0.06, pitch: 0.04 }, { at: T.free - 0.1, dur: 0.8, ...wide, yaw: -0.05 }, { at: T.mult - 0.1, dur: 1.7, c: [-0.04, 1.12, 0.1], h: 2.36, yaw: 0.14, pitch: 0.06 }, { at: T.e23 - 0.35, dur: 0.6, c: [-0.85, 0.6, 0.3], h: 1.2, yaw: 0.2, pitch: 0.08 }, { at: T.e23 + 0.95, dur: 0.9, ...wide, yaw: 0.0 }, { at: T.p49 - 0.7, dur: 1.4, c: [0, 1.06, 0.1], h: 1.9, yaw: -0.08, pitch: 0.12 }, { at: T.p51 + 0.4, dur: 2.0, c: [0, 1.08, 0.1], h: 2.05, yaw: 0.06, pitch: 0.1 }, { at: T.name - 0.4, dur: 1.3, c: [0, 1.36, 0], h: 2.98, yaw: 0.03, pitch: 0.05 }]);
+  const seen = (q: V3) => { const e = screenOf(q, cam); return clamp01((e.y - 320) / 40) * clamp01((1090 - e.y) / 40) * clamp01((e.x - 200) / 60) * clamp01((960 - e.x) / 60); };
   const fr = (k: number) => `${YEAR - k}/${YEAR}`, f = (k: number, a: number, x: number) => <Tag key={k} x={x} y={236} on={pop(t, a - 0.1) * (1 - ramp(t, T.free - 0.15, 0.2))} size={44} bg="#FFFFFF">{fr(k)}</Tag>, times2 = (a: number, x: number) => { const o = pop(t, a - 0.1) * (1 - ramp(t, T.free - 0.15, 0.2)); return o <= 0.02 ? null : <div style={{ position: "absolute", left: x, top: 236, transform: "translate(-50%,-50%)", fontFamily: "NotoArm, sans-serif", fontWeight: 900, fontSize: 54, color: INK, opacity: clamp01(o) }}>×</div>; };
   const sweepC = (d: number) => { const u = (t - T.enter.start - 0.05) * 420; return d > u ? 0 : 1; }, last = DRAW.map((_, i) => i).filter((i) => t > land(i) - fly(i) && t < land(i)), tri = t > T.name - 0.15;
   return (
@@ -397,7 +416,7 @@ const Enter: React.FC<ShotP> = ({ t, T }) => {
         <RBox at={[0, 2.2, -0.35]} size={[9, 6, 0.1]} r={0.01} mat={clay("#E9DCF0", { rough: 0.95 })} /><Many geo={once("bd-stripe2", () => BX(0.13, 6, 0.004))} mat={clay("#DDCDEA", { rough: 0.95 })} shadow={false} items={Array.from({ length: 17 }, (_, i) => ({ m: mat4([(i - 8) * 0.3, 2.6, -0.298]) }))} /><RBox at={[0, 0.05, -0.28]} size={[9, 0.1, 0.05]} r={0.012} mat={clay("#FFFFFF")} /><Plant at={[1.42, 0, -0.02]} s={0.85} /><Bulbs a={[-1.7, 2.75, -0.2]} b={[1.7, 2.75, -0.2]} n={20} sag={0.07} r={0.022} /><Sunlight at={[0.35, 0.18, -0.29]} s={0.8} k={0.4} /><RBox at={[0, -0.05, 1.6]} size={[9, 0.1, 4]} r={0.01} mat={clay("#B98A68", { rough: 0.9 })} />
         {/* the door they come through */}
         <group position={[-1.36, 0, -0.27]}><RBox at={[0, 0.42, 0]} size={[0.5, 0.86, 0.04]} r={0.015} mat={clay("#FFFFFF")} /><RBox at={[0, 0.4, 0.015]} size={[0.4, 0.8, 0.03]} r={0.01} mat={clay("#6E5A8C")} /><group position={[-0.2, 0.4, 0.035]} rotation={[0, -1.15, 0]}><RBox at={[0.2, 0, 0]} size={[0.4, 0.8, 0.03]} r={0.01} mat={clay("#C98B5E")} /><Ball at={[0.35, 0, 0.03]} r={0.02} mat={metal("#D2A64C")} /></group></group>
-        <YearWall at={[0, WY, -0.2]} look={(d) => { const q = taken.get(d) ?? 0, a = DRAW.indexOf(d), k = q ? bump(t, land(a), 0.4) : 0; return { c: sweepC(d) ? (q > 1 ? HIT : q ? FREE : "#FFFDF6") : "#A999C6", h: q ? 0.05 + 0.05 * k + (q > 1 ? 0.035 : 0) : 0.024 }; }} />
+        <YearWall at={[0, WY, -0.2]} look={(d) => { const q = taken.get(d) ?? 0, a = DRAW.indexOf(d), k = q ? bump(t, land(a), 0.4) : 0; return { c: sweepC(d) ? (q > 1 ? HIT : q ? FREE : "#FFFDF6") : "#A999C6", h: q ? 0.05 + 0.05 * k + (q > 1 ? 0.035 : 0) : 0.024 + [T.f364, T.f363, T.f362].reduce((m, x) => m + 0.05 * Math.max(0, 1 - Math.abs((t - x) * 260 - (d % 31) * 4 - Math.floor(d / 31) * 5) / 26), 0) }; }} />
         {last.map((i) => { const u = clamp01((t - land(i) + fly(i)) / fly(i)), a = headAt({ ...list[i], hop: 0 }, 0.5), [x, y] = DAYS[DRAW[i]], b: V3 = [x, WY + y, -0.17], m = mix3(a, b, smooth(u)); return <Ball key={i} at={[m[0], m[1] + 0.14 * Math.sin(Math.PI * u), m[2] + 0.1 * Math.sin(Math.PI * u)]} r={0.034} mat={gloss(DRAW.indexOf(DRAW[i]) < i ? HIT : FREE)} />; })}
         <RBox at={[0, CY0 - 0.03, 0.0]} size={[2.3, 0.05, 0.5]} r={0.015} mat={clay("#FFFFFF", { rough: 0.7 })} />{[-0.95, 0.95].map((x) => <Seg key={x} a={[x, CY0 - 0.05, 0.12]} b={[x, CY0 - 0.24, -0.28]} r={0.014} mat={metal()} />)}
         <LongCake at={[0, CY0, 0.02]} L={2.0} p={1 - all} t={t} glow={t > T.rest ? 0.5 + 0.5 * Math.sin(t * 6) : 0} />
@@ -407,9 +426,9 @@ const Enter: React.FC<ShotP> = ({ t, T }) => {
       {f(1, T.f364, 250)}{times2(T.f363, 395)}{f(2, T.f363, 540)}{times2(T.f362, 685)}{f(3, T.f362, 830)}
       <Tag x={540} y={236} on={pop(t, T.free) * (1 - ramp(t, T.fracs - 0.25, 0.2))} size={56}>ազատ է {YEAR - new Set(DRAW.slice(0, inside)).size} օր</Tag>
       <Tag x={540} y={236} on={pop(t, T.fracs - 0.05) * (1 - ramp(t, T.e23 + 0.2, 0.2))} size={42}>{fr(1)} × {fr(2)} × … × {fr(Math.max(3, Math.min(LASTN, inside - 1)))}</Tag>
-      <Tag x={540} y={236} on={pop(t, T.e23 + 0.35) * (1 - ramp(t, T.name - 0.3, 0.2))} size={56}>{N} մարդ</Tag>
-      {tri ? null : <Tag p={[lerp(0, 0.86, ramp(t, T.rest - 0.15, 0.35)), CY0 + 0.25, 0.1]} view={cam} dy={-34} on={pop(t, T.people2) * (1 + 0.12 * bump(t, T.p49, 0.5))} size={t > T.rest ? 54 : 46} bg="#BFDCF6">{t > T.rest ? pct(all) : `բոլորը տարբեր՝ ${pct(all)}`}</Tag>}
-      {tri || t < T.rest - 0.1 ? null : <Tag p={[-0.42, CY0 + 0.25, 0.1]} view={cam} dy={-34} on={pop(t, T.rest + 0.05) * (1 + 0.1 * bump(t, T.p51, 0.5))} size={48} bg="#FBC7DB">կա համընկնում՝ {pct(1 - all)}</Tag>}
+      <Tag x={540} y={236} on={pop(t, T.e23 + 0.35) * (1 - ramp(t, T.p49 - 0.75, 0.2))} size={56}>{N} մարդ</Tag>
+      {tri ? null : <Tag p={[lerp(0, 0.78, ramp(t, T.rest - 0.15, 0.35)), CY0 + 0.25, 0.1]} view={cam} dy={-34} on={seen([lerp(0, 0.78, ramp(t, T.rest - 0.15, 0.35)), CY0 + 0.32, 0.1]) * pop(t, T.people2) * (1 + 0.12 * bump(t, T.p49, 0.5))} size={t > T.rest ? 54 : 46} bg="#BFDCF6">{t > T.rest ? pct(all) : `բոլորը տարբեր՝ ${pct(all)}`}</Tag>}
+      {tri || t < T.rest - 0.1 ? null : <Tag p={[-0.33, CY0 + 0.25, 0.1]} view={cam} dy={-34} on={pop(t, T.rest + 0.05) * (1 + 0.1 * bump(t, T.p51, 0.5))} size={44} bg="#FBC7DB">կա համընկնում՝ {pct(1 - all)}</Tag>}
     </>
   );
 };
@@ -418,7 +437,7 @@ const Enter: React.FC<ShotP> = ({ t, T }) => {
 const AirBalloon: React.FC<{ at: V3; s?: number }> = ({ at, s = 1 }) => <group position={at} scale={s} rotation={[0, NOW * 0.3, 0.03 * Math.sin(NOW)]}><Built g={build("bd-air", () => { const o: Part[] = []; for (let i = 0; i < 12; i++) o.push({ g: new THREE.SphereGeometry(0.5, 4, 22, (i / 12) * Math.PI * 2, Math.PI / 6, 0, 2.55), c: i % 2 ? "#E2783A" : "#FFF3DC" }); o.push({ g: BX(0.2, 0.16, 0.2, 0.03), c: "#A9744F", at: [0, -0.76, 0] }); for (const x of [-0.08, 0.08]) for (const z of [-0.08, 0.08]) o.push({ g: new THREE.CylinderGeometry(0.006, 0.006, 0.32, 6), c: "#8A5F3F", at: [x * 1.5, -0.55, z * 1.5], rot: [z * 2, 0, -x * 2] }); return o; })} mat={once("bd-airm", () => new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.6, side: THREE.DoubleSide, envMapIntensity: 0.5 }))} /></group>;
 const Tower: React.FC<ShotP> = ({ t, T }) => {
   const s0 = T.grows.start - 0.2, n = Math.min(30, 2 + Math.floor(28 * clamp01((t - s0 - 0.2) / (T.quick + 0.45 - s0)))), nf = Math.min(30, 2 + 28 * clamp01((t - s0 - 0.2) / (T.quick + 0.45 - s0))), u = 0.0062, hp = pairs(nf) * u, hn = nf * u;
-  const cam = shotAt(t, [{ at: 0, c: [0, 0.75, 0], h: 1.9, yaw: 0.12, pitch: 0.1 }, { at: s0 + 0.4, dur: 3.3, c: [0, 1.42, 0], h: 3.9, yaw: -0.04, pitch: 0.03 }]);
+  const cam = shotAt(t, [{ at: 0, c: [0, 0.86, 0], h: 2.35, yaw: 0.1, pitch: 0.09 }, { at: s0 + 0.4, dur: 3.3, c: [0, 1.42, 0], h: 3.9, yaw: -0.04, pitch: 0.03 }]);
   const list: Guest[] = Array.from({ length: 30 }, (_, i) => { const k = i < n ? clamp01((nf - i) * 1.4) : 0; return { p: [-0.82 + ((i % 6) - 2.5) * 0.155, hn, 0.35 - Math.floor(i / 6) * 0.19] as V3, id: i + 1, s: 0.38 * Math.min(1, k * 1.2), hop: 0.14 * Math.sin(Math.PI * Math.min(1, k)) * (k < 1 ? 1 : 0) }; });
   const slab = Math.floor(pairs(n) / 9);
   const pose: ToyPose = { arms: [{ to: [-0.42, 1.42 + 0.05 * Math.sin(t * 13), 0.05], pole: [-1, -0.4, 0] }, { to: [0.42, 1.42 + 0.05 * Math.cos(t * 13), 0.05], pole: [1, -0.4, 0] }], face: { open: 0.8, brow: 1, smile: 0, look: [-0.4, -0.8] }, lean: 0.04 * Math.sin(t * 9), side: 0.06 * Math.sin(t * 7) };
@@ -433,8 +452,8 @@ const Tower: React.FC<ShotP> = ({ t, T }) => {
         <Person at={[0.8, hp + 0.005, 0]} scale={0.5} look={HERO} pose={pose} />
         {[[-1.3, 2.7, -2], [1.6, 3.1, -2.4], [0.2, 3.5, -2.2]].map(([x, y, z], i) => <group key={i} position={[x + 0.08 * Math.sin(t * 0.7 + i), y, z]}>{[[0, 0, 0.26], [0.26, -0.05, 0.2], [-0.26, -0.05, 0.19], [0.08, 0.13, 0.18]].map(([a, b, r], k) => <Ball key={k} at={[a, b, 0]} r={[r, r * 0.8, r * 0.7]} mat={clay("#FFFFFF", { rough: 0.95 })} shadow={false} />)}</group>)}
       </Studio>
-      <Tag p={[-0.84, 0, 0.6]} view={cam} dy={34} on={pop(t, T.grows.start)} size={50}>{n} մարդ</Tag>
-      <Tag p={[0.82, 0, 0.6]} view={cam} dy={34} on={pop(t, T.grows.start + 0.3)} size={50} bg="#BFDCF6">{pairs(n)} զույգ</Tag>
+      <Tag p={[-0.84, 0, 0.6]} view={cam} dy={12} on={pop(t, T.grows.start)} size={50}>{n} մարդ</Tag>
+      <Tag p={[0.82, 0, 0.6]} view={cam} dy={12} on={pop(t, T.grows.start + 0.3)} size={50} bg="#BFDCF6">{pairs(n)} զույգ</Tag>
     </>
   );
 };
@@ -454,6 +473,8 @@ const Hall: React.FC<ShotP> = ({ t, T }) => {
         <LongCake at={[0, CKY, -1.03]} L={2.1} p={p} t={t} glow={0.6 * bump(t, big, 1.0)} />
         {Array.from({ length: ROWS }, (_, r) => <RBox key={r} at={[0, 0.62 - r * 0.27 - 0.5, -0.6 + r * 0.32]} size={[r < 3 ? 2.6 : 2.6 * (r < 5 ? Math.max(0.01, Math.round(k50 * 20) / 20) : Math.max(0.01, Math.round(k70 * 20) / 20)), 1.0, 0.33]} r={0.004} mat={clay(r % 2 ? "#D9B48A" : "#E3C29C", { rough: 0.9 })} />)}
         <Guests list={list} />
+        <Person at={[-1.42, 0.75 - 0.35 * k50 - 0.3 * k70, -0.72]} yaw={0.5} scale={0.62} look={{ top: "#C65B4E", legs: "#4C4654", hair: "#4A3428", style: "bun", logo: false }} pose={{ arms: [{ to: [-0.24, 1.0, 0.2], pole: [-1, -0.5, 0] }, { to: [0.36, 1.46 + 0.05 * Math.sin(t * 5), 0.16], pole: [1, -0.4, 0] }], head: { yaw: 0.25, roll: 0.05 * Math.sin(t * 2) }, face: { smile: 1, open: 0.5 * Math.abs(Math.sin(t * 7)) * (t < T.c50 ? 1 : 0), brow: 0.6, look: [0.6, 0.3] } }} hands={[{ i: 1, dir: [0.7, 0.7, 0.1], up: [0, -0.3, -1], pose: "point" }]} />
+        <RBox at={[-1.42, 0.75 - 0.35 * k50 - 0.3 * k70 - 0.5, -0.72]} size={[0.5, 1.0, 0.4]} r={0.02} mat={clay("#D9B48A", { rough: 0.9 })} />
         {web > 0.02 ? <Threads max={P30.length} list={P30.map(([i, j], k) => { const a = headAt(list[i]), b = headAt(list[j]); a[2] += 0.04; b[2] += 0.04; return { a, b, c: FREE, r: 0.0034, k: clamp01(web * 1.7 - (k / P30.length) * 0.7) }; })} /> : null}
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.c30 - 0.05)} size={64}>{shown} մարդ</Tag>
@@ -517,21 +538,34 @@ const Twins: React.FC<ShotP> = ({ t, T }) => {
 };
 
 // ================================================================ honest: the days are not equal, and it hardly matters
-const birthsOf = (d: number) => (d % 7 === 6 ? 0.42 : 1) * (0.9 + 0.2 * random(`bb${d}`)); // a scheme: one light day in seven, as the Sundays of New York in 1977
-const Uneven: React.FC<ShotP> = ({ t, T }) => {
-  const k = smooth((t - T.real) / 1.1), eq = bump(t, T.equal - 0.1, 0.8), cam = shotAt(t, [{ at: 0, c: [0, 0.92, 0], h: 2.65, yaw: 0.05, pitch: 0.05 }, { at: T.honest.start - 0.1, dur: 3.8, c: [0, 0.92, 0], h: 2.5, yaw: 0.14, pitch: 0.08 }, { at: T.real - 0.1, dur: 2.8, c: [0.0, 1.0, 0.2], h: 2.2, yaw: 0.3, pitch: 0.2 }]);
-  const KIDS = [102, 48, 229, 291], ones = KIDS.map((d) => (d % 7 === 6 ? d + 1 : d));
+// a scheme: seven days of a week, a row of cradles for each; in 1977 New York the Sundays had the fewest births (FACTS.md 13)
+const EVEN = 3, REAL = [4, 5, 4, 5, 4, 3, 2];
+const Ward: React.FC<ShotP> = ({ t, T }) => {
+  const s0 = T.honest.start, k = (i: number) => smooth((t - T.real - 0.15 - 0.13 * i) / 0.7), cam = shotAt(t, [{ at: 0, c: [-0.2, 0.62, 0], h: 2.0, yaw: 0.3, pitch: 0.3 }, { at: s0 - 0.1, dur: 3.8, c: [0, 0.62, -0.1], h: 2.62, yaw: 0.04, pitch: 0.36 }, { at: T.real - 0.1, dur: 3.4, c: [0.05, 0.66, -0.15], h: 2.5, yaw: -0.16, pitch: 0.4 }]);
+  const cots = Array.from({ length: 7 }, (_, i) => i).flatMap((i) => Array.from({ length: 5 }, (_, j) => { const n = lerp(EVEN, REAL[i], k(i)), on = j < EVEN && t < T.real ? pop(t, s0 - 0.35 + 0.05 * (i + j)) : clamp01(n - j), x = (i - 3) * 0.335, z = 0.78 - j * 0.42, roll = j >= EVEN ? (1 - on) * -0.7 : 0; return { x, z: z + roll, on: Math.min(1, on), id: i * 5 + j, hop: 0.03 * bump(t, T.equal + 0.05 * i, 0.4) + (j >= EVEN ? 0.04 * bump(t, T.real + 0.5 + 0.13 * i, 0.5) : 0) }; }));
+  const M = (q: typeof cots[number], at: V3, rot: V3 = [0, 0, 0], sc: number | V3 = 1) => mat4([q.x, q.hop, q.z], [0, 0, 0], Math.max(0.0001, q.on)).multiply(mat4(at, rot, sc)), BLANKET = ["#8FCBB0", "#F2B27C", "#B9A4DE", "#F3E3B8", "#9DBFA3"];
+  const hd = (q: typeof cots[number]) => M(q, [0.012 * Math.sin(t * 1.7 + q.id * 2), 0.475, -0.075], [-0.62, 0.35 * Math.sin(t * 0.9 + q.id * 1.7), 0.12 * Math.sin(t * 1.3 + q.id)]), bl = (id: number) => Math.max(0.1, blink(id + 50)), cry = (id: number) => id % 4 === 1;
+  const busy = smooth((t - T.some) / 0.5), nurse: ToyPose = { lean: 0.12, arms: [{ to: [-0.17, 1.0, 0.4], pole: [-1, -0.5, 0] }, { to: [0.17, 1.0, 0.4], pole: [1, -0.5, 0] }], head: { yaw: 0.35 * Math.sin(t * 1.6), pitch: 0.12 }, face: { smile: busy > 0.5 ? 0 : 0.9, open: 0.6 * busy, brow: 0.4 + 0.6 * busy, sweat: busy > 0.5 ? t * 0.9 : 0, look: [0.5 * Math.sin(t * 1.6), -0.6] } };
   return (
     <>
-      <Studio view={cam} at={[0, 0.9, 0.1]} area={2.0} floor={false} bg="#CFE4E2" {...SOFT}>
-        <RBox at={[0, 1.8, -0.35]} size={[10, 7, 0.1]} r={0.01} mat={clay("#BFDCDA", { rough: 0.95 })} /><RBox at={[0, 0.2, -0.28]} size={[10, 0.05, 0.05]} r={0.012} mat={clay("#FFFFFF")} /><RBox at={[0, -0.42, 1]} size={[10, 0.1, 5]} r={0.01} mat={clay("#D9C3A3", { rough: 0.9 })} /><Sunlight at={[0.2, 0.25, -0.29]} s={1.0} k={0.45} /><Plant at={[-1.4, -0.37, 0.1]} s={1.1} />
-        {[-0.86, 0, 0.86].map((x, i) => { const q = i === 1 ? 1 : pop(t, T.some + 0.25 * i); return q <= 0.02 ? null : <group key={x} position={[x + (1 - Math.min(1, q)) * (i ? 1.2 : -1.2), -0.37, 0.78]} scale={0.62} rotation={[0, 0.12 * (1 - i), 0]}><Cot look={0.5 * Math.sin(t * 0.8 + i)} up={0.3} mouth={i === 1 ? 0.5 + 0.5 * Math.sin(t * 9) : 0} smile={0.8} /></group>; })}
-        <YearWall at={[0, 1.36, 0]} s={1.06} look={(d) => { const b = birthsOf(d), wave = 0.03 * eq * Math.max(0, Math.sin(d * 0.05 + t * 6)), h = lerp(0.045, 0.02 + 0.13 * b, k) + wave; return { c: k < 0.15 ? "#FFF6E0" : b < 0.6 ? "#FFF6E6" : ["#EFA76B", "#E9975A", "#F3B883"][d % 3], h }; }} />
-        {ones.map((d, i) => { const q = pop(t, T.some + 0.15 + 0.17 * i), [x, y] = DAYS[d]; return q <= 0.02 ? null : <group key={d} position={[x * 1.06, 1.36 + y * 1.06 + 0.02, 0.24 + 0.02 * Math.sin(t * 5 + i)]} scale={0.66 * q} rotation={[-0.1, 0.35, 0.12 * Math.sin(t * 4 + i)]}><Baby mouth={i % 2 ? 0.7 : 0} smile={0.9} look={0.2} /></group>; })}
+      <Studio view={cam} at={[0, 0.5, -0.2]} area={2.4} floor={false} bg="#A9CFCF" {...SOFT}>
+        <RBox at={[0, 1.8, -1.7]} size={[10, 5, 0.1]} r={0.01} mat={clay("#A9CFCF", { rough: 0.95 })} /><RBox at={[0, 0.36, -1.63]} size={[10, 0.74, 0.04]} r={0.01} mat={clay("#DDEBE4", { rough: 0.9 })} /><RBox at={[0, 0.75, -1.61]} size={[10, 0.05, 0.06]} r={0.014} mat={clay("#FFFFFF")} />
+        <RBox at={[0, -0.05, 0.8]} size={[10, 0.1, 5]} r={0.01} mat={clay("#D7B48C", { rough: 0.8 })} /><Many geo={once("bd-tile", () => BX(0.012, 0.004, 5))} mat={clay("#C29C74")} shadow={false} items={Array.from({ length: 17 }, (_, i) => ({ m: mat4([(i - 8) * 0.335 + 0.1675, 0.001, 0.8]) }))} />
+        {[-1.95, 1.95].map((x) => <group key={x} position={[x, 1.65, -1.63]}><RBox at={[0, 0, 0]} size={[0.8, 1.1, 0.03]} r={0.01} mat={clay("#CDEBFA", { emissive: "#CDEBFA", glow: 0.4 })} />{[[0, 0.55, 0.92, 0.07], [0, -0.56, 0.98, 0.08], [-0.4, 0, 0.07, 1.1], [0.4, 0, 0.07, 1.1], [0, 0, 0.035, 1.1], [0, 0.12, 0.8, 0.035]].map(([a, b, c, d], i) => <RBox key={i} at={[a, b, 0.045]} size={[c, d, 0.05]} r={0.012} mat={clay("#FFFFFF")} />)}</group>)}<Sunlight at={[-1.5, 0.012, -0.9]} s={1.9} k={0.3} flat /><Plant at={[-1.65, 0, -1.2]} s={1.25} />
+        {Array.from({ length: 7 }, (_, i) => <Page key={i} n={String(i + 1)} band={i === 6 ? "#E58A4E" : "#7E6BB5"} rings at={[(i - 3) * 0.375, 1.4 + 0.03 * bump(t, T.equal + 0.05 * i, 0.4), -1.52]} s={0.3} />)}
+        <Many geo={once("bd-tub", () => fuse([BX(0.27, 0.1, 0.36, 0.035), BX(0.02, 0.3, 0.02).clone().translate(0.11, -0.2, 0.14), BX(0.02, 0.3, 0.02).clone().translate(-0.11, -0.2, 0.14), BX(0.02, 0.3, 0.02).clone().translate(0.11, -0.2, -0.14), BX(0.02, 0.3, 0.02).clone().translate(-0.11, -0.2, -0.14)]))} mat={clay("#FFFFFF", { rough: 0.45, coat: 0.3 })} items={cots.map((q) => ({ m: M(q, [0, 0.36, 0]) }))} />
+        <Many geo={once("bd-pil", () => ball(0, 0, 0, 0.105, 0.04, 0.07))} mat={clay("#FFFFFF", { rough: 0.95 })} items={cots.map((q) => ({ m: M(q, [0, 0.425, -0.1]) }))} />
+        <Many geo={once("bd-blk", () => fuse([ball(0, 0, 0, 0.098, 0.058, 0.13), ball(0, -0.012, 0.02, 0.12, 0.045, 0.145)]))} mat={clay("#FFFFFF", { rough: 0.95 })} items={cots.map((q) => ({ m: M(q, [0, 0.42 + 0.004 * Math.sin(t * 2.4 + q.id), 0.05]), c: BLANKET[q.id % 5] }))} />
+        <Many geo={once("bd-bh", () => fuse([ball(0, 0, 0, 0.088, 0.082, 0.08, 26, 18), ball(-0.087, -0.005, 0, 0.013, 0.018, 0.014, 8, 6), ball(0.087, -0.005, 0, 0.013, 0.018, 0.014, 8, 6), ball(0, -0.012, 0.081, 0.009, 0.008, 0.008, 8, 6)]))} mat={clay("#FFFFFF", { rough: 0.55 })} items={cots.map((q) => ({ m: hd(q), c: ["#FAD2B8", "#F3C09A", "#FCDCC8", "#A87350", "#F6CBA8"][(q.id * 3) % 5] }))} />
+        <Many geo={once("bd-be", () => fuse([-1, 1].map((q) => ball(q * 0.032, 0.006, 0.0735, 0.0125, 0.015, 0.007, 10, 8))))} mat={gloss("#2B2530")} shadow={false} items={cots.map((q) => ({ m: hd(q).multiply(mat4([0, 0, 0], [0, 0, 0], [1, cry(q.id) && busy > 0.3 ? 0.18 : bl(q.id), 1])) }))} />
+        <Many geo={once("bd-bc", () => fuse([-1, 1].map((q) => ball(q * 0.052, -0.022, 0.06, 0.018, 0.013, 0.01, 8, 6))))} mat={clay("#F0907F", { opacity: 0.5 })} shadow={false} items={cots.map((q) => ({ m: hd(q) }))} />
+        <Many geo={once("bd-bm", () => ball(0, -0.034, 0.072, 0.012, 0.008, 0.006, 10, 8))} mat={gloss("#A83B4B")} shadow={false} items={cots.map((q) => ({ m: hd(q).multiply(mat4([0, cry(q.id) ? 0.034 * busy * 0.6 : 0, 0], [0, 0, 0], [1 + (cry(q.id) ? 0.5 * busy : 0), 1 + (cry(q.id) ? (0.8 + 0.5 * Math.sin(t * 14 + q.id)) * busy : 0), 1])) }))} />
+        <Many geo={once("bd-bt", () => fuse([ball(0, 0.082, 0.01, 0.03, 0.014, 0.03, 10, 8), ball(0.012, 0.094, 0.018, 0.012, 0.012, 0.012, 8, 6)]))} mat={clay("#FFFFFF", { rough: 0.8 })} items={cots.map((q) => ({ m: hd(q), c: HAIRC[q.id % 8] }))} />
+        <Person at={[1.32, 0, lerp(-0.6, -0.95, busy)]} yaw={-0.75} scale={0.72} look={{ top: "#6FB3A5", legs: "#6FB3A5", hair: "#6B3A2E", style: "bun", logo: false }} pose={nurse} hands={[{ i: 0, dir: [0.1, 0, 1], up: [0, 1, 0], pose: "open" }, { i: 1, dir: [-0.1, 0, 1], up: [0, 1, 0], pose: "open" }]} />
       </Studio>
       <Tag x={540} y={236} on={pop(t, T.all - 0.05) * (1 - ramp(t, T.real - 0.2, 0.2))} size={58}>բոլոր օրերը հավասար</Tag>
       <Tag x={540} y={236} on={pop(t, T.some - 0.05)} size={58} bg="#FFE2C4">որոշ օրերին՝ ավելի շատ</Tag>
-      <Tag x={860} y={1060} on={pop(t, T.real + 0.2)} size={34} bg="#FFF7EE">սխեմա</Tag>
+      <Tag x={860} y={1060} on={pop(t, T.real + 0.2)} size={36} bg="#FFF7EE">սխեմա</Tag>
     </>
   );
 };
@@ -563,7 +597,7 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   NOW = t;
   const T = times(S);
   const end = T.end + 0.6;
-  const plan: [number, React.FC<ShotP>][] = [[-1, Party], [T.you.start - 0.06, Doubt], [T.here - 0.35, Fan], [T.chance - 0.15, Slice], [T.toHalf - 0.15, Flood], [T.pairs.start - 0.06, Ring], [T.enter.start - 0.3, Enter], [T.grows.start - 0.3, Tower], [T.c30 - 0.15, Hall], [T.foot.start - 0.06, Cup], [T.true2 + 0.12, Twins], [T.honest.start - 0.3, Uneven], [T.but - 0.15, Loupe], [T.take.start - 0.06, Party], [end + 0.25, Party]];
+  const plan: [number, React.FC<ShotP>][] = [[-1, Party], [T.you.start - 0.06, Doubt], [T.here - 0.35, Fan], [T.chance - 0.15, Slice], [T.toHalf - 0.15, Flood], [T.pairs.start - 0.06, Ring], [T.enter.start - 0.3, Enter], [T.grows.start - 0.3, Tower], [T.c30 - 0.15, Hall], [T.foot.start - 0.06, Cup], [T.true2 + 0.12, Twins], [T.honest.start - 0.3, Ward], [T.but - 0.15, Loupe], [T.take.start - 0.06, Party], [end + 0.25, Party]];
   const dip = Math.max(...plan.slice(1).map(([c]) => 1 - Math.min(1, Math.abs(t - c) / 0.14)));
   const shot = plan.filter(([c]) => t >= c).length - 1;
   const Sh = plan[shot][1];
