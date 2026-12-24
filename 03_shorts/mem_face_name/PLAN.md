@@ -283,4 +283,18 @@ The findings of `CODEX_FACTCHECK.md`, each checked against its source, and what 
   small letters between learning and test). On screen: «նույն գրությունը», «այլ գրությամբ». Understandable?
 - **MF13, «փորձի մի տարբերակում ... մյուսում»:** for "in one version of the experiment's material the word was a
   surname, in another an occupation". Clear when heard once?
+- MF8 (24 Dec): labels to check: «այլ տառերով՝ 83%», «վարպետ», the closing title «Դեմքը՝ միայն ճանաչել, անունը՝ ինքդ գտնել».
+- MF9 (24 Dec): at 1:36-1:54 the voice says as a fact that faces are richer and that names get pushed out; FACTS.md has no source for the second. The screen says «հնարավոր բացատրություն». Add «գուցե» in the voice too?
+- MF10 (24 Dec): «ի ծնե ... վարպետ է» is strong for a newborn; «ի ծնե ուշադիր է դեմքերին» would be exact.
+
+## Animation plan (v3, 3D studio, 2026-12-24)
+
+A shaurma stall in Yerevan (as Aik asked): the man waves, his face is found at once, his name is not. The head is a small cloakroom, the hair its awning: faces hang on the left, name tags on the right, the brain searches.
+- **0-22 s:** the stall; faces with green corners, names behind a door; the cloakroom.
+- **22-55 s:** an old computer says "this file already exists"; the balance, the same question for faces and names; 73 against 85 percent.
+- **55-77 s:** the name tag slips; sixteen faces; Baker and baker.
+- **77-114 s:** why (tagged «հնարավոր բացատրություն»): the bakery with everything that hangs on it, a name with nothing; the face from the first day of life; the name pushed off the shelf.
+- **114-131 s:** the name on the tip of the tongue; a name in ice, hints are fire: «Բաբկե՛ն».
+- **131-160 s:** advice at the party: say the name, again later; the long video; at the end both have forgotten.
+Weakest by the director's own judgement: small names on the balance; a crowd without faces at 33 s.
 

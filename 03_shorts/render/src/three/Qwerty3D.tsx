@@ -1,7 +1,8 @@
 // qwerty: was the QWERTY layout made to slow typists down? (03_shorts/qwerty: script, PLAN.md with the facts). 3D studio (DECISIONS #77, #81); replaces the
 // all-Manim v5. The star is an old typewriter that works: a key goes down, its bar swings out of the basket and strikes, the letter stands on the paper, the
 // carriage moves on.
-//   hook       it types QWERTY while a snail crawls over its keys; a bored typist; the stamp «առասպել» and a key that throws the snail off; the keys fly about
+//   hook       a snail in a typist's collar and bun, at night, under a lamp; the machine types QWERTY; the bored typist turns into that snail; the stamp
+//              «առասպել», a key throws the small snail off, the light goes on and the keys fly about
 //   sholes     a workshop: Sholes and two friends put the machine together; its keys keep changing places; the first, piano-like keyboard in two rows
 //   jam        inside the basket: T and H swing up together and jam, move apart, pass each other; a question mark; two historians argue until their beards are long
 //   telegraph  two researchers lift a cloth off a Morse key; an operator turns dots into text; the keys change for him; Z and S E are the same dots, so Z moves in
@@ -22,7 +23,7 @@ import type { Cue } from "../series/sfx";
 import { FONT, lerp } from "../theme";
 import { clamp01, mix3 } from "./kit3";
 import type { V3 } from "./kit3";
-import { Ball, H, INKY, Lathe, Puff, RBox, Seg, Studio, Swarm, Tag, Tube, W, clay, curveAt, gloss, metal, screenOf, shotAt } from "./studio";
+import { Ball, H, INKY, Lathe, Puff, RBox, Seg, Studio, Swarm, Tag, Toy, Tube, W, clay, curveAt, gloss, metal, screenOf, shotAt } from "./studio";
 import type { StudioProps, ToyLook, ToyPose } from "./studio";
 import { Title, pop, ramp } from "./StudioShort";
 import type { StudioDef } from "./StudioShort";
@@ -216,11 +217,14 @@ const OPER: ToyLook = { top: "#4A6A8E", sleeve: "#E9EDF4", hair: "#2C2430", styl
 const TYPIST: ToyLook = { top: "#8A6FC2", hair: "#8A4B2E", style: "bun", legs: "#5A4B7C", shoes: "#3B322D", logo: false };
 const HERO: ToyLook = { top: INKY.teal, hair: "#4A3428" };
 
-const Snail: React.FC<{ at: V3; t: number; s?: number; spin?: number; right?: boolean }> = ({ at, t, s = 1, spin = 0, right }) => (
+// dressed: the typist's hair, collar and glasses on a snail
+const Snail: React.FC<{ at: V3; t: number; s?: number; spin?: number; right?: boolean; dressed?: boolean; nod?: number }> = ({ at, t, s = 1, spin = 0, right, dressed, nod = 0 }) => (
   <group position={at} rotation={[0, 0, spin]} scale={[right ? s : -s, s, s]}>
-    <Seg a={[-0.14, 0.018, 0]} b={[0.1 + 0.012 * Math.sin(t * 3), 0.022, 0]} r={0.027} mat={clay("#EBC08F")} /><Seg a={[0.1 + 0.012 * Math.sin(t * 3), 0.025, 0]} b={[0.148, 0.1, 0]} r={0.03} mat={clay("#EBC08F")} />
-    {[-1, 1].map((q) => <React.Fragment key={q}><Seg a={[0.152, 0.115, q * 0.014]} b={[0.17 + 0.006 * Math.sin(t * 2.2 + q), 0.185, q * 0.036]} r={0.0065} mat={clay("#EBC08F")} /><Ball at={[0.172 + 0.006 * Math.sin(t * 2.2 + q), 0.193, q * 0.036]} r={0.021} mat={gloss("#FFFFFF")} /><Ball at={[0.187 + 0.006 * Math.sin(t * 2.2 + q), 0.194, q * 0.041]} r={0.0115} mat={gloss("#17141C")} /></React.Fragment>)}
-    <Seg a={[0.168, 0.088, 0.018]} b={[0.17, 0.092, -0.018]} r={0.004} mat={clay("#8A5A35")} shadow={false} />
+    <Seg a={[-0.14, 0.018, 0]} b={[0.1 + 0.012 * Math.sin(t * 3), 0.022, 0]} r={0.027} mat={clay("#EBC08F")} />
+    <group position={[0.1, 0.03, 0]} rotation={[0, 0, -nod]}><group position={[-0.1, -0.03, 0]}><Seg a={[0.1, 0.025, 0]} b={[0.148, 0.1, 0]} r={0.03} mat={clay("#EBC08F")} />
+    {dressed ? <><mesh position={[0.122, 0.058, 0]} rotation={[Math.PI / 2 - 0.1, -0.5, 0]} material={clay("#8A6FC2", { rough: 0.85 })} castShadow><torusGeometry args={[0.031, 0.012, 12, 32]} /></mesh><Ball at={[0.133, 0.124, 0]} r={[0.036, 0.02, 0.037]} rot={[0, 0, -0.5]} mat={clay("#8A4B2E", { rough: 0.8 })} /><Ball at={[0.112, 0.15, 0]} r={0.022} mat={clay("#8A4B2E", { rough: 0.8 })} />{[-1, 1].map((q) => <Ball key={q} at={[0.13, 0.105, q * 0.03]} r={[0.018, 0.022, 0.012]} mat={clay("#8A4B2E", { rough: 0.8 })} />)}</> : null}
+    {[-1, 1].map((q) => <React.Fragment key={q}><Seg a={[0.152, 0.115, q * 0.014]} b={[0.17 + 0.006 * Math.sin(t * 2.2 + q), 0.185, q * 0.036]} r={0.0065} mat={clay("#EBC08F")} /><Ball at={[0.172 + 0.006 * Math.sin(t * 2.2 + q), 0.197, q * 0.037]} r={0.027} mat={gloss("#FFFFFF")} /><Ball at={[0.19 + 0.006 * Math.sin(t * 2.2 + q), 0.198, q * 0.044]} r={0.0155} mat={gloss("#17141C")} />{dressed ? <mesh position={[0.172 + 0.006 * Math.sin(t * 2.2 + q), 0.197, q * 0.037]} rotation={[0, 0, -0.42]} geometry={once("qw-lid", () => new THREE.SphereGeometry(0.0305, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2))} material={clay("#E3AE78", { rough: 0.6 })} castShadow /> : null}</React.Fragment>)}
+    <Seg a={[0.168, 0.088, 0.018]} b={[0.17, 0.092, -0.018]} r={0.004} mat={clay("#8A5A35")} shadow={false} />{[-1, 1].map((q) => <Ball key={q} at={[0.16, 0.098, q * 0.024]} r={[0.008, 0.007, 0.007]} mat={clay("#F0A08A")} shadow={false} />)}</group></group>
     <Ball at={[-0.025, 0.12, 0]} r={[0.1, 0.1, 0.06]} mat={gloss("#D2745A")} />
     {[1, -1].map((z) => <Tube key={z} name={`qw-spiral${z}`} pts={Array.from({ length: 22 }, (_, i) => { const a = i * 0.55, r = 0.008 + 0.0039 * i; return [-0.025 + r * Math.cos(a), 0.12 + r * Math.sin(a), z * (0.057 - 0.0009 * i)] as V3; })} r={0.009} mat={clay("#8A4B2A")} />)}
   </group>
@@ -258,24 +262,24 @@ const messGeo = () => build("qw-mess", () => {
   return o;
 });
 const Mess: React.FC<{ at: V3; yaw?: number; s?: number }> = ({ at, yaw = 0, s = 1 }) => <Built g={messGeo()} at={at} rot={[0, yaw, 0]} scale={s} mat={painted(0.5, { coat: 0.25 })} />;
-const Cup: React.FC<{ at: V3; t: number; c?: string; s?: number }> = ({ at, t, c = "#C9503F", s = 1 }) => <><group position={at} scale={s}><Lathe at={[0, 0, 0]} name="qw-cup" pts={[[0, 0], [0.045, 0], [0.056, 0.02], [0.058, 0.11], [0.05, 0.112], [0.047, 0.09], [0, 0.088]]} mat={gloss(c)} /><mesh position={[0.068, 0.058, 0]} material={gloss(c)}><torusGeometry args={[0.03, 0.009, 10, 24]} /></mesh></group><Soft pts={vapour(t, 6, `cup${at[0]}`, [at[0], at[1] + 0.15 * s, at[2]], [0.04, 0.02, 0.03], 0.28 * s, 0.045 * s, 0.7)} color="#FFFFFF" /></>;
+export const Cup: React.FC<{ at: V3; t: number; c?: string; s?: number }> = ({ at, t, c = "#C9503F", s = 1 }) => <><group position={at} scale={s}><Lathe at={[0, 0, 0]} name="qw-cup" pts={[[0, 0], [0.045, 0], [0.056, 0.02], [0.058, 0.11], [0.05, 0.112], [0.047, 0.09], [0, 0.088]]} mat={gloss(c)} /><mesh position={[0.068, 0.058, 0]} material={gloss(c)}><torusGeometry args={[0.03, 0.009, 10, 24]} /></mesh></group><Soft pts={vapour(t, 6, `cup${at[0]}`, [at[0], at[1] + 0.15 * s, at[2]], [0.04, 0.02, 0.03], 0.28 * s, 0.045 * s, 0.7)} color="#FFFFFF" /></>;
 // a slanted beam of window light, brighter at the top; and the dust in it
 const beamMat = (k: number, c = "#FFE7A8") => once(`qw-beam${k}${c}`, () => { const v = document.createElement("canvas"); v.width = 64; v.height = 128; const g = v.getContext("2d") as CanvasRenderingContext2D, a = g.createLinearGradient(0, 0, 0, 128), b = g.createLinearGradient(0, 0, 64, 0); a.addColorStop(0, "#FFFFFF"); a.addColorStop(1, "#000000"); g.fillStyle = a; g.fillRect(0, 0, 64, 128); b.addColorStop(0, "#000000"); b.addColorStop(0.18, "#FFFFFF"); b.addColorStop(0.82, "#FFFFFF"); b.addColorStop(1, "#000000"); g.globalCompositeOperation = "multiply"; g.fillStyle = b; g.fillRect(0, 0, 64, 128); return new THREE.MeshBasicMaterial({ color: c, alphaMap: new THREE.CanvasTexture(v), transparent: true, opacity: k, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, toneMapped: false, fog: false }); });
 const beamGeo = (w: number, dx: number, len: number, w2: number) => once(`qw-bg${w}|${dx}|${len}|${w2}`, () => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute([0, 0, 0, w, 0, 0, dx + w2, -len, 0, dx, -len, 0], 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); g.setAttribute("normal", new THREE.Float32BufferAttribute([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1], 3)); g.setIndex([0, 2, 1, 0, 3, 2]); return g; });
-const Beam: React.FC<{ at: V3; w?: number; dx?: number; len?: number; k?: number; c?: string }> = ({ at, w = 0.4, dx = 1.5, len = 2.3, k = 0.3, c }) => k < 0.03 ? null : <mesh position={at} geometry={beamGeo(w, dx, len, w * 1.5)} material={beamMat(r20(k), c)} renderOrder={4} />;
-const Motes: React.FC<{ t: number; box: [V3, V3]; n?: number }> = ({ t, box: [a, b], n = 26 }) => <Swarm max={n} shadow={false} mat={clay("#FFF6DC", { emissive: "#FFE9B0", glow: 0.8 })} pts={Array.from({ length: n }, (_, i) => { const u = (((random(`mo${i}`) + t * 0.025 * (0.6 + random(`mv${i}`))) % 1) + 1) % 1; return { p: [lerp(a[0], b[0], random(`mx${i}`)) + 0.07 * Math.sin(t * 0.5 + i), lerp(a[1], b[1], u), lerp(a[2], b[2], random(`mz${i}`))] as V3, r: 0.0032 + 0.0036 * random(`mr${i}`) * Math.sin(Math.PI * u) }; })} />;
+export const Beam: React.FC<{ at: V3; w?: number; dx?: number; len?: number; k?: number; c?: string }> = ({ at, w = 0.4, dx = 1.5, len = 2.3, k = 0.3, c }) => k < 0.03 ? null : <mesh position={at} geometry={beamGeo(w, dx, len, w * 1.5)} material={beamMat(r20(k), c)} renderOrder={4} />;
+export const Motes: React.FC<{ t: number; box: [V3, V3]; n?: number }> = ({ t, box: [a, b], n = 26 }) => <Swarm max={n} shadow={false} mat={clay("#FFF6DC", { emissive: "#FFE9B0", glow: 0.8 })} pts={Array.from({ length: n }, (_, i) => { const u = (((random(`mo${i}`) + t * 0.025 * (0.6 + random(`mv${i}`))) % 1) + 1) % 1; return { p: [lerp(a[0], b[0], random(`mx${i}`)) + 0.07 * Math.sin(t * 0.5 + i), lerp(a[1], b[1], u), lerp(a[2], b[2], random(`mz${i}`))] as V3, r: 0.0032 + 0.0036 * random(`mr${i}`) * Math.sin(Math.PI * u) }; })} />;
 // the window: a bright garden by day, moon and stars by night
-const Casement: React.FC<{ at: V3; day?: number; t: number; s?: number }> = ({ at, day = 1, t, s = 1 }) => (
+export const Casement: React.FC<{ at: V3; day?: number; t: number; s?: number }> = ({ at, day = 1, t, s = 1 }) => (
   <group position={at} scale={s}>
     <RBox at={[0, 0, 0]} size={[0.98, 1.16, 0.03]} r={0.01} mat={clay(hexMix("#27346F", "#BFE5F7", day), { emissive: hexMix("#2E418F", "#BFE5F7", day), glow: 0.55 })} shadow={false} />
-    {day > 0.5 ? <>{[[-0.3, -0.42, 0.2], [0.02, -0.5, 0.26], [0.34, -0.4, 0.21]].map(([x, y, r], i) => <Ball key={i} at={[x, y, 0.0]} r={[r, r * 0.9, 0.03]} mat={clay(["#7DB862", "#5FA04A", "#94C56E"][i], { rough: 0.9 })} shadow={false} />)}{[0, 1].map((i) => <group key={i} position={[-0.25 + 0.42 * i + 0.03 * Math.sin(t * 0.4 + i), 0.3 - 0.16 * i, 0.012]}><Ball at={[0, 0, 0]} r={[0.12, 0.05, 0.012]} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.4 })} shadow={false} /><Ball at={[0.08, 0.03, 0]} r={[0.07, 0.05, 0.012]} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.4 })} shadow={false} /></group>)}</>
+    {day > 0.5 ? <>{[[-0.27, -0.36, 0.2], [0.03, -0.41, 0.17], [0.27, -0.37, 0.2]].map(([x, y, r], i) => <Ball key={i} at={[x, y, 0.0]} r={[r, r * 0.9, 0.03]} mat={clay(["#7DB862", "#5FA04A", "#94C56E"][i], { rough: 0.9 })} shadow={false} />)}{[0, 1].map((i) => <group key={i} position={[-0.25 + 0.42 * i + 0.03 * Math.sin(t * 0.4 + i), 0.3 - 0.16 * i, 0.012]}><Ball at={[0, 0, 0]} r={[0.12, 0.05, 0.012]} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.4 })} shadow={false} /><Ball at={[0.08, 0.03, 0]} r={[0.07, 0.05, 0.012]} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.4 })} shadow={false} /></group>)}</>
       : <><Ball at={[0.19, 0.26, 0.02]} r={[0.13, 0.13, 0.02]} mat={clay("#FFF6D6", { emissive: "#FFF0C0", glow: 0.9 })} shadow={false} /><Ball at={[0.14, 0.3, 0.032]} r={[0.1, 0.1, 0.012]} mat={clay("#27346F", { emissive: "#2E418F", glow: 0.55 })} shadow={false} /><Swarm shadow={false} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 1 })} pts={Array.from({ length: 18 }, (_, i) => ({ p: [(random(`wx${i}`) - 0.5) * 0.86, (random(`wy${i}`) - 0.5) * 1.0, 0.02] as V3, r: 0.004 + 0.004 * Math.abs(Math.sin(t * 1.3 + i * 2)) }))} /></>}
     {[[0, 0.6, 1.1, 0.07], [0, -0.6, 1.18, 0.08], [-0.51, 0, 0.07, 1.2], [0.51, 0, 0.07, 1.2], [0, 0, 0.04, 1.16], [0, 0.12, 1.0, 0.04]].map(([x, y, w, h], i) => <RBox key={i} at={[x, y, 0.05]} size={[w, h, 0.07]} r={0.012} mat={clay("#EFE7D6")} />)}
   </group>
 );
 // a drawing of the machine, white on blue
 const Blueprint: React.FC<{ at: V3; s?: number; rot?: number }> = ({ at, s = 1, rot = 0 }) => <group position={at} rotation={[0, 0, rot]} scale={s}><RBox at={[0, 0, 0]} size={[0.66, 0.5, 0.012]} r={0.004} mat={clay("#2F5F8F", { rough: 0.9 })} /><mesh position={[0, 0, 0.008]} scale={[0.64, 0.48, 1]} geometry={plane()} material={canvasMat("qw-blue", 640, 480, (g) => { g.strokeStyle = "#DCEBF7"; g.lineWidth = 6; g.lineCap = "round"; g.strokeRect(24, 24, 592, 432); g.beginPath(); g.moveTo(130, 380); g.lineTo(170, 210); g.lineTo(470, 210); g.lineTo(510, 380); g.closePath(); g.stroke(); g.beginPath(); g.roundRect(120, 150, 400, 40, 20); g.stroke(); g.strokeRect(220, 60, 200, 90); for (let i = 0; i < 9; i++) { const a = Math.PI * (0.12 + 0.095 * i); g.beginPath(); g.moveTo(320 + 26 * Math.cos(a), 222 + 10 * Math.sin(a)); g.lineTo(320 + 110 * Math.cos(a), 222 + 62 * Math.sin(a)); g.stroke(); } for (let r = 0; r < 3; r++) for (let i = 0; i < 9 - r; i++) { g.beginPath(); g.arc(200 + 30 * i + 15 * r, 304 + 26 * r, 9, 0, 7); g.stroke(); } g.lineWidth = 3; g.beginPath(); g.moveTo(80, 210); g.lineTo(80, 380); g.moveTo(68, 210); g.lineTo(92, 210); g.moveTo(68, 380); g.lineTo(92, 380); g.moveTo(130, 420); g.lineTo(510, 420); g.moveTo(130, 408); g.lineTo(130, 432); g.moveTo(510, 408); g.lineTo(510, 432); g.stroke(); })} />{[-0.3, 0.3].map((x) => <Ball key={x} at={[x, 0.22, 0.012]} r={0.014} mat={gloss("#E05B4C")} shadow={false} />)}</group>;
-const Pendulum: React.FC<{ at: V3; t: number }> = ({ at, t }) => <group position={at}><RBox at={[0, -0.12, 0]} size={[0.3, 0.74, 0.12]} r={0.03} mat={clay("#7A4C2B", { rough: 0.5, coat: 0.3 })} /><RBox at={[0, -0.27, 0.05]} size={[0.2, 0.36, 0.04]} r={0.015} mat={clay("#3A2A22")} /><mesh position={[0, 0.1, 0.06]} rotation={[Math.PI / 2, 0, 0]} material={clay("#FFF9EC")}><cylinderGeometry args={[0.115, 0.115, 0.03, 40]} /></mesh><Seg a={[0, 0.1, 0.082]} b={[0.045, 0.14, 0.082]} r={0.007} mat={clay(INK)} shadow={false} /><Seg a={[0, 0.1, 0.084]} b={[0.02 * Math.cos(t * 0.4) + 0.0, 0.1 + 0.085, 0.084]} r={0.005} mat={clay(INK)} shadow={false} /><group position={[0, -0.1, 0.078]} rotation={[0, 0, 0.3 * Math.sin(t * 3.2)]}><Seg a={[0, 0, 0]} b={[0, -0.24, 0]} r={0.006} mat={metal(GOLD)} /><Ball at={[0, -0.26, 0]} r={[0.036, 0.036, 0.012]} mat={metal(GOLD)} /></group></group>;
+export const Pendulum: React.FC<{ at: V3; t: number }> = ({ at, t }) => <group position={at}><RBox at={[0, -0.12, 0]} size={[0.3, 0.74, 0.12]} r={0.03} mat={clay("#7A4C2B", { rough: 0.5, coat: 0.3 })} /><RBox at={[0, -0.27, 0.05]} size={[0.2, 0.36, 0.04]} r={0.015} mat={clay("#3A2A22")} /><mesh position={[0, 0.1, 0.06]} rotation={[Math.PI / 2, 0, 0]} material={clay("#FFF9EC")}><cylinderGeometry args={[0.115, 0.115, 0.03, 40]} /></mesh><Seg a={[0, 0.1, 0.082]} b={[0.045, 0.14, 0.082]} r={0.007} mat={clay(INK)} shadow={false} /><Seg a={[0, 0.1, 0.084]} b={[0.02 * Math.cos(t * 0.4) + 0.0, 0.1 + 0.085, 0.084]} r={0.005} mat={clay(INK)} shadow={false} /><group position={[0, -0.1, 0.078]} rotation={[0, 0, 0.3 * Math.sin(t * 3.2)]}><Seg a={[0, 0, 0]} b={[0, -0.24, 0]} r={0.006} mat={metal(GOLD)} /><Ball at={[0, -0.26, 0]} r={[0.036, 0.036, 0.012]} mat={metal(GOLD)} /></group></group>;
 // a lamp on a jointed arm, its warm pool of light and the cone one can see at night
 const DeskLamp: React.FC<{ at: V3; head: V3; aim: V3; on: number; flip?: number }> = ({ at, head, aim, on }) => {
   const mid: V3 = [lerp(at[0], head[0], 0.2), lerp(at[1], head[1], 0.62), lerp(at[2], head[2], 0.3)], d = new THREE.Vector3(...aim).sub(new THREE.Vector3(...head)), L = d.length(), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, -1, 0), d.clone().normalize()), brass = metal("#D8A94A", { rough: 0.3 }), k = Math.round(on * 10) / 10;
@@ -290,7 +294,7 @@ const DeskLamp: React.FC<{ at: V3; head: V3; aim: V3; on: number; flip?: number 
   );
 };
 // the cat of the house, sitting; look turns its head
-const Cat: React.FC<{ at: V3; t: number; yaw?: number; s?: number; look?: number; up?: number; c?: string }> = ({ at, t, yaw = 0, s = 1, look = 0, up = 0, c = "#F0A04B" }) => {
+export const Cat: React.FC<{ at: V3; t: number; yaw?: number; s?: number; look?: number; up?: number; c?: string }> = ({ at, t, yaw = 0, s = 1, look = 0, up = 0, c = "#F0A04B" }) => {
   const f = clay(c, { rough: 0.9 }), w = clay("#FFF3E2", { rough: 0.9 }), ink = gloss("#2B2530"), bl = ((t + 1.7) % 4.1) < 0.14;
   return (
     <group position={at} rotation={[0, yaw, 0]} scale={s}>
@@ -312,18 +316,18 @@ const Loft: React.FC<LoftP> = ({ tools = true, day = 1, win = -1.45, print = 1.0
   );
 };
 // every shot gets light from the window's side and darker corners, under the labels
-const Grade: React.FC<{ night?: number; from?: number }> = ({ night = 0, from = 18 }) => <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 1300, background: `radial-gradient(75% 52% at ${from}% 20%, rgba(255,240,196,${(0.36 * (1 - night)).toFixed(3)}) 0%, rgba(255,240,196,0) 70%), radial-gradient(78% 58% at 50% 52%, rgba(44,26,66,0) 52%, rgba(44,26,66,${lerp(0.26, 0.42, night).toFixed(3)}) 100%)` }} />;
+export const Grade: React.FC<{ night?: number; from?: number }> = ({ night = 0, from = 18 }) => <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 1300, background: `radial-gradient(75% 52% at ${from}% 20%, rgba(255,240,196,${(0.36 * (1 - night)).toFixed(3)}) 0%, rgba(255,240,196,0) 70%), radial-gradient(78% 58% at 50% 52%, rgba(44,26,66,0) 52%, rgba(44,26,66,${lerp(0.26, 0.42, night).toFixed(3)}) 100%)` }} />;
 const Set: React.FC<StudioProps & { night?: number; from?: number }> = ({ night = 0, from, children, ...p }) => <><Studio {...p}>{children}</Studio><Grade night={night} from={from} /></>;
 const Shop: React.FC<StudioProps & { night?: number; from?: number }> = ({ children, night = 0, ...p }) => <Set at={[0, 1, 0]} area={2.2} floor={false} bg={WALL.wall} light={lerp(2.5, 0.75, night)} ambient={lerp(0.8, 0.3, night)} shade={0.78} keyColor={night > 0.5 ? "#A9B8FF" : "#FFF0D8"} keyDir={[-2.8, 5.6, 5.2]} night={night} {...p}>{children}</Set>;
 // books, floor to ceiling
-const booksGeo = (tone: string[]) => build(`qw-books${tone[0]}`, () => {
+export const booksGeo = (tone: string[]) => build(`qw-books${tone[0]}`, () => {
   const o: Part[] = [{ g: BX(7, 3.4, 0.05), c: "#6B4529", at: [0, 1.7, -1.62] }];
   for (let r = 0; r < 7; r++) { const y = 0.1 + r * 0.46; o.push({ g: BX(7, 0.05, 0.34, 0.01), c: "#8A5A3A", at: [0, y, -1.45] }); let x = -2.6; for (let i = 0; x < 2.6; i++) { const w = 0.055 + 0.05 * random(`qb${r}${i}`), h = 0.26 + 0.12 * random(`qh${r}${i}`), tilt = random(`qt${r}${i}`) > 0.9 ? 0.16 : 0; if (random(`qg${r}${i}`) > 0.09) o.push({ g: BX(Math.round(w * 100) / 100, Math.round(h * 50) / 50, 0.22, 0.008), c: tone[Math.floor(random(`qc${r}${i}`) * tone.length)], at: [x + w / 2, y + 0.025 + h / 2, -1.44], rot: [0, 0, tilt] }); x += w + 0.008 + (tilt ? 0.06 : 0); } }
   for (const x of [-2.1, -0.7, 0.7, 2.1]) o.push({ g: BX(0.07, 3.4, 0.36, 0.01), c: "#8A5A3A", at: [x, 1.7, -1.45] });
   o.push({ g: BX(10, 0.1, 6), c: "#B98A5E", at: [0, -0.05, 1.2] }, { g: BX(3.4, 0.012, 2.2, 0.004), c: "#A2434F", at: [0, 0.006, 0.4] }, { g: BX(3.1, 0.014, 1.9, 0.004), c: "#C26A6A", at: [0, 0.008, 0.4] }, { g: BX(2.9, 0.016, 1.7, 0.004), c: "#A2434F", at: [0, 0.009, 0.4] });
   return o;
 });
-const pileGeo = (n: number) => build(`qw-pile${n}`, () => Array.from({ length: n }, (_, i): Part => ({ g: BX(0.3 - 0.02 * (i % 3), 0.05, 0.22, 0.008), c: ["#3E7C8A", "#D9A93F", "#7B3342", "#4E5F4A", "#7E6BA6"][i % 5], at: [0.012 * ((i * 7) % 5) - 0.02, 0.028 + 0.052 * i, 0], rot: [0, 0.3 * Math.sin(i * 2.3), 0] })));
+export const pileGeo = (n: number) => build(`qw-pile${n}`, () => Array.from({ length: n }, (_, i): Part => ({ g: BX(0.3 - 0.02 * (i % 3), 0.05, 0.22, 0.008), c: ["#3E7C8A", "#D9A93F", "#7B3342", "#4E5F4A", "#7E6BA6"][i % 5], at: [0.012 * ((i * 7) % 5) - 0.02, 0.028 + 0.052 * i, 0], rot: [0, 0.3 * Math.sin(i * 2.3), 0] })));
 
 // ================================================================ hook
 const TS = 0.62, HAND_Z = 0.12;
@@ -352,16 +356,16 @@ const Front: React.FC<ShotP> = ({ t, T }) => {
 const DESK: V3 = [0.5, 0, 0], SAT: V3 = [-0.55, 0, 0], TWS = 0.42, TWX = 0.17;
 const seatPose = (hl: V3, hr: V3, o: ToyPose = {}): ToyPose => ({ hip: -0.335, lean: 0.06, feet: [{ p: [-0.1, 0, 0.38] }, { p: [0.1, 0, 0.38] }], arms: [{ to: hl, pole: [-1, -0.6, -0.3] }, { to: hr, pole: [1, -0.6, -0.3] }], ...o });
 const Slow: React.FC<ShotP> = ({ t, T }) => {
-  const u = t - T.typist, one = bump(t, T.typist + 0.15, 1.3), yawn = smooth((t - T.slow - 0.05) / 0.35), k = r20(0.75 * one);
+  const intro = t < 1, u = intro ? t : t - T.typist, sn = intro ? -9 : T.slow + 0.02, snail = t > sn, one = intro ? 0.35 + 0.65 * Math.sin(Math.PI * clamp01((t + 0.35) / 1.1)) : snail ? bump(t, sn + 0.45, 1.5) : bump(t, T.typist - 0.05, 0.7), yawn = smooth((t - T.typist - 0.1) / 0.3), k = r20(0.75 * one), pf = intro ? 0 : clamp01((t - sn + 0.12) / 0.5);
   const pose = seatPose([-0.09, 0.985 - 0.02 * one, 0.4], [0.1, 1.02 - 0.075 * one, 0.42], { head: { pitch: 0.1 - 0.22 * yawn, yaw: -0.5 + 0.06 * Math.sin(t), roll: -0.1 }, face: { smile: -0.2, brow: -0.3 + 0.6 * yawn, open: 0.95 * yawn } });
-  const cam = shotAt(t, [{ at: 0, c: [-0.1, 1.09, 0], h: 1.72, yaw: 0.72, pitch: 0.12 }, { at: T.typist - 0.2, dur: 2.6, c: [-0.18, 1.13, 0], h: 1.5, yaw: 0.6 }]);
+  const cam = intro ? shotAt(t, [{ at: 0, c: [-0.32, 1.14, 0], h: 1.24, yaw: 0.46, pitch: 0.11 }, { at: 0, dur: 0.8, c: [-0.28, 1.14, 0], h: 1.16, yaw: 0.4 }]) : shotAt(t, [{ at: 0, c: [-0.1, 1.09, 0], h: 1.72, yaw: 0.72, pitch: 0.12 }, { at: T.typist - 0.2, dur: 0.9, c: [-0.14, 1.1, 0], h: 1.58, yaw: 0.62 }, { at: T.slow - 0.1, dur: 1.3, c: [-0.2, 1.12, 0], h: 1.46, yaw: 0.42, pitch: 0.14 }]);
   return (
     <Shop view={cam} at={[0, 1, 0]} night={1}>
-      <Loft tools={false} day={0} win={-0.62} print={null} /><Bench at={DESK} w={1.75} d={0.95} /><Chair at={[SAT[0] - 0.03, 0, 0]} yaw={Math.PI / 2} color="#B0708A" />
-      <Clock at={[0.62, 1.66, -1.52]} r={0.23} min={(u * 16 + 60) % 60} /><DeskLamp at={[0.52, TOP, -0.3]} head={[0.2, 1.55, -0.12]} aim={[-0.12, 0.95, 0.04]} on={1} /><Cup at={[0.62, TOP, 0.28]} t={t} c="#5B8DEF" /><Built g={pileGeo(5)} at={[1.0, TOP, -0.1]} />
+      <Loft tools={false} day={0} win={-0.22} print={null} /><Bench at={DESK} w={1.75} d={0.95} /><Chair at={[SAT[0] - 0.03, 0, 0]} yaw={Math.PI / 2} color="#B0708A" />
+      <Clock at={[-1.22, 1.62, -1.52]} r={0.23} min={(u * 16 + 60) % 60} /><DeskLamp at={[0.52, TOP, -0.3]} head={[0.2, 1.55, -0.12]} aim={[-0.12, 0.95, 0.04]} on={1} /><Cup at={[0.62, TOP, 0.28]} t={t} c="#5B8DEF" /><Built g={pileGeo(5)} at={[1.0, TOP, -0.1]} />
       <Typewriter at={[TWX, TOP, 0]} yaw={-Math.PI / 2} s={TWS} t={t} held={{ G: k }} press={(c) => (c === "G" ? one : 0)} paper={0.45} />
-      <People at={SAT} yaw={Math.PI / 2} look={TYPIST} pose={pose} eyes={{ open: lerp(0.52, 0.14, yawn), pitch: -0.15, yaw: 0.1 }} hands={[{ i: 0, dir: [0.05, -0.25, 1], up: [0, 1, 0.2], pose: "open" }, { i: 1, dir: [-0.05, -0.45, 1], up: [0, 1, 0.3], pose: "tickA" }]} />
-      <Snail at={[0.02 + 0.17 * Math.max(0, u), TOP, 0.4]} t={t} s={1.05} right />
+      {snail ? <><Built g={pileGeo(6)} at={[-0.76, 0.445, 0]} scale={[1.35, 1, 1.5]} /><Snail at={[-0.8, 0.76, 0.02]} t={t} s={3.35 * Math.min(1.06, pop(t, sn - 0.12))} right dressed nod={0.3 * one} /></> : <People at={SAT} yaw={Math.PI / 2} look={TYPIST} pose={pose} eyes={{ open: lerp(0.52, 0.14, yawn), pitch: -0.15, yaw: 0.1 }} hands={[{ i: 0, dir: [0.05, -0.25, 1], up: [0, 1, 0.2], pose: "open" }, { i: 1, dir: [-0.05, -0.45, 1], up: [0, 1, 0.3], pose: "tickA" }]} />}
+      <Soft color="#E9E2F4" pts={Array.from({ length: 20 }, (_, i) => { const a = i * 2.4, r = 0.1 + 0.55 * Math.sqrt(pf) * (0.5 + 0.6 * random(`sf${i}`)); return { p: [-0.5 + Math.cos(a) * r, 0.95 + Math.sin(a) * r, 0.25] as V3, r: 0.16 + 0.2 * pf, a: pf <= 0 ? 0 : 0.95 * (1 - pf) }; })} />
     </Shop>
   );
 };
@@ -426,11 +430,11 @@ const Piano: React.FC<{ at: V3; s?: number; down: (i: number) => number }> = ({ 
 const First: React.FC<ShotP> = ({ t, T }) => {
   const t0 = T.letters - 0.35, i = (t - t0) / 0.088, warm = t < t0 - 0.05 ? bump(t, T.first + 0.1, 0.5) : 0;
   const cam = shotAt(t, [{ at: 0, c: [0, 1.2, 0], h: 1.75, yaw: 0.18, pitch: 0.34 }, { at: T.first - 0.1, dur: 3.6, c: [0, 1.12, 0.06], h: 1.5, yaw: -0.08, pitch: 0.42 }]);
-  const col = ((Math.max(0, Math.min(25.99, i)) % 13) - 6) * 0.099, row = i > 13 ? 1 : 0, away = smooth((i - 26) / 6), hx = t < t0 ? -0.62 : col, inn = smooth((t - T.first) / 0.6) - away;
+  const col = ((Math.max(0, Math.min(25.99, i)) % 13) - 6) * 0.099, row = i > 13 ? 1 : 0, away = smooth((i - 26) / 6), hx = t < t0 ? -0.62 : col, inn = smooth((t - T.first) / 0.6) * (1 - smooth((i - 7) / 4)) * (1 - away);
   return (
     <>
       <Shop view={cam}><Loft win={-1.2} /><Bench w={2.7} /><Cat at={[0.92, TOP, 0.2]} yaw={-0.8} t={t} look={-0.3 * Math.sin(t * 3)} up={0.05} s={0.95} /><Piano at={[0, 0.94, 0.04]} s={0.92} down={(j) => Math.max(clamp01(1 - Math.abs(i - j - 0.3) / 1.5), warm * (j === 0 ? 1 : 0))} /><Trio t={t} mood="proud" />
-        {inn > 0.02 ? <Fore at={[hx * 0.92 - 0.12, 1.08 + 0.03 * Math.sin(i * 6) + (row ? 0.06 : 0) + 0.3 * (1 - inn), 0.46 - (row ? 0.27 : 0) + 0.5 * (1 - inn)]} dir={[0.62, -0.12, -0.78]} up={[0.1, 1, 0.1]} pose={wiggle(t, 9)} th={-1} s={1.2} color="#7A5B45" len={0.9} /> : null}
+        {inn > 0.02 ? <Fore at={[hx * 0.92 - 0.12, 1.08 + 0.03 * Math.sin(i * 6) + (row ? 0.06 : 0) + 0.3 * (1 - inn), 0.46 - (row ? 0.27 : 0) + 0.5 * (1 - inn)]} dir={[0.62, -0.12, -0.78]} up={[0.1, 1, 0.1]} pose={wiggle(t, 9)} th={-1} s={1.2} color="#7A5B45" len={1.9} /> : null}
       </Shop>
       <Tag x={540} y={236} on={pop(t, T.letters - 0.1)} size={56} bg="#D6E3FB">գրեթե այբբենական</Tag>
       <Tag x={852} y={1066} on={pop(t, T.first + 0.1)} size={38}>սխեմա</Tag>
@@ -442,7 +446,7 @@ const First: React.FC<ShotP> = ({ t, T }) => {
 const Burst: React.FC<{ x: number; y: number; k: number; r?: number; color?: string; n?: number }> = ({ x, y, k, r = 70, color = MYTH, n = 9 }) => k <= 0 || k >= 1 ? null : (
   <svg width={W} height={H} style={{ position: "absolute", inset: 0, opacity: 1 - k * k }}>{Array.from({ length: n }, (_, i) => { const a = (i / n) * Math.PI * 2 + 0.3, q = r * (0.7 + 0.8 * smooth(k * 1.6)); return <line key={i} x1={x + Math.cos(a) * q} y1={y + Math.sin(a) * q} x2={x + Math.cos(a) * (q + r * 0.55)} y2={y + Math.sin(a) * (q + r * 0.55)} stroke={color} strokeWidth={13} strokeLinecap="round" />; })}</svg>
 );
-const SOFTP = "#F9B4CF", ORDER = "SNDIRTHOEAC";
+const SOFTP = "#F9B4CF", ORDER = "SNIRTHOEA";
 const Basket: React.FC<ShotP> = ({ t, T }) => {
   const hitAt = T.used + 0.22, jam = smooth((t - hitAt + 0.09) / 0.09) * (1 - smooth((t - T.apart + 0.05) / 0.3)), e = smooth((t - T.apart - 0.2) / 0.85), wob = jam > 0.9 ? 0.012 * Math.sin(t * 34) : 0;
   const pairs: Stroke[] = [{ t: T.often + 0.1, c: "T" }, { t: T.often + 0.5, c: "H" }, { t: T.often + 1.05, c: "T" }, { t: T.often + 1.3, c: "H" }], free: Stroke[] = [{ t: T.metalW + 0.02, c: "T" }, { t: T.metalW + 0.42, c: "H" }, { t: T.noJam - 0.05, c: "T" }, { t: T.noJam + 0.3, c: "H" }];
@@ -453,7 +457,7 @@ const Basket: React.FC<ShotP> = ({ t, T }) => {
       <Shop view={cam} at={[0, 1, 0.1]} area={1.1}>
         <Loft tools={false} win={-0.95} print={0.8} /><Bench />
         <Typewriter at={[0, TOP, HAND_Z]} s={TS} t={t} order={ORDER} labels={1} spools={false} paper={0.68} fs={0.15} cw={0.115} lines={[t < T.apart ? pairs : free]} hot={{ T: c, H: c }} fill={(q) => (q === "T" || q === "H" ? c : undefined)} shake={bump(t, hitAt, 0.4)}
-          held={jam > 0.01 ? { T: 0.9 * jam + wob, H: 0.87 * jam - wob } : {}} press={(q) => ((q === "T" || q === "H") ? jam : 0)} spot={{ T: lerp(5, 1, e) / 10, N: lerp(1, 5, e) / 10, H: lerp(6, 9, e) / 10, A: lerp(9, 6, e) / 10 }} nudge={{ T: [-0.052 * jam, 0.02 * jam, 0.35 * jam], H: [0.052 * jam, -0.012 * jam, -0.35 * jam] }} />
+          held={jam > 0.01 ? { T: 0.9 * jam + wob, H: 0.87 * jam - wob } : {}} press={(q) => ((q === "T" || q === "H") ? jam : 0)} spot={{ T: lerp(4, 1, e) / 8, N: lerp(1, 4, e) / 8, H: lerp(5, 7, e) / 8, E: lerp(7, 5, e) / 8 }} nudge={{ T: [-0.052 * jam, 0.02 * jam, 0.35 * jam], H: [0.052 * jam, -0.012 * jam, -0.35 * jam] }} />
       </Shop>
       <Burst x={pt.x} y={pt.y} k={(t - hitAt) / 0.55} />
       <Tag x={540} y={236} on={pop(t, T.jam.start + 0.1)} size={56} bg="#FBD9E6">ասում են</Tag>
@@ -470,7 +474,7 @@ const Argue: React.FC<ShotP> = ({ t, T }) => {
   const cam = shotAt(t, [{ at: 0, c: [0, 1.27, 0], h: 1.62, yaw: 0.14, pitch: 0.14 }, { at: T.but - 0.5, dur: 0.9, c: [0, 1.2, 0], h: 1.95, yaw: -0.06, pitch: 0.12 }, { at: T.but + 0.5, dur: 3, c: [0, 1.2, 0], h: 1.8, yaw: 0.06 }]);
   const one = (i: 0 | 1) => {
     const s = i ? 1 : -1, v = ex[i], pose: ToyPose = { lean: 0.05 + 0.07 * v, arms: i ? [{ to: [-0.26, lerp(1.0, 1.32, v) + 0.02 * Math.sin(t * 15) * v, 0.38], pole: [-1, -0.5, 0] }, { to: [0.24, 1.02, 0.28], pole: [1, -0.5, 0] }] : [{ to: [-0.24, 1.02, 0.28], pole: [-1, -0.5, 0] }, { to: [0.26, lerp(1.0, 1.32, v) + 0.02 * Math.sin(t * 15) * v, 0.38], pole: [1, -0.5, 0] }], head: { pitch: 0.02 - 0.06 * v, yaw: s * 0.12 }, face: { smile: v ? 0 : -0.5, open: v * (0.35 + 0.3 * Math.sin(t * 17)), brow: v ? 0.5 : -0.6, worry: v ? 0 : -0.35 } };
-    return <People key={i} at={[s * lerp(1.7, 0.72, inn), 0, -0.12]} yaw={-s * 0.95} look={i ? HIST2 : HIST1} pose={pose} eyes={{ yaw: -s * 0.05, pitch: 0 }} onTorso={<Shirt tie={i ? "#2F6B52" : "#7B3342"} />} onHead={<><Glasses />{i ? <Quiff c="#8D8691" /> : [-1, 1].map((q) => [0, 1, 2].map((j) => <Ball key={`${q}${j}`} at={[q * (0.185 - 0.02 * j), 0.03 + 0.03 * j, -0.03 - 0.055 * j]} r={0.06} mat={clay("#E4E0DB", { rough: 0.9 })} />))}<Moustache c={i ? "#8D8691" : "#D9D4CE"} /><Beard c={i ? "#8D8691" : "#E4E0DB"} k={k} /></>}
+    return <People key={i} at={[s * lerp(1.7, 0.72, inn), 0, -0.12]} yaw={-s * 0.95} look={i ? HIST2 : HIST1} pose={pose} eyes={{ yaw: -s * 0.05, pitch: 0 }} onTorso={<Shirt tie={i ? "#2F6B52" : "#7B3342"} />} onHead={<><Glasses />{i ? <Quiff c="#8D8691" /> : [-1, 1].map((q) => [0, 1, 2].map((j) => <Ball key={`${q}${j}`} at={[q * (0.185 - 0.02 * j), 0.03 + 0.03 * j, -0.03 - 0.055 * j]} r={0.06} mat={clay("#E4E0DB", { rough: 0.9 })} />)).concat([0, 1, 2].map((j) => <Ball key={`t${j}`} at={[-0.05 + 0.05 * j, 0.2 + 0.012 * (j % 2), 0.055]} r={[0.036, 0.028, 0.05]} mat={clay("#E4E0DB", { rough: 0.9 })} />))}<Moustache c={i ? "#8D8691" : "#D9D4CE"} /><Beard c={i ? "#8D8691" : "#E4E0DB"} k={k} /></>}
       hands={[{ i: i ? 0 : 1, dir: [i ? 0.2 : -0.2, 0.5, 1], up: [i ? -1 : 1, 0.3, 0], pose: v ? "point" : "open" }, { i: i ? 1 : 0, dir: [i ? -0.5 : 0.5, 0.2, 1], up: [0, -1, 0.3], pose: "open" }]}>
       <group position={palm(pose, i ? 1 : 0, [i ? -0.5 : 0.5, 0.2, 1], 0.09)} rotation={[-0.5, 0, 0]}><RBox at={[0, 0.045, 0]} size={[0.2, 0.05, 0.26]} r={0.012} mat={clay(i ? "#C9503F" : "#3E7C8A")} /><RBox at={[0.004, 0.045, 0.004]} size={[0.196, 0.036, 0.262]} r={0.006} mat={clay("#FFF9EE")} /></group>
     </People>;
@@ -522,8 +526,8 @@ const Reveal: React.FC<ShotP> = ({ t, T }) => {
   const pose = (i: 0 | 1): ToyPose => ({ lean: 0.05, arms: i ? [{ to: [-0.3, lerp(0.98, 1.35, f), 0.3], pole: [-1, -0.4, 0] }, { swing: 0.1, bend: 0.4 }] : [{ swing: 0.1, bend: 0.4 }, { to: [0.3, lerp(0.98, 1.35, f), 0.3], pole: [1, -0.4, 0] }], head: { yaw: i ? -0.15 : 0.15, pitch: lerp(0.1, -0.03, f) }, face: { smile: f > 0.4 ? 1 : 0.5, brow: 0.5 } });
   return (
     <Set view={cam} at={[0, 1, 0]} area={2.2} floor={false} bg="#8A5A3A" light={2.5} ambient={0.82} shade={0.76} keyDir={[-2.6, 5.6, 5.4]} keyColor="#FFF0D8">
-      <Built g={booksGeo(["#5B86A8", "#8FB3C4", "#E3DCCB", "#C7785E", "#3E5F7C", "#D9A93F", "#A9BFA8"])} /><Sakura t={t} at={[0, 1.86, -1.24]} /><Motes t={t} box={[[-1.1, 0.6, -0.8], [1.1, 2.2, 0.2]]} n={30} />
-      <group position={[0, 2.02, -0.6]} scale={[1, up > 0.03 ? Math.min(1.05, up) : 0.0001, 1]} visible={up > 0.03}><RBox at={[0, 0, -0.02]} size={[1.02, 0.66, 0.035]} r={0.012} mat={clay("#8FAFC6")} /><RBox at={[0, 0, 0]} size={[0.96, 0.6, 0.02]} r={0.006} mat={clay("#FFFFFF", { rough: 0.9 })} /><mesh position={[0, 0, 0.0115]} scale={[0.93, 0.58, 1]} geometry={plane()} material={paperTitle()} /></group>
+      <Built g={booksGeo(["#5B86A8", "#8FB3C4", "#E3DCCB", "#C7785E", "#3E5F7C", "#D9A93F", "#A9BFA8"])} /><Sakura t={t} at={[0, 2.0, -1.24]} /><Motes t={t} box={[[-1.1, 0.6, -0.8], [1.1, 2.2, 0.2]]} n={30} />
+      <group position={[0, 1.76, -0.62]} scale={[1, up > 0.03 ? Math.min(1.05, up) : 0.0001, 1]} visible={up > 0.03}><RBox at={[0, 0, -0.02]} size={[1.02, 0.66, 0.035]} r={0.012} mat={clay("#8FAFC6")} /><RBox at={[0, 0, 0]} size={[0.96, 0.6, 0.02]} r={0.006} mat={clay("#FFFFFF", { rough: 0.9 })} /><mesh position={[0, 0, 0.0115]} scale={[0.93, 0.58, 1]} geometry={plane()} material={paperTitle()} /></group>
       <Lathe at={[0, 0, 0]} name="qw-ped" pts={[[0, 0], [0.31, 0], [0.31, 0.04], [0.24, 0.07], [0.22, 0.12], [0.22, 0.62], [0.26, 0.68], [0.34, 0.7], [0.34, 0.76], [0, 0.76]]} mat={clay("#F4EFE6", { rough: 0.5 })} />
       <MorseKey at={[0, 0.76, 0.02]} s={1.15} yaw={-0.25} k={f > 0.7 ? tapK(t) : 0} />
       {f < 0.98 ? <group position={[0.75 * f, 0.76 + 1.1 * f - 0.4 * f * f, 0.05 + 0.2 * f]} rotation={[0.3 * f, 0, -1.7 * f]} scale={[1.14 + 0.05 * tug, (1 - 0.35 * f) * (1.05 + 0.12 * tug), 1.14]}><Lathe at={[0, 0, 0]} name="qw-cloth" pts={[[0, 0.22], [0.12, 0.215], [0.24, 0.17], [0.31, 0.08], [0.35, -0.06], [0.4, -0.2], [0.385, -0.2], [0.33, -0.06]]} mat={clay(CL, { rough: 0.85, side: THREE.DoubleSide })} />{Array.from({ length: 11 }, (_, i) => { const a = (i / 11) * Math.PI * 2; return <Seg key={i} a={[0.3 * Math.cos(a), 0.09, 0.3 * Math.sin(a)]} b={[0.395 * Math.cos(a), -0.185, 0.395 * Math.sin(a)]} r={0.02} r2={0.032} mat={clay(CL, { rough: 0.85 })} />; })}</group> : null}
@@ -547,6 +551,8 @@ const officeGeo = () => build("qw-office", () => {
   o.push({ g: BX(0.6, 0.46, 0.03, 0.01), c: "#8A5A3A", at: [-1.62, 1.72, -1.62] });
   return o;
 });
+// the lines of the telegraph on an old sheet
+const LineMap: React.FC = () => <mesh position={[-1.62, 1.72, -1.6]} scale={[0.54, 0.4, 1]} geometry={plane()} material={canvasMat("qw-map", 540, 400, (g) => { g.fillStyle = "#F0E0BD"; g.fillRect(0, 0, 540, 400); g.fillStyle = "#DCC79A"; g.beginPath(); g.ellipse(210, 190, 170, 120, 0.2, 0, 7); g.ellipse(390, 250, 110, 90, -0.3, 0, 7); g.fill(); const c: [number, number][] = [[90, 150], [180, 110], [250, 200], [160, 260], [340, 160], [430, 230], [360, 310], [470, 130]]; g.strokeStyle = TELE; g.lineWidth = 7; g.beginPath(); for (const [a, b] of [[0, 1], [1, 2], [2, 3], [2, 4], [4, 5], [5, 6], [4, 7], [3, 0]]) { g.moveTo(c[a][0], c[a][1]); g.lineTo(c[b][0], c[b][1]); } g.stroke(); g.fillStyle = "#8A3B2E"; for (const [x, y] of c) { g.beginPath(); g.arc(x, y, 12, 0, 7); g.fill(); } })} />;
 const WIRE: V3[] = [[1.73, 1.92, -1.55], [1.62, 1.62, -1.1], [1.38, 1.15, -0.55], [1.14, 0.95, -0.24], [1.02, 0.8, -0.2]];
 const Operator: React.FC<ShotP> = ({ t, T }) => {
   const go = T.oper - 0.1, on = t > go ? 1 : 0, b = Math.sin(t * 21), hl = 0.965 + 0.022 * b * on, hr = 0.965 - 0.022 * b * on;
@@ -555,7 +561,7 @@ const Operator: React.FC<ShotP> = ({ t, T }) => {
   const strokes = Array.from({ length: 24 }, (_, i) => ({ t: go + i * 0.16, c: "THEREISNEWSFROMNEWYORKTODAY"[i] }));
   return (
     <Shop view={cam} at={[0.4, 1, -0.2]}>
-      <Loft tools={false} win={null} print={null} clock={0.62} /><Built g={officeGeo()} /><Built g={viewGeo()} at={WIN} />{[0, 1].map((i) => <Beam key={i} at={[1.1 + 0.48 * i, 2.2, -0.9 + 0.2 * i]} w={0.4} dx={-1.5} len={2.2} k={0.26} />)}<Motes t={t} box={[[-0.6, 0.8, -0.9], [1.5, 2.2, 0]]} /><Cup at={[1.2, TOP, 0.24]} t={t} c="#D9A93F" /><Bench at={DESK} w={1.75} d={0.95} /><Chair at={[SAT[0] - 0.03, 0, 0]} yaw={Math.PI / 2} color="#7A8E6B" />
+      <Loft tools={false} win={null} print={null} clock={0.62} /><Built g={officeGeo()} /><LineMap /><Built g={viewGeo()} at={WIN} />{[0, 1].map((i) => <Beam key={i} at={[1.1 + 0.48 * i, 2.2, -0.9 + 0.2 * i]} w={0.4} dx={-1.5} len={2.2} k={0.26} />)}<Motes t={t} box={[[-0.6, 0.8, -0.9], [1.5, 2.2, 0]]} /><Cup at={[1.2, TOP, 0.24]} t={t} c="#D9A93F" /><Bench at={DESK} w={1.75} d={0.95} /><Chair at={[SAT[0] - 0.03, 0, 0]} yaw={Math.PI / 2} color="#7A8E6B" />
       <Tube name="qw-wire" pts={WIRE} r={0.009} mat={clay("#3B3642")} /><Sounder at={[0.98, TOP, -0.16]} yaw={0.4} k={on ? tapK(t) : 0} />
       <Dots t={t} from={go - 0.6} to={99} path={WIRE} dur={0.8} /><Dots t={t} from={go} to={99} path={[[0.98, 0.98, -0.12], [0.7, 1.42, 0.06], [0.2, 1.62, 0.12], [-0.28, 1.36, 0.12]]} dur={1.1} r={0.026} />
       <Typewriter at={[TWX, TOP, 0]} yaw={-Math.PI / 2} s={TWS} t={t} lines={[strokes.map((q) => ({ ...q }))]} cw={0.02} fs={0.001} paper={0.35 + 0.5 * clamp01((t - go) / 4)} />
@@ -566,7 +572,7 @@ const Operator: React.FC<ShotP> = ({ t, T }) => {
 const Text: React.FC<ShotP> = ({ t, T }) => {
   const a = typed("SEND MORE", T.msgs + 0.02, 0.135), b = typed("COFFEE", T.msgs + 1.52, 0.135), end = T.msgs + 2.4, busy = t < end ? 1 : 0;
   const cam = shotAt(t, [{ at: 0, c: [0, 1.22, 0.14], h: 1.3, yaw: 0.16, pitch: 0.34 }, { at: T.msgs - 0.3, dur: 3.2, c: [0, 1.25, 0.12], h: 1.12, yaw: -0.06, pitch: 0.3 }]);
-  const hand = (i: 0 | 1) => { const s = i ? 1 : -1, y = 1.075 + 0.018 * Math.sin(t * 23 + i * 2) * busy; return <Fore key={i} at={[s * 0.24, y - 0.05, 0.76]} dir={[-s * 0.42, 0.16, -0.9]} up={[0, 1, 0.15]} pose={busy ? wiggle(t + i * 0.05, 14) : "open"} th={i ? -1 : 1} s={1.08} color="#E9EDF4" len={0.6} />; };
+  const hand = (i: 0 | 1) => { const s = i ? 1 : -1, y = 1.075 + 0.018 * Math.sin(t * 23 + i * 2) * busy; return <Fore key={i} at={[s * 0.24, y - 0.05, 0.76]} dir={[-s * 0.42, 0.16, -0.9]} up={[0, 1, 0.15]} pose={busy ? wiggle(t + i * 0.05, 14) : "open"} th={i ? -1 : 1} s={1.08} color="#E9EDF4" len={1.4} />; };
   return (
     <Shop view={cam}>
       <Loft tools={false} win={1.0} print={null} clock={-0.72} /><Bench /><Cup at={[-0.68, TOP, 0.2]} t={t} c="#D9A93F" /><Sounder at={[0.72, TOP, 0.2]} yaw={-0.4} k={busy ? tapK(t) : 0} s={1.05} /><Typewriter at={[0, TOP, HAND_Z]} s={TS} t={t} lines={[a, b]} cw={0.093} fs={0.142} paper={0.62} center />{hand(0)}{hand(1)}
@@ -610,7 +616,7 @@ const SameDots: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Shop view={cam}>
-        <Loft tools={false} win={null} print={null} clock={1.36} /><Built g={officeGeo()} /><Beam at={[-1.6, 2.6, -0.8]} w={0.5} dx={1.5} len={2.4} k={0.24} /><Motes t={t} box={[[-1.2, 0.9, -0.2], [1.2, 2.2, 0.3]]} />
+        <Loft tools={false} win={null} print={null} clock={1.36} /><Built g={officeGeo()} /><LineMap /><Beam at={[-1.6, 2.6, -0.8]} w={0.5} dx={1.5} len={2.4} k={0.24} /><Motes t={t} box={[[-1.2, 0.9, -0.2], [1.2, 2.2, 0.3]]} />
         <RBox at={[X0 - 0.1, 1.465, -0.32]} size={[1.52, 0.78, 0.07]} r={0.025} mat={clay("#A4774C", { rough: 0.5, coat: 0.2 })} /><RBox at={[X0 - 0.1, 1.465, -0.29]} size={[1.4, 0.66, 0.05]} r={0.012} mat={clay("#2F4A49", { rough: 0.9 })} />
         {[-0.72, 0.55].map((x) => <Seg key={x} a={[X0 + x, 1.1, -0.36]} b={[X0 + x * 1.05, 0.02, -0.5]} r={0.03} mat={clay("#A4774C")} />)}
         <Tile c="Z" at={[X0 - 0.62, Y[0], -0.22]} on={pop(t, T.oneL - 0.1)} fill={TELE} s={0.2} />{row(0, T.oneL + 0.25)}
@@ -626,8 +632,8 @@ const SameDots: React.FC<ShotP> = ({ t, T }) => {
 
 // ================================================================ remington: a factory belt
 const facGeo = () => build("qw-factory", () => {
-  const o: Part[] = [{ g: BX(12, 6, 0.1), c: "#9FB2C2", at: [0, 3, -1.9] }, { g: BX(12, 0.1, 6), c: "#B9A48C", at: [0, -0.05, 1.0] }];
-  for (let r = 0; r < 24; r++) for (let i = 0; i < 9; i++) if (random(`fb${r}${i}`) > 0.55) o.push({ g: BX(0.42, 0.18, 0.02), c: random(`fc${r}${i}`) > 0.5 ? "#94A8B9" : "#ABBCCA", at: [-2.3 + i * 0.55 + (r % 2) * 0.27, 0.1 + r * 0.22, -1.845] });
+  const o: Part[] = [{ g: BX(12, 6, 0.1), c: "#7C93A8", at: [0, 3, -1.9] }, { g: BX(12, 0.1, 6), c: "#B9A48C", at: [0, -0.05, 1.0] }];
+  for (let r = 0; r < 24; r++) for (let i = 0; i < 9; i++) if (random(`fb${r}${i}`) > 0.55) o.push({ g: BX(0.42, 0.18, 0.02), c: random(`fc${r}${i}`) > 0.5 ? "#6F879D" : "#8AA0B3", at: [-2.3 + i * 0.55 + (r % 2) * 0.27, 0.1 + r * 0.22, -1.845] });
   for (const x of [-1.5, 0, 1.5]) { o.push({ g: BX(0.96, 1.1, 0.06), c: "#E9EEF1", at: [x, 1.95, -1.83] }, { g: ARCH(0.48, 0.06), c: "#E9EEF1", at: [x, 2.5, -1.83] }, { g: BX(0.82, 1.06, 0.06), c: "#CFE9F5", at: [x, 1.96, -1.82] }, { g: ARCH(0.41, 0.06), c: "#CFE9F5", at: [x, 2.5, -1.82] });
     for (const d of [-0.2, 0.2]) o.push({ g: BX(0.03, 1.4, 0.05), c: "#E9EEF1", at: [x + d, 2.1, -1.8] }); for (const y of [1.7, 2.1, 2.5]) o.push({ g: BX(0.84, 0.03, 0.05), c: "#E9EEF1", at: [x, y, -1.8] }); }
   o.push({ g: BX(12, 0.1, 0.12), c: "#6F8294", at: [0, 3.05, -1.7] });
@@ -635,11 +641,11 @@ const facGeo = () => build("qw-factory", () => {
 });
 const Cog: React.FC<{ at: V3; r: number; a: number; c?: string }> = ({ at, r, a, c = GOLD }) => { const n = Math.round(r * 44); return <group position={at} rotation={[0, 0, a]}><Built g={build(`qw-cog${r}${c}`, () => [{ g: CY(r, 0.07, 36), c, rot: [Math.PI / 2, 0, 0] }, { g: CY(r * 0.72, 0.09, 36), c: "#B98A2E", rot: [Math.PI / 2, 0, 0] }, { g: CY(r * 0.25, 0.12, 20), c, rot: [Math.PI / 2, 0, 0] }, ...Array.from({ length: n }, (_, i): Part => { const q = (i / n) * Math.PI * 2; return { g: BX(0.06, 0.07, 0.07), c, at: [Math.cos(q) * (r + 0.025), Math.sin(q) * (r + 0.025), 0], rot: [0, 0, q - Math.PI / 2] }; })])} /></group>; };
 // the hall itself: light in shafts from the high windows, steam, a line of workers at the back, turning wheels
-const Mill: React.FC<{ t: number }> = ({ t }) => (
+const Mill: React.FC<{ t: number; crew?: boolean }> = ({ t, crew = true }) => (
   <>
     <Built g={facGeo()} /><Cog at={[-0.75, 2.62, -1.62]} r={0.34} a={t * 0.7} /><Cog at={[-0.18, 2.78, -1.62]} r={0.2} a={-t * 1.19 + 0.2} c="#C7785E" />
-    {[-1.9, -0.4, 1.1].map((x, i) => <Beam key={x} at={[x, 2.9, -1.15 + 0.05 * i]} w={0.7} dx={1.15} len={2.9} k={0.26} />)}<Motes t={t} box={[[-1.4, 0.8, -1.0], [1.5, 2.6, 0.1]]} n={34} />
-    <Folk people={[-1.35, -0.95, 0.05, 1.05, 1.45].map((x, i) => ({ x, z: -1.42, id: i * 5 + 3, s: 0.8, yaw: 0.5 * Math.sin(t * 0.8 + i) }))} hop={(i) => 0.02 * Math.abs(Math.sin(t * 5 + i))} /><RBox at={[0, 0.72, -1.2]} size={[4, 0.06, 0.3]} r={0.015} mat={clay("#7E93A6")} />
+    {[-1.9, -0.4, 1.1].map((x, i) => <Beam key={x} at={[x, 2.9, -1.15 + 0.05 * i]} w={0.7} dx={1.15} len={2.9} k={0.2} />)}<Motes t={t} box={[[-1.4, 0.8, -1.0], [1.5, 2.6, 0.1]]} n={34} />
+    {crew ? [-1.32, 0.02, 1.34].map((x, i) => { const u = Math.abs(Math.sin(t * 4.2 + i * 1.3)); return <group key={x}><Toy at={[x, 0, -1.5]} look={{ top: ["#C7785E", "#6B8A62", "#D9A93F"][i], legs: "#4A5578", hair: ["#2C2430", "#8A5A35", "#4A3428"][i], skin: ["#EDB98F", "#F7CBA6", "#C98F66"][i], style: "short", logo: false }} pose={{ lean: 0.12, arms: [{ to: [-0.18, 0.98, 0.32], pole: [-1, -0.4, 0] }, { to: [0.2, 1.02 + 0.34 * u, 0.3], pole: [1, -0.3, 0] }], head: { pitch: 0.18, yaw: 0.2 * Math.sin(t * 0.9 + i * 2) }, face: { smile: 0.5, brow: 0.1 } }} onHead={<group position={[0, 0.12, 0]}><Ball at={[0, 0.03, -0.02]} r={[0.226, 0.08, 0.228]} mat={clay(["#5E6B7E", "#7A5B45", "#4F5B4B"][i], { rough: 0.95 })} /><Ball at={[0, 0.0, 0.16]} r={[0.16, 0.02, 0.11]} mat={clay(["#4F5B6D", "#6B4F3B", "#434D40"][i], { rough: 0.95 })} /></group>}><group position={[0.2, 1.02 + 0.34 * u, 0.36]} rotation={[lerp(0.5, -0.7, u), 0, 0]}><RBox at={[0, 0, 0.09]} size={[0.026, 0.026, 0.26]} r={0.01} mat={clay("#A4774C")} /><RBox at={[0, 0, 0.22]} size={[0.05, 0.14, 0.055]} r={0.014} mat={metal("#AEB6C0")} /></group></Toy></group>; }) : null}<RBox at={[0, 0.72, -1.2]} size={[4, 0.06, 0.3]} r={0.015} mat={clay("#7E93A6")} />
     <Soft pts={[...vapour(t, 8, "mla", [-1.15, 1.0, -0.95], [0.2, 0.1, 0.1], 1.1, 0.16, 0.5), ...vapour(t, 8, "mlb", [1.3, 0.9, -0.95], [0.2, 0.1, 0.1], 1.2, 0.16, 0.5)]} color="#FFFFFF" />
   </>
 );
@@ -692,7 +698,7 @@ const Almost: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Set view={cam} at={[0, 1, 0]} area={1.7} floor={false} bg="#9FB2C2" light={2.5} ambient={0.85} shade={0.75} keyDir={[-2.6, 5.6, 5.2]}>
-        <Mill t={t} /><Bench w={2.7} /><Mess at={[0.82, TOP, 0.16]} />
+        <Mill t={t} crew={false} /><Bench w={2.7} /><Mess at={[0.82, TOP, 0.16]} />
         <Typewriter at={[0, TOP, 0.05]} s={TS} t={t} paper={0} pos={(c) => ({ x: NEAR[c][0], r: NEAR[c][1], up: c === "M" || c === "R" ? up : 0 })} fill={(c) => (c === "M" || c === "R") && t > T.almost - 0.05 ? SOFTP : n.includes(c) && t > go + 0.12 * n.indexOf(c) ? YEL : undefined} />
         <People at={[0.02, 0, -0.78]} look={BOSS} pose={pose} eyes={{ pitch: -0.42, yaw: 0.2 * Math.sin(t * 1.7) }} onTorso={<Coat />} onHead={<><Moustache c="#8A5A35" k={1.3} /><TopHat h={0.2} /></>} hands={[{ i: 0, dir: [0.1, -0.1, 1], up: [0, 1, 0], pose: "flat" }, { i: 1, dir: [-0.1, -0.1, 1], up: [0, 1, 0], pose: "flat" }]} />
       </Set>
@@ -752,7 +758,7 @@ const Gadget: React.FC<{ k: Kind; at: V3; s?: number; strip?: boolean; happy?: n
   return (
     <group position={[at[0], at[1] + 0.09 * hop, at[2]]} rotation={[0, yaw, 0.03 * Math.sin(t * 9) * hop]} scale={[s, s * (1 + 0.04 * hop), s]}>
       <Built g={GEO[k]()} mat={painted(0.38, { coat: 0.45, env: 0.7 })} />{face ? <Mug at={f[k][0]} s={f[k][1]} look={look} happy={happy} old={k === "tw"} blink={blink} /> : null}
-      {k === "tw" ? <group position={[0, 1.0, -0.17]} rotation={[-0.1, 0, -0.1]} scale={0.7}><Bowler c="#7A5B45" /></group> : null}
+      {k === "tw" ? <group position={[0.02, 0.655, -0.1]} rotation={[0.04, 0, -0.08]} scale={0.8}><Bowler c="#7A5B45" /></group> : null}
       {strip ? <Strip at={st.at} rot={st.rot} s={st.s} /> : null}
     </group>
   );
@@ -788,7 +794,7 @@ const Heirs: React.FC<ShotP> = ({ t, T }) => {
   return <><Family t={t} hand={hand} view={cam} hop={(i) => bump(t, T.every + 0.12 * i, 0.5)} /><Tag x={540} y={236} on={pop(t, w - 0.05) * (1 - ramp(t, T.every - 0.2, 0.2))} size={60}>{NAMES[k]}</Tag></>;
 };
 // the same hands and the same keys while the machine behind them changes
-const Hands: React.FC<{ t: number; y: number; z: number; busy: number; s?: number; color?: string; v?: number; x?: number; tilt?: number }> = ({ t, y, z, busy, s = 2.1, color = "#8A6FC2", v = 9, x = 0.33, tilt = 0.1 }) => <>{[0, 1].map((i) => { const q = i ? 1 : -1; return <Fore key={i} at={[q * (x + 0.06), y + 0.022 * Math.sin(t * v * 1.6 + i * 2) * busy, z]} dir={[-q * 0.36, tilt, -0.9]} up={[0, 1, 0.1]} pose={busy > 0.3 ? wiggle(t + i * 0.06, v) : "open"} th={i ? -1 : 1} s={s} color={color} len={0.6} />; })}</>;
+const Hands: React.FC<{ t: number; y: number; z: number; busy: number; s?: number; color?: string; v?: number; x?: number; tilt?: number }> = ({ t, y, z, busy, s = 2.1, color = "#8A6FC2", v = 9, x = 0.33, tilt = 0.1 }) => <>{[0, 1].map((i) => { const q = i ? 1 : -1; return <Fore key={i} at={[q * (x + 0.06), y + 0.022 * Math.sin(t * v * 1.6 + i * 2) * busy, z]} dir={[-q * 0.36, tilt, -0.9]} up={[0, 1, 0.1]} pose={busy > 0.3 ? wiggle(t + i * 0.06, v) : "open"} th={i ? -1 : 1} s={s} color={color} len={1.3} />; })}</>;
 const Era: React.FC<{ k: Kind; t: number }> = ({ k, t }) => k === "tw" ? <Loft tools={false} win={-1.25} print={0.9} clock={0.15} /> : k === "tty" ? (
   <><Built g={roomGeo("#A9B98F", "#7C8F66", "#C2CEA9")} />{[-0.85, 0.02, 0.89].map((x, i) => <group key={x} position={[x, 2.05, -1.6]} scale={0.8}><Clock at={[0, 0, 0]} r={0.27} min={(t * 6 + 20 * i) % 60} /></group>)}<Beam at={[-1.7, 2.6, -0.8]} w={0.6} dx={1.4} k={0.26} /></>
 ) : k === "pc" ? (
@@ -802,8 +808,8 @@ const Same: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Shop view={cam} at={[0, 0.9, 0]}><Era k={k} t={t} /><Bench w={3.2} d={1.5} at={[0, 0, 0.3]} /><Cup at={[-0.86, TOP, 0.05]} t={t} c={["#D9A93F", "#C9503F", "#5B8DEF", "#7FB069"][i]} s={1.2} />
-        <Gadget k={k} at={[0, TOP, -0.52]} s={(k === "ph" ? 0.98 : 1.02) * Math.max(0.05, g)} t={t} strip={false} look={[0, -1]} />
-        <Board at={[0, TOP + 0.13, 0.46]} rot={[-1.12, 0, 0]} p={0.135} pos={still(MODERN)} fill={(c) => ("QWERTY".includes(c) ? YEL : CREAM)} press={(c) => Math.max(0, Math.sin(t * 9 + random(`sp${c}`) * 40) - 0.6) * 2} /><Hands t={t} y={TOP + 0.36} z={0.88} busy={1} s={1.7} x={0.36} /></Shop>
+        <Gadget k={k} at={[0, TOP, -0.52]} s={(k === "ph" ? 0.84 : 0.98) * Math.max(0.05, g)} t={t} strip={false} look={[0, -1]} />
+        <Board at={[0, TOP + 0.13, 0.46]} rot={[-1.12, 0, 0]} p={0.135} pos={still(MODERN)} fill={(c) => ("QWERTY".includes(c) ? YEL : CREAM)} press={(c) => Math.max(0, Math.sin(t * 9 + random(`sp${c}`) * 40) - 0.6) * 2} /><Hands t={t} y={TOP + 0.34} z={0.95} busy={1} s={1.6} x={0.4} /></Shop>
       <Tag x={540} y={236} on={pop(t, T.inh - 0.05)} size={56} bg={YEL}>ժառանգեց նախորդից</Tag>
     </>
   );
@@ -832,7 +838,7 @@ const Rest: React.FC<ShotP> = ({ t, T }) => {
     <>
       <Shop view={cam} at={[0, 0.9, 0.1]} area={1.7}><Loft tools={false} win={-1.1} print={0.85} /><Bench w={3.4} d={1.9} at={[0, 0, 0.2]} />
         <Board at={[0, TOP + 0.075, 0.02]} rot={[-Math.PI / 2 + 0.16, 0, 0]} p={0.15} pos={still(DVO)} fill={(c) => (HOMED.includes(c) ? TELE : CREAM)} press={(c) => (c === c0 ? 1 : 0)} /><Hands t={t} y={TOP + 0.29} z={0.42} busy={1} s={1.75} v={7.5} color={INKY.teal} x={0.4} tilt={-0.08} /></Shop>
-      <Tag x={540} y={236} on={pop(t, T.fingers)} size={54} bg="#BFE6DF">մատներն ավելի քիչ են շարժվում</Tag>
+      <Tag x={540} y={236} on={pop(t, T.fingers)} size={43} bg="#BFE6DF">մատներն ավելի քիչ են շարժվում</Tag>
     </>
   );
 };
@@ -866,7 +872,7 @@ const Office: React.FC<ShotP> = ({ t, T }) => {
         {CREW.map((c, i) => <group key={i} position={[c.x, 0, 0]}><Built g={deskGeo("#C2CEDC")} /><Built g={slabGeo(YEL)} at={[0, 0.98, 0.04]} rot={[0.12, 0, 0]} /><Sign at={[0, 0.68, 0.24]} flip={0} s={pulse(i + 2)} /><People at={[0, 0, -0.42]} look={c.look} pose={mate(i as 0 | 1)} eyes={{ yaw: (i ? -0.35 : 0.35) * stare, pitch: -0.15 }} hands={[flat(0), flat(1)]} /></group>)}
         <Built g={deskGeo("#AFC0D3")} /><group position={[0, 0.98 + 0.34 * Math.sin(Math.PI * on), 0.04]} rotation={[0.12 + 0.5 * Math.sin(Math.PI * on), 0, 0]}><Built g={slabGeo(on > 0.5 ? TELE : YEL)} /></group><Sign at={[0, 0.68, 0.24]} flip={on} s={on > 0.02 && on < 0.98 ? 1.1 : pulse(4)} />
         <People at={[0, 0, -0.42]} look={HERO} pose={pose} eyes={{ pitch: slow ? -0.35 : -0.15, yaw: 0.15 * Math.sin(t * 1.3) }} hands={slow ? [flat(0), { i: 1, dir: [-0.05, -0.5, 1], up: [0, 1, 0.2], pose: "point" }] : [flat(0, busy ? wiggle(t, 10) : "open"), flat(1, busy ? wiggle(t + 0.06, 10) : "open")]} />
-        <group position={[0, 2.14, -0.62]}><RBox at={[0, 0, -0.02]} size={[1.08, 0.42, 0.05]} r={0.02} mat={clay("#33304A")} /><RBox at={[0, 0, 0.0]} size={[1.0, 0.34, 0.04]} r={0.012} mat={clay("#FFFFFF", { rough: 0.6 })} />{txt.split("").map((c, i) => <Glyph key={i} c={c} at={[(i - 2) * 0.17, 0, 0.022]} s={0.24} col={learn ? MYTH : INK} />)}{(t * 2) % 1 < 0.5 && txt.length < 5 ? <RBox at={[(txt.length - 2) * 0.17 - 0.06, 0, 0.022]} size={[0.014, 0.22, 0.004]} r={0.001} mat={clay(INK)} shadow={false} /> : null}</group>
+        <group position={[0, 2.08, -0.62]}><RBox at={[0, 0, -0.02]} size={[1.08, 0.42, 0.05]} r={0.02} mat={clay("#33304A")} /><RBox at={[0, 0, 0.0]} size={[1.0, 0.34, 0.04]} r={0.012} mat={clay("#FFFFFF", { rough: 0.6 })} />{txt.split("").map((c, i) => <Glyph key={i} c={c} at={[(i - 2) * 0.17, 0, 0.022]} s={0.24} col={learn ? MYTH : INK} />)}{(t * 2) % 1 < 0.5 && txt.length < 5 ? <RBox at={[(txt.length - 2) * 0.17 - 0.06, 0, 0.022]} size={[0.014, 0.22, 0.004]} r={0.001} mat={clay(INK)} shadow={false} /> : null}</group>
       </Set>
       <Tag x={540} y={236} on={pop(t, T.why - 0.1) * (1 - ramp(t, T.again - 0.25, 0.2))} size={58}>ինչո՞ւ չենք փոխում</Tag>
       <Tag x={540} y={236} on={pop(t, T.again - 0.05) * (1 - ramp(t, T.around - 0.25, 0.2))} size={54} bg="#FBD9E6">նորից սովորել տպել</Tag>
@@ -877,6 +883,14 @@ const Office: React.FC<ShotP> = ({ t, T }) => {
 
 // ================================================================ armenian: the letter keys of Windows' Armenian Phonetic layout (kbdarmph)
 const ARM: Record<string, string> = { Q: "Ք", W: "Ո", E: "Ե", R: "Ռ", T: "Տ", Y: "Ը", U: "Ւ", I: "Ի", O: "Օ", P: "Պ", A: "Ա", S: "Ս", D: "Դ", F: "Ֆ", G: "Գ", H: "Հ", J: "Յ", K: "Կ", L: "Լ", Z: "Զ", X: "Ղ", C: "Ց", V: "Վ", B: "Բ", N: "Ն", M: "Մ" };
+// a vineyard down to the horizon, poplars, a village
+const vineGeo = () => build("qw-vine", () => {
+  const o: Part[] = [], S = new THREE.SphereGeometry(1, 10, 8);
+  for (let r = 0; r < 13; r++) { const x0 = -7.8 + 1.3 * r; for (let i = 0; i < 16; i++) { const u = i / 15, z = lerp(-4.5, -26, Math.pow(u, 1.3)), k = 0.32 + 0.06 * random(`vi${r}${i}`); o.push({ g: S, c: ["#5F9A4A", "#76B058", "#6BA550"][(i + r) % 3], at: [x0 * (1 + 0.012 * -z) + 0.05 * random(`vj${r}${i}`), -0.36, z], s: [k * 0.9, k * 0.75, k * 1.7] }); } }
+  for (let i = 0; i < 9; i++) { const x = -9 + 2.3 * i + random(`po${i}`); if (x > -1.6 && x < 4.2) continue; o.push({ g: S, c: i % 2 ? "#4F8A4A" : "#5E9A52", at: [x, 0.9, -28 - 2 * (i % 3)], s: [0.42, 1.6 + 0.4 * random(`pp${i}`), 0.42] }); }
+  for (const [x, c] of [[-4.2, "#E6AE9E"], [-3.1, "#EBC9A8"], [4.6, "#DB9583"], [5.6, "#EBC9A8"]] as const) o.push({ g: BX(0.9, 0.7, 0.8), c, at: [x, -0.2, -27] }, { g: new THREE.ConeGeometry(0.74, 0.5, 4), c: "#B4604E", at: [x, 0.4, -27], rot: [0, Math.PI / 4, 0] });
+  return o;
+});
 // a branch with apricots over the picture, swallows far away
 const Orchard: React.FC<{ t: number }> = ({ t }) => {
   const sw = 0.03 * Math.sin(t * 1.1);
@@ -894,12 +908,12 @@ const Armenian: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Set view={cam} at={[0, 0.9, 0.2]} area={2} floor={false} bg="#CFE6F4" light={2.5} ambient={0.9} shade={0.7} keyDir={[-2.8, 5.6, 5]}>
-        <Sky c={["#F2F6F2", "#CFE8F5", "#8EC5E6"]} /><Ararat at={[-1.5, -3.5, -62]} s={1.12} /><mesh position={[0, -0.6, -22]} rotation={[-Math.PI / 2, 0, 0]} material={clay("#A9C98A", { rough: 1 })}><planeGeometry args={[140, 40]} /></mesh>
+        <Sky c={["#F2F6F2", "#CFE8F5", "#8EC5E6"]} /><Ararat at={[0.4, -3.4, -92]} s={0.31} /><mesh position={[0, -0.6, -22]} rotation={[-Math.PI / 2, 0, 0]} material={clay("#A9C98A", { rough: 1 })}><planeGeometry args={[140, 40]} /></mesh><Built g={vineGeo()} />
         {[-3.4, -2.1, 2.3, 3.6, -5, 5.2].map((x, i) => <group key={x} position={[x, -0.5, -5 - (i % 3)]}><Seg a={[0, 0, 0]} b={[0, 0.9, 0]} r={0.09} mat={clay("#8A5F3F")} /><Ball at={[0, 1.35, 0]} r={[0.62, 0.72, 0.6]} mat={clay(i % 2 ? "#6FA857" : "#86BC64", { rough: 0.9 })} /></group>)}
         <Orchard t={t} /><Bench w={2.9} d={1.3} at={[0, 0, 0.35]} /><Cup at={[0.98, TOP, 0.12]} t={t} c="#FFFFFF" s={0.8} /><Lathe at={[0.84, TOP, -0.12]} name="qw-jezve" pts={[[0, 0], [0.07, 0], [0.085, 0.04], [0.06, 0.1], [0.07, 0.14], [0.062, 0.14], [0.05, 0.1], [0, 0.09]]} mat={metal("#C98A3A", { rough: 0.3 })} /><Seg a={[0.77, TOP + 0.11, -0.1]} b={[0.56, TOP + 0.19, 0.0]} r={0.012} mat={clay("#6B4529")} />{[[-0.98, 0.1], [-0.84, -0.02], [-1.06, -0.1]].map(([x, z], i) => <group key={i} position={[x, TOP + 0.07, z]}><Ball at={[0, 0, 0]} r={0.075} mat={gloss(i === 1 ? "#F2A02E" : "#C9303F")} />{i === 1 ? null : <mesh position={[0, 0.08, 0]} material={gloss("#A8283A")}><coneGeometry args={[0.022, 0.035, 6, 1, true]} /></mesh>}</group>)}<People at={[0, 0, -0.52]} look={HERO} pose={pose} eyes={{ pitch: -0.42, yaw: 0.2 * Math.sin(t * 1.4) }} hands={[{ i: 0, dir: [0.2, -0.1, 1], up: [0, 1, 0], pose: "flat" }, { i: 1, dir: [-0.2, -0.1, 1], up: [0, 1, 0], pose: "flat" }]} />
         <Board at={[lerp(-2.6, 0, inn), TOP + 0.21, 0.46]} rot={[-0.92, 0, 0]} p={0.16} pos={(c) => ({ x: MODERN[c][0], r: MODERN[c][1], up: 0.5 * pp(c) + 0.7 * Math.sin(Math.PI * turn(c)) })} fill={(c) => (hot(c) ? YEL : CREAM)} face={(c) => { const k = turn(c); return k < 0.5 ? { c, sx: Math.cos(Math.PI * k) } : { c: ARM[c], small: c, sx: -Math.cos(Math.PI * k) }; }} />
       </Set>
-      <Tag x={540} y={236} on={pop(t, T.armW - 0.1)} size={50}>հայերեն հնչյունային դասավորություն</Tag>
+      <Tag x={540} y={236} on={pop(t, T.armW - 0.1)} size={42}>հայերեն հնչյունային դասավորություն</Tag>
     </>
   );
 };
@@ -908,7 +922,7 @@ const Armenian: React.FC<ShotP> = ({ t, T }) => {
 const Gift: React.FC<ShotP> = ({ t, T }) => {
   const hit = T.wrong + 0.12, o = smooth((t - hit) / 0.4), fall = clamp01((t - hit) / 0.8), paperC = "#F7BCD2", bow = "#FFFFFF", W0 = 1.1, H0 = 0.62, D0 = 0.62;
   const cam = shotAt(t, [{ at: 0, c: [0, 1.15, 0], h: 1.75, yaw: -0.3, pitch: 0.16 }, { at: T.take.start, dur: 3.4, c: [0, 1.12, 0], h: 1.55, yaw: 0.12, pitch: 0.18 }]);
-  const wall = (at: V3, size: V3, ax: "x" | "z", s: number) => <group position={at} rotation={ax === "x" ? [s * 1.5 * o, 0, 0] : [0, 0, -s * 1.5 * o]}><RBox at={[0, H0 / 2, 0]} size={size} r={0.012} mat={clay(paperC, { rough: 0.6 })} />{ax === "x" && s > 0 ? <><Words at={[0, H0 * 0.42, size[2] / 2 + 0.004]} h={0.2} max={0.98}>«որ դանդաղեցնեն»</Words></> : null}</group>;
+  const wall = (at: V3, size: V3, ax: "x" | "z", s: number) => <group position={at} rotation={ax === "x" ? [s * 1.5 * o, 0, 0] : [0, 0, -s * 1.5 * o]}><RBox at={[0, H0 / 2, 0]} size={size} r={0.012} mat={clay(paperC, { rough: 0.6 })} />{ax === "x" && s > 0 ? <><RBox at={[0, H0 * 0.44, size[2] / 2 + 0.004]} size={[0.94, 0.4, 0.012]} r={0.004} mat={clay("#FFFDF7", { rough: 0.9 })} /><mesh position={[0, H0 * 0.44, size[2] / 2 + 0.0115]} scale={[0.92, 0.38, 1]} geometry={plane()} material={canvasMat("qw-gift", 920, 380, (g) => { g.fillStyle = INK; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "900 128px NotoArm"; g.fillText("«որ", 460, 110, 860); g.fillText("դանդաղեցնեն»", 460, 262, 860); })} /></> : null}</group>;
   return (
     <>
       <Shop view={cam} at={[0, 1, 0]} area={1.8}><Loft tools={false} win={-1.0} print={0.85} /><Bench w={2.7} /><Soft color="#FFF9EE" pts={Array.from({ length: 14 }, (_, i) => { const u = clamp01((t - hit) / 0.9), a = i * 2.4, r = 0.3 + 0.6 * Math.sqrt(u); return { p: [Math.cos(a) * r, TOP + 0.1 + 0.3 * Math.abs(Math.sin(a)) * r, 0.35] as V3, r: 0.1 + 0.2 * u, a: u <= 0 ? 0 : 0.8 * (1 - u) }; })} />
@@ -932,8 +946,8 @@ const NTitle: React.FC<{ text: string; on: number }> = ({ text, on }) => on <= 0
 const HOOK = "QWERTY|«որ դանդաղեցնեն»", CLOSE = "Ամեն նոր մեքենա ժառանգեց|նախորդի ստեղնաշարը";
 const Scene: React.FC<{ S: Timeline }> = withFont(({ S }: { S: Timeline }) => {
   const t = useT(), T = times(S), end = T.end + 0.5;
-  const plan: [number, React.FC<ShotP>][] = [[-1, Front], [T.typist - 0.15, Slow], [T.myth0 - 0.12, Front], [T.sholes.start - 0.08, Workshop], [T.board - 0.1, Changes], [T.first - 0.15, First], [T.jam.start - 0.08, Basket], [T.maybe - 0.15, Argue], [T.tele.start - 0.05, Reveal], [T.early - 0.12, Operator], [T.msgs - 0.15, Text], [T.board2 - 0.12, Needs], [T.eg - 0.12, SameDots],
-    [T.rem.start - 0.1, Factory], [T.then - 0.12, Almost], [T.std.start - 0.02, Makers], [T.next - 0.1, Heirs], [T.inh - 0.12, Same], [T.stuck.start - 0.05, Columns], [T.fingers - 0.2, Rest], [T.so - 0.1, Office], [T.arm.start - 0.02, Armenian], [T.take.start - 0.08, Gift], [T.realT - 0.12, Line], [end + 0.25, Front]];
+  const plan: [number, React.FC<ShotP>][] = [[-1, Slow], [T.keys - 0.06, Front], [T.typist - 0.15, Slow], [T.myth0 - 0.12, Front], [T.sholes.start - 0.08, Workshop], [T.board - 0.1, Changes], [T.first - 0.15, First], [T.jam.start - 0.08, Basket], [T.maybe - 0.15, Argue], [T.tele.start - 0.05, Reveal], [T.early - 0.12, Operator], [T.msgs - 0.15, Text], [T.board2 - 0.12, Needs], [T.eg - 0.12, SameDots],
+    [T.rem.start - 0.1, Factory], [T.then - 0.12, Almost], [T.std.start - 0.02, Makers], [T.next - 0.1, Heirs], [T.inh - 0.12, Same], [T.stuck.start - 0.05, Columns], [T.fingers - 0.2, Rest], [T.so - 0.1, Office], [T.arm.start - 0.02, Armenian], [T.take.start - 0.08, Gift], [T.realT - 0.12, Line], [end + 0.25, Slow]];
   const dip = Math.max(...plan.slice(1).map(([c]) => 1 - Math.min(1, Math.abs(t - c) / 0.13))), i = plan.filter(([c]) => t >= c).length - 1, Sh = plan[i][1];
   return (
     <>

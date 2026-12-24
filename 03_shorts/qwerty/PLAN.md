@@ -140,3 +140,18 @@ disputed (see Dvorak above: the 1956 test found no gain). The lock-in argument i
 **Cut or replaced lines, kept here word for word so they can come back:**
 
 - `jam`: Հաճախ ասում են, թե հաճախակի զույգ տառերը հեռացրին իրարից, որ մետաղե լծակները չխճճվեն։ Գուցե դա էլ դեր խաղաց, բայց պատմաբանները դրա մասին մինչ օրս վիճում են։
+
+## Animation plan (v6, 3D studio, 2026-12-24)
+
+The legend is a snail at the typewriter; the true story is an inheritance: a row of machines, each with the keys of the one before. Letter columns and the share of the middle row (32 %) are computed from letter frequencies.
+- **0-9 s:** a snail as typist (first frame), the machine types QWERTY; the stamp «առասպել» and the lights go on.
+- **9-29 s:** Sholes's workshop with the cat; the first keys like a piano; typebars that jam ("they say").
+- **29-58 s:** historians whose beards grow while they argue; Koichi and Motoko Yasuoka; the telegraph office; American Morse: Z sounds like SE.
+- **58-77 s:** Remington's factory; the four makers in top hats of 1893; the machine family up to the phone, each hands over its keys.
+- **77-105 s:** the same hands on every machine; letter columns of QWERTY and Dvorak; the office where one person would have to learn again.
+- **105-125 s:** Ararat and the Armenian phonetic layout; the legend in a gift box, stamped «սխալ»; the family on its shelf.
+Weakest by the director's own judgement: the people in the back of the office have no arms.
+
+## Questions for Aik
+- U-y (24 Dec): labels to check: «սյունը՝ տառի հաճախությունը», «գրեթե QWERTY».
+
