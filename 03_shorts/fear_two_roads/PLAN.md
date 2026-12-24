@@ -321,18 +321,18 @@ takeaway**. Unchanged text: hook, taxi, long_pointer (the pictures of the last t
   on the time strip. Put one sentence of it into the voice as well (about 6 s)?
 - **FR9, the webinar 1 recording:** its YouTube link is not in the repository (needed for the description and the
   "Related video").
+- FR12 (24 Dec): the source card at the startle reflex does not name Davis et al., 1982, where the 8 milliseconds come from; add it to the card (no new voice)?
+- FR13 (24 Dec): the story of the ancestors and their genes and the faces we see everywhere have no row of their own in FACTS.md (Nesse 2001 and Burnett's book are on the card). Good enough as «հնարավոր բացատրություն»?
 
-## Animation plan (v3, 3D studio, 2026-12-23)
+## Animation plan (v4, 3D studio, 2026-12-24)
 
-Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v2. Scene:
-`render/src/three/FearTwoRoads3D.tsx`, composition `FearTwoRoads3D`.
+The brain is a city at night with two roads: a messenger on a scooter brings a rough picture to the siren (the amygdala), his twin rides the tram with the sharp one to a detective (the cortex). What is a model, what comes from rats and what is only likely in people is tagged as before. 51 shots.
+- **0-8 s:** a man with an axe at the door; the heart leaps out of the blanket; the lamp shows a dressing gown.
+- **8-27 s:** a race of the heart against the lamp of understanding; the head opens on two roads; the city rises from a book.
+- **27-66 s:** the station (thalamus); the siren wakes at the rough picture; taxis leave from the rank (hypothalamus), heart and muscles; meanwhile the tram, the detective, and the alarm has already sounded.
+- **66-91 s:** rats and sound (LeDoux 1984); recordings in a small group of patients: about 74 milliseconds.
+- **91-126 s:** why (tagged «հնարավոր բացատրություն»): two receipts, "frightened for nothing" against "overlooked"; ancestors; danger and faces everywhere: the shadow of a cat, a face on a plate.
+- **126-150 s:** is it that simple? Scholars pull at the short road: that the body can start first is well founded, the road is debated.
+- **150-171 s:** a balloon bursts, the startle reflex; it takes a while to pass; he tucks his siren in.
+Weakest by the director's own judgement: the second race is long; 146-149 s is still a diagram.
 
-Pink = the short road (almond, siren, body), teal = the long road (cortex, detective). `մոդել` is on every picture of the city.
-
-- **hook**: a dark figure with an axe in the doorway; light on: a dressing gown and a dustpan. The heart wins a race against the light bulb.
-- **city**: Burnett's book opens as a pop-up city: the thalamus is the main station, a courier runs down the short lane to the almond with its siren, taxis leave for the body;
-  at the same time a tram takes the long road to the cortex, where a detective compares the picture with memory: `խալաթ է`.
-- **evidence**: LeDoux' rats (the short road works without the auditory cortex), patients with electrodes, a ruler with 74 ms, marked «դեմքերի փորձ է, ոչ թե խալաթի».
-- **ancestors**: a rustle, one runs for nothing, the other goes to look and does not come back (a cloud of dust, no blood); the descendants carry the first one's siren. Faces in a house, a socket, a washing machine: `2 կետ + 1 կոր գիծ`.
-- **doubt**: more than two roads, still disputed; what is well founded is that reactions can start before the judgement. The balloon is marked `ցնցման ռեֆլեքս`, with the rats' 8 ms.
-- **takeaway**: better safe than sorry.
