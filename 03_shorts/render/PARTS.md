@@ -47,6 +47,21 @@ computed from the body, `Cat`, `Bedroom`, a `House` cut open, `NTitle` (a title 
 `Dessert.tsx`: `BodyCut`, `Mouse`, `Gata`, `Skewer`, a carpet. `Hangover3D.tsx`: `Khum` (the creature), a table after a party, `KhashBowl`. `LeapYears3D.tsx`: `Church`, `Guy` (a clock), `Room` + `SOFT` (light in which shadows show).
 `Seasons3D.tsx`: `Square` (ground with true shadows), `Snowman`, `Umbrella`. `BrainFreeze.tsx`: `IceCream`, artery, `HEART_L`. `MintCold.tsx`: `Gate` in its membrane, `MintLeaf`, `Thermo`, exercise bike.
 
+## By purpose: the scenes of 24 December 2026
+
+Still inside their Short, most of them not exported: copy them, or move them into `parts/` when a second Short needs them.
+
+| For | Look at |
+|---|---|
+| One person who acts | `Man` (real hands by default, big eyes) in Simpson3D and Waiting3D; `Pal` (a whole person in two draws, for groups of 5 to 15) and `wristTo` (puts a palm on a point) in FairShare3D; `Pn` (looks at a point, blinks) in LondonBombs3D; `Laugh` (a laugh that does not read as a shock) in Waiting3D; `Tot` (a baby) and `Mum` in MamaWords3D; `Singer` in Shuffle3D |
+| Crowds | `Citizens` (1,000 jointed people with faces and cards) with `seen` (skips who is off camera) in Bayes3D; `Pegs` (700 people with caps, arms and something on the head) in Simpson3D; `Guests` (hundreds in about 15 draws) in Birthday3D |
+| Characters | `Khum` (the hangover) in Hangover3D; `Guy` (the clock with a guilty face) in LeapYears3D; `Worm` (earworm with headphones) in Earworm3D; `Rock` (a stone with a face) in Simpson3D; `Juke` (a jukebox with a face) in Shuffle3D; `Pup` (the dog) in Seasons3D; `Cat` in Qwerty3D and Hypnic; `Goat` in MontyHall3D; `Sheep` in Waiting3D |
+| Inside a head or body | the head as a cloakroom (`Inside`) in FaceName3D; memory as a model under a dome (`Dome`, `Attic`) in CrashWord3D; the hair as the lid of a music box (`TopHead`, `Lids`) in Earworm3D; a mouth cut open with air (`Talk`, `Flow`) in MamaWords3D; the body as a house in SleepParalysis3D; a night city in the brain in FearTwoRoads3D |
+| Places | `Square` (street in June and December, true shadows) in Seasons3D; `Town`, `Plaza` in Bayes3D; `Town` (a street with a shop) in CrashWord3D; `Stall` (shaurma) in FaceName3D; `Hall`, `Belt`, `Shop`, `Fair`, `Maze` in Waiting3D; `Yard`, `Shelter`, `Ops` (control room 1944) in LondonBombs3D; `Nursery` in MamaWords3D; `Theatre`, `Ward`, a big wheel in Birthday3D; `hospital`, `Rooms` in Simpson3D; a church inside, a print shop, a bedroom in LeapYears3D |
+| Things | `Typewriter`, `DeskLamp`, `booksGeo` in Qwerty3D; `Coin` (գիր/ղուշ) in Shuffle3D; `Cake`, `Slice` in FairShare3D; `Medal`, `Gate` in Bayes3D; `Keys` (piano) in Earworm3D; `Beard` in Waiting3D; `Case` (suitcase with a number) in Waiting3D; `Projector` in CrashWord3D; `Curtains`, `Shaft` (searchlight) in LondonBombs3D |
+| Numbers one can see | `Board` (flap display) in Bayes3D; `Saw` (a see-saw as a weighted mean), `Score` in Simpson3D; `LongCake` (probability as icing), `Threads` (every pair), `YearWall` in Birthday3D; `Squares`, `ModelTiles` (tiles that fly into columns) in LondonBombs3D; `Meterdial`, a flip-dot board in Shuffle3D |
+| Light, film, labels | `Film` + `Shown` (a live scene as a picture on screens and photos) in CrashWord3D; `Beam`, `Motes`, `Grade` in Qwerty3D; `BTitle` in Bayes3D and `Headline` in Simpson3D (titles readable over a busy picture); `Rod` (stretches without filling the geometry cache) in Shuffle3D |
+
 ## Adding a part
 
 1. Take it over when a second Short needs it, or when it is clearly general. Move it word for word, with a first line that says what it is.
