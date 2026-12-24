@@ -2,6 +2,15 @@
 
 Newest at the top.
 
+## 83. Looks and their type checks run on the cloud box, drafts stay on the laptop's graphics chip but gently
+
+- **Date / status:** 2026-12-24, active
+- **Decision:** While `render/cloud/.nbox` exists, `manim/lock.py` sends every picture job of a studio Short (`look_local.sh`) to the box (c2d-highcpu-8, trial credit) with the type check in the same job; no agent has to know. If the box does not answer within 25 minutes, the laptop draws the job and says so. Drafts (`draft_parts.sh`) use the laptop's GPU with one page and below-normal priority, in pieces of 30 s. The creases of the finish (#82) are computed at half the picture's resolution.
+- **Why:** Aik, 2026-12-24: "I would prefer if you could use [the cloud] ... so that you don't keep the PC on 100% CPU or something for too long." With 13 drawing agents the laptop stood at 99-100%, and eight jobs waited in line for 20 minutes.
+- **Measured the same night:** 54 pictures took 446 s on the box, 59 took 209 s on the laptop. Six pictures of Shazam on the box, two other jobs beside it: 54 s without the finish, 123 s with it, 76 s with the creases at half resolution (mean difference 0.15 to 0.48 of 255). Sending a job fell from 34-46 s to 5-11 s when all processes share one access token.
+- **Alternatives rejected:** drafts on the box (0.6 to 1.7 frames a second without a GPU, over an hour each, #77 and learning 2026-12-23-0010); a rented GPU (real money; the trial account has no GPU quota); all 16 processors (another session of Aik's needs 8).
+- **What would change this:** a GPU quota or free GPU hours; fewer agents at once (then the laptop alone is faster); a draft that loads the PC more than about 40%.
+
 ## 82. Every studio picture gets a finish: soft warm creases where things touch (`render/src/three/look.tsx`, "look 2")
 
 - **Date / status:** 2026-12-24, active

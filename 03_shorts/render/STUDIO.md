@@ -64,7 +64,7 @@ Everything is a pure function of the time `t` (seconds, `useT()`): no state, no 
 
 ## Speed
 
-The laptop's GPU draws about 4 frames a second at draft size, the cloud box (no GPU) 0.6 to 1.7. Many small rounded boxes are slow (156 of them made one frame take 5 s): merge repeated small parts into one geometry, or use
+The laptop's GPU draws about 4 frames a second at draft size, the cloud box (no GPU) 0.6 to 1.7. While the box is up (`python cloud/nbox.py up`), `look_local.sh` sends its pictures there by itself (DECISIONS #83); drafts: `bash draft_parts.sh <short> <Id> <name>`. Many small rounded boxes are slow (156 of them made one frame take 5 s): merge repeated small parts into one geometry, or use
 `Swarm`. Keep a shot under about 150 meshes. Transparent and very large surfaces cost most.
 
 ## One bad frame stops the whole render

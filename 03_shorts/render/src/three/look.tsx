@@ -11,6 +11,7 @@ export const LOOK: number = Number((getInputProps() as { look?: number }).look ?
 
 // for trying settings: --props '{"ao":{"radius":0.2}}' of stills3.mjs
 const TRY = ((getInputProps() as { ao?: Record<string, number> }).ao ?? {}) as Record<string, number>;
+const RES = TRY.res ?? 0.5; // the creases are soft: half the resolution of the picture looks the same (mean difference 0.3 of 255) and saves two thirds of their cost where the processor draws (cloud box)
 const clear = (m: THREE.Material | THREE.Material[]) => (Array.isArray(m) ? m : [m]).every((x) => (x.transparent && x.type !== "ShadowMaterial") || (x as THREE.MeshBasicMaterial).isMeshBasicMaterial);
 export const Creases: React.FC<{ k?: number; radius?: number }> = ({ k = 1, radius = 0.24 }) => {
   const gl = useThree((s) => s.gl), scene = useThree((s) => s.scene), camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
@@ -35,7 +36,8 @@ export const Creases: React.FC<{ k?: number; radius?: number }> = ({ k = 1, radi
   }, [gl, scene, camera, radius]);
   useFrame(() => {
     const v = gl.getDrawingBufferSize(new THREE.Vector2());
-    if (ao.width !== v.x || ao.height !== v.y) ao.setSize(v.x, v.y);
+    const w = Math.round(v.x * RES), h = Math.round(v.y * RES);
+    if (ao.width !== w || ao.height !== h) ao.setSize(w, h);
     gl.setRenderTarget(null);
     gl.render(scene, camera);
     ao.camera = camera;

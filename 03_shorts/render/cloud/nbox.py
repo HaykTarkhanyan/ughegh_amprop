@@ -42,11 +42,23 @@ def g(*args: str, check: bool = True) -> subprocess.CompletedProcess:
 
 # Storage calls go straight to the JSON API: one gcloud call took 35 s on a busy laptop (2026-12-22), a request takes under 1 s.
 _token = {"v": "", "t": 0.0}
+TOKEN = Path(GCLOUD).parents[2] / "nbox_token.json"  # beside gcloud, which keeps its own tokens on this disk in the same way; valid for an hour
+
+
+def token(fresh: bool = False) -> str:
+    if not fresh and not _token["v"] and TOKEN.exists():
+        try:
+            _token.update(json.loads(TOKEN.read_text(encoding="utf-8")))
+        except json.JSONDecodeError:
+            log.warning("the token file was being written, asking gcloud")
+    if fresh or time.time() - _token["t"] > 2400:
+        _token.update(v=g("auth", "print-access-token").stdout.strip(), t=time.time())
+        TOKEN.write_text(json.dumps(_token), encoding="utf-8")
+    return _token["v"]
 
 
 def api(url: str, data: bytes | None = None, missing_ok: bool = False) -> bytes | None:
-    if time.time() - _token["t"] > 2400:
-        _token.update(v=g("auth", "print-access-token").stdout.strip(), t=time.time())
+    token()
     for k in range(5):
         req = urllib.request.Request(url, data=data, headers={"Authorization": f"Bearer {_token['v']}", "Content-Type": "application/octet-stream"})
         try:
@@ -58,7 +70,7 @@ def api(url: str, data: bytes | None = None, missing_ok: bool = False) -> bytes 
             if e.code == 401 and k < 4:
                 # gcloud hands out its cached token, which may have only minutes left (2026-12-22: five waiting drafts died at once)
                 log.warning("the storage token has expired, asking for a new one (try %d)", k + 1)
-                _token.update(v=g("auth", "print-access-token").stdout.strip(), t=time.time())
+                token(fresh=True)
                 continue
             if e.code < 500 and e.code != 429:
                 raise RuntimeError(f"storage {e.code}: {e.read()[:300]!r}") from e

@@ -16,6 +16,7 @@ every other command (Remotion, timelines) stay local and take the lock as before
 import ctypes
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -134,6 +135,30 @@ def acquire(label: str) -> None:
             time.sleep(3)
 
 
+def cloud_look(label: str, cmd: list[str]) -> int | None:
+    """Pictures of a studio Short (look_local.sh) are drawn on the cloud box while render/cloud/.nbox exists (DECISIONS #83): the laptop stays cool and nobody waits in line.
+    None = not such a job, no box, or the box gave no answer in 25 minutes: then the laptop does it as before."""
+    render = HERE.parent / "render"
+    m = re.search(r"node stills3\.mjs (.*?) --out (\S+) --entry src/one_\w+\.tsx (.+?) 2>&1", cmd[-1]) if label.endswith("-look") else None
+    if m is None or os.environ.get("SHORTS_REMOTE") == "0" or not (render / "cloud" / ".nbox").exists():
+        return None
+    sys.path.insert(0, str(render / "cloud"))
+    import nbox
+    out, nbox.TIMEOUT_S = render / m[2], 25 * 60
+    types = (out / "log.txt").read_text(encoding="utf-8", errors="replace") if (out / "log.txt").exists() else ""  # look_local.sh has put the type errors there
+    if (out / "sheet.jpg").exists():
+        (out / "sheet.jpg").replace(out / "sheet_before.jpg")
+    line = f"node stills3.mjs {m[1].replace('--gl angle', '--gl swangle')} --out res --entry src/one.tsx {m[3]} 2>&1 | grep -v -e Clock -e swiftshader -e three.core; exit ${{PIPESTATUS[0]}}"
+    print(f"[lock] {label}: drawn on the cloud box", flush=True)
+    try:
+        rc = nbox.run(label.removesuffix("-look"), out, ["bash", "-c", line])
+    except Exception as e:  # said aloud and done here instead: a look must not get lost because the box is gone
+        print(f"[lock] ERROR {label}: the cloud box failed ({e}); the laptop draws it", flush=True)
+        return None
+    (out / "log.txt").write_text(types + (out / "log.txt").read_text(encoding="utf-8", errors="replace"), encoding="utf-8")
+    return rc
+
+
 MIN_FREE_GB = 12.0  # Aik, 2026-12-24: "make sure that storage doesnt get full"
 
 
@@ -154,6 +179,9 @@ def main() -> int:
     if remote is not None:
         print(f"[lock] {label}: render box is up, rendering there (no local lock)", flush=True)
         return subprocess.run([sys.executable, str(HERE / "remote" / "remote_render.py"), *remote]).returncode
+    rc = cloud_look(label, cmd)
+    if rc is not None:
+        return rc
     exe = shutil.which(cmd[0])
     if exe is None:
         raise SystemExit(f"command not found: {cmd[0]}")
