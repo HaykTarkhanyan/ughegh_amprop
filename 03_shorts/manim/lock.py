@@ -139,13 +139,13 @@ def cloud_look(label: str, cmd: list[str]) -> int | None:
     """Pictures of a studio Short (look_local.sh) are drawn on the cloud box while render/cloud/.nbox exists (DECISIONS #83): the laptop stays cool and nobody waits in line.
     None = not such a job, no box, or the box gave no answer in 75 minutes: then the laptop does it as before."""
     render = HERE.parent / "render"
-    # The laptop's graphics chip draws a picture in about 1 s at low load, the box (no such chip) in 14 s: so the box only takes what would have to wait here behind more than two others.
+    # The laptop's graphics chip draws a picture in about 1 s at low load, the box (no such chip) in 14 s: so the box only takes what would have to wait here behind more than six others (six looks here take about 10 minutes, one look there takes 10).
     # look_local.sh asks twice, first for the types, then for the pictures: the first answer decides for both.
     where = HERE / f".cloud-{label.rsplit('-', 1)[0]}"
     if label.endswith("-types"):
         waiting = [f for f in (HERE / ".render.line").glob("*_*_*") if alive(int(f.name.rsplit("_", 1)[1]))]
         where.unlink(missing_ok=True)
-        if len(waiting) > 2 and os.environ.get("SHORTS_REMOTE") != "0" and (render / "cloud" / ".nbox").exists():
+        if len(waiting) > 6 and os.environ.get("SHORTS_REMOTE") != "0" and (render / "cloud" / ".nbox").exists():
             where.touch()
     if label.endswith(("-types", "-look")) and not where.exists():
         return None

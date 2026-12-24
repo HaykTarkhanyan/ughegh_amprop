@@ -84,20 +84,18 @@ quotation, exact historical equinox simulation or invented adoption map is used.
 - **L1:** the new opening (the two Christmas dates) instead of 4 -> 15 October 1582: OK?
 - **L2:** calendar terms «նահանջ տարի», «հուլյան օրացույց» (open since November as S2): approve?
 - **L3:** «Երուսաղեմի հայերը» celebrate on the 19th: enough, or name the patriarchate already in the opening?
+- L5 (24 Dec): the clock sits on Jerusalem's old calendar at 1:20 as a joke. All right beside a church?
 
-## Animation plan (v3, 3D studio, 2026-12-23)
+## Animation plan (v4, 3D studio, 2026-12-24)
 
-Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v2. Scene:
-`render/src/three/LeapYears3D.tsx`, composition `LeapYears3D`.
-
-Teal = the new calendar, amber = the old one, red = the error (minutes, and the days they become). The culprit is a **character**: a small clock with a red slice of 11 minutes.
-
-- **hook**: two churches on two islands (types, not portraits), snow here and cypresses there, 6 and 19 January, 13 pages between them; the clock looks guilty.
-- **drift**: a rod of 365 days and 6 hours, the real year is shorter by the red piece; 128 beads fill a jar, one a year, and make a day; ten such days by the 16th century.
-- **jump**: the pope turns the calendar; a man falls asleep on the 4th and wakes on the 15th; ten pages fall into a basket; Thursday, Friday.
-- **rule**: a belt of years, every fourth one amber; 1700, 1800, 1900 lose their 29 February, 2000 keeps it. **thirteen**: the old calendar kept those three: 10 + 3.
-- **jerusalem**: 1922 becomes 1923 here; there the old calendar and ours hang side by side: 6 = 19. **future**: 11 minutes beside 26 seconds; 2100; 20 January.
-- **closing**: the small clock pushes a whole church out of its place.
+The culprit is a clock with a red slice of 11 minutes; it is in nearly every shot, sneaking days away, caught in a spotlight, carrying the 13 days on its head. Every number and date is computed as before.
+- **0-14 s:** a snowy night beside a golden evening, children hold up 6 and 19; one candle-lit church; the clock hides the days.
+- **14-30 s:** the Earth's orbit with the overshoot; a monk grows old beside the jar of minutes; spring stands ten days away from its tree.
+- **30-48 s:** the pope signs in 1582; a family goes to bed on the 4th and wakes on the 15th; in a print shop ten days fall out of October.
+- **48-74 s:** the years march past; 1700, 1800, 1900 and 2000 in costume, on slabs of 400 years; the clock carries 10 + 3.
+- **74-103 s:** 1923 in Armenia, the clock has to move out; Jerusalem; the wall calendar says 6 and the phone 19; 674 seconds against 26, bead by bead; 2100; 2101.
+- **103-110 s:** the clock pushes the whole feast from one church to the other.
+Weakest by the director's own judgement: simple faces in the crowds; 88-92 s is calm.
 
 ## Publishing text (draft by Claude, 23 Dec 2026, not approved)
 

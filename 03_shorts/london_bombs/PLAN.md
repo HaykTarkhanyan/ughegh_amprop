@@ -139,3 +139,16 @@ record in the production credits. No new licence verification is claimed here be
   the editor's concern; no owner approval is inferred.
 - **S4, new spoken designation:** keep «ֆաու-1» for V-1? The source line keeps `V-1` and attack years.
   This spelling is a wording question, not a glossary-backed decision.
+- LB3D-1 (24 Dec): labels to check: «պատահակա՞ն», «հարված՝ քառակուսում», «հարավ՝ ավելի խիտ», «լրացուցիչ կուտակումներ չգտան».
+- LB3D-2 (24 Dec): the voice says «միջին խտությունը»; clearer would be «հարվածների միջին խտությունը» (new voice for one sentence).
+
+## Animation plan (v4, 3D studio, 2026-12-24)
+
+A control room in 1944: a plotter with a headset, an officer and the actuary R. D. Clarke around a map table of 576 squares. Sober; no explosions, no victims shown. Observed counts from the study, model computed in the code.
+- **0-22 s:** she weighs two squares, three hits against none; blackout curtain; a V-1 over the roofs; the shelter in the tube, where people look for a pattern; a boy's buttons fall three and none.
+- **22-59 s:** the frame on the south, 576 squares, 537 pins; 500 m, and the same square laid over a district of Yerevan; 229 empty squares rise, 35 with three hits; two stacks.
+- **59-78 s:** the book; rain on paving slabs as the model; the calculating machine; "one drop for each slab" crossed out: that would not be chance.
+- **78-100 s:** the squares become a skyline, observed beside expected; the searchlights rest on 0 and on 3.
+- **100-120 s:** the whole of London, today's study, the magnifier finds no further clusters; dawn behind the taped windows.
+Weakest by the director's own judgement: many scenes at the same table.
+

@@ -293,4 +293,17 @@ The findings of `CODEX_FACTCHECK.md`, each checked against its source, and what 
 - **MSH15, the key `students`:** the beat's key could not be renamed, but the people in it are now museum
   visitors, and the students' table appears only in the hook, at the end of `fix` and in the takeaway. No action
   needed unless the mismatch bothers you in the files.
+- FS3D-1 (24 Dec): labels to check: «միայն դա չէ», «ԵՍ» on the plinths, «ուրիշների արածը».
+
+## Animation plan (v3, 3D studio, 2026-12-24)
+
+A cake that is one slice too small: everybody returns "their" share, and what is too much lies pink on top.
+- **0-8 s:** four friends, a microphone, the cake.
+- **8-30 s:** the museum study: teams of three and six, grips, booths, the cakes add up to 104 and about 114 percent.
+- **30-51 s:** 37 couples in the windows of one house; 20 household tasks on the fridge; 16 of 20 claimed twice.
+- **51-66 s:** golden statues of oneself; also for the bad list; the storm cake; medals.
+- **66-98 s:** an opened head and its archive of own films; about 11 own examples against 8; two people, two films of the same evening.
+- **98-108 s:** the witness, the tapes, the growing fish.
+- **108 s to the end:** the copies of oneself turn into the team; a slice for the viewer.
+Weakest by the director's own judgement: the dark shot with the headlamp; the fridge comes twice.
 
