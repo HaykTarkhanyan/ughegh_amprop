@@ -129,6 +129,7 @@ drams, not an image of a numbered banknote. No downloaded assets or historical s
   remains in `count`; this is an owner choice, not an identified error.
 - **S2, closing (still open):** keep «ինչպե՞ս բացվեց դուռը», or make the host explicit with
   «հաղորդավարն ինչպե՞ս ընտրեց բացվող դուռը»? The shorter wording remains voiced and shown.
+- MH3 (24 Dec): only the picture says that the host may not open the door with the prize; a half sentence in the voice («հաղորդավարը մրցանակը երբեք չի բացում») would help. Add it (new voice for one sentence)?
 
 ## Hayk's review comments on `review_monty_hall_v3.html` (2026-12-11/12, stored verbatim; worked into v4, below)
 
@@ -180,16 +181,16 @@ v3, is left out of the voice: it does not change 1/3 against 2/3 for the strateg
 
 - `doubt`: Բայց այծ տեսնելը մի՞շտ է փոխելու պատճառ։ Եթե հաղորդավարը մրցանակի տեղը չգիտի, քո չընտրած դռներից մեկը պատահական է բացում ու պատահմամբ այծ է ցույց տալիս, մնում է 1/2 ու 1/2։ Նույն այծը, ուրիշ կանոն։ Մեր խաղում փոխելն օգնում է, որովհետև հաղորդավարն իմանալով է բացում դուռը։
 
-## Animation plan (v5, 3D studio, 2026-12-23)
+## Animation plan (v6, 3D studio, 2026-12-24)
 
-Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v4. Scene:
-`render/src/three/MontyHall3D.tsx`, composition `MontyHall3D`.
+A television studio with an audience, a control room and goats that have opinions. The understanding comes from a look behind the set: there one sees that the host knows, looks and has to avoid the car. 35 shots.
+- **0-22 s:** three booths, two goats, one car; the booths are shuffled; the host hides his card; one is chosen, a goat appears; "stay or switch?" in the dark hall, a goat stares.
+- **22-30 s:** "one half each", says everybody, and the contestant weighs two small doors.
+- **30-49 s:** the control room rewinds; the three equally likely cases as a studio building cut open; the balance: one case with the car, two with a goat; each door carries a coin of 1/3, and the coin of door 3 moves to door 2.
+- **49-57 s:** he jumps from the yellow mark to the blue one; if his first choice was the car, he loses it.
+- **58-69 s, the key picture:** behind the set the host looks behind door 2, sees the car, shuts it and opens door 3.
+- **69-81 s:** six contestants ride home on goats and in cars: stay 1/3, switch 2/3.
+- **81-96 s:** a blindfolded host: if he does not know, everything is different.
+- **96-105 s:** a magnifying glass at the doorknob: how was the door opened?
+Weakest by the director's own judgement: the walk to door 1 is plain; the building returns four times.
 
-Yellow = the door you chose, blue = the other two, green = the car (a win), red = a loss.
-
-- **hook**: a show stage, three doors open on a car and two goats; they shut and are shuffled; you choose door 1. **host**: he knows (he reads his card), door 3 swings open: a goat says «Մե՜».
-- **choose**: stay or change. **half**: a crowd holds up 1/2; it is written on both doors and crossed out.
-- **first_guess** to **switch_win**: rewound to the start; the three equally likely cases stand one above the other as small stages with windows in the doors: 1/3 the car was behind your door, 2/3 a goat.
-  The host opens a goat door in every one; then everybody switches: the one right guess loses, the two wrong ones win the car.
-- **count**: two shelves, one car against two. **doubt**: the host with a blindfold: then it really is 1/2.
-- **more**: the other channel's video, named as before (link for `publish.json` in the section on v4). **takeaway**: how was the door opened?
