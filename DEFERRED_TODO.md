@@ -2,6 +2,13 @@
 
 Topics cut from current work so they do not get lost. Newest at the top.
 
+## One canvas for a whole studio Short (found 2026-12-24)
+
+Every shot of a studio Short mounts its own `Studio`, so at every cut the browser makes a new WebGL canvas and compiles all shaders again. `LondonBombs3D.tsx` keeps one canvas for the
+whole Short (`Stage`, `openShot`) and its first picture after a cut takes 0.2 to 5 s instead of 1.3 to 11 s (table in the agent's report, session log of 2026-12-24-0133). Also there: `handShape`, hand shapes with far
+less script (the kit needs 2-3 s for every new pose and side). With 40 to 50 cuts a Short this may save several minutes a draft and more in a final. To do: move both into the kit, check with `kit_check.py`
+(needs a new baseline since the finish, DECISIONS #82) and time one draft before and after.
+
 ## Shorts scripts suggested on 2026-12-22, not picked yet (Aik said yes to the first three only, DECISIONS #74)
 - `final.py`: the cloud final in one command (create the render box, upload, render, check MD5 and sound, delete the VM, report the
   cost). By hand today, from `render/README.md`; 110 gcloud calls in seven December sessions.
