@@ -387,7 +387,7 @@
    "next_step": "12 Dec daytime (planned): Claude starts on Hayk's stored comments. Act on his review_blind_spot_v3 comments stored in blind_spot/PLAN.md and set ALL_MANIM = True in the scene (DECISIONS #65: captions, end card and sound in the Manim render, no Remotion step)"
   },
   "london_bombs": {
-   "next_step": "Hayk: review the Manim draft (review_london_bombs_v3.html, opened 11 Dec, no comments yet); then set ALL_MANIM = True in the scene (DECISIONS #65) for the next draft"
+   "next_step": "Dropped by Aik on 24 Dec 2026"
   },
   "gps_einstein": {
    "next_step": "Hayk: review the Manim draft (review_gps_einstein_v3.html, opened 11 Dec, no comments yet); then set ALL_MANIM = True in the scene (DECISIONS #65) for the next draft"
