@@ -295,17 +295,19 @@ long_pointer, takeaway**. Unchanged: hook, mismatch.
   the term you use, or «երազների փուլում», «ռեմ քնի ժամանակ»?
 - **SP9, the webinar 1 recording:** its YouTube link is not in the repository (needed for the description and the
   "Related video").
+- SP12 (24 Dec): the figure with eyes at 1:00-1:02 (it turns out to be a coat): all right for children?
+- SP13 (24 Dec): 1:05-1:13 is long before the first number comes («2011 թ. ամփոփում, կյանքում գոնե մեկ անգամ, ...»). Shorten it (new voice for one sentence)?
 
-## Animation plan (v3, 3D studio, 2026-12-23)
+## Animation plan (v4, 3D studio, 2026-12-24)
 
-Aik, 23 Dec: more Shorts in the new 3D style (DECISIONS #81). Script and voice are unchanged; the `visual` fields in `beats.hy.json` still describe v2. Scene:
-`render/src/three/SleepParalysis3D.tsx`, composition `SleepParalysis3D`.
+The body is a house at night: in the head the brain has a switch, strong men are the muscles in arms and legs, two of them at the bellows breathe. Eerie at the start, warm at the end; the cat sleeps through all of it. 47 shots.
+- **0-7 s:** a moonlit room, somebody in a hat at the foot of the bed; the quilt turns to cracked stone.
+- **7-24 s:** «խիպիլիկ», the creature of the Armenian tales, pinches an old man's nose; Fuseli paints his "Nightmare" by candlelight.
+- **24-54 s:** the switch goes down so that nobody acts out a dream: she plays football in the dream, her body lies still; then the lamp in the head wakes first and the men still snore.
+- **54-64 s:** the frightened brain gives the coat eyes; the lamp shows a coat and a hat on a stand.
+- **64-86 s:** houses with 100 windows: 8, 28 and 19 are lit, none is hidden; more often with little sleep; the cause is not known.
+- **86-99 s:** the stone falls off; regular sleep; when to see a doctor.
+- **99-110 s:** the dolphin that sleeps with one half of the brain; the jellyfish; the long video.
+- **110-121 s:** the men get up a little late; her hand strokes the cat.
+Weakest by the director's own judgement: the jellyfish and the television are as before; the sleeper in the painting is stiff.
 
-Night blue, a girl in a brass bed under a carpet. **Colour = the muscles are on, stone grey = they are off**: her sleeves and the patchwork quilt turn to stone. Nobody else is ever in the
-room: what seems to be somebody is a coat on its stand (Aik cut the part about a stranger from the script; two sentences still name the feeling).
-
-- **hook**: she wakes, turns to stone, the coat seems to look at her. **khipilik**: a pop-up book with a grandfather and the spirit on his chest; Fuseli in clay before his `«Մղձավանջ», 1781` (`նկարազարդում՝ ըստ կտավի`).
-- **switch**: the spirit bursts; the brain at a big switch; a dream of football plays while the body lies still; eyes and breath go on.
-- **mismatch**: a bunk bed: consciousness sleeps above, the muscles (a strongman) below; usually both wake together, sometimes only the upper one. Fear and the living coat are tagged `հնարավոր բացատրություն`; the lamp goes on, it is a coat.
-- **numbers**: a hundred beds: about 8, then 28 awake; a third field, Norway 2026, 18.8% (FACTS). **doctor**: morning, regular hours, not on the back, when to see a doctor.
-- **pointer**: a dolphin with half a brain asleep, a jellyfish in a nightcap. **takeaway**: the strongman wakes a little late.
