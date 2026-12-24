@@ -296,3 +296,13 @@ datetime,model,video,tokens_in,tokens_out,usd_est
 2026-12-22T23:06:44,gemini-3.8-flash,tts_check_twist.wav,368,111,0.0007
 2026-12-22T23:06:49,gemini-3.8-flash,tts_check_race.wav,280,76,0.0005
 2026-12-22T23:06:53,gemini-3.8-flash,tts_check_closing.wav,186,42,0.0003
+2026-12-24T13:37:18,gemini-3.8-flash,tts_check_hook.wav,208,54,0.0004
+2026-12-24T13:37:23,gemini-3.8-flash,tts_check_magnet.wav,309,83,0.0005
+2026-12-24T13:37:30,gemini-3.8-flash,tts_check_map.wav,420,123,0.0008
+2026-12-24T13:37:33,gemini-3.8-flash,tts_check_turn.wav,137,29,0.0002
+2026-12-24T13:37:39,gemini-3.8-flash,tts_check_lab.wav,520,134,0.0009
+2026-12-24T13:37:45,gemini-3.8-flash,tts_check_tape.wav,260,56,0.0004
+2026-12-24T13:37:50,gemini-3.8-flash,tts_check_why.wav,350,100,0.0006
+2026-12-24T13:37:55,gemini-3.8-flash,tts_check_tilt.wav,179,56,0.0003
+2026-12-24T13:38:00,gemini-3.8-flash,tts_check_others.wav,225,53,0.0004
+2026-12-24T13:38:05,gemini-3.8-flash,tts_check_closing.wav,194,57,0.0004

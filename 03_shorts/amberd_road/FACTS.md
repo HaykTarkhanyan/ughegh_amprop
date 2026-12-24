@@ -24,8 +24,8 @@ models show no climb there. The exact slope has not been measured on the spot by
 | SRTM, 90 m | -5.9 % | -2.0 % |
 | Copernicus, 90 m | -5.8 % | -0.6 % |
 
-Minus = down, in the direction of Amberd. With the SRTM map shifted by up to one cell in 25 ways the spot goes down in 25 of 25 (-0.8 to -3.4 %) and is always flatter than the stretch before it. After the
-hairpin the road gets steep again (-5 to -10 %). **What this allows:** "before the spot about 6 m down per 100 m, at the spot about 1 m, and none of the four maps shows a climb". **What it does not:** an exact slope, or "all maps
+Minus = down, in the direction of Amberd. With the SRTM map shifted by up to one cell in 25 ways the spot goes down in 25 of 25 (-0.8 to -3.4 %) and is always flatter than the stretch before it. From
+km 2.9 on the road gets steep again (-5 to -10 %), so the real road has the shape of Experiment 1: steep, gentle, steep. **What this allows:** "before the spot about 6 m down per 100 m, at the spot about 1 m, and none of the four maps shows a climb". **What it does not:** an exact slope, or "all maps
 show that it goes down" (ASTER shows it flat).
 
 ## Claims
@@ -43,6 +43,10 @@ show that it goes down" (ASTER shows it flat).
 - **BRESSAN03**: Bressan P, Garlaschelli L, Barracano M. "Antigravity hills are visual illusions." Psychological Science 14(5):441-449, 2003. doi 10.1111/1467-9280.02451. Full text read:
   https://zenodo.org/records/1006741
 - **POLIDORO07**: Polidoro M. "Spook Hills in the Lab." Skeptical Inquirer 31(6), November/December 2007 (full text; the theodolite measurement at Montagnaga, real slope about 1 %).
+
+- **The 22 pins on the globe** are the places of footnote 1 in BRESSAN03 (10 in the United States, 3 in Canada, 6 in Europe, Barbados, South Korea, Australia), at rounded coordinates of the towns named
+  there. Amberd is not on that list.
+- **In the pictures** the slopes are enlarged and tagged: the road 13 / 3.5 / 13 degrees (really about 3.3 / 0.6), the boards five times (15 / 7.5 / 15 % for 3 / 1.5 / 3 %), the height profile six times.
 
 ## Not to say
 
