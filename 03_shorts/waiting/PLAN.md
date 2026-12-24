@@ -116,3 +116,21 @@ Fixes by finding ID (CODEX_REVIEW.md):
 - `snake`: Դրա համար էլ շատ օդանավակայաններ ու բանկեր անցել են մեկ ընդհանուր օձաձև հերթի, որից մարդիկ գնում են առաջին ազատ աշխատակցի մոտ։ Այդպես ոչ ոք քեզնից առաջ չի անցնում, և միջինում սպասումն էլ ավելի կարճ է։
 
 - `card`: Կարճ ասած՝ սպասման երկարությունը մասամբ ժամացույցն է, մասամբ՝ զգացողությունը։ (screen: զբաղված < դատարկ, հայտնի < անհայտ, արդար < անարդար, միասին < մենակ)
+
+## Animation plan (v5, 3D studio, 2026-12-24)
+
+How long a wait feels is a beard: it grows while one stands and does not know, on everybody, women and children too, and stops when one is busy or knows how long. Minutes are suitcases: green = walking or busy, pink = standing (1 + 7 = 6 + 2 = 8).
+- **0-14 s:** the hero at the baggage belt, his beard rides away on it; eight cases; airport, park, shop.
+- **14-41 s:** the Houston story, tagged «պատմում են» all the way: complaints, 1 + 7; the engineers pull the corridor out to six minutes; 6 + 2; the desk for complaints falls asleep.
+- **41-51 s:** everybody tells it, the archive finds no date: stamped «չստուգված պատմություն».
+- **51-67 s:** David Maister 1985; the waiting room with and without a book; real against felt minutes.
+- **67-87 s:** a bus stop with and without a number; an unexplained stop; somebody pushes in with a melon; alone or with friends.
+- **87-104 s:** the park says 60 minutes and it takes about 40 (an example); fans measure it from a bush.
+- **104-113 s:** a queue that hides its length behind hedges; a dragon and a hammer game on the way.
+- **113-122 s:** half clock, half feeling; the beard as a skipping rope; "2 minutes".
+Weakest by the director's own judgement: three similar shots of the cases in a row; plain figures in the crowds of the park.
+
+## Questions for Aik
+- U-p (24 Dec): labels to check: «մորուքը՝ թվացող ժամանակ» (new), «Մասամբ՝ ժամացույց, մասամբ՝ զգացողություն», «մոտ 40 րոպե».
+- U-q (24 Dec): «վեց անգամ ավելի երկար» can be heard as seven times; «մեկի փոխարեն վեց րոպե քայլեցրեց» would be exact (one sentence of new voice).
+
