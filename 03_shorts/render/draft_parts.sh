@@ -9,7 +9,7 @@ python -X utf8 -c "
 import sys; sys.path.insert(0,'cloud'); import nbox
 open('src/one_$s.tsx','w',encoding='utf-8').write(nbox.one_entry('$s'))"
 p=$(node pub_one.mjs $s)
-npx remotion bundle src/one_$s.tsx --out-dir=$b --public-dir="$p" >> $log 2>&1
+npx remotion bundle src/one_$s.tsx --bundle-cache=false --out-dir=$b --public-dir="$p" >> $log 2>&1
 echo '{"audioOnly":true}' > $d/sound.json
 nice -n 10 python ../manim/lock.py $s-sound -- npx remotion render $b $id $d/sound.wav --props=$d/sound.json --codec=wav --config=remotion.audio.config.ts --concurrency=1 --timeout=120000 >> $log 2>&1
 n=$(ffprobe -v error -show_entries format=duration -of csv=p=0 $d/sound.wav | python -c "print(round(float(input())*30))"); : > $d/parts.txt; i=0
