@@ -20,7 +20,7 @@ if (!times.every(Number.isFinite)) throw new Error(`not a time: ${ts.join(" ")}`
 if (fs.existsSync(path.join(out, "sheet.jpg"))) fs.renameSync(path.join(out, "sheet.jpg"), path.join(out, "sheet_before.jpg"));
 const t0 = Date.now();
 const one = /one_(\w+)\.tsx$/.exec(entry)?.[1], publicDir = one ? pubOne(one) : undefined; // one Short alone needs 15 MB of public/, not all 450
-const serveUrl = await bundle({ entryPoint: path.resolve(entry), rspack: true, publicDir });
+const serveUrl = await bundle({ entryPoint: path.resolve(entry), rspack: true, publicDir, enableCaching: false }); // enableCaching false: the bundler's cache in node_modules/.cache had grown to 3.8 GB in five days (2026-12-25)
 // the bundle in Temp holds a full copy of public/ (0.7 GB): gone when this script ends, also after an error (58 of them had filled the disk on 2026-12-23)
 process.on("exit", () => { if (path.basename(serveUrl).startsWith("remotion-webpack-bundle-")) fs.rmSync(serveUrl, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); });
 console.log(`bundled in ${((Date.now() - t0) / 1000).toFixed(1)} s`);

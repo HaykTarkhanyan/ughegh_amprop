@@ -227,7 +227,6 @@ const House: React.FC<HouseP> = ({ t, brain, seer, own, tickle, glow, show, gaug
     </group>
   );
 };
-const HBG = "#FFF7EE";
 const Predict: React.FC<ShotP> = ({ t, T }) => {
   const ord = clamp01((t - T.order - 0.05) / 0.85), cp = clamp01((t - T.copy + 0.15) / 1.0), tk = smooth((t - T.order - 0.75) / 0.3), calc = smooth((t - T.calc + 0.1) / 0.6), rim = smooth((t - T.feel + 0.35) / 0.6), up = smooth((t - T.touch + 0.1) / (T.exact + 0.45 - T.touch)), fit = pop(t, T.exact + 0.45), weak = smooth((t - T.weaker + 0.05) / 0.6);
   const P0: V3 = [-0.06, 0.72, 0.45], down = curveAt([P0, [0.12, 0.55, 0.66], [0.26, 0.0, 0.7], [0.32, -0.42, 0.55]], smooth(ord)), over = curveAt([P0, [0.16, 1.08, 0.5], [0.44, 1.1, 0.45], [CB[0], 0.42, CB[2] + 0.12]], smooth(cp)), touch = curveAt([[-0.42, -0.72, 0.42], [-0.4, -0.2, 0.68], [-0.2, 0.35, 0.6], FR], up);
@@ -236,7 +235,7 @@ const Predict: React.FC<ShotP> = ({ t, T }) => {
   const lab = (a: number, b: number) => pop(t, a) * (1 - ramp(t, b, 0.2)), dn = screenOf([down.x, down.y, down.z], cam), ov = screenOf([over.x, over.y, over.z], cam), se = screenOf([SEER[0] - 0.02, 1.02, 0.1], cam);
   return (
     <>
-      <Studio view={cam} at={[0, 0.1, 0]} area={2.3} bg={HBG} floorY={-1.36}>
+      <Studio view={cam} at={[0, 0.1, 0]} area={2.3} floorY={-1.36}>
         <House t={t} own tickle={tk * (1 - weak * 0.3)} glow={Math.max(intro ? 0.4 + 0.4 * Math.sin(t * 5) : 0, calc)} show={calc * (1 - rim)} gauge={0.42 * tk * (t < T.touch ? 0.0 : 1) * lerp(0, 1, up) * lerp(1, 0.22, weak)}
           brain={{ hop: 0.03 * bump(t, T.order, 0.4), arms: weak > 0.05 ? [[-0.5, -0.05, 0.2], [0.56, lerp(0.32, -0.12, weak), 0.32]] : ord > 0 && ord < 1 ? [[-0.5, -0.05, 0.2], [0.56, 0.22, 0.25]] : [[-0.5, -0.08, 0.15], [0.48, 0.02, 0.22]], face: { smile: weak > 0.5 ? 0.9 : 0.6, open: bump(t, T.order - 0.05, 0.7) * 0.5, look: up > 0 ? [0.9, 0.3] : ord > 0 && ord < 1 ? [0.8, -0.7] : [0.6, 0], brow: 0.4, eyes: weak > 0.5 ? 0.45 : 1 } }}
           seer={{ hop: 0.03 * bump(t, T.teller, 0.4) + 0.02 * clamp01(fit) * Math.abs(Math.sin(t * 6)) * (1 - weak), arms: calc > 0.05 && rim < 0.5 ? [[-0.5, -0.02 + 0.08 * Math.sin(t * 6), 0.35], [0.1, -0.02 - 0.08 * Math.sin(t * 6), 0.42]] : rim > 0.4 ? [[-0.56, 0.28, 0.25], [0.45, 0.0, 0.2]] : [[-0.45, 0.02, 0.28], [0.42, 0.02, 0.28]], face: { smile: fit > 0.5 ? 1 : 0.5, eyes: calc > 0.2 && rim < 0.3 ? 0.45 : 1, look: [-0.9, calc > 0.1 && rim < 0.5 ? -0.9 : 0.2], brow: 0.6 } }}>
@@ -261,7 +260,7 @@ const NoPred: React.FC<ShotP> = ({ t, T }) => {
   const to: V3 = [0.12, 0.78, 0.5], p = curveAt([[-0.42, -0.72, 0.42], [-0.35, -0.1, 0.75], to], up);
   return (
     <>
-      <Studio view={cam} at={[0, 0.1, 0]} area={2.3} bg={HBG} floorY={-1.36}>
+      <Studio view={cam} at={[0, 0.1, 0]} area={2.3} floorY={-1.36}>
         <House t={t} own={false} laugh={hit * (0.75 + 0.25 * sh)} tickle={tk} glow={0} show={0} gauge={lerp(0, 0.98, hit * clamp01((t - T.sudden - 0.3) / 0.35)) + 0.015 * sh}
           brain={{ hop: hit * 0.06 * Math.abs(Math.sin(t * 9)), roll: 0.1 * sh, arms: hit ? [[-0.6, 0.3 + 0.05 * sh, 0.1], [0.55, 0.3 - 0.05 * sh, 0.1]] : [[-0.5, -0.08, 0.15], [0.48, -0.08, 0.15]], face: { smile: hit ? 1 : 0.3, eyes: hit ? 0 : 1, look: hit ? [0, 0] : [0.4, t < T.noPred ? -1 : 0.1], brow: hit ? 1 : 0.2 } }}
           seer={{ arms: no > 0.3 ? [[-0.62, 0.2, 0.2], [0.62, 0.2, 0.2]] : [[-0.45, 0.02, 0.28], [0.42, 0.02, 0.28]], hop: hit * 0.05 * bump(t, T.sudden + 0.4, 0.4), face: { smile: no > 0.3 ? -0.6 : 0.2, worry: no, look: [-0.7, hit ? 0.3 : -0.8], brow: 0.5, open: hit ? 0.4 : 0 } }}>
@@ -548,7 +547,7 @@ const Surprise: React.FC<ShotP> = ({ t, T }) => {
   const p = curveAt([[-0.42, -0.72, 0.42], [-0.35, -0.1, 0.75], [-0.1, 0.5, 0.66], [FR[0], FR[1], FR[2] + 0.07]], up);
   return (
     <>
-      <Studio view={cam} at={[0, 0.3, 0]} area={2.2} bg={HBG} floorY={-1.36}>
+      <Studio view={cam} at={[0, 0.3, 0]} area={2.2} floorY={-1.36}>
         <House t={t} own laugh={hit * (0.75 + 0.25 * sh)} tickle={1} glow={0.7} show={0} gauge={lerp(0.2, 0.85, hit)} turban={off}
           brain={{ hop: hit * 0.05 * Math.abs(Math.sin(t * 9)), roll: 0.07 * sh, face: { smile: hit ? 1 : 0.4, eyes: hit ? 0 : 1, look: hit ? [0, 0] : [0.8, 0.2], brow: 0.5 }, arms: [[-0.5, 0.0, 0.15], [0.5, 0.05, 0.15]] }}
           seer={{ hop: 0.16 * bump(t, T.surprise - 0.05, 0.5), arms: hit ? [[-0.66, 0.36, 0.2], [0.66, 0.36, 0.2]] : [[-0.6, 0.42, 0.3], [0.45, 0.0, 0.2]], face: { smile: hit ? 0 : 0.9, open: hit ? 0.95 : 0, look: [-0.9, 0.3], brow: hit ? 1.6 : 0.4 } }}>

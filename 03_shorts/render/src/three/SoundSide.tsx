@@ -308,7 +308,7 @@ const Time: React.FC<ShotP> = ({ t, T }) => {
   const show = t > T.if - 0.35, L = screenOf([-1.2, -0.62, 0.2], cam), R = screenOf([1.2, -0.62, 0.2], cam), near = T.us700 - 0.4;
   return (
     <>
-      <Studio view={cam} at={[0, -0.2, 0]} area={3.2} floor={false} bg="#FFF7EE">
+      <Studio view={cam} at={[0, -0.2, 0]} area={3.2} floor={false}>
         <Room t={t} watch={w} sweep={t < hl ? 0 : sweep} live={live} ears={[{ c: TIME, k: eL, s: 1 + 0.12 * bump(t, hl, 0.4) }, { c: TIME, k: eR, s: 1 + 0.12 * bump(t, hr, 0.4) }]} pulse={[(t - hl) / 0.3, (t - hr) / 0.3]}
           face={{ arms: w > 0.1 ? holdWatch(live) : undefined, hop: 0.02 * bump(t, hl, 0.3) + 0.03 * bump(t, hr, 0.35), face: { smile: t > hr ? 1 : 0.5, look: show && !live && t < hl ? [-1.2, 0.1] : live ? [lerp(-1.2, 1.2, clamp01((t - hl) / (hr - hl))), 0.1] : [0, -0.6], brow: live ? 0.8 : 0.3, open: bump(t, hl, 0.5) * 0.35 } }} />
         {show ? <FriendHand t={t} list={list} /> : null}
@@ -490,7 +490,7 @@ const EarHead: React.FC<{ l?: EarLook; s?: number }> = ({ l, s = 1 }) => (
   <group>
     <Ball at={[0.12, 0.12, -2.07]} r={[2.0, 2.1, 2.0]} mat={clay(PAPER.skin, { rough: 0.55 })} /><Ball at={[2.16, -0.1, -2.0]} r={[0.26, 0.22, 0.24]} mat={clay(PAPER.skin, { rough: 0.55 })} />
     {EARHAIR.map(([x, y, r], i) => <Ball key={i} at={[x, y, -0.02 - 0.24 * Math.hypot(x, y - 0.1) * Math.hypot(x, y - 0.1) * 0.75]} r={r} mat={clay("#4A3428", { rough: 0.75 })} />)}
-    <Seg a={[-0.35, -1.5, -2.0]} b={[-0.35, -3.2, -2.0]} r={0.62} mat={clay(PAPER.skin, { rough: 0.55 })} />
+    <Seg a={[-0.35, -1.5, -2.0]} b={[-0.35, -8, -2.0]} r={0.62} mat={clay(PAPER.skin, { rough: 0.55 })} />
     <group scale={[s, s, 1.35 * s]} rotation={[0, -0.24, 0]}><EarMesh l={l} /></group>
   </group>
 );

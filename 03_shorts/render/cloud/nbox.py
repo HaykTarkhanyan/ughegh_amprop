@@ -117,6 +117,12 @@ def down() -> None:
 
 
 def run(short: str, out: Path, cmd: list[str]) -> int:
+    t0 = time.time()
+    return fetch_job(send(short, cmd), out, t0)
+
+
+def send(short: str, cmd: list[str]) -> str:
+    """Put a job on the box and return its id; the box does it also when this PC is switched off."""
     if not STATE.exists():
         raise SystemExit("no box is up: python cloud/nbox.py up")
     shorts, entry = [short], one_entry(short)
@@ -150,7 +156,7 @@ def run(short: str, out: Path, cmd: list[str]) -> int:
         size = tar.stat().st_size / 1e6
         put(f"nbox/jobs/{job}.tar.gz", tar)
     log.info("%s sent (%.1f MB, %.0f s)", job, size, time.time() - t0)
-    return fetch_job(job, out, t0)
+    return job
 
 
 def fetch_job(job: str, out: Path, t0: float) -> int:

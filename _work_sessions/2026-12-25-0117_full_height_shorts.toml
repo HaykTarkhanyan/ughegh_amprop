@@ -1,0 +1,24 @@
+title = "3D Shorts in full height with the captions on the picture; first full-size renders on the cloud"
+date = "2026-12-25"
+time = "01:17"
+session_id = "e717e659-d679-4976-8492-e1fcb12a3992"
+areas = ["03_shorts/render", "DECISIONS.md"]
+done = [
+  "Full height is the default of the 3D studio (DECISIONS #87): picture centre y 800, 1.15 larger, white outlined captions from y 1320; floors, light overlays and page colours extended in 30 scenes.",
+  "Three rounds of looks (14 pictures each) over all 38 3D Shorts without a full render plus the road to Amberd: out/full/<short>/sheet.jpg.",
+  "Hangover v4 draft (full height) checked and opened for Aik: out/drafts/hangover/review_hangover_v4.html.",
+  "Disk: 195 superseded draft versions deleted (Aik's yes, Q13), 50 copies, own test pictures; the bundler's cache in node_modules/.cache (3.8 GB) cleared and switched off in stills3.mjs, cover_raw.sh and cloud/finals.py.",
+  "cloud/finals.py: full-size renders in pieces on the cloud box, --send (PC can be off) and --collect.",
+]
+pending = [
+  "On the box nbox-12250413 (c2d-highcpu-16, max. 6 h from 04:13): Qwerty, Waiting, Earworm, SpotifyShuffle, SoundDirection, pieces of 300 frames, about 1 frame a second in all.",
+  "Aik: Hangover v4 (H1-H5); Q14: may each previous draft be deleted once its full-height version is checked?",
+  "draft_parts.sh and final_local.sh still use the bundler's cache: add --bundle-cache=false.",
+  "Drafts in full height of the remaining 3D Shorts (22 min each on the laptop); final of the road to Amberd in full height.",
+]
+next = [
+  "python -u cloud/finals.py --collect qwerty:Qwerty3D:Qwerty waiting:Waiting3D:Waiting earworm:Earworm3D:Earworm spotify_shuffle:SpotifyShuffle3D:SpotifyShuffle sound_direction:SoundDirection3D:SoundDirection   (brings the pieces, makes the sound here, joins; sends missing pieces only if a box is up)",
+  "Then python cloud/nbox.py down (a stopped machine keeps its disk), check every final over its full length, report the cost.",
+]
+files = ["03_shorts/render/cloud/finals.py", "03_shorts/render/look_full.sh", "03_shorts/render/src/three/StudioShort.tsx"]
+notes = "None of the five scripts on the cloud is approved by Aik yet; they were chosen because they have the fewest open questions. Nothing is published."
