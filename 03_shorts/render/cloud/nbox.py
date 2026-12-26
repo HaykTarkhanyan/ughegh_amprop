@@ -147,7 +147,9 @@ def send(short: str, cmd: list[str]) -> str:
             t.add(HERE / "src", "src", filter=lambda i: i if i.isdir() or not i.name.startswith("src/data/") or i.name in data else None)
             for f in HERE.glob("tsconfig*.json"):
                 t.add(f, f.name)
-            t.add(HERE / "remotion.config.ts", "remotion.config.ts")
+            for f in ("remotion.config.ts", "remotion.audio.config.ts"):
+                t.add(HERE / f, f)
+            t.add(HERE / "cloud/join.sh", "join.sh")
             for f in HERE.glob("*.mjs"):
                 t.add(f, f.name)
             for p in ("brand", "sfx", "NotoSansArmenian-Variable.ttf"):

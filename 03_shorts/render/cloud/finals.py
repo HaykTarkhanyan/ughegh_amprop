@@ -1,13 +1,17 @@
-"""Full-size renders of studio Shorts on the cloud box (cloud/nbox.py up), in pieces; the pieces are joined here with the sound.
+"""Full-size renders of studio Shorts on the cloud box, without this PC (cloud/nbox.py up first; everything in full height, DECISIONS #87).
 
-    python -u cloud/finals.py <short>:<Id>:<Name> [...] [--piece 300]      e.g. sound_direction:SoundDirection3D:SoundDirection
+    python -u cloud/finals.py --send  <short>:<Id>:<Name> [...]     the sound and the picture in pieces of 300 frames, e.g. sound_direction:SoundDirection3D:SoundDirection
+    python -u cloud/finals.py --join  <the same films>              after the last --send: the box joins and checks each film (cloud/join.sh). Now this PC can be switched off
+    python -u cloud/finals.py --fetch <the same films>              out/final/<Name>_final.mp4, and in out/final/parts/<Name>/ a smaller copy for the review page, a sheet, the report
 
-Per Short: the sound (here, 1-3 min), then all pieces go to the box at once, so a later change of a scene cannot get into half a film; the box works on them in the order they came.
-A piece that is already in out/final/parts/<Name>/ with all its frames is not sent again: run the same command to continue. Result: out/final/<Name>_final.mp4 (1080 x 1920, limited range,
-checked for its number of frames). Runtime: depends on the scene, the box has no graphics chip; progress with the time left in logs/finals_cloud.log.
+Runtime: about 1 frame a second on c2d-highcpu-16 with 4 jobs, so 40 to 90 minutes a film (measured on 25 December 2026 on five films). All pieces of a film are sent at once, so a later change of a scene cannot get
+into half a film. The job ids are in out/final/parts/<Name>/jobs.json.
+Without --send/--join/--fetch: the older way, in which this PC waits, makes the sound and joins; --collect brings pieces that are done first. Log: logs/finals_cloud.log.
 """
 import argparse
 import json
+import math
+import re
 import shutil
 import subprocess
 import sys
@@ -101,17 +105,55 @@ def command(cid: str, name: str, a: int, z: int) -> list[str]:
             "--timeout=240000 --bundle-cache=false"]
 
 
+def frames_planned(short: str) -> int:
+    """The film's length as StudioShort.tsx computes it: the last word, 0.6 s, the end card (END_CARD_S in series/kit.tsx)."""
+    end = float(re.search(r"END_CARD_S = ([\d.]+)", (HERE / "src/series/kit.tsx").read_text(encoding="utf-8"))[1])
+    last = json.loads((HERE / f"src/data/{short}.json").read_text(encoding="utf-8"))["beats"][-1]["words"][-1]["end"]
+    return math.ceil((last + 0.6 + end) * FPS - 1e-9)
+
+
+SOUND = ("echo \"{\\\"audioOnly\\\":true}\" > s.json; npx remotion render src/one.tsx %s res/sound.wav --props=s.json --codec=wav --config=remotion.audio.config.ts --concurrency=2 "
+         "--timeout=120000 --bundle-cache=false")
+
+
+def send_join(films: list[str]) -> None:
+    """The joining of each film as a job of its own; sent last, because it waits on the box for the pieces."""
+    for x in films:
+        short, _, name = x.split(":")
+        d = HERE / "out/final/parts" / name
+        j = json.loads((d / "jobs.json").read_text(encoding="utf-8"))
+        j["join"] = nbox.send(short, ["bash", "join.sh", nbox.BUCKET, str(j["frames"]), j["sound"], *j["jobs"]])
+        (d / "jobs.json").write_text(json.dumps(j, indent=1), encoding="utf-8")
+        log.info("%s: the joining is sent (%s)", short, j["join"])
+
+
+def fetch_final(films: list[str]) -> None:
+    """What join.sh left: the final, a smaller copy for the review page, a sheet and the report."""
+    for x in films:
+        short, _, name = x.split(":")
+        d = HERE / "out/final/parts" / name
+        j = json.loads((d / "jobs.json").read_text(encoding="utf-8"))
+        done = f"nbox/done/{j['join']}/"
+        rc = nbox.get(done + "rc.txt", missing_ok=True)
+        if rc is None or rc.strip() != b"0":
+            log.warning("%s: %s", short, "not joined yet" if rc is None else f"the joining failed, see {done}log.txt")
+            continue
+        for a, b in (("final.mp4", HERE / f"out/final/{name}_final.mp4"), ("review.mp4", d / "review.mp4"), ("sheet.jpg", d / "sheet.jpg"), ("report.txt", d / "report.txt")):
+            b.write_bytes(nbox.get(done + a))
+        log.info("%s: out/final/%s_final.mp4 | %s", short, name, " ".join((d / "report.txt").read_text(encoding="utf-8").split()))
+
+
 def send_all(films: list[str], size: int) -> None:
     for x in films:
         short, cid, name = x.split(":")
-        draft = max((HERE / "out/drafts" / short).glob("*_draft.mp4"), key=lambda f: f.stat().st_mtime)
-        n = frames_of(draft)
+        n = frames_planned(short)
         d = HERE / "out/final/parts" / name
         d.mkdir(parents=True, exist_ok=True)
         with ThreadPoolExecutor(6) as ex:
             ids = list(ex.map(lambda q: nbox.send(short, command(cid, f"part_{q[0]:03d}.mp4", q[1], min(q[1] + size, n) - 1)), enumerate(range(0, n, size))))
-        (d / "jobs.json").write_text(json.dumps({"frames": n, "piece": size, "draft": draft.name, "jobs": ids}, indent=1), encoding="utf-8")
-        log.info("%s: %d frames (as in %s), %d pieces sent", short, n, draft.name, len(ids))
+        snd = nbox.send(short, ["bash", "-c", SOUND % cid])
+        (d / "jobs.json").write_text(json.dumps({"frames": n, "piece": size, "sound": snd, "jobs": ids}, indent=1), encoding="utf-8")
+        log.info("%s: %d frames, the sound and %d pieces sent", short, n, len(ids))
 
 
 def collect(short: str, d: Path) -> None:
@@ -137,11 +179,17 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("films", nargs="+", help="<short>:<Id>:<Name>")
     p.add_argument("--piece", type=int, default=300, help="frames in a piece")
-    p.add_argument("--send", action="store_true", help="only send the pieces (frames counted from the newest draft); this PC can then be switched off")
+    p.add_argument("--send", action="store_true", help="only send the sound and the pieces; with --join afterwards this PC can be switched off")
+    p.add_argument("--join", action="store_true", help="send the joining of films whose pieces are sent or done (after all --send); --fetch brings the finals")
+    p.add_argument("--fetch", action="store_true")
     p.add_argument("--collect", action="store_true", help="bring the pieces that are finished on the box, before anything is sent again")
     a = p.parse_args()
     if a.send:
         return send_all(a.films, a.piece)
+    if a.join:
+        return send_join(a.films)
+    if a.fetch:
+        return fetch_final(a.films)
     if a.collect:
         for x in a.films:
             collect(x.split(":")[0], HERE / "out/final/parts" / x.split(":")[2])
