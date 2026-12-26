@@ -1,0 +1,22 @@
+title = "Eleven 3D Shorts rendered in full size and full height on the cloud; wrong colours found and fixed; comment pages"
+date = "2026-12-26"
+time = "18:57"
+session_id = "e717e659-d679-4976-8492-e1fcb12a3992"
+areas = ["03_shorts/render", "_learnings"]
+done = [
+  "Finals (1080 x 1920, full height, DECISIONS #87) in 03_shorts/render/out/final/ (local only): AmberdRoad, MontyHall, Bayes, SleepParalysis, HypnicJerk, BlindSpot, Qwerty, Waiting, Earworm, SpotifyShuffle, SoundDirection. All frames, -14.1 LUFS, colour difference to the pieces 0.4 to 0.8 of 255, no flashes.",
+  "Chosen by Aik's own reviews: the road to Amberd is approved; Monty Hall, Bayes, sleep paralysis, hypnic jerk, blind spot and QWERTY had been reviewed in an older drawing and all comments are worked in; the other four are not reviewed.",
+  "cloud/finals.py --send / --join / --fetch and cloud/join.sh: sound, joining and checks run on the box; the PC is not needed.",
+  "Colours: the first joining squeezed the range twice; found on the contact sheet, fixed, checked automatically (_learnings/2026-12-26-1935).",
+  "Hypnic jerk: ground of the forest and clouds of the dream reach the bottom edge.",
+  "Comment pages render/out/drafts/<short>/review_<short>_v<N>.html for all eleven (questions in the introduction); the road to Amberd v2 is open. render/out/watch/ holds links to the finals.",
+]
+pending = [
+  "Aik: watch and comment, first the road to Amberd (AR1 the place, AR4 title and caption) and Hangover v4 (meant for 31 December, still only a draft).",
+  "Q14: may the older drafts and pages of these eleven Shorts be deleted (about 1 GB)? The disk had 3.4 to 9.5 GB free that night; the Windows swap file alone takes 12 GB and uses 0.1.",
+  "Hypnic jerk, about 1:33: the clouds of the dream look like roof tiles; make them irregular when the next change is due (one piece of 300 frames).",
+  "Covers, titles and captions for the ten Shorts that have none; full-height drafts of Seasons (3 January) and Leap years (5-6 January).",
+  "Q17: a first LinkedIn post by hand from about 11 January.",
+]
+files = ["03_shorts/render/cloud/finals.py", "03_shorts/render/cloud/join.sh", "03_shorts/render/cloud/nbox.py", "03_shorts/render/src/three/Hypnic.tsx"]
+notes = "Box nbox-12261900 (c2d-highcpu-16, 5 jobs side by side): 19:00 to 01:55, 74 pieces of 300 frames in about 6 h, one frame a second; estimated 4 to 5 EUR of trial credit, not looked up. Nothing is published."
