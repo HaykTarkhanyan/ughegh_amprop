@@ -1,0 +1,55 @@
+[
+  {
+    "key": "hook",
+    "text": "Տատիկիդ հին ճնշաչափի սլաքն իջնում է, ու 110-ի վրա ձեռքիդ մեջ ինչ-որ բան սկսում է թխկալ։ 70-ի վրա լռում է։ Ի՞նչն է այնտեղ թխկում։",
+    "screen": "110-ում թխկում է,|70-ում՝ լռում",
+    "visual": "The old gauge with its needle falling, a cuffed arm, the black bulb and the stethoscope: silence, taps from 110, silence again under 70. On the question the arm opens."
+  },
+  {
+    "key": "squeeze",
+    "text": "Բազկիդ միջով մեծ զարկերակ է անցնում։ Սրտի ամեն զարկից դրա մեջ արյան ալիք է գալիս։ Թևկապը փաթաթում են ձեռքիդ ու փչում, մինչև այն զարկերակը լրիվ սեղմի։ Արյունն այլևս չի անցնում։ Բժիշկը ստետոսկոպով լսում է՝ լռություն։",
+    "screen_small": "Pickering et al., J Clin Hypertens, 2005",
+    "visual": "Inside the arm: red cells run in waves through the artery. The doctor pumps the bulb; the cuff swells, the artery under it is pressed flat, the cells stop."
+  },
+  {
+    "key": "release",
+    "text": "Հետո օդը կամաց բաց են թողնում։ Մի պահի սրտի հրումն ուժեղ է գտնվում թևկապից։ Զարկերակը մի ակնթարթ բացվում է, մի կում արյուն անցնում է, ու այն նորից փակվում է։ Այդ ցնցումը բժշկի ականջին հասնում է որպես թխկոց։ Եթե սլաքն այդ պահին 110-ի վրա է, վերին ճնշումդ 110 է։",
+    "screen_small": "Baranger et al., Science Advances, 2023",
+    "visual": "The needle creeps down; at 110 the first pulse opens the flat artery for a moment, the wall jerks, the tap runs to the stethoscope; a pin stays at 110."
+  },
+  {
+    "key": "between",
+    "text": "Դրանից հետո ամեն զարկի հետ նույնն է կրկնվում։ Սիրտը հրում է, զարկերակը բացվում է։ Սիրտը հանգստանում է, թևկապը նորից փակում է։ Թխկ, թխկ, թխկ։",
+    "visual": "Close on the squeezed place: it opens and shuts with every beat, each time a tap."
+  },
+  {
+    "key": "silence",
+    "text": "Իսկ 70-ի վրա թևկապն արդեն այնքան թույլ է, որ զարկերակը չի փակում նույնիսկ երկու զարկի արանքում։ Այն անընդհատ բաց է, արյունը հանգիստ հոսում է, ու թխկոցը կորչում է։ Դա ստորին ճնշումն է։",
+    "screen_small": "Pickering et al., J Clin Hypertens, 2005",
+    "visual": "The needle passes 70: the artery no longer shuts between beats, the taps stop; a second pin stays at 70."
+  },
+  {
+    "key": "numbers",
+    "text": "Ուրեմն վերին թիվը ճնշումն է, երբ սիրտը հրում է, ստորինը՝ երբ հանգստանում է։ Չափում են սնդիկի միլիմետրերով. 110-ը նշանակում է, որ այդ ճնշումը սնդիկի սյունը 11 սանտիմետր կբարձրացնի։ Իսկ ջուրը՝ մեկուկես մետր։",
+    "screen_small": "American Heart Association, 2023",
+    "visual": "The pressure in the artery as a wave between two lines, 70 and 110, with a beating heart; then a mercury column of 11 cm and a water column of 1.5 m next to a person, to scale."
+  },
+  {
+    "key": "surgeon",
+    "text": "Այս թխկոցը բժշկության մեջ բերել է մի ռուս վիրաբույժ, ավելի քան հարյուր տարի առաջ։ Մինչ այդ թևկապով միայն վերին թիվն էին գտնում։ Նրա զեկույցը մեկ էջից էլ կարճ էր։",
+    "screen_small": "Nikolai Korotkov, 1905",
+    "visual": "A bearded surgeon listens at a patient's arm; the lower number is a question mark until then; the report, a sheet that is not full."
+  },
+  {
+    "key": "doubt",
+    "text": "Բայց թե կոնկրետ ինչն է այդ ձայնը ծնում, մինչև հիմա վիճում են։ Շատերը կարծում էին, թե արյան հոսքն է աղմկում։ Վերջերս գերարագ ուլտրաձայնով նայեցին ու տեսան, որ ցնցվում է հենց զարկերակի պատը, ու ցնցումը մաշկին է հասնում հյուսվածքի միջով։ Բայց ուսումնասիրել են ընդամենը 15 առողջ մարդու։",
+    "screen_small": "Baranger et al., Science Advances, 2023",
+    "visual": "The open arm again: a question mark on the flow, then the ultrasound probe above and the shake that runs from the wall through the tissue to the skin; 15 people."
+  },
+  {
+    "key": "closing",
+    "text": "Հաջորդ անգամ նայիր սլաքին ու հիշիր. թխկաց՝ սիրտդ հաղթեց, լռեց՝ թևկապը հանձնվեց։",
+    "screen": "Թխկաց՝ սիրտդ հաղթեց,|լռեց՝ թևկապը հանձնվեց",
+    "visual": "The device of the first picture; the needle passes the two pins, a tap at one, silence at the other."
+  }
+]
