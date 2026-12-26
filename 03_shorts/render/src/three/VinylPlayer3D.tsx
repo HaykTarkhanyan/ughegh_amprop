@@ -55,7 +55,7 @@ const Leak: React.FC<{ t: number; at: V3; s?: number; k?: number; per?: number; 
 const NR = 0.92, S3 = 2.75, TOP = 0.27;
 const Room: React.FC<P & { loop?: boolean }> = ({ t, T, loop }) => {
   const n = needleAt(NR), sh = song(t * 9) + 0.5 * song(t * 17);
-  const cam = shotAt(t, [{ at: 0, c: [0.05, 0.85, 0], h: 4.7, yaw: 0.2, pitch: 0.34 }, { at: 0, dur: T.songs, c: [0.0, 0.8, 0], h: 4.0, yaw: 0.02, pitch: 0.36 }, { at: T.songs, dur: T.who + 0.2 - T.songs, c: [0.02, 0.82, 0], h: 3.65, yaw: 0.12, pitch: 0.38 }, { at: T.who + 0.2, dur: 1.5, c: [n[0] - 0.12, n[1] - 0.3, n[2]], h: 2.05, yaw: 0.3, pitch: 0.42 }]);
+  const cam = shotAt(t, [{ at: 0, c: [0.05, 0.9, 0], h: 4.95, yaw: 0.2, pitch: 0.34 }, { at: 0, dur: T.songs, c: [0.0, 0.88, 0], h: 4.35, yaw: 0.02, pitch: 0.36 }, { at: T.songs, dur: T.who + 0.2 - T.songs, c: [0.02, 0.86, 0], h: 3.85, yaw: 0.12, pitch: 0.38 }, { at: T.who + 0.2, dur: 1.5, c: [n[0] - 0.12, n[1] - 0.3, n[2]], h: 2.05, yaw: 0.3, pitch: 0.42 }]);
   const b = 0.05 * Math.sin(t * 3.6), k = ramp(t, T.ear - 0.2, 1.4), lst = lerp(0.35, 1, k);
   const pose: ToyPose = { hip: -0.46, lean: lerp(0.6, 0.92, k) + 0.3 * b, feet: [{ p: [-0.12, 0, -0.3] }, { p: [0.12, 0, -0.3] }], arms: [{ to: [-0.46, TOP + 0.045, 0.32], pole: [-1, 0.5, 0] }, { to: [0.46, TOP + 0.045, 0.2], pole: [1, 0.5, 0] }],
     head: { yaw: 0.0, pitch: lerp(-0.2, -0.55, k), roll: -1.12 * lst + b }, face: { eyes: t > T.songs - 0.3 && t < T.who ? 0.06 : 1, smile: 0.7, look: [0.1, -0.5], brow: t > T.who ? 1 : 0.7, worry: 0.6 } };
