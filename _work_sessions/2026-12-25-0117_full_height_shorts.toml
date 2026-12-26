@@ -8,17 +8,18 @@ done = [
   "Three rounds of looks (14 pictures each) over all 38 3D Shorts without a full render plus the road to Amberd: out/full/<short>/sheet.jpg.",
   "Hangover v4 draft (full height) checked and opened for Aik: out/drafts/hangover/review_hangover_v4.html.",
   "Disk: 195 superseded draft versions deleted (Aik's yes, Q13), 50 copies, own test pictures; the bundler's cache in node_modules/.cache (3.8 GB) cleared and switched off in stills3.mjs, cover_raw.sh and cloud/finals.py.",
+  "Cloud box nbox-12250413 (c2d-highcpu-16): 66 pieces, none failed, 04:18 to 09:46 on 25 December, about 1 frame a second (41 to 87 min a film); it deleted itself at 10:11.",
   "cloud/finals.py: full-size renders in pieces on the cloud box, --send (PC can be off) and --collect.",
 ]
 pending = [
-  "On the box nbox-12250413 (c2d-highcpu-16, max. 6 h from 04:13): Qwerty, Waiting, Earworm, SpotifyShuffle, SoundDirection, pieces of 300 frames, about 1 frame a second in all.",
+  "Qwerty, Waiting, Earworm, SpotifyShuffle, SoundDirection: all 66 pieces are on this PC in out/final/parts/ (local only, not in git), the sound of the first four too. Missing: the sound of SoundDirection, joining, the check of each film. Stopped on 25 December at 10:43 (Aik: not on the PC now); Q16: on the cloud, or here when the PC is free?",
   "Aik: Hangover v4 (H1-H5); Q14: may each previous draft be deleted once its full-height version is checked?",
-  "draft_parts.sh and final_local.sh still use the bundler's cache: add --bundle-cache=false.",
-  "Drafts in full height of the remaining 3D Shorts (22 min each on the laptop); final of the road to Amberd in full height.",
+  "Drafts in full height of the remaining 3D Shorts (22 min each on the laptop); final of the road to Amberd in full height (out/final/AmberdRoad_final.mp4 is still the old format).",
+  "Q17 (26 December): a first LinkedIn post from Aik's own profile, by hand (Two cubes and how the videos are made), from about 11 January.",
 ]
 next = [
-  "python -u cloud/finals.py --collect qwerty:Qwerty3D:Qwerty waiting:Waiting3D:Waiting earworm:Earworm3D:Earworm spotify_shuffle:SpotifyShuffle3D:SpotifyShuffle sound_direction:SoundDirection3D:SoundDirection   (brings the pieces, makes the sound here, joins; sends missing pieces only if a box is up)",
-  "Then python cloud/nbox.py down (a stopped machine keeps its disk), check every final over its full length, report the cost.",
+  "python -u cloud/finals.py --collect qwerty:Qwerty3D:Qwerty waiting:Waiting3D:Waiting earworm:Earworm3D:Earworm spotify_shuffle:SpotifyShuffle3D:SpotifyShuffle sound_direction:SoundDirection3D:SoundDirection   (the pieces are here already: makes the missing sound and joins, 15-20 min on this PC)",
+  "Check every final over its full length and make its review page (questions per Short: section Questions for Aik in its PLAN.md).",
 ]
 files = ["03_shorts/render/cloud/finals.py", "03_shorts/render/look_full.sh", "03_shorts/render/src/three/StudioShort.tsx"]
 notes = "None of the five scripts on the cloud is approved by Aik yet; they were chosen because they have the fewest open questions. Nothing is published."
