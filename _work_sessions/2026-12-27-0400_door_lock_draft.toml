@@ -1,0 +1,19 @@
+title = "Door lock: a new 3D Short, script, facts and a silent draft"
+date = "2026-12-27"
+time = "04:00"
+session_id = "duet-door-lock"
+areas = ["03_shorts/door_lock", "03_shorts/render"]
+done = [
+  "Facts checked and script written (11 beats, about 2:14): how a key opens a pin tumbler lock. It explains the key and the pins, nothing on opening a lock without a key.",
+  "DoorLock3D: 20 shots. Pins, springs, core and key come from one state (parts/lock.tsx), so the pins ride on the teeth and the core turns only when all five gaps are on its edge.",
+  "parts/endroom.tsx moves the brain of the end card to the left, so it no longer covers the first letter of the subscribe button. Only this Short uses it so far.",
+  "Silent draft watched as a sheet of stills, one every 0.8 s; hook, labels and colours fixed.",
+]
+pending = [
+  "Aik: DL1 the word for the core, DL2 keep or cut the upside-down lock, DL3 who records the voice (PLAN.md).",
+  "Not done: voice, Armenian lint and native read, cover, plan board and episodes entries.",
+  "Pull requests #9, #10 and #11 touch studio_index.tsx and PARTS.md at the same place: keep every line when merging.",
+]
+next = ["After Aik's answers: change the text, lint, record the voice, then the cover and the full-size film."]
+files = ["03_shorts/door_lock/beats.hy.json", "03_shorts/door_lock/FACTS.md", "03_shorts/door_lock/PLAN.md", "03_shorts/render/src/three/DoorLock3D.tsx", "03_shorts/render/src/three/parts/lock.tsx", "03_shorts/render/src/three/parts/endroom.tsx"]
+notes = "Made on a cloud machine without a GPU (--gl swangle). The draft uses look 1 (without the soft creases) at 0.6 of the size, to save render time. Shared files touched: src/studio_index.tsx, PARTS.md."

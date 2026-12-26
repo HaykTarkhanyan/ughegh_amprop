@@ -1,0 +1,65 @@
+[
+  {
+    "key": "hook",
+    "text": "Քո բանալին ու հարևանիդ բանալին գրեթե նույնն են։ Բայց հարևանը քո դուռը չի բացի։ Երկու ատամ է տարբեր, ու վերջ։ Կողպեքը որտեղի՞ց գիտի, որ բանալին քոնն է։",
+    "screen": "Կողպեքը որտեղի՞ց գիտի,|որ բանալին քոնն է",
+    "visual": "Two big keys in front of a door lock: yellow (yours) and lilac (the neighbour's). The lilac one goes in, jerks and does not turn."
+  },
+  {
+    "key": "inside",
+    "text": "Արի բացենք ու ներսը նայենք։ Բանալին մտնում է մի կլոր մասի մեջ, որը պտտվում է։ Սա միջուկն է։ Հետևից լեզվակ ունի։ Միջուկը պտտվում է, լեզվակը հրում է սողնակը, ու դուռը բացվում է։",
+    "screen_small": "HowStuffWorks, How Lock Picking Works",
+    "visual": "The lock case without its cover, seen from the front: the key turns the core, the cam behind it sweeps round and pushes the bolt back into the door."
+  },
+  {
+    "key": "blocked",
+    "text": "Բայց առանց բանալու միջուկը տեղից չի շարժվի։ Վերևից 5 ձողիկ է մտնում մեջը, ու ամեն մեկին զսպանակ է հրում։ Ձողիկի մի մասը միջուկի մեջ է, մյուսը՝ դրսում։ Դրա համար էլ միջուկը չի պտտվում։",
+    "screen_small": "L. Yale Jr., US Patent 31,278, 1861",
+    "visual": "The lock cut along its length: springs push five pins down into the core one after another. The core tries to turn and jerks. Then the same cut across: one pin stands half in, half out."
+  },
+  {
+    "key": "split",
+    "text": "Ամբողջ հնարքն այն է, որ ամեն ձողիկ երկու կտոր է՝ ներքևինն ու վերևինը։ Եթե դրանց արանքը կանգնի ուղիղ միջուկի եզրին, վերևի կտորը կմնա դրսում, ներքևինը՝ ներսում, ու պտտվելուն ոչինչ չի խանգարի։",
+    "screen_small": "MIT Guide to Lock Picking, 1991",
+    "visual": "Close on one pin across the core: pink lower piece, blue upper piece. It is lifted until the gap meets the edge; the edge turns green and the core turns under the blue piece."
+  },
+  {
+    "key": "lengths",
+    "text": "Բայց ներքևի կտորները տարբեր երկարության են։ Երկարը պետք է քիչ բարձրացնել, կարճը՝ շատ։ Ու բոլոր 5-ը՝ միաժամանակ։ Հենց դա է անում բանալին։",
+    "visual": "The five pink pieces side by side: short, long, middle. Arrows of different length show how far each must go to the green line."
+  },
+  {
+    "key": "right",
+    "text": "Մտցնում ես, ու ձողիկները ցատկոտում են ատամների վրայով։ Բանալին հասնում է վերջին։ Երկար ձողիկի տակ խոր փոս է, կարճի տակ՝ բարձր ատամ։ Ու 5 արանքն էլ շարվում է մի գծի վրա։ Հիմա միջուկն ազատ է։ Պտտում ես, ու դուռը բաց է։",
+    "visual": "The yellow key slides in, the pins hop over its teeth. At the end all five gaps stand on one line; the line turns green; the core turns and carries the pink pieces round."
+  },
+  {
+    "key": "wrong",
+    "text": "Իսկ հարևանի բանալի՞ն։ Այն էլ է մինչև վերջ մտնում, այն էլ է ձողիկները բարձրացնում։ Բայց մեկը շատ է բարձրանում, մյուսը՝ քիչ։ Բավական է, որ 5-ից մեկը սխալ կանգնի, ու միջուկը չի պտտվի։",
+    "screen_small": "MIT Guide to Lock Picking, 1991",
+    "visual": "The lilac key in the same lock: three gaps on the line, one pink piece sticks out above it, one blue piece hangs into the core. The core jerks and stops."
+  },
+  {
+    "key": "count",
+    "text": "Ատամը սովորաբար 10 տարբեր խորություն կարող է ունենալ։ Մեկից մյուսը կես միլիմետր էլ չկա։ 5 ատամ, ամեն մեկը 10 ձևով. ստացվում է 100000 տարբեր բանալի։ Իրականում մի քիչ պակաս է, որովհետև ամեն համադրություն չէ, որ հարմար է։",
+    "screen_small": "Locksmith Ledger, Masterkeying by the Numbers",
+    "visual": "One tooth steps through 10 depths beside a ruler. Then the count: 10 × 10 × 10 × 10 × 10 = 100000, with a field of small keys that grows."
+  },
+  {
+    "key": "stuck",
+    "text": "Հիմա մի բան փորձիր քո դռան վրա։ Բանալին մի քիչ պտտիր ու քաշիր։ Դուրս չի գա։ Որ դուրս գա, ձողիկները պետք է նորից ցատկեն ատամների վրայով։ Բայց միջուկը պտտվել է, ու նրանց առաջ հիմա պատ է։ Հետ պտտիր, ու բանալին կազատվի։",
+    "screen_small": "L. Yale Jr., US Patent 48,475, 1865",
+    "visual": "The core stands turned; a hand pulls the key, it does not come. Across: the pink piece meets the solid wall instead of its shaft. Turned back, the pieces hop again and the key comes out."
+  },
+  {
+    "key": "flip",
+    "text": "Գուցե քո դռան մեջ ձողիկները ներքևից են. եվրոպական կողպեքները հաճախ գլխիվայր են դնում։ Հնարքը նույնն է, ու այն ավելի քան 160 տարեկան է։ Ոչ մարտկոց է պետք, ոչ ծրագիր։",
+    "visual": "The whole cut lock turns upside down with the key in it; everything still lines up. A tag: 1861."
+  },
+  {
+    "key": "closing",
+    "text": "Կողպեքը քեզ չի ճանաչում։ Պարզապես 5 արանք կանգնում են մի գծի վրա, ու դուռը բացվում է։",
+    "screen": "5 արանք,|մի գիծ",
+    "visual": "The key goes in once more, the five gaps line up, the line lights up, the door opens."
+  }
+]
