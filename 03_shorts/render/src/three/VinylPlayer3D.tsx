@@ -53,12 +53,12 @@ const Leak: React.FC<{ t: number; at: V3; s?: number; k?: number; per?: number; 
 
 // ---------------------------------------------------------------- the player, an ear at the needle
 const NR = 0.92, S3 = 2.75, TOP = 0.27;
-const Room: React.FC<P & { near?: boolean }> = ({ t, T }) => {
+const Room: React.FC<P & { loop?: boolean }> = ({ t, T, loop }) => {
   const n = needleAt(NR), sh = song(t * 9) + 0.5 * song(t * 17);
   const cam = shotAt(t, [{ at: 0, c: [0.05, 0.85, 0], h: 4.7, yaw: 0.2, pitch: 0.34 }, { at: 0, dur: T.songs, c: [0.0, 0.8, 0], h: 4.0, yaw: 0.02, pitch: 0.36 }, { at: T.songs, dur: T.who + 0.2 - T.songs, c: [0.02, 0.82, 0], h: 3.65, yaw: 0.12, pitch: 0.38 }, { at: T.who + 0.2, dur: 1.5, c: [n[0] - 0.12, n[1] - 0.3, n[2]], h: 2.05, yaw: 0.3, pitch: 0.42 }]);
   const b = 0.05 * Math.sin(t * 3.6), k = ramp(t, T.ear - 0.2, 1.4), lst = lerp(0.35, 1, k);
   const pose: ToyPose = { hip: -0.46, lean: lerp(0.6, 0.92, k) + 0.3 * b, feet: [{ p: [-0.12, 0, -0.3] }, { p: [0.12, 0, -0.3] }], arms: [{ to: [-0.46, TOP + 0.045, 0.32], pole: [-1, 0.5, 0] }, { to: [0.46, TOP + 0.045, 0.2], pole: [1, 0.5, 0] }],
-    head: { yaw: 0.0, pitch: lerp(-0.2, -0.55, k), roll: -1.12 * lst + b }, face: { eyes: t > T.songs - 0.3 && t < T.who ? 0.06 : 1, smile: 0.7, look: [0.1, -0.5], brow: t > T.who ? 0.9 : 0.2 } };
+    head: { yaw: 0.0, pitch: lerp(-0.2, -0.55, k), roll: -1.12 * lst + b }, face: { eyes: t > T.songs - 0.3 && t < T.who ? 0.06 : 1, smile: 0.7, look: [0.1, -0.5], brow: t > T.who ? 1 : 0.7, worry: 0.6 } };
   return (
     <>
       <Studio view={cam} at={[0, 0.6, 0]} floorY={-TOP * S3} area={4.4} light={2.6}>
@@ -69,7 +69,7 @@ const Room: React.FC<P & { near?: boolean }> = ({ t, T }) => {
         </group>
         <Leak t={t} at={[n[0], n[1] + 0.1, n[2] + 0.12]} s={0.42} far={0.62} />
       </Studio>
-      <Tag p={[1.42, 0.5, 1.3]} view={cam} dx={-40} dy={88} on={1 - ramp(t, T.who, 0.3)} bg="#FFFFFF" size={46}>ձայնը՝ 0</Tag>
+      <Tag p={[1.42, 0.5, 1.3]} view={cam} dx={-40} dy={88} on={loop ? 0 : 1 - ramp(t, T.who, 0.3)} bg="#FFFFFF" size={46}>ձայնը՝ 0</Tag>
     </>
   );
 };
@@ -341,7 +341,7 @@ const Dust: React.FC<P> = ({ t, T }) => {
 
 const Close: React.FC<P> = ({ t, T }) => {
   const s = t * V, q = rest(G, -s), g = ramp(t, T.sings - 0.1, 0.5);
-  const cam = shotAt(t, [{ at: 0, c: [0, 0.55, -0.2], h: 4.6, yaw: -0.3, pitch: 0.4 }, { at: T.clo.start, dur: 6, c: [0, 0.8, -0.2], h: 5.0, yaw: 0.16, pitch: 0.3 }]);
+  const cam = shotAt(t, [{ at: 0, c: [0, 0.8, -0.2], h: 5.3, yaw: -0.3, pitch: 0.4 }, { at: T.clo.start, dur: 6, c: [0, 0.85, -0.2], h: 5.3, yaw: 0.16, pitch: 0.3 }]);
   return (
     <Studio view={cam} {...lit} at={[0, 0.2, -0.4]}>
       <Groove g={G} s={s} W={1.9} z1={1.2} H={0.85} glow={0.9 * g} />
@@ -354,13 +354,13 @@ const Close: React.FC<P> = ({ t, T }) => {
 const HOOK = "Ձայնն անջատած է,|բայց երգը հնչում է", LAST = "Երգում է ակոսը,|ասեղը քայլում է վրայով";
 const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const t = useT(), T = times(S), end = T.end;
-  const plan: [number, React.FC<P>][] = [[-1, Room], [T.gro.start - 0.05, OneLine], [T.hair - 0.12, Hair], [T.un - 0.1, Avenue], [T.wav.start - 0.05, Canyon], [T.cut - 0.12, Cutter], [T.low - 0.12, LowHigh], [T.nee.start - 0.05, Ride], [T.hor.start - 0.05, Horn], [T.mag.start - 0.05, Magnet],
+  const plan: [number, React.FC<P & { loop?: boolean }>][] = [[-1, Room], [T.gro.start - 0.05, OneLine], [T.hair - 0.12, Hair], [T.un - 0.1, Avenue], [T.wav.start - 0.05, Canyon], [T.cut - 0.12, Cutter], [T.low - 0.12, LowHigh], [T.nee.start - 0.05, Ride], [T.hor.start - 0.05, Horn], [T.mag.start - 0.05, Magnet],
     [T.spk.start - 0.05, Amp], [T.send - 0.1, Speaker], [T.you - 0.1, Listener], [T.ste.start - 0.05, Stereo], [T.dus.start - 0.05, Dust], [T.clo.start - 0.05, Close], [end + 0.25, Room]];
   const dip = Math.max(...plan.slice(1).map(([c]) => 1 - Math.min(1, Math.abs(t - c) / 0.14)));
   const shot = plan.filter(([c]) => t >= c).length - 1, Sh = plan[shot][1];
   return (
     <>
-      <Sh key={shot} t={shot === plan.length - 1 ? Math.min(0.3, t - end - 0.25) : t} T={T} />
+      <Sh key={shot} t={shot === plan.length - 1 ? Math.min(0.3, t - end - 0.25) : t} T={T} loop={shot === plan.length - 1} />
       <div style={{ position: "absolute", inset: 0, background: "#EEF0FA", opacity: clamp01(dip) }} />
       {t < T.who + 0.5 ? <Title text={HOOK} on={1 - ramp(t, T.who + 0.1, 0.35)} /> : null}
       {t > T.sings - 0.4 && t < end + 0.3 ? <Title text={LAST} on={ramp(t, T.sings - 0.2, 0.4) * (1 - ramp(t, end, 0.25))} size={66} /> : null}
