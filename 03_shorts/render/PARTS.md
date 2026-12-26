@@ -25,6 +25,7 @@ hidden under the skin) and nerves.
 | `folk.tsx` | `Folk`: 20 to 500 simple people in a few draws; `Copies`: one shape many times with its own colour | wrinkled_fingers |
 | `baby.tsx` | `Baby`, `Cot` | train_eyes |
 | `air.tsx` | `Air` (ribbons of moving air), `Soft` + `vapour` (steam, mist, glow of heat), `Streaks` | hand_dryer |
+| `pressure.tsx` | `Dial`, `Bulb`, `Hose`, `Stethoscope`: the old blood pressure set; `Arm` with a cuff, closed or cut open; `ArteryIn` squeezed by it, all from one `course` of two pressures; `Shake` | blood_pressure |
 | `sound.tsx` | `Arcs`, `Train`, `Dash`: sound one can see, travelling along a path | snow_quiet |
 | `light.tsx` | `Cone`: a lamp with its beam, for light and dark stages | stain_spotlight |
 | `winter.tsx` | `Street` (pink tuff houses, bare or snowed over, thawed, frozen, day, night), `Ararat`, `Sky`, `Flakes`, `Car`, `Dog`, `Hat`, `Scarf` | snow_quiet |
