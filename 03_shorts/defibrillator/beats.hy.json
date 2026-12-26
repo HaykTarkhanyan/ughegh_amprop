@@ -1,0 +1,56 @@
+[
+  {
+    "key": "hook",
+    "text": "Ուղիղ գիծ, հոսանք, ու սիրտը նորից խփում է։ Ֆիլմերում այդպես է, իրականում՝ ոչ։ Դեֆիբրիլյատորը կանգնած սիրտը չի միացնում։ Այն սիրտը մի պահ լռեցնում է։ Բայց ինչո՞ւ լռեցնել սիրտը, որ պիտի խփի։",
+    "screen": "Ուղիղ գծին|հոսանք չեն տալիս",
+    "visual": "A heart with a face before a monitor, two paddles. A flat line, a shock, the heart beats: a film (clapperboard). Then the real thing: the shock does nothing to a flat line; a trembling heart goes silent after it."
+  },
+  {
+    "key": "boat",
+    "text": "Պատկերացրու, որ սիրտը նավակ է, իսկ բջիջները՝ թիավարողներ։ Մեկը ռիթմ է տալիս, մյուսները միասին քաշում են, ու նավակն առաջ է գնում։ Սրտում ռիթմը տալիս է մի փոքրիկ հանգույց, բջիջները միասին սեղմվում են, ու արյունը գնում է ամբողջ մարմնով։",
+    "screen_small": "MSD Manual, Overview of Arrhythmias",
+    "visual": "A rowing boat: one person beats time, the rowers pull together, the boat runs. Then the heart made of cells: a golden node at the top, a wave of light runs from it, blood leaves with every beat."
+  },
+  {
+    "key": "chaos",
+    "text": "Բայց երբեմն այդ ռիթմը խառնվում է։ Ամեն մեկն իր համար է թիավարում, թիակները խփվում են իրար, ու նավակը տեղից չի շարժվում։ Սիրտն էլ է այդպես դողում, բայց արյուն չի մղում։ Մարդը մի քանի վայրկյանում կորցնում է գիտակցությունը։ Էկրանին այդ պահին ուղիղ գիծ չկա. այնտեղ խառը ալիքներ են։",
+    "screen_small": "MSD Manual, Ventricular Fibrillation",
+    "visual": "The rowers lose the beat, oars knock, the boat stays and rocks. The heart of cells flickers at random, the blood stands; a person sinks to the ground; the monitor shows a wild line, not a flat one."
+  },
+  {
+    "key": "shock",
+    "text": "Հենց այս քաոսի համար է դեֆիբրիլյատորը։ Հոսանքն անցնում է սրտի միջով, ու բոլոր բջիջները միանգամից լռում են։ Ոնց որ մեկը նավակի վրա գոռա՝ «Կանգնե՛ք»։ Այդ լռության մեջ հանգույցը նորից ռիթմ է տալիս, մյուսները միանում են նրան, ու սիրտն ինքն է սկսում խփել։ Միշտ չի ստացվում, բայց հենց սա է նրա գործը։",
+    "screen_small": "MSD Manual, DC Cardioversion-Defibrillation",
+    "visual": "Paddles on both sides, a current through the heart: all cells go dark at once. A megaphone shouts at the boat, all oars stop. In the silence the node lights up alone, the wave follows; the boat runs again."
+  },
+  {
+    "key": "flat",
+    "text": "Իսկ ուղիղ գծի ժամանակ նավակում ոչ ոք չի թիավարում։ Գոռաս «Կանգնե՛ք», ի՞նչ կփոխվի. նրանք արդեն կանգնած են։ Դրա համար ուղիղ գծին հոսանք չեն տալիս։ Բայց հանձնվել էլ չեն հանձնվում. սեղմում են կրծքավանդակը, ադրենալին են ներարկում ու պատճառն են փնտրում։",
+    "screen_small": "Resuscitation Council UK, 2025",
+    "visual": "The same boat, everybody slumped, the megaphone shouts and nothing changes. The monitor with its flat line, the paddles are put away. Then the work that does help: hands press the chest, a syringe, a magnifying glass."
+  },
+  {
+    "key": "survey",
+    "text": "Ամերիկայում 170 ուսանողի ցույց են տվել սրտի երեք ռիթմ ու հարցրել, թե որի դեպքում է հոսանք պետք։ Կեսից ավելին ընտրել է հենց ուղիղ գիծը։ Ու ինչքան շատ էին բժշկական սերիալ նայում, այնքան հաճախ էին այդպես պատասխանում։",
+    "screen_small": "Alismail et al., Adv Med Educ Pract, 2018",
+    "visual": "Three cards with three rhythms over a crowd of 170; more than half jump at the flat line; a TV set with the film scene of the hook."
+  },
+  {
+    "key": "street",
+    "text": "Լավն այն է, որ դու ռիթմերը ճանաչելու կարիք չունես։ Փողոցի դեֆիբրիլյատորը բոլորի համար է, Երևանի կենտրոնում էլ կան։ Միացնում ես, ու այն ձայնով ասում է, թե ինչ անես։ Սրտի ռիթմն ինքն է կարդում, ու եթե հոսանք պետք չէ, ուղղակի չի տալիս։",
+    "screen_small": "Resuscitation Council UK, 2025-2026",
+    "visual": "A wall of pink tuff with a green cabinet; the device opens, speaks (arcs of sound), reads the line; at a flat line its shock lamp stays off, at a wild line it lights."
+  },
+  {
+    "key": "help",
+    "text": "Եթե մարդն ընկել է, չի արձագանքում ու նորմալ չի շնչում, զանգիր 103։ Սեղմիր կրծքավանդակի մեջտեղը՝ ուժեղ ու արագ, վայրկյանում մոտ 2 անգամ։ Մեկին ուղարկիր դեֆիբրիլյատորի հետևից, բայց մի՛ սպասիր դրան։ Ամեն րոպեն թանկ է։",
+    "screen_small": "Resuscitation Council UK, 2025",
+    "visual": "A street: a person on the ground, somebody kneels and calls 103, presses the chest at 110 a minute; another one runs with the device; a clock."
+  },
+  {
+    "key": "closing",
+    "text": "Դեֆիբրիլյատորը սիրտը չի միացնում։ Այն լռեցնում է քաոսը, որ սիրտն ինքը սկսի։",
+    "screen": "Լռեցնում է քաոսը,|որ սիրտն ինքը սկսի",
+    "visual": "The heart of the first picture: a wild line, the shock, a moment of silence, and it beats by itself; the first picture returns for the loop."
+  }
+]
