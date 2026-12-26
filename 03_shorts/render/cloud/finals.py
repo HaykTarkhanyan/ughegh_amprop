@@ -90,7 +90,7 @@ def join(name: str, d: Path, parts: list[Path], n: int) -> None:
     out = HERE / f"out/final/{name}_final.mp4"
     tmp = d / "joined.mp4"
     sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(d / "parts.txt"), "-i", str(d / "sound.wav"), "-map", "0:v", "-map", "1:a", "-vf",
-        "scale=in_range=full:out_range=limited:out_color_matrix=bt709,format=yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+        "scale=in_range=limited:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
         "-c:v", "libx264", "-crf", "15", "-preset", "fast", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", str(tmp)])
     if frames_of(tmp) != n:
         raise RuntimeError(f"{name}: {frames_of(tmp)} of {n} frames after joining")

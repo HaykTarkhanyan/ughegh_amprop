@@ -552,7 +552,7 @@ const TreeNight: React.FC<ShotP> = ({ t, T }) => {
       <Studio view={cam} at={[0, 2.3, 0]} area={3.6} floor={false} bg="#4A5DA8" light={2.1} ambient={0.95} keyColor="#EAF0FF" keyDir={[2.6, 5.5, 5]}>
         <Swarm shadow={false} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 1 })} pts={STARS.map((s) => ({ p: [(s.x - 0.5) * 11, 0.6 + s.y * 7, -5.5] as V3, r: 0.022 * s.r + 0.006 }))} />
         <Moon at={[1.15, 3.35, -5]} r={0.62} />
-        <RBox at={[0, -0.35, -1]} size={[16, 0.4, 8]} r={0.05} mat={clay("#3E6B58", { rough: 0.95 })} />
+        <RBox at={[0, -0.35, 4.5]} size={[16, 0.4, 19]} r={0.05} mat={clay("#3E6B58", { rough: 0.95 })} />
         <Built g={treeGeo()} />
         <Tube name="hj-trunk" pts={[[-1.55, -0.3, -0.25], [-1.35, 1.0, -0.25], [-1.2, 2.3, -0.25], [-0.95, 3.7, -0.4], [-0.6, 5.4, -0.75]]} r={0.33} mat={clay("#7A5B49", { rough: 0.95 })} />
         <Tube name="hj-branch" pts={[[-1.3, 2.05, -0.2], [-0.8, 2.34, -0.05], [-0.1, 2.4, 0], [0.7, 2.44, 0], [1.6, 2.68, -0.1]]} r={0.145} mat={clay("#86664F", { rough: 0.95 })} />
@@ -806,7 +806,9 @@ const Dreams: React.FC<ShotP> = ({ t, T }) => {
   const m = clay("#58B7A8", { rough: 0.4, coat: 0.4 });
   return (
     <Studio view={cam} at={[0, 1, 0]} area={2.4} floor={false} bg="#B79AE0" light={2.4}>
-      <RBox at={[0, 2, -3]} size={[16, 9, 0.1]} r={0.02} mat={clay("#B79AE0", { rough: 1 })} shadow={false} />
+      <RBox at={[0, 0, -3]} size={[16, 14, 0.1]} r={0.02} mat={clay("#B79AE0", { rough: 1 })} shadow={false} />
+      {/* full height: a sea of clouds down to the bottom edge */}
+      {Array.from({ length: 63 }, (_, i) => { const r = Math.floor(i / 9), c = i % 9; return <Ball key={`sea${i}`} at={[(c - 4) * 0.44 + (r % 2) * 0.22, -0.06 - r * 0.32 + 0.03 * Math.sin(t * 1.3 + i), 0.1 + r * 0.24]} r={[0.42, 0.27, 0.36]} mat={clay(i % 3 ? "#FFE9F3" : "#F6DDEE", { rough: 0.95 })} />; })}
       {[[-0.95, 0.42, 0.1, 0.34], [-0.45, 0.32, 0.0, 0.36], [0.1, 0.34, 0.05, 0.38], [0.65, 0.32, 0.0, 0.36], [1.1, 0.42, 0.0, 0.32], [-1.4, 0.4, -0.1, 0.36], [1.5, 0.38, -0.1, 0.4]].map(([x, y, z, r], i) => <Ball key={i} at={[x, y - 0.12, z]} r={[r, r * 0.62, r * 0.9]} mat={clay("#FFE9F3", { rough: 0.95 })} />)}
       <group position={[0.02, 0.58 + bob * 0.4, 0.12]} rotation={[0, 0, 0.06 * Math.sin(t * 2.4)]}>
         {wheel(-0.36)}{wheel(0.36)}<Seg a={[-0.36, 0.24, 0]} b={[-0.12, 0.52, 0]} r={0.016} mat={m} /><Seg a={[-0.12, 0.52, 0]} b={[0.24, 0.52, 0]} r={0.016} mat={m} /><Seg a={[0.36, 0.24, 0]} b={[0.22, 0.64, 0]} r={0.016} mat={m} /><Seg a={[-0.02, 0.24, 0]} b={[-0.14, 0.58, 0]} r={0.016} mat={m} /><Seg a={[-0.02, 0.24, 0]} b={[0.24, 0.5, 0]} r={0.016} mat={m} /><Seg a={[-0.36, 0.24, 0]} b={[-0.02, 0.24, 0]} r={0.013} mat={m} /><Seg a={[0.22, 0.64, -0.12]} b={[0.22, 0.64, 0.12]} r={0.014} mat={clay("#3B3642")} /><Ball at={[-0.14, 0.6, 0]} r={[0.08, 0.025, 0.05]} mat={clay("#3B3642")} />

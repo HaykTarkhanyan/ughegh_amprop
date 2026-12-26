@@ -14,13 +14,21 @@ case $S in gs://*) gcloud storage cp "$S" p/sound.wav --quiet;; *) fetch "$S" so
 i=0; : > p/parts.txt
 for j in "$@"; do f=part_$(printf %03d $i).mp4; fetch "$j" $f p/$f; echo "file '$f'" >> p/parts.txt; i=$((i+1)); done
 echo "$i pieces and the sound are here"
-ffmpeg -v error -y -f concat -safe 0 -i p/parts.txt -i p/sound.wav -map 0:v -map 1:a -vf "scale=in_range=full:out_range=limited:out_color_matrix=bt709,format=yuv420p" -color_range tv -colorspace bt709 \
+# Remotion on this box writes BT.601 in limited range (tv); on the laptop it is full range. Taking one for the other washed out the colours of five films (2026-12-26), so an unexpected piece stops here.
+r=$(ffprobe -v error -select_streams v -show_entries stream=color_range -of csv=p=0 p/part_000.mp4); [ "${r%%,*}" = "tv" ] || { echo "the pieces have colour range '$r', not tv"; exit 1; }
+ffmpeg -v error -y -f concat -safe 0 -i p/parts.txt -i p/sound.wav -map 0:v -map 1:a -vf "scale=in_range=limited:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p" -color_range tv -colorspace bt709 \
   -color_primaries bt709 -color_trc bt709 -c:v libx264 -crf 15 -preset fast -c:a aac -b:a 320k -movflags +faststart res/final.mp4
 n=$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets -of csv=p=0 res/final.mp4); n=${n%%,*}
 ffprobe -v error -select_streams v -show_entries stream=width,height,color_range,r_frame_rate:format=duration,size -of default=nw=1 res/final.mp4 > res/report.txt
 echo "frames $n of $N" | tee -a res/report.txt; [ "$n" = "$N" ]
+# the same moments decoded from the pieces and from the final must look the same (mean difference of 255 steps; under 2 is the encoder)
+for k in 000 $(printf %03d $((i/2))); do
+  ffmpeg -v error -y -ss 2 -i p/part_$k.mp4 -frames:v 1 -vf "scale=270:480:in_range=limited:out_range=full:in_color_matrix=bt601,format=rgb24" -f rawvideo p/a.rgb
+  ffmpeg -v error -y -ss $((10#$k * 10 + 2)) -i res/final.mp4 -frames:v 1 -vf "scale=270:480:in_range=limited:out_range=full:in_color_matrix=bt709,format=rgb24" -f rawvideo p/b.rgb
+  python3 -c "a=open('p/a.rgb','rb').read();b=open('p/b.rgb','rb').read();d=sum(abs(x-y) for x,y in zip(a,b))/len(a);print(f'colour difference {d:.2f}');raise SystemExit(d>2.5 or len(a)!=len(b))" | tee -a res/report.txt
+done
 ffmpeg -hide_banner -nostats -i res/final.mp4 -af ebur128=peak=true -vn -f null - 2>&1 | grep -A20 Summary | grep -E "I:|Peak:" >> res/report.txt
 ffmpeg -hide_banner -nostats -i res/final.mp4 -vf "scale=180:-2,blackdetect=d=0.05:pix_th=0.05,freezedetect=n=0.0005:d=4" -an -f null - 2>&1 | grep -E "black_start|freeze_(start|duration)" >> res/report.txt || true
 ffmpeg -v error -y -i res/final.mp4 -vf "scale=720:-2:flags=lanczos" -c:v libx264 -crf 22 -preset fast -c:a copy -movflags +faststart res/review.mp4
-ffmpeg -v error -y -i res/final.mp4 -vf "fps=1/3.6,scale=190:-2,tile=12x4:padding=4" -frames:v 1 -q:v 3 res/sheet.jpg
+ffmpeg -v error -y -i res/final.mp4 -vf "fps=1/3.6,scale=190:-2:in_range=limited:out_range=full,tile=12x4:padding=4" -frames:v 1 -q:v 3 res/sheet.jpg
 cat res/report.txt
