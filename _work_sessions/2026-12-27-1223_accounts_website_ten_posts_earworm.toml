@@ -1,0 +1,29 @@
+title = "New accounts, Amberd on five platforms, ten posts prepared, the website, seven merged pull requests, earworm v5 with a white shirt"
+date = "2026-12-27"
+time = "12:23"
+session_id = "e660542a-ae4e-4c31-8743-ab8725e12c2a"
+areas = ["03_shorts/amberd_road", "03_shorts/earworm", "03_shorts/covers", "03_shorts/year_theme", "03_shorts/render", "03_shorts/tools", "website", "docs"]
+done = [
+  "New Gmail, Instagram account and LinkedIn Page made by Aik; mail forwarding set up and proven with a real mail.",
+  "amberd_road is on YouTube, TikTok, Facebook, Instagram and LinkedIn.",
+  "Titles, captions, covers and publish.json for ten finished Shorts (proposals); review page in render/out/drafts/_ten_2026-12-27/ on the laptop.",
+  "Website live on GitHub Pages (DECISIONS #89), with Codex's UX review worked in.",
+  "Pull requests 9 to 15 merged; the six new drafts are in the episode list and on the website's to-do lists.",
+  "year_theme: script, facts, plan and a 10 s moving test in the red thread style, which Aik picked.",
+  "earworm: new beat about singing to the end (partly true: people report that it helps, the unfinished-song explanation did not hold up), white shirt with the large logo on trial (DECISIONS #90), draft v5 with sound sent to Aik (134 s, -14.1 LUFS).",
+  "YouTube covers: amberd_road had only the wide one, noticed by Aik. Fixed; publish.py waits for the processing and checks the upright version, `publish.py check` goes through all Shorts.",
+]
+pending = [
+  "SH4: does the white shirt stay, and do the nine other finished films get it?",
+  "Aik's word on earworm v5, then the final in the cloud (Aik runs `gcloud auth login` first).",
+  "Aik's comments on the ten prepared posts; nothing of them is scheduled yet.",
+  "year_theme YT1 to YT4 (PLAN.md), then the voice and the whole film.",
+  "Six new drafts: voice, open word choices, a doctor for the defibrillator script.",
+]
+next = [
+  "earworm: final, cover from the new film (the current one shows the old shirt if the hero is on it), publish.json, website; first planned date Wed 30 Dec 19:00.",
+  "After every YouTube upload: `python tools/publish.py check`.",
+]
+files = ["03_shorts/render/src/three/Earworm3D.tsx", "03_shorts/render/src/three/studio.tsx", "03_shorts/tools/publish.py", "03_shorts/PUBLISHING.md", "website/build.py", "website/README.md", "_learnings/2026-12-28-0045_youtube_cover_only_after_processing.md"]
+commits = ["eb24a45", "989bcae", "be5fa6c", "7999ad7", "6706a4d", "5580917", "43197c4", "f124901"]
+notes = "Ended 28 Dec about 00:50. The laptop has 12.2 GB of free disk space; the render lock refuses under 12 GB, so make room before the next local render. publish.py check still reports Meta's Instagram part as failed: the old account is disabled (DECISIONS #86)."
