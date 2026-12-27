@@ -57,11 +57,11 @@ const DoorBack: React.FC = () => (
   </group>
 );
 const Hook: React.FC<ShotP> = ({ t, T }) => {
-  const go = ss(T.they - 0.35, T.they + 0.35, t), into = ss(T.they + 0.35, T.they + 0.85, t), back = ss(T.two - 0.3, T.two + 0.25, t), k = go * (1 - back), J = jerk(t, T.wont - 0.25, 0.07, 3), side = ss(T.q - 0.3, T.q + 0.3, t);
+  const go = ss(T.they - 0.35, T.they + 0.35, t), into = ss(T.they + 0.35, T.they + 0.85, t), back = ss(T.two - 0.3, T.two + 0.25, t), k = go * (1 - back), J = jerk(t, T.wont - 0.25, 0.07, 3), side = 9 * ss(T.q - 0.45, T.q + 0.02, t);
   const cam = shotAt(t, [{ at: 0, c: [0, -0.35, 0], h: 14.6, yaw: 0, pitch: 0.02 }, { at: 0.2, dur: 2.6, c: [0, -0.15, 0], h: 13.9, yaw: 0, pitch: 0.02 }, { at: T.they - 0.3, dur: 0.9, c: [0.3, 5.0, 1.0], h: 9.4, yaw: 0.5, pitch: 0.18 }, { at: T.two - 0.25, dur: 0.6, c: [0, -6.0, 0], h: 9.6, yaw: 0, pitch: 0.02 },
-    { at: T.q - 0.25, dur: 0.7, c: [0, 3.9, 0], h: 9, yaw: -0.12, pitch: 0.05 }, { at: T.yours, dur: 1.6, c: [0, 4.3, 0], h: 5.4, yaw: 0, pitch: 0 }]);
+    { at: T.q - 0.32, dur: 0.75, c: [0, 3.9, 0], h: 9, yaw: -0.12, pitch: 0.05 }, { at: T.yours, dur: 1.6, c: [0, 4.3, 0], h: 5.4, yaw: 0, pitch: 0 }]);
   const pose = (a: V3, b: V3, u: number): V3 => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
-  const dn = 2.6 * ss(T.two - 0.6, T.two, t) + 9 * side, rest: V3 = [2.7, -4.1 - dn, 1.0], out: V3 = [LOCK[0], LOCK[1], 5.9], inn: V3 = [LOCK[0], LOCK[1], 0.42];
+  const dn = 2.6 * ss(T.two - 0.6, T.two, t), rest: V3 = [2.7 + side, -4.1 - dn, 1.0], out: V3 = [LOCK[0], LOCK[1], 5.9], inn: V3 = [LOCK[0], LOCK[1], 0.42];
   const lil = back > 0 ? pose(inn, rest, back) : go < 1 ? pose(rest, out, go) : pose(out, inn, into), bob = 0.09 * Math.sin(t * 1.9);
   const ring = (i: number) => pop(t, T.two + 0.35 + 0.3 * i);
   return (
@@ -69,10 +69,10 @@ const Hook: React.FC<ShotP> = ({ t, T }) => {
       <Studio view={cam} at={[0, 1, 0]} area={12} {...LIT}>
         <DoorBack />
         <group position={LOCK}><LockFace turn={k > 0.9 ? J : 0} /></group>
-        <KeyAt p={[-2.7 - 9 * k, -4.1 + bob - dn, 1.0]} k={0} cuts={RIGHT} color={MINE} rock={0.12 * Math.sin(t * 1.3)} />
+        <KeyAt p={[-2.7 - 9 * k - side, -4.1 + bob - dn, 1.0]} k={0} cuts={RIGHT} color={MINE} rock={0.12 * Math.sin(t * 1.3)} />
         <KeyAt p={[lil[0], lil[1] - (go > 0 && back < 1 ? 0 : bob), lil[2]]} k={k} turn={k > 0.9 ? J : 0} cuts={WRONG} color={THEIRS} rock={k > 0 ? 0 : -0.12 * Math.sin(t * 1.3 + 1)} />
         <Spark at={[LOCK[0], LOCK[1], 0.9]} k={during(t, T.wont - 0.25, T.two - 0.3, 0.15)} s={2.6} />
-        {[1, 4].map((i, j) => [-1, 1].map((s) => { const x = s * 2.7, r = 0.5 * ring(j) * (1 - side); return r < 0.02 ? null : <mesh key={`${i}${s}`} position={[x - (KEY_HI - STEP * 5), -4.1 - dn + pinX(i) + (s < 0 ? bob : -bob), 1.35]} scale={r / 0.5} material={clay("#2E2933")}><torusGeometry args={[0.5, 0.07, 12, 48]} /></mesh>; }))}
+        {[1, 4].map((i, j) => [-1, 1].map((s) => { const x = s * (2.7 + side), r = 0.5 * ring(j); return r < 0.02 ? null : <mesh key={`${i}${s}`} position={[x - (KEY_HI - STEP * 5), -4.1 - dn + pinX(i) + (s < 0 ? bob : -bob), 1.35]} scale={r / 0.5} material={clay("#2E2933")}><torusGeometry args={[0.5, 0.07, 12, 48]} /></mesh>; }))}
       </Studio>
       <Tag x={255} y={655} on={pop(t, 0.35) * (1 - ramp(t, T.they - 0.4, 0.2))} bg={MINE} size={50}>քոնը</Tag>
       <Tag x={815} y={655} on={pop(t, 1.3) * (1 - ramp(t, T.they - 0.4, 0.2))} bg={THEIRS} ink="#fff" size={50}>հարևանինը</Tag>
