@@ -4,7 +4,7 @@ Newest at the top.
 
 ## 91. A running joke on the walls: a painting of the ogre in a pink robe, drawn by our own code
 
-- **Date / status:** 2026-12-28, active; first hung in `waiting` (the waiting room and the director's office)
+- **Date / status:** 2026-12-28, active; first hung in `waiting` (the waiting room and the director's office); from now on now and then in a new film where a room has a wall for it, the finished films stay as they are (Aik)
 - **Decision:** `Painting` in `props3.tsx` hangs `public/brand/painting.jpg` on a wall. The picture is our own 3D portrait (`parts/portrait.tsx`), rendered once and turned into an oil painting (`render/non_essential/`).
 - **Why:** Aik: "add a painting to some of the walls - i like this one", then "its better if we recreate it, because this is just a shopping image". Drawn by code because of #19 (no pictures from image models).
 - **Alternatives rejected:** the shop photo, straightened and enlarged with Real-ESRGAN (sharp enough, but its paint-by-numbers patches stayed); an image model (#19).
@@ -14,7 +14,7 @@ The same day: the render lock now lets a render start down to 10 GB of free disk
 
 ## 90. The hero gets a white shirt with green sleeves; the logo on it is larger (first tried in the earworm Short)
 
-- **Date / status:** 2026-12-28, on trial in `earworm` only
+- **Date / status:** 2026-12-28, in `earworm` (approved by Aik); `waiting` keeps the green shirt, because the white beard, the joke of that film, gets lost on white (Aik)
 - **Decision:** `tee: true` in a `ToyLook` (`render/src/three/studio.tsx`) draws the torso white, the sleeves in the colour of `top`, and the logo from `public/brand/shirt_tee.png` (565 px, cut out of `profile_logo.png`; the old print has 240 px). Without `tee` nothing changes.
 - **Why:** Aik: "the tshirt doesnt look nice maybe we put the logo on white bg", then "lets try c" of three sketches. The logo's green letters vanished on the green shirt, and the name was too small to read.
 - **Alternatives rejected:** a white patch with the logo on the green shirt (looks like a sticker); a round badge with only the brain (no name).
@@ -120,6 +120,7 @@ The same day: the render lock now lets a render start down to 10 GB of free disk
 - **Why:** Measured on `train_eyes` at 648 x 1152: about 4 frames a second on the Iris Xe with 2 browser tabs, against 0.6 to 1.7 a second for the whole 8-CPU box, which draws WebGL without a GPU. A draft takes about 10 minutes here, over an hour there. RAM in use rose by about 1.5 GB (5.0 to 3.6 GB free).
 - **Alternatives rejected:** the cloud box as the default (5 times slower, takes a slot from the thesis runs, and #77 chose it on a guess: the laptop was short of RAM that evening, nobody timed its GPU); a rented GPU (money, and not needed).
 - **What would change this:** under about 2.5 GB of free RAM (then the box, or later); finals at 1080 x 1920 that take over an hour here.
+- **2026-12-28:** a draft may also go to the cloud (Aik: "maybe u do those drafts in cloud as well?"): `cloud/finals.py --send --scale 0.6`, when the PC is to be off or busy, or when a box is up anyway. With Aik waiting at the PC the laptop is still the faster way.
 
 ## 78. A batch of 3D Shorts is drawn by parallel agents, one per Short, with the shared kit; the main session edits, voices and checks
 

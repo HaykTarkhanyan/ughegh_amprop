@@ -63,7 +63,7 @@ type Tm = ReturnType<typeof times>;
 type ShotP = { t: number; T: Tm };
 
 // ================================================================ people
-const HERO: ToyLook = { top: INKY.teal, hair: "#4A3428", tee: true };
+const HERO: ToyLook = { top: INKY.teal, hair: "#4A3428" }; // no `tee`: the white beard gets lost on a white shirt (Aik, 2026-12-28)
 const PAL: ToyLook = { top: "#F28C38", legs: "#3F4E7A", hair: "#8A4B2A", style: "bob", logo: false };
 const OLD: ToyLook = { top: "#8A6FC2", legs: "#5A5166", hair: "#B9B2AE", style: "short", logo: false, shoes: "#6B4A3A" };
 const BIZ: ToyLook = { top: "#4F74B5", legs: "#2E3654", hair: "#2C2430", style: "short", logo: false, shoes: "#3A2E33" };

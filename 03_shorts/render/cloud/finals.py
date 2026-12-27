@@ -4,6 +4,7 @@
     python -u cloud/finals.py --join  <the same films>              after the last --send: the box joins and checks each film (cloud/join.sh). Now this PC can be switched off
     python -u cloud/finals.py --fetch <the same films>              out/final/<Name>_final.mp4, and in out/final/parts/<Name>/ a smaller copy for the review page, a sheet, the report
 
+A draft with sound: the same three steps, the first one with --scale 0.6 and a Name of its own, e.g. waiting:Waiting3D:Waiting_v2_draft (Aik, 28 December 2026: drafts may go to the cloud too).
 Runtime: about 1 frame a second on c2d-highcpu-16 with 4 jobs, so 40 to 90 minutes a film (measured on 25 December 2026 on five films). All pieces of a film are sent at once, so a later change of a scene cannot get
 into half a film. The job ids are in out/final/parts/<Name>/jobs.json.
 Without --send/--join/--fetch: the older way, in which this PC waits, makes the sound and joins; --collect brings pieces that are done first. Log: logs/finals_cloud.log.
@@ -100,9 +101,9 @@ def join(name: str, d: Path, parts: list[Path], n: int) -> None:
     log.info("%s: %s, %d frames, %.0f MB, %s", name, out, n, out.stat().st_size / 1e6, " ".join(s))
 
 
-def command(cid: str, name: str, a: int, z: int) -> list[str]:
+def command(cid: str, name: str, a: int, z: int, scale: float = 1) -> list[str]:
     return ["bash", "-c", f"npx remotion render src/one.tsx {cid} res/{name} --frames={a}-{z} --muted --image-format=jpeg --jpeg-quality=95 --crf=16 --concurrency=4 --gl=swangle "
-            "--timeout=240000 --bundle-cache=false"]
+            f"--timeout=240000 --bundle-cache=false{f' --scale={scale}' if scale != 1 else ''}"]
 
 
 def frames_planned(short: str) -> int:
@@ -138,21 +139,23 @@ def fetch_final(films: list[str]) -> None:
         if rc is None or rc.strip() != b"0":
             log.warning("%s: %s", short, "not joined yet" if rc is None else f"the joining failed, see {done}log.txt")
             continue
-        for a, b in (("final.mp4", HERE / f"out/final/{name}_final.mp4"), ("review.mp4", d / "review.mp4"), ("sheet.jpg", d / "sheet.jpg"), ("report.txt", d / "report.txt")):
+        target = HERE / (f"out/final/{name}_final.mp4" if j.get("scale", 1) == 1 else f"out/drafts/{short}/{name}.mp4")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        for a, b in (("final.mp4", target), ("review.mp4", d / "review.mp4"), ("sheet.jpg", d / "sheet.jpg"), ("report.txt", d / "report.txt")):
             b.write_bytes(nbox.get(done + a))
-        log.info("%s: out/final/%s_final.mp4 | %s", short, name, " ".join((d / "report.txt").read_text(encoding="utf-8").split()))
+        log.info("%s: %s | %s", short, target.relative_to(HERE), " ".join((d / "report.txt").read_text(encoding="utf-8").split()))
 
 
-def send_all(films: list[str], size: int) -> None:
+def send_all(films: list[str], size: int, scale: float = 1) -> None:
     for x in films:
         short, cid, name = x.split(":")
         n = frames_planned(short)
         d = HERE / "out/final/parts" / name
         d.mkdir(parents=True, exist_ok=True)
         with ThreadPoolExecutor(6) as ex:
-            ids = list(ex.map(lambda q: nbox.send(short, command(cid, f"part_{q[0]:03d}.mp4", q[1], min(q[1] + size, n) - 1)), enumerate(range(0, n, size))))
+            ids = list(ex.map(lambda q: nbox.send(short, command(cid, f"part_{q[0]:03d}.mp4", q[1], min(q[1] + size, n) - 1, scale)), enumerate(range(0, n, size))))
         snd = nbox.send(short, ["bash", "-c", SOUND % cid])
-        (d / "jobs.json").write_text(json.dumps({"frames": n, "piece": size, "sound": snd, "jobs": ids}, indent=1), encoding="utf-8")
+        (d / "jobs.json").write_text(json.dumps({"frames": n, "piece": size, "scale": scale, "sound": snd, "jobs": ids}, indent=1), encoding="utf-8")
         log.info("%s: %d frames, the sound and %d pieces sent", short, n, len(ids))
 
 
@@ -179,13 +182,14 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("films", nargs="+", help="<short>:<Id>:<Name>")
     p.add_argument("--piece", type=int, default=300, help="frames in a piece")
+    p.add_argument("--scale", type=float, default=1, help="with --send: 0.6 makes a draft (648 x 1152); --fetch puts it in out/drafts/<short>/<Name>.mp4")
     p.add_argument("--send", action="store_true", help="only send the sound and the pieces; with --join afterwards this PC can be switched off")
     p.add_argument("--join", action="store_true", help="send the joining of films whose pieces are sent or done (after all --send); --fetch brings the finals")
     p.add_argument("--fetch", action="store_true")
     p.add_argument("--collect", action="store_true", help="bring the pieces that are finished on the box, before anything is sent again")
     a = p.parse_args()
     if a.send:
-        return send_all(a.films, a.piece)
+        return send_all(a.films, a.piece, a.scale)
     if a.join:
         return send_join(a.films)
     if a.fetch:
