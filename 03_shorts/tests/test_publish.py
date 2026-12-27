@@ -116,6 +116,35 @@ class PublishTextTest(unittest.TestCase):
         publish.need_cover(self.m | {"thumbnail_path": jpg("tall.jpg", (1080, 1920))}, 1080, 1920)
         publish.need_cover(self.m, 1920, 1080)  # a long landscape video may go without
 
+    def test_youtube_cover_waits_and_is_checked(self):
+        """The cover goes up only after the processing, and a missing upright version is an error (amberd_road, 27 December 2026)."""
+        from unittest import mock
+
+        class Yt:
+            def __init__(self, states, upright): self.states, self.upright, self.sets = list(states), upright, []
+            def videos(self): return self
+            def thumbnails(self): return self
+            def list(self, **k):
+                s = self.states.pop(0) if len(self.states) > 1 else self.states[0]
+                t = {"maxres": {}, **({"shortsAspectRatio": {}} if self.sets and self.upright else {})}
+                return mock.Mock(execute=lambda: {"items": [{"processingDetails": {"processingStatus": s}, "snippet": {"thumbnails": t}}]})
+            def set(self, **k):
+                self.sets.append(self.states[0])
+                return mock.Mock(execute=lambda: {})
+        cover = self.root / "cover.jpg"
+        publish.Image.new("RGB", (108, 192)).save(cover)
+        m = {"short": "short", "thumbnail_path": cover}
+        with mock.patch.object(publish.time, "sleep"):
+            yt = Yt(["processing", "processing", "succeeded"], True)
+            publish.yt_cover(yt, "x", m)
+            self.assertEqual(yt.sets, ["succeeded"])
+            with self.assertRaises(SystemExit):
+                publish.yt_cover(Yt(["succeeded"], False), "x", m)
+            failed = Yt(["failed"], True)
+            with self.assertRaises(SystemExit):
+                publish.yt_cover(failed, "x", m)
+            self.assertEqual(failed.sets, [])
+
     def test_instagram_caption_limit(self):
         self.m["caption"] = "ա" * (publish.IG_CAPTION_MAX + 1)
         with self.assertRaises(SystemExit):

@@ -193,7 +193,7 @@ uploaded, puts `cover.jpg` into the TikTok hand-off folder, and `shorts.py next`
 
 | Platform | While posting | After posting |
 |---|---|---|
-| YouTube | `publish.py post` sets `thumbnail` | Studio > the Short > Details > Thumbnail > Upload file (tall JPEG accepted); check `i.ytimg.com/vi/<id>/hqdefault.jpg` (`oardefault.jpg` keeps YouTube's own frame) |
+| YouTube | `publish.py post` waits until YouTube has processed the video, sets `thumbnail` and checks that the upright version (`shortsAspectRatio`) is there; it stops with an error if not. `publish.py cover <short>` does the same later, `publish.py check` names every Short without it | Studio > the Short > Details > Thumbnail > Upload file (tall JPEG accepted); check `i.ytimg.com/vi/<id>/hqdefault.jpg` (`oardefault.jpg` keeps YouTube's own frame) |
 | Facebook | Business Suite: Thumbnail > Upload image (tried on 24 December up to the preview, then discarded) | any time: `python tools/set_facebook_covers.py <short>` (Graph API, reads the result back) |
 | Instagram | the same field of the same composer; look at the grid after the first post, the Instagram half is not proven yet | only in the phone app: the reel > ... > Edit > Cover. Business Suite has "Edit reel" switched off for Instagram; instagram.com > the reel > ... > Manage post > Edit has caption, tags, location, collaborators and the AI label, **no cover** (looked once on 24 December with Aik's OK, one reel, nothing changed, no warning) |
 | TikTok | Edit cover > Upload cover | "once a day and within the first 7 days of posting" (its own words), and on the web only another frame of the film plus stickers, no upload |

@@ -9,6 +9,7 @@ Usage (from 03_shorts/):
     python tools/publish.py plan <short>                       # dry run: what each platform would get (default)
     python tools/publish.py post <short> --platforms youtube,facebook,instagram [--privacy private|unlisted|public]
                                          [--schedule 2026-12-10T19:00+04:00] --yes
+    python tools/publish.py cover <short>                       # set the YouTube cover (again) and check that the upright version is there
     python tools/publish.py auth youtube                        # one-time OAuth as the channel Gmail (opens a browser)
     python tools/publish.py check                               # are the YouTube token and the Meta Page token alive?
     python tools/publish.py tiktok <short>                      # hand-off folder for the upload in TikTok Studio
@@ -296,6 +297,53 @@ def yt_body(m, privacy, sched):
             "paidProductPlacementDetails": {"hasPaidProductPlacement": False}}
 
 
+def yt_cover(yt, vid, m, wait_s=1800):
+    """Set the cover and prove that it is there. YouTube takes a Short's upright cover only once the video is processed (API, 3 November 2026);
+    set earlier, it keeps just the wide version and the Shorts tab shows a frame of its own (amberd_road, 27 December 2026)."""
+    from googleapiclient.http import MediaFileUpload
+    path = m["thumbnail_path"]
+    again = f"YouTube video {vid} is up and recorded, but its cover is not right. Run: python tools/publish.py cover {m['short']}"
+    with Image.open(path) as im:
+        upright = im.height > im.width
+
+    def state():
+        items = yt.videos().list(part="snippet,processingDetails", id=vid).execute().get("items", [])
+        if not items:
+            raise SystemExit(f"{again} (YouTube does not return the video)")
+        return items[0]["processingDetails"]["processingStatus"], items[0]["snippet"].get("thumbnails", {})
+
+    t0 = time.time()
+    while (status := state()[0]) != "succeeded":
+        if status != "processing" or time.time() - t0 > wait_s:
+            raise SystemExit(f"{again} (processing: {status} after {time.time() - t0:.0f} s)")
+        log.info(f"YouTube is still processing the video, {time.time() - t0:.0f} s; the cover comes after that")
+        time.sleep(15)
+    try:
+        yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(path), mimetype="image/png" if path.suffix.lower() == ".png" else "image/jpeg")).execute()
+    except Exception as e:  # the video is up and recorded; say so instead of losing that
+        raise SystemExit(f"{again} (a custom thumbnail needs a verified channel): {e}") from e
+    for _ in range(12):
+        if not upright or "shortsAspectRatio" in state()[1]:
+            log.info(f"YouTube cover set from {path.name}" + (", upright version confirmed" if upright else ""))
+            return
+        time.sleep(5)
+    raise SystemExit(f"{again} (no upright version after 60 s)")
+
+
+def yt_covers_missing(yt):
+    """The published Shorts whose upright cover YouTube does not have."""
+    ids = {}
+    for p in SHORTS.glob("*/published.json"):
+        y, spec = json.loads(p.read_text(encoding="utf-8")).get("youtube"), p.parent / "publish.json"
+        cover = json.loads(spec.read_text(encoding="utf-8")).get("thumbnail") if y and spec.exists() else None
+        if cover:
+            with Image.open(SHORTS / cover) as im:
+                if im.height > im.width:
+                    ids[y.get("id") or youtube_id(y["url"])] = p.parent.name
+    have = {v["id"] for i in range(0, len(ids), 50) for v in yt.videos().list(part="snippet", id=",".join(list(ids)[i:i + 50])).execute()["items"] if "shortsAspectRatio" in v["snippet"]["thumbnails"]}
+    return sorted(s for vid, s in ids.items() if vid not in have)
+
+
 def yt_post(short, m, privacy, sched):
     from googleapiclient.http import MediaFileUpload
     yt = yt_service()
@@ -311,13 +359,7 @@ def yt_post(short, m, privacy, sched):
     record(short, "youtube", {"id": vid, "url": f"https://www.youtube.com/watch?v={vid}", "privacy": resp["status"]["privacyStatus"],
                               "publish_at": resp["status"].get("publishAt"), "at": datetime.now().astimezone().isoformat()})
     if m.get("thumbnail_path"):
-        mime = "image/png" if m["thumbnail_path"].suffix.lower() == ".png" else "image/jpeg"
-        try:
-            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(m["thumbnail_path"]), mimetype=mime)).execute()
-        except Exception as e:  # the video is up and recorded; say so instead of losing that
-            raise SystemExit(f"YouTube video {vid} uploaded and recorded, but the thumbnail failed (a custom thumbnail "
-                             f"needs a verified channel): {e}") from e
-        log.info(f"YouTube thumbnail set from {m['thumbnail_path'].name}")
+        yt_cover(yt, vid, m)
 
 
 # ---------- Meta: Facebook Page and Instagram ----------
@@ -539,8 +581,14 @@ def plan(short, platforms, privacy, sched):
 def check():
     ok = True
     try:
-        ch = yt_service().channels().list(part="snippet", mine=True).execute()
+        yt = yt_service()
+        ch = yt.channels().list(part="snippet", mine=True).execute()
         log.info(f"YouTube token OK: channel '{ch['items'][0]['snippet']['title']}'")
+        if missing := yt_covers_missing(yt):
+            ok = False
+            log.error(f"YouTube has no upright cover for: {', '.join(missing)}. Run `publish.py cover <short>` for each")
+        else:
+            log.info("YouTube has the upright cover of every published Short")
     except SystemExit as e:
         ok = False
         log.error(f"YouTube: {e}")
@@ -559,7 +607,7 @@ def check():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("command", choices=["plan", "post", "auth", "check", "tiktok", "texts", "record"])
+    ap.add_argument("command", choices=["plan", "post", "cover", "auth", "check", "tiktok", "texts", "record"])
     ap.add_argument("target", nargs="?", help="the episode folder (plan, post, texts, record) or 'youtube' (auth)")
     ap.add_argument("extra", nargs="*", help="record: <platform> <url>")
     ap.add_argument("--platforms", default="youtube,facebook,instagram")
@@ -575,6 +623,11 @@ def main():
         yt_auth()
     elif a.command == "check":
         check()
+    elif a.command == "cover":
+        y = published(a.target or "").get("youtube") if a.target else None
+        if not y:
+            raise SystemExit("cover: give the folder of a Short that is on YouTube")
+        yt_cover(yt_service(), y.get("id") or youtube_id(y["url"]), load_meta(a.target))
     elif a.command == "tiktok":
         if not a.target:
             raise SystemExit("tiktok: give the episode folder")
