@@ -68,6 +68,7 @@ Still inside their Short, most of them not exported: copy them, or move them int
 | Locks and keys | `parts/lock.tsx`: a pin tumbler lock drawn from one state (`LockS`): cut along (`LockCut`), across one pin (`LockEnd`), the case with cam and bolt (`LockCase`), the plate on a door (`LockFace`); `LockKey` with any five depths, `keyGeo` for many at once. A person who unlocks a door (`AtDoor`) in DoorLock3D |
 | End card | `parts/endroom.tsx`: `EndRoom` keeps the brain off the first letter of the subscribe button (first used in door_lock) |
 | The heart, first aid | all in `parts/defib.tsx`, driven by one `Course` (beat, chaos, shock, flat): `Monitor` + `Trace` (a heartbeat line), `HeartToy` (with a face), `CellHeart` (a heart of cells with its node and blood), `Paddle`, `Current`, `Aed`, `Cabinet`, `Clapper`; `Boat` (four rowers and a drummer), `Megaphone`, `Lake`. An end card whose brain leaves the subscribe button's text free: `studioCompositionClear` in `StudioShortClear.tsx` |
+| Canal locks, ships, boat lift | `parts/canal.tsx`: a hill of three lock basins cut open (`Stairs`, all levels, gates and the ship from `climbAt(p)`), the slope that hides them (`HillFront`), a cargo ship and a small boat (`Ship`, `Boat`), the Falkirk Wheel (`Wheel`, `tubAt`), see-through `Water`. First used in ShipUphill3D |
 
 ## Adding a part
 

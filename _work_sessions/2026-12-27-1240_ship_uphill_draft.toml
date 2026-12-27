@@ -1,0 +1,20 @@
+title = "New silent 3D draft: how a ship climbs a hill (locks, Panama, the Falkirk Wheel)"
+date = "2026-12-27"
+time = "12:40"
+session_id = "cloud, no local id"
+areas = ["03_shorts/ship_uphill", "03_shorts/render"]
+done = [
+  "Facts read again at the source (FACTS.md), script of 12 beats (beats.hy.json), planned timeline 115.6 s, 92 caption pages.",
+  "Scene ShipUphill3D and the new parts file canal.tsx: water, gates and ship in the locks all come from one number, so they cannot contradict each other.",
+  "endroom.tsx is the same file as in pull request 12 (door lock).",
+  "Silent draft drawn in full (648 x 1152, 3596 frames, 119.9 s) and looked through; not in the repo, given to Aik in the chat.",
+  "Script checks, timeline, cue words and types clean; stills looked at in every beat and through every motion.",
+]
+pending = [
+  "Aik: SU1 (word for a lock), SU2 (the Sevan joke), SU3 (voice) in PLAN.md.",
+  "Armenian lint and a native read, the voice, a full-size render with look 2, a cover, title and caption.",
+  "Same place as pull requests 9 to 13 in studio_index.tsx (and 9 to 12 in PARTS.md): keep every line when merging.",
+]
+next = ["Watch the draft, then answer SU1 to SU3."]
+files = ["03_shorts/ship_uphill/PLAN.md", "03_shorts/render/src/three/ShipUphill3D.tsx", "03_shorts/render/src/three/parts/canal.tsx"]
+notes = "Drawn on a cloud machine without a graphics card: about 1.6 s a frame at 648 x 1152 with look 1."
