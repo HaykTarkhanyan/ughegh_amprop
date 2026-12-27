@@ -1,0 +1,73 @@
+[
+  {
+    "key": "hook",
+    "text": "Այս նավը սար է բարձրանում։ Բայց ջուրը վերև չի հոսում։ Բա նավն ինչպե՞ս է վերև գնում։",
+    "screen": "Ինչպե՞ս է նավը|սար բարձրանում",
+    "visual": "A red cargo ship climbs behind the edge of a green hillside, from the sea at the bottom to a lake at the top."
+  },
+  {
+    "key": "stairs",
+    "text": "Աստիճաններով։ Արի սարը կտրենք ու ներսը նայենք։ Ամեն աստիճանը ջրով լի մի մեծ ավազան է, երկու ծայրին՝ դարպասներ։ Սա շլյուզ է, կամ պարզապես ջրի աստիճան։",
+    "screen_small": "Panama Canal Authority, Design of the Locks",
+    "visual": "The green front of the hill sinks away: behind it stands a staircase of three basins of blue water with yellow gates."
+  },
+  {
+    "key": "chamber",
+    "text": "Նավը մտնում է ներքևի ավազանը, ու հետևի դարպասը փակվում է։ Հետո հատակի տակ մի խողովակ է բացվում, ու վերևի ջուրը գալիս լցվում է այստեղ։ Ջուրը բարձրանում է, նավն էլ՝ հետը։ Երբ երկու կողմում ջուրը հավասարվում է, առջևի դարպասը բացվում է։",
+    "screen_small": "Panama Canal Authority, History of the Panama Canal",
+    "visual": "Close on the lowest basin: the ship sails in, the gate shuts behind it, a valve opens, water runs down from the next basin, both levels meet, the front gate opens."
+  },
+  {
+    "key": "nopump",
+    "text": "Տեսա՞ր, ոչ մի պոմպ չկա։ Ջուրն ինքն իրեն ներքև է գնում, ու հենց դրանից նավը բարձրանում է։",
+    "visual": "The next step the same way: a blue arrow down beside a red arrow up."
+  },
+  {
+    "key": "panama",
+    "text": "Պանամայի ջրանցքում այսպիսի 3 աստիճան կա իրար հետևից։ Հսկա նավը բարձրանում է 26 մետր, լողում լճի վրայով, ու մյուս կողմում նույն ձևով իջնում։",
+    "screen_small": "Panama Canal Authority",
+    "visual": "The whole canal cut along its length: three steps up from one ocean, a wide lake, three steps down to the other. A ruler: 26 m."
+  },
+  {
+    "key": "cost",
+    "text": "Բայց ամեն նավի համար լիճը ջուր է տալիս։ Մոտ 200 միլիոն լիտր քաղցրահամ ջուր, 80 օլիմպիական լողավազան։ Ու այդ ջուրը վերջում ծովն է գնում։",
+    "screen_small": "Panama Canal Authority, FAQ; ENR",
+    "visual": "The ship beside a field of 80 swimming pools that fill one after another, then empty into the sea."
+  },
+  {
+    "key": "wheel",
+    "text": "Իսկ կարելի՞ է գրեթե առանց ջուր ծախսելու։ Շոտլանդիայում 2002-ին մի հսկա անիվ բացեցին։ Երկու ծայրին ջրով լի տաշտեր են։ Նավակը լողալով մտնում է մեկի մեջ, ու անիվը նրան վերև է տանում։",
+    "screen_small": "Institution of Civil Engineers; Wikipedia",
+    "visual": "The Falkirk Wheel: two curved arms, a water tub in each end. A small red boat sails into the lower tub, the gate shuts, the wheel starts."
+  },
+  {
+    "key": "riddle",
+    "text": "Հիմա մի հարց։ Մի տաշտում միայն ջուր է, մյուսում՝ ջուր ու մի նավակ։ Քո կարծիքով ո՞րն է ավելի ծանր։",
+    "visual": "The two tubs side by side on a big balance, a question mark over each.",
+    "pause_after": 1.0
+  },
+  {
+    "key": "balance",
+    "text": "Ոչ մեկը։ Երբ նավակը մտնում է ջուրը, ջրի մի մասը դուրս է գալիս։ Ու դուրս է գալիս ճիշտ այնքան, որքան կշռում է նավակը։ 10 տոննա նավակ, 10 տոննա ջուր։ Դրա համար կշեռքը տեղից չի շարժվում։",
+    "screen_small": "Practical Engineering, The Falkirk Wheel, 2025",
+    "visual": "Two brim-full tubs in balance. The boat comes down into the left one, water runs over the rim into a glass box; the beam stays level."
+  },
+  {
+    "key": "turn",
+    "text": "Երկու կողմը հավասար է, ու անիվը շատ հեշտ է պտտվում։ Կես պտույտին 8 թեյնիկ եռացնելու չափ հոսանք է պետք։ Ու նավակն արդեն 24 մետր վերև է։",
+    "screen_small": "Practical Engineering, 2025; Tony Gee",
+    "visual": "The wheel makes its half turn, both tubs stay upright, eight kettles light up in front of it; the boat sails out at the top."
+  },
+  {
+    "key": "sevan",
+    "text": "Իսկ նավով Սևան կհասնե՞նք։ Լիճը ծովից 1900 մետր բարձր է։ Իրար վրա մոտ 73 Պանամա կպահանջվի։ Մարշրուտկայով ավելի արագ է։",
+    "screen_small": "Armenpress, 22.12.2026",
+    "visual": "Lake Sevan high in its mountains, a tower of 73 small water stairs beside them, a tiny ship at the bottom. A yellow minibus drives up the road."
+  },
+  {
+    "key": "closing",
+    "text": "Նավը սար չի մագլցում։ Այն պարզապես լողում է, իսկ գործը ջուրն է անում։",
+    "screen": "Նավը լողում է,|գործը ջուրն է անում",
+    "visual": "The staircase of water once more: the ship rises over the last step and sails out on the lake."
+  }
+]
