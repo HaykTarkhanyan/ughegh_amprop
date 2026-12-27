@@ -14,6 +14,9 @@ What shows as what:
 - on YouTube and public: cover, own page, player. The newest one is on top of the home page
 - scheduled (`publish_at` in the future): greyed out with "Շուտով"; `site.js` opens it by itself at that moment, without a new build
 - `publish.json` but no YouTube link yet: greyed out with "Շուտով"
-- everything else: a line in the to-do list of its group
+- everything else: a line in the folded to-do list of its group on the page with all videos
+- on the home page, a group whose only published video is the big one on top is left out until it has a second
+
+Reviewed by Codex on 2026-12-27 (UX). Left as it is on purpose: the player grows from 3:4 to 9:16 on tap (a steady frame would make a Short a quarter smaller on a phone); the webinar PDFs are not tagged for screen readers.
 
 Needs Pillow, fonttools and brotli (built with Pillow from the main Python, fonttools 4.68.0). To look at it before pushing, serve `docs/` under `/ughegh_amprop/`; only `404.html` uses absolute addresses.

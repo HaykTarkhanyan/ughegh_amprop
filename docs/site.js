@@ -17,13 +17,25 @@ document.addEventListener("click", (ev) => {
 });
 
 // A scheduled video opens by itself once its time has come.
-for (const c of document.querySelectorAll("[data-at]")) {
-  if (Date.now() >= Date.parse(c.dataset.at)) {
+const unlock = () => {
+  for (const c of document.querySelectorAll(".soon[data-at]")) {
+    if (Date.now() < Date.parse(c.dataset.at)) continue;
     c.href = c.dataset.href;
     c.classList.remove("soon");
     c.querySelector("b").remove();
   }
-}
+};
+unlock();
+document.addEventListener("visibilitychange", unlock);
+
+// "All plans" on the home page leads to #plans: open every group's list.
+const openPlans = () => {
+  if (location.hash !== "#plans") return;
+  document.querySelectorAll(".plans").forEach((d) => { d.open = true; });
+  document.querySelector("#plans").scrollIntoView();
+};
+openPlans();
+addEventListener("hashchange", openPlans);
 
 for (const b of document.querySelectorAll("[data-share]")) {
   if (!navigator.share && !navigator.clipboard) continue;
@@ -34,7 +46,7 @@ for (const b of document.querySelectorAll("[data-share]")) {
       try { await navigator.share({ title: document.title, url }); } catch (err) { if (err.name !== "AbortError") throw err; }
     } else {
       await navigator.clipboard.writeText(url);
-      b.textContent = "Հղումը պատճենված է";
+      b.parentElement.querySelector("[role=status]").textContent = "Հղումը պատճենված է";
     }
   };
 }
