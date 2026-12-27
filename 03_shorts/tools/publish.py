@@ -11,7 +11,8 @@ Usage (from 03_shorts/):
                                          [--schedule 2026-12-10T19:00+04:00] --yes
     python tools/publish.py cover <short>                       # set the YouTube cover (again) and check that the upright version is there
     python tools/publish.py auth youtube                        # one-time OAuth as the channel Gmail (opens a browser)
-    python tools/publish.py check                               # are the YouTube token and the Meta Page token alive?
+    python tools/publish.py check                               # YouTube: is the token alive, has every published Short its upright cover? Sends nothing to Meta
+    python tools/publish.py check meta                          # also asks Meta about the Facebook Page and the Instagram account: only when Aik says so
     python tools/publish.py tiktok <short>                      # hand-off folder for the upload in TikTok Studio
     python tools/publish.py texts <short>                       # paste-ready texts + checklist for hand uploads
     python tools/publish.py record <short> <platform> <url> [--privacy unlisted]   # log a hand upload
@@ -578,7 +579,8 @@ def plan(short, platforms, privacy, sched):
     return m
 
 
-def check():
+def check(meta=False):
+    """YouTube only. Meta (Facebook, Instagram) is asked only for `check meta`, and only when Aik says so: the first Instagram account was blocked (Aik, 2026-12-28)."""
     ok = True
     try:
         yt = yt_service()
@@ -592,6 +594,10 @@ def check():
     except SystemExit as e:
         ok = False
         log.error(f"YouTube: {e}")
+    if not meta:
+        if not ok:
+            raise SystemExit(1)
+        return
     try:
         token = secret("META_PAGE_TOKEN")
         page = graph("GET", f"{GRAPH}/{secret('META_PAGE_ID')}", params={"fields": "name", "access_token": token})
@@ -622,7 +628,9 @@ def main():
             raise SystemExit("auth: only 'youtube' (Meta tokens are made in the Graph API Explorer, see PUBLISHING.md)")
         yt_auth()
     elif a.command == "check":
-        check()
+        if a.target not in (None, "meta"):
+            raise SystemExit("check: nothing after it, or 'meta'")
+        check(a.target == "meta")
     elif a.command == "cover":
         y = published(a.target or "").get("youtube") if a.target else None
         if not y:
