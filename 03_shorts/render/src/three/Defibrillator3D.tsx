@@ -27,11 +27,11 @@ const times = (S: Timeline) => ({
   zap1: S.at("hook", "հոսանք", 0), beat1: S.at("hook", "սիրտը", 0), films: S.at("hook", "Ֆիլմերում"), no: S.at("hook", "իրականում"), def: S.at("hook", "Դեֆիբրիլյատորը"), zap2: S.at("hook", "միացնում"), it: S.at("hook", "Այն"), zap3: S.at("hook", "լռեցնում"), but: S.at("hook", "Բայց"),
   boa: S.beat("boat"), cells: S.at("boat", "բջիջները", 0), rhythm: S.at("boat", "ռիթմ", 0), others: S.at("boat", "մյուսները"), goes: S.at("boat", "առաջ"), heart: S.at("boat", "Սրտում"), node: S.at("boat", "հանգույց"), squeeze: S.at("boat", "սեղմվում"), blood: S.at("boat", "արյունը"),
   cha: S.beat("chaos"), mixed: S.at("chaos", "խառնվում"), oars: S.at("chaos", "թիակները"), stays: S.at("chaos", "տեղից"), quiver: S.at("chaos", "Սիրտն"), noBlood: S.at("chaos", "արյուն"), man: S.at("chaos", "Մարդը"), faint: S.at("chaos", "կորցնում"), screen: S.at("chaos", "Էկրանին"), notFlat: S.at("chaos", "չկա"), waves: S.at("chaos", "խառը"),
-  sho: S.beat("shock"), cur: S.at("shock", "Հոսանքն"), through: S.at("shock", "միջով"), silent: S.at("shock", "լռում"), like: S.at("shock", "Ոնց"), shout: S.at("shock", "գոռա"), stop: S.at("shock", "Կանգնե"), quiet: S.at("shock", "Այդ"), node2: S.at("shock", "հանգույցը"), join: S.at("shock", "միանում"), self: S.at("shock", "սիրտն"), starts: S.at("shock", "սկսում"), always: S.at("shock", "Միշտ"), job: S.at("shock", "գործը"),
+  sho: S.beat("shock"), cur: S.at("shock", "Հոսանքն"), through: S.at("shock", "միջով"), silent: S.at("shock", "միանգամից") - 0.35, like: S.at("shock", "Ոնց"), shout: S.at("shock", "գոռա"), stop: S.at("shock", "Կանգնե"), quiet: S.at("shock", "Այդ"), node2: S.at("shock", "հանգույցը"), join: S.at("shock", "միանում"), self: S.at("shock", "սիրտն"), starts: S.at("shock", "սկսում"), always: S.at("shock", "Միշտ"), job: S.at("shock", "գործը"),
   fla: S.beat("flat"), shout2: S.at("flat", "Գոռաս"), stop2: S.at("flat", "Կանգնե"), changes: S.at("flat", "կփոխվի"), why: S.at("flat", "Դրա"), dont: S.at("flat", "չեն", 0), give: S.at("flat", "Բայց"), press: S.at("flat", "սեղմում"), adr: S.at("flat", "ադրենալին"), cause: S.at("flat", "պատճառն"),
-  sur: S.beat("survey"), n170: S.at("survey", "170"), three: S.at("survey", "երեք"), asked: S.at("survey", "հարցրել"), half: S.at("survey", "Կեսից"), flatPick: S.at("survey", "ուղիղ"), more: S.at("survey", "Ու"), often: S.at("survey", "հաճախ"),
+  sur: S.beat("survey"), n170: S.at("survey", "170"), three: S.at("survey", "երեք"), asked: S.at("survey", "հարցրել"), half: S.at("survey", "Կեսից"), flatPick: S.at("survey", "ուղիղ"), more: S.at("survey", "Ու"), tv: S.at("survey", "Ու") + 0.8, often: S.at("survey", "հաճախ"),
   str: S.beat("street"), street: S.at("street", "Փողոցի"), yer: S.at("street", "Երևանի"), on: S.at("street", "Միացնում"), voice: S.at("street", "ձայնով"), reads: S.at("street", "Սրտի"), ifNot: S.at("street", "եթե"), doesnt: S.at("street", "ուղղակի"),
-  hel: S.beat("help"), fallen: S.at("help", "ընկել"), breath: S.at("help", "շնչում"), n103: S.at("help", "103"), chest: S.at("help", "Սեղմիր"), two: S.at("help", "2"), send: S.at("help", "Մեկին"), wait: S.at("help", "մի"), minute: S.at("help", "Ամեն"),
+  hel: S.beat("help"), fallen: S.at("help", "ընկել"), breath: S.at("help", "շնչում"), n103: S.at("help", "103"), chest: S.at("help", "Սեղմիր"), two: S.at("help", "վայրկյանում"), send: S.at("help", "Մեկին"), wait: S.at("help", "բայց"), minute: S.at("help", "Ամեն"),
   clo: S.beat("closing"), silences: S.at("closing", "լռեցնում"), itself: S.at("closing", "ինքը"), begin: S.at("closing", "սկսի"),
   end: S.beats[S.beats.length - 1].words.slice(-1)[0].end + 0.6,
 });
@@ -71,7 +71,7 @@ const Hook: React.FC<P> = ({ t, T }) => {
   return (
     <>
       <Hero t={t} C={C} cam={cam} press={near(t, T.zap1 + 0.1) + near(t, T.zap2 + 0.15) + near(t, T.zap3 + 0.1)}>
-        {cl > 0.01 ? <Clapper at={[0.05, lerp(-1.4, 0.62, cl), 1.15]} rot={[-0.05, 0.08, 0.05]} s={1.15} open={1 - clap}><group position={[0, -0.42, 0.05]} scale={0.8}>{t > T.no ? <>{[0.78, -0.78].map((a) => <RBox key={a} at={[0, 0, 0]} size={[0.62, 0.09, 0.04]} r={0.02} rot={[0, 0, a]} mat={clay("#FF4D63", { emissive: "#FF4D63", glow: 0.4 })} />)}</> : <Trace C={C} t={t} w={1.15} amp={0.3} r={0.02} color="#FFFFFF" secs={2} />}</group></Clapper> : null}
+        {cl > 0.01 ? <Clapper at={[0.05, 0.86, 1.15]} rot={[-0.05, 0.08, 0.05]} s={1.02 * cl} open={1 - clap}><group position={[0, -0.42, 0.05]} scale={0.8}>{t > T.no ? <>{[0.78, -0.78].map((a) => <RBox key={a} at={[0, 0, 0]} size={[0.62, 0.09, 0.04]} r={0.02} rot={[0, 0, a]} mat={clay("#FF4D63", { emissive: "#FF4D63", glow: 0.4 })} />)}</> : <Trace C={C} t={t} w={1.15} amp={0.3} r={0.02} color="#FFFFFF" secs={2} />}</group></Clapper> : null}
       </Hero>
       <Tag x={790} y={820} on={pop(t, T.but + 0.25)} bg="#FFD43B" size={96}>?</Tag>
     </>
@@ -163,7 +163,7 @@ const CellsBeat: React.FC<P> = ({ t, T }) => {
 };
 const CellsWild: React.FC<P> = ({ t, T }) => {
   const cam = shotAt(t, [{ at: 0, ...CELL, yaw: -0.15, pitch: 0.05 }, { at: T.quiver, dur: 4, ...CELL, h: 4.05, yaw: 0.15, pitch: 0.05 }]);
-  return <><CellRoom t={t} C={courseOf(T)} cam={cam} /><Tag p={[1.35, 0.6, 0]} view={cam} dx={-60} on={pop(t, T.noBlood)} bg="#FFFFFF" size={50}>արյունը կանգնած է</Tag></>;
+  return <><CellRoom t={t} C={courseOf(T)} cam={cam} /><Tag x={540} y={270} on={pop(t, T.noBlood)} bg="#FFFFFF" size={52}>արյունը կանգնած է</Tag></>;
 };
 const CellsShock: React.FC<P> = ({ t, T }) => {
   const C = courseOf(T), z = zapOf(C, t), inn = ramp(t, T.sho.start + 0.6, 1.1), px = 1.62 + 1.8 * (1 - inn);
@@ -187,7 +187,7 @@ const LIE = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().mak
 const out = (o: ToyPose = {}): ToyPose => ({ feet: [{ p: [-0.13, 0.02, 0.02], pitch: 0 }, { p: [0.13, 0.02, 0.02], pitch: 0 }], arms: [{ to: [-0.36, 0.78, 0.02], pole: [-1, 0, -0.4] }, { to: [0.36, 0.78, 0.02], pole: [1, 0, -0.4] }], head: { roll: 0.12 }, face: { eyes: 0, smile: 0 }, ...o });
 /** on the back along x, the head at +x; `x` is where the feet are */
 const Lying: React.FC<{ x: number; z?: number; push?: number }> = ({ x, z = 0, push = 0 }) => <group position={[x, 0.135 - 0.02 * push, z]} quaternion={LIE}><Person at={[0, 0, 0]} yaw={0} look={MAN} pose={out()} /></group>;
-const pressing = (k: number): ToyPose => ({ hip: -0.42, lean: 0.62 + 0.05 * k, feet: [{ p: [-0.12, 0.05, -0.3], pitch: 0.9 }, { p: [0.12, 0.05, -0.3], pitch: 0.9 }], arms: [{ to: [-0.025, 0.36 - 0.05 * k, 0.4], pole: [-1, 0, 0.2] }, { to: [0.025, 0.385 - 0.05 * k, 0.4], pole: [1, 0, 0.2] }], head: { pitch: -0.1 }, face: { brow: 0, worry: 0.3, smile: 0.15, eyes: 1 } });
+const pressing = (k: number): ToyPose => ({ hip: -0.42, lean: 0.62 + 0.05 * k, feet: [{ p: [-0.12, 0.05, -0.3], pitch: 0.9 }, { p: [0.12, 0.05, -0.3], pitch: 0.9 }], arms: [{ to: [-0.025, 0.36 - 0.05 * k, 0.4], pole: [-1, 0, 0.2] }, { to: [0.025, 0.385 - 0.05 * k, 0.4], pole: [1, 0, 0.2] }], head: { pitch: -0.1 }, face: { brow: 0, worry: 0.3, open: 0.3, eyes: 1 } });
 const pushAt = (t: number) => Math.pow(0.5 + 0.5 * Math.sin(t * Math.PI * 2 * 1.83), 1.5); // 110 a minute
 const Ground: React.FC<{ color?: string }> = ({ color = "#CFE3E0" }) => <mesh position={[0, 6, -3]} material={clay(color, { rough: 0.9 })} receiveShadow><planeGeometry args={[30, 12]} /></mesh>;
 const Faint: React.FC<P> = ({ t, T }) => {
@@ -245,7 +245,7 @@ const Survey: React.FC<P> = ({ t, T }) => {
         <mesh position={[0, 9, -6.2]} receiveShadow material={clay("#C9D5EE", { rough: 0.9 })}><planeGeometry args={[40, 18]} /></mesh>
         <Folk people={crowd} hop={hop} />
         {cards.map(([C, x, d], i) => { const k = pop(t, T.three + d - 0.2); return k <= 0.02 ? null : <group key={i} position={[x, 3.25, -4.6]} scale={Math.min(1.08, k) * (i === 2 ? 1 + 0.12 * Math.min(1, sel) : 1)}><Monitor C={C} t={t} w={1.55} h={1.15} secs={2.2} amp={0.6} />{i === 2 && sel > 0.02 ? <RBox at={[0, 0, -0.16]} size={[1.95, 1.55, 0.14]} r={0.07} mat={clay(SHOCK, { emissive: SHOCK, glow: 0.3 })} /> : null}</group>; })}
-        <Cross at={[1.85, 3.25, -4.45]} s={2 * pop(t, T.flatPick + 1.5)} /><Tick at={[0, 3.98, -4.4]} s={3.4 * pop(t, T.flatPick + 2.0)} />
+        <Cross at={[1.85, 3.25, -4.45]} s={2 * pop(t, T.flatPick + 0.4)} /><Tick at={[0, 3.98, -4.4]} s={3.4 * pop(t, T.flatPick + 0.6)} />
       </Studio>
       <Tag x={540} y={270} on={pop(t, T.n170) * (1 - ramp(t, T.asked - 0.3, 0.2))} bg="#FFFFFF" size={56}>170 ուսանող</Tag>
       <Tag x={540} y={270} on={pop(t, T.asked) * (1 - ramp(t, T.half - 0.2, 0.2))} bg="#FFFFFF" size={56}>որի՞ն է հոսանք պետք</Tag>
@@ -254,9 +254,9 @@ const Survey: React.FC<P> = ({ t, T }) => {
   );
 };
 const Tv: React.FC<P> = ({ t, T }) => {
-  const u = ((t - T.more + 0.4) % 2.3 + 2.3) % 2.3, n = Math.floor((t - T.more + 0.4) / 2.3), base = T.more - 0.4 + n * 2.3;
+  const u = ((t - T.tv + 0.4) % 2.3 + 2.3) % 2.3, n = Math.floor((t - T.tv + 0.4) / 2.3), base = T.tv - 0.4 + n * 2.3;
   const C: Course = [{ at: -99, m: "flat" }, { at: base + 0.9, m: "zap" }, { at: base + 1.2, m: "beat", per: 0.55 }];
-  const cam = shotAt(t, [{ at: 0, c: [0, 1.25, 0], h: 3.2, yaw: 0.16, pitch: 0.12 }, { at: T.more, dur: 6, c: [0, 1.25, 0], h: 2.9, yaw: -0.1, pitch: 0.12 }]);
+  const cam = shotAt(t, [{ at: 0, c: [0, 1.25, 0], h: 3.2, yaw: 0.16, pitch: 0.12 }, { at: T.tv, dur: 6, c: [0, 1.25, 0], h: 2.9, yaw: -0.1, pitch: 0.12 }]);
   const z = u > 0.9 && u < 1.2 ? 1 : 0, pose = sit({ arms: [{ to: [-0.1, 0.75, 0.32], pole: [-1, -0.4, 0] }, { to: [0.12, 0.72 + 0.25 * during(t % 2.3, 0.2, 0.9, 0.25), 0.28], pole: [1, -0.3, 0] }], head: { pitch: -0.12 } });
   return (
     <>
@@ -346,7 +346,7 @@ const HOOK = "Ուղիղ գծին|հոսանք չեն տալիս", LAST = "Լռ�
 const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const t = useT(), T = times(S), end = T.end;
   const plan: [number, React.FC<P>][] = [[-1, Hook], [T.boa.start - 0.05, BoatIn], [T.heart - 0.1, CellsBeat], [T.cha.start - 0.05, BoatWild], [T.quiver - 0.1, CellsWild], [T.man - 0.1, Faint], [T.screen - 0.1, Screens], [T.sho.start - 0.05, CellsShock], [T.like - 0.1, BoatShout], [T.self - 0.1, Back],
-    [T.fla.start - 0.05, BoatFlat], [T.why - 0.1, NoShock], [T.give - 0.1, NotGiveUp], [T.sur.start - 0.05, Survey], [T.more - 0.1, Tv], [T.str.start - 0.05, Street], [T.on - 0.1, Device], [T.hel.start - 0.05, Call], [T.chest - 0.1, Cpr], [T.clo.start - 0.05, Close], [end + 0.25, Hook]];
+    [T.fla.start - 0.05, BoatFlat], [T.why - 0.1, NoShock], [T.give - 0.1, NotGiveUp], [T.sur.start - 0.05, Survey], [T.tv - 0.1, Tv], [T.str.start - 0.05, Street], [T.on - 0.1, Device], [T.hel.start - 0.05, Call], [T.chest - 0.1, Cpr], [T.clo.start - 0.05, Close], [end + 0.25, Hook]];
   const dip = Math.max(...plan.slice(1).map(([c]) => 1 - Math.min(1, Math.abs(t - c) / 0.14)));
   const shot = plan.filter(([c]) => t >= c).length - 1, Sh = plan[shot][1];
   return (
