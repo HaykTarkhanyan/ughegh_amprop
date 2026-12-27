@@ -1,0 +1,62 @@
+[
+  {
+    "key": "hook",
+    "text": "Նվագարկիչի ձայնը լրիվ անջատիր ու ականջդ մոտեցրու ասեղին։ Երգը բարակ, հազիվ լսելի, բայց հնչում է։ Ո՞վ է այնտեղ երգում։",
+    "screen": "Ձայնն անջատած է,|բայց երգը հնչում է",
+    "visual": "Frame 0 (thumbnail): a record player on a low table, the volume knob at zero, tiny violet sound arcs from the needle itself, a person bends an ear down to it. On the question the camera falls towards the needle."
+  },
+  {
+    "key": "groove",
+    "text": "Մոտիկից նայիր ձայնապնակին։ Վրան մի երկար ակոս կա, որը դրսի եզրից պտտվելով գնում է դեպի կենտրոն։ Մազի հաստություն ունի։ Եթե ուղղես, մի երեսից մոտ 440 մետր կստացվի՝ գրեթե մի ամբողջ Հյուսիսային պողոտա։",
+    "screen_small": "Fadeyev & Haber, LBNL, 2003. Wolfram, 2003",
+    "visual": "The record from above, one violet line grows from the rim to the middle. Close up: a hair lies beside the groove, as thick as the groove is wide. Then the groove unwinds from the record and runs down a model of Northern Avenue drawn to scale; a counter runs to 440 m of its 450."
+  },
+  {
+    "key": "wave",
+    "text": "Հիմա մտնենք ակոսի մեջ։ Այն ուղիղ չէ, ոլորվում է։ Այդ ոլորանները հենց երգն են. ձայնագրելիս սուր կտրիչը ճոճվել է երգի հետ ու իր շարժումը փորել է ակոսի մեջ։ Հաստ ձայնը երկար ոլորան է թողնում, բարակը՝ մանր ու խիտ։",
+    "screen_small": "Fadeyev & Haber, LBNL, 2003",
+    "visual": "Inside the groove as in a canyon with winding walls, which start to glow. A singer stands beside a cutter that swings with the voice and leaves the groove behind it. Then two grooves side by side: long bends for a low voice, short dense ones for a high one."
+  },
+  {
+    "key": "needle",
+    "text": "Ասեղի ծայրին փոքրիկ ադամանդ է։ Ձայնապնակը պտտվում է, իսկ ադամանդը գնում է ակոսով ու ամեն ոլորանի վրա ցնցվում։ Հենց այնպես, ինչպես ժամանակին կտրիչը։ Այդ ցնցումից օդն էլ է մի քիչ ճոճվում. ահա թե ինչու էր երգը լսվում անջատած ձայնով։",
+    "screen_small": "Audio-Technica, «needle talk»",
+    "visual": "The diamond in the winding groove, on its rod under the red head; the groove runs under it, the diamond swings with every bend. Then small violet arcs leave it."
+  },
+  {
+    "key": "horn",
+    "text": "Հին գրամոֆոնը հոսանքի կարիք էլ չուներ։ Ասեղը ճոճում էր մի բարակ թաղանթ, իսկ մեծ փողը դրա ձայնն ուժեղացնում էր։",
+    "screen_small": "Library of Congress, 2011",
+    "visual": "A gramophone with a big brass horn, a crank, no cable. The needle shakes a round membrane; arcs grow through the horn and come out large."
+  },
+  {
+    "key": "magnet",
+    "text": "Այսօր ասեղի մյուս ծայրին փոքրիկ մագնիս կա, իսկ կողքերին՝ լարի կոճեր։ Մագնիսը ճոճվում է, ու լարի մեջ հոսանք է ծնվում։ Շատ թույլ, ընդամենը մի քանի հազարերորդ վոլտ, բայց երգի նույն ոլորաններով։",
+    "screen_small": "Audio-Technica AT-VM95E",
+    "visual": "The needle's rod from above: the diamond in the groove in front, a pivot in the middle, a red and blue magnet between two coils at the back, which swings the other way. An orange current wave of the same shape appears between the coils' wires; a tag says about 0.004 volts."
+  },
+  {
+    "key": "speaker",
+    "text": "Ուժեղացուցիչն այդ հոսանքը մեծացնում է ու ուղարկում բարձրախոս։ Այնտեղ ամեն ինչ հակառակ է. հոսանքն է ճոճում կոճը, կոճը՝ թաղանթը, թաղանթը՝ օդը։ Ու ակոսի ոլորանը հասնում է ականջիդ։",
+    "screen_small": "HyperPhysics, Georgia State University",
+    "visual": "The small orange wave goes into an amplifier and comes out large; a loudspeaker cut open: coil, magnet, cone moving with the wave; violet arcs reach a listener."
+  },
+  {
+    "key": "stereo",
+    "text": "Բայց մի ասեղն ինչպե՞ս է երկու բարձրախոսի տարբեր ձայներ տալիս։ Ակոսը երկու թեք պատ ունի, ու ամեն պատն իր ոլորաններն ունի։ Ներսի պատը ձախ բարձրախոսի համար է, դրսինը՝ աջի։ Ամեն մեկը ադամանդն իր կողմն է հրում, ու երկու ձայնն իրար չեն խառնվում։",
+    "screen_small": "IASA-TC 04",
+    "visual": "The end of the groove: a V with the diamond in it, the left wall teal, the right one pink, a speaker of the same colour above each. Only the left wall is wavy and only the left speaker sounds, then only the right one, with an arrow for each push; then both."
+  },
+  {
+    "key": "dust",
+    "text": "Իսկ հին ձայնապնակի չխկչխկո՞ցը։ Ակոսի մեջ փոշի է նստել։ Ասեղը չգիտի, որն է երգ, որը՝ փոշի. ինչ հանդիպի, այն էլ նվագում է։",
+    "screen_small": "IASA-TC 04",
+    "visual": "Grains of dust lie in the groove like boulders; the diamond hits one and jumps, the sound line above gets a spike with every hit."
+  },
+  {
+    "key": "closing",
+    "text": "Ուրեմն ո՞վ էր երգում։ Երգում է ակոսը, ասեղն ուղղակի քայլում է վրայով։",
+    "screen": "Երգում է ակոսը,|ասեղը քայլում է վրայով",
+    "visual": "The diamond in the groove again, the groove glows violet and small arcs leave it; then the first picture returns for the loop."
+  }
+]

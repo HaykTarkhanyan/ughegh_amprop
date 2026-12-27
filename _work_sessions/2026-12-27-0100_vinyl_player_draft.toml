@@ -1,0 +1,20 @@
+title = "vinyl_player: how a needle in a groove turns into music, from the idea board to a silent 3D draft"
+date = "2026-12-27"
+time = "01:00"
+session_id = "cloud thread, vinyl player"
+areas = ["03_shorts/vinyl_player", "03_shorts/render/src/three", "03_shorts/render/src/data"]
+
+done = [
+  "Aik picked N11 (the vinyl player) from a list of ideas",
+  "Facts read in the sources and listed in FACTS.md",
+  "Script of 10 beats, planned timeline of 116.1 s (no voice yet)",
+  "New parts in render/src/three/parts/vinyl.tsx: record player, groove with two walls, needle, gramophone, loudspeaker cut open; scene VinylPlayer3D",
+  "Rounds of stills and a silent draft at 648x1152",
+]
+pending = ["Aik's review of the silent draft and questions VP1 to VP3", "voice, Armenian lint, cover, plan_board and episodes entries"]
+next = ["Act on the review, record the voice, rebuild the timeline, look at the pictures against the real words"]
+files = [
+  "03_shorts/vinyl_player/{beats.hy.json,episode.json,FACTS.md,PLAN.md}",
+  "03_shorts/render/src/three/{VinylPlayer3D.tsx,parts/vinyl.tsx}, render/src/studio_index.tsx, render/src/data/vinyl_player.json, render/PARTS.md",
+]
+notes = "No paid calls. Rendered on a cloud machine without a GPU (--gl=swangle)."

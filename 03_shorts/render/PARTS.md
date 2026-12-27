@@ -34,6 +34,7 @@ hidden under the skin) and nerves.
 | `things.tsx` | `Gauge` (thermometer with a scale), `Meter`, `Clock` with a sector, `Fan`, `HairDryer`, `Spoon`, `SprayBottle`, `Table`, `Bowl`, `Chair` + `seated`, `Stairs`, `Belt` (treadmill), `Tiles`, `Tick`; clothes: `Glasses`, `CoatSkirt`, `CoatFront`, `Stetho` | hand_dryer, stain_spotlight, luggage_wheels, wrinkled_fingers |
 | `labels.tsx` | `Call` (a label with a line to its thing), `Stamp` (rotated rubber stamp), `Num` (plain text at a 3D point) | snow_quiet, wrinkled_fingers |
 | `merge.tsx` | `build`, `Built`: many coloured parts melted into one mesh, the way to keep a big scene fast | snow_quiet |
+| `vinyl.tsx` | `Player`, `Record`, `Spiral` (its groove as one line), `Groove` (a piece of the groove whose two walls follow two functions) with `rest` + `Diamond` (the needle that lies on both walls), `Line` (a wave as a line), `Gramophone`, `Coil`, `SpeakerCut` (a loudspeaker cut open), `Box` (a small speaker), `avenueGeo` (Northern Avenue, 450 m, to scale) | vinyl_player |
 
 ## Still inside one Short, but good to copy
 
