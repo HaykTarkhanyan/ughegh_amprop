@@ -173,7 +173,7 @@ def cloud_look(label: str, cmd: list[str]) -> int | None:
     return rc
 
 
-MIN_FREE_GB = 12.0  # Aik, 2026-12-24: "make sure that storage doesnt get full"
+MIN_FREE_GB = 10.0  # Aik, 2026-12-24: "make sure that storage doesnt get full" (12); 2026-12-28: "u can go down to 10gb i allow it"
 
 
 def enough_disk(label: str) -> None:

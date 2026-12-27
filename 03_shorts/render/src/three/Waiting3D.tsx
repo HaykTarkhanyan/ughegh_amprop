@@ -21,6 +21,7 @@ import { clamp01, mix3 } from "./kit3";
 import type { V3 } from "./kit3";
 import { Ball, INKY, Lathe, RBox, Seg, Studio, Swarm, Tag, Toy, Tube, clay, gloss, joints, metal, screenOf, shotAt, walk } from "./studio";
 import type { Face, StudioProps, ToyLook, ToyPose } from "./studio";
+import { Painting } from "./props3";
 import { Title, during, pop, ramp } from "./StudioShort";
 import type { StudioDef } from "./StudioShort";
 import type { Timeline } from "./SourceCard";
@@ -62,7 +63,7 @@ type Tm = ReturnType<typeof times>;
 type ShotP = { t: number; T: Tm };
 
 // ================================================================ people
-const HERO: ToyLook = { top: INKY.teal, hair: "#4A3428" };
+const HERO: ToyLook = { top: INKY.teal, hair: "#4A3428", tee: true };
 const PAL: ToyLook = { top: "#F28C38", legs: "#3F4E7A", hair: "#8A4B2A", style: "bob", logo: false };
 const OLD: ToyLook = { top: "#8A6FC2", legs: "#5A5166", hair: "#B9B2AE", style: "short", logo: false, shoes: "#6B4A3A" };
 const BIZ: ToyLook = { top: "#4F74B5", legs: "#2E3654", hair: "#2C2430", style: "short", logo: false, shoes: "#3A2E33" };
@@ -407,7 +408,7 @@ const Office: React.FC<ShotP> = ({ t, T }) => {
   return (
     <>
       <Studio view={cam} floor={false} bg="#F2CE93" at={[0, 0.9, 0]} area={2.6} ambient={0.75} light={2.5} keyDir={[2.6, 6, 5]}>
-        <Built g={officeGeo()} mat={painted(0.8)} /><Built g={plantGeo()} at={[2.3, 0, -1.5]} /><Built g={modelGeo()} />
+        <Built g={officeGeo()} mat={painted(0.8)} /><Painting at={[-0.42, 1.86, -2.0]} h={0.6} /><Built g={plantGeo()} at={[2.3, 0, -1.5]} /><Built g={modelGeo()} />
         <Airplane at={[-1.02, MT + 0.085, 0.05]} yaw={0} scale={0.125} />
         <Copies geo={once("wt-rib", () => BX(0.03, 0.17, 0.19, 0.01))} mat={clay("#FFFFFF", { rough: 0.7 })} items={Array.from({ length: ribs }, (_, i) => ({ p: [X0 + (len * i) / (ribs - 1), MT + 0.095, 0.0] as V3, s: (i % 2 ? [1, 1, 1] : [Math.max(1, (len / (ribs - 1)) * 28), 0.86, 0.86]) as V3, c: i % 2 ? GO : "#8FD6AA" }))} />
         <group position={[xb, MT, 0]}><Built g={bhGeo()} /></group>
@@ -577,7 +578,7 @@ const roomGeo = () => build("wt-room", () => {
   return o;
 });
 const CH = "#E9785C";
-const Room: React.FC<{ children?: React.ReactNode }> = ({ children }) => <><Built g={roomGeo()} mat={painted(0.75)} /><Built g={plantGeo()} at={[1.75, 0, -0.85]} />{children}</>;
+const Room: React.FC<{ children?: React.ReactNode }> = ({ children }) => <><Built g={roomGeo()} mat={painted(0.75)} /><Built g={plantGeo()} at={[1.75, 0, -0.85]} /><Painting at={[-0.14, 1.8, -1.2]} h={0.6} />{children}</>;
 const Book3: React.FC<{ at: V3; t: number }> = ({ at, t }) => { const f = smooth(clamp01(frac(t / 1.7) * 2.4)); return <group position={at} rotation={[-0.75, 0, 0]}>{[-1, 1].map((s) => <group key={s} rotation={[0, s * -0.22, 0]}><RBox at={[s * 0.115, 0, 0]} size={[0.23, 0.31, 0.018]} r={0.006} mat={clay("#D8574A")} /><RBox at={[s * 0.108, 0, 0.018]} size={[0.205, 0.285, 0.022]} r={0.006} mat={clay("#FFFDF6")} />{[0.09, 0.05, 0.01, -0.03, -0.07].map((y) => <RBox key={y} at={[s * 0.108, y, 0.03]} size={[0.15, 0.009, 0.003]} r={0.001} mat={clay("#B9B2BE")} shadow={false} />)}</group>)}<group rotation={[0, -Math.PI * f, 0]} position={[0, 0, 0.032]}><RBox at={[0.1, 0, 0]} size={[0.2, 0.28, 0.003]} r={0.001} mat={clay("#FFFFFF")} /></group></group>; };
 const SITF: [{ p: V3 }, { p: V3 }] = [{ p: [-0.1, 0, 0.4] }, { p: [0.1, 0, 0.4] }];
 const LAP: V3[] = [[0, 0.7, 0.23], [0, 0.625, 0.38], [0, 0.52, 0.53], [0.0, 0.26, 0.58], [0.02, 0.06, 0.66], [0.06, 0.045, 0.84], [-0.1, 0.045, 1.02], [-0.4, 0.045, 1.05], [-0.75, 0.045, 0.9]];
@@ -593,8 +594,8 @@ const TwoChairs: React.FC<ShotP> = ({ t, T }) => {
         <Waiter at={[-0.58, 0, 0]} pose={hp} L={0.35 + 1.75 * k} t={t} then={LAP} eyes={{ open: 0.42, yaw: 0.45 * look, pitch: 0.1 }} hands={[{ i: 0, dir: [0.45, 0.85, -0.05], up: [-0.6, 0.2, 0.7], pose: "fist" }, { i: 1, dir: [-0.2, -0.3, 1], up: [0, 1, 0.3], pose: "flat" }]} />
         <Man look={PAL} at={[0.58, 0, 0]} pose={rp} eyes={{ open: 0.8, yaw: 0.25 * Math.sin(t * 3.4), pitch: -0.4 }} hands={[{ i: 0, dir: [0.35, 0.3, 0.7], up: [-0.8, 0.1, 0.3] }, { i: 1, dir: [-0.35, 0.3, 0.7], up: [0.8, 0.1, 0.3] }]}><Book3 at={[0, 0.94, 0.42]} t={t} /></Man>
       </Studio>
-      <Tag x={540} y={236} on={pop(t, a + 0.1)} size={52}>Դեյվիդ Մայստեր, 1985</Tag>
-      <Tag x={Math.max(260, Math.min(790, screenOf([0.58, 1.5, 0], cam).x))} y={368} on={lab(t, T.busy - 0.05, T.idle - 0.4)} size={54} bg={GOL}>զբաղված</Tag><Tag x={Math.max(260, Math.min(800, screenOf([-0.58, 1.5, 0], cam).x - 110))} y={368} on={pop(t, T.idle - 0.1)} size={54} bg={STANDL}>դատարկ</Tag>
+      <Tag x={540} y={236} on={lab(t, a + 0.1, T.busy - 0.1)} size={52}>Դեյվիդ Մայստեր, 1985</Tag>
+      <Tag x={Math.max(260, Math.min(790, screenOf([0.58, 1.5, 0], cam).x + 90))} y={368} on={lab(t, T.busy - 0.05, T.idle - 0.4)} size={54} bg={GOL}>զբաղված</Tag><Tag x={Math.max(260, Math.min(800, screenOf([-0.58, 1.5, 0], cam).x - 165))} y={368} on={pop(t, T.idle - 0.1)} size={54} bg={STANDL}>դատարկ</Tag>
     </>
   );
 };

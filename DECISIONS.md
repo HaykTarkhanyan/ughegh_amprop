@@ -2,6 +2,16 @@
 
 Newest at the top.
 
+## 91. A running joke on the walls: a painting of the ogre in a pink robe, drawn by our own code
+
+- **Date / status:** 2026-12-28, active; first hung in `waiting` (the waiting room and the director's office)
+- **Decision:** `Painting` in `props3.tsx` hangs `public/brand/painting.jpg` on a wall. The picture is our own 3D portrait (`parts/portrait.tsx`), rendered once and turned into an oil painting (`render/non_essential/`).
+- **Why:** Aik: "add a painting to some of the walls - i like this one", then "its better if we recreate it, because this is just a shopping image". Drawn by code because of #19 (no pictures from image models).
+- **Alternatives rejected:** the shop photo, straightened and enlarged with Real-ESRGAN (sharp enough, but its paint-by-numbers patches stayed); an image model (#19).
+- **What would change this:** Aik gets tired of it, or it draws the eye away from what a scene explains: then it goes from that wall.
+
+The same day: the render lock now lets a render start down to 10 GB of free disk space instead of 12 (Aik: "u can go down to 10gb i allow it"), and no Gemini review runs without asking Aik (CONVENTIONS.md).
+
 ## 90. The hero gets a white shirt with green sleeves; the logo on it is larger (first tried in the earworm Short)
 
 - **Date / status:** 2026-12-28, on trial in `earworm` only

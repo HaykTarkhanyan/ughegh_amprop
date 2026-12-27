@@ -294,12 +294,12 @@ const ik = (a: THREE.Vector3, target: THREE.Vector3, l1: number, l2: number, pol
 };
 
 // the shirt logo: loaded once; Studio waits for it, so the first drawn frame already has it
-let logoTex: THREE.Texture | null = null, teeTex: THREE.Texture | null = null; // teeTex: the same logo, larger, for `look.tee` (a white shirt with sleeves in the colour of `top`)
+let logoTex: THREE.Texture | null = null, paintingTex: THREE.Texture | null = null, teeTex: THREE.Texture | null = null; // teeTex: the same logo, larger, for `look.tee` (a white shirt with sleeves in the colour of `top`)
 const logoLoad = () =>
   once("logoload", () => new Promise<void>((ok, bad) => {
-    let left = 2;
+    let left = 3;
     const get = (f: string) => { const x = new THREE.TextureLoader().load(staticFile(f), () => { if (--left === 0) ok(); }, undefined, () => bad(new Error(`public/${f} could not be loaded`))); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; return x; };
-    logoTex = get("brand/shirt.png"); teeTex = get("brand/shirt_tee.png");
+    logoTex = get("brand/shirt.png"); teeTex = get("brand/shirt_tee.png"); paintingTex = get("brand/painting.jpg");
   }));
 let logoDone = false;
 export const useLogo = () => {
@@ -312,6 +312,7 @@ export const useLogo = () => {
   return ready;
 };
 const logoMat = () => once("logo", () => new THREE.MeshStandardMaterial({ map: logoTex, transparent: true, roughness: 0.8 }));
+export const paintingMat = () => once("painting", () => new THREE.MeshPhysicalMaterial({ map: paintingTex, roughness: 0.55, envMapIntensity: 0.4 })); // for `Painting` in props3.tsx
 const teeMat = () => once("logotee", () => new THREE.MeshStandardMaterial({ map: teeTex, transparent: true, roughness: 0.8 }));
 
 const TORSO: [number, number][] = [[0, -0.05], [0.12, -0.045], [0.158, 0.0], [0.165, 0.1], [0.168, 0.24], [0.182, 0.36], [0.172, 0.44], [0.12, 0.505], [0.066, 0.53], [0, 0.535]];

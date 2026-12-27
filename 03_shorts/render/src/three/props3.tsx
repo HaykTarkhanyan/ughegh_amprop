@@ -2,8 +2,22 @@
 import React from "react";
 import { random } from "remotion";
 import * as THREE from "three";
-import { Ball, INKY, RBox, Seg, Tube, clay, gloss, metal } from "./studio";
+import { Ball, INKY, RBox, Seg, Tube, clay, gloss, metal, paintingMat } from "./studio";
 import type { V3 } from "./kit3";
+
+// ---------------------------------------------------------------- the painting: the ogre in a pink robe (public/brand/painting.jpg, drawn by parts/portrait.tsx), in a gold frame
+// `at` is the middle of its back on the wall, `h` the height of the canvas (4:5)
+export const Painting: React.FC<{ at: V3; h?: number; yaw?: number; tilt?: number }> = ({ at, h = 0.7, yaw = 0, tilt = 0 }) => {
+  const w = h * 0.8, f = h * 0.1, gold = clay("#D9A441", { rough: 0.32, metal: 0.35, coat: 0.4 }), dark = clay("#A8742A", { rough: 0.4, metal: 0.3 });
+  return (
+    <group position={at} rotation={[0, yaw, tilt]}>
+      <RBox at={[0, 0, 0.02]} size={[w + f * 2, h + f * 2, 0.04]} r={0.015} mat={dark} />
+      {[-1, 1].map((s) => <React.Fragment key={s}><RBox at={[s * (w / 2 + f * 0.5), 0, 0.04]} size={[f, h + f * 2, 0.05]} r={f * 0.22} mat={gold} /><RBox at={[0, s * (h / 2 + f * 0.5), 0.04]} size={[w + f * 2, f, 0.05]} r={f * 0.22} mat={gold} /></React.Fragment>)}
+      {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b]) => <Ball key={`${a}${b}`} at={[a * (w / 2 + f * 0.5), b * (h / 2 + f * 0.5), 0.062]} r={[f * 0.62, f * 0.62, 0.018]} mat={gold} />)}
+      <mesh position={[0, 0, 0.047]} material={paintingMat()} receiveShadow><planeGeometry args={[w, h]} /></mesh>
+    </group>
+  );
+};
 
 // ---------------------------------------------------------------- luggage
 // A cabin case. tilt: leaned back (toward -z, its handle side) on its two rear wheels, radians. handle: 0 in, 1 out. roll: how far it has rolled (m).

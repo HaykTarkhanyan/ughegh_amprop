@@ -289,15 +289,15 @@
   "title": "why songs get stuck in your head (earworms)",
   "strand": "why is it so",
   "layout": "portrait_v2",
-  "beats": 9,
-  "planned_s": 117,
-  "script_sha": "1cffe8597062",
-  "approved_sha": null,
+  "beats": 10,
+  "planned_s": 132,
+  "script_sha": "fc5fcacfa7f6",
+  "approved_sha": "fc5fcacfa7f6",
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
   },
-  "status": "script waiting for review"
+  "status": "approved"
  },
  {
   "folder": "english_spelling",

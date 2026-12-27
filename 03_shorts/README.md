@@ -87,7 +87,7 @@ PATH, and `npm ci` in `render/`. Offline tests: `python -m unittest discover -s 
    says whether the render copy is current. Check stills of changed scenes first, render in full last
    (`PROCESS_NOTES.md`). The bake-off (`bakeoff/`) is frozen history.
 6. Review, in this order: `python tools/contact_sheet.py <mp4> --out sheet.png` (a frame per second with the safe
-   area drawn; read it), then `python tools/gemini_review.py <540x960 preview> <short>/beats.hy.json --out
+   area drawn; read it), then, only if Aik said yes to it (2026-12-28), `python tools/gemini_review.py <540x960 preview> <short>/beats.hy.json --out
    <short>/review/gemini_review.json` (~$0.02; verify each finding), then
    `python tools/media_gallery.py <files> --out <page>.html` and open it with html-review for Hayk.
 7. Status: `python tools/episodes.py` rebuilds `episodes.json` (beats, planned length, script hash, narration,

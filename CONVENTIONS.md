@@ -86,6 +86,9 @@ Recurring choices, written down once they have been made twice.
 - New-style Shorts: the paper look and `CaptionsV2` (DECISIONS.md #38), `{"layout": "portrait_v2"}` in `episode.json`,
   shared pieces from `kit.tsx`; drawings fill the frame between the title (y ~290) and the captions (y 1210).
 
+- No Gemini review (`tools/gemini_review.py`) without asking Aik first, even though it costs only 2-3 cents (Aik, 2026-12-28: "pls dont do
+  gemini reviews without asking me"). The Gemini voice (`tts_gemini.py`) is a different thing and stays as it is.
+
 ## Manim scenes (03_shorts/manim, DECISIONS #57)
 
 - Every new Short has the same layout (`manim/layout.py`, `HOUSE_LAYOUT = True`): all on the centre line x 540, picture inside
