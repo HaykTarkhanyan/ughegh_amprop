@@ -1,0 +1,68 @@
+[
+  {
+    "key": "hook",
+    "text": "Մեկ կիրակի բաց թողեցիր, ու Նոր տարվա խոստումդ արդեն խախտված է։ Բա կա՞ խոստում, որը հնարավոր չէ խախտել։",
+    "screen": "Կա՞ խոստում, որը|հնարավոր չէ խախտել",
+    "visual": "A narrow red plank bridge over a snowy gully, a small flag at its far end. The third board snaps and the hero drops into the snow. Ararat stands behind everything."
+  },
+  {
+    "key": "bridge",
+    "text": "Ասենք՝ որոշել ես ամեն կիրակի գնալ տատիկիդ մոտ։ Տարվա մեջ 52 կիրակի կա, ուրեմն կամուրջդ էլ 52 տախտակ ունի, ծայրին՝ դրոշը։ Հասնելու մեկ ձև կա՝ բոլորը։ Իսկ ընկնելու համար մեկ բաց թողած կիրակին հերիք է։",
+    "visual": "The whole bridge from the side: 52 boards light up one after another up to the flag, then one falls out."
+  },
+  {
+    "key": "half",
+    "text": "Շվեդական մի հետազոտության մեջ հազարից ավելի մարդու ամբողջ տարին հարցնում էին՝ պահո՞ւմ են իրենց որոշումը։ Դեկտեմբերին պատասխանածների 55 տոկոսն ասաց՝ այո։ Այսինքն՝ գրեթե ամեն երկրորդը կամրջից ընկել էր։",
+    "screen_small": "Oscarsson et al., 2020, PLoS ONE (self-reported)",
+    "visual": "Twenty short bridges side by side with a figure on each; nine figures drop into the snow, eleven stay."
+  },
+  {
+    "key": "grey",
+    "text": "Յութուբից Սի Ջի Փի Գրեյն ասում է՝ տարվա համար նպատակի փոխարեն թեմա ընտրիր։ Գաղափարը նրանն է, օրինակները՝ իմը։",
+    "screen_small": "CGP Grey, You Need a Theme, Not a Goal, YouTube, 2020",
+    "visual": "The hero sits in the snow under the broken bridge and looks up. A card with the name CGP Grey and the title of his video, no picture of his."
+  },
+  {
+    "key": "direction",
+    "text": "Օրինակ՝ «Մոտիկների տարի»։ Սա արդեն կամուրջ չէ, ուղղություն է։ Ոնց որ Արարատը։ Որտեղ էլ կանգնած լինես, կարող ես շրջվել դեպի այն ու քայլ անել։",
+    "visual": "The camera rises: beside the red bridge lies the whole wide white field, and Ararat takes up the horizon. Yellow tracks start from everywhere and all lead to it."
+  },
+  {
+    "key": "steps",
+    "text": "Կիրակի չհասցրի՞ր։ Երեքշաբթի զանգիր տատիկիդ, սա էլ է քայլ նույն կողմը։ Մի ամբողջ շաբաթ մոռացա՞ր։ Ոչինչ չի կոտրվել, շրջվում ես ու շարունակում։",
+    "visual": "The hero walks in the field: steps toward the mountain leave yellow prints, steps away leave grey ones. He wanders off, turns round, goes on."
+  },
+  {
+    "key": "fork",
+    "text": "Թեման հենց ճամփաբաժանին է պետք գալիս։ Գործից տուն ես գնում, իսկ ընկերդ երկու կանգառ այն կողմ է ապրում։ Ուղիղ տո՞ւն, թե՞ մի բաժակ թեյ նրա մոտ։ Հարցդ միշտ նույնն է՝ ո՞րն է թեմայիս ավելի մոտ։",
+    "visual": "A snowy fork in the evening: a dark house on one side, a friend in a lit doorway with a glass of tea on the other. The second path turns yellow."
+  },
+  {
+    "key": "riddle",
+    "text": "Հիմա ստուգենք։ «Այս տարի 12 նոր մարդու հետ ծանոթանալ»։ Սա նպատա՞կ է, թե՞ թեմա։",
+    "visual": "A board with the sentence between a small red bridge and a small yellow compass. One second to choose.",
+    "pause_after": 1.0
+  },
+  {
+    "key": "answer",
+    "text": "Նպատակ է։ 11-ի վրա կանգնեցիր, ու ձախողել ես։ Իսկ «Նոր ծանոթների տարի»-ն թեմա է։ Կանոնը պարզ է՝ եթե կարող ես ձախողել, ուրեմն դեռ նպատակ է։",
+    "visual": "Twelve boards, eleven filled, the twelfth missing. Then the field again, new people come from all sides."
+  },
+  {
+    "key": "limit",
+    "text": "Բայց սա թույլ կողմ էլ ունի։ Ձախողել չես կարող, բայց չես էլ իմանա՝ հասա՞ր, թե՞ ոչ։ Ու ես հետազոտություն չգտա, որը ցույց տար, որ թեման նպատակից լավ է աշխատում։ Քննությանը պատրաստվելիս ինձ նպատակ է պետք, ոչ թե թեմա։",
+    "visual": "The hero walks and walks, Ararat stays the same size. No flag anywhere. Then a short solid bridge with an exam sheet at its end."
+  },
+  {
+    "key": "monday",
+    "text": "Հունվարի 1-ն էլ պարտադիր չէ։ Մի հետազոտությամբ՝ ամերիկյան համալսարանում մարզասրահ գնալու հավանականությունը տարեսկզբին 12 տոկոսով էր աճում, իսկ շաբաթվա սկզբին՝ 33։ Սովորական երկուշաբթին էլ է հարմար օր։",
+    "screen_small": "Dai, Milkman, Riis, 2014, Management Science",
+    "visual": "Two calendar pages stand in the snow, January 1 and Monday, each on a column of snow: 12% and 33%."
+  },
+  {
+    "key": "closing",
+    "text": "Իսկ քո տարվա թեման ո՞րն է։ Կամուրջը կկոտրվի, ուղղությունը՝ ոչ։",
+    "screen": "Կամուրջը կկոտրվի,|ուղղությունը՝ ոչ",
+    "visual": "The key picture: broken red bridge on the left, the hero and his yellow track on the right, both under Ararat. The last picture is the first one."
+  }
+]
