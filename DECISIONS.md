@@ -2,6 +2,15 @@
 
 Newest at the top.
 
+## 89. The channel has a website: plain pages from a Python script, on GitHub Pages at the free address
+
+- **Date / status:** 2026-12-27, active
+- **Decision:** https://hayktarkhanyan.github.io/ughegh_amprop/ is built by `website/build.py` on the PC into `docs/`, from the files every video already has. Seven groups; the ten finished videos show greyed out as "Շուտով", the 53 planned ones as a to-do list under their group.
+- **Why:** Aik chose GitHub Pages, design A of three samples ("I love A"), "a bit more categories", the planned videos "with lower prio and a note that its a todo", the free address "for good" and "put it online directly". For the build he said "whatever suits best, but no need for running github twice a day": the pages are committed, so no GitHub job
+  runs, and a scheduled video opens by itself in the visitor's browser. Videos stay on YouTube (a site may hold 1 GB, one Short is about 40 to 270 MB); its player loads only after a tap.
+- **Alternatives rejected:** the same script as a GitHub Action (twice a day, not wanted); Astro (two major versions in 2026, more upkeep than a few templates need); an own domain (about $11 a year); designs B (one big video, then colour blocks to swipe) and C (a list of questions).
+- **What would change this:** games on the site or a full English version (then Astro); more than about 60 videos (then search); wanting an address without the GitHub name (a domain; the old address then forwards, but the Meta app's privacy link has to be updated).
+
 ## 88. The channel gets a LinkedIn Page after all, posted to by hand
 
 - **Date / status:** 2026-12-27, active; supersedes #35

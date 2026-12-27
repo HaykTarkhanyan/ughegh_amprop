@@ -1,0 +1,19 @@
+# The website
+
+https://hayktarkhanyan.github.io/ughegh_amprop/ (GitHub Pages, branch `main`, folder `docs/`; DECISIONS #89)
+
+- `build.py` writes the finished pages into `docs/`. Never edit those by hand, except `docs/privacy.html`: that page is written by hand, and the Meta app links to its address.
+- `site.json`: the groups, the planned videos ("Դեռ անելիք") with their short titles, the webinars, the links.
+- `site.css`, `site.js`: look, player, share button. Copied into `docs/`.
+
+**After every post or schedule** (a new `published.json` entry): `python website/build.py` (~5 s), commit `docs/`, push. Live after about a minute.
+
+**A planned video gets its `publish.json`:** move its folder from `todo` to `videos` in `site.json`. The build stops and names it until that is done, and also when an episode is in no group.
+
+What shows as what:
+- on YouTube and public: cover, own page, player. The newest one is on top of the home page
+- scheduled (`publish_at` in the future): greyed out with "Շուտով"; `site.js` opens it by itself at that moment, without a new build
+- `publish.json` but no YouTube link yet: greyed out with "Շուտով"
+- everything else: a line in the to-do list of its group
+
+Needs Pillow, fonttools and brotli (built with Pillow from the main Python, fonttools 4.68.0). To look at it before pushing, serve `docs/` under `/ughegh_amprop/`; only `404.html` uses absolute addresses.

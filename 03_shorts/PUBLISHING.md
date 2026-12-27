@@ -179,6 +179,7 @@ which `ugheghamprop` satisfies.
   description names the four platforms, no Notion (changed once through the Telethon session with Aik's OK for this one change, Q6; the code stays read-only). Instagram: links only in the phone app, so left out (Aik does nothing on the phone). Six videos of 2025 still link to Notion in their own descriptions: 8SLsOBWbuGs,
   5MtsvgpeOHU, rzH59KVBhHw, O2jyzAW0RoQ, yIoV0wVEw98, 1EaplK9GonY.
 - **2026-12-27:** the link to the disabled Instagram is gone from YouTube's description and Links (checked after a reload). Facebook's About > Links still has it: by hand.
+- **Website (2026-12-27, DECISIONS #89):** https://hayktarkhanyan.github.io/ughegh_amprop/ . After every post or schedule: `python website/build.py`, commit `docs/`, push (`website/README.md`).
 - **LinkedIn (2026-12-27, DECISIONS #88):** a Page for the channel, made and posted to by hand (never with Playwright: LinkedIn forbids automation). Form: Company, "0-1 employees", "Self-employed". Cover 4200 x 700: the
   middle strip of `yt_banner.png` (`ffmpeg -vf "crop=2560:426:0:507,scale=4200:700"`), logo `profile_logo.png`.
 
