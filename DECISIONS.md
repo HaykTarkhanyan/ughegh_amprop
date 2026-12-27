@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 92. 3D finals render on a free Colab T4 (`cloud/t4.py`); the laptop is the reserve, Google Cloud only for a PC that is off
+
+- **Date / status:** 2026-12-28, active (replaces the cloud box of #87 as the usual way for finals of studio Shorts; Manim and 2D finals stay on GCP, #54)
+- **Decision:** `python -u cloud/t4.py <short>:<Id>:<Name>` packs the film, renders it on a Colab T4 with `--gl=angle-egl`, brings the pieces here, makes the sound and joins. `--scale 0.6` makes a draft. A draft Aik is waiting for still comes from the laptop.
+- **Why:** Aik: "what if we use t4 gpu from google colab?" The same 240 frames of `earworm` at 1080 x 1920: T4 86 s (2.9 a second), laptop 146 s with two tabs. Google Cloud's 16 CPUs draw about 1.05 a second (300 frames in 17 to 21 min, four pieces side by side), because they have no graphics chip. The whole film (4,025 frames) took 21 min on the T4. Its picture equals the laptop's: mean difference 1.7 of 255.
+- **Alternatives rejected:** the laptop for finals (busy for over half an hour a film); Google Cloud with all CPUs (about 70 min and about 1 euro of credit a film; a GPU there is not allowed on the trial account); a rented GPU (money; the T4 is only 12% busy, Colab's 2 CPUs are the limit).
+- **What would change this:** Colab gives no T4 or cuts the free hours; films over 8,000 frames (the CLI forgets a session after 60 min); joining on the laptop (4 to 8 min) becomes the slow part: then render in BT.709 at once and join without encoding again.
+
 ## 91. A running joke on the walls: a painting of the ogre in a pink robe, drawn by our own code
 
 - **Date / status:** 2026-12-28, active; first hung in `waiting` (the waiting room and the director's office); from now on now and then in a new film where a room has a wall for it, the finished films stay as they are (Aik)

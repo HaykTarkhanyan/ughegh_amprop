@@ -86,9 +86,10 @@ def piece(short: str, cid: str, d: Path, i: int, a: int, z: int) -> Path:
     return f
 
 
-def join(name: str, d: Path, parts: list[Path], n: int) -> None:
+def join(name: str, d: Path, parts: list[Path], n: int, out: Path | None = None) -> None:
     (d / "parts.txt").write_text("".join(f"file '{p.name}'\n" for p in parts), encoding="utf-8")
-    out = HERE / f"out/final/{name}_final.mp4"
+    out = out or HERE / f"out/final/{name}_final.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
     tmp = d / "joined.mp4"
     sh(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(d / "parts.txt"), "-i", str(d / "sound.wav"), "-map", "0:v", "-map", "1:a", "-vf",
         "scale=in_range=limited:out_range=limited:in_color_matrix=bt601:out_color_matrix=bt709:flags=accurate_rnd+full_chroma_int+full_chroma_inp+bicubic,format=yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",

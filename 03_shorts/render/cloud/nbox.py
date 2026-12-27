@@ -121,29 +121,15 @@ def run(short: str, out: Path, cmd: list[str]) -> int:
     return fetch_job(send(short, cmd), out, t0)
 
 
-def send(short: str, cmd: list[str]) -> str:
-    """Put a job on the box and return its id; the box does it also when this PC is switched off."""
-    if not STATE.exists():
-        raise SystemExit("no box is up: python cloud/nbox.py up")
-    shorts, entry = [short], one_entry(short)
-    t0, job = time.time(), f"z{time.strftime('%m%d%H%M%S')}-{short}-{secrets.token_hex(2)}"  # the box takes jobs in the order of their names: first come, first served
+def pack(short: str, tar: Path, cmd: str) -> None:
+    """One film alone as a package for another machine: src/ with its entry point, the .mjs files, brand, sounds, font, and cmd.sh. For the box here and for the T4 (cloud/t4.py)."""
     with tempfile.TemporaryDirectory() as d:
-        tar = Path(d) / "job.tar.gz"
-        sh = Path(d) / "cmd.sh"
-        # narrations carry their build id in the name: each is uploaded once and fetched by the box
-        fetch = ""
-        for x in shorts:
-            for f in sorted((HERE / "public" / x).glob("narration_*.wav")):
-                name = f"nbox/public/{x}/{f.name}"
-                if api(f"{API}/{quote(name, safe='')}", missing_ok=True) is None:
-                    put(name, f)
-                fetch += f"mkdir -p public/{x} && gcloud storage cp gs://{BUCKET}/{name} public/{x}/ --quiet 2>/dev/null\n"
-        sh.write_bytes((fetch + " ".join(f"'{c}'" for c in cmd) + "\n").encode())
+        (Path(d) / "cmd.sh").write_bytes(cmd.encode())
         with tarfile.open(tar, "w:gz") as t:
-            # of src/data only this Short's timeline (the data is 95% of src/); src/one.tsx exists only on the box
-            (Path(d) / "one.tsx").write_text(entry, encoding="utf-8")
+            # of src/data only this Short's timeline (the data is 95% of src/); src/one.tsx exists only on the other machine
+            (Path(d) / "one.tsx").write_text(one_entry(short), encoding="utf-8")
             t.add(Path(d) / "one.tsx", "src/one.tsx")
-            data = [f"src/data/{x}.json" for x in shorts] + data_of(short)
+            data = [f"src/data/{short}.json"] + data_of(short)
             t.add(HERE / "src", "src", filter=lambda i: i if i.isdir() or not i.name.startswith("src/data/") or i.name in data else None)
             for f in HERE.glob("tsconfig*.json"):
                 t.add(f, f.name)
@@ -154,7 +140,26 @@ def send(short: str, cmd: list[str]) -> str:
                 t.add(f, f.name)
             for p in ("brand", "sfx", "NotoSansArmenian-Variable.ttf"):
                 t.add(HERE / "public" / p, f"public/{p}")
-            t.add(sh, "cmd.sh")
+            t.add(Path(d) / "cmd.sh", "cmd.sh")
+
+
+def send(short: str, cmd: list[str]) -> str:
+    """Put a job on the box and return its id; the box does it also when this PC is switched off."""
+    if not STATE.exists():
+        raise SystemExit("no box is up: python cloud/nbox.py up")
+    shorts = [short]
+    t0, job = time.time(), f"z{time.strftime('%m%d%H%M%S')}-{short}-{secrets.token_hex(2)}"  # the box takes jobs in the order of their names: first come, first served
+    with tempfile.TemporaryDirectory() as d:
+        tar = Path(d) / "job.tar.gz"
+        # narrations carry their build id in the name: each is uploaded once and fetched by the box
+        fetch = ""
+        for x in shorts:
+            for f in sorted((HERE / "public" / x).glob("narration_*.wav")):
+                name = f"nbox/public/{x}/{f.name}"
+                if api(f"{API}/{quote(name, safe='')}", missing_ok=True) is None:
+                    put(name, f)
+                fetch += f"mkdir -p public/{x} && gcloud storage cp gs://{BUCKET}/{name} public/{x}/ --quiet 2>/dev/null\n"
+        pack(short, tar, fetch + " ".join(f"'{c}'" for c in cmd) + "\n")
         size = tar.stat().st_size / 1e6
         put(f"nbox/jobs/{job}.tar.gz", tar)
     log.info("%s sent (%.1f MB, %.0f s)", job, size, time.time() - t0)
