@@ -30,7 +30,7 @@ Gmail (terms accepted with country Germany, no billing), YouTube Data API v3 ena
 client in `00_notes/.secrets/youtube_oauth_client_ugheghamprop.json`, the token from `publish.py auth youtube` in
 `youtube_token_ugheghamprop.json`; `publish.py check`: "YouTube token OK: channel 'Ուղեղ Ամպրոպ'". In Testing the
 refresh token expires after 7 days: run `auth youtube` again when `check` fails (the browser asks the channel account;
-"Google hasn't verified this app" > Continue). Publishing the app (no weekly expiry) needs a home page, a privacy
+"Google hasn't verified this app" > the small Continue, not the big "Back to safety", which ends the login). Publishing the app (no weekly expiry) needs a home page, a privacy
 policy link and their domain as an authorized domain on the Branding page. Gotcha: the "Add users" panel's Save did
 nothing on a mouse click; focus + Enter saved it (check the list after a reload).
 
@@ -178,7 +178,8 @@ which `ugheghamprop` satisfies.
   Telegram, Facebook and the feedback form; Facebook: About > Links has YouTube, Telegram, TikTok, Instagram. TikTok: unchanged, 65 of the 80 characters are Aik's sentence, no room for links. Telegram: its channel
   description names the four platforms, no Notion (changed once through the Telethon session with Aik's OK for this one change, Q6; the code stays read-only). Instagram: links only in the phone app, so left out (Aik does nothing on the phone). Six videos of 2025 still link to Notion in their own descriptions: 8SLsOBWbuGs,
   5MtsvgpeOHU, rzH59KVBhHw, O2jyzAW0RoQ, yIoV0wVEw98, 1EaplK9GonY.
-- **LinkedIn:** no Page for the channel (DECISIONS #35); Hayk shares selected videos from his own profile.
+- **LinkedIn (2026-12-27, DECISIONS #88):** a Page for the channel, made and posted to by hand (never with Playwright: LinkedIn forbids automation). Form: Company, "0-1 employees", "Self-employed". Cover 4200 x 700: the
+  middle strip of `yt_banner.png` (`ffmpeg -vf "crop=2560:426:0:507,scale=4200:700"`), logo `profile_logo.png`.
 
 ## Covers (DECISIONS #85, checked on 2026-12-24)
 
@@ -332,6 +333,11 @@ bulls_cows: the chip still said "1 link left" with that text in the box.
     https://www.tiktok.com/@ugheghamprop/video/7722423717002857750
   - Facebook and Instagram: one reel in Business Suite, "Share now", first suggested thumbnail (frame 0); live after 2-3 min; links from the Graph API
     (`/{page}/video_reels`, `/{ig}/media`). https://www.facebook.com/reel/2569461006910076/ , https://www.instagram.com/reel/DhSRo6vMpDK/
+- **The road to Amberd (2026-12-27):** the full-height final (DECISIONS #87), no AI label.
+  - TikTok, 14:36 Yerevan time, by Claude in Playwright; all four hashtags picked from the list, "No issues found" in about 3 min, public after about 1 min: https://www.tiktok.com/@ugheghamprop/video/7723930794611199254
+  - YouTube, 14:41, `publish.py post` after a new `auth youtube`; upload and cover 72 s: https://www.youtube.com/watch?v=hXumAX7PH1E
+  - LinkedIn, by Aik: https://www.linkedin.com/feed/update/urn:li:activity:7542899671417946112
+  - Facebook, by Aik as a Reel from the Page: https://www.facebook.com/share/v/1edqKFzog2/
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 

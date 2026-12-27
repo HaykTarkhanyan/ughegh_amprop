@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 88. The channel gets a LinkedIn Page after all, posted to by hand
+
+- **Date / status:** 2026-12-27, active; supersedes #35
+- **Decision:** «Ուղեղ Ամպրոպ» has its own LinkedIn Page, made by Aik by hand. Posts are the Armenian caption plus two or three sentences in English. Claude prepares the files and texts and never opens LinkedIn with an automated browser.
+- **Why:** Aik, "lets also setup linkedin now as well", after asking whether an admin is shown on a Page. LinkedIn allows a profile only for a real person, so a channel can only have a Page. The English lines are for followers who don't read Armenian.
+- **Alternatives rejected:** posts from Aik's own profile only (#35, recommended again by Claude: personal posts reach more people than a new Page with 0 followers); a second LinkedIn account in the channel's name (against LinkedIn's rules).
+- **What would change this:** after about 10 posts the Page's median views stay far below the other platforms: then only the videos that suit LinkedIn (maths, AI).
+
 ## 87. 3D Shorts fill the whole height; the captions stand on the picture
 
 - **Date / status:** 2026-12-25, active; changes #73 for the 3D studio Shorts (the Manim Shorts keep it)
@@ -454,7 +462,7 @@ Newest at the top.
 
 ## 35. No LinkedIn Page for the channel; selected videos go out from Hayk's personal LinkedIn
 
-- **Date / status:** 2026-12-05, active; reverses the same day's Q35 ("A LinkedIn Page for the channel")
+- **Date / status:** 2026-12-05, superseded by #88; reverses the same day's Q35 ("A LinkedIn Page for the channel")
 - **Decision:** «Ուղեղ Ամպրոպ» gets no LinkedIn Page. Hayk shares the occasional video (the long ones first) or a post on how the channel is made from his own profile.
 - **Why:** Hayk, Q40: "Skip the Page". LinkedIn Page posts reach far fewer people than personal posts: every 2026 source found agrees on the direction, the size runs from 2.75x more impressions (Refine Labs) to 6-10x (vendor compilations), mostly marketing-vendor data. A new Page starts at 0 followers. The audience for Armenian Shorts is on Shorts, Reels and TikTok; the LinkedIn-shaped story ("made with Claude Code") is about Hayk and lands better from his profile. One more account and one more upload per video otherwise, and an empty Page looks abandoned.
 - **Alternatives rejected:** creating the Page anyway (above); creating it only to hold the name (an empty Page reads as a dead channel).
