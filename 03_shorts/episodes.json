@@ -90,6 +90,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "blood_pressure",
+  "title": "why the arm taps at 110 and goes quiet at 70",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 9,
+  "planned_s": 118,
+  "script_sha": "660a3dd086db",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "bohr_beer",
   "title": "Bohr's beer: the benefit and the imaginary pipe",
   "strand": "why is it so",
@@ -180,6 +195,21 @@
   "status": "approved"
  },
  {
+  "folder": "defibrillator",
+  "title": "defibrillator: what a defibrillator really does",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 9,
+  "planned_s": 139,
+  "script_sha": "b28092db5425",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "depth_two_eyes",
   "title": "How two eyes give you depth",
   "strand": "why is it so",
@@ -240,6 +270,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "door_lock",
+  "title": "How does a lock know its own key? (door_lock)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 11,
+  "planned_s": 136,
+  "script_sha": "bae4c45a5f0b",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "earworm",
   "title": "why songs get stuck in your head (earworms)",
   "strand": "why is it so",
@@ -296,6 +341,21 @@
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "fuel_nozzle",
+  "title": "fuel_nozzle: how a petrol nozzle knows that the tank is full",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 10,
+  "planned_s": 123,
+  "script_sha": "250c740eb455",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
   },
   "status": "script waiting for review"
  },
@@ -885,6 +945,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "ship_uphill",
+  "title": "How does a ship climb a hill? (ship_uphill)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 12,
+  "planned_s": 117,
+  "script_sha": "77d90c44c763",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "simpson",
   "title": "Simpson's paradox (better in every group, worse overall)",
   "strand": "thinking error",
@@ -1063,6 +1138,21 @@
    "matches_script": true
   },
   "status": "approved"
+ },
+ {
+  "folder": "vinyl_player",
+  "title": "how a needle in a groove turns into music",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 10,
+  "planned_s": 117,
+  "script_sha": "4b3e5b7cfbbc",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
  },
  {
   "folder": "waiting",
