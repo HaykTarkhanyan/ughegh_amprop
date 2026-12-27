@@ -1,0 +1,20 @@
+title = "New Short: what a defibrillator really does (silent 3D draft)"
+date = "2026-12-27"
+time = "05:30"
+session_id = "duet-defibrillator"
+areas = ["03_shorts/defibrillator", "03_shorts/render"]
+done = [
+  "Facts from the MSD Manual, Resuscitation Council UK 2025 and a 2018 study (FACTS.md): a shock silences chaos, it does not start a flat line.",
+  "Script of 9 beats, about 2:20 (beats.hy.json, PLAN.md); planned silent timeline of 142.3 s.",
+  "3D scene Defibrillator3D.tsx, parts in three/parts/defib.tsx; an own end card (StudioShortClear.tsx) where the brain does not cover the subscribe button.",
+  "Silent draft of the whole film at 648x1152.",
+]
+pending = [
+  "Aik: DF1 (whose voice), DF2 (keep the survey), DF3 (a doctor's look at the script).",
+  "Not done: voice, Armenian lint and native read, cover, entries in the plan board and the episodes list.",
+]
+next = [
+  "Aik watches the draft and answers DF1-DF3; then the voice, the real timeline and the full-size render.",
+]
+files = ["03_shorts/defibrillator/PLAN.md", "03_shorts/defibrillator/FACTS.md", "03_shorts/render/src/three/Defibrillator3D.tsx", "03_shorts/render/src/three/parts/defib.tsx", "03_shorts/render/src/three/StudioShortClear.tsx"]
+notes = "Made on a cloud machine without a GPU (--gl swangle). Shared files touched: src/studio_index.tsx (two imports and one call), PARTS.md (one row)."

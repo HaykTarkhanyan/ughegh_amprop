@@ -21,6 +21,8 @@ import { HYPNIC } from "./three/Hypnic";
 import { LEAP_YEARS } from "./three/LeapYears3D";
 import { SEASONS } from "./three/Seasons3D";
 import { AMBERD_ROAD } from "./three/AmberdRoad3D";
+import { DEFIBRILLATOR } from "./three/Defibrillator3D";
+import { studioCompositionClear } from "./three/StudioShortClear";
 import { DOOR_LOCK } from "./three/DoorLock3D";
 import { VINYL_PLAYER } from "./three/VinylPlayer3D";
 import { FUEL_NOZZLE } from "./three/FuelNozzle3D";
@@ -52,4 +54,4 @@ registerRoot(() => <>{[
   BLIND_SPOT, DESSERT, HANGOVER, HYPNIC, LEAP_YEARS, SEASONS, SOUND_SIDE, TICKLE,
   FEAR_TWO_ROADS, MEM_DOORWAY, MONTY_HALL, SLEEP_PARALYSIS, GPS_EINSTEIN, MICROWAVE, SHAZAM,
   LONDON_BOMBS, MEM_FAIR_SHARE, BAYES_TEST, QWERTY, MEM_FACE_NAME, SIMPSON, EARWORM, WAITING, SPOTIFY_SHUFFLE, MAMA_WORDS, BIRTHDAY_PARADOX, MEM_CRASH_WORD, AMBERD_ROAD, BLOOD_PRESSURE, FUEL_NOZZLE, VINYL_PLAYER, DOOR_LOCK,
-].map(studioComposition)}</>);
+].map(studioComposition)}{studioCompositionClear(DEFIBRILLATOR)}</>);

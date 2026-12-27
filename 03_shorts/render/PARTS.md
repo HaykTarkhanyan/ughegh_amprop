@@ -67,6 +67,7 @@ Still inside their Short, most of them not exported: copy them, or move them int
 | Petrol, valves, floats | `parts/nozzle.tsx`: a petrol nozzle closed or cut open (`Nozzle`, drawn from one state `Noz`), `Tank`, `Jet`, `Splash`, `CarSide`; `Pump` (fuel dispenser with a display) and `Station`, `Toilet` (cistern with a float), `Barrel` (half a barrel being filled) in FuelNozzle3D |
 | Locks and keys | `parts/lock.tsx`: a pin tumbler lock drawn from one state (`LockS`): cut along (`LockCut`), across one pin (`LockEnd`), the case with cam and bolt (`LockCase`), the plate on a door (`LockFace`); `LockKey` with any five depths, `keyGeo` for many at once. A person who unlocks a door (`AtDoor`) in DoorLock3D |
 | End card | `parts/endroom.tsx`: `EndRoom` keeps the brain off the first letter of the subscribe button (first used in door_lock) |
+| The heart, first aid | all in `parts/defib.tsx`, driven by one `Course` (beat, chaos, shock, flat): `Monitor` + `Trace` (a heartbeat line), `HeartToy` (with a face), `CellHeart` (a heart of cells with its node and blood), `Paddle`, `Current`, `Aed`, `Cabinet`, `Clapper`; `Boat` (four rowers and a drummer), `Megaphone`, `Lake`. An end card whose brain leaves the subscribe button's text free: `studioCompositionClear` in `StudioShortClear.tsx` |
 
 ## Adding a part
 
