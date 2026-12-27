@@ -1,0 +1,20 @@
+title = "blood_pressure: how the old blood pressure set works, from Aik's request to a silent 3D draft"
+date = "2026-12-26"
+time = "22:30"
+session_id = "cloud thread, blood pressure cuff"
+areas = ["03_shorts/blood_pressure", "03_shorts/render/src/three", "03_shorts/render/src/data"]
+
+done = [
+  "Aik asked for a Short on why the old cuff starts beating at about 110 and stops at about 70, with a photo of the set",
+  "Facts read in the sources (FACTS.md): the AHA measuring statement (Pickering 2005), Baranger 2023 on what makes the sound, Korotkov's report of 1905",
+  "Script of 9 beats, planned timeline of 117.2 s (no voice yet)",
+  "New parts in render/src/three/parts/pressure.tsx: dial, bulb, hoses, stethoscope, an arm closed and cut open, an artery driven by two pressures; scene BloodPressure3D",
+  "Rounds of stills and a silent draft at 648x1152",
+]
+pending = ["Aik's review of the silent draft and questions BP1 to BP4", "voice, Armenian lint, cover, plan_board and episodes entries"]
+next = ["Act on the review, record the voice, rebuild the timeline, look at the taps against the real words"]
+files = [
+  "03_shorts/blood_pressure/{beats.hy.json,episode.json,FACTS.md,PLAN.md}",
+  "03_shorts/render/src/three/{BloodPressure3D.tsx,parts/pressure.tsx}, render/src/studio_index.tsx, render/src/data/blood_pressure.json",
+]
+notes = "No paid calls. Rendered on a cloud machine without a GPU (--gl=swangle)."
