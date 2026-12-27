@@ -9,6 +9,7 @@ done = [
   "3D finals: `cloud/t4.py`, a free Colab T4 in one command (DECISIONS #92, with the measured speeds of laptop, Google Cloud and T4); drafts can go to Google Cloud with `finals.py --scale`.",
   "A painting for the walls, the ogre in a pink robe, drawn by our own 3D code (DECISIONS #91); hung in `waiting`, draft sent to Aik. `waiting` keeps the green shirt because of the white beard.",
   "Rules from Aik: no Gemini review without asking; the time of a post is Aik's to pick; nothing asks Meta on its own (`publish.py check` is YouTube only); renders may go down to 10 GB of free disk space.",
+  "year_theme: Aik's answers YT1 to YT4 (title «Տարվան անուն տուր», no evidence part, the usual voice), voiced, drawn as a patchwork cloth in SVG (`YearTheme.tsx`, DECISIONS #93), draft v1 with sound (61 s) checked.",
   "Aik switched the new Instagram account to Creator (category Education). Neither instagram.com nor the app offers scheduling on it yet.",
 ]
 pending = [
@@ -16,12 +17,15 @@ pending = [
   "LinkedIn post of earworm, by Aik (`render/out/handoff/earworm/everywhere/linkedin.txt`).",
   "SH4: do other finished films get the white shirt?",
   "Dates for the other nine prepared films: propose and ask, none is agreed.",
-  "year_theme YT1 to YT4; the six new drafts.",
+  "year_theme: YT5 (is draft v1 OK?) and YT6 (what time on Wed 30 December); then final, cover, publish.json with the note that we found no research on yearly themes.",
+  "hangover: Aik's comments and H1 to H3; best on 31 December or 1 January.",
+  "The six new drafts.",
 ]
 next = [
+  "Open the three review pages: render/out/drafts/year_theme/year_theme_v1.html, waiting/waiting_painting.html, hangover/hangover_v4.html.",
   "After 28 December 19:00: check that YouTube and TikTok are public, record the Facebook and LinkedIn links (not the Instagram one: it stays out of the repo).",
   "waiting: final on the T4 after Aik's word; its cover comes from the old film and can stay.",
 ]
 files = ["03_shorts/render/cloud/t4.py", "03_shorts/render/src/three/parts/portrait.tsx", "03_shorts/render/src/three/props3.tsx", "03_shorts/tools/publish.py", "CONVENTIONS.md", "DECISIONS.md"]
-commits = ["f124901", "a65f6fa", "b3583c1", "3eef6f9", "4d06a85", "99bfb9d"]
+commits = ["f124901", "a65f6fa", "b3583c1", "3eef6f9", "4d06a85", "99bfb9d", "e13f647"]
 notes = "The Google Cloud machine ran 79 min and is deleted. Colab sessions are ended. The review page of the waiting draft is render/out/drafts/waiting/waiting_painting.html on the laptop."
