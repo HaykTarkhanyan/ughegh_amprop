@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 90. The hero gets a white shirt with green sleeves; the logo on it is larger (first tried in the earworm Short)
+
+- **Date / status:** 2026-12-28, on trial in `earworm` only
+- **Decision:** `tee: true` in a `ToyLook` (`render/src/three/studio.tsx`) draws the torso white, the sleeves in the colour of `top`, and the logo from `public/brand/shirt_tee.png` (565 px, cut out of `profile_logo.png`; the old print has 240 px). Without `tee` nothing changes.
+- **Why:** Aik: "the tshirt doesnt look nice maybe we put the logo on white bg", then "lets try c" of three sketches. The logo's green letters vanished on the green shirt, and the name was too small to read.
+- **Alternatives rejected:** a white patch with the logo on the green shirt (looks like a sticker); a round badge with only the brain (no name).
+- **What would change this:** Aik's word after the earworm draft: then `tee` becomes the default for new Shorts, and the nine other finished ones are rendered again or keep the old shirt.
+
 ## 89. The channel has a website: plain pages from a Python script, on GitHub Pages at the free address
 
 - **Date / status:** 2026-12-27, active

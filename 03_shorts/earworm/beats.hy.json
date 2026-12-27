@@ -48,6 +48,13 @@
     "visual": "Two panels: a chewing mouth and a tapping hand, each with a loop of notes above. In the gum panel the loop thins (fewer notes come round); in the tapping panel it keeps going. Then the brain with a small 'mouth planner' gear that the inner song and chewing both need: chewing takes it, the loop stalls. No percentages (the study gives none to show)."
   },
   {
+    "key": "finish",
+    "text": "Շատերն էլ երգը երգում կամ լսում են մինչև վերջ ու ասում են, որ օգնում է։ Գուցե ուղեղը կիսատ բան չի սիրում։ Բայց երբ դա ստուգեցին, կիսատ լսած երգերն ավելի հաճախ չէին կպչում։ Ուրեմն փորձել արժե, իսկ պատճառը դեռ պարզ չէ։",
+    "screen": "մինչև վերջ",
+    "screen_small": "Williamson et al., 2014 · Hyman et al., 2013",
+    "visual": "The song train from the chorus beat comes round once more, this time with all its cars, and the hero sings into a microphone. It rolls into the last station (sign «վերջ»), the worm gets off with its suitcase and waves. On «Գուցե» the brain pushes the last missing car onto the train and is happy. On «Բայց» two test tracks: a whole song and a half one; the same number of worms gets off each. On «պատճառը» a question mark over the brain."
+  },
+  {
     "key": "task",
     "text": "Օգնում է նաև կլանող, բայց ոչ շատ դժվար զբաղմունքը։ Չափից դժվար սուդոկուն, ընդհակառակը, ավելի շատ ականջի որդ էր առաջացնում։",
     "screen": "կլանող · չափից դժվար",

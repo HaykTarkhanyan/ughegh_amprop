@@ -8,6 +8,7 @@
 //   trigger   the worm asleep; a loudspeaker in the shop, again and again; a word, a person, a place in the street
 //   sticky    notes that stick; a show of earworms: speed, and a course of notes that goes up and down, with a leap and with the same note three times
 //   gum       pulling does not help; gum against tapping fingers; one chair at the desk that moves the mouth
+//   finish    the song train reaches its last station and the worm gets off; the brain adds the missing car; a whole and a half song get the same number of worms; why it helps is open
 //   task      backgammon in the yard; a sudoku that is too hard and a whole choir
 //   takeaway  the brain fell asleep next to the stop button
 // Colours: green = the song in the head (the worm, its notes, its car, the keys the brain adds), violet = sound that is really there, blue = the gum.
@@ -44,7 +45,7 @@ import { Num } from "./parts/labels";
 import RAW from "../data/earworm.json";
 
 const WC = "#A8DC3C", WD = "#84C02C", GEAR = "#F2664B", GUM = "#4FC3EA", LINING = "#C4304C", GOLD = "#E3B34C", INK = "#2B2530", LAV = "#CDBDF7";
-const HERO: ToyLook = { top: INKY.teal, hair: "#4A3428" };
+const HERO: ToyLook = { top: INKY.teal, hair: "#4A3428", tee: true };
 const PJ: ToyLook = { top: "#9CC3F0", hair: "#4A3428", logo: false };
 const smooth = (x: number) => { const q = clamp01(x); return q * q * (3 - 2 * q); };
 const bump = (t: number, a: number, d = 0.45) => Math.sin(Math.PI * clamp01((t - a) / d));
@@ -60,6 +61,7 @@ const times = (S: Timeline) => ({
   trig: S.beat("trigger"), turnsOn: S.at("trigger", "միացնում"), most: S.at("trigger", "Ամենից"), recent: S.at("trigger", "վերջերս"), many: S.at("trigger", "շատ"), some: S.at("trigger", "Երբեմն"), word: S.at("trigger", "բառ"), man: S.at("trigger", "մարդ"), place: S.at("trigger", "վայր"), itself: S.at("trigger", "ինքն"),
   sticky: S.beat("sticky"), sticks: S.at("sticky", "կպչում"), st3: S.at("sticky", "Մի"), n3000: S.at("sticky", "3000"), those: S.at("sticky", "Այդ"), fast: S.at("sticky", "արագ"), melody: S.at("sticky", "մեղեդին"), form: S.at("sticky", "ծանոթ"), rises: S.at("sticky", "բարձրանում"), falls: S.at("sticky", "իջնում"), but: S.at("sticky", "բայց"), leap: S.at("sticky", "անսովոր"), rep: S.at("sticky", "կրկնվող"),
   gum: S.beat("gum"), rid: S.at("gum", "ազատվել"), gst: S.at("gum", "Մի"), gumW: S.at("gum", "մաստակ"), less: S.at("gum", "քիչ"), tap: S.at("gum", "մատներով"), noHelp: S.at("gum", "չէր"), asif: S.at("gum", "Կարծես"), system: S.at("gum", "համակարգից"), plans: S.at("gum", "պլանավորում"), chew: S.at("gum", "ծամելն"), busy: S.at("gum", "զբաղեցնում"),
+  finish: S.beat("finish"), toEnd: S.at("finish", "վերջ"), helps: S.at("finish", "օգնում"), maybe: S.at("finish", "Գուցե"), half: S.at("finish", "կիսատ", 0), tested: S.at("finish", "Բայց"), half2: S.at("finish", "կիսատ", 1), notMore: S.at("finish", "կպչում"), soTry: S.at("finish", "Ուրեմն"), reason: S.at("finish", "պատճառը"),
   task: S.beat("task"), absorb: S.at("task", "կլանող"), notHard: S.at("task", "բայց"), tooHard: S.at("task", "Չափից"), contrary: S.at("task", "ընդհակառակը"), moreW: S.at("task", "շատ", 1), worms: S.at("task", "ականջի"),
   take: S.beat("takeaway"), silent: S.at("takeaway", "առանց"), just: S.at("takeaway", "Ուղղակի"), forgets: S.at("takeaway", "մոռանում"), end: S.beat("takeaway").end,
 });
@@ -1192,6 +1194,91 @@ const Sudoku: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 
+// ================================================================ to the end of the song: the last station; the missing car; two songs, one of them cut short
+const Singer: React.FC<{ x: number; at: V3; t: number }> = ({ x, at, t }) => {
+  const HP: V3 = [x, 0, -0.42], base: ToyPose = { hip: -0.3, lean: 0.16, side: 0.05 * Math.sin(t * 4.2), feet: [{ p: [-0.1, 0, 0.36] }, { p: [0.1, 0, 0.36] }], head: { pitch: -0.12, roll: 0.09 * Math.sin(t * 4.2), yaw: 0.22 }, face: { smile: 0.7, open: 0.45 + 0.4 * Math.abs(Math.sin(t * 5.3)), brow: 0.9, blush: 0.9 } };
+  const m = new THREE.Vector3(0.07, -0.13, 0.3).applyMatrix4(headOf([0, 0, 0], 0, base)), hand: V3 = [m.x + 0.05, m.y - 0.1, m.z + 0.02];
+  const pose: ToyPose = { ...base, arms: [{ to: [-0.34, 0.98 + 0.05 * Math.sin(t * 4.2), 0.3], pole: [-1, -0.4, 0] }, { to: hand, pole: [1, -0.7, 0] }] };
+  return (
+    <Guy at={HP} look={HERO} pose={pose} eyes={{ open: 0.55, pitch: 0.1, yaw: 0.2 }} hands={[{ i: 0, dir: [-0.5, 0.8, 0.4], up: [0.3, 0.2, 1], pose: "open" }, { i: 1, dir: [-0.5, 0.7, -0.1], up: [0.2, 0.3, 1], pose: "fist" }]}>
+      <Seg a={[hand[0] + 0.02, hand[1] - 0.05, hand[2] + 0.02]} b={[m.x, m.y, m.z]} r={0.017} r2={0.022} mat={gloss("#3B3642")} /><Ball at={[m.x - 0.008, m.y + 0.022, m.z - 0.004]} r={0.04} mat={metal("#B9BFCA", { rough: 0.5 })} />
+    </Guy>
+  );
+};
+const Terminus: React.FC<ShotP> = ({ t, T }) => {
+  const s0 = T.finish.start, run = smooth((t - s0 + 0.25) / (T.toEnd - s0 + 0.5)), x0 = lerp(0.42, 0.95, run), cx = x0 - 2 * PITCHX, off = smooth((t - T.helps + 0.45) / 0.45), go = clamp01((t - T.helps - 0.05) / 1.1);
+  const cam = shotAt(t, [{ at: 0, c: [-0.2, 1.1, 0.1], h: 1.6, yaw: -0.3, pitch: 0.14 }, { at: s0, dur: 2.2, c: [0.34, 1.08, 0.1], h: 2.02, yaw: -0.06, pitch: 0.15 }, { at: T.helps - 0.3, dur: 1.3, c: [0.46, 1.06, 0.2], h: 1.8, yaw: 0.06, pitch: 0.15 }]);
+  const w: V3 = [lerp(cx, cx + 0.1, off) + 0.62 * go, TY + lerp(0.265, 0, off) + 0.16 * Math.sin(Math.PI * off), lerp(0.34, 0.6, off)];
+  return (
+    <>
+      <Studio view={cam} {...PSTUD}>
+        <Built g={playGeo()} />
+        <Singer x={-0.62} at={[0, 1, 0.3]} t={t} />
+        {[1.08, 1.4].map((x) => <Seg key={x} a={[x, TY, 0.06]} b={[x, TY + 0.62, 0.06]} r={0.016} mat={clay("#7A4B2C")} />)}<Board at={[1.24, TY + 0.6, 0.08]} w={0.52} h={0.25} text="վերջ" c="#FFD43B" />
+        <RBox at={[1.3, TY + 0.09, 0.34]} size={[0.07, 0.16, 0.26]} r={0.02} mat={gloss("#D7263D")} />{[-0.07, 0.07].map((z) => <Ball key={z} at={[1.255, TY + 0.1, 0.34 + z]} r={0.026} mat={gloss("#FFF7EE")} />)}
+        {KIND.map((k, i) => <CarT key={i} at={[x0 - i * PITCHX, TY + 0.01, 0.34]} k={k} />)}
+        <Puffs t={t} at={[x0 + 0.1, TY + 0.34, 0.34]} k={1 - 0.7 * run} />
+        <Worm t={t} at={w} s={0.42} dance={go > 0 ? 0 : 1.1} sing={go > 0 ? 0 : 1} crawl={go > 0 && go < 1 ? go * 2.6 : undefined} face={go > 0 && go < 1 ? 0.8 : 0} smile={0.8} brow={0.3} look={[go > 0 ? 0.3 : 0, 0]} hands={go >= 1 ? [[-0.3, 0.44, 0.14], [0.36, 0.86 + 0.08 * Math.sin(t * 11), 0.12]] : undefined} wear="phones bow" />
+        {off > 0.1 ? <Suitcase at={[w[0] - 0.16, w[1] + 0.13, w[2] + 0.07]} s={0.55 * off} rot={[0, 0.2, 0.08 * Math.sin(t * 12) * (go < 1 ? 1 : 0)]} /> : null}
+        <Rise t={t} at={[-0.35, TY + 0.55, 0.1]} n={6} h={0.5} w={0.35} s={0.13} />
+      </Studio>
+      <Tag x={540} y={236} on={pop(t, T.toEnd - 0.35)} size={62} bg="#DDF3A8">մինչև վերջ</Tag>
+    </>
+  );
+};
+const Missing: React.FC<ShotP> = ({ t, T }) => {
+  const put = smooth((t - T.half + 0.1) / 0.55), ok = clamp01((t - T.half - 0.4) / 0.25), G = -0.06;
+  const cam = shotAt(t, [{ at: 0, c: [G, 1.12, 0.2], h: 1.6, yaw: 0.3, pitch: 0.14 }, { at: T.maybe - 0.1, dur: 1.8, c: [G, 1.12, 0.2], h: 1.36, yaw: 0.02, pitch: 0.13 }]);
+  return (
+    <>
+      <Studio view={cam} {...PSTUD}>
+        <Built g={playGeo()} />
+        {([[0, 0.84], [1, 0.4], [1, -0.52], [2, -0.92]] as [number, number][]).map(([k, x]) => <CarT key={x} at={[x, TY + 0.01, 0.34]} k={k} />)}
+        <BrainToy at={[G, TY - 0.01, 0.06]} scale={0.7} pose={{ hop: 0.06 * ok * Math.abs(Math.sin(t * 7)), roll: 0.05 * Math.sin(t * 3) * (1 - ok), arms: ok > 0.5 ? [[-0.52, 0.42 + 0.06 * Math.sin(t * 9), 0.2], [0.52, 0.42 - 0.06 * Math.sin(t * 9), 0.2]] : [[-0.34, lerp(0.34, -0.24, put), 0.46], [0.34, lerp(0.34, -0.24, put), 0.46]], face: { eyes: ok > 0.5 ? 0 : 1, look: [0, -0.5], smile: ok > 0.5 ? 1 : -0.7, brow: ok > 0.5 ? 0.6 : -0.5, worry: ok > 0.5 ? 0 : 1 } }} />
+        <CarT at={[G, TY + 0.01 + 0.44 * (1 - put), lerp(0.5, 0.34, put)]} k={2} />
+        <Rise t={t} at={[G, TY + 0.72, 0.2]} n={6} h={0.4} w={0.45} s={0.12} k={ok} />
+      </Studio>
+      <Tag x={540} y={236} on={pop(t, T.maybe)} size={50}>հնարավոր բացատրություն</Tag>
+    </>
+  );
+};
+const HalfTest: React.FC<ShotP> = ({ t, T }) => {
+  const inn = smooth((t - T.tested + 0.1) / 0.9), up = 0.42, rows: [string, number, number, number[], number][] = [["ամբողջ", up, -0.12, [0, 1, 2, 1, 2], T.tested], ["կիսատ", 0, 0.42, [0, 1], T.half2 - 0.1]];
+  const cam = shotAt(t, [{ at: 0, c: [-0.1, 1.2, 0.1], h: 1.7, yaw: 0.22, pitch: 0.2 }, { at: T.tested - 0.1, dur: 2.0, c: [0, 1.18, 0.1], h: 2.0, yaw: 0.0, pitch: 0.2 }]);
+  return (
+    <>
+      <Studio view={cam} {...PSTUD}>
+        <Built g={playGeo()} />
+        <RBox at={[0, TY + up - 0.03, -0.12]} size={[2.5, 0.05, 0.36]} r={0.015} mat={clay("#FBF3E4")} />{[-1.1, 1.1].map((x) => <RBox key={x} at={[x, TY + up / 2 - 0.03, -0.16]} size={[0.07, up, 0.2]} r={0.01} mat={clay("#D9C3A0")} />)}
+        {rows.map(([name, y, z, ks, at], r) => { const k = r ? smooth((t - at) / 0.7) : inn, x0 = 0.92 - 2.4 * (1 - k); return (
+          <group key={name}>
+            {ks.map((q, i) => <CarT key={i} at={[x0 - i * 0.325, TY + y + 0.01, z]} k={q} s={0.82} />)}
+            {r ? [2, 3, 4].map((i) => <mesh key={i} position={[0.92 - i * 0.325, TY + 0.13, z]} material={fade("#8E7BB8", 0.32 * k)}><boxGeometry args={[0.26, 0.15, 0.13]} /></mesh>) : null}
+            <Board at={[-0.76, TY + y + 0.13, z + 0.06]} rot={[0, 0.08, 0]} w={0.52} h={0.2} text={name} c={r ? "#CDBDF7" : "#DDF3A8"} s={pop(t, at + 0.2)} />
+            {[0, 1, 2].map((i) => <Worm key={i} t={t + 0.3 * i + r} at={[0.6 - i * 0.325, TY + y + (r ? 0 : 0.225), z + (r ? 0.17 : 0)]} s={0.33 * pop(t, T.notMore - 0.25 + 0.16 * i)} sing={0.8} eyes={i % 2} yaw={0.1 * (1 - i)} wear={i % 2 ? "phones" : "phones bow"} />)}
+          </group>); })}
+      </Studio>
+      <Tag x={540} y={236} on={pop(t, T.notMore)} size={56} bg="#FBD9D5" line="#D7263D">ոչ ավելի հաճախ</Tag><Tag x={880} y={340} on={pop(t, T.tested + 0.3)} size={34}>սխեմա</Tag>
+    </>
+  );
+};
+const WhyOpen: React.FC<ShotP> = ({ t, T }) => {
+  const q = pop(t, T.reason - 0.1), sh = smooth((t - T.reason + 0.15) / 0.4);
+  const cam = shotAt(t, [{ at: 0, c: [0, 1.2, 0.1], h: 1.5, yaw: -0.3, pitch: 0.12 }, { at: T.soTry - 0.1, dur: 1.8, c: [-0.06, 1.2, 0.1], h: 1.92, yaw: -0.04, pitch: 0.12 }]);
+  return (
+    <>
+      <Studio view={cam} {...PSTUD}>
+        <Built g={playGeo()} />
+        <Singer x={-0.6} at={[0, 1, 0.3]} t={t} />
+        <BrainToy at={[0.5, TY - 0.01, 0.24]} scale={0.62} yaw={-0.12} pose={{ roll: 0.1 * Math.sin(t * 2.4), arms: [[lerp(-0.5, -0.62, sh), lerp(-0.1, 0.2, sh), 0.24], [lerp(0.5, 0.62, sh), lerp(-0.1, 0.2, sh), 0.24]], face: { eyes: 1, look: [0, sh > 0.5 ? 0.7 : 0], smile: lerp(0.7, -0.2, sh), brow: 0.7, worry: 0.5 * sh } }} />
+        {q > 0.02 ? <group position={[0.52, TY + 0.98 + 0.02 * Math.sin(t * 3), 0.2]} rotation={[0, 0, 0.1 * Math.sin(t * 2.2)]} scale={q}><Tube name="ew-why" pts={[[-0.1, 0.1, 0], [-0.06, 0.19, 0], [0.04, 0.21, 0], [0.11, 0.13, 0], [0.07, 0.04, 0], [0, -0.02, 0], [0, -0.09, 0]]} r={0.03} mat={gloss("#E4738F")} /><Ball at={[0, -0.17, 0]} r={0.036} mat={gloss("#E4738F")} /></group> : null}
+        <Rise t={t} at={[-0.35, TY + 0.55, 0.1]} n={5} h={0.45} w={0.3} s={0.12} />
+      </Studio>
+      <Tag x={540} y={236} on={pop(t, T.reason)} size={54}>պատճառը պարզ չէ</Tag>
+    </>
+  );
+};
+
 // ================================================================ takeaway: the brain has fallen asleep next to the stop button
 const Forgot: React.FC<ShotP> = ({ t, T }) => {
   const nod = smooth((t - T.just + 0.2) / 0.5), br = Math.sin(t * 3);
@@ -1218,7 +1305,7 @@ const SceneRaw: React.FC<{ S: Timeline }> = ({ S }) => {
   // [from, shot, hard cut]
   const plan: [number, React.FC<ShotP>, boolean?][] = [[-1, Night], [T.sameP - 0.15, Shower, true], [T.again - 0.12, Bus, true], [T.again2 - 0.12, Scratch, true], [T.why - 0.22, NightWhy, true], [T.name.start - 0.05, Name], [T.fin - 0.2, Finland], [T.ten - 0.15, Sauna], [T.gap.start - 0.05, Library], [T.study - 0.25, Bridges], [T.fam2 - 0.15, Cross], [T.cortex - 0.1, Scan], [T.unf2 - 0.15, Edge],
     [T.chorus.start - 0.05, Train], [T.times3 - 0.15, Passing], [T.mem - 0.1, MemoryB], [T.ends - 0.2, Looping], [T.trig.start - 0.05, Asleep], [T.most - 0.25, Shop], [T.some - 0.2, Walk], [T.sticky.start - 0.05, Sticky], [T.st3 - 0.15, Show], [T.those - 0.12, Race], [T.melody - 0.1, Contour], [T.but - 0.12, Leap],
-    [T.gum.start - 0.05, Pull], [T.gst - 0.15, Gum], [T.asif - 0.1, MouthDesk], [T.task.start - 0.05, Yard], [T.tooHard - 0.15, Sudoku], [T.take.start - 0.05, Forgot], [end + 1.4, Night]];
+    [T.gum.start - 0.05, Pull], [T.gst - 0.15, Gum], [T.asif - 0.1, MouthDesk], [T.finish.start - 0.05, Terminus], [T.maybe - 0.12, Missing], [T.tested - 0.15, HalfTest], [T.soTry - 0.12, WhyOpen], [T.task.start - 0.05, Yard], [T.tooHard - 0.15, Sudoku], [T.take.start - 0.05, Forgot], [end + 1.4, Night]];
   const dip = Math.max(...plan.slice(1).map(([c, , hard]) => hard ? 0 : 1 - Math.min(1, Math.abs(t - c) / 0.12)));
   const shot = plan.filter(([c]) => t >= c).length - 1, Sh = plan[shot][1], last = shot === plan.length - 1;
   return (
@@ -1235,7 +1322,7 @@ const cues = (S: Timeline): Cue[] => {
   const T = times(S);
   return [
     { t: T.again2 - 0.1, name: "click" }, { t: T.n1 + 0.15, name: "thud" }, { t: T.n2 + 0.15, name: "thud" }, { t: T.n3 + 0.15, name: "thud" }, { t: T.ear - 0.1, name: "pop" }, { t: T.nine + 0.1, name: "pluck3" }, { t: T.play - 0.1, name: "pop" }, { t: T.sil, name: "whoosh" },
-    { t: T.aud + 0.3, name: "chime" }, { t: T.chW, name: "ding" }, { t: T.fromStart, name: "swish" }, { t: T.itself, name: "pop" }, { t: T.leap + 0.6, name: "pluck4" }, { t: T.chew + 0.1, name: "thud" }, { t: T.worms, name: "pluck2" }, { t: T.forgets, name: "chime" },
+    { t: T.aud + 0.3, name: "chime" }, { t: T.chW, name: "ding" }, { t: T.fromStart, name: "swish" }, { t: T.itself, name: "pop" }, { t: T.leap + 0.6, name: "pluck4" }, { t: T.chew + 0.1, name: "thud" }, { t: T.toEnd + 0.1, name: "ding" }, { t: T.half + 0.35, name: "click" }, { t: T.notMore - 0.1, name: "pluck3" }, { t: T.reason, name: "pop" }, { t: T.worms, name: "pluck2" }, { t: T.forgets, name: "chime" },
   ];
 };
-export const EARWORM: StudioDef = { id: "Earworm3D", short: "earworm", raw: RAW, Scene: withFont(SceneRaw), cues, ownTitle: ["hook", "name", "gap", "chorus", "trigger", "sticky", "gum", "task", "takeaway"] };
+export const EARWORM: StudioDef = { id: "Earworm3D", short: "earworm", raw: RAW, Scene: withFont(SceneRaw), cues, ownTitle: ["hook", "name", "gap", "chorus", "trigger", "sticky", "gum", "finish", "task", "takeaway"] };

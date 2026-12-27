@@ -274,7 +274,7 @@ export const Tag: React.FC<{ p?: P3; view?: View; x?: number; y?: number; on: nu
 export type Face = { eyes?: number; look?: [number, number]; brow?: number; worry?: number; smile?: number; open?: number; blush?: number; sweat?: number };
 export type Arm = { to: P3; pole?: V3 } | { swing?: number; out?: number; bend?: number };
 export type Foot = { p: V3; pitch?: number };
-export type ToyLook = { skin?: string; top?: string; legs?: string; shoes?: string; hair?: string; style?: "curly" | "short" | "bob" | "bun" | "bald"; logo?: boolean; sleeve?: string; ghost?: number; only?: "legs" };
+export type ToyLook = { skin?: string; top?: string; legs?: string; shoes?: string; hair?: string; style?: "curly" | "short" | "bob" | "bun" | "bald"; logo?: boolean; tee?: boolean; sleeve?: string; ghost?: number; only?: "legs" };
 export type ToyPose = {
   hip?: number; lean?: number; side?: number; twist?: number; feet?: [Foot, Foot]; arms?: [Arm, Arm];
   head?: { yaw?: number; pitch?: number; roll?: number }; face?: Face;
@@ -294,12 +294,12 @@ const ik = (a: THREE.Vector3, target: THREE.Vector3, l1: number, l2: number, pol
 };
 
 // the shirt logo: loaded once; Studio waits for it, so the first drawn frame already has it
-let logoTex: THREE.Texture | null = null;
+let logoTex: THREE.Texture | null = null, teeTex: THREE.Texture | null = null; // teeTex: the same logo, larger, for `look.tee` (a white shirt with sleeves in the colour of `top`)
 const logoLoad = () =>
   once("logoload", () => new Promise<void>((ok, bad) => {
-    logoTex = new THREE.TextureLoader().load(staticFile("brand/shirt.png"), () => ok(), undefined, () => bad(new Error("public/brand/shirt.png could not be loaded")));
-    logoTex.colorSpace = THREE.SRGBColorSpace;
-    logoTex.anisotropy = 8;
+    let left = 2;
+    const get = (f: string) => { const x = new THREE.TextureLoader().load(staticFile(f), () => { if (--left === 0) ok(); }, undefined, () => bad(new Error(`public/${f} could not be loaded`))); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 8; return x; };
+    logoTex = get("brand/shirt.png"); teeTex = get("brand/shirt_tee.png");
   }));
 let logoDone = false;
 export const useLogo = () => {
@@ -312,6 +312,7 @@ export const useLogo = () => {
   return ready;
 };
 const logoMat = () => once("logo", () => new THREE.MeshStandardMaterial({ map: logoTex, transparent: true, roughness: 0.8 }));
+const teeMat = () => once("logotee", () => new THREE.MeshStandardMaterial({ map: teeTex, transparent: true, roughness: 0.8 }));
 
 const TORSO: [number, number][] = [[0, -0.05], [0.12, -0.045], [0.158, 0.0], [0.165, 0.1], [0.168, 0.24], [0.182, 0.36], [0.172, 0.44], [0.12, 0.505], [0.066, 0.53], [0, 0.535]];
 // a point on the head: azimuth (0 = front, + = the person's left), elevation, lift over the skin
@@ -437,8 +438,10 @@ export const Toy: React.FC<{ at?: V3; yaw?: number; scale?: number; look?: ToyLo
       {/* hips and torso */}
       <group position={[0, J.hipY, 0]} quaternion={tq}>
         <Ball at={[0, -0.015, 0]} r={[0.168, 0.105, 0.128]} mat={trousers} />
-        {whole ? <mesh geometry={latheGeo("torso", TORSO)} material={top} scale={[1, 1, 0.76]} castShadow={G === undefined} receiveShadow /> : null}
-        {look.logo === false || !whole || G !== undefined ? null : (
+        {whole ? <mesh geometry={latheGeo("torso", TORSO)} material={look.tee ? mk("#FBF8F1", 0.8) : top} scale={[1, 1, 0.76]} castShadow={G === undefined} receiveShadow /> : null}
+        {look.logo === false || !whole || G !== undefined ? null : look.tee ? (
+          <mesh geometry={once("teeplate", () => new THREE.CylinderGeometry(0.1885, 0.1755, 0.258, 32, 1, true, -0.74, 1.48))} material={teeMat()} position={[0, 0.262, 0.002]} scale={[1, 1, 0.77]} />
+        ) : (
           <mesh geometry={once("logoplate", () => new THREE.CylinderGeometry(0.187, 0.177, 0.165, 24, 1, true, -0.46, 0.92))} material={logoMat()} position={[0, 0.27, 0.002]} scale={[1, 1, 0.77]} />
         )}
         {whole ? <Seg a={[0, 0.5, 0]} b={[0, 0.58, 0.006]} r={0.056} mat={skin} /> : null}
