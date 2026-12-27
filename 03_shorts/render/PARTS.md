@@ -65,6 +65,8 @@ Still inside their Short, most of them not exported: copy them, or move them int
 | Light, film, labels | `Film` + `Shown` (a live scene as a picture on screens and photos) in CrashWord3D; `Beam`, `Motes`, `Grade` in Qwerty3D; `BTitle` in Bayes3D and `Headline` in Simpson3D (titles readable over a busy picture); `Rod` (stretches without filling the geometry cache) in Shuffle3D |
 | Mountains, roads, slopes | all in AmberdRoad3D: `Rolled` + `rolled` (turns a whole world round the line of sight, for "the picture is crooked"), `Land` (a hillside road with hills that can sink away and the Ararat valley on the true horizon), `Zhiguli` (cabriolet, wheels that roll, gear lever), `EyeGuy` (the eye on two legs, blushes), `Mag` (horseshoe magnet with a face), `LevelTool` (spirit level with a bubble), `Place` (a real place as relief with contour lines from NASA heights: `amberd_road/measure/relief.py`), `Profile` (a real road unrolled, heights enlarged), `fortGeo` (Amberd) |
 | Petrol, valves, floats | `parts/nozzle.tsx`: a petrol nozzle closed or cut open (`Nozzle`, drawn from one state `Noz`), `Tank`, `Jet`, `Splash`, `CarSide`; `Pump` (fuel dispenser with a display) and `Station`, `Toilet` (cistern with a float), `Barrel` (half a barrel being filled) in FuelNozzle3D |
+| Locks and keys | `parts/lock.tsx`: a pin tumbler lock drawn from one state (`LockS`): cut along (`LockCut`), across one pin (`LockEnd`), the case with cam and bolt (`LockCase`), the plate on a door (`LockFace`); `LockKey` with any five depths, `keyGeo` for many at once. A person who unlocks a door (`AtDoor`) in DoorLock3D |
+| End card | `parts/endroom.tsx`: `EndRoom` keeps the brain off the first letter of the subscribe button (first used in door_lock) |
 
 ## Adding a part
 
