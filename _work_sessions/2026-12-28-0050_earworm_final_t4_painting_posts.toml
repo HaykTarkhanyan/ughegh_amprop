@@ -1,0 +1,27 @@
+title = "Earworm finished and scheduled, 3D finals on a Colab T4, a painting for the walls, Instagram is a Creator account"
+date = "2026-12-28"
+time = "00:50"
+session_id = "e660542a-ae4e-4c31-8743-ab8725e12c2a"
+areas = ["03_shorts/earworm", "03_shorts/waiting", "03_shorts/render", "03_shorts/tools", "docs"]
+done = [
+  "earworm: approved, the term at 0:08 now reads from top to bottom, final rendered (4,025 frames, 134 s, -14.1 LUFS).",
+  "earworm: scheduled for 28 December 19:00 on YouTube (read back from the API) and TikTok (seen in the posts list); Facebook scheduled by Aik; Instagram by Aik by hand.",
+  "3D finals: `cloud/t4.py`, a free Colab T4 in one command (DECISIONS #92, with the measured speeds of laptop, Google Cloud and T4); drafts can go to Google Cloud with `finals.py --scale`.",
+  "A painting for the walls, the ogre in a pink robe, drawn by our own 3D code (DECISIONS #91); hung in `waiting`, draft sent to Aik. `waiting` keeps the green shirt because of the white beard.",
+  "Rules from Aik: no Gemini review without asking; the time of a post is Aik's to pick; nothing asks Meta on its own (`publish.py check` is YouTube only); renders may go down to 10 GB of free disk space.",
+  "Aik switched the new Instagram account to Creator (category Education). Neither instagram.com nor the app offers scheduling on it yet.",
+]
+pending = [
+  "WA2: is the waiting draft with the painting OK? Then `python -u cloud/t4.py waiting:Waiting3D:Waiting`, about 25 min, PC on.",
+  "LinkedIn post of earworm, by Aik (`render/out/handoff/earworm/everywhere/linkedin.txt`).",
+  "SH4: do other finished films get the white shirt?",
+  "Dates for the other nine prepared films: propose and ask, none is agreed.",
+  "year_theme YT1 to YT4; the six new drafts.",
+]
+next = [
+  "After 28 December 19:00: check that YouTube and TikTok are public, record the Facebook and LinkedIn links (not the Instagram one: it stays out of the repo).",
+  "waiting: final on the T4 after Aik's word; its cover comes from the old film and can stay.",
+]
+files = ["03_shorts/render/cloud/t4.py", "03_shorts/render/src/three/parts/portrait.tsx", "03_shorts/render/src/three/props3.tsx", "03_shorts/tools/publish.py", "CONVENTIONS.md", "DECISIONS.md"]
+commits = ["f124901", "a65f6fa", "b3583c1", "3eef6f9", "4d06a85", "99bfb9d"]
+notes = "The Google Cloud machine ran 79 min and is deleted. Colab sessions are ended. The review page of the waiting draft is render/out/drafts/waiting/waiting_painting.html on the laptop."
