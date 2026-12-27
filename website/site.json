@@ -39,7 +39,8 @@
     "toast_spotlight": "Հաջորդ կենացը քոնն է",
     "mem_fair_share": "Երբ բոլորի բաժինը 100 տոկոսից շատ է",
     "pigeon_superstition": "Ինչպես է ծնվում սնահավատությունը",
-    "diminishing_returns": "Ջրի առաջին բաժակը"}},
+    "diminishing_returns": "Ջրի առաջին բաժակը",
+    "year_theme": "Թել, որը չի կտրվում"}},
   {"id": "numbers", "name": "Թվեր և գլուխկոտրուկներ", "colour": "#BFE0F5", "art": "tri",
    "videos": ["bulls_cows", "two_cubes", "monty_hall", "bayes_test"],
    "todo": {

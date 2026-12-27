@@ -1215,6 +1215,21 @@
   "status": "approved"
  },
  {
+  "folder": "year_theme",
+  "title": "Թել, որը չի կտրվում (a theme for the year instead of a resolution)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 69,
+  "script_sha": "b8b074b78c00",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "zero_knowledge",
   "title": "Zero-knowledge proofs (narrated by Hayk)",
   "strand": "thinking error",

@@ -552,6 +552,13 @@
               "exclusive": "wrinkled_fingers",
               "note": "No summary written; see wrinkled_fingers/PLAN.md",
               "detail": []
+            },
+            {
+              "id": "A71-b8b074",
+              "title": "Approve: Թել, որը չի կտրվում (a theme for the year instead of a resolution) (year_theme, 8 beats, ~1:09, script b8b074)",
+              "exclusive": "year_theme",
+              "note": "No summary written; see year_theme/PLAN.md",
+              "detail": []
             }
           ]
         }
@@ -1059,6 +1066,13 @@
               "title": "Needs changes: Why fingers wrinkle in water (wrinkled_fingers, 8 beats, ~1:21, script 9ae92e)",
               "exclusive": "wrinkled_fingers",
               "note": "Leave comments on wrinkled_fingers/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C71-b8b074",
+              "title": "Needs changes: Թել, որը չի կտրվում (a theme for the year instead of a resolution) (year_theme, 8 beats, ~1:09, script b8b074)",
+              "exclusive": "year_theme",
+              "note": "Leave comments on year_theme/PLAN.html",
               "detail": []
             }
           ]
