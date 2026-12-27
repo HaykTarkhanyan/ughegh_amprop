@@ -89,6 +89,7 @@ Recurring choices, written down once they have been made twice.
 - The day and hour of a post are Aik's: propose one, ask, and schedule only after Aik has named or picked it. "Ready to post" is about the film and
   the text, not about the time (Aik, 2026-12-28: "i never told you when to schedule it for, how did you decide by yourself").
 - Nothing asks Instagram or Facebook anything on its own, not even a read-only check (Aik, 2026-12-28: "lets not get blocked again"; DECISIONS #86).
+- The narration is always the usual voice (Gemini, Sadaltager); don't ask who reads (Aik, 2026-12-28: "always the usual, no need to ask again").
 - No Gemini review (`tools/gemini_review.py`) without asking Aik first, even though it costs only 2-3 cents (Aik, 2026-12-28: "pls dont do
   gemini reviews without asking me"). The Gemini voice (`tts_gemini.py`) is a different thing and stays as it is.
 

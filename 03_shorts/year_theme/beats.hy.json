@@ -1,48 +1,42 @@
 [
- {
-  "key": "hook",
-  "text": "Նոր տարվա որոշումդ կտրվելու 365 առիթ ունի։ Բայց կա մի թել, որը չի կտրվում։",
-  "screen": "Թել, որը|չի կտրվում",
-  "visual": "Frame 0 (thumbnail): cloth, the felt walker holds a ball of red yarn, the red thread runs up the whole picture past twelve buttons. Then back to 1 January: the walker pulls a thin grey thread tight towards one far flag; it trembles."
- },
- {
-  "key": "tight",
-  "text": "Ասենք՝ որոշել ես ամեն շաբաթ մի գիրք կարդալ։ Թելը ձիգ կապում ես մի դրոշակի։ Երրորդ շաբաթը մրսում ես, չես հասցնում, ու վերջ՝ կտրվեց։",
-  "visual": "A flag is sewn on far away, the grey thread is tied to it and pulled straight. Three felt books click onto it like beads. On «մրսում ես» the walker sneezes, the thread snaps, both ends curl back, the books roll off."
- },
- {
-  "key": "theme",
-  "text": "Հիմա վերցրու ուրիշ թել ու տուր նրան անուն, օրինակ՝ «Կարդալու տարի»։ Սա նպատակ չէ, այլ թեմա։ Չի ասում, թե քանի գիրք։ Միայն հուշում է, թե որ կողմը գնաս։",
-  "screen": "«Կարդալու տարի»",
-  "screen_small": "գաղափարը՝ CGP Grey, 2020",
-  "visual": "The ball of red yarn rolls in. The name is embroidered letter by letter on a ribbon. The thread lies loose over the cloth, hills are sewn on where it passes. No flag anywhere."
- },
- {
-  "key": "fork",
-  "text": "Կանգնած ես հերթում։ Մի ձեռքիդ հեռախոսն է, մյուսում՝ գիրքը։ Թեման պետք է հենց այսպիսի փոքրիկ ընտրության պահին։",
-  "visual": "A queue of felt people with buttons for heads. The thread splits around the walker: a phone patch on one side, a book patch on the other. The red thread leans towards the book."
- },
- {
-  "key": "miss",
-  "text": "Հեռախոսն ընտրեցի՞ր։ Ոչինչ չկտրվեց։ Թելը մի օղակ արեց ու գնաց առաջ։ Հաջորդ անգամ նորից կընտրես։",
-  "screen": "Ոչինչ չկտրվեց",
-  "visual": "The walker takes the phone. The red thread makes a loop, a small tangle, and simply goes on to the next button. The same fork comes again, smaller; this time the book."
- },
- {
-  "key": "proof",
-  "text": "Սա ապացուցվա՞ծ է։ Թեմաների մասին հետազոտություն չգտանք։ Բայց շվեդական մի հետազոտությունում «ավելի շատ կանեմ» տեսակի որոշում ունեցողների 59 տոկոսն ասաց, որ պահել է այն։ Իսկ «այլևս չեմ անի» տեսակի դեպքում՝ 47 տոկոսը։",
-  "screen_small": "Oscarsson et al., PLOS ONE, 2020 · մասնակիցների սեփական գնահատականը",
-  "visual": "Two rows of ten buttons on cloth: «ավելի շատ կանեմ», 6 of 10 sewn on tight in red (59%), and «այլևս չեմ անի», a little under 5 of 10 (47%). The numbers are embroidered. The rest hang on a loose thread."
- },
- {
-  "key": "choose",
-  "text": "Ուրեմն ընտրիր մեկ բառ, որը քեզ դուր է գալիս՝ քուն, ընկերներ, հետաքրքրասիրություն։ Մի ամբողջ տարին շա՞տ է։ Սկսիր միայն ձմեռվանից։",
-  "visual": "Three spools roll in, each with a word on its label and its own colour. On «ձմեռվանից» the cloth folds so that only three buttons, December to February, stay visible."
- },
- {
-  "key": "takeaway",
-  "text": "Ձիգ թելը կտրվում է։ Թույլը տանում է ամբողջ տարին։",
-  "screen": "Ձիգ թելը կտրվում է,|թույլը տանում է ամբողջ տարին",
-  "visual": "The camera pulls back: the red thread through all twelve buttons, loops and all, is one long embroidered line, and the walker ties it to the first button of the next year. Loop: the end is the thumbnail."
- }
+  {
+    "key": "hook",
+    "text": "Նոր տարվա որոշումդ կտրվելու 365 առիթ ունի։ Բայց կա մի թել, որը չի կտրվում։",
+    "screen": "Տարվան|անուն տուր",
+    "visual": "Frame 0 (thumbnail): cloth, the felt walker holds a ball of red yarn, the red thread runs up the whole picture past twelve buttons. Then back to 1 January: the walker pulls a thin grey thread tight towards one far flag; it trembles."
+  },
+  {
+    "key": "tight",
+    "text": "Ասենք՝ որոշել ես ամեն շաբաթ մի գիրք կարդալ։ Թելը ձիգ կապում ես մի դրոշակի։ Երրորդ շաբաթը մրսում ես, չես հասցնում, ու վերջ՝ կտրվեց։",
+    "visual": "A flag is sewn on far away, the grey thread is tied to it and pulled straight. Three felt books click onto it like beads. On «մրսում ես» the walker sneezes, the thread snaps, both ends curl back, the books roll off."
+  },
+  {
+    "key": "theme",
+    "text": "Հիմա վերցրու ուրիշ թել ու տուր նրան անուն, օրինակ՝ «Կարդալու տարի»։ Սա նպատակ չէ, այլ թեմա։ Չի ասում, թե քանի գիրք։ Միայն հուշում է, թե որ կողմը գնաս։",
+    "screen": "«Կարդալու տարի»",
+    "screen_small": "գաղափարը՝ CGP Grey, 2020",
+    "visual": "The ball of red yarn rolls in. The name is embroidered letter by letter on a ribbon. The thread lies loose over the cloth, hills are sewn on where it passes. No flag anywhere."
+  },
+  {
+    "key": "fork",
+    "text": "Կանգնած ես հերթում։ Մի ձեռքիդ հեռախոսն է, մյուսում՝ գիրքը։ Թեման պետք է հենց այսպիսի փոքրիկ ընտրության պահին։",
+    "visual": "A queue of felt people with buttons for heads. The thread splits around the walker: a phone patch on one side, a book patch on the other. The red thread leans towards the book."
+  },
+  {
+    "key": "miss",
+    "text": "Հեռախոսն ընտրեցի՞ր։ Ոչինչ չկտրվեց։ Թելը մի օղակ արեց ու գնաց առաջ։ Հաջորդ անգամ նորից կընտրես։",
+    "screen": "Ոչինչ չկտրվեց",
+    "visual": "The walker takes the phone. The red thread makes a loop, a small tangle, and simply goes on to the next button. The same fork comes again, smaller; this time the book."
+  },
+  {
+    "key": "choose",
+    "text": "Ուրեմն ընտրիր մեկ բառ, որը քեզ դուր է գալիս՝ քուն, ընկերներ, հետաքրքրասիրություն։ Մի ամբողջ տարին շա՞տ է։ Սկսիր միայն ձմեռվանից։",
+    "visual": "Three spools roll in, each with a word on its label and its own colour. On «ձմեռվանից» the cloth folds so that only three buttons, December to February, stay visible."
+  },
+  {
+    "key": "takeaway",
+    "text": "Ձիգ թելը կտրվում է։ Թույլը տանում է ամբողջ տարին։",
+    "screen": "Ձիգ թելը կտրվում է,|թույլը տանում է ամբողջ տարին",
+    "visual": "The camera pulls back: the red thread through all twelve buttons, loops and all, is one long embroidered line, and the walker ties it to the first button of the next year. Loop: the end is the thumbnail."
+  }
 ]

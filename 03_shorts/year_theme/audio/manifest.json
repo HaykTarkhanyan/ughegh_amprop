@@ -1,0 +1,64 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "text": "Նոր տարվա որոշումդ կտրվելու 365 առիթ ունի։ Բայց կա մի թել, որը չի կտրվում։",
+      "file": "hook.wav",
+      "seconds": 7.35,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "tight": {
+      "text": "Ասենք՝ որոշել ես ամեն շաբաթ մի գիրք կարդալ։ Թելը ձիգ կապում ես մի դրոշակի։ Երրորդ շաբաթը մրսում ես, չես հասցնում, ու վերջ՝ կտրվեց։",
+      "file": "tight.wav",
+      "seconds": 9.86,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "theme": {
+      "text": "Հիմա վերցրու ուրիշ թել ու տուր նրան անուն, օրինակ՝ «Կարդալու տարի»։ Սա նպատակ չէ, այլ թեմա։ Չի ասում, թե քանի գիրք։ Միայն հուշում է, թե որ կողմը գնաս։",
+      "file": "theme.wav",
+      "seconds": 10.42,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "fork": {
+      "text": "Կանգնած ես հերթում։ Մի ձեռքիդ հեռախոսն է, մյուսում՝ գիրքը։ Թեման պետք է հենց այսպիսի փոքրիկ ընտրության պահին։",
+      "file": "fork.wav",
+      "seconds": 7.6,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "miss": {
+      "text": "Հեռախոսն ընտրեցի՞ր։ Ոչինչ չկտրվեց։ Թելը մի օղակ արեց ու գնաց առաջ։ Հաջորդ անգամ նորից կընտրես։",
+      "file": "miss.wav",
+      "seconds": 6.77,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "choose": {
+      "text": "Ուրեմն ընտրիր մեկ բառ, որը քեզ դուր է գալիս՝ քուն, ընկերներ, հետաքրքրասիրություն։ Մի ամբողջ տարին շա՞տ է։ Սկսիր միայն ձմեռվանից։",
+      "file": "choose.wav",
+      "seconds": 9.9,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "takeaway": {
+      "text": "Ձիգ թելը կտրվում է։ Թույլը տանում է ամբողջ տարին։",
+      "file": "takeaway.wav",
+      "seconds": 3.86,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    }
+  }
+}

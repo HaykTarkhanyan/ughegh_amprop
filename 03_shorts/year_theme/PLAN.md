@@ -1,4 +1,4 @@
-# Թել, որը չի կտրվում (a theme for the year instead of a resolution)
+# Տարվան անուն տուր (a theme for the year instead of a resolution)
 
 From NY1 in `TOPIC_IDEAS_NEW_YEAR.md`. Best between 1 and 10 January 2027.
 
@@ -9,7 +9,7 @@ the first to the last second. Aik: a style of its own, "no need to overdo on arm
 
 <!-- script:start -->
 
-8 beats, 948 characters (985 with numbers spelled out): ~67 s of speech, ~1:09 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+7 beats, 734 characters (755 with numbers spelled out): ~51 s of speech, ~0:53 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Նոր տարվա որոշումդ կտրվելու 365 առիթ ունի։ Բայց կա մի թել, որը չի կտրվում։
 
@@ -21,17 +21,15 @@ the first to the last second. Aik: a style of its own, "no need to overdo on arm
 
 **5. miss.** Հեռախոսն ընտրեցի՞ր։ Ոչինչ չկտրվեց։ Թելը մի օղակ արեց ու գնաց առաջ։ Հաջորդ անգամ նորից կընտրես։
 
-**6. proof.** Սա ապացուցվա՞ծ է։ Թեմաների մասին հետազոտություն չգտանք։ Բայց շվեդական մի հետազոտությունում «ավելի շատ կանեմ» տեսակի որոշում ունեցողների 59 տոկոսն ասաց, որ պահել է այն։ Իսկ «այլևս չեմ անի» տեսակի դեպքում՝ 47 տոկոսը։
+**6. choose.** Ուրեմն ընտրիր մեկ բառ, որը քեզ դուր է գալիս՝ քուն, ընկերներ, հետաքրքրասիրություն։ Մի ամբողջ տարին շա՞տ է։ Սկսիր միայն ձմեռվանից։
 
-**7. choose.** Ուրեմն ընտրիր մեկ բառ, որը քեզ դուր է գալիս՝ քուն, ընկերներ, հետաքրքրասիրություն։ Մի ամբողջ տարին շա՞տ է։ Սկսիր միայն ձմեռվանից։
-
-**8. takeaway.** Ձիգ թելը կտրվում է։ Թույլը տանում է ամբողջ տարին։
+**7. takeaway.** Ձիգ թելը կտրվում է։ Թույլը տանում է ամբողջ տարին։
 
 <!-- script:end -->
 
 ## Questions for Aik
 
-- **YT1:** the name of the theme in the example: «Կարդալու տարի», or «Ընթերցանության տարի»?
-- **YT2:** keep the beat `proof` (about 15 s) with "we found no research on themes" and the Swedish numbers? Without it the video is shorter and lighter, with it more honest.
-- **YT3:** who reads it: you or the usual voice?
-- **YT4:** the title «Թել, որը չի կտրվում», or one that names the topic, for example «Որոշման փոխարեն՝ թեմա»?
+- **YT1:** the name of the theme in the example: «Կարդալու տարի», or «Ընթերցանության տարի»? **Aik, 28 Dec: «Կարդալու տարի».**
+- **YT2:** keep the beat `proof` (about 15 s) with "we found no research on themes" and the Swedish numbers? Without it the video is shorter and lighter, with it more honest. **Aik, 28 Dec: leave it out.** The sentence that we found no research on themes goes into the notes of the description.
+- **YT3:** who reads it: you or the usual voice? **Aik, 28 Dec: "always the usual, no need to ask again".**
+- **YT4:** the title «Թել, որը չի կտրվում», or one that names the topic, for example «Որոշման փոխարեն՝ թեմա»? **Aik, 28 Dec: «Տարվան անուն տուր».**

@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 93. The yearly theme Short has a look of its own: a patchwork cloth in SVG, not the 3D studio
+
+- **Date / status:** 2026-12-28, active, for `year_theme` only (draft waits for Aik)
+- **Decision:** `render/src/three/YearTheme.tsx` draws one long cloth of felt patches, buttons and yarn in SVG, 12 pictures a second like stop motion. The camera travels up along one red thread that runs through the whole film. Captions, sound, source card and end card are the usual ones (`StudioShort.tsx`).
+- **Why:** Aik wanted "some unique style ... just nice designs", saw four frames and picked the thread ("1 is great"). The picture is the argument: a tight thread tears, a loose one makes a loop and goes on. SVG inside the studio frame, because everything around the picture then works as in every other film, and a picture takes about 0.4 s.
+- **Alternatives rejected:** one line of ink, paper layers, print (the other three frames); Manim (no felt or yarn texture); felt in three.js (a new kit for one film).
+- **What would change this:** Aik asks for a second film in this look: then the parts (`Felt`, `Yarn`, `Man`, `Scissors` ...) move to `parts/`.
+
 ## 92. 3D finals render on a free Colab T4 (`cloud/t4.py`); the laptop is the reserve, Google Cloud only for a PC that is off
 
 - **Date / status:** 2026-12-28, active (replaces the cloud box of #87 as the usual way for finals of studio Shorts; Manim and 2D finals stay on GCP, #54)
