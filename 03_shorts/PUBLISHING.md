@@ -337,7 +337,7 @@ bulls_cows: the chip still said "1 link left" with that text in the box.
   - TikTok, 14:36 Yerevan time, by Claude in Playwright; all four hashtags picked from the list, "No issues found" in about 3 min, public after about 1 min: https://www.tiktok.com/@ugheghamprop/video/7723930794611199254
   - YouTube, 14:41, `publish.py post` after a new `auth youtube`; upload and cover 72 s: https://www.youtube.com/watch?v=hXumAX7PH1E
   - LinkedIn, by Aik: https://www.linkedin.com/feed/update/urn:li:activity:7542899671417946112
-  - Facebook, by Aik as a Reel from the Page: https://www.facebook.com/share/v/1edqKFzog2/
+  - Facebook, by Aik as a Reel from the Page: https://www.facebook.com/reel/1052760397883222/ (record the /reel/ address, not the "share" link: the statistics tool stops on that one)
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 
