@@ -1,0 +1,38 @@
+{
+ "approved": "NOT approved yet: title, caption, notes, sources and cover are Claude's proposal of 2026-12-27",
+ "video": "render/out/final/SpotifyShuffle_final.mp4",
+ "title": "Սփոթիֆայ. ավելի քիչ պատահական՝ դիտմամբ",
+ "caption": "Սփոթիֆայը դիտմամբ դարձրեց իր խառնելու կոճակն ավելի քիչ պատահական։ Որովհետև իսկական պատահականը մեզ պատահական չի թվում։ Տեսանյութում 20 երգի երկու շարք կա. մեկը մարդ է գրել, մյուսը համակարգիչն է խառնել։ Գուշակեցի՞ր, թե որն է պատահականը։ Գրիր մեկնաբանություններում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#Spotify",
+  "#երաժշտություն",
+  "#հավանականություն"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Ինչպես խառնել երգերը (Spotify Engineering, 2014)",
+   "https://web.archive.org/web/20241231082824/https://engineering.atspotify.com/2014/02/how-to-shuffle-songs/"
+  ],
+  [
+   "Նոր եղանակը (Spotify Engineering, 2025)",
+   "https://engineering.atspotify.com/2025/11/shuffle-making-random-feel-more-human"
+  ],
+  [
+   "Ինչպես ենք ընկալում պատահականը (Falk & Konold, Psychological Review, 1997)",
+   "https://doi.org/10.1037/0033-295X.104.2.301"
+  ],
+  [
+   "Խառնելու կոճակի պատմությունը (Popular Science)",
+   "https://www.popsci.com/technology/shuffle-play-history/"
+  ]
+ ],
+ "notes": [
+  "Սփոթիֆայի եղանակները նկարագրված են 2025 թ. նոյեմբերի դրությամբ։"
+ ],
+ "thumbnail": "covers/spotify_shuffle.jpg"
+}

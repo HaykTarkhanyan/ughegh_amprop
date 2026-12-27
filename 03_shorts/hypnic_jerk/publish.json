@@ -1,0 +1,40 @@
+{
+ "approved": "NOT approved yet: title, caption, notes, sources and cover are Claude's proposal of 2026-12-27",
+ "video": "render/out/final/HypnicJerk_final.mp4",
+ "title": "Քնելիս հանկարծ ցնցվում ես",
+ "caption": "Քունդ նոր է տանում, ու հանկարծ ամբողջ մարմնով ցնցվում ես ու արթնանում։ Դա կոչվում է հիպնիկ ցնցում, ու դու մենակ չես։ Ինչո՞ւ է այդպես լինում. կա երեք բացատրություն, բայց դրանք հավասարազոր չեն։ Քեզ հետ վերջին անգամ ե՞րբ է պատահել։ Գրիր մեկնաբանություններում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#քուն",
+  "#ուղեղ",
+  "#գիտություն"
+ ],
+ "long_video": "idiot_brain_ep1",
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Հիպնիկ ցնցումներ (Sathe et al., Journal of Neurosciences in Rural Practice, 2015)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC4481805/"
+  ],
+  [
+   "Որքան տարածված են (Chiaro et al., Sleep Medicine, 2016)",
+   "https://pubmed.ncbi.nlm.nih.gov/28007358/"
+  ],
+  [
+   "Ինչի հետ են կապված (Grünberger et al., PLOS Mental Health, 2026)",
+   "https://doi.org/10.1371/journal.pmen.0000737"
+  ],
+  [
+   "Ծառի վրա քնելու վարկածը (Coolidge & Wynn, Before Farming, 2006)",
+   "https://doi.org/10.3828/bfarm.2006.4.11"
+  ]
+ ],
+ "notes": [
+  "Երեք բացատրություններից ոչ մեկը դեռ ապացուցված չէ։",
+  "Տեսանյութը բժշկական խորհուրդ չէ։"
+ ],
+ "thumbnail": "covers/hypnic_jerk.jpg"
+}

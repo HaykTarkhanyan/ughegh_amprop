@@ -1,0 +1,46 @@
+{
+ "approved": "NOT approved yet: title, caption, notes, sources and cover are Claude's proposal of 2026-12-27",
+ "video": "render/out/final/Earworm_final.mp4",
+ "title": "Ինչո՞ւ է երգը գլխումդ պտտվում",
+ "caption": "Երգը վերջացել է, իսկ գլխումդ դեռ հնչում է։ Նույն կտորը՝ նորից ու նորից։ Դրան «ականջի որդ» են ասում։ Ինչո՞ւ է այդպես լինում, և ինչպե՞ս ազատվել՝ տեսանյութում։ Իսկ քո գլխում հիմա ի՞նչ երգ է պտտվում։ Գրիր մեկնաբանություններում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#երաժշտություն",
+  "#երգ",
+  "#ուղեղ"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Ֆիննական հարցումը (Liikkanen, Psychology of Music, 2012)",
+   "https://doi.org/10.1177/0305735611406578"
+  ],
+  [
+   "Ուղեղը լռության ժամանակ (Kraemer et al., Nature, 2005)",
+   "https://doi.org/10.1038/434158a"
+  ],
+  [
+   "Ինչն է միացնում ականջի որդը (Williamson et al., Psychology of Music, 2012)",
+   "https://doi.org/10.1177/0305735611418553"
+  ],
+  [
+   "Որ երգերն են կպչում (Jakubowski et al., 2017)",
+   "https://doi.org/10.1037/aca0000090"
+  ],
+  [
+   "Մաստակի փորձը (Beaman et al., 2015)",
+   "https://doi.org/10.1080/17470218.2015.1034142"
+  ],
+  [
+   "Սուդոկուի փորձը (Hyman et al., Applied Cognitive Psychology, 2013)",
+   "https://doi.org/10.1002/acp.2897"
+  ]
+ ],
+ "notes": [
+  "Մաստակի ու սուդոկուի մասին տվյալները փորձերից են. ամեն մեկին կարող է չօգնել։"
+ ],
+ "thumbnail": "covers/earworm.jpg"
+}

@@ -1,0 +1,35 @@
+{
+ "approved": "NOT approved yet: title, caption, notes, sources and cover are Claude's proposal of 2026-12-27",
+ "video": "render/out/final/Waiting_final.mp4",
+ "title": "Նույն 8 րոպեն՝ երկար կամ կարճ",
+ "caption": "Նույն ութ րոպեն կարող է թվալ երկար կամ կարճ։ Կախված է նրանից, թե դրանից քանի րոպեն ես կանգնած սպասում։ Ու դա լավ գիտեն օդանավակայաններում, Դիսնեյում և ամեն խանութում։ Իսկ դու ինչո՞վ ես զբաղվում հերթում։ Գրիր մեկնաբանություններում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#հերթ",
+  "#ժամանակ",
+  "#հոգեբանություն"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Սպասման հոգեբանությունը (David Maister, 1985)",
+   "https://davidmaister.com/articles/the-psychology-of-waiting-lines/"
+  ],
+  [
+   "Մարդիկ գերագնահատում են սպասման ժամանակը (Hornik, Journal of Consumer Research, 1984)",
+   "https://doi.org/10.1086/208998"
+  ],
+  [
+   "Դիսնեյի ցուցադրած և իրական ժամանակները (TouringPlans)",
+   "https://touringplans.com/blog/the-wait-time-secret-that-disney-wont-tell-you/"
+  ]
+ ],
+ "notes": [
+  "Օդանավակայանի պատմությունը հաստատված չէ. հայտնի չէ, թե որտեղ և երբ է դա եղել։",
+  "Դիսնեյի «երկու երրորդը» միջին թիվ է՝ այցելուների հավաքած տվյալներով։"
+ ],
+ "thumbnail": "covers/waiting.jpg"
+}

@@ -1,0 +1,43 @@
+{
+ "approved": "NOT approved yet: title, caption, notes, sources and cover are Claude's proposal of 2026-12-27",
+ "video": "render/out/final/SleepParalysis_final.mp4",
+ "title": "Արթուն ես, բայց չես շարժվում",
+ "caption": "Արթնանում ես, աչքերդ բաց են, բայց չես կարողանում շարժվել։ Ու թվում է՝ սենյակում ինչ-որ մեկը կա։ Հայկական հին հավատալիքներում նրան խիպիլիկ էին ասում։ Բայց դա ոգի չէ, դա քնի կաթված է։ Քեզ հետ պատահե՞լ է։ Գրիր մեկնաբանություններում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#քուն",
+  "#ուղեղ",
+  "#խիպիլիկ"
+ ],
+ "long_video": "idiot_brain_ep1",
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Որքան տարածված է քնի կաթվածը (Sharpless & Barber, Sleep Medicine Reviews, 2011)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC3156892/"
+  ],
+  [
+   "Ինչպես է ուղեղն անջատում մկանները (Brooks & Peever, Journal of Neuroscience, 2012)",
+   "https://pubmed.ncbi.nlm.nih.gov/22815493/"
+  ],
+  [
+   "Վախն ու հալյուցինացիաները (Cheyne et al., Consciousness and Cognition, 1999)",
+   "https://pubmed.ncbi.nlm.nih.gov/10487786/"
+  ],
+  [
+   "Խիպիլիկը որպես մղձավանջի դև (Հ. Գալստյան, 2021)",
+   "https://doi.org/10.52971/18294316-2021.3-188"
+  ],
+  [
+   "Քնի կաթված (NHS)",
+   "https://www.nhs.uk/conditions/sleep-paralysis/"
+  ]
+ ],
+ "notes": [
+  "Տեսանյութը բժշկական խորհուրդ չէ։ Եթե դրվագները կրկնվում են կամ անհանգստացնում են քեզ, դիմիր բժշկի։"
+ ],
+ "thumbnail": "covers/sleep_paralysis.jpg"
+}

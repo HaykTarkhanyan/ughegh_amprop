@@ -178,12 +178,14 @@ which `ugheghamprop` satisfies.
   Telegram, Facebook and the feedback form; Facebook: About > Links has YouTube, Telegram, TikTok, Instagram. TikTok: unchanged, 65 of the 80 characters are Aik's sentence, no room for links. Telegram: its channel
   description names the four platforms, no Notion (changed once through the Telethon session with Aik's OK for this one change, Q6; the code stays read-only). Instagram: links only in the phone app, so left out (Aik does nothing on the phone). Six videos of 2025 still link to Notion in their own descriptions: 8SLsOBWbuGs,
   5MtsvgpeOHU, rzH59KVBhHw, O2jyzAW0RoQ, yIoV0wVEw98, 1EaplK9GonY.
+- **2026-12-27:** the link to the disabled Instagram is gone from YouTube's description and Links (checked after a reload). Facebook's About > Links still has it: by hand.
 - **LinkedIn (2026-12-27, DECISIONS #88):** a Page for the channel, made and posted to by hand (never with Playwright: LinkedIn forbids automation). Form: Company, "0-1 employees", "Self-employed". Cover 4200 x 700: the
   middle strip of `yt_banner.png` (`ffmpeg -vf "crop=2560:426:0:507,scale=4200:700"`), logo `profile_logo.png`.
 
 ## Covers (DECISIONS #85, checked on 2026-12-24)
 
-`covers/covers.json` -> `python tools/make_covers.py <short>` -> `covers/<short>.jpg` (and `render/out/covers/grid.jpg`, the profile as the grids show it). `publish.json` gets `"thumbnail": "covers/<short>.jpg"`.
+`covers/covers.json` -> `python tools/make_covers.py <short>` -> `covers/<short>.jpg` (and `render/out/covers/grid.jpg`, the profile as the grids show it). `publish.json` gets `"thumbnail": "covers/<short>.jpg"`. A 3D Short's bare picture (`cover_raw.sh`) needs 12 GB of free disk space, as every render; with less, use a picture of the finished film
+(`video`, `at`, `crop` between y 385 and 1240, under the title and above the source card), as for the ten covers of 2026-12-27.
 
 **No Short goes out without its cover** (Aik, 24 December: "in future all shorts get a cover image"): `publish.py` (plan, post, tiktok, texts) refuses a vertical video without a 1080 x 1920 cover before anything is
 uploaded, puts `cover.jpg` into the TikTok hand-off folder, and `shorts.py next` lists "make its cover" between the final and the schedule. Aik sees the cover together with the final.

@@ -1,0 +1,34 @@
+{
+ "approved": "NOT approved yet: title, caption, notes, sources and cover are Claude's proposal of 2026-12-27",
+ "video": "render/out/final/Qwerty_final.mp4",
+ "title": "Ինչո՞ւ է ստեղնաշարը QWERTY",
+ "caption": "Ասում են՝ ստեղնաշարի QWERTY դասավորությունը հորինել են, որ մեքենագրողներին դանդաղեցնեն։ Սա առասպել է։ Իրական պատմությունը շատ ավելի խառն է, ու այնտեղ կան հեռագրիչներ, Մորզեի կոդ և զենք արտադրող մի ընկերություն։ Իսկ դու հայերեն տպելիս ո՞ր դասավորությունն ես օգտագործում։ Գրիր մեկնաբանություններում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#ստեղնաշար",
+  "#QWERTY",
+  "#պատմություն"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "QWERTY-ի նախապատմությունը (Yasuoka & Yasuoka, ZINBUN)",
+   "https://doi.org/10.14989/139379"
+  ],
+  [
+   "Անգլերեն տառերի հաճախությունը (Peter Norvig)",
+   "https://norvig.com/mayzner.html"
+  ],
+  [
+   "Հայերեն հնչյունային դասավորությունը (Microsoft)",
+   "https://learn.microsoft.com/en-us/globalization/keyboards/kbdarmph"
+  ]
+ ],
+ "notes": [
+  "Դվորակի ստեղնաշարում մատներն ավելի քիչ են շարժվում, բայց թե որքանով է դրանով տպելն ավելի արագ, վիճելի է։"
+ ],
+ "thumbnail": "covers/qwerty.jpg"
+}

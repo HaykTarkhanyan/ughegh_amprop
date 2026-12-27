@@ -132,5 +132,125 @@
    0.47,
    0.56
   ]
+ },
+ "monty_hall": {
+  "title": "3 դուռ,|1 մրցանակ",
+  "bg": "#A9D8F0",
+  "video": "MontyHall_final.mp4",
+  "at": 2.0,
+  "crop": [
+   0,
+   390,
+   1080,
+   850
+  ]
+ },
+ "bayes_test": {
+  "title": "Թեստը դրական է.|իսկապե՞ս հիվանդ ես",
+  "bg": "#FFC9A3",
+  "video": "Bayes_final.mp4",
+  "at": 8.3,
+  "crop": [
+   130,
+   560,
+   860,
+   690
+  ]
+ },
+ "sleep_paralysis": {
+  "title": "Արթուն ես,|բայց չես շարժվում",
+  "bg": "#CDBDF2",
+  "video": "SleepParalysis_final.mp4",
+  "at": 14.2,
+  "crop": [
+   150,
+   335,
+   930,
+   895
+  ]
+ },
+ "hypnic_jerk": {
+  "title": "Քնելիս հանկարծ|ցնցվում ես",
+  "bg": "#FF9E8F",
+  "video": "HypnicJerk_final.mp4",
+  "at": 109.5,
+  "crop": [
+   0,
+   385,
+   1080,
+   705
+  ]
+ },
+ "blind_spot": {
+  "title": "Աչքիդ մի հատվածը|լույս չի զգում",
+  "bg": "#B9E08A",
+  "video": "BlindSpot_final.mp4",
+  "at": 104.6,
+  "crop": [
+   50,
+   690,
+   980,
+   550
+  ]
+ },
+ "qwerty": {
+  "title": "Ինչո՞ւ է|ստեղնաշարը QWERTY",
+  "bg": "#9ADBC9",
+  "video": "Qwerty_final.mp4",
+  "at": 2.0,
+  "crop": [
+   40,
+   425,
+   1000,
+   815
+  ]
+ },
+ "waiting": {
+  "title": "Նույն 8 րոպեն՝|երկար կամ կարճ",
+  "bg": "#F9B8C8",
+  "video": "Waiting_final.mp4",
+  "at": 0.6,
+  "crop": [
+   90,
+   385,
+   960,
+   890
+  ]
+ },
+ "earworm": {
+  "title": "Ինչո՞ւ է երգը|գլխումդ պտտվում",
+  "bg": "#A9D8F0",
+  "video": "Earworm_final.mp4",
+  "at": 2.0,
+  "crop": [
+   110,
+   380,
+   860,
+   850
+  ]
+ },
+ "spotify_shuffle": {
+  "title": "Ավելի քիչ պատահական՝|դիտմամբ",
+  "bg": "#FFC9A3",
+  "video": "SpotifyShuffle_final.mp4",
+  "at": 0.6,
+  "crop": [
+   80,
+   375,
+   930,
+   860
+  ]
+ },
+ "sound_direction": {
+  "title": "Ինչպե՞ս ենք գտնում|ձայնի ուղղությունը",
+  "bg": "#CDBDF2",
+  "video": "SoundDirection_final.mp4",
+  "at": 2.0,
+  "crop": [
+   0,
+   420,
+   1080,
+   820
+  ]
  }
 }

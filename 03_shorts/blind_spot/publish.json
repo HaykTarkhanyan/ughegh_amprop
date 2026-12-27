@@ -1,0 +1,34 @@
+{
+ "approved": "NOT approved yet: title, caption, notes, sources and cover are Claude's proposal of 2026-12-27",
+ "video": "render/out/final/BlindSpot_final.mp4",
+ "title": "Աչքիդ մի հատվածը լույս չի զգում",
+ "caption": "Աչքիդ մի հատվածը լույս չի զգում, բայց սովորաբար դա չես նկատում։ Փորձիր հենց հեռախոսիդ էկրանին. փակիր աջ աչքդ, ձախով նայիր միայն խաչին ու հեռախոսը դանդաղ մոտեցրու դեմքիդ։ Մի պահ կետը կարող է անհետանալ։ Ստացվե՞ց։ Գրիր մեկնաբանություններում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#աչք",
+  "#ուղեղ",
+  "#գիտություն"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Փորձը (Exploratorium)",
+   "https://www.exploratorium.edu/snacks/blind-spot"
+  ],
+  [
+   "Կույր բիծը (Meermeier et al., 2023)",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC10494866/"
+  ],
+  [
+   "Ինչպես է ուղեղը լրացնում պատկերը (He & Davis, 2001)",
+   "https://pubmed.ncbi.nlm.nih.gov/11248269/"
+  ]
+ ],
+ "notes": [
+  "Պետք եղած հեռավորությունը կախված է էկրանից ու քեզնից. եթե չի ստացվում, հեռախոսը դանդաղ մոտեցրու ու հեռացրու։"
+ ],
+ "thumbnail": "covers/blind_spot.jpg"
+}

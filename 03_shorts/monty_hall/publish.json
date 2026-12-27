@@ -1,0 +1,27 @@
+{
+ "approved": "NOT approved yet: title, caption, notes, sources and cover are Claude's proposal of 2026-12-27",
+ "video": "render/out/final/MontyHall_final.mp4",
+ "title": "3 դուռ, 1 մրցանակ",
+ "caption": "Ունենք 3 դուռ։ Մեկի հետևում մրցանակ է, մյուս երկուսի հետևում՝ այծեր։ Ընտրում ես մեկը, հաղորդավարը մյուս երկուսից բացում է այն, որի հետևում այծ կա, և առաջարկում է փոխել ընտրությունդ։ Կմնա՞ս քո ընտրածի հետ, թե՞ կփոխես։ Գրիր մեկնաբանություններում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#մաթեմատիկա",
+  "#հավանականություն",
+  "#գլուխկոտրուկ"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Ավելի մանրամասն՝ «Համալսարանական մաթեմատիկա» ալիքի տեսանյութը",
+   "https://www.youtube.com/watch?v=kv3Z2yU3lBo"
+  ],
+  [
+   "Մոնթի Հոլի խնդիրն ու դրա տարբերակները (Rosenthal, 2008)",
+   "https://probability.ca/jeff/writing/montyfall.pdf"
+  ]
+ ],
+ "thumbnail": "covers/monty_hall.jpg"
+}
