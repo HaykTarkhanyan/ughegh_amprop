@@ -1,0 +1,16 @@
+title = "Pirate eye patch: a silent draft of a new Short"
+date = "2026-12-29"
+time = "03:30"
+session_id = "cloud"
+areas = ["03_shorts/pirate_patch", "03_shorts/render"]
+done = [
+  "Research first (FACTS.md): the one-dark-eye trick works, no record shows pirates used it or wore patches to see in the dark.",
+  "Script of 8 beats (1:45), scene PiratePatch3D, new parts/pirates.tsx.",
+  "Silent draft v1 with captions and sound effects, 648x1152, look 1, watched at one frame a second.",
+]
+pending = [
+  "Aik: PP1 (keep the TV test) and PP2 (closing line), see PLAN.md.",
+]
+next = ["Aik records the voice, then the voiced render on his PC or on Kaggle."]
+files = ["03_shorts/pirate_patch", "03_shorts/render/src/three/PiratePatch3D.tsx", "03_shorts/render/src/three/parts/pirates.tsx"]
+notes = "PRs 16, 17 and 18 also edit PARTS.md (16 and 17 studio_index.tsx too)."

@@ -1,0 +1,48 @@
+[
+  {
+    "key": "hook",
+    "text": "Ինչո՞ւ են ծովահենները մի աչքը կապում։ Հո բոլորն էլ միաչքանի չէին։",
+    "screen": "Ինչո՞ւ են ծովահենները|մի աչքը կապում",
+    "visual": "A pirate with a black patch, close, on a sunny deck. He lifts the patch with a finger: a perfectly healthy eye blinks under it. Then the whole crew, every one with a patch."
+  },
+  {
+    "key": "idea",
+    "text": "Ամենահայտնի բացատրությունը մթության մասին է։ Տախտակամածին արև է, իսկ նավի ներսում՝ մութ։ Վազում ես ներքև ու մի քանի րոպե գրեթե ոչինչ չես տեսնում։ Իսկ եթե մի աչքդ կապի տակ է եղել, այն արդեն վարժված է մթությանը. կապը բարձրացնում ես ու տեսնում։",
+    "visual": "The deck in the sun, a pirate walks to the hatch. The hold is nearly black, he gropes with both hands. He lifts the patch and the hold comes out of the dark: barrels, crates, a chest."
+  },
+  {
+    "key": "eye",
+    "text": "Աչքի մասով սա ճիշտ է։ Արևոտ օրը մտիր Գեղարդի ժայռափոր եկեղեցի, ու սկզբում գրեթե կույր կլինես։ 10 րոպեից արդեն վատ չես տեսնի, իսկ լրիվ վարժվելու համար մոտ կես ժամ է պետք։ Ու ամեն աչքն առանձին է վարժվում. մեկը կարող է լույսի մեջ լինել, իսկ մյուսը՝ մթությանն արդեն պատրաստ։",
+    "screen_small": "Նավային դիտորդի ձեռնարկ, ԱՄՆ, 1943",
+    "visual": "A man walks from the sun into a doorway cut in rock. Inside, a clock: 10 minutes, 30 minutes, and a cross-stone slowly appears. Then a face, half in light and half in the dark, with a gauge over each eye."
+  },
+  {
+    "key": "test",
+    "text": "Մի հեռուստահաղորդման մեջ սա փորձեցին։ Լույսից մտան մութ սենյակ, ու հանձնարարությունը 5 րոպե տևեց։ Հետո մի աչքը կես ժամ փակ պահեցին, մտան նույնքան մութ սենյակ ու շատ ավելի արագ վերջացրին։",
+    "screen_small": "MythBusters, 2007",
+    "visual": "A dark room with things to find on a table. First run: the hands miss, the clock runs to 5 minutes. Second run with one eye kept covered: the things are found one after another."
+  },
+  {
+    "key": "record",
+    "text": "Բայց իսկական ծովահենները սա արե՞լ են։ Ոչ մի գրառում չկա։ Հետազոտողները փնտրել են մոտ 300 տարի առաջվա գրքերում ու նկարներում, բայց աչքին կապ ունեցող ոչ մի ծովահեն չեն գտել։",
+    "screen_small": "Benerson Little, 2017 · piratesurgeon.com",
+    "visual": "A table with old books and framed portraits of pirates, all with two open eyes. A magnifying glass goes from one to the next. A stamp: no record."
+  },
+  {
+    "key": "lost",
+    "text": "Միաչքանի ծովահեններ, իհարկե, եղել են։ Կորցրած աչքի համար նույնիսկ փոխհատուցում կար՝ 100 արծաթե մետաղադրամ, ճիշտ այնքան, որքան մեկ մատի համար։ Իսկ աջ ձեռքի համար տալիս էին 600։",
+    "screen_small": "Էքսկվեմելին, անգլերեն հրատարակություն, 1684",
+    "visual": "A captain's table. An eye, a finger and an arm, with silver coins before each: one stack, one stack, six stacks."
+  },
+  {
+    "key": "origin",
+    "text": "Իսկ կապն, ամենայն հավանականությամբ, ծաղրանկարներից է եկել։ 18-րդ դարում վիրավոր նավաստուն հաճախ այդպես էին նկարում՝ փայտե ոտքով ու կապած աչքով։ Հետո գրողներն ու կինոն նույն կապը տվեցին ծովահեններին։",
+    "visual": "A wall with three frames: a wounded sailor with a wooden leg and a patch, an open book with the same patch on a villain, a cinema screen with a pirate. The camera goes from one to the next."
+  },
+  {
+    "key": "closing",
+    "text": "Հնարքը քեզ էլ պետք կգա։ Գիշերը խոհանոցի լույսը վառելուց առաջ մի աչքդ փակիր, իսկ լույսն անջատելուց հետո բացիր. այդ աչքը մթության մեջ դեռ կտեսնի։ Կապը կինոյից է, իսկ հնարքն աշխատում է։",
+    "screen": "Կապը կինոյից է,|իսկ հնարքն աշխատում է",
+    "visual": "A kitchen at night. A man shuts one eye and switches the light on, takes water, switches it off and opens the eye: he walks out without hitting the chair. Then the pirate from the start lifts his patch and winks."
+  }
+]
