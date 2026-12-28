@@ -1,5 +1,6 @@
 # Python packages the 03_shorts tools need (Codex review X17, 2026-11-26); versions pinned to what is installed and
-# tested here (Python 3.14.10). Everything else they import is the standard library. ffmpeg must be on PATH
+# tested here (Python 3.14.10; plotly and brotli on 3.14.6, Linux). The word aligner (align_words.py) brings its own
+# torch through uv; Manim has its own project in manim/. Everything else is the standard library. ffmpeg must be on PATH
 # (build_timeline audio checks, check_sync, import_recording, contact_sheet).
 # Install: uv pip install -r requirements.txt
 Pillow==13.0.0      # caption widths (build_timeline), contact sheets, card cutting
@@ -9,4 +10,6 @@ google-api-python-client==2.202.0   # YouTube Data API uploads (tools/publish.py
 google-auth-oauthlib==1.5.0         # the one-time YouTube OAuth login (tools/publish.py auth youtube)
 google-auth==2.62.2                 # token refresh for the YouTube client
 requests==2.34.2                    # Graph API calls for the Facebook Page and Instagram (tools/publish.py)
-fonttools==4.68.0                   # glyph checks (tools/make_thumbnail.py refuses characters Glazz lacks)
+fonttools==4.68.0                   # glyph checks (tools/make_thumbnail.py refuses characters Glazz lacks), the website's fonts
+plotly==7.3.0                       # charts of the analytics page (tools/analytics_report.py)
+brotli==1.2.1                       # woff2 fonts of the website (website/build.py)
