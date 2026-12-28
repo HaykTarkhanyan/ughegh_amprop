@@ -40,6 +40,8 @@ report  analytics/report.html from all snapshots plus the early hand counts in v
          snapshots); absolute likes with each post's views written under them; the full table;
          what is still missing. Standalone (Plotly inline), sections with a table of contents. Open it with html-review.
 
+Since 28 Dec 2026 (DECISIONS #94) collect reads YouTube and the newest TikToks only; Facebook and Instagram are read by Aik in the browser and typed in with --manual.
+
 Usage (from 03_shorts/):
     python tools/analytics_report.py collect --manual analytics/manual.json
     python tools/analytics_report.py report
@@ -71,6 +73,8 @@ TIKTOK_PROFILE = "https://www.tiktok.com/@ugheghamprop"
 YT_API = "https://www.googleapis.com/youtube/v3"
 YT_CHANNEL = "UCflbCf38rkyrOaRH8ZiloTg"   # public data is read with the API key: the OAuth token expires every 7 days
 PLATFORMS = ["youtube", "facebook", "instagram", "tiktok"]
+BY_HAND = {p: "read by hand since 28 Dec 2026" for p in ("facebook", "instagram")}   # nothing asks Meta by itself (Aik, DECISIONS #94); --meta overrides
+TIKTOK_NEWEST = 6   # TikTok serves a check page after about ten page loads: only the newest posts are read, the others keep their last known counts
 NAMES = {"youtube": "YouTube", "facebook": "Facebook", "instagram": "Instagram", "tiktok": "TikTok"}
 # flag colours for the first three series (red, blue, orange), dark grey for the fourth
 COLOURS = {"youtube": "#D90012", "facebook": "#0033A0", "instagram": "#F2A800", "tiktok": "#3C4043"}
@@ -286,6 +290,17 @@ def save_comments(found, at, skip):
     log.info(f"comments: {len(found)} listed ({len(new)} new since the last collect, {len(gone)} gone) -> {COMMENTS}")
 
 
+def newest_tiktoks(videos):
+    """The keys of the TIKTOK_NEWEST newest posts on TikTok."""
+    on = [(datetime.fromisoformat(posted_time(v["tiktok"]).replace("Z", "+00:00")).timestamp(), k) for k, v in videos.items() if "tiktok" in v]
+    return {k for _, k in sorted(on, reverse=True)[:TIKTOK_NEWEST]}
+
+
+def skips(given, meta):
+    """What a collect leaves out: what was asked for with --skip and, without --meta, everything of Meta."""
+    return {**({} if meta else BY_HAND), **given}
+
+
 def collect(manual_path, skip) -> bool:
     """Save one snapshot. False when TikTok stopped answering on the way: its posts are then marked unavailable (the page
     shows their last known counts with the date), the other platforms' numbers are kept, and the run ends with exit code 2."""
@@ -303,6 +318,7 @@ def collect(manual_path, skip) -> bool:
             videos[key] = live
         else:
             log.info(f"{key}: scheduled, not public yet, left out")
+    tiktok_now = newest_tiktoks(videos)
     manual = json.loads(Path(manual_path).read_text(encoding="utf-8")) if manual_path else {}
     for key in manual:
         if key not in videos:
@@ -349,6 +365,8 @@ def collect(manual_path, skip) -> bool:
                 e.update(views=iv["views"], likes=m.get("like_count"), comments=m.get("comments_count"), saves=iv["saved"],
                          shares=iv["shares"], avg_watch_s=round(iv["ig_reels_avg_watch_time"] / 1000, 1),
                          source="Graph API (insights)")
+            elif p == "tiktok" and key not in tiktok_now:
+                e.update(unavailable="an older post, not read this time", source="unavailable: only the newest TikToks are read")
             elif p == "tiktok" and tiktok_down:   # no more requests to a site that has started to refuse them
                 e.update(unavailable=tiktok_down, source=f"unavailable: {tiktok_down}")
             elif p == "tiktok":
@@ -1124,6 +1142,7 @@ def main():
     c.add_argument("--manual", help="JSON with numbers typed in by hand (now only Instagram views); they override the automatic ones")
     c.add_argument("--skip", action="append", default=[], metavar="PLATFORM=REASON",
                    help="leave out a platform that cannot be reached; the snapshot records the reason")
+    c.add_argument("--meta", action="store_true", help="also ask Meta about Facebook and Instagram: only when Aik says so")
     sub.add_parser("report")
     args = ap.parse_args()
     t0 = time.time()
@@ -1134,7 +1153,7 @@ def main():
             if p not in PLATFORMS or not reason.strip():
                 raise SystemExit(f"--skip {s!r}: give PLATFORM=REASON, PLATFORM one of {PLATFORMS}")
             skip[p] = reason.strip()
-        if not collect(args.manual, skip):
+        if not collect(args.manual, skips(skip, args.meta)):
             log.info(f"done in {time.time() - t0:.1f} s, without TikTok")
             raise SystemExit(2)
     else:

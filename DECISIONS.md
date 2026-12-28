@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 94. "Check analytics" means YouTube and the newest TikToks; Aik looks at Facebook and Instagram in the browser
+
+- **Date / status:** 2026-12-28, active; changes #50 and #51 (Meta's numbers came from the Graph API)
+- **Decision:** `analytics_report.py collect` asks YouTube's API and reads the public pages of the six newest TikToks, without a login. Nothing of Meta's: when Aik asks for those numbers, Claude opens the two pages in Aik's own browser (`Start-Process`), and what Aik reads out or sends as a screenshot goes in with `--manual`. When: about 24 hours and about 7 days after a post, at most once a day.
+- **Why:** Aik: "lets not get blocked again", then "u just launch pages for insta and facebook when i ask you to so i look in browser and youtube and tiktok u do yourself". Instagram locked the old account twice after automated visits, and the Facebook Page hangs on the same portfolio (#86).
+- **Alternatives rejected:** reading Instagram's and Facebook's public pages as an outsider (against Meta's terms, few numbers without a login, the same internet connection as the account); a proxy (hiding from their protection would look worse); the Graph API (allowed, but nothing should ask Meta on its own for now).
+- **What would change this:** a few quiet months of the new Instagram account; TikTok answering with check pages even for six posts.
+
 ## 93. The yearly theme Short has a look of its own: a patchwork cloth in SVG, not the 3D studio
 
 - **Date / status:** 2026-12-28, active, for `year_theme` only (draft waits for Aik)

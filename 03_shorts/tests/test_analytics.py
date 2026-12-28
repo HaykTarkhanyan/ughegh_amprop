@@ -38,6 +38,18 @@ def H(*pairs):
     return [(NOW + timedelta(hours=h), v) for h, v in pairs]
 
 
+class WhatIsRead(unittest.TestCase):
+    def test_meta_is_left_out_unless_asked_for(self):
+        self.assertEqual(set(A.skips({}, False)), {"facebook", "instagram"})
+        self.assertEqual(A.skips({}, True), {})
+        self.assertEqual(set(A.skips({"tiktok": "down"}, False)), {"facebook", "instagram", "tiktok"})
+
+    def test_only_the_newest_tiktoks(self):
+        v = {f"s{i}": {"tiktok": {"at": f"2026-12-{10 + i}T12:00:00+04:00"}} for i in range(9)} | {"none": {"youtube": {}}}
+        v["s0"]["tiktok"]["public_at"] = "2026-12-30T12:00:00+04:00 (scheduled)"
+        self.assertEqual(A.newest_tiktoks(v), {"s0", "s8", "s7", "s6", "s5", "s4"})
+
+
 class LastKnownCounts(unittest.TestCase):
     def snaps(self, url_then="u"):
         return [{"at": "2026-12-12T10:00:00+00:00", "videos": {"a": {"tiktok": {"url": url_then, "views": 50, "likes": 2}}}},
