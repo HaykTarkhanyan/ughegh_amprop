@@ -21,7 +21,7 @@ from pathlib import Path
 
 SHORTS = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(SHORTS / "tools"), str(SHORTS / "manim")]
-from validate_episode import sha256  # noqa: E402
+from validate_episode import script_shas  # noqa: E402
 
 PLATFORMS = ("youtube", "facebook", "instagram", "tiktok")
 OUT = SHORTS / "render" / "out"
@@ -70,7 +70,7 @@ def state(name: str, approved: str | None, three: str, now: datetime) -> dict:
         return row | {"turn": "dropped"}
     folder = OUT / "drafts" / name
     drafts = sorted(folder.glob("*.mp4"), key=lambda p: p.stat().st_mtime)
-    ok = approved == sha256(d / "beats.hy.json")[:12]
+    ok = approved in {h[:12] for h in script_shas(d / "beats.hy.json")}
     final, comments = final_of(name, drafts), open_comments(folder)
     age = lambda ts: (now - datetime.fromtimestamp(ts).astimezone()).days  # noqa: E731
     if comments:

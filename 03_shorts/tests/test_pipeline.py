@@ -162,7 +162,7 @@ class Turns(Tree):
             p.start()
             self.addCleanup(p.stop)
         self.put("s/beats.hy.json", "[]")
-        self.sha = shorts.sha256(self.root / "s/beats.hy.json")[:12]
+        self.sha = make_short.sha256(self.root / "s/beats.hy.json")[:12]
 
     def turn(self, approved=None):
         r = shorts.state("s", approved, "", NOW)
@@ -195,6 +195,26 @@ class Turns(Tree):
         del post["tiktok"]
         self.put("s/published.json", post)
         self.assertEqual(self.turn(), ("claude", "post on tiktok too"))
+
+
+class LineEnds(Tree):
+    """Git checks the scripts out with CRLF on the laptop and with LF on Linux: an approval holds on both."""
+
+    def test_an_approval_survives_the_other_line_ends(self):
+        text = '[\n {"key": "hook", "text": "Բարև։"}\n]\n'
+        for here, there in (("\n", "\r\n"), ("\r\n", "\n")):
+            f = self.root / "s" / "beats.hy.json"
+            f.parent.mkdir(exist_ok=True)
+            f.write_bytes(text.replace("\n", there).encode())
+            old = {"script_sha": episodes.sha(f)[:12], "approved_sha": episodes.sha(f)[:12]}
+            f.write_bytes(text.replace("\n", here).encode())
+            e = episodes.episode(f.parent, old)
+            self.assertEqual((e["status"], e["script_sha"]), ("approved", old["script_sha"]))
+            with mock.patch.object(shorts, "SHORTS", self.root), mock.patch.object(shorts, "OUT", self.root / "render/out"):
+                self.put("render/out/final/S_final.mp4")
+                self.assertEqual(shorts.state("s", old["approved_sha"], "", NOW)["turn"], "claude")
+            f.write_bytes(text.replace("Բարև", "Ողջույն").encode())
+            self.assertEqual(episodes.episode(f.parent, old)["status"], "changed since approval")
 
 
 class MakeShort(Tree):
