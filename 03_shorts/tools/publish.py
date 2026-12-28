@@ -7,7 +7,7 @@ platform goes to a private / test post.
 
 Usage (from 03_shorts/):
     python tools/publish.py plan <short>                       # dry run: what each platform would get (default)
-    python tools/publish.py post <short> --platforms youtube,facebook,instagram [--privacy private|unlisted|public]
+    python tools/publish.py post <short> [--privacy private|unlisted|public]      # YouTube; Meta by hand (DECISIONS #86)
                                          [--schedule 2026-12-10T19:00+04:00] --yes
     python tools/publish.py cover <short>                       # set the YouTube cover (again) and check that the upright version is there
     python tools/publish.py auth youtube                        # one-time OAuth as the channel Gmail (opens a browser)
@@ -574,7 +574,7 @@ def plan(short, platforms, privacy, sched):
             if sched:
                 raise SystemExit("Instagram's publishing API cannot schedule: post it without --schedule at the time")
             if m.get("thumbnail_path"):
-                log.warning("Instagram's API route cannot send our cover (it wants a public link): post in Business Suite, which takes the file (DECISIONS #70, #85)")
+                log.warning("Instagram's API route cannot send our cover (it wants a public link): Aik posts it by hand (DECISIONS #85, #86)")
             log.info(f"Reel, share to feed, AI label {m['ai_label']}; caption:\n{text_for(m, 'instagram')}")
     return m
 
@@ -616,7 +616,7 @@ def main():
     ap.add_argument("command", choices=["plan", "post", "cover", "auth", "check", "tiktok", "texts", "record"])
     ap.add_argument("target", nargs="?", help="the episode folder (plan, post, texts, record) or 'youtube' (auth)")
     ap.add_argument("extra", nargs="*", help="record: <platform> <url>")
-    ap.add_argument("--platforms", default="youtube,facebook,instagram")
+    ap.add_argument("--platforms", default="youtube", help="default youtube: Facebook and Instagram go up by hand (DECISIONS #86)")
     ap.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private")
     ap.add_argument("--schedule", help="publish time with a zone, e.g. 2026-12-10T19:00+04:00")
     ap.add_argument("--yes", action="store_true", help="really post (without it, post only prints the plan)")
@@ -663,7 +663,7 @@ def main():
                 log.info("dry run: add --yes to post")
             elif "instagram" in platforms and m.get("thumbnail_path"):
                 raise SystemExit("nothing posted: Instagram's API route would lose the cover, and Instagram takes none afterwards. "
-                                 "Use --platforms youtube and post Facebook and Instagram in Business Suite (DECISIONS #70, #85)")
+                                 "Use --platforms youtube; Aik posts on Facebook and Instagram by hand (DECISIONS #85, #86)")
             else:
                 for p in platforms:
                     log.info(f"posting to {p}")

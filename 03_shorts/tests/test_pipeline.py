@@ -195,6 +195,12 @@ class Turns(Tree):
         del post["tiktok"]
         self.put("s/published.json", post)
         self.assertEqual(self.turn(), ("claude", "post on tiktok too"))
+        del post["facebook"]  # Claude never posts on Meta's pages (DECISIONS #86)
+        self.put("s/published.json", post)
+        self.assertEqual(self.turn(), ("claude", "post on tiktok too"))
+        post["tiktok"] = post["youtube"]
+        self.put("s/published.json", post)
+        self.assertEqual(self.turn(), ("aik", "by hand: facebook (or give the link)"))
 
 
 class LineEnds(Tree):

@@ -4,6 +4,19 @@ Set up on 2026-11-26 (DECISIONS #27). Name «Ուղեղ Ամպրոպ», handle `
 group `t.me/ugheghamprop`. All four platforms at launch, with the zero-knowledge video. Research and sources:
 `../_knowledge/short_videos/lit_review.md`, section 10.3.
 
+## What holds now (28 December 2026)
+
+The rest of this file is a history in order of writing; where it differs from this table, the table wins.
+
+| Platform | Who | How | Decision |
+|---|---|---|---|
+| YouTube | Claude | `publish.py post <short> --schedule ... --yes`, then `publish.py check` | #36 |
+| TikTok | Claude | TikTok Studio in Playwright, AI label off | #68, #69 |
+| Facebook, Instagram | Aik, by hand | Claude prepares files and texts, opens the pages in Aik's own browser, then `publish.py record` for Facebook (Instagram links stay out of this public repo) | #86 |
+| LinkedIn | Aik, by hand | Claude prepares files and texts | #88 |
+
+Aik picks the day and the hour. No post without a cover (#85).
+
 ## How videos get posted
 
 Official APIs everywhere, because they are free and reliable (Hayk, 2026-11-26: "APIs are also fine I don't care as
