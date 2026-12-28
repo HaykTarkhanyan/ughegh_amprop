@@ -1,0 +1,23 @@
+title = "Statistics: a new way of counting, and Amberd's first day (about 14,000 views on TikTok)"
+date = "2026-12-28"
+time = "11:53"
+session_id = "e660542a-ae4e-4c31-8743-ab8725e12c2a"
+areas = ["03_shorts/analytics", "03_shorts/tools", "03_shorts/earworm"]
+done = [
+  "\"Check analytics\" (DECISIONS #94): `analytics_report.py collect` reads YouTube and the six newest TikToks; the other two platforms Aik reads in the browser, on the pages saved in CONVENTIONS.md. Two tests added, 18 pass.",
+  "Snapshot 2026-12-28-1155 with a comment, report built and opened. Amberd: 14,000 views on TikTok after 12 hours (rounded, from the posts list), 1,068 on YouTube after 21. Two cubes: 2,268 and 384.",
+  "Found: TikTok's public pages give no numbers to a visitor without a login from here (`cross_border_violation`), see `_learnings/2026-12-28-1205_tiktok_public_pages_blocked_by_country.md`.",
+  "earworm: its TikTok entry counts from the release at 19:00, not from the upload.",
+]
+pending = [
+  "Aik: screenshots of the other platforms' numbers, and where Amberd's viewers on TikTok live (Analytics > Viewers > Locations).",
+  "Aik: YT5 and YT6 (yearly theme, draft v1, and the hour on Wed 30 December), WA2 (waiting with the painting), hangover H1 to H3.",
+  "earworm today at 19:00: two platforms by hand.",
+]
+next = [
+  "29 December, about 19:00: count again (earworm and Amberd). 30 December: Two cubes is 7 days old.",
+  "Review pages: render/out/drafts/year_theme/year_theme_v1.html, waiting/waiting_painting.html, hangover/hangover_v4.html.",
+]
+files = ["03_shorts/tools/analytics_report.py", "03_shorts/tests/test_analytics.py", "03_shorts/analytics/notes/2026-12-28-1155.md", "CONVENTIONS.md", "DECISIONS.md"]
+commits = ["9e66f6d", "d1bbb06", "9816eea", "fe3ff15"]
+notes = "The night before is in 2026-12-28-0050_earworm_final_t4_painting_posts.toml."
