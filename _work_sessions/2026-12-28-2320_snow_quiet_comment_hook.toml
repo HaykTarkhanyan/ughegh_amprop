@@ -1,0 +1,15 @@
+title = "snow_quiet, draft v2: the hook is now a girl's comment about the snow"
+date = "2026-12-28"
+time = "23:20"
+areas = ["03_shorts/snow_quiet", "03_shorts/render"]
+done = [
+  "New hook at Aik's request: a comment screenshot, \"vaaaaay ereeeeexeq, dzyun a galis\", letter for letter; it shrinks onto the phone in bed and leads into the old question. Invented app, invented girl.",
+  "`parts/comment.tsx`: `CommentScreen`, `PhoneScreen`, `GlamAvatar`. One row in PARTS.md.",
+  "Script: only beat 1 changed. FACTS.md is unchanged; NSIDC and the Iowa paper were read again.",
+  "End card: `EndRoom`, so the brain stays off the subscribe button's first letter.",
+  "`src/data/snow_quiet.json` is a planned, silent timeline again: the old voice-over has the old hook (it stays in git history).",
+]
+pending = [
+  "Aik: SQ4 (the new first line) and SQ5 (say the comment aloud or only show it) in PLAN.md, then the recording.",
+]
+files = ["03_shorts/render/src/three/SnowQuiet.tsx", "03_shorts/render/src/three/parts/comment.tsx", "03_shorts/render/src/data/snow_quiet.json", "03_shorts/render/PARTS.md", "03_shorts/snow_quiet/beats.hy.json", "03_shorts/snow_quiet/PLAN.md"]

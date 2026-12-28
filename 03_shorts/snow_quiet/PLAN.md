@@ -4,6 +4,8 @@ First 3D draft for Aik's review, night of 2026-12-22 (topic N17 of `plan_board.j
 `beats.hy.json`. Facts: `FACTS.md`. Facts, draft script and scene by one agent, edited, voiced and checked by the main session (DECISIONS #78). Drawn in the
 3D studio: composition `SnowQuiet`. Strand: why is it so.
 
+**Draft v2, 2026-12-28 (it snowed that day).** Aik asked for this Short with a new hook: a screenshot of a fancy girl's comment, "vaaaaay ereeeeexeq, dzyun a galis", in exactly these Latin letters (never corrected, never moved to Armenian script). The comment fills the frame from the first picture and comes back at the end for the loop. At «գոռում» the screen shrinks onto the boy's phone in bed, the curtain opens on a silent street, and the question comes. The app is invented (no real platform's logo or layout), and so are the girl and her name, Siranushik. Drawn by `parts/comment.tsx`; the text is `COMMENT` in `SnowQuiet.tsx`. Only the first beat of the script changed, and no fact did. The timeline is a planned one again (silent draft), because the old voice-over has the old hook; it waits for Aik's own recording.
+
 ## The idea in one paragraph
 
 Who stole the sound of the street? Three suspects. Fewer cars: 29% fewer in snowstorms, but that alone is only about 1.5 dB. The brain: 11 people heard the same trains with a summer and a winter picture, no difference. The snow: more than 90% air, 5 cm of it swallow some sounds as well as studio foam. In the Alps the same riflemen fired without snow and with it: the shot was hardly weaker, the echo was gone. In a street, too, sound reaches you both straight and off the ground, and the snow muffles the second path: by calculation a car 40 m away sounds 5 to 10 dB lower. When the surface refreezes, the echo comes back. The number in Aik's note (60 percent) is one engineer's estimate; measured values run from about 10% to almost 100% with the pitch, so it is not used.
@@ -12,9 +14,9 @@ Who stole the sound of the street? Three suspects. Fewer cars: 29% fewer in snow
 
 <!-- script:start -->
 
-8 beats, 1,075 characters (1,099 with numbers spelled out): ~75 s of speech, ~1:17 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+8 beats, 1,104 characters (1,128 with numbers spelled out): ~77 s of speech, ~1:19 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Վարագույրը դեռ չես բացել, բայց արդեն գիտես՝ ձյուն է եկել։ Դրսում լուռ է։ Ո՞վ գողացավ փողոցի ձայնը։
+**1. hook.** Մեկնաբանություններում արդեն ձյուն է գալիս, բոլորը գոռում են։ Վարագույրը բացում ես, իսկ դրսում լուռ է։ Ո՞վ գողացավ փողոցի ձայնը։
 
 **2. cars.** Գուցե մեքենանե՞րն են քչացել։ Այո, ԱՄՆ-ի մի նահանգում ձնաբքի ժամանակ՝ գրեթե մեկ երրորդով։ Բայց միայն դրանից աղմուկը կպակասեր մեկուկես դեցիբելով. ականջը դա սովորաբար չի նկատում։
 
@@ -37,3 +39,5 @@ Who stole the sound of the street? Three suspects. Fewer cars: 29% fewer in snow
 - **SQ1:** «Ձյունը երկրորդը խլացնում է» (the bounced path) - clear?
 - **SQ2:** «ստուդիայի սպունգը» for acoustic foam - clear?
 - **SQ3:** try the clap outdoors in fresh snow before the video goes out: do you hear the difference?
+- **SQ4:** the new first line «Մեկնաբանություններում արդեն ձյուն է գալիս, բոլորը գոռում են։ Վարագույրը բացում ես, իսկ դրսում լուռ է։» - keep it, or say it in your own words? The old one was «Վարագույրը դեռ չես բացել, բայց արդեն գիտես՝ ձյուն է եկել։ Դրսում լուռ է։»
+- **SQ5:** the comment itself is only shown, nobody reads it out. Do you want to say it aloud before the first line?
