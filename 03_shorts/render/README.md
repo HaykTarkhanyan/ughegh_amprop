@@ -59,6 +59,9 @@ test picture (`public/bg_tests/`, git-ignored) without replacing `public/<short>
 
 ## three.js Shorts (`src/three/`, DECISIONS #71)
 
+**Superseded for new Shorts** by the 3D studio (DECISIONS #77, #87): read `STUDIO.md` for the kit and its layout. What follows is how the first
+ones were built.
+
 An experiment, first used for `depth_two_eyes` and `plane_ears` (2026-12-19). The picture is a three.js scene drawn
 with `@remotion/three` (`ThreeCanvas`, with `three` 0.187.0, `@react-three/fiber` 9.8.2, `@types/three` 0.187.0, all
 exact) inside Remotion, so it keeps everything the Manim Shorts get from this project: CaptionsV2 on the word times,
@@ -117,6 +120,8 @@ when the camera pulls back, so check them in the widest shot; nothing below y 11
   character is our own design, not the Where's Waldo character.
 
 ## Final renders on GCP (`cloud/gce_render.sh`, gcp-compute skill)
+
+Only for Manim and 2D Shorts. 3D Shorts: `python -u cloud/t4.py <short>:<Id>:<Name>` on a free Colab T4 (DECISIONS #92).
 
 **Manim Shorts (first done 2026-12-09, kids_tv):** the 1080x1920 Manim picture renders on the render box
 (`manim/remote/`, DECISIONS #47): create `rbox-*` from `manim/remote/rbox_startup.sh` (metadata `bucket`, `jobs`, `idle`)

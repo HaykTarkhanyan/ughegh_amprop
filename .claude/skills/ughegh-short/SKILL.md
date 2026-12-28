@@ -56,7 +56,7 @@ Details: `03_shorts/README.md` (script rules, steps), `manim/README.md` + `manim
 
 - One layout for every new Short (`manim/layout.py`, DECISIONS #73; `new_scene.py` switches it on): everything centred on
   x 540, the picture inside x 140-940, the source card (`src_pill`) at y 1150 above the captions, captions from y 1270.
-  3D Shorts fill the whole height instead: source card at y 1244, captions from y 1320 (DECISIONS #87).
+  3D Shorts fill the whole height instead: top of the source card at y 1244, captions from y 1320 (DECISIONS #87).
 
 - Motion that explains; something meaningful moves in every beat; transforms of the same objects over fade-out/fade-in.
 - Frame 0 is the thumbnail (hook picture and words visible at t = 0); the end fades back to it for the loop.
