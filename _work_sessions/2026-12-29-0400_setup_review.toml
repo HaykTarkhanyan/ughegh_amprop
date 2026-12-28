@@ -1,0 +1,10 @@
+title = "Critique of the Shorts setup, with small fixes as separate commits"
+date = "2026-12-29"
+time = "04:00"
+areas = ["03_shorts/tools", "03_shorts/tests", "CONVENTIONS.md", "CLAUDE.md"]
+done = [
+  "03_shorts/SETUP_REVIEW_2026-12-29.md: 14 problems ranked by cost, with evidence, fix and effort.",
+  "Fixed: approvals that broke on other line ends, tools and docs that sent Claude to Instagram and Facebook against DECISIONS #86, misleading output on a clean clone, missing packages, a CLAUDE.md and a real README.",
+  "102 offline tests pass from a clean install (two new ones and one extended).",
+]
+pending = ["Aik: which proposals to take. The first two (a limit on waiting drafts, finished films keep their look) are rules, not code."]
