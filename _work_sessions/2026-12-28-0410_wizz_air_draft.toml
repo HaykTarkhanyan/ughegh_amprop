@@ -1,0 +1,18 @@
+title = "Why Wizz Air is so cheap: a new 3D Short, research, script and a silent draft"
+date = "2026-12-28"
+time = "04:10"
+session_id = "duet-wizz-air"
+areas = ["03_shorts/wizz_air", "03_shorts/render"]
+done = [
+  "Research from the companies' own reports (FACTS.md): the ticket covers 55% of the cost of a trip; a seat costs Wizz Air about half of what it costs Lufthansa's group; the biggest part of that gap is neither aircraft, fuel nor staff; 2 cents of profit per passenger last year.",
+  "Script of 8 beats, about 2:05, and the silent timeline.",
+  "WizzAir3D: 16 shots, all money and costs to scale (1 coin = 1 euro, one block = one cost line, every seat and passenger drawn). No logo or livery of an airline is copied.",
+  "Silent draft rendered, watched as stills, faults fixed.",
+]
+pending = [
+  "Aik: WA1 the comparison with Lufthansa's group, WA2 the Armenian state support, WA3 the closing line (PLAN.md).",
+  "Not done: voice, Armenian lint and native read, cover, plan board and episodes entries.",
+]
+next = ["After Aik's answers: change the text, lint, record the voice, then the cover and the full-size film."]
+files = ["03_shorts/wizz_air/beats.hy.json", "03_shorts/wizz_air/FACTS.md", "03_shorts/wizz_air/PLAN.md", "03_shorts/render/src/three/WizzAir3D.tsx", "03_shorts/render/src/data/wizz_air.json"]
+notes = "Made on a cloud machine without a GPU (--gl swangle). The draft uses look 1 (without the soft creases) at 0.6 of the size, to save render time. Shared files touched: src/studio_index.tsx, PARTS.md."
