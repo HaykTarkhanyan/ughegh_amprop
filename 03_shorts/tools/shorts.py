@@ -120,6 +120,9 @@ def show(rs: list[dict], everything: bool) -> str:
     out.append(f"OUT ({len(by['live'])})" + (f", DROPPED ({len(by['dropped'])})" if by["dropped"] else ""))
     if not by["scheduled"]:
         out.append("Nothing is scheduled.")
+    if not OUT.exists():  # git-ignored, so a fresh clone or a cloud session has none of it
+        out.insert(0, f"WARNING: {OUT.relative_to(SHORTS).as_posix()} is not on this machine: drafts, finals and review comments are "
+                      "missing below.\n'no draft yet' and 'nothing' mean unknown here. Run this on Aik's laptop.\n")
     return "\n".join(out)
 
 

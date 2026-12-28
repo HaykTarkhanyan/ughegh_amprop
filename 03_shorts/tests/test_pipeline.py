@@ -203,6 +203,15 @@ class Turns(Tree):
         self.assertEqual(self.turn(), ("aik", "by hand: facebook (or give the link)"))
 
 
+class NoRenders(Tree):
+    def test_a_clone_without_the_drafts_says_so(self):
+        out = self.root / "render" / "out"
+        with mock.patch.object(shorts, "SHORTS", self.root), mock.patch.object(shorts, "OUT", out):
+            self.assertIn("render/out is not on this machine", shorts.show([], False))
+            out.mkdir(parents=True)
+            self.assertNotIn("WARNING", shorts.show([], False))
+
+
 class LineEnds(Tree):
     """Git checks the scripts out with CRLF on the laptop and with LF on Linux: an approval holds on both."""
 
