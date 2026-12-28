@@ -89,7 +89,7 @@ const TH = 0.02, coinGeo = () => once("wz-coin", () => new THREE.CylinderGeometr
 const Stack: React.FC<{ at: V3; n: number; k?: number; color: string; from?: number; seed: string; s?: number }> = ({ at, n, k = n, color, from = 0, seed, s = 1 }) => {
   const items = Array.from({ length: n }, (_, i) => {
     const up = Math.max(0, i + 1 - k), y = (from + i + 0.5) * TH + (k >= n ? 0 : Math.min(3, up * 0.16));
-    return { p: [at[0] + s * 0.012 * (random(`${seed}x${i}`) - 0.5) * 2, at[1] + y, at[2] + s * 0.012 * (random(`${seed}z${i}`) - 0.5) * 2] as V3, s: k >= n || up <= 9 ? 1 : 0.0001, c: i % 2 ? color : mixHex(color, "#FFFFFF", 0.22) };
+    return { p: [at[0] + s * 0.012 * (random(`${seed}x${i}`) - 0.5) * 2, at[1] + y, at[2] + s * 0.012 * (random(`${seed}z${i}`) - 0.5) * 2] as V3, s: k >= n || up <= Math.min(9, Math.ceil(3 * k)) ? 1 : 0.0001, c: i % 2 ? color : mixHex(color, "#FFFFFF", 0.22) };
   });
   return <Copies geo={coinGeo()} mat={clay("#FFFFFF", { rough: 0.35, coat: 0.4 })} items={items} />;
 };
@@ -298,7 +298,7 @@ const Deck: React.FC<{ who: 0 | 1; x: number; k: number }> = ({ who, x, k }) => 
       <group position={[0, -2.02, 0]} scale={[0.62, 0.62, 1]}><Puff name="wz-wings" pts={WINGS} at={[0, 0, -0.18]} depth={0.05} bevel={0.03} smooth={false} mat={clay("#DDE3EA")} /></group>
       {[-1, 1].map((s) => <group key={s}><Ball at={[s * 0.92, 0.12, -0.2]} r={[0.13, 0.27, 0.13]} mat={clay(who ? LH : WIZZ)} /><Ball at={[s * 0.13, 2.17, 0.0]} r={[0.11, 0.05, 0.05]} rot={[0, 0, -s * 0.3]} mat={gloss("#3B4A66")} shadow={false} /></group>)}
       <Puff name="wz-hull" pts={HULL} at={[0, 0, -0.1]} depth={0.05} bevel={0.05} mat={clay("#FFFFFF", { rough: 0.6 })} />
-      <Copies geo={once("wz-seat", () => new THREE.BoxGeometry(0.112, 0.052, 0.05))} mat={clay("#FFFFFF", { rough: 0.6 })} items={seats.map(([a, b]) => ({ p: [a, b, 0.07] as V3, c: "#C3CAD4" }))} />
+      <Copies geo={once("wz-seat", () => new THREE.BoxGeometry(0.112, 0.052, 0.05))} mat={clay("#FFFFFF", { rough: 0.6 })} items={seats.map(([a, b]) => ({ p: [a, b, 0.07] as V3, c: "#7F8BA0" }))} />
       <Copies geo={once("wz-pas", () => new THREE.SphereGeometry(0.043, 14, 10))} mat={clay("#FFFFFF", { rough: 0.5 })} items={seats.map(([a, b], i) => { const s = clamp01(n - RANK[who][i]); return { p: [a, b, 0.12 + 0.5 * (1 - s)] as V3, s: Math.max(0.0001, s), c: who ? LH : WIZZ }; })} />
     </group>
   );
