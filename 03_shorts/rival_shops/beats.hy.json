@@ -1,0 +1,55 @@
+[
+  {
+    "key": "hook",
+    "text": "Ինչո՞ւ են մրցակիցները կողք կողքի կանգնում, երբ ամբողջ փողոցն ազատ է։ Դեղատունը՝ դեղատան կողքին, սրճարանը՝ սրճարանի։",
+    "screen": "Ինչո՞ւ են մրցակիցները|կողք կողքի",
+    "visual": "A long pedestrian street, empty on both sides. In the middle two coffee carts stand wheel to wheel: a red one and a blue one, each with its seller, who look at each other sideways."
+  },
+  {
+    "key": "street",
+    "text": "Պատկերացրու Հյուսիսային պողոտան՝ 450 մետր, ու սուրճի երկու սայլակ. մեկը քոնն է, մյուսը՝ մրցակցինդ։ Նույն սուրճը, նույն գինը, ուրեմն մարդիկ ավելի մոտ կանգնածից են առնում։ Երկուսդ էլ ձեր կեսի մեջտեղում եք։ Հաճախորդները կես-կես են, ու ամենահեռվից եկողն էլ մոտ 110 մետր է քայլում։",
+    "screen_small": "Հյուսիսային պողոտա՝ 450 մ · ԵՊՀ Բանբեր, 2020",
+    "visual": "The avenue from above, as a model. The two carts roll to the middle of their halves; the ground around each takes its colour, red and blue, half and half. People walk to the nearer cart. An orange line from the far end to a cart: 110 m."
+  },
+  {
+    "key": "guess",
+    "text": "Հիմա կարող ես քո սայլակը տեղափոխել, իսկ մրցակիցդ տեղից չի շարժվում։ Որտե՞ղ կանգնես, որ ամենաշատ հաճախորդն ունենաս։",
+    "pause_after": 2.0,
+    "visual": "The blue cart lifts a little and slides along the street, with a question mark above it; three empty places are marked on the ground."
+  },
+  {
+    "key": "jump",
+    "text": "Հենց նրա կողքին։ Նրան մնում է փողոցի կարճ ծայրը, իսկ մնացածը՝ գրեթե երեք քառորդը, քոնն է։ Սուրճդ նույնն է, գինդ նույնն է, միայն տեղդ փոխեցիր։",
+    "visual": "The blue cart lands right beside the red one. The blue ground runs along: three quarters of the street are blue, and the people turn around."
+  },
+  {
+    "key": "leap",
+    "text": "Բայց մրցակիցդ էլ հաշվել գիտի։ Նա ցատկում է քո մյուս կողմը, հետո դու՝ նրա, ու այդպես մինչև փողոցի մեջտեղը։ Այնտեղ երկուսդ էլ կանգ եք առնում, որովհետև ով հեռանա, հաճախորդ կկորցնի։",
+    "screen_small": "Hotelling, 1929",
+    "visual": "The red cart hops over the blue one, the blue over the red, each hop nearer to the middle; the border of the two colours moves with them and stops in the middle."
+  },
+  {
+    "key": "cost",
+    "text": "Ու ի՞նչ շահեցիք։ Ոչինչ. հաճախորդները նորից կես-կես են։ Փոխարենը մարդիկ հիմա միջինը երկու անգամ շատ են քայլում՝ 56 մետրի փոխարեն 112։ Երկուսդ էլ խելացի քայլեր արեցիք, իսկ արդյունքը բոլորի համար ավելի վատն է։",
+    "screen_small": "մեր հաշվարկը՝ 450 ÷ 8 և 450 ÷ 4",
+    "visual": "Two streets under each other: carts at the quarters, and carts in the middle. Orange bars for the average walk: 56 m and 112 m, the second twice as long."
+  },
+  {
+    "key": "price",
+    "text": "Բայց սա պարզ մոդել է՝ երկու վաճառող, նույն գինը։ Եթե գինը կարելի է իջեցնել, կողք կողքի կանգնելը վտանգավոր է. սուրճը կէժանանա, մինչև շահույթ գրեթե չմնա։ Լոս Անջելեսում, օրինակ, որքան մրցակցությունն ուժեղ էր, այնքան բենզալցակայաններն իրարից հեռու էին բացվում։",
+    "screen_small": "d'Aspremont et al., 1979 · Netz & Taylor, 2002",
+    "visual": "Price boards on the two carts go down in turns, and the coins beside them shrink. Then two fuel stations on a map slide apart."
+  },
+  {
+    "key": "real",
+    "text": "Բա իրական խանութնե՞րը։ Նրանք հաճախ ուրիշ պատճառ ունեն. հարևանը մարդ է բերում։ Նորվեգիայում հետազոտեցին, թե ինչ է լինում մթերային խանութի հետ, երբ մոտերքում էժան ապրանքների խանութ է բացվում։ Ապրանքների մի մասը նույնն է։ Երբ նորը 2-ից 5 կիլոմետր հեռու էր, մթերայինի վաճառքը մոտ 8 տոկոսով ընկավ։ Իսկ երբ հենց կողքին էր, մոտ 10 տոկոսով աճեց, որովհետև մեկ կանգառով երկուսն էլ կարող ես մտնել։",
+    "screen_small": "Evensen, Steen, Ulsaker, 2024 · Նորվեգիա",
+    "visual": "A grocer's shop. A new shop opens far down a road: the grocer's bar sinks by 8 %. Then the new shop opens wall to wall: a car parks once, people go into both, the bar rises by 10 %."
+  },
+  {
+    "key": "closing",
+    "text": "Հաջորդ անգամ, երբ երկու դեղատուն կողք կողքի տեսնես, մի ասա, թե ուրիշ տեղ չգտան։ Մրցակիցը հաճախորդ է տանում, բայց կարող է նաև բերել։",
+    "screen": "Մրցակիցը հաճախորդ է տանում,|բայց կարող է նաև բերել",
+    "visual": "The two carts side by side again, now with a crowd between them. Then the first picture."
+  }
+]

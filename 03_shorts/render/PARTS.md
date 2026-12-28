@@ -70,6 +70,7 @@ Still inside their Short, most of them not exported: copy them, or move them int
 | The heart, first aid | all in `parts/defib.tsx`, driven by one `Course` (beat, chaos, shock, flat): `Monitor` + `Trace` (a heartbeat line), `HeartToy` (with a face), `CellHeart` (a heart of cells with its node and blood), `Paddle`, `Current`, `Aed`, `Cabinet`, `Clapper`; `Boat` (four rowers and a drummer), `Megaphone`, `Lake`. An end card whose brain leaves the subscribe button's text free: `studioCompositionClear` in `StudioShortClear.tsx` |
 | A painting for a wall | `props3.tsx` `Painting` (`at` on the wall, `h`): the ogre in a pink robe in a gold frame, `public/brand/painting.jpg`; loaded by every `Studio`. Drawn by `parts/portrait.tsx`, which also shows how to sculpt a head or a robe with `nets` |
 | Canal locks, ships, boat lift | `parts/canal.tsx`: a hill of three lock basins cut open (`Stairs`, all levels, gates and the ship from `climbAt(p)`), the slope that hides them (`HillFront`), a cargo ship and a small boat (`Ship`, `Boat`), the Falkirk Wheel (`Wheel`, `tubAt`), see-through `Water`. First used in ShipUphill3D |
+| Shops, street trade | `parts/shops.tsx`: `Cart` (coffee cart with its seller, price board, blue = you, red = the rival) + `serve`, `Shop` (a shop front with any sign), `FuelStop`, `Palm`, `Promenade` (a pink stone street close up); `TownModel` + `Strip` (a street to scale with two carts and 45 people, the ground takes the colour of the nearer one); first used in rival_shops |
 
 ## Adding a part
 

@@ -1,0 +1,18 @@
+title = "Why rivals open side by side (Hotelling): a new 3D Short, research, script and a silent draft"
+date = "2026-12-28"
+time = "06:10"
+session_id = "duet-rival-shops"
+areas = ["03_shorts/rival_shops", "03_shorts/render"]
+done = [
+  "Research (FACTS.md): the simple model holds only for two sellers with one price; when prices can move, standing together eats the profit; Los Angeles petrol stations stood further apart where competition was stronger; a Norwegian grocer lost about 8% when a cheap-goods shop opened 2 to 5 km away and gained about 10% when it opened next door.",
+  "Script of 9 beats, 2:14 long, and the silent timeline.",
+  "RivalShops3D: 18 shots; Northern Avenue as a model to scale (450 m, one person per 10 m), the walks as bars (56 and 112 m), the sales as crates (1 crate = 2%). New parts/shops.tsx.",
+  "Silent draft rendered, watched at one frame a second, faults fixed. Sound effects sit at -19 LUFS, louder than in earlier drafts (measured, not heard).",
+]
+pending = [
+  "Aik: RS1 coffee carts on Northern Avenue, RS2 the Norwegian study, RS3 the closing line (PLAN.md).",
+  "Not done: voice, Armenian lint and native read, cover, plan board and episodes entries.",
+]
+next = ["After Aik's answers: change the text, lint, record the voice, then the cover and the full-size film."]
+files = ["03_shorts/rival_shops/beats.hy.json", "03_shorts/rival_shops/FACTS.md", "03_shorts/rival_shops/PLAN.md", "03_shorts/render/src/three/RivalShops3D.tsx", "03_shorts/render/src/three/parts/shops.tsx", "03_shorts/render/src/data/rival_shops.json"]
+notes = "Made on a cloud machine without a GPU (--gl swangle). The draft uses look 1 (without the soft creases) at 0.6 of the size, to save render time. Shared files touched: src/studio_index.tsx, PARTS.md, parts/folk.tsx (Folk takes an optional shirt colour; without it nothing changes)."
