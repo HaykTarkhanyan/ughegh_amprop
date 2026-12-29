@@ -45,11 +45,15 @@ if L: print("NOW", os.path.basename(L[-1]), " ".join(open(L[-1]).read().replace(
 '''
 
 
+class ColabError(RuntimeError):
+    """The Colab CLI answered with an error."""
+
+
 def colab(cmd: str, timeout: int = 300) -> str:
     r = subprocess.run(["wsl", "-d", "Ubuntu", "-e", "bash", "-lc", f"colab {cmd}"], stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
     out = "\n".join(x for x in (r.stdout + r.stderr).splitlines() if not re.search("new version of Colab|colab update|silence this check", x)).strip()
     if r.returncode:
-        raise RuntimeError(f"colab {cmd[:80]}: {out[-600:]}")
+        raise ColabError(f"colab {cmd[:80]}: {out[-600:]}")
     return out
 
 
@@ -103,16 +107,25 @@ def main() -> None:
             log.info("%s: %d frames in %d pieces on %s, ready after %.0f s", short, n, k, "a T4" if "T4" in o else o.split()[0], time.time() - t0)
             snd = None if a.frames else subprocess.Popen([sys.executable, "-X", "utf8", "-c", f"import sys; from pathlib import Path; sys.path.insert(0, 'cloud'); import finals; finals.sound({short!r}, {cid!r}, Path({str(d)!r}))"], cwd=HERE)
             t1 = time.time()
+            missed = 0  # one check hung for five minutes and ended a render that went well (2026-12-29): the machine works on without us, so ask again
             while len(got := sorted(d.glob("part_*.mp4"))) < k:
                 time.sleep(20)
-                o = colab(f"exec -s {SESSION} --timeout 60 -f '{wsl(x / 'poll.py')}'")
-                if bad := re.findall(r"^(\d+) rc [1-9]\d*", o, re.M):
-                    raise RuntimeError(f"piece {bad} failed: {o[-700:]}")
-                for i in re.findall(r"^(\d+) rc 0", o, re.M):
-                    f = d / f"part_{int(i):03d}.mp4"
-                    if not f.exists():
-                        colab(f"download -s {SESSION} /content/out/{f.name} '{wsl(f)}.tmp'")
-                        f.with_name(f.name + ".tmp").replace(f)
+                try:
+                    o = colab(f"exec -s {SESSION} --timeout 60 -f '{wsl(x / 'poll.py')}'", 100)
+                    if bad := re.findall(r"^(\d+) rc [1-9]\d*", o, re.M):
+                        raise RuntimeError(f"piece {bad} failed: {o[-700:]}")
+                    for i in re.findall(r"^(\d+) rc 0", o, re.M):
+                        f = d / f"part_{int(i):03d}.mp4"
+                        if not f.exists():
+                            colab(f"download -s {SESSION} /content/out/{f.name} '{wsl(f)}.tmp'")
+                            f.with_name(f.name + ".tmp").replace(f)
+                except (ColabError, subprocess.TimeoutExpired) as e:
+                    missed += 1
+                    log.warning("Colab did not answer (%d of 8 in a row): %s", missed, str(e)[-160:].replace("\n", " "))
+                    if missed == 8:
+                        raise
+                    continue
+                missed = 0
                 now = re.findall(r"NOW log_(\d+)\.txt.*?Rendered (\d+)/", o, re.S)
                 fr = int(now[-1][0]) * PIECE + int(now[-1][1]) if now else 0
                 log.info("%d of %d frames, %d of %d pieces here%s", fr, n, len(list(d.glob("part_*.mp4"))), k, f", ~{(n - fr) * (time.time() - t1) / fr / 60:.0f} min left" if fr else "")

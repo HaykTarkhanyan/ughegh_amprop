@@ -8,3 +8,6 @@ request could not get another: asked again later, it got 412 "Precondition Faile
 **Fix** `03_shorts/render/cloud/colab_new.py`: one notebook id for all tries, and after a timeout it asks again with the same id, which gives back the same machine. `t4.py` uses it. For a machine that is already lost: `t4.py --notebook <id>`; the id stands after `nbh=` in `~/.config/colab-cli/colab.log` (WSL), in the line of the first failed request.
 
 **Tested and wrong** That the machine came from the second request, because it appeared during it: that id got the 412. Compare ids, not times.
+
+**Later the same day** The second request of `colab_new.py` met a real slow answer and got the machine (first request 15:22:30, no answer; second 15:24:34, answered in 3 s). Then one `colab exec` that only asks for the progress hung for 300 s, `t4.py` took it for a failure and gave the machine back at frame 599 of 2,670.
+Since then a check may take 100 s, and only eight missed ones in a row end the render; a piece that really failed still ends it at once. Tried with a fake Colab before the next run.
