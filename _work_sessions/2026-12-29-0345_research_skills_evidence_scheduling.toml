@@ -1,0 +1,12 @@
+title = "Three research notes: skills to learn from, evidence on short video design, Instagram scheduling"
+date = "2026-12-29"
+time = "03:45"
+areas = ["_knowledge/short_videos"]
+done = [
+  "Aik asked for three agents; each question got one note in `_knowledge/short_videos/`, with sources and a \"What to change here\" list.",
+  "Nothing else changed: no rule, no decision, no skill. Nothing was installed, no tool or account was connected, instagram.com was not opened.",
+]
+pending = [
+  "Aik: which rows of the three \"What to change here\" lists to do.",
+]
+files = ["_knowledge/short_videos/claude_code_skills_research_2026-12-29.md", "_knowledge/short_videos/short_video_design_evidence_2026-12-29.md", "_knowledge/short_videos/instagram_scheduling_research_2026-12-29.md"]
