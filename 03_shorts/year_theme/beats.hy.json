@@ -1,48 +1,48 @@
 [
   {
     "key": "hook",
-    "text": "Նոր տարին գալիս է, ու ժամանակն է մեծ ցուցակ գրելու։ Սպորտով զբաղվել, շաբաթը մի գիրք կարդալ, անգլերեն սովորել, շուտ քնել։ Այս տարի՝ հաստա՛տ։",
+    "text": "Նոր տարին գալիս է, ու ժամանակն է պլանների մեծ ցուցակ գրելու։ Սպորտով զբաղվել, շաբաթը մի գիրք կարդալ, անգլերեն սովորել, շուտ քնել։ Այս տարի՝ հաստա՛տ։ Անցած տարի էլ էր հաստատ։",
     "screen": "Այս տարի՝|հաստա՛տ",
     "visual": "A long paper list pinned on the cloth, under a fir garland with buttons. The felt hero writes; a line is sewn on with each thing the voice names, and more lines follow. Everything is ticked off in the hero's head already."
   },
   {
     "key": "again",
-    "text": "Հիմա հիշիր անցած տարվա ցուցակդ։ Նույնն էր, չէ՞։ Փետրվարին արդեն մոռացել էիր, իսկ դեկտեմբերին նորից նույնն ես գրում։ Գուցե խնդիրը ոչ թե քո մեջ է, այլ ցուցակի։",
+    "text": "Հիշո՞ւմ ես այդ ցուցակը։ Նույնն էր, չէ՞։ Փետրվարին արդեն մոռացել էիր, իսկ դեկտեմբերին նորից նույնն ես գրում։ Գուցե խնդիրը ոչ թե քո մեջ է, այլ ցուցակի։",
     "visual": "Last year's list slides out from under the new one, with the same lines and empty boxes; then the ones from 2025 and 2024, like a fan of cards. The hero looks from one to the next."
   },
   {
     "key": "tight",
-    "text": "Վերցնենք գիրքը՝ ամեն շաբաթ մեկը։ Այսպիսի նպատակը ձիգ կապած թել է։ Երրորդ շաբաթը մրսում ես, չես հասցնում, ու վերջ՝ թելը կտրվեց։",
+    "text": "Վերցնենք գիրքը՝ ամեն շաբաթ մեկը։ Այսպիսի նպատակը ձիգ քաշած թելի նման է։ Երրորդ շաբաթը մրսում ես, չես հասցնում, ու վերջ՝ թելը կտրվեց։",
     "visual": "52 squares for the weeks, two books on them. A grey thread tied tight to a flag. The hero sneezes, the thread snaps, the squares fall."
   },
   {
     "key": "theme",
-    "text": "Յութուբեր Գրեյն ուրիշ բան է առաջարկում՝ ցուցակի փոխարեն տարվան անուն տալ։ Օրինակ՝ «Կարդալու տարի»։ Սա նպատակ չէ, այլ թեմա։ Չի ասում, թե քանի գիրք։ Միայն հուշում է, թե որ կողմը գնաս։",
+    "text": "Յութուբեր Գրեյն ուրիշ բան է առաջարկում՝ ցուցակի փոխարեն տարվան անուն տալ։ Օրինակ՝ «Կարդալու տարի»։ Սա նպատակ չէ, այլ թեմա։ Նպատակը հարցնում է՝ քանի՞ գիրք կարդացիր։ Թեման հարցնում է՝ ո՞ր կողմ ես գնում։ Թեման էլ է թել, բայց ազատ թողած։",
     "screen": "«Կարդալու տարի»",
     "screen_small": "գաղափարը՝ CGP Grey, «Your Theme», 2020",
     "visual": "The list drops out of the picture. The name is embroidered letter by letter on a woven label, on the red thread. The flag is crossed out. The hero walks the way the thread goes."
   },
   {
     "key": "fork",
-    "text": "Հիմա կանգնած ես հերթում։ Մի ձեռքիդ հեռախոսն է, մյուսում՝ գիրքը։ Ու թեման ընկերոջ պես շշնջում է՝ կարդալու տարի է, գիրքը բացիր։",
+    "text": "Հիմա կանգնած ես հերթում։ Մի ձեռքումդ հեռախոսն է, մյուսում՝ գիրքը։ Ու թեման ընկերոջ պես շշնջում է՝ կարդալու տարի է, գիրքը բացիր։",
     "visual": "A queue at a shop, a phone in one hand, a book in the other. The red thread curls round the book and tugs."
   },
   {
     "key": "miss",
-    "text": "Իսկ եթե հեռախոսն ընտրեցիր, ոչինչ չկտրվեց։ Թելը մի օղակ արեց ու գնաց առաջ։ Մեկ օրը դեռ ոչինչ չի որոշում։ Կարևորն այն է, թե ամիսների ընթացքում որ կողմ ես գնում։",
+    "text": "Իսկ եթե հեռախո՞սն ընտրեցիր։ Ոչի՛նչ չկտրվեց։ Կարմիր թելը մի օղակ արեց ու գնաց առաջ։ Մեկ օրը դեռ ոչինչ չի որոշում։ Կարևորն այն է, թե ամիսների ընթացքում որ կողմ ես գնում։",
     "screen": "Ոչինչ չկտրվեց",
     "visual": "The scissors do not cut the red thread. It makes a loop and goes on with the hero on it. A small stitched line dips and still climbs."
   },
   {
     "key": "fog",
-    "text": "Բացի դրանից, դեկտեմբերին ո՞վ գիտի, թե ինչ կլինի ամռանը։ Առջևում մառախուղ է, իսկ քարտեզ չկա։",
+    "text": "Ու հետո՝ դեկտեմբերին ո՞վ գիտի, թե ինչ կլինի ամռանը։ Առջևում մառախուղ է, իսկ քարտեզ չկա։",
     "visual": "Felt fog over the whole path. The hero turns an empty map round and round."
   },
   {
     "key": "change",
-    "text": "Ասենք՝ գարնանը նոր աշխատանքի անցար, ու նստել կարդալու ժամանակ էլ չունես։ Բայց ճանապարհին սկսեցիր աուդիոգրքեր լսել։ Ցուցակը կասեր՝ ձախողեցիր։ Իսկ թեման ասում է՝ ամեն ինչ կարգին է, սա էլի կարդալու տարին է, միայն թե ականջներով։",
+    "text": "Ասենք՝ գարնանը նոր աշխատանքի անցար, ու նստել կարդալու ժամանակ էլ չունես։ Բայց ճանապարհին սկսեցիր աուդիոգրքեր լսել։ Ցուցակը կասեր՝ չստացվեց։ Իսկ թեման ասում է՝ ամեն ինչ կարգին է, սա էլի կարդալու տարին է, միայն թե ականջներով։",
     "screen": "ցուցակը՝ 0 գիրք|թեման՝ ամեն ինչ կարգին է",
-    "visual": "The fog parts and a felt minibus drives along the red thread, the hero at the window. The book becomes headphones. The old list gives a cross, the name label stays on and gets a tick."
+    "visual": "The fog parts and a felt minibus drives along the red thread, the hero at the window. No time to read, so headphones. The old list gives a cross, the name label stays on and gets a tick."
   },
   {
     "key": "health",
@@ -57,13 +57,13 @@
   },
   {
     "key": "choose",
-    "text": "Ուրեմն ընտրիր մի բառ, որը հենց քեզ է դուր գալիս՝ քուն, ընկերներ, հետաքրքրասիրություն։ Թող լայն լինի, որ դու էլ, նպատակդ էլ մեջը տեղավորվեք։ Մի ամբողջ տարին շա՞տ է։ Սկսիր միայն ձմեռվանից։",
+    "text": "Ուրեմն ընտրիր մի բառ, որը հենց քեզ է դուր գալիս՝ քուն, ընկերներ, հետաքրքրասիրություն։ Թող լայն լինի, որ դու էլ, նպատակդ էլ մեջը տեղավորվեք։ Ամբողջ տարին շա՞տ է։ Սկզբի համար միայն ձմեռը վերցրու։",
     "visual": "Three felt patches, a word each. Then one wide patch with room for the hero and a wandering flag. Then the ring of twelve buttons, where only the three of winter stay bright."
   },
   {
     "key": "takeaway",
-    "text": "Ձիգ թելը կտրվում է։ Թույլը տանում է ամբողջ տարին։ Իսկ քո տարին ի՞նչ է կոչվելու։",
-    "screen": "Ձիգ թելը կտրվում է,|թույլը տանում է ամբողջ տարին",
+    "text": "Ձիգ թելը կտրվում է։ Ազատ թելը քեզ հետ գալիս է ամբողջ տարին։ Իսկ դու ի՞նչ անուն կտաս քո տարվան։",
+    "screen": "Ձիգ թելը կտրվում է,|ազատը քեզ հետ գալիս է ամբողջ տարին",
     "visual": "The grey thread tears, the red one goes loosely through all twelve buttons. On the question an empty label waits for a name. Then back to the first frame."
   }
 ]

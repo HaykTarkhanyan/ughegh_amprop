@@ -21,18 +21,18 @@ const smooth = (x: number) => { const q = clamp01(x); return q * q * (3 - 2 * q)
 const R = (k: string, a: number, b: number) => a + (b - a) * random(`yt-${k}`);
 
 const times = (S: Timeline) => ({
-  big: S.at("hook", "մեծ"), i1: S.at("hook", "Սպորտով"), i2: S.at("hook", "շաբաթը"), i3: S.at("hook", "անգլերեն"), i4: S.at("hook", "շուտ"), sure: S.at("hook", "հաստա"),
-  last: S.at("again", "անցած"), same: S.at("again", "Նույնն"), feb: S.at("again", "Փետրվարին"), dec: S.at("again", "դեկտեմբերին"), more: S.at("again", "նորից"), maybe: S.at("again", "Գուցե"), itsList: S.at("again", "ցուցակի"),
-  tight: S.beat("tight"), week: S.at("tight", "ամեն"), book: S.at("tight", "մեկը"), flag: S.at("tight", "Այսպիսի"), tie: S.at("tight", "նպատակը"), taut: S.at("tight", "կապած"), third: S.at("tight", "Երրորդ"), ill: S.at("tight", "մրսում"), late: S.at("tight", "չես"), over: S.at("tight", "վերջ"), snap: S.at("tight", "կտրվեց"),
-  theme: S.beat("theme"), other: S.at("theme", "ուրիշ"), instead: S.at("theme", "փոխարեն"), name: S.at("theme", "անուն"), l1: S.at("theme", "Կարդալու"), l2: S.at("theme", "տարի"), goal: S.at("theme", "նպատակ"), not: S.at("theme", "չէ"), isT: S.at("theme", "թեմա"), says: S.at("theme", "Չի"), many: S.at("theme", "քանի"), hints: S.at("theme", "Միայն"), side: S.at("theme", "կողմը"),
+  big: S.at("hook", "մեծ"), i1: S.at("hook", "Սպորտով"), i2: S.at("hook", "շաբաթը"), i3: S.at("hook", "անգլերեն"), i4: S.at("hook", "շուտ"), sure: S.at("hook", "հաստա", 0),
+  last: S.at("hook", "Անցած"), same: S.at("again", "Նույնն"), feb: S.at("again", "Փետրվարին"), dec: S.at("again", "դեկտեմբերին"), more: S.at("again", "նորից"), maybe: S.at("again", "Գուցե"), itsList: S.at("again", "ցուցակի"),
+  tight: S.beat("tight"), week: S.at("tight", "ամեն"), book: S.at("tight", "մեկը"), flag: S.at("tight", "Այսպիսի"), tie: S.at("tight", "նպատակը"), taut: S.at("tight", "քաշած"), third: S.at("tight", "Երրորդ"), ill: S.at("tight", "մրսում"), late: S.at("tight", "չես"), over: S.at("tight", "վերջ"), snap: S.at("tight", "կտրվեց"),
+  theme: S.beat("theme"), other: S.at("theme", "ուրիշ"), instead: S.at("theme", "փոխարեն"), name: S.at("theme", "անուն"), l1: S.at("theme", "Կարդալու"), l2: S.at("theme", "տարի"), goal: S.at("theme", "նպատակ"), not: S.at("theme", "չէ"), isT: S.at("theme", "թեմա"), says: S.at("theme", "Նպատակը"), many: S.at("theme", "քանի"), hints: S.at("theme", "Թեման", 0), side: S.at("theme", "կողմ"),
   fork: S.beat("fork"), phone: S.at("fork", "հեռախոսն"), book2: S.at("fork", "գիրքը", 0), need: S.at("fork", "թեման"), small: S.at("fork", "կարդալու"), open: S.at("fork", "գիրքը", 1),
-  miss: S.beat("miss"), nothing: S.at("miss", "ոչինչ", 0), uncut: S.at("miss", "չկտրվեց"), it: S.at("miss", "Թելը"), loop: S.at("miss", "օղակ"), next: S.at("miss", "Մեկ"), again: S.at("miss", "Կարևորն"), months: S.at("miss", "ամիսների"),
+  miss: S.beat("miss"), nothing: S.at("miss", "Ոչի"), uncut: S.at("miss", "չկտրվեց"), it: S.at("miss", "Կարմիր"), loop: S.at("miss", "օղակ"), next: S.at("miss", "Մեկ"), again: S.at("miss", "Կարևորն"), months: S.at("miss", "ամիսների"),
   fog: S.beat("fog"), summer: S.at("fog", "ամռանը"), fogs: S.at("fog", "մառախուղ"), map: S.at("fog", "քարտեզ"), noMap: S.at("fog", "չկա"),
-  change: S.beat("change"), job: S.at("change", "աշխատանքի"), noTime: S.at("change", "ժամանակ"), audio: S.at("change", "աուդիոգրքեր"), listSays: S.at("change", "Ցուցակը"), failed: S.at("change", "ձախողեցիր"), themeSays: S.at("change", "թեման"), fine: S.at("change", "կարգին"), still: S.at("change", "կարդալու", 1), ears: S.at("change", "ականջներով"),
+  change: S.beat("change"), job: S.at("change", "աշխատանքի"), noTime: S.at("change", "ժամանակ"), audio: S.at("change", "աուդիոգրքեր"), listSays: S.at("change", "Ցուցակը"), failed: S.at("change", "չստացվեց"), themeSays: S.at("change", "թեման"), fine: S.at("change", "կարգին"), still: S.at("change", "կարդալու", 1), ears: S.at("change", "ականջներով"),
   health: S.beat("health"), hName: S.at("health", "Առողջության"), weight: S.at("health", "Սկսեցիր"), real: S.at("health", "հասկացար"), bed: S.at("health", "քուն"), moves: S.at("health", "Նպատակդ"), stays: S.at("health", "մնաց"),
   you: S.beat("you"), wrote: S.at("you", "Ցուցակը"), decMan: S.at("you", "դեկտեմբերի"), notHim: S.at("you", "նա"), owe: S.at("you", "Նրան"), owes: S.at("you", "ոչինչ"),
-  choose: S.beat("choose"), one: S.at("choose", "մի", 0), sleep: S.at("choose", "քուն"), friends: S.at("choose", "ընկերներ"), curious: S.at("choose", "հետաքրքրասիրություն"), wide: S.at("choose", "լայն"), goalIn: S.at("choose", "նպատակդ"), whole: S.at("choose", "Մի"), tooMuch: S.at("choose", "շա"), start: S.at("choose", "Սկսիր"), winter: S.at("choose", "ձմեռվանից"),
-  take: S.beat("takeaway"), cut: S.at("takeaway", "կտրվում"), loose: S.at("takeaway", "Թույլը"), all: S.at("takeaway", "ամբողջ"), yours: S.at("takeaway", "Իսկ"), end: S.beat("takeaway").words.slice(-1)[0].end,
+  choose: S.beat("choose"), one: S.at("choose", "մի", 0), sleep: S.at("choose", "քուն"), friends: S.at("choose", "ընկերներ"), curious: S.at("choose", "հետաքրքրասիրություն"), wide: S.at("choose", "լայն"), goalIn: S.at("choose", "նպատակդ"), whole: S.at("choose", "Ամբողջ"), tooMuch: S.at("choose", "շա"), start: S.at("choose", "Սկզբի"), winter: S.at("choose", "ձմեռը"),
+  take: S.beat("takeaway"), cut: S.at("takeaway", "կտրվում"), loose: S.at("takeaway", "Ազատ"), all: S.at("takeaway", "ամբողջ"), yours: S.at("takeaway", "Իսկ"), end: S.beat("takeaway").words.slice(-1)[0].end,
 });
 type T = ReturnType<typeof times>;
 
@@ -69,7 +69,7 @@ const LEGS: P2[][] = [
   [[590, -60 + H], [440, 1640], [150, 1450], [70, 1310], [210, 1244], [440, 1240], [660, 1246], [870, 1240], [1006, 1150], [1036, 860], [1010, 480], [860, 230], [640, 60]],
   [[600, -60 + H], [470, 1640], [560, 1390], [450, 1230], [290, 1130], [350, 980], [600, 910], [800, 850], [780, 700], [540, 620], [330, 510], [360, 320], [520, 120]],
   [[570, -60 + H], [520, 1620], [560, 1380], [545, 1200], ...ring(540, 780, 300, 372, Math.PI * 0.5, Math.PI * 3.5, 25), [600, 330], [640, 150]],
-  [[680, -60 + H], [780, 1600], [830, 1330], [690, 1222], [870, 1132], [690, 1046], [870, 960], [700, 880], [860, 806], [780, 744]],
+  [[680, -60 + H], [780, 1600], [830, 1330], [690, 1200], [870, 1118], [690, 1036], [870, 954], [700, 876], [860, 804], [780, 744]],
 ];
 const WAY = dense(LEGS.flatMap((leg, i) => leg.map(([x, y]): P2 => [x, y - i * H])));
 // how long the thread is when it is sewn up to the point of patch `i` nearest to (x, y); `after`: search only behind this length (for loops)
@@ -91,6 +91,7 @@ const Defs: React.FC<{ boil: number }> = ({ boil }) => (
     <filter id="shs" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="2" dy="4" stdDeviation="3" floodColor="#4A3320" floodOpacity=".45" /></filter>
     <filter id="fuzz" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed={3 + boil} /><feDisplacementMap in="SourceGraphic" scale="7" /></filter>
     <filter id="fuzzs" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed={3 + boil} /><feDisplacementMap in="SourceGraphic" scale="4" /></filter>
+    <linearGradient id="capg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset=".2" stopColor="#484848" /><stop offset=".8" stopColor="#484848" /><stop offset="1" stopColor="#fff" /></linearGradient>
     <radialGradient id="vig" cx=".5" cy=".42" r=".78"><stop offset=".6" stopColor="#3A2413" stopOpacity="0" /><stop offset="1" stopColor="#3A2413" stopOpacity=".36" /></radialGradient>
   </defs>
 );
@@ -160,7 +161,7 @@ const wob = (f: number, k: number, a = 1) => a * Math.sin(f * 0.9 + k * 2.1);
 const snapper = (t: number, at: number) => (t < at - 0.34 ? 1 : t < at ? 1 - (t - at + 0.34) / 0.34 : Math.min(0.75, (t - at) / 0.4)); // open, shuts at `at`, opens again
 
 // 0: the list of plans, and the lists of the years before
-const PLANS = ["Սպորտով զբաղվել", "Շաբաթը մի գիրք", "Անգլերեն սովորել", "Շուտ քնել", "Քաղցր չուտել", "Գումար խնայել", "Քիչ հեռախոս"];
+const PLANS = ["Քաղցր չուտել", "Գումար խնայել", "Սպորտով զբաղվել", "Շաբաթը մի գիրք", "Անգլերեն սովորել", "Շուտ քնել", "Քիչ հեռախոս"];
 const PW = 660, PH = 940;
 // a sheet of the list, the origin in its middle. `len`: how far it is unrolled; `show(i)`: how much of line i is written
 const Sheet: React.FC<{ year: string; len?: number; show?: (i: number) => number; old?: number; needle?: number }> = ({ year, len = 1, show = () => 1, old = 0, needle }) => {
@@ -170,9 +171,9 @@ const Sheet: React.FC<{ year: string; len?: number; show?: (i: number) => number
     {len < 0.995 ? <g filter="url(#sh)"><rect x={-PW / 2 - 14} y={-PH / 2 + h - 26} width={PW + 28} height={54} rx={27} fill="#EFE4CC" stroke="#C9B48E" strokeWidth={4} /></g> : null}</g>;
 };
 const Fir: React.FC<{ t: number; f: number }> = ({ t, f }) => <g transform="translate(0,214)">{[0, 1].map((r) => <Felt key={r} d={`M-60,${-60 + r * 20}H1140V${20 + r * 26}${Array.from({ length: 20 }, (_, i) => `L${1140 - i * 62 - 31},${(r ? 92 : 58) + 14 * Math.sin(i * 1.9 + r)}L${1140 - (i + 1) * 62},${20 + r * 22}`).join("")}Z`} c={r ? "#5E8768" : "#3F6B4F"} />).reverse()}{[RED, OCHRE, SKY, MILK, RED, OCHRE, SKY].map((c, i) => <g key={i} transform={`translate(${70 + i * 156},${96 + 22 * Math.sin(i * 2.2)}) rotate(${6 * Math.sin(t * 2 + i)}) scale(${1 + ((f >> 2) % 3 === i % 3 ? 0.12 : 0)})`}><Button c={c} r={27} /></g>)}</g>;
-const lineAt = (T: T, i: number) => [T.i1, T.i2, T.i3, T.i4, T.i4 + 0.45, T.i4 + 0.8, T.i4 + 1.15][i] - 0.12;
+const lineAt = (T: T, i: number) => [-2, 0.2, T.i1, T.i2, T.i3, T.i4, T.i4 + 0.7][i] - 0.12;
 const Hook: React.FC<Sc> = ({ t, T, f }) => {
-  const len = keyed(t, [[0, 0.34], [0.05, 0.34], [0.6, 0.55], [T.big - 0.1, 0.57], [T.big + 0.4, 1.03], [T.big + 0.55, 0.985], [T.big + 0.7, 1]]), show = (i: number) => clamp01((t - lineAt(T, i)) / (i < 4 ? 0.8 : 0.4)), now = [0, 1, 2, 3, 4, 5, 6].findIndex((i) => show(i) > 0 && show(i) < 1);
+  const len = keyed(t, [[0, 0.42], [0.05, 0.42], [0.6, 0.6], [T.big - 0.1, 0.62], [T.big + 0.4, 1.03], [T.big + 0.55, 0.985], [T.big + 0.7, 1]]), show = (i: number) => clamp01((t - lineAt(T, i)) / (i < 6 ? 0.8 : 0.4)), now = [0, 1, 2, 3, 4, 5, 6].findIndex((i) => show(i) > 0 && show(i) < 1);
   const u = smooth((t - T.last + 0.1) / 0.55), v = smooth((t - T.dec + 0.1) / 0.6), bye = (i: number) => Math.max(0, t - T.itsList - 0.35 - i * 0.12), shake = t > T.itsList - 0.1 ? 3 * Math.sin(f * 2.4) : 0;
   const at = (a: [number, number, number, number], b: [number, number, number, number], c: [number, number, number, number], i: number) => { const q = a.map((x, k) => lerp(lerp(x, b[k], u), c[k], v)); return `translate(${q[0]},${q[1] + 1500 * bye(i) ** 2}) rotate(${q[2] + shake + 60 * bye(i)}) scale(${q[3]})`; };
   return (
@@ -214,7 +215,7 @@ const Tight: React.FC<Sc> = ({ t, T, f }) => {
 
 // 2: another thread, with a name
 const Theme: React.FC<Sc> = ({ t, T, f }) => {
-  const G = 1220, go = smooth((t - T.hints - 0.1) / 1.6), x = lerp(262, 440, go), fl = pop(t, T.goal - 0.2), out = smooth((t - T.not - 0.55) / 0.5), st = pop(t, T.many - 0.45);
+  const G = 1220, go = smooth((t - T.hints - 0.1) / 1.6), x = lerp(262, 232, go), fl = pop(t, T.goal - 0.2), out = smooth((t - T.not - 0.55) / 0.5), st = pop(t, T.many - 0.45);
   return (
     <>
       <Patch pts={[[560, 1240], [700, 1080], [900, 1040], [1180, 1110], [1180, 1500], [600, 1480]]} c={SAGE} /><Patch pts={[[-80, 1240], [220, 1212], [520, 1232], [800, 1262], [1180, 1230], [1180, 2050], [-80, 2050]]} c={PLUM} m={[0.985, 0.955]} />
@@ -244,7 +245,7 @@ const Queue: React.FC<Sc> = ({ t, T, f }) => (
 );
 const QueueFront: React.FC<Sc> = ({ t, T, f }) => {
   const ph = pop(t, T.phone - 0.15), bk = pop(t, T.book2 - 0.15), won = smooth((t - T.miss.start - 0.1) / 0.5), curl = smooth((t - T.need + 0.1) / 1.1) * (1 - smooth((t - T.miss.start) / 0.5)), sc = 0.1 * Math.sin(f * 0.5), tug = t > T.small && won < 0.1 ? 5 * Math.sin(f * 1.1) : 0;
-  const lift = 26 * Math.sin((t - T.need) * 2.6) * during(t, T.need, T.miss.start), L: P2 = [lerp(-104, -40, won), lerp(-190 - lift, -196, won)], Rr: P2 = [lerp(106, 98, won) + tug, lerp(-190 + lift, -92, won)], b: P2 = [QX + Rr[0] * QZ, QG + (Rr[1] - 34) * QZ];
+  const lift = 26 * Math.sin((t - T.need) * 2.6) * during(t, T.need, T.miss.start), L: P2 = [lerp(-104, -66, won), lerp(-190 - lift, -112, won)], Rr: P2 = [lerp(106, 98, won) + tug, lerp(-190 + lift, -92, won)], b: P2 = [QX + Rr[0] * QZ, QG + (Rr[1] - 34) * QZ];
   const w = dense([[QX + 190, 1232], [QX + 226, 1130], [b[0] + 78, b[1] + 78], [b[0] - 10, b[1] + 62], [b[0] - 74, b[1] + 16], [b[0] - 14, b[1] - 34], [b[0] + 70, b[1] - 6], [b[0] + 50, b[1] + 40], [b[0] - 30, b[1] + 36]]);
   const cutters = pop(t, T.nothing - 0.3) * (1 - smooth((t - T.it + 0.1) / 0.3));
   return (
@@ -252,7 +253,7 @@ const QueueFront: React.FC<Sc> = ({ t, T, f }) => {
       <Man x={QX} y={QG} s={QZ} pose={{ l: L, r: Rr, smile: won > 0.5 ? 0.3 : 0.5, eyes: won > 0.5 ? [-9, 7] : [9 * Math.sin((t - T.need) * 2.6) * (t > T.need ? 1 : 0.4), 0], head: won * -9 + 4 * sc }} left={ph > 0.02 ? <g transform={`translate(-4,-34) rotate(${-8 + 14 * won}) scale(${ph * lerp(1, 1.12, won)})`}><Phone glow={0.5 + 0.5 * Math.sin(f * 0.6)} /></g> : null} right={bk > 0.02 ? <g transform={`translate(4,-34) rotate(${8 + 22 * won + tug * 0.6}) scale(${bk})`}><Book c={RED} /></g> : null} />
       {curl > 0.02 ? <Yarn d={partD(w, 0, w.l[w.l.length - 1] * curl)} w={15} /> : null}
       <On x={104} y={1088 + 22 * during(t, T.uncut - 0.1, T.uncut + 0.5, 0.15)} k={cutters * 1.1} rot={78}><Scissors open={snapper(t, T.uncut)} c={PLUM} /></On>
-      <On x={440} y={676 + 4 * wob(f, 2)} k={pop(t, T.small - 0.1) * (1 - smooth((t - T.miss.start + 0.1) / 0.3))} rot={-4}><Label text={t < T.open - 0.05 ? "կարդալու տարի է" : "գիրքը բացիր"} w={600} h={120} size={64} /></On>
+      <On x={440} y={676 + 4 * wob(f, 2)} k={pop(t, T.small - 0.1) * (1 - smooth((t - T.miss.start + 0.1) / 0.3))} rot={-4}><Label text={t < T.open - 0.05 ? "կարդալու տարի է" : "գիրքը բացիր"} w={640} h={120} size={t < T.open - 0.05 ? 58 : 66} /></On>
     </>
   );
 };
@@ -287,16 +288,16 @@ const Bus: React.FC<Sc> = ({ t, T, f }) => { const go = (k: number) => 1300 - ((
   <Patch pts={[[-80, 1256], [240, 1230], [560, 1252], [820, 1232], [1180, 1256], [1180, 2050], [-80, 2050]]} c={NAVY} m={[0.985, 0.955]} /></>; };
 const Tick: React.FC<{ r?: number }> = ({ r = 62 }) => <><Button c="#4E8A5A" r={r} mark="t" /><path d={`M${-r * 0.42},${r * 0.02}L${-r * 0.1},${r * 0.36}L${r * 0.46},${-r * 0.34}`} fill="none" stroke="#FFFFFF" strokeWidth={r * 0.22} strokeLinecap="round" strokeLinejoin="round" /></>;
 const BusFront: React.FC<Sc> = ({ t, T, f }) => {
-  const come = smooth((t - T.change.start - 0.05) / 0.95), bx = lerp(-560, 520, come), hop = 5 * Math.abs(Math.sin(f * 0.9)), read = smooth((t - T.noTime + 0.2) / 0.35), ph = pop(t, T.audio - 0.15), li = pop(t, T.listSays - 0.15), lb = pop(t, T.themeSays - 0.1), ok = pop(t, T.fine - 0.05), fall = Math.max(0, t - T.still), mid = smooth((t - T.still) / 0.5), nod = ph > 0.5 ? 7 * Math.sin(f * 0.75) : 0;
+  const come = smooth((t - T.change.start - 0.05) / 0.95), bx = lerp(-560, 520, come), hop = 5 * Math.abs(Math.sin(f * 0.9)), read = 1, busy = t > T.noTime - 0.2, ph = pop(t, T.audio - 0.15), li = pop(t, T.listSays - 0.15), lb = pop(t, T.themeSays - 0.1), ok = pop(t, T.fine - 0.05), fall = Math.max(0, t - T.still), mid = smooth((t - T.still) / 0.5), nod = ph > 0.5 ? 7 * Math.sin(f * 0.75) : 0;
   return <>
     <g transform={`translate(${bx.toFixed(1)},${(1222 - hop).toFixed(1)})`}>
       <Felt d="M-400 -56V-400Q-396 -470 -330 -474H250Q330 -470 356 -400L404 -230V-56Z" c={OCHRE} /><Stitch d="M-380 -200H384M-380 -76H384" c={MILK} />
       <clipPath id="busw"><path d={`M-250 -430H110V-210H-250Z`} /></clipPath>
       <rect x={-250} y={-430} width={360} height={220} rx={16} fill="#CFE6EE" />
-      <g clipPath="url(#busw)"><Man x={-70} y={30} s={1.32} pose={{ l: read < 0.5 ? [-40, -168] : [-70, -140], r: read < 0.5 ? [44, -168] : [70, -140], eyes: read < 0.5 ? [2, 8] : ph > 0.5 ? [6, -2] : [9, 4], head: nod, smile: ph > 0.5 ? 1 : read > 0.5 ? -0.8 : 0.5, phones: ph, blink: ph > 0.5 && f % 24 < 12 }} />{read < 0.98 ? <g transform={`translate(-68,${-226 + 150 * read}) scale(1.5)`}><OpenBook /></g> : null}</g>
+      <g clipPath="url(#busw)"><Man x={-70} y={30} s={1.32} pose={{ l: read < 0.5 ? [-40, -168] : [-70, -140], r: read < 0.5 ? [44, -168] : [70, -140], eyes: read < 0.5 ? [2, 8] : ph > 0.5 ? [6, -2] : [9, 4], head: nod, smile: ph > 0.5 ? 1 : busy ? -0.9 : -0.2, phones: ph, blink: ph > 0.5 && f % 24 < 12 }} />{read < 0.98 ? <g transform={`translate(-68,${-226 + 150 * read}) scale(1.5)`}><OpenBook /></g> : null}</g>
       <rect x={-250} y={-430} width={360} height={220} rx={16} fill="none" stroke={BARK} strokeWidth={9} /><rect x={-372} y={-420} width={92} height={150} rx={12} fill="#CFE6EE" stroke={BARK} strokeWidth={8} /><path d="M146 -420H252Q300 -416 316 -372L352 -262H146Z" fill="#CFE6EE" stroke={BARK} strokeWidth={8} />
       {[-240, 240].map((x) => <g key={x} transform={`translate(${x},${-38 + hop}) rotate(${f * 24})`}><Button c="#3B3642" r={70} /></g>)}
-      <On x={-60} y={-510} k={pop(t, T.job - 0.1)} rot={-1}><Label text="նոր աշխատանք" w={560} h={100} size={58} c={NAVY} ink={MILK} /></On>
+      <On x={-60} y={-510} k={pop(t, T.job - 0.1)} rot={-1}><Label text="նոր աշխատանք" w={570} h={100} size={53} c={NAVY} ink={MILK} /></On>
       {ph > 0.5 ? [0, 1, 2].map((i) => { const u = ((t - T.audio) * 0.8 + i / 3) % 1; return <path key={i} d={`M${20 + 60 * u},${-370 - 40 * u}q${30 + 20 * u},${40 + 40 * u} 0,${80 + 80 * u}`} fill="none" stroke={RED} strokeWidth={9} strokeLinecap="round" opacity={1 - u} />; }) : null}
     </g>
     {fall < 1.1 ? <g transform={`translate(${246 - 80 * fall},${420 + 1700 * fall * fall}) rotate(${-5 - 80 * fall}) scale(${0.44 * li})`}><Sheet year="2027" />{t > T.failed - 0.05 ? <><Yarn d="M-240 -330L240 360" w={52} c={NAVY} light="#7F9DB0" dark="#1E3442" />{t > T.failed + 0.12 ? <Yarn d="M240 -330L-240 360" w={52} c={NAVY} light="#7F9DB0" dark="#1E3442" /> : null}</> : null}</g> : null}
@@ -340,15 +341,16 @@ const You: React.FC<Sc> = ({ t, T, f }) => {
 
 // 9: one word you like
 const WORDS: { x: number; y: number; c: string; w: number; word: string; at: keyof T }[] = [{ x: 290, y: 1030, c: NAVY, w: 260, word: "քուն", at: "sleep" }, { x: 785, y: 800, c: OCHRE, w: 390, word: "ընկերներ", at: "friends" }, { x: 320, y: 430, c: SAGE, w: 730, word: "հետաքրքրասիրություն", at: "curious" }];
+const gone3 = (t: number, T: T) => 1 - smooth((t - T.wide + 0.3) / 0.35);
 const Pick: React.FC<Sc> = ({ t, T, f }) => (
   <>
     <Patch pts={[[-80, 1400], [260, 1310], [620, 1380], [1180, 1300], [1180, 2050], [-80, 2050]]} c={CLAY} m={[0.985, 0.955]} /><Patch pts={[[720, 1140], [860, 1010], [1180, 980], [1180, 1330], [820, 1330]]} c={SKY} />
-    {WORDS.map((w, i) => { const k = pop(t, T.one - 0.1 + i * 0.16), n = smooth((t - (T[w.at] as number) + 0.12) / 0.3); return <On key={i} x={w.x} y={w.y} k={k * (1 + 0.1 * during(t, T[w.at] as number, (T[w.at] as number) + 0.6, 0.2))} rot={wob(f * 0.4, i, 1)}><Patch pts={circle(158)} c={n > 0.5 ? w.c : LINEN} s={n > 0.5 ? MILK : "#B9A98E"} m={[0.88, 0.88]} /></On>; })}
+    {WORDS.map((w, i) => { const k = pop(t, T.one - 0.1 + i * 0.16) * gone3(t, T), n = smooth((t - (T[w.at] as number) + 0.12) / 0.3); return <On key={i} x={w.x} y={w.y} k={k * (1 + 0.1 * during(t, T[w.at] as number, (T[w.at] as number) + 0.6, 0.2))} rot={wob(f * 0.4, i, 1)}><Patch pts={circle(158)} c={n > 0.5 ? w.c : LINEN} s={n > 0.5 ? MILK : "#B9A98E"} m={[0.88, 0.88]} /></On>; })}
   </>
 );
 const PickFront: React.FC<Sc> = ({ t, T, f }) => (
   <>
-    {WORDS.map((w, i) => { const k = pop(t, (T[w.at] as number) - 0.1); return k <= 0.02 ? null : (
+    {WORDS.map((w, i) => { const k = pop(t, (T[w.at] as number) - 0.1) * gone3(t, T); return k <= 0.02 ? null : (
       <g key={i}><On x={w.x} y={w.y - 22} k={k}>
         {i === 0 ? <><path d="M20 -84A78 78 0 1 0 72 34A62 62 0 0 1 20 -84Z" fill="#FFE9A8" filter="url(#shs)" /><Stitch d="M4 -58A56 56 0 1 0 44 38" c="#C99A3A" w={4} dash="11 9" />{[0, 1, 2].map((q) => <Txt key={q} x={46 + q * 28} y={-28 - q * 32 + 4 * Math.sin(f * 0.5 + q)} size={34 + q * 9} c={MILK}>զ</Txt>)}</> : null}
         {i === 1 ? <><g transform="translate(-50,104) scale(.62)"><Man x={0} y={0} look={{ shirt: RED, hair: "#2C2430", style: "bun" }} pose={{ l: [-70, -110], r: [78, -200 + 8 * Math.sin(f * 0.8)], smile: 1 }} /></g><g transform="translate(52,104) scale(.62)"><Man x={0} y={0} look={{ shirt: TEAL }} pose={{ l: [-78, -200 - 8 * Math.sin(f * 0.8)], r: [70, -110], smile: 1, eyes: [-8, 0] }} /></g></> : null}
@@ -368,8 +370,8 @@ const YearBack: React.FC<Sc> = ({ t, T, f }) => { const w = smooth((t - T.winter
     {w > 0.02 ? Array.from({ length: 16 }, (_, i) => { const u = (R(`s${i}`, 0, 1) + (t - T.winter) * R(`v${i}`, 0.1, 0.2)) % 1; return <g key={i} transform={`translate(${R(`sx${i}`, 40, 1040) + 16 * Math.sin(f * 0.2 + i)},${200 + 1080 * u}) rotate(${f * 4 + i * 30})`} opacity={w * during(u, 0, 1, 0.1)}><Snow r={R(`sr${i}`, 18, 38)} /></g>; }) : null}</>); };
 const YearFront: React.FC<Sc & { s: number }> = ({ t, T, f, s }) => { const w = smooth((t - T.winter + 0.1) / 0.5), r0 = upTo(10, 545, 1200); return (
   <>
-    {COLS.map((c, i) => { const a = Math.PI / 2 + ((i + 0.5) * Math.PI) / 6, on = pop(s, r0 + 120 + ((i + 0.5) / 12) * Math.PI * 600, 0.02, 0.6), start = smooth((t - T.start) / 0.5), m = (i + 6) % 12, win = m === 11 || m === 0 || m === 1; const col = COLS[m]; return <g key={i} opacity={win ? 1 : 1 - 0.72 * start}><On x={540 + 300 * Math.cos(a)} y={780 + 300 * Math.sin(a)} k={on * (win ? 1 + 0.42 * w : 1 - 0.2 * start)} rot={R(`bt${i}`, -30, 30)}><Button c={win && w > 0.5 ? "#4E86A6" : col} r={44} mark={win && w > 0.5 ? "s" : undefined} />{win && w > 0.5 ? <Snow r={29} /> : null}</On></g>; })}
-    <Man x={540} y={946} s={0.98} pose={{ l: w > 0.5 ? [-34, -150] : [-90, -160 + 5 * wob(f, 1)], r: w > 0.5 ? [40, -150] : [90, -160 - 5 * wob(f, 1)], smile: w > 0.5 ? 1 : t > T.tooMuch - 0.2 ? -0.5 : 0.4, eyes: w > 0.5 ? [2, 8] : [2 + 8 * Math.sin(f * 0.3), -4], scarf: w > 0.5 ? RED : undefined }} />
+    {COLS.map((c, i) => { const a = Math.PI / 2 + ((i + 0.5) * Math.PI) / 6, on = pop(s, r0 + 120 + ((i + 0.5) / 12) * Math.PI * 600, 0.02, 0.6), start = smooth((t - T.start) / 0.5), m = (i + 6) % 12, win = m === 11 || m === 0 || m === 1; const col = COLS[m]; return <g key={i} opacity={win ? 1 : 1 - 0.5 * start}><On x={540 + 300 * Math.cos(a)} y={780 + 300 * Math.sin(a)} k={on * (win ? 1 + 0.42 * w : 1 - 0.2 * start)} rot={R(`bt${i}`, -30, 30)}><Button c={win && w > 0.5 ? "#4E86A6" : col} r={44} mark={win && w > 0.5 ? "s" : undefined} />{win && w > 0.5 ? <Snow r={29} /> : null}</On></g>; })}
+    <Man x={540} y={946} s={0.98} pose={{ l: w > 0.5 ? [-34, -150] : [-90, -160 + 5 * wob(f, 1)], r: w > 0.5 ? [40, -150] : [90, -160 - 5 * wob(f, 1)], smile: w > 0.5 ? 1 : t > T.tooMuch - 0.2 && t < T.start ? -0.5 : 0.6, eyes: w > 0.5 ? [2, 8] : [2 + 8 * Math.sin(f * 0.3), -4], scarf: w > 0.5 ? RED : undefined }} />
     {w > 0.5 ? <g transform="translate(543,776)"><OpenBook s={0.95} /></g> : null}
   </>); };
 
@@ -380,9 +382,9 @@ const Take: React.FC<Sc> = ({ t, T, f }) => { const cut = T.cut + 0.18, a = clam
     <g transform="translate(250,560)"><Button c={NAVY} r={44} /></g><g transform="translate(250,1190)"><Button c={NAVY} r={44} /></g>
     {t < cut ? <Grey d={`M246,560L${250 + sh},830L250,1190`} w={13} /> : <><Grey w={13} d={smoothD([[250, 560], [250 + 30 * a, lerp(700, 640, a)], [250 - 10 * a + wob(f, 1, 5), lerp(870, 770, a)]])} /><Fray x={250 - 10 + wob(f, 1, 5)} y={lerp(870, 780, a)} dir={1} /><Grey w={13} d={smoothD([[250, 1190], [250 - 40 * a, lerp(1010, 1120, a)], [250 + 60 * a, lerp(840, 1150, a)], [250 + 110 * a, lerp(840, 1206, a)]])} /></>}
   </>); };
-const TakeFront: React.FC<Sc & { s: number }> = ({ t, T, f, s }) => { const w0 = upTo(11, 830, 1330), w1 = WAY.l[WAY.l.length - 1], u = clamp01((s - w0) / (w1 - w0)), q = pointAt(WAY, Math.max(w0, s - 10)); return (
+const TakeFront: React.FC<Sc & { s: number }> = ({ t, T, f, s }) => { const w0 = upTo(11, 830, 1330), w2 = upTo(11, 740, 1236), w1 = WAY.l[WAY.l.length - 1], u = clamp01((s - w0) / (w1 - w0)), q = pointAt(WAY, Math.max(w0, s - 10)); return (
   <>
-    {Array.from({ length: 12 }, (_, i) => { const at = w0 + ((i + 0.6) / 12.4) * (w1 - w0), p = pointAt(WAY, at).p; return <On key={i} x={p[0]} y={p[1] + 11 * H} k={pop(s, at, 0.02, 0.6)} rot={R(`tb${i}`, -30, 30)}><Button c={COLS[i]} r={31} /></On>; })}
+    {Array.from({ length: 12 }, (_, i) => { const at = w2 + ((i + 0.1) / 11.9) * (w1 - w2), p = pointAt(WAY, at).p; return <On key={i} x={p[0]} y={p[1] + 11 * H} k={pop(s, at, 0.02, 0.6)} rot={R(`tb${i}`, -30, 30)}><Button c={COLS[i]} r={31} /></On>; })}
     <g transform={`translate(${q.p[0]},${q.p[1] + 11 * H}) scale(.8)`}><Man x={-30} y={-14 + 5 * wob(f, 2)} pose={{ l: [-86, -230 + 12 * Math.sin(f)], r: [60, -170], smile: 1, step: u < 1 ? 14 * Math.sin(f * 1.2) : 0 }} right={<g transform="translate(6,-34) rotate(10)"><Book c={RED} /></g>} /></g>
   </>); };
 
@@ -400,11 +402,13 @@ const Strip: React.FC<{ text: string; on: number; y?: number; size?: number }> =
   return <g opacity={clamp01(on * 2)}>{L.map((l, i) => { const f = fs(l), last = i === L.length - 1; return <g key={i} transform={`translate(540,${y + i * (size * 1.5)}) rotate(${i % 2 ? 1.1 : -1.3}) scale(${Math.min(1.04, on)})`}><Felt d={box(Math.min(1000, l.length * f * 0.66 + 80), f * 1.42, 12)} c={last ? RED : LINEN} small /><Stitch d={box(Math.min(984, l.length * f * 0.66 + 64), f * 1.42 - 18, 9)} c={last ? "#F6B7A8" : "#C9A878"} w={3.6} dash="12 9" /><Txt size={f} c={last ? "#FFF8EC" : INK}>{l}</Txt></g>; })}</g>;
 };
 
-const CLOSE = "Ձիգ թելը կտրվում է,|թույլը տանում է|ամբողջ տարին";
+const CLOSE = "Ձիգ թելը կտրվում է,|ազատը քեզ հետ գալիս է|ամբողջ տարին";
 const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const real = useT(), T = useMemo(() => times(S), [S]), keys = useMemo(() => sewKeys(T), [T]), over = T.end + 0.6 + 1.4, again = real >= over;
-  const t0 = again ? Math.min(0.3, real - over) : real, f = Math.floor(t0 * 12 + 1e-6), t = f / 12, c = camera(t, T), s = keyed(t, keys, (x) => clamp01(x)), i0 = Math.floor(c.y + 1e-6), seen = [i0, i0 + 1].filter((i) => i < 12 && i <= c.y + 1), A: Sc = { t, T, f };
-  const top = -c.y * H - 260, bot = -c.y * H + H + 260, a = Math.max(0, WAY.l[WAY.p.findIndex((p) => p[1] < bot)] - 400), tip = pointAt(WAY, s), moving = keyed(t + 1 / 12, keys, (x) => clamp01(x)) - s > 4 && t > 0.2;
+  const t0 = again ? Math.min(0.3, real - over) : real, f = Math.floor(t0 * 12 + 1e-6), t = f / 12, c = camera(t, T), red = t >= T.theme.start - 0.25, reach = (at: number) => { const q = keyed(at, keys, (x) => clamp01(x)); return red ? q : Math.min(q, upTo(0, 1000, 760)); }, s = reach(t), i0 = Math.floor(c.y + 1e-6), seen = [i0, i0 + 1].filter((i) => i < 12 && i <= c.y + 1), A: Sc = { t, T, f };
+  // the red thread is new with the theme: it stops on the first patch, is not there on the one with the grey thread, and starts again on the third. Pale behind the captions.
+  const capY = (y: number) => (y - 960) / c.s + c.cy - c.y * H;
+  const top = -c.y * H - 260, bot = -c.y * H + H + 260, a = Math.max(red ? upTo(2, 790, 1910) : 0, WAY.l[WAY.p.findIndex((p) => p[1] < bot)] - 400), tip = pointAt(WAY, s), moving = reach(t + 1 / 12) - s > 4 && t > 0.2 && s > a;
   const lay = (Bs: React.FC<Sc & { s: number }>[]) => seen.map((i) => { const B = Bs[i]; return <g key={i} transform={`translate(0,${-i * H})`}><B {...A} s={s} /></g>; });
   const dip = Math.max(0, 1 - Math.abs(real - over) / 0.14);
   return (
@@ -415,14 +419,15 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
           {seen.map((i) => <g key={i} transform={`translate(0,${-i * H})`}><rect x={-60} y={-2} width={1200} height={H + 4} fill={CLOTH[i]} /><rect x={-60} y={-2} width={1200} height={H + 4} fill="url(#weave)" /></g>)}
           {seen.map((i) => <g key={`s${i}`} transform={`translate(0,${-i * H})`}><path d="M-60 0H1140" stroke="#4A3320" strokeOpacity=".28" strokeWidth={9} /><Stitch d="M-60 -20H1140M-60 20H1140" c="#A5814F" w={5} dash="22 15" /></g>)}
           {lay([Hook, Tight, Theme, Queue, Loop, FogBack, Bus, Health, You, Pick, YearBack, Take])}
-          {s > a ? <Yarn d={partD(WAY, a, Math.min(s, WAY.l[WAY.p.findIndex((p) => p[1] < top)] ?? s))} w={24} off={WAY.l[idx(WAY, Math.max(0, a))]} /> : null}
+          <mask id="capm" maskUnits="userSpaceOnUse" x={-400} y={capY(-300)} width={1900} height={2600}><rect x={-400} y={capY(-300)} width={1900} height={2600} fill="#fff" /><rect x={-400} y={capY(1330)} width={1900} height={capY(1570) - capY(1330)} fill="url(#capg)" /></mask>
+          {s > a ? <g mask="url(#capm)"><Yarn d={partD(WAY, a, Math.min(s, WAY.l[WAY.p.findIndex((p) => p[1] < top)] ?? s))} w={24} off={WAY.l[idx(WAY, Math.max(0, a))]} /></g> : null}
           {moving ? <g transform={`translate(${tip.p[0].toFixed(1)},${tip.p[1].toFixed(1)}) rotate(${((tip.a * 180) / Math.PI + 7 * (f % 2)).toFixed(1)}) translate(84,0)`}><Needle /></g> : null}
           {lay([HookFront, () => null, ThemeFront, QueueFront, LoopFront, FogFront, BusFront, HealthFront, () => null, (p) => <><PickFront {...p} /><WideFront {...p} /></>, YearFront, TakeFront])}
         </g>
         <rect width={1080} height={1920} fill="url(#vig)" />
         <Strip text="Ոչինչ չկտրվեց" on={pop(t, T.nothing - 0.05) * (1 - ramp(real, T.it - 0.55, 0.2))} size={88} />
         <Strip text={CLOSE} on={again ? 0 : pop(t, T.take.start + 0.05) * (1 - smooth((t - T.yours + 0.1) / 0.25))} y={236} size={70} />
-        {again ? null : <On x={540} y={400} k={pop(t, T.yours + 0.1)} rot={-3 + wob(f, 1, 0.5)}><Label text="" w={880} h={200} size={90} /><Stitch d="M-370 40H90" c={RED} w={7} dash="20 16" /><Txt x={250} y={4} size={92} c={RED}>տարի</Txt><g transform={`translate(${-330 + 200 * (0.5 + 0.5 * Math.sin((t - T.yours) * 2.4))},${22 + (f % 2) * 10}) rotate(-24)`}><Needle /></g></On>}
+        {again ? null : <On x={540} y={316} k={pop(t, T.yours + 0.1)} rot={-3 + wob(f, 1, 0.5)}><Label text="" w={880} h={200} size={90} /><Stitch d="M-370 40H90" c={RED} w={7} dash="20 16" /><Txt x={250} y={4} size={92} c={RED}>տարի</Txt><g transform={`translate(${-330 + 200 * (0.5 + 0.5 * Math.sin((t - T.yours) * 2.4))},${22 + (f % 2) * 10}) rotate(-24)`}><Needle /></g></On>}
       </svg>
       <div style={{ position: "absolute", inset: 0, background: "#FFF7EE", opacity: clamp01(dip) }} />
     </div>

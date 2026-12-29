@@ -4,39 +4,38 @@ From NY1 in `TOPIC_IDEAS_NEW_YEAR.md`. Best between 1 and 10 January 2027.
 
 **The turn:** a resolution is a thread pulled tight to one flag, and one missed week tears it. A theme is a loose thread that runs through the whole year, loops included.
 
-**The look (Aik, 27 December 2026: "1 is great"):** red thread on cloth, the first of four style frames (`render/out/style_frames/year_theme/`, local). Felt patches, running stitches, buttons for the months, a felt walker. Moves like stop motion, 12 pictures a second. The red thread is in the picture from
-the first to the last second. Aik: a style of its own, "no need to overdo on armenian staff just nice designs". Used for this Short only.
+**The look (Aik, 27 December 2026: "1 is great"):** red thread on cloth, the first of four style frames (`render/out/style_frames/year_theme/`, local). Felt patches, running stitches, buttons for the months, a felt walker. Moves like stop motion, 12 pictures a second. The red thread runs through the whole picture; in version 2 it is away only on the patch with the grey thread, so that nobody takes it for the one that tears. Aik: a style of its own, "no need to overdo on armenian staff just nice designs". Used for this Short only.
 
 **Version 2 (Aik, 29 December 2026):** "improve the hook by a lot. Make it more relatable. Say stuff like, it's coming New Year and it's time for you to put a big list of plans of do this, do that", "read up the transcript by CGP Grey once again and match it more", "include the examples where kind of
 like you may change and your goal may change. For example, you may switch to audiobooks. That doesn't mean failing", and the subtitles lower. Longer is fine inside the Shorts limit. Version 1 (7 parts, 734 characters, voiced on his laptop) is in git at `0417bab`.
 
 <!-- script:start -->
 
-12 beats, 1,709 characters (1,709 with numbers spelled out): ~118 s of speech, ~2:00 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+12 beats, 1,821 characters (1,821 with numbers spelled out): ~126 s of speech, ~2:08 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Նոր տարին գալիս է, ու ժամանակն է մեծ ցուցակ գրելու։ Սպորտով զբաղվել, շաբաթը մի գիրք կարդալ, անգլերեն սովորել, շուտ քնել։ Այս տարի՝ հաստա՛տ։
+**1. hook.** Նոր տարին գալիս է, ու ժամանակն է պլանների մեծ ցուցակ գրելու։ Սպորտով զբաղվել, շաբաթը մի գիրք կարդալ, անգլերեն սովորել, շուտ քնել։ Այս տարի՝ հաստա՛տ։ Անցած տարի էլ էր հաստատ։
 
-**2. again.** Հիմա հիշիր անցած տարվա ցուցակդ։ Նույնն էր, չէ՞։ Փետրվարին արդեն մոռացել էիր, իսկ դեկտեմբերին նորից նույնն ես գրում։ Գուցե խնդիրը ոչ թե քո մեջ է, այլ ցուցակի։
+**2. again.** Հիշո՞ւմ ես այդ ցուցակը։ Նույնն էր, չէ՞։ Փետրվարին արդեն մոռացել էիր, իսկ դեկտեմբերին նորից նույնն ես գրում։ Գուցե խնդիրը ոչ թե քո մեջ է, այլ ցուցակի։
 
-**3. tight.** Վերցնենք գիրքը՝ ամեն շաբաթ մեկը։ Այսպիսի նպատակը ձիգ կապած թել է։ Երրորդ շաբաթը մրսում ես, չես հասցնում, ու վերջ՝ թելը կտրվեց։
+**3. tight.** Վերցնենք գիրքը՝ ամեն շաբաթ մեկը։ Այսպիսի նպատակը ձիգ քաշած թելի նման է։ Երրորդ շաբաթը մրսում ես, չես հասցնում, ու վերջ՝ թելը կտրվեց։
 
-**4. theme.** Յութուբեր Գրեյն ուրիշ բան է առաջարկում՝ ցուցակի փոխարեն տարվան անուն տալ։ Օրինակ՝ «Կարդալու տարի»։ Սա նպատակ չէ, այլ թեմա։ Չի ասում, թե քանի գիրք։ Միայն հուշում է, թե որ կողմը գնաս։
+**4. theme.** Յութուբեր Գրեյն ուրիշ բան է առաջարկում՝ ցուցակի փոխարեն տարվան անուն տալ։ Օրինակ՝ «Կարդալու տարի»։ Սա նպատակ չէ, այլ թեմա։ Նպատակը հարցնում է՝ քանի՞ գիրք կարդացիր։ Թեման հարցնում է՝ ո՞ր կողմ ես գնում։ Թեման էլ է թել, բայց ազատ թողած։
 
-**5. fork.** Հիմա կանգնած ես հերթում։ Մի ձեռքիդ հեռախոսն է, մյուսում՝ գիրքը։ Ու թեման ընկերոջ պես շշնջում է՝ կարդալու տարի է, գիրքը բացիր։
+**5. fork.** Հիմա կանգնած ես հերթում։ Մի ձեռքումդ հեռախոսն է, մյուսում՝ գիրքը։ Ու թեման ընկերոջ պես շշնջում է՝ կարդալու տարի է, գիրքը բացիր։
 
-**6. miss.** Իսկ եթե հեռախոսն ընտրեցիր, ոչինչ չկտրվեց։ Թելը մի օղակ արեց ու գնաց առաջ։ Մեկ օրը դեռ ոչինչ չի որոշում։ Կարևորն այն է, թե ամիսների ընթացքում որ կողմ ես գնում։
+**6. miss.** Իսկ եթե հեռախո՞սն ընտրեցիր։ Ոչի՛նչ չկտրվեց։ Կարմիր թելը մի օղակ արեց ու գնաց առաջ։ Մեկ օրը դեռ ոչինչ չի որոշում։ Կարևորն այն է, թե ամիսների ընթացքում որ կողմ ես գնում։
 
-**7. fog.** Բացի դրանից, դեկտեմբերին ո՞վ գիտի, թե ինչ կլինի ամռանը։ Առջևում մառախուղ է, իսկ քարտեզ չկա։
+**7. fog.** Ու հետո՝ դեկտեմբերին ո՞վ գիտի, թե ինչ կլինի ամռանը։ Առջևում մառախուղ է, իսկ քարտեզ չկա։
 
-**8. change.** Ասենք՝ գարնանը նոր աշխատանքի անցար, ու նստել կարդալու ժամանակ էլ չունես։ Բայց ճանապարհին սկսեցիր աուդիոգրքեր լսել։ Ցուցակը կասեր՝ ձախողեցիր։ Իսկ թեման ասում է՝ ամեն ինչ կարգին է, սա էլի կարդալու տարին է, միայն թե ականջներով։
+**8. change.** Ասենք՝ գարնանը նոր աշխատանքի անցար, ու նստել կարդալու ժամանակ էլ չունես։ Բայց ճանապարհին սկսեցիր աուդիոգրքեր լսել։ Ցուցակը կասեր՝ չստացվեց։ Իսկ թեման ասում է՝ ամեն ինչ կարգին է, սա էլի կարդալու տարին է, միայն թե ականջներով։
 
 **9. health.** Կամ վերցնենք «Առողջության տարին»։ Սկսեցիր նիհարելուց, հետո հասկացար, որ քեզ նախ քուն է պետք։ Նպատակդ փոխվեց, իսկ թեման մնաց նույնը։
 
 **10. you.** Տարվա ընթացքում դու էլ ես փոխվում։ Ցուցակը գրել էր դեկտեմբերի մարդը, իսկ դու արդեն նա չես։ Նրան ոչինչ պարտք չես։
 
-**11. choose.** Ուրեմն ընտրիր մի բառ, որը հենց քեզ է դուր գալիս՝ քուն, ընկերներ, հետաքրքրասիրություն։ Թող լայն լինի, որ դու էլ, նպատակդ էլ մեջը տեղավորվեք։ Մի ամբողջ տարին շա՞տ է։ Սկսիր միայն ձմեռվանից։
+**11. choose.** Ուրեմն ընտրիր մի բառ, որը հենց քեզ է դուր գալիս՝ քուն, ընկերներ, հետաքրքրասիրություն։ Թող լայն լինի, որ դու էլ, նպատակդ էլ մեջը տեղավորվեք։ Ամբողջ տարին շա՞տ է։ Սկզբի համար միայն ձմեռը վերցրու։
 
-**12. takeaway.** Ձիգ թելը կտրվում է։ Թույլը տանում է ամբողջ տարին։ Իսկ քո տարին ի՞նչ է կոչվելու։
+**12. takeaway.** Ձիգ թելը կտրվում է։ Ազատ թելը քեզ հետ գալիս է ամբողջ տարին։ Իսկ դու ի՞նչ անուն կտաս քո տարվան։
 
 <!-- script:end -->
 
@@ -44,7 +43,7 @@ like you may change and your goal may change. For example, you may switch to aud
 
 Asked of each: does the first sentence show the viewer their own evening, does a picture move in the first second, and does it lead to the turn.
 
-1. **Taken: the list, then last year's list.** «Նոր տարին գալիս է, ու ժամանակն է մեծ ցուցակ գրելու ... Այս տարի՝ հաստա՛տ։ Հիմա հիշիր անցած տարվա ցուցակդ։ Նույնն էր, չէ՞։» Aik's own scene. The lines are sewn on one after another, so something moves at once, and the second part turns the joke on the viewer.
+1. **Taken: the list, then last year's list.** «Նոր տարին գալիս է, ու ժամանակն է պլանների մեծ ցուցակ գրելու ... Այս տարի՝ հաստա՛տ։ Անցած տարի էլ էր հաստատ։» Aik's own scene. The lines are sewn on one after another, so something moves at once, and the second part turns the joke on the viewer.
 2. **February first.** «Հունվարի մեկ՝ ամեն օր սպորտ։ Փետրվարի մեկ՝ ի՞նչ սպորտ։» The shortest and the funniest, but it opens after New Year, and the video goes out before it. The best one if the video moves to the middle of January.
 3. **The same list again.** «Գրազ գանք՝ գիտեմ, թե ինչ ես գրել Նոր տարվա ցուցակում։ Սպորտ, գիրք, անգլերեն, շուտ քնել։» Direct, but it claims to know the viewer; whoever wrote something else leaves.
 4. **The turn first.** «Այս տարի ոչ մի նպատակ մի՛ դիր։» Strong, but it sounds like advice to do nothing, and the idea is not that.
@@ -70,7 +69,12 @@ Left out: his own years (novelty, order), systems and targets under a theme. The
 
 ## Subtitles
 
-60 px lower than in the other Shorts (`capTop: 1380`, only this Short), as in pull requests 23 and 24.
+60 px lower than in the other Shorts (`capTop: 1380`, only this Short), as in pull requests 23 and 24. The red thread is pale behind them, so that the words stay easy to read.
+
+## First viewer (29 December, a separate agent, from the script and still pictures)
+
+Changed after it: the joke about last year moved into the hook; the theme part now says what a goal asks and what a theme asks; the red thread is named before it matters; no open book in the bus while the voice says there is no time to read; seven small fixes in the Armenian. Kept against its advice: the fog, because it is Grey's own point.
+Still weak: from 1:08 to 1:47 four parts make close points (fog, audiobooks, health, you change). If it has to be shorter, cut `health` first.
 
 
 ## Questions for Aik
