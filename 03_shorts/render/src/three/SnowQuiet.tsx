@@ -1,5 +1,6 @@
 // snow_quiet: why it is so quiet after fresh snow (03_shorts/snow_quiet: script, FACTS.md). 3D studio (DECISIONS #77). A small detective story.
-//   hook      in bed, the curtain still closed; it opens on a Yerevan street in snow; the street's sounds are carried off; three suspects in a line-up
+//   hook      a comment screenshot, everybody online is shouting about the snow (the words are Aik's, letter for letter); it shrinks onto the phone of somebody in bed; the curtain
+//             opens on a Yerevan street in snow; the street's sounds are carried off; three suspects in a line-up
 //   cars      suspect 1: an Iowa highway in a snowstorm, 14 of 48 cars go (29%); the decibel ruler sinks by 1.5 steps, nobody notices
 //   brain     suspect 2: a booth in Munich, 11 listeners, the same train under a summer and a snowy tree; equal columns
 //   sponge    suspect 3: inside the snow, more air than ice; the sound loses its way; 5 cm of snow beside 5 cm of studio foam
@@ -28,6 +29,8 @@ import { SOUND, Arcs, Train, Dash } from "./parts/sound";
 import { SNOW, r10, Sky, Flakes, HOUSES, cells, housesGeo, glassGeo, capsGeo, carGeo, Car, groundGeo, snowMat, capMat, Street, Ararat, Hat, Scarf, Dog } from "./parts/winter";
 import type { SkyC } from "./parts/winter";
 import { Num, Stamp } from "./parts/labels";
+import { CommentScreen, PhoneScreen } from "./parts/comment";
+import { EndRoom } from "./parts/endroom";
 
 
 
@@ -36,7 +39,7 @@ const HERO: ToyLook = { top: INKY.teal, hair: "#4A3428", legs: "#44507A" };
 const RIGHT = Math.PI / 2;
 
 const times = (S: Timeline) => ({
-  know: S.at("hook", "գիտես՝"), snow0: S.at("hook", "ձյուն"), out0: S.at("hook", "Դրսում"), who: S.at("hook", "Ո՞վ"), sound0: S.at("hook", "փողոցի"),
+  all: S.at("hook", "բոլորը"), shrink: S.at("hook", "գոռում"), know: S.at("hook", "Վարագույրը"), snow0: S.at("hook", "բացում"), out0: S.at("hook", "դրսում"), who: S.at("hook", "Ո՞վ"), sound0: S.at("hook", "փողոցի"),
   cars: S.beat("cars"), yes: S.at("cars", "Այո"), third: S.at("cars", "գրեթե"), but: S.at("cars", "Բայց"), db: S.at("cars", "մեկուկես"), ear: S.at("cars", "ականջը"), no: S.at("cars", "նկատում"),
   brain: S.beat("brain"), q2: S.at("brain", "ուղե՞ղդ"), mun: S.at("brain", "Մյունխենում"), p11: S.at("brain", "11"), train: S.at("brain", "գնացքները"), summer: S.at("brain", "ամառային"), winter: S.at("brain", "ձյունոտ"), diff: S.at("brain", "Տարբերություն"),
   sponge: S.beat("sponge"), q3: S.at("sponge", "ձյունը", 0), fresh: S.at("sponge", "Թարմ"), p90: S.at("sponge", "90"), enter: S.at("sponge", "ձայնը"), die: S.at("sponge", "մարում"), some: S.at("sponge", "Որոշ"), swallow: S.at("sponge", "կլանում"), foam: S.at("sponge", "ստուդիայի"),
@@ -163,22 +166,69 @@ const curtainGeo = () => once("curtain", () => {
   return g;
 });
 const WIN = { x: 0.56, y: 1.55, w: 1.66, h: 1.38, z: -1.05 };
+// the selfie on the post: an invented girl in the snowy street, dressed up for it
+const SELF = -3.9;
+const Glam: React.FC<{ t: number }> = ({ t }) => {
+  const hair = clay("#3A241D", { rough: 0.6 }), fur = clay("#FFFFFF", { rough: 1 }), gold = metal("#E0A92E"), lips = gloss("#D01F38"), lens = gloss("#2B2530", { rough: 0.08 });
+  const sway = 0.05 * Math.sin(t * 2.4);
+  return (
+    <Toy at={[SELF, 0.21, 0.7]} scale={1.12} look={{ top: "#F06BA8", hair: "#3A241D", legs: "#FFFFFF", style: "bob", logo: false }}
+      pose={{ lean: 0.03, side: 0.05 + 0.4 * sway, head: { roll: 0.17 + sway, yaw: -0.16 + 0.5 * sway, pitch: -0.04 }, face: { open: 0.06, eyes: 1, brow: 0.9, blush: 0.9 }, arms: [{ to: [-0.46, 1.27, 0.5], pole: [-1, -0.7, 0.2] }, { to: [0.26, 1.46, 0.2], pole: [1, -0.5, 0.1] }] }}
+      onHead={<>
+        {[-1, 1].map((s) => (
+          <React.Fragment key={s}>
+            <Seg a={[s * 0.19, 0.08, -0.03]} b={[s * 0.225, -0.2, 0.0]} r={0.062} r2={0.058} mat={hair} /><Seg a={[s * 0.225, -0.2, 0.0]} b={[s * 0.235, -0.43, 0.12]} r={0.06} r2={0.036} mat={hair} />
+            <mesh position={[s * 0.207, -0.1, 0.055]} rotation={[0, s * 0.5, 0]} material={gold} castShadow><torusGeometry args={[0.042, 0.0075, 12, 32]} /></mesh>
+            {/* big sunglasses */}
+            <Ball at={[s * 0.081, 0.026, 0.186]} r={[0.073, 0.058, 0.02]} rot={[-0.08, s * 0.38, s * -0.12]} mat={lens} />
+            <Seg a={[s * 0.056, 0.049, 0.21]} b={[s * 0.088, 0.053, 0.203]} r={0.0055} mat={clay("#FFFFFF", { emissive: "#FFFFFF", glow: 0.7 })} shadow={false} />
+            <Seg a={[s * 0.148, 0.04, 0.155]} b={[s * 0.198, 0.03, 0.0]} r={0.008} mat={gold} />
+            <Ball at={[s * 0.015, -0.079, 0.193]} r={[0.023, 0.014, 0.016]} rot={[0.4, 0, s * -0.25]} mat={lips} />
+          </React.Fragment>
+        ))}
+        <Seg a={[-0.02, 0.038, 0.204]} b={[0.02, 0.038, 0.204]} r={0.007} mat={gold} /><Ball at={[0, -0.0945, 0.191]} r={[0.034, 0.017, 0.017]} rot={[0.45, 0, 0]} mat={lips} />
+      </>}
+      onTorso={<>
+        {[0.08, 0.2, 0.32].map((y, i) => <Ball key={y} at={[0, y, 0]} r={[0.205 + 0.006 * i, 0.098, 0.165]} mat={clay("#F48ABB", { rough: 0.45, coat: 0.5 })} />)}
+        {Array.from({ length: 13 }, (_, i) => { const a = (i / 13) * Math.PI * 2; return <Ball key={i} at={[0.165 * Math.sin(a), 0.475 + 0.012 * (i % 2), 0.02 + 0.125 * Math.cos(a)]} r={0.07 + 0.008 * (i % 3)} mat={fur} />; })}
+      </>} />
+  );
+};
+const Selfie: React.FC<{ t: number }> = ({ t }) => {
+  const cam = shotAt(t, [{ at: 0, c: [SELF + 0.02, 1.79, 0.7], h: 1.6, yaw: -0.1, pitch: 0.04 }, { at: 0.01, dur: 5, c: [SELF + 0.02, 1.8, 0.7], h: 1.46, yaw: 0.04, pitch: 0.03 }]);
+  return (
+    <Studio view={cam} at={[SELF, 1.4, 0.4]} area={3.2} floor={false} light={1.7} ambient={0.9} keyDir={[4, 9, 11]} keyColor="#fff1e2" fog={[14, 80]} fogColor="#E6ECF4">
+      <Sky c={DAY} to={SNOWY} k={0.5} />
+      <Street snow={1} lit={0.8} rows={[0]} parked={false} />
+      <Car at={[-1.6, 0.12, -0.9]} yaw={Math.PI} color="#5B8DBE" snow={1} />
+      <Glam t={t} />
+      <Flakes t={t} box={[[SELF - 2.4, 0.4, -2.4], [SELF + 2.4, 3.6, 1.6]]} n={110} v={0.5} r={0.017} />
+    </Studio>
+  );
+};
+// Aik's words, letter for letter (2026-12-28): never corrected, never in Armenian letters
+const COMMENT = ["vaaaaay ereeeeexeq,", "dzyun a galis"];
+const Screen: React.FC<{ t: number; shout: number }> = ({ t, shout }) => <CommentScreen t={t} name="Siranushik" lines={COMMENT} place="Երևան" ago="հիմա" like="Հավանել" reply="Պատասխանել" shout={shout}><Selfie t={t} /></CommentScreen>;
+const PH = { p: [-0.2, 1.14, 0.42] as V3, w: 0.25 };
 const Bed: React.FC<ShotP> = ({ t, T }) => {
-  const open = ramp(t, T.know - 0.1, 0.75);
-  const cam = shotAt(t, [{ at: 0, c: [0.12, 1.27, 0], h: 2.42, yaw: 0.16, pitch: 0.09 }, { at: 0.05, dur: 3.2, c: [0.14, 1.3, 0], h: 2.24, yaw: 0.02, pitch: 0.08 }, { at: T.snow0 - 0.1, dur: 1.1, c: [WIN.x, WIN.y - 0.04, WIN.z], h: 1.5, yaw: 0.0, pitch: 0.03 }]);
-  const wake = ramp(t, T.know, 0.4);
-  const base: ToyPose = { hip: -0.335, twist: -0.72, lean: -0.05, side: 0, feet: [{ p: [-0.1, 0.4, 0.72] }, { p: [0.1, 0.4, 0.72] }], arms: [{ swing: 0.6, bend: 0.5, out: 0.12 }, {}], head: { yaw: -0.42 + 0.55 * wake, pitch: -0.02, roll: 0.09 * (1 - wake) },
-    face: { eyes: 1, brow: 0.6, look: [lerp(0.9, 0.7, wake), 0.35], smile: lerp(0.1, 1, wake), open: 0.3 * wake, blush: 0.5 } };
+  const b0 = T.shrink - 0.1, sk = ramp(t, b0, 0.6, (x) => x * x * (3 - 2 * x));
+  const open = ramp(t, T.know - 0.1 + 0.25, 0.75);
+  const cam = shotAt(t, [{ at: 0, c: [-0.2, 1.2, 0], h: 1.7, yaw: 0.16, pitch: 0.09 }, { at: b0 + 0.2, dur: 1.3, c: [0.14, 1.3, 0], h: 2.24, yaw: 0.04, pitch: 0.08 }, { at: T.snow0 - 0.1, dur: 1.1, c: [WIN.x, WIN.y - 0.04, WIN.z], h: 1.5, yaw: 0.0, pitch: 0.03 }]);
+  const wake = ramp(t, T.know - 0.05, 0.4);
+  const base: ToyPose = { hip: -0.335, twist: -0.72, lean: -0.05, side: 0, feet: [{ p: [-0.1, 0.4, 0.72] }, { p: [0.1, 0.4, 0.72] }], arms: [{ swing: 0.6, bend: 0.5, out: 0.12 }, { to: [-0.3, 0.83, 0.46], pole: [0.6, -1, 0] }], head: { yaw: -0.42 + 0.55 * wake, pitch: -0.02, roll: 0.09 * (1 - wake) },
+    face: { eyes: 1, brow: 0.6, look: [lerp(0.8, 0.7, wake), lerp(-0.35, 0.35, wake)], smile: lerp(0.1, 1, wake), open: 0.3 * wake, blush: 0.5 } };
   const pose = listening(base, -1);
   const wall = clay("#C9C3E6", { rough: 0.95 });
   const { x, y, w, h, z } = WIN;
   const half = (w + 0.36) / 2;
   const ghost = clamp01(1 - open * 2.2);
-  const gx = lerp(-0.2, 0.3, clamp01(t / 3)), hop = 0.02 * Math.abs(Math.sin(t * 6));
+  const q0 = screenOf(PH.p, cam), q1 = screenOf([PH.p[0] + PH.w / 2, PH.p[1], PH.p[2]], cam);
+  const gx = lerp(-0.2, 0.3, clamp01((t - b0) / 2)), hop = 0.02 * Math.abs(Math.sin(t * 6));
   // flat and opaque, so its parts melt into one shadow
   const shade = once(`shade${r10(ghost)}`, () => new THREE.MeshBasicMaterial({ color: "#7F93C6", toneMapped: false, transparent: ghost < 0.97, opacity: r10(ghost) }));
   const st = Math.sin(t * 5), S2 = (a: [number, number], b: [number, number], q: number) => <Seg a={[a[0], a[1], 0]} b={[b[0], b[1], 0]} r={q} mat={shade} shadow={false} />;
   return (
+    <>
     <Studio view={cam} at={[0, 1.1, 0]} area={2.6} floor={false} light={1.55} ambient={0.82} keyDir={[-2.6, 4.6, 5.4]} keyColor="#ffe3bd">
       {/* the street outside, small and close, so the window shows a lot of it */}
       <group position={[x + 0.4, y - 2.0, z - 2.0]} scale={0.36}><Street snow={1} lit={0.5} rows={[0]} parked={false} /></group>
@@ -223,7 +273,10 @@ const Bed: React.FC<ShotP> = ({ t, T }) => {
       <mesh position={[1.6, 0.86, 0.2]} rotation={[Math.PI / 2, 0, 0]} material={gloss("#1E9C8C")} castShadow><cylinderGeometry args={[0.12, 0.12, 0.08, 32]} /></mesh>
       <mesh position={[1.6, 0.86, 0.246]} rotation={[Math.PI / 2, 0, 0]} material={clay("#FFFFFF")}><cylinderGeometry args={[0.098, 0.098, 0.01, 32]} /></mesh>
       <Seg a={[1.6, 0.86, 0.256]} b={[1.6, 0.93, 0.256]} r={0.006} mat={clay("#2B2530")} /><Seg a={[1.6, 0.86, 0.256]} b={[1.56, 0.84, 0.256]} r={0.008} mat={clay("#2B2530")} />
+      <pointLight position={[-0.3, 1.2, 0.35]} intensity={0.5} distance={0.9} decay={1.4} color="#ffd0e4" />
     </Studio>
+    <PhoneScreen k={sk} x={q0.x} y={q0.y} w={2 * (q1.x - q0.x)} rot={-5}><Screen t={t} shout={T.all} /></PhoneScreen>
+    </>
   );
 };
 
@@ -843,12 +896,15 @@ const Clap: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 
+// the way back to frame 0 for the loop: the comment again, nobody shouting yet
+const First: React.FC<ShotP> = ({ t }) => <Screen t={t} shout={99} />;
+
 const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const t = useT();
   const T = times(S);
   const end = S.beats[S.beats.length - 1].words.slice(-1)[0].end + 0.6;
   const plan: [number, React.FC<ShotP>][] = [[-1, Bed], [T.out0 - 0.15, Quiet], [T.who - 0.15, Lineup], [T.cars.start - 0.2, Lineup], [T.yes - 0.15, Iowa], [T.but - 0.15, Roadside], [T.brain.start - 0.15, Lineup], [T.mun - 0.15, Munich], [T.sponge.start - 0.12, Lineup],
-    [T.fresh - 0.15, Pores], [T.some - 0.15, Slabs], [T.guns.start - 0.1, Alps], [T.street.start - 0.1, TwoWays], [T.calc - 0.15, Forty], [T.ice.start - 0.1, Crust], [T.close.start - 0.1, Clap], [end + 0.25, Bed]];
+    [T.fresh - 0.15, Pores], [T.some - 0.15, Slabs], [T.guns.start - 0.1, Alps], [T.street.start - 0.1, TwoWays], [T.calc - 0.15, Forty], [T.ice.start - 0.1, Crust], [T.close.start - 0.1, Clap], [end + 0.25, First]];
   const quiet = T.cars.start - 0.2; // the line-up goes on over this one: no dip
   const dip = Math.max(...plan.slice(1).map(([c]) => (c === quiet ? 0 : 1 - Math.min(1, Math.abs(t - c) / 0.16))));
   const shot = plan.filter(([c]) => t >= c).length - 1;
@@ -858,9 +914,9 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
     <>
       <Sh t={shot === plan.length - 1 ? Math.min(0.3, t - end - 0.25) : t} T={T} />
       <div style={{ position: "absolute", inset: 0, background: "#FFF7EE", opacity: clamp01(dip) }} />
-      {t < T.out0 ? <Title text={title} on={1 - ramp(t, T.snow0 - 0.1, 0.35)} /> : null}
+      {t > T.who - 0.1 && t < T.cars.start ? <Title text={title} on={ramp(t, T.who - 0.05, 0.4) * (1 - ramp(t, T.cars.start - 0.3, 0.25))} /> : null}
       {t > T.stole - 0.1 ? <Title text="Ձյունը գողացել է|արձագանքը" on={ramp(t, T.stole, 0.4) * (1 - ramp(t, end, 0.25))} /> : null}
-      {t > end + 0.3 ? <Title text={title} on={ramp(t, end + 0.3, 0.4)} /> : null}
+      <EndRoom t={t} from={end} />
     </>
   );
 };
@@ -868,7 +924,7 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
 const cues = (S: Timeline): Cue[] => {
   const T = times(S);
   return [
-    { t: T.know, name: "swish" }, { t: T.out0 + 0.5, name: "whoosh" }, { t: T.who + 0.1, name: "pluck1" }, { t: T.third + 0.55, name: "pop" }, { t: T.db + 0.45, name: "pluck2" }, { t: T.brain.start + 0.1, name: "thud" },
+    { t: 0.12, name: "pop" }, { t: T.all + 0.02, name: "pop" }, { t: T.all + 0.34, name: "pluck2" }, { t: T.shrink - 0.05, name: "whoosh" }, { t: T.know + 0.2, name: "swish" }, { t: T.out0 + 0.5, name: "whoosh" }, { t: T.who + 0.1, name: "pluck1" }, { t: T.third + 0.55, name: "pop" }, { t: T.db + 0.45, name: "pluck2" }, { t: T.brain.start + 0.1, name: "thud" },
     { t: T.diff + 0.1, name: "ding" }, { t: T.sponge.start + 0.1, name: "thud" }, { t: Math.min(T.fire, T.then - 1.75), name: "thud" }, { t: T.white + 0.12, name: "thud", gain: 0.16 }, { t: T.mute + 0.05, name: "thud" }, { t: T.five, name: "pluck3" }, { t: T.clap + 0.18, name: "click" }, { t: T.stole + 0.3, name: "chime" },
   ];
 };
