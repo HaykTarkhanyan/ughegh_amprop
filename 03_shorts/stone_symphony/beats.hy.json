@@ -14,12 +14,12 @@
  },
  {
   "key": "shrink",
-  "text": "Լավան սառեց, պնդացավ, բայց քարը դեռ շիկացած էր։ Իսկ քարը սառչելիս կծկվում է։ Հսկա շերտն ամբողջությամբ մի կետ հավաքվել չի կարող, դրա համար էլ ճաքում է։",
+  "text": "Լավան սառեց, պնդացավ, բայց քարը դեռ շիկացած էր։ Իսկ քարը սառչելիս կծկվում է։ Հսկա շերտն ազատ փոքրանալ չի կարող, դրա համար էլ ճաքում է։",
   "visual": "A block of glowing rock goes grey, pulls together and opens in cracks."
  },
  {
   "key": "six",
-  "text": "Ճաքերը մի կետում հաճախ երեքով են հանդիպում։ Լարումն ամենալավը թուլանում է, երբ երեքի միջև անկյունները հավասար են։ Այդպիսի անկյունները միացրու, ու կստացվի վեցանկյուն։",
+  "text": "Ճաքերը մի կետում հաճախ երեքով են հանդիպում։ Լարումն ամենաշատը թուլանում է, երբ երեքի միջև անկյունները հավասար են։ Այդպիսի անկյունները միացրու, ու կստացվի վեցանկյուն։",
   "screen_small": "US National Park Service",
   "visual": "Three cracks meet, their angles even out to 120 degrees, more corners join: a honeycomb."
  },
@@ -38,7 +38,7 @@
  },
  {
   "key": "steps",
-  "text": "Իսկ ինչպե՞ս են ճաքերից այսքան երկար սյուներ ստացվում։ Ճաքը քայլ առ քայլ գնում է քարի խորքը՝ սառչելուն հետևելով։ Սկզբում ցանցը խառն է, բայց ամեն քայլին մի քիչ ուղղվում է։ Ուրիշ լավաներում չափել են՝ 1-2 մետր հետո արդեն կանոնավոր սյուներ են։",
+  "text": "Իսկ ինչպե՞ս են ճաքերից այսքան երկար սյուներ ստացվում։ Ճաքը քայլ առ քայլ գնում է քարի խորքը՝ սառչելուն հետևելով։ Սկզբում ցանցը խառն է, բայց ամեն քայլին մի քիչ կանոնավորվում է։ Ուրիշ լավաներում տեսել են, որ դա մեծ մասամբ առաջին 1-2 մետրում է լինում։",
   "screen_small": "Goehring, Morris, J. Geophys. Res., 2008",
   "visual": "A cut block: the crack net goes down one step at a time, messy on top, regular below; the heat retreats in front of it."
  },
@@ -51,25 +51,25 @@
  },
  {
   "key": "starch",
-  "text": "Նույնը կարող ես տանն անել։ Եգիպտացորենի օսլան խառնիր նույն քաշով ջրի հետ ու բաժակով թող չորանա։ Հետո կոտրիր. ներսում բարակ սյունիկներ կլինեն։ Օսլան չորանալուց է կծկվում, քարը՝ սառչելուց։",
-  "screen_small": "Goehring et al., PNAS, 2009",
-  "visual": "Starch and water on a scale, a glass that dries, the broken lump with thin columns."
+  "text": "Նման բան կարող ես տանն անել։ Եգիպտացորենի օսլան խառնիր նույն քաշով ջրի հետ ու բաժակի մեջ թող վառ լույսի տակ չորանա՝ մինչև մեկ շաբաթ։ Հետո չորացած օսլան զգույշ կոտրիր. ներսում բարակ սյունիկներ պիտի երևան։ Օսլան չորանալուց է կծկվում, քարը՝ սառչելուց։",
+  "screen_small": "Goehring et al., PNAS, 2009; University of Toronto",
+  "visual": "Starch and water on a scale, a glass that dries under a lamp («մինչև 1 շաբաթ»), the broken lump with thin columns."
  },
  {
   "key": "river",
   "text": "Իսկ ինչո՞ւ ենք այս ամենը տեսնում։ Ազատ գետը լավան կտրել է՝ տարեկան միջինը մոտ կես միլիմետր։",
-  "screen_small": "հաշվարկ՝ 60 մ ÷ 127 700 տարի ≈ 0,47 մմ",
+  "screen_small": "UNESCO. 60 մ՝ 127 հազար տարում",
   "visual": "The river cuts the layer open, column by column."
  },
  {
   "key": "inside",
-  "text": "Ու հիմա ձորում կանգնած՝ լավայի ներսից ենք նայում։",
-  "visual": "A person stands at the bottom of the gorge, columns on both sides and overhead."
+  "text": "Ու հիմա ձորում կանգնած՝ լավայի ներսն ենք տեսնում։",
+  "visual": "A person stands at the bottom of the gorge, columns behind and overhead."
  },
  {
   "key": "closing",
-  "text": "Հաջորդ անգամ Գառնիում վեր նայիր ու հաշվիր կողմերը։ Դրանք քանոնը չի գծել։ Ճաքն է գծել։",
-  "screen": "Քանոնը չի գծել։|Ճաքն է գծել",
+  "text": "Հաջորդ անգամ Գառնիում վեր նայիր ու հաշվիր սյուների կողմերը։ Դրանք քանոնը չի գծել։ Ճաքերն են գծել։",
+  "screen": "Քանոնը չի գծել։|Ճաքերն են գծել",
   "visual": "A person under the hanging columns points up and counts; then the first photo again."
  }
 ]

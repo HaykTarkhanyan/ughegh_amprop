@@ -26,15 +26,15 @@ import type { Timeline } from "./SourceCard";
 const times = (S: Timeline) => ({
   ruler: S.at("hook", "քանոնով"), none: S.at("hook", "ոչ"), crack: S.at("hook", "Սա"),
   flo: S.beat("flow"), lava: S.at("flow", "լավա"), m60: S.at("flow", "60"), h20: S.at("flow", "20"), web: S.at("flow", "Որոշ"), mil: S.at("flow", "միլիոնավոր"), but1: S.at("flow", "Բայց"), dated: S.at("flow", "չափել"), young: S.at("flow", "շատ"),
-  shr: S.beat("shrink"), hard: S.at("shrink", "պնդացավ"), cool: S.at("shrink", "սառչելիս"), giant: S.at("shrink", "Հսկա"), point: S.at("shrink", "կետ"), splits: S.at("shrink", "ճաքում"),
+  shr: S.beat("shrink"), hard: S.at("shrink", "պնդացավ"), cool: S.at("shrink", "սառչելիս"), giant: S.at("shrink", "Հսկա"), point: S.at("shrink", "փոքրանալ"), splits: S.at("shrink", "ճաքում"),
   six: S.beat("six"), three: S.at("six", "երեքով"), eases: S.at("six", "թուլանում"), equal: S.at("six", "հավասար"), such: S.at("six", "Այդպիսի"), hex: S.at("six", "վեցանկյուն"),
   cou: S.beat("count"), your: S.at("count", "Հաշվի"),
   ans: S.beat("answer"), this20: S.at("answer", "Այս"), n13: S.at("answer", "13-ը"), n4: S.at("answer", "4-ը"), n3: S.at("answer", "3-ը"),
   ste: S.beat("steps"), step: S.at("steps", "քայլ", 0), messy: S.at("steps", "Սկզբում"), every: S.at("steps", "ամեն"), m12: S.at("steps", "1-2"), other: S.at("steps", "Ուրիշ"),
   lin: S.beat("lines"), cross: S.at("lines", "լայնակի"), bit: S.at("lines", "մի"),
-  sta: S.beat("starch"), corn: S.at("starch", "Եգիպտացորենի"), same: S.at("starch", "նույն"), glass: S.at("starch", "բաժակով"), dry: S.at("starch", "չորանա", 0), brk: S.at("starch", "կոտրիր"), thin: S.at("starch", "սյունիկներ"), why: S.at("starch", "Օսլան"), stone: S.at("starch", "քարը"),
+  sta: S.beat("starch"), corn: S.at("starch", "Եգիպտացորենի"), same: S.at("starch", "նույն"), glass: S.at("starch", "բաժակի"), dry: S.at("starch", "չորանա", 0), lamp: S.at("starch", "վառ"), week: S.at("starch", "մինչև"), brk: S.at("starch", "կոտրիր"), thin: S.at("starch", "սյունիկներ"), why: S.at("starch", "Օսլան"), stone: S.at("starch", "քարը"),
   riv: S.beat("river"), azat: S.at("river", "Ազատ"), half: S.at("river", "կես"), now: S.beat("inside").start,
-  clo: S.beat("closing"), up: S.at("closing", "վեր"), sides: S.at("closing", "հաշվիր"), rul2: S.at("closing", "քանոնը"), crk: S.at("closing", "Ճաքն"),
+  clo: S.beat("closing"), up: S.at("closing", "վեր"), sides: S.at("closing", "հաշվիր"), rul2: S.at("closing", "քանոնը"), crk: S.at("closing", "Ճաքերն"),
   hookEnd: S.at("hook", "Սա") + 0.1, last: S.at("closing", "Դրանք") - 0.1, end: stop(S),
 });
 type Tm = ReturnType<typeof times>;
@@ -282,13 +282,14 @@ const Lines: Shot = ({ t, T }) => {
 };
 
 // ---------------------------------------------------------------- the same at home: starch and water by weight, a dry glass, thin columns
+const GLOW = new THREE.MeshBasicMaterial({ color: "#FFF6CC" });
 const STARCH = "#F7F2E6", WAT = "#7CCBF7", CR = 0.62, CH = 1.15;
 const cup = (): [number, number][] => [[0, 0], [0.66, 0], [0.7, 0.05], [0.76, 1.6], [0.73, 1.6], [0.67, 0.09], [0, 0.07]];
 const lump = (side: number) => rock(`lump${side}`, cells("lump", 210, 1.3, 1.3, 6).filter((p) => Math.sign(middle(p)[0] + 0.05 * Math.sin(middle(p)[1] * 9)) === side).map((p) => inside(p, disc(CR))), CH, 0.93, ["#F7F1E3", "#EFE7D4", "#FBF7EC", "#E9DFC9"], 0.008);
 const Starch: Shot = ({ t, T }) => {
   const A = t < T.glass - 0.25, V = A ? shotAt(t, [{ at: 0, c: [0, 0.75, 0], h: 3.2, yaw: -0.16, pitch: 0.24 }, { at: T.sta.start, dur: 5, c: [0, 0.78, 0], h: 2.95, yaw: 0.08, pitch: 0.22 }])
-    : shotAt(t, [{ at: 0, c: [0, 0.75, 0], h: 2.9, yaw: 0.05, pitch: 0.42 }, { at: T.glass - 0.2, dur: 2, c: [0, 0.75, 0], h: 2.6, yaw: 0.12, pitch: 0.4 }, { at: T.brk - 0.1, dur: 1.4, c: [0, 0.6, 0.1], h: 2.75, yaw: -0.05, pitch: 0.5 }, { at: T.thin - 0.2, dur: 1.4, c: [0, 0.55, 0.1], h: 2.45, yaw: 0.06, pitch: 0.42 }]);
-  const p1 = pop(t, T.corn), p2 = pop(t, T.same + 0.4), tip = 0.14 * (p1 - smooth((t - T.same - 0.3) / 0.6)), dry = smooth((t - T.dry + 0.1) / 1.0), sp = smooth((t - T.brk + 0.05) / 0.45), out = smooth((t - T.brk + 0.45) / 0.4);
+    : shotAt(t, [{ at: 0, c: [0, 1.0, 0], h: 3.4, yaw: 0.05, pitch: 0.36 }, { at: T.glass - 0.2, dur: 3.5, c: [0, 1.0, 0], h: 3.1, yaw: 0.12, pitch: 0.34 }, { at: T.brk - 0.1, dur: 1.4, c: [0, 0.6, 0.1], h: 2.75, yaw: -0.05, pitch: 0.5 }, { at: T.thin - 0.2, dur: 1.4, c: [0, 0.55, 0.1], h: 2.45, yaw: 0.06, pitch: 0.42 }]);
+  const p1 = pop(t, T.corn), p2 = pop(t, T.same + 0.4), tip = 0.14 * (p1 - smooth((t - T.same - 0.3) / 0.6)), dry = smooth((t - T.dry + 0.1) / 1.6), sp = smooth((t - T.brk + 0.05) / 0.45), out = smooth((t - T.brk + 0.45) / 0.4);
   const white = clay(hexMix("#EAF1F2", STARCH, dry), { rough: 0.3 + 0.6 * dry, coat: 0.6 * (1 - dry) });
   return (
     <>
@@ -302,6 +303,12 @@ const Starch: Shot = ({ t, T }) => {
               {s < 0 ? <Lathe at={[0, 0.2, 0]} name="ssheap" pts={[[0.42, 0], [0.41, 0.05], [0.2, 0.28], [0.06, 0.36], [0, 0.36]]} scale={[p1, p1, p1]} mat={clay(STARCH, { rough: 0.95 })} /> : <mesh position={[0, 0.27, 0]} scale={[p2 || 0.001, 1, p2 || 0.001]} material={clay(WAT, { rough: 0.05, coat: 1 })}><cylinderGeometry args={[0.45, 0.3, 0.05, 40]} /></mesh>}</group>)}
           </group>
         </> : <>
+          <group position={[0, 2.4 * out * out, 0]} visible={out < 0.98}>
+            <Seg a={[-1.0, 0, -0.35]} b={[-1.0, 1.75, -0.35]} r={0.05} mat={clay("#7A5AE0")} /><Seg a={[-1.0, 1.75, -0.35]} b={[-0.25, 2.12, -0.05]} r={0.05} mat={clay("#7A5AE0")} />
+            <RBox at={[-1.0, 0.05, -0.35]} size={[0.6, 0.1, 0.5]} r={0.05} mat={clay("#5C43B0")} />
+            <Lathe at={[0, 1.9, 0]} name="sslamp" pts={[[0.46, 0], [0.14, 0.34], [0, 0.36], [0, 0.32], [0.12, 0.3], [0.42, 0]]} mat={clay("#F2A541", { side: THREE.DoubleSide })} /><Ball at={[0, 1.96, 0]} r={[0.17, 0.17, 0.17]} mat={GLOW} />
+            <mesh position={[0, 1.55, 0]} material={fade("#FFE9A0", 0.22 * pop(t, T.lamp), { side: THREE.DoubleSide })}><cylinderGeometry args={[0.42, 0.66, 0.7, 40, 1, true]} /></mesh>
+          </group>
           {out < 0.98 ? <group position={[0, 1.5 * out * out, 0]}><Lathe at={[0, 0, 0]} name="sscup" pts={cup()} mat={fade("#CFEAF2", 0.34 * (1 - out), { rough: 0.05, coat: 1, side: THREE.DoubleSide })} shadow={false} /></group> : null}
           {sp < 0.02 ? <><mesh position={[0, 0.08 + CH / 2, 0]} material={white} castShadow receiveShadow><cylinderGeometry args={[lerp(0.72, 0.68, dry), 0.665, CH, 56]} /></mesh>
             {dry > 0.3 ? <mesh geometry={keep("sscrk", () => { const g: number[] = []; cells("lumpcr", 9, 1.3, 1.3, 1).map((p) => inside(p, disc(0.66))).forEach((p) => p.forEach((a, i) => { const b = p[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n: P2 = [(-0.007 * (b[1] - a[1])) / l, (0.007 * (b[0] - a[0])) / l]; g.push(a[0] + n[0], 0, a[1] + n[1], b[0] + n[0], 0, b[1] + n[1], b[0] - n[0], 0, b[1] - n[1], a[0] + n[0], 0, a[1] + n[1], b[0] - n[0], 0, b[1] - n[1], a[0] - n[0], 0, a[1] - n[1]); })); const x = new THREE.BufferGeometry(); x.setAttribute("position", new THREE.Float32BufferAttribute(g, 3)); x.computeVertexNormals(); return x; })} position={[0, 0.085 + CH, 0]} material={fade("#8A7A5E", clamp01(dry * 1.4 - 0.4), { side: THREE.DoubleSide })} /> : null}</>
@@ -309,7 +316,7 @@ const Starch: Shot = ({ t, T }) => {
         </>}
       </Studio>
       {A ? <><Tag p={[-1.0, 1.72, 0]} view={V} on={p1} size={50}>օսլա</Tag><Tag p={[1.0, 1.72, 0]} view={V} on={p2} size={50} bg="#D8F0FC">ջուր</Tag><Tag p={[0, 0.42, 0.35]} view={V} on={pop(t, T.same + 0.6)} size={50} bg={YEL}>նույն քաշը</Tag></> : null}
-      {!A && t < T.brk - 0.2 ? <Tag p={[0, 1.88, 0]} view={V} on={pop(t, T.glass)} size={50}>{dry > 0.6 ? "չորացավ" : "չորանում է"}</Tag> : null}
+      {!A && t < T.brk - 0.2 ? <Tag p={[0, 0.5, 0.75]} view={V} on={pop(t, T.glass)} size={50}>{t > T.week - 0.05 ? "մինչև 1 շաբաթ" : "չորանում է"}</Tag> : null}
       <Drawn />
     </>
   );
@@ -405,7 +412,7 @@ const Last: Shot = ({ t, T }) => {
 };
 
 const plan = (T: Tm): [number, Shot][] => [[-1, Hook], [T.crack - 0.05, Cracks], [T.flo.start - 0.05, Flow], [T.web - 0.05, Age], [T.shr.start - 0.05, Shrink], [T.giant - 0.05, Sheet], [T.six.start - 0.05, Three], [T.such - 0.05, Comb], [T.cou.start - 0.05, Count], [T.ste.start - 0.05, Down], [T.messy - 0.05, NetView], [T.lin.start - 0.05, Lines], [T.sta.start - 0.05, Starch], [T.why - 0.05, Twins], [T.riv.start - 0.05, River], [T.now - 0.05, Gorge], [T.sides - 0.2, Last]];
-const Scene = film(times, plan, "Ո՞վ է տաշել|այս քարերը", "Քանոնը չի գծել։|Ճաքն է գծել", {});
+const Scene = film(times, plan, "Ո՞վ է տաշել|այս քարերը", "Քանոնը չի գծել։|Ճաքերն են գծել", {});
 
 const cues = (S: Timeline): Cue[] => {
   const T = times(S);

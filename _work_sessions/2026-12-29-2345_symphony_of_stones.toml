@@ -9,6 +9,7 @@ done = [
   "Two real photos from Wikimedia Commons, credited on screen: Dav Sargsyan CC BY-SA 4.0, ogannes CC BY-SA 2.0.",
   "Our own count of the sides of 20 columns on one photo (count_sides.json): 13 have 6, 4 have 5, 3 have 7.",
   "New shared parts: parts/cells.tsx (cracked nets, standing columns), parts/photo.tsx (a photo one can draw on).",
+  "The script was checked twice as decision 98 asks (the second checker a fresh Claude, Codex is not on the cloud machine): nothing plainly wrong, six lines made more exact, a lamp added to the starch scene. FACTS.md lists all findings.",
   "A reviewer who had not seen the work watched the frames as a first viewer; what was changed is in PLAN.md.",
 ]
 pending = [

@@ -31,14 +31,14 @@ how these particular columns cooled, how tall they are, or how many sides they h
 | 2 | Lava about 128,000 years ago, 60 m thick on average | NAV25 |
 | 3 | 60 m = a house of 20 floors | ours: 3 m a floor |
 | 4 | Some websites give millions of years | the two pages above |
-| 5 | It cracks when it is already solid but still hot, because cooling rock shrinks | NPS |
-| 6 | Often three cracks meet, at about 120 degrees, which gives hexagons | NPS |
+| 5 | It cracks when it is already solid but still hot, because cooling rock shrinks and a wide layer is not free to shrink | NPS; still glowing at that point: Lamur 2018, below |
+| 6 | Often three cracks meet; the tension is relieved best at 120 degrees, which gives hexagons | NPS ("most efficiently relieved"). Specialists put it more carefully: cracks first meet near 90 degrees and drift towards 120 (PRL 2015, pubmed 26550724) |
 | 7 | Not all have six sides | NPS (3 to 7); NAV25 (six or five); our count |
 | 8 | On this photo, of 20 columns 13 have 6 sides, 4 have 5, 3 have 7 | our own count, see below |
-| 9 | Cracks go into the rock in steps, following the cooling; the net is messy at the edge and orders itself within a metre or two | GM08 (from other lava flows, not from Garni; the script says «ուրիշ լավաներում չափել են») |
+| 9 | Cracks go into the rock in steps, following the cooling; the net is messy at the edge and mostly orders itself within the first metre or two | GM08, section 2, which cites Aydin and DeGraff, Science, 1988 (other lava flows, not Garni). Never perfectly regular, so the script says «մեծ մասամբ» |
 | 10 | The bands across the sides are the marks of those steps | GM08 for such bands (striae) in general; that the bands on this photo are striae is my reading, so the script says «հավանաբար» |
-| 11 | Corn starch and water in equal weights, dried, makes thin columns; it shrinks from drying, not cooling | GMM09 |
-| 12 | The river has cut about half a millimetre a year on average | our division, above |
+| 11 | Corn starch and water in equal weights, dried, makes thin columns; it shrinks from drying, not cooling | GMM09. The cup, the bright light and "up to a week" are from the authors' own recipe at the University of Toronto, https://www.physics.utoronto.ca/~nonlin/PNASpress/PNASpress.html ; nobody of us has tried it |
+| 12 | The river has cut about half a millimetre a year on average | UNESCO: 60 m in 127,000 years; our division gives the same |
 
 - **NAV25**: Navasardyan et al., Geoheritage, 2025, doi 10.1007/s12371-025-01170-w. Read at https://eprints.whiterose.ac.uk/id/eprint/235698/
 - **NPS**: US National Park Service, Columnar Jointing, https://www.nps.gov/subjects/volcanoes/columnar-jointing.htm
@@ -59,6 +59,23 @@ The uneven angles shown before the three equal ones (98, 116, 147 degrees) are o
 
 - Lamur et al., Nature Communications, 2018 (https://www.nature.com/articles/s41467-018-03842-4): basalt from Iceland cracked in the laboratory at 890 to 840 °C. Not said in the script; if somebody asks, it is a laboratory
   figure for another rock.
+
+## Checked twice (30 December, decision 98)
+
+Two checkers who did not know of each other: one opened the sources again and compared sentence by sentence, with the picture descriptions; the other saw only the script. Codex is not available on the cloud machine, so the second was a fresh
+Claude that did not see this sheet, which is weaker than a different model. Both found nothing plainly wrong.
+
+| Finding | What was done |
+|---|---|
+| shrink: "gather into one point" is odd Armenian and hides the cause | now «Հսկա շերտն ազատ փոքրանալ չի կարող» |
+| six: "best" is a model's statement | «ամենաշատը», as NPS says it; the finer point stands in claim 6 |
+| steps: "after 1-2 m they are regular columns" is stronger than the source, and the paper only cites it | «մեծ մասամբ առաջին 1-2 մետրում» |
+| starch: "the same thing", no light, no time, and "break it" could mean the cup | «Նման բան», bright light, up to a week, the dried starch; a lamp and «մինչև 1 շաբաթ» in the picture |
+| inside: "we look from inside the lava" | «լավայի ներսն ենք տեսնում» |
+| closing: sides of what; one crack does not draw a column | «սյուների կողմերը», «Ճաքերն են գծել» |
+| river: UNESCO gives the same figure | UNESCO is now named on screen |
+| lines: nothing published ties the bands on this photo to the steps | «հավանաբար» stays, it was there already |
+| the 20 columns do not stand for the whole cliff; «Ազատ գետը» can be heard as "the free river" | not taken: the script says "on this photo", and it is the river's name |
 
 ## Not to say
 
