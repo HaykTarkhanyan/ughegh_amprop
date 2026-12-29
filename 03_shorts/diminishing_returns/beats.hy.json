@@ -42,7 +42,8 @@
   "text": "Բայց քիչ տալը չի նշանակում անպետք։ Նայիր այս նախադասությանը. 10 բառից 8-ը գիտես, բայց գլխավորը չգիտես. ո՞վ էր, ի՞նչ արեց։ Մի փոքր փորձում բառերի 80 տոկոսն իմացողներից ոչ ոք տեքստը բավարար չհասկացավ։ Մեկ ուրիշ հետազոտության մեջ 661 մարդ կար. որքան շատ բառ գիտեին, այնքան լավ էին հասկանում։ Մինչև վերջ։",
   "screen": "Քիչ՝ չի նշանակում անպետք",
   "screen_small": "Hu և Nation, 2000 · Schmitt և ուրիշներ, 2011",
-  "visual": "A sentence of ten words, two hidden: «Երեկ գիշերը հարևանիս ___ մեր բակում ___ ու բոլորիս արթնացրեց». 17 readers, none lights up. Then steps that do not shrink: 50, 60, 68, 75. On «Մինչև վերջ» the hidden words open: the rooster sang."
+  "visual": "A sentence of ten words, two hidden: «Երեկ գիշերը հարևանիս ___ մեր բակում ___ ու բոլորիս արթնացրեց». 17 readers, none lights up. Then steps that do not shrink: 50, 60, 68, 75. On «Մինչև վերջ» the hidden words open: the rooster sang.",
+  "pause_after": 1.2
  },
  {
   "key": "closing",
