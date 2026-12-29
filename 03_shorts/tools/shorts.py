@@ -3,7 +3,8 @@
 Everything is read from the files, like the tracker: published.json, the final in render/out/final, the drafts and the
 comments on their review pages, episodes.json (approvals), and the release order of plan_board.json.
 
-    AIK     a final to approve, or a draft to watch (all its comments are worked in)
+    AIK     a final to approve, a draft to watch (all its comments are worked in), or a post on Facebook, which goes up
+            by hand (DECISIONS #86). Instagram too, but its links stay out of this public repo, so nothing here can track it
     CLAUDE  open comments, or an approved Short to finish, to give its cover (DECISIONS #85) or to schedule
     LATER   drafts in the old Remotion look (redrawn in Manim when their turn comes, DECISIONS #65), and scripts
             without a draft
@@ -21,9 +22,10 @@ from pathlib import Path
 
 SHORTS = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(SHORTS / "tools"), str(SHORTS / "manim")]
-from validate_episode import sha256  # noqa: E402
+from validate_episode import script_shas  # noqa: E402
 
-PLATFORMS = ("youtube", "facebook", "instagram", "tiktok")
+PLATFORMS = ("youtube", "facebook", "tiktok")  # not instagram: its links are not recorded since 28 December 2026
+BY_HAND = ("facebook",)  # Claude does not post on Meta's pages (DECISIONS #86)
 OUT = SHORTS / "render" / "out"
 
 
@@ -63,14 +65,16 @@ def state(name: str, approved: str | None, three: str, now: datetime) -> dict:
         row["turn"] = "scheduled" if future else "live"
         if future:
             row["todo"] = f"goes out {min(future):%d %b %H:%M}"
-        if missing:
-            row |= {"turn": "claude", "todo": f"post on {', '.join(missing)} too"}
+        if ours := [p for p in missing if p not in BY_HAND]:
+            row |= {"turn": "claude", "todo": f"post on {', '.join(ours)} too"}
+        elif missing:
+            row |= {"turn": "aik", "todo": f"by hand: {', '.join(missing)} (or give the link)"}
         return row
     if read(d / "episode.json", {}).get("dropped"):
         return row | {"turn": "dropped"}
     folder = OUT / "drafts" / name
     drafts = sorted(folder.glob("*.mp4"), key=lambda p: p.stat().st_mtime)
-    ok = approved == sha256(d / "beats.hy.json")[:12]
+    ok = approved in {h[:12] for h in script_shas(d / "beats.hy.json")}
     final, comments = final_of(name, drafts), open_comments(folder)
     age = lambda ts: (now - datetime.fromtimestamp(ts).astimezone()).days  # noqa: E731
     if comments:
@@ -116,6 +120,9 @@ def show(rs: list[dict], everything: bool) -> str:
     out.append(f"OUT ({len(by['live'])})" + (f", DROPPED ({len(by['dropped'])})" if by["dropped"] else ""))
     if not by["scheduled"]:
         out.append("Nothing is scheduled.")
+    if not OUT.exists():  # git-ignored, so a fresh clone or a cloud session has none of it
+        out.insert(0, f"WARNING: {OUT.relative_to(SHORTS).as_posix()} is not on this machine: drafts, finals and review comments are "
+                      "missing below.\n'no draft yet' and 'nothing' mean unknown here. Run this on Aik's laptop.\n")
     return "\n".join(out)
 
 

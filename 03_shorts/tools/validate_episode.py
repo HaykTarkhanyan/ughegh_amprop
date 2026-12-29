@@ -42,6 +42,13 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def script_shas(path: Path) -> set[str]:
+    """A text file's hash with LF and with CRLF line ends. Git writes CRLF on the laptop (core.autocrlf) and LF on
+    Linux, so an approval recorded on one machine has to count on the other."""
+    lf = path.read_bytes().replace(b"\r\n", b"\n")
+    return {hashlib.sha256(b).hexdigest() for b in (lf, lf.replace(b"\n", b"\r\n"))}
+
+
 def check_script(short: Path) -> tuple[list, list[str]]:
     return check_script_file(short / "beats.hy.json")
 
@@ -126,7 +133,7 @@ def check_timeline(short: Path, beats: list) -> list[str]:
         return [f"{path} is missing (run tools/build_timeline.py {short.name})"]
     tl = json.loads(path.read_text(encoding="utf-8"))
     build = tl.get("build") or {}
-    if build.get("script_sha") != sha256(short / "beats.hy.json"):
+    if build.get("script_sha") not in script_shas(short / "beats.hy.json"):
         errs.append("timeline was built from a different beats.hy.json (rebuild it)")
     keys = [b.get("key") for b in tl.get("beats", [])]
     if keys != [b["key"] for b in beats]:

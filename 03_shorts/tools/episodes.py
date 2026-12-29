@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from runlog import setup as setup_logging  # noqa: E402
+from validate_episode import script_shas  # noqa: E402
 
 log = logging.getLogger("episodes")
 SHORTS = Path(__file__).resolve().parents[1]
@@ -117,9 +118,10 @@ def episode(folder: Path, old: dict) -> dict:
         clips = mj.get("beats", {})
         narration = {"narrator": mj.get("narrator", "gemini-tts"),
                      "matches_script": all(clips.get(b["key"], {}).get("text") == b["text"] for b in beats)}
-    script_sha = sha(folder / "beats.hy.json")[:12]
+    same = {h[:12] for h in script_shas(folder / "beats.hy.json")}  # the same text with LF or CRLF line ends
+    script_sha = old["script_sha"] if old.get("script_sha") in same else sha(folder / "beats.hy.json")[:12]
     approved = old.get("approved_sha")
-    if approved == script_sha:  # an approval wins over the pilot note (survivorship approved 2026-12-05)
+    if approved in same:  # an approval wins over the pilot note (survivorship approved 2026-12-05)
         status = "approved"
     elif folder.name == "pilot_survivorship":
         status = "pilot (rendered; script changed by the Codex review, voice and render outdated)"

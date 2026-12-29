@@ -1,0 +1,9 @@
+# Read this first
+
+- Making, changing or posting a Short: use the `ughegh-short` skill. What to do next: `python tools/shorts.py next` in `03_shorts/`
+  (complete only on Aik's laptop: drafts and finals are not in git).
+- Who posts where, and how: the table on top of `03_shorts/PUBLISHING.md`. No automation and no automated
+  browser on Instagram or Facebook, not even to look (DECISIONS #86).
+- Before changing how things are done, search `DECISIONS.md` and `CONVENTIONS.md` for the subject; the highest decision number wins.
+- Other sessions work in the same tree: `git add` only your own paths, never `-A`.
+- Tests: `python -m unittest discover -s tests` in `03_shorts/` (a few seconds). Plain English, no em dashes, no curly quotes.

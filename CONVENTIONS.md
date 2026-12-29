@@ -66,10 +66,9 @@ Recurring choices, written down once they have been made twice.
   following PUBLISHING.md "Analytics"; never with numbers typed into the reply alone.
 - The Manim picture of a Short is drawn by the main session itself, never by a Fable or other animator subagent
   (Hayk, 2026-12-09: "dont do fable for drawing, u could have done it"; DECISIONS #53).
-- Claude schedules every platform since 2026-12-12 (Hayk: "yes do the tiktok uploads yourself from now on", "u do fb insta via
-  pw"; DECISIONS #69, #70, steps in `03_shorts/PUBLISHING.md`): Hayk gives the order and the times (Yerevan time). The next rule
-  applies only if an upload goes back to Hayk.
-- When it is Hayk's turn to upload (Instagram, TikTok), open the upload pages in his normal browser (not Playwright):
+- Who uploads: Claude does YouTube (`tools/publish.py`) and TikTok (Playwright, DECISIONS #69). Hayk does Instagram and Facebook by
+  hand (DECISIONS #86, which replaced #70). Hayk gives the order and the times (Yerevan time). Steps: `03_shorts/PUBLISHING.md`.
+- When it is Hayk's turn to upload (Instagram, Facebook; TikTok only if it goes back to him), open the upload pages in his normal browser (not Playwright):
   https://www.tiktok.com/tiktokstudio/upload and https://www.instagram.com/ ; open the hand-off folder
   (`render/out/handoff/<short>/tiktok/`) in Explorer; put the caption on the clipboard (`caption.txt`; Instagram's text
   is the same) and read it back to check; then tell him. Without being asked (Hayk, 2026-12-09: "pls always when my turn comes open the links folder and

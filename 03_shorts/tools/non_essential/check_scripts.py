@@ -24,6 +24,9 @@ def main() -> None:
     if not names:
         raise SystemExit(__doc__)
     log = setup("check_scripts")
+    if not LINT.exists():
+        raise SystemExit(f"nothing checked: the Armenian lint is not on this machine ({LINT}). It is part of the "
+                         "armenian-style-guide skill, which is not in this repo")
     t0, failed = time.time(), 0
     with tempfile.TemporaryDirectory() as tmp:
         for name in names:
