@@ -50,4 +50,4 @@ Who stole the sound of the street? Three suspects. Fewer cars: 29% fewer in snow
 **Draft v3, 29 December 2026** (Aik: "fix the shirt (white thingy) and do full quality render ... show initial draft again before"): the comment read aloud, the white shirt (`tee`, DECISIONS #90), the scarf's end on his back so that it does not cover the logo, the new end card. After Aik's OK: the final on Colab and the cover.
 
 - **SQ7:** does the comment read aloud (`comment`, 2.4 s) sound right, excited enough? Claude can only measure it.
-- **SQ8:** OK for the full-quality render?
+- **SQ8:** OK for the full-quality render? **Aik, 29 Dec: "Do full quality".** Done the same day, with the cover.
