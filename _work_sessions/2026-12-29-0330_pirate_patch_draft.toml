@@ -11,6 +11,6 @@ done = [
 pending = [
   "Aik: PP1 (keep the TV test) and PP2 (closing line), see PLAN.md.",
 ]
-next = ["Aik records the voice, then the voiced render on his PC or on Kaggle."]
+next = ["The usual voice, made on Aik's laptop, then the voiced render."]
 files = ["03_shorts/pirate_patch", "03_shorts/render/src/three/PiratePatch3D.tsx", "03_shorts/render/src/three/parts/pirates.tsx"]
 notes = "PRs 16, 17 and 18 also edit PARTS.md (16 and 17 studio_index.tsx too)."

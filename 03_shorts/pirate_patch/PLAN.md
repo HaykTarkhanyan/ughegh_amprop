@@ -45,7 +45,7 @@ Aik, 2026-12-29: "Create a brw video on why pirates wear eye patch".
 
 ## Not done yet
 
-- Aik's voice (planned times until then).
+- The usual voice, made on Aik's laptop (planned times until then).
 - Cover, title, description, date.
 
 ## Questions for Aik

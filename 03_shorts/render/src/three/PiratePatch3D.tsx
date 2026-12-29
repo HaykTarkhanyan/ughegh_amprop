@@ -219,7 +219,7 @@ const Run1: React.FC<ShotP> = ({ t, T }) => {
 const Run2: React.FC<ShotP> = ({ t, T }) => {
   const u = t - T.enter + 0.2, cam = shotAt(t, [{ at: 0, c: [0, 1.15, 0.1], h: 1.87, yaw: -0.1, pitch: 0.14 }, { at: T.enter - 0.2, dur: 3.4, c: [0, 1.2, 0.1], h: 1.60, yaw: 0.08, pitch: 0.14 }]);
   const got = [0.75, 1.1, 1.45, 1.8].map((d) => clamp01((u - d) / 0.32)), a = got.findIndex((g) => g < 1), done = a < 0, h: V3 = done ? [0.34, 1.45, 0.25] : [THINGS[a].x, 1.0, 0.45];
-  const pose: ToyPose = { arms: [done ? { to: [-0.34, 1.45, 0.25], pole: [-1, -0.4, 0] } : { to: a < 2 ? h : [-0.3, 0.97, 0.36], pole: [-1, -0.4, -0.2] }, done ? { to: h, pole: [1, -0.4, 0] } : { to: a >= 2 ? h : [0.3, 0.97, 0.36], pole: [1, -0.4, -0.2] }], head: { pitch: done ? 0 : 0.14, yaw: done ? 0 : 0.25 * (a - 1.5) }, face: { smile: 1, open: done ? 0.4 : 0 } };
+  const pose: ToyPose = { arms: [done ? { to: [-0.34, 1.45, 0.25], pole: [-1, -0.4, 0] } : { to: a < 2 ? h : [-0.3, 0.97, 0.36], pole: [-1, -0.4, -0.2] }, done ? { to: h, pole: [1, -0.4, 0] } : { to: a >= 2 ? h : [0.3, 0.97, 0.36], pole: [1, -0.4, -0.2] }], head: { pitch: done ? 0 : 0.14, yaw: done ? 0 : 0.25 * (a - 1.5) }, face: { smile: 1, open: 0 } };
   return <><Room t={t} view={cam} k={lerp(0.2, 0.62, ss(0.25, 0.7, u))} got={got} pose={pose} eyes={{ pitch: done ? 0 : -0.25 }} patch={ss(0.2, 0.5, u)} /><Tag x={610} y={400} on={pop(t, T.quick - 0.1)} bg={READY} ink="#FFFFFF" size={56}>շատ ավելի արագ</Tag></>;
 };
 
