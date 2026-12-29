@@ -1,4 +1,5 @@
 # final of a studio Short: bash final_local.sh <short> <Id> <Name>   (full size, a 1:43 film took 14 min on the laptop on 24 Dec 2026; progress in logs/final_<short>.txt)
+[ "$AIK_OK" = 1 ] || { echo "STOP: films do not render on Aik's laptop (DECISIONS #96). Use Colab: python -u cloud/t4.py <short>:<Id>:<Name>, or Google Cloud: cloud/finals.py. Only when Aik has said yes to the laptop: AIK_OK=1 bash $0 ..."; exit 3; }
 set -eo pipefail
 s=$1; id=$2; n=$3; cd /c/Users/hayk_/OneDrive/Desktop/ughegh_amprop/03_shorts/render; log=../../logs/final_$s.txt; : > $log
 python -X utf8 -c "

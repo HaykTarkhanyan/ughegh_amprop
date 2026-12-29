@@ -1,6 +1,7 @@
 # ONLY WITH AIK'S OK (DECISIONS #96): drafts go to Colab, python -u cloud/t4.py --scale 0.6 <short>:<Id>:<name>
 # a draft of a studio Short on this laptop's GPU, one job at a time (manim/lock.py): about 1.2 frames a second, 35 min for 80 s, 1-2 GB of RAM
 #   bash draft_local.sh <short> <Id> <out name>      (same place and size as draft.sh: out/drafts/<short>/nbox_<name>/<name>.mp4, 648 x 1152)
+[ "$AIK_OK" = 1 ] || { echo "STOP: films do not render on Aik's laptop (DECISIONS #96). Use Colab: python -u cloud/t4.py --scale 0.6 <short>:<Id>:<Name>, or Google Cloud: cloud/finals.py. Only when Aik has said yes to the laptop: AIK_OK=1 bash $0 ..."; exit 3; }
 s=$1; id=$2; name=$3
 python -X utf8 -c "
 import sys; sys.path.insert(0,'cloud'); import nbox

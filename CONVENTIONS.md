@@ -44,6 +44,12 @@ Recurring choices, written down once they have been made twice.
 - `visible on=<n->` hides emoji and mascots (since 2026-10-21) but not a plain `\includegraphics`; for photos and memes use `\onslide` outside TikZ.
 - Check a frame for cut-off content on its last overlay: `Overfull \vbox` in the log catches text, but not TikZ overlays drawn past the edge.
 
+## Where heavy work runs (DECISIONS #96)
+- Not on Aik's laptop (Aik, 2026-12-29: "Please always use other stuff when available, collab or the Google Cloud thingy. I don't want you to put stress on the PC").
+  Order: a free Colab T4 (`03_shorts/render/cloud/t4.py`, drafts with `--scale 0.6`), then Google Cloud (`cloud/finals.py`; Manim: the render box, `manim/remote/`), then ask Aik.
+- `draft_local.sh`, `draft_parts.sh` and `final_local.sh` stop unless `AIK_OK=1` is set, and that is set only after Aik's yes for that render.
+- Still fine here: previews of a few frames under a minute (`look_local.sh`), type checks, tests, the word aligner, joining and sound.
+
 ## Shorts covers (03_shorts, DECISIONS #85)
 - Every Short gets a cover before it is posted, and it goes up with the video on all four platforms: `covers/covers.json` + `python tools/make_covers.py <short>`; `publish.py` refuses a Short without one.
 - Two short title lines, the last on the highlighter; one strong picture; nothing that must be read outside y 288-1640; a background colour that differs from its neighbours in `render/out/covers/grid.jpg`.

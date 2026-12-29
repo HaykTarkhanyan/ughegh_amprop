@@ -7,6 +7,7 @@ Newest at the top.
 - **Date / status:** 2026-12-29, active; supersedes #84 and #79 for drafts and finals, and the last sentence of #92's decision ("A draft Aik is waiting for still comes from the laptop")
 - **Decision:** 3D drafts: `python -u cloud/t4.py --scale 0.6 <short>:<Id>:<Name>_v<N>_draft`; finals the same without `--scale`. No T4 to be had: the Google Cloud box (`cloud/finals.py`). Neither: ask Aik before rendering here. A short look at a few frames (`look_local.sh`, under a minute, one page) may stay on the laptop; while the box is up it goes there.
 - **Why:** Aik, when a snow_quiet draft was started on the laptop with about 25 minutes to go: "You could have used collab, right? Please always use other stuff when available, collab or the Google Cloud thingy. I don't want you to put stress on the PC."
+- **Kept by:** a guard in `draft_local.sh`, `draft_parts.sh` and `final_local.sh` (they stop without `AIK_OK=1`), a line in `CLAUDE.md` and a section in `CONVENTIONS.md`. Aik: "note it down in some files ... so this mistake never happens again".
 - **Alternatives rejected:** the laptop for drafts Aik waits for (#92: it was thought quicker; this one ran at under 2 frames a second); a box that is always up for looks (it costs credit and sits idle most of the time).
 - **What would change this:** Colab stops giving free T4s and the Google credit runs out (trial until 19 February 2027).
 

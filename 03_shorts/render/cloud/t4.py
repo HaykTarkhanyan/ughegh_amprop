@@ -5,7 +5,7 @@
     python -u cloud/t4.py --frames 90 <short>:<Id>:<Name>     a test of the way itself: the first 90 frames, no joining
 
 This PC must stay on: it fetches the pieces as they get done, makes the sound and joins. The Colab CLI lives in WSL (skill colab-gpu); it forgets a session after 60 min, so a film over about 8,000 frames is refused.
-Free Colab: a T4 is not guaranteed; if none is given, use the laptop (final_local.sh) or the box without a graphics chip (cloud/finals.py). Log: logs/t4.log.
+Free Colab: a T4 is not guaranteed; if none is given or Colab does not answer, try once more, then the box without a graphics chip (cloud/finals.py); the laptop only with Aik's OK (DECISIONS #96). Log: logs/t4.log.
 """
 import argparse
 import re

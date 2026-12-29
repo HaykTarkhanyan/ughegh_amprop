@@ -2,6 +2,7 @@
 #   bash draft_parts.sh <short> <Id> <out name>      (same place and size as draft_local.sh; ~3 min a piece, 12-18 min for 2 min of film; then finish as usual)
 # The scene is bundled once at the start: what somebody changes in the kit meanwhile cannot get into the second half. PAGES=1 keeps the processor cool (Aik, 2026-12-24: not at 100% for long). RANK=0..9 (default 5, like the looks: with many agents a later rank would never get its turn).
 set -eo pipefail
+[ "$AIK_OK" = 1 ] || { echo "STOP: films do not render on Aik's laptop (DECISIONS #96). Use Colab: python -u cloud/t4.py --scale 0.6 <short>:<Id>:<Name>, or Google Cloud: cloud/finals.py. Only when Aik has said yes to the laptop: AIK_OK=1 bash $0 ..."; exit 3; }
 [ $# -eq 3 ] || { echo "bash draft_parts.sh <short> <Id> <out name>"; exit 2; }
 s=$1; id=$2; name=$3; d=out/drafts/$s/nbox_$name; b=out/bundle/$name; log=../../logs/draftl_$s.txt; export RANK=${RANK:-5}
 mkdir -p $d out/bundle; : > $log; trap 'echo "rc $?" >> $log' EXIT
