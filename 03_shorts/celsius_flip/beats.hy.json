@@ -1,0 +1,50 @@
+[
+ {
+  "key": "hook",
+  "text": "Ցելսիուսի ջերմաչափով ջուրը եռում էր 0 աստիճանում, իսկ սառչում՝ 100-ում։ Սխալ չլսեցիր։",
+  "screen": "0՝ եռում է,|100՝ սառչում",
+  "visual": "Frame 0: the thermometer of 1742 on a board, 0 near the top beside a steaming teapot, 100 lower down beside a kettle of snow."
+ },
+ {
+  "key": "scale",
+  "text": "1742 թվականին Անդերս Ցելսիուսը եռալու ու սառչելու կետերի արանքը բաժանեց 100 մասի։ Բայց հաշվեց վերևից ներքև։ Ինչքան ցուրտ, այնքան մեծ թիվ։",
+  "screen_small": "Celsius, 1742",
+  "visual": "The glass tube; marks appear from top to bottom: 0, 25, 50, 75, 100, then on to 125 and 150 above the long bulb; the silver mercury sinks as it gets colder."
+ },
+ {
+  "key": "why",
+  "text": "Ինչո՞ւ, ինքը չի գրել։ Հավանաբար հետևել է իր գործածած ջերմաչափին, որն էլ էր ներքև հաշվում։ Այն ժամանակ դա տարօրինակ չէր։",
+  "screen_small": "Beckman, Uppsala University",
+  "visual": "Two thermometers side by side: Delisle with 0 on top and 150 at freezing, Celsius with 0 and 100."
+ },
+ {
+  "key": "test",
+  "text": "Իսկ գործը շատ լուրջ էր արել։ Երկու ձմեռ հալվող ձյան մեջ ստուգել էր սառչելու կետը, իսկ ջուրը եռացնում էր թեյնիկի մեջ ու հետևում օդի ճնշմանը։",
+  "screen_small": "Celsius, 1742",
+  "visual": "A room in Uppsala, winter: Celsius with a wig, a teapot on glowing coals, a helper with bellows, a kettle of snow, a barometer on the wall."
+ },
+ {
+  "key": "pressure",
+  "text": "Որովհետև որքան ցածր է օդի ճնշումը, այնքան ցածր աստիճանում է ջուրը եռում։ Այսօրվա սանդղակով՝ Երևանում մոտ 97 աստիճանում, Արագածի գագաթին՝ մոտ 86։",
+  "screen_small": "մեր հաշվարկը, միջին ճնշման համար",
+  "visual": "Three pots at three heights to scale: sea 100, Yerevan 97, the top of Aragats 86."
+ },
+ {
+  "key": "flip",
+  "text": "Ցելսիուսը մահացավ 1744-ին՝ 42 տարեկան։ Մի քանի տարի անց Ուփսալայում թվերն արդեն շրջված էին։ Ով առաջինը շրջեց, հայտնի չէ։",
+  "screen_small": "Beckman, Uppsala University",
+  "visual": "The glass and the mercury stay still, only the numbers change places: 0 goes down, 100 goes up; three empty name plates with question marks."
+ },
+ {
+  "key": "lyon",
+  "text": "Իսկ Լիոնում մի ուրիշ գիտնական՝ Քրիստենը, արդեն 1743-ին առաջարկել էր այսօրվա պես սանդղակ։ Ցելսիուսի անունն էլ աստիճանին պաշտոնապես տվեցին միայն 1948-ին։",
+  "screen_small": "Bolton, 1900 · BIPM",
+  "visual": "A map line from Uppsala to Lyon with a thermometer at each end; then a sheet with the letter C and the year 1948."
+ },
+ {
+  "key": "closing",
+  "text": "Շրջված էին միայն թվերը, սնդիկը նույն կերպ էր բարձրանում։ Հիմա դրսում քանի՞ աստիճան է Ցելսիուսի հին սանդղակով։ 100-ից հանիր։",
+  "screen": "100-ից հանիր|այսօրվա աստիճանը",
+  "visual": "A window with snow; the old thermometer outside; minus 5 becomes 105. Back to frame 0."
+ }
+]

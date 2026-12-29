@@ -1,0 +1,50 @@
+[
+ {
+  "key": "hook",
+  "text": "Այս տոպրակը սառն է ու հեղուկ։ Չխկացնում ես մետաղե սկավառակը, ու տոպրակը պնդանում է ու տաքանում։ Որտեղի՞ց է տաքությունը։",
+  "screen": "Պնդանում է|ու տաքանում",
+  "visual": "Frame 0: a clear pad with liquid in two mittens, a metal disc inside near the corner; one white spot has just appeared at the disc."
+ },
+ {
+  "key": "inside",
+  "text": "Մեջը քացախաթթվի աղ է՝ ջրի հետ։ Դրա բյուրեղը հալվում է մոտ 58 աստիճանում։ Սենյակում պետք է պինդ լիներ, բայց հեղուկ է մնացել։",
+  "screen_small": "նատրիումի ացետատ · Kong et al., 2016",
+  "visual": "The pad beside a thermometer with a mark at 58 and the liquid at 20, far below the mark."
+ },
+ {
+  "key": "wait",
+  "text": "Պնդանալու համար նրան առաջին բյուրեղիկն է պետք, որից մյուսները կաճեն։ Հեղուկի մեջ չկա այդ մեկը, ու նա սպասում է։ Մի նմուշ այդպես երկու տարուց ավելի էր մնացել։",
+  "screen_small": "Kong et al., 2016",
+  "visual": "Particles jostle without order; an empty place in the middle where the first brick of a lattice should lie; a calendar turns two years."
+ },
+ {
+  "key": "click",
+  "text": "Փորձերի համաձայն՝ մանր բյուրեղիկներ թաքնված են հենց սկավառակի մեջ։ Չխկացնելիս դրանք դուրս են գալիս, ու բյուրեղները վայրկյանների ընթացքում տարածվում են ամբողջ տոպրակով։",
+  "screen_small": "Rogerson & Cardoso, 2003 · Sandnes, 2008",
+  "visual": "The disc bends; strongly enlarged: a slit with two metal edges, tiny crystals come out; white needles run from the disc through the pad."
+ },
+ {
+  "key": "heat",
+  "text": "Իսկ տաքությունը որտեղի՞ց է։ Հալվելիս աղը ջերմություն էր վերցրել։ Հիմա պնդանում է ու հետ է տալիս այն։ Տոպրակի ներսը հասնում է 50 աստիճանից մի քիչ ավելի, հետո կամաց սառչում է։",
+  "screen_small": "ԱՄՆ արտոնագիր 4,077,390",
+  "visual": "Particles snap into the lattice, each gives off an orange spark of heat; the thermometer climbs from 20 to a little over 50, stays a while and starts to sink."
+ },
+ {
+  "key": "again",
+  "text": "Նորից լիցքավորելու համար տոպրակը եռման ջրի մեջ ես դնում, մինչև լրիվ թափանցիկ դառնա։ Եռման ջրի ջերմության մի մասն ես պահում գրպանումդ։",
+  "screen_small": "միայն հեղուկով ու սկավառակով տոպրակը",
+  "visual": "A pan of boiling water with a cloth on the bottom, the white pad clears up to the corners; it cools on the table and stays liquid."
+ },
+ {
+  "key": "orchard",
+  "text": "Այս հնարքն այգեպաններն էլ գիտեն։ Ցրտահարության գիշերը ծաղկած ծառերին ջուր են ցողում։ Ջուրը սառույց դառնալիս ջերմություն է տալիս, ու եթե ջուրը բավարար է ու չի ընդհատվում, ծաղիկը սովորաբար փրկվում է։",
+  "screen_small": "FAO, 2005 · մինչև մոտ -7°",
+  "visual": "Night in an orchard, sprinklers running, blossoms in clear ice with drops falling from icicles."
+ },
+ {
+  "key": "closing",
+  "text": "Սառույց դառնալը միայն ցուրտ չի նշանակում։ Հեղուկը բյուրեղանալիս ջերմություն է տալիս։",
+  "screen": "Բյուրեղանալիս|ջերմություն է տալիս",
+  "visual": "The mittens round the white warm pad, breath in the cold air. Back to frame 0."
+ }
+]

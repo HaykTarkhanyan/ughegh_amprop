@@ -1,0 +1,50 @@
+[
+ {
+  "key": "hook",
+  "text": "Մի կողմ նայիր, հետո միանգամից՝ ժամացույցին։ Երբեմն առաջին վայրկյանը մի տեսակ երկար է։ Ժամացույցը կանգնե՞լ էր։",
+  "screen": "Ժամացույցը|կանգնե՞լ էր",
+  "visual": "Frame 0: a big wall clock with a red second hand and big puzzled eyes; the boy looks aside at a window."
+ },
+ {
+  "key": "try",
+  "text": "Փորձիր։ Պետք է ժամացույց, որի սլաքը վայրկյանը մեկ թռչում է, ոչ թե սահում։ Մեկ անգամով կարող է չստացվել, մի 10 անգամ արա։",
+  "visual": "Two clocks: one hand jumps from mark to mark and gets a tick, one glides and gets a cross.",
+  "pause_after": 1.0
+ },
+ {
+  "key": "why",
+  "text": "Ինչո՞ւ ոչ միշտ։ Երևի ավելի հեշտ է նկատել, երբ հայացքդ հասնում է սլաքի թռիչքից անմիջապես հետո։",
+  "screen_small": "մեր բացատրությունը",
+  "visual": "A time line with ticks; the eye lands at random places, only the landing right after a tick glows."
+ },
+ {
+  "key": "measure",
+  "text": "Լոնդոնում սա չափել են։ Մարդիկ հայացքը թռցնում էին էկրանի մի թվի վրա։ Մեծ թռիչքից հետո նրանց թվում էր, թե թվին լրիվ վայրկյան են նայել, բայց նայել էին մոտ 0,8-ը։",
+  "screen_small": "Yarrow et al., 2001 · 30 մարդ, 0,81 վրկ",
+  "visual": "A person with the chin on a rest before a screen with a cross on the left and a digit on the right; two bars, one second felt, 0.81 real, both end at the same tick."
+ },
+ {
+  "key": "blur",
+  "text": "Երբ աչքերդ թռչում են, պատկերն աչքիդ մեջ մի ակնթարթ լղոզվում է, ու շատ ավելի վատ ես տեսնում։ Բայց այդ բացը սովորաբար չես նկատում։",
+  "screen_small": "Diamond et al., 2000 · Yarrow et al., 2001",
+  "visual": "The image on the retina (labelled so): the room smears sideways for a moment, pale and blurred, never black, then the clock stands sharp."
+ },
+ {
+  "key": "theory",
+  "text": "Չափողների կարծիքով՝ ուղեղն այդ բացը լցնում է նրանով, ինչ տեսնում ես թռիչքից հետո։ Կարծես սլաքն այդտեղ էր դեռ ավելի վաղ։",
+  "screen_small": "Yarrow et al., 2001",
+  "visual": "A film strip: old view, blurred frames, clock; the clock frame is copied to the front over the blurred ones."
+ },
+ {
+  "key": "dispute",
+  "text": "Ուրիշները չեն համաձայնում. գուցե ուշադրությունն է, գուցե մենք ուղղակի սխալ ենք հիշում։ Պատրանքը կա, իսկ պատճառի մասին դեռ վիճում են։",
+  "screen_small": "Hunt et al., 2008",
+  "visual": "Three scientists round a clock, each with a different sign over the head."
+ },
+ {
+  "key": "closing",
+  "text": "Ժամացույցը կանգնած չէր։ Այդ վայրկյանը միայն քեզ երկար թվաց։",
+  "screen": "Միայն քեզ|երկար թվաց",
+  "visual": "The clock shrugs and ticks on; the boy looks aside and back. Back to frame 0."
+ }
+]

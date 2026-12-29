@@ -2,6 +2,22 @@
 
 Newest at the top.
 
+## 99. A large batch nobody waits for renders overnight on the Google Cloud box
+
+- **Date / status:** 2026-12-30, active; adds to #96, which stays as it is for single films
+- **Decision:** Many drafts or finals at once go to the box in one go: `nbox.py up --machine c2d-highcpu-16 --jobs 4 --hours 12 --idle 60`, then for each film `finals.py --send --scale 0.6` and right behind it `finals.py --join`; `--fetch` in the morning. The disk limit of the render lock is 7 GB now instead of 10.
+- **Why:** Aik, about fifteen drafts: "For rendering, I guess you can just put them on Google Cloud. I'm not in a rush, so they can just work, and then we download them in the morning, basically." And: "make it 7 gb (instead of 10)". Colab's script needs this PC awake for the whole time; that same evening the lid was closed for two hours and everything that ran from here stood still, while the box goes on by itself.
+- **Alternatives rejected:** Colab one film after the other (about 11 minutes each, 3 hours with the PC on).
+- **What would change this:** the trial credit ends (19 February 2027), or Colab gets a way that works without this PC.
+
+## 98. The script of a new Short is checked twice, by two checkers that do not know of each other, before the scene is finished
+
+- **Date / status:** 2026-12-29, active
+- **Decision:** After the research from original sources (`FACTS.md`) and the script: one checker opens the sources again and compares every sentence and every picture description; Codex (`gpt-6.1-sol`, high, web search) sees only the script. Claude judges both reports, changes the script and the picture, and writes into `FACTS.md` what was taken and what not.
+- **Why:** Aik, about fifteen new Shorts: "important is to get the facts right". The two reports overlapped in about a third of the points, and each found serious mistakes the other missed (`_learnings/2026-12-29-2230_scripts_need_a_source_check_and_a_blind_check.md`).
+- **Alternatives rejected:** Codex alone (the way of the eleven Shorts of 29 December: it missed that a safety standard had been replaced, and took a real source of 1920 for a wrong one); the researcher checking their own sheet.
+- **What would change this:** several Shorts in a row in which the second check finds nothing.
+
 ## 97. LinkedIn pauses
 
 - **Date / status:** 2026-12-29, active; pauses #88

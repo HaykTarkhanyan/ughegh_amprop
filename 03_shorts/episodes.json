@@ -30,6 +30,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "ararat_view",
+  "title": "How far can you see from the top of Ararat? (ararat_view)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 72,
+  "script_sha": "d2bef714a517",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "areni_shoe",
   "title": "Areni-1's oldest known surviving leather shoe",
   "strand": "why is it so",
@@ -180,6 +195,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "brown_light",
+  "title": "There is no brown lamp (brown_light)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 60,
+  "script_sha": "5476dd0639de",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "bulls_cows",
   "title": "Bulls and Cows («Կովիկներ ու ցուլիկներ»)",
   "strand": "why is it so",
@@ -195,6 +225,21 @@
   "status": "approved"
  },
  {
+  "folder": "celsius_flip",
+  "title": "The inventor of Celsius had it upside down (celsius_flip)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 77,
+  "script_sha": "b0ce9fe515eb",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "closest_planet",
   "title": "The closest planet is not Venus (closest_planet)",
   "strand": "why is it so",
@@ -206,6 +251,51 @@
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "coffee_seat",
+  "title": "Coffee does not remove tiredness, it takes its seat (coffee_seat)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 74,
+  "script_sha": "6f65acde7498",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "coldest_day",
+  "title": "The shortest day is not the coldest (coldest_day)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 77,
+  "script_sha": "31c8c6f1da59",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "collatz",
+  "title": "The easiest question nobody can answer (collatz)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 68,
+  "script_sha": "cbaf313d29a8",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
   },
   "status": "script waiting for review"
  },
@@ -390,6 +480,36 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "first_person_photo",
+  "title": "The first person in a photograph (first_person_photo)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 68,
+  "script_sha": "ac049a380e48",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "first_second",
+  "title": "Look at a clock: the first second is longer (first_second)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 67,
+  "script_sha": "cdea6dc70469",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "friendship",
   "title": "The friendship paradox (your friends have more friends than you, on average)",
   "strand": "thinking error",
@@ -412,6 +532,21 @@
   "beats": 10,
   "planned_s": 123,
   "script_sha": "250c740eb455",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "gas_smell",
+  "title": "The gas you smell is not the smell of gas (gas_smell)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 72,
+  "script_sha": "f0e6a04b435c",
   "approved_sha": null,
   "narration": {
    "narrator": null,
@@ -465,6 +600,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "hand_warmer",
+  "title": "The hand warmer that heats up by freezing (hand_warmer)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 82,
+  "script_sha": "f85afb3437c0",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "hangover",
   "title": "Do hangover cures work? (water, beer, khash)",
   "strand": "why is it so",
@@ -487,6 +637,21 @@
   "beats": 12,
   "planned_s": 153,
   "script_sha": "375460b13d99",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "headphone_knots",
+  "title": "Why headphones tie themselves in knots (headphone_knots)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 68,
+  "script_sha": "55f71a690a40",
   "approved_sha": null,
   "narration": {
    "narrator": null,
@@ -855,6 +1020,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "more_pain",
+  "title": "Why people chose more pain (more_pain)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 68,
+  "script_sha": "d2f5c83b3e05",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "motion_sickness",
   "title": "Carsick because the brain thinks it was poisoned",
   "strand": "why is it so",
@@ -1065,6 +1245,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "road_sign",
+  "title": "Why a road sign shines straight back at you (road_sign)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 79,
+  "script_sha": "1141b47b0776",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "rolling_coin",
   "title": "A coin rolls around an identical coin (rolling_coin)",
   "strand": "why is it so",
@@ -1091,6 +1286,21 @@
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "sewing_machine",
+  "title": "How a sewing machine catches a thread it cannot reach (sewing_machine)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 62,
+  "script_sha": "d274e9c1c9fa",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
   },
   "status": "script waiting for review"
  },
@@ -1271,6 +1481,21 @@
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "tattoo_ink",
+  "title": "Why a tattoo stays although the skin renews itself (tattoo_ink)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 67,
+  "script_sha": "e62b4665f7ad",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
   },
   "status": "script waiting for review"
  },

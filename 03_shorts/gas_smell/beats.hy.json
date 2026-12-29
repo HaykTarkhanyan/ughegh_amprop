@@ -1,0 +1,51 @@
+[
+ {
+  "key": "hook",
+  "text": "Գազի հոտը գազի հոտ չէ։ Բնական գազը գրեթե հոտ չունի։ Այդ հոտը դիտմամբ են ավելացնում։",
+  "screen": "Գազը գրեթե հոտ չունի։|Ո՞վ է ավելացնում",
+  "visual": "Frame 0: a kitchen stove, nothing burns; the boy holds his nose; a green ribbon of smell hangs in the air (a drawing: gas and scent have no colour)."
+ },
+ {
+  "key": "school",
+  "text": "1937 թվական, Տեխաս։ Դպրոցի հատակի տակ գազ էր հավաքվել, ու ոչ ոք հոտ չառավ։ Սարքի կայծից պայթյուն եղավ։ Զոհվեց մոտ 300 մարդ, մեծ մասը՝ երեխաներ։",
+  "screen_small": "ԱՄՆ Սենատ, 1937 · զոհերը՝ Texas State Library",
+  "visual": "A long low school with wings at both ends and in the middle, empty, afternoon light; under the floor a pale shimmer (marked as a drawing); the light goes out, a candle stays. No explosion, no people."
+ },
+ {
+  "key": "law",
+  "text": "Նույն տարում Տեխասում պարտադրեցին, որ գազը հոտ ունենա։ Հետո շատ ուրիշ նահանգներ էլ հետևեցին։",
+  "screen_small": "Railroad Commission of Texas",
+  "visual": "A stamp falls on a paper; a drop of green liquid falls into a pipe."
+ },
+ {
+  "key": "known",
+  "text": "Իսկ միտքը նոր չէր։ Ամերիկյան հանքերի բյուրոն գազին հոտ տալը խորհուրդ էր տվել դեռ 1920-ին։ Գերմանական որոշ քաղաքներում դա արդեն օրենք էր՝ ուրիշ տեսակի գազի համար։",
+  "screen_small": "Bureau of Mines, Technical Paper 267, 1920",
+  "visual": "A thin grey booklet of 1920 on a shelf; the years run back from 1937 to 1920."
+ },
+ {
+  "key": "drop",
+  "text": "Հայաստանում գազին էթիլմերկապտան են խառնում՝ գազաբաշխիչ կայաններում։ 1 միլիոն մոլեկուլին մոտ 6-ը։ Բայց քիթը դա էլ է զգում։",
+  "screen_small": "ՀՀ տեխնիկական կանոնակարգ · 16 գ / 1000 մ³",
+  "visual": "The pipe at a distribution station, drops fall into the stream (green only in the drawing); a cloud of a great many grey molecules with six green ones; a big nose twitches."
+ },
+ {
+  "key": "scale",
+  "text": "Հոտը պետք է հստակ զգացվի ամենաուշն այն պահին, երբ օդի 1 տոկոսը գազ է։ Իսկ պայթել կարող է մոտ 4-5 տոկոսից սկսած։",
+  "screen_small": "49 CFR 192.625 · ГОСТ 5542-2022",
+  "visual": "A column of the air in a kitchen from 0 to 18 percent: green up to 1, red zone from 4.4 to 17; the level rises to 1 and a bell rings."
+ },
+ {
+  "key": "gyumri",
+  "text": "2022-ին Գյումրիում գազի հոտ տարածվեց։ Պատասխանատուների խոսքով՝ արտահոսք չկար, պարզապես հոտ տվող նյութն էր չափից շատ լցվել։",
+  "screen_small": "Արմենպրես, 21.01.2022",
+  "visual": "A winter evening over tuff houses of Gyumri, a few green ribbons over the roofs; at the station far too many drops fall into the pipe."
+ },
+ {
+  "key": "closing",
+  "text": "Այդ տհաճ հոտը քեզ զգուշացնում է։ Բացիր պատուհանները, փակիր փականները, կրակին ու անջատիչներին ձեռք մի՛ տուր։ Դուրս արի ու զանգիր 1-04։",
+  "screen": "Այդ հոտը քեզ|զգուշացնում է",
+  "screen_small": "ՀՀ ՆԳՆ փրկարար ծառայություն · Գազպրոմ Արմենիա",
+  "visual": "The boy opens the window, turns the yellow valve, a crossed-out match and switch; then outside in the street he calls 1-04. Back to frame 0."
+ }
+]

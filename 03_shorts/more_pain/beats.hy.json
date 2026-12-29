@@ -1,0 +1,50 @@
+[
+ {
+  "key": "hook",
+  "text": "Մարդկանց երկու ցավոտ փորձ տվեցին՝ կարճ ու երկար։ Հետո հարցրին՝ ո՞րն եք ուզում կրկնել։ Մեծ մասն ընտրեց երկարը։",
+  "screen": "Ո՞րն ես կրկնում,|կա՞րճը, թե՞ երկարը",
+  "visual": "Frame 0: a student at one tub of water, one hand in it, the other one red and dry; two signs, 60 seconds and 90 seconds."
+ },
+ {
+  "key": "short",
+  "text": "Ահա կարճ փորձը. մի ձեռքը 60 վայրկյան սառը ջրի մեջ է՝ 14 աստիճան։ Ցավում է։",
+  "screen_small": "Kahneman et al., 1993",
+  "visual": "One hand in a plastic tub without ice, a thermometer at 14, a bar that grows to 60 seconds; the row of red lamps of the pain meter climbs."
+ },
+ {
+  "key": "long",
+  "text": "Երկար փորձը մյուս ձեռքով է. նույն 60 վայրկյանը, նույն ջուրը, հետո էլի 30 վայրկյան։ Այդ ընթացքում ջուրը մի աստիճանով տաքանում է։ Էլի ցավում է, բայց շատերի համար՝ ավելի քիչ։",
+  "screen_small": "Kahneman et al., 1993",
+  "visual": "Later, the other hand in the same tub; the bar grows to 60, then on to 90 in a paler red while the thermometer creeps from 14 to 15; a few lamps go out, never all."
+ },
+ {
+  "key": "count",
+  "text": "Այսինքն՝ երկարի մեջ կարճն ամբողջությամբ կա, ու դեռ 30 վայրկյան էլ ավելի։ Բայց 32 ուսանողից 22-ն ընտրեց հենց երկարը։",
+  "screen_small": "Kahneman et al., 1993 · 22 / 32",
+  "visual": "The two bars lie under each other, the first 60 seconds identical; then 32 little students walk to two sides, 22 to the long bar and 10 to the short one."
+ },
+ {
+  "key": "memory",
+  "text": "Ցավ սիրելուց չէր։ Մարդկանց կեսից ավելին գիտեր, որ այդ մեկն ավելի երկար էր, բայց ընտրելիս դա քիչ կշռեց։ Շատ ավելի ծանր են կշռում ամենավատ պահն ու վերջը։",
+  "screen_small": "Kahneman et al., 1993",
+  "visual": "A film strip of the whole trial, all frames stay visible; the worst moment and the last one grow heavy and large."
+ },
+ {
+  "key": "patients",
+  "text": "Հետո դա ստուգեցին 682 հիվանդի վրա։ Կեսի համար տհաճ հետազոտությունը մի քիչ երկարացրին, բայց մեղմ վերջով։ Նրանք այն մոտ 10 տոկոսով պակաս տհաճ հիշեցին։",
+  "screen_small": "Redelmeier et al., 2003 · 4,9 և 4,4",
+  "visual": "Two curves of discomfort, one ends high, one gets a low tail; beside them two bars of memory, 4.9 and 4.4 out of 10."
+ },
+ {
+  "key": "limits",
+  "text": "Կանոնն ամեն տեղ չի գործում. օրինակ՝ մի հետազոտության մեջ փոքր նվերների դեպքում այն չգտան։",
+  "screen_small": "Mah & Bernstein, 2019",
+  "visual": "A plate of sweets, the same film strip above it: this time no frame stays brighter than the others."
+ },
+ {
+  "key": "closing",
+  "text": "Հետ նայելիս ցավը վայրկյաններով չենք չափում։ Վերջն ավելի ծանր է կշռում։",
+  "screen": "Ցավը վայրկյանով|չենք չափում",
+  "visual": "A pair of scales: 90 seconds on one side are light, the last moment on the other side is heavy. Back to frame 0."
+ }
+]

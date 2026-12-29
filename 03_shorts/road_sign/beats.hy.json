@@ -1,0 +1,48 @@
+[
+ {
+  "key": "hook",
+  "text": "Գիշերը ճանապարհային նշանը կարծես ինքն է վառվում։ Բայց լամպ չունի։ Որտեղի՞ց է լույսը։",
+  "screen": "Նշանը լամպ չունի։|Որտեղի՞ց է լույսը",
+  "visual": "Frame 0: a night road, a car's headlights, a stop sign that blazes; around it everything is dark."
+ },
+ {
+  "key": "wall",
+  "text": "Սպիտակ պատը լույսդ ցրում է բոլոր կողմերը, ու քեզ շատ քիչն է հասնում։ Իսկ նշանը լույսը հետ է ուղարկում գրեթե հենց այնտեղ, որտեղից եկել է։",
+  "visual": "Two boards: rays hit white paint and fan out in all directions; rays hit the sign and come back in a narrow bundle to the lamp."
+ },
+ {
+  "key": "ball",
+  "text": "Երկու հնարք կա։ Առաջինը մանրիկ ապակե գնդիկներն են՝ մազի հաստության։ Գնդիկը լույսը թեքում է դեպի իր հետևի հայելին, ու լույսը դուրս է գալիս նույն կողմը։",
+  "screen_small": "3M-ի արտոնագիր, 1985 · 0,05-0,1 մմ",
+  "visual": "One glass ball strongly enlarged: a ray enters above the middle, bends, meets the thin mirror at the back, returns below the middle, parallel to where it came from."
+ },
+ {
+  "key": "corner",
+  "text": "Երկրորդը պլաստիկե փոքրիկ անկյուններն են, ինչպես սենյակի անկյունը։ Լույսը պլաստիկի ներսում հերթով դիպչում է երեք պատին ու վերադառնում այն կողմը, որտեղից եկել էր։",
+  "visual": "The corner of three walls seen from inside the plastic: a ray touches each wall once and leaves parallel to itself."
+ },
+ {
+  "key": "driver",
+  "text": "Հետ եկող փունջը նեղ է՝ մի քանի աստիճան։ Վարորդի աչքերը լապտերներից քիչ վերև են, ու ընկնում են փնջի մեջ։ Իսկ նշանի կողքին կանգնածը սովորական տախտակ է տեսնում։",
+  "screen_small": "Sørensen, 2012",
+  "visual": "From the side: lamp, the driver's eyes a little above it, both inside the narrow cone; then from above: a person beside the sign stands outside the cone."
+ },
+ {
+  "key": "times",
+  "text": "Եվրոպական ստանդարտի նվազագույն պահանջով՝ այդպիսի նշանի սպիտակ մասը 150-ից 550 անգամ ավելի պայծառ է, քան կատարյալ սպիտակ ներկը։",
+  "screen_small": "EN 12899-1, սպիտակ, 0,33° · մեր հաշվարկը",
+  "visual": "Columns of light: perfect white paint 1, class one 157, class two 565, to scale."
+ },
+ {
+  "key": "moon",
+  "text": "Այդպիսի 100 անկյուն էլ, բայց ապակուց, դրված է Լուսնի վրա։ «Ապոլոն 11»-ն է թողել 1969-ին։ Երկրից լազեր են ուղարկում, ու լույսը հետ է գալիս։",
+  "screen_small": "ILRS · Biskupek et al., 2021",
+  "visual": "A square plate with ten by ten corners on the grey ground beside footprints, tilted to the Earth in the black sky."
+ },
+ {
+  "key": "closing",
+  "text": "Գիշերը մայթից փորձիր. հեռախոսի լույսը պահիր աչքիդ կողքին ու նայիր մոտ 10 մետր հեռու նշանին։ Հետո ձեռքդ տար մի կողմ։ Փայլը գրեթե կմարի։",
+  "screen": "Լույսը պահիր|աչքիդ կողքին",
+  "visual": "The boy with a phone beside his eye, the sign blazes; he stretches his arm out, the sign goes dull. Back to frame 0."
+ }
+]

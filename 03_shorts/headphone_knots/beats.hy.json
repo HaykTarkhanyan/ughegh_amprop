@@ -1,0 +1,50 @@
+[
+ {
+  "key": "hook",
+  "text": "Ականջակալներդ դնում ես գրպանդ ու հանում արդեն կապված։ Ո՞վ կապեց։",
+  "screen": "Ո՞վ է կապում|ականջակալներդ",
+  "visual": "Frame 0: the boy pulls a tangled pair of wired headphones out of his pocket and stares at the knot."
+ },
+ {
+  "key": "box",
+  "text": "Երկու հետազոտող բարակ պարան գցեցին թափանցիկ տուփի մեջ ու պտտեցին, սովորաբար՝ 10 վայրկյան։ Ընդհանուր՝ 3415 փորձ։",
+  "screen_small": "Raymer & Smith, 2007",
+  "visual": "A clear cube with loose loops of white string turns about a level axis, one turn a second; a counter of all trials runs to 3415."
+ },
+ {
+  "key": "curve",
+  "text": "Այս տուփում 46 սանտիմետրից կարճ պարանը ոչ մի անգամ չկապվեց։ Իսկ մեկուկես մետրից երկարը կապվեց մոտավորապես կես դեպքերում։ Ընդամենը 10 վայրկյանում։",
+  "screen_small": "Raymer & Smith, 2007",
+  "visual": "The curve of the paper to scale: flat at zero up to 46 cm, steep, then level at about a half; a short and a long string under it."
+ },
+ {
+  "key": "how",
+  "text": "Նրանց բացատրությամբ՝ տուփի մեջ պարանն օղակ-օղակ է պառկում։ Ցնցվելիս ազատ ծայրը մերթ մի օղակի տակով է անցնում, մերթ մյուսի վրայով։ Ու երբեմն հանգույց է ստացվում։",
+  "screen_small": "Raymer & Smith, 2007 · պարզ մոդել",
+  "visual": "Close up: strands side by side; the coloured end goes over one, under the next, over the first again; pulled tight it is a trefoil knot."
+ },
+ {
+  "key": "end",
+  "text": "Պարանն ինքն իր միջով անցնել չի կարող։ Դրա համար էլ այս հանգույցները ծայրից են սկսվում։",
+  "screen_small": "Raymer & Smith, 2007",
+  "visual": "Two strands press against each other and cannot pass; the end lights up."
+ },
+ {
+  "key": "change",
+  "text": "Բարակ ու փափուկ պարանն ավելի հաճախ էր կապվում, հաստ ու կոշտը՝ ավելի քիչ։ Երկար պտտելիս էլ հանգույցները շատանում էին։",
+  "screen_small": "Raymer & Smith, 2007 · 65%, 50%, 20%",
+  "visual": "Three boxes side by side, thin soft, ordinary and thick stiff string (1.7, 3.2 and 8 mm to scale), with bars 65, 50 and 20."
+ },
+ {
+  "key": "help",
+  "text": "Ականջակալներով այս փորձը չեն արել։ Բայց մեկ ուրիշը պարանի երկու ծայրն իրար միացրեց, ու այն ավելի քան երկու անգամ քիչ էր խճճվում։",
+  "screen_small": "Matthews, 2009 · մեկ փորձ, չգրախոսված",
+  "visual": "Two strings of 2 m, one open, one clipped into a loop; two bars from the study's fitted curves, about 79% and 35%."
+ },
+ {
+  "key": "closing",
+  "text": "Ուրեմն ոչ ոք չի կապում։ Երկար լար, ազատ ծայր, մի քիչ ցնցում, ու հանգույցը կարող է ինքն իրեն ստացվել։ Ծայրերն իրար ամրացրու։",
+  "screen": "Ոչ ոք չի կապում,|ծայրն է հյուսում",
+  "visual": "The boy clips plug and earpieces together and puts them into his pocket. Back to frame 0."
+ }
+]

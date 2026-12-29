@@ -1,0 +1,49 @@
+[
+ {
+  "key": "hook",
+  "text": "Տարվա ամենակարճ օրը դեկտեմբերի 21-ին կամ 22-ին է։ Բա ինչո՞ւ է Երևանում ամենացուրտը մի ամիս հետո։",
+  "screen": "Ամենակարճ օրն|ամենացո՞ւրտն է",
+  "visual": "Frame 0: the boy in a hat and scarf between two calendar pages, 21 December with a low sun and 21 January with frost."
+ },
+ {
+  "key": "numbers",
+  "text": "Միջինում ամենացուրտը հունվարի երկրորդ կեսին է։ Հունվարի 21-ին օրն արդեն կես ժամով երկար է, բայց դեկտեմբերի 21-ից մոտ 3 աստիճանով ցուրտ է։",
+  "screen_small": "Երևան, 1901-2000 · NOAA GHCN, մեր հաշվարկը",
+  "visual": "Two curves over the same axis from November to March: length of day, lowest on 21 December; temperature with a flat bottom in the second half of January."
+ },
+ {
+  "key": "bath",
+  "text": "Պատկերացրու լոգարան, որի խցանը հանված է։ Արևը ջերմություն է լցնում, իսկ գետինն ու օդն այն կորցնում են։ Ամենակարճ օրը ծորակից ամենաքիչն է գալիս։",
+  "visual": "A bathtub of orange heat: the tap is a small sun, the drain is open; the tap runs weakest."
+ },
+ {
+  "key": "still",
+  "text": "Հետո ծորակն ուժեղանում է, բայց դեռ ավելի քիչ է լցնում, քան դուրս է գնում։ Ու մակարդակն իջնում է մինչև այն օրը, երբ մտնողն ու ելնողը հավասարվում են։",
+  "screen_small": "NESDIS / NOAA",
+  "visual": "The tap grows a little, the level still sinks; a date runs from 21 December on; the level stops when the two streams are equal, around 21 January."
+ },
+ {
+  "key": "sea",
+  "text": "Ծովն ավելի դանդաղ է սառչում։ Տրապիզոնում հունվարն ու փետրվարը գրեթե հավասար ցուրտ են, իսկ Հյուսիսային ծովի Հելգոլանդ կղզում ամենացուրտ ամիսը փետրվարն է։",
+  "screen_small": "WMO, 1991-2020",
+  "visual": "Three groups of bars for December, January, February: Yerevan 0.2, -2.4, 0.5; Trabzon 9.5, 7.6, 7.7; Helgoland 5.3, 3.8, 3.3."
+ },
+ {
+  "key": "summer",
+  "text": "Ամռանն էլ է այդպես. Երևանում ամենաշոգը հուլիսի վերջին ու օգոստոսի սկզբին է, ոչ թե հունիսի 21-ին։ Օրվա մեջ էլ ամենատաքը կեսօրից հետո է, ոչ թե կեսօրին։",
+  "screen_small": "Երևան · մեր հաշվարկը",
+  "visual": "The boy with a slice of watermelon and a calendar page of July; then four columns, morning, noon, afternoon, evening: the sun highest at noon, the afternoon column the tallest."
+ },
+ {
+  "key": "single",
+  "text": "Ամեն ձմեռ նույնը չէ։ 102 ձմռան մեջ ամենացուրտ օրը 98 անգամ ամենակարճ օրից հետո էր, 3 անգամ՝ ավելի շուտ։ Մեկ ձմեռ էլ հավասար էր. դեկտեմբերի 21-ն ու հունվարի 4-ը նույնքան ցուրտ էին։",
+  "screen_small": "Երևան, 1885-2003, օրական միջին · մեր հաշվարկը",
+  "visual": "102 little snowflakes fall into three jars: 98 later, 3 earlier, 1 a tie."
+ },
+ {
+  "key": "closing",
+  "text": "Օրերն արդեն երկարում են։ Ցուրտն ուղղակի դեռ չգիտի։",
+  "screen": "Ցուրտը դեռ|չգիտի",
+  "visual": "The boy on a street at dusk; the sun a little higher, frost in the air. Back to frame 0."
+ }
+]
