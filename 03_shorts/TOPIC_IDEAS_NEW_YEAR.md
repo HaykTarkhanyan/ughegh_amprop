@@ -35,8 +35,8 @@ Read as subtitles, not watched. In my words:
 3. Broad is the point. What counts is the trend line, and slowing a bad trend is already progress.
 4. Life is a path that keeps branching. The theme makes you notice the forks. Standing in a queue in a year of
    reading, you open the book and not another app.
-5. The future is foggy, so you cannot plan the route. You can only steer from where you are, and steering can't fail.
-6. The theme may change its meaning. A year of health can start with weight and turn out to be about sleep.
+5. The future is foggy, so you cannot plan the route. You can only steer from where you are. A good theme cannot fail (his words, corrected 29 December).
+6. The theme may change its meaning. A year of health can start with weight and turn out to be about something more basic (he does not say what; sleep is our example).
 7. Choose words that ring for you. What they mean to others does not matter.
 8. Layers: theme, then systems, then targets, then what you do now. Targets are not banned, they sit lower.
 9. A year is long. Take a season: "Winter of Learning".

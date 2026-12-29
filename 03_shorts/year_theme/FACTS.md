@@ -1,24 +1,27 @@
 # A theme for the year instead of a resolution: fact sheet
 
-Checked on 2026-12-27. NY1 in `TOPIC_IDEAS_NEW_YEAR.md` has the longer notes.
+Checked on 2026-12-27, the source read again and this sheet corrected on 2026-12-29. NY1 in `TOPIC_IDEAS_NEW_YEAR.md` has the longer notes.
 
 ## Verdict on the premise
 
-**An idea, not a finding.** The yearly theme is CGP Grey's proposal. We found no study that tests themes, and the script says so. The thread that tears and the thread that does not are our picture for it.
+**An idea, not a finding.** The yearly theme is CGP Grey's proposal. We found no study that tests themes. The script does not say so (Aik cut that part on 28 December), so the sentence goes into the notes of the description. The script gives the idea to Grey by name. The thread that tears and the thread that does not are our picture for it.
 
 ## Sources
 
-- **GREY**: CGP Grey, "Your Theme", YouTube, 26 January 2020, https://www.youtube.com/watch?v=NVGuFdX5guE (subtitles read on 27 December, not watched). Told with our own picture and examples; credited on screen in the beat `theme`.
-- **OSC20**: Oscarsson M., Carlbring P., Andersson G., Rozental A., "A large-scale experiment on New Year's resolutions: Approach-oriented goals are more successful than avoidance-oriented goals", PLOS ONE, 2020,
-  https://doi.org/10.1371/journal.pone.0234097 (full text, PMC7725288, read again on 27 December).
+- **GREY**: CGP Grey, "Your Theme", YouTube, 26 January 2020, https://www.youtube.com/watch?v=NVGuFdX5guE (transcript of the captions read on 29 December at https://rosetta.to/u/cgpgrey/your-theme, not watched). Credited by voice and on screen in the part `theme`.
 
 ## Claims
 
 | # | Claim (as the script uses it) | Source and what it says | Confidence |
 |---|---|---|---|
-| 1 | A theme is a direction, not a target: "a year of reading", not a number of books | GREY | high (his idea) |
-| 2 | It helps at small choices, in a queue: the phone or the book | GREY uses the same example | high (his idea) |
-| 3 | We found no research on themes | our search for NY1; "չգտանք" (we did not find), not "there is none" | medium |
-| 4 | 59% of those with a "do more" resolution said they had kept it, 47% with an "I will stop" one | OSC20: "58.9% considered themselves successful, compared to 47.1%"; after one year, self-rated, volunteers, only those who still answered | high |
+| 1 | A theme is a direction, not a target: a year of reading, not a number of books | GREY | high (his idea) |
+| 2 | It nudges at small choices | GREY: a friendly bot that points out the branches. **The queue with the phone and the book is ours**, he does not use it (the sheet of 27 December said he did; that was wrong) | high (his idea), our example |
+| 3 | One day decides nothing, the direction over months does | GREY: the trend line matters, not the exact point | high (his idea) |
+| 4 | The future is fog, and there is no map | GREY | high (his picture) |
+| 5 | From books to audiobooks, still on theme | GREY: reading "just doesn't work for you and listening" is the way to go, "you're still on theme". The new job is ours | high (his example) |
+| 6 | A year of health starts with weight, then moves to sleep | GREY: starts with weight and may move to "a more foundational problem". **He does not name it; sleep is ours** | high (his idea), our example |
+| 7 | You owe nothing to the December you who wrote the list | GREY: the guilt of failing the goals "of a past you who doesn't exist anymore" | high (his idea) |
+| 8 | You can start with one season | GREY: "winter of learning" | high (his idea) |
+| 9 | By February the list is forgotten | An everyday joke, not a statistic. No number is given | ours |
 
-"365 chances to break" is a figure of speech (one a day). Left out: the numbers on gym visits in January, because the video needs one study only.
+Not in the script: the Swedish study on resolutions (Oscarsson and others, PLOS ONE 2020, https://doi.org/10.1371/journal.pone.0234097), cut with the part `proof` on 28 December.

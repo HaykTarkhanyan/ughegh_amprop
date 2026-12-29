@@ -1,0 +1,18 @@
+title = "Yearly theme Short, version 2: list hook, closer to CGP Grey, silent draft"
+date = "2026-12-29"
+time = "11:47"
+session_id = "cloud, no local id"
+areas = ["03_shorts/year_theme", "03_shorts/render"]
+done = [
+  "New Armenian script, 12 parts, on Aik's ask: opens on the list of New Year plans, then last year's same list; audiobooks, the fog, the year of health and the December self are new.",
+  "The transcript of Grey's video read again; PLAN.md has a table of what matches and FACTS.md corrects one claim (the queue with the phone is ours, not his).",
+  "Scenes redrawn in render/src/three/YearTheme.tsx, captions 60 px lower, silent draft v2 (2:11) with sound effects.",
+  "A separate agent read the script and the still pictures as a first viewer; what changed is in PLAN.md.",
+]
+pending = [
+  "Aik: read the script; the Armenian had no native read.",
+  "The usual voice on Aik's laptop: the audio of version 1 does not match any more.",
+]
+next = ["After the voice: build_timeline.py, a look at every cue, the cover, episodes.py."]
+files = ["03_shorts/year_theme/PLAN.md", "03_shorts/year_theme/FACTS.md", "03_shorts/render/src/three/YearTheme.tsx"]
+notes = "render/src/data/year_theme.json is a planned (silent) timeline again; the voiced one of version 1 is in git at 0417bab. capTop in StudioShort.tsx and StudioShortClear.tsx is the same change as in pull requests 23 and 24."
