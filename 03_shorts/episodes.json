@@ -1039,15 +1039,15 @@
   "title": "Why it is quieter after fresh snow",
   "strand": "why is it so",
   "layout": "portrait_v2",
-  "beats": 8,
-  "planned_s": 79,
-  "script_sha": "84b9a95083b9",
-  "approved_sha": null,
+  "beats": 9,
+  "planned_s": 81,
+  "script_sha": "27502d0dfd21",
+  "approved_sha": "27502d0dfd21",
   "narration": {
    "narrator": "gemini-tts",
-   "matches_script": false
+   "matches_script": true
   },
-  "status": "script waiting for review"
+  "status": "approved"
  },
  {
   "folder": "sound_direction",

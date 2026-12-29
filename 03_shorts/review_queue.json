@@ -498,8 +498,8 @@
               "detail": []
             },
             {
-              "id": "A63-84b9a9",
-              "title": "Approve: Why it is quieter after fresh snow (snow_quiet, 8 beats, ~1:19, script 84b9a9)",
+              "id": "A63-27502d",
+              "title": "Approve: Why it is quieter after fresh snow (snow_quiet, 9 beats, ~1:21, script 27502d)",
               "exclusive": "snow_quiet",
               "note": "No summary written; see snow_quiet/PLAN.md",
               "detail": []
@@ -1034,8 +1034,8 @@
               "detail": []
             },
             {
-              "id": "C63-84b9a9",
-              "title": "Needs changes: Why it is quieter after fresh snow (snow_quiet, 8 beats, ~1:19, script 84b9a9)",
+              "id": "C63-27502d",
+              "title": "Needs changes: Why it is quieter after fresh snow (snow_quiet, 9 beats, ~1:21, script 27502d)",
               "exclusive": "snow_quiet",
               "note": "Leave comments on snow_quiet/PLAN.html",
               "detail": []
