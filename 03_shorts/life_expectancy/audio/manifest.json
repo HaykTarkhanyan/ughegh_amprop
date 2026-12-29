@@ -1,0 +1,72 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "text": "Ասում են՝ առաջ մարդիկ միջինը 40 տարի էին ապրում։ Ուրեմն 40 տարեկանն արդեն ծե՞ր էր։",
+      "file": "hook.wav",
+      "seconds": 5.67,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "two": {
+      "text": "Պատկերացրու երկու մարդու։ Մեկը մահացել է 1 տարեկանում, մյուսը՝ 79։ Միջինը 40 է, բայց 40 տարեկանում ոչ ոք չի մահացել։",
+      "file": "two.wav",
+      "seconds": 9.06,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "data": {
+      "text": "Հիմա իսկական թվեր։ 1841 թվականի տվյալներով Անգլիայում ու Ուելսում նորածնի կյանքի սպասվող տևողությունը մոտ 42 տարի էր։",
+      "file": "data.wav",
+      "seconds": 9.28,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "kids": {
+      "text": "Բայց 100 երեխայից մոտ 25-ը չէր հասնում 5 տարեկանի։ Հենց նրանք են միջինն այդքան իջեցնում։",
+      "file": "kids.wav",
+      "seconds": 6.19,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "five": {
+      "text": "Իսկ ով արդեն 5 տարեկան էր, սպասվում էր, որ կապրի մինչև մոտ 55։ 45 տարեկանը՝ մինչև մոտ 69։ Այնպես որ 40 տարեկանը դեռ երկար ճանապարհ ուներ։",
+      "file": "five.wav",
+      "seconds": 10.63,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "khrimian": {
+      "text": "Խրիմյան Հայրիկը, օրինակ, ծնվել է 1820 թվականին ու ապրել 87 տարի։ Ծեր մարդիկ միշտ էլ եղել են։",
+      "file": "khrimian.wav",
+      "seconds": 7.07,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "today": {
+      "text": "Բայց միայն երեխաները չեն։ Այսօր նույն հաշվարկը 5 տարեկանի համար տալիս է մոտ 82։ Այսինքն՝ մեծերի կյանքն էլ է երկարել։",
+      "file": "today.wav",
+      "seconds": 7.83,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "closing": {
+      "text": "Միջինը մարդ չէ։ Երբ միջին թիվ ես լսում, հարցրու՝ ինչի՞ց է այն կազմված։",
+      "file": "closing.wav",
+      "seconds": 5.1,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    }
+  }
+}

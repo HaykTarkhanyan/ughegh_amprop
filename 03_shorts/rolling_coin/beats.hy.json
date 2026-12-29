@@ -1,0 +1,47 @@
+[
+ {
+  "key": "hook",
+  "text": "Երկու նույն մետաղադրամ։ Մեկը գլորում ես մյուսի շուրջը, մինչև հասնի իր տեղը։ Քանի՞ պտույտ կանի։",
+  "screen": "Քանի՞ պտույտ|կանի",
+  "visual": "Frame 0: two big coins on a table from above, touching; an arrow on the upper one. It starts to roll, a hand stops it.",
+  "pause_after": 1.6
+ },
+ {
+  "key": "guess",
+  "text": "Առաջին հայացքից՝ մեկ։ Չէ՞ որ շրջագծերը հավասար են։",
+  "visual": "The boy shows one finger with an open hand; the two edges light up, the same length."
+ },
+ {
+  "key": "look",
+  "text": "Հիմա նայիր սլաքին։ Կես ճանապարհին այն արդեն նորից վերև է նայում։ Սա մեկ պտույտ էր։ Իսկ երբ հասավ իր տեղը, դարձավ երկու։",
+  "visual": "The coin rolls slowly without slipping; a counter 0, 1/2, 1 at the bottom, 1 1/2, 2 at the top; ghosts of the arrow stay behind."
+ },
+ {
+  "key": "why",
+  "text": "Ինչո՞ւ։ Եթե շրջագիծը բացես ու ուղիղ գիծ դարձնես, մետաղադրամը մեկ պտույտ կանի։ Բայց երբ գիծը նորից փակում ես, ճանապարհն ինքն էլ է մեկ լրիվ պտույտ անում։ Մեկը գլորվելուց է, մեկը՝ շրջանցելուց։",
+  "visual": "The still coin's edge unrolls into a straight line, the coin rolls along it: 1. The line bends back into a circle with the coin on it and carries it round: + 1. On screen: 1 + 1 = 2."
+ },
+ {
+  "key": "exam",
+  "text": "1982 թվականին այսպիսի հարց կար ԱՄՆ-ի մի մեծ քննության մեջ, միայն մեծ շրջանի շառավիղը 3 անգամ մեծ էր։ Ճիշտ պատասխանը 4 էր, բայց տարբերակների մեջ 4 չկար։ Սխալվել էին հարցը կազմողները։",
+  "screen_small": "SAT, 1982 · Scientific American, 2023",
+  "visual": "An exam sheet: a small circle on a large one, five options without 4; 3 + 1 = 4 is written by hand; a red stamp on the makers' side."
+ },
+ {
+  "key": "students",
+  "text": "Երեք աշակերտ նկատեց դա, ու մոտ 300 000 աշխատանք նորից հաշվեցին։",
+  "screen_small": "Scientific American, 2023 · Wikipedia",
+  "visual": "Three pupils with one letter; a tower of papers goes back through the counting machine."
+ },
+ {
+  "key": "earth",
+  "text": "Երկրի հետ էլ է մի պտույտ թաքնվում։ Տարվա մեջ 365 օր ենք հաշվում, բայց աստղերի նկատմամբ Երկիրը մոտ 366 պտույտ է անում։ Մեկը կորում է, որովհետև Արեգակի շուրջն էլ ենք պտտվում։",
+  "visual": "The coin becomes the Earth, the still coin the Sun; a day counter 365, a turn counter 366; a pin on the Earth shows the difference."
+ },
+ {
+  "key": "closing",
+  "text": "Վերցրու երկու հատ 100 դրամանոց ու ինքդ ստուգիր։ Մեկ պտույտը թաքնված է ճանապարհի մեջ։",
+  "screen": "Մեկ պտույտը|թաքնված է ճանապարհում",
+  "visual": "Two coins on the kitchen table again, the boy rolls one with his hand; back to frame 0."
+ }
+]

@@ -1,0 +1,49 @@
+[
+ {
+  "key": "hook",
+  "text": "Ասում են՝ առաջ մարդիկ միջինը 40 տարի էին ապրում։ Ուրեմն 40 տարեկանն արդեն ծե՞ր էր։",
+  "screen": "Առաջ 40 տարեկանը|ծե՞ր էր",
+  "visual": "Frame 0: the boy looks into an old mirror frame and sees himself with a white beard; a cake with 40 candles."
+ },
+ {
+  "key": "two",
+  "text": "Պատկերացրու երկու մարդու։ Մեկը մահացել է 1 տարեկանում, մյուսը՝ 79։ Միջինը 40 է, բայց 40 տարեկանում ոչ ոք չի մահացել։",
+  "visual": "Two life lines as candles: a very short one, a long one; the calculation (1 + 79) : 2 = 40; a dotted line at 40 where nobody stands."
+ },
+ {
+  "key": "data",
+  "text": "Հիմա իսկական թվեր։ 1841 թվականի տվյալներով Անգլիայում ու Ուելսում նորածնի կյանքի սպասվող տևողությունը մոտ 42 տարի էր։",
+  "screen_small": "Անգլիա և Ուելս, 1841 · Our World in Data",
+  "visual": "A page of an old register; 100 candles in rows, a line at 42."
+ },
+ {
+  "key": "kids",
+  "text": "Բայց 100 երեխայից մոտ 25-ը չէր հասնում 5 տարեկանի։ Հենց նրանք են միջինն այդքան իջեցնում։",
+  "screen_small": "Our World in Data, 1841",
+  "visual": "25 of the 100 candles go out early, quietly, one after the other; the line at 42 is pulled down by thin threads."
+ },
+ {
+  "key": "five",
+  "text": "Իսկ ով արդեն 5 տարեկան էր, սպասվում էր, որ կապրի մինչև մոտ 55։ 45 տարեկանը՝ մինչև մոտ 69։ Այնպես որ 40 տարեկանը դեռ երկար ճանապարհ ուներ։",
+  "screen_small": "Our World in Data",
+  "visual": "The other 75 stay; their own line rises to 55; the calculation appears; then the line of those who are 45 already, at 69."
+ },
+ {
+  "key": "khrimian",
+  "text": "Խրիմյան Հայրիկը, օրինակ, ծնվել է 1820 թվականին ու ապրել 87 տարի։ Ծեր մարդիկ միշտ էլ եղել են։",
+  "screen_small": "1820-1907 · նկարազարդում",
+  "visual": "An old man with a long white beard and a staff, a warm village evening."
+ },
+ {
+  "key": "today",
+  "text": "Բայց միայն երեխաները չեն։ Այսօր նույն հաշվարկը 5 տարեկանի համար տալիս է մոտ 82։ Այսինքն՝ մեծերի կյանքն էլ է երկարել։",
+  "screen_small": "Մեծ Բրիտանիա, 2023 · Our World in Data",
+  "visual": "Two lines side by side: 55 and 82, to scale."
+ },
+ {
+  "key": "closing",
+  "text": "Միջինը մարդ չէ։ Երբ միջին թիվ ես լսում, հարցրու՝ ինչի՞ց է այն կազմված։",
+  "screen": "Միջինը|մարդ չէ",
+  "visual": "A figure made of numbers falls apart into 100 different people. Back to frame 0."
+ }
+]

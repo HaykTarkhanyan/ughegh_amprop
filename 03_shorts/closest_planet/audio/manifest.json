@@ -1,0 +1,72 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "text": "Ո՞ր մոլորակն է մեզ ամենամոտը։ Եթե ասացիր Վեներան, դպրոցում լավ ես սովորել։ Բայց եթե միջինը հաշվես, սխալ է։",
+      "file": "hook.wav",
+      "seconds": 7.86,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "venus": {
+      "text": "Վեներան իսկապես ամենաշատն է մոտենում մեզ՝ մինչև մոտ 40 միլիոն կիլոմետր։ Ուրիշ ոչ մի մոլորակ այդքան մոտ չի գալիս։",
+      "file": "venus.wav",
+      "seconds": 8.03,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "far": {
+      "text": "Բայց մոլորակները տեղում չեն կանգնում։ Մոտ 10 ամիս հետո Վեներան Արեգակի մյուս կողմում է՝ մեզնից մոտ 260 միլիոն կիլոմետր հեռու։",
+      "file": "far.wav",
+      "seconds": 9.23,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "mercury": {
+      "text": "Իսկ Մերկուրին Արեգակից հեռու չի գնում։ Դրա համար էլ մեզնից էլ շատ չի հեռանում։",
+      "file": "mercury.wav",
+      "seconds": 4.76,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "sim": {
+      "text": "Համակարգչով 200 տարի պտտեցինք մոլորակներն ու հաշվեցինք միջին հեռավորությունը։ Մերկուրի՝ 155 միլիոն կիլոմետր, Վեներա՝ 170, Մարս՝ 253։",
+      "file": "sim.wav",
+      "seconds": 12.71,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "often": {
+      "text": "Ու ամենից հաճախ մեզ ամենամոտը հենց Մերկուրին է՝ ժամանակի մոտ 46 տոկոսը։ Վեներան՝ 37, Մարսը՝ 17։",
+      "file": "often.wav",
+      "seconds": 8.74,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "all": {
+      "text": "Ավելին՝ Մերկուրին միջինում ամենամոտն է մնացած բոլոր մոլորակներին, նույնիսկ հեռավոր Նեպտունին։",
+      "file": "all.wav",
+      "seconds": 6.78,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "closing": {
+      "text": "Երբեմն շատ մոտենալը դեռ մոտ լինել չէ։ Միջինում մոտը նա է, ով հեռու չի գնում։",
+      "file": "closing.wav",
+      "seconds": 5.54,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    }
+  }
+}

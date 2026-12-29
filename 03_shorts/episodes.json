@@ -45,6 +45,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "armenia_internet",
+  "title": "Who switched off Armenia's internet? (armenia_internet)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 72,
+  "script_sha": "373a5a8a460d",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "bayes_test",
   "title": "\"The test is 99% accurate\" (Bayes)",
   "strand": "thinking error",
@@ -163,6 +178,21 @@
    "matches_script": true
   },
   "status": "approved"
+ },
+ {
+  "folder": "closest_planet",
+  "title": "The closest planet is not Venus (closest_planet)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 62,
+  "script_sha": "328569b82c8f",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
  },
  {
   "folder": "crypto_long",
@@ -532,6 +562,21 @@
   "beats": 8,
   "planned_s": 105,
   "script_sha": "2d781eeb047e",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "life_expectancy",
+  "title": "An average of 40 years does not mean that people died at 40 (life_expectancy)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 64,
+  "script_sha": "62bb0039339a",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
@@ -945,6 +990,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "rice_cooker",
+  "title": "How does a rice cooker know that the rice is done? (rice_cooker)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 74,
+  "script_sha": "76940c9c9135",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "rival_shops",
   "title": "Why do rivals open side by side? (rival_shops)",
   "strand": "why is it so",
@@ -956,6 +1016,21 @@
   "narration": {
    "narrator": null,
    "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "rolling_coin",
+  "title": "A coin rolls around an identical coin (rolling_coin)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 72,
+  "script_sha": "b46490183ec9",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
   },
   "status": "script waiting for review"
  },

@@ -1,0 +1,20 @@
+{
+ "Mercury": {
+  "mean_mln_km": 155.2,
+  "min_mln_km": 91.7,
+  "max_mln_km": 207.5,
+  "nearest_percent": 46.3
+ },
+ "Venus": {
+  "mean_mln_km": 169.8,
+  "min_mln_km": 41.4,
+  "max_mln_km": 257.8,
+  "nearest_percent": 36.6
+ },
+ "Mars": {
+  "mean_mln_km": 253.5,
+  "min_mln_km": 78.4,
+  "max_mln_km": 377.6,
+  "nearest_percent": 17.1
+ }
+}

@@ -41,14 +41,16 @@
     "mem_fair_share": "Երբ բոլորի բաժինը 100 տոկոսից շատ է",
     "pigeon_superstition": "Ինչպես է ծնվում սնահավատությունը",
     "diminishing_returns": "Նույն +20 կմ/ժ-ը, ավելի քիչ օգուտ",
-    "year_theme": "Տարվան անուն տուր"}},
+    "year_theme": "Տարվան անուն տուր",
+    "life_expectancy": "Առաջ 40 տարեկանը ծե՞ր էր"}},
   {"id": "numbers", "name": "Թվեր և գլուխկոտրուկներ", "colour": "#BFE0F5", "art": "tri",
    "videos": ["bulls_cows", "two_cubes", "monty_hall", "bayes_test"],
    "todo": {
     "birthday_paradox": "23 մարդ և նույն ծննդյան օրը",
     "simpson": "Սիմփսոնի պարադոքսը",
     "friendship": "Ընկերներդ քեզնից շատ ընկերներ ունեն",
-    "london_bombs": "3 հարված այստեղ, 0՝ այնտեղ"}},
+    "london_bombs": "3 հարված այստեղ, 0՝ այնտեղ",
+    "rolling_coin": "Մետաղադրամը մետաղադրամի շուրջը. քանի՞ պտույտ"}},
   {"id": "tech", "name": "Տեխնիկա", "colour": "#D8CBF5", "art": "brain",
    "videos": ["noise_cancelling", "zero_knowledge_short", "spotify_shuffle", "qwerty"],
    "todo": {
@@ -60,7 +62,8 @@
     "door_lock": "Կողպեքը որտեղի՞ց գիտի, որ բանալին քոնն է",
     "vinyl_player": "Ձայնն անջատած է, բայց երգը հնչում է",
     "ship_uphill": "Ինչպե՞ս է նավը սար բարձրանում",
-    "fuel_nozzle": "Ո՞վ է անջատում բենզինը, երբ բաքը լիքն է"}},
+    "fuel_nozzle": "Ո՞վ է անջատում բենզինը, երբ բաքը լիքն է",
+    "rice_cooker": "Որտեղի՞ց գիտի, որ բրինձը պատրաստ է"}},
   {"id": "world", "name": "Աշխարհը մեր շուրջը", "colour": "#CFEBB0", "art": "sq",
    "videos": ["amberd_road"],
    "todo": {
@@ -71,7 +74,8 @@
     "minute_60": "Ինչո՞ւ է րոպեն 60 վայրկյան",
     "week_seven": "Ինչո՞ւ է շաբաթը 7 օր",
     "wizz_air": "Ինչո՞ւ է Wizz Air-ն այսքան էժան",
-    "rival_shops": "Ինչո՞ւ են մրցակիցները կողք կողքի"}},
+    "rival_shops": "Ինչո՞ւ են մրցակիցները կողք կողքի",
+    "closest_planet": "Ո՞ր մոլորակն է մեզ ամենամոտը"}},
   {"id": "history", "name": "Պատմություն և լեզու", "colour": "#FFD9BF", "art": "tri",
    "videos": [],
    "todo": {
@@ -85,7 +89,8 @@
     "bohr_beer": "Բորի գարեջուրը",
     "dmanisi": "Անատամ մարդը Դմանիսիից",
     "horse_statue_legs": "Ձիու ոտքերի գաղտնի կոդը",
-    "pirate_patch": "Ինչո՞ւ են ծովահենները մի աչքը կապում"}}
+    "pirate_patch": "Ինչո՞ւ են ծովահենները մի աչքը կապում",
+    "armenia_internet": "Ո՞վ անջատեց Հայաստանի ինտերնետը"}}
  ],
  "same_page": {"zero_knowledge": "zero_knowledge_short", "crypto_long": "crypto_paint"},
  "home_todo": ["leap_years", "hangover", "shazam", "mama_words", "mem_doorway"],

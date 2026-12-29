@@ -1,0 +1,72 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "text": "Բրինձ եփող այս կաթսան ո՛չ ժամացույց ունի, ո՛չ էլ չիպ։ Բա որտեղի՞ց գիտի, որ բրինձն արդեն պատրաստ է։",
+      "file": "hook.wav",
+      "seconds": 6.27,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "water": {
+      "text": "Գաղտնիքը ջուրն է։ Քանի դեռ կաթսայի հատակին ջուր կա, ջերմաստիճանը մնում է 100 աստիճանի մոտ։ Ավելորդ ջերմությունը գնում է ջուրը գոլորշի դարձնելու վրա։",
+      "file": "water.wav",
+      "seconds": 10.82,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "yerevan": {
+      "text": "Երևանում նույնիսկ 100-ի չի հասնում։ Ծովի մակարդակից մոտ 1000 մետր բարձր ենք, ու ջուրն այստեղ եռում է մոտ 97 աստիճանում։",
+      "file": "yerevan.wav",
+      "seconds": 8.24,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "jump": {
+      "text": "Բրինձը ծծում է ջուրը, մնացածը գոլորշիանում է։ Ու երբ հատակին ազատ ջուր չի մնում, այն սկսում է արագ տաքանալ։",
+      "file": "jump.wav",
+      "seconds": 8.9,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "magnet": {
+      "text": "Հատակի տակ մագնիս կա, իսկ դիմացը՝ ֆերիտի մի կտոր։ Իրար կպած՝ հոսանքը միացված են պահում։ Բայց 100 աստիճանից մի քիչ բարձր ֆերիտի ձգողությունն այնքան է թուլանում, որ էլ զսպանակին չի դիմանում։",
+      "file": "magnet.wav",
+      "seconds": 12.77,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "click": {
+      "text": "Զսպանակը մագնիսը պոկում է, ու՝ չըխկ։ Ուժեղ տաքացումն անջատվում է, մնում է միայն տաք պահելը։",
+      "file": "click.wav",
+      "seconds": 6.44,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "curie": {
+      "text": "Այդ սահմանը կոչվում է Կյուրիի կետ՝ Պիեռ Կյուրիի անունով։ Երկաթինը 770 աստիճան է։ Իսկ կաթսայի համար այնպիսի նյութ են ընտրել, որի սահմանը ջրի եռալուց հենց մի քիչ բարձր է։",
+      "file": "curie.wav",
+      "seconds": 13.75,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "closing": {
+      "text": "Այնպես որ կաթսան բրնձից գլուխ չի հանում։ Նա միայն զգում է, որ հատակը տաքացավ, այսինքն՝ ջուր չմնաց։",
+      "file": "closing.wav",
+      "seconds": 6.31,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    }
+  }
+}

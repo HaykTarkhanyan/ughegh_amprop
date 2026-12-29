@@ -1,0 +1,47 @@
+[
+ {
+  "key": "hook",
+  "text": "Ո՞ր մոլորակն է մեզ ամենամոտը։ Եթե ասացիր Վեներան, դպրոցում լավ ես սովորել։ Բայց եթե միջինը հաշվես, սխալ է։",
+  "screen": "Ո՞ր մոլորակն է|մեզ ամենամոտը",
+  "visual": "Frame 0: the Earth with a face in the middle, Venus, Mars and Mercury around it raise their hands like pupils."
+ },
+ {
+  "key": "venus",
+  "text": "Վեներան իսկապես ամենաշատն է մոտենում մեզ՝ մինչև մոտ 40 միլիոն կիլոմետր։ Ուրիշ ոչ մի մոլորակ այդքան մոտ չի գալիս։",
+  "visual": "The solar system from above as a toy: Sun, orbits, Venus passes the Earth; a ribbon between them, 40."
+ },
+ {
+  "key": "far",
+  "text": "Բայց մոլորակները տեղում չեն կանգնում։ Մոտ 10 ամիս հետո Վեներան Արեգակի մյուս կողմում է՝ մեզնից մոտ 260 միլիոն կիլոմետր հեռու։",
+  "visual": "Both move on; the ribbon stretches across the Sun, 260."
+ },
+ {
+  "key": "mercury",
+  "text": "Իսկ Մերկուրին Արեգակից հեռու չի գնում։ Դրա համար էլ մեզնից էլ շատ չի հեռանում։",
+  "visual": "Mercury runs its small circle; its ribbon breathes between short and middle, never as long."
+ },
+ {
+  "key": "sim",
+  "text": "Համակարգչով 200 տարի պտտեցինք մոլորակներն ու հաշվեցինք միջին հեռավորությունը։ Մերկուրի՝ 155 միլիոն կիլոմետր, Վեներա՝ 170, Մարս՝ 253։",
+  "screen_small": "մեր հաշվարկը, շրջանաձև ուղեծրեր · Physics Today, 2019",
+  "visual": "The toy runs fast, a year counter to 200; three bars grow and settle, to scale, with their numbers."
+ },
+ {
+  "key": "often",
+  "text": "Ու ամենից հաճախ մեզ ամենամոտը հենց Մերկուրին է՝ ժամանակի մոտ 46 տոկոսը։ Վեներան՝ 37, Մարսը՝ 17։",
+  "screen_small": "մեր հաշվարկը, շրջանաձև ուղեծրեր",
+  "visual": "A strip of time coloured by who is nearest, sorted into three parts."
+ },
+ {
+  "key": "all",
+  "text": "Ավելին՝ Մերկուրին միջինում ամենամոտն է մնացած բոլոր մոլորակներին, նույնիսկ հեռավոր Նեպտունին։",
+  "screen_small": "Physics Today, 2019",
+  "visual": "All planets in a row look towards the little Mercury beside the Sun; Neptune waves from far away."
+ },
+ {
+  "key": "closing",
+  "text": "Երբեմն շատ մոտենալը դեռ մոտ լինել չէ։ Միջինում մոտը նա է, ով հեռու չի գնում։",
+  "screen": "Մոտը նա է,|ով հեռու չի գնում",
+  "visual": "Venus runs off with a wave, Mercury sits down beside the Earth. Back to frame 0."
+ }
+]

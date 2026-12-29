@@ -1,0 +1,49 @@
+[
+ {
+  "key": "hook",
+  "text": "Մի օր Հայաստանում ինտերնետի մեծ մասն անջատվեց։ Մեղավորը ո՛չ հաքեր էր, ո՛չ էլ վիրուս։ Ասում են՝ մի բահ էր։",
+  "screen": "Ո՞վ անջատեց|Հայաստանի ինտերնետը",
+  "visual": "Frame 0: night, a map of Armenia made of small lit houses; a thin glowing line comes from the north. A spade comes down on the line, the lights go out from north to south."
+ },
+ {
+  "key": "story",
+  "text": "Վրաստանի ոստիկանությունն ասաց, որ 75-ամյա մի կին հողի մեջ մետաղ էր փնտրում, որ ծախի, ու բահով վնասել է մալուխը։",
+  "screen_small": "AFP, 2011 ապրիլ · նկարազարդում",
+  "visual": "A field beside railway tracks. An elderly woman, seen with respect, not as a joke, digs with a spade; the ground is cut open, a cable lies in it."
+ },
+ {
+  "key": "cable",
+  "text": "Միայն թե դա պղնձե լար չէր, այլ օպտիկական մալուխ։ Ներսում մազի պես բարակ ապակե թելեր են, ու նրանց միջով լույս է վազում։ Այդ ճանապարհին քո նամակը լույսի թարթում է։",
+  "visual": "The cable large, its layers peeled: jacket, armour, coloured glass threads. Pulses of light run inside."
+ },
+ {
+  "key": "map",
+  "text": "Մալուխը գալիս էր Սև ծովի հատակով մինչև Փոթի, հետո՝ երկաթուղու երկայնքով։ Մեր ինտերնետի մոտ 90 տոկոսը հենց այդ ճանապարհով էր հասնում մեզ։",
+  "screen_small": "IEEE Spectrum, 2011",
+  "visual": "The map from above: sea, Poti, the line along the railway, the fork to Armenia; ten beads of light, nine take this road."
+ },
+ {
+  "key": "dark",
+  "text": "Մալուխի տերն ասաց՝ Հայաստանի օգտատերերի 90 տոկոսը գրեթե 12 ժամ կապ չուներ։ Հայկական ընկերություններն ավելի քիչ ասացին՝ կեսը, մի քանի ժամով։",
+  "screen_small": "AFP, The World, 2011 ապրիլ",
+  "visual": "Two boards of 100 windows side by side: 90 dark, 50 dark; a clock with 12 hours, a clock with a few."
+ },
+ {
+  "key": "deny",
+  "text": "Իսկ կինը լաց էր լինում ու ասում. «Ես ցախ էի հավաքում։ Մալուխը չեմ կտրել, ուժս էլ չէր հերիքի»։ Մալուխի տերն էլ չէր հասկանում, թե նա ոնց է հասել դրան։",
+  "screen_small": "AFP, 2011 ապրիլ · նկարազարդում",
+  "visual": "The woman at a table, hands on her knees; the spade leans against the wall with a question mark over it."
+ },
+ {
+  "key": "second",
+  "text": "Բայց հարցը բահը չէ։ Այն օրը մի քանի ընկերություն անցավ Իրանով եկող գծին ու շարունակեց աշխատել։ Նրանք երկրորդ ճանապարհ ունեին։",
+  "screen_small": "IEEE Spectrum, 2011",
+  "visual": "The map again: the northern line is dark, a thinner line from the south lights up and some houses come back."
+ },
+ {
+  "key": "closing",
+  "text": "Երբ ճանապարհը մեկն է, մի բահն էլ է հերիք։ Իսկ քո նկարները քանի՞ տեղ ես պահում։",
+  "screen": "Երբ ճանապարհը մեկն է,|մի բահն էլ է հերիք",
+  "visual": "A phone with photos hangs on one thread over the dark map; a second thread appears and holds it."
+ }
+]
