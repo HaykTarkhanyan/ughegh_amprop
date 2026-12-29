@@ -45,10 +45,14 @@ A printed travel poster: flat colours, a warm sky, mountains, the road to Gyumri
 | words | Three equal stacks of 1000 words; a page of 100 little words: 80, 9, 4 of them light up. |
 | practice | Two desks, 3 and 9 sheets; two pairs of level bars. |
 | todo | The exam is near: 31 and 70 %; nine weeks later 17 and 24; the sheets fly to other days. |
-| turn | A sentence with two hidden words; 17 readers; steps that do not shrink; the hidden words open. |
+| turn | A sentence with two hidden words; a group of readers, none of whom understood enough; 661 dots, then bars that keep growing: 50, 60, 68, 75; the hidden words open and a rooster crows. |
 | closing | One brain rests at the flag, one goes on slowly; the car reaches Gyumri. |
 
 The captions stand 60 px lower than usual (`capTop: 1380`, the option that the boredom Short brings in pull request 23; the same two lines are changed here, so the two merge without a conflict). The shared constant stays.
+
+## State
+
+2026-12-29: draft v1, silent, 2:04, captions and sound effects, `DiminishingLife` in `studio_index.tsx`. The planned timeline stands in until the voice is made.
 
 ## Not done yet
 
