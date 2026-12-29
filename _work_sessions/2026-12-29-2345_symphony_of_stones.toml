@@ -1,0 +1,22 @@
+title = "New Short: the Symphony of Stones at Garni, silent draft"
+date = "2026-12-29"
+time = "23:45"
+session_id = "cloud, no local id"
+areas = ["03_shorts", "03_shorts/render/src/three", "website"]
+done = [
+  "Aik: the Amberd video did great, make one on the Symphony of Stones, an image of the place may go in the hook. Folder stone_symphony, scene StoneSymphony3D, silent draft with captions and sound effects.",
+  "Facts with sources in FACTS.md: lava 127.7 +- 2.6 thousand years old, 60 m thick on average (Navasardyan et al. 2025). The 'millions of years' found on websites is contradicted; what is only repeated and what is lab work on other rock stands apart.",
+  "Two real photos from Wikimedia Commons, credited on screen: Dav Sargsyan CC BY-SA 4.0, ogannes CC BY-SA 2.0.",
+  "Our own count of the sides of 20 columns on one photo (count_sides.json): 13 have 6, 4 have 5, 3 have 7.",
+  "New shared parts: parts/cells.tsx (cracked nets, standing columns), parts/photo.tsx (a photo one can draw on).",
+  "A reviewer who had not seen the work watched the frames as a first viewer; what was changed is in PLAN.md.",
+]
+pending = [
+  "Aik: SY1 to SY3 in PLAN.md, and a read of the Armenian as a native speaker.",
+  "Voice (the usual Gemini one) and the voiced final on the laptop; measured cues will move a little.",
+  "Nobody has listened to the sound effects or watched the draft in motion.",
+  "The posting text must name both photographers with their licences.",
+]
+next = ["After Aik's answers: voice, final, cover, texts."]
+files = ["03_shorts/stone_symphony/", "03_shorts/render/src/three/StoneSymphony3D.tsx", "03_shorts/render/PARTS.md", "website/site.json"]
+notes = "Rendered on a cloud machine without a graphics card: about 45 minutes for the whole film at 0.6 scale."
