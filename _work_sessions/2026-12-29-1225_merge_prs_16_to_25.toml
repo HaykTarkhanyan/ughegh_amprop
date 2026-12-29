@@ -1,0 +1,21 @@
+title = "Pull requests 16 to 25 merged (seven silent drafts, topic ideas, research notes, setup fixes)"
+date = "2026-12-29"
+time = "12:25"
+session_id = "7b78b2e9-fff8-45c7-89dc-9d6c01770a49"
+areas = ["03_shorts", "_knowledge/short_videos", "website", "docs"]
+done = [
+  "Merged #20 (a5e144d), #19 (87142e7), #22 (f25421c), #16 (62f1cb9), #17 (8b32557), #18 (931d95e), #21 (f2e7208), #23 (7e34a22), #24 (e0bd91b), #25 (78afad6), first all together in a throwaway worktree, then main moved to that tested tree.",
+  "Conflicts only in studio_index.tsx and PARTS.md, every line kept. YEAR_THEME moved from the list to studioCompositionClear, as #25 wants.",
+  "Checked on the merged tree: tsc, 102 tests, all cue words, script stage and Armenian lint of the seven scripts (0 errors, some hints), 52 compositions load, four frames of each of the seven looked at.",
+  "#20 flipped no approval: bayes_test read 'changed since approval' before it too.",
+  "episodes.json and the review queue rebuilt (88 episodes); four new Shorts in the website's to-do lists, titles of diminishing_returns and year_theme brought up to date; website built.",
+]
+pending = [
+  "Aik's answers: WA1 to WA3 (wizz_air), RS1 to RS3 (rival_shops), SQ4 and SQ5 (snow_quiet), PP1 and PP2 (pirate_patch), BR1 and BR2 (boredom), DR1 and DR2 (diminishing_returns).",
+  "Voice, native read and cover for all seven. year_theme first: it is about New Year (best 1 to 10 January).",
+  "The drafts on the laptop of year_theme (v1), snow_quiet (v1) and diminishing_returns (v1, 8 December) show the old scripts; `shorts.py next` still offers them. The new silent drafts are only in the cloud chats.",
+  "The proposals in 03_shorts/SETUP_REVIEW_2026-12-29.md and the 'What to change here' lists of the three research notes: nothing of them is decided.",
+]
+next = ["year_theme version 2: Aik's OK on the script, then the usual voice, timeline, draft with sound."]
+files = ["03_shorts/render/src/studio_index.tsx", "03_shorts/render/PARTS.md", "03_shorts/episodes.json", "website/site.json", "docs/"]
+notes = "No paid spend. The sound was not listened to. Frame check was four frames a Short, not the whole films."

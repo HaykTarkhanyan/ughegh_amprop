@@ -120,6 +120,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "boredom",
+  "title": "Is boredom good for you? (boredom)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 127,
+  "script_sha": "0d0c183b562d",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "brain_freeze",
   "title": "Why ice cream hurts your forehead",
   "strand": "why is it so",
@@ -241,16 +256,16 @@
  },
  {
   "folder": "diminishing_returns",
-  "title": "Diminishing returns: water, repetition and confidence",
+  "title": "Diminishing returns, in life (diminishing_returns)",
   "strand": "why is it so",
-  "layout": "portrait",
-  "beats": 5,
-  "planned_s": 72,
-  "script_sha": "b2649e129669",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 119,
+  "script_sha": "1e6198a705d1",
   "approved_sha": null,
   "narration": {
-   "narrator": "gemini-tts",
-   "matches_script": true
+   "narrator": null,
+   "matches_script": null
   },
   "status": "script waiting for review"
  },
@@ -870,6 +885,21 @@
   "status": "approved"
  },
  {
+  "folder": "pirate_patch",
+  "title": "Why do pirates wear an eye patch? (pirate_patch)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 106,
+  "script_sha": "ac323d0944e0",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "plane_ears",
   "title": "Why your ears block on a plane",
   "strand": "why is it so",
@@ -911,6 +941,21 @@
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "rival_shops",
+  "title": "Why do rivals open side by side? (rival_shops)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 9,
+  "planned_s": 130,
+  "script_sha": "5bed83991a90",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
   },
   "status": "script waiting for review"
  },
@@ -995,12 +1040,12 @@
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 8,
-  "planned_s": 77,
-  "script_sha": "697c3e0499b7",
+  "planned_s": 79,
+  "script_sha": "84b9a95083b9",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
-   "matches_script": true
+   "matches_script": false
   },
   "status": "script waiting for review"
  },
@@ -1185,6 +1230,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "wizz_air",
+  "title": "Why is Wizz Air so cheap? (wizz_air)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 126,
+  "script_sha": "16e8356acfaa",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "wrinkled_fingers",
   "title": "Why fingers wrinkle in water",
   "strand": "why is it so",
@@ -1216,16 +1276,16 @@
  },
  {
   "folder": "year_theme",
-  "title": "Թել, որը չի կտրվում (a theme for the year instead of a resolution)",
+  "title": "Տարվան անուն տուր (a theme for the year instead of a resolution)",
   "strand": "why is it so",
   "layout": "portrait_v2",
-  "beats": 8,
-  "planned_s": 69,
-  "script_sha": "b8b074b78c00",
+  "beats": 12,
+  "planned_s": 128,
+  "script_sha": "fc02fd95396b",
   "approved_sha": null,
   "narration": {
-   "narrator": null,
-   "matches_script": null
+   "narrator": "gemini-tts",
+   "matches_script": false
   },
   "status": "script waiting for review"
  },
