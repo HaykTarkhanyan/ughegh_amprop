@@ -4,7 +4,7 @@
 it still doesn't follow our Community Standards. As a result, your account has been permanently disabled." No post or video is named.
 
 **What happened before it, in order**
-- 5-6 December: account made, two uploads through the API, one automated read of the Reels grid, then the first "Confirm you're human" (restored after a face photo).
+- 5-6 December: account made, two posts made with the automated browser (corrected 29 December: not through the API, whose three uploads on 6 December came after the lock and all failed), one automated read of the Reels grid, then the first "Confirm you're human" (restored after a face photo).
 - 24 December, 15:07-15:10: several automated page loads in Meta Business Suite.
 - 15:28-15:30: Playwright opened one reel on instagram.com, its menu and its Edit window, and cancelled (a test Claude recommended, calling the risk "small but not zero").
 - 15:53: first login from a phone.

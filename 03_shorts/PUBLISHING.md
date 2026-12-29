@@ -12,7 +12,7 @@ The rest of this file is a history in order of writing; where it differs from th
 |---|---|---|---|
 | YouTube | Claude | `publish.py post <short> --schedule ... --yes`, then `publish.py check` | #36 |
 | TikTok | Claude | TikTok Studio in Playwright, AI label off | #68, #69 |
-| Facebook, Instagram | Aik, by hand | Claude prepares files and texts, opens the pages in Aik's own browser, then `publish.py record` for Facebook (Instagram links stay out of this public repo) | #86 |
+| Facebook, Instagram | Aik, by hand | Claude prepares files and texts, opens the pages in Aik's own browser, then `publish.py record` for Facebook (Instagram links stay out of this public repo). Instagram's official API: a test with one Short from mid or late January | #86, #95 |
 | LinkedIn | Aik, by hand | Claude prepares files and texts | #88 |
 
 Aik picks the day and the hour. No post without a cover (#85).
@@ -168,7 +168,7 @@ which `ugheghamprop` satisfies.
   into the Page and connect once more).
   **Locked and restored (6 Dec):** "Confirm you're human" (email at 01:22, the profile hidden from everyone); Hayk's
   SMS code to his German number, then a face photo uploaded as an appeal (15:14, "usually about an hour"); back by
-  15:48. Likely trigger: a day-old account, two API uploads and an automated read of the Reels grid; since then
+  15:48. Likely trigger: a day-old account, two posts made with the automated browser (not the API, corrected 29 December; see `via` in `published.json`) and an automated read of the Reels grid; since then
   Instagram is never read with Playwright (Analytics section). A second lock can be final ("you won't be able to
   appeal again").
   **Permanently disabled (24 December 2026, 17:08 Yerevan):** second "Confirm you're human" at 16:03, then "your account has been permanently disabled" (account integrity, no post named). What happened before it:
@@ -522,7 +522,7 @@ question with plots ... make it reusable". The steps, every time:
    Instagram by hand, only if the API fails:
    - Instagram: **never with Playwright.** The account was locked ("Confirm you're human", email at 01:22 on 6 Dec)
      about 25 minutes after the first automated read of its Reels grid, in a Playwright browser logged in as the
-     channel. Not proven as the cause (the account was a day old and had posted twice through the API), but a second
+     channel. Not proven as the cause (the account was a day old and had posted twice through the same automated browser), but a second
      lock can mean a permanent ban with no appeal. Hayk reads the reel views in the app, or the Meta app gets
      `instagram_manage_insights` so the API gives them.
      **Never again, not even one page (DECISIONS #86): the account was permanently disabled on 24 December 2026 after an automated visit.** What was allowed from 8 to 24 December (Hayk, after the account was verified: "for insta - u can check it

@@ -2,6 +2,15 @@
 
 Newest at the top.
 
+## 95. Instagram: Aik posts by hand in January, then one Short tests Meta's official API; a scripted browser stays forbidden
+
+- **Date / status:** 2026-12-29, active; changes #86 for Instagram (the official API is allowed again, from mid or late January)
+- **Decision:** Aik uploads to the new Instagram account by hand through January. After that Aik makes a new Meta app (the "Instagram API with Instagram Login") and gives it access in Aik's own browser, and one Short goes out through it. If a week or two pass quietly, the API posts them all. It only publishes our own videos: no likes, comments, follows, no reading of pages. At any warning from Meta we go back to posting by hand. No computer use on Meta's sites, and no imitation of human mouse movement.
+- **Why:** Aik, "if insta says api is okay who not do it?", then "okay then i post by hand in january". The API is the automation that Meta allows. Both locks of the old account followed visits of an automated browser, none followed a post through the API. The account is a few days old, and Metricool, which posts through the same API, says that restrictions can follow when a new account gets active right after connecting; the length of the wait is our judgment, not a rule of Meta.
+- **Alternatives rejected:** a Facebook account made only for the link and never used (Meta's rules name several accounts of one person and empty dormant profiles, and a profile in the channel's name was already disabled, #34); linking the Page (the disabled account hung on it); the old Meta app (same portfolio as the disabled account); computer use with a mouse that moves like a person (still automation, and hidden on purpose).
+- **Known before we build it:** the API has no time setting, so something of ours must publish at the hour (PC or a small cloud job, not decided). With the Instagram login the docs describe only videos at a public address, not an upload from the disk. Our three API uploads of 6 December all failed with `ProcessingFailedError`, cause unknown.
+- **What would change this:** a "Confirm you're human" on the new account; Business Suite taking the Instagram login alone, which gives scheduling without an app (Aik can try it by hand).
+
 ## 94. "Check analytics" means YouTube and the newest TikToks; Aik looks at Facebook and Instagram in the browser
 
 - **Date / status:** 2026-12-28, active; changes #50 and #51 (Meta's numbers came from the Graph API)
@@ -75,7 +84,7 @@ The same day: the render lock now lets a render start down to 10 GB of free disk
 
 ## 86. No automation on Instagram, ever; Meta's other pages pause until Aik decides
 
-- **Date / status:** 2026-12-24, active; supersedes the "allowed again, lightly" of 8 December (PUBLISHING.md) and, for Instagram, #70
+- **Date / status:** 2026-12-24, active (for Instagram's official API see #95); supersedes the "allowed again, lightly" of 8 December (PUBLISHING.md) and, for Instagram, #70
 - **Decision:** Claude never opens instagram.com with an automated browser and does not post there. Business Suite and the Facebook Page are not automated either until Aik says how to go on.
 - **Why:** @ugheghamprop was permanently disabled on 24 December, about 100 minutes after an automated visit to one reel (`_learnings/2026-12-24-1740_instagram_disabled_after_automated_visit.md`). The cause is not proven,
   but it was the second time in 19 days that a lock followed automated visits.
