@@ -561,98 +561,91 @@
               "detail": []
             },
             {
-              "id": "A72-27502d",
-              "title": "Approve: Why it is quieter after fresh snow (snow_quiet, 9 beats, ~1:21, script 27502d)",
-              "exclusive": "snow_quiet",
-              "note": "No summary written; see snow_quiet/PLAN.md",
-              "detail": []
-            },
-            {
-              "id": "A73-07cbc8",
+              "id": "A72-07cbc8",
               "title": "Approve: Does a coat make a snowman melt faster? (snowman_coat) (snowman_coat, 8 beats, ~1:09, script 07cbc8)",
               "exclusive": "snowman_coat",
               "note": "No summary written; see snowman_coat/PLAN.md",
               "detail": []
             },
             {
-              "id": "A74-851675",
+              "id": "A73-851675",
               "title": "Approve: how we know where a sound comes from (and why dogs tilt their heads) (sound_direction, 8 beats, ~2:02, script 851675)",
               "exclusive": "sound_direction",
               "note": "No summary written; see sound_direction/PLAN.md",
               "detail": []
             },
             {
-              "id": "A75-401869",
+              "id": "A74-401869",
               "title": "Approve: Spotify shuffle, less random on purpose (spotify_shuffle, 11 beats, ~2:24, script 401869)",
               "exclusive": "spotify_shuffle",
               "note": "No summary written; see spotify_shuffle/PLAN.md",
               "detail": []
             },
             {
-              "id": "A76-bc6122",
+              "id": "A75-bc6122",
               "title": "Approve: Fewer people see your stain than you think (stain_spotlight, 8 beats, ~1:05, script bc6122)",
               "exclusive": "stain_spotlight",
               "note": "No summary written; see stain_spotlight/PLAN.md",
               "detail": []
             },
             {
-              "id": "A77-501dbe",
+              "id": "A76-501dbe",
               "title": "Approve: Why you lurch on a stopped escalator (stopped_escalator, 8 beats, ~1:06, script 501dbe)",
               "exclusive": "stopped_escalator",
               "note": "No summary written; see stopped_escalator/PLAN.md",
               "detail": []
             },
             {
-              "id": "A78-76ee85",
+              "id": "A77-76ee85",
               "title": "Approve: why you can't (quite) tickle yourself (tickle_self, 8 beats, ~2:18, script 76ee85)",
               "exclusive": "tickle_self",
               "note": "No summary written; see tickle_self/PLAN.md",
               "detail": []
             },
             {
-              "id": "A79-ec8369",
+              "id": "A78-ec8369",
               "title": "Approve: The toast and the spotlight (social anxiety, the spotlight effect) (toast_spotlight, 10 beats, ~2:32, script ec8369)",
               "exclusive": "toast_spotlight",
               "note": "No summary written; see toast_spotlight/PLAN.md",
               "detail": []
             },
             {
-              "id": "A80-3240be",
+              "id": "A79-3240be",
               "title": "Approve: Why your eyes jump at a train window (train_eyes, 8 beats, ~1:19, script 3240be)",
               "exclusive": "train_eyes",
               "note": "No summary written; see train_eyes/PLAN.md",
               "detail": []
             },
             {
-              "id": "A81-c9ef1a",
+              "id": "A80-c9ef1a",
               "title": "Approve: Why distant lights flicker (twinkling_lights) (twinkling_lights, 8 beats, ~0:57, script c9ef1a)",
               "exclusive": "twinkling_lights",
               "note": "No summary written; see twinkling_lights/PLAN.md",
               "detail": []
             },
             {
-              "id": "A82-4b3e5b",
+              "id": "A81-4b3e5b",
               "title": "Approve: how a needle in a groove turns into music (vinyl_player, 10 beats, ~1:57, script 4b3e5b)",
               "exclusive": "vinyl_player",
               "note": "No summary written; see vinyl_player/PLAN.md",
               "detail": []
             },
             {
-              "id": "A83-16e835",
+              "id": "A82-16e835",
               "title": "Approve: Why is Wizz Air so cheap? (wizz_air) (wizz_air, 8 beats, ~2:06, script 16e835)",
               "exclusive": "wizz_air",
               "note": "No summary written; see wizz_air/PLAN.md",
               "detail": []
             },
             {
-              "id": "A84-9ae92e",
+              "id": "A83-9ae92e",
               "title": "Approve: Why fingers wrinkle in water (wrinkled_fingers, 8 beats, ~1:21, script 9ae92e)",
               "exclusive": "wrinkled_fingers",
               "note": "No summary written; see wrinkled_fingers/PLAN.md",
               "detail": []
             },
             {
-              "id": "A85-fc02fd",
+              "id": "A84-fc02fd",
               "title": "Approve: Տարվան անուն տուր (a theme for the year instead of a resolution) (year_theme, 12 beats, ~2:08, script fc02fd)",
               "exclusive": "year_theme",
               "note": "No summary written; see year_theme/PLAN.md",
@@ -1174,98 +1167,91 @@
               "detail": []
             },
             {
-              "id": "C72-27502d",
-              "title": "Needs changes: Why it is quieter after fresh snow (snow_quiet, 9 beats, ~1:21, script 27502d)",
-              "exclusive": "snow_quiet",
-              "note": "Leave comments on snow_quiet/PLAN.html",
-              "detail": []
-            },
-            {
-              "id": "C73-07cbc8",
+              "id": "C72-07cbc8",
               "title": "Needs changes: Does a coat make a snowman melt faster? (snowman_coat) (snowman_coat, 8 beats, ~1:09, script 07cbc8)",
               "exclusive": "snowman_coat",
               "note": "Leave comments on snowman_coat/PLAN.html",
               "detail": []
             },
             {
-              "id": "C74-851675",
+              "id": "C73-851675",
               "title": "Needs changes: how we know where a sound comes from (and why dogs tilt their heads) (sound_direction, 8 beats, ~2:02, script 851675)",
               "exclusive": "sound_direction",
               "note": "Leave comments on sound_direction/PLAN.html",
               "detail": []
             },
             {
-              "id": "C75-401869",
+              "id": "C74-401869",
               "title": "Needs changes: Spotify shuffle, less random on purpose (spotify_shuffle, 11 beats, ~2:24, script 401869)",
               "exclusive": "spotify_shuffle",
               "note": "Leave comments on spotify_shuffle/PLAN.html",
               "detail": []
             },
             {
-              "id": "C76-bc6122",
+              "id": "C75-bc6122",
               "title": "Needs changes: Fewer people see your stain than you think (stain_spotlight, 8 beats, ~1:05, script bc6122)",
               "exclusive": "stain_spotlight",
               "note": "Leave comments on stain_spotlight/PLAN.html",
               "detail": []
             },
             {
-              "id": "C77-501dbe",
+              "id": "C76-501dbe",
               "title": "Needs changes: Why you lurch on a stopped escalator (stopped_escalator, 8 beats, ~1:06, script 501dbe)",
               "exclusive": "stopped_escalator",
               "note": "Leave comments on stopped_escalator/PLAN.html",
               "detail": []
             },
             {
-              "id": "C78-76ee85",
+              "id": "C77-76ee85",
               "title": "Needs changes: why you can't (quite) tickle yourself (tickle_self, 8 beats, ~2:18, script 76ee85)",
               "exclusive": "tickle_self",
               "note": "Leave comments on tickle_self/PLAN.html",
               "detail": []
             },
             {
-              "id": "C79-ec8369",
+              "id": "C78-ec8369",
               "title": "Needs changes: The toast and the spotlight (social anxiety, the spotlight effect) (toast_spotlight, 10 beats, ~2:32, script ec8369)",
               "exclusive": "toast_spotlight",
               "note": "Leave comments on toast_spotlight/PLAN.html",
               "detail": []
             },
             {
-              "id": "C80-3240be",
+              "id": "C79-3240be",
               "title": "Needs changes: Why your eyes jump at a train window (train_eyes, 8 beats, ~1:19, script 3240be)",
               "exclusive": "train_eyes",
               "note": "Leave comments on train_eyes/PLAN.html",
               "detail": []
             },
             {
-              "id": "C81-c9ef1a",
+              "id": "C80-c9ef1a",
               "title": "Needs changes: Why distant lights flicker (twinkling_lights) (twinkling_lights, 8 beats, ~0:57, script c9ef1a)",
               "exclusive": "twinkling_lights",
               "note": "Leave comments on twinkling_lights/PLAN.html",
               "detail": []
             },
             {
-              "id": "C82-4b3e5b",
+              "id": "C81-4b3e5b",
               "title": "Needs changes: how a needle in a groove turns into music (vinyl_player, 10 beats, ~1:57, script 4b3e5b)",
               "exclusive": "vinyl_player",
               "note": "Leave comments on vinyl_player/PLAN.html",
               "detail": []
             },
             {
-              "id": "C83-16e835",
+              "id": "C82-16e835",
               "title": "Needs changes: Why is Wizz Air so cheap? (wizz_air) (wizz_air, 8 beats, ~2:06, script 16e835)",
               "exclusive": "wizz_air",
               "note": "Leave comments on wizz_air/PLAN.html",
               "detail": []
             },
             {
-              "id": "C84-9ae92e",
+              "id": "C83-9ae92e",
               "title": "Needs changes: Why fingers wrinkle in water (wrinkled_fingers, 8 beats, ~1:21, script 9ae92e)",
               "exclusive": "wrinkled_fingers",
               "note": "Leave comments on wrinkled_fingers/PLAN.html",
               "detail": []
             },
             {
-              "id": "C85-fc02fd",
+              "id": "C84-fc02fd",
               "title": "Needs changes: Տարվան անուն տուր (a theme for the year instead of a resolution) (year_theme, 12 beats, ~2:08, script fc02fd)",
               "exclusive": "year_theme",
               "note": "Leave comments on year_theme/PLAN.html",

@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 97. LinkedIn pauses
+
+- **Date / status:** 2026-12-29, active; pauses #88
+- **Decision:** No LinkedIn posts for now. Claude makes no `linkedin.txt`, opens no LinkedIn page and does not list it as open work, until Aik brings it up.
+- **Why:** Aik, "regarding linkedin - i wont use it for some time".
+- **Alternatives rejected:** preparing the texts anyway, in case (work nobody asked for).
+- **What would change this:** Aik's word. The Page stays as it is; its rules are in #88.
+
 ## 96. Films are rendered in the cloud, drafts too: Colab first, then the Google Cloud box; the laptop only with Aik's OK
 
 - **Date / status:** 2026-12-29, active; supersedes #84 and #79 for drafts and finals, and the last sentence of #92's decision ("A draft Aik is waiting for still comes from the laptop")
@@ -73,7 +81,7 @@ The same day: the render lock now lets a render start down to 10 GB of free disk
 
 ## 88. The channel gets a LinkedIn Page after all, posted to by hand
 
-- **Date / status:** 2026-12-27, active; supersedes #35
+- **Date / status:** 2026-12-27, paused by #97 (29 December); supersedes #35
 - **Decision:** «Ուղեղ Ամպրոպ» has its own LinkedIn Page, made by Aik by hand. Posts are the Armenian caption plus two or three sentences in English. Claude prepares the files and texts and never opens LinkedIn with an automated browser.
 - **Why:** Aik, "lets also setup linkedin now as well", after asking whether an admin is shown on a Page. LinkedIn allows a profile only for a real person, so a channel can only have a Page. The English lines are for followers who don't read Armenian.
 - **Alternatives rejected:** posts from Aik's own profile only (#35, recommended again by Claude: personal posts reach more people than a new Page with 0 followers); a second LinkedIn account in the channel's name (against LinkedIn's rules).

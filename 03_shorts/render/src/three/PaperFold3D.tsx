@@ -89,7 +89,7 @@ const Record: Shot = ({ t, T }) => {
 };
 
 // ---------------------------------------------------------------- Ararat, the Moon
-const km = (n: number) => 1e-7 * 2 ** n, name = (k: number) => (k < 0.001 ? `${Math.round(k * 1e6)} մմ` : k < 1 ? `${Math.round(k * 1000)} մ` : k < 100 ? `${k.toFixed(1).replace(".", ",")} կմ` : `${Math.round(k / 1000)} 000 կմ`);
+const km = (n: number) => 1e-7 * 2 ** n, name = (k: number) => (k < 0.001 ? `${Math.round(k * 1e6)} մմ` : k < 1 ? `${Math.round(k * 1000)} մ` : k < 100 ? `${k.toFixed(1).replace(".", ",")} կմ` : k < 1000 ? `${Math.round(k)} կմ` : `${Math.round(k / 1000)} 000 կմ`);
 const Pile: React.FC<{ h: number; x?: number; w?: number; y?: number }> = ({ h, x = 0, w = 0.17, y = 0 }) => h < 0.002 ? null : <><RBox at={[x, y + h / 2, 0.2]} size={[w, h, w]} r={Math.min(0.012, h / 3)} mat={clay("#FFFDF6", { rough: 0.9 })} />{Array.from({ length: Math.min(40, Math.ceil(h / 0.055)) }, (_, i) => <RBox key={i} at={[x, y + (i + 0.5) * 0.055, 0.2]} size={[w + 0.004, 0.005, w + 0.004]} r={0.001} mat={clay("#F2A25A")} shadow={false} />)}</>;
 const Peak: Shot = ({ t, T }) => {
   const S = 1.72 / 5.137, n = lerp(7, 26, clamp01((t - T.wha.start - 0.3) / Math.max(1.2, T.ara + 0.4 - T.wha.start - 0.3))), h = km(n) * S, V = shotAt(t, [{ at: 0, c: [0, 1.15, 0], h: 2.7, yaw: 0.06, pitch: 0.03 }, { at: T.wha.start, dur: 7, c: [0, 1.2, 0], h: 2.85, yaw: -0.03, pitch: 0.03 }]);

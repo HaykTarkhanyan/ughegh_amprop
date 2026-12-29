@@ -4,7 +4,7 @@ Set up on 2026-11-26 (DECISIONS #27). Name «Ուղեղ Ամպրոպ», handle `
 group `t.me/ugheghamprop`. All four platforms at launch, with the zero-knowledge video. Research and sources:
 `../_knowledge/short_videos/lit_review.md`, section 10.3.
 
-## What holds now (28 December 2026)
+## What holds now (29 December 2026)
 
 The rest of this file is a history in order of writing; where it differs from this table, the table wins.
 
@@ -13,7 +13,7 @@ The rest of this file is a history in order of writing; where it differs from th
 | YouTube | Claude | `publish.py post <short> --schedule ... --yes`, then `publish.py check` | #36 |
 | TikTok | Claude | TikTok Studio in Playwright, AI label off | #68, #69 |
 | Facebook, Instagram | Aik, by hand | Claude prepares files and texts, opens the pages in Aik's own browser, then `publish.py record` for Facebook (Instagram links stay out of this public repo). Instagram's official API: a test with one Short from mid or late January | #86, #95 |
-| LinkedIn | Aik, by hand | Claude prepares files and texts | #88 |
+| LinkedIn | nobody for now | paused by Aik: no texts, no pages to open | #97 |
 
 Aik picks the day and the hour. No post without a cover (#85).
 
@@ -354,6 +354,12 @@ bulls_cows: the chip still said "1 link left" with that text in the box.
   - YouTube, 14:41, `publish.py post` after a new `auth youtube`; upload and cover 72 s: https://www.youtube.com/watch?v=hXumAX7PH1E
   - LinkedIn, by Aik: https://www.linkedin.com/feed/update/urn:li:activity:7542899671417946112
   - Facebook, by Aik as a Reel from the Page: https://www.facebook.com/reel/1052760397883222/ (record the /reel/ address, not the "share" link: the statistics tool stops on that one)
+- **snow_quiet «Ո՞վ գողացավ փողոցի ձայնը» (2026-12-29):** posted at once on Aik's "right now", no AI label.
+  - YouTube, 20:10 Yerevan time, `publish.py post --privacy public`: https://www.youtube.com/watch?v=ALzgtW8YiiI . The connection broke after the upload, before the cover;
+    the link was already in `published.json`, so `publish.py cover snow_quiet` finished it. After such an error look there first and never run `post` again.
+  - TikTok, 20:18, by Claude in Playwright, "No issues found" and public within minutes: https://www.tiktok.com/@ugheghamprop/video/7724760983620685078 .
+    The hashtag list's rows are `.hashtag-suggestion-item`, "#tag 264 posts"; type and pick them after the upload has finished. "Upload cover" opens a file chooser: answer it with the file-upload tool.
+  - Facebook, by Aik as a Reel: https://www.facebook.com/reel/1153408693992795/ ; Instagram, by Aik.
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 
