@@ -51,7 +51,7 @@ export const studioCompositionClear = (d: StudioDef) => {
         <AbsoluteFill style={{ background: `radial-gradient(70% 36% at 50% 41%, rgba(255,255,255,0.75), rgba(255,255,255,0)), linear-gradient(180deg, ${a} 0%, ${a} 18%, ${b} 100%)` }}>
           {audioOnly ? null : <d.Scene S={S} />}
           <Texts />
-          <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={{ ...L, cap: CAP }} top={1320} />
+          <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={{ ...L, cap: CAP }} top={d.capTop ?? 1320} />
           <Sequence from={Math.round(EC.from * FPS)} name="end card"><SubscribeEndClear /></Sequence>
           {silent ? null : <Audio src={staticFile(`${d.short}/${S.audio}`)} />}
           <Sfx cues={cues} />
