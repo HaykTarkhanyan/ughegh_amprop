@@ -32,4 +32,4 @@ From X2 of `plan_board.json`; facts of 28 November 2026 in `_knowledge/short_vid
 
 ## State
 
-2026-12-29: script, facts, Codex fact check (21 findings over the six films, in `FACTS.md`), usual voice, scene `render/src/three/PaperFold3D.tsx`, draft v1 on Colab: `render/out/drafts/paper_fold/PaperFold3D_v1_draft.mp4`. Not done: Aik's review, a native read of the Armenian, the cover, the texts for posting.
+2026-12-29: script, facts, Codex fact check (21 findings over the six films, in `FACTS.md`), usual voice, scene `render/src/three/PaperFold3D.tsx`, draft v2 on Colab (v1 showed "0 000 km" for a moment): `render/out/drafts/paper_fold/PaperFold3D_v2_draft.mp4`. Not done: Aik's review, a native read of the Armenian, the cover, the texts for posting.
