@@ -1,0 +1,50 @@
+[
+ {
+  "key": "hook",
+  "text": "Փարիզի այս փողոցը լիքն էր մարդկանցով։ Իսկ լուսանկարում ոչ ոք չկա։ Համարյա ոչ ոք։",
+  "screen": "Ո՞ւր են բոլորը",
+  "screen_small": "Louis Daguerre, 1838",
+  "visual": "Frame 0: the photograph of the Boulevard du Temple fills the picture."
+ },
+ {
+  "key": "when",
+  "text": "1838 թվականի գարունն է, առավոտյան ժամը 8-ը։ Լուի Դագերը փայտե խցիկն ուղղել է բարձր պատուհանից դեպի բուլվարը։",
+  "screen_small": "վերակազմություն",
+  "visual": "A model of the boulevard from above: two rows of young trees, tall houses, people in top hats and wide skirts, carts; in front the wooden camera at a window."
+ },
+ {
+  "key": "slow",
+  "text": "Այն ժամանակ թիթեղին մի քանի րոպե լույս էր պետք։ Քայլողը մի տեղում վայրկյանից էլ քիչ էր մնում ու գրեթե հետք չէր թողնում։ Կառքերն էլ։",
+  "screen_small": "Daguerre, 1839",
+  "visual": "A clock runs through several minutes; everybody who moves turns to glass and is gone, the street stays bright."
+ },
+ {
+  "key": "man",
+  "text": "Բայց անկյունում մեկը կանգնած է։ Կոշիկներն են փայլեցնում, ու նա բավական երկար անշարժ է մնացել։ Սա համարվում է մարդու՝ մեզ հայտնի ամենահին լուսանկարը։",
+  "screen_small": "City of Paris, 2026",
+  "visual": "The photograph again, the picture moves in on the corner at the lower left until the small dark figure with one raised foot stands large."
+ },
+ {
+  "key": "boy",
+  "text": "Կողքին կոշիկ մաքրողն է։ Նա անընդհատ շարժվում էր, դրա համար էլ քսված է ստացվել։ Երկուսի անունն էլ ոչ ոք չգիտի։",
+  "screen_small": "Pfennig-Magazin, 1839",
+  "visual": "The model: the man's legs are sharp, his head is soft; the bootblack is smeared as a whole, his arms most."
+ },
+ {
+  "key": "mirror",
+  "text": "Ի դեպ, նկարը հայելային է։ Իրականում այդ անկյունը ոչ թե ձախ կողմում էր, այլ աջ։",
+  "visual": "The photograph turns round like a page: the man goes from the lower left to the lower right."
+ },
+ {
+  "key": "plate",
+  "text": "Բուն թիթեղը Մյունխենում է, բայց պատկերը գրեթե չկա։ Երկրորդ աշխարհամարտի տարիներին ու դրանից հետո այն վնասվել էր, իսկ 1970-ականներին վերականգնելիս բոլորովին փչացավ։ Մենք նայում ենք ավելի վաղ արված պատճենին։",
+  "screen_small": "Ballhause, 2012",
+  "visual": "A silver plate in a frame whose picture fades into blisters and streaks; beside it the paper copy."
+ },
+ {
+  "key": "closing",
+  "text": "Բոլորն անցան ու գնացին։ Մնացին միայն նրանք, ովքեր երկար մի տեղում էին։",
+  "screen": "Մնացին նրանք,|ովքեր կանգ առան",
+  "visual": "The model: the crowd streams past as glass, the man and the bootblack stay. Back to frame 0."
+ }
+]

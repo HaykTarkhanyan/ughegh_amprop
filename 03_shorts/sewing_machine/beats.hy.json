@@ -1,0 +1,48 @@
+[
+ {
+  "key": "hook",
+  "text": "Կարի մեքենայի ասեղը կտորի միջով երբեք լրիվ չի անցնում։ Բա ներքևի թելն ո՞վ է միացնում վերևինին։",
+  "screen": "Ասեղը լրիվ չի անցնում։|Ո՞վ է միացնում թելերը",
+  "visual": "Frame 0: a sewing machine from the side on a table, cloth under the needle; under the plate a question mark glows."
+ },
+ {
+  "key": "threads",
+  "text": "Սովորական կարի համար երկու թել է պետք։ Մեկը վերևից է գալիս ու անցնում ասեղի ծայրի անցքով։ Մյուսը կտորի տակ է՝ փոքրիկ կոճի վրա։",
+  "screen_small": "Kerr, 2008",
+  "visual": "The machine cut open along the seam: red thread from above through the eye at the needle's point, blue thread on a bobbin below the cloth."
+ },
+ {
+  "key": "loop",
+  "text": "Ասեղն իջնում է մինչև վերջ, հետո մի քանի միլիմետր բարձրանում։ Կտորը թելը չի թողնում, ու այն ասեղի կողքին փքվում, օղակ է դառնում։",
+  "visual": "Close up: the needle at its lowest, rises a little, the thread bulges to the side just above the eye."
+ },
+ {
+  "key": "carry",
+  "text": "Հենց այդ պահին կեռիկը մտնում է օղակի մեջ, լայնացնում այն ու տանում ամբողջ կոճի շուրջը։",
+  "screen_small": "պտտվող կեռիկով մեքենա · Union Special, 1980",
+  "visual": "The hook turns counter-clockwise, its point enters the loop at 12 o'clock, pulls it wide; one side goes in front of the bobbin, the other behind it."
+ },
+ {
+  "key": "secret",
+  "text": "Բայց թելն ինչպե՞ս է անցնում կոճի հետևով։ Գաղտնիքը սա է. կոճի տուփն իր տեղում ազատ է նստած, ամուր կապված չէ։ Մի փոքր արանք կա, ու թելը սահում է նրա շուրջբոլորը։",
+  "screen_small": "Kerr, 2008",
+  "visual": "Seen from the side: a small gap round the bobbin holder, which rocks a little in its seat; the red loop slides through; only a little finger keeps the holder from turning."
+ },
+ {
+  "key": "tighten",
+  "text": "Հետո վերևի լծակը թելը հետ է քաշում։ Երկու թելն իրար են բռնում կտորի մեջտեղում, ու կտորը մի քայլ առաջ է գնում։",
+  "visual": "The lever above goes up, the loop shrinks, the crossing of red and blue is pulled into the middle of the cloth; the teeth push the cloth one step while the needle is out."
+ },
+ {
+  "key": "speed",
+  "text": "Հանգույց չկա, թելերն ուղղակի իրար են բռնած։ Կան տնային մեքենաներ, որոնք սա րոպեում մինչև 850 անգամ են անում։",
+  "screen_small": "Brother CS6000i · 850 կար/րոպե",
+  "visual": "The finished seam cut along its length: red above, blue below, they hook into each other in the middle of the cloth; the machine runs at full speed."
+ },
+ {
+  "key": "closing",
+  "text": "Մենք ասեղին ենք նայում, բայց գործը կտորի տակ է արվում։",
+  "screen": "Գործը կտորի|տակ է արվում",
+  "visual": "The machine from outside again; the table becomes see-through and shows the hook turning. Back to frame 0."
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "key": "hook",
+  "text": "Մաշկիդ վերին շերտի բջիջները մոտ մեկուկես ամսում փոխվում են։ Բա դաջվածքն ինչո՞ւ է մնում։",
+  "screen": "Ինչո՞ւ է|դաջվածքը մնում",
+  "screen_small": "Weinstein, 1984 · Iizuka, 1994",
+  "visual": "Frame 0: a forearm with a tattoo of the pink brain; tiny flakes of skin fall from it, the picture stays."
+ },
+ {
+  "key": "layer",
+  "text": "Այդ շերտը թևիդ վրա միլիմետրի տասներորդ մասից էլ բարակ է։ Իսկ թանաքը դրանից ներքև է, մյուս շերտում, որը չի թափվում։",
+  "screen_small": "Sandby-Møller et al., 2003",
+  "visual": "The skin cut open, thicknesses roughly to scale: a thin wavy outer layer that flakes off, a layer about ten times thicker under it with dark clumps of ink in its upper part."
+ },
+ {
+  "key": "cells",
+  "text": "Այնտեղ իմունային բջիջները՝ մակրոֆագերը, կուլ են տալիս թանաքի հատիկներն ու պահում իրենց մեջ։",
+  "visual": "A round bulky cell with a face stretches out, swallows grains of ink into bubbles and keeps them."
+ },
+ {
+  "key": "mice",
+  "text": "Գիտնականները մկների պոչին կանաչ դաջվածք արեցին, հետո այդ բջիջները սպանեցին։ Հատիկներն ազատ մնացին մաշկի մեջ, բայց դաջվածքը նույն տեսքն ուներ։",
+  "screen_small": "Baranska et al., 2018 · մկներ",
+  "visual": "A mouse with green stripes on its tail; a window into the tail shows the cells going pale and vanishing, the grains stay about where they were; the tail looks the same."
+ },
+ {
+  "key": "again",
+  "text": "Հետո արյունից եկած բջիջներից նոր մակրոֆագեր առաջացան ու նույն հատիկները նորից կուլ տվեցին։ 90-րդ օրը դաջվածքն էլի նույնն էր։",
+  "screen_small": "Baranska et al., 2018 · մկներ",
+  "visual": "New cells climb out of a small blood vessel, swallow the same grains; the tail is unchanged, a calendar shows day 90."
+ },
+ {
+  "key": "people",
+  "text": "Մարդու մաշկում այս փոխանցումն ուղղակիորեն դեռ չեն տեսել։ Հնարավոր է՝ նման բան կա, բայց ապացուցված չէ։ Ու թանաքը միայն մակրոֆագերը չեն պահում։",
+  "screen_small": "Baranska et al., 2018 · Kröger et al., 2023",
+  "visual": "A human arm beside the mouse with a question mark; in the window a round cell and a long spindle-shaped one, both with grains."
+ },
+ {
+  "key": "laser",
+  "text": "Լազերը հատիկները մանրացնում է, ու մարմինը մի մասը տանում է։ Մյուս մասը նորից կուլ են տալիս։ Մի մեծ հետազոտության մեջ 10 սեանսից հետո մարդկանց կեսից պակասի դաջվածքն էր ջնջվել։",
+  "screen_small": "Bencini et al., 2012 · 352 մարդ, 1995-2010",
+  "visual": "A short flash, grains break into smaller ones, some drift away along a lymph vessel, some are swallowed again; ten sessions, then a bar: 47% of the people."
+ },
+ {
+  "key": "closing",
+  "text": "Դաջվածքը մաշկի վրայի նկար չէ։ Այն մաշկի մեջ է, ու բջիջներն այն պահում են։",
+  "screen": "Այն մաշկի մեջ է,|բջիջներն են պահում",
+  "visual": "The arm again; through the skin one sees the cells holding the brain's outline like a mosaic. Back to frame 0."
+ }
+]

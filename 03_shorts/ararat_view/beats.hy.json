@@ -1,0 +1,51 @@
+[
+ {
+  "key": "hook",
+  "text": "Պատկերացրու՝ Արարատի գագաթին ես։ Մինչև ո՞ւր կտեսնես։",
+  "screen": "Մինչև ո՞ւր է երևում|Արարատից",
+  "visual": "Frame 0: the boy on a rounded white dome of snow, hand over his eyes; far ranges fade into blue.",
+  "pause_after": 0.6
+ },
+ {
+  "key": "ball",
+  "text": "Եթե Երկիրը հարթ ծովով պատված գունդ լիներ, հորիզոնը մոտ 256 կիլոմետր հեռու կլիներ։ Գագաթի բարձրությունը 5137 մետր է, մնացածը երկրաչափություն է։",
+  "screen_small": "մեր հաշվարկը, առանց օդի ազդեցության",
+  "visual": "A cut ball with a mountain much too large on it; the line of sight touches the surface at a right angle to the radius."
+ },
+ {
+  "key": "circle",
+  "text": "Այդ շրջանի մեջ են ընկնում և՛ Թբիլիսին, և՛ Թավրիզը։ Բայց դրանք չես տեսնի. արանքում լեռներ են։",
+  "screen_small": "մեր հաշվարկը, բարձրությունների քարտեզով",
+  "visual": "A relief map with a circle of 256 km round Ararat; Tbilisi and Tabriz light up inside it and are hidden by ridges."
+ },
+ {
+  "key": "near",
+  "text": "Երևում են Երևանը, Արագածն ու Սևանի մի կտորը։ 1829-ին, երբ Պարրոտն ու Աբովյանը բարձրացան, Երևանն այնտեղից մուգ կետ էր՝ ձեռքի ափից ոչ մեծ։",
+  "screen_small": "Parrot, «Journey to Ararat»",
+  "visual": "The view from the snow: a hazy plain, a dark spot, Aragats behind it, a strip of dark blue to the right."
+ },
+ {
+  "key": "kazbek",
+  "text": "Իսկ բարձր լեռը հորիզոնից այն կողմ էլ կարող է երևալ։ Մեր հաշվարկով՝ Կազբեկը ոչինչ չի ծածկում, ու շատ մաքուր օդին գուցե երևա, թեև 333 կիլոմետր հեռու է։",
+  "screen_small": "մեր հաշվարկը, բարձրությունների քարտեզով",
+  "visual": "The bulge of the Earth between two mountains; the line passes with a clear gap over a ridge a third of the way along and touches the white tip of Kazbek."
+ },
+ {
+  "key": "elbrus",
+  "text": "Էլբրուսը՝ ոչ, չնայած հին գրքերում գրել են, թե երևում է։ Երկրի կլորությունը մենակ չէր ծածկի, բայց արանքի լեռների հետ ծածկում է։",
+  "screen_small": "Bryce, 1877 · մեր հաշվարկը",
+  "visual": "The same picture for Elbrus: a ridge at 171 km stands about 340 m above the line."
+ },
+ {
+  "key": "parrot",
+  "text": "Պարրոտը 1811-ին Կազբեկի լանջին էր, երբ ամպերի արանքից հարավում մի միայնակ գագաթ երևաց։ Գրել է՝ ամենայն հավանականությամբ, Արարատն էր։ 18 տարի անց նա կանգնեց դրա գագաթին։",
+  "screen_small": "Parrot, «Journey to Ararat»",
+  "visual": "A young man in a snowstorm on a slope; the clouds open and show a lonely white peak far to the south."
+ },
+ {
+  "key": "closing",
+  "text": "Եթե Երևանից Արարատի գագաթն ես տեսնում, գագաթից էլ ուղիղ գիծ կա մինչև քո պատուհանը։",
+  "screen": "Գագաթից ուղիղ գիծ կա|մինչև քո պատուհանը",
+  "visual": "A balcony in Yerevan with the boy waving, Ararat in the evening light; a thin line runs from its top to the balcony. Back to frame 0."
+ }
+]

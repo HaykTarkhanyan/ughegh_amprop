@@ -1,0 +1,49 @@
+[
+ {
+  "key": "hook",
+  "text": "Վերցրու տարիքդ։ Թե զույգ է, կիսիր։ Թե կենտ է, բազմապատկիր 3-ով ու գումարիր 1։ Ու այդպես՝ նորից ու նորից։",
+  "screen": "Վերցրու տարիքդ",
+  "visual": "Frame 0: a birthday cake with number candles; two doors behind it, one marked with a half, one with times three plus one.",
+  "pause_after": 0.8
+ },
+ {
+  "key": "example",
+  "text": "Օրինակ՝ 12 տարեկան ես։ 6, 3, 10, 5, 16, 8, 4, 2, 1։",
+  "visual": "A ball hops over numbered posts whose height is the number: 12, 6, 3, 10, 5, 16, 8, 4, 2, 1."
+ },
+ {
+  "key": "question",
+  "text": "1-ից հետո պտտվում ես տեղում՝ 4, 2, 1, 4, 2, 1։ Հարցը սա է. 1-ից սկսած բոլո՞ր ամբողջ թվերն են վերջում հասնում 1-ի։",
+  "screen_small": "Collatz-ի խնդիրը",
+  "visual": "The ball runs round a little triangle 4, 2, 1; many balls roll down many paths that join like rivers."
+ },
+ {
+  "key": "wild",
+  "text": "Տարիքների մեծ մասն արագ է հասնում։ Բայց 27-ը 111 քայլ է անում, ու ճանապարհին բարձրանում է մինչև 9232։",
+  "screen_small": "մեր հաշվարկը",
+  "visual": "The path of 27 drawn as a mountain range to scale, a counter of steps, the peak 9232 at step 77."
+ },
+ {
+  "key": "checked",
+  "text": "Համակարգիչները ստուգել են բոլոր թվերը մինչև 2 սեքստիլիոն ու մի քիչ էլ ավելի։ Դա 2 է ու 21 զրո։ Բոլորը հասել են 1-ի։",
+  "screen_small": "Bařina, 2025 · 2⁷¹",
+  "visual": "Rows of computer cabinets; over them a 2 with twenty-one zeros that unrolls."
+ },
+ {
+  "key": "noproof",
+  "text": "Բայց դա ապացույց չէ։ Գուցե շատ հեռվում մի թիվ կա, որը երբեք 1-ի չի հասնի։ Հերթով ստուգելով երբեք չես ապացուցի, որ չկա. թվերը վերջ չունեն։",
+  "visual": "The camera flies past the checked part of a road of numbers into the dark; far away one number with a question mark."
+ },
+ {
+  "key": "tao",
+  "text": "2019-ին Թերենս Թաոն ապացուցեց, որ գրեթե բոլոր թվերը ճանապարհին իջնում են իրենց սկզբից շատ ու շատ ցածր։ Բայց «գրեթե բոլորը» դեռ բոլորը չէ, ու «շատ ցածր» էլ դեռ 1 չէ։",
+  "screen_small": "Tao, 2019 · լոգարիթմական խտության իմաստով",
+  "visual": "Thousands of balls sink far down past a low line and on into the fog, where the end cannot be seen; a few stay high up."
+ },
+ {
+  "key": "closing",
+  "text": "Կանոնը երեխան էլ կհասկանա, իսկ ապացույցը դեռ ոչ ոք չունի։ Տարիքդ քանի՞ քայլ արեց։",
+  "screen": "Տարիքդ|քանի՞ քայլ արեց",
+  "visual": "Back to the cake; the number on it hops down the posts to 1 and a counter asks for the steps."
+ }
+]

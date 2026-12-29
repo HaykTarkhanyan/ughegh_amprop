@@ -1,0 +1,48 @@
+[
+ {
+  "key": "hook",
+  "text": "Ի՞նչ գույն է այս շրջանը։ Մտքումդ պատասխանիր։",
+  "screen": "Ի՞նչ գույն է սա",
+  "visual": "Frame 0: a black picture with nothing white in it, one flat disc of the colour AA5B00 in the middle, which looks orange; the question in dim letters.",
+  "pause_after": 1.2
+ },
+ {
+  "key": "reveal",
+  "text": "Հիմա նորից նայիր։ Շրջանը չենք փոխել, միայն շուրջն ենք լուսավորել։ Իսկ գույնը շատերի աչքին շագանակագույն դարձավ։",
+  "visual": "White grows in from the edges until it touches the disc; the disc keeps exactly the same colour value."
+ },
+ {
+  "key": "back",
+  "text": "Լույսը հանում ենք, ու շրջանը նորից նարնջագույնի է մոտենում։ Լուսավորում ենք, ու շագանակագույնը հետ է գալիս։",
+  "visual": "The white goes and comes back, the disc never changes."
+ },
+ {
+  "key": "why",
+  "text": "Շագանակագույնն առանձին լույս չէ։ Այդպես է երևում նարնջագույնը կամ դեղինը, երբ շուրջը շատ ավելի պայծառ է։",
+  "screen_small": "Buck, 2015",
+  "visual": "One orange lamp alone on a black stage; it is turned down more and more, stays orange, and in the end it is simply off."
+ },
+ {
+  "key": "ratio",
+  "text": "Մի փորձում չափել են. որ դեղնավուն երանգ էլ չմնա, շուրջը պիտի 5-ից 14 անգամ ավելի պայծառ լինի՝ նայած մարդուն։",
+  "screen_small": "DeLawyer, 2018 · ատենախոսություն",
+  "visual": "The disc on white gets darker, the number of times beside it; a scale from 1 to 16 with a band from 5 to 14."
+ },
+ {
+  "key": "lamp",
+  "text": "Դրա համար էլ շագանակագույն լուսացույց չկա. մթության մեջ վառվող լամպն իր շրջապատից միշտ պայծառ է։ Այդ գույնը ծիածանի մեջ էլ չես գտնի։",
+  "screen_small": "Buck, 2015",
+  "visual": "A traffic light at night whose middle lamp is meant to be brown and glows amber; then a rainbow over hills, red outside, violet inside."
+ },
+ {
+  "key": "screen",
+  "text": "Իսկ հեռախոսդ շոկոլադն ինչպե՞ս է ցույց տալիս։ Վառում է կարմիրը, մի քիչ էլ կանաչը, ու երկուսն էլ թույլ։ Շագանակագույն կետ էկրանի մեջ չկա։",
+  "visual": "A phone with a bar of chocolate; a magnifying glass shows red, green and blue dots: red at two fifths, green at a tenth, blue off."
+ },
+ {
+  "key": "closing",
+  "text": "Գույնն առանձին չես տեսնում։ Տեսողությունդ այն համեմատում է շրջապատի հետ։",
+  "screen": "Տեսողությունդ|համեմատում է",
+  "visual": "The disc on white; then back to frame 0, where it stands on black."
+ }
+]

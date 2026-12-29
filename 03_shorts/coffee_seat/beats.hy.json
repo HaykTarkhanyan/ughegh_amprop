@@ -1,0 +1,48 @@
+[
+ {
+  "key": "hook",
+  "text": "Մի բաժակ սև սուրճի մեջ ընդամենը մոտ 2 կիլոկալորիա կա։ Դրանով մարմինդ մոտ 2 րոպե կաշխատի։ Բա ինչո՞ւ ես արթնանում։",
+  "screen": "Սուրճն ինչպե՞ս է|արթնացնում",
+  "screen_small": "USDA · 237 գ, առանց կաթի ու շաքարի",
+  "visual": "Frame 0: the boy, half asleep, with a big cup of black coffee; over the cup a tiny battery with one thin red line."
+ },
+ {
+  "key": "adenosine",
+  "text": "Ուղեղումդ մի փոքրիկ մոլեկուլ կա՝ ադենոզինը։ Նա նստում է նյարդային բջիջների վրա՝ իր աթոռներին, ու դա օգնում է, որ քունդ տանի։ Քնի ազդանշաններից մեկը սա է։",
+  "visual": "Ten small armchairs on the wall of nerve cells; sleepy violet adenosine figures sit down, the lamp on each chair goes on, the big face behind (the brain) grows sleepy."
+ },
+ {
+  "key": "caffeine",
+  "text": "Կոֆեինը նման է նրան ու տեղավորվում է նույն աթոռին։ Բայց ոչինչ չի միացնում, պարզապես տեղն է զբաղեցնում։ Ադենոզինը կանգնած է մնում, ու դու արթուն ես։",
+  "visual": "Smaller brown caffeine figures slip onto the same chairs, the lamps stay dark; adenosine stands in front with nowhere to sit; the big face wakes up."
+ },
+ {
+  "key": "half",
+  "text": "Բոլոր աթոռները չի զբաղեցնում։ Մի փոքր հետազոտության մեջ մեկ բաժակն ուղեղի մի հատվածում զբաղեցրել էր մոտավորապես կեսը։",
+  "screen_small": "Ishibashi et al., 2022 · Պարկինսոնով 3 մարդ",
+  "visual": "The row of ten chairs: five with caffeine, a few with adenosine, some empty; they get up and swap all the time."
+ },
+ {
+  "key": "leave",
+  "text": "Ու դանդաղ է հեռանում։ Կոֆեինի կեսը դեռ մարմնումդ է 3-ից 10 ժամ հետո՝ նայած մարդուն։ Երեկոյան խմածդ գիշերն էլ է քեզ հետ։",
+  "screen_small": "Blanchard & Sawers, 1983 · 2,7-9,9 ժամ",
+  "visual": "A cup that empties by half and by half again next to a clock; two curves, a fast person and a slow one."
+ },
+ {
+  "key": "tired",
+  "text": "Իսկ հոգնածությունը լրիվ չի անցնում։ 49 ժամ չքնած մարդկանց շատ կոֆեին տվեցին։ Իրենց գրեթե հանգստացած էին զգում, բայց պառկելիս մոտ 10 րոպեում քնում էին։ Առանց կոֆեինի՝ 5, իսկ հանգստացած օրը՝ 20։",
+  "screen_small": "Penetar et al., 1993 · միջինը",
+  "visual": "A man says he feels fine; behind him his grey shadow sleeps on its feet; three columns: 5, 10 and 20 minutes until asleep."
+ },
+ {
+  "key": "crash",
+  "text": "Ասում են՝ երբ կոֆեինը վերջանում է, կուտակված հոգնածությունը միանգամից վրա է տալիս։ Մեկ բաժակի մասին նման ապացույց չգտանք։",
+  "visual": "A wave of violet figures rushes at the chairs in a comic drawing; a stamp falls on the picture: no proof found."
+ },
+ {
+  "key": "closing",
+  "text": "Սուրճը քնի տեղը չի բռնում։ Նա միայն ադենոզինի աթոռն է զբաղեցնում։",
+  "screen": "Ադենոզինի աթոռը|զբաղված է",
+  "visual": "The cup sits in an armchair, adenosine waits standing with a pillow. Back to frame 0."
+ }
+]

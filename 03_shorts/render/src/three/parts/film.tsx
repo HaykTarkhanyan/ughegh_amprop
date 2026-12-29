@@ -19,7 +19,8 @@ export const film = <T extends Base>(times: (S: Timeline) => T, plan: (T: T) => 
     const dip = Math.max(0, ...cuts.slice(1).map(([c, Sh], i) => (cuts[i][1] === Sh && i < cuts.length - 2 ? 0 : 1 - Math.min(1, Math.abs(t - c) / 0.16)))); // the same shot going on: no dip
     const n = cuts.filter(([c], i) => i === 0 || t >= c).length - 1, Sh = cuts[n][1], back = n === cuts.length - 1;
     // on a dark or busy picture the titles stand on a band of the page's colour
-    const a = back ? ramp(t, T.end + 0.3, 0.4) : 1 - ramp(t, T.hookEnd - 0.35, 0.3), b = t > T.last && t < T.end + 0.3 ? ramp(t, T.last, 0.4) * (1 - ramp(t, T.end, 0.25)) : 0;
+    // an empty `hook`: the film draws its own opening words (brown_light: nothing white or yellow may stand on its black frame)
+    const a = !hook ? 0 : back ? ramp(t, T.end + 0.3, 0.4) : 1 - ramp(t, T.hookEnd - 0.35, 0.3), b = t > T.last && t < T.end + 0.3 ? ramp(t, T.last, 0.4) * (1 - ramp(t, T.end, 0.25)) : 0;
     return (
       <>
         <Sh key={back ? "back" : cuts.findIndex(([, x]) => x === Sh)} t={back ? 0 : t} T={T} />
