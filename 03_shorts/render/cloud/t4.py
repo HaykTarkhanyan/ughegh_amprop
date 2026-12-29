@@ -53,6 +53,14 @@ def colab(cmd: str, timeout: int = 300) -> str:
     return out
 
 
+def new_session(notebook: str) -> None:
+    """A T4 under the name SESSION; cloud/colab_new.py asks again when Colab's answer gets lost."""
+    r = subprocess.run(["wsl", "-d", "Ubuntu", "-e", "bash", "-lc", f"~/.local/share/uv/tools/google-colab-cli/bin/python '{wsl(HERE / 'cloud/colab_new.py')}' {SESSION} {notebook}"],
+                       stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=700)
+    if r.returncode:
+        raise RuntimeError(f"no T4: {(r.stdout + r.stderr)[-900:]}")
+
+
 def wsl(p: Path) -> str:
     return "/mnt/" + p.drive[0].lower() + p.as_posix()[2:]
 
@@ -62,6 +70,7 @@ def main() -> None:
     a.add_argument("film", help="<short>:<Id>:<Name>")
     a.add_argument("--scale", type=float, default=1)
     a.add_argument("--frames", type=int, help="only the first N frames, to test the way itself")
+    a.add_argument("--notebook", default="", help="take over a machine whose answer was lost: the id after nbh= in the Colab CLI's log (cloud/colab_new.py)")
     a = a.parse_args()
     short, cid, name = a.film.split(":")
     n = a.frames or finals.frames_planned(short)
@@ -85,7 +94,7 @@ def main() -> None:
                 t.add(HERE / f, f)
         (x / "setup.py").write_text(SETUP, encoding="utf-8")
         (x / "poll.py").write_text(POLL, encoding="utf-8")
-        colab(f"new -s {SESSION} --gpu T4")
+        new_session(a.notebook)
         try:
             colab(f"upload -s {SESSION} '{wsl(x / 'job.tar.gz')}' /content/job.tar.gz")
             o = colab(f"exec -s {SESSION} --timeout 400 -f '{wsl(x / 'setup.py')}'", 420)
