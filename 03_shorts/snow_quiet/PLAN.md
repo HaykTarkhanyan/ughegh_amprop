@@ -41,3 +41,6 @@ Who stole the sound of the street? Three suspects. Fewer cars: 29% fewer in snow
 - **SQ3:** try the clap outdoors in fresh snow before the video goes out: do you hear the difference?
 - **SQ4:** the new first line «Մեկնաբանություններում արդեն ձյուն է գալիս, բոլորը գոռում են։ Վարագույրը բացում ես, իսկ դրսում լուռ է։» - keep it, or say it in your own words? The old one was «Վարագույրը դեռ չես բացել, բայց արդեն գիտես՝ ձյուն է եկել։ Դրսում լուռ է։»
 - **SQ5:** the comment itself is only shown, nobody reads it out. Do you want to say it aloud before the first line?
+- **SQ6:** on the end card the brain walks over the comment and covers some of its words for about four seconds. Move the brain and the button down onto the dark part? Pick: yes.
+
+**Draft v2 with the voice, 29 December 2026:** the new first line is voiced (usual voice), the other seven clips are the old ones; 86.5 s, `render/out/drafts/snow_quiet/SnowQuiet_v2_draft.mp4`, rendered on Colab.

@@ -1,0 +1,20 @@
+title = "snow_quiet v2 voiced and on a review page; Instagram by hand in January; films render in the cloud"
+date = "2026-12-29"
+time = "14:20"
+session_id = "7b78b2e9-fff8-45c7-89dc-9d6c01770a49"
+areas = ["03_shorts/snow_quiet", "03_shorts/render/cloud", "DECISIONS.md", "CONVENTIONS.md", "CLAUDE.md"]
+done = [
+  "snow_quiet: the new first line voiced ($0.002), real timeline, draft v2 with sound (86.5 s, -14.1 LUFS) rendered on a Colab T4 in 12 min; review page opened.",
+  "DECISIONS #95: Instagram by hand in January, then one Short tests Meta's official API. Two notes corrected: the posts before the first lock were made with the automated browser, not the API.",
+  "DECISIONS #96: drafts and finals render on Colab, then Google Cloud, never on the laptop without Aik's yes. The three laptop scripts stop without AIK_OK=1; rule in CLAUDE.md, CONVENTIONS.md, the skill and the global CLAUDE.md.",
+  "cloud/colab_new.py: a lost answer of Colab no longer loses the machine (`_learnings/2026-12-29-1440_...`).",
+]
+pending = [
+  "Aik: SQ4, SQ5, SQ6 and comments on the snow_quiet page.",
+  "Aik: Q5, do the TikTok uploads go to Aik by hand (TikTok's terms bar scripts, #27)? Q1, is the year_theme v2 script OK? Q2, the open questions of the other new Shorts. Q3, a limit on new Shorts while drafts wait. Q4, Business Suite with the Instagram login alone.",
+  "Instagram API: the upload code, before mid January (#95).",
+  "validate_episode.py --stage render complains about every narration resampled to 48 kHz (earworm and waiting too): the check compares hashes and is out of date.",
+]
+next = ["Work in the comments on snow_quiet, then its final on Colab."]
+files = ["03_shorts/snow_quiet/PLAN.md", "03_shorts/render/cloud/colab_new.py", "03_shorts/render/cloud/t4.py"]
+notes = "The automatic second request of colab_new.py has not met a real slow answer yet; taking over a lost machine has worked once."
