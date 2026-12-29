@@ -8,18 +8,18 @@
  },
  {
   "key": "seven",
-  "text": "Սովորական թերթը 6 կամ 7 անգամից հետո այլևս չի ծալվում։ Ամեն ծալելիս շերտերը կրկնապատկվում են. 7-րդից հետո արդեն 128 շերտ է, մոտ 13 միլիմետր։",
+  "text": "Սովորական թերթը 6 կամ 7 անգամից ավելի ծալելը շատ դժվար է։ Ամեն ծալելիս շերտերը կրկնապատկվում են. 7-րդից հետո արդեն 128 շերտ է, մոտ 13 միլիմետր։",
   "screen_small": "հաշվարկ՝ 0,1 մմ × 128 = 12,8 մմ",
   "visual": "The stack grows: 2, 4, 8 ... 128; the sheet shrinks to a thick little brick; he pushes with both hands."
  },
  {
   "key": "bend",
-  "text": "Ու այդ հաստ կտորի համար արդեն ծալվելու տեղ չկա. գրեթե ամբողջ թուղթը գնում է ծռվող մասի մեջ։",
+  "text": "Ու այդ հաստ կտորի համար ծալվելու տեղ գրեթե չկա. դրսի շերտերը ծռվելիս շատ ավելի երկար ճանապարհ պիտի անցնեն, քան ներսինները։",
   "visual": "Close: the fold from the side, the outer layers run a long way round, the inner ones hardly any."
  },
  {
   "key": "record",
-  "text": "Երկար ժամանակ ասում էին, որ 7-ից ավելի հնարավոր չէ։ 2002 թվականին ամերիկացի աշակերտուհի Բրիթնի Գալիվանը ծալեց 12 անգամ։ Նրան պետք եկավ 1200 մետր բարակ թուղթ։",
+  "text": "Ասում էին, որ 7 կամ 8 անգամից ավելի հնարավոր չէ։ 2002 թվականին ամերիկացի աշակերտուհի Բրիթնի Գալիվանը ծալեց 12 անգամ։ Օգտագործեց մոտ 1200 մետր բարակ թուղթ։",
   "screen_small": "Guinness World Records, 2002",
   "visual": "A long corridor, a girl and a band of tissue paper that runs to the horizon; it folds up in one direction, the counter goes to 12."
  },
@@ -31,7 +31,7 @@
  },
  {
   "key": "moon",
-  "text": "Իսկ 42-րդին կհասներ Լուսին ու մի քիչ էլ կանցներ։",
+  "text": "Իսկ 42-րդին Լուսնից էլ հեռու կհասներ։",
   "screen_small": "հաշվարկ՝ 0,1 մմ × 2⁴² ≈ 440 000 կմ",
   "visual": "The camera flies up with the stack, past clouds, past the station, to the Moon, 384,000 km."
  },

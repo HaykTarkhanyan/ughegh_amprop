@@ -1,0 +1,64 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "text": "Ասում են՝ հայելին աջն ու ձախը փոխում է։ Բա ինչո՞ւ գլուխդ ու ոտքերդ չի փոխում։",
+      "file": "hook.wav",
+      "seconds": 5.34,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "test": {
+      "text": "Փորձենք։ Աջ ձեռքդ բարձրացրու։ Հայելու մեջ էլ նույն կողմի ձեռքն է բարձրանում։ Աջը մնաց աջ կողմում, գլուխը՝ վերևում։",
+      "file": "test.wav",
+      "seconds": 8.38,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "depth": {
+      "text": "Հիմա ձեռքդ մեկնիր դեպի հայելին։ Արտացոլանքը մեկնում է դեպի քեզ։ Ահա ինչն է հայելին շրջում՝ առաջն ու հետևը։",
+      "file": "depth.wav",
+      "seconds": 8.77,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "glove": {
+      "text": "Դա նման է շուռ տված ձեռնոցի. աջ ձեռքի ձեռնոցը դառնում է ձախ ձեռքի։",
+      "file": "glove.wav",
+      "seconds": 4.56,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "why": {
+      "text": "Իսկ մենք ուրիշ բան ենք պատկերացնում. իբր հայելու մեջ մի մարդ է կանգնած, որը շրջվել ու մեզ է նայում։ Շրջվողի աջ ձեռքն իսկապես մյուս կողմում է հայտնվում։ Բայց հայելու մեջ ոչ ոք չի շրջվել։",
+      "file": "why.wav",
+      "seconds": 12.5,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "letters": {
+      "text": "Բա տառե՞րը։ Թուղթը դու ես շրջում, երբ հայելուն ցույց ես տալիս։ Թափանցիկ թաղանթի վրա գրիր ու առանց շրջելու պահիր հայելու առաջ. արտացոլանքն էլ նույն կերպ է կարդացվում։",
+      "file": "letters.wav",
+      "seconds": 10.43,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "closing": {
+      "text": "Հայելին աջն ու ձախը չի փոխում։ Նա փոխում է առաջն ու հետևը։",
+      "file": "closing.wav",
+      "seconds": 4.19,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    }
+  }
+}

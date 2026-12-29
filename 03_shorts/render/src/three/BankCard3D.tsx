@@ -1,5 +1,5 @@
 // bank_card: the terminal feeds the card through the air (03_shorts/bank_card: script, FACTS.md). 3D studio (DECISIONS #77).
-// Colours: turquoise rings = the terminal's field, yellow sparks = the current it makes, copper = the coil, violet = the card's answer. The terminal and the card are invented, no bank's logo.
+// Colours: turquoise lines = the terminal's field, yellow sparks = the current it makes, copper = the coil, violet = the card's answer. The terminal and the card are invented, no bank's logo.
 import React from "react";
 import type { Cue } from "../series/sfx";
 import { lerp } from "../theme";
@@ -22,8 +22,8 @@ const times = (S: Timeline) => ({
   fie: S.beat("field"), n13: S.at("field", "13"), cur: S.at("field", "հոսանք"), wake: S.at("field", "արթնանում"),
   ans: S.beat("answer"), strong: S.at("answer", "ուժեղ"), feels: S.at("answer", "զգում"),
   nea: S.beat("near"), weak: S.at("near", "թուլանում"), cm: S.at("near", "սանտիմետր"),
-  cod: S.beat("code"), fresh: S.at("code", "նոր"), old: S.at("code", "Հին"),
-  eag: S.beat("eagle"), gift: S.at("eagle", "արծիվ"), bug: S.at("eagle", "գաղտնալսող"), radio: S.at("eagle", "ռադիոալիքով"), seven: S.at("eagle", "յոթ"),
+  cod: S.beat("code"), fresh: S.at("code", "նոր"), old: S.at("code", "Նույն"),
+  eag: S.beat("eagle"), gift: S.at("eagle", "զինանշան"), bug: S.at("eagle", "գաղտնալսող"), radio: S.at("eagle", "ռադիոալիքով"), seven: S.at("eagle", "յոթ"),
   clo: S.beat("closing"), wakes: S.at("closing", "Արթնանում"),
   hookEnd: S.beat("inside").start, last: S.beat("closing").start, end: stop(S),
 });
@@ -44,7 +44,11 @@ const Card: React.FC<{ t: number; awake: number; clear?: number; flow?: number; 
     <group position={[-0.3, -0.18, 0.013]}>{[0, 1, 2, 3].map((g) => <RBox key={g} at={[g * 0.13, 0, 0]} size={[0.1, 0.022, 0.003]} r={0.001} mat={clay("#DCE4FF")} shadow={false} />)}</group>
   </group>
 );
-const Rings: React.FC<{ t: number; k: number; n?: number; h?: number; r?: number; pull?: number }> = ({ t, k, n = 6, h = 0.85, r = 0.34, pull = 0 }) => k < 0.03 ? null : <>{Array.from({ length: n }, (_, i) => { const u = (t * 0.7 + i / n) % 1, a = (1 - u) ** 1.2 * k * (1 - 0.6 * pull); return <mesh key={i} position={[0, 0.04 + h * u, 0]} rotation={[Math.PI / 2, 0, 0]} material={fade(FIELD, 0.9 * a, { emissive: FIELD, glow: 0.6 })}><torusGeometry args={[r * (1 + 0.55 * u), 0.012 * (1 - 0.5 * u), 10, 56]} /></mesh>; })}</>;
+// the field that links the two coils: closed lines through both, pulsing in place and changing direction (the colour), not waves that fly off
+const Rings: React.FC<{ t: number; k: number; pull?: number }> = ({ t, k, pull = 0 }) => {
+  const s = Math.sin(t * 5.2), a = k * (0.25 + 0.6 * Math.abs(s)) * (1 - 0.45 * pull), c = s > 0 ? FIELD : "#8FF0C8";
+  return k < 0.03 ? null : <>{Array.from({ length: 10 }, (_, i) => <group key={i} rotation={[0, (i / 10) * Math.PI * 2, 0]}>{[[0.2, 0.17, 1.5], [0.3, 0.27, 1.45]].map(([x, r, h], j) => <mesh key={j} position={[x, 0.2, 0]} scale={[1, h, 1]} material={fade(c, a * (j ? 0.6 : 0.95), { emissive: c, glow: 0.6 })}><torusGeometry args={[r, 0.0075, 8, 48]} /></mesh>)}</group>)}</>;
+};
 const Terminal: React.FC<{ screen: string; ok?: number; needle?: number }> = ({ screen, ok = 0, needle }) => (
   <group><RBox at={[0, 0.11, 0]} size={[0.92, 0.22, 1.2]} r={0.07} mat={clay("#3B3F5C", { rough: 0.45 })} /><RBox at={[0, 0.226, -0.22]} size={[0.74, 0.02, 0.56]} r={0.02} mat={clay(ok > 0.5 ? "#7FE0A0" : "#CFF3EE", { emissive: ok > 0.5 ? "#4FD07F" : "#9FE8DF", glow: 0.35 })} />
     {needle === undefined ? <Words at={[0, 0.24, -0.22]} rot={[-Math.PI / 2, 0, 0]} h={0.17} max={0.68}>{screen}</Words> : <Seg a={[0, 0.245, -0.04]} b={[0.24 * Math.sin(needle), 0.245, -0.04 - 0.24 * Math.cos(needle)]} r={0.014} mat={clay("#D7263D")} shadow={false} />}
@@ -95,7 +99,7 @@ const Code: Shot = ({ t, T }) => {
       <Shop V={V}><group position={[-0.42, 1.12, 0]} rotation={[0, 0.18, 0.02 * Math.sin(t * 2)]} scale={1.15}><Card t={t} awake={1} /></group>
         {out > 0.02 ? slip(lerp(-0.6, 0.2, out), lerp(1.14, 0.62, out), lerp(0.02, 0.4, out), "7K3 912", "#EAF9E8", -0.05) : null}
         {th > 0.02 ? <group position={[lerp(2.2, 0.78, th), 0, -0.35]}><Toy at={[0, -0.42, 0]} yaw={-0.35} scale={0.98} look={{ top: "#3B3642", legs: "#3B3642", hair: "#2C2430", style: "short", logo: false }} pose={{ lean: 0.1, arms: [{ to: [-0.24, 1.12, 0.38], pole: [-1, -0.6, 0] }, { to: [0.1, 1.05, 0.38], pole: [1, -0.6, 0] }], face: { eyes: 1, smile: t > T.old + 1.4 ? -0.6 : 0.4, worry: t > T.old + 1.4 ? 1 : 0, look: [-0.5, -0.5] } }} onHead={<><RBox at={[0, 0.03, 0.17]} size={[0.38, 0.1, 0.09]} r={0.03} mat={clay("#1F1B26")} />{[-0.07, 0.07].map((x) => <Ball key={x} at={[x, 0.03, 0.215]} r={[0.03, 0.026, 0.01]} mat={clay("#FFFFFF")} shadow={false} />)}</>} />{slip(-0.2, 0.72, 0.52, "4F8 026", "#E9E4EA", 0.12)}</group> : null}</Shop>
-      <Tag x={540} y={236} on={Math.min(1.06, pop(t, T.fresh)) * (1 - ramp(t, T.old - 0.2, 0.2))} bg="#CFF1C9" size={50}>նոր կոդ</Tag><Tag x={540} y={236} on={Math.min(1.06, pop(t, T.old + 1.0))} bg="#F3A3A0" size={50}>հին կոդն անցած է</Tag>
+      <Tag x={540} y={236} on={Math.min(1.06, pop(t, T.fresh)) * (1 - ramp(t, T.old - 0.2, 0.2))} bg="#CFF1C9" size={50}>նոր կոդ</Tag><Tag x={540} y={236} on={Math.min(1.06, pop(t, T.old + 1.0))} bg="#F3A3A0" size={50}>երկրորդ անգամ չի անցնի</Tag>
     </>
   );
 };

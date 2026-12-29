@@ -1,0 +1,20 @@
+title = "Eleven new Shorts from idea to voiced draft, scripts checked by Codex"
+date = "2026-12-29"
+time = "16:30"
+session_id = "7b78b2e9-fff8-45c7-89dc-9d6c01770a49"
+areas = ["03_shorts", "03_shorts/render/src/three", "website", "docs"]
+done = [
+  "Aik: take 5 videos not started yet, script and animation, Codex for the fact checks, ask nothing; then 6 more. Picked: armenia_internet, rice_cooker, rolling_coin, closest_planet, life_expectancy; snowman_coat, twinkling_lights, bank_card, mirror_flip, paper_fold, small_places.",
+  "Each: beats, FACTS.md with sources, PLAN.md, usual voice, real timeline, its own 3D scene, draft v1 on Colab.",
+  "Codex (gpt-6.1-sol, high) saw only the scripts: 22 + 21 findings, nearly all taken; the two not taken are in FACTS.md with the evidence (armenia_internet F5, life_expectancy F22).",
+  "Own calculations kept beside the scripts: closest_planet/orbits.py, small_places/places.py.",
+  "New shared parts: parts/film.tsx (cuts, titles, loop, end card), parts/cut.tsx (a turned body cut open).",
+]
+pending = [
+  "Aik: review of the drafts, pages render/out/drafts/five_new_2026-12-29.html and six_new_2026-12-29.html; one small question per film (AI1, RC1, CO1, CP1, LE1, SC1, TL1, BC1, MF1, PF1, SP1).",
+  "Nobody has listened to the voices or read the Armenian as a native speaker.",
+  "Covers and texts for posting, after Aik's OK.",
+]
+next = ["Work in Aik's comments, then finals on Colab."]
+files = ["03_shorts/render/src/studio_index.tsx", "03_shorts/render/PARTS.md", "website/site.json"]
+notes = "Paid: about $0.16 for the voices. Stills were drawn on the laptop in runs under a minute, all films on Colab."

@@ -1,0 +1,72 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "text": "Ձնեմարդուն մուշտակ հագցրինք։ Ավելի շո՞ւտ կհալվի, թե՞ ավելի ուշ։",
+      "file": "hook.wav",
+      "seconds": 3.88,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "guess": {
+      "text": "Թվում է՝ շուտ, չէ՞ որ մուշտակը տաքացնում է։ Բայց մուշտակն ինքը ոչ մի ջերմություն չի տալիս։",
+      "file": "guess.wav",
+      "seconds": 5.28,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "proof": {
+      "text": "Մուշտակի մեջ ջերմաչափ դիր ու թող սենյակում։ Ինչ ջերմաստիճան սենյակում է, նույնն էլ մուշտակի մեջ է։ Վառարանը դու ես. հանգիստ նստած՝ մոտ 100 վատտ ջերմություն ես տալիս։",
+      "file": "proof.wav",
+      "seconds": 10.72,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "air": {
+      "text": "Մուշտակը միայն պահում է այդ ջերմությունը։ Մազերի արանքում օդ է փակված, իսկ անշարժ օդը ջերմությունը ջրից մոտ 20 անգամ վատ է անցկացնում։",
+      "file": "air.wav",
+      "seconds": 10.28,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "snowman": {
+      "text": "Իսկ ձնեմարդու մեջ վառարան չկա։ Դրսի տաքն է ուզում ներս մտնել, ու մուշտակը դանդաղեցնում է դա։ Դրա համար էլ նույն եղանակին մուշտակով ձնեմարդն ավելի ուշ է հալվում։",
+      "file": "snowman.wav",
+      "seconds": 10.8,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "thermos": {
+      "text": "Թերմոսն էլ է դանդաղեցնում ջերմությունը, երկու ուղղությամբ էլ. տաք թեյը երկար է տաք մնում, սառը ջուրը՝ սառը։ Նա չգիտի, թե ներսում ինչ կա։",
+      "file": "thermos.wav",
+      "seconds": 9.71,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "layers": {
+      "text": "Ուրեմն ցրտին մի հաստ շորի փոխարեն երկու բարակն էլ է լավ, արանքում էլի օդ է մնում։ Իսկ թաց շորը վատ է պահում, որովհետև օդի տեղը ջուր է լցվել։",
+      "file": "layers.wav",
+      "seconds": 9.2,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "closing": {
+      "text": "Մուշտակն ինքը չի տաքացնում։ Նա պահում է այն, ինչ ներսում է։",
+      "file": "closing.wav",
+      "seconds": 3.8,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    }
+  }
+}

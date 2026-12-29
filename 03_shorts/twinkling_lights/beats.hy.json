@@ -28,7 +28,7 @@
  },
  {
   "key": "planets",
-  "text": "Իսկ մոլորակները գրեթե չեն թարթում։ Աստղն այնքան հեռու է, որ մեզ համար կետ է։ Մոլորակը փոքրիկ սկավառակ է. մի մասը մթնում է, մյուսը՝ պայծառանում, ու ընդհանուրը գրեթե չի փոխվում։",
+  "text": "Իսկ մոլորակները շատ ավելի քիչ են թարթում։ Աստղն այնքան հեռու է, որ մեզ համար կետ է։ Մոլորակը փոքրիկ սկավառակ է. մի մասը մթնում է, մյուսը՝ պայծառանում, ու ընդհանուրը քիչ է փոխվում։",
   "screen_small": "EarthSky · Sky at Night Magazine",
   "visual": "A star as one dot that jumps; a planet as a disc of many dots, each of which jumps while the sum stays level."
  },
@@ -39,8 +39,8 @@
  },
  {
   "key": "closing",
-  "text": "Թարթողը լույսը չէ։ Թարթողն օդն է։",
-  "screen": "Թարթողը լույսը չէ,|օդն է",
+  "text": "Լամպը հանգիստ վառվում է։ Թարթեցնողն օդն է։",
+  "screen": "Լամպը հանգիստ է,|թարթեցնողն օդն է",
   "visual": "The balcony again; the blobs of air show for a moment over the city. Back to frame 0."
  }
 ]

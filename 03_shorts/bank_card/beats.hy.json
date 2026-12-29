@@ -23,24 +23,24 @@
  },
  {
   "key": "near",
-  "text": "Դաշտը շատ արագ է թուլանում, դրա համար էլ քարտը մի քանի սանտիմետր մոտ պիտի լինի։",
+  "text": "Դաշտը շատ արագ է թուլանում, դրա համար էլ վճարելիս քարտը մի քանի սանտիմետր մոտ ես պահում։",
   "visual": "The card moves away, the rings thin out, the eyes fall shut."
  },
  {
   "key": "code",
-  "text": "Իսկ ամեն վճարման համար չիպը նոր, մեկանգամյա կոդ է հաշվում։ Հին կոդը գողանալն արդեն ոչինչ չի տալիս։",
+  "text": "Իսկ ամեն վճարման համար չիպը նոր, մեկանգամյա կոդ է հաշվում։ Նույն կոդով երկրորդ անգամ վճարել չի ստացվի։",
   "screen_small": "EMV",
   "visual": "A paper slip with a code comes out of the chip, a thief grabs yesterday's slip, the terminal shakes its head."
  },
  {
   "key": "eagle",
-  "text": "Նման բան կար դեռ 1945-ին։ Սովետական պիոներներն ԱՄՆ-ի դեսպանին փայտե արծիվ նվիրեցին։ Մեջն առանց մարտկոցի գաղտնալսող սարք էր, որը դրսից ռադիոալիքով էին միացնում։ Գտան միայն յոթ տարի հետո։",
+  "text": "Նման բան կար դեռ 1945-ին։ Սովետական պիոներներն ԱՄՆ-ի դեսպանին փայտե զինանշան նվիրեցին։ Մեջն առանց մարտկոցի գաղտնալսող սարք էր, որը դրսից ռադիոալիքով էին միացնում։ Գտան միայն յոթ տարի հետո։",
   "screen_small": "The Thing, 1945-1952 · նկարազարդում",
   "visual": "An office with a carved eagle on the wall; it opens, a small metal can with a rod; from a van outside waves come in and go back changed."
  },
  {
   "key": "closing",
-  "text": "Քարտդ ամբողջ օրը քնած է։ Արթնանում է միայն սարքի կողքին։",
+  "text": "Քարտդ ամբողջ օրը քնած է։ Արթնանում է միայն այսպիսի սարքի կողքին։",
   "screen": "Քարտը քնած է,|մինչև մոտեցնես",
   "visual": "The card asleep in a wallet; it is brought close and wakes up. Back to frame 0."
  }

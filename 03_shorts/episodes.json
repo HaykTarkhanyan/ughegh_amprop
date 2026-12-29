@@ -60,6 +60,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "bank_card",
+  "title": "Your bank card has no battery (bank_card)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 62,
+  "script_sha": "0577e103885f",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "bayes_test",
   "title": "\"The test is 99% accurate\" (Bayes)",
   "strand": "thinking error",
@@ -795,6 +810,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "mirror_flip",
+  "title": "Does a mirror swap left and right? (mirror_flip)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 7,
+  "planned_s": 55,
+  "script_sha": "28d5f1cfd447",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "monkey_snakes",
   "title": "Monkeys catch a fear of snakes, not of flowers",
   "strand": "why is it so",
@@ -877,6 +907,21 @@
   "beats": 9,
   "planned_s": 122,
   "script_sha": "9f8fdd2f14b1",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "paper_fold",
+  "title": "How many times can you fold a sheet of paper? (paper_fold)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 7,
+  "planned_s": 54,
+  "script_sha": "46794f4797ac",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
@@ -1110,6 +1155,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "small_places",
+  "title": "Why the smallest places top both the best and the worst lists (small_places)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 7,
+  "planned_s": 61,
+  "script_sha": "6e88f166e10c",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "snow_quiet",
   "title": "Why it is quieter after fresh snow",
   "strand": "why is it so",
@@ -1123,6 +1183,21 @@
    "matches_script": true
   },
   "status": "approved"
+ },
+ {
+  "folder": "snowman_coat",
+  "title": "Does a coat make a snowman melt faster? (snowman_coat)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 69,
+  "script_sha": "07cbc89dc36b",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
  },
  {
   "folder": "sound_direction",
@@ -1237,6 +1312,21 @@
   "beats": 8,
   "planned_s": 79,
   "script_sha": "3240bec5627c",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "twinkling_lights",
+  "title": "Why distant lights flicker (twinkling_lights)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 57,
+  "script_sha": "c9ef1a3fc1f0",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",

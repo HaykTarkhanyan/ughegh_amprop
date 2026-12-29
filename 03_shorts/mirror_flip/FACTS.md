@@ -11,3 +11,9 @@ From `_knowledge/short_videos/facts_codex_7_physics_everyday_2026-11-28.md`, sec
 | 3 | The left-right feeling comes from comparing the image with a person who has turned round | Baird; Block | high for the geometry, medium as a psychological explanation |
 | 4 | Writing looks reversed because the sheet was turned; on a transparency held without turning it reads normally | Purdue University, demonstration 7A-03 | high |
 | 5 | Turning a glove inside out changes its handedness | topology of the glove | high |
+
+## Fact check by Codex (gpt-6.1-sol, high), 29 December 2026
+
+It saw only the script and checked it from outside sources.
+
+- F10 taken: from your side the film and its image read the same way; nothing about "both sides". F11 taken: the hand of the man who turned appears on the other side; his right hand stays his right hand.

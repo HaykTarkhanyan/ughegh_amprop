@@ -1,0 +1,72 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "text": "Գիշերը քաղաքին հեռվից նայիր։ Հեռվի լույսերը թարթում են, իսկ մոտիկ լամպը՝ չէ։ Բոլորը փչացե՞լ են։",
+      "file": "hook.wav",
+      "seconds": 6.63,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "air": {
+      "text": "Լամպերը հանգիստ վառվում են։ Շարժվողն օդն է։ Տաք օդը բարձրանում է, սառն իջնում է, ու ամեն մեկը լույսը մի քիչ ուրիշ կողմ է թեքում։",
+      "file": "air.wav",
+      "seconds": 8.95,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "path": {
+      "text": "Որքան հեռու է լամպը, այնքան շատ է այդպիսի օդը ճանապարհին։ Մի պահ աչքիդ շատ լույս է հասնում, մի պահ՝ քիչ։ Ահա ու թարթում է։",
+      "file": "path.wav",
+      "seconds": 9.09,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "asphalt": {
+      "text": "Նույնն ամռանը տեսել ես ասֆալտի վրա, երբ հեռվի մեքենան ասես դողում է։",
+      "file": "asphalt.wav",
+      "seconds": 4.35,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "stars": {
+      "text": "Աստղերն էլ են դրա համար թարթում։ Տիեզերական կայանից նայողը տեսնում է, որ նրանք հանգիստ վառվում են։",
+      "file": "stars.wav",
+      "seconds": 5.78,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "planets": {
+      "text": "Իսկ մոլորակները շատ ավելի քիչ են թարթում։ Աստղն այնքան հեռու է, որ մեզ համար կետ է։ Մոլորակը փոքրիկ սկավառակ է. մի մասը մթնում է, մյուսը՝ պայծառանում, ու ընդհանուրը քիչ է փոխվում։",
+      "file": "planets.wav",
+      "seconds": 11.56,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "use": {
+      "text": "Ուրեմն, եթե երկնքում պայծառ կետ տեսնես, որ չի թարթում, երևի մոլորակ է։",
+      "file": "use.wav",
+      "seconds": 4.37,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "closing": {
+      "text": "Լամպը հանգիստ վառվում է։ Թարթեցնողն օդն է։",
+      "file": "closing.wav",
+      "seconds": 2.99,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    }
+  }
+}

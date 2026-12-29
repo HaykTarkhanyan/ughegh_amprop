@@ -21,9 +21,9 @@ import type { Timeline } from "./SourceCard";
 const SMALL = [0.25, 0.45, 0.35, 0.35, 0.5, 0.2, 0.2, 0.2, 0.2, 0.35, 0.3, 0.25, 0.35, 0.35, 0.4, 0.3, 0.2, 0.4, 0.45, 0.2, 0.45, 0.4, 0.25, 0.25, 0.2, 0.4, 0.25, 0.45, 0.55, 0.35, 0.15, 0.4, 0.3, 0.15, 0.15, 0.15, 0.2, 0.3, 0.3, 0.25, 0.3, 0.35, 0.4, 0.3, 0.3, 0.25, 0.25, 0.35, 0.45, 0.25];
 const LARGE = [0.294, 0.301, 0.3025, 0.2985, 0.2885, 0.297, 0.302, 0.296, 0.3055, 0.317, 0.3005, 0.285, 0.3085, 0.33, 0.314, 0.29, 0.3145, 0.2845, 0.303, 0.313, 0.309, 0.2945, 0.28, 0.298, 0.2955, 0.293, 0.3175, 0.288, 0.314, 0.2885, 0.3035, 0.3, 0.309, 0.2985, 0.3075, 0.311, 0.2805, 0.308, 0.288, 0.2825, 0.3, 0.29, 0.2815, 0.287, 0.3155, 0.2965, 0.293, 0.295, 0.2795, 0.293];
 const times = (S: Timeline) => ({
-  least: S.at("hook", "ամենաքիչը"), small1: S.at("hook", "փոքր"), clean: S.at("hook", "Մաքուր"),
-  twi: S.beat("twist"), most: S.at("twist", "Ամենաշատը"), again: S.at("twist", "էլի"),
-  coi: S.beat("coin"), ten: S.at("coin", "10", 0), eight: S.at("coin", "8-ը"), thou: S.at("coin", "1000"), n800: S.at("coin", "800"),
+  least: S.at("hook", "ամենացածր"), small1: S.at("hook", "փոքր"), clean: S.at("hook", "Մաքուր"),
+  twi: S.beat("twist"), most: S.at("twist", "Ամենաբարձր"), again: S.at("twist", "էլի"),
+  coi: S.beat("coin"), ten: S.at("coin", "10", 0), eight: S.at("coin", "8", 0), thou: S.at("coin", "1000"), n800: S.at("coin", "800"),
   vil: S.beat("village"), few: S.at("village", "քիչ"), one: S.at("village", "մեկ"), zero: S.at("village", "ոչ"),
   sim: S.beat("sim"), same: S.at("sim", "Բոլորի"), best: S.at("sim", "Լավագույն"), worst: S.at("sim", "Վատագույն"),
   sch: S.beat("schools"), p3: S.at("schools", "3"), p12: S.at("schools", "12"), p18: S.at("schools", "18"),
@@ -49,8 +49,8 @@ const Lists: Shot = ({ t, T }) => {
     <>
       <Studio view={V} at={[0, 0.9, 0]} area={5} floor={false} bg="#D3E8F4" keyDir={[-3.4, 6, 5]} light={2.4} fog={[12, 40]} fogColor="#DDECF4">
         <RBox at={[0, -0.05, 0]} size={[30, 0.1, 16]} r={0.01} mat={clay("#E6DEC9", { rough: 0.95 })} />{Array.from({ length: 22 }, (_, i) => <RBox key={i} at={[-7 + i * 0.66, rnd(`th${i}`, 0.5, 1.5), -4.5 - rnd(`tz${i}`, 0, 1.2)]} size={[0.5, rnd(`th${i}`, 0.5, 1.5) * 2, 0.5]} r={0.02} mat={clay(["#AEBACB", "#BCC6D4", "#A2AFC2"][i % 3], { rough: 0.95 })} />)}
-        <Podium x={-1.5} n="ամենաքիչը" c="#3FA45B" h={0.5} /><Village at={[-1.5, 0.66, 0]} seed="a" /><Cup at={[-0.72, 0.5, 0.55]} />
-        <Podium x={1.5} n="ամենաշատը" c="#B4434A" h={0.5} />{k > 0.02 ? <group position={[0, 1.6 * (1 - ramp(t, T.again - 0.3, 0.4)), 0]}><Village at={[1.5, 0.66, 0]} seed="b" dark /></group> : null}
+        <Podium x={-1.5} n="ամենացածր" c="#3FA45B" h={0.5} /><Village at={[-1.5, 0.66, 0]} seed="a" /><Cup at={[-0.72, 0.5, 0.55]} />
+        <Podium x={1.5} n="ամենաբարձր" c="#B4434A" h={0.5} />{k > 0.02 ? <group position={[0, 1.6 * (1 - ramp(t, T.again - 0.3, 0.4)), 0]}><Village at={[1.5, 0.66, 0]} seed="b" dark /></group> : null}
       </Studio>
       {t < T.twi.start ? <Tag p={[-1.5, 1.75, 0]} view={V} on={Math.min(1.08, pop(t, T.clean))} bg="#D9F2E0" size={52}>մաքո՞ւր օդ</Tag> : <Tag x={540} y={250} on={Math.min(1.08, pop(t, T.again))} bg="#FFD43B" size={56}>էլի փոքրերը</Tag>}
     </>
@@ -67,7 +67,7 @@ const Coins: Shot = ({ t, T }) => {
         {!big ? up.map((u, i) => { const k = smooth((t - T.ten + 0.3 - 0.07 * i) / 0.5), x = ((i % 5) - 2) * 0.42, z = (Math.floor(i / 5) - 0.5) * 0.46; return k < 0.02 ? null : <group key={i} position={[x, 1.6 * (1 - k) + 0.03, z]} rotation={[(1 - k) * 9, 0, 0]}><mesh geometry={cy} scale={[0.17, 0.17, 0.17]} material={metal(u ? "#E2B13C" : "#C5CBD6", { metal: 0.4 })} castShadow />{k > 0.98 ? <Words at={[0, 0.022, 0]} rot={[-Math.PI / 2, 0, 0]} h={0.13} max={0.28} color={u ? "#7A5710" : "#5D6675"}>{u ? "գիր" : "ղուշ"}</Words> : null}</group>; })
           : <Copies geo={cy} mat={metal("#FFFFFF", { metal: 0.25, rough: 0.45 })} items={keep("spth", () => Array.from({ length: 1000 }, (_, i) => ({ p: [((i % 40) - 19.5) * 0.06, 0.01, (Math.floor(i / 40) - 12) * 0.06] as V3, s: 0.027, c: rnd(`th${i}x`) < 0.5 ? "#E2B13C" : "#C5CBD6" }))).filter((_, i) => i < 1000 * smooth((t - T.thou + 0.4) / 0.8))} />}
       </Studio>
-      <Tag x={540} y={250} on={big ? 0 : Math.min(1.06, pop(t, T.eight))} bg="#FFE9A8" size={52}>10-ից 8՝ պատահում է</Tag><Tag x={540} y={250} on={big ? Math.min(1.06, pop(t, T.n800)) : 0} bg="#D9D5DE" size={52}>1000-ից 800՝ երբեք</Tag>
+      <Tag x={540} y={250} on={big ? 0 : Math.min(1.06, pop(t, T.eight))} bg="#FFE9A8" size={52}>10-ից 8 գիր՝ պատահում է</Tag><Tag x={540} y={250} on={big ? Math.min(1.06, pop(t, T.n800)) : 0} bg="#D9D5DE" size={52}>1000-ից 800՝ գրեթե անհնար</Tag>
     </>
   );
 };
@@ -110,7 +110,7 @@ const Schools: Shot = ({ t, T }) => {
     <>
       <Studio view={V} at={[0, 0.9, 0]} area={3} bg="#DCEAF2" keyDir={[-2.8, 5, 5]} light={2.3}><RBox at={[0, 1.8, -1]} size={[9, 5.4, 0.1]} r={0.01} mat={clay("#C9DDE9", { rough: 0.95 })} />
         {([[-0.8, 3, "#9AA3B2", T.p3], [0, 12, "#3FA45B", T.p12], [0.8, 18, "#B4434A", T.p18]] as [number, number, string, number][]).map(([x, v, c, at]) => { const h = Math.max(0.01, v * U * smooth((t - at + 0.3) / 0.6)); return <group key={x} position={[x, 0, 0]}><RBox at={[0, h / 2, 0]} size={[0.52, h, 0.46]} r={Math.min(0.03, h / 3)} mat={clay(c, { rough: 0.55 })} /><group position={[0, h, 0]}><House at={[0, 0, 0]} s={0.92} c="#FBEBD6" roof="#C9604A" /><Seg a={[0, 0.38, -0.02]} b={[0, 0.58, -0.02]} r={0.008} mat={metal()} /><RBox at={[0.07, 0.54, -0.02]} size={[0.13, 0.08, 0.008]} r={0.002} mat={clay("#F2A800")} /></group></group>; })}</Studio>
-      {([[-0.8, 3, "բոլորի մեջ", T.p3], [0, 12, "լավագույններ", T.p12], [0.8, 18, "վատագույններ", T.p18]] as [number, number, string, number][]).map(([x, v, s, at]) => <React.Fragment key={x}><Tag p={[x, v * U + 0.62, 0]} view={V} on={Math.min(1.06, pop(t, at))} bg="#FFD43B" size={56}>{v}%</Tag><Tag p={[x, 0, 0.3]} view={V} dy={34} on={Math.min(1.03, pop(t, at - 0.2))} size={30}>{s}</Tag></React.Fragment>)}
+      {([[-0.8, 3, "բոլորի մեջ", T.p3], [0, 12, "բարձր 50", T.p12], [0.8, 18, "ցածր 50", T.p18]] as [number, number, string, number][]).map(([x, v, s, at]) => <React.Fragment key={x}><Tag p={[x, v * U + 0.62, 0]} view={V} on={Math.min(1.06, pop(t, at))} bg="#FFD43B" size={56}>{v}%</Tag><Tag p={[x, 0, 0.3]} view={V} dy={34} on={Math.min(1.03, pop(t, at - 0.2))} size={30}>{s}</Tag></React.Fragment>)}
       <Tag x={540} y={250} on={ramp(t, T.sch.start + 0.4, 0.3)} size={44}>ամենափոքր դպրոցների բաժինը</Tag>
     </>
   );

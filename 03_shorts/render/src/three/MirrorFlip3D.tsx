@@ -23,7 +23,7 @@ const times = (S: Timeline) => ({
   tes: S.beat("test"), raise: S.at("test", "Աջ", 0), too: S.at("test", "Հայելու"), right: S.at("test", "Աջը"), up: S.at("test", "գլուխը"),
   dep: S.beat("depth"), point: S.at("depth", "մեկնիր"), back: S.at("depth", "Արտացոլանքը"), so: S.at("depth", "Ահա"),
   glo: S.beat("glove"), turn: S.at("glove", "շուռ"), left: S.at("glove", "ձախ"),
-  why: S.beat("why"), man: S.at("why", "մարդ"), walk: S.at("why", "շրջվել", 0), swap: S.at("why", "Շրջվելիս"), nobody: S.at("why", "Բայց"),
+  why: S.beat("why"), man: S.at("why", "մարդ"), walk: S.at("why", "շրջվել", 0), swap: S.at("why", "Շրջվողի"), nobody: S.at("why", "Բայց"),
   let: S.beat("letters"), you: S.at("letters", "շրջում"), film: S.at("letters", "Թափանցիկ"), reads: S.at("letters", "կարդացվում"),
   clo: S.beat("closing"), does: S.at("closing", "Նա"),
   hookEnd: S.beat("test").start, last: S.beat("closing").start, end: stop(S),
@@ -94,7 +94,7 @@ const Why: Shot = ({ t, T }) => {
       <Set V={V}><Glass solo tint={0.2}><Boy pose={pose} /></Glass>
         {on > 0.05 && no < 0.98 ? <group position={[R0 * Math.cos(A) * Math.min(1, g * 3) + 0.66 * smooth((g - 1.5) / 1.6), 0, lerp(D, R0 * Math.sin(A), Math.min(1, g * 3))]} rotation={[0, -g, 0]}><Boy at={[0, 0, 0]} band={RED} look={{ ...HERO, tee: false, logo: false, top: VIO, hair: "#8D7AA8", ...(no > 0.02 ? { ghost: 1 - no } : {}) }} pose={{ ...pose, feet: [{ p: [-0.09, 0.05 * Math.max(0, st), 0.13 * st] }, { p: [0.09, 0.05 * Math.max(0, -st), -0.13 * st] }] }} /></group> : null}
       </Set>
-      <Tag x={540} y={236} on={Math.min(1.06, pop(t, T.swap)) * (1 - ramp(t, T.nobody - 0.1, 0.2))} bg="#DCCBFB" size={48}>շրջվողի աջը ձախ կողմում է</Tag><Tag x={540} y={236} on={Math.min(1.06, pop(t, T.nobody + 0.2))} bg="#FFD43B" size={48}>ոչ ոք չի շրջվել</Tag>
+      <Tag x={540} y={236} on={Math.min(1.06, pop(t, T.swap)) * (1 - ramp(t, T.nobody - 0.1, 0.2))} bg="#DCCBFB" size={48}>շրջվողի աջը մյուս կողմում է</Tag><Tag x={540} y={236} on={Math.min(1.06, pop(t, T.nobody + 0.2))} bg="#FFD43B" size={48}>ոչ ոք չի շրջվել</Tag>
     </>
   );
 };
@@ -109,7 +109,7 @@ const Letters: Shot = ({ t, T }) => {
         <group position={[-0.02, y, 0.55]} rotation={[0, turn, 0]}>{clear ? <><mesh material={fade("#BFE6FF", 0.32, { rough: 0.03, coat: 1, side: THREE.DoubleSide })}><planeGeometry args={[0.98, 0.42]} /></mesh>{[[0, 0.21, 0.98, 0.012], [0, -0.21, 0.98, 0.012], [-0.49, 0, 0.012, 0.42], [0.49, 0, 0.012, 0.42]].map(([x, h, a, b], i) => <RBox key={i} at={[x, h, 0]} size={[a, b, 0.012]} r={0.003} mat={clay("#5AA9DC")} />)}</> : <RBox at={[0, 0, -0.008]} size={[0.98, 0.42, 0.012]} r={0.004} mat={clay("#FFFFFF", { rough: 0.9 })} />}<mesh material={wordMat()} position={[0, 0, 0.004]}><planeGeometry args={[0.86, 0.233]} /></mesh></group>
         <Seg a={[0.62, 0.55, 0.62]} b={[0.42, y - 0.1, 0.56]} r={0.05} mat={clay(INKY.teal)} /><Ball at={[0.42, y - 0.08, 0.56]} r={0.065} mat={clay("#F7CBA6")} />
       </Glass></Set>
-      <Tag x={540} y={236} on={Math.min(1.06, pop(t, T.you)) * (1 - ramp(t, T.film - 0.3, 0.2))} size={48}>շրջեցիր դու</Tag><Tag x={540} y={236} on={Math.min(1.06, pop(t, T.reads))} bg="#FFD43B" size={48}>առանց շրջելու՝ նորմալ</Tag>
+      <Tag x={540} y={236} on={Math.min(1.06, pop(t, T.you)) * (1 - ramp(t, T.film - 0.3, 0.2))} size={48}>շրջեցիր դու</Tag><Tag x={540} y={236} on={Math.min(1.06, pop(t, T.reads))} bg="#FFD43B" size={48}>առանց շրջելու՝ նույնը</Tag>
     </>
   );
 };

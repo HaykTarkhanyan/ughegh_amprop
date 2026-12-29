@@ -27,7 +27,7 @@ const times = (S: Timeline) => ({
   sta: S.beat("stars"), space: S.at("stars", "Տիեզերական"), calm: S.at("stars", "հանգիստ"),
   pla: S.beat("planets"), dot: S.at("planets", "կետ"), disc: S.at("planets", "սկավառակ"), sum: S.at("planets", "ընդհանուրը"),
   use: S.beat("use"), notw: S.at("use", "չի"), planet: S.at("use", "մոլորակ"),
-  clo: S.beat("closing"), isair: S.at("closing", "Թարթողն"),
+  clo: S.beat("closing"), isair: S.at("closing", "Թարթեցնողն"),
   hookEnd: S.beat("air").start, last: S.beat("closing").start, end: stop(S),
 });
 type Tm = ReturnType<typeof times>;
@@ -150,7 +150,7 @@ const Sky2: Shot = ({ t, T }) => {
   );
 };
 
-const Scene = film(times, (T) => [[-1, Balcony], [T.pat.start - 0.05, Path], [T.asp.start - 0.05, Road], [T.sta.start - 0.05, Orbit], [T.pla.start - 0.05, Disc], [T.use.start - 0.05, Sky2], [T.clo.start - 0.05, Balcony]], "Ինչո՞ւ են հեռվի|լույսերը թարթում", "Թարթողը լույսը չէ,|օդն է", { dip: "#2B3566", band: "#DDE3F7" });
+const Scene = film(times, (T) => [[-1, Balcony], [T.pat.start - 0.05, Path], [T.asp.start - 0.05, Road], [T.sta.start - 0.05, Orbit], [T.pla.start - 0.05, Disc], [T.use.start - 0.05, Sky2], [T.clo.start - 0.05, Balcony]], "Ինչո՞ւ են հեռվի|լույսերը թարթում", "Լամպը հանգիստ է,|թարթեցնողն օդն է", { dip: "#2B3566", band: "#DDE3F7" });
 const cues = (S: Timeline): Cue[] => {
   const T = times(S);
   return [{ t: 0.1, name: "pop" }, { t: T.far, name: "pluck1" }, { t: T.near, name: "pluck2" }, { t: T.moves, name: "whoosh" }, { t: T.warm, name: "pop" }, { t: T.cold, name: "pop" }, { t: T.lot, name: "swish" }, { t: T.there, name: "ding" }, { t: T.shakes, name: "swish" }, { t: T.space, name: "whoosh" }, { t: T.calm, name: "chime" }, { t: T.dot, name: "pluck1" }, { t: T.disc, name: "pluck3" }, { t: T.planet, name: "ding" }, { t: T.isair, name: "whoosh" }];

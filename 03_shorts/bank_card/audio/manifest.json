@@ -1,0 +1,72 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "text": "Քարտդ մարտկոց չունի։ Բա ո՞վ է չիպին հոսանք տալիս, երբ այն մոտեցնում ես սարքին։",
+      "file": "hook.wav",
+      "seconds": 4.71,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "inside": {
+      "text": "Քարտի մեջ բարակ մետաղալար է թաքնված՝ մի քանի պտույտ։ Չիպը միացած է այդ լարին։",
+      "file": "inside.wav",
+      "seconds": 6.24,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "field": {
+      "text": "Սարքը մագնիսական դաշտ է ստեղծում, որը վայրկյանում ավելի քան 13 միլիոն անգամ տատանվում է։ Փոփոխվող դաշտը լարի մեջ հոսանք է առաջացնում, ու չիպն արթնանում է։",
+      "file": "field.wav",
+      "seconds": 10.34,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "answer": {
+      "text": "Պատասխանելու համար քարտը ոչինչ չի գոռում։ Նա մերթ ուժեղ, մերթ թույլ է քաշում դաշտից, իսկ սարքն զգում է դա։",
+      "file": "answer.wav",
+      "seconds": 7.38,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "near": {
+      "text": "Դաշտը շատ արագ է թուլանում, դրա համար էլ վճարելիս քարտը մի քանի սանտիմետր մոտ ես պահում։",
+      "file": "near.wav",
+      "seconds": 5.46,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "code": {
+      "text": "Իսկ ամեն վճարման համար չիպը նոր, մեկանգամյա կոդ է հաշվում։ Նույն կոդով երկրորդ անգամ վճարել չի ստացվի։",
+      "file": "code.wav",
+      "seconds": 6.75,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "eagle": {
+      "text": "Նման բան կար դեռ 1945-ին։ Սովետական պիոներներն ԱՄՆ-ի դեսպանին փայտե զինանշան նվիրեցին։ Մեջն առանց մարտկոցի գաղտնալսող սարք էր, որը դրսից ռադիոալիքով էին միացնում։ Գտան միայն յոթ տարի հետո։",
+      "file": "eagle.wav",
+      "seconds": 14.23,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "closing": {
+      "text": "Քարտդ ամբողջ օրը քնած է։ Արթնանում է միայն այսպիսի սարքի կողքին։",
+      "file": "closing.wav",
+      "seconds": 4.6,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    }
+  }
+}

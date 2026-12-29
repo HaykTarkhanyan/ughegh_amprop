@@ -12,3 +12,10 @@ From `_knowledge/short_videos/facts_codex_1_statistics_2026-11-28.md`, section 1
 | 4 | 1,662 Pennsylvania schools, fifth-grade mathematics 2001-02: the 50 smallest were 3% of all, 12% of the 50 best and 18% of the 50 worst | Wainer and Zwerling 2006, pp. 301-302 | high |
 
 Real differences between places exist too; the film speaks only about the ends of a list.
+
+## Fact check by Codex (gpt-6.1-sol, high), 29 December 2026
+
+It saw only the script and checked it from outside sources.
+
+- F16 taken: the lists say nothing about air yet, and "do not hurry to find a cause". F17 taken: death rates and not deaths, white men, 1980 to 1989. F18, F20 taken: almost impossible, and the label names "8 or more". F19 taken: the lowest rate, not "first place". F21 taken: test scores, the 50 highest and the 50 lowest; the subject is not named, because the 2006 article says mathematics and the 2007 one reading.
+- Codex ran `places.py` again and got the same.

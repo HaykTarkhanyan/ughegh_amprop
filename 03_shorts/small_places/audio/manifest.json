@@ -1,0 +1,64 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "text": "ԱՄՆ-ում երիկամի քաղցկեղից մահացության ամենացածր ցուցանիշները փոքր, գյուղական շրջաններում էին։ Մաքուր օդի՞ց էր։",
+      "file": "hook.wav",
+      "seconds": 7.69,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "twist": {
+      "text": "Հիմա մյուս ցուցակը։ Ամենաբարձր ցուցանիշները... էլի փոքր, գյուղական շրջաններում էին։",
+      "file": "twist.wav",
+      "seconds": 6.6,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "coin": {
+      "text": "Օդի մասին այս ցուցակները դեռ ոչինչ չեն ասում։ Մետաղադրամ գցիր։ 10 անգամից 8 գիր ստանալը պատահում է։ Իսկ 1000 անգամից 800 գիր ստանալը գրեթե անհնար է։",
+      "file": "coin.wav",
+      "seconds": 12.84,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "village": {
+      "text": "Նույնն էլ այստեղ է։ Որտեղ քիչ մարդ կա, մեկ դեպքն էլ թիվը վեր է թռցնում։ Իսկ եթե ոչ մի դեպք չեղավ, ամենացածր ցուցանիշը քոնն է։",
+      "file": "village.wav",
+      "seconds": 8.3,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "sim": {
+      "text": "Համակարգչով 100 տեղ հորինեցինք՝ 50 փոքր, 50 մեծ։ Բոլորի ռիսկը նույնն էր։ Լավագույն 10-ը բոլորը փոքր էին։ Վատագույն 10-ն էլ։",
+      "file": "sim.wav",
+      "seconds": 10.41,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "schools": {
+      "text": "Փենսիլվանիայի դպրոցներում էլ էր այդպես։ Ամենափոքր դպրոցները բոլորի 3 տոկոսն էին։ Բայց թեստի ամենաբարձր միավորներով 50-ի մեջ դրանք 12 տոկոս էին, ամենացածրով 50-ի մեջ՝ 18։",
+      "file": "schools.wav",
+      "seconds": 13.11,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "closing": {
+      "text": "Ցուցակի ծայրերը տեսնելիս մի՛ շտապիր պատճառ գտնել։ Նախ հարցրու՝ քանի՞ հոգի են։",
+      "file": "closing.wav",
+      "seconds": 5.35,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    }
+  }
+}

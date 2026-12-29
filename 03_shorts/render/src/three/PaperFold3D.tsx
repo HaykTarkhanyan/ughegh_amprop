@@ -23,9 +23,9 @@ const times = (S: Timeline) => ({
   f1: S.at("hook", "կիսով"), f2: S.at("hook", "Հետո"), f3: S.at("hook", "ու", 1), ask: S.at("hook", "Քանի՞"),
   sev: S.beat("seven"), n67: S.at("seven", "6"), dbl: S.at("seven", "կրկնապատկվում"), n7: S.at("seven", "7-րդից"), n128: S.at("seven", "128"),
   ben: S.beat("bend"), all: S.at("bend", "գրեթե"),
-  rec: S.beat("record"), said: S.at("record", "7-ից"), y2002: S.at("record", "2002"), n12: S.at("record", "12", 0), m1200: S.at("record", "1200"),
+  rec: S.beat("record"), said: S.at("record", "7"), y2002: S.at("record", "2002"), n12: S.at("record", "12", 0), m1200: S.at("record", "1200"),
   wha: S.beat("what_if"), n26: S.at("what_if", "26"), ara: S.at("what_if", "Արարատից"),
-  moo: S.beat("moon"), n42: S.at("moon", "42"), luna: S.at("moon", "Լուսին"),
+  moo: S.beat("moon"), n42: S.at("moon", "42"), luna: S.at("moon", "Լուսնից"),
   clo: S.beat("closing"), sud: S.at("closing", "Հետո"),
   hookEnd: S.beat("seven").start, last: S.beat("closing").start, end: stop(S),
 });
@@ -83,7 +83,7 @@ const Record: Shot = ({ t, T }) => {
         <mesh position={[0.32, 0.12, 0.86]} rotation={[0, 0, Math.PI / 2]} material={clay("#FFFFFF", { rough: 0.95 })} castShadow><cylinderGeometry args={[0.12, 0.12, 0.3, 36]} /></mesh><mesh position={[0.32, 0.12, 0.86]} rotation={[0, 0, Math.PI / 2]} material={clay("#B08D62")}><cylinderGeometry args={[0.045, 0.045, 0.304, 24]} /></mesh>
         <Toy at={[-0.32, 0, 0.05]} yaw={0.5} scale={0.95} look={{ top: "#E4738F", legs: "#44507A", hair: "#6B3A2E", style: "bob", logo: false }} pose={{ lean: 0.22 * (n < 12 ? 1 : 0.2), hip: -0.05, arms: n < 12 ? [{ to: [-0.02, 0.86, 0.42], pole: [-1, -0.4, 0] }, { to: [0.2, 0.86, 0.42], pole: [1, -0.4, 0] }] : [{ to: [-0.34, 1.66, 0.12], pole: [-1, -0.2, 0] }, { to: [0.34, 1.66, 0.12], pole: [1, -0.2, 0] }], face: { eyes: 1, smile: n < 12 ? 0.3 : 1, look: [0.4, -0.5 * (n < 12 ? 1 : 0)] } }} />
       </Studio>
-      <Tag x={540} y={236} on={t < T.y2002 - 0.2 ? Math.min(1.06, pop(t, T.said)) : 1} bg={n >= 12 ? "#FFD43B" : "#FFFFFF"} size={60}>{t < T.y2002 - 0.2 ? "7-ից ավելի՞" : `${n} ծալք`}</Tag><Tag x={540} y={356} on={Math.min(1.06, pop(t, T.m1200))} size={42}>1200 մետր թուղթ</Tag>
+      <Tag x={540} y={236} on={t < T.y2002 - 0.2 ? Math.min(1.06, pop(t, T.said)) : 1} bg={n >= 12 ? "#FFD43B" : "#FFFFFF"} size={60}>{t < T.y2002 - 0.2 ? "8-ից ավելի՞" : `${n} ծալք`}</Tag><Tag x={540} y={356} on={Math.min(1.06, pop(t, T.m1200))} size={42}>1200 մետր թուղթ</Tag>
     </>
   );
 };
@@ -109,7 +109,7 @@ const ToMoon: Shot = ({ t, T }) => {
         <Globe at={[0, -0.92, 0]} r={1.02} spin={0.6 + t * 0.03} /><Pile h={h} x={0} y={0.1} w={0.1} />
         <Ball at={[0.42, 1.85, 0.2]} r={0.27} mat={clay("#D9D6CF", { rough: 1 })} />{[[0.34, 1.95, 0.42, 0.06], [0.5, 1.8, 0.44, 0.045], [0.42, 1.7, 0.42, 0.035], [0.55, 1.98, 0.39, 0.04]].map(([x, y, z, r], i) => <Ball key={i} at={[x, y, z]} r={[r, r, 0.02]} mat={clay("#BDB9B0", { rough: 1 })} shadow={false} />)}
         {Array.from({ length: 9 }, (_, i) => <Seg key={i} a={[-0.5 + i * 0.12, 1.85, 0.3]} b={[-0.44 + i * 0.12, 1.85, 0.3]} r={0.006} mat={clay("#9FC0FF", { emissive: "#9FC0FF", glow: 0.5 })} shadow={false} />)}</Studio>
-      <Tag x={540} y={236} on={1} bg={n > 41.9 ? "#FFD43B" : "#FFFFFF"} size={56}>{`${Math.floor(n + 0.02)} ծալք՝ ${name(km(Math.floor(n + 0.02)))}`}</Tag><Tag p={[-0.5, 1.85, 0.3]} view={V} dx={-120} on={1} bg="#DCE6FB" size={36}>384 000 կմ</Tag>
+      <Tag x={540} y={236} on={1} bg={n > 41.9 ? "#FFD43B" : "#FFFFFF"} size={56}>{`${Math.floor(n + 0.02)} ծալք՝ ${name(km(Math.floor(n + 0.02)))}`}</Tag><Tag p={[-0.5, 1.85, 0.3]} view={V} dx={-60} dy={-52} on={1} bg="#DCE6FB" size={36}>միջինը 384 400 կմ</Tag>
     </>
   );
 };

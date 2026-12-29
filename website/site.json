@@ -42,7 +42,9 @@
     "pigeon_superstition": "Ինչպես է ծնվում սնահավատությունը",
     "diminishing_returns": "Նույն +20 կմ/ժ-ը, ավելի քիչ օգուտ",
     "year_theme": "Տարվան անուն տուր",
-    "life_expectancy": "Առաջ 40 տարեկանը ծե՞ր էր"}},
+    "life_expectancy": "Առաջ 40 տարեկանը ծե՞ր էր",
+    "small_places": "Մաքուր օդի՞ց էր",
+    "mirror_flip": "Ինչո՞ւ հայելին գլխիվայր չի շրջում"}},
   {"id": "numbers", "name": "Թվեր և գլուխկոտրուկներ", "colour": "#BFE0F5", "art": "tri",
    "videos": ["bulls_cows", "two_cubes", "monty_hall", "bayes_test"],
    "todo": {
@@ -50,7 +52,8 @@
     "simpson": "Սիմփսոնի պարադոքսը",
     "friendship": "Ընկերներդ քեզնից շատ ընկերներ ունեն",
     "london_bombs": "3 հարված այստեղ, 0՝ այնտեղ",
-    "rolling_coin": "Մետաղադրամը մետաղադրամի շուրջը. քանի՞ պտույտ"}},
+    "rolling_coin": "Մետաղադրամը մետաղադրամի շուրջը. քանի՞ պտույտ",
+    "paper_fold": "Քանի՞ անգամ կծալվի մի թերթ թուղթը"}},
   {"id": "tech", "name": "Տեխնիկա", "colour": "#D8CBF5", "art": "brain",
    "videos": ["noise_cancelling", "zero_knowledge_short", "spotify_shuffle", "qwerty"],
    "todo": {
@@ -63,7 +66,8 @@
     "vinyl_player": "Ձայնն անջատած է, բայց երգը հնչում է",
     "ship_uphill": "Ինչպե՞ս է նավը սար բարձրանում",
     "fuel_nozzle": "Ո՞վ է անջատում բենզինը, երբ բաքը լիքն է",
-    "rice_cooker": "Որտեղի՞ց գիտի, որ բրինձը պատրաստ է"}},
+    "rice_cooker": "Որտեղի՞ց գիտի, որ բրինձը պատրաստ է",
+    "bank_card": "Քարտը մարտկոց չունի։ Ո՞վ է հոսանք տալիս"}},
   {"id": "world", "name": "Աշխարհը մեր շուրջը", "colour": "#CFEBB0", "art": "sq",
    "videos": ["amberd_road"],
    "todo": {
@@ -75,7 +79,9 @@
     "week_seven": "Ինչո՞ւ է շաբաթը 7 օր",
     "wizz_air": "Ինչո՞ւ է Wizz Air-ն այսքան էժան",
     "rival_shops": "Ինչո՞ւ են մրցակիցները կողք կողքի",
-    "closest_planet": "Ո՞ր մոլորակն է մեզ ամենամոտը"}},
+    "closest_planet": "Ո՞ր մոլորակն է մեզ ամենամոտը",
+    "snowman_coat": "Մուշտակով ձնեմարդը շո՞ւտ կհալվի",
+    "twinkling_lights": "Ինչո՞ւ են հեռվի լույսերը թարթում"}},
   {"id": "history", "name": "Պատմություն և լեզու", "colour": "#FFD9BF", "art": "tri",
    "videos": [],
    "todo": {
