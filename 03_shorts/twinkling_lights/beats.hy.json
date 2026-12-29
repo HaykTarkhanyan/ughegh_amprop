@@ -1,0 +1,46 @@
+[
+ {
+  "key": "hook",
+  "text": "Գիշերը քաղաքին հեռվից նայիր։ Հեռվի լույսերը թարթում են, իսկ մոտիկ լամպը՝ չէ։ Բոլորը փչացե՞լ են։",
+  "screen": "Ինչո՞ւ են հեռվի|լույսերը թարթում",
+  "visual": "Frame 0: a balcony at night, one steady lamp beside the boy, a city of trembling lights far away below the mountain."
+ },
+ {
+  "key": "air",
+  "text": "Լամպերը հանգիստ վառվում են։ Շարժվողն օդն է։ Տաք օդը բարձրանում է, սառն իջնում է, ու ամեն մեկը լույսը մի քիչ ուրիշ կողմ է թեքում։",
+  "visual": "Between the city and the eye blobs of warm (orange) and cool (blue) air rise and sink; a ray bends at each."
+ },
+ {
+  "key": "path",
+  "text": "Որքան հեռու է լամպը, այնքան շատ է այդպիսի օդը ճանապարհին։ Մի պահ աչքիդ շատ լույս է հասնում, մի պահ՝ քիչ։ Ահա ու թարթում է։",
+  "visual": "Two lamps, near and far; few and many blobs; the number of rays that hit the eye changes; a curve of brightness, flat and jagged."
+ },
+ {
+  "key": "asphalt",
+  "text": "Նույնն ամռանը տեսել ես ասֆալտի վրա, երբ հեռվի մեքենան ասես դողում է։",
+  "visual": "A hot road, a wavering car far away."
+ },
+ {
+  "key": "stars",
+  "text": "Աստղերն էլ են դրա համար թարթում։ Տիեզերական կայանից նայողը տեսնում է, որ նրանք հանգիստ վառվում են։",
+  "screen_small": "NASA",
+  "visual": "The Earth with a thin blue shell of air; under it the star flickers, above it, beside the station, it is still."
+ },
+ {
+  "key": "planets",
+  "text": "Իսկ մոլորակները գրեթե չեն թարթում։ Աստղն այնքան հեռու է, որ մեզ համար կետ է։ Մոլորակը փոքրիկ սկավառակ է. մի մասը մթնում է, մյուսը՝ պայծառանում, ու ընդհանուրը գրեթե չի փոխվում։",
+  "screen_small": "EarthSky · Sky at Night Magazine",
+  "visual": "A star as one dot that jumps; a planet as a disc of many dots, each of which jumps while the sum stays level."
+ },
+ {
+  "key": "use",
+  "text": "Ուրեմն, եթե երկնքում պայծառ կետ տեսնես, որ չի թարթում, երևի մոլորակ է։",
+  "visual": "The boy points at the sky: three flickering stars and one steady light, Jupiter."
+ },
+ {
+  "key": "closing",
+  "text": "Թարթողը լույսը չէ։ Թարթողն օդն է։",
+  "screen": "Թարթողը լույսը չէ,|օդն է",
+  "visual": "The balcony again; the blobs of air show for a moment over the city. Back to frame 0."
+ }
+]

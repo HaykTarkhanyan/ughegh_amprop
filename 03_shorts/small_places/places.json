@@ -1,0 +1,413 @@
+{
+ "places": [
+  {
+   "size": 20,
+   "share": 0.25
+  },
+  {
+   "size": 20,
+   "share": 0.45
+  },
+  {
+   "size": 20,
+   "share": 0.35
+  },
+  {
+   "size": 20,
+   "share": 0.35
+  },
+  {
+   "size": 20,
+   "share": 0.5
+  },
+  {
+   "size": 20,
+   "share": 0.2
+  },
+  {
+   "size": 20,
+   "share": 0.2
+  },
+  {
+   "size": 20,
+   "share": 0.2
+  },
+  {
+   "size": 20,
+   "share": 0.2
+  },
+  {
+   "size": 20,
+   "share": 0.35
+  },
+  {
+   "size": 20,
+   "share": 0.3
+  },
+  {
+   "size": 20,
+   "share": 0.25
+  },
+  {
+   "size": 20,
+   "share": 0.35
+  },
+  {
+   "size": 20,
+   "share": 0.35
+  },
+  {
+   "size": 20,
+   "share": 0.4
+  },
+  {
+   "size": 20,
+   "share": 0.3
+  },
+  {
+   "size": 20,
+   "share": 0.2
+  },
+  {
+   "size": 20,
+   "share": 0.4
+  },
+  {
+   "size": 20,
+   "share": 0.45
+  },
+  {
+   "size": 20,
+   "share": 0.2
+  },
+  {
+   "size": 20,
+   "share": 0.45
+  },
+  {
+   "size": 20,
+   "share": 0.4
+  },
+  {
+   "size": 20,
+   "share": 0.25
+  },
+  {
+   "size": 20,
+   "share": 0.25
+  },
+  {
+   "size": 20,
+   "share": 0.2
+  },
+  {
+   "size": 20,
+   "share": 0.4
+  },
+  {
+   "size": 20,
+   "share": 0.25
+  },
+  {
+   "size": 20,
+   "share": 0.45
+  },
+  {
+   "size": 20,
+   "share": 0.55
+  },
+  {
+   "size": 20,
+   "share": 0.35
+  },
+  {
+   "size": 20,
+   "share": 0.15
+  },
+  {
+   "size": 20,
+   "share": 0.4
+  },
+  {
+   "size": 20,
+   "share": 0.3
+  },
+  {
+   "size": 20,
+   "share": 0.15
+  },
+  {
+   "size": 20,
+   "share": 0.15
+  },
+  {
+   "size": 20,
+   "share": 0.15
+  },
+  {
+   "size": 20,
+   "share": 0.2
+  },
+  {
+   "size": 20,
+   "share": 0.3
+  },
+  {
+   "size": 20,
+   "share": 0.3
+  },
+  {
+   "size": 20,
+   "share": 0.25
+  },
+  {
+   "size": 20,
+   "share": 0.3
+  },
+  {
+   "size": 20,
+   "share": 0.35
+  },
+  {
+   "size": 20,
+   "share": 0.4
+  },
+  {
+   "size": 20,
+   "share": 0.3
+  },
+  {
+   "size": 20,
+   "share": 0.3
+  },
+  {
+   "size": 20,
+   "share": 0.25
+  },
+  {
+   "size": 20,
+   "share": 0.25
+  },
+  {
+   "size": 20,
+   "share": 0.35
+  },
+  {
+   "size": 20,
+   "share": 0.45
+  },
+  {
+   "size": 20,
+   "share": 0.25
+  },
+  {
+   "size": 2000,
+   "share": 0.294
+  },
+  {
+   "size": 2000,
+   "share": 0.301
+  },
+  {
+   "size": 2000,
+   "share": 0.3025
+  },
+  {
+   "size": 2000,
+   "share": 0.2985
+  },
+  {
+   "size": 2000,
+   "share": 0.2885
+  },
+  {
+   "size": 2000,
+   "share": 0.297
+  },
+  {
+   "size": 2000,
+   "share": 0.302
+  },
+  {
+   "size": 2000,
+   "share": 0.296
+  },
+  {
+   "size": 2000,
+   "share": 0.3055
+  },
+  {
+   "size": 2000,
+   "share": 0.317
+  },
+  {
+   "size": 2000,
+   "share": 0.3005
+  },
+  {
+   "size": 2000,
+   "share": 0.285
+  },
+  {
+   "size": 2000,
+   "share": 0.3085
+  },
+  {
+   "size": 2000,
+   "share": 0.33
+  },
+  {
+   "size": 2000,
+   "share": 0.314
+  },
+  {
+   "size": 2000,
+   "share": 0.29
+  },
+  {
+   "size": 2000,
+   "share": 0.3145
+  },
+  {
+   "size": 2000,
+   "share": 0.2845
+  },
+  {
+   "size": 2000,
+   "share": 0.303
+  },
+  {
+   "size": 2000,
+   "share": 0.313
+  },
+  {
+   "size": 2000,
+   "share": 0.309
+  },
+  {
+   "size": 2000,
+   "share": 0.2945
+  },
+  {
+   "size": 2000,
+   "share": 0.28
+  },
+  {
+   "size": 2000,
+   "share": 0.298
+  },
+  {
+   "size": 2000,
+   "share": 0.2955
+  },
+  {
+   "size": 2000,
+   "share": 0.293
+  },
+  {
+   "size": 2000,
+   "share": 0.3175
+  },
+  {
+   "size": 2000,
+   "share": 0.288
+  },
+  {
+   "size": 2000,
+   "share": 0.314
+  },
+  {
+   "size": 2000,
+   "share": 0.2885
+  },
+  {
+   "size": 2000,
+   "share": 0.3035
+  },
+  {
+   "size": 2000,
+   "share": 0.3
+  },
+  {
+   "size": 2000,
+   "share": 0.309
+  },
+  {
+   "size": 2000,
+   "share": 0.2985
+  },
+  {
+   "size": 2000,
+   "share": 0.3075
+  },
+  {
+   "size": 2000,
+   "share": 0.311
+  },
+  {
+   "size": 2000,
+   "share": 0.2805
+  },
+  {
+   "size": 2000,
+   "share": 0.308
+  },
+  {
+   "size": 2000,
+   "share": 0.288
+  },
+  {
+   "size": 2000,
+   "share": 0.2825
+  },
+  {
+   "size": 2000,
+   "share": 0.3
+  },
+  {
+   "size": 2000,
+   "share": 0.29
+  },
+  {
+   "size": 2000,
+   "share": 0.2815
+  },
+  {
+   "size": 2000,
+   "share": 0.287
+  },
+  {
+   "size": 2000,
+   "share": 0.3155
+  },
+  {
+   "size": 2000,
+   "share": 0.2965
+  },
+  {
+   "size": 2000,
+   "share": 0.293
+  },
+  {
+   "size": 2000,
+   "share": 0.295
+  },
+  {
+   "size": 2000,
+   "share": 0.2795
+  },
+  {
+   "size": 2000,
+   "share": 0.293
+  }
+ ],
+ "best10_small": 10,
+ "worst10_small": 10,
+ "large_min": 0.28,
+ "large_max": 0.33,
+ "small_min": 0.15,
+ "small_max": 0.55,
+ "all_20_small_in_percent_of_runs": 99.8,
+ "coin_8_or_more_heads_of_10": 0.0547,
+ "coin_800_or_more_heads_of_1000": 8.224993677887451e-86
+}

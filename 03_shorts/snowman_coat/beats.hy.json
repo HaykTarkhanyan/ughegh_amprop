@@ -1,0 +1,46 @@
+[
+ {
+  "key": "hook",
+  "text": "Ձնեմարդուն մուշտակ հագցրինք։ Ավելի շո՞ւտ կհալվի, թե՞ ավելի ուշ։",
+  "screen": "Մուշտակով ձնեմարդը|շո՞ւտ կհալվի",
+  "visual": "Frame 0: two snowmen in a yard in spring sun, one in a fur coat, one bare; the boy between them.",
+  "pause_after": 1.2
+ },
+ {
+  "key": "guess",
+  "text": "Թվում է՝ շուտ, չէ՞ որ մուշտակը տաքացնում է։ Բայց մուշտակը ոչինչ էլ չի տաքացնում։",
+  "visual": "A coat with a little flame drawn on it; the flame goes out."
+ },
+ {
+  "key": "proof",
+  "text": "Մուշտակի մեջ ջերմաչափ դիր ու թող սենյակում։ Ինչ ջերմաստիճան սենյակում է, նույնն էլ մուշտակի մեջ է։ Վառարանը դու ես. հանգիստ նստած՝ մոտ 100 վատտ ջերմություն ես տալիս։",
+  "visual": "A coat on a hanger with a thermometer inside, 21, the wall thermometer 21. Then the boy with an oven door in his belly, 100 W, like an old light bulb."
+ },
+ {
+  "key": "air",
+  "text": "Մուշտակը միայն պահում է այդ ջերմությունը։ Մազերի արանքում օդ է փակված, իսկ անշարժ օդը ջերմությունը ջրից մոտ 20 անգամ վատ է անցկացնում։",
+  "screen_small": "ջերմահաղորդականություն՝ օդ 0,026, ջուր 0,6 Վտ/(մ·Կ)",
+  "visual": "Close into the fur: hairs, air pockets, little orange dots of heat that crawl through slowly; beside it water, where they run."
+ },
+ {
+  "key": "snowman",
+  "text": "Իսկ ձնեմարդու մեջ վառարան չկա։ Դրսի տաքն է ուզում ներս մտնել, ու մուշտակը չի թողնում։ Դրա համար էլ մուշտակով ձնեմարդն ավելի ուշ է հալվում։",
+  "visual": "The two snowmen, time runs: the bare one sinks into a puddle, the one in the coat stands."
+ },
+ {
+  "key": "thermos",
+  "text": "Թերմոսն էլ է այդպես. տաք թեյը պահում է տաք, սառը ջուրը՝ սառը։ Նա չգիտի, թե ներսում ինչ կա։",
+  "visual": "A thermos cut open twice: tea with steam, water with ice; arrows of heat stopped at the wall, out and in."
+ },
+ {
+  "key": "layers",
+  "text": "Ուրեմն ցրտին մի հաստ շորի փոխարեն երկու բարակն էլ է լավ, արանքում էլի օդ է մնում։ Իսկ թաց շորը վատ է պահում, որովհետև օդի տեղը ջուր է լցվել։",
+  "visual": "The boy puts on a second sweater, a layer of air glows between; then it rains on him, the air pockets fill with water, he shivers."
+ },
+ {
+  "key": "closing",
+  "text": "Մուշտակը չի տաքացնում։ Նա պահում է այն, ինչ ներսում է։",
+  "screen": "Մուշտակը չի տաքացնում,|պահում է",
+  "visual": "The boy in a coat, warm; the snowman in a coat, cold and proud. Back to frame 0."
+ }
+]

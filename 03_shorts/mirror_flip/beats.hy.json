@@ -1,0 +1,40 @@
+[
+ {
+  "key": "hook",
+  "text": "Ասում են՝ հայելին աջն ու ձախը փոխում է։ Բա ինչո՞ւ գլուխդ ու ոտքերդ չի փոխում։",
+  "screen": "Ինչո՞ւ հայելին գլխիվայր|չի շրջում",
+  "visual": "Frame 0: the boy before a big mirror, with a watch on one hand; the reflection."
+ },
+ {
+  "key": "test",
+  "text": "Փորձենք։ Աջ ձեռքդ բարձրացրու։ Հայելու մեջ էլ նույն կողմի ձեռքն է բարձրանում։ Աջը մնաց աջ կողմում, գլուխը՝ վերևում։",
+  "visual": "Seen from behind his shoulder: a coloured line from the raised hand to its image, straight across; another from head to head."
+ },
+ {
+  "key": "depth",
+  "text": "Հիմա ձեռքդ մեկնիր դեպի հայելին։ Արտացոլանքը մեկնում է դեպի քեզ։ Ահա ինչն է հայելին շրջում՝ առաջն ու հետևը։",
+  "visual": "From the side: he points into the mirror, the image points out of it; two arrows meet at the glass."
+ },
+ {
+  "key": "glove",
+  "text": "Դա նման է շուռ տված ձեռնոցի. աջ ձեռքի ձեռնոցը դառնում է ձախ ձեռքի։",
+  "visual": "A rubber glove is turned inside out: the right one becomes a left one."
+ },
+ {
+  "key": "why",
+  "text": "Իսկ մենք ուրիշ բան ենք պատկերացնում. իբր հայելու մեջ մի մարդ է կանգնած, որը շրջվել ու մեզ է նայում։ Շրջվելիս աջն ու ձախն իսկապես փոխվում են։ Բայց հայելու մեջ ոչ ոք չի շրջվել։",
+  "visual": "A double of the boy walks round and turns to face him: his watch is now on the other side. Beside it the mirror image, where nobody turned."
+ },
+ {
+  "key": "letters",
+  "text": "Բա տառե՞րը։ Թուղթը դու ես շրջում, երբ հայելուն ցույց ես տալիս։ Թափանցիկ թաղանթի վրա գրիր ու առանց շրջելու պահիր հայելու առաջ. կարդացվում է նորմալ։",
+  "screen_small": "Purdue University",
+  "visual": "A sheet with «ՀԱՅԵԼԻ» is turned to the mirror and reads backwards; then a transparent film held without turning reads the right way on both sides."
+ },
+ {
+  "key": "closing",
+  "text": "Հայելին աջն ու ձախը չի փոխում։ Նա փոխում է առաջն ու հետևը։",
+  "screen": "Աջն ու ձախը չէ,|առաջն ու հետևը",
+  "visual": "The boy and the image touch the glass with the same finger tips of a flat hand. Back to frame 0."
+ }
+]

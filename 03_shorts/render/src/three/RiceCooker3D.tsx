@@ -8,9 +8,11 @@ import { FONT, lerp } from "../theme";
 import RAW from "../data/rice_cooker.json";
 import { clamp01 } from "./kit3";
 import type { V3 } from "./kit3";
-import { Arrow3, Ball, INKY, Lathe, RBox, Seg, Studio, Swarm, Tag, Toy, Tube, clay, fade, gloss, metal, shotAt } from "./studio";
+import { Arrow3, Ball, INKY, Lathe, RBox, Seg, Studio, Swarm, Tag, Toy, Tube, clay, gloss, metal, shotAt } from "./studio";
 import type { ToyLook, View } from "./studio";
 import { HEAT, Soft, keep, rnd, smooth, vapour } from "./parts/air";
+import { Half } from "./parts/cut";
+import type { P2 } from "./parts/cut";
 import { film, stop } from "./parts/film";
 import type { ShotOf } from "./parts/film";
 import { Gauge, Tiles, gaugeY } from "./parts/things";
@@ -36,13 +38,6 @@ type Shot = ShotOf<Tm>;
 const HERO: ToyLook = { top: INKY.teal, hair: "#4A3428", legs: "#44507A", tee: true };
 const SHELL = "#F4EDE2", ACC = "#D95B4A", POT = "#C9CFD8", WATER = "#5FB4E8";
 
-// ---------------------------------------------------------------- the back half of a turned body, with its cut faces
-type P2 = [number, number];
-const Half: React.FC<{ name: string; pts: P2[]; c: string; cut?: string; o?: number; y?: number }> = ({ name, pts, c, cut, o, y = 0 }) => {
-  const g = keep(`rchalf|${name}`, () => new THREE.LatheGeometry([...pts, pts[0]].map(([x, h]) => new THREE.Vector2(x, h)), 40, Math.PI / 2, Math.PI)), f = keep(`rcface|${name}`, () => new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, h]) => new THREE.Vector2(x, h)))));
-  const m = o === undefined ? clay(c, { rough: 0.45, side: THREE.DoubleSide }) : fade(c, o, { rough: 0.1, side: THREE.DoubleSide }), k = o === undefined ? clay(cut ?? c, { rough: 0.8, side: THREE.DoubleSide }) : m;
-  return <group position={[0, y, 0]}><mesh geometry={g} material={m} castShadow={o === undefined} receiveShadow /><mesh geometry={f} material={k} position={[0, 0, 0.001]} /><mesh geometry={f} material={k} position={[0, 0, 0.001]} scale={[-1, 1, 1]} /></group>;
-};
 type St = { water: number; grain: number; on: number; drop: number; boil: number };
 const GR = keep("rcgr", () => Array.from({ length: 330 }, (_, i) => { const a = Math.PI + rnd(`ga${i}`, 0.02, 0.98) * Math.PI, r = 0.405 * Math.sqrt(rnd(`gr${i}`)); return { x: r * Math.cos(a), z: r * Math.sin(a) * 0.98 - 0.012, h: rnd(`gh${i}`) }; }));
 const Inside: React.FC<{ t: number; s: St; near?: boolean }> = ({ t, s, near }) => {

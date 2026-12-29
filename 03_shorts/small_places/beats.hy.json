@@ -1,0 +1,44 @@
+[
+ {
+  "key": "hook",
+  "text": "ԱՄՆ-ում երիկամի քաղցկեղից ամենաքիչը մահանում էին փոքր, գյուղական շրջաններում։ Մաքուր օդի՞ց էր։",
+  "screen": "Մաքուր օդի՞ց էր",
+  "screen_small": "ԱՄՆ, տղամարդիկ, 1980-1989 · Wainer, 2007",
+  "visual": "Frame 0: a green village with a gold cup and the sign 1; a grey city behind."
+ },
+ {
+  "key": "twist",
+  "text": "Հիմա մյուս ցուցակը։ Ամենաշատը մահանում էին... էլի փոքր, գյուղական շրջաններում։",
+  "screen_small": "Wainer, 2007",
+  "visual": "The list is turned over: on the other end stands the same kind of village, with a black ribbon."
+ },
+ {
+  "key": "coin",
+  "text": "Օդը կապ չունի։ Մետաղադրամ գցիր։ 10 անգամից 8-ը կարող է գիր գալ, դա հազվադեպ չէ։ Բայց 1000 անգամից 800-ը գիր երբեք չես տեսնի։",
+  "screen_small": "հաշվարկ՝ 10-ից 8 կամ ավելի՝ 5,5%",
+  "visual": "Ten coins fall, eight show the same side; then a thousand fall, and the heap is half and half."
+ },
+ {
+  "key": "village",
+  "text": "Նույնն էլ այստեղ է։ Որտեղ քիչ մարդ կա, մեկ դեպքն էլ թիվը վեր է թռցնում։ Իսկ եթե ոչ մի դեպք չեղավ, առաջին տեղում ես։",
+  "visual": "A village of 20 little people: one marked, the bar jumps; none marked, the bar is at zero; a city of 2,000: one more changes nothing."
+ },
+ {
+  "key": "sim",
+  "text": "Համակարգչով 100 տեղ հորինեցինք՝ 50 փոքր, 50 մեծ։ Բոլորի ռիսկը նույնն էր։ Լավագույն 10-ը բոլորը փոքր էին։ Վատագույն 10-ն էլ։",
+  "screen_small": "մեր հաշվարկը",
+  "visual": "A hundred dots drop on a scale: the large ones in a tight bunch, the small ones all over; both ends are circled."
+ },
+ {
+  "key": "schools",
+  "text": "Փենսիլվանիայի դպրոցներում էլ էր այդպես։ Ամենափոքր դպրոցները բոլորի 3 տոկոսն էին, բայց լավագույնների մեջ՝ 12, վատագույնների մեջ՝ 18։",
+  "screen_small": "Wainer և Zwerling, 2006 · 1662 դպրոց",
+  "visual": "Three bars to scale: 3, 12, 18; little schoolhouses."
+ },
+ {
+  "key": "closing",
+  "text": "Ցուցակի ծայրերը տեսնելիս պատճառ մի՛ փնտրիր։ Նախ հարցրու՝ քանի՞ հոգի են։",
+  "screen": "Նախ հարցրու՝|քանի՞ հոգի են",
+  "visual": "The boy before the list with a magnifying glass over the number of people. Back to frame 0."
+ }
+]
