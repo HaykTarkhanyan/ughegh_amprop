@@ -1,0 +1,36 @@
+[
+  {
+    "key": "water",
+    "text": "Ջրի առաջին բաժակը՝ ի՜նչ հաճույք։ Ծարավ ես, խմում ես, ու թեթևանում ես։ Հաջորդ բաժակն էլ հաճելի է։ Ծարավդ անցնելուն զուգընթաց նույնքան ջրից արդեն կարող ես պակաս հաճույք ստանալ։",
+    "screen": "օրինակ",
+    "screen_small": "Սաքեր և ուրիշներ, 2014",
+    "visual": "Three equal cups from frame one. First and next cups tip on their words; the last tips as thirst subsides. Relief halos shrink qualitatively, labelled as an example. No scores or intake recommendation."
+  },
+  {
+    "key": "name",
+    "text": "Տնտեսագիտության մեջ սա կոչվում է նվազող օգտակարության օրենք։ Նույնից ավելացնում ես, բայց ամեն հավելումից ավելի քիչ ես ստանում։ Ջրի դեպքում պակասում է հաջորդ բաժակից ստացած հավելյալ հաճույքը։",
+    "screen": "Նվազող օգտակարության օրենք",
+    "screen_small": "Խաչատրյան, 2007, էջ 197",
+    "visual": "Keep the cups. Reveal the term (owner's choice, B1: «նվազող օգտակարության օրենք», attested in Khachatryan 2007) once, over two lines, on its spoken name; isolate the extra relief halo on հավելյալ. No second technical label or numeric utility units."
+  },
+  {
+    "key": "fear",
+    "text": "Վախն էլ կարող է կրկնությունից թուլանալ՝ նույն իրավիճակին ավելի մեղմ ես արձագանքում։ Պատկերացրո՛ւ՝ պետք է խոսես լսարանի առաջ։ Մտածում ես՝ բառերս մոռանամ, հետո ի՞նչ եմ անելու։ Հանրության առաջ խոսելու վախի վերաբերյալ փորձերում հոգեբանական օգնությունը, այդ թվում՝ կրկնվող վարժությունները, օգնել են։",
+    "screen": "Վախն էլ կարող է թուլանալ",
+    "screen_small": "Ռանկին և ուրիշներ, 2009\nԷբրահիմի և ուրիշներ, 2019",
+    "visual": "Last cup morphs into a microphone. The same speaker rehearses; an irregular red worry ripple can soften but remains visible. Label the drawn sequence as an example, never a measured per-attempt curve. On the feared forgotten word, an imagined disaster bubble appears; show a schematic research sheet only when trials are mentioned."
+  },
+  {
+    "key": "caveat",
+    "text": "Բայց վստահություն կարող է տալ ոչ թե անհաջողությունն ինքնին, այլ այն փորձը, որ դժվարությունից հետո էլ կարողացար շարունակել։ Բառերը մոռացար, մի պահ կանգ առար, հետո ասելիքդ ավարտեցիր։",
+    "screen": "Կարողացար շարունակել",
+    "screen_small": "Բանդուրա, 1977",
+    "visual": "The only caveat. Continue the same speaker scene: imagined catastrophe moves aside; the actual speech path loses a segment, pauses, and gains an orange route past the mistake. Confidence attaches to completing the task. No failure tally, crossed-out pile or second warning card."
+  },
+  {
+    "key": "close",
+    "text": "Վախդ լրիվ անցնելուն սպասելու փոխարեն ընտրի՛ր մի փոքր քայլ, որ կարող ես փորձել այսօր։ Օրինակ՝ եթե ընտանեկան սեղանի շուրջ կենաց ասելն է քեզ վախեցնում, նախ ընկերոջդ պատմի՛ր ասելիքդ։",
+    "screen": "Ընտրի՛ր մի փոքր քայլ",
+    "visual": "The same speaker takes a single modest step toward the microphone; the small red worry ripple remains. On «կենաց» the scene cross-fades to a family table with a raised glass; on «ընկերոջդ» the table fades and one friend appears to listen, tagged «օրինակ». Closing line spoken verbatim; motion settles completely for the end tail."
+  }
+]
