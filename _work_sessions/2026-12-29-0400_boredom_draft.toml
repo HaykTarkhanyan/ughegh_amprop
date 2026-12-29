@@ -1,0 +1,20 @@
+title = "New silent 2D draft: is boredom good for you? (after a Veritasium video)"
+date = "2026-12-29"
+time = "04:00"
+session_id = "cloud, no local id"
+areas = ["03_shorts/boredom", "03_shorts/render"]
+done = [
+  "Studies behind the claim checked (FACTS.md): the creativity result from 2014 did not show up in a 2023 study with other tasks; switching videos made students a little more bored.",
+  "Script of 8 beats (beats.hy.json), planned timeline 126 s.",
+  "Scene Boredom.tsx: SVG doodles on a squared notebook page, no 3D.",
+  "StudioDef has an optional capTop, read by studioCompositionClear; the default stays 1320, so no other Short changes.",
+  "Silent draft with captions and sound effects drawn in full and looked through; not in the repo, given to Aik in the chat.",
+]
+pending = [
+  "Aik: BR1 (how direct the verdict is) and BR2 (name Veritasium in the voice) in PLAN.md.",
+  "Armenian lint and a native read, the voice, a cover, title and caption.",
+  "Other open pull requests add lines at the same place in studio_index.tsx: keep every line when merging.",
+]
+next = ["Watch the draft, then answer BR1 and BR2."]
+files = ["03_shorts/boredom/PLAN.md", "03_shorts/boredom/FACTS.md", "03_shorts/render/src/three/Boredom.tsx"]
+notes = "Drawn on a cloud machine without a graphics card at full size (1080 x 1920)."

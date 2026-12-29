@@ -1,0 +1,51 @@
+[
+  {
+    "key": "hook",
+    "text": "Պետք է 15 րոպե մենակ նստես դատարկ սենյակում։ Ո՛չ հեռախոս կա, ո՛չ գիրք։ Միայն մի կոճակ։ Սեղմես՝ հոսանքը կխփի։ Կսեղմե՞ս։",
+    "visual": "Frame 0: a squared notebook page, a doodled man on a chair in an empty room, one red button in front of him, a clock. His eyes go to the button.",
+    "screen": "15 րոպե ոչինչ,|միայն այս կոճակը"
+  },
+  {
+    "key": "shock",
+    "text": "42 հոգուց 18-ը սեղմեց, մեկը՝ 190 անգամ։ Իսկ մինչև փորձը բոլորն ասել էին, որ կվճարեն, միայն թե հոսանքը չխփի։ Այդքան դժվար է պարապ նստելը։ Դու էլ կոճակ ունես. վիդեոն ձանձրալի է՝ սահեցնում ես։ Բայց երբեմն հենց դրանից ավելի ես ձանձրանում։",
+    "screen_small": "Wilson և ուրիշներ, 2014 · Tam և Inzlicht, 2024",
+    "visual": "He presses, a small comic spark, hair up. 42 little men, 18 turn red. A tally counts to 190. A coin: they had said they would pay. Then a phone on the page, the thumb area swipes, a grey scribble grows."
+  },
+  {
+    "key": "claim",
+    "text": "Մի հայտնի վիդեո ասում է՝ ձանձրանալն օգտակար է, գլխիդ ավելի շատ գաղափար է գալիս։ Մի փորձի ժամանակ մարդիկ 15 րոպե հեռախոսահամարներ էին արտագրում։ Հետո պետք է մտածեին, թե ինչի կարող են պետք գալ երկու սովորական բաժակները։ Ձանձրացածները միջինը 11 գաղափար գտան, մյուսները՝ 7։",
+    "screen_small": "Veritasium, 2018 · Mann և Cadman, 2014",
+    "visual": "A drawn video frame with the name Veritasium. A hand copies phone numbers. Two cups turn into a phone, a hat, a pot. Two piles of bulbs: 11 and 7."
+  },
+  {
+    "key": "repeat",
+    "text": "Գեղեցիկ է, չէ՞։ Բայց շատ չի նշանակում լավ։ Հետո ուրիշ գիտնականներ ստուգեցին հենց գաղափարների որակը։ Մի խումբը նայեց, թե ինչպես են երկու տղամարդ լվացք կախում, մյուսը՝ ֆիլմ ծովի կենդանիների մասին։ Հետո բոլորը մտածեցին, թե ինչի է պետք փետուրը։ Որակի մեջ տարբերություն չգտնվեց։ Հույս մի դիր, որ ձանձրույթը քեզ հանճար կդարձնի։",
+    "screen_small": "Nettinga և ուրիշներ, 2023 · 197 ուսանող",
+    "visual": "A magnifier over the bulbs. Two men hang laundry on a line, very slowly; on the other screen a fish leaps. A feather and what it can be. Two bars come out level: 2,9 and 2,8 of 5. The scholar's cap falls off the scribble."
+  },
+  {
+    "key": "signal",
+    "text": "Բա ինչի՞ համար է ձանձրույթը։ Շատ գիտնականներ կարծում են, որ սա զանգ է։ Սովն ասում է՝ կեր։ Ձանձրույթն ասում է՝ այստեղ քեզ համար բան չկա, ուրիշ բան գտիր։ Բայց թե ինչ գտնես, չի ասում։ Մեկը վեր է կենում ու գիրք վերցնում, մյուսը սեղմում է հոսանքի կոճակը։",
+    "screen": "Ձանձրույթը զանգ է",
+    "screen_small": "Bench և Lench, 2013 · բացատրություն, ոչ թե փաստ",
+    "visual": "The grey scribble gets eyes and pulls a bell inside the man's head. A stomach growls: a plate. The bell rings: an arrow that points nowhere. Two doors: a book, the red button."
+  },
+  {
+    "key": "swipe",
+    "text": "Մենք հիմա հեռախոսն ենք վերցնում։ Ուսանողների մեծ մասը կարծում էր, որ եթե վիդեոները կարողանա փոխել, քիչ կձանձրանա։ Բայց փորձի ժամանակ ստացվեց հակառակը. փոխելիս ավելի էին ձանձրանում, քան երբ մինչև վերջ մեկն էին նայում։ Տարբերությունը փոքր էր, իսկ ավելի մեծ տարիքի մարդկանց մոտ չերևաց։",
+    "screen_small": "Tam և Inzlicht, 2024",
+    "visual": "The phone fills the page, doodled videos fly up one after another, at each one the grey scribble grows. Beside it one film to the end. Two scribbles, 3,7 and 3,3 of 7. A small label: the difference is small."
+  },
+  {
+    "key": "empty",
+    "text": "Իսկ եթե ոչինչ չանե՞ս։ Ուրիշ ուսանողների խնդրեցին պարզապես նստել ու մտածել, երբեմն՝ 20 րոպե։ Մեծ հաճույք չէր։ Բայց ավելի լավ անցավ, քան իրենք էին սպասում, ու լուրեր կարդացողներից վատ չզգացին։",
+    "screen_small": "Hatano և ուրիշներ, 2022 · 259 ուսանող",
+    "visual": "The first room again, no button. The man sits; what he expected: a small storm cloud; what he got: a drifting paper boat. Beside him another man with the news: the same face."
+  },
+  {
+    "key": "closing",
+    "text": "Երբ նորից ձանձրանաս, մի շտապիր կոճակը սեղմել։ Մի րոպե մտածիր, թե ինչ ես ուզում անել։ Ձանձրույթը զանգ է, իսկ դուռը դու ես բացում։",
+    "screen": "Ձանձրույթը զանգ է,|իսկ դուռը դու ես բացում",
+    "visual": "The scribble stands outside a door and presses the round button: it is a doorbell. The man looks at the red button, gets up and opens the door: colour comes in. Loop: the room, the button."
+  }
+]
