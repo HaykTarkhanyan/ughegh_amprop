@@ -1,0 +1,52 @@
+[
+  {
+    "key": "hook",
+    "text": "Վիզ Էյրը մեկ ուղևորի տոմսից միջինը 45 եվրո է ստանում։ Իսկ նրան տեղ հասցնելը 82 եվրո արժե։ Բա ինչո՞ւ չի սնանկանում։",
+    "screen": "Ինչո՞ւ է Wizz Air-ն|այսքան էժան",
+    "screen_small": "Wizz Air, 2025 ապրիլ - 2026 մարտ",
+    "visual": "A departure board says Yerevan - Memmingen. In front of it a passenger with a boarding pass on one pan of a big scale: a short yellow stack of coins, 45 euro; on the other side a tall red stack, 82 euro. Above, a plane in invented colours goes by."
+  },
+  {
+    "key": "extras",
+    "text": "Տարբերությունը փակում են լրացուցիչ ծառայությունները՝ ճամպրուկը, տեղի ընտրությունը, առաջինը նստելը։ Միջինը ևս 36 եվրո ամեն մարդուց։ Իսկ եթե դու մի փոքր պայուսակով ես թռչում, տոմսիդ մի մասը կողքինիդ ճամպրուկն է վճարում։",
+    "screen_small": "Wizz Air, Final Results F26 (11.06.2026)",
+    "visual": "On the yellow stack land orange pieces: a suitcase, a seat, a priority pass. 45 + 36 = 82, the two stacks are level. Then two neighbours in the cabin: a small bag here, a big suitcase there, and an orange coin that goes from one to the other."
+  },
+  {
+    "key": "half",
+    "text": "Բայց հենց այդ 82 եվրոն էլ է քիչ։ Մեկ նստատեղը մեկ կիլոմետր տանելու վրա Վիզ Էյրը մոտ 4,6 ցենտ է ծախսում։ Լյուֆթհանզայի խմբի ավիաընկերությունները՝ մոտ 9։ Երկու անգամ շատ։ Քո կարծիքով՝ որտե՞ղ է ամենամեծ տարբերությունը. ինքնաթիռի՞, վառելիքի՞, թե՞ աշխատողների վրա։",
+    "screen_small": "Wizz Air F26 · Lufthansa Group, Annual Report 2025",
+    "pause_after": 2.0,
+    "visual": "One seat rolls along one kilometre of a toy track. Two columns grow behind it: 4,6 and 9,1 cents. Then three question marks over a plane, a fuel can and a pilot, with time to guess."
+  },
+  {
+    "key": "plane",
+    "text": "Ինքնաթիռի վրա չէ։ Մեկ նստատեղի հաշվով դրա ծախսը երկուսի մոտ էլ գրեթե նույնն է։ Բայց նույն մոդելի ինքնաթիռում Վիզ Էյրը 239 տեղ ունի, Լյուֆթհանզան՝ 215։ Ու ավելի լիքն է թռչում։ Միջին հաշվով ստացվում է մոտ 217 մարդ 175-ի դիմաց։ Վառելիքն էլ, օդաչուի աշխատավարձն էլ ավելի շատ մարդու վրա է բաժանվում։",
+    "screen_small": "Airbus, 2019 · lufthansa.com · միջին լցվածություն՝ 91% և 81%",
+    "visual": "The aircraft blocks of the two columns come out side by side: equal. Then two cabins of the same plane from above: 239 and 215 seats; dots of people fill them to 217 and 175."
+  },
+  {
+    "key": "people",
+    "text": "Աշխատողների վրա Վիզ Էյրը գրեթե 4 անգամ քիչ է ծախսում։ Մարդիկ քիչ են, ու գործի մի մասն էլ ուրիշ ընկերություններ են անում։",
+    "screen_small": "Wizz Air F26 · Lufthansa Group, Annual Report 2025",
+    "visual": "The staff blocks: 0,5 and 1,9 cents. Beside each its people: a small crew and a big one."
+  },
+  {
+    "key": "around",
+    "text": "Բայց ամենամեծ տարբերությունը, գրեթե կեսը, երեքից ոչ մեկն էլ չէ։ Դա թռիչքի շուրջ եղած ամեն ինչն է՝ ուտելիքը, գործակալների միջնորդավճարը, գովազդը, գրասենյակները։ Այստեղ Վիզ Էյրը մոտ 6 անգամ քիչ է ծախսում։ Ճիշտ է, Լյուֆթհանզան էլ ուրիշ բան է վաճառում՝ հեռավոր թռիչքներ, բիզնես դաս, փոխնստումներ։",
+    "screen_small": "Wizz Air F26 · Lufthansa Group, Annual Report 2025",
+    "visual": "The last and biggest block opens like a cupboard: a meal tray, an agent's desk, a megaphone, an office. Next to it Wizz's block is a small box. Then a globe and a bed-seat for what Lufthansa sells in addition."
+  },
+  {
+    "key": "profit",
+    "text": "Իսկ ի՞նչ է մնում Վիզ Էյրին։ Անցած ֆինանսական տարում մեկ ուղևորից 81 եվրո 60 ցենտ ստացավ, ու բոլոր ծախսերից հետո մնաց 2 ցենտ։ Այդքանն էլ՝ շնորհիվ մի գործարքի. ընկերությունն իր նոր ինքնաթիռները վաճառում է, ու հետո հենց նույն ինքնաթիռները վարձով վերցնում։",
+    "screen_small": "Wizz Air, Final Results F26 (11.06.2026)",
+    "visual": "The coins of one passenger slide off a table into the slots of the costs; two small cents stay. Then a plane is handed over for a sack of money, and comes back with a rent label."
+  },
+  {
+    "key": "closing",
+    "text": "Հաջորդ անգամ Երևանից տոմս փնտրելիս միայն տոմսի գինը մի նայիր։ Ճամպրուկդ էլ գումարիր, հետո համեմատիր։ Տոմսը գնի մի կեսն է, ճամպրուկը՝ մյուսը։",
+    "screen": "Տոմսը գնի մի կեսն է,|ճամպրուկը՝ մյուսը",
+    "visual": "The passenger at the board again. The boarding pass and the suitcase stand side by side on the scale, almost the same height. Then the first picture."
+  }
+]
