@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 96. Films are rendered in the cloud, drafts too: Colab first, then the Google Cloud box; the laptop only with Aik's OK
+
+- **Date / status:** 2026-12-29, active; supersedes #84 and #79 for drafts and finals, and the last sentence of #92's decision ("A draft Aik is waiting for still comes from the laptop")
+- **Decision:** 3D drafts: `python -u cloud/t4.py --scale 0.6 <short>:<Id>:<Name>_v<N>_draft`; finals the same without `--scale`. No T4 to be had: the Google Cloud box (`cloud/finals.py`). Neither: ask Aik before rendering here. A short look at a few frames (`look_local.sh`, under a minute, one page) may stay on the laptop; while the box is up it goes there.
+- **Why:** Aik, when a snow_quiet draft was started on the laptop with about 25 minutes to go: "You could have used collab, right? Please always use other stuff when available, collab or the Google Cloud thingy. I don't want you to put stress on the PC."
+- **Alternatives rejected:** the laptop for drafts Aik waits for (#92: it was thought quicker; this one ran at under 2 frames a second); a box that is always up for looks (it costs credit and sits idle most of the time).
+- **What would change this:** Colab stops giving free T4s and the Google credit runs out (trial until 19 February 2027).
+
 ## 95. Instagram: Aik posts by hand in January, then one Short tests Meta's official API; a scripted browser stays forbidden
 
 - **Date / status:** 2026-12-29, active; changes #86 for Instagram (the official API is allowed again, from mid or late January)
@@ -29,7 +37,7 @@ Newest at the top.
 
 ## 92. 3D finals render on a free Colab T4 (`cloud/t4.py`); the laptop is the reserve, Google Cloud only for a PC that is off
 
-- **Date / status:** 2026-12-28, active (replaces the cloud box of #87 as the usual way for finals of studio Shorts; Manim and 2D finals stay on GCP, #54)
+- **Date / status:** 2026-12-28, active, drafts too since #96 (replaces the cloud box of #87 as the usual way for finals of studio Shorts; Manim and 2D finals stay on GCP, #54)
 - **Decision:** `python -u cloud/t4.py <short>:<Id>:<Name>` packs the film, renders it on a Colab T4 with `--gl=angle-egl`, brings the pieces here, makes the sound and joins. `--scale 0.6` makes a draft. A draft Aik is waiting for still comes from the laptop.
 - **Why:** Aik: "what if we use t4 gpu from google colab?" The same 240 frames of `earworm` at 1080 x 1920: T4 86 s (2.9 a second), laptop 146 s with two tabs. Google Cloud's 16 CPUs draw about 1.05 a second (300 frames in 17 to 21 min, four pieces side by side), because they have no graphics chip. The whole film (4,025 frames) took 21 min on the T4. Its picture equals the laptop's: mean difference 1.7 of 255.
 - **Alternatives rejected:** the laptop for finals (busy for over half an hour a film); Google Cloud with all CPUs (about 70 min and about 1 euro of credit a film; a GPU there is not allowed on the trial account); a rented GPU (money; the T4 is only 12% busy, Colab's 2 CPUs are the limit).
@@ -104,7 +112,7 @@ The same day: the render lock now lets a render start down to 10 GB of free disk
 
 ## 84. Everything of the studio is drawn on the laptop's graphics chip, one job at a time and gently; the cloud box only as overflow
 
-- **Date / status:** 2026-12-24, active; supersedes #83 except for the half-resolution creases
+- **Date / status:** 2026-12-24, superseded by #96 for drafts and finals (looks stay); supersedes #83 except for the half-resolution creases
 - **Decision:** Looks are rendered as a film with gaps (`renderFrames` with a list of frames), one browser page, below-normal priority; drafts in pieces of 30 s take turns with them in one fair line (`manim/lock.py`). The cloud box draws a look only when it is up and more than six jobs wait here.
 - **Why:** With the pages kept open a picture takes 1-2 s on the laptop and 14 s on the box (c2d-highcpu-8, no graphics chip, three jobs side by side). The Shazam draft stood at 424 of 4,510 frames after 25 minutes on the box, 2 h 14 min to go; on the laptop a draft runs at 3-4 frames a second. One such render takes about 16% of the laptop's processor.
 - **What kept the PC at 100% that night** was mostly something else: Windows Defender (21-25%), checking over 200 tiny processes in 20 seconds from four Claude sessions, and one stuck script. Found and mostly fixed in the other sessions.
@@ -148,7 +156,7 @@ The same day: the render lock now lets a render start down to 10 GB of free disk
 
 ## 79. 3D Shorts render on the laptop's own GPU, one job at a time; the cloud box is the reserve
 
-- **Date / status:** 2026-12-23, active (replaces the last sentence of #77's decision; #54's GCP finals stay for Manim and 2D Remotion)
+- **Date / status:** 2026-12-23, superseded by #96 for drafts and finals (replaces the last sentence of #77's decision; #54's GCP finals stay for Manim and 2D Remotion)
 - **Decision:** Frames and drafts of studio Shorts are drawn here with `--gl=angle` through the render queue (`render/look_local.sh`, `render/draft_local.sh`, `manim/lock.py`). `cloud/nbox.py` stays for days on which the laptop is busy or low on RAM. Finals: first try here too, and measure.
 - **Why:** Measured on `train_eyes` at 648 x 1152: about 4 frames a second on the Iris Xe with 2 browser tabs, against 0.6 to 1.7 a second for the whole 8-CPU box, which draws WebGL without a GPU. A draft takes about 10 minutes here, over an hour there. RAM in use rose by about 1.5 GB (5.0 to 3.6 GB free).
 - **Alternatives rejected:** the cloud box as the default (5 times slower, takes a slot from the thesis runs, and #77 chose it on a guess: the laptop was short of RAM that evening, nobody timed its GPU); a rented GPU (money, and not needed).

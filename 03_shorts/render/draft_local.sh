@@ -1,3 +1,4 @@
+# ONLY WITH AIK'S OK (DECISIONS #96): drafts go to Colab, python -u cloud/t4.py --scale 0.6 <short>:<Id>:<name>
 # a draft of a studio Short on this laptop's GPU, one job at a time (manim/lock.py): about 1.2 frames a second, 35 min for 80 s, 1-2 GB of RAM
 #   bash draft_local.sh <short> <Id> <out name>      (same place and size as draft.sh: out/drafts/<short>/nbox_<name>/<name>.mp4, 648 x 1152)
 s=$1; id=$2; name=$3

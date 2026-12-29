@@ -78,8 +78,9 @@ Manim. Steps 1-5 above are the same; then, from `03_shorts/render/`:
   street, a train, steam, visible sound, lab clothes ...): `render/PARTS.md`, pictures in `render/parts.jpg`. How to draw: `render/STUDIO.md`.
 - `python check_cues.py`: every cue word exists once in its beat (a wrong one stops the whole bundle).
 - `bash look_local.sh <short> <Id> 1:60:2.5 ...` in the background (type check and frames on the laptop's GPU, queued), read `out/nbox/<short>/sheet.jpg`, fix, again.
-- `bash draft_local.sh <short> <Id> <Id>_v1_draft` for the draft with sound (~10 min; DECISIONS #79); `review_draft.py` for the page. The cloud box
-  (`nbox.py up`, `look.sh`, `draft.sh`, `nbox.py down`) is five times slower: only when the laptop is busy.
+- The draft with sound, **never on the laptop** (Aik, 2026-12-29: "I don't want you to put stress on the PC"; DECISIONS #96):
+  `python -u cloud/t4.py --scale 0.6 <short>:<Id>:<Id>_v1_draft` on a free Colab T4, in the background; no T4: the Google Cloud box
+  (`cloud/finals.py`, gcp-compute skill). `draft_local.sh` only with Aik's OK. `review_draft.py` for the page.
 - Frame with `shotAt`: `c` is the point in the middle of the picture, `h` the metres that fill its 800 px. Dark stages: `bg` and `fogColor`.
 
 ## Backgrounds
@@ -94,5 +95,5 @@ ManimShort.tsx through `publish.py` (`data/manim_looks.json`).
 ## Money and load
 
 - Report paid calls (TTS, Gemini) with their cost; ledgers `tts_ledger.csv`, `gemini_ledger.csv`.
-- The laptop has 16 GB RAM: one local render at a time (lock.py does this); anything over ~1 min runs in the
-  background.
+- Renders go to Colab or Google Cloud, not to the laptop (DECISIONS #96). What still runs here: one job at a time
+  (lock.py does this), and anything over ~1 min in the background.
