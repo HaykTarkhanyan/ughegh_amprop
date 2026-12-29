@@ -199,10 +199,11 @@ export const Hat: React.FC<{ c?: string }> = ({ c = "#D7263D" }) => (
     <Ball at={[0, 0.3, 0]} r={0.07} mat={clay("#FFFFFF", { rough: 0.95 })} />
   </group>
 );
-export const Scarf: React.FC<{ c?: string }> = ({ c = "#D7263D" }) => (
+// back: the loose end hangs over the back, so that it does not cover the logo on the white shirt (snow_quiet)
+export const Scarf: React.FC<{ c?: string; back?: boolean }> = ({ c = "#D7263D", back }) => (
   <>
     <mesh geometry={once("scarf", () => new THREE.TorusGeometry(0.1, 0.045, 12, 32).rotateX(Math.PI / 2))} material={clay(c, { rough: 0.95 })} position={[0, 0.515, 0.01]} castShadow />
-    <Seg a={[0.07, 0.48, 0.11]} b={[0.09, 0.3, 0.155]} r={0.036} mat={clay(c, { rough: 0.95 })} />
+    <Seg a={back ? [0.08, 0.5, -0.09] : [0.07, 0.48, 0.11]} b={back ? [0.13, 0.27, -0.165] : [0.09, 0.3, 0.155]} r={0.036} mat={clay(c, { rough: 0.95 })} />
   </>
 );
 export const Dog: React.FC<{ at: V3; bark: number }> = ({ at, bark }) => {

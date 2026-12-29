@@ -4,13 +4,21 @@
   "model": "gemini-3.8-flash-tts",
   "style": "",
   "beats": {
-    "hook": {
-      "text": "Մեկնաբանություններում արդեն ձյուն է գալիս, բոլորը գոռում են։ Վարագույրը բացում ես, իսկ դրսում լուռ է։ Ո՞վ գողացավ փողոցի ձայնը։",
-      "file": "hook.wav",
-      "seconds": 9.37,
+    "comment": {
+      "text": "Վաաաա՜յ, երեեեեխեք, ձյուն ա գալիս։",
+      "file": "comment.wav",
+      "seconds": 2.36,
       "voice": "Sadaltager",
       "model": "gemini-3.8-flash-tts",
       "style": ""
+    },
+    "hook": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Մեկնաբանություններում արդեն ձյուն է գալիս, բոլորը գոռում են։ Վարագույրը բացում ես, իսկ դրսում լուռ է։ Ո՞վ գողացավ փողոցի ձայնը։",
+      "file": "hook.wav",
+      "seconds": 9.37
     },
     "cars": {
       "voice": "Sadaltager",

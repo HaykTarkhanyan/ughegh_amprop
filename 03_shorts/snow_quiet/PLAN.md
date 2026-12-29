@@ -14,23 +14,25 @@ Who stole the sound of the street? Three suspects. Fewer cars: 29% fewer in snow
 
 <!-- script:start -->
 
-8 beats, 1,104 characters (1,128 with numbers spelled out): ~77 s of speech, ~1:19 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+9 beats, 1,138 characters (1,162 with numbers spelled out): ~79 s of speech, ~1:21 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Մեկնաբանություններում արդեն ձյուն է գալիս, բոլորը գոռում են։ Վարագույրը բացում ես, իսկ դրսում լուռ է։ Ո՞վ գողացավ փողոցի ձայնը։
+**1. comment.** Վաաաա՜յ, երեեեեխեք, ձյուն ա գալիս։
 
-**2. cars.** Գուցե մեքենանե՞րն են քչացել։ Այո, ԱՄՆ-ի մի նահանգում ձնաբքի ժամանակ՝ գրեթե մեկ երրորդով։ Բայց միայն դրանից աղմուկը կպակասեր մեկուկես դեցիբելով. ականջը դա սովորաբար չի նկատում։
+**2. hook.** Մեկնաբանություններում արդեն ձյուն է գալիս, բոլորը գոռում են։ Վարագույրը բացում ես, իսկ դրսում լուռ է։ Ո՞վ գողացավ փողոցի ձայնը։
 
-**3. brain.** Գուցե ուղե՞ղդ է խաբում։ Մյունխենում 11 հոգի նույն գնացքները լսեցին՝ նայելով մեկ ամառային, մեկ ձյունոտ ծառի։ Տարբերություն չգտնվեց։
+**3. cars.** Գուցե մեքենանե՞րն են քչացել։ Այո, ԱՄՆ-ի մի նահանգում ձնաբքի ժամանակ՝ գրեթե մեկ երրորդով։ Բայց միայն դրանից աղմուկը կպակասեր մեկուկես դեցիբելով. ականջը դա սովորաբար չի նկատում։
 
-**4. sponge.** Մնում է ձյունը։ Թարմ ձյան 90 տոկոսից ավելին օդ է. ձայնը մտնում է փաթիլների արանքն ու մարում։ Որոշ ձայներ 5 սանտիմետր ձյունը կլանում է գրեթե լրիվ, ինչպես ստուդիայի սպունգը։
+**4. brain.** Գուցե ուղե՞ղդ է խաբում։ Մյունխենում 11 հոգի նույն գնացքները լսեցին՝ նայելով մեկ ամառային, մեկ ձյունոտ ծառի։ Տարբերություն չգտնվեց։
 
-**5. guns.** Ալպերում հրաձիգները նույն տեղից կրակեցին առանց ձյան, հետո՝ ձյունով։ Կրակոցը միայն մի քիչ թուլացավ։ Բայց արձագանքն անհետացավ։
+**5. sponge.** Մնում է ձյունը։ Թարմ ձյան 90 տոկոսից ավելին օդ է. ձայնը մտնում է փաթիլների արանքն ու մարում։ Որոշ ձայներ 5 սանտիմետր ձյունը կլանում է գրեթե լրիվ, ինչպես ստուդիայի սպունգը։
 
-**6. street.** Փողոցում էլ ձայնը քեզ երկու ճանապարհով է հասնում՝ ուղիղ ու գետնից անդրադարձած։ Ձյունը երկրորդը խլացնում է։ Հաշվել են. 40 մետրից մեքենան 5-ից 10 դեցիբելով ցածր է լսվում, կարծես արանքում պատ լինի։
+**6. guns.** Ալպերում հրաձիգները նույն տեղից կրակեցին առանց ձյան, հետո՝ ձյունով։ Կրակոցը միայն մի քիչ թուլացավ։ Բայց արձագանքն անհետացավ։
 
-**7. ice.** Բայց երբ ձյան երեսը հալչում ու նորից սառչում է, դառնում է հարթ ու պինդ, և ձայնը նորից անդրադառնում է գետնից։
+**7. street.** Փողոցում էլ ձայնը քեզ երկու ճանապարհով է հասնում՝ ուղիղ ու գետնից անդրադարձած։ Ձյունը երկրորդը խլացնում է։ Հաշվել են. 40 մետրից մեքենան 5-ից 10 դեցիբելով ցածր է լսվում, կարծես արանքում պատ լինի։
 
-**8. closing.** Երբ թարմ ձյուն գա, դուրս արի, ծափ տուր ու լսիր։ Ձյունը գողացել է արձագանքը։
+**8. ice.** Բայց երբ ձյան երեսը հալչում ու նորից սառչում է, դառնում է հարթ ու պինդ, և ձայնը նորից անդրադառնում է գետնից։
+
+**9. closing.** Երբ թարմ ձյուն գա, դուրս արի, ծափ տուր ու լսիր։ Ձյունը գողացել է արձագանքը։
 
 <!-- script:end -->
 
@@ -39,8 +41,10 @@ Who stole the sound of the street? Three suspects. Fewer cars: 29% fewer in snow
 - **SQ1:** «Ձյունը երկրորդը խլացնում է» (the bounced path) - clear?
 - **SQ2:** «ստուդիայի սպունգը» for acoustic foam - clear?
 - **SQ3:** try the clap outdoors in fresh snow before the video goes out: do you hear the difference?
-- **SQ4:** the new first line «Մեկնաբանություններում արդեն ձյուն է գալիս, բոլորը գոռում են։ Վարագույրը բացում ես, իսկ դրսում լուռ է։» - keep it, or say it in your own words? The old one was «Վարագույրը դեռ չես բացել, բայց արդեն գիտես՝ ձյուն է եկել։ Դրսում լուռ է։»
-- **SQ5:** the comment itself is only shown, nobody reads it out. Do you want to say it aloud before the first line?
-- **SQ6:** on the end card the brain walks over the comment and covers some of its words for about four seconds. Move the brain and the button down onto the dark part? Pick: yes.
+- **SQ4:** the new first line «Մեկնաբանություններում արդեն ձյուն է գալիս, բոլորը գոռում են։ Վարագույրը բացում ես, իսկ դրսում լուռ է։» - keep it, or say it in your own words? The old one was «Վարագույրը դեռ չես բացել, բայց արդեն գիտես՝ ձյուն է եկել։ Դրսում լուռ է։» **Aik, 29 Dec: "all good", keep.**
+- **SQ5:** the comment itself is only shown, nobody reads it out. Do you want to say it aloud before the first line? **Aik, 29 Dec: "yes read it in the very beggining aloud".** Done: the first beat `comment`, usual voice, no captions there.
+- **SQ6:** on the end card the brain walks over the comment and covers some of its words for about four seconds. Move the brain and the button down onto the dark part? Pick: yes. **Aik, 29 Dec: yes.** Done by scrolling the comment up 250 px, so the like stays where the apps have their button.
 
 **Draft v2 with the voice, 29 December 2026:** the new first line is voiced (usual voice), the other seven clips are the old ones; 86.5 s, `render/out/drafts/snow_quiet/SnowQuiet_v2_draft.mp4`, rendered on Colab.
+
+**Draft v3, 29 December 2026** (Aik: "fix the shirt (white thingy) and do full quality render ... show initial draft again before"): the comment read aloud, the white shirt (`tee`, DECISIONS #90), the scarf's end on his back so that it does not cover the logo, the new end card. After Aik's OK: the final on Colab and the cover.

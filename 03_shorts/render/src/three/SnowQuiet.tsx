@@ -1,5 +1,6 @@
 // snow_quiet: why it is so quiet after fresh snow (03_shorts/snow_quiet: script, FACTS.md). 3D studio (DECISIONS #77). A small detective story.
-//   hook      a comment screenshot, everybody online is shouting about the snow (the words are Aik's, letter for letter); it shrinks onto the phone of somebody in bed; the curtain
+//   comment   a comment screenshot fills the frame and the voice reads it
+//   hook      everybody online is shouting about the snow (the words are Aik's, letter for letter); it shrinks onto the phone of somebody in bed; the curtain
 //             opens on a Yerevan street in snow; the street's sounds are carried off; three suspects in a line-up
 //   cars      suspect 1: an Iowa highway in a snowstorm, 14 of 48 cars go (29%); the decibel ruler sinks by 1.5 steps, nobody notices
 //   brain     suspect 2: a booth in Munich, 11 listeners, the same train under a summer and a snowy tree; equal columns
@@ -12,7 +13,7 @@
 import React from "react";
 import * as THREE from "three";
 import { random } from "remotion";
-import { useT } from "../series/kit";
+import { END_CARD_S, useT } from "../series/kit";
 import type { Cue } from "../series/sfx";
 import { FONT, lerp } from "../theme";
 import { clamp01, mix3 } from "./kit3";
@@ -35,7 +36,7 @@ import { EndRoom } from "./parts/endroom";
 
 
 const ICE = "#8FD0F6";
-const HERO: ToyLook = { top: INKY.teal, hair: "#4A3428", legs: "#44507A" };
+const HERO: ToyLook = { top: INKY.teal, hair: "#4A3428", legs: "#44507A", tee: true }; // the white shirt (DECISIONS #90; Aik, 2026-12-29)
 const RIGHT = Math.PI / 2;
 
 const times = (S: Timeline) => ({
@@ -432,7 +433,7 @@ const Roadside: React.FC<ShotP> = ({ t, T }) => {
         <RBox at={[0, 0.0, -16]} size={[90, 0.1, 17]} r={0.02} mat={clay("#8B8894", { rough: 0.9 })} />
         <RBox at={[0, -0.02, 0.6]} size={[60, 0.24, 8.5]} r={0.1} mat={clay(SNOW, { rough: 0.95, env: 0.4 })} />
         <Train t={t} path={[[-1.75, 2.25, 0.1], [-0.98, 1.72, 0.1]]} per={0.55} dur={1.0} s={0.62} s1={0.36} from={T.but - 1} />
-        <Toy at={[-0.62, 0.1, 0]} yaw={0.12} scale={1.05} look={HERO} pose={pose} onHead={<Hat />} onTorso={<Scarf />} />
+        <Toy at={[-0.62, 0.1, 0]} yaw={0.12} scale={1.05} look={HERO} pose={pose} onHead={<Hat />} onTorso={<Scarf back />} />
         <Ruler at={R} yaw={-0.12} lost={lost} />
         <Flakes t={t} box={[[-3, 0, -3], [3, 4, 1.6]]} n={120} v={1.6} wind={0.45} r={0.022} />
       </Studio>
@@ -731,7 +732,7 @@ const Alps: React.FC<ShotP> = ({ t, T }) => {
 const GX = -1.72; // where the second way touches the ground
 const EAR: V3 = [0.46, 1.86, 0.3], ENG: V3 = [-2.72, 0.95, 0.3], HERO_X = 0.78, CAR_X = -4.15;
 const MOUNT = { at: [-9.0, 6.2, -62] as V3, s: 0.3 };
-const heroOut = (pose: ToyPose, extra: { at?: V3; yaw?: number; scale?: number } = {}) => <Toy at={extra.at ?? [HERO_X, 0.14, 0.3]} yaw={extra.yaw ?? -0.55} scale={extra.scale ?? 1.12} look={HERO} pose={pose} onHead={<Hat />} onTorso={<Scarf />} />;
+const heroOut = (pose: ToyPose, extra: { at?: V3; yaw?: number; scale?: number } = {}) => <Toy at={extra.at ?? [HERO_X, 0.14, 0.3]} yaw={extra.yaw ?? -0.55} scale={extra.scale ?? 1.12} look={HERO} pose={pose} onHead={<Hat />} onTorso={<Scarf back />} />;
 const TwoWays: React.FC<ShotP> = ({ t, T }) => {
   const snow = ramp(t, T.snows - 0.25, 1.0, (x) => x * x * (3 - 2 * x));
   const muted = ramp(t, T.mute - 0.35, 0.5);
@@ -883,7 +884,7 @@ const Clap: React.FC<ShotP> = ({ t, T }) => {
       <Street snow={1} lit={1} parked={false} rows={[0]} />
       <Car at={[-7.6, 0.13, -0.5]} color="#5B8DBE" snow={1} /><Car at={[0.7, 0.13, -0.7]} yaw={Math.PI} color="#D9534F" snow={1} />
       <pointLight position={[X, 1.9, -2.6]} intensity={3.5} distance={4} decay={1.4} color="#ffcf8a" />
-      {outK > 0.02 ? <Toy at={[X, 0.21, z]} scale={1.12} look={{ ...HERO, legs: "#7FA6E0" }} pose={pose} onHead={<Hat />} onTorso={<Scarf />} /> : null}
+      {outK > 0.02 ? <Toy at={[X, 0.21, z]} scale={1.12} look={{ ...HERO, legs: "#7FA6E0" }} pose={pose} onHead={<Hat />} onTorso={<Scarf back />} /> : null}
       {/* footprints from the door */}
       {outK > 0.1 ? <Swarm max={8} shadow={false} mat={clay("#BCCDE1", { rough: 1 })} pts={Array.from({ length: 8 }, (_, i) => { const q = i / 7; return { p: [X + (i % 2 ? 0.11 : -0.11), 0.19, lerp(-2.3, 0.35, q)] as V3, r: q < outK ? 0.08 : 0 }; })} /> : null}
       {/* the clap: arcs run out on all sides over the snow and die there */}
@@ -896,15 +897,19 @@ const Clap: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 
-// the way back to frame 0 for the loop: the comment again, nobody shouting yet
-const First: React.FC<ShotP> = ({ t }) => <Screen t={t} shout={99} />;
+// the way back to frame 0 for the loop: the comment again, nobody shouting yet. Scrolled up by UP px, so that the end card's brain and button stand on the dark part and hide no words
+// (Aik, 2026-12-29); it scrolls back in the last moment
+const UP = 250;
+const First: React.FC<{ t: number; up: number }> = ({ t, up }) => (
+  <div style={{ position: "absolute", inset: 0, background: "#4B4464", overflow: "hidden" }}><div style={{ position: "absolute", inset: 0, transform: `translateY(${(-UP * up).toFixed(1)}px)` }}><Screen t={t} shout={99} /></div></div>
+);
 
 const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const t = useT();
   const T = times(S);
   const end = S.beats[S.beats.length - 1].words.slice(-1)[0].end + 0.6;
   const plan: [number, React.FC<ShotP>][] = [[-1, Bed], [T.out0 - 0.15, Quiet], [T.who - 0.15, Lineup], [T.cars.start - 0.2, Lineup], [T.yes - 0.15, Iowa], [T.but - 0.15, Roadside], [T.brain.start - 0.15, Lineup], [T.mun - 0.15, Munich], [T.sponge.start - 0.12, Lineup],
-    [T.fresh - 0.15, Pores], [T.some - 0.15, Slabs], [T.guns.start - 0.1, Alps], [T.street.start - 0.1, TwoWays], [T.calc - 0.15, Forty], [T.ice.start - 0.1, Crust], [T.close.start - 0.1, Clap], [end + 0.25, First]];
+    [T.fresh - 0.15, Pores], [T.some - 0.15, Slabs], [T.guns.start - 0.1, Alps], [T.street.start - 0.1, TwoWays], [T.calc - 0.15, Forty], [T.ice.start - 0.1, Crust], [T.close.start - 0.1, Clap], [end + 0.25, Clap]]; // the last one is `First`, below
   const quiet = T.cars.start - 0.2; // the line-up goes on over this one: no dip
   const dip = Math.max(...plan.slice(1).map(([c]) => (c === quiet ? 0 : 1 - Math.min(1, Math.abs(t - c) / 0.16))));
   const shot = plan.filter(([c]) => t >= c).length - 1;
@@ -912,7 +917,7 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const title = "Ո՞վ գողացավ|փողոցի ձայնը";
   return (
     <>
-      <Sh t={shot === plan.length - 1 ? Math.min(0.3, t - end - 0.25) : t} T={T} />
+      {shot === plan.length - 1 ? <First t={Math.min(0.3, t - end - 0.25)} up={1 - ramp(t, end + END_CARD_S - 0.4, 0.35)} /> : <Sh t={t} T={T} />}
       <div style={{ position: "absolute", inset: 0, background: "#FFF7EE", opacity: clamp01(dip) }} />
       {t > T.who - 0.1 && t < T.cars.start ? <Title text={title} on={ramp(t, T.who - 0.05, 0.4) * (1 - ramp(t, T.cars.start - 0.3, 0.25))} /> : null}
       {t > T.stole - 0.1 ? <Title text="Ձյունը գողացել է|արձագանքը" on={ramp(t, T.stole, 0.4) * (1 - ramp(t, end, 0.25))} /> : null}
@@ -928,4 +933,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.diff + 0.1, name: "ding" }, { t: T.sponge.start + 0.1, name: "thud" }, { t: Math.min(T.fire, T.then - 1.75), name: "thud" }, { t: T.white + 0.12, name: "thud", gain: 0.16 }, { t: T.mute + 0.05, name: "thud" }, { t: T.five, name: "pluck3" }, { t: T.clap + 0.18, name: "click" }, { t: T.stole + 0.3, name: "chime" },
   ];
 };
-export const SNOW_QUIET: StudioDef = { id: "SnowQuiet", short: "snow_quiet", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };
+export const SNOW_QUIET: StudioDef = { id: "SnowQuiet", short: "snow_quiet", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"], bare: (S) => [[0, S.beat("hook").start - 0.05]] }; // bare: while the comment is read aloud it is itself the text on the screen

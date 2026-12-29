@@ -873,3 +873,4 @@ datetime,model,voice,chars,tokens_in,tokens_audio,audio_s,usd_est,out
 2026-12-28T03:09:57,gemini-3.8-flash-tts,Sadaltager,128,70,248,9.9,0.00227,choose.wav
 2026-12-28T03:10:00,gemini-3.8-flash-tts,Sadaltager,49,27,97,3.9,0.00089,takeaway.wav
 2026-12-29T14:23:51,gemini-3.8-flash-tts,Sadaltager,127,70,235,9.4,0.00215,hook.wav
+2026-12-29T15:17:10,gemini-3.8-flash-tts,Sadaltager,34,26,59,2.4,0.00054,comment.wav

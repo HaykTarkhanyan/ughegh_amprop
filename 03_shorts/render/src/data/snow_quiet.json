@@ -6,252 +6,329 @@
  "narrator": "gemini-tts",
  "voice": "Sadaltager",
  "model": "gemini-3.8-flash-tts",
- "audio": "narration_20261229-142402-4b15ecd6_48k.wav",
+ "audio": "narration_20261229-151745-c5725808_48k.wav",
  "beats": [
+  {
+   "key": "comment",
+   "text": "Վաաաա՜յ, երեեեեխեք, ձյուն ա գալիս։",
+   "visual": "The comment fills the frame from the first picture, in Latin letters exactly as Aik gave it (vaaaaay ereeeeexeq, dzyun a galis), while the voice reads it. No captions: the comment is the text on the screen.",
+   "start": 0.0,
+   "end": 2.36,
+   "words": [
+    {
+     "w": "Վաաաա՜յ,",
+     "start": 0.081,
+     "end": 0.363
+    },
+    {
+     "w": "երեեեեխեք,",
+     "start": 0.908,
+     "end": 1.412
+    },
+    {
+     "w": "ձյուն",
+     "start": 1.412,
+     "end": 1.715
+    },
+    {
+     "w": "ա",
+     "start": 1.755,
+     "end": 1.775
+    },
+    {
+     "w": "գալիս։",
+     "start": 1.856,
+     "end": 2.299
+    }
+   ],
+   "pages": [
+    {
+     "text": "Վաաաա՜յ, երեեեեխեք,",
+     "start": 0.081,
+     "end": 1.412,
+     "words": [
+      {
+       "w": "Վաաաա՜յ,",
+       "start": 0.081,
+       "end": 0.363
+      },
+      {
+       "w": "երեեեեխեք,",
+       "start": 0.908,
+       "end": 1.412
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "ձյուն ա գալիս։",
+     "start": 1.412,
+     "end": 2.299,
+     "words": [
+      {
+       "w": "ձյուն",
+       "start": 1.412,
+       "end": 1.715
+      },
+      {
+       "w": "ա",
+       "start": 1.755,
+       "end": 1.775
+      },
+      {
+       "w": "գալիս։",
+       "start": 1.856,
+       "end": 2.299
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
   {
    "key": "hook",
    "text": "Մեկնաբանություններում արդեն ձյուն է գալիս, բոլորը գոռում են։ Վարագույրը բացում ես, իսկ դրսում լուռ է։ Ո՞վ գողացավ փողոցի ձայնը։",
    "screen": "Ո՞վ գողացավ|փողոցի ձայնը",
    "visual": "Frame 0 (thumbnail): a screenshot of a comment in an invented social app: an invented fancy girl (big sunglasses, red lips, gold hoops, pink puffer with a fur collar), her selfie in the snowy street and, very large, her comment, letter for letter as Aik gave it: vaaaaay ereeeeexeq, dzyun a galis. Hearts go up; on «բոլորը» other bubbles join in, wordless (snowflakes, exclamation marks). On «գոռում» the screen shrinks onto the phone of a clay person sitting up in bed, hand cupped to the ear; the curtain is still closed, the shadow of a burglar with a sack of sound walks over it. On «բացում ես» the curtain slides open: a Yerevan street (pink tuff houses, parked cars) under fresh snow, flakes falling; on «դրսում լուռ է» the sounds of the street fly off over the roofs. On «Ո՞վ գողացավ» the title and three suspects in a line-up: a car, the brain, a snowflake. After the closing beat the picture goes back to the comment for the loop.",
-   "start": 0.0,
-   "end": 9.37,
+   "start": 2.48,
+   "end": 11.85,
    "words": [
     {
      "w": "Մեկնաբանություններում",
-     "start": 0.06,
-     "end": 1.141
+     "start": 2.54,
+     "end": 3.621
     },
     {
      "w": "արդեն",
-     "start": 1.301,
-     "end": 1.622
+     "start": 3.781,
+     "end": 4.102
     },
     {
      "w": "ձյուն",
-     "start": 1.682,
-     "end": 1.902
+     "start": 4.162,
+     "end": 4.382
     },
     {
      "w": "է",
-     "start": 1.942,
-     "end": 1.962
+     "start": 4.422,
+     "end": 4.442
     },
     {
      "w": "գալիս,",
-     "start": 2.022,
-     "end": 2.363
+     "start": 4.502,
+     "end": 4.843
     },
     {
      "w": "բոլորը",
-     "start": 2.723,
-     "end": 3.183
+     "start": 5.203,
+     "end": 5.663
     },
     {
      "w": "գոռում",
-     "start": 3.243,
-     "end": 3.584
+     "start": 5.723,
+     "end": 6.064
     },
     {
      "w": "են։",
-     "start": 3.624,
-     "end": 3.724
+     "start": 6.104,
+     "end": 6.204
     },
     {
      "w": "Վարագույրը",
-     "start": 4.365,
-     "end": 4.845
+     "start": 6.845,
+     "end": 7.325
     },
     {
      "w": "բացում",
-     "start": 4.905,
-     "end": 5.266
+     "start": 7.385,
+     "end": 7.746
     },
     {
      "w": "ես,",
-     "start": 5.306,
-     "end": 5.426
+     "start": 7.786,
+     "end": 7.906
     },
     {
      "w": "իսկ",
-     "start": 5.826,
-     "end": 5.966
+     "start": 8.306,
+     "end": 8.446
     },
     {
      "w": "դրսում",
-     "start": 6.006,
-     "end": 6.427
+     "start": 8.486,
+     "end": 8.907
     },
     {
      "w": "լուռ",
-     "start": 6.727,
-     "end": 6.967
+     "start": 9.207,
+     "end": 9.447
     },
     {
      "w": "է։",
-     "start": 7.028,
-     "end": 7.048
+     "start": 9.508,
+     "end": 9.528
     },
     {
      "w": "Ո՞վ",
-     "start": 7.768,
-     "end": 7.948
+     "start": 10.248,
+     "end": 10.428
     },
     {
      "w": "գողացավ",
-     "start": 8.009,
-     "end": 8.469
+     "start": 10.489,
+     "end": 10.949
     },
     {
      "w": "փողոցի",
-     "start": 8.529,
-     "end": 8.91
+     "start": 11.009,
+     "end": 11.39
     },
     {
      "w": "ձայնը։",
-     "start": 8.97,
-     "end": 9.31
+     "start": 11.45,
+     "end": 11.79
     }
    ],
    "pages": [
     {
      "text": "Մեկնաբանություններում",
-     "start": 0.06,
-     "end": 1.141,
+     "start": 2.54,
+     "end": 3.621,
      "words": [
       {
        "w": "Մեկնաբանություններում",
-       "start": 0.06,
-       "end": 1.141
+       "start": 2.54,
+       "end": 3.621
       }
      ],
      "size": 54
     },
     {
      "text": "արդեն ձյուն է գալիս,",
-     "start": 1.301,
-     "end": 2.363,
+     "start": 3.781,
+     "end": 4.843,
      "words": [
       {
        "w": "արդեն",
-       "start": 1.301,
-       "end": 1.622
+       "start": 3.781,
+       "end": 4.102
       },
       {
        "w": "ձյուն",
-       "start": 1.682,
-       "end": 1.902
+       "start": 4.162,
+       "end": 4.382
       },
       {
        "w": "է",
-       "start": 1.942,
-       "end": 1.962
+       "start": 4.422,
+       "end": 4.442
       },
       {
        "w": "գալիս,",
-       "start": 2.022,
-       "end": 2.363
+       "start": 4.502,
+       "end": 4.843
       }
      ],
      "size": 80
     },
     {
      "text": "բոլորը գոռում են։",
-     "start": 2.723,
-     "end": 3.724,
+     "start": 5.203,
+     "end": 6.204,
      "words": [
       {
        "w": "բոլորը",
-       "start": 2.723,
-       "end": 3.183
+       "start": 5.203,
+       "end": 5.663
       },
       {
        "w": "գոռում",
-       "start": 3.243,
-       "end": 3.584
+       "start": 5.723,
+       "end": 6.064
       },
       {
        "w": "են։",
-       "start": 3.624,
-       "end": 3.724
+       "start": 6.104,
+       "end": 6.204
       }
      ],
      "size": 80
     },
     {
      "text": "Վարագույրը բացում ես,",
-     "start": 4.365,
-     "end": 5.426,
+     "start": 6.845,
+     "end": 7.906,
      "words": [
       {
        "w": "Վարագույրը",
-       "start": 4.365,
-       "end": 4.845
+       "start": 6.845,
+       "end": 7.325
       },
       {
        "w": "բացում",
-       "start": 4.905,
-       "end": 5.266
+       "start": 7.385,
+       "end": 7.746
       },
       {
        "w": "ես,",
-       "start": 5.306,
-       "end": 5.426
+       "start": 7.786,
+       "end": 7.906
       }
      ],
      "size": 80
     },
     {
      "text": "իսկ դրսում լուռ է։",
-     "start": 5.826,
-     "end": 7.048,
+     "start": 8.306,
+     "end": 9.528,
      "words": [
       {
        "w": "իսկ",
-       "start": 5.826,
-       "end": 5.966
+       "start": 8.306,
+       "end": 8.446
       },
       {
        "w": "դրսում",
-       "start": 6.006,
-       "end": 6.427
+       "start": 8.486,
+       "end": 8.907
       },
       {
        "w": "լուռ",
-       "start": 6.727,
-       "end": 6.967
+       "start": 9.207,
+       "end": 9.447
       },
       {
        "w": "է։",
-       "start": 7.028,
-       "end": 7.048
+       "start": 9.508,
+       "end": 9.528
       }
      ],
      "size": 80
     },
     {
      "text": "Ո՞վ գողացավ փողոցի ձայնը։",
-     "start": 7.768,
-     "end": 9.31,
+     "start": 10.248,
+     "end": 11.79,
      "words": [
       {
        "w": "Ո՞վ",
-       "start": 7.768,
-       "end": 7.948
+       "start": 10.248,
+       "end": 10.428
       },
       {
        "w": "գողացավ",
-       "start": 8.009,
-       "end": 8.469
+       "start": 10.489,
+       "end": 10.949
       },
       {
        "w": "փողոցի",
-       "start": 8.529,
-       "end": 8.91
+       "start": 11.009,
+       "end": 11.39
       },
       {
        "w": "ձայնը։",
-       "start": 8.97,
-       "end": 9.31
+       "start": 11.45,
+       "end": 11.79
       }
      ],
      "size": 80
@@ -263,337 +340,337 @@
    "text": "Գուցե մեքենանե՞րն են քչացել։ Այո, ԱՄՆ-ի մի նահանգում ձնաբքի ժամանակ՝ գրեթե մեկ երրորդով։ Բայց միայն դրանից աղմուկը կպակասեր մեկուկես դեցիբելով. ականջը դա սովորաբար չի նկատում։",
    "screen_small": "Knapp et al., 2000. դեցիբելը՝ մեր հաշվարկով",
    "visual": "The car silhouette lights up. A label «Այովա». An Iowa interstate in a snowstorm seen from above, 100 toy cars; on «մեկ երրորդով» 29 of them fade out one by one, 71 stay (a label «−29%»). Beside the road stands the sound meter that comes back in beat 6 (a tall ruler, one step per decibel): its needle sinks by 1.5 steps, to scale. The clay listener shrugs. The car suspect gets a stamp «քիչ է».",
-   "start": 9.49,
-   "end": 22.16,
+   "start": 11.97,
+   "end": 24.64,
    "words": [
     {
      "w": "Գուցե",
-     "start": 9.69,
-     "end": 9.89
+     "start": 12.17,
+     "end": 12.37
     },
     {
      "w": "մեքենանե՞րն",
-     "start": 9.93,
-     "end": 10.491
+     "start": 12.41,
+     "end": 12.971
     },
     {
      "w": "են",
-     "start": 10.531,
-     "end": 10.591
+     "start": 13.011,
+     "end": 13.071
     },
     {
      "w": "քչացել։",
-     "start": 10.611,
-     "end": 11.091
+     "start": 13.091,
+     "end": 13.571
     },
     {
      "w": "Այո,",
-     "start": 11.812,
-     "end": 11.992
+     "start": 14.292,
+     "end": 14.472
     },
     {
      "w": "ԱՄՆ-ի",
-     "start": 12.652,
-     "end": 13.033
+     "start": 15.132,
+     "end": 15.513
     },
     {
      "w": "մի",
-     "start": 13.173,
-     "end": 13.273
+     "start": 15.653,
+     "end": 15.753
     },
     {
      "w": "նահանգում",
-     "start": 13.333,
-     "end": 13.813
+     "start": 15.813,
+     "end": 16.293
     },
     {
      "w": "ձնաբքի",
-     "start": 13.893,
-     "end": 14.354
+     "start": 16.373,
+     "end": 16.834
     },
     {
      "w": "ժամանակ՝",
-     "start": 14.434,
-     "end": 14.794
+     "start": 16.914,
+     "end": 17.274
     },
     {
      "w": "գրեթե",
-     "start": 14.894,
-     "end": 15.275
+     "start": 17.374,
+     "end": 17.755
     },
     {
      "w": "մեկ",
-     "start": 15.375,
-     "end": 15.635
+     "start": 17.855,
+     "end": 18.115
     },
     {
      "w": "երրորդով։",
-     "start": 15.655,
-     "end": 16.095
+     "start": 18.135,
+     "end": 18.575
     },
     {
      "w": "Բայց",
-     "start": 16.936,
-     "end": 17.096
+     "start": 19.416,
+     "end": 19.576
     },
     {
      "w": "միայն",
-     "start": 17.156,
-     "end": 17.396
+     "start": 19.636,
+     "end": 19.876
     },
     {
      "w": "դրանից",
-     "start": 17.436,
-     "end": 17.797
+     "start": 19.916,
+     "end": 20.277
     },
     {
      "w": "աղմուկը",
-     "start": 17.957,
-     "end": 18.297
+     "start": 20.437,
+     "end": 20.777
     },
     {
      "w": "կպակասեր",
-     "start": 18.337,
-     "end": 18.857
+     "start": 20.817,
+     "end": 21.337
     },
     {
      "w": "մեկուկես",
-     "start": 18.957,
-     "end": 19.538
+     "start": 21.437,
+     "end": 22.018
     },
     {
      "w": "դեցիբելով.",
-     "start": 19.598,
-     "end": 20.158
+     "start": 22.078,
+     "end": 22.638
     },
     {
      "w": "ականջը",
-     "start": 20.499,
-     "end": 20.839
+     "start": 22.979,
+     "end": 23.319
     },
     {
      "w": "դա",
-     "start": 20.879,
-     "end": 20.939
+     "start": 23.359,
+     "end": 23.419
     },
     {
      "w": "սովորաբար",
-     "start": 20.999,
-     "end": 21.479
+     "start": 23.479,
+     "end": 23.959
     },
     {
      "w": "չի",
-     "start": 21.56,
-     "end": 21.66
+     "start": 24.04,
+     "end": 24.14
     },
     {
      "w": "նկատում։",
-     "start": 21.72,
-     "end": 22.12
+     "start": 24.2,
+     "end": 24.6
     }
    ],
    "pages": [
     {
      "text": "Գուցե մեքենանե՞րն են",
-     "start": 9.69,
-     "end": 10.591,
+     "start": 12.17,
+     "end": 13.071,
      "words": [
       {
        "w": "Գուցե",
-       "start": 9.69,
-       "end": 9.89
+       "start": 12.17,
+       "end": 12.37
       },
       {
        "w": "մեքենանե՞րն",
-       "start": 9.93,
-       "end": 10.491
+       "start": 12.41,
+       "end": 12.971
       },
       {
        "w": "են",
-       "start": 10.531,
-       "end": 10.591
+       "start": 13.011,
+       "end": 13.071
       }
      ],
      "size": 80
     },
     {
      "text": "քչացել։",
-     "start": 10.611,
-     "end": 11.091,
+     "start": 13.091,
+     "end": 13.571,
      "words": [
       {
        "w": "քչացել։",
-       "start": 10.611,
-       "end": 11.091
+       "start": 13.091,
+       "end": 13.571
       }
      ],
      "size": 80
     },
     {
      "text": "Այո, ԱՄՆ-ի մի նահանգում",
-     "start": 11.812,
-     "end": 13.813,
+     "start": 14.292,
+     "end": 16.293,
      "words": [
       {
        "w": "Այո,",
-       "start": 11.812,
-       "end": 11.992
+       "start": 14.292,
+       "end": 14.472
       },
       {
        "w": "ԱՄՆ-ի",
-       "start": 12.652,
-       "end": 13.033
+       "start": 15.132,
+       "end": 15.513
       },
       {
        "w": "մի",
-       "start": 13.173,
-       "end": 13.273
+       "start": 15.653,
+       "end": 15.753
       },
       {
        "w": "նահանգում",
-       "start": 13.333,
-       "end": 13.813
+       "start": 15.813,
+       "end": 16.293
       }
      ],
      "size": 80
     },
     {
      "text": "ձնաբքի ժամանակ՝",
-     "start": 13.893,
-     "end": 14.794,
+     "start": 16.373,
+     "end": 17.274,
      "words": [
       {
        "w": "ձնաբքի",
-       "start": 13.893,
-       "end": 14.354
+       "start": 16.373,
+       "end": 16.834
       },
       {
        "w": "ժամանակ՝",
-       "start": 14.434,
-       "end": 14.794
+       "start": 16.914,
+       "end": 17.274
       }
      ],
      "size": 80
     },
     {
      "text": "գրեթե մեկ երրորդով։",
-     "start": 14.894,
-     "end": 16.095,
+     "start": 17.374,
+     "end": 18.575,
      "words": [
       {
        "w": "գրեթե",
-       "start": 14.894,
-       "end": 15.275
+       "start": 17.374,
+       "end": 17.755
       },
       {
        "w": "մեկ",
-       "start": 15.375,
-       "end": 15.635
+       "start": 17.855,
+       "end": 18.115
       },
       {
        "w": "երրորդով։",
-       "start": 15.655,
-       "end": 16.095
+       "start": 18.135,
+       "end": 18.575
       }
      ],
      "size": 80
     },
     {
      "text": "Բայց միայն դրանից",
-     "start": 16.936,
-     "end": 17.797,
+     "start": 19.416,
+     "end": 20.277,
      "words": [
       {
        "w": "Բայց",
-       "start": 16.936,
-       "end": 17.096
+       "start": 19.416,
+       "end": 19.576
       },
       {
        "w": "միայն",
-       "start": 17.156,
-       "end": 17.396
+       "start": 19.636,
+       "end": 19.876
       },
       {
        "w": "դրանից",
-       "start": 17.436,
-       "end": 17.797
+       "start": 19.916,
+       "end": 20.277
       }
      ],
      "size": 80
     },
     {
      "text": "աղմուկը կպակասեր",
-     "start": 17.957,
-     "end": 18.857,
+     "start": 20.437,
+     "end": 21.337,
      "words": [
       {
        "w": "աղմուկը",
-       "start": 17.957,
-       "end": 18.297
+       "start": 20.437,
+       "end": 20.777
       },
       {
        "w": "կպակասեր",
-       "start": 18.337,
-       "end": 18.857
+       "start": 20.817,
+       "end": 21.337
       }
      ],
      "size": 80
     },
     {
      "text": "մեկուկես դեցիբելով.",
-     "start": 18.957,
-     "end": 20.158,
+     "start": 21.437,
+     "end": 22.638,
      "words": [
       {
        "w": "մեկուկես",
-       "start": 18.957,
-       "end": 19.538
+       "start": 21.437,
+       "end": 22.018
       },
       {
        "w": "դեցիբելով.",
-       "start": 19.598,
-       "end": 20.158
+       "start": 22.078,
+       "end": 22.638
       }
      ],
      "size": 80
     },
     {
      "text": "ականջը դա սովորաբար չի",
-     "start": 20.499,
-     "end": 21.66,
+     "start": 22.979,
+     "end": 24.14,
      "words": [
       {
        "w": "ականջը",
-       "start": 20.499,
-       "end": 20.839
+       "start": 22.979,
+       "end": 23.319
       },
       {
        "w": "դա",
-       "start": 20.879,
-       "end": 20.939
+       "start": 23.359,
+       "end": 23.419
       },
       {
        "w": "սովորաբար",
-       "start": 20.999,
-       "end": 21.479
+       "start": 23.479,
+       "end": 23.959
       },
       {
        "w": "չի",
-       "start": 21.56,
-       "end": 21.66
+       "start": 24.04,
+       "end": 24.14
       }
      ],
      "size": 80
     },
     {
      "text": "նկատում։",
-     "start": 21.72,
-     "end": 22.12,
+     "start": 24.2,
+     "end": 24.6,
      "words": [
       {
        "w": "նկատում։",
-       "start": 21.72,
-       "end": 22.12
+       "start": 24.2,
+       "end": 24.6
       }
      ],
      "size": 80
@@ -605,235 +682,235 @@
    "text": "Գուցե ուղե՞ղդ է խաբում։ Մյունխենում 11 հոգի նույն գնացքները լսեցին՝ նայելով մեկ ամառային, մեկ ձյունոտ ծառի։ Տարբերություն չգտնվեց։",
    "screen_small": "Patsouras et al., 2003",
    "visual": "The brain mascot, hand on a big volume knob, looks caught. Cut to Munich: one sound-proof booth, a clay listener inside with headphones and video goggles, ten more waiting in line (11 in all); the same train passes in the headphones. Over the booth the picture the listener sees flips from a green summer tree to the bare tree in snow; the loudness bar stays level. The brain lets go of the knob, innocent.",
-   "start": 22.28,
-   "end": 32.19,
+   "start": 24.76,
+   "end": 34.67,
    "words": [
     {
      "w": "Գուցե",
-     "start": 22.52,
-     "end": 22.76
+     "start": 25.0,
+     "end": 25.24
     },
     {
      "w": "ուղե՞ղդ",
-     "start": 22.861,
-     "end": 23.281
+     "start": 25.341,
+     "end": 25.761
     },
     {
      "w": "է",
-     "start": 23.321,
-     "end": 23.341
+     "start": 25.801,
+     "end": 25.821
     },
     {
      "w": "խաբում։",
-     "start": 23.401,
-     "end": 23.761
+     "start": 25.881,
+     "end": 26.241
     },
     {
      "w": "Մյունխենում",
-     "start": 24.522,
-     "end": 24.983
+     "start": 27.002,
+     "end": 27.463
     },
     {
      "w": "11",
-     "start": 25.063,
-     "end": 25.663
+     "start": 27.543,
+     "end": 28.143
     },
     {
      "w": "հոգի",
-     "start": 25.723,
-     "end": 26.004
+     "start": 28.203,
+     "end": 28.484
     },
     {
      "w": "նույն",
-     "start": 26.164,
-     "end": 26.404
+     "start": 28.644,
+     "end": 28.884
     },
     {
      "w": "գնացքները",
-     "start": 26.464,
-     "end": 27.025
+     "start": 28.944,
+     "end": 29.505
     },
     {
      "w": "լսեցին՝",
-     "start": 27.065,
-     "end": 27.525
+     "start": 29.545,
+     "end": 30.005
     },
     {
      "w": "նայելով",
-     "start": 27.846,
-     "end": 28.186
+     "start": 30.326,
+     "end": 30.666
     },
     {
      "w": "մեկ",
-     "start": 28.346,
-     "end": 28.506
+     "start": 30.826,
+     "end": 30.986
     },
     {
      "w": "ամառային,",
-     "start": 28.606,
-     "end": 29.067
+     "start": 31.086,
+     "end": 31.547
     },
     {
      "w": "մեկ",
-     "start": 29.387,
-     "end": 29.587
+     "start": 31.867,
+     "end": 32.067
     },
     {
      "w": "ձյունոտ",
-     "start": 29.808,
-     "end": 30.088
+     "start": 32.288,
+     "end": 32.568
     },
     {
      "w": "ծառի։",
-     "start": 30.128,
-     "end": 30.408
+     "start": 32.608,
+     "end": 32.888
     },
     {
      "w": "Տարբերություն",
-     "start": 31.009,
-     "end": 31.529
+     "start": 33.489,
+     "end": 34.009
     },
     {
      "w": "չգտնվեց։",
-     "start": 31.569,
-     "end": 32.09
+     "start": 34.049,
+     "end": 34.57
     }
    ],
    "pages": [
     {
      "text": "Գուցե ուղե՞ղդ է խաբում։",
-     "start": 22.52,
-     "end": 23.761,
+     "start": 25.0,
+     "end": 26.241,
      "words": [
       {
        "w": "Գուցե",
-       "start": 22.52,
-       "end": 22.76
+       "start": 25.0,
+       "end": 25.24
       },
       {
        "w": "ուղե՞ղդ",
-       "start": 22.861,
-       "end": 23.281
+       "start": 25.341,
+       "end": 25.761
       },
       {
        "w": "է",
-       "start": 23.321,
-       "end": 23.341
+       "start": 25.801,
+       "end": 25.821
       },
       {
        "w": "խաբում։",
-       "start": 23.401,
-       "end": 23.761
+       "start": 25.881,
+       "end": 26.241
       }
      ],
      "size": 80
     },
     {
      "text": "Մյունխենում 11 հոգի նույն",
-     "start": 24.522,
-     "end": 26.404,
+     "start": 27.002,
+     "end": 28.884,
      "words": [
       {
        "w": "Մյունխենում",
-       "start": 24.522,
-       "end": 24.983
+       "start": 27.002,
+       "end": 27.463
       },
       {
        "w": "11",
-       "start": 25.063,
-       "end": 25.663
+       "start": 27.543,
+       "end": 28.143
       },
       {
        "w": "հոգի",
-       "start": 25.723,
-       "end": 26.004
+       "start": 28.203,
+       "end": 28.484
       },
       {
        "w": "նույն",
-       "start": 26.164,
-       "end": 26.404
+       "start": 28.644,
+       "end": 28.884
       }
      ],
      "size": 80
     },
     {
      "text": "գնացքները լսեցին՝",
-     "start": 26.464,
-     "end": 27.525,
+     "start": 28.944,
+     "end": 30.005,
      "words": [
       {
        "w": "գնացքները",
-       "start": 26.464,
-       "end": 27.025
+       "start": 28.944,
+       "end": 29.505
       },
       {
        "w": "լսեցին՝",
-       "start": 27.065,
-       "end": 27.525
+       "start": 29.545,
+       "end": 30.005
       }
      ],
      "size": 80
     },
     {
      "text": "նայելով մեկ ամառային,",
-     "start": 27.846,
-     "end": 29.067,
+     "start": 30.326,
+     "end": 31.547,
      "words": [
       {
        "w": "նայելով",
-       "start": 27.846,
-       "end": 28.186
+       "start": 30.326,
+       "end": 30.666
       },
       {
        "w": "մեկ",
-       "start": 28.346,
-       "end": 28.506
+       "start": 30.826,
+       "end": 30.986
       },
       {
        "w": "ամառային,",
-       "start": 28.606,
-       "end": 29.067
+       "start": 31.086,
+       "end": 31.547
       }
      ],
      "size": 80
     },
     {
      "text": "մեկ ձյունոտ ծառի։",
-     "start": 29.387,
-     "end": 30.408,
+     "start": 31.867,
+     "end": 32.888,
      "words": [
       {
        "w": "մեկ",
-       "start": 29.387,
-       "end": 29.587
+       "start": 31.867,
+       "end": 32.067
       },
       {
        "w": "ձյունոտ",
-       "start": 29.808,
-       "end": 30.088
+       "start": 32.288,
+       "end": 32.568
       },
       {
        "w": "ծառի։",
-       "start": 30.128,
-       "end": 30.408
+       "start": 32.608,
+       "end": 32.888
       }
      ],
      "size": 80
     },
     {
      "text": "Տարբերություն չգտնվեց։",
-     "start": 31.009,
-     "end": 32.09,
+     "start": 33.489,
+     "end": 34.57,
      "words": [
       {
        "w": "Տարբերություն",
-       "start": 31.009,
-       "end": 31.529
+       "start": 33.489,
+       "end": 34.009
       },
       {
        "w": "չգտնվեց։",
-       "start": 31.569,
-       "end": 32.09
+       "start": 34.049,
+       "end": 34.57
       }
      ],
      "size": 80
@@ -845,369 +922,369 @@
    "text": "Մնում է ձյունը։ Թարմ ձյան 90 տոկոսից ավելին օդ է. ձայնը մտնում է փաթիլների արանքն ու մարում։ Որոշ ձայներ 5 սանտիմետր ձյունը կլանում է գրեթե լրիվ, ինչպես ստուդիայի սպունգը։",
    "screen_small": "NSIDC. Maysenhölder & Mikonsaari, 2014",
    "visual": "The snowflake silhouette lights up. From the street down to the snow on the ground, then a push-in into the layer: a cube of joined ice grains, more than nine tenths of it empty (to scale). A sound wave enters, winds through the gaps, shakes the air between the grains and dies out as a faint warm glow. Pull back: a 5 cm slab of snow and a 5 cm slab of studio foam side by side, the same wave goes into both and almost nothing comes out.",
-   "start": 32.31,
-   "end": 44.84,
+   "start": 34.79,
+   "end": 47.32,
    "words": [
     {
      "w": "Մնում",
-     "start": 32.35,
-     "end": 32.59
+     "start": 34.83,
+     "end": 35.07
     },
     {
      "w": "է",
-     "start": 32.63,
-     "end": 32.65
+     "start": 35.11,
+     "end": 35.13
     },
     {
      "w": "ձյունը։",
-     "start": 32.69,
-     "end": 32.991
+     "start": 35.17,
+     "end": 35.471
     },
     {
      "w": "Թարմ",
-     "start": 33.611,
-     "end": 33.891
+     "start": 36.091,
+     "end": 36.371
     },
     {
      "w": "ձյան",
-     "start": 33.951,
-     "end": 34.151
+     "start": 36.431,
+     "end": 36.631
     },
     {
      "w": "90",
-     "start": 34.312,
-     "end": 34.672
+     "start": 36.792,
+     "end": 37.152
     },
     {
      "w": "տոկոսից",
-     "start": 34.712,
-     "end": 35.132
+     "start": 37.192,
+     "end": 37.612
     },
     {
      "w": "ավելին",
-     "start": 35.212,
-     "end": 35.553
+     "start": 37.692,
+     "end": 38.033
     },
     {
      "w": "օդ",
-     "start": 35.753,
-     "end": 35.893
+     "start": 38.233,
+     "end": 38.373
     },
     {
      "w": "է.",
-     "start": 35.973,
-     "end": 35.993
+     "start": 38.453,
+     "end": 38.473
     },
     {
      "w": "ձայնը",
-     "start": 36.673,
-     "end": 36.974
+     "start": 39.153,
+     "end": 39.454
     },
     {
      "w": "մտնում",
-     "start": 37.014,
-     "end": 37.334
+     "start": 39.494,
+     "end": 39.814
     },
     {
      "w": "է",
-     "start": 37.374,
-     "end": 37.394
+     "start": 39.854,
+     "end": 39.874
     },
     {
      "w": "փաթիլների",
-     "start": 37.474,
-     "end": 38.035
+     "start": 39.954,
+     "end": 40.515
     },
     {
      "w": "արանքն",
-     "start": 38.195,
-     "end": 38.615
+     "start": 40.675,
+     "end": 41.095
     },
     {
      "w": "ու",
-     "start": 38.635,
-     "end": 38.655
+     "start": 41.115,
+     "end": 41.135
     },
     {
      "w": "մարում։",
-     "start": 38.755,
-     "end": 39.075
+     "start": 41.235,
+     "end": 41.555
     },
     {
      "w": "Որոշ",
-     "start": 39.776,
-     "end": 40.076
+     "start": 42.256,
+     "end": 42.556
     },
     {
      "w": "ձայներ",
-     "start": 40.096,
-     "end": 40.436
+     "start": 42.576,
+     "end": 42.916
     },
     {
      "w": "5",
-     "start": 40.757,
-     "end": 40.937
+     "start": 43.237,
+     "end": 43.417
     },
     {
      "w": "սանտիմետր",
-     "start": 40.997,
-     "end": 41.517
+     "start": 43.477,
+     "end": 43.997
     },
     {
      "w": "ձյունը",
-     "start": 41.597,
-     "end": 41.878
+     "start": 44.077,
+     "end": 44.358
     },
     {
      "w": "կլանում",
-     "start": 41.938,
-     "end": 42.338
+     "start": 44.418,
+     "end": 44.818
     },
     {
      "w": "է",
-     "start": 42.358,
-     "end": 42.378
+     "start": 44.838,
+     "end": 44.858
     },
     {
      "w": "գրեթե",
-     "start": 42.478,
-     "end": 42.798
+     "start": 44.958,
+     "end": 45.278
     },
     {
      "w": "լրիվ,",
-     "start": 42.858,
-     "end": 43.139
+     "start": 45.338,
+     "end": 45.619
     },
     {
      "w": "ինչպես",
-     "start": 43.479,
-     "end": 43.819
+     "start": 45.959,
+     "end": 46.299
     },
     {
      "w": "ստուդիայի",
-     "start": 43.879,
-     "end": 44.3
+     "start": 46.359,
+     "end": 46.78
     },
     {
      "w": "սպունգը։",
-     "start": 44.36,
-     "end": 44.74
+     "start": 46.84,
+     "end": 47.22
     }
    ],
    "pages": [
     {
      "text": "Մնում է ձյունը։",
-     "start": 32.35,
-     "end": 32.991,
+     "start": 34.83,
+     "end": 35.471,
      "words": [
       {
        "w": "Մնում",
-       "start": 32.35,
-       "end": 32.59
+       "start": 34.83,
+       "end": 35.07
       },
       {
        "w": "է",
-       "start": 32.63,
-       "end": 32.65
+       "start": 35.11,
+       "end": 35.13
       },
       {
        "w": "ձյունը։",
-       "start": 32.69,
-       "end": 32.991
+       "start": 35.17,
+       "end": 35.471
       }
      ],
      "size": 80
     },
     {
      "text": "Թարմ ձյան 90 տոկոսից",
-     "start": 33.611,
-     "end": 35.132,
+     "start": 36.091,
+     "end": 37.612,
      "words": [
       {
        "w": "Թարմ",
-       "start": 33.611,
-       "end": 33.891
+       "start": 36.091,
+       "end": 36.371
       },
       {
        "w": "ձյան",
-       "start": 33.951,
-       "end": 34.151
+       "start": 36.431,
+       "end": 36.631
       },
       {
        "w": "90",
-       "start": 34.312,
-       "end": 34.672
+       "start": 36.792,
+       "end": 37.152
       },
       {
        "w": "տոկոսից",
-       "start": 34.712,
-       "end": 35.132
+       "start": 37.192,
+       "end": 37.612
       }
      ],
      "size": 80
     },
     {
      "text": "ավելին օդ է.",
-     "start": 35.212,
-     "end": 35.993,
+     "start": 37.692,
+     "end": 38.473,
      "words": [
       {
        "w": "ավելին",
-       "start": 35.212,
-       "end": 35.553
+       "start": 37.692,
+       "end": 38.033
       },
       {
        "w": "օդ",
-       "start": 35.753,
-       "end": 35.893
+       "start": 38.233,
+       "end": 38.373
       },
       {
        "w": "է.",
-       "start": 35.973,
-       "end": 35.993
+       "start": 38.453,
+       "end": 38.473
       }
      ],
      "size": 80
     },
     {
      "text": "ձայնը մտնում է փաթիլների",
-     "start": 36.673,
-     "end": 38.035,
+     "start": 39.153,
+     "end": 40.515,
      "words": [
       {
        "w": "ձայնը",
-       "start": 36.673,
-       "end": 36.974
+       "start": 39.153,
+       "end": 39.454
       },
       {
        "w": "մտնում",
-       "start": 37.014,
-       "end": 37.334
+       "start": 39.494,
+       "end": 39.814
       },
       {
        "w": "է",
-       "start": 37.374,
-       "end": 37.394
+       "start": 39.854,
+       "end": 39.874
       },
       {
        "w": "փաթիլների",
-       "start": 37.474,
-       "end": 38.035
+       "start": 39.954,
+       "end": 40.515
       }
      ],
      "size": 80
     },
     {
      "text": "արանքն ու մարում։",
-     "start": 38.195,
-     "end": 39.075,
+     "start": 40.675,
+     "end": 41.555,
      "words": [
       {
        "w": "արանքն",
-       "start": 38.195,
-       "end": 38.615
+       "start": 40.675,
+       "end": 41.095
       },
       {
        "w": "ու",
-       "start": 38.635,
-       "end": 38.655
+       "start": 41.115,
+       "end": 41.135
       },
       {
        "w": "մարում։",
-       "start": 38.755,
-       "end": 39.075
+       "start": 41.235,
+       "end": 41.555
       }
      ],
      "size": 80
     },
     {
      "text": "Որոշ ձայներ 5 սանտիմետր",
-     "start": 39.776,
-     "end": 41.517,
+     "start": 42.256,
+     "end": 43.997,
      "words": [
       {
        "w": "Որոշ",
-       "start": 39.776,
-       "end": 40.076
+       "start": 42.256,
+       "end": 42.556
       },
       {
        "w": "ձայներ",
-       "start": 40.096,
-       "end": 40.436
+       "start": 42.576,
+       "end": 42.916
       },
       {
        "w": "5",
-       "start": 40.757,
-       "end": 40.937
+       "start": 43.237,
+       "end": 43.417
       },
       {
        "w": "սանտիմետր",
-       "start": 40.997,
-       "end": 41.517
+       "start": 43.477,
+       "end": 43.997
       }
      ],
      "size": 80
     },
     {
      "text": "ձյունը կլանում է գրեթե",
-     "start": 41.597,
-     "end": 42.798,
+     "start": 44.077,
+     "end": 45.278,
      "words": [
       {
        "w": "ձյունը",
-       "start": 41.597,
-       "end": 41.878
+       "start": 44.077,
+       "end": 44.358
       },
       {
        "w": "կլանում",
-       "start": 41.938,
-       "end": 42.338
+       "start": 44.418,
+       "end": 44.818
       },
       {
        "w": "է",
-       "start": 42.358,
-       "end": 42.378
+       "start": 44.838,
+       "end": 44.858
       },
       {
        "w": "գրեթե",
-       "start": 42.478,
-       "end": 42.798
+       "start": 44.958,
+       "end": 45.278
       }
      ],
      "size": 80
     },
     {
      "text": "լրիվ, ինչպես ստուդիայի",
-     "start": 42.858,
-     "end": 44.3,
+     "start": 45.338,
+     "end": 46.78,
      "words": [
       {
        "w": "լրիվ,",
-       "start": 42.858,
-       "end": 43.139
+       "start": 45.338,
+       "end": 45.619
       },
       {
        "w": "ինչպես",
-       "start": 43.479,
-       "end": 43.819
+       "start": 45.959,
+       "end": 46.299
       },
       {
        "w": "ստուդիայի",
-       "start": 43.879,
-       "end": 44.3
+       "start": 46.359,
+       "end": 46.78
       }
      ],
      "size": 80
     },
     {
      "text": "սպունգը։",
-     "start": 44.36,
-     "end": 44.74,
+     "start": 46.84,
+     "end": 47.22,
      "words": [
       {
        "w": "սպունգը։",
-       "start": 44.36,
-       "end": 44.74
+       "start": 46.84,
+       "end": 47.22
       }
      ],
      "size": 80
@@ -1219,241 +1296,241 @@
    "text": "Ալպերում հրաձիգները նույն տեղից կրակեցին առանց ձյան, հետո՝ ձյունով։ Կրակոցը միայն մի քիչ թուլացավ։ Բայց արձագանքն անհետացավ։",
    "screen_small": "Möhler et al., 2009",
    "visual": "A label «Բավարիա». A green mountain plateau with dark forest slopes: riflemen of the local gun club in traditional dress with antique guns, a microphone on a stand. A shot; a ring of sound runs to the far slope and comes back as an echo 1.6 s later (real time); the microphone's trace shows a tall peak and then a small second one. The same place, the same men, now white: the shot's peak is only a little lower (2 dB, to scale), the ring reaches the snow and does not come back; where the second peak stood there is only a dotted outline.",
-   "start": 44.96,
-   "end": 54.12,
+   "start": 47.44,
+   "end": 56.6,
    "words": [
     {
      "w": "Ալպերում",
-     "start": 45.02,
-     "end": 45.461
+     "start": 47.5,
+     "end": 47.941
     },
     {
      "w": "հրաձիգները",
-     "start": 45.521,
-     "end": 46.183
+     "start": 48.001,
+     "end": 48.663
     },
     {
      "w": "նույն",
-     "start": 46.323,
-     "end": 46.543
+     "start": 48.803,
+     "end": 49.023
     },
     {
      "w": "տեղից",
-     "start": 46.604,
-     "end": 46.884
+     "start": 49.084,
+     "end": 49.364
     },
     {
      "w": "կրակեցին",
-     "start": 46.984,
-     "end": 47.586
+     "start": 49.464,
+     "end": 50.066
     },
     {
      "w": "առանց",
-     "start": 47.786,
-     "end": 48.087
+     "start": 50.266,
+     "end": 50.567
     },
     {
      "w": "ձյան,",
-     "start": 48.167,
-     "end": 48.387
+     "start": 50.647,
+     "end": 50.867
     },
     {
      "w": "հետո՝",
-     "start": 48.748,
-     "end": 49.029
+     "start": 51.228,
+     "end": 51.509
     },
     {
      "w": "ձյունով։",
-     "start": 49.109,
-     "end": 49.47
+     "start": 51.589,
+     "end": 51.95
     },
     {
      "w": "Կրակոցը",
-     "start": 50.171,
-     "end": 50.672
+     "start": 52.651,
+     "end": 53.152
     },
     {
      "w": "միայն",
-     "start": 50.773,
-     "end": 51.053
+     "start": 53.253,
+     "end": 53.533
     },
     {
      "w": "մի",
-     "start": 51.093,
-     "end": 51.174
+     "start": 53.573,
+     "end": 53.654
     },
     {
      "w": "քիչ",
-     "start": 51.234,
-     "end": 51.434
+     "start": 53.714,
+     "end": 53.914
     },
     {
      "w": "թուլացավ։",
-     "start": 51.494,
-     "end": 51.955
+     "start": 53.974,
+     "end": 54.435
     },
     {
      "w": "Բայց",
-     "start": 52.617,
-     "end": 52.777
+     "start": 55.097,
+     "end": 55.257
     },
     {
      "w": "արձագանքն",
-     "start": 52.857,
-     "end": 53.418
+     "start": 55.337,
+     "end": 55.898
     },
     {
      "w": "անհետացավ։",
-     "start": 53.439,
-     "end": 54.04
+     "start": 55.919,
+     "end": 56.52
     }
    ],
    "pages": [
     {
      "text": "Ալպերում հրաձիգները",
-     "start": 45.02,
-     "end": 46.183,
+     "start": 47.5,
+     "end": 48.663,
      "words": [
       {
        "w": "Ալպերում",
-       "start": 45.02,
-       "end": 45.461
+       "start": 47.5,
+       "end": 47.941
       },
       {
        "w": "հրաձիգները",
-       "start": 45.521,
-       "end": 46.183
+       "start": 48.001,
+       "end": 48.663
       }
      ],
      "size": 80
     },
     {
      "text": "նույն տեղից կրակեցին",
-     "start": 46.323,
-     "end": 47.586,
+     "start": 48.803,
+     "end": 50.066,
      "words": [
       {
        "w": "նույն",
-       "start": 46.323,
-       "end": 46.543
+       "start": 48.803,
+       "end": 49.023
       },
       {
        "w": "տեղից",
-       "start": 46.604,
-       "end": 46.884
+       "start": 49.084,
+       "end": 49.364
       },
       {
        "w": "կրակեցին",
-       "start": 46.984,
-       "end": 47.586
+       "start": 49.464,
+       "end": 50.066
       }
      ],
      "size": 80
     },
     {
      "text": "առանց ձյան,",
-     "start": 47.786,
-     "end": 48.387,
+     "start": 50.266,
+     "end": 50.867,
      "words": [
       {
        "w": "առանց",
-       "start": 47.786,
-       "end": 48.087
+       "start": 50.266,
+       "end": 50.567
       },
       {
        "w": "ձյան,",
-       "start": 48.167,
-       "end": 48.387
+       "start": 50.647,
+       "end": 50.867
       }
      ],
      "size": 80
     },
     {
      "text": "հետո՝ ձյունով։",
-     "start": 48.748,
-     "end": 49.47,
+     "start": 51.228,
+     "end": 51.95,
      "words": [
       {
        "w": "հետո՝",
-       "start": 48.748,
-       "end": 49.029
+       "start": 51.228,
+       "end": 51.509
       },
       {
        "w": "ձյունով։",
-       "start": 49.109,
-       "end": 49.47
+       "start": 51.589,
+       "end": 51.95
       }
      ],
      "size": 80
     },
     {
      "text": "Կրակոցը միայն մի քիչ",
-     "start": 50.171,
-     "end": 51.434,
+     "start": 52.651,
+     "end": 53.914,
      "words": [
       {
        "w": "Կրակոցը",
-       "start": 50.171,
-       "end": 50.672
+       "start": 52.651,
+       "end": 53.152
       },
       {
        "w": "միայն",
-       "start": 50.773,
-       "end": 51.053
+       "start": 53.253,
+       "end": 53.533
       },
       {
        "w": "մի",
-       "start": 51.093,
-       "end": 51.174
+       "start": 53.573,
+       "end": 53.654
       },
       {
        "w": "քիչ",
-       "start": 51.234,
-       "end": 51.434
+       "start": 53.714,
+       "end": 53.914
       }
      ],
      "size": 80
     },
     {
      "text": "թուլացավ։",
-     "start": 51.494,
-     "end": 51.955,
+     "start": 53.974,
+     "end": 54.435,
      "words": [
       {
        "w": "թուլացավ։",
-       "start": 51.494,
-       "end": 51.955
+       "start": 53.974,
+       "end": 54.435
       }
      ],
      "size": 80
     },
     {
      "text": "Բայց արձագանքն",
-     "start": 52.617,
-     "end": 53.418,
+     "start": 55.097,
+     "end": 55.898,
      "words": [
       {
        "w": "Բայց",
-       "start": 52.617,
-       "end": 52.777
+       "start": 55.097,
+       "end": 55.257
       },
       {
        "w": "արձագանքն",
-       "start": 52.857,
-       "end": 53.418
+       "start": 55.337,
+       "end": 55.898
       }
      ],
      "size": 80
     },
     {
      "text": "անհետացավ։",
-     "start": 53.439,
-     "end": 54.04,
+     "start": 55.919,
+     "end": 56.52,
      "words": [
       {
        "w": "անհետացավ։",
-       "start": 53.439,
-       "end": 54.04
+       "start": 55.919,
+       "end": 56.52
       }
      ],
      "size": 80
@@ -1465,397 +1542,397 @@
    "text": "Փողոցում էլ ձայնը քեզ երկու ճանապարհով է հասնում՝ ուղիղ ու գետնից անդրադարձած։ Ձյունը երկրորդը խլացնում է։ Հաշվել են. 40 մետրից մեքենան 5-ից 10 դեցիբելով ցածր է լսվում, կարծես արանքում պատ լինի։",
    "screen_small": "չափում և հաշվարկ. Iwase, 1997",
    "visual": "The snowflake thief opens its sack: the echo is inside. The Yerevan street from the side, a car and the clay listener 40 m apart, to scale. Two paths light up: a straight one and one that bounces off the asphalt. Snow covers the ground (15 cm, to scale): the bounced path crumbles. The sound meter from beat 2 comes back: the needle sinks into a shaded band from 5 to 10 steps, next to the old mark of 1.5. On «պատ» a roadside noise wall rises between the car and the listener as a ghost outline, then melts back into the snow.",
-   "start": 54.24,
-   "end": 68.43,
+   "start": 56.72,
+   "end": 70.91,
    "words": [
     {
      "w": "Փողոցում",
-     "start": 54.26,
-     "end": 54.74
+     "start": 56.74,
+     "end": 57.22
     },
     {
      "w": "էլ",
-     "start": 54.78,
-     "end": 54.86
+     "start": 57.26,
+     "end": 57.34
     },
     {
      "w": "ձայնը",
-     "start": 54.92,
-     "end": 55.221
+     "start": 57.4,
+     "end": 57.701
     },
     {
      "w": "քեզ",
-     "start": 55.261,
-     "end": 55.461
+     "start": 57.741,
+     "end": 57.941
     },
     {
      "w": "երկու",
-     "start": 55.541,
-     "end": 55.821
+     "start": 58.021,
+     "end": 58.301
     },
     {
      "w": "ճանապարհով",
-     "start": 55.861,
-     "end": 56.442
+     "start": 58.341,
+     "end": 58.922
     },
     {
      "w": "է",
-     "start": 56.482,
-     "end": 56.502
+     "start": 58.962,
+     "end": 58.982
     },
     {
      "w": "հասնում՝",
-     "start": 56.542,
-     "end": 56.922
+     "start": 59.022,
+     "end": 59.402
     },
     {
      "w": "ուղիղ",
-     "start": 57.362,
-     "end": 57.762
+     "start": 59.842,
+     "end": 60.242
     },
     {
      "w": "ու",
-     "start": 57.903,
-     "end": 57.923
+     "start": 60.383,
+     "end": 60.403
     },
     {
      "w": "գետնից",
-     "start": 58.123,
-     "end": 58.483
+     "start": 60.603,
+     "end": 60.963
     },
     {
      "w": "անդրադարձած։",
-     "start": 58.543,
-     "end": 59.203
+     "start": 61.023,
+     "end": 61.683
     },
     {
      "w": "Ձյունը",
-     "start": 59.864,
-     "end": 60.144
+     "start": 62.344,
+     "end": 62.624
     },
     {
      "w": "երկրորդը",
-     "start": 60.224,
-     "end": 60.705
+     "start": 62.704,
+     "end": 63.185
     },
     {
      "w": "խլացնում",
-     "start": 60.765,
-     "end": 61.265
+     "start": 63.245,
+     "end": 63.745
     },
     {
      "w": "է։",
-     "start": 61.305,
-     "end": 61.325
+     "start": 63.785,
+     "end": 63.805
     },
     {
      "w": "Հաշվել",
-     "start": 61.845,
-     "end": 62.226
+     "start": 64.325,
+     "end": 64.706
     },
     {
      "w": "են.",
-     "start": 62.246,
-     "end": 62.326
+     "start": 64.726,
+     "end": 64.806
     },
     {
      "w": "40",
-     "start": 62.746,
-     "end": 63.266
+     "start": 65.226,
+     "end": 65.746
     },
     {
      "w": "մետրից",
-     "start": 63.326,
-     "end": 63.707
+     "start": 65.806,
+     "end": 66.187
     },
     {
      "w": "մեքենան",
-     "start": 63.787,
-     "end": 64.187
+     "start": 66.267,
+     "end": 66.667
     },
     {
      "w": "5-ից",
-     "start": 64.267,
-     "end": 64.667
+     "start": 66.747,
+     "end": 67.147
     },
     {
      "w": "10",
-     "start": 64.807,
-     "end": 65.128
+     "start": 67.287,
+     "end": 67.608
     },
     {
      "w": "դեցիբելով",
-     "start": 65.168,
-     "end": 65.688
+     "start": 67.648,
+     "end": 68.168
     },
     {
      "w": "ցածր",
-     "start": 65.768,
-     "end": 66.068
+     "start": 68.248,
+     "end": 68.548
     },
     {
      "w": "է",
-     "start": 66.108,
-     "end": 66.128
+     "start": 68.588,
+     "end": 68.608
     },
     {
      "w": "լսվում,",
-     "start": 66.168,
-     "end": 66.509
+     "start": 68.648,
+     "end": 68.989
     },
     {
      "w": "կարծես",
-     "start": 66.829,
-     "end": 67.169
+     "start": 69.309,
+     "end": 69.649
     },
     {
      "w": "արանքում",
-     "start": 67.309,
-     "end": 67.75
+     "start": 69.789,
+     "end": 70.23
     },
     {
      "w": "պատ",
-     "start": 67.85,
-     "end": 68.05
+     "start": 70.33,
+     "end": 70.53
     },
     {
      "w": "լինի։",
-     "start": 68.13,
-     "end": 68.35
+     "start": 70.61,
+     "end": 70.83
     }
    ],
    "pages": [
     {
      "text": "Փողոցում էլ ձայնը քեզ",
-     "start": 54.26,
-     "end": 55.461,
+     "start": 56.74,
+     "end": 57.941,
      "words": [
       {
        "w": "Փողոցում",
-       "start": 54.26,
-       "end": 54.74
+       "start": 56.74,
+       "end": 57.22
       },
       {
        "w": "էլ",
-       "start": 54.78,
-       "end": 54.86
+       "start": 57.26,
+       "end": 57.34
       },
       {
        "w": "ձայնը",
-       "start": 54.92,
-       "end": 55.221
+       "start": 57.4,
+       "end": 57.701
       },
       {
        "w": "քեզ",
-       "start": 55.261,
-       "end": 55.461
+       "start": 57.741,
+       "end": 57.941
       }
      ],
      "size": 80
     },
     {
      "text": "երկու ճանապարհով է",
-     "start": 55.541,
-     "end": 56.502,
+     "start": 58.021,
+     "end": 58.982,
      "words": [
       {
        "w": "երկու",
-       "start": 55.541,
-       "end": 55.821
+       "start": 58.021,
+       "end": 58.301
       },
       {
        "w": "ճանապարհով",
-       "start": 55.861,
-       "end": 56.442
+       "start": 58.341,
+       "end": 58.922
       },
       {
        "w": "է",
-       "start": 56.482,
-       "end": 56.502
+       "start": 58.962,
+       "end": 58.982
       }
      ],
      "size": 80
     },
     {
      "text": "հասնում՝ ուղիղ ու գետնից",
-     "start": 56.542,
-     "end": 58.483,
+     "start": 59.022,
+     "end": 60.963,
      "words": [
       {
        "w": "հասնում՝",
-       "start": 56.542,
-       "end": 56.922
+       "start": 59.022,
+       "end": 59.402
       },
       {
        "w": "ուղիղ",
-       "start": 57.362,
-       "end": 57.762
+       "start": 59.842,
+       "end": 60.242
       },
       {
        "w": "ու",
-       "start": 57.903,
-       "end": 57.923
+       "start": 60.383,
+       "end": 60.403
       },
       {
        "w": "գետնից",
-       "start": 58.123,
-       "end": 58.483
+       "start": 60.603,
+       "end": 60.963
       }
      ],
      "size": 80
     },
     {
      "text": "անդրադարձած։",
-     "start": 58.543,
-     "end": 59.203,
+     "start": 61.023,
+     "end": 61.683,
      "words": [
       {
        "w": "անդրադարձած։",
-       "start": 58.543,
-       "end": 59.203
+       "start": 61.023,
+       "end": 61.683
       }
      ],
      "size": 80
     },
     {
      "text": "Ձյունը երկրորդը խլացնում է։",
-     "start": 59.864,
-     "end": 61.325,
+     "start": 62.344,
+     "end": 63.805,
      "words": [
       {
        "w": "Ձյունը",
-       "start": 59.864,
-       "end": 60.144
+       "start": 62.344,
+       "end": 62.624
       },
       {
        "w": "երկրորդը",
-       "start": 60.224,
-       "end": 60.705
+       "start": 62.704,
+       "end": 63.185
       },
       {
        "w": "խլացնում",
-       "start": 60.765,
-       "end": 61.265
+       "start": 63.245,
+       "end": 63.745
       },
       {
        "w": "է։",
-       "start": 61.305,
-       "end": 61.325
+       "start": 63.785,
+       "end": 63.805
       }
      ],
      "size": 80
     },
     {
      "text": "Հաշվել են.",
-     "start": 61.845,
-     "end": 62.326,
+     "start": 64.325,
+     "end": 64.806,
      "words": [
       {
        "w": "Հաշվել",
-       "start": 61.845,
-       "end": 62.226
+       "start": 64.325,
+       "end": 64.706
       },
       {
        "w": "են.",
-       "start": 62.246,
-       "end": 62.326
+       "start": 64.726,
+       "end": 64.806
       }
      ],
      "size": 80
     },
     {
      "text": "40 մետրից մեքենան 5-ից",
-     "start": 62.746,
-     "end": 64.667,
+     "start": 65.226,
+     "end": 67.147,
      "words": [
       {
        "w": "40",
-       "start": 62.746,
-       "end": 63.266
+       "start": 65.226,
+       "end": 65.746
       },
       {
        "w": "մետրից",
-       "start": 63.326,
-       "end": 63.707
+       "start": 65.806,
+       "end": 66.187
       },
       {
        "w": "մեքենան",
-       "start": 63.787,
-       "end": 64.187
+       "start": 66.267,
+       "end": 66.667
       },
       {
        "w": "5-ից",
-       "start": 64.267,
-       "end": 64.667
+       "start": 66.747,
+       "end": 67.147
       }
      ],
      "size": 80
     },
     {
      "text": "10 դեցիբելով ցածր է",
-     "start": 64.807,
-     "end": 66.128,
+     "start": 67.287,
+     "end": 68.608,
      "words": [
       {
        "w": "10",
-       "start": 64.807,
-       "end": 65.128
+       "start": 67.287,
+       "end": 67.608
       },
       {
        "w": "դեցիբելով",
-       "start": 65.168,
-       "end": 65.688
+       "start": 67.648,
+       "end": 68.168
       },
       {
        "w": "ցածր",
-       "start": 65.768,
-       "end": 66.068
+       "start": 68.248,
+       "end": 68.548
       },
       {
        "w": "է",
-       "start": 66.108,
-       "end": 66.128
+       "start": 68.588,
+       "end": 68.608
       }
      ],
      "size": 80
     },
     {
      "text": "լսվում, կարծես արանքում պատ",
-     "start": 66.168,
-     "end": 68.05,
+     "start": 68.648,
+     "end": 70.53,
      "words": [
       {
        "w": "լսվում,",
-       "start": 66.168,
-       "end": 66.509
+       "start": 68.648,
+       "end": 68.989
       },
       {
        "w": "կարծես",
-       "start": 66.829,
-       "end": 67.169
+       "start": 69.309,
+       "end": 69.649
       },
       {
        "w": "արանքում",
-       "start": 67.309,
-       "end": 67.75
+       "start": 69.789,
+       "end": 70.23
       },
       {
        "w": "պատ",
-       "start": 67.85,
-       "end": 68.05
+       "start": 70.33,
+       "end": 70.53
       }
      ],
      "size": 80
     },
     {
      "text": "լինի։",
-     "start": 68.13,
-     "end": 68.35,
+     "start": 70.61,
+     "end": 70.83,
      "words": [
       {
        "w": "լինի։",
-       "start": 68.13,
-       "end": 68.35
+       "start": 70.61,
+       "end": 70.83
       }
      ],
      "size": 80
@@ -1867,247 +1944,247 @@
    "text": "Բայց երբ ձյան երեսը հալչում ու նորից սառչում է, դառնում է հարթ ու պինդ, և ձայնը նորից անդրադառնում է գետնից։",
    "screen_small": "NSIDC",
    "visual": "The same street, a time-lapse: sun, the surface of the snow turns wet, night, it freezes into a shiny crust. The clay person steps on it, slips and yelps; the yelp hits the crust like a rubber ball and bounces back up; the bounced path from beat 6 lights up again.",
-   "start": 68.55,
-   "end": 75.82,
+   "start": 71.03,
+   "end": 78.3,
    "words": [
     {
      "w": "Բայց",
-     "start": 68.79,
-     "end": 68.971
+     "start": 71.27,
+     "end": 71.451
     },
     {
      "w": "երբ",
-     "start": 69.011,
-     "end": 69.191
+     "start": 71.491,
+     "end": 71.671
     },
     {
      "w": "ձյան",
-     "start": 69.251,
-     "end": 69.531
+     "start": 71.731,
+     "end": 72.011
     },
     {
      "w": "երեսը",
-     "start": 69.591,
-     "end": 69.972
+     "start": 72.071,
+     "end": 72.452
     },
     {
      "w": "հալչում",
-     "start": 70.032,
-     "end": 70.453
+     "start": 72.512,
+     "end": 72.933
     },
     {
      "w": "ու",
-     "start": 70.513,
-     "end": 70.533
+     "start": 72.993,
+     "end": 73.013
     },
     {
      "w": "նորից",
-     "start": 70.553,
-     "end": 70.833
+     "start": 73.033,
+     "end": 73.313
     },
     {
      "w": "սառչում",
-     "start": 70.913,
-     "end": 71.334
+     "start": 73.393,
+     "end": 73.814
     },
     {
      "w": "է,",
-     "start": 71.394,
-     "end": 71.414
+     "start": 73.874,
+     "end": 73.894
     },
     {
      "w": "դառնում",
-     "start": 71.674,
-     "end": 72.055
+     "start": 74.154,
+     "end": 74.535
     },
     {
      "w": "է",
-     "start": 72.095,
-     "end": 72.115
+     "start": 74.575,
+     "end": 74.595
     },
     {
      "w": "հարթ",
-     "start": 72.235,
-     "end": 72.556
+     "start": 74.715,
+     "end": 75.036
     },
     {
      "w": "ու",
-     "start": 72.636,
-     "end": 72.656
+     "start": 75.116,
+     "end": 75.136
     },
     {
      "w": "պինդ,",
-     "start": 72.756,
-     "end": 73.036
+     "start": 75.236,
+     "end": 75.516
     },
     {
      "w": "և",
-     "start": 73.537,
-     "end": 73.637
+     "start": 76.017,
+     "end": 76.117
     },
     {
      "w": "ձայնը",
-     "start": 73.717,
-     "end": 74.058
+     "start": 76.197,
+     "end": 76.538
     },
     {
      "w": "նորից",
-     "start": 74.158,
-     "end": 74.478
+     "start": 76.638,
+     "end": 76.958
     },
     {
      "w": "անդրադառնում",
-     "start": 74.658,
-     "end": 75.279
+     "start": 77.138,
+     "end": 77.759
     },
     {
      "w": "է",
-     "start": 75.299,
-     "end": 75.319
+     "start": 77.779,
+     "end": 77.799
     },
     {
      "w": "գետնից։",
-     "start": 75.399,
-     "end": 75.74
+     "start": 77.879,
+     "end": 78.22
     }
    ],
    "pages": [
     {
      "text": "Բայց երբ ձյան երեսը",
-     "start": 68.79,
-     "end": 69.972,
+     "start": 71.27,
+     "end": 72.452,
      "words": [
       {
        "w": "Բայց",
-       "start": 68.79,
-       "end": 68.971
+       "start": 71.27,
+       "end": 71.451
       },
       {
        "w": "երբ",
-       "start": 69.011,
-       "end": 69.191
+       "start": 71.491,
+       "end": 71.671
       },
       {
        "w": "ձյան",
-       "start": 69.251,
-       "end": 69.531
+       "start": 71.731,
+       "end": 72.011
       },
       {
        "w": "երեսը",
-       "start": 69.591,
-       "end": 69.972
+       "start": 72.071,
+       "end": 72.452
       }
      ],
      "size": 80
     },
     {
      "text": "հալչում ու նորից սառչում է,",
-     "start": 70.032,
-     "end": 71.414,
+     "start": 72.512,
+     "end": 73.894,
      "words": [
       {
        "w": "հալչում",
-       "start": 70.032,
-       "end": 70.453
+       "start": 72.512,
+       "end": 72.933
       },
       {
        "w": "ու",
-       "start": 70.513,
-       "end": 70.533
+       "start": 72.993,
+       "end": 73.013
       },
       {
        "w": "նորից",
-       "start": 70.553,
-       "end": 70.833
+       "start": 73.033,
+       "end": 73.313
       },
       {
        "w": "սառչում",
-       "start": 70.913,
-       "end": 71.334
+       "start": 73.393,
+       "end": 73.814
       },
       {
        "w": "է,",
-       "start": 71.394,
-       "end": 71.414
+       "start": 73.874,
+       "end": 73.894
       }
      ],
      "size": 80
     },
     {
      "text": "դառնում է հարթ ու պինդ,",
-     "start": 71.674,
-     "end": 73.036,
+     "start": 74.154,
+     "end": 75.516,
      "words": [
       {
        "w": "դառնում",
-       "start": 71.674,
-       "end": 72.055
+       "start": 74.154,
+       "end": 74.535
       },
       {
        "w": "է",
-       "start": 72.095,
-       "end": 72.115
+       "start": 74.575,
+       "end": 74.595
       },
       {
        "w": "հարթ",
-       "start": 72.235,
-       "end": 72.556
+       "start": 74.715,
+       "end": 75.036
       },
       {
        "w": "ու",
-       "start": 72.636,
-       "end": 72.656
+       "start": 75.116,
+       "end": 75.136
       },
       {
        "w": "պինդ,",
-       "start": 72.756,
-       "end": 73.036
+       "start": 75.236,
+       "end": 75.516
       }
      ],
      "size": 80
     },
     {
      "text": "և ձայնը նորից",
-     "start": 73.537,
-     "end": 74.478,
+     "start": 76.017,
+     "end": 76.958,
      "words": [
       {
        "w": "և",
-       "start": 73.537,
-       "end": 73.637
+       "start": 76.017,
+       "end": 76.117
       },
       {
        "w": "ձայնը",
-       "start": 73.717,
-       "end": 74.058
+       "start": 76.197,
+       "end": 76.538
       },
       {
        "w": "նորից",
-       "start": 74.158,
-       "end": 74.478
+       "start": 76.638,
+       "end": 76.958
       }
      ],
      "size": 80
     },
     {
      "text": "անդրադառնում է գետնից։",
-     "start": 74.658,
-     "end": 75.74,
+     "start": 77.138,
+     "end": 78.22,
      "words": [
       {
        "w": "անդրադառնում",
-       "start": 74.658,
-       "end": 75.279
+       "start": 77.138,
+       "end": 77.759
       },
       {
        "w": "է",
-       "start": 75.299,
-       "end": 75.319
+       "start": 77.779,
+       "end": 77.799
       },
       {
        "w": "գետնից։",
-       "start": 75.399,
-       "end": 75.74
+       "start": 77.879,
+       "end": 78.22
       }
      ],
      "size": 80
@@ -2119,179 +2196,179 @@
    "text": "Երբ թարմ ձյուն գա, դուրս արի, ծափ տուր ու լսիր։ Ձյունը գողացել է արձագանքը։",
    "screen": "Ձյունը գողացել է|արձագանքը",
    "visual": "Fresh snow falls over the crust. The clay person stands in the white yard in pyjamas and a hat, claps once: one ring of sound goes out over the snow and fades, nothing returns. The person smiles, the snowflake thief tiptoes past with its sack; back to the bed and the closed curtain of frame 0.",
-   "start": 75.94,
-   "end": 82.217,
+   "start": 78.42,
+   "end": 84.697,
    "words": [
     {
      "w": "Երբ",
-     "start": 75.96,
-     "end": 76.12
+     "start": 78.44,
+     "end": 78.6
     },
     {
      "w": "թարմ",
-     "start": 76.201,
-     "end": 76.441
+     "start": 78.681,
+     "end": 78.921
     },
     {
      "w": "ձյուն",
-     "start": 76.502,
-     "end": 76.722
+     "start": 78.982,
+     "end": 79.202
     },
     {
      "w": "գա,",
-     "start": 76.762,
-     "end": 76.842
+     "start": 79.242,
+     "end": 79.322
     },
     {
      "w": "դուրս",
-     "start": 77.264,
-     "end": 77.484
+     "start": 79.744,
+     "end": 79.964
     },
     {
      "w": "արի,",
-     "start": 77.564,
-     "end": 77.705
+     "start": 80.044,
+     "end": 80.185
     },
     {
      "w": "ծափ",
-     "start": 78.286,
-     "end": 78.527
+     "start": 80.766,
+     "end": 81.007
     },
     {
      "w": "տուր",
-     "start": 78.607,
-     "end": 78.748
+     "start": 81.087,
+     "end": 81.228
     },
     {
      "w": "ու",
-     "start": 79.369,
-     "end": 79.389
+     "start": 81.849,
+     "end": 81.869
     },
     {
      "w": "լսիր։",
-     "start": 79.45,
-     "end": 79.77
+     "start": 81.93,
+     "end": 82.25
     },
     {
      "w": "Ձյունը",
-     "start": 80.573,
-     "end": 80.813
+     "start": 83.053,
+     "end": 83.293
     },
     {
      "w": "գողացել",
-     "start": 80.873,
-     "end": 81.375
+     "start": 83.353,
+     "end": 83.855
     },
     {
      "w": "է",
-     "start": 81.415,
-     "end": 81.435
+     "start": 83.895,
+     "end": 83.915
     },
     {
      "w": "արձագանքը։",
-     "start": 81.515,
-     "end": 82.097
+     "start": 83.995,
+     "end": 84.577
     }
    ],
    "pages": [
     {
      "text": "Երբ թարմ ձյուն գա,",
-     "start": 75.96,
-     "end": 76.842,
+     "start": 78.44,
+     "end": 79.322,
      "words": [
       {
        "w": "Երբ",
-       "start": 75.96,
-       "end": 76.12
+       "start": 78.44,
+       "end": 78.6
       },
       {
        "w": "թարմ",
-       "start": 76.201,
-       "end": 76.441
+       "start": 78.681,
+       "end": 78.921
       },
       {
        "w": "ձյուն",
-       "start": 76.502,
-       "end": 76.722
+       "start": 78.982,
+       "end": 79.202
       },
       {
        "w": "գա,",
-       "start": 76.762,
-       "end": 76.842
+       "start": 79.242,
+       "end": 79.322
       }
      ],
      "size": 80
     },
     {
      "text": "դուրս արի,",
-     "start": 77.264,
-     "end": 77.705,
+     "start": 79.744,
+     "end": 80.185,
      "words": [
       {
        "w": "դուրս",
-       "start": 77.264,
-       "end": 77.484
+       "start": 79.744,
+       "end": 79.964
       },
       {
        "w": "արի,",
-       "start": 77.564,
-       "end": 77.705
+       "start": 80.044,
+       "end": 80.185
       }
      ],
      "size": 80
     },
     {
      "text": "ծափ տուր ու լսիր։",
-     "start": 78.286,
-     "end": 79.77,
+     "start": 80.766,
+     "end": 82.25,
      "words": [
       {
        "w": "ծափ",
-       "start": 78.286,
-       "end": 78.527
+       "start": 80.766,
+       "end": 81.007
       },
       {
        "w": "տուր",
-       "start": 78.607,
-       "end": 78.748
+       "start": 81.087,
+       "end": 81.228
       },
       {
        "w": "ու",
-       "start": 79.369,
-       "end": 79.389
+       "start": 81.849,
+       "end": 81.869
       },
       {
        "w": "լսիր։",
-       "start": 79.45,
-       "end": 79.77
+       "start": 81.93,
+       "end": 82.25
       }
      ],
      "size": 80
     },
     {
      "text": "Ձյունը գողացել է արձագանքը։",
-     "start": 80.573,
-     "end": 82.097,
+     "start": 83.053,
+     "end": 84.577,
      "words": [
       {
        "w": "Ձյունը",
-       "start": 80.573,
-       "end": 80.813
+       "start": 83.053,
+       "end": 83.293
       },
       {
        "w": "գողացել",
-       "start": 80.873,
-       "end": 81.375
+       "start": 83.353,
+       "end": 83.855
       },
       {
        "w": "է",
-       "start": 81.415,
-       "end": 81.435
+       "start": 83.895,
+       "end": 83.915
       },
       {
        "w": "արձագանքը։",
-       "start": 81.515,
-       "end": 82.097
+       "start": 83.995,
+       "end": 84.577
       }
      ],
      "size": 80
@@ -2299,13 +2376,18 @@
    ]
   }
  ],
- "duration": 82.337,
+ "duration": 84.817,
  "warnings": {
   "short_pages": [
    {
     "beat": "cars",
     "text": "նկատում։",
     "shown_s": 0.56
+   },
+   {
+    "beat": "sponge",
+    "text": "սպունգը։",
+    "shown_s": 0.6
    },
    {
     "beat": "street",
@@ -2315,14 +2397,15 @@
   ]
  },
  "build": {
-  "id": "20261229-142402-4b15ecd6",
-  "script_sha": "84b9a95083b909a329bda99e80d3b04d9a61f30de805d820062cb761e8840b1b",
-  "manifest_sha": "cf34929cb265ba56f518361e053376b1fd07dc1ffa568790ec0c16a58770dffb",
-  "audio_sha": "4b15ecd64be609abf285582b9bf40f8f9667f8950cef71eedffc7f903b3dbd55",
+  "id": "20261229-151745-c5725808",
+  "script_sha": "27502d0dfd21160c277fed1a8a5afb0eeebdeff9a6dce314de6bcc8be8be5b12",
+  "manifest_sha": "047e01bd51d955e4b9a09698814bf784110f71002f1befa195c2b9408ba55dad",
+  "audio_sha": "c57258080eef5f8f6bc53741ae710af48e2544ce211aa1905e5e53f7c0fe4bf4",
   "loudness": {
    "target_lufs": -17.0,
    "limit_dbfs": -1.0,
    "gains_db": {
+    "comment": -2.4,
     "hook": -0.4,
     "cars": -1.2,
     "brain": -1.2,
@@ -2335,7 +2418,7 @@
   },
   "aligned": {
    "method": "torchaudio 2.7.1 MMS_FA (uroman hye)",
-   "at": "2026-12-29T14:25:11"
+   "at": "2026-12-29T15:19:41"
   }
  }
 }
