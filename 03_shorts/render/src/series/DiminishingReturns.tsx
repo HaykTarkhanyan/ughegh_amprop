@@ -5,7 +5,7 @@
 import React from "react";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile } from "remotion";
-import TL from "../data/diminishing_returns.json";
+import TL from "../data/diminishing_returns_old.json";
 import { C, easeInOut, lerp, ramp } from "../theme";
 import { Backdrop } from "../zk/common";
 import { loadTimeline } from "../zk/timeline";

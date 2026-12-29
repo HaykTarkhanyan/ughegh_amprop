@@ -1,36 +1,54 @@
 [
-  {
-    "key": "water",
-    "text": "Ջրի առաջին բաժակը՝ ի՜նչ հաճույք։ Ծարավ ես, խմում ես, ու թեթևանում ես։ Հաջորդ բաժակն էլ հաճելի է։ Ծարավդ անցնելուն զուգընթաց նույնքան ջրից արդեն կարող ես պակաս հաճույք ստանալ։",
-    "screen": "օրինակ",
-    "screen_small": "Սաքեր և ուրիշներ, 2014",
-    "visual": "Three equal cups from frame one. First and next cups tip on their words; the last tips as thirst subsides. Relief halos shrink qualitatively, labelled as an example. No scores or intake recommendation."
-  },
-  {
-    "key": "name",
-    "text": "Տնտեսագիտության մեջ սա կոչվում է նվազող օգտակարության օրենք։ Նույնից ավելացնում ես, բայց ամեն հավելումից ավելի քիչ ես ստանում։ Ջրի դեպքում պակասում է հաջորդ բաժակից ստացած հավելյալ հաճույքը։",
-    "screen": "Նվազող օգտակարության օրենք",
-    "screen_small": "Խաչատրյան, 2007, էջ 197",
-    "visual": "Keep the cups. Reveal the term (owner's choice, B1: «նվազող օգտակարության օրենք», attested in Khachatryan 2007) once, over two lines, on its spoken name; isolate the extra relief halo on հավելյալ. No second technical label or numeric utility units."
-  },
-  {
-    "key": "fear",
-    "text": "Վախն էլ կարող է կրկնությունից թուլանալ՝ նույն իրավիճակին ավելի մեղմ ես արձագանքում։ Պատկերացրո՛ւ՝ պետք է խոսես լսարանի առաջ։ Մտածում ես՝ բառերս մոռանամ, հետո ի՞նչ եմ անելու։ Հանրության առաջ խոսելու վախի վերաբերյալ փորձերում հոգեբանական օգնությունը, այդ թվում՝ կրկնվող վարժությունները, օգնել են։",
-    "screen": "Վախն էլ կարող է թուլանալ",
-    "screen_small": "Ռանկին և ուրիշներ, 2009\nԷբրահիմի և ուրիշներ, 2019",
-    "visual": "Last cup morphs into a microphone. The same speaker rehearses; an irregular red worry ripple can soften but remains visible. Label the drawn sequence as an example, never a measured per-attempt curve. On the feared forgotten word, an imagined disaster bubble appears; show a schematic research sheet only when trials are mentioned."
-  },
-  {
-    "key": "caveat",
-    "text": "Բայց վստահություն կարող է տալ ոչ թե անհաջողությունն ինքնին, այլ այն փորձը, որ դժվարությունից հետո էլ կարողացար շարունակել։ Բառերը մոռացար, մի պահ կանգ առար, հետո ասելիքդ ավարտեցիր։",
-    "screen": "Կարողացար շարունակել",
-    "screen_small": "Բանդուրա, 1977",
-    "visual": "The only caveat. Continue the same speaker scene: imagined catastrophe moves aside; the actual speech path loses a segment, pauses, and gains an orange route past the mistake. Confidence attaches to completing the task. No failure tally, crossed-out pile or second warning card."
-  },
-  {
-    "key": "close",
-    "text": "Վախդ լրիվ անցնելուն սպասելու փոխարեն ընտրի՛ր մի փոքր քայլ, որ կարող ես փորձել այսօր։ Օրինակ՝ եթե ընտանեկան սեղանի շուրջ կենաց ասելն է քեզ վախեցնում, նախ ընկերոջդ պատմի՛ր ասելիքդ։",
-    "screen": "Ընտրի՛ր մի փոքր քայլ",
-    "visual": "The same speaker takes a single modest step toward the microphone; the small red worry ripple remains. On «կենաց» the scene cross-fades to a family table with a raised glass; on «ընկերոջդ» the table fades and one friend appears to listen, tagged «օրինակ». Closing line spoken verbatim; motion settles completely for the end tail."
-  }
+ {
+  "key": "hook",
+  "text": "Գյումրի ես գնում, 120 կիլոմետր։ 60-ով քշես՝ 2 ժամ է։ 80-ով քշես՝ կես ժամ կշահես։ 20 էլ ավելացրու՝ կշահես ընդամենը 18 րոպե։ 20 էլ՝ 12։",
+  "screen": "Նույն +20 կմ/ժ-ը,|ավելի քիչ օգուտ",
+  "visual": "Frame 0: a travel poster, the road to Gyumri, the brain in a small red car; three equal teal steps (+20) and three orange pieces of won time, 30, 18, 12 minutes, each smaller. The voice fills them in."
+ },
+ {
+  "key": "price",
+  "text": "Նույն 20-ն ես ավելացնում, բայց շահածդ ամեն անգամ քչանում է։ Իսկ գինը մեծանում է. արդեն օրենքն ես խախտում, ու արգելակելիս մեքենան շատ ավելի ուշ է կանգնում։",
+  "screen_small": "Հաշվարկ. չոր ասֆալտ, առանց արձագանքի ժամանակի",
+  "visual": "The car passes the 90 sign and the sign turns red. Four braking tracks from one line: 20, 35, 55, 79 m; the last one ends at a cow on the road."
+ },
+ {
+  "key": "name",
+  "text": "Սա կոչվում է նվազող օգտակարության օրենք։ Անունը տնտեսագետներից է, բայց նույն պատկերն ամեն քայլի կհանդիպես. սկիզբը շատ է տալիս, հետո՝ ավելի ու ավելի քիչ։",
+  "screen": "Նվազող|օգտակարության օրենք",
+  "screen_small": "Խաչատրյան, 2007, էջ 197",
+  "visual": "The poster becomes a hill with stairs: equal steps in width, each one lower. The brain runs up the first, then climbs and hardly rises."
+ },
+ {
+  "key": "words",
+  "text": "Օրինակ՝ անգլերեն ես սովորում։ Ամենահաճախ հանդիպող 1000 բառը գիտես՝ սովորական տեքստի մոտ 80 տոկոսն արդեն ծանոթ է։ Երկրորդ հազարը մոտ 9 տոկոս է ավելացնում, երրորդը՝ մոտ 4։ Նույնքան բառ ես սովորում, բայց դրանք ավելի հազվադեպ են հանդիպում։",
+  "screen_small": "Nation, 2006 · 78-81, 8-9, 3-5 %",
+  "visual": "Three equal stacks of books, 1000 words each. A page of text: 80 of 100 little words turn orange, then 9, then 4."
+ },
+ {
+  "key": "practice",
+  "text": "Մի փորձում ուսանողներին սովորեցրին մեկ տեսակի խնդիր լուծել։ Ոմանք նույն օրը 3 խնդիր լուծեցին, մյուսները՝ 9։ Մեկ շաբաթ անց ստուգեցին՝ արդյունքը գրեթե նույնն էր։ 4 շաբաթ անց՝ էլի։ Երեք անգամ շատ աշխատանք, իսկ օգուտը չերևաց։",
+  "screen_small": "Rohrer և Taylor, 2006 · 100 ուսանող",
+  "visual": "Two desks: 3 sheets and 9 sheets, a tired brain at the second. Two pairs of bars come out level: about 68 % after a week, about 28 % after four."
+ },
+ {
+  "key": "todo",
+  "text": "Ուրեմն ի՞նչ անես։ Եթե քննությունը մոտ է, կրկնիր. բառեր սովորելու մի փորձում շատ կրկնողները մեկ շաբաթ անց պարզ առաջ էին։ Բայց 9 շաբաթ անց այդ առավելությունը շատ էր փոքրացել։ Երկար հիշելու համար մնացած խնդիրները թող ուրիշ օրվա։ 27 հետազոտություն միասին ցույց տվեց, որ մաթեմատիկայում դա մի քիչ օգնում է։",
+  "screen": "Մնացածը՝ ուրիշ օր",
+  "screen_small": "Rohrer և ուրիշներ, 2005 · Murray և ուրիշներ, 2025",
+  "visual": "A calendar: the exam is close, two bars 31 and 70 %; the calendar flips nine weeks, the bars shrink to 17 and 24. Then the nine sheets: three stay today, the others fly to other days of the calendar."
+ },
+ {
+  "key": "turn",
+  "text": "Բայց քիչ տալը չի նշանակում անպետք։ Նայիր այս նախադասությանը. 10 բառից 8-ը գիտես, բայց գլխավորը չգիտես. ո՞վ էր, ի՞նչ արեց։ Մի փոքր փորձում բառերի 80 տոկոսն իմացողներից ոչ ոք տեքստը բավարար չհասկացավ։ Մեկ ուրիշ հետազոտության մեջ 661 մարդ կար. որքան շատ բառ գիտեին, այնքան լավ էին հասկանում։ Մինչև վերջ։",
+  "screen": "Քիչ՝ չի նշանակում անպետք",
+  "screen_small": "Hu և Nation, 2000 · Schmitt և ուրիշներ, 2011",
+  "visual": "A sentence of ten words, two hidden: «Երեկ գիշերը հարևանիս ___ մեր բակում ___ ու բոլորիս արթնացրեց». 17 readers, none lights up. Then steps that do not shrink: 50, 60, 68, 75. On «Մինչև վերջ» the hidden words open: the rooster sang.",
+  "pause_after": 1.2
+ },
+ {
+  "key": "closing",
+  "text": "Ուրեմն հաջորդ քայլից առաջ հարցրու՝ սա ի՞նչ կտա։ Եթե քիչ, ու նպատակիդ արդեն հասել ես՝ կանգ առ։ Չես հասել՝ շարունակիր, թեկուզ դանդաղ։ Գյումրին տեղից չի փախչի։",
+  "screen": "Հաջորդ քայլից առաջ հարցրու՝|սա ի՞նչ կտա",
+  "visual": "Two brains on the hill: one has the flag and sits down with tea, one goes on step by step. The car at 90 comes to the Gyumri sign. The road is again the road of frame 0."
+ }
 ]

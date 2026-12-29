@@ -1,0 +1,18 @@
+title = "Diminishing returns Short: new script about daily life, silent draft v1"
+date = "2026-12-29"
+time = "04:35"
+session_id = "cloud, no local id"
+areas = ["03_shorts/diminishing_returns", "03_shorts/render"]
+done = [
+  "New Armenian script, eight parts, on Aik's ask: life, not economics. Speeding to Gyumri, learning words, practice problems, and where the pattern fails.",
+  "FACTS.md: each number with its source, how sure it is, and what was left out and why.",
+  "Scene in render/src/three/Diminishing.tsx, silent draft v1 (2:04) with captions and sound effects.",
+  "The script of 5 December is kept in old_2026-12-05; its term, «նվազող օգտակարության օրենք», stays in use.",
+]
+pending = [
+  "Aik: DR1 (keep the road as the opening) and DR2 (the term), in PLAN.md.",
+  "The usual voice, the Armenian lint and a native read of the script: on Aik's laptop.",
+]
+next = ["After the voice: the real timeline, a look at every cue, the cover, the entry in episodes.json and the plan board."]
+files = ["03_shorts/diminishing_returns/PLAN.md", "03_shorts/diminishing_returns/FACTS.md", "03_shorts/render/src/three/Diminishing.tsx"]
+notes = "capTop in StudioShort.tsx and StudioShortClear.tsx is the same change as in pull request 23. The old composition now reads diminishing_returns_old.json."
