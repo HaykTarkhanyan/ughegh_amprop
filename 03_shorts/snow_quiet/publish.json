@@ -1,0 +1,46 @@
+{
+ "approved": "Aik, 2026-12-29: film ('Do full quality') and upload ('i wanna upload the snow quite pls open staff'); caption written by Claude the same evening, shown to Aik before posting",
+ "video": "render/out/final/SnowQuiet_final.mp4",
+ "title": "Ո՞վ գողացավ փողոցի ձայնը",
+ "caption": "Ձյուն է եկել, ու փողոցը հանկարծ լռել է։ Մեքենանե՞րն են քչացել, ուղե՞ղդ է խաբում, թե՞ ձյունն է մեղավոր։ Պատասխանը՝ տեսանյութում։ Իսկ քո կողմերում արդեն ձյուն եկե՞լ է։ Գրիր մեկնաբանություններում։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#ձյուն",
+  "#ձմեռ",
+  "#ձայն"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "links": [
+  [
+   "Մեքենաները ձնաբքի ժամանակ (Knapp et al., 2000)",
+   "https://cwims.intrans.iastate.edu/wp-content/uploads/2018/03/knapp1.pdf"
+  ],
+  [
+   "Գնացքների փորձը Մյունխենում (Patsouras et al., DAGA 2003, գերմաներեն)",
+   "https://mediatum.ub.tum.de/doc/1138351/1138351.pdf"
+  ],
+  [
+   "Ինչից է կազմված ձյունը (NSIDC)",
+   "https://nsidc.org/learn/parts-cryosphere/snow/science-snow"
+  ],
+  [
+   "Ձյունն ու ստուդիայի սպունգը (Maysenhölder & Mikonsaari, 2014)",
+   "https://publica-rest.fraunhofer.de/server/api/core/bitstreams/c5942f45-a362-47af-95c5-d95a5d5cda5e/content"
+  ],
+  [
+   "Կրակոցներն Ալպերում (Möhler et al., EURONOISE 2009)",
+   "https://mediatum.ub.tum.de/doc/980015/980015.pdf"
+  ],
+  [
+   "Մեքենայի ձայնը 40 մետրից (Iwase, 1997, ճապոներեն)",
+   "https://doi.org/10.4106/jsse.13.253"
+  ]
+ ],
+ "notes": [
+  "5-ից 10 դեցիբելը չափման ու հաշվարկի արդյունք է. քաղաքի փողոցում ձյունից առաջ ու հետո արված չափում չգտանք։"
+ ],
+ "thumbnail": "covers/snow_quiet.jpg"
+}
