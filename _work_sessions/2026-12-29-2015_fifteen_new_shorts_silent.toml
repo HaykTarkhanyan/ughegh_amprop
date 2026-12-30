@@ -9,16 +9,16 @@ done = [
   "Own calculations: coldest_day/curve.py (NOAA daily data for Yerevan: 102 winters), Ararat's lines of sight (three elevation models agree).",
   "Scenes: fifteen films in render/src/three, drawn by the main session; planned timelines without a voice; frames of every film looked at, corrected, looked at again.",
   "Drafts: sent to the Google Cloud box on Aik's word (\"I guess you can just put them on Google Cloud. I'm not in a rush\"); DECISIONS #99.",
+  "Morning of 30 December: all fifteen drafts fetched, every frame there, no black or frozen stretch, overview sheets looked at; review page render/out/drafts/fifteen_new_2026-12-30.html. The second box ran from 00:31 to 06:28 (about $4 of trial credit) and is deleted.",
   "Render lock: a render may start down to 7 GB of free disk (Aik: \"make it 7 gb (instead of 10)\").",
 ]
 pending = [
-  "Morning of 30 December: in 03_shorts/render `python -u cloud/finals.py --fetch <short>:<Id>:<Id>_v1_draft ...` for the fifteen films, check length and strips, one review page, delete the box if it is only switched off (`python cloud/nbox.py down`), report the cost.",
   "snow_quiet: count the views after 24 hours (30 December, about 20:15).",
   "Aik: the pages with the five and the six films of 29 December, and then this one (questions MP1, CZ1, HK1, CS1, TI1, FS1, BL1, SM1, HW1, GS1, FP1, CF1, RS1, CD1, AV1).",
   "The eleven voiced Shorts of the afternoon had only the blind Codex check, not the source check.",
   "The voice of the fifteen, then build_timeline.py and a look at every cue. Covers and texts for posting after Aik's OK.",
 ]
-next = ["Fetch the drafts, check them, open the review page."]
+next = ["Work in Aik's comments from the three pages, then the voice."]
 files = ["03_shorts/render/src/studio_index.tsx", "03_shorts/render/src/three/StudioShort.tsx", "03_shorts/render/src/three/parts/film.tsx", "03_shorts/render/PARTS.md", "03_shorts/manim/lock.py", "website/site.json", "DECISIONS.md"]
-commits = ["919a9ed"]
+commits = ["919a9ed", "74983ca"]
 notes = "No paid calls for the fifteen. The lid was closed from 22:36 to 00:28: the first box switched itself off after 45 idle minutes (50 minutes, about $0.55 of trial credit) and was replaced at 00:31."
