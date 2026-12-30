@@ -8,14 +8,16 @@ done = [
   "Merged #26 (stone_symphony, eff42e9) and #27 (phone_charging, 4a9bc9f), first in a throwaway worktree: 102 tests, script lint, cue words, types, frames of both films looked at. One conflict, in studio_index.tsx, both lines kept.",
   "phone_charging had no second check (DECISIONS #98): blind Codex run, 12 points, the main ones in its FACTS.md. Script and picture need changes before the voice.",
   "cloud/nbox.py: the package now carries the pictures of public/<short>/ and uses the layout the film has in studio_index.tsx (studioCompositionClear).",
+  "year_theme after Aik's comments, twice: February part cut, a clear ask for comments; then the list no longer read aloud (opening 8 s instead of 17) and a bridge out of the winter scene. Final version 4 (2:04), texts, five cover ideas in the cloth look; Aik: \"Upside down in the loop is best\".",
+  "stone_symphony: silent draft fetched, page stone_symphony_v1.html opened; box deleted. nbox.py: a download that breaks in the middle is tried again.",
   "Analytics snapshot 2026-12-30-2348 with a comment; TikTok read from the posts list in TikTok Studio, because its public pages do not answer visitors from here.",
 ]
 pending = [
-  "stone_symphony: silent draft renders on the box since 23:57; fetch it (finals.py --fetch stone_symphony:StoneSymphony3D:StoneSymphony3D_v1_draft), open it, answer SY1 to SY3; then `python cloud/nbox.py down`.",
-  "Aik: year_theme v2 (best posted between 1 and 10 January), then the final, the cover and the texts.",
+  "Aik: SY1 to SY3 on the Garni draft (page stone_symphony_v1.html).",
+  "year_theme: post it together with Aik in the morning of 31 December (\"we do it together tmrw (today in morning)\"): day and hour still open (pick: 1 January, 19:00). YouTube by publish.py with --schedule, TikTok in TikTok Studio (schedules up to 10 days ahead), Facebook and Instagram by Aik. Nothing is uploaded yet.",
   "phone_charging: work in the check, source check, redraw the way of the cars.",
   "Aik: the three pages with 26 films of 29 and 30 December.",
 ]
-next = ["Aik's comments on year_theme v2."]
+next = ["Post year_theme with Aik in the morning; then move it from todo to videos in website/site.json."]
 files = ["03_shorts/render/cloud/nbox.py", "03_shorts/year_theme", "03_shorts/phone_charging/FACTS.md"]
 notes = "Disk down to about 3 GB: other sessions and a 9 GB page file; a restart would give most of the page file back."
