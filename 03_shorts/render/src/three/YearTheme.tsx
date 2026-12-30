@@ -21,9 +21,9 @@ const smooth = (x: number) => { const q = clamp01(x); return q * q * (3 - 2 * q)
 const R = (k: string, a: number, b: number) => a + (b - a) * random(`yt-${k}`);
 
 const times = (S: Timeline) => ({
-  big: S.at("hook", "մեծ"), i1: S.at("hook", "Սպորտով"), i2: S.at("hook", "շաբաթը"), i3: S.at("hook", "անգլերեն"), i4: S.at("hook", "շուտ"), sure: S.at("hook", "հաստա", 0),
+  big: S.at("hook", "ցուցակ"), i1: S.at("hook", "ցուցակ") + 0.2, i2: S.at("hook", "ցուցակ") + 0.42, i3: S.at("hook", "ցուցակ") + 0.64, i4: S.at("hook", "ցուցակ") + 0.86, sure: S.at("hook", "հաստա", 0),
   last: S.at("hook", "Անցած"), dec: S.beat("again").start, maybe: S.at("again", "Գուցե"), itsList: S.at("again", "ցուցակի"),
-  tight: S.beat("tight"), week: S.at("tight", "ամեն"), book: S.at("tight", "մեկը"), flag: S.at("tight", "Այսպիսի"), tie: S.at("tight", "նպատակը"), taut: S.at("tight", "քաշած"), third: S.at("tight", "Երրորդ"), ill: S.at("tight", "մրսում"), late: S.at("tight", "չես"), over: S.at("tight", "վերջ"), snap: S.at("tight", "կտրվեց"),
+  tight: S.beat("tight"), line: S.at("tight", "Վերցնենք") + 0.4, week: S.at("tight", "շաբաթը", 0), go: S.at("tight", "շաբաթը", 0) - 0.3, land: S.at("tight", "շաբաթը", 0) + 0.9, flag: S.at("tight", "Այսպիսի"), tie: S.at("tight", "նպատակը"), taut: S.at("tight", "քաշած"), third: S.at("tight", "Երրորդ"), ill: S.at("tight", "մրսում"), late: S.at("tight", "չես"), over: S.at("tight", "վերջ"), snap: S.at("tight", "կտրվեց"),
   theme: S.beat("theme"), other: S.at("theme", "ուրիշ"), instead: S.at("theme", "փոխարեն"), name: S.at("theme", "անուն"), l1: S.at("theme", "Կարդալու"), l2: S.at("theme", "տարի"), goal: S.at("theme", "նպատակ"), not: S.at("theme", "չէ"), isT: S.at("theme", "թեմա"), says: S.at("theme", "Նպատակը"), many: S.at("theme", "քանի"), hints: S.at("theme", "Թեման", 0), side: S.at("theme", "կողմ"),
   fork: S.beat("fork"), phone: S.at("fork", "հեռախոսն"), book2: S.at("fork", "գիրքը", 0), need: S.at("fork", "թեման"), small: S.at("fork", "կարդալու"), open: S.at("fork", "գիրքը", 1),
   miss: S.beat("miss"), nothing: S.at("miss", "Ոչի"), uncut: S.at("miss", "չկտրվեց"), it: S.at("miss", "Կարմիր"), loop: S.at("miss", "օղակ"), next: S.at("miss", "Մեկ"), again: S.at("miss", "Կարևորն"), months: S.at("miss", "ամիսների"),
@@ -171,10 +171,11 @@ const Sheet: React.FC<{ year: string; len?: number; show?: (i: number) => number
     {len < 0.995 ? <g filter="url(#sh)"><rect x={-PW / 2 - 14} y={-PH / 2 + h - 26} width={PW + 28} height={54} rx={27} fill="#EFE4CC" stroke="#C9B48E" strokeWidth={4} /></g> : null}</g>;
 };
 const Fir: React.FC<{ t: number; f: number }> = ({ t, f }) => <g transform="translate(0,214)">{[0, 1].map((r) => <Felt key={r} d={`M-60,${-60 + r * 20}H1140V${20 + r * 26}${Array.from({ length: 20 }, (_, i) => `L${1140 - i * 62 - 31},${(r ? 92 : 58) + 14 * Math.sin(i * 1.9 + r)}L${1140 - (i + 1) * 62},${20 + r * 22}`).join("")}Z`} c={r ? "#5E8768" : "#3F6B4F"} />).reverse()}{[RED, OCHRE, SKY, MILK, RED, OCHRE, SKY].map((c, i) => <g key={i} transform={`translate(${70 + i * 156},${96 + 22 * Math.sin(i * 2.2)}) rotate(${6 * Math.sin(t * 2 + i)}) scale(${1 + ((f >> 2) % 3 === i % 3 ? 0.12 : 0)})`}><Button c={c} r={27} /></g>)}</g>;
-const lineAt = (T: T, i: number) => [-2, 0.2, T.i1, T.i2, T.i3, T.i4, T.i4 + 0.7][i] - 0.12;
+const PICK: P2 = [540, 700], LINE_Y = 56; // where the new list stands when one line is taken from it; the height of «Շաբաթը մի գիրք» on the sheet
+const lineAt = (T: T, i: number) => [-2, 0.2, T.i1, T.i2, T.i3, T.i4, T.i4 + 0.22][i] - 0.12;
 const Hook: React.FC<Sc> = ({ t, T, f }) => {
-  const len = keyed(t, [[0, 0.42], [0.05, 0.42], [0.6, 0.6], [T.big - 0.1, 0.62], [T.big + 0.4, 1.03], [T.big + 0.55, 0.985], [T.big + 0.7, 1]]), show = (i: number) => clamp01((t - lineAt(T, i)) / (i < 6 ? 0.8 : 0.4)), now = [0, 1, 2, 3, 4, 5, 6].findIndex((i) => show(i) > 0 && show(i) < 1);
-  const u = smooth((t - T.last + 0.1) / 0.55), v = smooth((t - T.dec + 0.1) / 0.6), bye = (i: number) => Math.max(0, t - T.itsList + 0.15 - i * 0.08), shake = t > T.itsList - 0.1 ? 3 * Math.sin(f * 2.4) : 0;
+  const len = keyed(t, [[0, 0.42], [0.05, 0.42], [0.6, 0.6], [T.big - 0.1, 0.62], [T.big + 0.4, 1.03], [T.big + 0.55, 0.985], [T.big + 0.7, 1]]), show = (i: number) => clamp01((t - lineAt(T, i)) / 0.3), now = [0, 1, 2, 3, 4, 5, 6].findIndex((i) => show(i) > 0 && show(i) < 1);
+  const u = smooth((t - T.last + 0.1) / 0.55), v = smooth((t - T.dec + 0.1) / 0.6), bye = (i: number) => (i > 2 ? 0 : Math.max(0, t - T.itsList + 0.05 - i * 0.08)), mid = smooth((t - T.tight.start + 0.15) / 0.5), shake = t > T.itsList - 0.1 && t < T.tight.start ? 3 * Math.sin(f * 2.4) : 0;
   const at = (a: [number, number, number, number], b: [number, number, number, number], c: [number, number, number, number], i: number) => { const q = a.map((x, k) => lerp(lerp(x, b[k], u), c[k], v)); return `translate(${q[0]},${q[1] + 1500 * bye(i) ** 2}) rotate(${q[2] + shake + 60 * bye(i)}) scale(${q[3]})`; };
   return (
     <>
@@ -183,30 +184,31 @@ const Hook: React.FC<Sc> = ({ t, T, f }) => {
       <Fir t={t} f={f} />
       {v > 0.01 ? <><g transform={at([200, 700, 0, 0.5], [200, 700, 0, 0.5], [212, 560, -13, 0.56], 0)}><Sheet year="2024" old={2} /></g><g transform={at([330, 700, 0, 0.6], [330, 700, 0, 0.6], [400, 610, -5, 0.58], 1)}><Sheet year="2025" old={2} /></g></> : null}
       {u > 0.01 ? <g transform={at([500, 720, 0, 0.9], [350, 690, -5, 0.86], [596, 680, 3, 0.6], 2)}><Sheet year="2026" old={1 + v} /></g> : null}
-      <g transform={at([468, 756, -1.6, 0.98], [800, 640, 8, 0.56], [806, 760, 11, 0.62], 3)}><Sheet year="2027" len={len} show={show} needle={now} /></g>
+      <g transform={at([468, 756, -1.6, 0.98], [800, 640, 8, 0.56], [lerp(806, PICK[0], mid), lerp(760, PICK[1], mid), lerp(11, 0, mid), lerp(0.62, 0.95, mid)], 3)}><Sheet year="2027" len={len} show={(i) => (i === 3 && t > T.go ? 0 : show(i))} needle={now} />{t > T.line && t < T.go ? <g transform={`translate(0,${LINE_Y})`}><Stitch d={box(610 * Math.min(1, pop(t, T.line)) + 50, 90, 24)} c={RED} w={8} /></g> : null}</g>
     </>
   );
 };
 const HookFront: React.FC<Sc> = ({ t, T, f }) => {
-  const yes = pop(t, T.sure - 0.08) * (1 - smooth((t - T.last + 0.35) / 0.3)), cheer = during(t, T.sure - 0.1, T.last), write = t < T.sure - 0.1, look = t > T.last, shrug = smooth((t - T.maybe) / 0.35);
+  const yes = pop(t, T.sure - 0.08) * (1 - smooth((t - T.last + 0.35) / 0.3)), cheer = during(t, T.sure - 0.1, T.last), write = t < T.sure - 0.1, look = t > T.last, shrug = smooth((t - T.maybe) / 0.35) * (1 - smooth((t - T.tight.start) / 0.3));
   return <><g transform="translate(168,1226)"><g filter="url(#sh)"><circle r={60} fill={RED} /></g>{[0, 1, 2, 3, 4].map((i) => <ellipse key={i} rx={54 - i * 3} ry={18 + i * 8} transform={`rotate(${i * 37 + f * 5})`} fill="none" stroke="#F0796B" strokeWidth={5} />)}</g>
-    <Man x={872} y={1244 - 40 * cheer * Math.abs(Math.sin((t - T.sure) * 6)) - 46 * Math.sin(Math.PI * clamp01((t - T.big - 0.1) / 0.5)) - 22 * Math.abs(Math.sin(t * 5)) * (t < 1.2 ? 1 : 0)} s={1.06} pose={{ scarf: RED, l: shrug > 0.5 ? [-100, -170] : cheer > 0.2 ? [-80, -330] : write ? [-88, -190 - 26 * Math.sin(f * 0.9)] : [-66, -190], r: shrug > 0.5 ? [98, -170] : cheer > 0.2 ? [80, -330] : [74, -104], smile: cheer > 0.2 || write ? 1 : shrug > 0.5 ? 0 : -0.7, eyes: look && shrug < 0.5 ? [-10, -5] : write ? [-10, -4] : [2, 0], head: shrug > 0.5 ? 9 : look ? -7 : 0 }} left={write ? <g transform="rotate(-38)"><path d="M0 14V-78" stroke={OCHRE} strokeWidth={15} strokeLinecap="round" /><path d="M-7 -80L0 -104L7 -80Z" fill={INK} /></g> : null} />
+    {t >= T.go ? null : <Man x={872} y={1244 - 40 * cheer * Math.abs(Math.sin((t - T.sure) * 6)) - 46 * Math.sin(Math.PI * clamp01((t - T.big - 0.1) / 0.5)) - 22 * Math.abs(Math.sin(t * 5)) * (t < 1.2 ? 1 : 0)} s={1.06} pose={{ scarf: RED, l: shrug > 0.5 ? [-100, -170] : cheer > 0.2 ? [-80, -330] : write ? [-88, -190 - 26 * Math.sin(f * 0.9)] : [-66, -190], r: shrug > 0.5 ? [98, -170] : cheer > 0.2 ? [80, -330] : [74, -104], smile: cheer > 0.2 || write ? 1 : shrug > 0.5 ? 0 : t > T.tight.start + 0.15 ? 0.7 : -0.7, eyes: look && shrug < 0.5 ? [-10, -5] : write ? [-10, -4] : [2, 0], head: shrug > 0.5 ? 9 : look ? -7 : 0 }} left={write ? <g transform="rotate(-38)"><path d="M0 14V-78" stroke={OCHRE} strokeWidth={15} strokeLinecap="round" /><path d="M-7 -80L0 -104L7 -80Z" fill={INK} /></g> : null} />}
     <On x={510} y={760} k={yes * 1.05} rot={-11}><Label text="հաստա՛տ" w={760} h={190} size={122} c={RED} ink="#FFF8EC" /></On></>;
 };
 
 // 1: a book a week, tied to a flag
-const CELL = (i: number): P2 => [540 + ((i % 13) - 6) * 66, 420 + Math.floor(i / 13) * 74];
+const CELL = (i: number): P2 => [540 + ((i % 13) - 6) * 66, 456 + Math.floor(i / 13) * 74];
 const Tight: React.FC<Sc> = ({ t, T, f }) => {
   const G = 1210, flagK = pop(t, T.flag - 0.35), pull = smooth((t - T.tie) / 0.7), taut = clamp01((t - T.taut) / 0.6), ill = smooth((t - T.ill + 0.1) / 0.4), snap = t >= T.snap + 0.1, a = clamp01((t - T.snap - 0.1) / 0.45), tr = (f % 2 ? 1 : -1) * 7 * clamp01((t - T.third) / 2) * (snap ? 0 : 1), hx = 290, Z = 1.25, FX = 850, FY = 1000, hand: P2 = [hx + 84 * Z, G - 160 * Z], tip: P2 = [FX, FY - 150];
   const ach = T.late + 0.1, sneeze = Math.exp(-(((t - ach - 0.28) / 0.14) ** 2)), lean = snap ? -13 * (1 - smooth((t - T.snap - 0.5) / 0.5)) : 5 * taut * (1 - ill) - 5 * ill + 20 * sneeze;
   return (
     <>
       <Patch pts={[[620, 1130], [760, 1010], [960, 1000], [1180, 1080], [1180, 1420], [860, 1440], [640, 1330]]} c={SAGE} /><Patch pts={[[-80, 1250], [200, 1205], [470, 1240], [760, 1290], [1180, 1270], [1180, 2050], [-80, 2050]]} c={TEAL} m={[0.985, 0.955]} />
-      {Array.from({ length: 52 }, (_, i) => { const [x, y] = CELL(i), k = pop(t, T.week - 0.1 + i * 0.016), fall = snap && i >= 2 ? Math.max(0, t - T.snap - 0.12 - R(`c${i}`, 0, 0.35)) : 0; return k <= 0.02 || fall > 1.3 ? null : <g key={i} transform={`translate(${x + R(`dx${i}`, -90, 90) * fall},${y + 1500 * fall * fall}) rotate(${R(`r${i}`, -160, 160) * fall}) scale(${k})`}><rect x={-25} y={-29} width={50} height={58} rx={7} fill={i === 2 && t > T.third ? "#F6D9B0" : "#FFF9EA"} fillOpacity={0.62} stroke={i === 2 && t > T.third ? RED : "#7A6848"} strokeWidth={i === 2 && t > T.third ? 5.5 : 3.4} strokeDasharray="8 6" strokeLinecap="round" /></g>; })}
-      {[0, 1].map((i) => { const [x, y] = CELL(i); return <On key={i} x={x} y={y} k={pop(t, T.book + i * 0.42)} rot={-4 + 8 * i}><Book c={i ? RED : OCHRE} w={44} h={52} /></On>; })}
+      {Array.from({ length: 52 }, (_, i) => { const [x, y] = CELL(i), k = pop(t, T.land - 0.1 + i * 0.01), fall = snap && i >= 2 ? Math.max(0, t - T.snap - 0.12 - R(`c${i}`, 0, 0.35)) : 0; return k <= 0.02 || fall > 1.3 ? null : <g key={i} transform={`translate(${x + R(`dx${i}`, -90, 90) * fall},${y + 1500 * fall * fall}) rotate(${R(`r${i}`, -160, 160) * fall}) scale(${k})`}><rect x={-25} y={-29} width={50} height={58} rx={7} fill={i === 2 && t > T.third ? "#F6D9B0" : "#FFF9EA"} fillOpacity={0.62} stroke={i === 2 && t > T.third ? RED : "#7A6848"} strokeWidth={i === 2 && t > T.third ? 5.5 : 3.4} strokeDasharray="8 6" strokeLinecap="round" /></g>; })}
+      {[0, 1].map((i) => { const [x, y] = CELL(i); return <On key={i} x={x} y={y} k={pop(t, T.land + 0.35 + i * 0.35)} rot={-4 + 8 * i}><Book c={i ? RED : OCHRE} w={44} h={52} /></On>; })}
       <On x={FX} y={FY + 26} k={flagK * 1.25} tilt={-30}><Flag c="#B9434A" /></On>
       {pull > 0.01 ? snap ? <><Grey d={smoothD([hand, [hand[0] + lerp(120, 26, a), hand[1] + lerp(-40, 70, a)], [hand[0] + lerp(230, 16, a), hand[1] + lerp(-70, 150, a)]])} /><Grey d={smoothD([tip, [tip[0] - lerp(120, 22, a), tip[1] + lerp(20, 80, a)], [tip[0] - lerp(230, 44, a), tip[1] + lerp(40, 168, a)]])} /></> : <Grey d={smoothD([hand, [lerp(hand[0], tip[0], pull * 0.5), lerp(hand[1], tip[1], pull * 0.5) + (1 - taut) * 90 + tr], [lerp(hand[0], tip[0], pull), lerp(hand[1], tip[1], pull)]])} /> : null}
-      <Man x={hx} y={G} s={Z} pose={{ l: ill > 0.5 && !snap ? [-20, -226] : [-78, -100], r: pull > 0.01 ? [84, -160] : [76, -110], lean, smile: snap ? -1 : ill > 0.4 ? -0.6 : 1, ill, scarf: t > T.ill - 0.1 ? RED : undefined, blink: sneeze > 0.25, eyes: snap ? [10, 5] : [10, -3], head: 14 * sneeze }} />
+      {t < T.land + 1.8 ? Array.from({ length: 12 }, (_, i) => { const y = (R(`h${i}`, 0, 1) + t * R(`hv${i}`, 0.08, 0.16)) % 1; return <g key={i} transform={`translate(${R(`hx${i}`, 20, 1060) + 14 * Math.sin(f * 0.2 + i)},${200 + 1000 * y}) rotate(${f * 4 + i * 30})`} opacity={0.9 * during(y, 0, 1, 0.1) * clamp01((T.land + 1.8 - t) / 1.8)}><Snow r={R(`hr${i}`, 15, 28)} /></g>; }) : null}
+      {t < T.land ? null : <Man x={hx} y={G} s={Z} pose={{ l: ill > 0.5 && !snap ? [-20, -226] : [-78, -100], r: pull > 0.01 ? [84, -160] : [76, -110], lean, smile: snap ? -1 : ill > 0.4 ? -0.6 : 1, ill, scarf: RED, blink: sneeze > 0.25, eyes: snap ? [10, 5] : [10, -3], head: 14 * sneeze }} />}
       {t > T.ill ? [0, 1, 2].map((i) => { const u = ((t - T.ill) * 0.9 + i / 3) % 1; return <circle key={i} cx={hx + 76 + 74 * u} cy={G - 335 + 50 * u - 30 * i * u} r={5 + 3 * i} fill="#DDF0F7" opacity={(1 - u) * (snap ? 0 : 1)} />; }) : null}
     </>
   );
@@ -391,7 +393,7 @@ const TakeFront: React.FC<Sc & { s: number }> = ({ t, T, f, s }) => { const w0 =
 const CLOTH = ["#BCD2DF", "#C9D8D9", "#F2E4BF", "#EDD3C6", "#D3DDC8", "#BCD2DF", "#F2E4BF", "#EDD3C6", "#EBDDC5", "#EBDDC5", "#BCD2DF", "#F0E3CB"];
 const camera = (t: number, T: T) => {
   const to = (a: number, d: number) => smooth((t - a) / d);
-  const y = to(T.tight.start - 0.25, 0.7) + to(T.theme.start - 0.2, 0.75) + to(T.fork.start - 0.2, 0.75) + to(T.it - 0.6, 0.65) + to(T.fog.start - 0.25, 0.75) + to(T.change.start - 0.25, 0.75) + to(T.health.start - 0.25, 0.75) + to(T.you.start - 0.25, 0.75) + to(T.choose.start - 0.25, 0.75) + to(T.whole - 0.55, 0.75) + to(T.take.start - 0.35, 0.7);
+  const y = to(T.go, T.land - T.go) + to(T.theme.start - 0.2, 0.75) + to(T.fork.start - 0.2, 0.75) + to(T.it - 0.6, 0.65) + to(T.fog.start - 0.25, 0.75) + to(T.change.start - 0.25, 0.75) + to(T.health.start - 0.25, 0.75) + to(T.you.start - 0.25, 0.75) + to(T.choose.start - 0.25, 0.75) + to(T.whole - 0.55, 0.75) + to(T.take.start - 0.35, 0.7);
   const z = to(T.need - 0.2, 1.0) * (1 - to(T.it - 0.7, 0.6));
   return { y, s: 1 + 0.34 * z, cx: lerp(540, 400, z), cy: lerp(960, 985, z) };
 };
@@ -401,6 +403,15 @@ const Strip: React.FC<{ text: string; on: number; y?: number; size?: number }> =
   return <g opacity={clamp01(on * 2)}>{L.map((l, i) => { const f = fs(l), last = i === L.length - 1; return <g key={i} transform={`translate(540,${y + i * (size * 1.5)}) rotate(${i % 2 ? 1.1 : -1.3}) scale(${Math.min(1.04, on)})`}><Felt d={box(Math.min(1000, l.length * f * 0.66 + 80), f * 1.42, 12)} c={last ? RED : LINEN} small /><Stitch d={box(Math.min(984, l.length * f * 0.66 + 64), f * 1.42 - 18, 9)} c={last ? "#F6B7A8" : "#C9A878"} w={3.6} dash="12 9" /><Txt size={f} c={last ? "#FFF8EC" : INK}>{l}</Txt></g>; })}</g>;
 };
 
+// the way from the first patch to the second: one line of the list goes ahead as a strip of cloth and stays there as the heading, the hero hops after it (world coordinates)
+const Bridge: React.FC<Sc> = ({ t, T, f }) => {
+  if (t < T.go - 0.12 || t > T.theme.start + 0.6) return null;
+  const m = smooth((t - T.go) / (T.land - T.go)), g = smooth((t - T.go + 0.12) / 0.35), fall = Math.max(0, t - T.snap - 0.3), x = lerp(PICK[0] - 8, 540, m), y = lerp(PICK[1] + LINE_Y * 0.95, 296 - H, m) + 1500 * fall * fall;
+  return <>
+    <g transform={`translate(${x},${y - 40 * Math.sin(Math.PI * m)}) rotate(${-3 * Math.sin(Math.PI * m) + wob(f, 1, 0.5) + 70 * fall}) scale(${lerp(0.58, 1, g)})`}><Label text="Շաբաթը մի գիրք" w={800} h={138} size={74} /></g>
+    {t >= T.go && t < T.land ? <Man x={lerp(872, 290, m)} y={lerp(1244, 1210 - H, m) - 150 * Math.sin(Math.PI * m)} s={lerp(1.06, 1.25, m)} pose={{ l: [-80, -330], r: [80, -330], scarf: RED, smile: 1, eyes: [0, -9], lean: -10 * Math.sin(Math.PI * m), head: -4 }} /> : null}
+  </>;
+};
 const CLOSE = "Ձիգ թելը կտրվում է,|ազատը քեզ հետ գալիս է|ամբողջ տարին";
 const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const real = useT(), T = useMemo(() => times(S), [S]), keys = useMemo(() => sewKeys(T), [T]), over = T.end + 0.6 + 1.4, again = real >= over;
@@ -418,6 +429,7 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
           {seen.map((i) => <g key={i} transform={`translate(0,${-i * H})`}><rect x={-60} y={-2} width={1200} height={H + 4} fill={CLOTH[i]} /><rect x={-60} y={-2} width={1200} height={H + 4} fill="url(#weave)" /></g>)}
           {seen.map((i) => <g key={`s${i}`} transform={`translate(0,${-i * H})`}><path d="M-60 0H1140" stroke="#4A3320" strokeOpacity=".28" strokeWidth={9} /><Stitch d="M-60 -20H1140M-60 20H1140" c="#A5814F" w={5} dash="22 15" /></g>)}
           {lay([Hook, Tight, Theme, Queue, Loop, FogBack, Bus, Health, You, Pick, YearBack, Take])}
+          <Bridge {...A} />
           <mask id="capm" maskUnits="userSpaceOnUse" x={-400} y={capY(-300)} width={1900} height={2600}><rect x={-400} y={capY(-300)} width={1900} height={2600} fill="#fff" /><rect x={-400} y={capY(1330)} width={1900} height={capY(1570) - capY(1330)} fill="url(#capg)" /></mask>
           {s > a ? <g mask="url(#capm)"><Yarn d={partD(WAY, a, Math.min(s, WAY.l[WAY.p.findIndex((p) => p[1] < top)] ?? s))} w={24} off={WAY.l[idx(WAY, Math.max(0, a))]} /></g> : null}
           {moving ? <g transform={`translate(${tip.p[0].toFixed(1)},${tip.p[1].toFixed(1)}) rotate(${((tip.a * 180) / Math.PI + 7 * (f % 2)).toFixed(1)}) translate(84,0)`}><Needle /></g> : null}
@@ -435,7 +447,7 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
 };
 const cues = (S: Timeline): Cue[] => {
   const T = times(S);
-  return [{ t: 0.1, name: "swish" }, { t: T.big, name: "whoosh" }, { t: T.i1 - 0.1, name: "pop" }, { t: T.i2 - 0.1, name: "pop" }, { t: T.i3 - 0.1, name: "pop" }, { t: T.i4 - 0.1, name: "pop" }, { t: T.sure, name: "thud" }, { t: T.last, name: "swish" }, { t: T.dec, name: "swish" }, { t: T.itsList - 0.1, name: "whoosh" }, { t: T.flag - 0.3, name: "thud" }, { t: T.snap + 0.1, name: "pluck" }, { t: T.instead, name: "swish" }, { t: T.name - 0.1, name: "pop" }, { t: T.not, name: "swish" },
+  return [{ t: 0.1, name: "swish" }, { t: T.big, name: "whoosh" }, { t: T.i1 - 0.1, name: "pop" }, { t: T.i2 - 0.1, name: "pop" }, { t: T.i3 - 0.1, name: "pop" }, { t: T.i4 - 0.1, name: "pop" }, { t: T.sure, name: "thud" }, { t: T.last, name: "swish" }, { t: T.dec, name: "swish" }, { t: T.itsList - 0.05, name: "whoosh" }, { t: T.line, name: "click" }, { t: T.go, name: "swish" }, { t: T.flag - 0.3, name: "thud" }, { t: T.snap + 0.1, name: "pluck" }, { t: T.instead, name: "swish" }, { t: T.name - 0.1, name: "pop" }, { t: T.not, name: "swish" },
     { t: T.phone - 0.1, name: "pop" }, { t: T.book2 - 0.1, name: "pop" }, { t: T.small - 0.05, name: "pluck1" }, { t: T.uncut, name: "click" }, { t: T.loop, name: "whoosh" }, { t: T.months, name: "pluck2" }, { t: T.fogs - 0.6, name: "whoosh" }, { t: T.map - 0.3, name: "pop" }, { t: T.job - 0.1, name: "pop" }, { t: T.audio - 0.1, name: "chime" }, { t: T.failed, name: "click" }, { t: T.fine, name: "ding" },
     { t: T.hName - 0.1, name: "pop" }, { t: T.moves, name: "swish" }, { t: T.stays, name: "ding" }, { t: T.wrote - 0.1, name: "pop" }, { t: T.owe, name: "whoosh" }, { t: T.sleep - 0.05, name: "pluck1" }, { t: T.friends - 0.05, name: "pluck2" }, { t: T.curious - 0.05, name: "pluck3" }, { t: T.wide - 0.2, name: "pop" }, { t: T.winter, name: "chime" }, { t: T.cut + 0.18, name: "pluck" }, { t: T.yours, name: "pop" }, { t: T.write - 0.05, name: "ding" }];
 };

@@ -1,19 +1,19 @@
 [
   {
     "key": "hook",
-    "text": "Նոր տարին գալիս է, ու ժամանակն է պլանների մեծ ցուցակ գրելու։ Սպորտով զբաղվել, շաբաթը մի գիրք կարդալ, անգլերեն սովորել, շուտ քնել։ Այս տարի՝ հաստա՛տ։ Անցած տարի էլ էր հաստատ։",
+    "text": "Նոր տարի, նոր ցուցակ։ Այս տարի՝ հաստա՛տ։ Անցած տարի էլ էր հաստատ։",
     "screen": "Այս տարի՝|հաստա՛տ",
-    "visual": "A long paper list pinned on the cloth, under a fir garland with buttons. The felt hero writes; a line is sewn on with each thing the voice names, and more lines follow. Everything is ticked off in the hero's head already."
+    "visual": "A long paper list pinned on the cloth, under a fir garland with buttons. It unrolls and writes itself, line after line, nobody reads it out; the stamp; then last year's list with the same lines slides out from under it."
   },
   {
     "key": "again",
     "text": "Գուցե խնդիրը ոչ թե քո մեջ է, այլ ցուցակի։",
-    "visual": "The lists of 2025 and 2024 slide out behind last year's, like a fan of cards, all with the same lines; on the last word they all fall off the cloth."
+    "visual": "The lists of 2025 and 2024 fan out behind; on the last word the three old ones fall off the cloth, the new one stays."
   },
   {
     "key": "tight",
-    "text": "Վերցնենք գիրքը՝ ամեն շաբաթ մեկը։ Այսպիսի նպատակը ձիգ քաշած թելի նման է։ Երրորդ շաբաթը մրսում ես, չես հասցնում, ու վերջ՝ թելը կտրվեց։",
-    "visual": "52 squares for the weeks, two books on them. A grey thread tied tight to a flag. The hero sneezes, the thread snaps, the squares fall."
+    "text": "Վերցնենք դրա մի տողը՝ շաբաթը մի գիրք։ Այսպիսի նպատակը ձիգ քաշած թելի նման է։ Երրորդ շաբաթը մրսում ես, չես հասցնում, ու վերջ՝ թելը կտրվեց։",
+    "visual": "The line about the book is marked on the list and lifts off as a strip of cloth; the hero hops after it, the camera follows them slowly up to the next patch, the last snow falls there. The strip is the heading over 52 squares for the weeks, two books on them. A grey thread tied tight to a flag. The hero sneezes, the thread snaps, squares and strip fall."
   },
   {
     "key": "theme",

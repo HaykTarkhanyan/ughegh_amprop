@@ -10,6 +10,7 @@ puts everything the command wrote to res/ into --out (default out/nbox/<short>).
 Runtime: up ~2 min until the first job starts; run: the command plus 20-60 s for upload and download.
 """
 import argparse
+import http.client
 import json
 import re
 import secrets
@@ -75,7 +76,7 @@ def api(url: str, data: bytes | None = None, missing_ok: bool = False) -> bytes 
             if e.code < 500 and e.code != 429:
                 raise RuntimeError(f"storage {e.code}: {e.read()[:300]!r}") from e
             log.warning("storage %d, try %d", e.code, k + 1)
-        except (urllib.error.URLError, TimeoutError) as e:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.IncompleteRead) as e:  # also a line that breaks in the middle of a file (2026-12-31, 227 MB)
             log.warning("storage: %s, try %d", e, k + 1)
         time.sleep(2 * (k + 1))
     raise RuntimeError(f"storage did not answer: {url[:120]}")
