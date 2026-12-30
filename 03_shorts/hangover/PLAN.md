@@ -3,43 +3,59 @@
 First draft for Aik's review, 2026-12-22 (topic N5; Aik: "do those 3 pls"). Best posted on 31 December or 1 January.
 Script source: `beats.hy.json`. Facts: `FACTS.md`. Drawn in Manim (all-Manim, shared layout). Strand: "why is it so".
 
+**Version 5, 2026-12-31** (Hayk: "add some practical advices like this it justs says nothing really works", water
+between drinks with the «ժուլիկություն» joke, "jur or Jermuk", «պախմել» in the captions, "remove part of fake xash",
+better animations). It has a new script, so it needs a new voice.
+
 ## The idea in one paragraph
 
-1 January, the head is splitting, and three contestants stand on the table: water, one more beer, khash. No remedy is
-scientifically proven, but each gets its test, khash last. The odd fact first: a hangover peaks when the alcohol is
-almost gone, because the body is still cleaning up. Water: a Japanese trial gave 13 men the same sake with and
-without a litre of water and found no difference. Beer: brief relief, longer hangover. Pills: 21 trials, 386 people,
-every remedy tested once, all weak evidence. Khash: nobody seems to have tested it, so the verdict is "unknown", and we
-picture the trial with a placebo khash. What helps is time, and one glass less the evening before.
+1 January, the head is splitting. Nothing on the table is a proven cure, but there is a trick, and it works at the table
+the evening before, best when nobody catches you: a glass of water or Jermuk after every glass. Some will call it
+«ժուլիկություն». Then the honest test: 13 Japanese men drank the same sake with and without a litre of water, and the
+hangover was the same. So water is no antidote; the trick works only because while you drink water you do not drink
+vodka. And do not start hungry. Then beer (a hangover
+peaks when the alcohol is almost gone, so a morning beer only delays it), pills (21 weak trials), khash (nobody tested
+it), and what to do if it is already too late: water or Jermuk, something light, sleep, no driving. The only reliable
+cure was last night: one glass less.
+
+## What the research on short videos changed here
+
+From `_knowledge/short_videos/short_video_design_evidence_2026-12-29.md`; none of it is proven for this channel.
+- **Hook:** it names a trick and holds back what it is, and shows a bit of it (the hidden glass), instead of only asking what helps.
+- **Payoff earlier:** the useful part came at 94 s; now the trick comes at about 15 s, before the 19-28 s at which our viewers leave on average. The rest says why it works and answers the questions of the hook.
+- **A turn:** right after the trick, water fails its test, and only then comes the real reason.
+- **The picture:** something that belongs to the explanation moves in every shot; the three shots in one room at 45-61 s are gone.
 
 ## The script (Armenian)
 
 <!-- script:start -->
 
-8 beats, 1,643 characters (1,681 with numbers spelled out): ~115 s of speech, ~1:57 with pauses and the end tail, 0.8 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+9 beats, 1,535 characters (1,548 with numbers spelled out): ~106 s of speech, ~1:48 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Հունվարի 1-ի առավոտն է, ու գլուխդ պայթում է։ Ջո՞ւր խմես, մի բաժակ էլ գարեջո՞ւր, թե՞ խաշ ուտես։ Խումհարի ոչ մի դեղ գիտությունը դեռ չի ապացուցել։ Բայց երեքն էլ ստուգենք, խաշը՝ վերջում։
+**1. hook.** Հունվարի 1-ի առավոտն է, ու գլուխդ պայթում է։ Ջուր կամ Ջերմո՞ւկ խմես, մի բաժակ էլ գարեջո՞ւր, թե՞ խաշ ուտես։ Խումհարի ապացուցված դեղ չկա։ Բայց մի հնարք կա, որ պիտի անես դեռ սեղանի մոտ, ու ցանկալի է՝ քեզ չբռնեն։
 
-**2. zero.** Սկսենք տարօրինակից։ Խումհարն ամենաուժեղն է ոչ թե այն ժամանակ, երբ հարբած ես, այլ երբ արյանդ մեջ ալկոհոլ համարյա չի մնացել։ Խնջույքն ավարտվել է, բայց մարմինդ դեռ հետևանքներն է մաքրում՝ բորբոքում, կիսատ քուն, գրգռված ստամոքս։
+**2. trick.** Հնարքը սա է. ամեն բաժակից հետո մի բաժակ ջուր կամ Ջերմուկ խմիր։ Եթե բռնեն, ոմանք կասեն՝ ժուլիկություն է։ Թող ասեն։
 
-**3. water.** Առաջինը ջուրն է։ Ասում են՝ գլուխդ ցավում է, որովհետև մարմինդ ջրազրկվել է։ Ճապոնիայում դա ստուգեցին։ 13 տղամարդ երկու երեկո նույնքան սակե խմեցին՝ մի երեկո առանց ջրի, մյուսը՝ մոտ մեկ լիտր ջրի հետ։ Գլխացավի ու սրտխառնոցի տարբերություն չգտան։ Փորձը փոքր էր, բայց հարցումներն էլ են նույնը հուշում. ջուրը ծարավդ կհագեցնի, իսկ խումհարը կմնա։
+**3. water.** Բայց ջուրը հակաթույն չէ։ Ճապոնիայում 13 տղամարդ երկու երեկո նույնքան սակե խմեցին՝ մի երեկո առանց ջրի, մյուսը՝ մոտ մեկ լիտր ջրի հետ։ Խումհարի տարբերություն չգտան։ Փորձը փոքր էր, բայց հուշում է. եթե նույնքան խմես, ջուրը քեզ չի փրկի։ Գաղտնիքն ուրիշ է. քանի դեռ Ջերմուկ ես խմում, օղի չես խմում։
 
-**4. beer.** Երկրորդը գարեջուրն է։ Առավոտյան մի բաժակից կարող է մի քիչ թեթևանաս, բայց ոչ երկար։ Նոր ալկոհոլը կարող է խումհարը միայն ձգել։
+**4. food.** Մեկ էլ՝ սոված մի՛ սկսիր. կուշտ փորին նույն բաժակից արյանդ մեջ ավելի քիչ ալկոհոլ է հասնում։
 
-**5. pills.** Իսկ դեղե՞րը, հրաշք փոշինե՞րը։ Գիտնականները հավաքեցին 21 փորձ՝ ընդամենը 386 մասնակցով։ Ոչ մի միջոց երկու անգամ չէր ստուգվել, և բոլոր ապացույցների որակը գնահատեցին շատ ցածր։ Ու մի զգուշացում. պարացետամոլն ալկոհոլի հետ կարող է վնասել լյարդը։
+**5. beer.** Հիմա՝ գարեջուրը։ Տարօրինակ է, բայց խումհարն ամենաուժեղն է ոչ թե երբ հարբած ես, այլ երբ արյանդ մեջ ալկոհոլ համարյա չի մնացել։ Առավոտյան մի բաժակից կարող է մի քիչ թեթևանաս, բայց ոչ երկար. նոր ալկոհոլը կարող է խումհարը միայն ձգել։
 
-**6. khash.** Եվ վերջապես՝ խաշը։ Փնտրեցինք, բայց ոչ մի գիտական փորձ չգտանք։ Այսինքն՝ ապացուցված չէ ո՛չ որ օգնում է, ո՛չ էլ որ չի օգնում։ Պատկերացրու այդ փորձը. մարդկանց կեսին տալիս են խաշ, մյուս կեսին՝ կեղծ խաշ։ Կամավորներ կա՞ն։
+**6. pills.** Իսկ դեղե՞րը, հրաշք փոշինե՞րը։ Գիտնականները հավաքեցին 21 փորձ և բոլոր ապացույցների որակը գնահատեցին շատ ցածր։ Պարացետամոլից էլ զգույշ եղիր. ալկոհոլի հետ այն կարող է վնասել լյարդդ։
 
-**7. time.** Ուրեմն ի՞նչն է օգնում։ Ժամանակը։ Խումհարը կարող է մեկ օր տևել, երբեմն՝ ավելի, բայց անցնում է։ Խմիչքների հերթականությունն էլ չի փրկում։ 90 մասնակցով փորձում կապ չուներ՝ սկզբում գարեջո՞ւր էին խմել, թե՞ գինի։ Կարևորը քանակն է։ *[pause 0.8 s]*
+**7. khash.** Իսկ խա՞շը։ Փնտրեցինք, բայց ոչ մի գիտական փորձ չգտանք։ Այսինքն՝ ապացուցված չէ ո՛չ որ օգնում է, ո՛չ էլ որ չի օգնում։ Կամավորներ կա՞ն։
 
-**8. closing.** Խաշը կեր, որովհետև համեղ է, ոչ թե որովհետև դեղ է։ Իսկ միակ հուսալի դեղը երեկ երեկոյան էր՝ մի բաժակ պակաս։
+**8. morning.** Իսկ եթե արդեն ո՞ւշ է։ Ծարավդ հագեցրու ջրով կամ Ջերմուկով, մի թեթև բան կեր ու քնիր։ Ղեկին մի՛ նստիր, ուշադրությունդ դեռ տեղը չէ։ Մնացածը ժամանակի գործն է. խումհարը սովորաբար մեկ օրում անցնում է։
+
+**9. closing.** Խաշը կեր, որովհետև համեղ է, ոչ թե որովհետև դեղ է։ Իսկ միակ հուսալի դեղը երեկ երեկոյան էր՝ մի բաժակ պակաս։
 
 <!-- script:end -->
 
 ## Questions for Aik
 
-- **H1:** «խումհար» for hangover (the dictionary word, also Matevosyan's title), or the everyday «պախմել»?
-- **H2:** «կեղծ խաշ» for a placebo khash: funny enough, or say «պլացեբո խաշ»?
+- **H1:** «խումհար» or «պախմել»? **Done 31 Dec** (Hayk): the voice says «խումհար», the captions show «պախմել» with it.
+- **H2:** the placebo khash. **Done 31 Dec** (Hayk: "remove part of fake xash"): the made-up trial is gone, only «Կամավորներ կա՞ն» stays.
 - **H3:** the closing line «միակ հուսալի դեղը երեկ երեկոյան էր՝ մի բաժակ պակաս»: keep?
 - **H5 (23 Dec):** the voice says «ջուրը ծարավդ կհագեցնի» and the screen «ծարավը՝ անցավ» while the source card names Mackus et al., 2024, whose review found the water drunk during a hangover
   unrelated to changes in thirst (FACTS, "Wording to watch"). Suggested: keep the voice as an everyday statement, take the label off the screen. Or a new line: «ջուր խմիր ծարավի համար, խումհարը կմնա». **Done 23 Dec, 21:20** (Aik: "don't ask questions"): the voice stays, the label is
