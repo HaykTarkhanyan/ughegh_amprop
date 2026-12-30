@@ -30,6 +30,7 @@ import { Arcs, Dash, Train } from "../three/parts/sound";
 import { Belt, Bowl, Chair, Clock, CoatFront, CoatSkirt, Fan, Gauge, Glasses, HairDryer, Meter, SprayBottle, Spoon, Stairs, Stetho, Table, Tick, Tiles, seated } from "../three/parts/things";
 import { Cuff, Hand, aimHand } from "../three/parts/toyhand";
 import { Ararat, Car, Dog, Flakes, Hat, Scarf, Sky, Street } from "../three/parts/winter";
+import { cells, rock } from "../three/parts/cells";
 import "../theme";
 
 type Item = { name: string; from: string; shot: Omit<Shot, "at">; draw: (t: number) => React.ReactNode; over?: (view: ReturnType<typeof shotAt>, t: number) => React.ReactNode; studio?: Partial<StudioProps> };
@@ -76,6 +77,7 @@ const ITEMS: Item[] = [
   { name: "Person", from: "parts/person", shot: { c: [0.05, 1.0, 0], h: 1.9, yaw: 0.1 }, draw: () => <Person yaw={0.25} look={HERO} pose={{ arms: [{ to: [-0.2, 1.08, 0.3], pole: [-1, -0.6, 0] }, { to: [0.4, 1.45, 0.2], pole: [1, -0.6, 0] }], face: { smile: 0.9 } }} hands={[{ i: 0, dir: [0.5, 0.1, 1], up: [0, 1, 0], pose: "flat" }, { i: 1, dir: [0.25, 1, 0.1], up: [0, 0, 1], pose: "open" }]} /> },
   { name: "Globe, Sun3, onGlobe", from: "parts/globe", shot: { c: [0.05, 0, 0], h: 2.9, yaw: 0, pitch: 0.1 }, draw: (t) => <><Globe at={[0.35, 0, 0]} r={0.85} lean={TILT} spin={3.4} rod /><Sun3 at={[-1.05, 0.75, -0.3]} r={0.2} t={t} /></>, studio: { floor: false, bg: "#DCEBF6", keyDir: [-5, 3.4, 5] } },
   { name: "Page, Words, canvasMat", from: "parts/paint", shot: { c: [0, 0.75, 0], h: 1.8, yaw: 0.1 }, draw: () => <><Page n="6" month="հունվար" band="#1E9C8C" rings at={[-0.4, 0.85, 0]} rot={[0, 0.2, 0]} s={0.7} /><Page n="19" month="հունվար" foot="ուրբաթ" band="#E0443E" rings at={[0.42, 0.85, 0]} rot={[0, -0.2, 0]} s={0.7} /><Words at={[0, 0.2, 0.3]} h={0.24}>օրացույց</Words></>, studio: { bg: "#DCE9F2" } },
+  { name: "cells, rock", from: "parts/cells", shot: { c: [0, 0.4, 0], h: 2.6, yaw: 0.4, pitch: 0.5 }, draw: () => <mesh geometry={rock("cat", cells("cat", 24, 2.2, 1.6, 6), 0.9)} castShadow><meshStandardMaterial vertexColors /></mesh> },
 ];
 export const LAST = ITEMS.length - 1;
 

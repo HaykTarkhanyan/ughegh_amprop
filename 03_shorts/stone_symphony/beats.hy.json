@@ -1,0 +1,75 @@
+[
+ {
+  "key": "hook",
+  "text": "Գառնիի «Քարերի սիմֆոնիան» ասես քանոնով են տաշել։ Բայց այն ոչ ոք չի տաշել։ Սա ճաքած քար է։",
+  "screen": "Ո՞վ է տաշել|այս քարերը",
+  "screen_small": "լուսանկարներ՝ Dav Sargsyan, ogannes, CC BY-SA",
+  "visual": "Real photo of the wall in the Garni gorge, a slow push; a ruler lies along a column. On «ճաքած» the second real photo, the cracks between the columns light up."
+ },
+ {
+  "key": "flow",
+  "text": "Մոտ 128 հազար տարի առաջ այստեղով լավա է հոսել։ Շերտը միջինը 60 մետր էր՝ 20 հարկանի շենքի չափ։ Որոշ կայքեր գրում են՝ միլիոնավոր տարի։ Բայց տարիքը չափել են. շատ ավելի երիտասարդ է։",
+  "screen_small": "Navasardyan et al., Geoheritage, 2025",
+  "visual": "Lava fills the valley beside a 20-storey house; «միլիոնավոր» is crossed out, 127 700 ± 2 600 stays."
+ },
+ {
+  "key": "shrink",
+  "text": "Լավան սառեց, պնդացավ, բայց քարը դեռ շիկացած էր։ Իսկ քարը սառչելիս կծկվում է։ Հսկա շերտն ազատ փոքրանալ չի կարող, դրա համար էլ ճաքում է։",
+  "visual": "A block of glowing rock goes grey, pulls together and opens in cracks."
+ },
+ {
+  "key": "six",
+  "text": "Ճաքերը մի կետում հաճախ երեքով են հանդիպում։ Լարումն ամենաշատը թուլանում է, երբ երեքի միջև անկյունները հավասար են։ Այդպիսի անկյունները միացրու, ու կստացվի վեցանկյուն։",
+  "screen_small": "US National Park Service",
+  "visual": "Three cracks meet, their angles even out to 120 degrees, more corners join: a honeycomb."
+ },
+ {
+  "key": "count",
+  "text": "Բայց բոլորը վեցանկյուն չեն։ Հաշվի՛ր այս մեկի կողմերը։",
+  "screen_small": "լուսանկար՝ ogannes, CC BY-SA 2.0",
+  "pause_after": 2.5,
+  "visual": "The real photo: one column's end is outlined; the viewer counts."
+ },
+ {
+  "key": "answer",
+  "text": "7 կողմ ունի։ Այս լուսանկարում 20 սյուն հաշվեցինք։ 13-ը 6 կողմ ունի, 4-ը՝ 5, 3-ը՝ 7։",
+  "screen_small": "մեր հաշվարկը, լուսանկար՝ ogannes, CC BY-SA 2.0",
+  "visual": "The seven sides get their numbers; then 20 ends are coloured by their number of sides."
+ },
+ {
+  "key": "steps",
+  "text": "Իսկ ինչպե՞ս են ճաքերից այսքան երկար սյուներ ստացվում։ Ճաքը քայլ առ քայլ գնում է քարի խորքը՝ սառչելուն հետևելով։ Սկզբում ցանցը խառն է, բայց ամեն քայլին մի քիչ կանոնավորվում է։ Ուրիշ լավաներում տեսել են, որ դա մեծ մասամբ առաջին 1-2 մետրում է լինում։",
+  "screen_small": "Goehring, Morris, J. Geophys. Res., 2008",
+  "visual": "A cut block: the crack net goes down one step at a time, messy on top, regular below; the heat retreats in front of it."
+ },
+ {
+  "key": "lines",
+  "text": "Հիմա նայիր սյուների կողքին։ Տեսնո՞ւմ ես այս լայնակի գծերը։ Դրանք, հավանաբար, ճաքի քայլերն են. մի քիչ առաջ է գնացել ու կանգնել։",
+  "screen_small": "լուսանկար՝ ogannes, CC BY-SA 2.0",
+  "pause_after": 0.6,
+  "visual": "The real photo again, the sides of the columns: the bands across them."
+ },
+ {
+  "key": "starch",
+  "text": "Նման բան կարող ես տանն անել։ Եգիպտացորենի օսլան խառնիր նույն քաշով ջրի հետ ու բաժակի մեջ թող վառ լույսի տակ չորանա՝ մինչև մեկ շաբաթ։ Հետո չորացած օսլան զգույշ կոտրիր. ներսում բարակ սյունիկներ պիտի երևան։ Օսլան չորանալուց է կծկվում, քարը՝ սառչելուց։",
+  "screen_small": "Goehring et al., PNAS, 2009; University of Toronto",
+  "visual": "Starch and water on a scale, a glass that dries under a lamp («մինչև 1 շաբաթ»), the broken lump with thin columns."
+ },
+ {
+  "key": "river",
+  "text": "Իսկ ինչո՞ւ ենք այս ամենը տեսնում։ Ազատ գետը լավան կտրել է՝ տարեկան միջինը մոտ կես միլիմետր։",
+  "screen_small": "UNESCO. 60 մ՝ 127 հազար տարում",
+  "visual": "The river cuts the layer open, column by column."
+ },
+ {
+  "key": "inside",
+  "text": "Ու հիմա ձորում կանգնած՝ լավայի ներսն ենք տեսնում։",
+  "visual": "A person stands at the bottom of the gorge, columns behind and overhead."
+ },
+ {
+  "key": "closing",
+  "text": "Հաջորդ անգամ Գառնիում վեր նայիր ու հաշվիր սյուների կողմերը։ Դրանք քանոնը չի գծել։ Ճաքերն են գծել։",
+  "screen": "Քանոնը չի գծել։|Ճաքերն են գծել",
+  "visual": "A person under the hanging columns points up and counts; then the first photo again."
+ }
+]
