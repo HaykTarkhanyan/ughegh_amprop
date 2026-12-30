@@ -389,12 +389,13 @@ const Three: Shot = ({ t, T }) => {
 const prism = () => keep("pc-prism", () => new THREE.CylinderGeometry(0.16, 0.16, 0.12, 6).rotateX(Math.PI / 2));
 const LOST = keep("pc-lost", () => { const f = (seed: string, n: number) => Array.from({ length: 100 }, (_, i) => i).sort((a, b) => rnd(`${seed}${a}`) - rnd(`${seed}${b}`)).slice(0, n); return [f("la", 12), f("lb", 8)]; });
 const TestS: Shot = ({ t, T }) => {
+  const L8 = T.lost8 - 1; // the result shows a second before it is said, or the cut comes before it can be read
   const V = shotAt(t, [{ at: 0, c: [0, 2.35, 0], h: 6.6, yaw: 0.12, pitch: 0.12, fov: 26 }, { at: T.tes.start, dur: 12.6, c: [0, 2.35, 0], h: 6.0, yaw: -0.1, pitch: 0.1, fov: 26 }]), run = clamp01((t - T.tes.start - 0.2) / (T.lost12 - T.tes.start - 1.2)), cyc = run * 9;
   const tri = (x: number) => { const f = x % 1; return f < 0.6 ? f / 0.6 : 1 - (f - 0.6) / 0.4; }, n500 = Math.round(500 * run), lv = [lerp(5, 100, run >= 1 ? 1 : tri(cyc)), lerp(30, 80, run >= 1 ? 1 : tri(cyc * 1.9))];
   return (
     <>
       <Table view={V} at={[0, 2, 0]} area={5} keyDir={[-4, 9, 8]} fog={[8, 40]}>
-        {[0, 1].map((p) => { const x = p ? 1.55 : -1.55, dead = LOST[p], t1 = p ? T.lost8 : T.lost12, on = ramp(t, (p ? T.a30 : T.a5) - 0.1, 0.3);
+        {[0, 1].map((p) => { const x = p ? 1.55 : -1.55, dead = LOST[p], t1 = p ? L8 : T.lost12, on = ramp(t, (p ? T.a30 : T.a5) - 0.1, 0.3);
           return (
             <group key={p} position={[x, 0, 0]}>
               <RBox at={[0, 2.35, -0.12]} size={[2.75, 4.7, 0.3]} r={0.14} mat={gloss(p ? RIM : "#E4586A")} /><RBox at={[0, 2.35, 0.02]} size={[2.5, 4.4, 0.08]} r={0.03} mat={clay(ASPH, { rough: 0.9 })} />
@@ -405,8 +406,8 @@ const TestS: Shot = ({ t, T }) => {
           ); })}
       </Table>
       <Tag x={540} y={250} on={Math.min(1.05, pop(t, T.tes.start + 0.4))} bg="#FFF0B8" size={60}>{n500} լրիվ լիցք</Tag>
-      <Tag x={312} y={1165} on={Math.min(1.05, pop(t, T.a5)) * (1 - ramp(t, T.lost12 - 0.25, 0.2))} bg="#FFFFFF" size={54}>5-100%</Tag><Tag x={768} y={1165} on={Math.min(1.05, pop(t, T.a30)) * (1 - ramp(t, T.lost8 - 0.25, 0.2))} bg="#FFFFFF" size={54}>30-80%</Tag>
-      <Tag x={312} y={1165} on={Math.min(1.08, pop(t, T.lost12))} bg="#F9C9CE" size={62}>-12%</Tag><Tag x={768} y={1165} on={Math.min(1.08, pop(t, T.lost8))} bg="#C9F5DB" size={62}>-8%</Tag>
+      <Tag x={312} y={1165} on={Math.min(1.05, pop(t, T.a5)) * (1 - ramp(t, T.lost12 - 0.25, 0.2))} bg="#FFFFFF" size={54}>5-100%</Tag><Tag x={768} y={1165} on={Math.min(1.05, pop(t, T.a30)) * (1 - ramp(t, L8 - 0.25, 0.2))} bg="#FFFFFF" size={54}>30-80%</Tag>
+      <Tag x={312} y={1165} on={Math.min(1.08, pop(t, T.lost12))} bg="#F9C9CE" size={62}>-12%</Tag><Tag x={768} y={1165} on={Math.min(1.08, pop(t, L8))} bg="#C9F5DB" size={62}>-8%</Tag>
     </>
   );
 };
