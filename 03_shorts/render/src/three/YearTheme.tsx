@@ -22,7 +22,7 @@ const R = (k: string, a: number, b: number) => a + (b - a) * random(`yt-${k}`);
 
 const times = (S: Timeline) => ({
   big: S.at("hook", "մեծ"), i1: S.at("hook", "Սպորտով"), i2: S.at("hook", "շաբաթը"), i3: S.at("hook", "անգլերեն"), i4: S.at("hook", "շուտ"), sure: S.at("hook", "հաստա", 0),
-  last: S.at("hook", "Անցած"), same: S.at("again", "Նույնն"), feb: S.at("again", "Փետրվարին"), dec: S.at("again", "դեկտեմբերին"), more: S.at("again", "նորից"), maybe: S.at("again", "Գուցե"), itsList: S.at("again", "ցուցակի"),
+  last: S.at("hook", "Անցած"), dec: S.beat("again").start, maybe: S.at("again", "Գուցե"), itsList: S.at("again", "ցուցակի"),
   tight: S.beat("tight"), week: S.at("tight", "ամեն"), book: S.at("tight", "մեկը"), flag: S.at("tight", "Այսպիսի"), tie: S.at("tight", "նպատակը"), taut: S.at("tight", "քաշած"), third: S.at("tight", "Երրորդ"), ill: S.at("tight", "մրսում"), late: S.at("tight", "չես"), over: S.at("tight", "վերջ"), snap: S.at("tight", "կտրվեց"),
   theme: S.beat("theme"), other: S.at("theme", "ուրիշ"), instead: S.at("theme", "փոխարեն"), name: S.at("theme", "անուն"), l1: S.at("theme", "Կարդալու"), l2: S.at("theme", "տարի"), goal: S.at("theme", "նպատակ"), not: S.at("theme", "չէ"), isT: S.at("theme", "թեմա"), says: S.at("theme", "Նպատակը"), many: S.at("theme", "քանի"), hints: S.at("theme", "Թեման", 0), side: S.at("theme", "կողմ"),
   fork: S.beat("fork"), phone: S.at("fork", "հեռախոսն"), book2: S.at("fork", "գիրքը", 0), need: S.at("fork", "թեման"), small: S.at("fork", "կարդալու"), open: S.at("fork", "գիրքը", 1),
@@ -32,7 +32,7 @@ const times = (S: Timeline) => ({
   health: S.beat("health"), hName: S.at("health", "Առողջության"), weight: S.at("health", "Սկսեցիր"), real: S.at("health", "հասկացար"), bed: S.at("health", "քուն"), moves: S.at("health", "Նպատակդ"), stays: S.at("health", "մնաց"),
   you: S.beat("you"), wrote: S.at("you", "Ցուցակը"), decMan: S.at("you", "դեկտեմբերի"), notHim: S.at("you", "նա"), owe: S.at("you", "Նրան"), owes: S.at("you", "ոչինչ"),
   choose: S.beat("choose"), one: S.at("choose", "մի", 0), sleep: S.at("choose", "քուն"), friends: S.at("choose", "ընկերներ"), curious: S.at("choose", "հետաքրքրասիրություն"), wide: S.at("choose", "լայն"), goalIn: S.at("choose", "նպատակդ"), whole: S.at("choose", "Ամբողջ"), tooMuch: S.at("choose", "շա"), start: S.at("choose", "Սկզբի"), winter: S.at("choose", "ձմեռը"),
-  take: S.beat("takeaway"), cut: S.at("takeaway", "կտրվում"), loose: S.at("takeaway", "Ազատ"), all: S.at("takeaway", "ամբողջ"), yours: S.at("takeaway", "Իսկ"), end: S.beat("takeaway").words.slice(-1)[0].end,
+  take: S.beat("takeaway"), cut: S.at("takeaway", "կտրվում"), loose: S.at("takeaway", "Ազատ"), all: S.at("takeaway", "ամբողջ"), yours: S.at("takeaway", "Իսկ"), write: S.at("takeaway", "Գրիր"), end: S.beat("takeaway").words.slice(-1)[0].end,
 });
 type T = ReturnType<typeof times>;
 
@@ -174,7 +174,7 @@ const Fir: React.FC<{ t: number; f: number }> = ({ t, f }) => <g transform="tran
 const lineAt = (T: T, i: number) => [-2, 0.2, T.i1, T.i2, T.i3, T.i4, T.i4 + 0.7][i] - 0.12;
 const Hook: React.FC<Sc> = ({ t, T, f }) => {
   const len = keyed(t, [[0, 0.42], [0.05, 0.42], [0.6, 0.6], [T.big - 0.1, 0.62], [T.big + 0.4, 1.03], [T.big + 0.55, 0.985], [T.big + 0.7, 1]]), show = (i: number) => clamp01((t - lineAt(T, i)) / (i < 6 ? 0.8 : 0.4)), now = [0, 1, 2, 3, 4, 5, 6].findIndex((i) => show(i) > 0 && show(i) < 1);
-  const u = smooth((t - T.last + 0.1) / 0.55), v = smooth((t - T.dec + 0.1) / 0.6), bye = (i: number) => Math.max(0, t - T.itsList - 0.35 - i * 0.12), shake = t > T.itsList - 0.1 ? 3 * Math.sin(f * 2.4) : 0;
+  const u = smooth((t - T.last + 0.1) / 0.55), v = smooth((t - T.dec + 0.1) / 0.6), bye = (i: number) => Math.max(0, t - T.itsList + 0.15 - i * 0.08), shake = t > T.itsList - 0.1 ? 3 * Math.sin(f * 2.4) : 0;
   const at = (a: [number, number, number, number], b: [number, number, number, number], c: [number, number, number, number], i: number) => { const q = a.map((x, k) => lerp(lerp(x, b[k], u), c[k], v)); return `translate(${q[0]},${q[1] + 1500 * bye(i) ** 2}) rotate(${q[2] + shake + 60 * bye(i)}) scale(${q[3]})`; };
   return (
     <>
@@ -182,9 +182,8 @@ const Hook: React.FC<Sc> = ({ t, T, f }) => {
       {Array.from({ length: 14 }, (_, i) => { const y = (R(`h${i}`, 0, 1) + t * R(`hv${i}`, 0.08, 0.16)) % 1; return <g key={i} transform={`translate(${R(`hx${i}`, 20, 1060) + 14 * Math.sin(f * 0.2 + i)},${240 + 1000 * y}) rotate(${f * 4 + i * 30})`} opacity={0.9 * during(y, 0, 1, 0.1)}><Snow r={R(`hr${i}`, 15, 28)} /></g>; })}
       <Fir t={t} f={f} />
       {v > 0.01 ? <><g transform={at([200, 700, 0, 0.5], [200, 700, 0, 0.5], [212, 560, -13, 0.56], 0)}><Sheet year="2024" old={2} /></g><g transform={at([330, 700, 0, 0.6], [330, 700, 0, 0.6], [400, 610, -5, 0.58], 1)}><Sheet year="2025" old={2} /></g></> : null}
-      {u > 0.01 ? <g transform={at([500, 720, 0, 0.9], [350, 690, -5, 0.86], [596, 680, 3, 0.6], 2)}><Sheet year="2026" old={1 + smooth((t - T.feb) / 0.6)} /></g> : null}
+      {u > 0.01 ? <g transform={at([500, 720, 0, 0.9], [350, 690, -5, 0.86], [596, 680, 3, 0.6], 2)}><Sheet year="2026" old={1 + v} /></g> : null}
       <g transform={at([468, 756, -1.6, 0.98], [800, 640, 8, 0.56], [806, 760, 11, 0.62], 3)}><Sheet year="2027" len={len} show={show} needle={now} /></g>
-      <On x={330} y={840 + 4 * wob(f, 1)} k={pop(t, T.feb - 0.05) * (1 - v)} rot={-6}><Label text="փետրվար" w={400} h={116} size={60} c={SKY} ink={INK} /></On>
     </>
   );
 };
@@ -428,6 +427,7 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
         <Strip text="Ոչինչ չկտրվեց" on={pop(t, T.nothing - 0.05) * (1 - ramp(real, T.it - 0.55, 0.2))} size={88} />
         <Strip text={CLOSE} on={again ? 0 : pop(t, T.take.start + 0.05) * (1 - smooth((t - T.yours + 0.1) / 0.25))} y={236} size={70} />
         {again ? null : <On x={540} y={316} k={pop(t, T.yours + 0.1)} rot={-3 + wob(f, 1, 0.5)}><Label text="" w={880} h={200} size={90} /><Stitch d="M-370 40H90" c={RED} w={7} dash="20 16" /><Txt x={250} y={4} size={92} c={RED}>տարի</Txt><g transform={`translate(${-330 + 200 * (0.5 + 0.5 * Math.sin((t - T.yours) * 2.4))},${22 + (f % 2) * 10}) rotate(-24)`}><Needle /></g></On>}
+        {again ? null : <On x={345} y={905} k={pop(t, T.write - 0.05)} rot={-3 + wob(f, 1, 0.5)}><Felt d="M-190,92L-96,92L-214,196Z" c={LINEN} small /><Felt d={box(630, 226, 44)} c={LINEN} small /><Stitch d={box(606, 202, 36)} c="#C9A878" w={4} dash="12 9" /><Txt y={-48} size={72} c={RED}>Գրիր</Txt><Txt y={42} size={40}>մեկնաբանություններում</Txt></On>}
       </svg>
       <div style={{ position: "absolute", inset: 0, background: "#FFF7EE", opacity: clamp01(dip) }} />
     </div>
@@ -435,8 +435,8 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
 };
 const cues = (S: Timeline): Cue[] => {
   const T = times(S);
-  return [{ t: 0.1, name: "swish" }, { t: T.big, name: "whoosh" }, { t: T.i1 - 0.1, name: "pop" }, { t: T.i2 - 0.1, name: "pop" }, { t: T.i3 - 0.1, name: "pop" }, { t: T.i4 - 0.1, name: "pop" }, { t: T.sure, name: "thud" }, { t: T.last, name: "swish" }, { t: T.dec, name: "swish" }, { t: T.itsList + 0.35, name: "whoosh" }, { t: T.flag - 0.3, name: "thud" }, { t: T.snap + 0.1, name: "pluck" }, { t: T.instead, name: "swish" }, { t: T.name - 0.1, name: "pop" }, { t: T.not, name: "swish" },
+  return [{ t: 0.1, name: "swish" }, { t: T.big, name: "whoosh" }, { t: T.i1 - 0.1, name: "pop" }, { t: T.i2 - 0.1, name: "pop" }, { t: T.i3 - 0.1, name: "pop" }, { t: T.i4 - 0.1, name: "pop" }, { t: T.sure, name: "thud" }, { t: T.last, name: "swish" }, { t: T.dec, name: "swish" }, { t: T.itsList - 0.1, name: "whoosh" }, { t: T.flag - 0.3, name: "thud" }, { t: T.snap + 0.1, name: "pluck" }, { t: T.instead, name: "swish" }, { t: T.name - 0.1, name: "pop" }, { t: T.not, name: "swish" },
     { t: T.phone - 0.1, name: "pop" }, { t: T.book2 - 0.1, name: "pop" }, { t: T.small - 0.05, name: "pluck1" }, { t: T.uncut, name: "click" }, { t: T.loop, name: "whoosh" }, { t: T.months, name: "pluck2" }, { t: T.fogs - 0.6, name: "whoosh" }, { t: T.map - 0.3, name: "pop" }, { t: T.job - 0.1, name: "pop" }, { t: T.audio - 0.1, name: "chime" }, { t: T.failed, name: "click" }, { t: T.fine, name: "ding" },
-    { t: T.hName - 0.1, name: "pop" }, { t: T.moves, name: "swish" }, { t: T.stays, name: "ding" }, { t: T.wrote - 0.1, name: "pop" }, { t: T.owe, name: "whoosh" }, { t: T.sleep - 0.05, name: "pluck1" }, { t: T.friends - 0.05, name: "pluck2" }, { t: T.curious - 0.05, name: "pluck3" }, { t: T.wide - 0.2, name: "pop" }, { t: T.winter, name: "chime" }, { t: T.cut + 0.18, name: "pluck" }, { t: T.yours, name: "pop" }, { t: T.end - 0.2, name: "ding" }];
+    { t: T.hName - 0.1, name: "pop" }, { t: T.moves, name: "swish" }, { t: T.stays, name: "ding" }, { t: T.wrote - 0.1, name: "pop" }, { t: T.owe, name: "whoosh" }, { t: T.sleep - 0.05, name: "pluck1" }, { t: T.friends - 0.05, name: "pluck2" }, { t: T.curious - 0.05, name: "pluck3" }, { t: T.wide - 0.2, name: "pop" }, { t: T.winter, name: "chime" }, { t: T.cut + 0.18, name: "pluck" }, { t: T.yours, name: "pop" }, { t: T.write - 0.05, name: "ding" }];
 };
 export const YEAR_THEME: StudioDef = { id: "YearTheme", short: "year_theme", raw: RAW, Scene, cues, capTop: 1380, ownTitle: ["hook", "again", "tight", "theme", "fork", "miss", "fog", "change", "health", "you", "choose", "takeaway"] };

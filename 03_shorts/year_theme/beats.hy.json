@@ -7,8 +7,8 @@
   },
   {
     "key": "again",
-    "text": "Հիշո՞ւմ ես այդ ցուցակը։ Նույնն էր, չէ՞։ Փետրվարին արդեն մոռացել էիր, իսկ դեկտեմբերին նորից նույնն ես գրում։ Գուցե խնդիրը ոչ թե քո մեջ է, այլ ցուցակի։",
-    "visual": "Last year's list slides out from under the new one, with the same lines and empty boxes; then the ones from 2025 and 2024, like a fan of cards. The hero looks from one to the next."
+    "text": "Գուցե խնդիրը ոչ թե քո մեջ է, այլ ցուցակի։",
+    "visual": "The lists of 2025 and 2024 slide out behind last year's, like a fan of cards, all with the same lines; on the last word they all fall off the cloth."
   },
   {
     "key": "tight",
@@ -62,8 +62,8 @@
   },
   {
     "key": "takeaway",
-    "text": "Ձիգ թելը կտրվում է։ Ազատ թելը քեզ հետ գալիս է ամբողջ տարին։ Իսկ դու ի՞նչ անուն կտաս քո տարվան։",
+    "text": "Ձիգ թելը կտրվում է։ Ազատ թելը քեզ հետ գալիս է ամբողջ տարին։ Իսկ դու ի՞նչ անուն կտաս քո տարվան։ Գրիր մեկնաբանություններում։",
     "screen": "Ձիգ թելը կտրվում է,|ազատը քեզ հետ գալիս է ամբողջ տարին",
-    "visual": "The grey thread tears, the red one goes loosely through all twelve buttons. On the question an empty label waits for a name. Then back to the first frame."
+    "visual": "The grey thread tears, the red one goes loosely through all twelve buttons. On the question an empty label waits for a name; a felt speech bubble asks for it in the comments. Then back to the first frame."
   }
 ]

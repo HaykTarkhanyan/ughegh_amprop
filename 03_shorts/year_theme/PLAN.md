@@ -11,11 +11,11 @@ like you may change and your goal may change. For example, you may switch to aud
 
 <!-- script:start -->
 
-12 beats, 1,821 characters (1,821 with numbers spelled out): ~126 s of speech, ~2:08 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+12 beats, 1,741 characters (1,741 with numbers spelled out): ~120 s of speech, ~2:03 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Նոր տարին գալիս է, ու ժամանակն է պլանների մեծ ցուցակ գրելու։ Սպորտով զբաղվել, շաբաթը մի գիրք կարդալ, անգլերեն սովորել, շուտ քնել։ Այս տարի՝ հաստա՛տ։ Անցած տարի էլ էր հաստատ։
 
-**2. again.** Հիշո՞ւմ ես այդ ցուցակը։ Նույնն էր, չէ՞։ Փետրվարին արդեն մոռացել էիր, իսկ դեկտեմբերին նորից նույնն ես գրում։ Գուցե խնդիրը ոչ թե քո մեջ է, այլ ցուցակի։
+**2. again.** Գուցե խնդիրը ոչ թե քո մեջ է, այլ ցուցակի։
 
 **3. tight.** Վերցնենք գիրքը՝ ամեն շաբաթ մեկը։ Այսպիսի նպատակը ձիգ քաշած թելի նման է։ Երրորդ շաբաթը մրսում ես, չես հասցնում, ու վերջ՝ թելը կտրվեց։
 
@@ -35,7 +35,7 @@ like you may change and your goal may change. For example, you may switch to aud
 
 **11. choose.** Ուրեմն ընտրիր մի բառ, որը հենց քեզ է դուր գալիս՝ քուն, ընկերներ, հետաքրքրասիրություն։ Թող լայն լինի, որ դու էլ, նպատակդ էլ մեջը տեղավորվեք։ Ամբողջ տարին շա՞տ է։ Սկզբի համար միայն ձմեռը վերցրու։
 
-**12. takeaway.** Ձիգ թելը կտրվում է։ Ազատ թելը քեզ հետ գալիս է ամբողջ տարին։ Իսկ դու ի՞նչ անուն կտաս քո տարվան։
+**12. takeaway.** Ձիգ թելը կտրվում է։ Ազատ թելը քեզ հետ գալիս է ամբողջ տարին։ Իսկ դու ի՞նչ անուն կտաս քո տարվան։ Գրիր մեկնաբանություններում։
 
 <!-- script:end -->
 
@@ -85,6 +85,12 @@ Still weak: from 1:08 to 1:47 four parts make close points (fog, audiobooks, hea
 - **YT4:** the title «Թել, որը չի կտրվում», or one that names the topic, for example «Որոշման փոխարեն՝ թեմա»? **Aik, 28 Dec: «Տարվան անուն տուր».**
 - **Version 2 needs a new voice:** the audio of version 1 does not match any more. The usual voice, made on Aik's laptop.
 
+## Aik on draft 2 (31 December)
+
+"i think the yearly theme one is good; maybe in the end we just say more clearly to anser in the comments. maybe we also cut some parts about remember the list in feburaty you already forgot .... so that we can to the interesting parts a but sooner and dont luse viewers"
+
+Done: the part `again` is only its last sentence (3 s instead of 10), the older lists fan out and fall; the film ends with «Գրիր մեկնաբանություններում» and a felt speech bubble. The theme comes at 0:29 instead of 0:36.
+
 ## State
 
-2026-12-30: version 2 has the usual voice and its real timeline; draft with sound (2:22), rendered on the Google Cloud box: `render/out/drafts/year_theme/YearTheme_v2_draft.mp4`, page `year_theme_v2.html`. Waits for Aik. Not done: a native read, the full-size film, the cover, the texts for posting.
+2026-12-31: version 3, usual voice, full-size film from the Google Cloud box: `render/out/final/YearTheme_final.mp4`; cover `covers/year_theme.jpg`; texts in `publish.json` (the caption was shown to Aik). Open: Aik's look at the final and the cover, the day and hour of posting.
