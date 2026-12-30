@@ -10,11 +10,12 @@ done = [
   "hand_warmer_en, the first film through it: script, usual voice in English (2 cents; 912 characters a minute), word times (median 98 ms off the estimate, 97% of the pauses in place), draft on the Google Cloud box.",
 ]
 pending = [
+  "The draft of hand_warmer_en renders on the box nbox-12310218 since 02:23 (expected about 02:55; a watcher of this session fetches it). If the session is gone: in 03_shorts/render `python -u cloud/finals.py --fetch hand_warmer_en:HandWarmer3DEn:HandWarmer3DEn_v1_draft`, look at the sheet, open it with review_draft.py, then `python cloud/nbox.py down`.",
   "Aik: watch hand_warmer_en; is the voice good enough in English, who checks the English, a name for the channel.",
   "year_theme: post it together with Aik in the morning (see the log of 30 December, 23:36).",
   "Later: the channel itself (Aik makes it, then `publish.py auth youtube --lang en` and its id in channels.json), a logo for the shirt, English covers.",
 ]
 next = ["Aik's word on the English test film."]
 files = ["03_shorts/tools/lang.py", "03_shorts/tools/new_english.py", "03_shorts/render/src/lang.tsx", "03_shorts/channels.json"]
-commits = ["7c7c407", "1148df1", "bb61f15"]
+commits = ["7c7c407", "1148df1", "bb61f15", "60f8831"]
 notes = "num2words==0.5.14 is new (requirements.txt). The laptop was very busy, so frames were slow to draw."
