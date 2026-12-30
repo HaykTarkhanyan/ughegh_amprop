@@ -1,4 +1,4 @@
-"""Fill the script section of a short's PLAN.md from its beats.hy.json, so the plan never drifts from the script.
+"""Fill the script section of a short's PLAN.md from its script (beats.<language>.json), so the plan never drifts from the script.
 
 PLAN.md must contain the two marker lines `<!-- script:start -->` and `<!-- script:end -->`; everything between
 them is replaced by the beats (numbered, key in bold, then the Armenian text) and a length line (characters and
@@ -18,14 +18,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from hy_numbers import spoken  # noqa: E402
+import lang  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 from runlog import setup as setup_logging  # noqa: E402
 log = logging.getLogger("plan_script")
 
 START, END = "<!-- script:start -->", "<!-- script:end -->"
-CHARS_PER_MIN = 870
 GAP_S, TAIL_S = 0.12, 1.2      # build_timeline.py gap between beats, Composition tail
 CEILING_S = 165                 # 2:45 of speech keeps a Short under 3:00 (YouTube limit)
 
@@ -37,14 +36,15 @@ def main():
     ap.add_argument("--ceiling", type=float, default=CEILING_S,
                     help="seconds of speech + pauses before the plan flags a cut; 0 = no limit (long videos)")
     args = ap.parse_args()
-    beats = json.loads((args.short / "beats.hy.json").read_text(encoding="utf-8"))
+    tongue = lang.language(args.short)
+    beats = json.loads(lang.beats_path(args.short).read_text(encoding="utf-8"))
     plan_path = args.short / "PLAN.md"
     plan = plan_path.read_text(encoding="utf-8")
     if plan.count(START) != 1 or plan.count(END) != 1:
         raise SystemExit(f"{plan_path}: needs exactly one {START} and one {END} line")
     chars = sum(len(b["text"]) for b in beats)
-    spoken_chars = sum(len(spoken(b["text"])) for b in beats)
-    est = (chars + spoken_chars) / 2 / CHARS_PER_MIN * 60  # midpoint: digits as written vs spelled out
+    spoken_chars = sum(len(tongue.spoken(b["text"])) for b in beats)
+    est = (chars + spoken_chars) / 2 / tongue.chars_per_min * 60  # midpoint: digits as written vs spelled out
     silent = sum(b.get("pause_after", 0) for b in beats)  # marked pauses for the picture (F122)
     total = est + GAP_S * (len(beats) - 1) + silent + TAIL_S
     over = args.ceiling and est + silent > args.ceiling

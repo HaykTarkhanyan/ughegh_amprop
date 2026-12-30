@@ -22,6 +22,7 @@ from pathlib import Path
 
 SHORTS = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(SHORTS / "tools"), str(SHORTS / "manim")]
+import lang  # noqa: E402
 from validate_episode import script_shas  # noqa: E402
 
 PLATFORMS = ("youtube", "facebook", "tiktok")  # not instagram: its links are not recorded since 28 December 2026
@@ -60,7 +61,7 @@ def state(name: str, approved: str | None, three: str, now: datetime) -> dict:
     row = {"short": name, "turn": None, "todo": "", "days": None, "file": None}
     if posts:
         times = [t for t in map(when, posts.values()) if t]
-        missing = [p for p in PLATFORMS if p not in posts]
+        missing = [p for p in (PLATFORMS if lang.lang_of(d) == "hy" else ("youtube",)) if p not in posts]  # the English channel is on YouTube only (DECISIONS #100)
         future = [t for t in times if t > now]
         row["turn"] = "scheduled" if future else "live"
         if future:
@@ -74,7 +75,7 @@ def state(name: str, approved: str | None, three: str, now: datetime) -> dict:
         return row | {"turn": "dropped"}
     folder = OUT / "drafts" / name
     drafts = sorted(folder.glob("*.mp4"), key=lambda p: p.stat().st_mtime)
-    ok = approved in {h[:12] for h in script_shas(d / "beats.hy.json")}
+    ok = approved in {h[:12] for h in script_shas(lang.beats_path(d))}
     final, comments = final_of(name, drafts), open_comments(folder)
     age = lambda ts: (now - datetime.fromtimestamp(ts).astimezone()).days  # noqa: E731
     if comments:
@@ -83,7 +84,7 @@ def state(name: str, approved: str | None, three: str, now: datetime) -> dict:
     elif final:
         row |= {"turn": "claude" if ok else "aik", "todo": ("schedule the final" if (SHORTS / "covers" / f"{name}.jpg").exists() else "make its cover (tools/make_covers.py), then schedule") if ok else "approve the final",
                 "days": age(final.stat().st_mtime), "file": final}
-    elif drafts and ((SHORTS / "manim" / "scenes" / f"{name}.py").exists() or f"data/{name}.json" in three):
+    elif drafts and ((SHORTS / "manim" / "scenes" / f"{name}.py").exists() or f"data/{name.removesuffix('_en')}.json" in three):
         row |= {"turn": "claude" if ok else "aik", "todo": "render the final" if ok else f"watch {drafts[-1].name}",
                 "days": age(drafts[-1].stat().st_mtime), "file": drafts[-1]}
     elif drafts:
@@ -100,7 +101,7 @@ def rows(now: datetime | None = None) -> list[dict]:
     approved = {e["folder"]: e.get("approved_sha") for e in read(SHORTS / "episodes.json", [])}
     three = "".join(p.read_text(encoding="utf-8") for p in (SHORTS / "render" / "src" / "three").glob("*.tsx"))
     order = {n: i for i, n in enumerate(read(SHORTS / "plan_board.json", {"release": []})["release"])}
-    names = sorted((p.parent.name for p in SHORTS.glob("*/beats.hy.json")), key=lambda n: (order.get(n, 999), n))
+    names = sorted((p.name for p in lang.folders(root=SHORTS)), key=lambda n: (order.get(n, 999), n))
     return [state(n, approved.get(n), three, now) for n in names]
 
 

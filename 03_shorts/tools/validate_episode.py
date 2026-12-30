@@ -1,12 +1,12 @@
 """Offline checks for one episode before paid or cache-changing work and before a render (Codex review X9, X10).
 
 Stages (each includes the earlier ones that apply):
-  script    beats.hy.json: a list; keys unique, non-empty, filename-safe; text non-empty; pause_after finite and >= 0;
+  script    beats.<language>.json (tools/lang.py): a list; keys unique, non-empty, filename-safe; text non-empty; pause_after finite and >= 0;
             screen / screen_small / visual are strings when present.
   audio     audio/manifest.json: an entry per beat whose text matches the script, a readable 16-bit mono WAV with
             audible sound.
   timeline  build/timeline.json: beats in script order, finite ordered times, words and pages inside their beat, and
-            a build block whose script hash matches the current beats.hy.json.
+            a build block whose script hash matches the current script.
   render    the copies in render/ (src/data/<short>.json, public/<short>/narration.wav) are byte-identical to build/
             and were built from the current script (nothing stale gets rendered).
 
@@ -26,6 +26,7 @@ from array import array
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lang  # noqa: E402
 from runlog import setup as setup_logging  # noqa: E402
 
 log = logging.getLogger("validate_episode")
@@ -50,7 +51,14 @@ def script_shas(path: Path) -> set[str]:
 
 
 def check_script(short: Path) -> tuple[list, list[str]]:
-    return check_script_file(short / "beats.hy.json")
+    try:
+        path = lang.beats_path(short)
+    except SystemExit as e:  # no script, or two
+        return [], [str(e)]
+    beats, errs = check_script_file(path)
+    if lang.lang_of(short) != "hy":
+        errs += [f"beat {b.get('key')}: Armenian letters in {f}" for b in beats if isinstance(b, dict) for f in ("text", "screen", "screen_small") if lang.ARMENIAN.search(str(b.get(f, "")))]
+    return beats, errs
 
 
 def check_script_file(path: Path) -> tuple[list, list[str]]:
@@ -133,8 +141,8 @@ def check_timeline(short: Path, beats: list) -> list[str]:
         return [f"{path} is missing (run tools/build_timeline.py {short.name})"]
     tl = json.loads(path.read_text(encoding="utf-8"))
     build = tl.get("build") or {}
-    if build.get("script_sha") not in script_shas(short / "beats.hy.json"):
-        errs.append("timeline was built from a different beats.hy.json (rebuild it)")
+    if build.get("script_sha") not in script_shas(lang.beats_path(short)):
+        errs.append("timeline was built from a different script (rebuild it)")
     keys = [b.get("key") for b in tl.get("beats", [])]
     if keys != [b["key"] for b in beats]:
         errs.append(f"timeline beats {keys} differ from the script's")

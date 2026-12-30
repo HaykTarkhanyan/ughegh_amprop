@@ -62,6 +62,7 @@ import plotly.graph_objects as go
 
 SHORTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SHORTS / "tools"))
+import lang  # noqa: E402
 from runlog import setup  # noqa: E402
 
 log = setup("analytics_report")
@@ -82,8 +83,11 @@ METRICS = ["views", "likes", "comments", "saves", "shares"]
 
 
 def published_videos():
+    """The posts of the Armenian channel. The English one gets a report of its own when it has films (DECISIONS #100)."""
     out = {}
     for f in sorted(SHORTS.glob("*/published.json")):
+        if lang.lang_of(f.parent) != "hy":
+            continue
         d = json.loads(f.read_text(encoding="utf-8"))
         out[f.parent.name] = {p: d[p] for p in PLATFORMS if p in d}
     return out

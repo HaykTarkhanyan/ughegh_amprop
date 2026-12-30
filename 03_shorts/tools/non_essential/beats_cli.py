@@ -1,4 +1,4 @@
-"""Show or edit a short's beats.hy.json from the command line.
+"""Show or edit a short's script from the command line.
 
     show <short> [<short> ...]          every beat: [key] text || screen / screen_small / pause_after
     edit <short> <key> <old> <new>      replace text in one beat's voice text; <old> must occur exactly once
@@ -12,6 +12,7 @@ from pathlib import Path
 
 SHORTS = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SHORTS / "tools"))
+import lang  # noqa: E402
 from runlog import setup  # noqa: E402
 
 
@@ -22,14 +23,14 @@ def main() -> None:
     if sys.argv[1] == "show":
         for short in sys.argv[2:]:
             log.info(f"===== {short}")
-            for b in json.loads((SHORTS / short / "beats.hy.json").read_text(encoding="utf-8")):
+            for b in json.loads(lang.beats_path(SHORTS / short).read_text(encoding="utf-8")):
                 extra = " | ".join(f"{k}: {b[k]}" for k in ("screen", "screen_small", "pause_after") if k in b)
                 log.info(f"[{b['key']}] {b['text']}" + (f"  || {extra}" if extra else ""))
         return
     if len(sys.argv) != 6:
         raise SystemExit(__doc__)
     short, key, old, new = sys.argv[2:6]
-    path = SHORTS / short / "beats.hy.json"
+    path = lang.beats_path(SHORTS / short)
     beats = json.loads(path.read_text(encoding="utf-8"))
     beat = next((b for b in beats if b["key"] == key), None)
     if beat is None:

@@ -6,6 +6,7 @@
 #   "uroman==1.3.1.1",
 #   "soundfile==0.13.1",
 #   "pillow==13.0.0",
+#   "num2words==0.5.14",
 # ]
 # [tool.uv.sources]
 # torch = { index = "pytorch-cpu" }
@@ -20,8 +21,8 @@
 The word times build_timeline.py writes are estimates: each word gets a share of its phrase by letter count and only
 the real pauses are measured. On decoy (2026-12-06) one word in ten was more than 0.7 s off the aligner, which Hayk saw
 as captions out of sync. This step loads <short>/build/timeline.json and build/narration.wav, aligns each beat's words
-to that beat's audio with torchaudio's MMS_FA pipeline (Armenian spelled out with hy_numbers.spoken and romanized
-with uroman, lcode hye; one beat at a time, since a 2-min file in one pass needs GBs of RAM), replaces the words'
+to that beat's audio with torchaudio's MMS_FA pipeline (numbers spelled out in the language of the film, tools/lang.py, and romanized
+with uroman; one beat at a time, since a 2-min file in one pass needs GBs of RAM), replaces the words'
 start/end, regroups the caption pages with build_timeline.pages() on the measured times and writes the timeline back.
 The script, manifest and audio hashes in its "build" block do not change, so sync_short.py accepts it; the block gets
 "aligned". DECISIONS #41 (MMS chosen over the estimate and over snapping to dips; the model is CC-BY-NC, and Hayk:
@@ -47,7 +48,7 @@ from torchaudio.pipelines import MMS_FA as bundle
 TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
 import build_timeline as bt  # noqa: E402  (pages(), profiles, HOLD_S: the same page rules as the build)
-from hy_numbers import spoken  # noqa: E402
+import lang  # noqa: E402
 from runlog import setup  # noqa: E402
 
 log = setup("align_words")
@@ -61,6 +62,8 @@ def main() -> None:
     tl_path, wav_path = short / "build" / "timeline.json", short / "build" / "narration.wav"
     tl = json.loads(tl_path.read_text(encoding="utf-8"))
     bt.use_profile(tl["layout"])
+    tongue = lang.language(short)
+    bt.use_language(tongue.code)
     torch.set_num_threads(4)
     wave, sr = torchaudio.load(str(wav_path))
     wave = torchaudio.functional.resample(wave.mean(0, keepdim=True), sr, bundle.sample_rate)
@@ -74,7 +77,7 @@ def main() -> None:
 
     def norm(word: str) -> list[str]:
         """The word as the aligner's letters: digits spelled out, romanized, lower case; a number can be several."""
-        r = roman.romanize_string(spoken(word), lcode="hye").lower().replace("’", "'")
+        r = roman.romanize_string(tongue.spoken(word), lcode=tongue.uroman).lower().replace("’", "'")
         r = "".join(ch if (ch in alphabet or ch == " ") else " " for ch in r)
         return [p for p in re.sub(" +", " ", r).split(" ") if p]
 
@@ -117,7 +120,7 @@ def main() -> None:
         beat["pages"], sp = bt.pages(beat["words"], tail_hold=tail, key=beat["key"])
         short_pages += sp
     tl["warnings"]["short_pages"] = short_pages
-    tl["build"]["aligned"] = {"method": "torchaudio 2.7.1 MMS_FA (uroman hye)", "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+    tl["build"]["aligned"] = {"method": f"torchaudio 2.7.1 MMS_FA (uroman {tongue.uroman})", "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
     tl_path.write_text(json.dumps(tl, ensure_ascii=False, indent=1), encoding="utf-8")
     moved.sort()
     for s in short_pages:

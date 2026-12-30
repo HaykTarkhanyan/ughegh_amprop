@@ -28,8 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_timeline as bt  # noqa: E402
-from hy_numbers import spoken  # noqa: E402
-from plan_script import CHARS_PER_MIN  # noqa: E402
+import lang  # noqa: E402
 from runlog import setup as setup_logging  # noqa: E402
 from validate_episode import check_script, sha256  # noqa: E402
 
@@ -39,7 +38,7 @@ SHORTS = Path(__file__).resolve().parents[1]
 
 def beat_seconds(text: str) -> float:
     """plan_script.py's estimate for one beat: the midpoint of the text as written and with numbers spelled out."""
-    return (len(text) + len(spoken(text))) / 2 / CHARS_PER_MIN * 60
+    return (len(text) + len(bt.LANG.spoken(text))) / 2 / bt.LANG.chars_per_min * 60
 
 
 def plan(short: Path) -> dict:
@@ -49,7 +48,8 @@ def plan(short: Path) -> dict:
     ep_path = short / "episode.json"
     layout = json.loads(ep_path.read_text(encoding="utf-8")).get("layout", "portrait") if ep_path.exists() else "portrait"
     bt.use_profile(layout)
-    script_sha = sha256(short / "beats.hy.json")
+    bt.use_language(lang.lang_of(short))
+    script_sha = sha256(lang.beats_path(short))
     tl = {"fps": bt.FPS, "width": bt.P["width"], "height": bt.P["height"], "layout": layout, "narrator": "planned",
           "voice": None, "model": None, "audio": f"narration_planned-{script_sha[:8]}.wav", "beats": []}
     t, short_pages = 0.0, []

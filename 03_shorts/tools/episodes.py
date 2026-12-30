@@ -24,6 +24,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lang  # noqa: E402
 from runlog import setup as setup_logging  # noqa: E402
 from validate_episode import script_shas  # noqa: E402
 
@@ -103,7 +104,7 @@ def sha(path: Path) -> str:
 
 
 def episode(folder: Path, old: dict) -> dict:
-    beats = json.loads((folder / "beats.hy.json").read_text(encoding="utf-8"))
+    beats = json.loads(lang.beats_path(folder).read_text(encoding="utf-8"))
     plan = folder / "PLAN.md"
     text = plan.read_text(encoding="utf-8") if plan.exists() else ""
     title = re.sub(r"^# (Short: |Long video: )?", "", text.splitlines()[0]).split(" - script")[0] if text else folder.name
@@ -118,8 +119,8 @@ def episode(folder: Path, old: dict) -> dict:
         clips = mj.get("beats", {})
         narration = {"narrator": mj.get("narrator", "gemini-tts"),
                      "matches_script": all(clips.get(b["key"], {}).get("text") == b["text"] for b in beats)}
-    same = {h[:12] for h in script_shas(folder / "beats.hy.json")}  # the same text with LF or CRLF line ends
-    script_sha = old["script_sha"] if old.get("script_sha") in same else sha(folder / "beats.hy.json")[:12]
+    same = {h[:12] for h in script_shas(lang.beats_path(folder))}  # the same text with LF or CRLF line ends
+    script_sha = old["script_sha"] if old.get("script_sha") in same else sha(lang.beats_path(folder))[:12]
     approved = old.get("approved_sha")
     if approved in same:  # an approval wins over the pilot note (survivorship approved 2026-12-05)
         status = "approved"
@@ -129,7 +130,7 @@ def episode(folder: Path, old: dict) -> dict:
         status = "changed since approval"
     else:
         status = "script waiting for review"
-    return {"folder": folder.name, "title": title, "strand": "thinking error" if folder.name in THINKING else "why is it so",
+    return {"folder": folder.name, **({} if lang.lang_of(folder) == "hy" else {"lang": lang.lang_of(folder)}), "title": title, "strand": "thinking error" if folder.name in THINKING else "why is it so",
             "layout": layout, "beats": len(beats), "planned_s": est, "script_sha": script_sha,
             "approved_sha": approved, "narration": narration, "status": status}
 
@@ -141,11 +142,11 @@ def main():
     args = ap.parse_args()
     idx_path = SHORTS / "episodes.json"
     old = {e["folder"]: e for e in json.loads(idx_path.read_text(encoding="utf-8"))} if idx_path.exists() else {}
-    folders = sorted(p.parent for p in SHORTS.glob("*/beats.hy.json"))
+    folders = lang.folders(root=SHORTS)
     if args.approve:
         if args.approve not in {f.name for f in folders}:
             raise SystemExit(f"no episode folder {args.approve}")
-        old.setdefault(args.approve, {})["approved_sha"] = sha(SHORTS / args.approve / "beats.hy.json")[:12]
+        old.setdefault(args.approve, {})["approved_sha"] = sha(lang.beats_path(SHORTS / args.approve))[:12]
     eps = [episode(f, old.get(f.name, {})) for f in folders]
     idx_path.write_text(json.dumps(eps, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     by = {e["folder"]: e for e in eps}

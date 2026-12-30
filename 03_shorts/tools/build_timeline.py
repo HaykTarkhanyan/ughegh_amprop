@@ -1,6 +1,6 @@
 """Join a short's narration clips into one WAV and write timeline.json (beats, words, caption pages) for any renderer.
 
-Reads <short>/beats.hy.json (key, text, optional screen / screen_small / visual / pause_after) and
+Reads <short>/beats.<language>.json (tools/lang.py; key, text, optional screen / screen_small / visual / pause_after) and
 <short>/audio/manifest.json (from tools/tts_gemini.py beats, or tools/import_recording.py for Hayk's own voice).
 Everything is checked first (tools/validate_episode.py, stage "audio"), so nothing is built from a changed script.
 Each clip's leading and trailing silence is cut down to LEAD_S / TAIL_S, its loudness is brought to TARGET_LUFS (gain
@@ -37,7 +37,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from hy_numbers import spoken  # noqa: E402
+import lang  # noqa: E402
 from runlog import setup as setup_logging  # noqa: E402
 from validate_episode import sha256, validate  # noqa: E402
 
@@ -45,7 +45,9 @@ log = logging.getLogger("build_timeline")
 
 LEAD_S, TAIL_S, GAP_S = 0.05, 0.10, 0.12   # silence kept before / after each clip, and added between clips
 THRESHOLD = 0.02                            # fraction of the clip's peak that counts as sound
-PAUSE_WEIGHT = {"։": 4, ".": 4, "՝": 2, ",": 2, "»": 0, "«": 0}  # extra "characters" of time after punctuation
+PAUSE_WEIGHT = {"։": 4, ".": 4, "՝": 2, ",": 2, "»": 0, "«": 0}  # extra "characters" of time after punctuation (Armenian)
+PAUSE_WEIGHT_EN = {".": 4, "?": 4, "!": 4, ",": 2, ":": 2, ";": 2}  # only at the end of a word: 3.5 and 1,000 hold none
+ENDS = {"hy": (r"[։.?!]»?$", r"[,՝]»?$", r"[։.?!,՝]»?$"), "en": (r"[.?!][\"')]*$", r"[,;:][\"')]*$", r"[.?!,;:][\"')]*$")}  # a sentence's end, a comma, either
 MIN_PAGE_S = 0.6                            # a caption page on screen shorter than this cannot be read
 HOLD_S = 0.5                                # renderers keep a page up to this long after its last word
 CAPTION_FONT = Path(__file__).resolve().parents[1] / "assets" / "fonts" / "NotoSansArmenian-Variable.ttf"
@@ -143,8 +145,9 @@ def level(samples, sr, gain_db, key="?"):
 def weight(w, with_pause=True):
     # letters as spoken: «1983» is said «հազար ինը հարյուր ութսուներեք» (Fable review 2026-11-25: captions slipped
     # around digits when a 4-digit year weighed like a 4-letter word)
-    letters = len(re.sub(r"[^\w]", "", spoken(w)))
-    pause = sum(PAUSE_WEIGHT.get(ch, 0) for ch in w if not ch.isalnum()) if with_pause else 0
+    letters = len(re.sub(r"[^\w]", "", LANG.spoken(w)))
+    marks, weights = (w, PAUSE_WEIGHT) if LANG.code == "hy" else (re.sub(r".*\w", "", w), PAUSE_WEIGHT_EN)
+    pause = sum(weights.get(ch, 0) for ch in marks if not ch.isalnum()) if with_pause else 0
     return max(letters, 1) + pause
 
 
@@ -190,7 +193,7 @@ def snap(words, pauses):
     if n < 2 or not pauses:
         return words, 0
     bounds = [words[i]["end"] for i in range(n - 1)]
-    punct = [bool(re.search(r"[։.?!,՝]»?$", words[i]["w"])) for i in range(n - 1)]
+    punct = [bool(re.search(ENDS[LANG.code][2], words[i]["w"])) for i in range(n - 1)]
     anchors = {}
     for ps, pe in pauses:
         i = min(range(n - 1), key=lambda j: abs(bounds[j] - ps) - (0.25 if punct[j] else 0))
@@ -224,8 +227,13 @@ def snap(words, pauses):
     return out, len(keep)
 
 
-AUXILIARY = {"է", "են", "էր", "էին", "եմ", "ես", "ենք", "եք", "էի", "էիր", "էինք", "էիք"}
-NO_BREAK_AFTER = {"որ", "ու", "և", "իսկ", "բայց", "երբ"}
+LANG = lang.LANGUAGES["hy"]
+
+
+def use_language(code):
+    """The language of the words that follow: how numbers are said, and which words must not open or close a caption page."""
+    global LANG
+    LANG = lang.LANGUAGES[code]
 
 
 _FONT = None
@@ -272,13 +280,13 @@ def page_size(words):
         if size - 2 < P["min_px"]:
             widest = max(words, key=word_px)["w"]
             raise CaptionError(f"caption page «{' '.join(x['w'] for x in words)}» does not fit at {P['min_px']} px "
-                               f"(widest word «{widest}»); reword it in beats.hy.json")
+                               f"(widest word «{widest}»); reword it in the script")
         size -= 2
     return size
 
 
 def ends_sentence(page):
-    return bool(re.search(r"[։.?!]»?$", page[-1]["w"]))
+    return bool(re.search(ENDS[LANG.code][0], page[-1]["w"]))
 
 
 def shown_s(out, k, tail_hold):
@@ -307,17 +315,17 @@ def pages(words, tail_hold=HOLD_S, key="?"):
         nxt_raw = words[i + 1]["w"] if i + 1 < len(words) else ""
         nxt = re.sub(r"[^\w]", "", nxt_raw)
         closes_quote = "»" in nxt_raw and "«" not in nxt_raw  # «... տարի» must not open a page (Gemini, 2026-11-25)
-        end_mark = re.search(r"[։.?!]»?$", w["w"])
-        comma = re.search(r"[,՝]»?$", w["w"])
+        end_mark = re.search(ENDS[LANG.code][0], w["w"])
+        comma = re.search(ENDS[LANG.code][1], w["w"])
         punct = end_mark or (comma and len(cur) >= 2)  # a lone "Հա," would flash for 0.3 s
-        may_break = nxt not in AUXILIARY and not closes_quote and bare not in NO_BREAK_AFTER
+        may_break = nxt not in LANG.never_first and not closes_quote and bare not in LANG.never_last
         too_wide = bool(nxt_raw) and not fits(cur + [words[i + 1]])
         # the next word would not fit, but no break is allowed here («տեսնում ու | համտեսում էին»): break before
         # this word instead, if that is allowed, so the page does not grow past max_lines (portrait_v2, 2026-12-05)
         if too_wide and not may_break and len(cur) >= 2:
             prev_bare = re.sub(r"[^\w]", "", cur[-2]["w"])
             here_closes = "»" in w["w"] and "«" not in w["w"]
-            if bare not in AUXILIARY and not here_closes and prev_bare not in NO_BREAK_AFTER and not re.search(r"[։.?!,՝]»?$", cur[-2]["w"]):
+            if bare not in LANG.never_first and not here_closes and prev_bare not in LANG.never_last and not re.search(ENDS[LANG.code][2], cur[-2]["w"]):
                 out.append(cur[:-1])
                 cur = [w]
                 punct = end_mark
@@ -392,7 +400,9 @@ def main():
     if layout not in PROFILES:
         raise SystemExit(f"{ep_path}: layout {layout!r} is not one of {sorted(PROFILES)}")
     use_profile(layout)
-    beats = json.loads((args.short / "beats.hy.json").read_text(encoding="utf-8"))
+    use_language(lang.lang_of(args.short))
+    script = lang.beats_path(args.short)
+    beats = json.loads(script.read_text(encoding="utf-8"))
     man_path = args.short / "audio" / "manifest.json"
     manifest = json.loads(man_path.read_text(encoding="utf-8"))
     out_dir = args.short / "build"
@@ -440,7 +450,7 @@ def main():
         w.writeframes(joined.tobytes())
     audio_sha = sha256(out_dir / "narration.wav")
     timeline["build"] = {"id": f"{datetime.now():%Y%m%d-%H%M%S}-{audio_sha[:8]}",
-                         "script_sha": sha256(args.short / "beats.hy.json"), "manifest_sha": sha256(man_path),
+                         "script_sha": sha256(script), "manifest_sha": sha256(man_path),
                          "audio_sha": audio_sha,
                          "loudness": {"target_lufs": TARGET_LUFS, "limit_dbfs": LIMIT_DBFS, "gains_db": gains}}
     (out_dir / "timeline.json").write_text(json.dumps(timeline, ensure_ascii=False, indent=1), encoding="utf-8")

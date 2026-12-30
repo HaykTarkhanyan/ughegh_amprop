@@ -33,6 +33,7 @@ SHORTS = Path(__file__).resolve().parents[1]
 REPO = SHORTS.parent
 MANIM = SHORTS / "manim"
 sys.path[:0] = [str(SHORTS / "tools"), str(MANIM)]
+import lang  # noqa: E402
 from runlog import setup  # noqa: E402
 from validate_episode import check_audio, check_script, check_timeline, sha256  # noqa: E402
 
@@ -144,7 +145,7 @@ def make(a, r: Runner) -> None:
             raise Stop(f"2 voice: {what}. Run again with --voice to pay for them, or with --silent for a draft without a voice")
         before = ledger_total()
         r.say(f"2 voice: {what}")
-        r.run("2 voice", [py, "tools/tts_gemini.py", "--key-name", "GEMINI_API_KEY", "beats", f"{a.short}/beats.hy.json", f"{a.short}/audio"])
+        r.run("2 voice", [py, "tools/tts_gemini.py", "--key-name", "GEMINI_API_KEY", "beats", str(lang.beats_path(SHORTS / a.short).relative_to(SHORTS)), f"{a.short}/audio"])
         r.say(f"2 voice: spent ${ledger_total() - before:.3f}")
     else:
         r.say("2 voice: " + ("none, silent draft" if a.silent else "all clips current"))
@@ -223,8 +224,7 @@ def main() -> int:
     ap.add_argument("--intro", help="review page intro (default: what the draft is and what the checks found)")
     ap.add_argument("--dry-run", action="store_true", help="say what would run; only the free local checks look at files")
     a = ap.parse_args()
-    if not (SHORTS / a.short / "beats.hy.json").exists():
-        raise SystemExit(f"no script at {a.short}/beats.hy.json")
+    lang.lang_of(SHORTS / a.short)  # stops when there is no script
     log = setup("make_short")
     r = Runner(a.short, log, a.dry_run)
     try:
