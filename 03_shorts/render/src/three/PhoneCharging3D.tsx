@@ -431,7 +431,7 @@ const Saw: Shot = ({ t, T }) => {
   );
 };
 const Limit: Shot = ({ t, T }) => {
-  const g = spread(T.else2 - 0.1, T.else2 + 0.6, 8), rope = 1 - smooth((t - T.else2 + 0.3) / 0.45), n = 32 + inNow(t, g, 32, 13);
+  const g = spread(T.else2 - 0.35, T.else2 + 0.3, 8), rope = 1 - smooth((t - T.else2 + 0.5) / 0.4), n = 32 + inNow(t, g, 32, 13);
   const V = shotAt(t, [{ at: 0, c: [0, 0, 3.6], h: 14.8, ...WIDE, yaw: 0.1 }, { at: T.near - 0.1, dur: 7, c: [0, 0, 4.0], h: 14.0, ...WIDE, yaw: -0.05 }]);
   return (
     <>

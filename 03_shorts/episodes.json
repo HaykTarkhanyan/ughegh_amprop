@@ -1125,6 +1125,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "phone_charging",
+  "title": "Why the last 20 percent takes so long (phone_charging)",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 13,
+  "planned_s": 133,
+  "script_sha": "ca97f53645e2",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "pigeon_superstition",
   "title": "The student who jumped to the ceiling for points (superstition from coincidence)",
   "strand": "why is it so",

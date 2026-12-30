@@ -1,0 +1,19 @@
+title = "Why the last 20 percent takes so long (phone charging): a new 3D Short, research, script and a silent draft"
+date = "2026-12-30"
+time = "13:40"
+session_id = "duet-phone-charging"
+areas = ["03_shorts/phone_charging", "03_shorts/render"]
+done = [
+  "Aik: \"New video pls - Phone charger optimal percentage why longer to charge from 80% analogy of crowded parking space\".",
+  "Research (FACTS.md): the power falls from about the 12th minute, not from 80%; the last 20% took 58 minutes, the first 80% took 44; no source gives one best percentage; 30-80% against 5-100% differed by about 4 points after 500 full charges.",
+  "Script of 13 beats, 2:11 long, and the silent timeline. The place where the car park stops being true is said in the video (ions have no steering wheel, the voltage pushes them, they spread slowly between the sheets).",
+  "PhoneCharging3D: the open phone is the car park and the cable is its road, one set for the whole film (40 places, 1 place = 2.5%).",
+  "Silent draft rendered and watched in frames.",
+]
+pending = [
+  "Aik: PC1 the phone model on the source card, PC2 the maker's name in the voice (PLAN.md).",
+  "Not done: voice, Armenian lint and native read, cover.",
+]
+next = ["After Aik's answers: change the text, lint, record the voice, then the cover and the full-size film."]
+files = ["03_shorts/phone_charging/beats.hy.json", "03_shorts/phone_charging/FACTS.md", "03_shorts/phone_charging/PLAN.md", "03_shorts/render/src/three/PhoneCharging3D.tsx", "03_shorts/render/src/data/phone_charging.json"]
+notes = "No paid calls. Made on a cloud machine without a GPU (--gl swangle); the draft uses look 1 at 0.6 of the size. Shared files touched: src/studio_index.tsx, PARTS.md, episodes.json."
