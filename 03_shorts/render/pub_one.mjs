@@ -8,8 +8,9 @@ const link = (a, b) => {
   try { fs.linkSync(a, b); } catch (e) { if (e.code !== "EEXIST") throw e; }
 };
 export const pubOne = (short) => {
-  const dir = path.resolve("out/pub", short);
-  for (const f of ["brand", "sfx", "NotoSansArmenian-Variable.ttf", short]) link(path.join("public", f), path.join(dir, f));
+  const dir = path.resolve("out/pub", short), pic = `src/data/${short}.picture.json`;
+  const of = fs.existsSync(pic) ? [JSON.parse(fs.readFileSync(pic, "utf8")).of].filter((f) => fs.existsSync(path.join("public", f))) : []; // the English version of a film shows the photographs of the Armenian one
+  for (const f of ["brand", "sfx", "NotoSansArmenian-Variable.ttf", short, ...of]) link(path.join("public", f), path.join(dir, f));
   return dir;
 };
 if (import.meta.url === pathToFileURL(process.argv[1]).href) console.log(pubOne(process.argv[2]));

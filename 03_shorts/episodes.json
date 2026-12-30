@@ -615,6 +615,22 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "hand_warmer_en",
+  "lang": "en",
+  "title": "hand_warmer, the English version",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 8,
+  "planned_s": 84,
+  "script_sha": "10339c633f5f",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "hangover",
   "title": "Do hangover cures work? (water, beer, khash)",
   "strand": "why is it so",
@@ -1700,8 +1716,8 @@
   "strand": "why is it so",
   "layout": "portrait_v2",
   "beats": 12,
-  "planned_s": 128,
-  "script_sha": "fc02fd95396b",
+  "planned_s": 115,
+  "script_sha": "9781f19269ab",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",

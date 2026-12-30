@@ -1,0 +1,38 @@
+{
+  "of": "hand_warmer",
+  "cues": {
+    "hook|Չխկացնում": "Click",
+    "hook|պնդանում": "freezes",
+    "hook|տաքանում": "hot",
+    "inside|58": "58",
+    "inside|հեղուկ": "liquid",
+    "wait|առաջին": "first",
+    "wait|չկա": "none",
+    "wait|երկու": "two",
+    "click|սկավառակի": "disc",
+    "click|դուրս": "out",
+    "click|ամբողջ": "whole",
+    "heat|վերցրել": "took",
+    "heat|հետ|0": "gives",
+    "heat|50": "50",
+    "again|եռման|0": "boiling|0",
+    "again|թափանցիկ": "clear",
+    "orchard|ցողում": "spray",
+    "orchard|ջերմություն": "heat",
+    "closing|բյուրեղանալիս": "crystallizes",
+    "closing|Հեղուկը": "When"
+  },
+  "texts": {
+    "Պնդանում է|ու տաքանում": "It freezes,|and gets hot",
+    "Բյուրեղանալիս|ջերմություն է տալիս": "When it freezes,|it gives off heat",
+    "դեռ հեղուկ է": "still liquid",
+    "առաջինը չկա": "no first crystal",
+    "2 տարուց ավելի": "more than 2 years",
+    "50°-ից մի քիչ ավելի": "a little over 50°",
+    "հետ է տալիս": "giving it back",
+    "շատ մեծացված": "greatly enlarged",
+    "բյուրեղիկներ": "tiny crystals",
+    "լրիվ թափանցիկ": "completely clear",
+    "սառչելիս տաքություն է տալիս": "freezing gives off heat"
+  }
+}

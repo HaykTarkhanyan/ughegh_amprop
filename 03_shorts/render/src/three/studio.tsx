@@ -23,6 +23,7 @@ import { FONT } from "../theme";
 import { PAPER, clamp01 } from "./kit3";
 import { Creases, LOOK } from "./look";
 import type { V3 } from "./kit3";
+import { isEnglish, trNode } from "../lang";
 
 export const W = 1080;
 export const H = 1920;
@@ -266,7 +267,7 @@ export const Tag: React.FC<{ p?: P3; view?: View; x?: number; y?: number; on: nu
   const s = p && view ? screenOf(p, view) : { x: x ?? W / 2, y: y ?? 600 };
   return (
     <div style={{ position: "absolute", left: s.x + dx, top: s.y + dy, transform: `translate(-50%,-50%) scale(${Math.min(on, 1.12)})`, opacity: clamp01(on * 2), fontFamily: FONT, fontSize: size, fontWeight: 850, color: ink,
-      background: bg, border: `5px solid ${line ?? PAPER.ink}`, borderRadius: size * 0.6, padding: `${size * 0.2}px ${size * 0.55}px`, whiteSpace: "nowrap", lineHeight: 1.2 }}>{children}</div>
+      background: bg, border: `5px solid ${line ?? PAPER.ink}`, borderRadius: size * 0.6, padding: `${size * 0.2}px ${size * 0.55}px`, whiteSpace: "nowrap", lineHeight: 1.2 }}>{trNode(children)}</div>
   );
 };
 
@@ -440,7 +441,7 @@ export const Toy: React.FC<{ at?: V3; yaw?: number; scale?: number; look?: ToyLo
       <group position={[0, J.hipY, 0]} quaternion={tq}>
         <Ball at={[0, -0.015, 0]} r={[0.168, 0.105, 0.128]} mat={trousers} />
         {whole ? <mesh geometry={latheGeo("torso", TORSO)} material={look.tee ? mk("#FBF8F1", 0.8) : top} scale={[1, 1, 0.76]} castShadow={G === undefined} receiveShadow /> : null}
-        {look.logo === false || !whole || G !== undefined ? null : look.tee ? (
+        {look.logo === false || isEnglish() || !whole || G !== undefined ? null : look.tee ? ( /* the logo is Armenian: a plain shirt in English films until that channel has one */
           <mesh geometry={once("teeplate", () => new THREE.CylinderGeometry(0.1885, 0.1755, 0.258, 32, 1, true, -0.74, 1.48))} material={teeMat()} position={[0, 0.262, 0.002]} scale={[1, 1, 0.77]} />
         ) : (
           <mesh geometry={once("logoplate", () => new THREE.CylinderGeometry(0.187, 0.177, 0.165, 24, 1, true, -0.46, 0.92))} material={logoMat()} position={[0, 0.27, 0.002]} scale={[1, 1, 0.77]} />

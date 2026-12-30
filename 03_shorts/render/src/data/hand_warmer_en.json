@@ -1,0 +1,2948 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "layout": "portrait_v2",
+ "narrator": "gemini-tts",
+ "voice": "Sadaltager",
+ "model": "gemini-3.8-flash-tts",
+ "audio": "narration_20261231-020948-eab89333_48k.wav",
+ "beats": [
+  {
+   "key": "hook",
+   "text": "This pad is cold, and it's liquid inside. Click the metal disc, and it freezes solid. And it gets hot. So where does the heat come from?",
+   "screen": "It freezes,|and gets hot",
+   "visual": "Frame 0: a clear pad with liquid in two mittens, a metal disc inside near the corner; one white spot has just appeared at the disc.",
+   "start": 0.0,
+   "end": 8.67,
+   "words": [
+    {
+     "w": "This",
+     "start": 0.04,
+     "end": 0.18
+    },
+    {
+     "w": "pad",
+     "start": 0.22,
+     "end": 0.461
+    },
+    {
+     "w": "is",
+     "start": 0.501,
+     "end": 0.581
+    },
+    {
+     "w": "cold,",
+     "start": 0.641,
+     "end": 1.061
+    },
+    {
+     "w": "and",
+     "start": 1.322,
+     "end": 1.502
+    },
+    {
+     "w": "it's",
+     "start": 1.542,
+     "end": 1.642
+    },
+    {
+     "w": "liquid",
+     "start": 1.722,
+     "end": 2.022
+    },
+    {
+     "w": "inside.",
+     "start": 2.062,
+     "end": 2.543
+    },
+    {
+     "w": "Click",
+     "start": 2.943,
+     "end": 3.124
+    },
+    {
+     "w": "the",
+     "start": 3.164,
+     "end": 3.244
+    },
+    {
+     "w": "metal",
+     "start": 3.264,
+     "end": 3.484
+    },
+    {
+     "w": "disc,",
+     "start": 3.544,
+     "end": 3.864
+    },
+    {
+     "w": "and",
+     "start": 3.985,
+     "end": 4.085
+    },
+    {
+     "w": "it",
+     "start": 4.105,
+     "end": 4.185
+    },
+    {
+     "w": "freezes",
+     "start": 4.285,
+     "end": 4.725
+    },
+    {
+     "w": "solid.",
+     "start": 4.826,
+     "end": 5.226
+    },
+    {
+     "w": "And",
+     "start": 5.566,
+     "end": 5.847
+    },
+    {
+     "w": "it",
+     "start": 6.007,
+     "end": 6.067
+    },
+    {
+     "w": "gets",
+     "start": 6.107,
+     "end": 6.287
+    },
+    {
+     "w": "hot.",
+     "start": 6.367,
+     "end": 6.648
+    },
+    {
+     "w": "So",
+     "start": 7.188,
+     "end": 7.288
+    },
+    {
+     "w": "where",
+     "start": 7.589,
+     "end": 7.769
+    },
+    {
+     "w": "does",
+     "start": 7.769,
+     "end": 7.889
+    },
+    {
+     "w": "the",
+     "start": 7.909,
+     "end": 7.969
+    },
+    {
+     "w": "heat",
+     "start": 8.009,
+     "end": 8.169
+    },
+    {
+     "w": "come",
+     "start": 8.209,
+     "end": 8.39
+    },
+    {
+     "w": "from?",
+     "start": 8.43,
+     "end": 8.59
+    }
+   ],
+   "pages": [
+    {
+     "text": "This pad is cold,",
+     "start": 0.04,
+     "end": 1.061,
+     "words": [
+      {
+       "w": "This",
+       "start": 0.04,
+       "end": 0.18
+      },
+      {
+       "w": "pad",
+       "start": 0.22,
+       "end": 0.461
+      },
+      {
+       "w": "is",
+       "start": 0.501,
+       "end": 0.581
+      },
+      {
+       "w": "cold,",
+       "start": 0.641,
+       "end": 1.061
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "and it's liquid inside.",
+     "start": 1.322,
+     "end": 2.543,
+     "words": [
+      {
+       "w": "and",
+       "start": 1.322,
+       "end": 1.502
+      },
+      {
+       "w": "it's",
+       "start": 1.542,
+       "end": 1.642
+      },
+      {
+       "w": "liquid",
+       "start": 1.722,
+       "end": 2.022
+      },
+      {
+       "w": "inside.",
+       "start": 2.062,
+       "end": 2.543
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Click the metal disc,",
+     "start": 2.943,
+     "end": 3.864,
+     "words": [
+      {
+       "w": "Click",
+       "start": 2.943,
+       "end": 3.124
+      },
+      {
+       "w": "the",
+       "start": 3.164,
+       "end": 3.244
+      },
+      {
+       "w": "metal",
+       "start": 3.264,
+       "end": 3.484
+      },
+      {
+       "w": "disc,",
+       "start": 3.544,
+       "end": 3.864
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "and it freezes solid.",
+     "start": 3.985,
+     "end": 5.226,
+     "words": [
+      {
+       "w": "and",
+       "start": 3.985,
+       "end": 4.085
+      },
+      {
+       "w": "it",
+       "start": 4.105,
+       "end": 4.185
+      },
+      {
+       "w": "freezes",
+       "start": 4.285,
+       "end": 4.725
+      },
+      {
+       "w": "solid.",
+       "start": 4.826,
+       "end": 5.226
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "And it gets hot.",
+     "start": 5.566,
+     "end": 6.648,
+     "words": [
+      {
+       "w": "And",
+       "start": 5.566,
+       "end": 5.847
+      },
+      {
+       "w": "it",
+       "start": 6.007,
+       "end": 6.067
+      },
+      {
+       "w": "gets",
+       "start": 6.107,
+       "end": 6.287
+      },
+      {
+       "w": "hot.",
+       "start": 6.367,
+       "end": 6.648
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "So where does the heat",
+     "start": 7.188,
+     "end": 8.169,
+     "words": [
+      {
+       "w": "So",
+       "start": 7.188,
+       "end": 7.288
+      },
+      {
+       "w": "where",
+       "start": 7.589,
+       "end": 7.769
+      },
+      {
+       "w": "does",
+       "start": 7.769,
+       "end": 7.889
+      },
+      {
+       "w": "the",
+       "start": 7.909,
+       "end": 7.969
+      },
+      {
+       "w": "heat",
+       "start": 8.009,
+       "end": 8.169
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "come from?",
+     "start": 8.209,
+     "end": 8.59,
+     "words": [
+      {
+       "w": "come",
+       "start": 8.209,
+       "end": 8.39
+      },
+      {
+       "w": "from?",
+       "start": 8.43,
+       "end": 8.59
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "inside",
+   "text": "Inside is a salt made from the acid in vinegar, mixed with water. Its crystals melt at about 58 degrees Celsius. So in your room, it should be solid. But it stayed liquid.",
+   "screen_small": "sodium acetate · Kong et al., 2016",
+   "visual": "The pad beside a thermometer with a mark at 58 and the liquid at 20, far below the mark.",
+   "start": 8.79,
+   "end": 21.15,
+   "words": [
+    {
+     "w": "Inside",
+     "start": 8.99,
+     "end": 9.591
+    },
+    {
+     "w": "is",
+     "start": 9.691,
+     "end": 9.792
+    },
+    {
+     "w": "a",
+     "start": 9.832,
+     "end": 9.852
+    },
+    {
+     "w": "salt",
+     "start": 10.052,
+     "end": 10.413
+    },
+    {
+     "w": "made",
+     "start": 10.613,
+     "end": 10.853
+    },
+    {
+     "w": "from",
+     "start": 10.873,
+     "end": 10.994
+    },
+    {
+     "w": "the",
+     "start": 11.014,
+     "end": 11.114
+    },
+    {
+     "w": "acid",
+     "start": 11.254,
+     "end": 11.575
+    },
+    {
+     "w": "in",
+     "start": 11.635,
+     "end": 11.715
+    },
+    {
+     "w": "vinegar,",
+     "start": 11.875,
+     "end": 12.276
+    },
+    {
+     "w": "mixed",
+     "start": 12.496,
+     "end": 12.756
+    },
+    {
+     "w": "with",
+     "start": 12.796,
+     "end": 12.897
+    },
+    {
+     "w": "water.",
+     "start": 12.957,
+     "end": 13.237
+    },
+    {
+     "w": "Its",
+     "start": 13.778,
+     "end": 13.898
+    },
+    {
+     "w": "crystals",
+     "start": 13.938,
+     "end": 14.339
+    },
+    {
+     "w": "melt",
+     "start": 14.399,
+     "end": 14.619
+    },
+    {
+     "w": "at",
+     "start": 14.7,
+     "end": 14.76
+    },
+    {
+     "w": "about",
+     "start": 14.78,
+     "end": 14.98
+    },
+    {
+     "w": "58",
+     "start": 15.22,
+     "end": 15.641
+    },
+    {
+     "w": "degrees",
+     "start": 15.661,
+     "end": 15.942
+    },
+    {
+     "w": "Celsius.",
+     "start": 15.982,
+     "end": 16.482
+    },
+    {
+     "w": "So",
+     "start": 16.763,
+     "end": 16.843
+    },
+    {
+     "w": "in",
+     "start": 17.063,
+     "end": 17.123
+    },
+    {
+     "w": "your",
+     "start": 17.164,
+     "end": 17.324
+    },
+    {
+     "w": "room,",
+     "start": 17.384,
+     "end": 17.624
+    },
+    {
+     "w": "it",
+     "start": 17.985,
+     "end": 18.085
+    },
+    {
+     "w": "should",
+     "start": 18.165,
+     "end": 18.365
+    },
+    {
+     "w": "be",
+     "start": 18.386,
+     "end": 18.426
+    },
+    {
+     "w": "solid.",
+     "start": 18.526,
+     "end": 18.886
+    },
+    {
+     "w": "But",
+     "start": 19.347,
+     "end": 19.487
+    },
+    {
+     "w": "it",
+     "start": 19.688,
+     "end": 19.868
+    },
+    {
+     "w": "stayed",
+     "start": 20.168,
+     "end": 20.589
+    },
+    {
+     "w": "liquid.",
+     "start": 20.769,
+     "end": 21.09
+    }
+   ],
+   "pages": [
+    {
+     "text": "Inside is a salt",
+     "start": 8.99,
+     "end": 10.413,
+     "words": [
+      {
+       "w": "Inside",
+       "start": 8.99,
+       "end": 9.591
+      },
+      {
+       "w": "is",
+       "start": 9.691,
+       "end": 9.792
+      },
+      {
+       "w": "a",
+       "start": 9.832,
+       "end": 9.852
+      },
+      {
+       "w": "salt",
+       "start": 10.052,
+       "end": 10.413
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "made from the acid",
+     "start": 10.613,
+     "end": 11.575,
+     "words": [
+      {
+       "w": "made",
+       "start": 10.613,
+       "end": 10.853
+      },
+      {
+       "w": "from",
+       "start": 10.873,
+       "end": 10.994
+      },
+      {
+       "w": "the",
+       "start": 11.014,
+       "end": 11.114
+      },
+      {
+       "w": "acid",
+       "start": 11.254,
+       "end": 11.575
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "in vinegar,",
+     "start": 11.635,
+     "end": 12.276,
+     "words": [
+      {
+       "w": "in",
+       "start": 11.635,
+       "end": 11.715
+      },
+      {
+       "w": "vinegar,",
+       "start": 11.875,
+       "end": 12.276
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "mixed with water.",
+     "start": 12.496,
+     "end": 13.237,
+     "words": [
+      {
+       "w": "mixed",
+       "start": 12.496,
+       "end": 12.756
+      },
+      {
+       "w": "with",
+       "start": 12.796,
+       "end": 12.897
+      },
+      {
+       "w": "water.",
+       "start": 12.957,
+       "end": 13.237
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Its crystals melt at about",
+     "start": 13.778,
+     "end": 14.98,
+     "words": [
+      {
+       "w": "Its",
+       "start": 13.778,
+       "end": 13.898
+      },
+      {
+       "w": "crystals",
+       "start": 13.938,
+       "end": 14.339
+      },
+      {
+       "w": "melt",
+       "start": 14.399,
+       "end": 14.619
+      },
+      {
+       "w": "at",
+       "start": 14.7,
+       "end": 14.76
+      },
+      {
+       "w": "about",
+       "start": 14.78,
+       "end": 14.98
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "58 degrees Celsius.",
+     "start": 15.22,
+     "end": 16.482,
+     "words": [
+      {
+       "w": "58",
+       "start": 15.22,
+       "end": 15.641
+      },
+      {
+       "w": "degrees",
+       "start": 15.661,
+       "end": 15.942
+      },
+      {
+       "w": "Celsius.",
+       "start": 15.982,
+       "end": 16.482
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "So in your room,",
+     "start": 16.763,
+     "end": 17.624,
+     "words": [
+      {
+       "w": "So",
+       "start": 16.763,
+       "end": 16.843
+      },
+      {
+       "w": "in",
+       "start": 17.063,
+       "end": 17.123
+      },
+      {
+       "w": "your",
+       "start": 17.164,
+       "end": 17.324
+      },
+      {
+       "w": "room,",
+       "start": 17.384,
+       "end": 17.624
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "it should be solid.",
+     "start": 17.985,
+     "end": 18.886,
+     "words": [
+      {
+       "w": "it",
+       "start": 17.985,
+       "end": 18.085
+      },
+      {
+       "w": "should",
+       "start": 18.165,
+       "end": 18.365
+      },
+      {
+       "w": "be",
+       "start": 18.386,
+       "end": 18.426
+      },
+      {
+       "w": "solid.",
+       "start": 18.526,
+       "end": 18.886
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "But it stayed liquid.",
+     "start": 19.347,
+     "end": 21.09,
+     "words": [
+      {
+       "w": "But",
+       "start": 19.347,
+       "end": 19.487
+      },
+      {
+       "w": "it",
+       "start": 19.688,
+       "end": 19.868
+      },
+      {
+       "w": "stayed",
+       "start": 20.168,
+       "end": 20.589
+      },
+      {
+       "w": "liquid.",
+       "start": 20.769,
+       "end": 21.09
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "wait",
+   "text": "To freeze, it needs a first tiny crystal for the others to grow on. The liquid has none, so it just waits. One sample waited for more than two years.",
+   "screen_small": "Kong et al., 2016",
+   "visual": "Particles jostle without order; an empty place in the middle where the first brick of a lattice should lie; a calendar turns two years.",
+   "start": 21.27,
+   "end": 30.961,
+   "words": [
+    {
+     "w": "To",
+     "start": 21.29,
+     "end": 21.35
+    },
+    {
+     "w": "freeze,",
+     "start": 21.45,
+     "end": 21.891
+    },
+    {
+     "w": "it",
+     "start": 22.091,
+     "end": 22.171
+    },
+    {
+     "w": "needs",
+     "start": 22.231,
+     "end": 22.491
+    },
+    {
+     "w": "a",
+     "start": 22.551,
+     "end": 22.571
+    },
+    {
+     "w": "first",
+     "start": 22.732,
+     "end": 23.032
+    },
+    {
+     "w": "tiny",
+     "start": 23.152,
+     "end": 23.553
+    },
+    {
+     "w": "crystal",
+     "start": 23.653,
+     "end": 24.073
+    },
+    {
+     "w": "for",
+     "start": 24.153,
+     "end": 24.253
+    },
+    {
+     "w": "the",
+     "start": 24.273,
+     "end": 24.354
+    },
+    {
+     "w": "others",
+     "start": 24.474,
+     "end": 24.774
+    },
+    {
+     "w": "to",
+     "start": 24.814,
+     "end": 24.874
+    },
+    {
+     "w": "grow",
+     "start": 24.914,
+     "end": 25.094
+    },
+    {
+     "w": "on.",
+     "start": 25.174,
+     "end": 25.295
+    },
+    {
+     "w": "The",
+     "start": 25.775,
+     "end": 25.835
+    },
+    {
+     "w": "liquid",
+     "start": 25.895,
+     "end": 26.156
+    },
+    {
+     "w": "has",
+     "start": 26.196,
+     "end": 26.356
+    },
+    {
+     "w": "none,",
+     "start": 26.456,
+     "end": 26.736
+    },
+    {
+     "w": "so",
+     "start": 26.936,
+     "end": 27.037
+    },
+    {
+     "w": "it",
+     "start": 27.217,
+     "end": 27.297
+    },
+    {
+     "w": "just",
+     "start": 27.337,
+     "end": 27.517
+    },
+    {
+     "w": "waits.",
+     "start": 27.697,
+     "end": 28.038
+    },
+    {
+     "w": "One",
+     "start": 28.718,
+     "end": 28.859
+    },
+    {
+     "w": "sample",
+     "start": 28.939,
+     "end": 29.279
+    },
+    {
+     "w": "waited",
+     "start": 29.319,
+     "end": 29.599
+    },
+    {
+     "w": "for",
+     "start": 29.639,
+     "end": 29.74
+    },
+    {
+     "w": "more",
+     "start": 29.78,
+     "end": 29.94
+    },
+    {
+     "w": "than",
+     "start": 29.94,
+     "end": 30.06
+    },
+    {
+     "w": "two",
+     "start": 30.14,
+     "end": 30.36
+    },
+    {
+     "w": "years.",
+     "start": 30.42,
+     "end": 30.801
+    }
+   ],
+   "pages": [
+    {
+     "text": "To freeze,",
+     "start": 21.29,
+     "end": 21.891,
+     "words": [
+      {
+       "w": "To",
+       "start": 21.29,
+       "end": 21.35
+      },
+      {
+       "w": "freeze,",
+       "start": 21.45,
+       "end": 21.891
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "it needs a first",
+     "start": 22.091,
+     "end": 23.032,
+     "words": [
+      {
+       "w": "it",
+       "start": 22.091,
+       "end": 22.171
+      },
+      {
+       "w": "needs",
+       "start": 22.231,
+       "end": 22.491
+      },
+      {
+       "w": "a",
+       "start": 22.551,
+       "end": 22.571
+      },
+      {
+       "w": "first",
+       "start": 22.732,
+       "end": 23.032
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "tiny crystal for the others",
+     "start": 23.152,
+     "end": 24.774,
+     "words": [
+      {
+       "w": "tiny",
+       "start": 23.152,
+       "end": 23.553
+      },
+      {
+       "w": "crystal",
+       "start": 23.653,
+       "end": 24.073
+      },
+      {
+       "w": "for",
+       "start": 24.153,
+       "end": 24.253
+      },
+      {
+       "w": "the",
+       "start": 24.273,
+       "end": 24.354
+      },
+      {
+       "w": "others",
+       "start": 24.474,
+       "end": 24.774
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "to grow on.",
+     "start": 24.814,
+     "end": 25.295,
+     "words": [
+      {
+       "w": "to",
+       "start": 24.814,
+       "end": 24.874
+      },
+      {
+       "w": "grow",
+       "start": 24.914,
+       "end": 25.094
+      },
+      {
+       "w": "on.",
+       "start": 25.174,
+       "end": 25.295
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "The liquid has none,",
+     "start": 25.775,
+     "end": 26.736,
+     "words": [
+      {
+       "w": "The",
+       "start": 25.775,
+       "end": 25.835
+      },
+      {
+       "w": "liquid",
+       "start": 25.895,
+       "end": 26.156
+      },
+      {
+       "w": "has",
+       "start": 26.196,
+       "end": 26.356
+      },
+      {
+       "w": "none,",
+       "start": 26.456,
+       "end": 26.736
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "so it just waits.",
+     "start": 26.936,
+     "end": 28.038,
+     "words": [
+      {
+       "w": "so",
+       "start": 26.936,
+       "end": 27.037
+      },
+      {
+       "w": "it",
+       "start": 27.217,
+       "end": 27.297
+      },
+      {
+       "w": "just",
+       "start": 27.337,
+       "end": 27.517
+      },
+      {
+       "w": "waits.",
+       "start": 27.697,
+       "end": 28.038
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "One sample waited for more",
+     "start": 28.718,
+     "end": 29.94,
+     "words": [
+      {
+       "w": "One",
+       "start": 28.718,
+       "end": 28.859
+      },
+      {
+       "w": "sample",
+       "start": 28.939,
+       "end": 29.279
+      },
+      {
+       "w": "waited",
+       "start": 29.319,
+       "end": 29.599
+      },
+      {
+       "w": "for",
+       "start": 29.639,
+       "end": 29.74
+      },
+      {
+       "w": "more",
+       "start": 29.78,
+       "end": 29.94
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "than two years.",
+     "start": 29.94,
+     "end": 30.801,
+     "words": [
+      {
+       "w": "than",
+       "start": 29.94,
+       "end": 30.06
+      },
+      {
+       "w": "two",
+       "start": 30.14,
+       "end": 30.36
+      },
+      {
+       "w": "years.",
+       "start": 30.42,
+       "end": 30.801
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "click",
+   "text": "Experiments suggest that tiny crystals hide inside the disc itself. Your click lets them out, and within seconds, crystals race through the whole pad.",
+   "screen_small": "Rogerson & Cardoso, 2003 · Sandnes, 2008",
+   "visual": "The disc bends; strongly enlarged: a slit with two metal edges, tiny crystals come out; white needles run from the disc through the pad.",
+   "start": 31.081,
+   "end": 41.631,
+   "words": [
+    {
+     "w": "Experiments",
+     "start": 31.121,
+     "end": 31.842
+    },
+    {
+     "w": "suggest",
+     "start": 31.902,
+     "end": 32.362
+    },
+    {
+     "w": "that",
+     "start": 32.482,
+     "end": 32.602
+    },
+    {
+     "w": "tiny",
+     "start": 32.683,
+     "end": 33.043
+    },
+    {
+     "w": "crystals",
+     "start": 33.163,
+     "end": 33.703
+    },
+    {
+     "w": "hide",
+     "start": 33.844,
+     "end": 34.224
+    },
+    {
+     "w": "inside",
+     "start": 34.404,
+     "end": 35.005
+    },
+    {
+     "w": "the",
+     "start": 35.025,
+     "end": 35.105
+    },
+    {
+     "w": "disc",
+     "start": 35.165,
+     "end": 35.405
+    },
+    {
+     "w": "itself.",
+     "start": 35.445,
+     "end": 35.846
+    },
+    {
+     "w": "Your",
+     "start": 36.546,
+     "end": 36.686
+    },
+    {
+     "w": "click",
+     "start": 36.766,
+     "end": 37.167
+    },
+    {
+     "w": "lets",
+     "start": 37.427,
+     "end": 37.647
+    },
+    {
+     "w": "them",
+     "start": 37.687,
+     "end": 37.807
+    },
+    {
+     "w": "out,",
+     "start": 37.887,
+     "end": 38.048
+    },
+    {
+     "w": "and",
+     "start": 38.508,
+     "end": 38.588
+    },
+    {
+     "w": "within",
+     "start": 38.628,
+     "end": 38.848
+    },
+    {
+     "w": "seconds,",
+     "start": 38.988,
+     "end": 39.409
+    },
+    {
+     "w": "crystals",
+     "start": 39.689,
+     "end": 40.17
+    },
+    {
+     "w": "race",
+     "start": 40.39,
+     "end": 40.69
+    },
+    {
+     "w": "through",
+     "start": 40.73,
+     "end": 40.91
+    },
+    {
+     "w": "the",
+     "start": 40.91,
+     "end": 40.99
+    },
+    {
+     "w": "whole",
+     "start": 41.03,
+     "end": 41.251
+    },
+    {
+     "w": "pad.",
+     "start": 41.291,
+     "end": 41.571
+    }
+   ],
+   "pages": [
+    {
+     "text": "Experiments suggest that tiny",
+     "start": 31.121,
+     "end": 33.043,
+     "words": [
+      {
+       "w": "Experiments",
+       "start": 31.121,
+       "end": 31.842
+      },
+      {
+       "w": "suggest",
+       "start": 31.902,
+       "end": 32.362
+      },
+      {
+       "w": "that",
+       "start": 32.482,
+       "end": 32.602
+      },
+      {
+       "w": "tiny",
+       "start": 32.683,
+       "end": 33.043
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "crystals hide inside the disc",
+     "start": 33.163,
+     "end": 35.405,
+     "words": [
+      {
+       "w": "crystals",
+       "start": 33.163,
+       "end": 33.703
+      },
+      {
+       "w": "hide",
+       "start": 33.844,
+       "end": 34.224
+      },
+      {
+       "w": "inside",
+       "start": 34.404,
+       "end": 35.005
+      },
+      {
+       "w": "the",
+       "start": 35.025,
+       "end": 35.105
+      },
+      {
+       "w": "disc",
+       "start": 35.165,
+       "end": 35.405
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "itself.",
+     "start": 35.445,
+     "end": 35.846,
+     "words": [
+      {
+       "w": "itself.",
+       "start": 35.445,
+       "end": 35.846
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Your click lets them",
+     "start": 36.546,
+     "end": 37.807,
+     "words": [
+      {
+       "w": "Your",
+       "start": 36.546,
+       "end": 36.686
+      },
+      {
+       "w": "click",
+       "start": 36.766,
+       "end": 37.167
+      },
+      {
+       "w": "lets",
+       "start": 37.427,
+       "end": 37.647
+      },
+      {
+       "w": "them",
+       "start": 37.687,
+       "end": 37.807
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "out, and within seconds,",
+     "start": 37.887,
+     "end": 39.409,
+     "words": [
+      {
+       "w": "out,",
+       "start": 37.887,
+       "end": 38.048
+      },
+      {
+       "w": "and",
+       "start": 38.508,
+       "end": 38.588
+      },
+      {
+       "w": "within",
+       "start": 38.628,
+       "end": 38.848
+      },
+      {
+       "w": "seconds,",
+       "start": 38.988,
+       "end": 39.409
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "crystals race through",
+     "start": 39.689,
+     "end": 40.91,
+     "words": [
+      {
+       "w": "crystals",
+       "start": 39.689,
+       "end": 40.17
+      },
+      {
+       "w": "race",
+       "start": 40.39,
+       "end": 40.69
+      },
+      {
+       "w": "through",
+       "start": 40.73,
+       "end": 40.91
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "the whole pad.",
+     "start": 40.91,
+     "end": 41.571,
+     "words": [
+      {
+       "w": "the",
+       "start": 40.91,
+       "end": 40.99
+      },
+      {
+       "w": "whole",
+       "start": 41.03,
+       "end": 41.251
+      },
+      {
+       "w": "pad.",
+       "start": 41.291,
+       "end": 41.571
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "heat",
+   "text": "And the heat? When the salt melted, it took in energy. Now it freezes, and gives that energy back. The inside climbs to a little over 50 degrees, then slowly cools down.",
+   "screen_small": "US patent 4,077,390",
+   "visual": "Particles snap into the lattice, each gives off an orange spark of heat; the thermometer climbs from 20 to a little over 50, stays a while and starts to sink.",
+   "start": 41.751,
+   "end": 53.131,
+   "words": [
+    {
+     "w": "And",
+     "start": 41.811,
+     "end": 41.891
+    },
+    {
+     "w": "the",
+     "start": 41.891,
+     "end": 41.971
+    },
+    {
+     "w": "heat?",
+     "start": 42.052,
+     "end": 42.352
+    },
+    {
+     "w": "When",
+     "start": 42.873,
+     "end": 42.973
+    },
+    {
+     "w": "the",
+     "start": 43.013,
+     "end": 43.073
+    },
+    {
+     "w": "salt",
+     "start": 43.153,
+     "end": 43.434
+    },
+    {
+     "w": "melted,",
+     "start": 43.514,
+     "end": 43.935
+    },
+    {
+     "w": "it",
+     "start": 44.075,
+     "end": 44.155
+    },
+    {
+     "w": "took",
+     "start": 44.215,
+     "end": 44.396
+    },
+    {
+     "w": "in",
+     "start": 44.576,
+     "end": 44.716
+    },
+    {
+     "w": "energy.",
+     "start": 44.796,
+     "end": 45.177
+    },
+    {
+     "w": "Now",
+     "start": 45.678,
+     "end": 45.958
+    },
+    {
+     "w": "it",
+     "start": 46.079,
+     "end": 46.159
+    },
+    {
+     "w": "freezes,",
+     "start": 46.259,
+     "end": 46.76
+    },
+    {
+     "w": "and",
+     "start": 46.98,
+     "end": 47.08
+    },
+    {
+     "w": "gives",
+     "start": 47.12,
+     "end": 47.321
+    },
+    {
+     "w": "that",
+     "start": 47.341,
+     "end": 47.501
+    },
+    {
+     "w": "energy",
+     "start": 47.581,
+     "end": 47.862
+    },
+    {
+     "w": "back.",
+     "start": 47.942,
+     "end": 48.222
+    },
+    {
+     "w": "The",
+     "start": 48.803,
+     "end": 48.884
+    },
+    {
+     "w": "inside",
+     "start": 48.964,
+     "end": 49.485
+    },
+    {
+     "w": "climbs",
+     "start": 49.525,
+     "end": 49.965
+    },
+    {
+     "w": "to",
+     "start": 49.985,
+     "end": 50.046
+    },
+    {
+     "w": "a",
+     "start": 50.106,
+     "end": 50.126
+    },
+    {
+     "w": "little",
+     "start": 50.226,
+     "end": 50.446
+    },
+    {
+     "w": "over",
+     "start": 50.486,
+     "end": 50.667
+    },
+    {
+     "w": "50",
+     "start": 50.767,
+     "end": 51.047
+    },
+    {
+     "w": "degrees,",
+     "start": 51.107,
+     "end": 51.528
+    },
+    {
+     "w": "then",
+     "start": 51.829,
+     "end": 51.989
+    },
+    {
+     "w": "slowly",
+     "start": 52.129,
+     "end": 52.49
+    },
+    {
+     "w": "cools",
+     "start": 52.55,
+     "end": 52.83
+    },
+    {
+     "w": "down.",
+     "start": 52.891,
+     "end": 53.091
+    }
+   ],
+   "pages": [
+    {
+     "text": "And the heat?",
+     "start": 41.811,
+     "end": 42.352,
+     "words": [
+      {
+       "w": "And",
+       "start": 41.811,
+       "end": 41.891
+      },
+      {
+       "w": "the",
+       "start": 41.891,
+       "end": 41.971
+      },
+      {
+       "w": "heat?",
+       "start": 42.052,
+       "end": 42.352
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "When the salt melted,",
+     "start": 42.873,
+     "end": 43.935,
+     "words": [
+      {
+       "w": "When",
+       "start": 42.873,
+       "end": 42.973
+      },
+      {
+       "w": "the",
+       "start": 43.013,
+       "end": 43.073
+      },
+      {
+       "w": "salt",
+       "start": 43.153,
+       "end": 43.434
+      },
+      {
+       "w": "melted,",
+       "start": 43.514,
+       "end": 43.935
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "it took in energy.",
+     "start": 44.075,
+     "end": 45.177,
+     "words": [
+      {
+       "w": "it",
+       "start": 44.075,
+       "end": 44.155
+      },
+      {
+       "w": "took",
+       "start": 44.215,
+       "end": 44.396
+      },
+      {
+       "w": "in",
+       "start": 44.576,
+       "end": 44.716
+      },
+      {
+       "w": "energy.",
+       "start": 44.796,
+       "end": 45.177
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Now it freezes,",
+     "start": 45.678,
+     "end": 46.76,
+     "words": [
+      {
+       "w": "Now",
+       "start": 45.678,
+       "end": 45.958
+      },
+      {
+       "w": "it",
+       "start": 46.079,
+       "end": 46.159
+      },
+      {
+       "w": "freezes,",
+       "start": 46.259,
+       "end": 46.76
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "and gives that energy",
+     "start": 46.98,
+     "end": 47.862,
+     "words": [
+      {
+       "w": "and",
+       "start": 46.98,
+       "end": 47.08
+      },
+      {
+       "w": "gives",
+       "start": 47.12,
+       "end": 47.321
+      },
+      {
+       "w": "that",
+       "start": 47.341,
+       "end": 47.501
+      },
+      {
+       "w": "energy",
+       "start": 47.581,
+       "end": 47.862
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "back.",
+     "start": 47.942,
+     "end": 48.222,
+     "words": [
+      {
+       "w": "back.",
+       "start": 47.942,
+       "end": 48.222
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "The inside climbs to a little",
+     "start": 48.803,
+     "end": 50.446,
+     "words": [
+      {
+       "w": "The",
+       "start": 48.803,
+       "end": 48.884
+      },
+      {
+       "w": "inside",
+       "start": 48.964,
+       "end": 49.485
+      },
+      {
+       "w": "climbs",
+       "start": 49.525,
+       "end": 49.965
+      },
+      {
+       "w": "to",
+       "start": 49.985,
+       "end": 50.046
+      },
+      {
+       "w": "a",
+       "start": 50.106,
+       "end": 50.126
+      },
+      {
+       "w": "little",
+       "start": 50.226,
+       "end": 50.446
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "over 50 degrees,",
+     "start": 50.486,
+     "end": 51.528,
+     "words": [
+      {
+       "w": "over",
+       "start": 50.486,
+       "end": 50.667
+      },
+      {
+       "w": "50",
+       "start": 50.767,
+       "end": 51.047
+      },
+      {
+       "w": "degrees,",
+       "start": 51.107,
+       "end": 51.528
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "then slowly cools down.",
+     "start": 51.829,
+     "end": 53.091,
+     "words": [
+      {
+       "w": "then",
+       "start": 51.829,
+       "end": 51.989
+      },
+      {
+       "w": "slowly",
+       "start": 52.129,
+       "end": 52.49
+      },
+      {
+       "w": "cools",
+       "start": 52.55,
+       "end": 52.83
+      },
+      {
+       "w": "down.",
+       "start": 52.891,
+       "end": 53.091
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "again",
+   "text": "To recharge it, you put the pad in boiling water until it is completely clear. Some of the heat of that boiling water now sits in your pocket.",
+   "screen_small": "only a pad with liquid and a disc",
+   "visual": "A pan of boiling water with a cloth on the bottom, the white pad clears up to the corners; it cools on the table and stays liquid.",
+   "start": 53.251,
+   "end": 61.221,
+   "words": [
+    {
+     "w": "To",
+     "start": 53.271,
+     "end": 53.331
+    },
+    {
+     "w": "recharge",
+     "start": 53.391,
+     "end": 53.892
+    },
+    {
+     "w": "it,",
+     "start": 53.932,
+     "end": 54.032
+    },
+    {
+     "w": "you",
+     "start": 54.192,
+     "end": 54.292
+    },
+    {
+     "w": "put",
+     "start": 54.372,
+     "end": 54.533
+    },
+    {
+     "w": "the",
+     "start": 54.573,
+     "end": 54.653
+    },
+    {
+     "w": "pad",
+     "start": 54.693,
+     "end": 54.933
+    },
+    {
+     "w": "in",
+     "start": 55.033,
+     "end": 55.093
+    },
+    {
+     "w": "boiling",
+     "start": 55.173,
+     "end": 55.534
+    },
+    {
+     "w": "water",
+     "start": 55.574,
+     "end": 55.854
+    },
+    {
+     "w": "until",
+     "start": 56.034,
+     "end": 56.315
+    },
+    {
+     "w": "it",
+     "start": 56.335,
+     "end": 56.415
+    },
+    {
+     "w": "is",
+     "start": 56.455,
+     "end": 56.555
+    },
+    {
+     "w": "completely",
+     "start": 56.615,
+     "end": 57.156
+    },
+    {
+     "w": "clear.",
+     "start": 57.196,
+     "end": 57.496
+    },
+    {
+     "w": "Some",
+     "start": 58.057,
+     "end": 58.237
+    },
+    {
+     "w": "of",
+     "start": 58.257,
+     "end": 58.317
+    },
+    {
+     "w": "the",
+     "start": 58.357,
+     "end": 58.438
+    },
+    {
+     "w": "heat",
+     "start": 58.498,
+     "end": 58.718
+    },
+    {
+     "w": "of",
+     "start": 58.818,
+     "end": 58.878
+    },
+    {
+     "w": "that",
+     "start": 58.918,
+     "end": 59.078
+    },
+    {
+     "w": "boiling",
+     "start": 59.118,
+     "end": 59.439
+    },
+    {
+     "w": "water",
+     "start": 59.479,
+     "end": 59.719
+    },
+    {
+     "w": "now",
+     "start": 59.919,
+     "end": 60.1
+    },
+    {
+     "w": "sits",
+     "start": 60.2,
+     "end": 60.48
+    },
+    {
+     "w": "in",
+     "start": 60.58,
+     "end": 60.66
+    },
+    {
+     "w": "your",
+     "start": 60.68,
+     "end": 60.8
+    },
+    {
+     "w": "pocket.",
+     "start": 60.82,
+     "end": 61.161
+    }
+   ],
+   "pages": [
+    {
+     "text": "To recharge it,",
+     "start": 53.271,
+     "end": 54.032,
+     "words": [
+      {
+       "w": "To",
+       "start": 53.271,
+       "end": 53.331
+      },
+      {
+       "w": "recharge",
+       "start": 53.391,
+       "end": 53.892
+      },
+      {
+       "w": "it,",
+       "start": 53.932,
+       "end": 54.032
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "you put the pad",
+     "start": 54.192,
+     "end": 54.933,
+     "words": [
+      {
+       "w": "you",
+       "start": 54.192,
+       "end": 54.292
+      },
+      {
+       "w": "put",
+       "start": 54.372,
+       "end": 54.533
+      },
+      {
+       "w": "the",
+       "start": 54.573,
+       "end": 54.653
+      },
+      {
+       "w": "pad",
+       "start": 54.693,
+       "end": 54.933
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "in boiling water until",
+     "start": 55.033,
+     "end": 56.315,
+     "words": [
+      {
+       "w": "in",
+       "start": 55.033,
+       "end": 55.093
+      },
+      {
+       "w": "boiling",
+       "start": 55.173,
+       "end": 55.534
+      },
+      {
+       "w": "water",
+       "start": 55.574,
+       "end": 55.854
+      },
+      {
+       "w": "until",
+       "start": 56.034,
+       "end": 56.315
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "it is completely clear.",
+     "start": 56.335,
+     "end": 57.496,
+     "words": [
+      {
+       "w": "it",
+       "start": 56.335,
+       "end": 56.415
+      },
+      {
+       "w": "is",
+       "start": 56.455,
+       "end": 56.555
+      },
+      {
+       "w": "completely",
+       "start": 56.615,
+       "end": 57.156
+      },
+      {
+       "w": "clear.",
+       "start": 57.196,
+       "end": 57.496
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "Some of the heat",
+     "start": 58.057,
+     "end": 58.718,
+     "words": [
+      {
+       "w": "Some",
+       "start": 58.057,
+       "end": 58.237
+      },
+      {
+       "w": "of",
+       "start": 58.257,
+       "end": 58.317
+      },
+      {
+       "w": "the",
+       "start": 58.357,
+       "end": 58.438
+      },
+      {
+       "w": "heat",
+       "start": 58.498,
+       "end": 58.718
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "of that boiling water",
+     "start": 58.818,
+     "end": 59.719,
+     "words": [
+      {
+       "w": "of",
+       "start": 58.818,
+       "end": 58.878
+      },
+      {
+       "w": "that",
+       "start": 58.918,
+       "end": 59.078
+      },
+      {
+       "w": "boiling",
+       "start": 59.118,
+       "end": 59.439
+      },
+      {
+       "w": "water",
+       "start": 59.479,
+       "end": 59.719
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "now sits in your pocket.",
+     "start": 59.919,
+     "end": 61.161,
+     "words": [
+      {
+       "w": "now",
+       "start": 59.919,
+       "end": 60.1
+      },
+      {
+       "w": "sits",
+       "start": 60.2,
+       "end": 60.48
+      },
+      {
+       "w": "in",
+       "start": 60.58,
+       "end": 60.66
+      },
+      {
+       "w": "your",
+       "start": 60.68,
+       "end": 60.8
+      },
+      {
+       "w": "pocket.",
+       "start": 60.82,
+       "end": 61.161
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "orchard",
+   "text": "Fruit growers use the same trick. On a frosty night, they spray their blossoming trees with water. As it turns to ice, the water gives off heat. And if there is enough of it, without a break, the blossoms usually survive.",
+   "screen_small": "FAO, 2005 · down to about -7°C",
+   "visual": "Night in an orchard, sprinklers running, blossoms in clear ice with drops falling from icicles.",
+   "start": 61.341,
+   "end": 75.231,
+   "words": [
+    {
+     "w": "Fruit",
+     "start": 61.421,
+     "end": 61.621
+    },
+    {
+     "w": "growers",
+     "start": 61.661,
+     "end": 62.082
+    },
+    {
+     "w": "use",
+     "start": 62.182,
+     "end": 62.322
+    },
+    {
+     "w": "the",
+     "start": 62.342,
+     "end": 62.422
+    },
+    {
+     "w": "same",
+     "start": 62.482,
+     "end": 62.722
+    },
+    {
+     "w": "trick.",
+     "start": 62.782,
+     "end": 63.062
+    },
+    {
+     "w": "On",
+     "start": 63.703,
+     "end": 63.783
+    },
+    {
+     "w": "a",
+     "start": 63.823,
+     "end": 63.843
+    },
+    {
+     "w": "frosty",
+     "start": 63.903,
+     "end": 64.283
+    },
+    {
+     "w": "night,",
+     "start": 64.363,
+     "end": 64.623
+    },
+    {
+     "w": "they",
+     "start": 64.924,
+     "end": 65.024
+    },
+    {
+     "w": "spray",
+     "start": 65.124,
+     "end": 65.444
+    },
+    {
+     "w": "their",
+     "start": 65.504,
+     "end": 65.624
+    },
+    {
+     "w": "blossoming",
+     "start": 65.684,
+     "end": 66.225
+    },
+    {
+     "w": "trees",
+     "start": 66.285,
+     "end": 66.705
+    },
+    {
+     "w": "with",
+     "start": 66.765,
+     "end": 66.905
+    },
+    {
+     "w": "water.",
+     "start": 66.945,
+     "end": 67.285
+    },
+    {
+     "w": "As",
+     "start": 68.026,
+     "end": 68.126
+    },
+    {
+     "w": "it",
+     "start": 68.146,
+     "end": 68.226
+    },
+    {
+     "w": "turns",
+     "start": 68.266,
+     "end": 68.506
+    },
+    {
+     "w": "to",
+     "start": 68.546,
+     "end": 68.606
+    },
+    {
+     "w": "ice,",
+     "start": 68.806,
+     "end": 68.987
+    },
+    {
+     "w": "the",
+     "start": 69.267,
+     "end": 69.347
+    },
+    {
+     "w": "water",
+     "start": 69.407,
+     "end": 69.667
+    },
+    {
+     "w": "gives",
+     "start": 69.767,
+     "end": 69.967
+    },
+    {
+     "w": "off",
+     "start": 70.027,
+     "end": 70.147
+    },
+    {
+     "w": "heat.",
+     "start": 70.227,
+     "end": 70.468
+    },
+    {
+     "w": "And",
+     "start": 71.108,
+     "end": 71.248
+    },
+    {
+     "w": "if",
+     "start": 71.268,
+     "end": 71.328
+    },
+    {
+     "w": "there",
+     "start": 71.388,
+     "end": 71.528
+    },
+    {
+     "w": "is",
+     "start": 71.548,
+     "end": 71.628
+    },
+    {
+     "w": "enough",
+     "start": 71.688,
+     "end": 71.989
+    },
+    {
+     "w": "of",
+     "start": 72.029,
+     "end": 72.129
+    },
+    {
+     "w": "it,",
+     "start": 72.189,
+     "end": 72.289
+    },
+    {
+     "w": "without",
+     "start": 72.609,
+     "end": 72.849
+    },
+    {
+     "w": "a",
+     "start": 72.869,
+     "end": 72.889
+    },
+    {
+     "w": "break,",
+     "start": 72.929,
+     "end": 73.19
+    },
+    {
+     "w": "the",
+     "start": 73.61,
+     "end": 73.69
+    },
+    {
+     "w": "blossoms",
+     "start": 73.71,
+     "end": 74.21
+    },
+    {
+     "w": "usually",
+     "start": 74.33,
+     "end": 74.651
+    },
+    {
+     "w": "survive.",
+     "start": 74.731,
+     "end": 75.191
+    }
+   ],
+   "pages": [
+    {
+     "text": "Fruit growers use the same",
+     "start": 61.421,
+     "end": 62.722,
+     "words": [
+      {
+       "w": "Fruit",
+       "start": 61.421,
+       "end": 61.621
+      },
+      {
+       "w": "growers",
+       "start": 61.661,
+       "end": 62.082
+      },
+      {
+       "w": "use",
+       "start": 62.182,
+       "end": 62.322
+      },
+      {
+       "w": "the",
+       "start": 62.342,
+       "end": 62.422
+      },
+      {
+       "w": "same",
+       "start": 62.482,
+       "end": 62.722
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "trick.",
+     "start": 62.782,
+     "end": 63.062,
+     "words": [
+      {
+       "w": "trick.",
+       "start": 62.782,
+       "end": 63.062
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "On a frosty night,",
+     "start": 63.703,
+     "end": 64.623,
+     "words": [
+      {
+       "w": "On",
+       "start": 63.703,
+       "end": 63.783
+      },
+      {
+       "w": "a",
+       "start": 63.823,
+       "end": 63.843
+      },
+      {
+       "w": "frosty",
+       "start": 63.903,
+       "end": 64.283
+      },
+      {
+       "w": "night,",
+       "start": 64.363,
+       "end": 64.623
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "they spray their blossoming",
+     "start": 64.924,
+     "end": 66.225,
+     "words": [
+      {
+       "w": "they",
+       "start": 64.924,
+       "end": 65.024
+      },
+      {
+       "w": "spray",
+       "start": 65.124,
+       "end": 65.444
+      },
+      {
+       "w": "their",
+       "start": 65.504,
+       "end": 65.624
+      },
+      {
+       "w": "blossoming",
+       "start": 65.684,
+       "end": 66.225
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "trees with water.",
+     "start": 66.285,
+     "end": 67.285,
+     "words": [
+      {
+       "w": "trees",
+       "start": 66.285,
+       "end": 66.705
+      },
+      {
+       "w": "with",
+       "start": 66.765,
+       "end": 66.905
+      },
+      {
+       "w": "water.",
+       "start": 66.945,
+       "end": 67.285
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "As it turns to ice,",
+     "start": 68.026,
+     "end": 68.987,
+     "words": [
+      {
+       "w": "As",
+       "start": 68.026,
+       "end": 68.126
+      },
+      {
+       "w": "it",
+       "start": 68.146,
+       "end": 68.226
+      },
+      {
+       "w": "turns",
+       "start": 68.266,
+       "end": 68.506
+      },
+      {
+       "w": "to",
+       "start": 68.546,
+       "end": 68.606
+      },
+      {
+       "w": "ice,",
+       "start": 68.806,
+       "end": 68.987
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "the water gives off",
+     "start": 69.267,
+     "end": 70.147,
+     "words": [
+      {
+       "w": "the",
+       "start": 69.267,
+       "end": 69.347
+      },
+      {
+       "w": "water",
+       "start": 69.407,
+       "end": 69.667
+      },
+      {
+       "w": "gives",
+       "start": 69.767,
+       "end": 69.967
+      },
+      {
+       "w": "off",
+       "start": 70.027,
+       "end": 70.147
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "heat.",
+     "start": 70.227,
+     "end": 70.468,
+     "words": [
+      {
+       "w": "heat.",
+       "start": 70.227,
+       "end": 70.468
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "And if there is enough",
+     "start": 71.108,
+     "end": 71.989,
+     "words": [
+      {
+       "w": "And",
+       "start": 71.108,
+       "end": 71.248
+      },
+      {
+       "w": "if",
+       "start": 71.268,
+       "end": 71.328
+      },
+      {
+       "w": "there",
+       "start": 71.388,
+       "end": 71.528
+      },
+      {
+       "w": "is",
+       "start": 71.548,
+       "end": 71.628
+      },
+      {
+       "w": "enough",
+       "start": 71.688,
+       "end": 71.989
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "of it, without a break,",
+     "start": 72.029,
+     "end": 73.19,
+     "words": [
+      {
+       "w": "of",
+       "start": 72.029,
+       "end": 72.129
+      },
+      {
+       "w": "it,",
+       "start": 72.189,
+       "end": 72.289
+      },
+      {
+       "w": "without",
+       "start": 72.609,
+       "end": 72.849
+      },
+      {
+       "w": "a",
+       "start": 72.869,
+       "end": 72.889
+      },
+      {
+       "w": "break,",
+       "start": 72.929,
+       "end": 73.19
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "the blossoms usually survive.",
+     "start": 73.61,
+     "end": 75.191,
+     "words": [
+      {
+       "w": "the",
+       "start": 73.61,
+       "end": 73.69
+      },
+      {
+       "w": "blossoms",
+       "start": 73.71,
+       "end": 74.21
+      },
+      {
+       "w": "usually",
+       "start": 74.33,
+       "end": 74.651
+      },
+      {
+       "w": "survive.",
+       "start": 74.731,
+       "end": 75.191
+      }
+     ],
+     "size": 80
+    }
+   ]
+  },
+  {
+   "key": "closing",
+   "text": "So turning to ice isn't only about cold. When a liquid crystallizes, it gives off heat.",
+   "screen": "When it freezes,|it gives off heat",
+   "visual": "The mittens round the white warm pad, breath in the cold air. Back to frame 0.",
+   "start": 75.351,
+   "end": 81.421,
+   "words": [
+    {
+     "w": "So",
+     "start": 75.471,
+     "end": 75.551
+    },
+    {
+     "w": "turning",
+     "start": 75.852,
+     "end": 76.152
+    },
+    {
+     "w": "to",
+     "start": 76.172,
+     "end": 76.232
+    },
+    {
+     "w": "ice",
+     "start": 76.473,
+     "end": 76.693
+    },
+    {
+     "w": "isn't",
+     "start": 76.874,
+     "end": 77.134
+    },
+    {
+     "w": "only",
+     "start": 77.254,
+     "end": 77.535
+    },
+    {
+     "w": "about",
+     "start": 77.615,
+     "end": 77.895
+    },
+    {
+     "w": "cold.",
+     "start": 77.935,
+     "end": 78.276
+    },
+    {
+     "w": "When",
+     "start": 78.757,
+     "end": 78.857
+    },
+    {
+     "w": "a",
+     "start": 78.897,
+     "end": 78.917
+    },
+    {
+     "w": "liquid",
+     "start": 78.997,
+     "end": 79.257
+    },
+    {
+     "w": "crystallizes,",
+     "start": 79.318,
+     "end": 80.139
+    },
+    {
+     "w": "it",
+     "start": 80.299,
+     "end": 80.379
+    },
+    {
+     "w": "gives",
+     "start": 80.459,
+     "end": 80.7
+    },
+    {
+     "w": "off",
+     "start": 80.8,
+     "end": 80.96
+    },
+    {
+     "w": "heat.",
+     "start": 81.06,
+     "end": 81.321
+    }
+   ],
+   "pages": [
+    {
+     "text": "So turning to ice",
+     "start": 75.471,
+     "end": 76.693,
+     "words": [
+      {
+       "w": "So",
+       "start": 75.471,
+       "end": 75.551
+      },
+      {
+       "w": "turning",
+       "start": 75.852,
+       "end": 76.152
+      },
+      {
+       "w": "to",
+       "start": 76.172,
+       "end": 76.232
+      },
+      {
+       "w": "ice",
+       "start": 76.473,
+       "end": 76.693
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "isn't only about cold.",
+     "start": 76.874,
+     "end": 78.276,
+     "words": [
+      {
+       "w": "isn't",
+       "start": 76.874,
+       "end": 77.134
+      },
+      {
+       "w": "only",
+       "start": 77.254,
+       "end": 77.535
+      },
+      {
+       "w": "about",
+       "start": 77.615,
+       "end": 77.895
+      },
+      {
+       "w": "cold.",
+       "start": 77.935,
+       "end": 78.276
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "When a liquid crystallizes,",
+     "start": 78.757,
+     "end": 80.139,
+     "words": [
+      {
+       "w": "When",
+       "start": 78.757,
+       "end": 78.857
+      },
+      {
+       "w": "a",
+       "start": 78.897,
+       "end": 78.917
+      },
+      {
+       "w": "liquid",
+       "start": 78.997,
+       "end": 79.257
+      },
+      {
+       "w": "crystallizes,",
+       "start": 79.318,
+       "end": 80.139
+      }
+     ],
+     "size": 80
+    },
+    {
+     "text": "it gives off heat.",
+     "start": 80.299,
+     "end": 81.321,
+     "words": [
+      {
+       "w": "it",
+       "start": 80.299,
+       "end": 80.379
+      },
+      {
+       "w": "gives",
+       "start": 80.459,
+       "end": 80.7
+      },
+      {
+       "w": "off",
+       "start": 80.8,
+       "end": 80.96
+      },
+      {
+       "w": "heat.",
+       "start": 81.06,
+       "end": 81.321
+      }
+     ],
+     "size": 80
+    }
+   ]
+  }
+ ],
+ "duration": 81.541,
+ "warnings": {
+  "short_pages": [
+   {
+    "beat": "hook",
+    "text": "come from?",
+    "shown_s": 0.581
+   }
+  ]
+ },
+ "build": {
+  "id": "20261231-020948-eab89333",
+  "script_sha": "10339c633f5f20f8221648cf1ec35b6b68862a3370ca94192c6cb0995e208ec4",
+  "manifest_sha": "6f086e16e4c6977d300a0212511f7116e942ae35edfa4845faf74d87630e1ab8",
+  "audio_sha": "eab8933311b2f264ea986cb5ec4cd093a1ecd122721d806f0baa3d4d93a15099",
+  "loudness": {
+   "target_lufs": -17.0,
+   "limit_dbfs": -1.0,
+   "gains_db": {
+    "hook": 0.2,
+    "inside": 1.2,
+    "wait": -0.1,
+    "click": 0.4,
+    "heat": 0.6,
+    "again": -0.1,
+    "orchard": 0.9,
+    "closing": 0.8
+   }
+  },
+  "aligned": {
+   "method": "torchaudio 2.7.1 MMS_FA (uroman eng)",
+   "at": "2026-12-31T02:12:01"
+  }
+ }
+}

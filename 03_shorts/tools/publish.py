@@ -58,6 +58,7 @@ from PIL import Image
 
 SHORTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SHORTS / "tools"))
+import lang  # noqa: E402
 from runlog import setup  # noqa: E402
 
 log = logging.getLogger("publish")
@@ -66,6 +67,7 @@ SECRETS = Path.home() / "OneDrive/Desktop/00_notes/.secrets"
 ENV_FILE = SECRETS / "api_keys.env"
 YT_CLIENT = SECRETS / "youtube_oauth_client_ugheghamprop.json"
 YT_TOKEN = SECRETS / "youtube_token_ugheghamprop.json"
+CHANNELS = SHORTS / "channels.json"   # one channel per language (DECISIONS #100): {"hy": {"name", "youtube": channel id or null}, "en": ...}; ids are public
 YT_SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
 GRAPH = "https://graph.facebook.com/v27.0"
 GRAPH_VIDEO = "https://graph-video.facebook.com/v27.0"
@@ -86,6 +88,13 @@ LINKS_HEAD = "Աղբյուրներ ու ավելին (անգլերեն)՝"   # Y
 # fact-check points the video kept as they are, told in the description instead (Hayk, 2026-12-06: "regarding factual
 # claims that didn't go into the video u can put some in the descriptions"); every platform, they hold no links
 NOTES_HEAD = "Ճշգրտումներ՝"
+ENGLISH = {LONG_LINK: "The long video:", LONG_ON_PAGE: "The long video is on our page.", LONG_ON_YOUTUBE: "The long video is on our YouTube channel.",
+           CREDITS_HEAD: "Pictures:", LINKS_HEAD: "Sources and more:", NOTES_HEAD: "Notes:"}
+
+
+def said(m, line):
+    """One of the fixed lines above in the language of the film."""
+    return line if m.get("lang", "hy") == "hy" else ENGLISH[line]
 
 
 # ---------- inputs ----------
@@ -116,6 +125,7 @@ def load_meta(short):
         raise SystemExit(f"{p}: video {video} does not exist")
     m["video_path"] = video
     m["short"] = short
+    m["lang"] = lang.channel_of(SHORTS / short)
     if m.get("thumbnail"):
         th = (SHORTS / m["thumbnail"]).resolve()
         if not th.exists() or th.stat().st_size > 2_000_000:
@@ -222,9 +232,9 @@ def text_for(m, platform):
         if line:
             parts.append(line)
     if m.get("notes"):
-        parts.append(NOTES_HEAD + "\n" + "\n".join(f"- {n}" for n in m["notes"]))
+        parts.append(said(m, NOTES_HEAD) + "\n" + "\n".join(f"- {n}" for n in m["notes"]))
     if m.get("links") and platform in CLICKABLE:
-        parts.append(LINKS_HEAD + "\n" + "\n".join(f"{label}՝ {url}" for label, url in m["links"]))
+        parts.append(said(m, LINKS_HEAD) + "\n" + "\n".join(f"{label}{'՝' if m.get('lang', 'hy') == 'hy' else ':'} {url}" for label, url in m["links"]))
     credits = SHORTS / m["short"] / "assets" / "credits.txt"   # written by tools/fetch_commons.py
     if credits.exists():
         ctext = credits.read_text(encoding="utf-8").strip()
@@ -232,7 +242,7 @@ def text_for(m, platform):
             # links are not clickable there: drop the URLs, keep author, licence and changes (2026-12-06: with the
             # URLs the survivorship caption was 2,334 characters, over Instagram's 2,200)
             ctext = re.sub(r" \(https?://(?:[^()\s]|\([^()\s]*\))*\)", "", ctext)   # a URL may hold "(cropped)"
-        parts.append(CREDITS_HEAD + "\n" + ctext)
+        parts.append(said(m, CREDITS_HEAD) + "\n" + ctext)
     tags = [h for h in m["hashtags"] if platform == "youtube" or h.lower() != "#shorts"]   # a YouTube-only tag
     tags = tags[:IG_HASHTAGS_MAX] if platform == "instagram" else tags
     if tags:
@@ -260,28 +270,51 @@ def fb_route(duration, width, height):
 
 
 # ---------- YouTube ----------
-def yt_service():
+def yt_token(code):
+    """The login of the channel for this language: a file each, so that one can never stand in for the other."""
+    return YT_TOKEN if code == "hy" else YT_TOKEN.with_name(f"youtube_token_{code}.json")
+
+
+def right_channel(yt, code):
+    """Stop unless this login belongs to the channel of this language. Both channels hang on one Google account, and the login page asks which one: one wrong click there would send English films to
+    the Armenian channel."""
+    c = json.loads(CHANNELS.read_text(encoding="utf-8")).get(code) or {}
+    if not c.get("youtube"):
+        raise SystemExit(f"there is no {lang.LANGUAGES[code].name} channel in {CHANNELS.name} yet: nothing is sent. Make the channel, then `publish.py auth youtube --lang {code}`")
+    got = yt.channels().list(part="snippet", mine=True).execute()["items"]
+    if [g["id"] for g in got] != [c["youtube"]]:
+        raise SystemExit(f"this login belongs to {[g['snippet']['title'] for g in got]}, the {lang.LANGUAGES[code].name} films go to {c['name']!r}: nothing is sent. Log in again: `publish.py auth youtube --lang {code}`")
+    return got[0]["snippet"]["title"]
+
+
+def yt_service(code="hy"):
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
-    if not YT_TOKEN.exists():
-        raise SystemExit(f"{YT_TOKEN} missing: run `python tools/publish.py auth youtube` once (as the channel Gmail)")
-    creds = Credentials.from_authorized_user_file(str(YT_TOKEN), YT_SCOPES)
+    file = yt_token(code)
+    if not file.exists():
+        raise SystemExit(f"{file} missing: run `python tools/publish.py auth youtube{'' if code == 'hy' else ' --lang ' + code}` once (as the channel Gmail)")
+    creds = Credentials.from_authorized_user_file(str(file), YT_SCOPES)
     if not creds.valid:
         if not (creds.expired and creds.refresh_token):
             raise SystemExit("YouTube token is invalid and cannot be refreshed: run `auth youtube` again")
         creds.refresh(Request())
-        YT_TOKEN.write_text(creds.to_json(), encoding="utf-8")
-    return build("youtube", "v3", credentials=creds)
+        file.write_text(creds.to_json(), encoding="utf-8")
+    yt = build("youtube", "v3", credentials=creds)
+    right_channel(yt, code)
+    return yt
 
 
-def yt_auth():
+def yt_auth(code="hy"):
     from google_auth_oauthlib.flow import InstalledAppFlow
     if not YT_CLIENT.exists():
         raise SystemExit(f"{YT_CLIENT} missing: create a Desktop OAuth client in the channel Gmail's Google Cloud project")
     creds = InstalledAppFlow.from_client_secrets_file(str(YT_CLIENT), YT_SCOPES).run_local_server(port=0)
-    YT_TOKEN.write_text(creds.to_json(), encoding="utf-8")
-    log.info(f"YouTube token saved to {YT_TOKEN} (not printed)")
+    yt_token(code).write_text(creds.to_json(), encoding="utf-8")
+    log.info(f"YouTube token saved to {yt_token(code)} (not printed)")
+    from googleapiclient.discovery import build
+    got = build("youtube", "v3", credentials=creds).channels().list(part="snippet", mine=True).execute()["items"]
+    log.info(f"this login belongs to: {[(g['snippet']['title'], g['id']) for g in got]}. The id has to stand in {CHANNELS.name} under {code!r}")
 
 
 def yt_body(m, privacy, sched):
@@ -292,7 +325,7 @@ def yt_body(m, privacy, sched):
         status["publishAt"] = datetime.fromtimestamp(sched).astimezone().isoformat()
     return {"snippet": {"title": m["title"], "description": text_for(m, "youtube"),
                         "tags": [h.lstrip("#") for h in m["hashtags"]], "categoryId": str(m["youtube_category"]),
-                        "defaultLanguage": "hy", "defaultAudioLanguage": "hy"},
+                        "defaultLanguage": m.get("lang", "hy"), "defaultAudioLanguage": m.get("lang", "hy")},
             "status": status,
             # since 2026-11-16 an omitted value no longer means "no paid placement": send false explicitly
             "paidProductPlacementDetails": {"hasPaidProductPlacement": False}}
@@ -335,6 +368,8 @@ def yt_covers_missing(yt):
     """The published Shorts whose upright cover YouTube does not have."""
     ids = {}
     for p in SHORTS.glob("*/published.json"):
+        if lang.channel_of(p.parent) != "hy":  # `check` asks the Armenian channel
+            continue
         y, spec = json.loads(p.read_text(encoding="utf-8")).get("youtube"), p.parent / "publish.json"
         cover = json.loads(spec.read_text(encoding="utf-8")).get("thumbnail") if y and spec.exists() else None
         if cover:
@@ -347,7 +382,7 @@ def yt_covers_missing(yt):
 
 def yt_post(short, m, privacy, sched):
     from googleapiclient.http import MediaFileUpload
-    yt = yt_service()
+    yt = yt_service(m["lang"])
     req = yt.videos().insert(part="snippet,status,paidProductPlacementDetails", body=yt_body(m, privacy, sched),
                              media_body=MediaFileUpload(str(m["video_path"]), mimetype="video/mp4",
                                                         chunksize=8 * 1024 * 1024, resumable=True))
@@ -450,7 +485,13 @@ Video: {w}x{h}, {dur:.0f} s, {mb:.1f} MB.
 """
 
 
+def armenian_only(short, what):
+    if lang.channel_of(SHORTS / short) != "hy":
+        raise SystemExit(f"{short} is an English film: {what} belongs to the Armenian channel (DECISIONS #100)")
+
+
 def tiktok_handoff(short):
+    armenian_only(short, "the TikTok account")
     m = load_meta(short)
     dur, w, h = probe(m["video_path"])
     need_cover(m, w, h)
@@ -619,6 +660,7 @@ def main():
     ap.add_argument("--platforms", default="youtube", help="default youtube: Facebook and Instagram go up by hand (DECISIONS #86)")
     ap.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private")
     ap.add_argument("--schedule", help="publish time with a zone, e.g. 2026-12-10T19:00+04:00")
+    ap.add_argument("--lang", choices=list(lang.LANGUAGES), default="hy", help="auth: which channel this login is for")
     ap.add_argument("--yes", action="store_true", help="really post (without it, post only prints the plan)")
     a = ap.parse_args()
     setup("publish")
@@ -626,7 +668,7 @@ def main():
     if a.command == "auth":
         if a.target != "youtube":
             raise SystemExit("auth: only 'youtube' (Meta tokens are made in the Graph API Explorer, see PUBLISHING.md)")
-        yt_auth()
+        yt_auth(a.lang)
     elif a.command == "check":
         if a.target not in (None, "meta"):
             raise SystemExit("check: nothing after it, or 'meta'")
@@ -635,7 +677,7 @@ def main():
         y = published(a.target or "").get("youtube") if a.target else None
         if not y:
             raise SystemExit("cover: give the folder of a Short that is on YouTube")
-        yt_cover(yt_service(), y.get("id") or youtube_id(y["url"]), load_meta(a.target))
+        yt_cover(yt_service(lang.channel_of(SHORTS / a.target)), y.get("id") or youtube_id(y["url"]), load_meta(a.target))
     elif a.command == "tiktok":
         if not a.target:
             raise SystemExit("tiktok: give the episode folder")
@@ -656,6 +698,8 @@ def main():
         bad = [p for p in platforms if p not in PLATFORMS]
         if bad:
             raise SystemExit(f"unknown platform(s) {bad}; TikTok is uploaded by hand in TikTok Studio")
+        if lang.channel_of(SHORTS / a.target) != "hy" and platforms != ["youtube"]:
+            raise SystemExit("the English films go to YouTube only for now (DECISIONS #100); Meta and TikTok hold the Armenian channel's accounts")
         sched = schedule_ts(a.schedule)
         m = plan(a.target, platforms, a.privacy, sched)
         if a.command == "post":

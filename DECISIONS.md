@@ -2,6 +2,15 @@
 
 Newest at the top.
 
+## 100. A film has a language; English films go to a channel of their own; one scene serves both languages
+
+- **Date / status:** 2026-12-31, active (code only: the English channel does not exist yet, nothing is posted)
+- **Decision:** One folder is one film in one language, and its script file says which: `beats.hy.json` or `beats.en.json` (`03_shorts/tools/lang.py`). Films exist in Armenian only, in English only, or in both. An English-only film has a scene written in English. A film in both languages has a second folder `<short>_en/` (`tools/new_english.py`) with its own script, voice, drafts, cover and posting, but the same scene; `render/src/data/<short>_en.picture.json` holds the English for its cue words and for the words in the picture (`render/src/lang.tsx`). `channels.json` holds one YouTube channel per language, and `publish.py` stops when the login belongs to another one. English goes to YouTube only for now.
+- **Why:** Aik, "from some point i want to post in english as well (to a different channel)", then "some videos are gonna be only english or only aremnian - start code related work already pls". Captions, titles, labels and sources are drawn into the picture, so a second audio track on the Armenian video would be half a film. A median scene hangs on 52 Armenian cue words and shows 22 Armenian texts.
+- **Kept safe by:** a cue word or text without its English stops the render, and so does any Armenian letter that still reaches the picture (both tried on purpose); `check_cues.py <short>_en` finds them before a render. Armenian films: 222 caption and timing results compared before and after, all the same.
+- **Alternatives rejected:** a copy of each scene in English (80 scenes, every fix twice); both scripts in one folder with a switch (drafts, voice, approval and posts of two films would mix in one place); YouTube's automatic dubbing (it has no Armenian, and the picture stays Armenian).
+- **What would change this:** a third language (the `_en` suffix and the picture file would need a name per language); an English channel that earns money (the word aligner's model is for non-commercial use, #41).
+
 ## 99. A large batch nobody waits for renders overnight on the Google Cloud box
 
 - **Date / status:** 2026-12-30, active; adds to #96, which stays as it is for single films

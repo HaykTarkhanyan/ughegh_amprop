@@ -10,6 +10,12 @@ Details: `03_shorts/README.md` (script rules, steps), `manim/README.md` + `manim
 `render/README.md` (Remotion, GCP finals), `PUBLISHING.md` (platforms, analytics), `CONVENTIONS.md` (decided rules),
 `DECISIONS.md` (why). Read the last 2-3 `_work_sessions/` logs and the `_learnings/` file names first.
 
+## English films (DECISIONS #100)
+
+One folder is one film in one language: `beats.hy.json` or `beats.en.json`. The English version of an Armenian 3D film: `python tools/new_english.py <short>`, fill in the script and
+`render/src/data/<short>_en.picture.json`, `python check_cues.py <short>_en` in `render/`, then every step below with the name `<short>_en` (composition `<Id>En`). English is written for the ear, not
+translated word for word. YouTube only; the English channel does not exist yet, and `publish.py` stops until it stands in `channels.json`.
+
 ## Working alongside other sessions
 
 - Often another session works in the same tree (ListAgents: names like `UA_videos`). Message it before touching shared

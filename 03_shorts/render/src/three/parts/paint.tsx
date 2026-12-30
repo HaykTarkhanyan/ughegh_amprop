@@ -5,6 +5,7 @@ import { continueRender, delayRender } from "remotion";
 import * as THREE from "three";
 import { fontLoaded } from "../../theme";
 import type { V3 } from "../kit3";
+import { tr } from "../../lang";
 import { RBox, clay, metal } from "../studio";
 
 const mats = new Map<string, THREE.MeshStandardMaterial>();
@@ -20,7 +21,8 @@ export const canvasMat = (key: string, w: number, h: number, draw: (g: CanvasRen
 };
 export const INK3 = "#2E2933";
 // one line of text, `h` metres high; it shrinks to fit `max` metres of width
-export const Words: React.FC<{ children: string; at?: V3; rot?: V3; h: number; max?: number; color?: string }> = ({ children: s, at = [0, 0, 0], rot, h, max = 9, color = INK3 }) => {
+export const Words: React.FC<{ children: string; at?: V3; rot?: V3; h: number; max?: number; color?: string }> = ({ children, at = [0, 0, 0], rot, h, max = 9, color = INK3 }) => {
+  const s = tr(children);
   const H = 160, W = Math.max(160, Math.round(s.length * 118)), m = canvasMat(`w|${s}|${color}`, W, H, (g) => { g.font = "850 112px NotoArm"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = color; g.fillText(s, W / 2, H / 2 + 5, W); });
   const w = (h * W) / H, k = Math.min(1, max / w);
   return <mesh position={at} rotation={rot} scale={[w * k, h * k, 1]} material={m} receiveShadow><planeGeometry args={[1, 1]} /></mesh>;

@@ -130,7 +130,8 @@ def pack(short: str, tar: Path, cmd: str) -> None:
             # of src/data only this Short's timeline (the data is 95% of src/); src/one.tsx exists only on the other machine
             (Path(d) / "one.tsx").write_text(one_entry(short), encoding="utf-8")
             t.add(Path(d) / "one.tsx", "src/one.tsx")
-            data = [f"src/data/{short}.json"] + data_of(short)
+            picture = picture_of(short)
+            data = [f"src/data/{short}.json"] + data_of(short) + ([f"src/data/{short}.picture.json"] if picture else [])
             t.add(HERE / "src", "src", filter=lambda i: i if i.isdir() or not i.name.startswith("src/data/") or i.name in data else None)
             for f in HERE.glob("tsconfig*.json"):
                 t.add(f, f.name)
@@ -141,9 +142,9 @@ def pack(short: str, tar: Path, cmd: str) -> None:
                 t.add(f, f.name)
             for p in ("brand", "sfx", "NotoSansArmenian-Variable.ttf"):
                 t.add(HERE / "public" / p, f"public/{p}")
-            for f in (HERE / "public" / short).glob("*"):  # photographs of this film; voices go another way (send), Manim pictures are not for this machine
+            for f in [f for d in [short] + ([picture["of"]] if picture else []) for f in (HERE / "public" / d).glob("*")]:  # photographs of this film; voices go another way (send), Manim pictures are not for this machine
                 if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".svg", ".json"):
-                    t.add(f, f"public/{short}/{f.name}")
+                    t.add(f, f"public/{f.parent.name}/{f.name}")
             t.add(Path(d) / "cmd.sh", "cmd.sh")
 
 
@@ -196,6 +197,12 @@ def fetch_job(job: str, out: Path, t0: float) -> int:
     return rc
 
 
+def picture_of(short: str) -> dict | None:
+    """The English words for the picture of a film in both languages (src/lang.tsx); None for a film with a scene of its own."""
+    f = HERE / f"src/data/{short}.picture.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+
 def data_of(short: str) -> list[str]:
     """Every src/data file the scene reaches through its imports (the globe's coastlines, a demo's numbers, another scene's timeline)."""
     todo, seen, out = [HERE / "src" / "three" / re.search(r'"\./three/([\w/]+)"', one_entry(short).split("StudioShort", 1)[1]).group(1)], set(), set()
@@ -215,17 +222,20 @@ def data_of(short: str) -> list[str]:
 
 
 def one_entry(short: str) -> str:
-    """An entry point with this Short alone, so that a broken scene of another Short cannot stop it (several are drawn at once)."""
+    """An entry point with this Short alone, so that a broken scene of another Short cannot stop it (several are drawn at once). The English version of a film uses the scene of the Armenian one."""
+    picture = picture_of(short)
+    scene = picture["of"] if picture else short
     for f in sorted((HERE / "src" / "three").glob("*.tsx")):
         text = f.read_text(encoding="utf-8")
         name = re.search(r"export const (\w+): StudioDef", text)
-        if name and f'from "../data/{short}.json"' in text:
+        if name and f'from "../data/{scene}.json"' in text:
             # the frame the film has in studio_index.tsx: some use the clear one (captions lower, StudioShortClear.tsx)
             clear = f"studioCompositionClear({name.group(1)})" in (HERE / "src/studio_index.tsx").read_text(encoding="utf-8")
             fn, file = ("studioCompositionClear", "StudioShortClear") if clear else ("studioComposition", "StudioShort")
             return (f'import {{ registerRoot }} from "remotion";\nimport "./theme";\nimport {{ {fn} }} from "./three/{file}";\n'
-                    f'import {{ {name.group(1)} }} from "./three/{f.stem}";\n\nregisterRoot(() => <>{{{fn}({name.group(1)})}}</>);\n')
-    raise SystemExit(f"no scene in src/three/ exports a StudioDef for {short} (it must import ../data/{short}.json)")
+                    f'import {{ {name.group(1)} }} from "./three/{f.stem}";\n' + (f'import {{ inEnglish }} from "./lang";\nimport RAW from "./data/{short}.json";\nimport PICTURE from "./data/{short}.picture.json";\n' if picture else "")
+                    + f'\nregisterRoot(() => <>{{{fn}({f"inEnglish({name.group(1)}, RAW, PICTURE)" if picture else name.group(1)})}}</>);\n')
+    raise SystemExit(f"no scene in src/three/ exports a StudioDef for {short} (it must import ../data/{scene}.json)")
 
 
 def main() -> None:

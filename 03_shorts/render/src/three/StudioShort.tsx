@@ -18,13 +18,15 @@ import { FONT, pop, ramp } from "../theme";
 import { clamp01 } from "./kit3";
 import { SourceCard } from "./SourceCard";
 import { COVER, setCover, setFull } from "./studio";
+import { Guard, setLang, tr, withCues } from "../lang";
+import type { Lang, Picture } from "../lang";
 import type { Timeline } from "./SourceCard";
 
 export const FPS = 30;
 export const SOURCE_Y = 1118; // top of the card whose middle is at y 1150
 export const CAP_TOP = 1270;
 const FULL_CAP_TOP = 1320, FULL_SOURCE_Y = 1244; // full height: the captions lower (Aik, 2026-12-25), the source card still right above them
-export type StudioDef = { id: string; short: string; raw: unknown; Scene: React.FC<{ S: Timeline }>; cues: (S: Timeline) => Cue[]; ownTitle?: string[]; bare?: (S: Timeline) => [number, number][]; classic?: boolean; page?: [string, string]; dimCaps?: (S: Timeline) => [number, number][]; capTop?: number }; // capTop: top of the captions, only read by studioCompositionClear (default 1320)
+export type StudioDef = { id: string; short: string; raw: unknown; Scene: React.FC<{ S: Timeline }>; cues: (S: Timeline) => Cue[]; ownTitle?: string[]; bare?: (S: Timeline) => [number, number][]; classic?: boolean; page?: [string, string]; dimCaps?: (S: Timeline) => [number, number][]; capTop?: number; lang?: Lang; picture?: Picture }; // lang, picture: src/lang.tsx; capTop: top of the captions, only read by studioCompositionClear (default 1320)
 
 // Full height (DECISIONS #87; Aik, 2026-12-25: "full height animations and captions are on top of them"): no veil, the picture's centre at y `cy`, everything `zoom` times
 // larger, captions on the picture. The default; `classic: true` in a StudioDef keeps the cream area below (published before). Other numbers for a try: --props {"full":{"cy":840,"zoom":1.2,"cap":"pop"}}.
@@ -39,7 +41,7 @@ const POP_CAP = { style: "pop", ink: "#FFFFFF", hi: "#FFD43B", hiInk: "#FFD43B",
 // a title in one or two lines ("line 1|line 2"), the last one on the highlighter, as manim's two_lines
 export const Title: React.FC<{ text: string; on: number; y?: number; size?: number; t?: number; t0?: number }> = ({ text, on, y = 168, size = 74 }) => {
   if (on <= 0.01 || COVER.on) return null;
-  const lines = text.split("|");
+  const lines = tr(text).split("|");
   const fit = (s: string) => Math.min(size, 1190 / Math.max(1, s.length * 0.98));
   return (
     <div style={{ position: "absolute", left: 100, width: 880, top: y, textAlign: "center", opacity: clamp01(on * 1.6), transform: `translateY(${(1 - clamp01(on)) * -16}px)` }}>
@@ -85,7 +87,7 @@ const Caps: React.FC<React.ComponentProps<typeof CaptionsV2> & { dim: [number, n
 };
 
 const load = (d: StudioDef) => {
-  const S = loadTimeline(d.raw, d.short, "portrait_v2");
+  const S = withCues(loadTimeline(d.raw, d.short, "portrait_v2"), d);
   const EC = endCardTiming(S.beats);
   return { S, EC, frames: Math.ceil(EC.total * FPS), silent: (d.raw as { narrator?: string }).narrator === "planned" };
 };
@@ -97,11 +99,12 @@ export const studioComposition = (d: StudioDef) => {
   const bare = d.bare?.(S) ?? []; // stretches in which the scene has the whole frame: no captions, no veil, no source card
   // audioOnly: no picture, only the sound (resound.py puts it under a finished picture)
   const Short: React.FC<{ audioOnly?: boolean; cover?: { cy: number } | null; full?: Full | null }> = ({ audioOnly, cover, full }) => {
+    setLang(d);
     if (full) setFull(full.cy, full.zoom);
     if (cover) { setCover(cover.cy); return <AbsoluteFill style={{ background: L.bg }}><d.Scene S={S} /></AbsoluteFill>; }
     return (
     <LookCtx.Provider value={L}>
-      <AbsoluteFill style={{ background: full ? pageOf(d.page ?? PAGE) : L.bg }}>
+      <Guard><AbsoluteFill style={{ background: full ? pageOf(d.page ?? PAGE) : L.bg }}>
         {audioOnly ? null : <d.Scene S={S} />}
         <Unless spans={bare}>
           {full ? null : <div style={{ position: "absolute", left: 0, right: 0, top: 1120, bottom: 0, background: "linear-gradient(180deg, #FFF7EE00 0px, #FFF7EEE6 90px, #FFF7EE 130px)" }} />}
@@ -111,7 +114,7 @@ export const studioComposition = (d: StudioDef) => {
         <Sequence from={Math.round(EC.from * FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
         {silent ? null : <Audio src={staticFile(`${d.short}/${S.audio}`)} />}
         <Sfx cues={cues} />
-      </AbsoluteFill>
+      </AbsoluteFill></Guard>
     </LookCtx.Provider>
     );
   };

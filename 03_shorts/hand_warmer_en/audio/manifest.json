@@ -1,0 +1,72 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "text": "This pad is cold, and it's liquid inside. Click the metal disc, and it freezes solid. And it gets hot. So where does the heat come from?",
+      "file": "hook.wav",
+      "seconds": 8.67,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "inside": {
+      "text": "Inside is a salt made from the acid in vinegar, mixed with water. Its crystals melt at about 58 degrees Celsius. So in your room, it should be solid. But it stayed liquid.",
+      "file": "inside.wav",
+      "seconds": 12.36,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "wait": {
+      "text": "To freeze, it needs a first tiny crystal for the others to grow on. The liquid has none, so it just waits. One sample waited for more than two years.",
+      "file": "wait.wav",
+      "seconds": 9.72,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "click": {
+      "text": "Experiments suggest that tiny crystals hide inside the disc itself. Your click lets them out, and within seconds, crystals race through the whole pad.",
+      "file": "click.wav",
+      "seconds": 10.55,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "heat": {
+      "text": "And the heat? When the salt melted, it took in energy. Now it freezes, and gives that energy back. The inside climbs to a little over 50 degrees, then slowly cools down.",
+      "file": "heat.wav",
+      "seconds": 11.38,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "again": {
+      "text": "To recharge it, you put the pad in boiling water until it is completely clear. Some of the heat of that boiling water now sits in your pocket.",
+      "file": "again.wav",
+      "seconds": 7.97,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "orchard": {
+      "text": "Fruit growers use the same trick. On a frosty night, they spray their blossoming trees with water. As it turns to ice, the water gives off heat. And if there is enough of it, without a break, the blossoms usually survive.",
+      "file": "orchard.wav",
+      "seconds": 13.89,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "closing": {
+      "text": "So turning to ice isn't only about cold. When a liquid crystallizes, it gives off heat.",
+      "file": "closing.wav",
+      "seconds": 6.07,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    }
+  }
+}

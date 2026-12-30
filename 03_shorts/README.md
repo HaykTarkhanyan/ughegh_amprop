@@ -59,6 +59,8 @@ drawing the scene, the paid Gemini review); paid voice only with `--voice`. `pyt
 From `03_shorts/`. Setup once: Python 3.14 with `requirements.txt` (`uv pip install -r requirements.txt`), ffmpeg on
 PATH, and `npm ci` in `render/`. Offline tests: `python -m unittest discover -s tests` (about 1 s).
 
+0. In English? A film only in English gets `<short>/beats.en.json` and a scene written in English (`lang: "en"` in its StudioDef). The English version of an Armenian film: `python tools/new_english.py <short>`,
+   then the steps below with the name `<short>_en` and `beats.en.json`; the scene is not copied (`ENGLISH_CHANNEL.md`, DECISIONS #100).
 1. Write `<short>/beats.hy.json`: `[{key, text, screen?, screen_small?, visual, pause_after?}]`, following the script
    rules above. Lint the Armenian (extract the texts to a .txt, run the style guide's `lint_armenian.py --style`), then
    `python tools/plan_script.py <short>` (the length line is a planning estimate, not a measurement). A 16:9 episode

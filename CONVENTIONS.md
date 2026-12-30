@@ -103,6 +103,12 @@ Recurring choices, written down once they have been made twice.
 - No Gemini review (`tools/gemini_review.py`) without asking Aik first, even though it costs only 2-3 cents (Aik, 2026-12-28: "pls dont do
   gemini reviews without asking me"). The Gemini voice (`tts_gemini.py`) is a different thing and stays as it is.
 
+## English films (DECISIONS #100)
+
+- New tools never name `beats.hy.json`: they ask `tools/lang.py` (`beats_path`, `lang_of`, `folders`, `channel_of`).
+- A text that a scene draws without `Tag`, `Title`, `Words` or a canvas gets `tr()` round it (`render/src/lang.tsx`) when the film gets an English version; the render says where.
+- English scripts: plain spoken English, straight quotes, no typographic dashes, Celsius.
+
 ## Manim scenes (03_shorts/manim, DECISIONS #57)
 
 - Every new Short has the same layout (`manim/layout.py`, `HOUSE_LAYOUT = True`): all on the centre line x 540, picture inside

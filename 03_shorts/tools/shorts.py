@@ -61,7 +61,7 @@ def state(name: str, approved: str | None, three: str, now: datetime) -> dict:
     row = {"short": name, "turn": None, "todo": "", "days": None, "file": None}
     if posts:
         times = [t for t in map(when, posts.values()) if t]
-        missing = [p for p in (PLATFORMS if lang.lang_of(d) == "hy" else ("youtube",)) if p not in posts]  # the English channel is on YouTube only (DECISIONS #100)
+        missing = [p for p in (PLATFORMS if lang.channel_of(d) == "hy" else ("youtube",)) if p not in posts]  # the English channel is on YouTube only (DECISIONS #100)
         future = [t for t in times if t > now]
         row["turn"] = "scheduled" if future else "live"
         if future:

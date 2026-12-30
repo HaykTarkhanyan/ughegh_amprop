@@ -1,6 +1,6 @@
 # Posting in English too: what it takes
 
-Research of 31 December 2026, asked for by Aik ("from some point i want to post in english as well (to a different channel), pls see what wed need for that"). **Nothing is decided, created or changed.**
+Research of 31 December 2026, asked for by Aik ("from some point i want to post in english as well (to a different channel), pls see what wed need for that"). The code part was built the same night (DECISIONS #100, "Built" below); no channel exists and nothing is posted.
 
 ## Why the English films must be films of their own
 
@@ -21,6 +21,13 @@ Research of 31 December 2026, asked for by Aik ("from some point i want to post 
 | Posting | one YouTube token, one list of accounts | a second token (same Google project), `published.en.json` |
 
 **Way to build it:** one language layer, `<short>/en.json` (script, cue words, picture texts), read when a film is rendered with `lang=en`. The scenes stay as they are, so a fix in a picture reaches both languages. Rejected: a copy of every scene file (80 films, every fix twice).
+
+## Built (31 December 2026)
+
+`tools/lang.py` (which language a folder is in), `tools/new_english.py` (starts an English version), `render/src/lang.tsx` (one scene in two languages), `render/check_cues.py <short>_en` (what is missing), `channels.json` and the lock in
+`tools/publish.py`. First film through it: `hand_warmer_en` (voice, word times, draft). An English version takes: the script, about 20 to 90 cue words, 10 to 60 texts, a look at the frames.
+Not built yet: covers with English titles need nothing new (`covers.json` takes any text); the website and the analytics show the Armenian channel only; a logo for the shirt and the end card (the brain is the same) once the
+English channel has a name; an English scene that needs a wider label than the Armenian one is moved by hand.
 
 ## Which films
 

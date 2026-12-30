@@ -5,6 +5,7 @@ import { AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig } from "
 import { FONT, easeOut, lerp, pop, ramp } from "../theme";
 import { useLook } from "./looks";
 import { Sfx } from "./sfx";
+import { tr } from "../lang";
 
 export const useT = () => {
   const frame = useCurrentFrame();
@@ -209,7 +210,7 @@ export const SubscribeEnd: React.FC<{ from: number }> = ({ from }) => {
         { t: from + 1.5, name: "swish" }, { t: from + 2.42, name: "click" }, { t: from + 2.5, name: "chime" }]} />
       <div style={{ position: "absolute", left: 420, top: 1250, opacity: clamp01(up * 2) * (1 - ramp(k, 1.9, 0.4)), transform: `scale(${(0.7 + 0.3 * Math.min(1, up)) * (1 - 0.1 * press1)})`, transformOrigin: "0% 50%" }}>
         <span style={{ display: "inline-block", padding: "18px 34px", borderRadius: 44, background: done ? L.panel : L.bone, border: `${L.lineW}px solid ${done ? L.faint : L.headLine}`, color: done ? L.dim : "#FFFFFF", fontFamily: FONT, fontSize: 42, fontWeight: 900, whiteSpace: "nowrap" }}>
-          {done ? "✓ Բաժանորդագրված" : "Բաժանորդագրվիր"}
+          {tr(done ? "✓ Բաժանորդագրված" : "Բաժանորդագրվիր")}
         </span>
         {[0, 1, 2, 3, 4].map((j) => {
           const a = (-150 + j * 30) * (Math.PI / 180);

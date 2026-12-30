@@ -1,0 +1,64 @@
+[
+  {
+    "key": "hook",
+    "text": "This pad is cold, and it's liquid inside. Click the metal disc, and it freezes solid. And it gets hot. So where does the heat come from?",
+    "hy": "Այս տոպրակը սառն է ու հեղուկ։ Չխկացնում ես մետաղե սկավառակը, ու տոպրակը պնդանում է ու տաքանում։ Որտեղի՞ց է տաքությունը։",
+    "screen": "It freezes,|and gets hot",
+    "hy_screen": "Պնդանում է|ու տաքանում",
+    "visual": "Frame 0: a clear pad with liquid in two mittens, a metal disc inside near the corner; one white spot has just appeared at the disc."
+  },
+  {
+    "key": "inside",
+    "text": "Inside is a salt made from the acid in vinegar, mixed with water. Its crystals melt at about 58 degrees Celsius. So in your room, it should be solid. But it stayed liquid.",
+    "hy": "Մեջը քացախաթթվի աղ է՝ ջրի հետ։ Դրա բյուրեղը հալվում է մոտ 58 աստիճանում։ Սենյակում պետք է պինդ լիներ, բայց հեղուկ է մնացել։",
+    "screen_small": "sodium acetate · Kong et al., 2016",
+    "hy_screen_small": "նատրիումի ացետատ · Kong et al., 2016",
+    "visual": "The pad beside a thermometer with a mark at 58 and the liquid at 20, far below the mark."
+  },
+  {
+    "key": "wait",
+    "text": "To freeze, it needs a first tiny crystal for the others to grow on. The liquid has none, so it just waits. One sample waited for more than two years.",
+    "hy": "Պնդանալու համար նրան առաջին բյուրեղիկն է պետք, որից մյուսները կաճեն։ Հեղուկի մեջ չկա այդ մեկը, ու նա սպասում է։ Մի նմուշ այդպես երկու տարուց ավելի էր մնացել։",
+    "screen_small": "Kong et al., 2016",
+    "visual": "Particles jostle without order; an empty place in the middle where the first brick of a lattice should lie; a calendar turns two years."
+  },
+  {
+    "key": "click",
+    "text": "Experiments suggest that tiny crystals hide inside the disc itself. Your click lets them out, and within seconds, crystals race through the whole pad.",
+    "hy": "Փորձերի համաձայն՝ մանր բյուրեղիկներ թաքնված են հենց սկավառակի մեջ։ Չխկացնելիս դրանք դուրս են գալիս, ու բյուրեղները վայրկյանների ընթացքում տարածվում են ամբողջ տոպրակով։",
+    "screen_small": "Rogerson & Cardoso, 2003 · Sandnes, 2008",
+    "visual": "The disc bends; strongly enlarged: a slit with two metal edges, tiny crystals come out; white needles run from the disc through the pad."
+  },
+  {
+    "key": "heat",
+    "text": "And the heat? When the salt melted, it took in energy. Now it freezes, and gives that energy back. The inside climbs to a little over 50 degrees, then slowly cools down.",
+    "hy": "Իսկ տաքությունը որտեղի՞ց է։ Հալվելիս աղը ջերմություն էր վերցրել։ Հիմա պնդանում է ու հետ է տալիս այն։ Տոպրակի ներսը հասնում է 50 աստիճանից մի քիչ ավելի, հետո կամաց սառչում է։",
+    "screen_small": "US patent 4,077,390",
+    "hy_screen_small": "ԱՄՆ արտոնագիր 4,077,390",
+    "visual": "Particles snap into the lattice, each gives off an orange spark of heat; the thermometer climbs from 20 to a little over 50, stays a while and starts to sink."
+  },
+  {
+    "key": "again",
+    "text": "To recharge it, you put the pad in boiling water until it is completely clear. Some of the heat of that boiling water now sits in your pocket.",
+    "hy": "Նորից լիցքավորելու համար տոպրակը եռման ջրի մեջ ես դնում, մինչև լրիվ թափանցիկ դառնա։ Եռման ջրի ջերմության մի մասն ես պահում գրպանումդ։",
+    "screen_small": "only a pad with liquid and a disc",
+    "hy_screen_small": "միայն հեղուկով ու սկավառակով տոպրակը",
+    "visual": "A pan of boiling water with a cloth on the bottom, the white pad clears up to the corners; it cools on the table and stays liquid."
+  },
+  {
+    "key": "orchard",
+    "text": "Fruit growers use the same trick. On a frosty night, they spray their blossoming trees with water. As it turns to ice, the water gives off heat. And if there is enough of it, without a break, the blossoms usually survive.",
+    "hy": "Այս հնարքն այգեպաններն էլ գիտեն։ Ցրտահարության գիշերը ծաղկած ծառերին ջուր են ցողում։ Ջուրը սառույց դառնալիս ջերմություն է տալիս, ու եթե ջուրը բավարար է ու չի ընդհատվում, ծաղիկը սովորաբար փրկվում է։",
+    "screen_small": "FAO, 2005 · down to about -7°C",
+    "hy_screen_small": "FAO, 2005 · մինչև մոտ -7°",
+    "visual": "Night in an orchard, sprinklers running, blossoms in clear ice with drops falling from icicles."
+  },
+  {
+    "key": "closing",
+    "text": "So turning to ice isn't only about cold. When a liquid crystallizes, it gives off heat.",
+    "hy": "Սառույց դառնալը միայն ցուրտ չի նշանակում։ Հեղուկը բյուրեղանալիս ջերմություն է տալիս։",
+    "screen": "When it freezes,|it gives off heat",
+    "hy_screen": "Բյուրեղանալիս|ջերմություն է տալիս",
+    "visual": "The mittens round the white warm pad, breath in the cold air. Back to frame 0."
+  }
+]

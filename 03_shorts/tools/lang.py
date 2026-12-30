@@ -39,7 +39,7 @@ def _spoken_en(text: str) -> str:
 class Language:
     code: str
     name: str
-    chars_per_min: int                     # how fast the voice is, for plans made before it exists
+    chars_per_min: int                     # how fast the voice is, for plans made before it exists (English: 912 measured on hand_warmer_en)
     spoken: Callable[[str], str]           # numbers spelled out, for lengths and for the word aligner
     uroman: str                            # the aligner's name for the language
     never_first: frozenset = field(default_factory=frozenset)   # words that must not open a caption page
@@ -50,7 +50,7 @@ LANGUAGES = {
     "hy": Language("hy", "Armenian", 870, hy_numbers.spoken, "hye",
                    frozenset({"է", "են", "էր", "էին", "եմ", "ես", "ենք", "եք", "էի", "էիր", "էինք", "էիք"}),
                    frozenset({"որ", "ու", "և", "իսկ", "բայց", "երբ"})),
-    "en": Language("en", "English", 900, _spoken_en, "eng", frozenset(),
+    "en": Language("en", "English", 910, _spoken_en, "eng", frozenset(),
                    frozenset(w for s in "a an the and but or that of to in at on for with by is are was were".split() for w in (s, s.capitalize()))),
 }
 
@@ -63,6 +63,11 @@ def lang_of(folder: Path) -> str:
     if not found:
         raise SystemExit(f"no script in {folder} (beats.hy.json or beats.en.json)")
     raise SystemExit(f"{folder} has two scripts ({', '.join(found)}): one folder is one film in one language, the English one belongs in {folder.name}_en (tools/new_english.py)")
+
+
+def channel_of(folder: Path) -> str:
+    """The channel a folder's posts are on. The webinars and long videos have no script file here: they are the Armenian channel's."""
+    return lang_of(folder) if any((folder / f"beats.{c}.json").exists() for c in LANGUAGES) else "hy"
 
 
 def language(folder: Path) -> Language:
