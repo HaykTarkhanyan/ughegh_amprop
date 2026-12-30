@@ -447,16 +447,22 @@ const Limit: Shot = ({ t, T }) => {
 };
 
 const Night: Shot = ({ t, T }) => {
-  const dawn = smooth((t - T.wake + 1.8) / 1.4), g = spread(T.wake - 2.0, T.wake - 0.9, 8), n = 32 + inNow(t, g, 32, 12), hh = lerp(0, 1, clamp01((t - T.nig.start) / (T.wake + 1.2 - T.nig.start))), min = Math.round((23.5 * 60 + hh * 7.5 * 60) / 5) * 5, h24 = Math.floor(min / 60) % 24, sleep = 1 - smooth((t - T.wake + 1.8) / 0.4);
-  const V = shotAt(t, [{ at: 0, c: [-0.4, 0.5, 7.6], h: 12.4, yaw: 0.22, pitch: 0.62, fov: 26 }, { at: T.nig.start, dur: T.wake - T.nig.start - 1.8, c: [-0.4, 0.8, 9.6], h: 10.8, yaw: 0.1, pitch: 0.52, fov: 26 }, { at: T.wake - 1.8, dur: 2.2, c: [0, 0.2, 4.4], h: 12.8, yaw: 0, pitch: 0.74, fov: 26 }]), D = r10(dawn), mixc = (a: string, b: string) => `#${new THREE.Color(a).lerp(new THREE.Color(b), D).getHexString()}`;
+  // two nights: the lot fills and the gate stays shut; then the clock runs back, and the second phone waits at 80 until the morning
+  const S0 = T.nig.start, B = T.many - 0.3, two = t >= B, W = T.wake, back = clamp01((t - B) / 0.4), dawn = smooth((t - W + 0.75) / 1.1);
+  const ga = spread(S0 - 1.6, S0 + 0.1, 8), gb = spread(W - 0.9, W + 0.1, 8, 0.9), g = two ? gb : ga, n = 32 + inNow(t, g, 32, 17);
+  const late = !two ? 210 * clamp01((t - S0) / (B - S0)) : back < 1 ? 210 * (1 - back) : t < W - 0.7 ? 360 * clamp01((t - B - 0.4) / (W - 0.7 - B - 0.4)) : 360 + 90 * clamp01((t - W + 0.7) / 1.9);
+  const min = Math.round((23.5 * 60 + late) / 5) * 5, h24 = Math.floor(min / 60) % 24, sleep = Math.min(smooth((t - S0 - 1.2) / 0.4), 1 - smooth((t - W + 0.75) / 0.4));
+  const leave: Placed[] = two && back < 1 ? [32, 33, 34, 35, 36, 37, 38, 39].map((i) => { const a = parked(i); return { p: [a.p[0], a.p[1] + 5 * back, a.p[2] - 16 * back * back] as V3, yaw: a.yaw }; }) : [];
+  const V = shotAt(t, [{ at: 0, c: [-0.4, 0.5, 7.6], h: 12.4, yaw: 0.22, pitch: 0.62, fov: 26 }, { at: T.nig.start, dur: W - S0 - 0.75, c: [-0.4, 0.8, 9.6], h: 10.8, yaw: 0.1, pitch: 0.52, fov: 26 }, { at: W - 0.75, dur: 1.8, c: [0, 0.2, 4.4], h: 12.8, yaw: 0, pitch: 0.74, fov: 26 }]), D = r10(dawn), mixc = (a: string, b: string) => `#${new THREE.Color(a).lerp(new THREE.Color(b), D).getHexString()}`;
   return (
     <>
       <Table view={V} tint={mixc("#6E7FB8", "#FFE9CF")} bg={mixc("#222C58", "#F9D9B5")} fogColor={mixc("#222C58", "#F9D9B5")} light={lerp(1.05, 2.4, D)} ambient={lerp(0.5, 0.95, D)} keyColor={mixc("#A9C0FF", "#FFE0B8")}>
-        <Lot cars={[...first(32), ...traffic(t, 32, g, 7, 12)]} free={(i) => (i >= n ? 1 : 0)} board={[`${Math.round(n * 2.5)}%`, `${h24}:${String(min % 60).padStart(2, "0")}`]} up={openOf(t, g, 1.2)} />
-        <Guard pose={sleep > 0.4 ? { hip: -0.02, lean: 0.1, head: { pitch: 0.42 + 0.05 * Math.sin(t * 1.6), roll: 0.16 }, arms: [{ to: [-0.08, 0.3, 0.2], pole: [-1, -0.4, 0] }, { to: [0.08, 0.28, 0.2], pole: [1, -0.4, 0] }], face: { eyes: 0, smile: 0.3 } } : { arms: [{ to: [-0.4, 0.85, 0.1], pole: [-1, 0, 0] }, { to: [0.4, 0.85, 0.1], pole: [1, 0, 0] }], face: { open: 0.4, smile: 0.7, brow: 0.6 } }} s={1.4} />
-        <group rotation={[0, 0, (sleep < 1 && dawn < 0.8 ? 0.12 : 0) * Math.sin(t * 50)]} position={[4.7, 2.75, 13.0]}><Clock at={[0, 0, 0]} r={0.55} min={((min % 720) / 720) * 60 * 12} /></group>
+        <Lot cars={[...first(32), ...leave, ...traffic(t, 32, g, 7, 17)]} free={(i) => (i >= n ? 1 : 0)} board={[`${Math.round(n * 2.5)}%`, `${h24}:${String(min % 60).padStart(2, "0")}`]} up={openOf(t, g, 1.2)} />
+        <Guard pose={t < S0 + 1.4 ? HALT(1 - openOf(t, g, 1.2)) : sleep > 0.4 ? { hip: -0.02, lean: 0.1, head: { pitch: 0.42 + 0.05 * Math.sin(t * 1.6), roll: 0.16 }, arms: [{ to: [-0.08, 0.3, 0.2], pole: [-1, -0.4, 0] }, { to: [0.08, 0.28, 0.2], pole: [1, -0.4, 0] }], face: { eyes: 0, smile: 0.3 } } : { arms: [{ to: [-0.4, 0.85, 0.1], pole: [-1, 0, 0] }, { to: [0.4, 0.85, 0.1], pole: [1, 0, 0] }], face: { open: 0.4, smile: 0.7, brow: 0.6 } }} s={1.4} />
+        <group rotation={[0, 0, (t > W - 0.75 && dawn < 0.8 ? 0.12 : 0) * Math.sin(t * 50)]} position={[4.7, 2.75, 13.0]}><Clock at={[0, 0, 0]} r={0.55} min={((min % 720) / 720) * 60 * 12} /></group>
         {sleep > 0.4 ? [0, 1, 2].map((i) => { const q = (t * 0.45 + i / 3) % 1; return <Words key={i} at={[2.4 - 0.7 * q, 2.6 + 1.5 * q, 13.9]} rot={[-0.5, 0.14, 0.2 * Math.sin(q * 6)]} h={0.5 + 0.7 * q} color="#FFFFFF">Խռ</Words>; }) : null}
       </Table>
+      <Tag x={540} y={250} on={Math.min(1.05, pop(t, T.stops - 0.45)) * (1 - ramp(t, B - 0.1, 0.15))} bg="#C9F5DB" size={54}>100%՝ ինքն է կանգնում</Tag>
       <Tag x={540} y={250} on={Math.min(1.05, pop(t, T.many)) * (1 - ramp(t, T.wake - 0.25, 0.2))} bg="#FFF0B8" size={54}>80%-ին սպասում է</Tag>
       <Tag x={540} y={250} on={Math.min(1.05, pop(t, T.wake + 0.2))} bg="#C9F5DB" size={54}>լցվում է առավոտյան</Tag>
     </>
