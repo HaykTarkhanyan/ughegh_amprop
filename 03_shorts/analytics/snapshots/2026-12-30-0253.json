@@ -1,0 +1,430 @@
+{
+ "at": "2026-12-29T22:53:29+00:00",
+ "videos": {
+  "amberd_road": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=hXumAX7PH1E",
+    "posted_at": "2026-12-27T14:41:52.720145+04:00",
+    "views": 1208,
+    "likes": 18,
+    "comments": 2,
+    "title": "Արագածի լանջին մեքենան գլորվում է դեպի վեր",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1052760397883222/",
+    "posted_at": "2026-12-27T15:00:45.565018+04:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7723930794611199254",
+    "posted_at": "2026-12-27T14:37:36.536920+04:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "bulls_cows": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/mhS2kgPeIEk",
+    "posted_at": "2026-12-12T14:12+01:00",
+    "views": 683,
+    "likes": 6,
+    "comments": 0,
+    "title": "Կովիկներ ու ցուլիկներ՝ թվեր գուշակելու խաղ",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1221035297157532/",
+    "posted_at": "2026-12-12T14:13+01:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/Dg2dytVB267/",
+    "posted_at": "2026-12-12T14:59:57+01:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7718416355204107542",
+    "posted_at": "2026-12-12T14:57:35+01:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "decoy_popcorn": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/5jsf9g-On2I",
+    "posted_at": "2026-12-16T12:40:00Z",
+    "views": 711,
+    "likes": 8,
+    "comments": 0,
+    "title": "Միջին չափը, որ ոչ ոք չի գնում",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/986906417624724/",
+    "posted_at": "2026-12-16T16:40:17+04:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/DhAoAdvlLml/",
+    "posted_at": "2026-12-16T16:41:06+04:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7718430966498331926",
+    "posted_at": "2026-12-16T16:40:00+04:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "earworm": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=8JZ7IIjEOqI",
+    "posted_at": "2026-12-28T15:00:00Z",
+    "views": 882,
+    "likes": 9,
+    "comments": 0,
+    "title": "Ինչո՞ւ է երգը գլխումդ պտտվում",
+    "source": "YouTube Data API"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7724114034945166594",
+    "posted_at": "2026-12-28T15:00:00Z",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "idiot_brain_ep1": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=vkrjiV7SZ08",
+    "posted_at": "2026-11-28T11:52:21Z",
+    "views": 56,
+    "likes": 1,
+    "comments": 0,
+    "title": "#1 Մարմնի կառավարում | Ապուշ ուղեղը",
+    "source": "YouTube Data API"
+   }
+  },
+  "kids_tv": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/qWFYf_1B6fI",
+    "posted_at": "2026-12-09T16:29:45+01:00",
+    "views": 422,
+    "likes": 3,
+    "comments": 0,
+    "title": "Ինչո՞ւ է երեխան «անջատվում» մուլտֆիլմ նայելիս",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1857237085492491/",
+    "posted_at": "2026-12-09T16:28:56.548022+01:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/p/Dgu6czEBInj/",
+    "posted_at": "2026-12-09T16:45:56.742901+01:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7717328435697224982",
+    "posted_at": "2026-12-09T16:46:09.173550+01:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "motion_sickness": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=eaxxjuX892k",
+    "posted_at": "2026-12-08T12:42:50+01:00",
+    "views": 863,
+    "likes": 9,
+    "comments": 0,
+    "title": "Ինչո՞ւ է ճանապարհին սիրտդ խառնում",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/3406566519686483/",
+    "posted_at": "2026-12-08T12:40:44.594345+01:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/p/Dgr7jpLh7p5/",
+    "posted_at": "2026-12-08T12:49:05.620944+01:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7716898130297490721",
+    "posted_at": "2026-12-08T12:49:04.909549+01:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "noise_cancelling": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/dLPjYYAdB2c",
+    "posted_at": "2026-12-14T15:00:00Z",
+    "views": 333,
+    "likes": 4,
+    "comments": 0,
+    "title": "Ձայն + ձայն = լռություն",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1582389857247305/",
+    "posted_at": "2026-12-14T19:01:08+04:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/Dg7ui3lBtSv/",
+    "posted_at": "2026-12-14T19:02:16+04:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7718430577417833750",
+    "posted_at": "2026-12-14T19:00:00+04:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "own_voice": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/mZkKBp_raUI",
+    "posted_at": "2026-12-19T09:00:00Z",
+    "views": 1311,
+    "likes": 17,
+    "comments": 0,
+    "title": "Ըխք, էս ինչ ա ձենս",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1726122362180025/",
+    "posted_at": "2026-12-19T13:00:52+04:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/DhH9SePtcRT/",
+    "posted_at": "2026-12-19T13:01:20+04:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7718433883603094806",
+    "posted_at": "2026-12-19T13:00:00+04:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "pilot_survivorship": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/-rPxR5qp7hk",
+    "posted_at": "2026-12-06T17:12+01:00",
+    "views": 1199,
+    "likes": 15,
+    "comments": 0,
+    "title": "Փրկվածի մոլորություն",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/29316714307980844/",
+    "posted_at": "2026-12-07T13:35:06+01:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/DgnR6aohcr6/",
+    "posted_at": "2026-12-06T17:29:47.614986+01:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7716228668204387606",
+    "posted_at": "2026-12-06T17:29:35.481731+01:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "snow_quiet": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=ALzgtW8YiiI",
+    "posted_at": "2026-12-29T20:10:47.585929+04:00",
+    "views": 244,
+    "likes": 2,
+    "comments": 0,
+    "title": "Ո՞վ գողացավ փողոցի ձայնը",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1153408693992795/",
+    "posted_at": "2026-12-29T20:19:44.643018+04:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7724760983620685078",
+    "posted_at": "2026-12-29T20:19:15.895929+04:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "spicy_food": {
+   "youtube": {
+    "url": "https://www.youtube.com/watch?v=iID9GWs3ZII",
+    "posted_at": "2026-12-11T10:00:30+01:00",
+    "views": 1126,
+    "likes": 15,
+    "comments": 0,
+    "title": "Ինչո՞ւ ենք սիրում կծուն",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1544347554180044/",
+    "posted_at": "2026-12-11T10:00:51+01:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/DgzW7WkhBMn/",
+    "posted_at": "2026-12-11T10:01:46+01:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7717846336091082006",
+    "posted_at": "2026-12-11T10:00:00+01:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "two_cubes": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/SUQyYyiCqeU",
+    "posted_at": "2026-12-23T13:12:12.273219+04:00",
+    "views": 388,
+    "likes": 8,
+    "comments": 0,
+    "title": "Երկու խորանարդ, 31 օր",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/2569461006910076/",
+    "posted_at": "2026-12-23T13:12:49.122116+04:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/DhSRo6vMpDK/",
+    "posted_at": "2026-12-23T13:12:44.812984+04:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7722423717002857750",
+    "posted_at": "2026-12-23T13:12:15.511268+04:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "yawning": {
+   "youtube": {
+    "url": "https://youtube.com/shorts/kuRxgB--DSM",
+    "posted_at": "2026-12-17T12:00:00Z",
+    "views": 1123,
+    "likes": 14,
+    "comments": 3,
+    "title": "Ինչո՞ւ է հորանջը վարակիչ",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/1843427650238513/",
+    "posted_at": "2026-12-17T16:00:28+04:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/reel/DhDIQO0h4TK/",
+    "posted_at": "2026-12-17T16:01:02+04:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7718431291439320322",
+    "posted_at": "2026-12-17T16:00:00+04:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "zero_knowledge": {
+   "youtube": {
+    "url": "https://youtu.be/rNuMDW--NIo",
+    "posted_at": "2026-12-05T14:46:27+00:00",
+    "views": 20,
+    "likes": 2,
+    "comments": 0,
+    "title": "Ինչպե՞ս ապացուցել՝ առանց բացահայտելու | Զրոյական գիտելիքով ապացույց",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/29425674113710054/",
+    "posted_at": "2026-12-05T15:43:27+00:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/ugheghamprop/reel/DgkmKinh9Tj/",
+    "posted_at": "2026-12-05T15:43:27+00:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7715859575764782358",
+    "posted_at": "2026-12-05T17:36:55.956543+01:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  },
+  "zero_knowledge_short": {
+   "youtube": {
+    "url": "https://youtu.be/GjzwYAUwfsg",
+    "posted_at": "2026-12-05T14:46:27+00:00",
+    "views": 803,
+    "likes": 8,
+    "comments": 0,
+    "title": "Ինչպե՞ս ստուգել գաղտնիքը՝ առանց այն ասելու",
+    "source": "YouTube Data API"
+   },
+   "facebook": {
+    "url": "https://www.facebook.com/reel/2590804164747523/",
+    "posted_at": "2026-12-05T15:43:27+00:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "instagram": {
+    "url": "https://www.instagram.com/ugheghamprop/reel/DgkoCD0hndA/",
+    "posted_at": "2026-12-05T15:43:27+00:00",
+    "unavailable": "read by hand since 28 Dec 2026",
+    "source": "unavailable: read by hand since 28 Dec 2026"
+   },
+   "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7715860209461218582",
+    "posted_at": "2026-12-05T17:38:45.197346+01:00",
+    "unavailable": "read tonight at the 24-hour mark of snow_quiet",
+    "source": "unavailable: read tonight at the 24-hour mark of snow_quiet"
+   }
+  }
+ },
+ "followers": {
+  "youtube": 38
+ }
+}

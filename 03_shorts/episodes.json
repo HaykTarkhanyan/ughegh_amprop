@@ -1485,6 +1485,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "stone_symphony",
+  "title": "the Symphony of Stones in the Garni gorge",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 12,
+  "planned_s": 115,
+  "script_sha": "3df37aa329ca",
+  "approved_sha": null,
+  "narration": {
+   "narrator": null,
+   "matches_script": null
+  },
+  "status": "script waiting for review"
+ },
+ {
   "folder": "stopped_escalator",
   "title": "Why you lurch on a stopped escalator",
   "strand": "why is it so",
@@ -1690,7 +1705,7 @@
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
-   "matches_script": false
+   "matches_script": true
   },
   "status": "script waiting for review"
  },

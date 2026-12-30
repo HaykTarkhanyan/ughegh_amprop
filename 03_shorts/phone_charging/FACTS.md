@@ -59,6 +59,22 @@ and part of that is lost for good. So the phone lets in less and less power. In 
 - "Many phones wait near 80%": the two big systems describe it; not checked for each Android maker.
 - All pages were read through a page reader that returns extracts (this machine's own network could not open them); quotes are as it gave them. No second blind check by another model was made (no key here).
 
+## Second check, 30 December 2026: open, the script and the picture need changes
+
+Codex (gpt-6.1-sol, high; blind, it saw only the script) found 12 points. They are claims to check, not yet judged one by one. The ones that look right to us and change the film:
+
+- **The cable is not a road for lithium ions.** They travel only inside the battery, from one electrode to the other; the cable brings energy. In the film the cars drive in through the cable. Better: the queue starts at the other electrode, inside the phone (beats `parking`, `crowd`, `closing`).
+- **"About 4 percent in a year and a half":** the bloggers' test took 167 days; 500 cycles are a year and a half only for one full cycle a day. And it is 4 percentage points (12.3 against 8.3).
+- **"500 full charges":** the test counted equivalent cycles, about 526 charges of 5 to 100% against 1,000 of 30 to 80%.
+- **The test changed both ends** (5 to 100 against 30 to 80), so it does not show what stopping at 80 alone saves.
+- **The steps 28, 24, 19, 12, 7 W** seem to belong to the 70 W charger; for the 40 W charger ChargerLAB describes about 28 W for 11 minutes, then 27, and about 8 at minute 57. The minutes to 50, 80 and 100% are right. Check at https://www.chongdiantou.com/archives/1761822169487.html before the board is redrawn.
+- **Losing lithium, not places:** the metal that does not come back is lithium that is missing later; the places in the graphite stay. In the film the places are chained off.
+- **One hexagon is not one place:** the ratio six carbons to one lithium is right, but neighbouring hexagons share their atoms (one lithium for three hexagons).
+- **35 degrees** is the temperature around the phone, not of the battery, and nothing melts.
+- **Waiting near 80% at night** happens only when the function is on and has learned the routine.
+
+The checker with the sources open (DECISIONS #98) has not run yet.
+
 ## Sources
 
 - **NBC25**: Notebookcheck on ChargerLAB's test, 2025. https://www.notebookcheck.net/iPhone-17-charging-test-shows-negligible-improvement-with-Apple-s-new-40-W-charger.1158762.0.html

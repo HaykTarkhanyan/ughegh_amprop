@@ -140,6 +140,9 @@ def pack(short: str, tar: Path, cmd: str) -> None:
                 t.add(f, f.name)
             for p in ("brand", "sfx", "NotoSansArmenian-Variable.ttf"):
                 t.add(HERE / "public" / p, f"public/{p}")
+            for f in (HERE / "public" / short).glob("*"):  # photographs of this film; voices go another way (send), Manim pictures are not for this machine
+                if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".svg", ".json"):
+                    t.add(f, f"public/{short}/{f.name}")
             t.add(Path(d) / "cmd.sh", "cmd.sh")
 
 
@@ -216,8 +219,11 @@ def one_entry(short: str) -> str:
         text = f.read_text(encoding="utf-8")
         name = re.search(r"export const (\w+): StudioDef", text)
         if name and f'from "../data/{short}.json"' in text:
-            return (f'import {{ registerRoot }} from "remotion";\nimport "./theme";\nimport {{ studioComposition }} from "./three/StudioShort";\n'
-                    f'import {{ {name.group(1)} }} from "./three/{f.stem}";\n\nregisterRoot(() => <>{{studioComposition({name.group(1)})}}</>);\n')
+            # the frame the film has in studio_index.tsx: some use the clear one (captions lower, StudioShortClear.tsx)
+            clear = f"studioCompositionClear({name.group(1)})" in (HERE / "src/studio_index.tsx").read_text(encoding="utf-8")
+            fn, file = ("studioCompositionClear", "StudioShortClear") if clear else ("studioComposition", "StudioShort")
+            return (f'import {{ registerRoot }} from "remotion";\nimport "./theme";\nimport {{ {fn} }} from "./three/{file}";\n'
+                    f'import {{ {name.group(1)} }} from "./three/{f.stem}";\n\nregisterRoot(() => <>{{{fn}({name.group(1)})}}</>);\n')
     raise SystemExit(f"no scene in src/three/ exports a StudioDef for {short} (it must import ../data/{short}.json)")
 
 

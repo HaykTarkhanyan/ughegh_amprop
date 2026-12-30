@@ -568,189 +568,203 @@
               "detail": []
             },
             {
-              "id": "A73-6dc1e5",
+              "id": "A73-ca97f5",
+              "title": "Approve: Why the last 20 percent takes so long (phone_charging) (phone_charging, 13 beats, ~2:13, script ca97f5)",
+              "exclusive": "phone_charging",
+              "note": "No summary written; see phone_charging/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A74-6dc1e5",
               "title": "Approve: The student who jumped to the ceiling for points (superstition from coincidence) (pigeon_superstition, 8 beats, ~2:31, script 6dc1e5)",
               "exclusive": "pigeon_superstition",
               "note": "No summary written; see pigeon_superstition/PLAN.md",
               "detail": []
             },
             {
-              "id": "A74-ac323d",
+              "id": "A75-ac323d",
               "title": "Approve: Why do pirates wear an eye patch? (pirate_patch) (pirate_patch, 8 beats, ~1:46, script ac323d)",
               "exclusive": "pirate_patch",
               "note": "No summary written; see pirate_patch/PLAN.md",
               "detail": []
             },
             {
-              "id": "A75-d7464f",
+              "id": "A76-d7464f",
               "title": "Approve: Why your ears block on a plane (plane_ears, 8 beats, ~1:56, script d7464f)",
               "exclusive": "plane_ears",
               "note": "No summary written; see plane_ears/PLAN.md",
               "detail": []
             },
             {
-              "id": "A76-76940c",
+              "id": "A77-76940c",
               "title": "Approve: How does a rice cooker know that the rice is done? (rice_cooker) (rice_cooker, 8 beats, ~1:14, script 76940c)",
               "exclusive": "rice_cooker",
               "note": "No summary written; see rice_cooker/PLAN.md",
               "detail": []
             },
             {
-              "id": "A77-5bed83",
+              "id": "A78-5bed83",
               "title": "Approve: Why do rivals open side by side? (rival_shops) (rival_shops, 9 beats, ~2:10, script 5bed83)",
               "exclusive": "rival_shops",
               "note": "No summary written; see rival_shops/PLAN.md",
               "detail": []
             },
             {
-              "id": "A78-1141b4",
+              "id": "A79-1141b4",
               "title": "Approve: Why a road sign shines straight back at you (road_sign) (road_sign, 8 beats, ~1:19, script 1141b4)",
               "exclusive": "road_sign",
               "note": "No summary written; see road_sign/PLAN.md",
               "detail": []
             },
             {
-              "id": "A79-b46490",
+              "id": "A80-b46490",
               "title": "Approve: A coin rolls around an identical coin (rolling_coin) (rolling_coin, 8 beats, ~1:12, script b46490)",
               "exclusive": "rolling_coin",
               "note": "No summary written; see rolling_coin/PLAN.md",
               "detail": []
             },
             {
-              "id": "A80-0b62d9",
+              "id": "A81-0b62d9",
               "title": "Approve: Seasons come from the tilt, not the distance (the winter Sun is not far, it is low) (seasons_tilt, 10 beats, ~1:53, script 0b62d9)",
               "exclusive": "seasons_tilt",
               "note": "No summary written; see seasons_tilt/PLAN.md",
               "detail": []
             },
             {
-              "id": "A81-d274e9",
+              "id": "A82-d274e9",
               "title": "Approve: How a sewing machine catches a thread it cannot reach (sewing_machine) (sewing_machine, 8 beats, ~1:02, script d274e9)",
               "exclusive": "sewing_machine",
               "note": "No summary written; see sewing_machine/PLAN.md",
               "detail": []
             },
             {
-              "id": "A82-782b43",
+              "id": "A83-782b43",
               "title": "Approve: How Shazam recognises a song (every song is a starry sky) (shazam, 9 beats, ~2:21, script 782b43)",
               "exclusive": "shazam",
               "note": "No summary written; see shazam/PLAN.md",
               "detail": []
             },
             {
-              "id": "A83-77d90c",
+              "id": "A84-77d90c",
               "title": "Approve: How does a ship climb a hill? (ship_uphill) (ship_uphill, 12 beats, ~1:57, script 77d90c)",
               "exclusive": "ship_uphill",
               "note": "No summary written; see ship_uphill/PLAN.md",
               "detail": []
             },
             {
-              "id": "A84-d77706",
+              "id": "A85-d77706",
               "title": "Approve: Sleep paralysis: awake, eyes open, unable to move (sleep_paralysis, 8 beats, ~2:12, script d77706)",
               "exclusive": "sleep_paralysis",
               "note": "No summary written; see sleep_paralysis/PLAN.md",
               "detail": []
             },
             {
-              "id": "A85-6e88f1",
+              "id": "A86-6e88f1",
               "title": "Approve: Why the smallest places top both the best and the worst lists (small_places) (small_places, 7 beats, ~1:01, script 6e88f1)",
               "exclusive": "small_places",
               "note": "No summary written; see small_places/PLAN.md",
               "detail": []
             },
             {
-              "id": "A86-07cbc8",
+              "id": "A87-07cbc8",
               "title": "Approve: Does a coat make a snowman melt faster? (snowman_coat) (snowman_coat, 8 beats, ~1:09, script 07cbc8)",
               "exclusive": "snowman_coat",
               "note": "No summary written; see snowman_coat/PLAN.md",
               "detail": []
             },
             {
-              "id": "A87-851675",
+              "id": "A88-851675",
               "title": "Approve: how we know where a sound comes from (and why dogs tilt their heads) (sound_direction, 8 beats, ~2:02, script 851675)",
               "exclusive": "sound_direction",
               "note": "No summary written; see sound_direction/PLAN.md",
               "detail": []
             },
             {
-              "id": "A88-401869",
+              "id": "A89-401869",
               "title": "Approve: Spotify shuffle, less random on purpose (spotify_shuffle, 11 beats, ~2:24, script 401869)",
               "exclusive": "spotify_shuffle",
               "note": "No summary written; see spotify_shuffle/PLAN.md",
               "detail": []
             },
             {
-              "id": "A89-bc6122",
+              "id": "A90-bc6122",
               "title": "Approve: Fewer people see your stain than you think (stain_spotlight, 8 beats, ~1:05, script bc6122)",
               "exclusive": "stain_spotlight",
               "note": "No summary written; see stain_spotlight/PLAN.md",
               "detail": []
             },
             {
-              "id": "A90-501dbe",
+              "id": "A91-3df37a",
+              "title": "Approve: the Symphony of Stones in the Garni gorge (stone_symphony, 12 beats, ~1:55, script 3df37a)",
+              "exclusive": "stone_symphony",
+              "note": "No summary written; see stone_symphony/PLAN.md",
+              "detail": []
+            },
+            {
+              "id": "A92-501dbe",
               "title": "Approve: Why you lurch on a stopped escalator (stopped_escalator, 8 beats, ~1:06, script 501dbe)",
               "exclusive": "stopped_escalator",
               "note": "No summary written; see stopped_escalator/PLAN.md",
               "detail": []
             },
             {
-              "id": "A91-e62b46",
+              "id": "A93-e62b46",
               "title": "Approve: Why a tattoo stays although the skin renews itself (tattoo_ink) (tattoo_ink, 8 beats, ~1:07, script e62b46)",
               "exclusive": "tattoo_ink",
               "note": "No summary written; see tattoo_ink/PLAN.md",
               "detail": []
             },
             {
-              "id": "A92-76ee85",
+              "id": "A94-76ee85",
               "title": "Approve: why you can't (quite) tickle yourself (tickle_self, 8 beats, ~2:18, script 76ee85)",
               "exclusive": "tickle_self",
               "note": "No summary written; see tickle_self/PLAN.md",
               "detail": []
             },
             {
-              "id": "A93-ec8369",
+              "id": "A95-ec8369",
               "title": "Approve: The toast and the spotlight (social anxiety, the spotlight effect) (toast_spotlight, 10 beats, ~2:32, script ec8369)",
               "exclusive": "toast_spotlight",
               "note": "No summary written; see toast_spotlight/PLAN.md",
               "detail": []
             },
             {
-              "id": "A94-3240be",
+              "id": "A96-3240be",
               "title": "Approve: Why your eyes jump at a train window (train_eyes, 8 beats, ~1:19, script 3240be)",
               "exclusive": "train_eyes",
               "note": "No summary written; see train_eyes/PLAN.md",
               "detail": []
             },
             {
-              "id": "A95-c9ef1a",
+              "id": "A97-c9ef1a",
               "title": "Approve: Why distant lights flicker (twinkling_lights) (twinkling_lights, 8 beats, ~0:57, script c9ef1a)",
               "exclusive": "twinkling_lights",
               "note": "No summary written; see twinkling_lights/PLAN.md",
               "detail": []
             },
             {
-              "id": "A96-4b3e5b",
+              "id": "A98-4b3e5b",
               "title": "Approve: how a needle in a groove turns into music (vinyl_player, 10 beats, ~1:57, script 4b3e5b)",
               "exclusive": "vinyl_player",
               "note": "No summary written; see vinyl_player/PLAN.md",
               "detail": []
             },
             {
-              "id": "A97-16e835",
+              "id": "A99-16e835",
               "title": "Approve: Why is Wizz Air so cheap? (wizz_air) (wizz_air, 8 beats, ~2:06, script 16e835)",
               "exclusive": "wizz_air",
               "note": "No summary written; see wizz_air/PLAN.md",
               "detail": []
             },
             {
-              "id": "A98-9ae92e",
+              "id": "A100-9ae92e",
               "title": "Approve: Why fingers wrinkle in water (wrinkled_fingers, 8 beats, ~1:21, script 9ae92e)",
               "exclusive": "wrinkled_fingers",
               "note": "No summary written; see wrinkled_fingers/PLAN.md",
               "detail": []
             },
             {
-              "id": "A99-fc02fd",
+              "id": "A101-fc02fd",
               "title": "Approve: Տարվան անուն տուր (a theme for the year instead of a resolution) (year_theme, 12 beats, ~2:08, script fc02fd)",
               "exclusive": "year_theme",
               "note": "No summary written; see year_theme/PLAN.md",
@@ -1279,189 +1293,203 @@
               "detail": []
             },
             {
-              "id": "C73-6dc1e5",
+              "id": "C73-ca97f5",
+              "title": "Needs changes: Why the last 20 percent takes so long (phone_charging) (phone_charging, 13 beats, ~2:13, script ca97f5)",
+              "exclusive": "phone_charging",
+              "note": "Leave comments on phone_charging/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C74-6dc1e5",
               "title": "Needs changes: The student who jumped to the ceiling for points (superstition from coincidence) (pigeon_superstition, 8 beats, ~2:31, script 6dc1e5)",
               "exclusive": "pigeon_superstition",
               "note": "Leave comments on pigeon_superstition/PLAN.html",
               "detail": []
             },
             {
-              "id": "C74-ac323d",
+              "id": "C75-ac323d",
               "title": "Needs changes: Why do pirates wear an eye patch? (pirate_patch) (pirate_patch, 8 beats, ~1:46, script ac323d)",
               "exclusive": "pirate_patch",
               "note": "Leave comments on pirate_patch/PLAN.html",
               "detail": []
             },
             {
-              "id": "C75-d7464f",
+              "id": "C76-d7464f",
               "title": "Needs changes: Why your ears block on a plane (plane_ears, 8 beats, ~1:56, script d7464f)",
               "exclusive": "plane_ears",
               "note": "Leave comments on plane_ears/PLAN.html",
               "detail": []
             },
             {
-              "id": "C76-76940c",
+              "id": "C77-76940c",
               "title": "Needs changes: How does a rice cooker know that the rice is done? (rice_cooker) (rice_cooker, 8 beats, ~1:14, script 76940c)",
               "exclusive": "rice_cooker",
               "note": "Leave comments on rice_cooker/PLAN.html",
               "detail": []
             },
             {
-              "id": "C77-5bed83",
+              "id": "C78-5bed83",
               "title": "Needs changes: Why do rivals open side by side? (rival_shops) (rival_shops, 9 beats, ~2:10, script 5bed83)",
               "exclusive": "rival_shops",
               "note": "Leave comments on rival_shops/PLAN.html",
               "detail": []
             },
             {
-              "id": "C78-1141b4",
+              "id": "C79-1141b4",
               "title": "Needs changes: Why a road sign shines straight back at you (road_sign) (road_sign, 8 beats, ~1:19, script 1141b4)",
               "exclusive": "road_sign",
               "note": "Leave comments on road_sign/PLAN.html",
               "detail": []
             },
             {
-              "id": "C79-b46490",
+              "id": "C80-b46490",
               "title": "Needs changes: A coin rolls around an identical coin (rolling_coin) (rolling_coin, 8 beats, ~1:12, script b46490)",
               "exclusive": "rolling_coin",
               "note": "Leave comments on rolling_coin/PLAN.html",
               "detail": []
             },
             {
-              "id": "C80-0b62d9",
+              "id": "C81-0b62d9",
               "title": "Needs changes: Seasons come from the tilt, not the distance (the winter Sun is not far, it is low) (seasons_tilt, 10 beats, ~1:53, script 0b62d9)",
               "exclusive": "seasons_tilt",
               "note": "Leave comments on seasons_tilt/PLAN.html",
               "detail": []
             },
             {
-              "id": "C81-d274e9",
+              "id": "C82-d274e9",
               "title": "Needs changes: How a sewing machine catches a thread it cannot reach (sewing_machine) (sewing_machine, 8 beats, ~1:02, script d274e9)",
               "exclusive": "sewing_machine",
               "note": "Leave comments on sewing_machine/PLAN.html",
               "detail": []
             },
             {
-              "id": "C82-782b43",
+              "id": "C83-782b43",
               "title": "Needs changes: How Shazam recognises a song (every song is a starry sky) (shazam, 9 beats, ~2:21, script 782b43)",
               "exclusive": "shazam",
               "note": "Leave comments on shazam/PLAN.html",
               "detail": []
             },
             {
-              "id": "C83-77d90c",
+              "id": "C84-77d90c",
               "title": "Needs changes: How does a ship climb a hill? (ship_uphill) (ship_uphill, 12 beats, ~1:57, script 77d90c)",
               "exclusive": "ship_uphill",
               "note": "Leave comments on ship_uphill/PLAN.html",
               "detail": []
             },
             {
-              "id": "C84-d77706",
+              "id": "C85-d77706",
               "title": "Needs changes: Sleep paralysis: awake, eyes open, unable to move (sleep_paralysis, 8 beats, ~2:12, script d77706)",
               "exclusive": "sleep_paralysis",
               "note": "Leave comments on sleep_paralysis/PLAN.html",
               "detail": []
             },
             {
-              "id": "C85-6e88f1",
+              "id": "C86-6e88f1",
               "title": "Needs changes: Why the smallest places top both the best and the worst lists (small_places) (small_places, 7 beats, ~1:01, script 6e88f1)",
               "exclusive": "small_places",
               "note": "Leave comments on small_places/PLAN.html",
               "detail": []
             },
             {
-              "id": "C86-07cbc8",
+              "id": "C87-07cbc8",
               "title": "Needs changes: Does a coat make a snowman melt faster? (snowman_coat) (snowman_coat, 8 beats, ~1:09, script 07cbc8)",
               "exclusive": "snowman_coat",
               "note": "Leave comments on snowman_coat/PLAN.html",
               "detail": []
             },
             {
-              "id": "C87-851675",
+              "id": "C88-851675",
               "title": "Needs changes: how we know where a sound comes from (and why dogs tilt their heads) (sound_direction, 8 beats, ~2:02, script 851675)",
               "exclusive": "sound_direction",
               "note": "Leave comments on sound_direction/PLAN.html",
               "detail": []
             },
             {
-              "id": "C88-401869",
+              "id": "C89-401869",
               "title": "Needs changes: Spotify shuffle, less random on purpose (spotify_shuffle, 11 beats, ~2:24, script 401869)",
               "exclusive": "spotify_shuffle",
               "note": "Leave comments on spotify_shuffle/PLAN.html",
               "detail": []
             },
             {
-              "id": "C89-bc6122",
+              "id": "C90-bc6122",
               "title": "Needs changes: Fewer people see your stain than you think (stain_spotlight, 8 beats, ~1:05, script bc6122)",
               "exclusive": "stain_spotlight",
               "note": "Leave comments on stain_spotlight/PLAN.html",
               "detail": []
             },
             {
-              "id": "C90-501dbe",
+              "id": "C91-3df37a",
+              "title": "Needs changes: the Symphony of Stones in the Garni gorge (stone_symphony, 12 beats, ~1:55, script 3df37a)",
+              "exclusive": "stone_symphony",
+              "note": "Leave comments on stone_symphony/PLAN.html",
+              "detail": []
+            },
+            {
+              "id": "C92-501dbe",
               "title": "Needs changes: Why you lurch on a stopped escalator (stopped_escalator, 8 beats, ~1:06, script 501dbe)",
               "exclusive": "stopped_escalator",
               "note": "Leave comments on stopped_escalator/PLAN.html",
               "detail": []
             },
             {
-              "id": "C91-e62b46",
+              "id": "C93-e62b46",
               "title": "Needs changes: Why a tattoo stays although the skin renews itself (tattoo_ink) (tattoo_ink, 8 beats, ~1:07, script e62b46)",
               "exclusive": "tattoo_ink",
               "note": "Leave comments on tattoo_ink/PLAN.html",
               "detail": []
             },
             {
-              "id": "C92-76ee85",
+              "id": "C94-76ee85",
               "title": "Needs changes: why you can't (quite) tickle yourself (tickle_self, 8 beats, ~2:18, script 76ee85)",
               "exclusive": "tickle_self",
               "note": "Leave comments on tickle_self/PLAN.html",
               "detail": []
             },
             {
-              "id": "C93-ec8369",
+              "id": "C95-ec8369",
               "title": "Needs changes: The toast and the spotlight (social anxiety, the spotlight effect) (toast_spotlight, 10 beats, ~2:32, script ec8369)",
               "exclusive": "toast_spotlight",
               "note": "Leave comments on toast_spotlight/PLAN.html",
               "detail": []
             },
             {
-              "id": "C94-3240be",
+              "id": "C96-3240be",
               "title": "Needs changes: Why your eyes jump at a train window (train_eyes, 8 beats, ~1:19, script 3240be)",
               "exclusive": "train_eyes",
               "note": "Leave comments on train_eyes/PLAN.html",
               "detail": []
             },
             {
-              "id": "C95-c9ef1a",
+              "id": "C97-c9ef1a",
               "title": "Needs changes: Why distant lights flicker (twinkling_lights) (twinkling_lights, 8 beats, ~0:57, script c9ef1a)",
               "exclusive": "twinkling_lights",
               "note": "Leave comments on twinkling_lights/PLAN.html",
               "detail": []
             },
             {
-              "id": "C96-4b3e5b",
+              "id": "C98-4b3e5b",
               "title": "Needs changes: how a needle in a groove turns into music (vinyl_player, 10 beats, ~1:57, script 4b3e5b)",
               "exclusive": "vinyl_player",
               "note": "Leave comments on vinyl_player/PLAN.html",
               "detail": []
             },
             {
-              "id": "C97-16e835",
+              "id": "C99-16e835",
               "title": "Needs changes: Why is Wizz Air so cheap? (wizz_air) (wizz_air, 8 beats, ~2:06, script 16e835)",
               "exclusive": "wizz_air",
               "note": "Leave comments on wizz_air/PLAN.html",
               "detail": []
             },
             {
-              "id": "C98-9ae92e",
+              "id": "C100-9ae92e",
               "title": "Needs changes: Why fingers wrinkle in water (wrinkled_fingers, 8 beats, ~1:21, script 9ae92e)",
               "exclusive": "wrinkled_fingers",
               "note": "Leave comments on wrinkled_fingers/PLAN.html",
               "detail": []
             },
             {
-              "id": "C99-fc02fd",
+              "id": "C101-fc02fd",
               "title": "Needs changes: Տարվան անուն տուր (a theme for the year instead of a resolution) (year_theme, 12 beats, ~2:08, script fc02fd)",
               "exclusive": "year_theme",
               "note": "Leave comments on year_theme/PLAN.html",
