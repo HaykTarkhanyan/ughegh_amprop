@@ -452,3 +452,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.hName - 0.1, name: "pop" }, { t: T.moves, name: "swish" }, { t: T.stays, name: "ding" }, { t: T.wrote - 0.1, name: "pop" }, { t: T.owe, name: "whoosh" }, { t: T.sleep - 0.05, name: "pluck1" }, { t: T.friends - 0.05, name: "pluck2" }, { t: T.curious - 0.05, name: "pluck3" }, { t: T.wide - 0.2, name: "pop" }, { t: T.winter, name: "chime" }, { t: T.cut + 0.18, name: "pluck" }, { t: T.yours, name: "pop" }, { t: T.write - 0.05, name: "ding" }];
 };
 export const YEAR_THEME: StudioDef = { id: "YearTheme", short: "year_theme", raw: RAW, Scene, cues, capTop: 1380, ownTitle: ["hook", "again", "tight", "theme", "fork", "miss", "fog", "change", "health", "you", "choose", "takeaway"] };
+export { Defs, Felt, Stitch, Patch, Label, Yarn, Button, Needle, Book, Man, Txt, Snow, Fir, Sheet, box, circle, smoothD }; // for YearThemeCovers.tsx
