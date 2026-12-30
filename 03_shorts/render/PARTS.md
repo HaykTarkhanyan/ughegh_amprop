@@ -80,6 +80,7 @@ Still inside their Short, most of them not exported: copy them, or move them int
 | Cracked rock, honeycombs, columns | `parts/cells.tsx`: `cells(name, n, w, d, steps)` cuts a rectangle into nets of cells, messy at 0 steps and even at 30; `rock` turns a net into standing columns in one mesh, `prism`, `shrunk`, `inside`, `disc`, `hexagon` (stone_symphony) |
 | A real photo one can draw on | `parts/photo.tsx`: `Photo` fills the screen with a photo and moves over it (`look`: which point, how close); SVG children are drawn in the photo's own pixels and stay on the stone they were traced from, `onPhoto` gives the screen point for a label (stone_symphony) |
 | A body cut open | `parts/cut.tsx`: `Half`, the back half of any turned body with its cut faces (cooker, thermos) |
+| A car park, a phone as a set | in PhoneCharging3D: `Lot` (the open phone as a car park of 40 places, the cable as its road, barrier, booth, LED `Board`), `traffic` (cars that queue, pass the gate and park, from a list of gate times), `lada` (a closed Zhiguli), `Guard`, `Cloth` (cross-stitched tablecloth) |
 
 ## Adding a part
 
