@@ -84,3 +84,7 @@ Still weak: from 1:08 to 1:47 four parts make close points (fog, audiobooks, hea
 - **YT3:** who reads it: you or the usual voice? **Aik, 28 Dec: "always the usual, no need to ask again".**
 - **YT4:** the title «Թել, որը չի կտրվում», or one that names the topic, for example «Որոշման փոխարեն՝ թեմա»? **Aik, 28 Dec: «Տարվան անուն տուր».**
 - **Version 2 needs a new voice:** the audio of version 1 does not match any more. The usual voice, made on Aik's laptop.
+
+## State
+
+2026-12-30: version 2 has the usual voice and its real timeline; draft with sound (2:22), rendered on the Google Cloud box: `render/out/drafts/year_theme/YearTheme_v2_draft.mp4`, page `year_theme_v2.html`. Waits for Aik. Not done: a native read, the full-size film, the cover, the texts for posting.
