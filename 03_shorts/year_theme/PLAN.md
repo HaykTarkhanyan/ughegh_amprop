@@ -99,4 +99,4 @@ Done: the list writes itself and nobody reads it; the opening is 8 s instead of 
 
 ## State
 
-2026-12-31: version 4, usual voice, 2:04, full-size film from the Google Cloud box: `render/out/final/YearTheme_final.mp4`; cover `covers/year_theme.jpg`; texts in `publish.json` (shown to Aik). Open: Aik's look at the final and the cover, the day and hour of posting.
+2026-12-31: version 4, usual voice, 2:04, full-size film from the Google Cloud box: `render/out/final/YearTheme_final.mp4`; cover `covers/year_theme.jpg` (idea C5 of five, picked by Aik: "Upside down in the loop is best"; `YearThemeCovers.tsx`); texts in `publish.json` (shown to Aik). Open: the day and hour of posting.

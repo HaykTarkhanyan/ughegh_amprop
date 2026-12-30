@@ -3,6 +3,7 @@
 Instagram and TikTok cut a tall picture to its 3:4 middle in the profile grid (y 240-1680 of 1920), so title and picture stay inside it; YouTube and Facebook show nearly all of it.
 Every cover comes from covers/covers.json: {"<short>": {"title": "line 1|line 2", "bg": "#hex", "video": "<file in render/out/final>", "at": seconds, "crop": [x, y, w, h]}}: a picture from the finished film on a card,
 or {"title": ..., "raw": "<file in render/out/covers/raw>", "shift": 0}: a bare 3D scene that fills the cover (render it with the `cover` prop of StudioShort: render/cover_raw.sh).
+or {"title": ..., "ready": "<file in render/out/covers>"}: a cover that was drawn whole, used as it is.
 The last line of the title gets the highlighter.
 
 Usage (from 03_shorts/): python tools/make_covers.py [<short> ...]      (~1 s a cover; no names: all) -> covers/<short>.jpg and render/out/covers/grid.jpg
@@ -59,6 +60,8 @@ def frame(video: str, at: float) -> Image.Image:
 
 
 def cover(c: dict) -> Image.Image:
+    if "ready" in c:  # drawn whole, title included (year_theme: src/three/YearThemeCovers.tsx)
+        return Image.open(OUT / c["ready"]).convert("RGB").resize((W, H), Image.LANCZOS)
     if "raw" in c:
         raw = Image.open(OUT / "raw" / c["raw"]).convert("RGB")
         z = c.get("zoom", 1.0)
