@@ -1,0 +1,20 @@
+title = "English films: what an English channel takes, and the code for it"
+date = "2026-12-31"
+time = "01:45"
+session_id = "7b78b2e9-fff8-45c7-89dc-9d6c01770a49"
+areas = ["03_shorts", "03_shorts/render", "03_shorts/tools"]
+done = [
+  "Research: 03_shorts/ENGLISH_CHANNEL.md (YouTube's own pages on audio tracks, dubbing and repetitive content; counts of what is tied to Armenian).",
+  "Aik: \"some videos are gonna be only english or only aremnian - start code related work already pls\". Built (DECISIONS #100): tools/lang.py, tools/new_english.py, render/src/lang.tsx, check_cues.py for English versions, channels.json with a lock in publish.py, tests/test_lang.py (9 tests).",
+  "Armenian films unchanged: 222 caption and timing results the same; frames of three films differ from the old code no more than two runs of the same code differ from each other (mean 0.25 of 255).",
+  "hand_warmer_en, the first film through it: script, usual voice in English (2 cents; 912 characters a minute), word times (median 98 ms off the estimate, 97% of the pauses in place), draft on the Google Cloud box.",
+]
+pending = [
+  "Aik: watch hand_warmer_en; is the voice good enough in English, who checks the English, a name for the channel.",
+  "year_theme: post it together with Aik in the morning (see the log of 30 December, 23:36).",
+  "Later: the channel itself (Aik makes it, then `publish.py auth youtube --lang en` and its id in channels.json), a logo for the shirt, English covers.",
+]
+next = ["Aik's word on the English test film."]
+files = ["03_shorts/tools/lang.py", "03_shorts/tools/new_english.py", "03_shorts/render/src/lang.tsx", "03_shorts/channels.json"]
+commits = ["7c7c407", "1148df1", "bb61f15"]
+notes = "num2words==0.5.14 is new (requirements.txt). The laptop was very busy, so frames were slow to draw."
