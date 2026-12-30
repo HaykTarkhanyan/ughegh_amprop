@@ -211,10 +211,10 @@ const Strip: React.FC<{ on: number; k: number; k2: number }> = ({ on, k, k2 }) =
 // ================================================================ the shots
 const HGATE = (T: Tm) => spread(T.rest + 0.1, T.why - 1.3, 8, 1.1);
 const Hook: Shot = ({ t, T }) => {
-  const g = [-1.9, -1.2, -0.5, 0.2, ...HGATE(T)], n = 28 + inNow(t, g, 28, 10), min = n < 32 ? Math.round(19 + 25 * Math.pow((n - 20) / 12, 1.15)) : t < T.rest ? 44 : Math.round(lerp(44, 102, clamp01((t - T.rest) / (T.why + 0.9 - T.rest)))), V = shotAt(t, [{ at: 0, c: [0, 0, 4.5], h: 14.4, ...WIDE }, { at: 0, dur: T.hook.end, c: [0, 0, 4.7], h: 13.6, ...WIDE, yaw: 0.07 }]);
+  const g = [-1.9, -1.2, -0.5, 0.2, ...HGATE(T)], n = 28 + inNow(t, g, 28, 10), min = n < 32 ? Math.round(19 + 25 * Math.pow((n - 20) / 12, 1.15)) : t < T.rest ? 44 : Math.round(lerp(44, 102, clamp01((t - T.rest) / (T.why - 1.3 - T.rest)))), pct = t < T.rest ? n * 2.5 : 80 + 2.5 * HGATE(T).filter((x) => t >= x).length, V = shotAt(t, [{ at: 0, c: [0, 0, 4.5], h: 14.4, ...WIDE }, { at: 0, dur: T.hook.end, c: [0, 0, 4.7], h: 13.6, ...WIDE, yaw: 0.07 }]);
   return (
     <>
-      <Table view={V}><Lot cars={[...first(28), ...traffic(t, 28, g, 8, 10)]} free={(i) => (i >= n ? blink(t) : 0)} board={[`${Math.round(n * 2.5)}%`, min < 60 ? `${min} րոպե` : `1 ժ ${min - 60} ր`]} up={openOf(t, g)} /><Guard pose={HALT(1 - openOf(t, g))} /></Table>
+      <Table view={V}><Lot cars={[...first(28), ...traffic(t, 28, g, 8, 10)]} free={(i) => (i >= n ? blink(t) : 0)} board={[`${Math.round(pct)}%`, min < 60 ? `${min} րոպե` : `1 ժ ${min - 60} ր`]} up={openOf(t, g)} /><Guard pose={HALT(1 - openOf(t, g))} /></Table>
       <Strip on={ramp(t, T.rest + 0.1, 0.4)} k={smooth((t - T.rest - 0.1) / 0.5)} k2={smooth((t - T.rest - 0.5) / (T.hour - T.rest))} />
     </>
   );
