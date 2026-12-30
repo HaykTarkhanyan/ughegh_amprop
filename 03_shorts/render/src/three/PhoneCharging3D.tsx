@@ -86,7 +86,8 @@ const laneGeo = () => build("pc-lanes", () => [-1, 1].flatMap((s) => Array.from(
 
 // a way in for the car of bay `b`; s = metres after the gate (negative: still on the cable). Corners are rounded by averaging over 0.9 m
 const wayOf = (b: number): V3[] => { const B = BAYS[b], l = Math.sign(B.x) * LANE; return [[0, 0, 60], [0, 0, FRONTZ], [l, 0, FRONTZ], [l, 0, B.z], [B.x, 0, B.z]]; };
-const LOOP: V3[] = [[0, 0, 60], [0, 0, FRONTZ], [LANE, 0, FRONTZ], [LANE, 0, BACKZ], [-LANE, 0, BACKZ], [-LANE, 0, FRONTZ], [LANE, 0, FRONTZ], [LANE, 0, BACKZ], [-LANE, 0, BACKZ], [-LANE, 0, FRONTZ]];
+// the driver who looks for a place on December 31: down the left lane, round the front, up the right one, and into the free place at the far end
+const SEEK: V3[] = [[-LANE, 0, -4], [-LANE, 0, FRONTZ], [LANE, 0, FRONTZ], [LANE, 0, BACKZ], [-LANE, 0, BACKZ], [-LANE, 0, BAYS[38].z], [BAYS[38].x, 0, BAYS[38].z]];
 const lenOf = (w: V3[]) => w.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - w[i][0], p[2] - w[i][2]), 0) - (60 - GATE);
 const along = (w: V3[], s0: number): V3 => {
   let s = s0 + (60 - GATE);
@@ -210,10 +211,10 @@ const Strip: React.FC<{ on: number; k: number; k2: number }> = ({ on, k, k2 }) =
 // ================================================================ the shots
 const HGATE = (T: Tm) => spread(T.rest + 0.1, T.why - 1.3, 8, 1.1);
 const Hook: Shot = ({ t, T }) => {
-  const g = HGATE(T), n = 32 + inNow(t, g, 32, 10), min = t < T.rest ? 44 : Math.round(lerp(44, 102, clamp01((t - T.rest) / (T.why + 0.9 - T.rest)))), V = shotAt(t, [{ at: 0, c: [0, 0, 4.5], h: 14.4, ...WIDE }, { at: 0, dur: T.hook.end, c: [0, 0, 4.7], h: 13.6, ...WIDE, yaw: 0.07 }]);
+  const g = [-1.9, -1.2, -0.5, 0.2, ...HGATE(T)], n = 28 + inNow(t, g, 28, 10), min = n < 32 ? Math.round(19 + 25 * Math.pow((n - 20) / 12, 1.15)) : t < T.rest ? 44 : Math.round(lerp(44, 102, clamp01((t - T.rest) / (T.why + 0.9 - T.rest)))), V = shotAt(t, [{ at: 0, c: [0, 0, 4.5], h: 14.4, ...WIDE }, { at: 0, dur: T.hook.end, c: [0, 0, 4.7], h: 13.6, ...WIDE, yaw: 0.07 }]);
   return (
     <>
-      <Table view={V}><Lot cars={[...first(32), ...traffic(t, 32, g, 8, 10)]} free={(i) => (i >= n ? blink(t) : 0)} board={[`${Math.round(n * 2.5)}%`, min < 60 ? `${min} րոպե` : `1 ժ ${min - 60} ր`]} up={openOf(t, g)} /><Guard pose={HALT(1 - openOf(t, g))} /></Table>
+      <Table view={V}><Lot cars={[...first(28), ...traffic(t, 28, g, 8, 10)]} free={(i) => (i >= n ? blink(t) : 0)} board={[`${Math.round(n * 2.5)}%`, min < 60 ? `${min} րոպե` : `1 ժ ${min - 60} ր`]} up={openOf(t, g)} /><Guard pose={HALT(1 - openOf(t, g))} /></Table>
       <Strip on={ramp(t, T.rest + 0.1, 0.4)} k={smooth((t - T.rest - 0.1) / 0.5)} k2={smooth((t - T.rest - 0.5) / (T.hour - T.rest))} />
     </>
   );
@@ -252,13 +253,13 @@ const shopGeo = () => build("pc-shop", (): Part[] => [
 ]);
 const GARL = Array.from({ length: 4 }, (_, r) => Array.from({ length: 23 }, (_, i): V3 => { const x = -5.7 + (11.4 * i) / 22; return [x, 3.0 - 0.75 * (1 - Math.pow(x / 5.7, 2)), 7.2 - r * 5.2]; })).flat();
 const Crowd: Shot = ({ t, T }) => {
-  const taken = BAYS.map((_, i) => i).filter((i) => i !== 38 && i !== 34), s = 1 + 5.4 * (t - T.cro.start), me = carOn(LOOP, s), here = taken.map(parked), q = traffic(t, 0, [], 9);
-  const V = shotAt(t, [{ at: 0, c: [0, 1.2, 1.5], h: 11.5, yaw: 0.0, pitch: 0.5, fov: 30 }, { at: T.cro.start, dur: T.there - T.cro.start, c: [0, 1.0, -1.5], h: 11.0, yaw: 0.1, pitch: 0.46, fov: 30 }, { at: T.there - 0.05, dur: 1.4, c: [-1.2, 0.6, -5.6], h: 8.6, yaw: 0.2, pitch: 0.6, fov: 30 }, { at: T.queue - 2.0, dur: 1.5, c: [-0.4, 0.4, 11.4], h: 9.6, yaw: 0.22, pitch: 0.62, fov: 30 }]);
+  const taken = BAYS.map((_, i) => i).filter((i) => i !== 38 && i !== 34), sk = lenOf(SEEK) + (60 - GATE), s = sk * clamp01((t - T.cro.start + 0.2) / (T.queue - 2.3 - T.cro.start)), found = s >= sk, me = found ? parked(38) : carOn(SEEK, s - (60 - GATE)), here = taken.map(parked), q = traffic(t, 0, [], 9);
+  const V = shotAt(t, [{ at: 0, c: [-0.2, 0.6, 2.4], h: 12.6, yaw: 0.0, pitch: 0.52, fov: 30 }, { at: T.cro.start, dur: T.there - T.cro.start, c: [-0.4, 0.4, -0.2], h: 12.0, yaw: 0.06, pitch: 0.5, fov: 30 }, { at: T.there - 0.05, dur: 1.4, c: [-1.2, 0.6, -5.6], h: 8.6, yaw: 0.2, pitch: 0.6, fov: 30 }, { at: T.queue - 2.0, dur: 1.5, c: [-0.4, 0.4, 11.4], h: 9.6, yaw: 0.22, pitch: 0.62, fov: 30 }]);
   const all = [...here, me, ...q];
   return (
     <>
       <Table view={V} tint="#C9D6EE" bg="#5F74A8" fogColor="#5F74A8" fog={[10, 44]} light={1.9} keyColor="#DDE6FF" ambient={0.85}>
-        <Lot cars={all} firs={all.filter((_, i) => i === 38 || rnd(`fir${i}`) < 0.36)} free={(i) => (i === 38 || i === 34 ? blink(t * 1.4) : 0)} board={["95%"]} up={0} />
+        <Lot cars={all} firs={all.filter((_, i) => i === 38 || rnd(`fir${i}`) < 0.36)} free={(i) => ((i === 38 && !found) || i === 34 ? blink(t * 1.4) : 0)} board={[found ? "98%" : "95%"]} up={0} />
         <Guard pose={HALT(1)} />
         <Built g={shopGeo()} mat={painted(0.7)} at={[0, 0, -13.2]} /><Words at={[0, 4.5, -12.13]} h={1.15} max={9.8} color="#FFFFFF">ՍՈՒՊԵՐՄԱՐԿԵՏ</Words>
         {[0, 1, 2, 3].flatMap((r) => [-5.7, 5.7].map((x) => <Seg key={`${r}${x}`} a={[x, 0.6, 7.2 - r * 5.2]} b={[x, 3.05, 7.2 - r * 5.2]} r={0.06} mat={clay("#3B4452")} />))}
@@ -292,7 +293,7 @@ const Ions: Shot = ({ t, T }) => {
       </Table>
     );
   }
-  const V = shotAt(t, [{ at: 0, c: [2.4, 1.35, 0], h: 6.6, yaw: 0.3, pitch: 0.3, fov: 26 }, { at: T.volt - 0.1, dur: T.edge - T.volt, c: [2.5, 1.4, 0], h: 6.2, yaw: 0.05, pitch: 0.24, fov: 26 }, { at: T.edge - 0.1, dur: 2.2, c: [0.9, 1.4, 0], h: 4.3, yaw: 0.0, pitch: 0.2, fov: 26 }]);
+  const V = shotAt(t, [{ at: 0, c: [1.7, 1.35, 0], h: 6.8, yaw: 0.3, pitch: 0.3, fov: 26 }, { at: T.volt - 0.1, dur: T.edge - T.volt, c: [1.8, 1.4, 0], h: 6.4, yaw: 0.05, pitch: 0.24, fov: 26 }, { at: T.edge - 0.1, dur: 2.2, c: [0.9, 1.4, 0], h: 4.3, yaw: 0.0, pitch: 0.2, fov: 26 }]);
   // place c in a gap fills when the front has come that far; the front runs as the root of time (it spreads, nobody drives)
   const u = Math.max(0, t - T.volt), front = 2.05 * Math.sqrt(u), pts: { p: V3; r: number }[] = [];
   for (let g = 0; g < LAYERS - 1; g++) for (let j = 0; j < 2; j++) for (let i = 0; i < NX; i++) {
@@ -306,7 +307,7 @@ const Ions: Shot = ({ t, T }) => {
         <RBox at={[2.5, 1.4, -4.2]} size={[40, 40, 0.1]} r={0.01} mat={clay("#E5DAF2", { rough: 1 })} />
         {Array.from({ length: LAYERS }, (_, i) => <Built key={i} g={sheetGeo()} mat={painted(0.4, { env: 0.8 })} at={[0, i * LY, 0]} />)}
         <Copies key={60} geo={keep("pc-ion", () => new THREE.SphereGeometry(1, 20, 14))} mat={clay("#FFFFFF", { rough: 0.3, coat: 0.6, emissive: "#FF6A00", glow: 0.3 })} items={Array.from({ length: 110 }, (_, i) => ({ p: pts[i]?.p ?? [0, -50, 0], s: pts[i]?.r ?? 0.001, c: ORANGE }))} />
-        {[0, 1, 2, 3].map((g) => <Arrow3 key={g} a={[-2.9 + 0.1 * Math.sin(t * 5), (g + 0.5) * LY, 0.2]} d={[0.95, 0, 0]} color="#2E6FD0" k={smooth((t - T.volt - 0.1 * g) / 0.4)} r={0.06} />)}
+        {[0, 1, 2, 3].map((g) => <Arrow3 key={g} a={[-1.5 + 0.12 * Math.sin(t * 5), (g + 0.5) * LY, 0.75]} d={[1.0, 0, 0]} color="#2E6FD0" k={smooth((t - T.volt - 0.1 * g) / 0.4)} r={0.06} />)}
       </Studio>
       <Tag x={540} y={250} on={Math.min(1.05, pop(t, T.volt + 0.2)) * (1 - ramp(t, T.edge - 0.25, 0.2))} bg="#FFFFFF" size={46}>գրաֆիտի շերտեր · շատ մեծացված</Tag>
       <Tag x={540} y={250} on={Math.min(1.05, pop(t, T.edge))} bg="#FFD9B0" size={56}>մուտքը լցվում է առաջինը</Tag>
