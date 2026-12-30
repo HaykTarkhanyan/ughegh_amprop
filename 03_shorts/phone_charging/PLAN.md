@@ -60,3 +60,5 @@ Drawn, not measured: 40 places (one = 2.5%), cars instead of ions, the graphite 
 
 Script of 2026-12-30. The Armenian lint is not in this repo and was not run; Aik or the laptop has to run it. No voice yet.
 Silent draft of 2026-12-30: `PhoneCharging3D`, 13 scenes, 2:16 with the end card, made on a cloud machine (0.6 of the size, look 1), looked at in frames. Next: Aik's look, lint, voice, `build_timeline.py`, a look at every cue, cover.
+
+Weakest stretch in that draft: the bloggers' test (1:21 to 1:33), two panels that stand still for 12 seconds. First thing to try: cut its text, or show the phones being plugged in and out.
