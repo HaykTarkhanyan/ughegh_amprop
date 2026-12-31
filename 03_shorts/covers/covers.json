@@ -254,5 +254,6 @@
   ]
  },
  "snow_quiet": {"title": "Ո՞վ գողացավ|փողոցի ձայնը", "bg": "#9ADBC9", "video": "SnowQuiet_final.mp4", "at": 7.0, "crop": [0, 310, 1080, 900]},
- "year_theme": {"title": "Տարվան|անուն տուր", "ready": "year/element-4.png"}
+ "year_theme": {"title": "Տարվան|անուն տուր", "ready": "year/element-4.png"},
+ "hangover": {"title": "Խումհար|ի՞նչն է օգնում", "bg": "#BFE4F9", "video": "Hangover_final.mp4", "at": 1.2, "crop": [0, 385, 1080, 855]}
 }
