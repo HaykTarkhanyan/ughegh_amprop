@@ -1,0 +1,26 @@
+title = "Quality over quantity: yearly theme out, hangover finished, Karsh storyboard, two new films (In Rainbows, Batman in the metro)"
+date = "2026-12-31"
+time = "10:00"
+session_id = "7b78b2e9-fff8-45c7-89dc-9d6c01770a49"
+areas = ["03_shorts/year_theme", "03_shorts/karsh_portrait", "03_shorts/hangover", "03_shorts/in_rainbows", "03_shorts/batman_metro", "03_shorts/render", "website"]
+done = [
+  "Shortlist of the best films (SHORTLIST_2026-12-31.md); nothing is shelved until Aik says so.",
+  "Yearly theme posted on all four platforms; Facebook always through Business Suite (DECISIONS #101).",
+  "PRs 28 (hangover) and 29 (phone charging) reviewed, merged, tested together.",
+  "Karsh: version 7, the mask, how he got to know people; script, both checks, scene, storyboard page.",
+  "Hangover v5: both checks, voice, full-size film (2:08) from the Google Cloud box, peak limited to -1.1 dB, cover. Not posted.",
+  "In Rainbows (N12): script, both checks, a look of its own (ten lines of light, DECISIONS #102), voice, cover, draft v1 (2:26) from Colab, review page opened.",
+  "Batman in the metro (N23): the paper and its correction read, script, both checks, 3D scene, voice, cover, draft v1 started on Colab at 02:47.",
+  "cloud/nbox.py packs a film's own fonts (without its font every piece of In Rainbows failed on Colab).",
+]
+pending = [
+  "Hangover: PK1 when to post (asked for 1 January 11:00, no answer yet), HG1 the word on the cover.",
+  "In Rainbows: RB1 story and length, RB2 look, RB3 cover, RB4 go for the full size.",
+  "Batman: Aik's look at the draft.",
+  "Karsh: KR1 the name, KR3 go for the voice, KR6 the story, KR7 the cello.",
+  "Shortlist: Aik's OK to the ten films and to two posts a week.",
+]
+next = ["Post the hangover film when Aik names the hour.", "Full-size renders after Aik's yes.", "Analytics on 3, 4 and 5 January (amberd, earworm, snow_quiet).", "leap_years is dated: 5 January; it needs a full render and a cover."]
+files = ["03_shorts/render/src/three/InRainbows.tsx", "03_shorts/render/src/three/BatmanMetro3D.tsx", "03_shorts/render/src/three/Karsh3D.tsx", "03_shorts/render/src/three/Hangover3D.tsx", "03_shorts/render/cloud/nbox.py", "DECISIONS.md"]
+commits = ["a617ef0", "e80a58c", "ac8ce47", "bd80301", "7630638", "9b417ec", "0705344", "468854d", "38da2e3", "9fa2122", "cb34256"]
+notes = "Paid: voices about $0.03 (hangover), $0.03 (In Rainbows), $0.02 (Batman); about $1 of the trial credit for the hangover render; Colab free. One commit went out with a failing test because the commands were chained with ';' (fixed a minute later): learning 2026-12-31-2234."

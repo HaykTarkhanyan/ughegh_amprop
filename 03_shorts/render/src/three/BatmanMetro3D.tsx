@@ -40,7 +40,7 @@ const times = (S: Timeline) => ({
   ask: S.beat("ask").start, whyQ: S.at("ask", "ինչո"), ans: S.at("ask", "Հիմնականում"), preg: S.at("ask", "կինը"), right: S.at("ask", "այդպես"), name: S.at("ask", "Բեթմենի"),
   uns: S.beat("unseen").start, seen: S.at("unseen", "Բեթմենին"), p44: S.at("unseen", "44"), no: S.at("unseen", "ոչ"),
   why: S.beat("why").start, hyp: S.at("why", "Հետազոտողների"), auto: S.at("why", "մեխանիկորեն"),
-  wav: S.beat("wave").start, one: S.at("wave", "մեկին"), next: S.at("wave", "կողքինը"), maybe: S.at("wave", "գուցե"), last1: S.at("wave", "չեն"),
+  wav: S.beat("wave").start, one: S.at("wave", "մեկին"), next: S.at("wave", "կողքինը"), maybe: S.at("wave", "գուցե"), last1: S.at("wave", "նրանք"),
   dou: S.beat("doubt").start, remind: S.at("doubt", "հիշեցնում"), hen: S.at("doubt", "Հավի"),
   clo: S.beat("closing").start, head: S.at("closing", "շուրջդ"), last: S.at("closing", "շուրջդ") - 0.1, end: stop(S),
 });
