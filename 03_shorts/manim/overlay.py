@@ -45,8 +45,8 @@ LOOKS = {
 
 # ---- sfx.tsx: the level of each sound (linear volume) and how long a cue may play
 SFX_GAIN = {"pop": 0.18, "pluck": 0.2, "pluck1": 0.2, "pluck2": 0.2, "pluck3": 0.2, "pluck4": 0.22, "tick": 0.15,
-            "click": 0.2, "ding": 0.3, "chime": 0.3, "swish": 0.12, "thud": 0.2, "whoosh": 0.1, "moo": 0.9}
-SFX_DUR = {"moo": 3.2}
+            "click": 0.2, "ding": 0.3, "chime": 0.3, "swish": 0.12, "thud": 0.2, "whoosh": 0.1, "moo": 0.9, "ten": 0.22, "strum": 0.2}
+SFX_DUR = {"moo": 3.2, "ten": 3, "strum": 2.4}
 SFX_CAP_S = 1.5
 
 # ---- captions.tsx CaptionsV2 (portrait_v2: tools/build_timeline.py measures the pages for exactly this box)
