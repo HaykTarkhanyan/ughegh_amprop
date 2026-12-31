@@ -1,0 +1,24 @@
+{
+ "approved": "NOT YET (31 December 2026): script and text by Claude, film and text wait for Aik",
+ "video": "render/out/final/InRainbows_final.mp4",
+ "title": "Ալբոմ՝ «վճարիր ինչքան ուզես» գնով",
+ "caption": "2007 թվականին Radiohead-ն իր նոր ալբոմը՝ In Rainbows-ը, կայքում դրեց առանց գնի։ Կարող էիր նույնիսկ զրո գրել։ Խումբը կարծում էր՝ ոչ ոք չի վճարի։ Իսկ դու ինչքա՞ն կգրեիր։",
+ "hashtags": ["#Shorts", "#ուղեղամպրոպ", "#radiohead", "#inrainbows", "#երաժշտություն"],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "notes": [
+  "Վերջին չորս ձայնագրություններից մեկը Թոմ Յորքի մենակատար ալբոմն էր։",
+  "«Մոտ կեսը» Յորքի ասածն է։ 10-ից մոտ 4-ը comScore-ի հաշվարկն է, որի հետ խումբը համաձայն չէր։ Միջին գինը խումբն այդպես էլ չհրապարակեց։",
+  "Որ ալբոմը մինչև սկավառակը նախորդից ավելի շատ էր վաստակել, պատմել է խմբի հրատարակիչը՝ Warner Chappell-ը, առանց գումարներ նշելու։"
+ ],
+ "links": [
+  ["Թոմ Յորքի ու Դեյվիդ Բիրնի զրույցը (Wired, 2007)", "https://www.wired.com/2007/12/ff-yorke/"],
+  ["Յորքի հարցազրույցը (Blitz, 2008)", "https://www.citizeninsane.eu/media/por/blitz/pt_2008-02_blitz.html"],
+  ["Ինչքան էին վճարում (comScore, 2007)", "http://web.archive.org/web/20071119171023/http://www.comscore.com:80/press/release.asp?press=1883"],
+  ["Խմբի հրատարակչի թվերը (Music Ally, 2008)", "https://musically.com/2008/10/15/exclusive-warner-chappell-reveals-radioheads-in-rainbows-pot-of-gold/"],
+  ["In Rainbows-ը և տորենտները (Page, Garland, 2008)", "http://web.archive.org/web/2009id_/http://www.prsformusic.com/creators/news/research/Documents/Economic%20Insight%2010.pdf"],
+  ["«Վճարիր ինչքան ուզես» փորձը (Gneezy et al., 2012)", "https://doi.org/10.1073/pnas.1120893109"]
+ ],
+ "thumbnail": "covers/in_rainbows.jpg"
+}
