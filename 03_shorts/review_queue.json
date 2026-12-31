@@ -575,8 +575,8 @@
               "detail": []
             },
             {
-              "id": "A74-ca97f5",
-              "title": "Approve: Why the last 20 percent takes so long (phone_charging) (phone_charging, 13 beats, ~2:13, script ca97f5)",
+              "id": "A74-ebc8bd",
+              "title": "Approve: Why the last 20 percent takes so long (phone_charging) (phone_charging, 13 beats, ~2:21, script ebc8bd)",
               "exclusive": "phone_charging",
               "note": "No summary written; see phone_charging/PLAN.md",
               "detail": []
@@ -1307,8 +1307,8 @@
               "detail": []
             },
             {
-              "id": "C74-ca97f5",
-              "title": "Needs changes: Why the last 20 percent takes so long (phone_charging) (phone_charging, 13 beats, ~2:13, script ca97f5)",
+              "id": "C74-ebc8bd",
+              "title": "Needs changes: Why the last 20 percent takes so long (phone_charging) (phone_charging, 13 beats, ~2:21, script ebc8bd)",
               "exclusive": "phone_charging",
               "note": "Leave comments on phone_charging/PLAN.html",
               "detail": []
