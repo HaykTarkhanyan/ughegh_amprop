@@ -414,8 +414,8 @@
               "detail": []
             },
             {
-              "id": "A51-186745",
-              "title": "Approve: Do hangover cures work? (water, beer, khash) (hangover, 8 beats, ~1:57, script 186745)",
+              "id": "A51-98bb90",
+              "title": "Approve: Do hangover cures work? (water, beer, khash) (hangover, 9 beats, ~1:48, script 98bb90)",
               "exclusive": "hangover",
               "note": "No summary written; see hangover/PLAN.md",
               "detail": []
@@ -1146,8 +1146,8 @@
               "detail": []
             },
             {
-              "id": "C51-186745",
-              "title": "Needs changes: Do hangover cures work? (water, beer, khash) (hangover, 8 beats, ~1:57, script 186745)",
+              "id": "C51-98bb90",
+              "title": "Needs changes: Do hangover cures work? (water, beer, khash) (hangover, 9 beats, ~1:48, script 98bb90)",
               "exclusive": "hangover",
               "note": "Leave comments on hangover/PLAN.html",
               "detail": []

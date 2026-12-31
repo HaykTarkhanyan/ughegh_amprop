@@ -635,13 +635,13 @@
   "title": "Do hangover cures work? (water, beer, khash)",
   "strand": "why is it so",
   "layout": "portrait_v2",
-  "beats": 8,
-  "planned_s": 117,
-  "script_sha": "186745af6c24",
+  "beats": 9,
+  "planned_s": 108,
+  "script_sha": "98bb90118a38",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
-   "matches_script": true
+   "matches_script": false
   },
   "status": "script waiting for review"
  },
