@@ -3,6 +3,24 @@
 Written 2026-12-20 for Hayk's review. Script source: `beats.hy.json`. No voice yet (no Gemini key in the session that
 wrote it): the draft is silent with captions on a planned timeline. Facts: `FACTS.md`.
 
+## Version 6, in progress (31 December 2026)
+
+Aik: "Karsh and Churchill's cigar: the best story in the pile, with the weakest picture - work on this one now", then "btw u can just use actual images". `beats.hy.json` already holds the new script (12 beats); the script further down, the voice and draft v5 belong to the old version.
+
+**The one object: a silver coin.** At 13, on the way from Mardin to Aleppo, Karsh was caught sketching a pile of human bones, and his father's last silver coin went to rescue him. In 2019 the Royal Canadian Mint put his Churchill portrait on a pure silver coin. Closing line: one picture cost the father his last silver coin, another ended up on one («նկար» is both a drawing and a photograph). Out: Che Guevara, Castro, Hemingway.
+
+**The picture:** real photographs, nothing drawn. What nobody photographed is shown by objects in the dark under one lamp: the Ottoman coin, the sheet with the pencil lines, the ashtray, the burning point of the cigar that jumps away, the darkroom tray in which the portrait comes up. Drawn faces were tried in four looks and dropped: they look silly next to the photographs.
+
+**New sources (each page opened on 31 December 2026):**
+- Karsh's own memoir, https://karsh.org/a-brief-biography/ : the flight in 1922 on foot, a month with a Bedouin and Kurdish caravan; "My father's last silver coin went to rescue me after I was caught foolishly making a sketch of piled-up human bones and skulls"; he wanted to study medicine; the uncle was a photographer.
+- His account of the sitting, https://karsh.org/photographs/winston-churchill/ : lights set up the evening before, "Why was I not told?", a fresh cigar, "You may take one", the ashtray, "Forgive me, sir", "so belligerent he could have devoured me". The page also has the second, smiling portrait.
+- The coin: https://www.mint.ca/en/shop/coins/2019/10-oz.-pure-silver-coin---winston-churchill-the-roaring-lion---mintage-700-2019 (700 pieces; also says that Churchill then smiled and praised him: "you can even make a roaring lion stand still to be photographed") and https://karsh.org/canada-mint-releases-winston-churchill-the-roaring-lion/
+- The banknote: https://www.bankofengland.co.uk/banknotes/5-pound-note ("from a photograph taken in 1941 by Yousuf Karsh").
+
+**Pictures** (in `assets/`, git-ignored, prepared for the scene in `render/public/karsh_portrait/`, also ignored): the road and the caravan, "Refugees coming out of Turkey", c. 1922, Mennonite Church USA Archives, through https://www.houshamadyan.org/oda/americas/miller-mann-nellie-archive-usa.html ; Karsh with his parents c. 1948, his passenger declaration of 1924 (age 15, "to join his uncle"), Halifax Pier 2, the uncle's family portrait c. 1926 and the self-portrait of 1938, through https://artbooks.artcanada.com/yousuf-karsh/biography ; Churchill in the Ottawa parliament, the restored portrait and a 20 kurus coin of 1916 from Wikimedia Commons. We do not know which coin the father had: say «նկարազարդում» on screen.
+
+**Next:** the scene `render/src/three/Karsh3D.tsx`, frames for Aik, the two fact checks of the new script, then the voice.
+
 ## The idea in one paragraph
 
 Hayk asked for a Short on "the famous Armenian photographer who took the pictures of Che Guevara and Churchill". The

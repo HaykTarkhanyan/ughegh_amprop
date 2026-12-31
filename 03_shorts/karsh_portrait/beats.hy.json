@@ -1,76 +1,77 @@
 [
-  {
-    "key": "hook",
-    "text": "Աշխարհի ամենահայտնի դիմանկարներից մեկը ստացվեց, որովհետև լուսանկարիչը սիգարը հանեց Չերչիլի բերանից։ Ու այդ լուսանկարիչը հայ էր։",
-    "screen": "Չերչիլի սիգարը · հայ լուսանկարիչը",
-    "visual": "Frame 0: the title on two lines over Karsh's real 1941 Churchill portrait. On «սիգարը» a drawn cigar pops up on the portrait's corner; on «հանեց» a hand comes in and takes it away."
-  },
-  {
-    "key": "ottawa",
-    "text": "1941 թվականի դեկտեմբերի 30-ն էր, Օտտավա։ Չերչիլը նոր էր ելույթ ունեցել Կանադայի խորհրդարանում։ Լուսանկարչին տրված էր ընդամենը երկու րոպե։",
-    "screen": "2 րոպե",
-    "screen_small": "Art Canada Institute · Karsh, Churchill",
-    "visual": "A date card «30.12.1941 · Օտտավա» over a drawn parliament tower; a stopwatch fills over two minutes, fast."
-  },
-  {
-    "key": "cigar",
-    "text": "Չերչիլը մի նոր սիգար վառեց ու չէր ուզում այն բերանից հանել։ Լուսանկարիչը մոտեցավ, ասաց՝ «Ներեցեք, պարոն», ու ինքը հանեց սիգարը նրա բերանից։",
-    "screen": "«Ներեցեք, պարոն»",
-    "screen_small": "Art Canada Institute · Karsh, Churchill",
-    "visual": "A drawn studio (tagged «նկարազարդում»): a bust with the cigar, the camera on the left. A speech bubble «Ներեցեք, պարոն»; a hand reaches in and lifts the cigar away."
-  },
-  {
-    "key": "click",
-    "text": "Չերչիլը խոժոռվեց։ Հենց այդ պահին լուսանկարիչը սեղմեց կոճակը։",
-    "visual": "The brows drop into a frown; a white flash; the drawing gives way to the real 1941 portrait."
-  },
-  {
-    "key": "lion",
-    "text": "Հետո Չերչիլն ասաց՝ «Դուք կարող եք նույնիսկ մռնչացող առյուծին ստիպել անշարժ կանգնել լուսանկարվելու համար»։ Նկարն էլ կոչվեց «Մռնչացող առյուծը»։ 1945-ին այն տպվեց «Լայֆ» ամսագրի շապիկին։",
-    "screen": "«Մռնչացող առյուծը»",
-    "screen_small": "Life, 21.05.1945 · Wikipedia, The Roaring Lion",
-    "visual": "A lion's mane draws itself around the portrait; on 1945 the real Life cover of 21.05.1945 replaces it, with a chip «Լայֆ · 21.05.1945»."
-  },
-  {
-    "key": "who",
-    "text": "Լուսանկարիչը Յուսուֆ Կարշն էր։ Նա ծնվել էր 1908-ին Մարդինում՝ հայ ընտանիքում։ Երբ 6 տարեկան էր, սկսվեց Հայոց ցեղասպանությունը, ու ընտանիքը հետո փախավ Սիրիա։",
-    "screen": "Յուսուֆ Կարշ · 1908-2002",
-    "screen_small": "Art Canada Institute · Karsh, biography",
-    "visual": "A photo of Karsh with his camera under his name card; then a schematic map: a pin at Mardin, a dashed line to Aleppo."
-  },
-  {
-    "key": "canada",
-    "text": "15 տարեկանում ծնողները նրան ուղարկեցին Կանադա՝ քեռու մոտ, որը լուսանկարիչ էր։ Հետո Կարշը սովորեց Բոստոնում՝ մեկ այլ հայ դիմանկարչի՝ Ջոն Գարոյի մոտ։",
-    "screen": "Մարդին · Հալեպ · Կանադա · Բոստոն",
-    "screen_small": "Wikipedia, Yousuf Karsh",
-    "visual": "The map line goes on by ship across the ocean to Canada (chip «քեռին՝ լուսանկարիչ»), then a short hop to Boston; John Garo's photo with a name plate. The map is schematic, tagged «սխեմա»."
-  },
-  {
-    "key": "famous",
-    "text": "Կարշն իր կյանքում ավելի քան 15 000 նկարահանում արեց։ Նրա ֆոտոխցիկի առջև նստել են Էյնշտեյնը, Հեմինգուեյը, Ֆիդել Կաստրոն։",
-    "pause_after": 1.0,
-    "screen": "15 312 նկարահանում",
-    "screen_small": "Smithsonian Magazine · karsh.org",
-    "visual": "A counter runs up to 15 312 over three empty frames; on each name Karsh's portrait fills a frame: Einstein, Hemingway, Castro, with name plates."
-  },
-  {
-    "key": "che",
-    "text": "Իսկ Չե Գևարայի այն հայտնի լուսանկարը, որ տեսել ես շապիկների վրա, Կարշինը չէ։ Այն արել է կուբացի Ալբերտո Կորդան՝ 1960-ին Հավանայում։",
-    "screen": "Ալբերտո Կորդա · 1960",
-    "screen_small": "Wikipedia, Guerrillero Heroico",
-    "visual": "Korda's Che photo; a chip «Կարշ» under it gets crossed out and «Ալբերտո Կորդա · Հավանա, 1960» takes its place."
-  },
-  {
-    "key": "cuba",
-    "text": "Շփոթելը հեշտ է։ Կարշն էլ է Կուբայում նկարել՝ 1957-ին Հեմինգուեյին, իսկ 1971-ին՝ Ֆիդել Կաստրոյին։",
-    "screen": "Կարշը Կուբայում · 1957, 1971",
-    "screen_small": "karsh.org",
-    "visual": "Two frames: Karsh's 1957 Hemingway and 1971 Castro portraits fill them on the years, with dated chips."
-  },
-  {
-    "key": "close",
-    "text": "Լավ դիմանկարը որսում է այն պահը, երբ մարդը մոռանում է իր դիրքը։ Չերչիլի դեպքում բավական էր մեկ սիգար։",
-    "screen": "Չերչիլի դեպքում՝ մեկ սիգար",
-    "visual": "The 1941 portrait (credit «Յուսուֆ Կարշ · 1941») beside the cigar in a small frame of its own; the closing line on a highlighter. Fades back to frame 0 for the loop."
-  }
+ {
+  "key": "hook",
+  "text": "Չերչիլն այսպես է նայում, որովհետև քիչ առաջ սիգարը հանել են նրա բերանից։ Հանողը հայ լուսանկարիչ էր։ Իսկ երբ 13 տարեկան էր, նրան մեկ արծաթե դրամ էր փրկել։",
+  "screen": "Ո՞ւր է սիգարը",
+  "screen_small": "Yousuf Karsh, 1941",
+  "visual": "The portrait fills the screen, a slow move to the eyes. Then dark: a silver coin spins under one lamp."
+ },
+ {
+  "key": "road",
+  "text": "1922 թվականն էր։ Յուսուֆ Կարշի ընտանիքը վերապրել էր Հայոց ցեղասպանությունը, ու նրանց թույլ տվեցին հեռանալ։ Մարդինից Հալեպ գնացին քարավանի հետ՝ մի ամիս, ոտքով։",
+  "screen_small": "Mennonite Church USA Archives, մոտ 1922 · karsh.org",
+  "visual": "The real photograph of refugees coming out of Turkey; the camera walks along the line of people."
+ },
+ {
+  "key": "bones",
+  "text": "Ճանապարհին տղան մարդկային ոսկորների կույտ տեսավ ու սկսեց նկարել։ Նրան բռնեցին։",
+  "screen_small": "ըստ Կարշի հուշերի, karsh.org",
+  "visual": "A sheet of paper in the dust; pencil lines draw themselves; a shadow falls over the sheet."
+ },
+ {
+  "key": "coin",
+  "text": "Հայրը տվեց իր վերջին արծաթե դրամը, ու այդպես որդուն փրկեց։",
+  "screen": "վերջին դրամը",
+  "screen_small": "ըստ Կարշի հուշերի, karsh.org",
+  "visual": "The coin falls on the sheet, turns and lies still."
+ },
+ {
+  "key": "canada",
+  "text": "Հետո ծնողները նրան ուղարկեցին Կանադա՝ քեռու մոտ։ Տղան ուզում էր բժիշկ դառնալ։ Բայց քեռին լուսանկարիչ էր։",
+  "screen_small": "karsh.org",
+  "visual": "Real pictures of the young Karsh; a camera."
+ },
+ {
+  "key": "room",
+  "text": "Տարիներ անց Չերչիլը եկավ Կանադայի խորհրդարան։ Կարշը լույսերը դրել էր նախորդ երեկոյան ու սպասում էր նրան։ Միայն թե Չերչիլին ոչ ոք չէր զգուշացրել։",
+  "screen": "1941",
+  "screen_small": "karsh.org",
+  "visual": "Churchill speaking in Ottawa that day; the dark room, the lamps go on one after another."
+ },
+ {
+  "key": "ashtray",
+  "text": "Չերչիլը զարմացավ, նոր սիգար վառեց ու ասաց՝ «Մեկ հատ կարող եք նկարել»։ Կարշը մոխրաման մեկնեց։ Չերչիլը սիգարը չտվեց։",
+  "screen_small": "ըստ Կարշի, karsh.org",
+  "visual": "An ashtray slides into the light, waits, and slides back empty."
+ },
+ {
+  "key": "dark",
+  "text": "Կարշը սպասեց։ Հետո մոտեցավ, ասաց՝ «Ներեցեք, պարոն», ու սիգարը հանեց նրա բերանից։",
+  "screen_small": "ըստ Կարշի, karsh.org",
+  "visual": "Black. Only the burning point of the cigar and its smoke. On the word the point jumps away. A click, a white flash.",
+  "pause_after": 1.2
+ },
+ {
+  "key": "print",
+  "text": "Մինչև հասավ խցիկին, Չերչիլն այնպես էր նայում, ասես պատրաստ էր նրան ուտել։ Հենց այդ պահին Կարշը նկարեց։",
+  "screen_small": "Yousuf Karsh, 1941",
+  "visual": "The darkroom: the portrait comes up on the paper under the red lamp."
+ },
+ {
+  "key": "smile",
+  "text": "Հետո Չերչիլը ժպտաց ու ասաց. «Դուք մռնչացող առյուծին էլ կստիպեք անշարժ կանգնել»։",
+  "screen_small": "Yousuf Karsh, 1941 · Royal Canadian Mint",
+  "visual": "The second photograph of the same sitting: he smiles."
+ },
+ {
+  "key": "money",
+  "text": "Այդ լուսանկարով Չերչիլը հայտնվեց Անգլիայի 5 ֆունտանոցի վրա։ Իսկ 2019 թվականին Կանադան լուսանկարը դրոշմեց մաքուր արծաթե դրամի վրա։",
+  "screen_small": "Bank of England · Royal Canadian Mint",
+  "visual": "The banknote; then the coin of the beginning spins again."
+ },
+ {
+  "key": "close",
+  "text": "Մի նկարի համար հայրը տվեց վերջին արծաթե դրամը։ Մյուս նկարն ինքը հայտնվեց արծաթե դրամի վրա։",
+  "visual": "The coin lies down: the portrait in silver."
+ }
 ]
