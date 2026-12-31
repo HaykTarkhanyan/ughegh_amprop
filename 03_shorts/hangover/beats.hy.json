@@ -1,56 +1,63 @@
 [
-  {
-    "key": "hook",
-    "text": "Հունվարի 1-ի առավոտն է, ու գլուխդ պայթում է։ Ջուր կամ Ջերմո՞ւկ խմես, մի բաժակ էլ գարեջո՞ւր, թե՞ խաշ ուտես։ Խումհարի ապացուցված դեղ չկա։ Բայց մի հնարք կա, որ պիտի անես դեռ սեղանի մոտ, ու ցանկալի է՝ քեզ չբռնեն։",
-    "screen": "խումհար (պախմել). ի՞նչն է օգնում",
-    "screen_small": "NIAAA (ԱՄՆ)",
-    "visual": "Frame 0: the head on the New Year table, the creature drums on it, everything jumps. Water and Jermuk, beer and khash jump forward on their words. On 'ապացուցված' the empty medal stand. On 'հնարք' a hand slides a glass of water under the table edge; on 'չբռնեն' two friends turn their heads, the hand stops."
-  },
-  {
-    "key": "trick",
-    "text": "Հնարքը սա է. ամեն բաժակից հետո մի բաժակ ջուր կամ Ջերմուկ խմիր։ Եթե բռնեն, ոմանք կասեն՝ ժուլիկություն է։ Թող ասեն։",
-    "screen_small": "MedlinePlus (ԱՄՆ)",
-    "visual": "The New Year table at night. A row of glasses fills in turns: vodka, water, vodka, water. On 'բռնեն' a torch beam and the friends' faces, the hero with a water glass; on 'Թող' a shrug and a sip."
-  },
-  {
-    "key": "water",
-    "text": "Բայց ջուրը հակաթույն չէ։ Ճապոնիայում 13 տղամարդ երկու երեկո նույնքան սակե խմեցին՝ մի երեկո առանց ջրի, մյուսը՝ մոտ մեկ լիտր ջրի հետ։ Խումհարի տարբերություն չգտան։ Փորձը փոքր էր, բայց հուշում է. եթե նույնքան խմես, ջուրը քեզ չի փրկի։ Գաղտնիքն ուրիշ է. քանի դեռ Ջերմուկ ես խմում, օղի չես խմում։",
-    "screen_small": "Imai et al., 2026",
-    "visual": "The Japanese inn: 13 men, twice, the same sake, once with a jug. Two equal creatures the next morning. Then the hand is busy with the water glass, and the vodka bottle finds no empty glass."
-  },
-  {
-    "key": "food",
-    "text": "Մեկ էլ՝ սոված մի՛ սկսիր. կուշտ փորին նույն բաժակից արյանդ մեջ ավելի քիչ ալկոհոլ է հասնում։",
-    "screen_small": "Jones et al., 1997",
-    "visual": "Two people cut open side by side, the same glass: the empty stomach lets it all through, the full one holds it back; two tubes of blood fill to different heights."
-  },
-  {
-    "key": "beer",
-    "text": "Հիմա՝ գարեջուրը։ Տարօրինակ է, բայց խումհարն ամենաուժեղն է ոչ թե երբ հարբած ես, այլ երբ արյանդ մեջ ալկոհոլ համարյա չի մնացել։ Առավոտյան մի բաժակից կարող է մի քիչ թեթևանաս, բայց ոչ երկար. նոր ալկոհոլը կարող է խումհարը միայն ձգել։",
-    "screen_small": "NIAAA (ԱՄՆ)",
-    "visual": "The alcohol tube empties while the creature moves in with its suitcase. Then it hugs the beer, naps, and stretches from the first into the second of January."
-  },
-  {
-    "key": "pills",
-    "text": "Իսկ դեղե՞րը, հրաշք փոշինե՞րը։ Գիտնականները հավաքեցին 21 փորձ և բոլոր ապացույցների որակը գնահատեցին շատ ցածր։ Պարացետամոլից էլ զգույշ եղիր. ալկոհոլի հետ այն կարող է վնասել լյարդդ։",
-    "screen_small": "Roberts et al., 2022; NIAAA (ԱՄՆ)",
-    "visual": "The powder stall, 21 jars, the shelf tilts; the liver as a boiler room, the pill and the glass, a warning."
-  },
-  {
-    "key": "khash",
-    "text": "Իսկ խա՞շը։ Փնտրեցինք, բայց ոչ մի գիտական փորձ չգտանք։ Այսինքն՝ ապացուցված չէ ո՛չ որ օգնում է, ո՛չ էլ որ չի օգնում։ Կամավորներ կա՞ն։",
-    "visual": "The cloche lifts off the khash. An empty drawer: no study. Scales that stay level. On 'Կամավորներ' everyone at the table raises a spoon. No cardboard khash."
-  },
-  {
-    "key": "morning",
-    "text": "Իսկ եթե արդեն ո՞ւշ է։ Ծարավդ հագեցրու ջրով կամ Ջերմուկով, մի թեթև բան կեր ու քնիր։ Ղեկին մի՛ նստիր, ուշադրությունդ դեռ տեղը չէ։ Մնացածը ժամանակի գործն է. խումհարը սովորաբար մեկ օրում անցնում է։",
-    "screen_small": "MedlinePlus, NIAAA (ԱՄՆ); HSE (Իռլանդիա)",
-    "visual": "The morning after: water and Jermuk by the bed, toast, a blanket; the car keys go into a drawer; the clock goes round, the creature packs and leaves."
-  },
-  {
-    "key": "closing",
-    "text": "Խաշը կեր, որովհետև համեղ է, ոչ թե որովհետև դեղ է։ Իսկ միակ հուսալի դեղը երեկ երեկոյան էր՝ մի բաժակ պակաս։",
-    "screen": "միակ հուսալի դեղը՝ մի բաժակ պակաս",
-    "visual": "The family at the khash. Then last night again: a hand covers the glass, the creature turns back into the snow. Screen line. Loop to frame 0."
-  }
+ {
+  "key": "hook",
+  "text": "Հունվարի 1-ի առավոտն է, ու գլուխդ պայթում է։ Ջուր կամ Ջերմո՞ւկ խմես, մի բաժակ էլ գարեջո՞ւր, թե՞ խաշ ուտես։ Խումհարի ապացուցված դեղ չկա։ Բայց մի հնարք կա, որ պիտի անես դեռ սեղանի մոտ, ու ցանկալի է՝ քեզ չբռնեն։",
+  "screen": "խումհար (պախմել). ի՞նչն է օգնում",
+  "screen_small": "NIAAA (ԱՄՆ)",
+  "visual": "Frame 0: the head on the New Year table, the creature drums on it, everything jumps. Water and Jermuk, beer and khash jump forward on their words. On 'ապացուցված' the empty medal stand. On 'հնարք' a hand slides a glass of water under the table edge; on 'չբռնեն' two friends turn their heads, the hand stops."
+ },
+ {
+  "key": "trick",
+  "text": "Հնարքը սա է. ամեն բաժակից հետո մի բաժակ ջուր կամ Ջերմուկ խմիր, ավելի լավ է՝ առանց գազի։ Եթե բռնեն, ոմանք կասեն՝ ժուլիկություն է։ Թող ասեն։",
+  "screen_small": "MedlinePlus (ԱՄՆ), HSE (Իռլանդիա)",
+  "visual": "The New Year table at night. A row of glasses fills in turns: vodka, water, vodka, water. On 'բռնեն' a torch beam and the friends' faces, the hero with a water glass; on 'Թող' a shrug and a sip."
+ },
+ {
+  "key": "water",
+  "text": "Բայց ջուրը հակաթույն չէ։ Ճապոնիայում 13 տղամարդ երկու երեկո նույնքան սակե խմեցին՝ մի երեկո՝ առանց արանքում ջուր խմելու, մյուսը՝ մոտ մեկ լիտր ջրի հետ։ Խումհարի մեջ տարբերություն չգտան։ Փորձը փոքր էր, բայց հուշում է. եթե նույնքան խմես, ջուրը քեզ չի փրկի։ Գաղտնիքն ուրիշ է. քանի դեռ Ջերմուկ ես խմում, օղի չես խմում։",
+  "screen_small": "Imai et al., 2026",
+  "visual": "The Japanese inn: 13 men, twice, the same sake, once with a jug. Two equal creatures the next morning. Then the hand is busy with the water glass, and the vodka bottle finds no empty glass."
+ },
+ {
+  "key": "food",
+  "text": "Մեկ էլ՝ սոված մի՛ սկսիր. կուշտ փորին նույն բաժակից արյանդ մեջ ավելի քիչ ալկոհոլ է հասնում։",
+  "screen_small": "Jones et al., 1997",
+  "visual": "Two people cut open side by side, the same glass: the empty stomach lets it all through, the full one holds it back; two tubes of blood fill to different heights."
+ },
+ {
+  "key": "beer",
+  "text": "Հիմա՝ գարեջուրը։ Տարօրինակ է, բայց խումհարն ամենաուժեղն է ոչ թե երբ հարբած ես, այլ երբ արյանդ մեջ ալկոհոլ համարյա չի մնացել։ Առավոտյան մի բաժակից կարող է մի քիչ թեթևանաս, բայց ոչ երկար. նոր ալկոհոլը կարող է խումհարը նաև ձգել։",
+  "screen_small": "NIAAA (ԱՄՆ)",
+  "visual": "The alcohol tube empties while the creature moves in with its suitcase. Then it hugs the beer, naps, and stretches from the first into the second of January."
+ },
+ {
+  "key": "pills",
+  "text": "Իսկ դեղե՞րը, հրաշք փոշինե՞րը։ Գիտնականները հավաքեցին 21 փորձ, ու արդյունավետության բոլոր ապացույցների որակը գնահատեցին շատ ցածր։ Պարացետամոլ էլ մի՛ խմիր. ալկոհոլի հետ այն կարող է վնասել լյարդդ։",
+  "screen_small": "Roberts et al., 2022; NIAAA (ԱՄՆ)",
+  "visual": "The powder stall, 21 jars, the shelf tilts; the liver as a boiler room, the pill and the glass, a warning."
+ },
+ {
+  "key": "khash",
+  "text": "Իսկ խա՞շը։ Փնտրեցինք, բայց ոչ մի գիտական փորձ չգտանք։ Այսինքն՝ ապացուցված չէ ո՛չ որ օգնում է, ո՛չ էլ որ չի օգնում։ Կամավորներ կա՞ն։",
+  "visual": "The cloche lifts off the khash. An empty drawer: no study. Scales that stay level. On 'Կամավորներ' everyone at the table raises a spoon. No cardboard khash."
+ },
+ {
+  "key": "morning",
+  "text": "Իսկ եթե արդեն ո՞ւշ է։ Ծարավդ հագեցրու ջրով կամ Ջերմուկով, մի թեթև բան կեր ու քնիր։ Ղեկին մի՛ նստիր. արյանդ մեջ դեռ կարող է ալկոհոլ լինել։ Մնացածը ժամանակի գործն է. խումհարը սովորաբար մեկ օրում անցնում է։",
+  "screen_small": "MedlinePlus, NIAAA (ԱՄՆ), HSE (Իռլանդիա)",
+  "visual": "The morning after: water and Jermuk by the bed, toast, a blanket; the car keys go into a drawer; the clock goes round, the creature packs and leaves."
+ },
+ {
+  "key": "danger",
+  "text": "Բայց եթե մեկին չես կարողանում արթնացնել, կամ նա դանդաղ է շնչում, դա խումհար չէ։ Իսկույն զանգիր 103 ու մենակ մի՛ թող։",
+  "screen": "դա խումհար չէ. 103",
+  "screen_small": "NIAAA (ԱՄՆ), HSE (Իռլանդիա)",
+  "visual": "The sofa at night: a friend who does not wake up, the hero next to him with a hand on his shoulder. The creature shakes its head: not me. A large 103."
+ },
+ {
+  "key": "closing",
+  "text": "Խաշը կեր, որովհետև համեղ է, ոչ թե որովհետև դեղ է։ Իսկ միակ հուսալի դեղը երեկ երեկոյան էր՝ քիչ խմել կամ ընդհանրապես չխմել։",
+  "screen": "միակ հուսալի դեղը՝ քիչ խմել",
+  "visual": "The family at the khash. Then last night again: a hand covers the glass, the creature turns back into the snow. Screen line. Loop to frame 0."
+ }
 ]

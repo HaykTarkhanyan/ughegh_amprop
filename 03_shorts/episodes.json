@@ -635,13 +635,13 @@
   "title": "Do hangover cures work? (water, beer, khash)",
   "strand": "why is it so",
   "layout": "portrait_v2",
-  "beats": 9,
+  "beats": 10,
   "planned_s": 108,
-  "script_sha": "98bb90118a38",
+  "script_sha": "e9300757e93e",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
-   "matches_script": false
+   "matches_script": true
   },
   "status": "script waiting for review"
  },
@@ -725,13 +725,13 @@
   "title": "Karsh and Churchill's cigar",
   "strand": "why is it so",
   "layout": "portrait_v2",
-  "beats": 11,
+  "beats": 15,
   "planned_s": 105,
-  "script_sha": "b2bf088d98fe",
+  "script_sha": "b4d94f61bd92",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
-   "matches_script": true
+   "matches_script": false
   },
   "status": "script waiting for review"
  },

@@ -7,6 +7,8 @@ Script source: `beats.hy.json`. Facts: `FACTS.md`. Drawn in Manim (all-Manim, sh
 between drinks with the «ժուլիկություն» joke, "jur or Jermuk", «պախմել» in the captions, "remove part of fake xash",
 better animations). It has a new script, so it needs a new voice.
 
+**Both fact checks on version 5, 31 December 2026** (a second reader: 15 claims, 19 pages; Codex `gpt-6.1-sol`, high, from the script alone: 35 claims, 10 sources). Changed: a new beat `danger` (somebody who does not wake up or breathes slowly: 103, and do not leave them alone); «ավելի լավ է՝ առանց գազի» in the trick, because fizzy mixers made 14 of 21 people absorb vodka faster (Roberts & Robinson 2007, PubMed 17720590) and the HSE warns against fizzy drinks here; paracetamol is a clear "do not"; the morning drive names the alcohol that can still be in the blood; the sake test compares an evening without water between the glasses; "very low" is the evidence for effectiveness only; the closing says «քիչ խմել կամ ընդհանրապես չխմել» instead of «մի բաժակ պակաս», because one glass less is no guarantee. Kept: Jermuk (Aik's wish).
+
 ## The idea in one paragraph
 
 1 January, the head is splitting. Nothing on the table is a proven cure, but there is a trick, and it works at the table

@@ -124,3 +124,5 @@ Two reviewer agents looked at every frame of all eight decks; the confirmed layo
 
 ## Banner
 - Option B: an AI-generated background layer. If an image API key is used, it goes in `.env` (gitignored), never in chat.
+
+- **A test that fails now and then (seen 31 December 2026, 2 of 5 runs):** `03_shorts/tests/test_tracker.py`, `test_request_guards`: `ConnectionAbortedError` (WinError 10053). The tracker answers 403 without reading the POST body and closes, so Windows sometimes cuts the connection before the client has read the answer. Fix: read the body before refusing.

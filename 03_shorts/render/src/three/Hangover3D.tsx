@@ -56,10 +56,11 @@ const times = (S: Timeline) => ({
   water: S.beat("water"), anti: S.at("water", "հակաթույն"), japan: S.at("water", "Ճապոնիայում"), men: S.at("water", "13"), sake: S.at("water", "սակե"), ev1: S.at("water", "մի"), ev2: S.at("water", "մյուսը"), litre: S.at("water", "լիտր"), result: S.at("water", "Խումհարի"), nodiff: S.at("water", "տարբերություն"), small: S.at("water", "Փորձը"), same: S.at("water", "նույնքան", 1), saves: S.at("water", "չի"), room: S.at("water", "Գաղտնիքն"), sip: S.at("water", "Ջերմուկ"), vodka: S.at("water", "օղի"),
   food: S.beat("food"), hungry: S.at("food", "սոված"), full: S.at("food", "կուշտ"), sameCup: S.at("food", "նույն"), inBlood: S.at("food", "արյանդ"), lessA: S.at("food", "քիչ"),
   beer: S.beat("beer"), odd: S.at("beer", "Տարօրինակ"), worst: S.at("beer", "խումհարն"), drunk: S.at("beer", "հարբած"), blood: S.at("beer", "արյանդ"), gone: S.at("beer", "մնացել"), one: S.at("beer", "Առավոտյան"), light: S.at("beer", "թեթևանաս"), notLong: S.at("beer", "բայց", 1), fresh: S.at("beer", "նոր"), more: S.at("beer", "խումհարը"),
-  pills: S.beat("pills"), magic: S.at("pills", "հրաշք"), sci: S.at("pills", "Գիտնականները"), n21: S.at("pills", "21"), all: S.at("pills", "բոլոր"), quality: S.at("pills", "որակը"), low: S.at("pills", "ցածր"), para: S.at("pills", "Պարացետամոլից"), alc: S.at("pills", "ալկոհոլի"), harm: S.at("pills", "վնասել"), liver: S.at("pills", "լյարդդ"),
+  pills: S.beat("pills"), magic: S.at("pills", "հրաշք"), sci: S.at("pills", "Գիտնականները"), n21: S.at("pills", "21"), all: S.at("pills", "բոլոր"), quality: S.at("pills", "որակը"), low: S.at("pills", "ցածր"), para: S.at("pills", "Պարացետամոլ"), alc: S.at("pills", "ալկոհոլի"), harm: S.at("pills", "վնասել"), liver: S.at("pills", "լյարդդ"),
   khash: S.beat("khash"), khashW: S.at("khash", "խա՞շը"), search: S.at("khash", "Փնտրեցինք"), found: S.at("khash", "չգտանք"), so: S.at("khash", "Այսինքն"), helps: S.at("khash", "օգնում", 0), helpsNot: S.at("khash", "չի"), volunteers: S.at("khash", "Կամավորներ"),
-  morning: S.beat("morning"), late: S.at("morning", "ո՞ւշ"), thirst: S.at("morning", "Ծարավդ"), wat2: S.at("morning", "ջրով"), jer2: S.at("morning", "Ջերմուկով"), bite: S.at("morning", "թեթև"), sleep: S.at("morning", "քնիր"), wheel: S.at("morning", "Ղեկին"), dont: S.at("morning", "մի՛"), focus: S.at("morning", "ուշադրությունդ"), rest: S.at("morning", "Մնացածը"), timeW: S.at("morning", "ժամանակի"), day: S.at("morning", "խումհարը"), longerDay: S.at("morning", "մեկ"), passes: S.at("morning", "անցնում"),
-  close: S.beat("closing"), tasty: S.at("closing", "համեղ"), notCure: S.at("closing", "ոչ"), onlyCure: S.at("closing", "միակ"), eve: S.at("closing", "երեկ", 0), less: S.at("closing", "մի", 1), end: S.beat("closing").end,
+  morning: S.beat("morning"), late: S.at("morning", "ո՞ւշ"), thirst: S.at("morning", "Ծարավդ"), wat2: S.at("morning", "ջրով"), jer2: S.at("morning", "Ջերմուկով"), bite: S.at("morning", "թեթև"), sleep: S.at("morning", "քնիր"), wheel: S.at("morning", "Ղեկին"), dont: S.at("morning", "մի՛"), focus: S.at("morning", "արյանդ"), rest: S.at("morning", "Մնացածը"), timeW: S.at("morning", "ժամանակի"), day: S.at("morning", "խումհարը"), longerDay: S.at("morning", "մեկ"), passes: S.at("morning", "անցնում"),
+  danger: S.beat("danger"), wake: S.at("danger", "արթնացնել"), breath: S.at("danger", "դանդաղ"), notMe: S.at("danger", "խումհար"), call: S.at("danger", "Իսկույն"), stay: S.at("danger", "մենակ"),
+  close: S.beat("closing"), tasty: S.at("closing", "համեղ"), notCure: S.at("closing", "ոչ"), onlyCure: S.at("closing", "միակ"), eve: S.at("closing", "երեկ", 0), less: S.at("closing", "քիչ"), end: S.beat("closing").end,
 });
 type Tm = ReturnType<typeof times>;
 type ShotP = { t: number; T: Tm };
@@ -995,6 +996,26 @@ const Care: React.FC<ShotP> = ({ t, T }) => {
     </>
   );
 };
+// not a hangover: somebody who does not wake up. No jokes here: a hand on the shoulder, the number, and nobody leaves
+const Danger: React.FC<ShotP> = ({ t, T }) => {
+  const t0 = T.danger.start, shake = smooth((t - t0 - 0.4) / 0.3) * (1 - smooth((t - T.wake - 0.5) / 0.4)) * Math.sin(t * 13), look = smooth((t - T.breath + 0.2) / 0.5), no = smooth((t - T.notMe + 0.35) / 0.2) * (1 - smooth((t - T.call + 0.2) / 0.3)), num = Math.min(1.06, pop(t, T.call + 0.1)), breath = 0.012 * Math.sin(t * 1.1);
+  const at: V3 = [-0.34, 0, -0.62], out = sit({ lean: -0.2 + breath + 0.02 * shake, side: 0.1 + 0.02 * shake, arms: [{ to: [-0.28, 0.64, 0.2], pole: [-1, -0.7, 0] }, { to: [0.28, 0.64, 0.22], pole: [1, -0.7, 0] }], head: { pitch: 0.2, roll: 0.34 + 0.04 * shake }, face: { smile: -0.15, blush: 0.2 } });
+  const him: V3 = [0.42, 0, -0.5], pose = sit({ lean: 0.16, side: 0.12, arms: [{ to: [-0.5, 1.06 + 0.02 * shake, 0.02], pole: [-0.4, -0.8, 0.4] }, { to: [0.22, 0.86, 0.3], pole: [1, -0.6, 0] }], head: { yaw: -0.75, pitch: 0.16 + 0.1 * look }, face: { worry: 1, smile: -0.7, brow: 0.6, open: 0.18 } });
+  const cam = shotAt(t, [{ at: 0, c: [0.02, 1.08, -0.4], h: 1.72, yaw: 0.1, pitch: 0.08 }, { at: t0, dur: 3.6, c: [0.02, 1.1, -0.4], h: 1.5, yaw: -0.02, pitch: 0.08 }, { at: T.notMe - 0.4, dur: 0.8, c: [0.06, 1.02, -0.3], h: 1.66, yaw: 0.02, pitch: 0.1 }]);
+  return (
+    <>
+      <Home view={cam} t={t} n={0.8} at={[0, 0.95, -0.35]} area={2.1} rug={false} tree={null}>
+        <Sofa at={[-0.05, 0, -0.78]} n={0.7} />
+        <Guy at={at} look={FRIENDS[1]} pose={out} eyes={{ open: 0.02 }} hands={[{ i: 0, dir: [0.2, -0.3, 0.8], up: [0, 1, 0.2], pose: "flat" }, { i: 1, dir: [-0.2, -0.3, 0.8], up: [0, 1, 0.2], pose: "flat" }]} />
+        <Guy at={him} look={HERO} pose={pose} bags={0.4} eyes={{ open: 1, yaw: -0.4, pitch: -0.1 }} hands={[{ i: 0, dir: [-1, -0.15, -0.1], up: [0, 1, 0.3], pose: "open" }, { i: 1, dir: [-0.3, -0.1, 1], up: [0, 1, 0.1], pose: "flat" }]} />
+        <Built g={onTable("dng", () => [{ g: CY(0.24, 0.04, 40), c: "#A87B50", at: [0, 0.6, 0] }, ...[0, 1, 2].map((i): Part => stick([0.15 * Math.cos(i * 2.1 + 0.5), 0.58, 0.15 * Math.sin(i * 2.1 + 0.5)], [0.2 * Math.cos(i * 2.1 + 0.5), 0, 0.2 * Math.sin(i * 2.1 + 0.5)], 0.02, 0.018, "#8A5F3F"))])} at={[0.06, 0, 0.12]} />
+        <Khum t={t} at={[0.06, 0.62, 0.12]} s={1.05} yaw={0.5 * no * Math.sin(t * 9)} mouth="sad" brow={-1} look={[-0.3, 0.3]} hands={no > 0.2 ? [[-0.24, 0.3, 0.1], [0.24, 0.3, 0.1]] : [[-0.13, 0.1, 0.14], [0.13, 0.1, 0.14]]} />
+      </Home>
+      <Tag x={540} y={236} on={t < T.call - 0.1 ? pop(t, T.notMe - 0.1) : 0} size={62} bg="#FBD5D2">դա խումհար չէ</Tag>
+      <Tag x={540} y={262} on={num} size={150} bg="#E01530" ink="#FFFFFF" line="#8E0D1F">103</Tag>
+    </>
+  );
+};
 // it holds out the wheel and the keys; the answer is no
 const WheelToy: React.FC<{ at: V3; s?: number; roll?: number; rot?: V3 }> = ({ at, s = 1, roll = 0, rot = [0, 0, 0] }) => <group position={at} rotation={rot} scale={s}><group rotation={[0, 0, roll]}><mesh material={clay("#3B3642", { rough: 0.5 })} castShadow><torusGeometry args={[0.19, 0.026, 16, 48]} /></mesh>{[Math.PI / 2, Math.PI * 1.17, Math.PI * 1.83].map((a) => <Seg key={a} a={[0, 0, 0]} b={[0.185 * Math.cos(a + Math.PI), 0.185 * Math.sin(a + Math.PI), 0]} r={0.017} mat={metal("#C9CED6")} />)}<mesh rotation={[Math.PI / 2, 0, 0]} material={gloss("#D7263D")} castShadow><cylinderGeometry args={[0.055, 0.055, 0.05, 32]} /></mesh></group></group>;
 const Wheel: React.FC<ShotP> = ({ t, T }) => {
@@ -1016,7 +1037,7 @@ const Wheel: React.FC<ShotP> = ({ t, T }) => {
   );
 };
 
-const HOOK = "Խումհար (պախմել)՝|ի՞նչն է օգնում", CLOSE = "Միակ հուսալի դեղը՝|մի բաժակ պակաս";
+const HOOK = "Խումհար (պախմել)՝|ի՞նչն է օգնում", CLOSE = "Միակ հուսալի դեղը՝|քիչ խմել";
 // a title for a dark wall: the first line in white
 const NightTitle: React.FC<{ text: string; on: number; size?: number }> = ({ text, on, size = 74 }) => on <= 0.01 ? null : (
   <div style={{ position: "absolute", left: 100, width: 880, top: 168, textAlign: "center", opacity: clamp01(on * 1.6), transform: `translateY(${(1 - clamp01(on)) * -16}px)` }}>
@@ -1029,7 +1050,7 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const end = T.end + 0.6;
   const plan: [number, React.FC<ShotP>][] = [[-1, Hook], [T.secret - 0.1, Secret], [T.trick.start - 0.05, Row], [T.ifC - 0.1, Caught], [T.water.start - 0.05, Float], [T.japan - 0.15, Japan], [T.small - 0.1, Same], [T.room - 0.1, NoRoom], [T.food.start - 0.05, Food],
     [T.beer.start - 0.05, BeerLove], [T.odd - 0.1, Party], [T.one - 0.1, BeerSip], [T.fresh - 0.1, Stretch], [T.pills.start - 0.05, Stall], [T.sci - 0.12, Shelf], [T.para - 0.15, Liver], [T.khash.start - 0.05, KhashStar], [T.search - 0.15, Drawers], [T.so - 0.2, Scales], [T.volunteers - 0.15, Volunteers],
-    [T.morning.start - 0.05, Care], [T.wheel - 0.1, Wheel], [T.rest - 0.1, TimeShot], [T.close.start - 0.08, Eat], [T.onlyCure - 0.3, LastNight], [end + 0.25, Hook]];
+    [T.morning.start - 0.05, Care], [T.wheel - 0.1, Wheel], [T.rest - 0.1, TimeShot], [T.danger.start - 0.05, Danger], [T.close.start - 0.08, Eat], [T.onlyCure - 0.3, LastNight], [end + 0.25, Hook]];
   const dip = Math.max(...plan.slice(1).map(([c]) => 1 - Math.min(1, Math.abs(t - c) / 0.1)));
   const shot = plan.filter(([c]) => t >= c).length - 1;
   const Sh = plan[shot][1], loop = shot === plan.length - 1;
@@ -1050,7 +1071,7 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.boom, name: "thud" }, { t: T.water0, name: "pluck1" }, { t: T.jer0, name: "pluck2" }, { t: T.beer0, name: "pluck3" }, { t: T.khash0, name: "pluck4" }, { t: T.proven, name: "thud" }, { t: T.hnark - 0.1, name: "whoosh" }, { t: T.noticed, name: "ding" },
     { t: T.trick.start + 0.3, name: "swish" }, { t: T.cup, name: "pluck1" }, { t: T.wat, name: "pluck2" }, { t: T.jer, name: "pluck3" }, { t: T.caught, name: "click" }, { t: T.cheat - 0.05, name: "thud" }, { t: T.water.start + 0.3, name: "pop" }, { t: T.nodiff, name: "ding" }, { t: T.saves - 0.05, name: "thud" }, { t: T.vodka, name: "pop" },
     { t: T.sameCup, name: "tick" }, { t: T.inBlood, name: "swish" }, { t: T.gone - 0.4, name: "pop" }, { t: T.more, name: "whoosh" }, { t: T.low - 0.3, name: "thud" }, { t: T.harm, name: "thud" }, { t: T.khashW - 0.2, name: "chime" }, { t: T.volunteers, name: "pop" },
-    { t: T.wat2 - 0.1, name: "pluck1" }, { t: T.bite, name: "pluck2" }, { t: T.dont, name: "thud" }, { t: T.passes, name: "ding" }, { t: T.less - 0.1, name: "chime" },
+    { t: T.wat2 - 0.1, name: "pluck1" }, { t: T.bite, name: "pluck2" }, { t: T.dont, name: "thud" }, { t: T.passes, name: "ding" }, { t: T.call, name: "thud" }, { t: T.less - 0.1, name: "chime" },
   ];
 };
-export const HANGOVER: StudioDef = { id: "Hangover3D", short: "hangover", raw: RAW, Scene: withFont(Scene), cues, ownTitle: ["hook", "trick", "water", "food", "beer", "pills", "khash", "morning", "closing"], gloss: { խումհար: "պախմել", խումհարն: "պախմելն", խումհարի: "պախմելի", խումհարը: "պախմելը" } };
+export const HANGOVER: StudioDef = { id: "Hangover3D", short: "hangover", raw: RAW, Scene: withFont(Scene), cues, ownTitle: ["hook", "trick", "water", "food", "beer", "pills", "khash", "morning", "danger", "closing"], gloss: { խումհար: "պախմել", խումհարն: "պախմելն", խումհարի: "պախմելի", խումհարը: "պախմելը" } };
