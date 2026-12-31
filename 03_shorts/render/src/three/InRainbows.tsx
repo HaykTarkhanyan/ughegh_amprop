@@ -200,7 +200,7 @@ const Hook: React.FC<Sc & { again?: boolean }> = ({ t, T, again }) => {
       {again ? null : (
         <>
           <G x={540} y={lerp(1010, 976, up)} k={pop(t, T.a1) * lerp(1, 0.62, up)} o={lerp(1, 0.75, up)}><rect x={-420} y={-74} width={840} height={128} rx={22} fill={BLACK} opacity={0.88} /><Tx x={0} y={-28} size={34} c={C[7]}>IT'S UP TO YOU</Tx><Tx x={0} y={42} size={78} c={C[7]}>ԴՈ՛Ւ ՈՐՈՇԻՐ</Tx></G>
-          <G x={540} y={1128} k={pop(t, T.a2)}><rect x={-480} y={-82} width={960} height={142} rx={22} fill={BLACK} opacity={0.88} /><Tx x={0} y={-34} size={34} c={C[5]}>NO REALLY, IT'S UP TO YOU</Tx><Tx x={0} y={40} size={70} c={C[5]}>ՉԷ, ԼՈՒՐՋ, ԴՈ՛Ւ ՈՐՈՇԻՐ</Tx></G>
+          <G x={540} y={1128} k={pop(t, T.a2)}><rect x={-480} y={-82} width={960} height={142} rx={22} fill={BLACK} opacity={0.88} /><Tx x={0} y={-34} size={34} c={C[5]}>NO REALLY, IT'S UP TO YOU</Tx><Tx x={0} y={40} size={60} c={C[5]}>ՉԷ, ԼՈՒՐՋ, ԴՈ՛Ւ ՈՐՈՇԻՐ</Tx></G>
           <Cursor x={lerp(1010, 868, go)} y={lerp(1330, 800, go) + 6 * Math.sin(t * 2)} press={press} />
         </>
       )}

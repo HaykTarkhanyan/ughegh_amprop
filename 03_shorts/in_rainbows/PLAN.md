@@ -6,6 +6,8 @@ Aik, 31 December 2026: "Pls also create a new video on story of in rainbows albu
 
 **The look:** black, and ten lines of light: the album has ten songs. The lines draw everything and flow from one picture into the next without a cut: sound waves, drops from leaking records, ten days, the shop's frame, ten listeners, a rainbow behind a fence, ten shelves of boxes, a CD, the sea, a mirror, stage lights, the question mark. Only the music has colour; people, things and money are white. The lettering follows the album's cover and the band's shop of October 2007 (its pictures are still in the web archive): heavy capitals, stacked, a colour per line, in Montserrat Armenian Black (fonter.am, OFL). Ten lines, ten notes: `ten.wav` and `strum.wav` are our own synthesis. **No music of the band in the film:** the platforms recognise it and block or mute the video.
 
+**Open questions (draft v1, 31 December 2026):** RB1 is the story right, and is 2:26 too long (first candidate for a cut: the boat experiment, 18 s); RB2 the look; RB3 the cover: the question mark (made) or the fence; RB4 go for the full size.
+
 <!-- script:start -->
 
 15 beats, 2,028 characters (2,108 with numbers spelled out): ~143 s of speech, ~2:28 with pauses and the end tail, 2.2 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
