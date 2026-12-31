@@ -31,7 +31,8 @@ export const PortraitCaptions: React.FC<{ pages: Page[]; end: number; hi?: strin
 // and a small spring zoom, outlined text, words still to come dimmed), "marker" (a highlighter swipe under it) or
 // "classic" (colour only). Spacing is margin only and highlights are drawn behind the word without changing its box,
 // so the drawn lines are the lines build_timeline.py measured. The highlight stays on a word until the next one starts.
-export const CaptionsV2: React.FC<{ pages: Page[]; end: number; look: Look; top?: number; plate?: string }> = ({ pages, end, look, top = 1210, plate }) => {
+// gloss: a word in lower case -> a second name for it, set small under the word («խումհար» with «պախմել»); it is not spoken
+export const CaptionsV2: React.FC<{ pages: Page[]; end: number; look: Look; top?: number; plate?: string; gloss?: Record<string, string> }> = ({ pages, end, look, top = 1210, plate, gloss }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -55,6 +56,8 @@ export const CaptionsV2: React.FC<{ pages: Page[]; end: number; look: Look; top?
           lineHeight: 1.15, color: cs.ink, textShadow: cs.shadow, opacity: k > cur ? (cs.dimFuture ?? 1) : 1,
         };
         let behind: React.ReactNode = null;
+        const also = gloss?.[w.w.toLowerCase().replace(/[^\p{L}]/gu, "")];
+        if (gloss) style.verticalAlign = "top";
         if (cs.style === "pill") {
           style.color = on ? cs.hiInk : cs.ink;
           if (on) style.textShadow = "none";
@@ -73,6 +76,7 @@ export const CaptionsV2: React.FC<{ pages: Page[]; end: number; look: Look; top?
           <span key={k} style={style}>
             {behind}
             {w.w}
+            {also ? <span style={{ display: "block", fontSize: page.size * 0.6, lineHeight: 1.1, marginTop: -4, WebkitTextStroke: cs.style === "pop" ? `${Math.round((cs.strokeW ?? 8) * 0.65)}px ${cs.stroke ?? "#000"}` : undefined }}>({also})</span> : null}
           </span>
         );
       })}

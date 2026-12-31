@@ -61,24 +61,28 @@ From `_knowledge/short_videos/short_video_design_evidence_2026-12-29.md`; none o
   unrelated to changes in thirst (FACTS, "Wording to watch"). Suggested: keep the voice as an everyday statement, take the label off the screen. Or a new line: «ջուր խմիր ծարավի համար, խումհարը կմնա». **Done 23 Dec, 21:20** (Aik: "don't ask questions"): the voice stays, the label is
   gone, the screen says «խումհարը մնում է», which the review supports.
 
-## Animation plan (v3, 3D studio, 2026-12-24)
+## Animation plan (v4 for script v5, 3D studio, 2026-12-31)
 
-The hangover is a lodger: a small red creature that moves in with a suitcase and a dhol, makes itself at home, and packs its bag when the time has come. 25 shots.
-- **0-13 s:** 1 January, the head on the table; everything jumps to the drum; a lid drops on the khash.
-- **13-29 s:** it waits at the party, moves in while the alcohol tube empties, the brain cleans up.
-- **29-52 s:** thirst as a desert; a Japanese inn cut open (13 men, each twice), the same inn as a model on a desk; the bath, the creature under an umbrella.
-- **52-61 s:** it hugs the beer, naps, stretches from the first into the second of January.
-- **61-78 s:** the powder stall, 21 jars, 386 people in a stadium, a shelf that tilts, the liver as a boiler room.
-- **78-94 s:** the khash is revealed; an empty drawer (no study); scales that stay level; a khash of cardboard.
-- **94-110 s:** it packs and leaves; a shell game before 90 people (one crowd: the trial had groups of 31, 31 and 28, not 45 + 45 as v2 showed); every glass makes it bigger.
-- **110-119 s:** the family at the khash; then last night again: a hand covers the glass, and the creature turns back into the snow.
-Weakest by the director's own judgement: the shots of 45-61 s share one setting; 87-94 and 110-114 s are heavy to render.
+The hangover is still a lodger: a small red creature that moves in with a suitcase and a dhol and packs its bag when the time has come. 25 shots, ten of them new.
+Times are from the planned timeline (no voice yet).
+- **0-9 s, new:** 1 January, the head on the table. At «պայթում» the creature jumps and lands on it. Water, beer and khash each get a question mark, then the stamp.
+- **9-14 s, new:** last night: something is hidden in the lap under the table, and the friends must not notice.
+- **14-24 s, new:** it is a glass of water. Vodka, water, vodka, water: the creature shrinks with every water. Then a spotlight, two pointing friends, a red card, «ժուլիկություն».
+- **24-43 s, mostly new:** it dives into the water and floats in a swim ring; the Japanese inn (kept); two equal hangovers; a bottle of vodka looks for a free glass and finds none.
+- **43-49 s, new:** an empty and a full stomach, the same glass, two tubes (marked «սխեմա»).
+- **49-67 s:** it hugs the beer; it waits at the party and moves in late; it is stretched from the first into the second of January.
+- **67-77 s:** the powder stall, 21 jars, the shelf that wobbles, the liver as a boiler room.
+- **77-87 s:** the khash, an empty drawer, level scales, and everybody volunteers (new). The cardboard khash is gone.
+- **87-103 s, partly new:** the sofa: water, something light, sleep; no driving; a day goes by and it packs.
+- **103-107 s:** the family at the khash; last night again: a hand covers the glass, and the creature turns back into the snow. The end runs into the first frame.
+Gone: the desert, the bath, the stadium, the shell game, the cardboard khash. The captions show «(պախմել)» in small letters under every form of «խումհար» (`gloss` in `StudioShort.tsx`).
+Not watched as a film yet; see the pull request for the weakest shots.
 
-## Publishing text (draft by Claude, 23 Dec 2026, not approved)
+## Publishing text (draft by Claude, 23 Dec 2026, new caption and links 31 Dec, not approved)
 
 - **When:** 31 December evening or 1 January morning.
-- **Title:** «Խումհար՝ ի՞նչն է օգնում»
-- **Caption:** Ջո՞ւր խմես, մի բաժակ էլ գարեջո՞ւր, թե՞ խաշ ուտես։ Խումհարի ոչ մի դեղ գիտությունը դեռ չի ապացուցել, բայց երեքն էլ ստուգեցինք՝ խաշը վերջում։ Իսկ դու ի՞նչ ես անում հունվարի 1-ի առավոտյան։ Գրիր մեկնաբանություններում։
-- **Hashtags:** #Shorts #ուղեղամպրոպ #խումհար #Ամանոր #խաշ
-- **Links:** Խումհար (NIAAA, ԱՄՆ) https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/hangovers ; 21 փորձի ամփոփում (Roberts et al., 2022) https://doi.org/10.1111/add.15786 ; Ջուրն ու սակեն (Imai et al., 2026) https://doi.org/10.3389/fphar.2026.1852528 ; Խումհար և ջրազրկում (Mackus et al., 2024) https://doi.org/10.1016/j.alcohol.2024.07.006 ; Գարեջուր, թե գինի (Köchling et al., 2019) https://doi.org/10.1093/ajcn/nqy309
+- **Title:** «Խումհար (պախմել)՝ ի՞նչն է օգնում»
+- **Caption:** Խումհարի (պախմելի) ապացուցված դեղ չկա, բայց սեղանի մոտ մի հնարք կա՝ ամեն բաժակից հետո մի բաժակ ջուր կամ Ջերմուկ։ Եթե բռնեն, ոմանք կասեն՝ ժուլիկություն է։ Իսկ դու ի՞նչ ես անում հունվարի 1-ի առավոտյան։ Գրիր մեկնաբանություններում։
+- **Hashtags:** #Shorts #ուղեղամպրոպ #խումհար #պախմել #Ամանոր
+- **Links:** Խումհար (NIAAA, ԱՄՆ) https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/hangovers ; 21 փորձի ամփոփում (Roberts et al., 2022) https://doi.org/10.1111/add.15786 ; Ջուրն ու սակեն (Imai et al., 2026) https://doi.org/10.3389/fphar.2026.1852528 ; Ի՞նչ անել առավոտյան (MedlinePlus, ԱՄՆ) https://medlineplus.gov/ency/article/002041.htm ; Խումհար (HSE, Իռլանդիա) https://www.hse.ie/living-well/alcohol/health/how-alcohol-can-affect-everyday-life/hangover/ ; Կուշտ և սոված փոր (Jones et al., 1997) https://doi.org/10.1046/j.1365-2125.1997.t01-1-00620.x
 - **Notes:** Խումհարի ժամանակ ուշադրությունն ու շարժումների համաձայնեցումը թուլանում են, այնպես որ մեքենա մի՛ վարիր։ / Սակեի փորձը ֆինանսավորել է խմիչքն արտադրող ընկերությունը (Sanwa Shurui)։
