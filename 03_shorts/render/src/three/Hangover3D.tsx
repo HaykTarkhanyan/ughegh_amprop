@@ -282,7 +282,7 @@ const Lid: React.FC<{ at: V3; s?: number }> = ({ at, s = 1 }) => <group position
 const Hook: React.FC<ShotP> = ({ t, T }) => {
   // the blow at «պայթում»: the drummer leaps, comes down with everything it has, and the table jumps
   const watch = t > T.water0 - 0.2 && t < T.none - 0.05, near = t > T.water0 - 0.4, bang = watch ? 0 : 1, laugh = t > T.none - 0.05, leap = clamp01((t - T.boom + 0.5) / 0.5), air = leap < 1 ? 4 * leap * (1 - leap) : 0, after = t < T.boom ? 0 : Math.exp(-4.2 * (t - T.boom)), v = clamp01((t - T.boom) / 0.62), toss = 4 * v * (1 - v), gone = pop(t, T.proven);
-  const cam0 = shotAt(t, [{ at: 0, c: [0, 1.32, 0.02], h: 1.24, yaw: -0.13, pitch: 0.1 }, { at: 0, dur: 1.7, c: [0, 1.36, 0.02], h: 1.12, yaw: 0.05, pitch: 0.11 }, { at: T.boom - 0.45, dur: 0.4, c: [0, 1.42, 0.02], h: 1.5, yaw: 0.02, pitch: 0.12 }, { at: T.boom, dur: 0.12, c: [0, 1.24, 0.02], h: 1.2, yaw: 0, pitch: 0.12 }, { at: T.water0 - 0.35, dur: 0.6, c: [0, 1.16, 0.1], h: 1.56, yaw: -0.05, pitch: 0.2 }, { at: T.none - 0.1, dur: 1.8, c: [0, 1.2, 0.1], h: 1.4, yaw: 0.08, pitch: 0.17 }]);
+  const cam0 = shotAt(t, [{ at: 0, c: [0, 1.32, 0.02], h: 1.24, yaw: -0.13, pitch: 0.1 }, { at: 0, dur: 1.7, c: [0, 1.36, 0.02], h: 1.12, yaw: 0.05, pitch: 0.11 }, { at: T.boom - 0.45, dur: 0.4, c: [0, 1.42, 0.02], h: 1.5, yaw: 0.02, pitch: 0.12 }, { at: T.boom, dur: 0.12, c: [0, 1.24, 0.02], h: 1.2, yaw: 0, pitch: 0.12 }, { at: T.water0 - 0.35, dur: 0.6, c: [-0.03, 1.05, 0.1], h: 1.34, yaw: -0.1, pitch: 0.2 }, { at: T.water0 + 0.3, dur: 3.4, c: [0.03, 1.05, 0.1], h: 1.26, yaw: 0.07, pitch: 0.2 }, { at: T.none - 0.1, dur: 1.8, c: [0, 1.2, 0.1], h: 1.4, yaw: 0.08, pitch: 0.17 }]);
   const sh: V3 = [0.02 * after * Math.sin(t * 70), 0.035 * after * Math.sin(t * 57), 0], cam: View = { ...cam0, pos: [cam0.pos[0] + sh[0], cam0.pos[1] + sh[1], cam0.pos[2]], look: [cam0.look[0] + sh[0], cam0.look[1] + sh[1], cam0.look[2]] };
   const x = [-0.44, 0, 0.44], z = [0.5, 0.6, 0.5], lx = !watch ? 0 : t < T.beer0 - 0.1 ? -1 : t < T.khash0 - 0.1 ? 0 : 0.9;
   const pose = slump(t, { bang: bang * (air > 0 ? 0 : 1) + 3.2 * after, yaw: 0.12 * lx, lean: lerp(0.88, 0.56, smooth((t - T.water0 + 0.4) / 0.6)) }), at: V3 = [0, 0, HZ], H = headTop(pose, at, 0.25), jump = (d: number, h = 0.055) => hopAt(t + 0.07, d, h) * bang * (near ? 0.35 : air > 0 ? 0 : 1) + (0.2 + 0.3 * d) * toss * (near ? 0 : 1);
@@ -295,7 +295,7 @@ const Hook: React.FC<ShotP> = ({ t, T }) => {
         {[[-0.5, 0.3, 0.1], [-0.63, 0.42, 0.4], [-0.72, 0.24, 0.75], [0.52, 0.5, 0.6]].map(([a, b, d], i) => near && i === 3 ? null : <Built key={i} g={onTable("tang", () => tang(0, 0))} at={[a - (near ? 0.24 : 0), TY + jump(d), b]} rot={[2.4 * v * (1 - v) * (i % 2 ? 1 : -1), i, 0]} />)}
         <group position={[near ? 0.86 : 0.58, TY + jump(0.3, 0.05), near ? 0.1 : 0.24]} rotation={[0, 0.6, 0]}><BottleW at={[0, 0, 0]} c="#2F5D3A" s={0.95} tilt={0.06 * Math.sin(t * 9) * bang + 0.5 * toss} /></group><group position={[near ? 0.92 : 0.46, TY + 0.04 + jump(0.8, 0.045), 0.36]} rotation={[0, 0.4 + t * 0.2 + 3 * v, 0]}><Wine at={[0, 0, 0]} s={1.1} k={0} tilt={Math.PI / 2 - 0.1} /></group>
         <Guy at={at} look={HERO} pose={pose} hands={HEADHANDS} bags={1} eyes={{ yaw: 0.35 * lx, pitch: watch ? -0.3 : 0.16, open: after > 0.35 ? 1.15 : watch ? 0.66 : 0.5 - 0.14 * hit(t), cross: after > 0.35 ? 0.4 : 0 }}
-          onHead={crown(<Khum t={t} at={[0, 0.3 * air, 0]} s={1.42} play={air > 0.02 ? 0 : 1} hands={air > 0.02 ? [[-0.2, 0.42, 0.06], [0.2, 0.42, 0.06]] : watch ? [[-0.15, 0.1, 0.16], [0.15, 0.1, 0.16]] : undefined} squash={0.35 * after + (leap > 0 && leap < 0.12 ? 0.2 : 0)} look={[lx, watch ? -0.8 : 0]} mouth={air > 0.02 ? "o" : watch ? "flat" : laugh || after > 0.2 ? "laugh" : "grin"} lids={laugh ? 0.55 : watch ? 0.2 : 0} pitch={watch ? 0.16 : 0} brow={watch ? 0.4 : 1} />)} />
+          onHead={crown(<Khum t={t} at={[0, 0.3 * air, 0]} s={1.42} play={air > 0.02 ? 0 : 1} hands={air > 0.02 ? [[-0.23, 0.27, 0.08], [0.23, 0.27, 0.08]] : watch ? [[-0.15, 0.1, 0.16], [0.15, 0.1, 0.16]] : undefined} squash={0.35 * after + (leap > 0 && leap < 0.12 ? 0.2 : 0)} look={[lx, watch ? -0.8 : 0]} mouth={air > 0.02 ? "o" : watch ? "flat" : laugh || after > 0.2 ? "laugh" : "grin"} lids={laugh ? 0.55 : watch ? 0.2 : 0} pitch={watch ? 0.16 : 0} brow={watch ? 0.4 : 1} />)} />
         <Bang at={[H[0], H[1] + 0.26, H[2] + 0.05]} t={after > 0.12 ? T.boom : t} r={0.36 + 0.5 * (after > 0 && after < 1 ? 1 - after : 0) * (after > 0.12 ? 1 : 0)} k={air > 0.02 ? 0 : bang} />
         {near ? <><WaterGlass at={[x[0] - 0.09, TY, z[0] + 0.05]} s={1.45 * Math.min(1.05, pop(t, T.water0 - 0.05))} /><Jermuk at={[x[0] + 0.09, TY, z[0] - 0.06]} s={1.35 * Math.min(1.05, pop(t, T.jer0 - 0.05))} /><Beer at={[x[1], TY, z[1]]} s={1.25 * Math.min(1.05, pop(t, T.beer0 - 0.05))} t={t} /><KhashBowl at={[x[2], TY, z[2]]} s={1.15 * Math.min(1.05, pop(t, T.khash0 - 0.05))} t={t} steam={1} /></> : null}
       </Home>
@@ -441,9 +441,9 @@ const Party: React.FC<ShotP> = ({ t, T }) => {
         <Bang at={[H[0], H[1] + 0.34, H[2] + 0.05]} t={t} r={0.5} k={settled ? big : 0} />
       </Home>
       {lab > 0.02 ? <><svg width={1080} height={1920} style={{ position: "absolute", inset: 0, opacity: clamp01(lab) }}><line x1={330} y1={280} x2={top.x} y2={top.y - 12} stroke="#FFE0A8" strokeWidth={8} strokeLinecap="round" /><circle cx={top.x} cy={top.y - 8} r={13} fill="#FFE0A8" /></svg><Tag x={400} y={250} on={lab} size={44} bg="#FFE0A8">ալկոհոլն արյան մեջ</Tag></> : null}
-      <Tag p={[pK[0], pK[1] + 0.42 * s, pK[2]]} view={cam} dy={-44} on={j <= 0 ? pop(t, T.odd + 0.75) : 0} size={46} bg="#FBD5D2">խումհար (պախմել)</Tag>
+      <Tag p={[pK[0], pK[1] + 0.42 * s, pK[2]]} view={cam} dx={-34} dy={-44} on={j <= 0 ? pop(t, T.odd + 0.75) : 0} size={44} bg="#FBD5D2">խումհար (պախմել)</Tag>
       <Tag x={540} y={236} on={pop(t, T.gone - 0.15)} size={58}>ալկոհոլ՝ մոտ 0</Tag>
-      {t > T.worst ? <Tag x={870} y={1072} on={1} size={30} bg="#FFF7EE">սխեմա</Tag> : null}
+      {t > T.worst ? <Tag x={196} y={1222} on={1} size={30} bg="#FFF7EE">սխեմա</Tag> : null}
     </>
   );
 };
@@ -548,12 +548,12 @@ const COAT = "#FFFFFF";
 const Magnifier: React.FC<{ s?: number }> = ({ s = 1 }) => <group scale={s}><mesh material={metal("#D2A64C")} castShadow><torusGeometry args={[0.11, 0.014, 12, 40]} /></mesh><Ball at={[0, 0, 0]} r={[0.105, 0.105, 0.012]} mat={clay("#DDF1FA", { opacity: 0.35, rough: 0.04, coat: 1 })} shadow={false} /><Seg a={[0.08, -0.08, 0]} b={[0.19, -0.19, 0]} r={0.016} mat={clay("#A87B50")} /></group>;
 // the trial was small, and it points one way: the same vodka gives the same hangover, with the water or without
 const Same: React.FC<ShotP> = ({ t, T }) => {
-  const X = 0.4, on = smooth((t - T.saves + 0.15) / 0.2), eq = pop(t, T.same - 0.05), cam = shotAt(t, [{ at: 0, c: [0, 1.0, 0.1], h: 1.95, yaw: 0.3, pitch: 0.12 }, { at: T.small - 0.1, dur: 1.9, c: [0, 1.0, 0.15], h: 1.6, yaw: 0.08, pitch: 0.27 }, { at: T.same - 0.1, dur: 1.4, c: [0, 1.0, 0.2], h: 1.44, yaw: -0.08, pitch: 0.26 }]);
+  const X = 0.4, on = smooth((t - T.saves + 0.15) / 0.2), eq = pop(t, T.same - 0.05), cam = shotAt(t, [{ at: 0, c: [0, 1.0, 0.1], h: 1.8, yaw: 0.16, pitch: 0.1 }, { at: T.small - 0.1, dur: 1.9, c: [0, 0.99, 0.15], h: 1.32, yaw: 0.05, pitch: 0.17 }, { at: T.same - 0.1, dur: 1.4, c: [0, 0.99, 0.2], h: 1.2, yaw: -0.05, pitch: 0.17 }]);
   const cups = (q: number, i: number, c: "a" | "w") => { const at0 = T.small + 0.25 + 0.14 * i + (c === "w" ? 1.3 : 0); return { x: q * X + (i - 1) * 0.15, z: c === "a" ? 0.46 : 0.6, s: Math.min(1.06, pop(t, at0)) * (c === "a" ? 1.35 : 1.05) }; };
   return (
     <>
       <Studio view={cam} at={[0, 1, 0.1]} area={2.4} floor={false} bg="#8FC2E6" light={2.6} ambient={0.95} keyDir={[2.6, 3.4, 7]}>
-        <Sky c={["#FFF0DA", "#CFE4F2", "#8FC2E6"]} to={["#FFF0DA", "#CFE4F2", "#8FC2E6"]} k={1} /><Built g={fujiGeo()} at={[-0.9, 0.1, -13]} scale={0.36} mat={painted(0.95)} shadow={false} /><Built g={pineGeo()} at={[0, -0.02, -1.4]} />
+        <Sky c={["#FFF0DA", "#CFE4F2", "#8FC2E6"]} to={["#FFF0DA", "#CFE4F2", "#8FC2E6"]} k={1} /><Built g={fujiGeo()} at={[0, 0.1, -13]} scale={0.3} mat={painted(0.95)} shadow={false} /><Built g={pineGeo()} at={[0, -0.02, -1.4]} />
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} material={clay("#7E9A78", { rough: 1 })} receiveShadow><circleGeometry args={[14, 60]} /></mesh>
         <Built g={barGeo()} at={[0, 0, 0.3]} mat={painted(0.8)} />
         {[-1, 1].map((q) => <React.Fragment key={q}>
@@ -627,7 +627,7 @@ const Food: React.FC<ShotP> = ({ t, T }) => {
       </Home>
       <Tag x={540} y={236} on={t < T.full - 0.2 ? pop(t, T.hungry - 0.1) : 0} size={72}>սոված</Tag><Tag x={540} y={236} on={t < T.sameCup - 0.15 ? pop(t, T.full - 0.05) : 0} size={72} bg="#CFE8B5">կուշտ</Tag>
       <Tag x={540} y={236} on={pop(t, T.sameCup) * (1 - ramp(t, T.inBlood - 0.2, 0.15))} size={60}>նույն բաժակը</Tag><Tag x={540} y={236} on={pop(t, T.inBlood)} size={54} bg="#FFE0A8">ալկոհոլն արյան մեջ</Tag>
-      {t > T.inBlood ? <Tag x={870} y={1072} on={1} size={30} bg="#FFF7EE">սխեմա</Tag> : null}
+      {t > T.inBlood ? <Tag x={196} y={1222} on={1} size={30} bg="#FFF7EE">սխեմա</Tag> : null}
     </>
   );
 };
