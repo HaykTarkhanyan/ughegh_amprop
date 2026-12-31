@@ -854,11 +854,12 @@ const Drawers: React.FC<ShotP> = ({ t, T }) => {
     </>
   );
 };
-// proven neither way: two empty pans, level
+// proven neither way: two empty pans; the beam leans to each answer in turn, and neither holds
 const scaleGeo = () => build("hk-scale", () => [{ g: CY(0.17, 0.035, 36, 0.13), c: "#D9A93C", at: [0, 0.018, 0] }, { g: CY(0.02, 0.72, 18), c: "#D9A93C", at: [0, 0.38, 0] }, { g: SP(0.036), c: "#E9C56A", at: [0, 0.76, 0] }, { g: CY(0.045, 0.03, 20), c: "#E9C56A", at: [0, 0.05, 0] }]);
 const Scales: React.FC<ShotP> = ({ t, T }) => {
-  const a = 0.13 * Math.sin((t - T.so) * 2.6) * Math.exp(-(t - T.so) * 0.75), L = 0.5, B: V3 = [0, TY + 0.74, 0.0], end = (q: number): V3 => [B[0] + q * L * Math.cos(a), B[1] + q * L * Math.sin(a), B[2]], side = t < T.helps - 0.3 ? 0 : t < T.helpsNot - 0.35 ? -1 : 1;
-  const cam = shotAt(t, [{ at: 0, c: [0, 1.12, 0], h: 1.75, yaw: 0.3, pitch: 0.12 }, { at: T.so - 0.2, dur: 1.8, c: [0, 1.12, 0], h: 1.52, yaw: 0.04, pitch: 0.12 }, { at: T.helps - 0.3, dur: 2.4, c: [0, 1.12, 0], h: 1.44, yaw: -0.1, pitch: 0.12 }]);
+  const lean = (at: number) => { const u = t - at + 0.15; return u <= 0 ? 0 : smooth(u / 0.28) * (u < 0.6 ? 1 : Math.exp(-4 * (u - 0.6)) * Math.cos(6 * (u - 0.6))); };
+  const a = 0.13 * Math.sin((t - T.so) * 2.6) * Math.exp(-(t - T.so) * 1.3) + 0.27 * lean(T.helps) - 0.27 * lean(T.helpsNot), L = 0.5, B: V3 = [0, TY + 0.74, 0.0], end = (q: number): V3 => [B[0] + q * L * Math.cos(a), B[1] + q * L * Math.sin(a), B[2]], side = t < T.helps - 0.3 ? 0 : t < T.helpsNot - 0.35 ? -1 : 1;
+  const cam = shotAt(t, [{ at: 0, c: [0, 1.12, 0], h: 1.75, yaw: 0.3, pitch: 0.12 }, { at: T.so - 0.2, dur: 1.8, c: [0, 1.12, 0], h: 1.52, yaw: 0.04, pitch: 0.12 }, { at: T.helps - 0.3, dur: 0.6, c: [-0.13, 1.14, 0], h: 1.34, yaw: 0.14, pitch: 0.12 }, { at: T.helpsNot - 0.35, dur: 0.6, c: [0.13, 1.14, 0], h: 1.34, yaw: -0.14, pitch: 0.12 }]);
   return (
     <>
       <Home view={cam} t={t} at={[0, 1, 0]} area={1.7} rug={false}>
@@ -867,10 +868,10 @@ const Scales: React.FC<ShotP> = ({ t, T }) => {
         {[-1, 1].map((q) => { const e = end(q), y = e[1] - 0.42; return <group key={q}>{[0, 1, 2].map((i) => <Seg key={i} a={e} b={[e[0] + 0.15 * Math.cos(i * 2.094 + 0.5), y, e[2] + 0.15 * Math.sin(i * 2.094 + 0.5)]} r={0.0035} mat={metal("#D9A93C")} shadow={false} />)}<Lathe at={[e[0], y - 0.04, e[2]]} name="hk-pan" pts={[[0, 0], [0.09, 0.004], [0.16, 0.034], [0.168, 0.045], [0.158, 0.044], [0.09, 0.014], [0, 0.01]]} mat={metal("#E9C56A", { side: THREE.DoubleSide })} /></group>; })}
         <KhashBowl at={[0, TY, 0.36]} s={1.12} t={t} steam={0.8} />
         <BrainToy at={[-0.86, TY, -0.1]} scale={0.56} yaw={0.55} pose={{ arms: [[-0.42, side < 0 ? 0.3 : -0.05, 0.2], [0.5, 0.2 + 0.05 * Math.sin(t * 3), 0.3]], face: { smile: -0.2, brow: 0.9, look: [0.8, 0.1], worry: 0.4 } }}><group position={[0, 0.03, 0.1]} scale={1.35}><Glasses /></group><group position={[0.5, 0.22, 0.36]} rotation={[0, 0.2, 0.9]}><Magnifier s={1.05} /></group></BrainToy>
-        <Khum t={t} at={[0.95, TY, 0.12]} s={1.25} yaw={-0.5} mouth="flat" brow={-0.2} lids={0.2} look={[-0.6, 0.3]} squash={-0.06 * during(t, T.helps, T.khash.end, 0.3) * Math.abs(Math.sin(t * 2.6))} hands={[[-0.24, 0.24 + 0.02 * Math.sin(t * 2.6), 0.08], [0.24, 0.24 + 0.02 * Math.sin(t * 2.6), 0.08]]} />
+        <Khum t={t} at={[0.95, TY, 0.12]} s={1.25} yaw={-0.5} mouth={side > 0 ? "laugh" : side < 0 ? "o" : "flat"} brow={side < 0 ? -0.9 : -0.2} lids={side ? 0 : 0.2} look={[-0.6, 0.3]} squash={-0.06 * during(t, T.helps, T.khash.end, 0.3) * Math.abs(Math.sin(t * 2.6))} hands={[[-0.24, 0.24 + 0.02 * Math.sin(t * 2.6), 0.08], [0.24, 0.24 + 0.02 * Math.sin(t * 2.6), 0.08]]} />
       </Home>
       <Tag x={540} y={236} on={pop(t, T.so + 0.45)} size={58}>ապացուցված չէ</Tag>
-      <Tag p={[end(-1)[0], B[1] + 0.06, 0]} view={cam} dy={-52} dx={10} on={pop(t, T.helps - 0.1)} size={42} bg="#B9E8C6">օգնո՞ւմ է</Tag><Tag p={[end(1)[0], B[1] + 0.06, 0]} view={cam} dy={-52} dx={-24} on={pop(t, T.helpsNot - 0.1)} size={42} bg="#FBD5D2">չի՞ օգնում</Tag>
+      <Tag p={[end(-1)[0], B[1] + 0.06, 0]} view={cam} dy={-104} dx={22} on={pop(t, T.helps - 0.1)} size={42} bg="#B9E8C6">օգնո՞ւմ է</Tag><Tag p={[end(1)[0], B[1] + 0.06, 0]} view={cam} dy={-104} dx={-24} on={pop(t, T.helpsNot - 0.1)} size={42} bg="#FBD5D2">չի՞ օգնում</Tag>
     </>
   );
 };
@@ -973,7 +974,7 @@ const Care: React.FC<ShotP> = ({ t, T }) => {
   const at: V3 = [-0.36, 0, -0.62], sip = smooth((t - T.wat2 + 0.1) / 0.3) * (1 - smooth((t - T.bite + 0.35) / 0.3)), bite = smooth((t - T.bite - 0.1) / 0.2) * (1 - smooth((t - T.sleep + 0.2) / 0.2)), nap = smooth((t - T.sleep + 0.05) / 0.35), k = 0.85 - 0.4 * smooth((t - T.wat2 - 0.1) / 1.0), wail = smooth((t - T.late + 0.1) / 0.3) * (1 - sip) * (1 - nap);
   const pose = sit({ lean: lerp(0.16, -0.16, Math.max(nap, 0.5 * sip)), arms: [{ to: [-0.26, lerp(0.95, 0.68, nap), 0.24], pole: [-1, -0.4, 0.2] }, { to: mix(mix([0.25, 0.86, 0.3], [0.115, 1.05, 0.26], Math.max(sip, bite)), [0.24, 0.68, 0.25], nap), pole: [1, -0.7, 0] }], head: { pitch: -0.1 * sip + 0.12 * nap, roll: 0.16 * nap }, face: { worry: 1 - 0.8 * nap, smile: lerp(-0.9, 0.35, Math.max(nap, 0.6 * sip)), open: 0.35 * wail + bite * (0.3 + 0.3 * Math.sin(t * 12)), blush: 0.6 } });
   const dir: V3 = [-0.55, 0.45, 0.6], p = palm(pose, 1, dir, 0.1), H = headTop(pose, at), quiet = Math.max(0.55 * sip, nap), hold = sip > 0.5 || bite > 0.5;
-  const cam = shotAt(t, [{ at: 0, c: [-0.2, 1.24, -0.4], h: 1.3, yaw: 0.1, pitch: 0.05 }, { at: T.morning.start - 0.05, dur: 1.4, c: [-0.2, 1.24, -0.4], h: 1.46, yaw: 0.02, pitch: 0.06 }, { at: T.thirst - 0.1, dur: 0.7, c: [0.0, 1.09, -0.35], h: 1.7, yaw: -0.16, pitch: 0.1 }, { at: T.sleep - 0.15, dur: 0.6, c: [-0.18, 1.12, -0.4], h: 1.5, yaw: -0.04, pitch: 0.08 }]);
+  const cam = shotAt(t, [{ at: 0, c: [-0.2, 1.24, -0.4], h: 1.3, yaw: 0.1, pitch: 0.05 }, { at: T.morning.start - 0.05, dur: 1.4, c: [-0.2, 1.24, -0.4], h: 1.46, yaw: 0.02, pitch: 0.06 }, { at: T.thirst - 0.1, dur: 0.7, c: [-0.02, 1.13, -0.35], h: 1.58, yaw: -0.2, pitch: 0.1 }, { at: T.wat2 + 0.1, dur: 1.6, c: [0.02, 1.19, -0.3], h: 1.42, yaw: 0.02, pitch: 0.11 }, { at: T.bite - 0.2, dur: 1.2, c: [-0.02, 1.25, -0.3], h: 1.34, yaw: 0.12, pitch: 0.09 }, { at: T.sleep - 0.15, dur: 0.6, c: [-0.18, 1.12, -0.4], h: 1.5, yaw: -0.04, pitch: 0.08 }]);
   const item = (a: number) => Math.min(1.06, pop(t, a - 0.08));
   return (
     <>

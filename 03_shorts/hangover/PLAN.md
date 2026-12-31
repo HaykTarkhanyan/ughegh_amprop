@@ -76,7 +76,7 @@ Times are from the planned timeline (no voice yet).
 - **87-103 s, partly new:** the sofa: water, something light, sleep; no driving; a day goes by and it packs.
 - **103-107 s:** the family at the khash; last night again: a hand covers the glass, and the creature turns back into the snow. The end runs into the first frame.
 Gone: the desert, the bath, the stadium, the shell game, the cardboard khash. The captions show «(պախմել)» in small letters under every form of «խումհար» (`gloss` in `StudioShort.tsx`).
-Weakest by my own judgement: the empty scales (81-85 s) hold still for four seconds, and the sofa (87-92 s) has one camera and little movement; the shelf of 21 jars (67-72 s) is as before.
+Weakest by my own judgement: the shelf of 21 jars (67-72 s) and the sofa (87-92 s) are the least surprising pictures of the film; the script has no joke between 57 and 77 s.
 
 ## Publishing text (draft by Claude, 23 Dec 2026, new caption and links 31 Dec, not approved)
 
