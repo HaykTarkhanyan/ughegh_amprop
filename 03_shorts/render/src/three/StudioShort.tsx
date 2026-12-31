@@ -26,7 +26,7 @@ export const FPS = 30;
 export const SOURCE_Y = 1118; // top of the card whose middle is at y 1150
 export const CAP_TOP = 1270;
 const FULL_CAP_TOP = 1320, FULL_SOURCE_Y = 1244; // full height: the captions lower (Aik, 2026-12-25), the source card still right above them
-export type StudioDef = { id: string; short: string; raw: unknown; Scene: React.FC<{ S: Timeline }>; cues: (S: Timeline) => Cue[]; ownTitle?: string[]; bare?: (S: Timeline) => [number, number][]; classic?: boolean; page?: [string, string]; dimCaps?: (S: Timeline) => [number, number][]; capTop?: number; lang?: Lang; picture?: Picture }; // lang, picture: src/lang.tsx; capTop: top of the captions, only read by studioCompositionClear (default 1320)
+export type StudioDef = { id: string; short: string; raw: unknown; Scene: React.FC<{ S: Timeline }>; cues: (S: Timeline) => Cue[]; ownTitle?: string[]; bare?: (S: Timeline) => [number, number][]; classic?: boolean; page?: [string, string]; dimCaps?: (S: Timeline) => [number, number][]; capTop?: number; lang?: Lang; picture?: Picture; gloss?: Record<string, string> }; // lang, picture: src/lang.tsx; gloss: a second name under a word of the captions (CaptionsV2); capTop: top of the captions, only read by studioCompositionClear (default 1320)
 
 // Full height (DECISIONS #87; Aik, 2026-12-25: "full height animations and captions are on top of them"): no veil, the picture's centre at y `cy`, everything `zoom` times
 // larger, captions on the picture. The default; `classic: true` in a StudioDef keeps the cream area below (published before). Other numbers for a try: --props {"full":{"cy":840,"zoom":1.2,"cap":"pop"}}.
@@ -109,7 +109,7 @@ export const studioComposition = (d: StudioDef) => {
         <Unless spans={bare}>
           {full ? null : <div style={{ position: "absolute", left: 0, right: 0, top: 1120, bottom: 0, background: "linear-gradient(180deg, #FFF7EE00 0px, #FFF7EEE6 90px, #FFF7EE 130px)" }} />}
           <Texts S={S} until={EC.from} own={d.ownTitle ?? []} sourceY={full ? FULL_SOURCE_Y : SOURCE_Y} />
-          <Caps dim={d.dimCaps?.(S) ?? []} pages={S.pages} end={EC.captionsEnd} look={full?.cap === "pop" ? { ...L, cap: POP_CAP } : L} top={full ? full.top ?? FULL_CAP_TOP : CAP_TOP} plate={full?.cap === "plate" ? "rgba(255,247,238,0.9)" : undefined} />
+          <Caps gloss={d.gloss} dim={d.dimCaps?.(S) ?? []} pages={S.pages} end={EC.captionsEnd} look={full?.cap === "pop" ? { ...L, cap: POP_CAP } : L} top={full ? full.top ?? FULL_CAP_TOP : CAP_TOP} plate={full?.cap === "plate" ? "rgba(255,247,238,0.9)" : undefined} />
         </Unless>
         <Sequence from={Math.round(EC.from * FPS)} name="end card"><SubscribeEnd from={0} /></Sequence>
         {silent ? null : <Audio src={staticFile(`${d.short}/${S.audio}`)} />}
