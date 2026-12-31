@@ -1,0 +1,19 @@
+title = "Phone charging Short: the mistakes of the second check fixed, new silent draft"
+date = "2026-12-31"
+time = "03:45"
+session_id = "duet-phone-charging"
+areas = ["03_shorts/phone_charging", "03_shorts/render"]
+done = [
+  "Aik: \"Fix it\".",
+  "All nine points of FACTS.md \"Second check\" checked at their sources and judged there; all hold. Found on the way: with the 40 W charger the real fall of the power starts at minute 23, not 12.",
+  "Seven beats of the script changed (parking, guard, plating, test, catch, night, heat).",
+  "PhoneCharging3D: the phone shows both sides of the battery, the cars leave a garage inside it, the cable carries only light; the sign shows the 40 W charger's own numbers; no places are chained off; the bloggers' test is shorter and its phones are plugged in and out.",
+  "New silent draft, 2:24, watched in frames.",
+]
+pending = [
+  "Aik: PC1 the phone model on the source card, PC2 the maker's name in the voice (PLAN.md).",
+  "Not done: voice, Armenian lint and native read, cover, a check of the new text by another model.",
+]
+next = ["Aik's look at the draft, lint, voice, build_timeline.py, a look at every cue, cover, full-size film."]
+files = ["03_shorts/phone_charging/beats.hy.json", "03_shorts/phone_charging/FACTS.md", "03_shorts/phone_charging/PLAN.md", "03_shorts/render/src/three/PhoneCharging3D.tsx", "03_shorts/render/src/data/phone_charging.json", "03_shorts/render/PARTS.md"]
+notes = "No paid calls. Made on a cloud machine without a GPU (--gl swangle), look 1 at 0.6 of the size."

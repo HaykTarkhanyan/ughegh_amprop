@@ -4,12 +4,12 @@
   "text": "Այս հեռախոսը 80 տոկոսի հասավ 44 րոպեում։ Մնացած 20 տոկոսի համար մոտ մեկ ժամ պետք եղավ։ Ինչո՞ւ է վերջում այդքան դանդաղում։",
   "screen": "Վերջին 20 տոկոսը՝|մոտ մեկ ժամ",
   "screen_small": "iPhone 17, 40 Վտ · ChargerLAB, 2025",
-  "visual": "Frame 0: a phone lies open like a car park, small Zhigulis stand in its places, the charging cable is the road and cars queue on it in front of the barrier. The sign over the gate says 80%. The clock runs to 44 minutes, then nearly an hour more for the last eight places."
+  "visual": "Frame 0: a phone lies open. Upstairs in it is the car park (the graphite side of the battery), below a wall with a gate, and at the bottom the other side: a garage the cars come out of. The charging cable only touches the phone from outside, light runs along it. The clock runs to 44 minutes, then nearly an hour more for the last eight places."
  },
  {
   "key": "parking",
-  "text": "Պատկերացրու, որ մարտկոցը կայանատեղի է, մեքենաները՝ լիթիումի իոններ։ Լիցքավորիչը դրանց ներս է քշում, ու ամեն մեկին ազատ տեղ է պետք։",
-  "visual": "An ordinary phone on a table; the cable is plugged in, the screen lifts off and the car park is underneath. One place from close up: a hexagon of six carbon atoms, a car drives in. Tag: 6 carbons = 1 place."
+  "text": "Պատկերացրու, որ մարտկոցը կայանատեղի է, մեքենաները՝ լիթիումի իոններ։ Մալուխով մեքենա չի գալիս. լիցքավորիչը դրանք մարտկոցի մի կողմից քշում է մյուսը, ու այնտեղ ամեն մեկին ազատ տեղ է պետք։",
+  "visual": "An ordinary phone on a table; the cable is plugged in, the screen lifts off and both sides of the battery are underneath. Only light runs along the cable. The cars leave the garage at the bottom, pass the gate and park on the other side. One place from close up: six carbon atoms. Tag: 1 ion, 6 carbons."
  },
  {
   "key": "empty",
@@ -19,7 +19,7 @@
  {
   "key": "crowd",
   "text": "Հետո հիշիր սուպերմարկետի կայանատեղին դեկտեմբերի 31-ին։ Ազատ տեղ դեռ կա, բայց պտտվում ես, մինչև գտնես, իսկ մուտքի մոտ հերթ է հավաքվում։",
-  "visual": "Snow, lights over the car park, fir trees on the roofs. One car with a fir tree goes round and round past full rows; a free place glows far away; behind it the queue grows on the cable."
+  "visual": "Snow, lights over the car park, fir trees on the roofs. One car with a fir tree goes round and round past full rows; a free place glows far away; behind it the queue grows between the garage and the gate."
  },
  {
   "key": "ions",
@@ -29,15 +29,15 @@
  },
  {
   "key": "guard",
-  "text": "Դրա համար հեռախոսն ունի խիստ պահակ։ Ինչքան լիքն է մարտկոցը, այնքան քիչ մեքենա է նա ներս թողնում։ Ու սկսում է ոչ թե 80 տոկոսից, այլ արդեն առաջին քառորդ ժամից հետո։",
-  "screen_small": "ChargerLAB, 2025",
-  "visual": "A guard in a cap at the barrier lets the cars in one by one, more and more rarely. The sign beside him steps down 28, 24, 19, 12, 7 watts, the first step after about a quarter of an hour."
+  "text": "Դրա համար հեռախոսն ունի խիստ պահակ։ Ինչքան լիքն է մարտկոցը, այնքան քիչ մեքենա է նա ներս թողնում։ Ու սկսում է ոչ թե 80 տոկոսից, այլ դեռ 50-ից քիչ անց՝ 23-րդ րոպեին։",
+  "screen_small": "iPhone 17, 40 Վտ · ChargerLAB, 2025",
+  "visual": "A guard in a cap at the barrier lets the cars in one by one, more and more rarely. The sign beside him shows the measured power with its minute: 28 W at 11 min, 27 W at 23 min, 8 W at 57 min. Then a line of the first 44 minutes: the real fall starts at minute 23."
  },
  {
   "key": "plating",
-  "text": "Առանց պահակի մուտքը կխցանվեր։ Իոնների մի մասը տեղ չէր գտնի ու մետաղ կդառնար հենց մուտքի մոտ։ Դրա մի մասն այլևս չի աշխատում, ու մարտկոցի տարողությունը փոքրանում է։",
+  "text": "Առանց պահակի մուտքը կխցանվեր։ Իոնների մի մասը տեղ չէր գտնի ու մետաղ կդառնար հենց մուտքի մոտ։ Այդ լիթիումի մի մասն այլևս չի աշխատում, ու մարտկոցի տարողությունը փոքրանում է։",
   "screen_small": "Gao et al., Joule, 2021",
-  "visual": "The barrier is broken off, cars pile up in the gate and turn to grey metal, wheels up. Some thaw and drive on, the rest stay for good; places inside stay empty and get a chain."
+  "visual": "The barrier is broken off, cars pile up in the gate and turn to grey metal, wheels up. Some thaw and drive on, the rest stay for good. The places inside are fine and stay green and empty: there is a place, there is no car."
  },
  {
   "key": "percent",
@@ -47,32 +47,32 @@
  },
  {
   "key": "test",
-  "text": "Չինացի բլոգերները հեռախոսներին 500 լրիվ լիցք տվեցին։ 5-ից մինչև 100 տոկոս լիցքավորվողները կորցրին տարողության մոտ 12 տոկոսը, 30-ից մինչև 80 լիցքավորվողները՝ մոտ 8-ը։",
+  "text": "Չինացի բլոգերները դա ստուգեցին 500 լրիվ լիցքի չափով։ 5-ից 100 տոկոս լիցքավորվողները կորցրին տարողության մոտ 12 տոկոսը, 30-ից 80՝ մոտ 8-ը։",
   "screen_small": "HTX Studio, 2025 · 9 iPhone 12",
-  "visual": "Two phones stand upright, each a car park of 100 places; the level in one goes 5 to 100, in the other 30 to 80, a counter runs to 500. Then 12 places go dark in one, 8 in the other."
+  "visual": "Two phones stand upright, each a car park of 100 places; plugs go in and out, the level in one runs 5 to 100, in the other 30 to 80, twice as often; a counter runs to 500. Then 12 places go dark in one, 8 in the other."
  },
  {
   "key": "catch",
-  "text": "Տարբերությունը մոտ 4 տոկոս է՝ մեկուկես տարում։ Իսկ 80-ի վրա կանգնելով՝ ամեն օր 20 տոկոս պակաս ունես հենց այսօրվանից։ Եթե լիցքավորիչը միշտ մոտդ է, դիր 80-ի վրա։ Եթե չէ, հանգիստ լցրու մինչև 100։",
-  "screen_small": "500 լիցք ÷ 365 օր ≈ 1,4 տարի",
+  "text": "Տարբերությունը մոտ 4 տոկոսային կետ է՝ օրը մեկ լրիվ լիցքով մոտ մեկուկես տարում։ Դրա համար նաև 30-ից ներքև չպիտի իջնես։ Իսկ 80-ի վրա կանգնելով՝ հենց այսօրվանից 20 տոկոս պակաս ունես։ Եթե լիցքավորիչը միշտ մոտդ է, դիր 80-ի վրա։ Եթե չէ, հանգիստ լցրու մինչև 100։",
+  "screen_small": "500 լրիվ լիցք ÷ օրը 1 ≈ 1,4 տարի",
   "visual": "A seesaw: on one side 4 cars and a calendar of a year and a half, on the other 20 places behind a tape today. Then the charge limit slider at 80, then at 100."
  },
  {
   "key": "night",
-  "text": "Գիշերվանից էլ մի՛ վախեցիր։ Լցվելուց հետո հեռախոսն ինքն է կանգնում, իսկ շատերը 80 տոկոսի մոտ սպասում են ու լցվում արթնանալուցդ առաջ։",
+  "text": "Գիշերվանից էլ մի՛ վախեցիր։ Լցվելուց հետո հեռախոսն ինքն է կանգնում։ Իսկ երբ սովորում է քո ռեժիմը, կարող է 80 տոկոսի մոտ սպասել ու լցվել արթնանալուցդ առաջ։",
   "screen_small": "Apple · Google",
   "visual": "Night over the car park, moon, the barrier is down, the guard dozes under an alarm clock, the sign waits at 80%. Before seven he wakes, lifts the barrier, and the last places fill as it gets light."
  },
  {
   "key": "heat",
-  "text": "Ավելի շատ շոգից վախեցիր։ 35 աստիճանից բարձր տաքությունը կարող է մարտկոցին անդառնալի վնաս տալ։ Բարձի տակ մի՛ լիցքավորիր։",
+  "text": "Ավելի շատ շոգից վախեցիր։ 35 աստիճանից տաք օդը կարող է մարտկոցին անդառնալի վնաս տալ։ Բարձի տակ մի՛ լիցքավորիր։",
   "screen_small": "Apple",
-  "visual": "A pillow lands on the car park. The asphalt softens and glows, the cars sink into it up to the axles, a thermometer passes 35."
+  "visual": "The air thermometer passes 35 and the car park glows with heat; nothing melts. A pillow lands on it."
  },
  {
   "key": "closing",
   "text": "Շտապո՞ւմ ես։ Անջատիր 80 տոկոսի վրա ու գնա։ Վերջին տեղերը գտնելն ամենաերկարն է տևում։",
   "screen": "Շտապո՞ւմ ես։|Անջատիր 80-ի վրա",
-  "visual": "The cable is pulled out at 80%; the queue on it is left outside with surprised headlights. Back to frame 0."
+  "visual": "The cable is pulled out at 80%; the light in it goes out, the barrier stays shut, the queue waits on its own side. Back to frame 0."
  }
 ]
