@@ -3,6 +3,16 @@
 Written 2026-12-20 for Hayk's review. Script source: `beats.hy.json`. No voice yet (no Gemini key in the session that
 wrote it): the draft is silent with captions on a planned timeline. Facts: `FACTS.md`.
 
+## Version 7, the mask (31 December 2026)
+
+Aik, on the storyboard of version 6: "id like the storytelling to be more on how he spent time to get to know people and how to capture them the best eg. spendign a lot f time with che gevara or not showing a face of a violinist. there was one fb channel of some book author that did a video on him, Author Jason K Pargin pls get his video first and read it", later "dont overdo the search, u got the main idea of how i want the story right?". The video was not found (his TikToks and part of his YouTube Shorts searched by their spoken text; Facebook is not opened by script, #86). The man with the long sitting is Fidel Castro, not Che Guevara; the musician is the cellist Pablo Casals.
+
+**The idea:** we all wear a mask, it falls for a second, and Karsh prepared for that second by getting to know the person. Churchill (no time: the cigar), Hemingway (the evening before, his bar and his drink), Castro (days of waiting, "I cannot play myself", three and a half hours), Casals (the music, and no face). It ends on the old man in the museum who listens to the picture.
+
+**The picture:** as in version 6: real photographs, and objects in the dark for what nobody photographed (cigar, glass, telephone, darkroom tray, museum wall). No drawn faces; the old man is a silhouette from behind.
+
+**State, 31 December 2026, 13:35:** script (15 beats, about 1:55), both fact checks worked in (`FACTS.md`), scene `render/src/three/Karsh3D.tsx` on a planned timeline, storyboard `render/out/drafts/karsh_portrait/storyboard_v7.html` with four questions: KR6 the story, KR1 the name, KR7 a cello at the end, KR3 go for the voice and a moving draft. The old audio in `audio/` belongs to version 5. The coin became a film for later: `COIN_STORY.md`.
+
 ## Version 6, in progress (31 December 2026)
 
 Aik: "Karsh and Churchill's cigar: the best story in the pile, with the weakest picture - work on this one now", then "btw u can just use actual images". `beats.hy.json` already holds the new script (12 beats); the script further down, the voice and draft v5 belong to the old version.

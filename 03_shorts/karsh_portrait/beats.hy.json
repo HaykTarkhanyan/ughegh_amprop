@@ -1,77 +1,100 @@
 [
  {
   "key": "hook",
-  "text": "Չերչիլն այսպես է նայում, որովհետև քիչ առաջ սիգարը հանել են նրա բերանից։ Հանողը հայ լուսանկարիչ էր։ Իսկ պատանի ժամանակ նրան ազատել էին մեկ արծաթե դրամով։",
-  "screen": "Ո՞ւր է սիգարը",
+  "text": "Չերչիլն այսպես է նայում, որովհետև քիչ առաջ սիգարը հանել են նրա բերանից։ Հանել է հայ լուսանկարիչ Յուսուֆ Քարշը։",
+  "screen": "Ո՞վ վերցրեց Չերչիլի սիգարը",
   "screen_small": "Yousuf Karsh, 1941",
-  "visual": "The portrait fills the screen, a slow move to the eyes. Then dark: a silver coin spins under one lamp."
+  "visual": "The portrait, a slow move to the eyes."
  },
  {
-  "key": "road",
-  "text": "1922 թվականն էր։ Յուսուֆ Քարշի ընտանիքը վերապրել էր Հայոց ցեղասպանությունը, ու նրանց թույլ տվեցին հեռանալ։ Մարդինից Հալեպ գնացին քարավանի հետ՝ մի ամիս, ոտքով։",
-  "screen_small": "Mennonite Church USA Archives, մոտ 1922 · karsh.org",
-  "visual": "The real photograph of refugees coming out of Turkey; the camera walks along the line of people."
- },
- {
-  "key": "bones",
-  "text": "Ճանապարհին տղան մարդկային ոսկորների կույտ տեսավ ու սկսեց թղթի վրա նկարել։ Նրան բռնացրին։",
-  "screen_small": "ըստ Քարշի հուշերի, karsh.org",
-  "visual": "A sheet of paper in the dust; pencil lines draw themselves; a shadow falls over the sheet."
- },
- {
-  "key": "coin",
-  "text": "Հայրը տվեց իր վերջին արծաթե դրամը, ու որդուն ազատեց։",
-  "screen": "վերջին դրամը",
-  "screen_small": "ըստ Քարշի հուշերի, karsh.org",
-  "visual": "The coin falls on the sheet, turns and lies still."
- },
- {
-  "key": "canada",
-  "text": "Հետո ծնողները նրան ուղարկեցին Կանադա՝ քեռու մոտ։ Տղան ուզում էր բժիշկ դառնալ։ Բայց քեռին լուսանկարիչ էր։",
-  "screen_small": "karsh.org",
-  "visual": "Real pictures of the young Karsh; a camera."
- },
- {
-  "key": "room",
-  "text": "Տարիներ անց Չերչիլը եկավ Կանադայի խորհրդարան։ Քարշը լույսերը դրել էր նախորդ երեկոյան ու սպասում էր նրան։ Միայն թե Չերչիլին ոչ ոք չէր զգուշացրել։",
-  "screen": "1941",
-  "screen_small": "karsh.org",
-  "visual": "Churchill speaking in Ottawa that day; the dark room, the lamps go on one after another."
- },
- {
-  "key": "ashtray",
-  "text": "Չերչիլը զարմացավ, նոր սիգար վառեց ու ասաց՝ «Մեկ հատ կարող եք նկարել»։ Քարշը մոխրաման մեկնեց, բայց Չերչիլը սիգարից չբաժանվեց։",
+  "key": "mask",
+  "text": "Քարշն ասում էր՝ բոլորս դիմակ ենք կրում։ Երբեմն այն ընկնում է, բայց միայն մի վայրկյանով, ու հենց այդ վայրկյանն է պետք որսալ։",
   "screen_small": "ըստ Քարշի, karsh.org",
-  "visual": "An ashtray slides into the light, waits, and slides back empty."
+  "visual": "Karsh with his camera, the lamp goes on; then faces from his portraits flash up for a moment each."
  },
  {
-  "key": "dark",
-  "text": "Քարշը սպասեց։ Հետո մոտեցավ, ասաց՝ «Ներեցեք, պարոն», ու սիգարը հանեց նրա բերանից։",
+  "key": "cigar",
+  "text": "Չերչիլը մեկ լուսանկար թույլ տվեց։ Քարշը մոխրաման մեկնեց, սպասեց, հետո ասաց՝ «Ներեցեք, պարոն», ու հանեց սիգարը։",
   "screen_small": "ըստ Քարշի, karsh.org",
-  "visual": "Black. Only the burning point of the cigar and its smoke. On the word the point jumps away. A click, a white flash.",
-  "pause_after": 1.2
+  "visual": "Only the burning point in the dark, the ashtray that stays empty; the point jumps away; a click and a white flash.",
+  "pause_after": 1.1
  },
  {
-  "key": "print",
-  "text": "Մինչև Քարշը հետ եկավ ֆոտոխցիկի մոտ, Չերչիլն այնպես էր նայում, ասես պատրաստ էր նրան ուտել։ Հենց այդ պահին էլ նկարեց։",
-  "screen_small": "Yousuf Karsh, 1941 · ըստ Քարշի, karsh.org",
-  "visual": "The darkroom: the portrait comes up on the paper under the red lamp."
+  "key": "fell",
+  "text": "Չերչիլն այնպես նայեց, ասես պատրաստ էր նրան ուտել։ Դիմակն ընկավ։",
+  "screen_small": "Yousuf Karsh, 1941",
+  "visual": "The portrait.",
+  "pause_after": 0.5
  },
  {
-  "key": "smile",
-  "text": "Հետո Չերչիլը թույլ տվեց ևս մեկը, ու այս անգամ ժպտաց։ Ասաց՝ «Դուք կարող եք նույնիսկ մռնչացող առյուծին ստիպել, որ անշարժ կանգնի ու լուսանկարվի»։",
-  "screen_small": "Yousuf Karsh, 1941 · Royal Canadian Mint",
-  "visual": "The second photograph of the same sitting: he smiles."
+  "key": "slow",
+  "text": "Բայց սովորաբար Քարշը նախ ուզում էր մարդուն ճանաչել։",
+  "screen_small": "ըստ Քարշի, karsh.org",
+  "visual": "Karsh holds a negative up to the light."
  },
  {
-  "key": "money",
-  "text": "Այն խոժոռ լուսանկարը հետո հայտնվեց Անգլիայի 5 ֆունտանոցի վրա։ Իսկ 2019 թվականին Կանադայի դրամահատարանն այն դրոշմեց մաքուր արծաթե դրամի վրա։",
-  "screen_small": "Bank of England · Royal Canadian Mint",
-  "visual": "The banknote; then the coin of the beginning spins again."
+  "key": "bar",
+  "text": "Հեմինգուեյին հանդիպելուց մեկ օր առաջ, երեկոյան, գնաց նրա սիրած բարը, որ փորձի նրա սիրած կոկտեյլը՝ դայքիրին։",
+  "screen_small": "ըստ Քարշի, karsh.org",
+  "visual": "A cocktail glass under one lamp."
  },
  {
-  "key": "close",
-  "text": "Մի նկարի պատճառով հայրը տվեց վերջին արծաթե դրամը։ Մյուս նկարն ինքը հայտնվեց արծաթե դրամի վրա։",
-  "visual": "The coin lies down: the portrait in silver."
+  "key": "nine",
+  "text": "Առավոտյան իննին Հեմինգուեյը հարցրեց՝ ի՞նչ կխմես։ Քարշը պատրաստ էր՝ «Դայքիրի, պարոն»։ «Աստված իմ, Քարշ, այս ժամի՞ն»։",
+  "screen_small": "ըստ Քարշի, karsh.org",
+  "visual": "The real photograph of the two of them; from one face to the other with the lines.",
+  "pause_after": 0.3
+ },
+ {
+  "key": "shy",
+  "text": "Քարշը կարծում էր՝ կտեսնի նրա գրքերի հերոսներին նման մեկին։ Իսկ գտավ իր նկարած ամենաամաչկոտ մարդուն։",
+  "screen_small": "Yousuf Karsh, 1957",
+  "visual": "The darkroom: Hemingway's portrait comes up; then the white light.",
+  "pause_after": 0.3
+ },
+ {
+  "key": "wait",
+  "text": "Հավանայում օրերով սպասեց Կաստրոյին։ Վերջին օրն ամեն ժամ զանգում ու հարցնում էր՝ ե՞րբ կազատվի։",
+  "screen_small": "ըստ Քարշի, karsh.org",
+  "visual": "A black telephone under the lamp; its dial turns and comes back, again and again."
+ },
+ {
+  "key": "actor",
+  "text": "Երբ վերջապես հանդիպեցին, Քարշը խնդրեց, որ Կաստրոն նորից այնպիսին լինի, ինչպիսին առաջին րոպեին էր։ Կաստրոն ասաց՝ «Ներեցեք, չեմ կարող։ Այդքան լավ դերասան չեմ։ Ինքս ինձ խաղալ չեմ կարող»։",
+  "screen_small": "Yousuf Karsh, 1971 · ըստ Քարշի, karsh.org",
+  "visual": "Castro's face, very close.",
+  "pause_after": 0.3
+ },
+ {
+  "key": "hours",
+  "text": "Նկարահանումը տևեց երեք ու կես ժամ։ Մեկ-մեկ ընդմիջում էին՝ ռոմով ու կոլայով, ու խոսում Հեմինգուեյից։",
+  "screen_small": "Yousuf Karsh, 1971 · ըստ Քարշի, karsh.org",
+  "visual": "Castro leaning back, his hands behind his head."
+ },
+ {
+  "key": "bach",
+  "text": "Իսկ թավջութակահար Պաբլո Կազալսը մի հին վանքում Բախ նվագեց։ Քարշն այնպես հուզվեց, որ մի պահ չկարողացավ նկարել։",
+  "screen_small": "Yousuf Karsh, 1954 · ըստ Քարշի, karsh.org",
+  "visual": "Casals playing; slower and slower."
+ },
+ {
+  "key": "back",
+  "text": "Հետո նկարեց նրան մեջքից։ Ասում էր՝ ո՛չ դրանից առաջ, ո՛չ հետո ոչ ոքի այդպես չի նկարել։ Դեմքը չի երևում։ Բայց Քարշին հենց դա ճիշտ թվաց։",
+  "screen_small": "Yousuf Karsh, 1954 · ըստ Քարշի, karsh.org",
+  "visual": "From his back out to the whole bare room.",
+  "pause_after": 0.4
+ },
+ {
+  "key": "museum",
+  "text": "Տարիներ անց այդ լուսանկարը Բոստոնի թանգարանում էր։ Քարշին պատմել են՝ մի ծերունի ամեն օր գալիս ու երկար կանգնում էր դրա առաջ։ Մի օր թանգարանի աշխատակիցը հարցրեց՝ ինչո՞ւ։",
+  "screen_small": "ըստ Քարշի, karsh.org",
+  "visual": "The picture on a dark museum wall, an old man seen from behind.",
+  "pause_after": 0.3
+ },
+ {
+  "key": "listen",
+  "text": "«Սո՛ւս, երիտասարդ։ Չե՞ք տեսնում՝ երաժշտություն եմ լսում»։",
+  "screen_small": "Yousuf Karsh, 1954 · ըստ Քարշի, karsh.org",
+  "visual": "Past the old man into the picture."
  }
 ]

@@ -1,48 +1,40 @@
-# Karsh and the silver coin: fact sheet for version 6
+# Karsh and the mask: fact sheet for version 7
 
-Checked on 31 December 2026 by the session that wrote the script. Every page was opened and read, not taken from a search snippet. The sheet of version 5 (with Che Guevara, Castro and Hemingway) is in git (`e138c2b`).
+Checked on 31 December 2026 by the session that wrote the script. Every page was opened and read. All stories are Karsh's own; nobody else in the room has confirmed them, so the source line says «ըստ Քարշի». The sheets of version 5 (the cigar) and 6 (the coin) are in git (`e138c2b`, `d8d3092`).
 
 ## Sources
 
-- **MEMOIR**: Yousuf Karsh, "A Brief Biography", in his own words, Estate of Yousuf Karsh. https://karsh.org/a-brief-biography/
-- **SITTING**: Karsh's own account of the portrait and his sittings list. https://karsh.org/photographs/winston-churchill/
-- **MINT**: Royal Canadian Mint, product page of the coin. https://www.mint.ca/en/shop/coins/2019/10-oz.-pure-silver-coin---winston-churchill-the-roaring-lion---mintage-700-2019
-- **ESTATE-COIN**: https://karsh.org/canada-mint-releases-winston-churchill-the-roaring-lion/ (September 2019)
-- **BOE**: Bank of England, the 5-pound note. https://www.bankofengland.co.uk/banknotes/5-pound-note
-- **ACI**: Art Canada Institute, *Yousuf Karsh: Life & Work* by Melissa Rombout. https://artbooks.artcanada.com/yousuf-karsh/biography and `.../key-works/churchill`
+- **MEMOIR**: Yousuf Karsh, "A Brief Biography", Estate of Yousuf Karsh. https://karsh.org/a-brief-biography/
+- **CHURCHILL**: https://karsh.org/photographs/winston-churchill/
+- **HEMINGWAY**: https://karsh.org/photographs/ernest-hemingway/
+- **CASTRO**: from Karsh's *Regarding Heroes* (Godine, 2009), https://karsh.org/fidel-castro/ ; a shorter version on https://karsh.org/photographs/fidel-castro-2/ and https://acurator.com/blog/2009/09/fidel-castro.html
+- **CASALS**: https://karsh.org/photographs/pablo-casals/
+- **CSM**: Daniel B. Wood, "How Karsh captures 'life, humanity, mankind'", The Christian Science Monitor, 12 April 1985. https://www.csmonitor.com/1985/0412/lkarsh.html
 
 ## Claims in the script
 
-| # | Claim | Source, in its words | Rating |
-|---|---|---|---|
-| 1 | Churchill looks like that because his cigar had just been taken from his mouth | SITTING: "plucked the cigar out of his mouth. By the time I got back to my camera, he looked so belligerent he could have devoured me. It was at that instant that I took the photograph" | high (Karsh's own account, the only witness we have) |
-| 2 | The photographer was Armenian | MEMOIR: "born in Mardin, Armenia, on December 23, 1908, of Armenian parents" | high |
-| 3 | He was still a boy («պատանի») | born 23 December 1908 (MEMOIR), the flight was in 1922: 13, or 14 in its last week, so the script gives no number | high |
-| 4 | The family survived the genocide and was then allowed to leave | MEMOIR: the persecutions of 1915, two uncles thrown into a well; "In 1922, our family was allowed to flee" | high |
-| 5 | From Mardin to Aleppo with a caravan, a month, on foot | MEMOIR: "we had to flee on foot. During our month-long journey with a Bedouin and Kurdish caravan" | high |
-| 6 | He was caught sketching a pile of human bones | MEMOIR: "caught foolishly making a sketch of piled-up human bones and skulls". Who caught him is not said, so the script does not say it either | high |
-| 7 | His father's last silver coin freed him | MEMOIR: "My father's last silver coin went to rescue me". Codex also quotes the longer book, *In Search of Greatness*, p. 13: the sketch "could have forfeited our freedom" (not opened by us), so the script says «ազատել», not «փրկել» | high. Which coin it was is unknown: the film shows an Ottoman 20 kurus of 1916 and says «նկարազարդում» |
-| 8 | His parents (ACI: "Karsh's parents arranged for their son ... to move to Sherbrooke"; MEMOIR names the father) sent him to an uncle in Canada, a photographer | MEMOIR: "he somehow found the means to send me to my Uncle Nakash", "a photographer of established reputation"; the passenger declaration: "to join his uncle" | high. His age on arrival is disputed (15 or 17), so it is not said |
-| 9 | He had wanted to be a doctor | MEMOIR: "who wanted to be a doctor", "burying my original desire to study medicine" | high |
-| 10 | Karsh had set up his lights the evening before; nobody had warned Churchill | SITTING: "where, the evening before, I had set up my lights and camera"; "No one had the courage to explain"; "Why was I not told?" | high |
-| 11 | He lit a fresh cigar and allowed one picture; Karsh held out an ashtray; he kept the cigar | SITTING: "lit a fresh cigar", "You may take one", "I held out an ashtray, but he would not dispose of it" | high |
-| 12 | «Ներեցեք, պարոն» | SITTING: "Forgive me, sir" | high |
-| 13 | Afterwards Churchill allowed a second picture, smiled, and said that Karsh could make even a roaring lion stand still to be photographed | MINT: "The defiant stare gave way to an amused smile, and Churchill praised the photographer: 'you can even make a roaring lion stand still to be photographed.'" The smiling portrait is on SITTING | high for the words (also ESTATE-COIN), the second portrait itself is the proof of the second picture; Codex quotes the order from the book, p. 66 (second picture, then the handshake and the words) |
-| 14 | The photograph is on England's 5-pound note | BOE: "Sir Winston Churchill's portrait is from a photograph taken in 1941 by Yousuf Karsh" (issued in 2016). The bank does not say which of the two portraits; the face on the note is the scowling one | high |
-| 15 | In 2019 Canada struck it on a pure silver coin | MINT: 10 oz, 99.99% pure silver, 700 pieces; ESTATE-COIN: "features a reproduction of Yousuf Karsh's portrait of Churchill" | high |
+| # | Beat | Claim | Source, in its words | Rating |
+|---|---|---|---|---|
+| 1 | hook, cigar | The cigar had just been taken from his mouth; one picture allowed; ashtray, waiting, "Forgive me, sir" | CHURCHILL: "'You may take one.' ... I held out an ashtray, but he would not dispose of it ... I waited ... 'Forgive me, sir,' and plucked the cigar out of his mouth. By the time I got back to my camera, he looked so belligerent he could have devoured me. It was at that instant that I took the photograph." | high |
+| 2 | hook | An Armenian photographer | MEMOIR: "of Armenian parents" | high |
+| 3 | mask | We all wear a mask; it lifts for a second; that is the moment | MEMOIR: "The mask we present to others and, too often, to ourselves may lift for only a second - to reveal that power in an unconscious gesture ... This is the moment to record." | high |
+| 4 | slow | Usually he first wanted to know the person | MEMOIR: "'doing my homework,' of finding out as much as I can about each person I am to photograph"; CSM: "it is the meeting of minds that is recorded" | high |
+| 5 | bar | The evening before, Hemingway's favourite bar and drink | HEMINGWAY: "I had gone the evening before to La Floridita, Hemingway's favorite bar, to do my 'homework' and sample his favorite concoction, the daiquiri." | high |
+| 6 | nine | The exchange at nine in the morning | HEMINGWAY: "at nine the next morning, Hemingway called from the kitchen, 'What will you have to drink?' my reply was, I thought, letter-perfect: 'Daiquiri, sir.' 'Good God, Karsh,' Hemingway remonstrated, 'at this hour of the day!'" | high |
+| 7 | shy | He expected a hero and found the shyest man | HEMINGWAY: "I expected to meet in the author a composite of the heroes of his novels. Instead ... I found a man of peculiar gentleness, the shyest man I ever photographed" | high |
+| 8 | wait | Days of waiting in Havana, calls every hour, then three and a half hours with rum and Coke | CASTRO: "Days passed ... On the last day, I phoned the Protocol Office every hour"; "Our session lasted three-and-a-half hours. From time to time we would stop to refresh ourselves with Cuban rum and Coke." | high (the script says: on the last day) |
+| 9 | actor | Castro cannot play himself | CASTRO: "I suggested that, to start, he might try to recapture the moods of our first moments together. 'I'm sorry, I cannot,' he replied charmingly. 'I am not a good enough actor. I cannot play myself.'" | high |
+| 10 | bach | Casals played Bach in an old abbey; Karsh could not photograph for a while | CASALS: "In the Abbey de Cuxa in Prades, I spent several glorious hours with the master of the cello ... I was so moved on listening to him play Bach that I could not, for some moments, attend to photography." | high |
+| 11 | back | From behind, the only time | CASALS: "I have never photographed anyone, before or since, with his back turned to the camera, but it seemed to me just right." | high. «Դեմքը պետք չէր» is our comment, not a quotation |
+| 12 | museum, listen | The old man in the Boston museum | CASALS: "when this portrait was on exhibit at the Museum of Fine Arts, Boston, I was told that an elderly gentleman would come and stand in front of it for many minutes each day ... 'Hush, young man, hush - can't you see, I am listening to the music!'" | high as Karsh's story; he heard it from others |
 
-## Pictures that stand for something else
-
-- `road.jpg`, `caravan.jpg`: other refugees on the same kind of road in about the same year (Mennonite Church USA Archives, "Refugees coming out of Turkey", c. 1922), not the Karsh family. The source line names the archive and «մոտ 1922».
-- `karsh1938.jpg`: a self-portrait of September 1938, shown while he waits for Churchill in 1941.
-- `father.jpg`: Karsh with his parents, Ottawa, c. 1948.
-- The drawing on the sheet is ours: nobody has seen his.
-
-## Rights
-
-Aik, 20 December 2026: "Don't worry about any copyright stuff, I will handle it myself", and on 31 December: "btw u can just use actual images". The files stay out of git.
+Che Guevara: no trace of a sitting with Karsh (his famous photograph is Alberto Korda's, 1960). Aik remembered Castro. "The violinist" is the cellist Casals.
 
 ## The two checks (31 December 2026)
 
-A second reader opened all sources again (15 claims, 7 pages), Codex (`gpt-6.1-sol`, high) saw only the script (40 claims, 10 sources). No invented facts, the order of the sitting holds. Changed after them: «փրկել» to «ազատել»; "13" left out; «սկսեց նկարել» to «սկսեց թղթի վրա նկարել» (it sounded like taking photographs); «Մի նկարի համար» to «Մի նկարի պատճառով» (it sounded like paying for a picture); who walks to the camera; the full quotation about the lion; the second picture before the smile; «Այդ լուսանկարով» after the smiling picture pointed at the wrong one; «Կանադայի դրամահատարանը» and "700 pieces" on screen; the coin of the road is marked «նկարազարդում» wherever it plays the part; the name «Քարշ» as in the Armenian Wikipedia (question KR1).
-Kept: «դրամ» for the coin (the picture shows a coin, and the last line needs the word); "England's 5-pound note" in the voice, with "Bank of England" on the source line.
+A second reader opened every page again (12 claims, 9 pages; all quotations are on their pages word for word), Codex (`gpt-6.1-sol`, high) saw only the script (48 claims, 13 sources). Changed after them: the hourly calls are only on the last day; Karsh asks Castro at the start of the meeting, and Castro's answer is complete; the mask «ընկնում է», not «իջնում է» (that can mean that it comes down over the face); "only" one picture became "one picture" (Churchill later allowed a second one); «չէր շտապում» out (no source says it); Casals did not play "for him", and Karsh "could not photograph", he did not "forget"; "before or since" and the museum story are told as Karsh's words and as something he was told; the person who asks is a museum employee (the curator).
+Our own comment, not a quotation: «Դիմակն ընկավ» about Churchill (Karsh's sentence about the mask is general). Support for "he first wanted to know the person", found by the reader: Karsh in 1974, "I had to get to know the subject", https://winstonchurchill.org/publications/finest-hour/finest-hour-154/the-heartbeat-of-the-soul-the-portraits-that-changed-my-life/
+
+## Rights
+
+Aik, 20 December 2026: "Don't worry about any copyright stuff, I will handle it myself", and on 31 December: "btw u can just use actual images". The files stay out of git (IMAGES.md).

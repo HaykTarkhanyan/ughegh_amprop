@@ -10,6 +10,7 @@ def save(im,n,h=None):
 big=Image.open(A/'lion_big.jpg'); print('lion',big.size)
 save(big,'lion.jpg',2700); save(Image.open(A/'churchill_smile_1941.jpg'),'smile.jpg'); save(Image.open(A/'road_1922.jpg'),'road.jpg',2300); save(Image.open(A/'caravan_1922.jpg'),'caravan.jpg')
 save(Image.open(A/'pier2.webp'),'pier.jpg'); save(Image.open(A/'declaration.webp'),'declaration.jpg'); save(Image.open(A/'nakash.jpg'),'family.jpg'); save(Image.open(A/'karsh_self_1933.webp'),'karsh1938.jpg'); save(Image.open(A/'parents_aci.webp'),'father.jpg'); save(Image.open(A/'churchill_commons.jpg'),'speech.jpg'); save(Image.open(A/'note5_back.jpg'),'note5.jpg')
+for o,n in (('casals_1954.jpg','casals_back.jpg'),('casals_b.jpg','casals_play.jpg'),('casals_c.jpg','casals_face.jpg'),('castro_a.jpg','castro.jpg'),('castro_b.jpg','castro_eyes.jpg'),('hem_a.jpg','hemingway.jpg'),('karsh_hem.jpg','both.jpg'),('keller_a.jpg','keller.jpg'),('negative.webp','negative.jpg')): save(Image.open(A/o),n,2000)
 def disc(im,box,n,lift=0):
     """A coin cut out of its picture: its circle touches the edges of a square; outside, the rim's own grey."""
     c=im.convert('RGB').crop(box).resize((1200,1200),Image.LANCZOS); a=np.asarray(c).astype(float); y,x=np.mgrid[0:1200,0:1200]; r=np.hypot(x-599.5,y-599.5); a[r>592]=np.median(a[(r>560)&(r<590)],axis=0); a=np.clip((a-a.min())/(np.percentile(a,99.5)-a.min()),0,1)**lift*255 if lift else a; a=a.mean(2,keepdims=True).repeat(3,2) if lift else a; save(Image.fromarray(a.astype('uint8')),n)
