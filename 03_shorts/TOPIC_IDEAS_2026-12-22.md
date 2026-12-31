@@ -264,7 +264,12 @@
 - **Source (high):** https://www.eurekalert.org/news-releases/1106827
   - https://nautil.us/seeing-a-superhero-on-the-subway-makes-people-more-likely-to-surrender-their-seats-1249377 (same numbers, the open questions)
 - **Catch:** One study, 138 observations, in one city, not a strict lottery. The numbers are solid, the reason ("it breaks the autopilot") is the authors' guess, so say "they think".
-- **Not checked:** the paper itself (the page did not open for me)
+- **Checked on 1 January 2027 (board N23):** the paper, [Pagnini et al., npj Mental Health Research, 3 Nov 2025](https://www.nature.com/articles/s44184-025-00171-5), and its [correction of 17 June 2026](https://www.nature.com/articles/s44184-026-00223-4).
+  - Use 67% and 38% (41 of 61 rides with Batman, 29 of 77 without). The first version of the table had wrong group sizes (60% and 41%), and some articles still carry them. Recomputed from the counts: odds ratio 3.393, as in the paper.
+  - What was counted is rides on which somebody offered a seat, not the share of passengers. A ride was one stop, 2 to 4 minutes, in a carriage with every seat taken.
+  - The woman was a researcher with a false belly. Batman came in by another door, about 3 m away, without the full mask, so that nobody got scared. The two of them never spoke.
+  - Asked why, nobody named Batman; 14 of the 32 who answered (44%) said that they had not seen him.
+  - The reason is open. The authors think that something odd wakes people from routine and that this may spread from one to another ("speculative"); or a superhero reminds people of being good. Nobody has tried a clown or a chicken, and nobody has repeated the study that I could find.
 
 ### CU4. In the sauna, don't blow on your hand
 
