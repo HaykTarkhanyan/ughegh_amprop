@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 102. In Rainbows has a look of its own: a black page and ten lines of light
+
+- **Date / status:** 2026-12-31, active for this one film; Aik has not seen it yet
+- **Decision:** `render/src/three/InRainbows.tsx` draws no 3D and has no cuts. Ten coloured lines (the album has ten songs) form every picture and flow from one into the next; only the music has colour, people and things are white; the lettering is Montserrat Armenian Black, stacked as on the album. The sounds `ten` and `strum` are our own synthesis, and nothing of the band's music is in the film.
+- **Why:** Aik asked for quality over quantity on 31 December and liked the yearly theme film, whose strength is one idea of its own carried through the whole film (#93). The band's shop of October 2007, still in the web archive, was coloured lines of text on black.
+- **Alternatives rejected:** the 3D studio (a story about music and money, with no bodies or places in it); real photographs as in the Karsh film (they would show the band, not the idea); the band's music under the voice (the platforms recognise it and block or mute the video).
+- **What would change this:** Aik doesn't like it, or a second film wants it: then `Lines` and `plan` move to `parts/`.
+
 ## 101. Facebook posts always start from the Page's form in Business Suite
 
 - **Date / status:** 2026-12-31, active

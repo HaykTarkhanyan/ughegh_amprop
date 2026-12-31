@@ -142,8 +142,8 @@ def pack(short: str, tar: Path, cmd: str) -> None:
                 t.add(f, f.name)
             for p in ("brand", "sfx", "NotoSansArmenian-Variable.ttf"):
                 t.add(HERE / "public" / p, f"public/{p}")
-            for f in [f for d in [short] + ([picture["of"]] if picture else []) for f in (HERE / "public" / d).glob("*")]:  # photographs of this film; voices go another way (send), Manim pictures are not for this machine
-                if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".svg", ".json"):
+            for f in [f for d in [short] + ([picture["of"]] if picture else []) for f in (HERE / "public" / d).glob("*")]:  # photographs and fonts of this film (without its font every piece of in_rainbows failed, 31 December 2026); voices go another way (send), Manim pictures are not for this machine
+                if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp", ".svg", ".json", ".otf", ".ttf", ".woff2"):
                     t.add(f, f"public/{f.parent.name}/{f.name}")
             t.add(Path(d) / "cmd.sh", "cmd.sh")
 

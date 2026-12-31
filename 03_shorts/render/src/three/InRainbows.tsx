@@ -31,19 +31,19 @@ const inout = (t: number, a: number, b: number, d = 0.3) => ramp(t, a, d) * (1 -
 const times = (S: Timeline) => ({
   q: S.at("hook", "հարցական"), empty: S.at("hook", "գինը"), c1: S.at("hook", "Սեղմում"), a1: S.at("hook", "որոշիր", 0) - 0.35, c2: S.at("hook", "սեղմում"), a2: S.at("hook", "լուրջ") - 0.3,
   who: S.beat("who").start, band: S.at("who", "Ռադիոհեդ"), album: S.at("who", "Ին"), zero0: S.at("who", "զրո"),
-  leak: S.beat("leak").start, contract: S.at("leak", "Ընկերության"), over: S.at("leak", "ավարտվել"), earlier: S.at("leak", "Իսկ"), leaks: S.at("leak", "արտահոսել"), band2: S.at("leak", "Որոշեցին"), tap: S.at("leak", "ծորակն"), open: S.at("leak", "կբացեն"),
+  leak: S.beat("leak").start, contract: S.at("leak", "Ձայնագրող"), over: S.at("leak", "ավարտվել"), earlier: S.at("leak", "Իսկ"), leaks: S.at("leak", "արտահոսել"), band2: S.at("leak", "Որոշեցին"), tap: S.at("leak", "ծորակն"), open: S.at("leak", "կբացեն"),
   idea: S.beat("idea").start, boss: S.at("idea", "մենեջերի"), rest: S.at("idea", "Մյուսները"), mad: S.at("idea", "խելքը"), site: S.at("idea", "Կայքն"), sure: S.at("idea", "վստա"),
   days: S.beat("days").start, post: S.at("days", "տող"), ready: S.at("days", "պատրաստ"), ten: S.at("days", "դուրս"),
   you: S.beat("you").start, youEnd: S.beat("zero").start,
-  zero: S.beat("zero").start, none: S.at("zero", "ոչ", 0), half: S.at("zero", "կեսը"), study: S.at("zero", "Դրսի"), four: S.at("zero", "4"), six: S.at("zero", "6"),
-  pir: S.beat("pirates").start, free: S.at("pirates", "ձրի"), count: S.at("pirates", "Բայց"), pirate: S.at("pirates", "տորենտներով"), habit: S.at("pirates", "սովորություն"),
+  zero: S.beat("zero").start, none: S.at("zero", "ոչ", 0), half: S.at("zero", "կեսը"), study: S.at("zero", "Մի"), four: S.at("zero", "4"), six: S.at("zero", "6"),
+  pir: S.beat("pirates").start, free: S.at("pirates", "ձրի"), count: S.at("pirates", "Բայց"), pirate: S.at("pirates", "տորենտներով"), habit: S.at("pirates", "սովորություն"), form: S.at("pirates", "տվյալներ"),
   tw: S.beat("twist").start, but: S.at("twist", "Բայց"), disc0: S.at("twist", "սկավառակը"), more: S.at("twist", "ավելի"), prev: S.at("twist", "նախորդ"),
   box: S.beat("box").start, noOne: S.at("box", "չկար"), own: S.at("box", "վաճառում"), fan: S.at("box", "Իսկ"), forty: S.at("box", "40"), hundred: S.at("box", "100"),
-  dis: S.beat("disc").start, had: S.at("disc", "Հետո"), shop: S.at("disc", "սկավառակը"), first: S.at("disc", "առաջինը"), uk: S.at("disc", "Բրիտանիայում"), us: S.at("disc", "Ամերիկայում"),
+  dis: S.beat("disc").start, had: S.at("disc", "բայց"), shop: S.at("disc", "սկավառակը"), first: S.at("disc", "գլխավորեց"), uk: S.at("disc", "Բրիտանիայում"), us: S.at("disc", "Ամերիկայում"),
   boat: S.beat("boat").start, ship: S.at("boat", "նավով"), photo: S.at("boat", "լուսանկարն"), usual: S.at("boat", "15"), five: S.at("boat", "5", 0), p64: S.at("boat", "64"), any: S.at("boat", "ինչքան"), p55: S.at("boat", "55"), avg: S.at("boat", "միջինը"),
   self: S.beat("self").start, eye: S.at("self", "աչքում"), stingy: S.at("self", "ժլատ"), one: S.at("self", "մեկն"), other: S.at("self", "մյուսն"),
-  lim: S.beat("limit").start, us2: S.at("limit", "մեզ", 0), known: S.at("limit", "գիտեն"), next: S.at("limit", "Հաջորդ"),
-  clo: S.beat("closing").start, yours: S.at("closing", "Քո"), how: S.at("closing", "ինչքա"), end: stop(S),
+  lim: S.beat("limit").start, known: S.at("limit", "հայտնի"), next: S.at("limit", "Հաջորդ"),
+  clo: S.beat("closing").start, yours: S.at("closing", "քո"), how: S.at("closing", "ինչքա"), end: stop(S),
 });
 type T = ReturnType<typeof times>;
 
@@ -293,7 +293,7 @@ const Ten: React.FC<Sc> = ({ t, T }) => {
   const PAY = [1, 3, 4, 6, 8], fear = inout(t, T.none - 0.1, T.half - 0.3, 0.25), st = ramp(t, T.study, 0.3);
   return (
     <>
-      <Tx x={540} y={268} size={78} k={pop(t, T.none - 0.1)} o={fear}>0 £ ?</Tx>
+      <Tx x={540} y={268} size={78} k={pop(t, T.none - 0.1)} o={fear}>£0 ?</Tx>
       <Tx x={540} y={262} size={84} k={pop(t, T.half - 0.1)} o={ramp(t, T.half - 0.1, 0.2) * (1 - st)}>ՄՈՏ ԿԵՍԸ</Tx>
       <G o={st}><Tx x={540} y={222} size={64}>10-ԻՑ ՄՈՏ 4-Ը</Tx><Tx x={540} y={290} size={46} o={ramp(t, T.six - 0.1, 0.3)}>ՄԻՋԻՆԸ՝ $6</Tx></G>
       {LIS.map((x, j) => {
@@ -327,12 +327,12 @@ const Fence: React.FC<Sc> = ({ t, T }) => {
         {boards.map((x) => <path key={x} d={`M${x - 15} 1262 V968 L${x} 944 L${x + 15} 968 V1262 Z`} fill={W} stroke={BLACK} strokeWidth={4} />)}
         <rect x={GATE - 108} y={900} width={24} height={330} rx={6} fill={W} /><rect x={GATE + 84} y={900} width={24} height={330} rx={6} fill={W} />
         <g transform={`translate(${GATE - 84},0) skewY(${(-16 * swing).toFixed(2)}) scale(${(1 - 0.78 * swing).toFixed(3)},1)`}>{[0, 1, 2, 3].map((j) => <rect key={j} x={6 + j * 41} y={960} width={32} height={262} rx={5} fill={W} />)}<rect x={0} y={1040} width={168} height={18} fill={W} /></g>
-        <G x={GATE} y={862} k={pop(t, T.free - 0.15)}><rect x={-170} y={-62} width={340} height={108} rx={18} fill={BLACK} stroke={W} strokeWidth={8} /><Tx x={0} y={18} size={72}>ՁՐԻ</Tx></G>
+        <G x={GATE} y={862} k={pop(t, T.free - 0.15)}><rect x={-170} y={-62} width={340} height={108} rx={18} fill={BLACK} stroke={W} strokeWidth={8} /><Tx x={0} y={18} size={72} o={1 - ramp(t, T.form - 0.15, 0.2)}>ՁՐԻ</Tx><Tx x={0} y={-14} size={42} o={ramp(t, T.form, 0.2)}>ՆԱԽ՝</Tx><Tx x={0} y={32} size={42} o={ramp(t, T.form, 0.2)}>ԼՐԱՑՐՈՒ</Tx></G>
       </G></g>
       {walk.map((w, n) => <Man key={n} x={GATE + 3} y={w.y + 6 * Math.abs(Math.sin(w.q * 14))} k={w.k} o={1 - ramp(w.q, 0.82, 0.18)} mouth={0.8} />)}
       {J.filter((j) => j.front).map(man)}
       <G x={560} y={246} k={pop(t, T.count + 0.05)}><rect x={-440} y={-104} width={880} height={218} rx={28} fill={BLACK} opacity={0.8} /><Tx x={0} y={0} size={122}>{num(2300000 * cnt)}</Tx><Tx x={0} y={74} size={46} c="#C9C6CF">ՏՈՐԵՆՏՆԵՐՈՎ, 25 ՕՐՈՒՄ</Tx></G>
-      <G x={648} y={830} k={pop(t, T.habit - 0.1)} rot={-4}><rect x={-330} y={-66} width={660} height={118} rx={24} fill={W} /><Tx x={0} y={18} size={64} c={BLACK}>ՍՈՎՈՐՈՒԹՅՈ՞ՒՆ</Tx></G>
+      <G x={728} y={812} k={0.9 * pop(t, T.habit - 0.1) * (1 - ramp(t, T.form - 0.3, 0.2))} rot={-4}><rect x={-330} y={-66} width={660} height={118} rx={24} fill={W} /><Tx x={0} y={18} size={64} c={BLACK}>ՍՈՎՈՐՈՒԹՅՈ՞ՒՆ</Tx></G>
     </>
   );
 };
@@ -391,7 +391,7 @@ const Disc: React.FC<Sc> = ({ t, T }) => {
     <>
       <g opacity={k}><circle cx={540} cy={760} r={92} fill={BLACK} stroke={W} strokeWidth={6} /><circle cx={540} cy={760} r={40} fill={BLACK} stroke={W} strokeWidth={5} /><circle cx={540} cy={760} r={432} fill="none" stroke={W} strokeWidth={6} /></g>
       <Tx x={540} y={262} size={70} o={inout(t, T.dis + 0.2, T.had + 0.1)}>2 ԱՄԻՍ՝ ՁՐԻ</Tx><Tx x={540} y={262} size={62} o={inout(t, T.shop - 0.2, T.first - 0.1)}>31 ԴԵԿՏԵՄԲԵՐԻ</Tx>
-      <Tx x={540} y={262} size={64} o={ramp(t, T.first - 0.1, 0.3)}>ԱՌԱՋԻ՛ՆԸ</Tx>
+      <Tx x={540} y={262} size={64} o={ramp(t, T.first - 0.1, 0.3)}>ՎԱՃԱՌՔԻ ՑՈՒՑԱԿ</Tx>
       {one(272, T.uk - 0.1, "ԲՐԻՏԱՆԻԱ")}{one(808, T.us - 0.1, "ԱՄՆ")}
     </>
   );
@@ -444,7 +444,7 @@ const Self: React.FC<Sc> = ({ t, T }) => {
         <Man x={290} y={1090} k={1.9} mouth={1} look={[0, 0.2]} arms={[0.8, 0.8]} phones={C[3]} />
         {[0, 1, 2, 3, 4].map((j) => <Coin key={j} x={150 + j * 70} y={690 - 34 * Math.sin((j / 4) * Math.PI)} r={36} k={pop(t, T.one + 0.1 + 0.1 * j)} />)}
         <Tx x={290} y={560} size={52} k={pop(t, T.one + 0.1)}>ՇԱՏ Է ՏԱԼԻՍ</Tx>
-        <G k={pop(t, T.other - 0.1)} x={775} y={560}><Tx x={0} y={0} size={52}>ՉԻ ՎԵՐՑՆՈՒՄ</Tx></G>
+        <G k={pop(t, T.other - 0.1)} x={775} y={560}><Tx x={0} y={0} size={52}>ՉԻ ԳՆՈՒՄ</Tx></G>
         <Man x={lerp(745, 1010, left)} y={1090 - 8 * Math.abs(Math.sin(left * 11))} k={1.9 * lerp(1, 0.86, left)} mouth={-0.2} look={[lerp(0, 0.9, clamp01(left * 4)), 0]} o={pop(t, T.other - 0.2)} />
         <G x={712} y={838} k={pop(t, T.other - 0.05)} o={left}><circle r={52} fill={BLACK} stroke={W} strokeWidth={6} /><circle r={18} fill={W} /></G>
       </g>
@@ -522,3 +522,5 @@ const cues = (S: Timeline): Cue[] => {
   ];
 };
 export const IN_RAINBOWS: StudioDef = { id: "InRainbows", short: "in_rainbows", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };
+export { Lines, Man, Tx, beside, along, C, W, BLACK, RB }; // for InRainbowsCovers.tsx
+export type { Key, P2 };
