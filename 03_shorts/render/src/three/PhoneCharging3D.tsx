@@ -79,7 +79,9 @@ const roundPath = (hx: number, zf: number, zb: number, r: number, gap: number): 
 const shapeOf = (p: [number, number][]) => new THREE.Shape(p.map(([x, z]) => new THREE.Vector2(x, -z)));
 const YF = 21.6, YARD = 18.6; // the lower edge of the phone; the garage begins at YARD
 const phoneGeo = () => keep("pc-phone", () => new THREE.ExtrudeGeometry(shapeOf([...roundPath(HX, YF, HZB, 1.7, 0.02), ...roundPath(HX - 0.45, YF - 0.45, HZB + 0.45, 1.25, 0.02).reverse()]), { depth: 0.75, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.1, bevelOffset: -0.1, bevelSegments: 4 }).rotateX(-Math.PI / 2));
-const deckGeo = () => keep("pc-deck", () => new THREE.ShapeGeometry(shapeOf(roundPath(HX - 0.2, YF - 0.2, HZB + 0.2, 1.45, 0.02))).rotateX(-Math.PI / 2));
+// the ground of the whole phone in two pieces that meet under the wall: one lying over the other flickers at this distance
+const half = (park: boolean) => shapeOf(roundPath(HX - 0.2, YF - 0.2, HZB + 0.2, 1.45, 0.02).map(([x, z]): [number, number] => [x, park ? Math.min(z, GATE - 0.1) : Math.max(z, GATE - 0.1)]));
+const deckGeo = () => keep("pc-deck", () => new THREE.ShapeGeometry(half(false)).rotateX(-Math.PI / 2)), parkGeo = () => keep("pc-park", () => new THREE.ShapeGeometry(half(true)).rotateX(-Math.PI / 2));
 const rimGeo = () => keep("pc-rim", () => new THREE.ExtrudeGeometry(shapeOf([...roundPath(HX, HZF, HZB, 1.7, 1.75), ...roundPath(HX - 0.45, HZF - 0.45, HZB + 0.45, 1.25, 1.75).reverse()]), { depth: 0.75, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.1, bevelOffset: -0.1, bevelSegments: 4 }).rotateX(-Math.PI / 2));
 const floorGeo = () => keep("pc-floor", () => new THREE.ShapeGeometry(shapeOf(roundPath(HX - 0.2, HZF, HZB + 0.2, 1.45, 1.7))).rotateX(-Math.PI / 2));
 const lidGeo = () => keep("pc-lid", () => new THREE.ExtrudeGeometry(shapeOf(roundPath(HX - 0.12, YF - 0.12, HZB + 0.12, 1.55, 0.01)), { depth: 0.1, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelOffset: -0.05, bevelSegments: 3 }).rotateX(-Math.PI / 2));
@@ -188,8 +190,8 @@ const Lot: React.FC<LotP> = ({ cars, free = () => 0, dark = [], board, up = 0, g
   return (
     <group>
       <mesh geometry={whole ? phoneGeo() : rimGeo()} material={gloss(rim)} castShadow receiveShadow />
-      {whole ? <mesh geometry={deckGeo()} position={[0, 0.03, 0]} material={clay("#A9BBE6", { rough: 0.9 })} receiveShadow /> : null}
-      <mesh geometry={floorGeo()} position={[0, 0.045, 0]} material={clay(`#${new THREE.Color(ASPH).lerp(new THREE.Color("#C2391A"), Math.round(10 * hot) / 14).getHexString()}`, { rough: 0.92, emissive: "#FF4A00", glow: Math.round(9 * hot) / 20 })} receiveShadow />
+      {whole ? <mesh geometry={deckGeo()} position={[0, 0.045, 0]} material={clay("#A9BBE6", { rough: 0.9 })} receiveShadow /> : null}
+      <mesh geometry={whole ? parkGeo() : floorGeo()} position={[0, 0.045, 0]} material={clay(`#${new THREE.Color(ASPH).lerp(new THREE.Color("#C2391A"), Math.round(10 * hot) / 14).getHexString()}`, { rough: 0.92, emissive: "#FF4A00", glow: Math.round(9 * hot) / 20 })} receiveShadow />
       <Built g={laneGeo()} mat={painted(0.9)} shadow={false} />
       <Copies geo={hexLine()} mat={painted(0.7, { emissive: "#000000" })} shadow={false} items={BAYS.map((b, i) => ({ p: [b.x, 0, b.z] as V3, c: dark.includes(i) ? "#D7263D" : `#${new THREE.Color("#C9C7D6").lerp(new THREE.Color(FREE), clamp01(free(i))).getHexString()}` }))} />
       <Copies geo={hexAtoms()} mat={painted(0.35, { env: 0.8 })} shadow={false} items={BAYS.map((b) => ({ p: [b.x, 0, b.z] as V3 }))} />
