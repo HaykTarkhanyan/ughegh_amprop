@@ -75,7 +75,8 @@ Recurring choices, written down once they have been made twice.
 - Who uploads: Claude does YouTube (`tools/publish.py`) and TikTok (Playwright, DECISIONS #69). Hayk does Instagram and Facebook by
   hand (DECISIONS #86, which replaced #70). Hayk gives the order and the times (Yerevan time). Steps: `03_shorts/PUBLISHING.md`.
 - When it is Hayk's turn to upload (Instagram, Facebook; TikTok only if it goes back to him), open the upload pages in his normal browser (not Playwright):
-  https://www.tiktok.com/tiktokstudio/upload and https://www.instagram.com/ ; open the hand-off folder
+  https://www.tiktok.com/tiktokstudio/upload , https://www.instagram.com/ and for Facebook always the Page's form in Business Suite,
+  https://business.facebook.com/latest/reels_composer/?asset_id=1558681767321520 , never `facebook.com/reels/create` (it posts to Aik's personal profile, DECISIONS #101); open the hand-off folder
   (`render/out/handoff/<short>/tiktok/`) in Explorer; put the caption on the clipboard (`caption.txt`; Instagram's text
   is the same) and read it back to check; then tell him. Without being asked (Hayk, 2026-12-09: "pls always when my turn comes open the links folder and
   copy the texts to clipboard").

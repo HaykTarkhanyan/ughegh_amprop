@@ -34,7 +34,7 @@
     "mars_face": "Դեմք Մարսի վրա",
     "boredom": "15 րոպե ոչինչ, միայն այս կոճակը"}},
   {"id": "traps", "name": "Մտքի թակարդներ", "colour": "#F8E8A8", "art": "sq",
-   "videos": ["pilot_survivorship", "decoy_popcorn", "waiting"],
+   "videos": ["year_theme", "pilot_survivorship", "decoy_popcorn", "waiting"],
    "todo": {
     "anchoring_wheel": "Անիվը փոխեց պատասխանները",
     "ikea_effect": "Ինքդ հավաքած արկղն ավելի թանկ է",
@@ -44,7 +44,6 @@
     "mem_fair_share": "Երբ բոլորի բաժինը 100 տոկոսից շատ է",
     "pigeon_superstition": "Ինչպես է ծնվում սնահավատությունը",
     "diminishing_returns": "Նույն +20 կմ/ժ-ը, ավելի քիչ օգուտ",
-    "year_theme": "Տարվան անուն տուր",
     "life_expectancy": "Առաջ 40 տարեկանը ծե՞ր էր",
     "small_places": "Մաքուր օդի՞ց էր",
     "mirror_flip": "Ինչո՞ւ հայելին գլխիվայր չի շրջում",

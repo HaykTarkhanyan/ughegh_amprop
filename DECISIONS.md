@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 101. Facebook posts always start from the Page's form in Business Suite
+
+- **Date / status:** 2026-12-31, active
+- **Decision:** Whenever it is Aik's turn to post on Facebook, Claude opens `https://business.facebook.com/latest/reels_composer/?asset_id=1558681767321520` in Aik's own browser, never `facebook.com/reels/create`.
+- **Why:** Aik: "i accidecelty uploaded the fb on personal page then deleted", then "upade fb etting so it always ipend in this business suit". `reels/create` posts as whoever the browser is logged in as, which is the personal profile unless one switches first; the Business Suite form is tied to the Page.
+- **Alternatives rejected:** `reels/create` after switching to the Page (one forgotten click and the video is on the personal profile; it was chosen in early December for its AI label, which has been off since #68).
+- **What would change this:** the AI label comes back (this form has none), or Business Suite refuses videos of our length.
+
 ## 100. A film has a language; English films go to a channel of their own; one scene serves both languages
 
 - **Date / status:** 2026-12-31, active (code only: the English channel does not exist yet, nothing is posted)

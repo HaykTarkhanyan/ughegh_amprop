@@ -12,7 +12,7 @@ The rest of this file is a history in order of writing; where it differs from th
 |---|---|---|---|
 | YouTube | Claude | `publish.py post <short> --schedule ... --yes`, then `publish.py check` | #36 |
 | TikTok | Claude | TikTok Studio in Playwright, AI label off | #68, #69 |
-| Facebook, Instagram | Aik, by hand | Claude prepares files and texts, opens the pages in Aik's own browser, then `publish.py record` for Facebook (Instagram links stay out of this public repo). Instagram's official API: a test with one Short from mid or late January | #86, #95 |
+| Facebook, Instagram | Aik, by hand | Claude prepares files and texts, opens the pages in Aik's own browser (Facebook always in Business Suite: https://business.facebook.com/latest/reels_composer/?asset_id=1558681767321520 , never `facebook.com/reels/create`, #101), then `publish.py record` for Facebook (Instagram links stay out of this public repo). Instagram's official API: a test with one Short from mid or late January | #86, #95 |
 | LinkedIn | nobody for now | paused by Aik: no texts, no pages to open | #97 |
 
 Aik picks the day and the hour. No post without a cover (#85).
@@ -247,7 +247,7 @@ deleting and posting again, would lose views and likes. So no step of ours may n
 - **The Facebook long video got its AI label afterwards** (16:30): Business Suite's composer has no AI-label switch,
   but facebook.com > the reel > ... > Edit reel has "Add AI label" (and "Choose a thumbnail": set to
   `thumb_3_gossip.jpg`); checked after a reload. Rule from now on: post Facebook videos from facebook.com's own
-  composers (`facebook.com/reels/create`), which offer the label up front.
+  composers (`facebook.com/reels/create`), which offer the label up front. (Replaced on 31 December 2026: always Business Suite, #101.)
 - **Zero-knowledge proofs, Short (Facebook Page, 16:39):** https://www.facebook.com/reel/2590804164747523/, posted from
   facebook.com/reels/create (caption on the Edit step, then Settings: "Add AI label" on); caption = the Short's text
   with «Երկար տեսանյութը՝» + the Facebook long video's link. Posted while Facebook's copyright check was still
@@ -360,6 +360,11 @@ bulls_cows: the chip still said "1 link left" with that text in the box.
   - TikTok, 20:18, by Claude in Playwright, "No issues found" and public within minutes: https://www.tiktok.com/@ugheghamprop/video/7724760983620685078 .
     The hashtag list's rows are `.hashtag-suggestion-item`, "#tag 264 posts"; type and pick them after the upload has finished. "Upload cover" opens a file chooser: answer it with the file-upload tool.
   - Facebook, by Aik as a Reel: https://www.facebook.com/reel/1153408693992795/ ; Instagram, by Aik.
+- **year_theme «Տարվան անուն տուր» (2026-12-31):** posted at once ("Now", Aik), no AI label. The first film in the cloth look.
+  - YouTube, 12:12 Yerevan time, `publish.py post --privacy public`, cover set 50 s later: https://www.youtube.com/watch?v=f-DkM5fVE3g
+  - TikTok, 12:09, by Claude in Playwright, "Content under review" for a few minutes, then public: https://www.tiktok.com/@ugheghamprop/video/7725377268536593686 .
+    Hashtags typed while the file still uploads get no suggestion list and stay plain text: type them after "Uploaded".
+  - Facebook and Instagram, by Aik. The first Facebook try from `reels/create` landed on the personal profile and was deleted; since then always Business Suite (#101).
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 

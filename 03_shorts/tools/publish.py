@@ -525,9 +525,11 @@ YouTube Studio (Create > Upload videos)
 - Make it public only after "Checks complete. No issues found." (Studio: publishing during the check
   "may be limited or removed").
 
-Facebook Page (facebook.com/reels/create while acting as the Page; Business Suite's composer has no AI label)
-- Edit step: facebook.txt in "Describe your reel". Settings step: "Add AI label" only if the AI label is on.
-- Every video becomes a Reel. Cover: afterwards `python tools/set_facebook_covers.py {short}`, or the reel > ... > Edit reel > Choose a thumbnail.
+Facebook Page (always https://business.facebook.com/latest/reels_composer/?asset_id=1558681767321520 ,
+never facebook.com/reels/create: that one posts to the personal profile unless you switch first, DECISIONS #101)
+- "Post to" must name the Page «Ուղեղ Ամպրոպ». Untick Instagram there if Instagram goes up by hand.
+- Add Video, facebook.txt as the text, Thumbnail > Upload image > the cover above, then Next, Next, Publish.
+- No AI label in this form; if the AI label is on, add it afterwards: the reel > ... > Edit reel.
 
 Instagram (instagram.com > New post > Post; Business Suite's trim tool caps Instagram videos at 60 s)
 - Crop: Original. Edit step: Cover photo > the cover above (it cannot be changed on a computer later). Caption: instagram.txt.
