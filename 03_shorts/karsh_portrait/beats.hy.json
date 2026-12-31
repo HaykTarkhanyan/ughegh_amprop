@@ -1,28 +1,28 @@
 [
  {
   "key": "hook",
-  "text": "Չերչիլն այսպես է նայում, որովհետև քիչ առաջ սիգարը հանել են նրա բերանից։ Հանողը հայ լուսանկարիչ էր։ Իսկ երբ 13 տարեկան էր, նրան մեկ արծաթե դրամ էր փրկել։",
+  "text": "Չերչիլն այսպես է նայում, որովհետև քիչ առաջ սիգարը հանել են նրա բերանից։ Հանողը հայ լուսանկարիչ էր։ Իսկ պատանի ժամանակ նրան ազատել էին մեկ արծաթե դրամով։",
   "screen": "Ո՞ւր է սիգարը",
   "screen_small": "Yousuf Karsh, 1941",
   "visual": "The portrait fills the screen, a slow move to the eyes. Then dark: a silver coin spins under one lamp."
  },
  {
   "key": "road",
-  "text": "1922 թվականն էր։ Յուսուֆ Կարշի ընտանիքը վերապրել էր Հայոց ցեղասպանությունը, ու նրանց թույլ տվեցին հեռանալ։ Մարդինից Հալեպ գնացին քարավանի հետ՝ մի ամիս, ոտքով։",
+  "text": "1922 թվականն էր։ Յուսուֆ Քարշի ընտանիքը վերապրել էր Հայոց ցեղասպանությունը, ու նրանց թույլ տվեցին հեռանալ։ Մարդինից Հալեպ գնացին քարավանի հետ՝ մի ամիս, ոտքով։",
   "screen_small": "Mennonite Church USA Archives, մոտ 1922 · karsh.org",
   "visual": "The real photograph of refugees coming out of Turkey; the camera walks along the line of people."
  },
  {
   "key": "bones",
-  "text": "Ճանապարհին տղան մարդկային ոսկորների կույտ տեսավ ու սկսեց նկարել։ Նրան բռնեցին։",
-  "screen_small": "ըստ Կարշի հուշերի, karsh.org",
+  "text": "Ճանապարհին տղան մարդկային ոսկորների կույտ տեսավ ու սկսեց թղթի վրա նկարել։ Նրան բռնացրին։",
+  "screen_small": "ըստ Քարշի հուշերի, karsh.org",
   "visual": "A sheet of paper in the dust; pencil lines draw themselves; a shadow falls over the sheet."
  },
  {
   "key": "coin",
-  "text": "Հայրը տվեց իր վերջին արծաթե դրամը, ու այդպես որդուն փրկեց։",
+  "text": "Հայրը տվեց իր վերջին արծաթե դրամը, ու որդուն ազատեց։",
   "screen": "վերջին դրամը",
-  "screen_small": "ըստ Կարշի հուշերի, karsh.org",
+  "screen_small": "ըստ Քարշի հուշերի, karsh.org",
   "visual": "The coin falls on the sheet, turns and lies still."
  },
  {
@@ -33,45 +33,45 @@
  },
  {
   "key": "room",
-  "text": "Տարիներ անց Չերչիլը եկավ Կանադայի խորհրդարան։ Կարշը լույսերը դրել էր նախորդ երեկոյան ու սպասում էր նրան։ Միայն թե Չերչիլին ոչ ոք չէր զգուշացրել։",
+  "text": "Տարիներ անց Չերչիլը եկավ Կանադայի խորհրդարան։ Քարշը լույսերը դրել էր նախորդ երեկոյան ու սպասում էր նրան։ Միայն թե Չերչիլին ոչ ոք չէր զգուշացրել։",
   "screen": "1941",
   "screen_small": "karsh.org",
   "visual": "Churchill speaking in Ottawa that day; the dark room, the lamps go on one after another."
  },
  {
   "key": "ashtray",
-  "text": "Չերչիլը զարմացավ, նոր սիգար վառեց ու ասաց՝ «Մեկ հատ կարող եք նկարել»։ Կարշը մոխրաման մեկնեց։ Չերչիլը սիգարը չտվեց։",
-  "screen_small": "ըստ Կարշի, karsh.org",
+  "text": "Չերչիլը զարմացավ, նոր սիգար վառեց ու ասաց՝ «Մեկ հատ կարող եք նկարել»։ Քարշը մոխրաման մեկնեց, բայց Չերչիլը սիգարից չբաժանվեց։",
+  "screen_small": "ըստ Քարշի, karsh.org",
   "visual": "An ashtray slides into the light, waits, and slides back empty."
  },
  {
   "key": "dark",
-  "text": "Կարշը սպասեց։ Հետո մոտեցավ, ասաց՝ «Ներեցեք, պարոն», ու սիգարը հանեց նրա բերանից։",
-  "screen_small": "ըստ Կարշի, karsh.org",
+  "text": "Քարշը սպասեց։ Հետո մոտեցավ, ասաց՝ «Ներեցեք, պարոն», ու սիգարը հանեց նրա բերանից։",
+  "screen_small": "ըստ Քարշի, karsh.org",
   "visual": "Black. Only the burning point of the cigar and its smoke. On the word the point jumps away. A click, a white flash.",
   "pause_after": 1.2
  },
  {
   "key": "print",
-  "text": "Մինչև հասավ խցիկին, Չերչիլն այնպես էր նայում, ասես պատրաստ էր նրան ուտել։ Հենց այդ պահին Կարշը նկարեց։",
-  "screen_small": "Yousuf Karsh, 1941",
+  "text": "Մինչև Քարշը հետ եկավ ֆոտոխցիկի մոտ, Չերչիլն այնպես էր նայում, ասես պատրաստ էր նրան ուտել։ Հենց այդ պահին էլ նկարեց։",
+  "screen_small": "Yousuf Karsh, 1941 · ըստ Քարշի, karsh.org",
   "visual": "The darkroom: the portrait comes up on the paper under the red lamp."
  },
  {
   "key": "smile",
-  "text": "Հետո Չերչիլը ժպտաց ու ասաց. «Դուք մռնչացող առյուծին էլ կստիպեք անշարժ կանգնել»։",
+  "text": "Հետո Չերչիլը թույլ տվեց ևս մեկը, ու այս անգամ ժպտաց։ Ասաց՝ «Դուք կարող եք նույնիսկ մռնչացող առյուծին ստիպել, որ անշարժ կանգնի ու լուսանկարվի»։",
   "screen_small": "Yousuf Karsh, 1941 · Royal Canadian Mint",
   "visual": "The second photograph of the same sitting: he smiles."
  },
  {
   "key": "money",
-  "text": "Այդ լուսանկարով Չերչիլը հայտնվեց Անգլիայի 5 ֆունտանոցի վրա։ Իսկ 2019 թվականին Կանադան լուսանկարը դրոշմեց մաքուր արծաթե դրամի վրա։",
+  "text": "Այն խոժոռ լուսանկարը հետո հայտնվեց Անգլիայի 5 ֆունտանոցի վրա։ Իսկ 2019 թվականին Կանադայի դրամահատարանն այն դրոշմեց մաքուր արծաթե դրամի վրա։",
   "screen_small": "Bank of England · Royal Canadian Mint",
   "visual": "The banknote; then the coin of the beginning spins again."
  },
  {
   "key": "close",
-  "text": "Մի նկարի համար հայրը տվեց վերջին արծաթե դրամը։ Մյուս նկարն ինքը հայտնվեց արծաթե դրամի վրա։",
+  "text": "Մի նկարի պատճառով հայրը տվեց վերջին արծաթե դրամը։ Մյուս նկարն ինքը հայտնվեց արծաթե դրամի վրա։",
   "visual": "The coin lies down: the portrait in silver."
  }
 ]

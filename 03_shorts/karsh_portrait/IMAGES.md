@@ -1,26 +1,21 @@
-# Karsh portrait: images used in the video
+# Karsh and the silver coin: images used in version 6
 
-Hayk, 2026-12-20: "please actually get images from the internet ... Don't worry about any copyright stuff, I will
-handle it myself, just get the best images there are". So the video now shows the real photographs. Rights are
-Hayk's to check before publishing; most of these are under copyright (Karsh's photographs: Estate of Yousuf Karsh;
-Korda's photo: his estate).
+Aik, 20 December 2026: "please actually get images from the internet ... Don't worry about any copyright stuff, I will handle it myself, just get the best images there are"; 31 December: "btw u can just use actual images". Most are under copyright (Karsh's photographs: Estate of Yousuf Karsh), so **no file is in git** (this repo is public): the originals are in `karsh_portrait/assets/`, the versions for the film in `render/public/karsh_portrait/`, both git-ignored and only on Aik's laptop. `python tools/non_essential/karsh_pictures.py` (from `03_shorts/`) makes the second from the first. Downloaded on 31 December 2026; the list of version 5 is in git (`e138c2b`).
 
-The image files are **not in git** (the repo is public). They are kept in `03_shorts/karsh_portrait/assets/`
-(git-ignored) on Aik's laptop, and the scene reads them from there (`$KARSH_ASSETS` overrides the folder). Downloaded on
-2026-12-20 from the pages below (the Commons files with `tools/fetch_commons.py get ... --width 1600`, the rest from the
-image files the pages load), scaled to at most 1400 px high, and each one compared with its caption. On karsh.org the
-first image of each page is used. They replace the cloud session's screenshots.
+| Original | In the film | What | Beats | Source page |
+|---|---|---|---|---|
+| lion_big.jpg | lion | Yousuf Karsh, Winston Churchill, Ottawa, 30 December 1941; Library and Archives Canada copy, restored | hook, print, end | https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_-_19086236948_(restored).jpg |
+| churchill_smile_1941.jpg | smile | Yousuf Karsh, the second portrait of the same sitting | smile | https://karsh.org/photographs/winston-churchill/ |
+| road_1922.jpg | road | "Refugees coming out of Turkey", c. 1922, Mennonite Church USA Archives, Elkhart, Indiana | road | https://www.houshamadyan.org/oda/americas/miller-mann-nellie-archive-usa.html |
+| caravan_1922.jpg | caravan | "A caravan transports orphans out of Turkey to orphanages in Lebanon", c. 1922, the same archive | road | the same page |
+| ottoman_20_kurus_1916.png | ott_a, ott_b | a silver 20 kurus of Mehmed V, 1916 | hook, coin, money | https://commons.wikimedia.org/wiki/File:20_kurus_Mehmed_V_-_1916.png |
+| pier2.webp | pier | Pier 2, Halifax, c. 1928, W.R. MacAskill | canada | https://artbooks.artcanada.com/yousuf-karsh/biography |
+| declaration.webp | declaration | Declaration of Passenger to Canada, 1924 | canada | https://artbooks.artcanada.com/yousuf-karsh/biography |
+| nakash.jpg | family | Karsh at eighteen in a family portrait, c. 1926, photographed by his uncle George Nakash | canada | https://artbooks.artcanada.com/yousuf-karsh/biography |
+| churchill_commons.jpg | speech | Churchill addressing the House of Commons, Ottawa, December 1941 | room | https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_addressing_the_House_of_Commons,_Ottawa,_Ontario.jpg |
+| karsh_self_1933.webp | karsh1938 | Yousuf Karsh, Self-Portrait, September 1938 (the file name says 1933 by mistake) | room | https://artbooks.artcanada.com/yousuf-karsh/biography |
+| note5_back.jpg | note5 | the 5-pound note, back, specimen | money | https://www.bankofengland.co.uk/banknotes/5-pound-note |
+| coin_reverse_2019.png | coin2019 | the 2019 silver coin, Royal Canadian Mint | money, close | https://www.mint.ca/en/shop/coins/2019/10-oz.-pure-silver-coin---winston-churchill-the-roaring-lion---mintage-700-2019 |
+| parents_aci.webp | father | Karsh with his parents, Ottawa, c. 1948 | close | https://artbooks.artcanada.com/yousuf-karsh/biography |
 
-| File | What | Where in the video | Source page |
-|---|---|---|---|
-| churchill_roaring_lion.png | Karsh, Winston Churchill, Ottawa, 30 Dec 1941 ("The Roaring Lion"); Library and Archives Canada copy | hook (frame 0), click, lion, close | https://commons.wikimedia.org/wiki/File:Sir_Winston_Churchill_-_19086236948.jpg |
-| life_1945_cover.png | Life magazine cover, 21 May 1945, with the Karsh portrait | lion (1945) | https://books.google.com/books?id=50kEAAAAMBAJ&printsec=frontcover |
-| karsh_1958.png | Yousuf Karsh beside his camera, 1958 (author and licence: see the page) | who | https://commons.wikimedia.org/wiki/File:Yousuf_Karsh_1958.jpg |
-| john_garo.png | John H. Garo, photographer, portrait (author and licence: see the page) | canada (Boston) | https://commons.wikimedia.org/wiki/File:John_H._Garo,_photographer,_portrait.jpg |
-| einstein_1948.png | Karsh, Albert Einstein, Princeton, 11 Feb 1948 | famous | https://karsh.org/photographs/albert-einstein/ |
-| hemingway_1957.png | Karsh, Ernest Hemingway, Finca Vigía near Havana, 15 Mar 1957 | famous, cuba | https://karsh.org/photographs/ernest-hemingway/ |
-| castro_1971.png | Karsh, Fidel Castro, Havana, 1 Aug 1971 | famous, cuba | https://karsh.org/photographs/fidel-castro/ |
-| che_korda.png | Alberto Korda, "Guerrillero Heroico", Havana, 5 Mar 1960 | che | https://commons.wikimedia.org/wiki/File:CheHigh.jpg |
-
-Drawn, not photographs: the studio scene with the cigar (tagged «նկարազարդում»), the Ottawa clock tower, the maps and
-the cigar card at the end.
+Not photographs: the drawing on the sheet, the ground, the ashtray, the cigar and the darkroom tray are made for the film.

@@ -19,7 +19,7 @@ Aik: "Karsh and Churchill's cigar: the best story in the pile, with the weakest 
 
 **Pictures** (in `assets/`, git-ignored, prepared for the scene in `render/public/karsh_portrait/`, also ignored): the road and the caravan, "Refugees coming out of Turkey", c. 1922, Mennonite Church USA Archives, through https://www.houshamadyan.org/oda/americas/miller-mann-nellie-archive-usa.html ; Karsh with his parents c. 1948, his passenger declaration of 1924 (age 15, "to join his uncle"), Halifax Pier 2, the uncle's family portrait c. 1926 and the self-portrait of 1938, through https://artbooks.artcanada.com/yousuf-karsh/biography ; Churchill in the Ottawa parliament, the restored portrait and a 20 kurus coin of 1916 from Wikimedia Commons. We do not know which coin the father had: say «նկարազարդում» on screen.
 
-**Next:** the scene `render/src/three/Karsh3D.tsx`, frames for Aik, the two fact checks of the new script, then the voice.
+**State, 31 December 2026, 12:35:** scene `render/src/three/Karsh3D.tsx` (composition `Karsh3D`), planned timeline of 100 s, both fact checks done and worked in (`FACTS.md`), storyboard page `render/out/drafts/karsh_portrait/storyboard_v6.html` opened for Aik with three questions: KR1 the name «Քարշ» or «Կարշ», KR2 the drawing with the bones, KR3 go for the voice and a moving draft. The old audio in `audio/` belongs to version 5.
 
 ## The idea in one paragraph
 

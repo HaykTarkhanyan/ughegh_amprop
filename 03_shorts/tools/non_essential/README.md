@@ -11,6 +11,7 @@ Maintained and reusable, but not needed to make an episode. Run everything from 
 | `beats_cli.py` | `show` the beats of shorts; `edit` one beat's text by exact replacement (the old text must occur once). |
 | `labels_page.py` | One HTML page with every composition's on-screen Armenian, split into lines from the script and new lines the animation added (not covered by script approval). Run after compositions change; open with html-review. |
 | `stills.py` | Remotion stills at word-timed moments (from a shots.json) plus contact sheets, to check a composition without a full render (~20 s per still). |
+| `karsh_pictures.py` | Makes the pictures of the Karsh film (`render/public/karsh_portrait/`) from the originals in `karsh_portrait/assets/`, both git-ignored; again after an original changes (~5 s). |
 | `review_draft.py` | Preview, contact sheet and review page for a rendered draft, opened with html-review (~30 s). |
 | `clip_loudness.py` | Loudness and peak of every narration clip per short, to see the spread between beats. |
 | `transcribe_check.py` | Gemini transcribes TTS clips verbatim, to catch words the voice mangles. Paid (~$0.001 per clip, logged in `gemini_ledger.csv`). |

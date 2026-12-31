@@ -1,64 +1,48 @@
-# Karsh and Churchill's cigar: fact sheet
+# Karsh and the silver coin: fact sheet for version 6
 
-Checked on 2026-12-20 by the session that wrote the script. Each web source was read on its own page, not from a
-search snippet. Only claims rated high are in the script.
-
-## Verdict on the premise
-
-**Half true.** The Armenian photographer is Yousuf Karsh (1908-2002), and he did take the famous 1941 Churchill
-portrait. He did **not** take the famous Che Guevara photo: "Guerrillero Heroico" (Havana, 5 March 1960) is by the
-Cuban photographer Alberto Korda. I found no record of Karsh photographing Che Guevara. Karsh did photograph Fidel
-Castro (Havana, 1971) and Ernest Hemingway (near Havana, 1957), which may be where the two got mixed up.
+Checked on 31 December 2026 by the session that wrote the script. Every page was opened and read, not taken from a search snippet. The sheet of version 5 (with Che Guevara, Castro and Hemingway) is in git (`e138c2b`).
 
 ## Sources
 
-- **ACI-CH**: Art Canada Institute, *Yousuf Karsh: Life & Work*, key work "Winston Churchill, 1941".
-  https://www.aci-iac.ca/art-books/yousuf-karsh/key-works/churchill/
-- **ACI-BIO**: Art Canada Institute, *Yousuf Karsh: Life & Work*, biography.
-  https://www.aci-iac.ca/art-books/yousuf-karsh/biography/
-- **WP-LION**: Wikipedia, "The Roaring Lion". https://en.wikipedia.org/wiki/The_Roaring_Lion
-- **WP-KARSH**: Wikipedia, "Yousuf Karsh". https://en.wikipedia.org/wiki/Yousuf_Karsh
-- **WP-SPEECH**: Wikipedia, "Winston Churchill's address to the Canadian Parliament (1941)".
-  https://en.wikipedia.org/wiki/Winston_Churchill%27s_address_to_the_Canadian_Parliament_(1941)
-- **SMITH**: Smithsonian Magazine, "From Castro to Warhol to Mother Teresa, He Photographed Them All".
-  https://www.smithsonianmag.com/arts-culture/from-castro-to-warhol-to-mother-teresa-he-photographed-them-all-92436268/
-- **KO-CASTRO**: Estate of Yousuf Karsh, karsh.org, "Fidel Castro". https://karsh.org/photographs/fidel-castro-2
-- **KO-HEM**: karsh.org, "Ernest Hemingway". https://karsh.org/photographs/ernest-hemingway/
-- **KO-EIN**: karsh.org, "Albert Einstein" (1948). https://karsh.org/albert-einstein-2/
-- **WP-CHE**: Wikipedia, "Guerrillero Heroico". https://en.wikipedia.org/wiki/Guerrillero_Heroico
+- **MEMOIR**: Yousuf Karsh, "A Brief Biography", in his own words, Estate of Yousuf Karsh. https://karsh.org/a-brief-biography/
+- **SITTING**: Karsh's own account of the portrait and his sittings list. https://karsh.org/photographs/winston-churchill/
+- **MINT**: Royal Canadian Mint, product page of the coin. https://www.mint.ca/en/shop/coins/2019/10-oz.-pure-silver-coin---winston-churchill-the-roaring-lion---mintage-700-2019
+- **ESTATE-COIN**: https://karsh.org/canada-mint-releases-winston-churchill-the-roaring-lion/ (September 2019)
+- **BOE**: Bank of England, the 5-pound note. https://www.bankofengland.co.uk/banknotes/5-pound-note
+- **ACI**: Art Canada Institute, *Yousuf Karsh: Life & Work* by Melissa Rombout. https://artbooks.artcanada.com/yousuf-karsh/biography and `.../key-works/churchill`
 
-## Claims
+## Claims in the script
 
-| # | Claim (as in the script) | Source | Rating |
-|---|--------------------------|--------|--------|
-| 1 | Churchill portrait taken 30 Dec 1941 in Ottawa, after his speech to Parliament | ACI-CH ("December 30, 1941", Speaker's chamber, after the joint session), WP-SPEECH | high |
-| 2 | The sitting was to last two minutes | WP-LION ("only to last two minutes") | high (one source) |
-| 3 | Churchill lit a fresh cigar once Karsh had asked for the picture, and kept it in; Karsh said "Forgive me, sir" and took it from his mouth | ACI-CH (Karsh's own account) | high |
-| 4 | Churchill scowled and Karsh took the picture at that moment | ACI-CH, SMITH | high |
-| 5 | Churchill: "You can even make a roaring lion stand still to be photographed"; the name "The Roaring Lion" | WP-LION, SMITH | high |
-| 6 | On the cover of Life, 21 May 1945 | WP-LION (Life paid $100 for one-time use). First published as the cover of Saturday Night, 10 Jan 1942 (ACI-CH); full page in Life in 1942 | high |
-| 7 | Karsh born 23 Dec 1908 in Mardin to an Armenian family | ACI-BIO, WP-KARSH | high |
-| 8 | Aged 6 when the genocide began (spring 1915; he was born on 23 Dec 1908, so ACI-BIO's "seven years old" in 1915 is true only for its last week); the family later fled to Syria (by caravan, 1922, to Aleppo) | ACI-BIO | high |
-| 9 | At 15 his parents sent him to Canada, to his maternal uncle George Nakash, a portrait photographer in Sherbrooke | WP-KARSH ("his parents arranged for him to immigrate", "maternal uncle", "portrait photographer"); ACI-BIO. Arrival: WP-KARSH says Halifax, 31 Dec 1923; ACI-BIO says 1924, New Year's Eve. Pier 21 (pier21.ca) says 1 Jan 1924, aged 15; Karsh's own biography (karsh.org/a-brief-biography) says New Year's Eve 1925, aged 17. The script names no year; "15" follows WP-KARSH, ACI-BIO and Pier 21 | medium-high (sources disagree) |
-| 10 | He trained in Boston with John H. Garo, an Armenian diaspora portrait photographer (1928-1931) | WP-KARSH ("a member of the Armenian diaspora"), ACI-BIO (dates) | high |
-| 11 | Over 15 000 sittings (15 312 on screen) | SMITH ("a reported 15,312 sittings") | medium-high (one source, "reported") |
-| 12 | Sitters included Einstein, Hemingway, Fidel Castro | KO-EIN (1948), KO-HEM (1957), KO-CASTRO (1971) | high |
-| 13 | The famous Che photo is Korda's, Havana, 1960 | WP-CHE (5 March 1960, La Coubre memorial, Leica M2, 90 mm) | high |
-| 14 | Karsh photographed Hemingway in Cuba in 1957 | KO-HEM (Finca Vigía near Havana, sitting 15 March 1957) | high |
-| 15 | Karsh photographed Castro in Cuba in 1971 | KO-CASTRO (Havana, sitting 1 August 1971) | high |
-| 16 | Karsh died in 2002 (on screen 1908-2002) | ACI-BIO (13 July 2002, aged 93) | high |
+| # | Claim | Source, in its words | Rating |
+|---|---|---|---|
+| 1 | Churchill looks like that because his cigar had just been taken from his mouth | SITTING: "plucked the cigar out of his mouth. By the time I got back to my camera, he looked so belligerent he could have devoured me. It was at that instant that I took the photograph" | high (Karsh's own account, the only witness we have) |
+| 2 | The photographer was Armenian | MEMOIR: "born in Mardin, Armenia, on December 23, 1908, of Armenian parents" | high |
+| 3 | He was still a boy («պատանի») | born 23 December 1908 (MEMOIR), the flight was in 1922: 13, or 14 in its last week, so the script gives no number | high |
+| 4 | The family survived the genocide and was then allowed to leave | MEMOIR: the persecutions of 1915, two uncles thrown into a well; "In 1922, our family was allowed to flee" | high |
+| 5 | From Mardin to Aleppo with a caravan, a month, on foot | MEMOIR: "we had to flee on foot. During our month-long journey with a Bedouin and Kurdish caravan" | high |
+| 6 | He was caught sketching a pile of human bones | MEMOIR: "caught foolishly making a sketch of piled-up human bones and skulls". Who caught him is not said, so the script does not say it either | high |
+| 7 | His father's last silver coin freed him | MEMOIR: "My father's last silver coin went to rescue me". Codex also quotes the longer book, *In Search of Greatness*, p. 13: the sketch "could have forfeited our freedom" (not opened by us), so the script says «ազատել», not «փրկել» | high. Which coin it was is unknown: the film shows an Ottoman 20 kurus of 1916 and says «նկարազարդում» |
+| 8 | His parents (ACI: "Karsh's parents arranged for their son ... to move to Sherbrooke"; MEMOIR names the father) sent him to an uncle in Canada, a photographer | MEMOIR: "he somehow found the means to send me to my Uncle Nakash", "a photographer of established reputation"; the passenger declaration: "to join his uncle" | high. His age on arrival is disputed (15 or 17), so it is not said |
+| 9 | He had wanted to be a doctor | MEMOIR: "who wanted to be a doctor", "burying my original desire to study medicine" | high |
+| 10 | Karsh had set up his lights the evening before; nobody had warned Churchill | SITTING: "where, the evening before, I had set up my lights and camera"; "No one had the courage to explain"; "Why was I not told?" | high |
+| 11 | He lit a fresh cigar and allowed one picture; Karsh held out an ashtray; he kept the cigar | SITTING: "lit a fresh cigar", "You may take one", "I held out an ashtray, but he would not dispose of it" | high |
+| 12 | «Ներեցեք, պարոն» | SITTING: "Forgive me, sir" | high |
+| 13 | Afterwards Churchill allowed a second picture, smiled, and said that Karsh could make even a roaring lion stand still to be photographed | MINT: "The defiant stare gave way to an amused smile, and Churchill praised the photographer: 'you can even make a roaring lion stand still to be photographed.'" The smiling portrait is on SITTING | high for the words (also ESTATE-COIN), the second portrait itself is the proof of the second picture; Codex quotes the order from the book, p. 66 (second picture, then the handshake and the words) |
+| 14 | The photograph is on England's 5-pound note | BOE: "Sir Winston Churchill's portrait is from a photograph taken in 1941 by Yousuf Karsh" (issued in 2016). The bank does not say which of the two portraits; the face on the note is the scowling one | high |
+| 15 | In 2019 Canada struck it on a pure silver coin | MINT: 10 oz, 99.99% pure silver, 700 pieces; ESTATE-COIN: "features a reproduction of Yousuf Karsh's portrait of Churchill" | high |
 
-## Left out
+## Pictures that stand for something else
 
-- "Karsh photographed 51 of the 100 most notable people of the century (International Who's Who, 2000)": only on
-  Wikipedia, source not opened.
-- Karsh's "within every man and woman a secret is hidden" line: quote sites only (PLAN.md NK2).
-- The smiling second shot from the same sitting (SMITH): true, left out for length (NK4).
-- Churchill's "Some chicken! Some neck!" line from the same speech (WP-SPEECH): nice, off the one idea.
-- The 2022 theft of the signed print from the Château Laurier (WP-LION): its own story.
+- `road.jpg`, `caravan.jpg`: other refugees on the same kind of road in about the same year (Mennonite Church USA Archives, "Refugees coming out of Turkey", c. 1922), not the Karsh family. The source line names the archive and «մոտ 1922».
+- `karsh1938.jpg`: a self-portrait of September 1938, shown while he waits for Churchill in 1941.
+- `father.jpg`: Karsh with his parents, Ottawa, c. 1948.
+- The drawing on the sheet is ours: nobody has seen his.
 
 ## Rights
 
-Karsh's photographs are under copyright (© Estate of Yousuf Karsh), and so is Korda's Che photo. Since 2026-12-20 the
-video shows them, on Hayk's word that he handles the rights. The files are kept out of the repo; IMAGES.md lists each
-one with its source page.
+Aik, 20 December 2026: "Don't worry about any copyright stuff, I will handle it myself", and on 31 December: "btw u can just use actual images". The files stay out of git.
+
+## The two checks (31 December 2026)
+
+A second reader opened all sources again (15 claims, 7 pages), Codex (`gpt-6.1-sol`, high) saw only the script (40 claims, 10 sources). No invented facts, the order of the sitting holds. Changed after them: «փրկել» to «ազատել»; "13" left out; «սկսեց նկարել» to «սկսեց թղթի վրա նկարել» (it sounded like taking photographs); «Մի նկարի համար» to «Մի նկարի պատճառով» (it sounded like paying for a picture); who walks to the camera; the full quotation about the lion; the second picture before the smile; «Այդ լուսանկարով» after the smiling picture pointed at the wrong one; «Կանադայի դրամահատարանը» and "700 pieces" on screen; the coin of the road is marked «նկարազարդում» wherever it plays the part; the name «Քարշ» as in the Armenian Wikipedia (question KR1).
+Kept: «դրամ» for the coin (the picture shows a coin, and the last line needs the word); "England's 5-pound note" in the voice, with "Bank of England" on the source line.
