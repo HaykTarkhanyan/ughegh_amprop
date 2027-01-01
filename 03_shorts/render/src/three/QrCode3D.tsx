@@ -114,7 +114,7 @@ const Crumbs: React.FC<{ t: number; at: number; p: V3; n?: number; dir?: number;
 const Eater: React.FC<{ at: V3; yaw?: number; open: number; chew?: number; t: number; face?: Face; roll?: number; hop?: number; s?: number; arms?: BrainPose["arms"] }> = ({ at, yaw = -0.55, open, chew = 0, t, face = {}, roll = 0, hop = 0, s = 0.88, arms }) => {
   const ch = chew * (0.5 + 0.5 * Math.sin(t * 15)), o = Math.max(open, 0.28 * ch), big = o > 0.05 || chew > 0.05;
   return (
-    <BrainToy at={[at[0], at[1] + hop, at[2]]} yaw={yaw} scale={s} pose={{ roll, hop: 0.012 * Math.sin(t * 3), arms: arms ?? [[-0.46, 0.02 + 0.03 * Math.sin(t * 4), 0.2], [0.46, 0.02 - 0.03 * Math.sin(t * 4), 0.2]], face: { eyes: 1, smile: 0.8, ...face } }}>
+    <BrainToy at={[at[0], at[1] + hop, at[2]]} yaw={yaw} scale={s} pose={{ roll, hop: 0.012 * Math.sin(t * 3), arms: arms ?? [[-0.46, 0.02 + 0.03 * Math.sin(t * 4), 0.2], [0.46, 0.02 - 0.03 * Math.sin(t * 4), 0.2]], face: { eyes: 1, smile: 0.8, ...face, ...(big ? { open: 0.05 } : {}) } /* the kit's own smile would show inside the big mouth */ }}>
       {big ? <>
         <Ball at={[0, -0.075, 0.245]} r={[0.05 + 0.1 * o, 0.02 + 0.11 * o, 0.06]} mat={gloss("#7A2230")} shadow={false} />
         {o > 0.4 ? <><Ball at={[0, -0.075 - 0.07 * o, 0.272]} r={[0.07 * o, 0.035 * o, 0.045]} mat={clay("#F0708A")} shadow={false} /><RBox at={[0, -0.078 + 0.088 * o, 0.283]} size={[0.13 * o, 0.032, 0.03]} r={0.008} mat={clay("#FFFFFF", { rough: 0.3 })} shadow={false} /></> : null}
@@ -233,8 +233,8 @@ const Signs: Sh = ({ t, T }) => {
       </Studio>
       <Tag x={540} y={236} on={t < T.nine - 0.1 ? pop(t, T.n26) : 0} size={62} bg="#FFFFFF">{t > T.eight - 0.1 ? "26 խումբ, 8-ական" : `${Math.max(1, count)} խումբ`}</Tag>
       <Tag x={540} y={236} on={pop(t, T.nine - 0.1)} size={60} bg="#FFE27A">9 խումբ՝ գրվածը</Tag>
-      <Tag p={[0, 0.945, 0.15]} view={view} on={t < T.copy - 0.1 ? pop(t, T.n17 - 0.05) : 0} size={50} bg="#8FE0D5">17 խումբ՝ պահեստ</Tag>
-      <Tag p={[0, 0.945, 0.15]} view={view} on={pop(t, T.copy - 0.1)} size={50} bg="#FF8A7A">կրկնօրինակ չէ</Tag>
+      <Tag p={[0, 0.898, 0.15]} view={view} on={t < T.copy - 0.1 ? pop(t, T.n17 - 0.05) : 0} size={46} bg="#8FE0D5">17 խումբ՝ պահեստ</Tag>
+      <Tag p={[0, 0.898, 0.15]} view={view} on={pop(t, T.copy - 0.1)} size={46} bg="#FF8A7A">կրկնօրինակ չէ</Tag>
     </>
   );
 };
@@ -434,4 +434,5 @@ const cues = (S: Timeline): Cue[] => {
     ...T.m.map((t, i): Cue => ({ t: t - 0.04, name: i === 2 ? "thud" : "tick", gain: i === 2 ? 0.24 : 0.22 })), { t: T.bite2, name: "crunch" }, { t: T.none, name: "thud" }, { t: T.ok - 0.1, name: "ding", gain: 0.2 },
   ];
 };
+export { Bar, Eater, Cafe, bitten, DARK, LIGHT, tileGeo, SET }; // for QrCodeCover.tsx
 export const QR_CODE: StudioDef = { id: "QrCode3D", short: "qr_code", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"], card: "over" };
