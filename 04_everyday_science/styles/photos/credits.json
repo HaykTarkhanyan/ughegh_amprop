@@ -1,0 +1,24 @@
+[
+ {
+  "file": "photos/marey_suit_1883.jpg",
+  "title": "Mann trägt für ein Experiment einen schwarzen Anzug, der weiße Linien entlang der Glieder hat 1883",
+  "author": "Étienne-Jules Marey",
+  "licence": "Public domain",
+  "url": "https://commons.wikimedia.org/wiki/File:Mann_tr%C3%A4gt_f%C3%BCr_ein_Experiment_einen_schwarzen_Anzug,_der_wei%C3%9Fe_Linien_entlang_der_Glieder_hat_1883.jpg",
+  "changes": "cut out, mirrored, raster"
+ },
+ {
+  "file": "photos/skates_1910.jpg",
+  "title": "Roller skates, 1910",
+  "url": "https://commons.wikimedia.org/wiki/File:Roller_skates,_1910.jpg",
+  "changes": "head and one wheel cut out, mirrored, raster"
+ },
+ {
+  "file": "photos/belber_suitcase.jpg",
+  "title": "Belber Suitcase",
+  "author": "Sandrine Z",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Belber_Suitcase.jpg",
+  "changes": "front straightened, cut out"
+ }
+]

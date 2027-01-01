@@ -1,0 +1,39 @@
+[
+ {
+  "key": "hook",
+  "text": "Գլորում ես ճամպրուկդ՝ թեթև է։ Բարձրացրու 1 սանտիմետր, ու արդեն ծանր է։ Նույն ճամպրուկն է, նույն ձեռքը։ Ի՞նչ փոխվեց այդ 1 սանտիմետրում։",
+  "screen": "1 սանտիմետր",
+  "visual": "Frame 0: somebody is already walking, the suitcase rolls along beside them. At «Բարձրացրու» the hand lifts it, the gap under the wheels is marked 1 cm, the arm goes tight and the walk gets heavy. At «նույն ձեռքը» it comes down and everything is easy again. The gap of 1 cm stays as the question."
+ },
+ {
+  "key": "holder",
+  "text": "Պահողը։ Քանի դեռ անիվները գետնին են, ճամպրուկը հատակն է պահում, դու միայն առաջ ես տանում։ Իսկ հատակը չի հոգնում։ Բարձրացրիր, ու արդեն դու ես պահում։",
+  "visual": "The suitcase on its wheels, arrows from the floor carry it. The hand lets go: it simply stays where it is. Then the hand lifts it: the arrows jump from the floor into the arm."
+ },
+ {
+  "key": "muscle",
+  "text": "Իսկ մկանը կեռիկ չէ։ Կեռիկը ճամպրուկը ձրի է պահում։ Մկանիդ մեջ փոքրիկ շարժիչներ անընդհատ բռնում են, քաշում ու բաց թողնում, և ամեն անգամ էներգիա են ծախսում, թեկուզ ճամպրուկը տեղից չշարժվի։",
+  "screen_small": "He et al., 2000 · OpenStax",
+  "visual": "A wall hook holds the same suitcase, nothing happens. Then into the forearm: rows of tiny heads (myosin) grip a strand (actin), pull, let go, grip again, each time a spark of fuel (ATP) is gone. The suitcase below does not move a millimetre."
+ },
+ {
+  "key": "back",
+  "text": "Իսկ եթե մեջքի՞դ դնես։ Այնտեղ էլ դու ես պահում, ու ամեն քայլի բեռը քեզ հետ բարձրանում ու իջնում է։ Անիվների վրա այն գնում է ուղիղ։ Չափել են. հարթ ասֆալտին 100 կիլոգրամանոց սայլակ քաշելը գրեթե նույնքան էներգիա է խլում, ինչ մեջքիդ 20 կիլոգրամ տանելը։",
+  "screen": "100 կգ անիվների վրա ≈ 20 կգ մեջքին",
+  "screen_small": "425 և 418 Վտ, հարթ ասֆալտ · Haisman & Goldman, 1974",
+  "visual": "Two walkers at the same speed: the backpack draws a wavy line in the air (no centimetres on it), the load on wheels a straight one. Then the experiment: a handcart that weighs 100 kg with its load («սայլակն ու բեռը՝ 100 կգ») and a backpack of 20 kg at the same pace, two meters side by side settle at 425 and 418 W."
+ },
+ {
+  "key": "shoe",
+  "text": "Բայց կիլոգրամը մեջքից էլ թանկ տեղ ունի, այն էլ անիվից մի թիզ հեռու՝ կոշիկներդ։ Դրանք ամեն քայլի կանգնեցնում ես ու նորից առաջ ճոճում։ Կոշիկներիդ ավելացրած քաշը մոտ 6 անգամ ավելի շատ էներգիա է խլում, քան նույն քաշը մեջքիդ։",
+  "screen": "կոշիկին՝ 6 անգամ թանկ, քան մեջքին",
+  "screen_small": "Legg & Mahanty, 1986",
+  "visual": "Down at the floor, followed by their middles: the wheel glides along evenly, the shoe beside it stops, swings, stops, swings. A small weight goes from the backpack onto the shoe, and the extra part of the energy meter grows six times as long."
+ },
+ {
+  "key": "closing",
+  "text": "Հիմա հիշիր օդանավակայանը։ Որ ճամպրուկդ 10 կիլոգրամից չանցնի, ամենածանր կոշիկներդ հագնում ես։ Քաշը հանեցիր անիվների վրայից ու կապեցիր ոտքերիդ։ Ավիաընկերությանը չվճարեցիր, ոտքերդ են վճարելու։",
+  "screen": "Ավիաընկերությանը չվճարեցիր,|ոտքերդ են վճարելու։",
+  "visual": "The gate: «սահմանը՝ 10 կգ», the scale shows 10,7. The winter boots come out of the suitcase and go on the feet, the light shoes go in, the scale shows 10,0. The long hall: the suitcase glides along on its handle with two fingers, the boots go up and down. Back to frame 0."
+ }
+]

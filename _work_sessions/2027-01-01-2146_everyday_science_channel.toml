@@ -1,0 +1,20 @@
+title = "A new channel, Everyday Science: brief, first script, four looks"
+date = "2027-01-01"
+time = "21:46"
+session_id = "7b78b2e9-fff8-45c7-89dc-9d6c01770a49"  # a sub-agent of that session did this part
+areas = ["04_everyday_science", "03_shorts/one_centimetre", "03_shorts/render/src/everyday", "03_shorts/render/public/everyday_science"]
+done = [
+  "Brief of the channel (README.md): what, for whom, how it differs from «Ուղեղ Ամպրոպ», tone, five names, twelve topics with a paper each",
+  "First film as a script: one_centimetre, 6 beats, about 77 s planned; FACTS.md with every sentence against its source; two blind reviews by Codex (16 findings each), worked in",
+  "Four looks, the same nine seconds in each: A kitchen table, B airport scanner, C paper cuttings from real photographs, D two inks; three rounds of looking and fixing",
+  "Review page for Aik with questions ES1 to ES7",
+]
+pending = ["Aik: ES1 to ES7 (look, name, old drafts, the older suitcase film, script, voice, start)"]
+next = ["After the look is chosen: voice of the whole script, the other five beats, a cover", "tools: a second Armenian channel has no place in channels.json and lang.py yet (ES-D3)"]
+files = ["04_everyday_science/README.md", "04_everyday_science/DECISIONS.md", "04_everyday_science/styles/README.md", "04_everyday_science/make_review.py", "03_shorts/one_centimetre/"]
+notes = [
+  "The older draft luggage_wheels answers the same question of Aik's; it is not about why wheels came late.",
+  "Haisman & Goldman 1974 could not be opened again; its numbers come from luggage_wheels/FACTS.md.",
+  "Wikimedia Commons limited the downloads (429) after about ten requests in a row: one request every few seconds, Special:FilePath works longest.",
+  "Paid: three voice samples, about 0.7 cents by the tool's old prices (they may have doubled on 1 January). Codex: two reviews on the subscription.",
+]
