@@ -94,6 +94,8 @@ The uneven angles shown before the three equal ones (98, 116, 147 degrees) are o
 | the end forgets the sawing | «Մենակ սղոց մի՛ տար հետդ» |
 | leave the place out of the opening | not taken, Aik wants it there; but without kilometres |
 
+**1 January, version 3, the final wording against its sources** (a separate checker opened all 12 sources of the table; Adler 2014 as an abstract, UNESCO as an archived copy, Ker Porter as scanned text): no problem in any beat or label, no change.
+
 ## Not to say
 
 - A temperature for Garni, a height of the columns, a length of the flow.

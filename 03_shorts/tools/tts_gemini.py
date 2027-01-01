@@ -30,9 +30,10 @@ unset, from the line KEY=... in ~/OneDrive/Desktop/00_notes/.secrets/api_keys.en
 Every synthesis call appends one row to 03_shorts/tts_ledger.csv (date, model, voice, characters, tokens, audio
 seconds, estimated USD), so the spend is answerable from data.
 
-Runtime: about 5-20 s per clip of 20-40 s audio (network bound). Prices used for the estimate are the ones found
-on 2026-11-24: Flash TTS $0.50 per 1M input tokens and $9 per 1M audio tokens, Flash-Lite TTS $6 per 1M audio
-tokens; they roughly double from 2027-01-01.
+Runtime: about 5-20 s per clip of 20-40 s audio (network bound). Prices used for the estimate are the ones on
+Google's price page from 2027-01-01 (read that day): Flash TTS $1 per 1M input tokens and $18 per 1M audio tokens,
+Flash-Lite TTS $12 per 1M audio tokens. Until 2026-12-31 they were half of that, and the ledger's rows of 1 January
+2027 up to 22:40 still carry the old price: count those twice.
 """
 import argparse
 import base64
@@ -61,11 +62,10 @@ DEFAULT_MODEL = "gemini-3.8-flash-tts"
 DEFAULT_STYLE = ""
 LECTURER_STYLE = "Calm, clear university lecturer explaining mathematics to students, moderate pace"
 PRICES = {  # USD per 1M tokens: (text input, audio output)
-    "gemini-3.8-flash-tts": (0.50, 9.0),
-    "gemini-3.8-flash-lite-tts": (0.50, 6.0),
+    "gemini-3.8-flash-tts": (1.00, 18.0),
+    "gemini-3.8-flash-lite-tts": (1.00, 12.0),
 }
-# Batch API: half price (sample_problems_qysu's pricing check, 2026-12-11: 3.8 Flash TTS batch $0.25 text / $4.50
-# audio per 1M tokens through 2026-12-31, doubling from 2027-01-01 like the standard price)
+# Batch API: half price (Google's price page, 2027-01-01: 3.8 Flash TTS batch $0.50 text / $9 audio per 1M tokens)
 PRICES_BATCH = {m: (p_in / 2, p_out / 2) for m, (p_in, p_out) in PRICES.items()}
 AUDIO_TOKENS_PER_S = 25  # ledger: 312 audio tokens for 12.5 s
 CHARS_PER_S = 14.0       # ledger 25 Nov - 12 Dec: 123,214 characters, 146.4 min of speech
