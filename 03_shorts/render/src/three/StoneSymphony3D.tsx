@@ -17,20 +17,20 @@ import type { CrustView, P2, Photo, RockView } from "./parts/rocklight";
 import RAW from "../data/stone_symphony.json"; // before the other data: check_cues.py takes the first one for the film's own
 import COL from "../data/stone_columns.json";
 
-const WARM = "#FFD43B", SIX = "#3F9BFF", FIVE = "#FF5C93", HOT = "#FF6A1F", INK = "#17161C", ICE = "#EAF3FF";
+const WARM = "#FFD43B", HOT = "#FF6A1F", INK = "#17161C", ICE = "#EAF3FF";
 const smooth = (x: number) => { const q = clamp01(x); return q * q * (3 - 2 * q); };
 const go = (t: number, a: number, d: number) => smooth((t - a) / Math.max(0.001, d));
 const mixP = (a: P2, b: P2, k: number): P2 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
 
+const HOLD = 0.9; // the question at the end can be read
 const times = (S: Timeline) => ({
   yer: S.at("hook", "Գառնիի"), gorge: S.at("hook", "ձորում"), below: S.at("hook", "տաճարից"), as: S.at("hook", "Սյուները"), ruler: S.at("hook", "քանոնով"), none: S.at("hook", "ոչ"), how: S.at("hook", "Բա", 1),
   lav: S.beat("lava").start, n128: S.at("lava", "128"), ppl: S.at("lava", "մարդիկ"), geg: S.at("lava", "Գեղամա"), flow: S.at("lava", "լավա"), fill: S.at("lava", "լցրեց"),
-  crk: S.beat("crack").start, but: S.at("crack", "Բայց"), small: S.at("crack", "փոքրանալ"), cracks: S.at("crack", "ճաքեց"), mud: S.at("crack", "ինչպես"), net: S.at("crack", "Ճաքերը"), more: S.at("crack", "որքան"), reg: S.at("crack", "կանոնավոր"), cols: S.at("crack", "ստացվեցին"),
-  cnt: S.beat("count").start, hexa: S.at("count", "վեցանկյուն"), count: S.at("count", "հաշվի"), asked: S.beat("count").end, ans: S.beat("answer").start, pic: S.at("answer", "Վեցանկյունը"), five: S.at("answer", "5"), sev: S.at("answer", "7", 1),
+  crk: S.beat("crack").start, but: S.at("crack", "Բայց"), small: S.at("crack", "փոքրանալ"), cracks: S.at("crack", "ճաքեց"), mud: S.at("crack", "ինչպես"), net: S.at("crack", "Ճաքերը"), cols: S.at("crack", "ստացվեցին"), more: S.at("crack", "ստացվեցին") - 0.3,
   riv: S.beat("river").start, hid: S.at("river", "թաքնված"), azat: S.at("river", "Ազատ"), m60: S.at("river", "60"), mm: S.at("river", "կես"),
   tem: S.beat("temple").start, rock: S.at("temple", "նույնպիսի"),
   saw: S.beat("saw").start, saw1: S.at("saw", "սղոցել՝"), yrs: S.at("saw", "2000"), elec: S.at("saw", "էլեկտրական"), cut: S.at("saw", "կտրում"), sold: S.at("saw", "վաճառում"), price: S.at("saw", "250"), press: S.at("saw", "Լրագրողներն"), alarm: S.at("saw", "ահազանգեցին"), y08: S.at("saw", "2008"), mon: S.at("saw", "հուշարձան"),
-  clo: S.beat("closing").start, up: S.at("closing", "վեր"), find: S.at("closing", "գտիր"), seven: S.at("closing", "7"), show: S.at("closing", "ցույց"), joke: S.at("closing", "Մենակ"), blade: S.at("closing", "սղոց"), end: stop(S),
+  clo: S.beat("closing").start, com: S.at("closing", "Մեկնաբանություններում"), nxt: S.at("closing", "հաջորդը"), end: stop(S) + HOLD,
 });
 type T = ReturnType<typeof times>;
 
@@ -158,7 +158,7 @@ const CrackRock: React.FC<{ t: number; T: T; a: number }> = ({ t, T, a }) => {
       {k < 1 ? <Rock order={5} photo={VALLEY} view={VAL(t, T.fill)} t={t} a={a} amb={0.30} sat={0.7} rel={1} level={0.985} cool={go(t, T.crk - 0.1, 1.0)} /> : null}
       {k > 0 && e < 1 ? <Crust order={6} view={crustView(t, T)} t={t} a={k * a} mess={lerp(1.0, 0.34, s)} grow={0.40 * go(t, T.small - 0.1, T.cracks - T.small + 0.2) + 0.60 * go(t, T.cracks - 0.15, 1.1)} open={lerp(lerp(0.034, 0.085, go(t, T.cracks - 0.3, 0.8)), 0.045, s)} heat={lerp(1, 0.25, s)} skin={lerp(lerp(0.44, 0.60, go(t, T.but, T.small - T.but)), 1, go(t, T.small, T.cracks - T.small + 0.5))} from={[0.3, 0.9]} glow={0.95 * go(t, T.more - 0.1, 0.8)} /> : null}
       {b > 0 ? <Rock order={7} photo={BANDS} view={bandView(t, T)} t={t} a={b * a} amb={0.17} sat={0.5} spot={{ at: mixP(along(FACE[0], f), along(FACE[1], f), 0.5), r: 480, k: 1.05 }} /> : null}
-      {e > 0 ? <Rock order={8} photo={ENDS} view={cntView(t, T)} t={t} a={e * a} amb={0.15} spot={{ at: [1290, 1000], r: 1000, k: 0.8 }} line={lerp(0.95, 0.12, go(t, T.cnt - 0.3, 0.9))} /> : null}
+      {e > 0 ? <Rock order={8} photo={ENDS} view={endsView(t, T)} t={t} a={e * a} amb={0.15 * (1 - 0.65 * go(t, T.riv, 0.9))} spot={{ at: [1290, 1000], r: 1000, k: 0.8 * (1 - 0.8 * go(t, T.riv, 0.9)) }} line={lerp(0.95, 0.12, go(t, T.riv - 0.5, 0.9))} /> : null}
     </>
   );
 };
@@ -182,33 +182,8 @@ const CrackOver: React.FC<{ t: number; T: T }> = ({ t, T }) => {
   );
 };
 
-// ---------------------------------------------------------------- 4. count this one
-const cntView = (t: number, T: T): RockView => { const k = go(t, T.count - 0.9, 1.0), o = go(t, T.pic - 0.25, 1.3), a = view([1290, 1092], 0.8), c = mixP(mixP(a.c, [SEVEN.c[0], SEVEN.c[1] + 20], k), [1180, 1120], o); return view(c, lerp(lerp(a.z, 1.95, k), 0.84, o) * (1 + 0.012 * Math.max(0, t - T.cnt) * (1 - o)), sway(t, lerp(0.35, 0.8, o)), lerp(SEVEN.z, 0.5, o)); };
-const ORDER = [...OURS].sort((a, b) => Math.hypot(a.c[0] - SEVEN.c[0], a.c[1] - SEVEN.c[1]) - Math.hypot(b.c[0] - SEVEN.c[0], b.c[1] - SEVEN.c[1]));
-const TONE: Record<number, string> = { 5: FIVE, 6: SIX, 7: WARM };
-const litAt = (i: number, c: Col, T: T) => (c.sides === 6 ? lerp(T.pic - 0.05, T.pic + 1.0, ORDER.filter((x) => x.sides === 6).indexOf(c) / 13) : c.sides === 5 ? T.five - 0.05 : T.sev - 0.05);
-const CountRock: React.FC<{ t: number; T: T; a: number }> = ({ t, T, a }) => {
-  const shut = 1 - go(t, T.riv - 0.05, 0.9), one = go(t, T.count - 0.3, 0.5) * (1 - go(t, T.pic - 0.2, 0.5)), lit: (readonly [number, string, number])[] = t < T.pic - 0.2 ? [[SEVEN.id, "#FFF2CF", 0.42 * one]] : ORDER.map((c, i) => { const n = go(t, T.pic - 0.3 + 0.02 * i, 0.2), k = go(t, litAt(i, c, T), 0.25); return [c.id, k > 0.02 ? TONE[c.sides ?? 6] : "#FFFFFF", (k > 0.02 ? 0.35 + 0.45 * k : 0.16 * n) * shut] as const; });
-  return <Rock order={8} photo={ENDS} view={cntView(t, T)} t={t} a={a} amb={lerp(0.2, 0.13, one) * (0.35 + 0.65 * shut)} spot={{ at: t < T.pic ? SEVEN.c : [1180, 1120], r: lerp(520, 1000, go(t, T.pic, 0.8)), k: 0.9 * (0.15 + 0.85 * shut) }} lit={lit} line={0.12 * (1 - one)} />;
-};
-const CountOver: React.FC<{ t: number; T: T }> = ({ t, T }) => {
-  const v = cntView(t, T), p = SEVEN.pts.map((q) => onPage(v, q, SEVEN.z)), c = onPage(v, SEVEN.c, SEVEN.z), out = 1 - go(t, T.pic - 0.25, 0.3), left = T.ans - T.asked, sec = Math.ceil(T.ans - t), ring = clamp01((t - T.asked) / Math.max(0.1, left)), wait = t > T.asked && t < T.ans;
-  const n6 = ORDER.filter((x, i) => x.sides === 6 && t > litAt(i, x, T)).length, rest = t > T.five - 0.05;
-  return (
-    <>
-      <SVG>
-        <Draw p={p} k={go(t, T.count - 0.15, 0.8)} color={WARM} w={12} a={out} />
-        {p.map((q, i) => { const r = p[(i + 1) % p.length], m = mixP(q, r, 0.5), d = Math.hypot(m[0] - c[0], m[1] - c[1]), e: P2 = [m[0] + ((m[0] - c[0]) / d) * 50, m[1] + ((m[1] - c[1]) / d) * 50], k = pop(t, T.ans - 0.25 + 0.11 * i) * out; return k > 0.01 ? <g key={i} transform={`translate(${e[0]},${e[1]}) scale(${Math.min(1.1, k)})`}><circle r={34} fill={WARM} /><text y={15} textAnchor="middle" fontFamily={FONT} fontSize={44} fontWeight={900} fill={INK}>{i + 1}</text></g> : null; })}
-        {wait ? <g transform={`translate(${c[0]},${c[1]})`}><circle r={74} fill="rgba(10,11,16,0.55)" /><circle r={74} fill="none" stroke={WARM} strokeWidth={11} strokeLinecap="round" pathLength={1} strokeDasharray="1 2" strokeDashoffset={ring} transform="rotate(-90)" /><text y={25} textAnchor="middle" fontFamily={FONT} fontSize={72} fontWeight={900} fill="#FFFFFF">{sec}</text></g> : null}
-        {ORDER.map((x, i) => { const k = go(t, litAt(i, x, T), 0.25), q = onPage(v, x.c, x.z); return t > T.pic && t < T.riv && k > 0.01 && q[1] > 400 ? <text key={x.id} x={q[0]} y={q[1] + 17} textAnchor="middle" fontFamily={FONT} fontSize={50} fontWeight={900} fill="#FFFFFF" opacity={k} style={{ textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>{x.sides}</text> : null; })}
-      </SVG>
-      <Chip x={540} y={262} on={during(t, T.hexa - 0.1, T.count - 0.3, 0.2)} size={62}>վեցանկյո՞ւն</Chip>
-      <Chip x={540} y={262} on={during(t, T.count - 0.2, T.ans - 0.1, 0.25)} size={66} bg={WARM}>քանի՞ կողմ</Chip>
-      <Chip x={540} y={262} on={during(t, T.ans - 0.02, T.pic - 0.1, 0.2)} size={92} bg={WARM}>7</Chip>
-      {t > T.pic - 0.1 && t < T.riv - 0.05 ? <><Chip x={rest ? 262 : 540} y={262} on={pop(t, T.pic - 0.05)} size={56} bg={SIX} ink="#FFFFFF">6 կողմ՝ {n6}</Chip><Chip x={578} y={262} on={pop(t, T.five - 0.05)} size={56} bg={FIVE} ink="#FFFFFF">5՝ 4</Chip><Chip x={806} y={262} on={pop(t, T.sev - 0.05)} size={56} bg={WARM}>7՝ 3</Chip></> : null}
-    </>
-  );
-};
+// the stones from below: what the cracks have become; they go dark when the river's part begins
+const endsView = (t: number, T: T): RockView => view([1290, 1092], lerp(0.8, 0.88, clamp01((t - T.cols) / 4)), sway(t, 0.9));
 
 // ---------------------------------------------------------------- 5. the river opens it
 const RiverRock: React.FC<{ t: number; T: T; a: number }> = ({ t, T, a }) => { const cut = go(t, T.azat - 0.1, T.mm - T.azat), day = go(t, T.mm - 0.4, 1.2); return <Rock order={11} photo={VALLEY} view={VAL(t, T.riv)} t={t} a={a} night={1 - 0.85 * day} amb={lerp(0.34, 0.5, day)} sat={0.9} rel={1} level={lerp(0.985, 0.0, cut)} cool={1} water={go(t, T.azat - 0.2, 0.4)} />; };
@@ -253,26 +228,28 @@ const SawOver: React.FC<{ t: number; T: T }> = ({ t, T }) => {
   );
 };
 
-// ---------------------------------------------------------------- 8. look up and find it, without a saw
-const closeView = (t: number, T: T): RockView => view(mixP([1290, 1092], [SEVEN.c[0] + 60, SEVEN.c[1] - 10], go(t, T.find, 1.6)), lerp(0.8, 1.15, go(t, T.find, 1.8)), sway(t, 0.9));
-const CloseRock: React.FC<{ t: number; T: T; a: number }> = ({ t, T, a }) => {
-  const k = go(t, T.find - 0.35, 0.5), s = go(t, T.seven - 0.1, 0.3);
+// ---------------------------------------------------------------- 8. which place next? Our last film, then the country with its question marks
+const ARM: P2[] = [[43.58, 41.09], [44.97, 41.25], [45.18, 40.99], [45.56, 40.81], [45.36, 40.56], [45.89, 40.22], [45.61, 39.9], [46.03, 39.63], [46.48, 39.46], [46.51, 38.77], [46.14, 38.74], [45.74, 39.32], [45.74, 39.47], [45.3, 39.47], [45.0, 39.74], [44.79, 39.71], [44.4, 40.01], [43.66, 40.25], [43.75, 40.74]]; // Natural Earth 1:110m
+const geo = ([lon, lat]: P2): P2 => [540 + (lon - 45.05) * 262, 850 - (lat - 40.0) * 345];
+const ASK: P2[] = [[43.95, 40.72], [44.72, 40.98], [45.2, 40.42], [45.45, 39.74], [46.22, 39.36], [46.3, 38.95]];
+const CloseRock: React.FC<{ t: number; T: T; a: number }> = ({ t, T, a }) => <Rock order={15} photo={UP} view={view([960, lerp(1690, 1190, go(t, T.clo, 4))], lerp(0.64, 0.7, clamp01((t - T.clo) / 6)), sway(t, 1.3))} t={t} a={a} night={0.85} amb={lerp(0.36, 0.14, go(t, T.com - 0.3, 0.8))} sat={0.7} spot={{ at: [960, 1500], r: 900, k: 0.4 * (1 - go(t, T.com - 0.3, 0.8)) }} />;
+const CloseOver: React.FC<{ t: number; T: T }> = ({ t, T }) => {
+  const card = pop(t, T.clo + 0.1), away = go(t, T.com - 0.25, 0.6), k = go(t, T.com - 0.1, 1.3), A = geo([44.226, 40.388]), G = geo([44.74, 40.11]), x = lerp(540, A[0], away), y = lerp(760, A[1], away), z = lerp(1, 0.07, away);
   return (
     <>
-      <Rock order={15} photo={UP} view={view([960, lerp(1690, 1190, go(t, T.clo, T.find - T.clo + 0.3))], lerp(0.64, 0.7, clamp01((t - T.clo) / 4)), sway(t, 1.3))} t={t} a={a} night={0.75} amb={0.36} sat={0.8} spot={{ at: [960, lerp(2300, 700, go(t, T.up - 0.4, 1.4))], r: 800, k: 0.5 }} />
-      {k > 0 ? <Rock order={16} photo={ENDS} view={closeView(t, T)} t={t} a={k * a} amb={0.15} spot={{ at: SEVEN.c, r: 760, k: 0.8 }} lit={[[SEVEN.id, WARM, 0.85 * s], ...OURS.filter((c) => c.sides === 7 && c !== SEVEN).map((c) => [c.id, WARM, 0.5 * go(t, T.show, 0.4)] as const)]} /> : null}
+      <SVG><Draw p={ARM.map(geo)} k={k} color={ICE} w={9} /></SVG>
+      {away < 0.98 ? <div style={{ position: "absolute", left: x - 255, top: y - 453, width: 510, height: 906, borderRadius: 34, overflow: "hidden", transform: `scale(${(card * z).toFixed(4)}) rotate(${(-3 * (1 - away)).toFixed(2)}deg)`, opacity: 1 - go(away, 0.75, 0.25), boxShadow: "0 24px 90px rgba(0,0,0,0.8)", border: "8px solid #FFFFFF", boxSizing: "border-box" }}><Img src={staticFile("stone_symphony/amberd.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover" }} /></div> : null}
+      <Pin p={A} on={go(t, T.com + 0.25, 0.25)} name="Ամբերդ" dy={-58} size={44} /><Pin p={G} on={go(t, T.com + 0.5, 0.25)} name="Գառնի" dy={84} size={44} />
+      {ASK.map((q, i) => { const [px, py] = geo(q), on = pop(t, T.nxt - 0.35 + i * 0.13); return <div key={i} style={{ position: "absolute", left: px - 46, top: py - 46, width: 92, height: 92, borderRadius: 46, background: WARM, color: INK, fontFamily: FONT, fontWeight: 900, fontSize: 66, lineHeight: "88px", textAlign: "center", opacity: clamp01(on * 2), transform: `scale(${(on * (1 + 0.06 * Math.sin(t * 5 + i * 1.3))).toFixed(3)})`, boxShadow: "0 6px 26px rgba(0,0,0,0.5)" }}>?</div>; })}
+      <Title a="Հաջորդը" b="ո՞ր վայրը լինի" on={go(t, T.nxt - 0.1, 0.4) * (1 - go(t, T.end - 0.05, 0.25))} />
     </>
   );
-};
-const CloseOver: React.FC<{ t: number; T: T }> = ({ t, T }) => {
-  const v = closeView(t, T), c = onPage(v, SEVEN.c, SEVEN.z), k = go(t, T.joke - 0.1, 0.7), no = go(t, T.blade + 0.35, 0.6), x = lerp(lerp(1260, c[0] + 290, k), 1290, no);
-  return <><SVG><Draw p={SEVEN.pts.map((q) => onPage(v, q, SEVEN.z))} k={go(t, T.seven - 0.15, 0.7)} color={WARM} w={11} /><Blade x={x} y={c[1] + 10 * Math.sin(t * 40) * k * (1 - no)} r={92} t={t * (1 - 1.6 * no)} a={k} /></SVG><Title a="Գտիր 7 կողմանին," b="սղոց մի՛ տար" on={go(t, T.seven, 0.4) * (1 - go(t, T.end - 0.05, 0.25))} /></>;
 };
 
 // ---------------------------------------------------------------- the film: each part lies over the one before and comes in softly
 const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const t = useT(), T = times(S), ready = usePictures(PICS, EXACT), F = 0.35;
-  const parts: [number, React.FC<{ t: number; T: T; a: number }>, React.FC<{ t: number; T: T }>][] = [[-1, HookRock, HookOver], [T.lav, LavaRock, LavaOver], [T.crk, CrackRock, CrackOver], [T.cnt, CountRock, CountOver], [T.hid - 0.3, RiverRock, RiverOver], [T.tem, TempleRock, TempleOver], [T.saw, SawRock, SawOver], [T.clo, CloseRock, CloseOver]];
+  const parts: [number, React.FC<{ t: number; T: T; a: number }>, React.FC<{ t: number; T: T }>][] = [[-1, HookRock, HookOver], [T.lav, LavaRock, LavaOver], [T.crk, CrackRock, CrackOver], [T.hid - 0.3, RiverRock, RiverOver], [T.tem, TempleRock, TempleOver], [T.saw, SawRock, SawOver], [T.clo, CloseRock, CloseOver]];
   const back = go(t, T.end + 0.2, 0.45), n = parts.filter(([a]) => t >= a - F / 2).length - 1, k = n === 0 ? 1 : clamp01((t - (parts[n][0] - F / 2)) / F);
   if (!ready) return null;
   const Now = parts[n][1], Over = parts[n][2], Was = k < 1 ? parts[n - 1][1] : null;
@@ -291,9 +268,8 @@ const cues = (S: Timeline): Cue[] => {
   const T = times(S), st = (i: number) => `stone${i}` as Cue["name"];
   return [{ t: 0, name: "stone_end", gain: 0.2 }, { t: T.yer - 0.35, name: "whoosh", gain: 0.14 }, { t: T.as - 0.55, name: "whoosh", gain: 0.16 }, { t: T.as - 0.1, name: "stones", gain: 0.36 }, { t: T.ruler - 0.2, name: "click" }, { t: T.none + 0.1, name: "swish" }, { t: T.how, name: "crunch", gain: 0.3 },
     { t: T.geg - 0.3, name: "whoosh", gain: 0.16 }, { t: T.fill - 0.3, name: "whoosh", gain: 0.14 }, { t: T.cracks - 0.1, name: "crunch", gain: 0.34 }, { t: T.mud - 0.1, name: "swish" }, { t: T.cols - 0.1, name: st(5) },
-    ...Array.from({ length: 7 }, (_, i): Cue => ({ t: T.ans - 0.2 + 0.11 * i, name: st(1 + i), gain: 0.2 })), { t: T.pic, name: st(4) }, { t: T.five, name: st(5) }, { t: T.sev, name: st(7) },
     ...stepsAt(T).map((x, i): Cue => ({ t: x, name: st(1 + (i % 8)), gain: 0.15 })), { t: T.azat, name: "whoosh", gain: 0.14 }, { t: T.tem + 0.1, name: st(6) },
-    { t: T.saw + 0.1, name: "stones", gain: 0.34 }, ...goneAt(T).flatMap((x): Cue[] => [{ t: x - 0.62, name: "saw" }, { t: x + 0.05, name: "thud", gain: 0.26 }]), { t: T.y08, name: st(8) }, { t: T.y08 + 1.1, name: "saw", gain: 0.09 }, { t: T.joke - 0.1, name: "saw", gain: 0.12 }, { t: T.seven - 0.05, name: st(8) }, { t: T.end - 0.1, name: "stone_end" }];
+    { t: T.saw + 0.1, name: "stones", gain: 0.34 }, ...goneAt(T).flatMap((x): Cue[] => [{ t: x - 0.62, name: "saw" }, { t: x + 0.05, name: "thud", gain: 0.26 }]), { t: T.y08, name: st(8) }, { t: T.y08 + 1.1, name: "saw", gain: 0.09 }, { t: T.clo + 0.05, name: "swish" }, { t: T.com - 0.2, name: "whoosh", gain: 0.12 }, ...[0, 1, 2, 3, 4, 5].map((i): Cue => ({ t: T.nxt - 0.35 + i * 0.13, name: st(1 + i), gain: 0.16 })), { t: T.end - 0.1, name: "stone_end" }];
 };
-export const STONE_SYMPHONY: StudioDef = { id: "StoneSymphony3D", short: "stone_symphony", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"], card: "over" };
+export const STONE_SYMPHONY: StudioDef = { id: "StoneSymphony3D", short: "stone_symphony", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"], card: "over", hold: HOLD };
 export { Draw, ENDS, SEVEN, SVG, near }; // for StoneCover.tsx

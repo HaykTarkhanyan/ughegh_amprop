@@ -96,6 +96,19 @@ The uneven angles shown before the three equal ones (98, 116, 147 degrees) are o
 
 **1 January, version 3, the final wording against its sources** (a separate checker opened all 12 sources of the table; Adler 2014 as an abstract, UNESCO as an archived copy, Ker Porter as scanned text): no problem in any beat or label, no change.
 
+**2 January, draft 4: Aik's three comments and Codex's fact check** (Aik: "ask codex to fact check pls"; blind, every statement researched anew).
+
+| Finding | What was done |
+|---|---|
+| the end sounds as if 2008 had solved it; in 2010 the radio reported no real change in protection, in 2012 new destruction | taken: «Բայց ահազանգերը դրանից հետո էլ չդադարեցին» |
+| "the deeper, the more regular" is true for the first metres only | taken: the sentence is gone, "step by step" stays |
+| "an electric saw is unverified" | not taken: ArmeniaNow 2010 has the eyewitnesses with electric saws (read, link above); Codex could not find the article |
+| one stone at 250 to 300 drams looks like a whole column | the sentence says "a stone", and single ends fall out in the picture: kept |
+| UNESCO's tentative list is Armenia's own text | taken: the source line says «ՀՀ հայտը ՅՈՒՆԵՍԿՕ-ին» |
+| everything else (age, Geghama, people in Armenia, mud, 60 m, 0.5 mm, Ker Porter, price, 2008, 2010, 2012) | confirmed |
+
+Out of the film (Aik: "remove the part saying count the numbers of ... and then the pause"): the seven-sided column, the count of 20, the pause. New end (Aik): last time it was Amberd, write in the comments which place should be next.
+
 ## Not to say
 
 - A temperature for Garni, a height of the columns, a length of the flow.

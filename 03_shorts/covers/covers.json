@@ -259,5 +259,6 @@
  "in_rainbows": {"title": "Վճարիր՝|ինչքան ուզես", "ready": "ideas/in_rainbows_1.png"},
  "batman_metro": {"title": "Բեթմենը|մետրոյում", "ready": "ideas/batman_metro_1.png"},
  "stone_symphony": {"title": "Ո՞վ է տաշել|Քարերի սիմֆոնիան", "ready": "ideas/stone_symphony_1.png"},
+ "storks": {"title": "Չորրորդ որդին|արագիլ է", "ready": "ideas/storks_0.png"},
  "qr_code": {"title": "Կիսատ կոդ,|բայց աշխատում է", "ready": "ideas/qr_code_1.png"}
 }
