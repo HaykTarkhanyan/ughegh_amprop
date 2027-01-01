@@ -308,3 +308,9 @@ datetime,model,video,tokens_in,tokens_out,usd_est
 2026-12-24T13:38:05,gemini-3.8-flash,tts_check_closing.wav,194,57,0.0004
 2026-12-24T14:06:23,gemini-3.8-flash,tts_check_hook.wav,253,60,0.0004
 2026-12-28T01:03:57,gemini-3.8-flash,earworm_v5.mp4,13680,4241,0.0262
+2027-01-01T20:02:21,gemini-3.8-flash,metro_listen_yG3Hndbts9s,5131,970,0.0117
+2027-01-01T20:02:21,gemini-3.8-flash,metro_listen_AbWqi4baqn8,468,39,0.006
+2027-01-01T20:02:24,gemini-3.8-flash,metro_listen_UyBwQX2wxsY,202,54,0.0076
+2027-01-01T20:02:24,gemini-3.8-flash,metro_listen_rEJkurduqYs,962,260,0.0044
+2027-01-01T20:18:36,gemini-3.8-flash,metro_listen_begin,196,30,0.0026
+2027-01-01T20:18:37,gemini-3.8-flash,metro_listen_finish,243,103,0.0037

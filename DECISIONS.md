@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 107. Real sounds of the place may open and close a film; the painting on the walls is drawn flat, after Aik's picture
+
+- **Date / status:** 2027-01-01, active; the second half changes how #91 is made
+- **Decision:** (1) A recording that is not our voice can be a beat of the script: a clip with `"recorded": "<source>"` in the voice manifest. First in `batman_metro`: the Yerevan metro's announcer says «Բարեկամություն» first and «Զգուշացեք, դռները փակվում են» last. (2) `public/brand/painting.jpg` comes from `render/non_essential/ogre_painting.py`, which paints flat patches, no longer from the 3D portrait.
+- **Why:** Aik, on draft 2 of that film: "if you can use the audio from armenia metro station saying Barekamutun", and "make it better match the one i had provided, the drawing now isnt that perfect". Put next to the given picture, the 3D version had another face and another towel; the flat one was close on the first try.
+- **Alternatives rejected:** the announcement as a sound effect (no captions, no word times, and the first beat would need an empty second); the given picture itself, made larger (Aik in December: "its better if we recreate it, because this is just a shopping image").
+- **What would change this:** a platform taking a film down because of such a recording.
+
 ## 106. No QR code that can be scanned in any film
 
 - **Date / status:** 2027-01-01, active

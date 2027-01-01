@@ -4,13 +4,22 @@
   "model": "gemini-3.8-flash-tts",
   "style": "",
   "beats": {
-    "hook": {
-      "text": "Մետրոյի դռները բացվում են, ու վագոն է մտնում Բեթմենը։ Մարդիկ ավելի հաճախ տեղ կզիջե՞ն հղի կնոջ։ Միլանում դա ստուգել են։",
-      "file": "hook.wav",
-      "seconds": 8.45,
+    "station": {
       "voice": "Sadaltager",
       "model": "gemini-3.8-flash-tts",
-      "style": ""
+      "style": "",
+      "text": "Բարեկամություն։",
+      "file": "station.wav",
+      "seconds": 1.42,
+      "recorded": "the Yerevan metro's announcer, https://www.youtube.com/watch?v=yG3Hndbts9s"
+    },
+    "hook": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Մետրոյի դռները բացվում են, ու վագոն է մտնում Բեթմենը։ Մարդիկ ավելի հաճախ տեղ կզիջե՞ն հղի կնոջ։ Միլանում դա ստուգել են։",
+      "file": "hook.wav",
+      "seconds": 8.45
     },
     "setup": {
       "voice": "Sadaltager",
@@ -37,20 +46,20 @@
       "seconds": 11.89
     },
     "ask": {
-      "voice": "Sadaltager",
-      "model": "gemini-3.8-flash-tts",
-      "style": "",
-      "text": "Հետո տեղ զիջողներից շատերին հարցրին՝ ինչո՞ւ։ Հիմնականում ասում էին՝ կինը հղի է, կամ՝ այդպես է ճիշտ։ Բեթմենի պատճառով՝ ոչ ոք չասաց։",
+      "text": "Հետո տեղ զիջողներից շատերին հարցրին՝ ինչո՞ւ։ Հիմնականում ասում էին՝ կինը հղի է, կամ՝ այդպես է ճիշտ։ Ոչ ոք չասաց, որ Բեթմենի պատճառով էր։",
       "file": "ask.wav",
-      "seconds": 9.87
-    },
-    "unseen": {
-      "text": "Իսկ երբ Բեթմենի վագոնում հարցրին՝ նրան տեսա՞ք, 32 հոգուց 14-ն ասաց՝ ոչ։",
-      "file": "unseen.wav",
-      "seconds": 6.35,
+      "seconds": 9.33,
       "voice": "Sadaltager",
       "model": "gemini-3.8-flash-tts",
       "style": ""
+    },
+    "unseen": {
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": "",
+      "text": "Իսկ երբ Բեթմենի վագոնում հարցրին՝ նրան տեսա՞ք, 32 հոգուց 14-ն ասաց՝ ոչ։",
+      "file": "unseen.wav",
+      "seconds": 6.35
     },
     "base": {
       "voice": "Sadaltager",
@@ -85,12 +94,21 @@
       "seconds": 6.65
     },
     "closing": {
+      "text": "Երևանի մետրոյում Բեթմենին մի՛ սպասիր։ Ուղղակի շուրջբոլորդ ուշադիր եղիր։",
+      "file": "closing.wav",
+      "seconds": 4.46,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "doors": {
       "voice": "Sadaltager",
       "model": "gemini-3.8-flash-tts",
       "style": "",
-      "text": "Երևանի մետրոյում Բեթմենին մի՛ սպասիր։ Ուղղակի շուրջդ նայիր։",
-      "file": "closing.wav",
-      "seconds": 4.53
+      "text": "Զգուշացեք, դռները փակվում են։",
+      "file": "doors.wav",
+      "seconds": 2.02,
+      "recorded": "the Yerevan metro's announcer, https://www.youtube.com/watch?v=yG3Hndbts9s"
     }
   }
 }

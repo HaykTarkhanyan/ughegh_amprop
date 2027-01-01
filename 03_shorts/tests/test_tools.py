@@ -82,6 +82,19 @@ class TtsCache(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     tts_gemini.beats(args)
 
+    def test_a_recorded_clip_is_never_voiced_again(self):
+        """batman_metro: the metro's own announcer is a beat; another voice setting must not replace the recording."""
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            tone(d / "station.wav")
+            entry = {"text": "one", "file": "station.wav", "seconds": 0.5, "recorded": "the metro"}
+            want = {"voice": "v", "model": "m", "style": ""}
+            self.assertTrue(tts_gemini.is_current(entry, "one", want, d / "station.wav"))
+            with self.assertRaises(SystemExit):
+                tts_gemini.is_current(entry, "two", want, d / "station.wav")
+            with self.assertRaises(SystemExit):
+                tts_gemini.is_current(entry, "one", want, d / "gone.wav")
+
     def test_default_style_is_empty(self):
         self.assertEqual(tts_gemini.DEFAULT_STYLE, "")  # X7
 

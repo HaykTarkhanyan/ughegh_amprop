@@ -2,5 +2,6 @@
 
 | Script | What it does, when to run it again |
 |--------|------------------------------------|
-| `portrait_still.mjs` | Draws the ogre portrait (`src/three/parts/portrait.tsx`) as a still, about 60 s. Only when the portrait changes (2026-12-28) |
-| `paint.py` | Turns that still into an oil painting, `public/brand/painting.jpg`, about 4 s. Only when the portrait or the brush changes (2026-12-28) |
+| `ogre_painting.py` | Draws the painting for the films' walls, `public/brand/painting.jpg`, stroke by stroke, about 11 s. Only when the picture changes (2027-01-01) |
+| `portrait_still.mjs` | The first painting (until 2027-01-01): the 3D portrait (`src/three/parts/portrait.tsx`) as a still, about 60 s. Kept as an example of sculpting a head |
+| `paint.py` | Turned that still into an oil painting, about 4 s; its output is no longer used (2027-01-01) |

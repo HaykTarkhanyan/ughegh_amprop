@@ -209,6 +209,11 @@ def load_entries(man_path: Path) -> dict:
 
 def is_current(entry, text, want, wav: Path) -> bool:
     """True when the clip on disk can be reused: same text, voice, model and style, and the WAV is audible."""
+    if entry and entry.get("recorded"):  # somebody else's voice (the metro's announcer in batman_metro): never made again, never silently replaced
+        ok, why = audible(wav) if wav.exists() else (False, f"{wav.name} is missing")
+        if entry.get("text") != text or not ok:
+            raise SystemExit(f"{wav.name} is a recording ({entry['recorded']}), not our voice: {why or 'its text in the script has changed'}. Cut it again by hand")
+        return True
     if not (entry and entry.get("text") == text and all(entry.get(k) == v for k, v in want.items()) and wav.exists()):
         return False
     ok, why = audible(wav)
