@@ -5,6 +5,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
@@ -160,6 +161,27 @@ class PublishRulesTest(unittest.TestCase):
             self.assertIn(publish.youtube_id(url), ("rNuMDW--NIo", "GjzwYAUwfsg"))
         with self.assertRaises(SystemExit):
             publish.youtube_id("https://www.facebook.com/reel/1/")
+
+    def test_a_facebook_draft_is_never_public(self):
+        self.assertEqual(publish.fb_state(None, True), {"published": "false", "unpublished_content_type": "DRAFT"})
+        self.assertEqual(publish.fb_state(123, False), {"published": "false", "scheduled_publish_time": "123"})
+        self.assertEqual(publish.fb_state(None, False), {"published": "true"})
+        with self.assertRaises(SystemExit):
+            publish.fb_state(123, True)
+
+    def test_a_long_draft_goes_up_with_its_cover_and_is_not_recorded(self):
+        with tempfile.TemporaryDirectory() as d:
+            film, cover, sent = Path(d) / "f.mp4", Path(d) / "c.jpg", []
+            film.write_bytes(b"film"); cover.write_bytes(b"cover")
+            m = {"title": "t", "video_path": film, "thumbnail_path": cover, "ai_label": False}
+            with mock.patch.object(publish, "probe", return_value=(99.0, 1080, 1920)), mock.patch.object(publish, "secret", side_effect=lambda n: n), \
+                 mock.patch.object(publish, "text_for", return_value="x"), mock.patch.object(publish, "record") as rec, \
+                 mock.patch.object(publish, "graph", side_effect=lambda *a, **k: sent.append((a, k)) or {"id": "7"}):
+                self.assertEqual(publish.fb_post("x", m, None, draft=True), "7")
+        (method, url), k = sent[0]
+        self.assertEqual((len(sent), method, url.rsplit("/", 1)[1]), (1, "POST", "videos"))
+        self.assertEqual((k["data"]["published"], k["data"]["unpublished_content_type"], k["files"]["thumb"][1]), ("false", "DRAFT", b"cover"))
+        rec.assert_not_called()
 
     def test_facebook_route(self):
         self.assertEqual(publish.fb_route(64.9, 1080, 1920), "reels")

@@ -30,6 +30,7 @@ Maintained and reusable, but not needed to make an episode. Run everything from 
 | `stone_maps_colab.py` | Runs on Colab's T4, not here: depth (Depth Anything V2 Large) and outlines (SAM ViT-H) of `/content/garni_*.jpg` into `vis.zip`, ~5 min. The start of light on any other photograph (1 January 2027) |
 | `stone_land.py` | The land between Yerevan and Garni as a relief map with the lava's way down the Azat valley (`render/public/stone_symphony/map.jpg` and its maps), from open terrain tiles kept in `stone_symphony/maps/land/` (git-ignored, downloaded when missing); run again for another stretch of land (1 January 2027) |
 | `stone_notes.py` | The notes of the stones (`render/public/sfx/stone1.wav` to `stone8.wav`, `stones.wav`, `stone_end.wav`) and the saw (`saw.wav`) for stone_symphony, own synthesis, ~2 s (1 January 2027) |
+| `store_key.py` | Puts a key from the clipboard into `00_notes/.secrets/api_keys.env`, prints only its length; through PowerShell (1 January 2027, for Buffer and Instagram) |
 | `ten_notes.py` | Synthesizes `render/public/sfx/ten.wav` and `strum.wav`, ten soft notes slow and fast, for in_rainbows (31 December 2026); rerun to change the scale or the speed |
 | `move_parts.mjs` | Moves components with all their helpers from 3D scenes into the shared library `render/src/three/parts/`, word for word, from a JSON plan (2026-12-23, DECISIONS #80). Rerun when several parts of a finished scene should become shared; a single small part is quicker by hand |
 

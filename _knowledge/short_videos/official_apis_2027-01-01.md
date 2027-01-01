@@ -13,7 +13,7 @@ Aik: "please also work on making the stuff work with the official APIs. I don't 
 
 - Free plan: 3 channels, 10 planned posts per channel at a time, the API included (1,000 requests a month per channel). It posts to TikTok, Instagram and Facebook Pages through their official ways, at an hour we set, also with this PC off.
 - Videos go up straight from the disk, up to 1 GB.
-- **No cover of our own through the API**, only a moment of the video. Way around it, not tried: our cover as the film's very last picture, and that moment chosen. TikTok's AI label can't be set either (ours is off, DECISIONS #68).
+- **No cover of our own through the API**, only a moment of the video. Way around it, not tried: our cover as the film's very last picture, and that moment chosen. TikTok's AI label can be set (`isAiGenerated`); ours is off (DECISIONS #68).
 - It doesn't give watch time in a reliable way ("experimental").
 - Instagram has to be a professional account (ours is a Creator account).
 
@@ -36,3 +36,5 @@ Sources: Instagram: https://developers.facebook.com/documentation/instagram-plat
 | Meta's own API gives average watch time for Instagram and Facebook | We used it on the old Instagram account in December |
 
 **Where the two views differ:** I had proposed Buffer for all three. After this I would use it for TikTok only: covers and watch time on Instagram and Facebook speak for Meta's own API. Codex wants Instagram's permission for the new account settled first. That is hardly possible in practice, and the danger is the same when Aik posts by hand.
+
+**Tried the same night:** a 98.8 s film sent to Facebook's `/videos` as a draft became `/reel/...`, with our cover to the last pixel: the 90 seconds are no obstacle. What was decided: DECISIONS #111.

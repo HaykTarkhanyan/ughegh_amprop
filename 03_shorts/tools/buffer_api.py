@@ -1,0 +1,133 @@
+"""TikTok through Buffer, a service that TikTok has approved (DECISIONS #111). TikTok allows no uploader of our own, and a scripted browser is against its terms.
+
+    python tools/buffer_api.py who                 which accounts are connected (reads only)
+    python tools/buffer_api.py posts               what is planned and what went wrong (reads only)
+Posting itself: `python tools/publish.py post <short> --platforms tiktok --schedule 2027-01-05T19:00+04:00 [--draft] --yes`.
+
+Key: BUFFER_API_KEY in 00_notes/.secrets/api_keys.env, made by Aik at https://publish.buffer.com/settings/api with the scopes for posts, account and assets. It is never printed.
+Buffer takes no cover picture of ours, only a moment of the film. So our cover becomes the film's very last picture (TAIL frames), and that moment is chosen.
+Documentation read on 1 January 2027: https://developers.buffer.com/guides/hosting-media.md , .../posts-and-scheduling.md , .../reference.md . Runtime: a 77 MB film about 20 s.
+"""
+import argparse
+import base64
+import json
+import logging
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+import requests
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from runlog import setup  # noqa: E402
+
+log = logging.getLogger("buffer")
+API, UPLOADS, PART = "https://api.buffer.com", "https://uploads.buffer.com/uploads", 48 * 1024 * 1024
+TAIL, FPS = 3, 30
+
+
+def key() -> str:
+    import publish
+    return publish.secret("BUFFER_API_KEY")
+
+
+def ask(query: str, **variables) -> dict:
+    r = requests.post(API, json={"query": query, "variables": variables}, headers={"Authorization": f"Bearer {key()}"}, timeout=60)
+    if r.status_code != 200 or r.json().get("errors"):
+        raise SystemExit(f"Buffer {r.status_code}: {r.text[:500]}")
+    return r.json()["data"]
+
+
+def channels() -> list[dict]:
+    """Every connected account: organization, id, service, name."""
+    orgs = ask("query { account { organizations { id } } }")["account"]["organizations"]
+    q = "query C($o: OrganizationId!) { channels(input: {organizationId: $o}) { id name service type isDisconnected } }"
+    return [{**c, "organization": o["id"]} for o in orgs for c in ask(q, o=o["id"])["channels"]]
+
+
+def channel(service: str) -> dict:
+    c = [x for x in channels() if x["service"] == service]
+    if len(c) != 1:
+        raise SystemExit(f"Buffer has {len(c)} accounts of {service}, need exactly one")
+    if c[0].get("isDisconnected"):
+        raise SystemExit(f"Buffer has lost the connection to {service}: Aik connects it again on publish.buffer.com")
+    return c[0]
+
+
+def with_cover(film: Path, cover: Path, out: Path) -> Path:
+    """The film with our cover as its last TAIL pictures. The film itself is copied, not encoded again."""
+    run = lambda *c: subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", *map(str, c)], check=True)
+    with tempfile.TemporaryDirectory() as d:
+        a, b = Path(d) / "a.ts", Path(d) / "b.ts"
+        run("-i", film, "-c", "copy", "-bsf:v", "h264_mp4toannexb", a)
+        run("-loop", 1, "-framerate", FPS, "-i", cover, "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-frames:v", TAIL, "-t", TAIL / FPS, "-vf", "scale=1080:1920,format=yuv420p",
+            "-c:v", "libx264", "-crf", 14, "-color_range", "tv", "-colorspace", "bt709", "-color_trc", "bt709", "-color_primaries", "bt709", "-c:a", "aac", "-b:a", "256k", b)
+        run("-i", f"concat:{a}|{b}", "-c", "copy", "-bsf:a", "aac_adtstoasc", "-movflags", "+faststart", out)
+    return out
+
+
+def upload(film: Path, organization: str) -> str:
+    """Send a film in parts (tus); returns the id by which a post names it."""
+    size, h = film.stat().st_size, {"Authorization": f"Bearer {key()}", "Tus-Resumable": "1.0.0"}
+    meta = ",".join(f"{k} {base64.b64encode(v.encode()).decode()}" for k, v in (("filename", film.name), ("organizationId", organization)))
+    r = requests.post(UPLOADS, headers={**h, "Upload-Length": str(size), "Upload-Metadata": meta}, timeout=60)
+    if r.status_code != 201:
+        raise SystemExit(f"Buffer refuses the upload, {r.status_code}: {r.text[:300]}")
+    url, at = requests.compat.urljoin(UPLOADS, r.headers["Location"]), 0
+    with film.open("rb") as f:
+        while at < size:
+            part = f.read(PART)
+            r = requests.patch(url, data=part, headers={**h, "Content-Type": "application/offset+octet-stream", "Upload-Offset": str(at)}, timeout=600)
+            at += len(part)
+            if r.status_code != (200 if at == size else 204):
+                raise SystemExit(f"Buffer upload stopped at {at} of {size} bytes, {r.status_code}: {r.text[:300]}")
+            log.info("%.0f of %.0f MB at Buffer", at / 1e6, size / 1e6)
+    d = r.json()
+    if d["status"] != "ready":
+        raise SystemExit(f"Buffer cannot use the film: {d['status']}")
+    return d["id"]
+
+
+CREATE = """mutation P($i: CreatePostInput!) { createPost(input: $i) {
+  ... on PostActionSuccess { post { id status dueAt } }
+  ... on MutationError { message } } }"""
+
+
+def post_input(channel_id: str, text: str, asset: str, cover_ms: int, due: int | None, draft: bool, ai: bool) -> dict:
+    """What is sent to Buffer. Without an hour it has to be a draft: nothing goes out at once by mistake."""
+    if not due and not draft:
+        raise SystemExit("TikTok: give --schedule (or --draft); posting at once is not built in on purpose")
+    d = {"channelId": channel_id, "text": text, "schedulingType": "automatic", "mode": "customScheduled" if due else "addToQueue", "saveToDraft": draft,
+         "assets": [{"video": {"id": asset, "metadata": {"thumbnailOffset": cover_ms}}}]}
+    if due:
+        d["dueAt"] = datetime.fromtimestamp(due, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    if ai:
+        d["metadata"] = {"tiktok": {"isAiGenerated": True}}
+    return d
+
+
+def create(**k) -> dict:
+    d = ask(CREATE, i=post_input(**k))["createPost"]
+    if "post" not in d:
+        raise SystemExit(f"Buffer did not take the post: {d.get('message')}")
+    return d["post"]
+
+
+def posts() -> list[dict]:
+    q = """query L($o: OrganizationId!) { posts(first: 30, input: {organizationId: $o}) { edges { node { id status dueAt channelService externalLink error { message } text } } } }"""
+    return [e["node"] for o in {c["organization"] for c in channels()} for e in ask(q, o=o)["posts"]["edges"]]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("command", choices=["who", "posts"])
+    a = ap.parse_args()
+    setup("buffer")
+    for x in channels() if a.command == "who" else posts():
+        log.info(json.dumps(x, ensure_ascii=False)[:300])
+
+
+if __name__ == "__main__":
+    main()

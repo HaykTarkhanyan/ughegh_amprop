@@ -4,18 +4,37 @@ Set up on 2026-11-26 (DECISIONS #27). Name «Ուղեղ Ամպրոպ», handle `
 group `t.me/ugheghamprop`. All four platforms at launch, with the zero-knowledge video. Research and sources:
 `../_knowledge/short_videos/lit_review.md`, section 10.3.
 
-## What holds now (29 December 2026)
+## What holds now (1 January 2027)
 
 The rest of this file is a history in order of writing; where it differs from this table, the table wins.
 
 | Platform | Who | How | Decision |
 |---|---|---|---|
 | YouTube | Claude | `publish.py post <short> --schedule ... --yes`, then `publish.py check` | #36 |
-| TikTok | Claude | TikTok Studio in Playwright, AI label off | #68, #69 |
-| Facebook, Instagram | Aik, by hand | Claude prepares files and texts, opens the pages in Aik's own browser (Facebook always in Business Suite: https://business.facebook.com/latest/reels_composer/?asset_id=1558681767321520 , never `facebook.com/reels/create`, #101), then `publish.py record` for Facebook and Instagram (the Instagram link goes into `analytics/instagram_links.json`, which git ignores). Instagram's official API: a test with one Short from mid or late January | #86, #95 |
+| TikTok | Claude, after one test film | `publish.py post <short> --platforms tiktok --schedule ... --yes`: through Buffer, our cover as the film's last picture, AI label off. Waits for `BUFFER_API_KEY`; until then Aik plans by hand in TikTok Studio (`publish.py tiktok <short>` makes the folder). No scripted browser any more | #68, #111 |
+| Facebook | Claude, after Aik has looked at the draft of 1 January | `publish.py post <short> --platforms facebook --schedule ... --yes`; `--draft` shows it to the Page's people only. Until Aik's yes by hand: Claude prepares files and texts, opens the pages in Aik's own browser (Facebook always in Business Suite: https://business.facebook.com/latest/reels_composer/?asset_id=1558681767321520 , never `facebook.com/reels/create`, #101) | #101, #111 |
+| Instagram | Aik, by hand, until the key is there | then Meta's own API (`tools/instagram_api.py`); what runs at the planned hour and where the film lies for Instagram to fetch is open (Q7). Links go into `analytics/instagram_links.json`, which git ignores | #95, #111 |
 | LinkedIn | nobody for now | paused by Aik: no texts, no pages to open | #97 |
 
 Aik picks the day and the hour. No post without a cover (#85).
+
+## Two keys that only Aik can make (1 January 2027, DECISIONS #111)
+
+Aik does this in the browser of every day. When a key is copied, Aik says so, and Claude stores it at once: `python tools/non_essential/store_key.py <NAME>` **through PowerShell**, never Bash; it prints only the length.
+
+**Buffer, for TikTok (about 5 minutes):**
+1. https://buffer.com , sign up with the channel's Gmail, free plan, no card.
+2. Connect a channel: TikTok, signed in as @ugheghamprop. Nothing else for now.
+3. https://publish.buffer.com/settings/api , new API key, with the permissions for posts, account and assets (read and write).
+4. Copy the key and tell Claude ("Buffer key copied") -> `BUFFER_API_KEY`, then `python tools/buffer_api.py who`.
+
+**Meta app, for Instagram (about 15 minutes):**
+1. https://developers.facebook.com/apps with Aik's own Facebook profile: Create app, use case "Manage messaging & content on Instagram", no business portfolio (the old account hung on ours).
+2. In the app: Instagram > API setup with Instagram login. Permissions: `instagram_business_basic`, `instagram_business_content_publish`, `instagram_business_manage_insights`.
+3. There "Generate access tokens": add the account, sign in to Instagram as the new account, allow. If it asks for a tester: accept the invitation on Instagram under Settings > Website permissions > Apps and websites > Tester invites.
+4. Generate token, copy it (it is shown once, good for 60 days) and tell Claude ("Instagram token copied") -> `INSTAGRAM_TOKEN`, then `python tools/instagram_api.py who`.
+5. Before the first real post the app has to be switched to Live with the privacy page https://hayktarkhanyan.github.io/ughegh_amprop/privacy.html : posts of an app in development are seen only by its own people.
+The names in Meta's menus come from its documentation of today; if a menu looks different, a screenshot helps.
 
 ## How videos get posted
 

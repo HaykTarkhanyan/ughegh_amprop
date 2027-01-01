@@ -12,7 +12,9 @@ Usage (from 03_shorts/):
     python tools/publish.py cover <short>                       # set the YouTube cover (again) and check that the upright version is there
     python tools/publish.py auth youtube                        # one-time OAuth as the channel Gmail (opens a browser)
     python tools/publish.py check                               # YouTube: is the token alive, has every published Short its upright cover? Sends nothing to Meta
-    python tools/publish.py check meta                          # also asks Meta about the Facebook Page and the Instagram account: only when Aik says so
+    python tools/publish.py check facebook                      # also asks Meta whether the Page's key works
+    python tools/publish.py post <short> --platforms facebook --draft --yes       # a draft on the Page, seen by its own people only (DECISIONS #111)
+    python tools/publish.py post <short> --platforms tiktok --schedule ... [--draft] --yes   # through Buffer (tools/buffer_api.py, DECISIONS #111)
     python tools/publish.py tiktok <short>                      # hand-off folder for the upload in TikTok Studio
     python tools/publish.py texts <short>                       # paste-ready texts + checklist for hand uploads
     python tools/publish.py record <short> <platform> <url> [--privacy unlisted]   # log a hand upload
@@ -78,7 +80,7 @@ IG_HASHTAGS_MAX = 5       # Instagram is rolling out a 5-hashtag cap
 IG_CAPTION_MAX = 2200
 TIKTOK_CAPTION_MAX = 4000
 YT_TITLE_MAX = 100
-PLATFORMS = ("youtube", "facebook", "instagram")
+PLATFORMS = ("youtube", "facebook", "instagram", "tiktok")
 LONG_LINK = "Երկար տեսանյութը՝"      # Shorts point to their long video (DECISIONS #27)
 LONG_ON_PAGE = "Երկար տեսանյութը մեր էջում է։"   # Instagram / TikTok: caption links are not clickable (Q47)
 LONG_ON_YOUTUBE = "Երկար տեսանյութը մեր YouTube ալիքում է։"  # Hayk, Q49 (2026-12-08): where links are not clickable and the long video is only on YouTube
@@ -412,7 +414,25 @@ def ai_flag(m):
     return {"is_ai_generated": "true"} if m["ai_label"] else {}
 
 
-def fb_post(short, m, sched):
+def fb_state(sched, draft):
+    """What a Page video is right after the upload. A draft is seen only by people who run the Page (Business Suite > Content > Drafts)."""
+    if draft and sched:
+        raise SystemExit("--draft and --schedule exclude each other")
+    if draft:
+        return {"published": "false", "unpublished_content_type": "DRAFT"}
+    return {"published": "false", "scheduled_publish_time": str(sched)} if sched else {"published": "true"}
+
+
+def fb_look(vid):
+    """What the Page says about one of its videos: to see that a draft is a draft and has our cover."""
+    d = graph("GET", f"{GRAPH}/{vid}", params={"fields": "id,title,length,published,status,permalink_url,format,created_time,scheduled_publish_time", "access_token": secret("META_PAGE_TOKEN")})
+    th = graph("GET", f"{GRAPH}/{vid}/thumbnails", params={"access_token": secret("META_PAGE_TOKEN")}).get("data", [])
+    d["format"] = [(f.get("width"), f.get("height")) for f in d.get("format", [])]
+    d["covers"] = [(t.get("width"), t.get("height"), "chosen" if t.get("is_preferred") else "") for t in th]
+    return d
+
+
+def fb_post(short, m, sched, draft=False):
     page, token = secret("META_PAGE_ID"), secret("META_PAGE_TOKEN")
     dur, w, h = probe(m["video_path"])
     desc = text_for(m, "facebook")
@@ -427,25 +447,34 @@ def fb_post(short, m, sched):
             graph("POST", upload_url,
                   headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}, data=f)
         fin = {"upload_phase": "finish", "video_id": vid, "description": desc, "access_token": token, **ai_flag(m)}
-        fin.update({"video_state": "SCHEDULED", "scheduled_publish_time": str(sched)} if sched else {"video_state": "PUBLISHED"})
+        fb_state(sched, draft)  # refuses a draft with a time
+        fin.update({"video_state": "DRAFT"} if draft else {"video_state": "SCHEDULED", "scheduled_publish_time": str(sched)} if sched else {"video_state": "PUBLISHED"})
         graph("POST", f"{GRAPH}/{page}/video_reels", data=fin)
         route = "reels"
     else:
         # longer than 90 s or landscape: a regular Page video, simple upload (Graph documents up to 1 GB this way);
         # /videos documents no AI flag, so the label must be added by hand in Meta Business Suite if it exists there
-        log.warning("Facebook /videos has no documented AI-label parameter: add the label by hand if Meta offers it")
-        data = {"title": m["title"], "description": desc, "access_token": token}
-        data.update({"published": "false", "scheduled_publish_time": str(sched)} if sched else {"published": "true"})
+        if m["ai_label"]:
+            log.warning("Facebook /videos has no documented AI-label parameter: add the label by hand if Meta offers it")
+        data = {"title": m["title"], "description": desc, "access_token": token, **fb_state(sched, draft)}
+        cover = m.get("thumbnail_path")
         with open(m["video_path"], "rb") as f:
-            vid = graph("POST", f"{GRAPH_VIDEO}/{page}/videos", data=data, files={"source": f})["id"]
+            files = {"source": (m["video_path"].name, f, "video/mp4")}
+            if cover:
+                files["thumb"] = (cover.name, cover.read_bytes(), "image/jpeg")   # goes up with the film: needs no further permission
+            vid = graph("POST", f"{GRAPH_VIDEO}/{page}/videos", data=data, files=files)["id"]
         route = "videos"
+    if draft:
+        log.info(f"Facebook draft {vid} ({route}): nobody but the Page's own people can see it; nothing is written into published.json")
+        return vid
     record(short, "facebook", {"id": vid, "route": route, "url": f"https://www.facebook.com/{page}/videos/{vid}",
                                "scheduled": sched, "at": datetime.now().astimezone().isoformat()})
-    if m.get("thumbnail_path"):
+    if route == "reels" and m.get("thumbnail_path"):
         with m["thumbnail_path"].open("rb") as f:
             graph("POST", f"{GRAPH}/{vid}/thumbnails", data={"is_preferred": "true", "access_token": token},
                   files={"source": (m["thumbnail_path"].name, f, "image/jpeg")})
         log.info(f"Facebook cover set from {m['thumbnail_path'].name}")
+    return vid
 
 
 def ig_post(short, m):
@@ -471,6 +500,21 @@ def ig_post(short, m):
     mid = graph("POST", f"{GRAPH}/{ig}/media_publish", data={"creation_id": cid, "access_token": token})["id"]
     link = graph("GET", f"{GRAPH}/{mid}", params={"fields": "permalink", "access_token": token}).get("permalink")
     record(short, "instagram", {"id": mid, "url": link, "at": datetime.now().astimezone().isoformat()})
+
+
+def tiktok_post(short, m, sched, draft=False):
+    """Through Buffer, with our cover as the film's last picture (DECISIONS #111). The link is recorded after it is out: `buffer_api.py posts` shows it."""
+    import buffer_api
+    if not m.get("thumbnail_path"):
+        raise SystemExit("TikTok: no cover")
+    out = SHORTS / "render" / "out" / "handoff" / short / "tiktok_with_cover.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    ch = buffer_api.channel("tiktok")
+    buffer_api.with_cover(m["video_path"], m["thumbnail_path"], out)
+    ms = int((probe(out)[0] - 0.5 / buffer_api.FPS) * 1000) - 30
+    post = buffer_api.create(channel_id=ch["id"], text=text_for(m, "tiktok"), asset=buffer_api.upload(out, ch["organization"]), cover_ms=ms, due=sched, draft=draft, ai=m["ai_label"])
+    log.info(f"TikTok: {post['status']} at Buffer for @{ch['name']}, {post.get('dueAt')}, id {post['id']}. When it is out: buffer_api.py posts, then publish.py record {short} tiktok <link>")
+    return post
 
 
 # ---------- TikTok: a hand-off folder, uploaded by Hayk in TikTok Studio (Q34) ----------
@@ -601,7 +645,7 @@ def record_hand_upload(short, platform, url, privacy=None):
 
 
 # ---------- commands ----------
-def plan(short, platforms, privacy, sched):
+def plan(short, platforms, privacy, sched, draft=False):
     m = load_meta(short)
     dur, w, h = probe(m["video_path"])
     need_cover(m, w, h)
@@ -618,9 +662,11 @@ def plan(short, platforms, privacy, sched):
             log.info(f"thumbnail: {m['thumbnail_path'].name if m.get('thumbnail_path') else 'none (YouTube picks a frame)'}")
             log.info(f"description:\n{body['snippet']['description']}")
         elif p == "facebook":
-            log.info(f"route: {fb_route(dur, w, h)} ({'Reel with the AI flag' if fb_route(dur, w, h) == 'reels' else 'regular video, no AI flag'})"
-                     f", {'scheduled ' + str(sched) if sched else 'published at once'}")
+            log.info(f"route: {fb_route(dur, w, h)} ({'Reel' if fb_route(dur, w, h) == 'reels' else 'ordinary video: the Reels route ends at 90 s'})"
+                     f", {'a DRAFT, seen by the people of the Page only' if draft else 'scheduled ' + str(sched) if sched else 'published at once'}")
             log.info(f"description:\n{text_for(m, 'facebook')}")
+        elif p == "tiktok":
+            log.info(f"through Buffer, {'a DRAFT there' if draft else 'scheduled ' + str(sched)}; our cover as the last picture; text:\n{text_for(m, 'tiktok')}")
         elif p == "instagram":
             if sched:
                 raise SystemExit("Instagram's publishing API cannot schedule: post it without --schedule at the time")
@@ -630,8 +676,8 @@ def plan(short, platforms, privacy, sched):
     return m
 
 
-def check(meta=False):
-    """YouTube only. Meta (Facebook, Instagram) is asked only for `check meta`, and only when Aik says so: the first Instagram account was blocked (Aik, 2026-12-28)."""
+def check(what=None):
+    """YouTube; `check facebook` also the Page's key. The Instagram account of the old Meta app is disabled and is never asked (DECISIONS #86, #111)."""
     ok = True
     try:
         yt = yt_service()
@@ -645,19 +691,13 @@ def check(meta=False):
     except SystemExit as e:
         ok = False
         log.error(f"YouTube: {e}")
-    if not meta:
-        if not ok:
-            raise SystemExit(1)
-        return
-    try:
-        token = secret("META_PAGE_TOKEN")
-        page = graph("GET", f"{GRAPH}/{secret('META_PAGE_ID')}", params={"fields": "name", "access_token": token})
-        log.info(f"Meta Page token OK: Page '{page['name']}'")
-        ig = graph("GET", f"{GRAPH}/{secret('META_IG_USER_ID')}", params={"fields": "username", "access_token": token})
-        log.info(f"Instagram account OK: @{ig['username']}")
-    except SystemExit as e:
-        ok = False
-        log.error(f"Meta: {e}")
+    if what == "facebook":
+        try:
+            page = graph("GET", f"{GRAPH}/{secret('META_PAGE_ID')}", params={"fields": "name,fan_count,followers_count", "access_token": secret("META_PAGE_TOKEN")})
+            log.info(f"Facebook key OK: Page '{page['name']}', {page.get('followers_count')} followers")
+        except SystemExit as e:
+            ok = False
+            log.error(f"Facebook: {e}")
     if not ok:
         raise SystemExit(1)
 
@@ -671,6 +711,7 @@ def main():
     ap.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private")
     ap.add_argument("--schedule", help="publish time with a zone, e.g. 2026-12-10T19:00+04:00")
     ap.add_argument("--lang", choices=list(lang.LANGUAGES), default="hy", help="auth: which channel this login is for")
+    ap.add_argument("--draft", action="store_true", help="Facebook: a draft that only the Page's own people see")
     ap.add_argument("--yes", action="store_true", help="really post (without it, post only prints the plan)")
     a = ap.parse_args()
     setup("publish")
@@ -680,9 +721,9 @@ def main():
             raise SystemExit("auth: only 'youtube' (Meta tokens are made in the Graph API Explorer, see PUBLISHING.md)")
         yt_auth(a.lang)
     elif a.command == "check":
-        if a.target not in (None, "meta"):
-            raise SystemExit("check: nothing after it, or 'meta'")
-        check(a.target == "meta")
+        if a.target not in (None, "facebook"):
+            raise SystemExit("check: nothing after it, or 'facebook'")
+        check(a.target)
     elif a.command == "cover":
         y = published(a.target or "").get("youtube") if a.target else None
         if not y:
@@ -707,11 +748,15 @@ def main():
         platforms = [p.strip() for p in a.platforms.split(",") if p.strip()]
         bad = [p for p in platforms if p not in PLATFORMS]
         if bad:
-            raise SystemExit(f"unknown platform(s) {bad}; TikTok is uploaded by hand in TikTok Studio")
+            raise SystemExit(f"unknown platform(s) {bad}")
         if lang.channel_of(SHORTS / a.target) != "hy" and platforms != ["youtube"]:
             raise SystemExit("the English films go to YouTube only for now (DECISIONS #100); Meta and TikTok hold the Armenian channel's accounts")
         sched = schedule_ts(a.schedule)
-        m = plan(a.target, platforms, a.privacy, sched)
+        if a.draft and not set(platforms) <= {"facebook", "tiktok"}:
+            raise SystemExit("--draft is for facebook and tiktok")
+        if "tiktok" in platforms and not sched and not a.draft:
+            raise SystemExit("TikTok: give --schedule or --draft")
+        m = plan(a.target, platforms, a.privacy, sched, a.draft)
         if a.command == "post":
             if not a.yes:
                 log.info("dry run: add --yes to post")
@@ -722,8 +767,9 @@ def main():
                 for p in platforms:
                     log.info(f"posting to {p}")
                     {"youtube": lambda: yt_post(a.target, m, a.privacy, sched),
-                     "facebook": lambda: fb_post(a.target, m, sched),
-                     "instagram": lambda: ig_post(a.target, m)}[p]()
+                     "facebook": lambda: fb_post(a.target, m, sched, a.draft),
+                     "instagram": lambda: ig_post(a.target, m),
+                     "tiktok": lambda: tiktok_post(a.target, m, sched, a.draft)}[p]()
     log.info(f"done in {time.time() - t0:.1f} s")
 
 

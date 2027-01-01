@@ -2,6 +2,16 @@
 
 Newest at the top.
 
+## 111. Posting goes through official ways: Buffer for TikTok, Meta's own API for Facebook and Instagram
+
+- **Date / status:** 2027-01-01, active; supersedes #69 (TikTok through the scripted browser), #86 for Facebook, and the waiting time of #95 for Instagram. A scripted browser on Instagram, Facebook and TikTok stays forbidden.
+- **Decision:** (1) TikTok: no scripted browser any more; `publish.py post <short> --platforms tiktok --schedule ...` sends the film to Buffer (free plan, `tools/buffer_api.py`), our cover stands as the film's last three pictures and that moment is chosen as the cover. First one film as a test; if the cover looks bad, Aik plans TikTok by hand in TikTok Studio. (2) Facebook: our tool again, `--platforms facebook`, first as a draft (`--draft`). (3) Instagram: a new Meta app with "Instagram Login" and `tools/instagram_api.py`, as soon as it is built and the key is there. Nothing is published without Aik's yes.
+- **Why:** Aik: "I don't like our current setup, and if official API is allowed, then we should use it", then on three questions: "Try Buffer", "Yes, unpublished test first", "As soon as it is built". TikTok allows no uploader of one's own ("Not acceptable: A utility tool to help upload contents to the account(s) you or your team manages"); Meta allows one for one's own accounts without App Review. Meta's API takes our covers and gives watch time, Buffer does neither. Codex was asked without bias first; both views: `_knowledge/short_videos/official_apis_2027-01-01.md`.
+- **Measured the same night:** the Batman film (98.8 s) went up as a draft in 17 s. It is unpublished, its address is `/reel/...` although the documented Reels route ends at 90 s, and the chosen cover is ours to the last pixel.
+- **Alternatives rejected:** Buffer for all three (no covers of ours, no watch time); TikTok by hand from the start (Codex's choice; stays as the way back); Publer (own covers for Meta, but its API only in the Business plan); Metricool (20 posts a month on the free plan, we need about 26).
+- **Known risk, told to Aik:** a published copy of Instagram's terms says "We must not have previously disabled your account for violation of law or any of our policies": the new account can go for that alone, however we post.
+- **What would change this:** any warning from Meta or TikTok (stop at once, by hand again); a bad-looking TikTok cover; a draft that shows up in public.
+
 ## 110. Every paid call names its film; cloud machines have a ledger of their own
 
 - **Date / status:** 2027-01-01, active
@@ -126,7 +136,7 @@ Newest at the top.
 
 ## 95. Instagram: Aik posts by hand in January, then one Short tests Meta's official API; a scripted browser stays forbidden
 
-- **Date / status:** 2026-12-29, active; changes #86 for Instagram (the official API is allowed again, from mid or late January)
+- **Date / status:** 2026-12-29, the waiting time superseded by #111 (1 January 2027); changed #86 for Instagram (the official API is allowed again, from mid or late January)
 - **Decision:** Aik uploads to the new Instagram account by hand through January. After that Aik makes a new Meta app (the "Instagram API with Instagram Login") and gives it access in Aik's own browser, and one Short goes out through it. If a week or two pass quietly, the API posts them all. It only publishes our own videos: no likes, comments, follows, no reading of pages. At any warning from Meta we go back to posting by hand. No computer use on Meta's sites, and no imitation of human mouse movement.
 - **Why:** Aik, "if insta says api is okay who not do it?", then "okay then i post by hand in january". The API is the automation that Meta allows. Both locks of the old account followed visits of an automated browser, none followed a post through the API. The account is a few days old, and Metricool, which posts through the same API, says that restrictions can follow when a new account gets active right after connecting; the length of the wait is our judgment, not a rule of Meta.
 - **Alternatives rejected:** a Facebook account made only for the link and never used (Meta's rules name several accounts of one person and empty dormant profiles, and a profile in the channel's name was already disabled, #34); linking the Page (the disabled account hung on it); the old Meta app (same portfolio as the disabled account); computer use with a mouse that moves like a person (still automation, and hidden on purpose).
@@ -206,7 +216,7 @@ The same day: the render lock now lets a render start down to 10 GB of free disk
 
 ## 86. No automation on Instagram, ever; Meta's other pages pause until Aik decides
 
-- **Date / status:** 2026-12-24, active (for Instagram's official API see #95); supersedes the "allowed again, lightly" of 8 December (PUBLISHING.md) and, for Instagram, #70
+- **Date / status:** 2026-12-24, active for scripted browsers; posting through Meta's official API is allowed again by #111; supersedes the "allowed again, lightly" of 8 December (PUBLISHING.md) and, for Instagram, #70
 - **Decision:** Claude never opens instagram.com with an automated browser and does not post there. Business Suite and the Facebook Page are not automated either until Aik says how to go on.
 - **Why:** @ugheghamprop was permanently disabled on 24 December, about 100 minutes after an automated visit to one reel (`_learnings/2026-12-24-1740_instagram_disabled_after_automated_visit.md`). The cause is not proven,
   but it was the second time in 19 days that a lock followed automated visits.
@@ -369,7 +379,7 @@ The same day: the render lock now lets a render start down to 10 GB of free disk
 
 ## 69. Claude uploads to TikTok through the Playwright browser; Hayk keeps Instagram and Facebook's scheduled reels
 
-- **Date / status:** 2026-12-12, active for TikTok; the Facebook and Instagram part superseded by #70 the same day (supersedes Q34 of 2026-11-27 in #27, "TikTok goes up by hand")
+- **Date / status:** 2026-12-12, superseded by #111 (1 January 2027); the Facebook and Instagram part by #70 the same day (supersedes Q34 of 2026-11-27 in #27, "TikTok goes up by hand")
 - **Decision:** Claude uploads and schedules the Shorts in TikTok Studio in the logged-in Playwright browser: one video at a time, every field read back before Schedule is pressed, about 4 a week. Hayk gives the order and the times. Scheduled Facebook and Instagram posts stay with Hayk in Business Suite (one reel for both).
 - **Why:** Hayk: "yes do the tiktok uploads yourself from now on". His hand upload of the week of 14 Dec was 3 hours early (the Munich times from the hand-off table converted a second time), and TikTok does not let a scheduled post be edited, so all four had to be deleted and uploaded again. The first four went up by this route the same day.
 - **Known risk, told to Hayk:** TikTok's terms do not allow scripts to operate the site, the account is a week old, and Instagram locked ours on 6 Dec after an automated read (cause never proven). Worst case: a restricted or locked TikTok account.

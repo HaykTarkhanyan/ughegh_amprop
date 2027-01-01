@@ -9,22 +9,29 @@ done = [
   "Symphony of Stones, version 2: no drawn world, light on real photographs (parts/rocklight.tsx), stones that play notes, a map from measured heights. DECISIONS #108.",
   "Symphony of Stones, version 3 after Aik's words: the story of a monument people know. New script and scenes, the saws of the 2000s with the price of a stone (Hetq, 2007), facts, plan, cover and posting text. DECISIONS #109, a rule in 03_shorts/README.md.",
   "Noise in shaders drew dark squares on Colab's chip only: integer hash, learning 2027-01-01-2222.",
+  "Symphony of Stones, draft 3 on its page; dark rectangles of Colab's chip came from invisible arrows, not from the noise (learning 2027-01-01-2312).",
+  "What every film cost: $3.44 of money for 85 voiced films, $0.95 of it for replaced clips, $21.17 of trial credit. tools/ledger.py, render_ledger.csv, tools/non_essential/spend.py. DECISIONS #110. The voice price doubled on 1 January.",
+  "Ten blind spots of the channel (_knowledge/short_videos/blind_spots_2027-01-01.md).",
+  "Official ways of posting, after Codex's blind opinion and Aik's answers (DECISIONS #111): Facebook tool with drafts, tried with Batman (video 2433036814185227, unpublished, a reel, our cover); TikTok through Buffer (tools/buffer_api.py) and Instagram through Meta's API (tools/instagram_api.py) written and tested offline, both wait for a key.",
+  "Topics N24 (the storks Klepetan and Malena) and N25 (the jaw of Dmanisi) in plan_board.json, both wanted soon.",
+  "Everyday Science channel (04_everyday_science, its own agent): four looks, name, checked script of one_centimetre. Log 2027-01-01-2146.",
   "Book channel (05_book_lover, its own agent): names, 12 books, three looks with moving samples, the checked script of the first film (habit_21). Log 2027-01-01-2148.",
 ]
 pending = [
   "Symphony of Stones, draft 3: SY1 look, SY2 story, SY3 playing stones, SY4 last line, SY5 full size.",
   "Finals page: BP1 to BP3, RP1 to RP3 (day and hour, cover, texts).",
   "Book channel: BL1 to BL6 on 05_book_lover/review.html.",
-  "Everyday Science (04_everyday_science, its own agent) was still at work when this was written.",
+  "Everyday Science: ES1 to ES7 on its page.",
+  "Aik looks at the Facebook draft (Business Suite > Content > Drafts), makes the two keys (PUBLISHING.md), answers Q7: where Instagram's films lie and what runs at the hour.",
   "QR code, draft 1: QR1 to QR4. IG1, Karsh (KR1, KR3, KR6, KR7), the shortlist of 31 December.",
 ]
 next = [
-  "2 January, about 14:15: first count of the hangover film (YouTube and TikTok by Claude with TikTok's retention curves; Facebook and Instagram read by Aik).",
+  "2 January, about 14:15: first count of the hangover film (YouTube by Claude; TikTok, Facebook and Instagram read by Aik, no scripted browser any more, #111).",
   "3, 4 and 5 January: counts of amberd_road, earworm and snow_quiet.",
   "leap_years is dated 5 January: white shirt, full render, cover, Aik's look; start by 3 January.",
 ]
 files = ["03_shorts/render/src/three/StoneSymphony3D.tsx", "03_shorts/render/src/three/parts/rocklight.tsx", "03_shorts/stone_symphony/beats.hy.json", "03_shorts/stone_symphony/FACTS.md", "03_shorts/stone_symphony/PLAN.md", "03_shorts/tools/non_essential/stone_land.py", "DECISIONS.md"]
-commits = ["8534064", "4a9e2e3", "aa175ae", "3c73985", "70d6394", "874749f", "a83d7a5"]
+commits = ["8534064", "4a9e2e3", "aa175ae", "3c73985", "70d6394", "874749f", "a83d7a5", "7a14a67", "3bfbcc4", "0dc8f05", "3412946", "72293db", "ff1f41a", "bed290e", "96b12d5"]
 notes = [
   "The findings on what holds viewers made the film shorter, but the wrong kind of film: a question about shapes. For a place people know the name of the place is the hook; Aik had to say it.",
   "Reading the newspaper articles themselves, not their summary, gave the best line of the film: a stone for 250 to 300 drams.",
