@@ -365,6 +365,10 @@ bulls_cows: the chip still said "1 link left" with that text in the box.
   - TikTok, 12:09, by Claude in Playwright, "Content under review" for a few minutes, then public: https://www.tiktok.com/@ugheghamprop/video/7725377268536593686 .
     Hashtags typed while the file still uploads get no suggestion list and stay plain text: type them after "Uploaded".
   - Facebook, by Aik as a Reel from the Page: https://www.facebook.com/reel/2436249520448071/ ; Instagram, by Aik. The first Facebook try from `reels/create` landed on the personal profile and was deleted; since then always Business Suite (#101).
+- **hangover «Խումհար (պախմել)՝ ի՞նչն է օգնում» (2027-01-01):** posted at once (Aik: "post"), no AI label. Version 6, after Aik's five changes of the same day; the first cover drawn for itself in the 3D studio (#103).
+  - YouTube, 14:13 Yerevan time, `publish.py post --privacy public`, cover set 50 s later: https://www.youtube.com/watch?v=plJc4vwE0nM
+  - TikTok, 14:20, by Claude in Playwright; all four hashtags picked from the list after the upload, "No issues found": https://www.tiktok.com/@ugheghamprop/video/7725781698528562454
+  - Facebook and Instagram: Aik, by hand (opened at 14:15).
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 

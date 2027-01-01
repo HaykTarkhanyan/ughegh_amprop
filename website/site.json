@@ -2,7 +2,7 @@
  "_note": "What the website shows and where. Videos: folders of 03_shorts with a publish.json (title, text, sources and cover come from there). todo: planned videos, folder -> short title. A video that gets a publish.json moves from todo to videos. Built by build.py, see README.md.",
  "groups": [
   {"id": "body", "name": "Մարմին և զգայարաններ", "colour": "#B3E1D2", "art": "tri",
-   "videos": ["motion_sickness", "spicy_food", "yawning", "own_voice", "blind_spot", "sound_direction"],
+   "videos": ["hangover", "motion_sickness", "spicy_food", "yawning", "own_voice", "blind_spot", "sound_direction"],
    "todo": {
     "brain_freeze": "Պաղպաղակը բերանումդ է, ցավում է ճակատդ",
     "mint_cold": "Անանուխը սառը չէ",
@@ -12,7 +12,6 @@
     "hand_dryer": "Օդը տաք է, ձեռքերդ՝ սառը",
     "tickle_self": "Ինքդ քեզ խուտուտ տալը գրեթե չի ստացվում",
     "dessert_room": "Կուշտ ես, բայց գաթայի տեղ կա",
-    "hangover": "Խումհար. ի՞նչն է օգնում",
     "train_eyes": "Աչքերդ ցատկում են, բայց դու չգիտես",
     "stopped_escalator": "Շարժասանդուղքը կանգնած է, իսկ դու օրորվում ես",
     "glasses_lenses": "Ակնոցներ և կոնտակտային լինզաներ",
@@ -114,7 +113,7 @@
     "celsius_flip": "0՝ եռում է, 100՝ սառչում"}}
  ],
  "same_page": {"zero_knowledge": "zero_knowledge_short", "crypto_long": "crypto_paint"},
- "home_todo": ["leap_years", "hangover", "shazam", "mama_words", "mem_doorway"],
+ "home_todo": ["leap_years", "stopped_escalator", "shazam", "mama_words", "mem_doorway"],
  "webinars": [
   {"n": 1, "title": "Մարմնի կառավարում", "youtube": "vkrjiV7SZ08", "pdf": "01_idiot_brain/slides/pdf/idiot_brain_webinar1_ch1.pdf", "thumb": "01_idiot_brain/final_youtube_thumbnails/idiot_brain_webinar1_youtube_thumbnail.png"},
   {"n": 2, "title": "Հիշողություն", "youtube": "snuVWhMQwX8", "pdf": "01_idiot_brain/slides/pdf/idiot_brain_webinar2_ch2.pdf", "thumb": "01_idiot_brain/final_youtube_thumbnails/idiot_brain_webinar2_youtube_thumbnail.png"}

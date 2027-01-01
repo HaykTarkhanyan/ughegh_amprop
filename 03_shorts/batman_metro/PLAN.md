@@ -6,6 +6,8 @@ Aik, 1 January 2027: "there was a small stidy where people would give up thier m
 
 **The look:** the 3D studio; one metro carriage (`Carriage` in `BatmanMetro3D.tsx`), seen along its length or from the seats across at the far door. Batman's face is open, as in the study.
 
+**Open questions (draft v1, 1 January 2027):** BM1 is the story right; BM2 anything too careful or too long; BM3 go for the full size.
+
 <!-- script:start -->
 
 11 beats, 1,211 characters (1,245 with numbers spelled out): ~85 s of speech, ~1:28 with pauses and the end tail, 0.7 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
