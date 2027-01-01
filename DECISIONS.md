@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 108. A film about a real place is made of light on photographs of that place
+
+- **Date / status:** 2027-01-01, active; first in `stone_symphony`, waits for Aik's word (SY1)
+- **Decision:** Version 2 of the Symphony of Stones has no drawn world. Seven photographs from Wikimedia Commons are darkened, and everything that is explained happens as light on them: single columns shine, lava fills the real valley, cracks are drawn as white lines (`render/src/three/parts/rocklight.tsx`). Only what nobody could photograph is computed (the skin of the lava). Every film may open with a `lead`, a short moment before the first word.
+- **Why:** Aik asked to work on this film with the findings on what holds viewers. Next to the real photographs the drawn blocks of version 1 looked like a textbook, and Aik likes a look of its own for a film (the yearly theme, In Rainbows) and real pictures ("btw u can just use actual images").
+- **Alternatives rejected:** the 3D studio with photographs in between (version 1); moving pictures made by an AI model (#19).
+- **What would change this:** Aik not liking it; no good free photographs of a place.
+
 ## 107. Real sounds of the place may open and close a film; the painting on the walls is drawn flat, after Aik's picture
 
 - **Date / status:** 2027-01-01, active; the second half changes how #91 is made

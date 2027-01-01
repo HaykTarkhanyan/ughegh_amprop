@@ -89,6 +89,8 @@ def check_script_file(path: Path) -> tuple[list, list[str]]:
             p = b["pause_after"]
             if not isinstance(p, (int, float)) or isinstance(p, bool) or not math.isfinite(p) or p < 0:
                 errs.append(f"{where} ({key}): pause_after {p!r} must be a finite number >= 0")
+        if "lead" in b and (i > 1 or isinstance(b["lead"], bool) or not isinstance(b["lead"], (int, float)) or not 0 <= b["lead"] <= 3):
+            errs.append(f"{where} ({key}): lead {b['lead']!r} must be 0 to 3 seconds, on the first beat only")
         if "ring_after" in b and (isinstance(b["ring_after"], bool) or not isinstance(b["ring_after"], (int, float)) or not 0 < b["ring_after"] < 60):
             errs.append(f"{where} ({key}): ring_after {b['ring_after']!r} must be a number of seconds above 0")
         for f in ("screen", "screen_small", "visual"):

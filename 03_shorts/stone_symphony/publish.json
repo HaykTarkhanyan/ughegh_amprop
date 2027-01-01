@@ -1,0 +1,48 @@
+{
+ "approved": "NOT YET (1 January 2027): script, film and text by Claude wait for Aik",
+ "video": "render/out/final/StoneSymphony_final.mp4",
+ "title": "Ո՞վ է տաշել Գառնիի «Քարերի սիմֆոնիան»",
+ "caption": "Ոչ ոք։ Լավան սառել է, քար է դարձել ու ճաքել։ Բայց ինչո՞ւ են սյուները գրեթե վեցանկյուն, ու ինչպե՞ս ենք քարի ներսը տեսնում։ Հաջորդ անգամ Գառնիում գտիր 7 կողմանի մեկը։",
+ "hashtags": [
+  "#Shorts",
+  "#ուղեղամպրոպ",
+  "#գառնի",
+  "#քարերիսիմֆոնիա",
+  "#հայաստան"
+ ],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "notes": [
+  "Լուսանկարները Wikimedia Commons-ից են. ogannes (CC BY-SA 2.0), Marcin Konsek, Vladimir Pankratov, RG72, Diego Delso, Friedrich Haag (CC BY-SA 4.0)։ Դրանք մթնեցրել ենք ու վրան լույս, լավա և գծեր ավելացրել։",
+  "20 սյուներն ինքներս ենք հաշվել մեկ լուսանկարի վրա. 13-ը 6 կողմ ունի, 4-ը՝ 5, 3-ը՝ 7։",
+  "Հայաստանում մարդկանց ամենահին թվագրված հետքերից են Նոր Գեղիի քարե գործիքները՝ 335-325 հազար տարեկան։"
+ ],
+ "links": [
+  [
+   "Գառնիի լավայի տարիքն ու հաստությունը (Navasardyan et al., 2025)",
+   "https://doi.org/10.1007/s12371-025-01170-w"
+  ],
+  [
+   "Ինչպես են ճաքերը խորանում (Goehring, Morris, 2008)",
+   "https://doi.org/10.1029/2007JB005018"
+  ],
+  [
+   "Բազալտի սյուներն ու ճաքած ցեխը (Goehring, 2013)",
+   "https://arxiv.org/abs/1211.6762"
+  ],
+  [
+   "Բազալտե սյուներ (US National Park Service)",
+   "https://www.nps.gov/subjects/volcanoes/columnar-jointing.htm"
+  ],
+  [
+   "Գառնիի կիրճը ՅՈՒՆԵՍԿՕ-ի նախնական ցանկում",
+   "https://whc.unesco.org/en/tentativelists/6808/"
+  ],
+  [
+   "Նոր Գեղիի գործիքները (Adler et al., Science, 2014)",
+   "https://doi.org/10.1126/science.1256484"
+  ]
+ ],
+ "thumbnail": "covers/stone_symphony.jpg"
+}

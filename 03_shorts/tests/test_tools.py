@@ -95,6 +95,14 @@ class TtsCache(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 tts_gemini.is_current(entry, "one", want, d / "gone.wav")
 
+    def test_only_the_first_beat_may_have_a_lead(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "beats.hy.json"
+            f.write_text(json.dumps([{"key": "a", "text": "one", "lead": 0.8}, {"key": "b", "text": "two"}]), encoding="utf-8")
+            self.assertEqual(validate_episode.check_script_file(f)[1], [])
+            f.write_text(json.dumps([{"key": "a", "text": "one"}, {"key": "b", "text": "two", "lead": 0.8}]), encoding="utf-8")
+            self.assertEqual(len(validate_episode.check_script_file(f)[1]), 1)
+
     def test_a_clip_may_ring_on_under_the_next_one(self):
         joined = array("h", [100, 100, 32000, 100])
         build_timeline.ring_on(joined, array("h", [5, 1000]), 1)

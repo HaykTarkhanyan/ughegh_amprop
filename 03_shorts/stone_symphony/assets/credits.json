@@ -9,18 +9,93 @@
     "description": "Քարերի Սիմֆոնիա (Symphony of Stones), Garni gorge, Armenia; Wiki Loves Earth",
     "date": "2017-06-13",
     "changes": "reduced from 4000x6000 (saved from the browser); in the video cropped, a ruler drawn over it",
-    "files": ["garni_wall.jpg"]
+    "files": [
+      "garni_wall.jpg"
+    ]
+  },
+  {
+    "title": "File:2014 Prowincja Kotajk, Garni, Wąwóz Garni (07).jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:2014_Prowincja_Kotajk,_Garni,_W%C4%85w%C3%B3z_Garni_(07).jpg",
+    "author": "Marcin Konsek",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "This is a photo of a natural site in Armenia identified by the ID",
+    "date": "2014-06-07 11:56",
+    "changes": "darkened and relit; lava and river drawn over it",
+    "files": [
+      "garni_terrace.jpg"
+    ]
+  },
+  {
+    "title": "File:Garni Gorge basalt column.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Garni_Gorge_basalt_column.jpg",
+    "author": "Vladimir Pankratov",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "This is a photo of a natural site in Armenia identified by the ID",
+    "date": "2022-07-09 23:32:10",
+    "changes": "darkened and relit; lines of light drawn over it",
+    "files": [
+      "garni_bands.jpg"
+    ]
+  },
+  {
+    "title": "File:Simfonio de la Ŝtonoj (Garni, Armenio) 05.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Simfonio_de_la_%C5%9Ctonoj_(Garni,_Armenio)_05.jpg",
+    "author": "RG72",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Simfonio de la Ŝtonoj. Garni, Armenio.",
+    "date": "2021-12-05 15:50:13",
+    "changes": "darkened and relit; glow drawn over it",
+    "files": [
+      "garni_road.jpg"
+    ]
   },
   {
     "title": "File:Basalt columns - Garni Gorge - Armenia.jpg",
     "page_url": "https://commons.wikimedia.org/wiki/File:Basalt_columns_-_Garni_Gorge_-_Armenia.jpg",
     "author": "ogannes from Tver, Russia",
-    "credit": "Каменная симфония, https://www.flickr.com/photos/7220207@N08/18591430944",
+    "credit": "Каменная симфония",
     "license": "CC BY-SA 2.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "description": "Basalt columns seen from below, Symphony of Stones, Garni gorge, Armenia",
-    "date": "2015-05-11",
-    "changes": "reduced and cropped to the middle (saved from the browser); in the video cropped further, outlines and colours drawn over it",
-    "files": ["garni_columns.jpg"]
+    "description": "Каменная симфония",
+    "date": "2015-05-11 14:31",
+    "changes": "cropped, darkened and relit; outlines and colours drawn over it",
+    "files": [
+      "garni_columns.jpg",
+      "garni_ends.jpg"
+    ]
+  },
+  {
+    "title": "File:Sinfonía de las Piedras, valle de Garni, Armenia, 2016-10-02, DD 17.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Sinfon%C3%ADa_de_las_Piedras,_valle_de_Garni,_Armenia,_2016-10-02,_DD_17.jpg",
+    "author": "Diego Delso",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Symphony of the Stones, Garni Valley, Armenia",
+    "date": "2016-10-02 12:15:35",
+    "changes": "darkened and relit; glow drawn over it",
+    "files": [
+      "garni_up.jpg"
+    ]
+  },
+  {
+    "title": "File:Klimawandel 003 2016 06 06.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Klimawandel_003_2016_06_06.jpg",
+    "author": "Friedrich Haag",
+    "credit": "Self-photographed",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "Mudcracks due to drought caused by climate change global problem: Climate change Title Climate change Instance of global problem and human impact on the environment Part of environmental issue and meteorological phenomenon Significant event lawsuit (2023) Condition: Drought Title Drought Instance of condition and natural disaster Wikimedia disambiguation page: Cracked earth Title Cracked earth Ins",
+    "date": "Taken on 6 June 2016, 13:40:02",
+    "changes": "turned and cropped, darkened",
+    "files": [
+      "mud.jpg"
+    ]
   }
 ]

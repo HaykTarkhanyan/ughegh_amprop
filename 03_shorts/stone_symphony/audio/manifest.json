@@ -1,0 +1,80 @@
+{
+  "narrator": "gemini-tts",
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "style": "",
+  "beats": {
+    "hook": {
+      "text": "Գառնիի «Քարերի սիմֆոնիան» ասես քանոնով են տաշել։ Բայց ոչ ոք չի տաշել. լավան սառել, քար է դարձել ու ճաքել։ Իսկ ճաքն ինչպե՞ս է վեցանկյուն գծում։",
+      "file": "hook.wav",
+      "seconds": 11.06,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "shrink": {
+      "text": "Մի օր լավան լցրել է այստեղի ձորն ու պնդացել։ Բայց սառչող քարը փոքրանում է, իսկ մակերեսը կպած է ներսի դեռ տաք քարին։ Ազատ փոքրանալ չի կարող, դրա համար էլ ճաքում է՝ ինչպես չորացող ցեխը։",
+      "file": "shrink.wav",
+      "seconds": 13.89,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "six": {
+      "text": "Իսկ ինչո՞ւ վեցանկյուն։ Մակերեսին ճաքերն անկանոն են։ Բայց խորանալիս կամաց-կամաց շտկվում են, ու երեք ճաք հանդիպում են գրեթե հավասար անկյուններով։ Միացրու այդպիսի անկյունները, ու վեցանկյուն է ստացվում։",
+      "file": "six.wav",
+      "seconds": 14.02,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "count": {
+      "text": "Բայց քարը քանոն չունի։ Հաշվի՛ր այս մեկի կողմերը։",
+      "file": "count.wav",
+      "seconds": 4.47,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "answer": {
+      "text": "7 կողմ ունի։ Այս լուսանկարում 20 սյուն հաշվեցինք. 6 կողմ ունի միայն 13-ը։",
+      "file": "answer.wav",
+      "seconds": 5.58,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "steps": {
+      "text": "Իսկ ինչպե՞ս է ճաքն այսքան խորը հասել։ Քայլերով. քարը մի քիչ սառել է, ճաքը մի քիչ առաջ է գնացել ու կանգնել։ Սյուների վրայի այսպիսի մանր գծերն այդ քայլերի հետքերն են։",
+      "file": "steps.wav",
+      "seconds": 12.15,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "river": {
+      "text": "Բայց այս ամենը քարի ներսում էր։ Ազատ գետն է բացել. 128 հազար տարում մոտ 60 մետր է փորել՝ տարեկան մոտ կես միլիմետր։ Ձորում կանգնած՝ լավայի ներսն ես տեսնում։",
+      "file": "river.wav",
+      "seconds": 12.48,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "people": {
+      "text": "Ու պատկերացրո՛ւ. Հայաստանում մարդիկ ավելի վաղ են ապրել, քան այս քարերն են առաջացել։",
+      "file": "people.wav",
+      "seconds": 4.8,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    },
+    "closing": {
+      "text": "Հաջորդ անգամ Գառնիում վեր նայիր, գտիր 7 կողմանի մեկն ու ցույց տուր կողքինիդ։",
+      "file": "closing.wav",
+      "seconds": 5.99,
+      "voice": "Sadaltager",
+      "model": "gemini-3.8-flash-tts",
+      "style": ""
+    }
+  }
+}

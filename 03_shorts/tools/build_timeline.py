@@ -419,6 +419,7 @@ def main():
 
     joined, sr_all, t, snapped, short_pages, gains = array("h"), None, 0.0, 0, [], {}
     rings = []  # (sample, the rest of a clip): see ring_after
+    lead = beats[0].get("lead", 0)  # seconds before the first word, for a sound or a movement that opens the film (stone_symphony: the stones play)
     timeline = {"fps": FPS, "width": P["width"], "height": P["height"], "layout": layout,
                 "narrator": manifest.get("narrator", "gemini-tts"), "voice": manifest.get("voice"),
                 "model": manifest.get("model"), "audio": "narration.wav", "beats": []}
@@ -427,6 +428,8 @@ def main():
         sr, samples = read_wav(args.short / "audio" / m["file"])
         if sr_all is None:
             sr_all = sr
+            joined.extend(array("h", [0]) * int(lead * sr))
+            t = int(lead * sr) / sr
         elif sr != sr_all:
             raise SystemExit(f"{m['file']}: sample rate {sr} differs from {sr_all}")
         clip, s0, s1 = trim(samples, sr, b["key"])

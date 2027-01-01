@@ -53,3 +53,5 @@ node_modules/
 03_shorts/render/cloud/.nbox
 03_shorts/render/src/one_*.tsx
 03_shorts/render/tsconfig.one_*.json
+# depth maps and outlines of the photographs, 12 MB, made on Colab by 03_shorts/tools/non_essential/stone_maps_colab.py
+03_shorts/stone_symphony/maps/
