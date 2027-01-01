@@ -235,7 +235,8 @@ def main():
     page("index.html", "Ուղեղ Ամպրոպ", f'<h1 class="sr">Ուղեղ Ամպրոպ</h1><p class="what">{ABOUT}։</p><div class="new">{player(hero, "<b class=tag>Նոր</b>")}<a class="all" href="@/v/{hero["slug"]}/">Տեքստն ու աղբյուրները</a></div>{body}<section><h2 class="plain">Վեբինարներ</h2><div class="g wide">{webs}</div></section>'
          f'<section>{todo([titles[s] for s in SITE["home_todo"]], "<a href=@/videos/#plans>Բոլոր պլանները</a>")}</section>')
     page("videos/index.html", "Տեսանյութեր", '<h1 class="big">Տեսանյութեր</h1><nav class="jump" aria-label="Խմբեր">' + "".join(f'<a href="#{g["id"]}">{g["name"]}</a>' for g in groups) + "</nav>"
-         + "".join(f'<section id="{g["id"]}">{head(g)}<div class="g">{"".join(card(v) for v in order(g["v"]))}</div>{plans(g, g is groups[0])}</section>' for g in groups), here="videos/")
+         + "".join(f'<section id="{g["id"]}">{head(g)}<div class="g">{"".join(card(v) for v in order(g["v"]))}</div>{plans(g, g is groups[0])}</section>' for g in groups), here="videos/",
+         desc="Ուղեղ Ամպրոպի բոլոր տեսանյութերը՝ ըստ խմբերի. " + ", ".join(g["name"] for g in groups) + "։")
     (OUT / "webinars").mkdir(exist_ok=True)
     w_html = ""
     for w in SITE["webinars"]:
@@ -243,12 +244,14 @@ def main():
         shutil.copyfile(ROOT / w["pdf"], OUT / f"webinars/{w['n']}.pdf")
         w_html += (f'<section id="webinar-{w["n"]}"><h2 class="plain">{w["n"]}. {w["title"]}</h2><a class="player land" href="https://youtu.be/{w["youtube"]}" data-yt="{w["youtube"]}" aria-label="Դիտել՝ {w["title"]}"><img src="@/img/webinar-{w["n"]}.webp" width="960" height="540" alt="{w["title"]}"><span class="play"></span></a>'
                    f'<p class="btns"><a class="btn" href="@/webinars/{w["n"]}.pdf" aria-label="Սլայդները՝ {w["title"]} (PDF)">Սլայդները (PDF, {f"{(ROOT / w['pdf']).stat().st_size / 1e6:.1f}".replace(".", ",")} ՄԲ)</a></p></section>')
-    page("webinars/index.html", "Վեբինարներ", '<div class="narrow"><h1 class="big">Վեբինարներ</h1><p>Երկար զրույցներ Դին Բըրնեթի «Ապուշ ուղեղը» գրքի մասին։</p>' + w_html + "</div>", here="webinars/")
+    page("webinars/index.html", "Վեբինարներ", '<div class="narrow"><h1 class="big">Վեբինարներ</h1><p>Երկար զրույցներ Դին Բըրնեթի «Ապուշ ուղեղը» գրքի մասին։</p>' + w_html + "</div>", here="webinars/",
+         desc="Երկար զրույցներ Դին Բըրնեթի «Ապուշ ուղեղը» գրքի մասին՝ տեսագրությունները և սլայդները։")
     page("about/index.html", "Մեր մասին", '<div class="narrow"><h1 class="big">Մեր մասին</h1><img class="mascot" src="@/img/brain.png" alt="" width="150">'
          f"<p>{ABOUT}։</p>" "<p>Մտքիս որ ինչ-որ թեմա փչում ա Claude Code-ի հետ վիդեո ենք սարքում։ Հուսամ օգտակար ա :^)</p><p><b>Aik Tarkhanyan</b></p>"
          "<p>Տեսանյութերի ձայնը հիմնականում գեներացված է արհեստական բանականությամբ։ Ամեն տեսանյութի էջում կան աղբյուրները, ճշգրտումներն ու ամբողջական տեքստը։</p>"
          f'<p class="btns"><a class="btn" href="{SITE["form"]}">Առաջարկել թեմա կամ նշել սխալ</a></p>'
-         '<h2 class="plain" lang="en">In English</h2><p lang="en">Ughegh Amprop ("Brainstorm") makes short animated videos in Armenian about science, maths and everyday questions, together with Claude Code. The narrator\'s voice is mostly AI-generated. Sources and corrections are on every video\'s page.</p></div>', here="about/")
+         '<h2 class="plain" lang="en">In English</h2><p lang="en">Ughegh Amprop ("Brainstorm") makes short animated videos in Armenian about science, maths and everyday questions, together with Claude Code. The narrator\'s voice is mostly AI-generated. Sources and corrections are on every video\'s page.</p></div>', here="about/",
+         desc="Ուղեղ Ամպրոպի մասին։ Ամեն տեսանյութի էջում կան աղբյուրները, ճշգրտումներն ու ամբողջական տեքստը։")
     page("404.html", "Էջը չգտնվեց", '<div class="narrow"><h1 class="big">Էջը չգտնվեց</h1><p class="btns"><a class="btn" href="@/">Գլխավոր էջ</a></p></div>')
     for g in groups:
         for v in g["v"]:
