@@ -368,7 +368,7 @@ bulls_cows: the chip still said "1 link left" with that text in the box.
 - **hangover «Խումհար (պախմել)՝ ի՞նչն է օգնում» (2027-01-01):** posted at once (Aik: "post"), no AI label. Version 6, after Aik's five changes of the same day; the first cover drawn for itself in the 3D studio (#103).
   - YouTube, 14:13 Yerevan time, `publish.py post --privacy public`, cover set 50 s later: https://www.youtube.com/watch?v=plJc4vwE0nM
   - TikTok, 14:20, by Claude in Playwright; all four hashtags picked from the list after the upload, "No issues found": https://www.tiktok.com/@ugheghamprop/video/7725781698528562454
-  - Facebook and Instagram: Aik, by hand (opened at 14:15).
+  - Facebook, by Aik as a Reel from Business Suite: https://www.facebook.com/reel/1741593480965953/ ; Instagram, by Aik.
 
 ## Hayk's steps (about an hour; phone checks and captchas need a person)
 
