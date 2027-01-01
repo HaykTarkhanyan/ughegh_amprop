@@ -1,0 +1,30 @@
+title = "The hangover film changed as Aik asked and posted on all four platforms"
+date = "2027-01-01"
+time = "12:54"
+session_id = "7b78b2e9-fff8-45c7-89dc-9d6c01770a49"
+areas = ["03_shorts/hangover", "03_shorts/covers", "03_shorts/render", "03_shorts/tools", "03_shorts/batman_metro", "website"]
+done = [
+  "Hangover, version 6, Aik's five changes: no ambulance part (103), the white shirt with the logo, simply some water in between instead of one after each drink, \"the drugs\" without the powders, no khash ending. Also out: \"better without gas\" and \"or don't drink at all\"; Aik's own last line is back. 1:52 instead of 2:08.",
+  "A cover drawn for itself (render/src/three/HangoverCover.tsx), with (պախմել) in brackets.",
+  "Full-size render on Colab: 3,358 frames, 31 min in all; peak limited to -1.3 dB, -14.1 LUFS.",
+  "Posted after Aik's \"post\": YouTube 14:13, TikTok 14:20 (Claude), Facebook and Instagram (Aik). Website updated.",
+  "DECISIONS #103: no safety lectures in the films, the white shirt is the standard (check_cues.py <short> reminds), covers are compositions of their own.",
+  "publish.py record takes Instagram links too: analytics/instagram_links.json, git-ignored; four links of the new account entered.",
+  "Batman in the metro: draft v1 (1:34) finished on Colab after the night's render had been cut off with the session; review page opened, no feedback yet.",
+]
+pending = [
+  "IG1: keep the Instagram links private (as now) or put them into the public repo.",
+  "In Rainbows, draft v1: RB1 story and length, RB2 look, RB3 cover, RB4 go for the full size.",
+  "Batman, draft v1: BM1 story, BM2 too careful or too long, BM3 go for the full size. Its posting notes still have hedges that #103 would drop.",
+  "Karsh: KR1 the name, KR3 go for the voice, KR6 the story, KR7 the cello.",
+  "Shortlist of 31 December: Aik's OK to the ten films and to two posts a week.",
+]
+next = [
+  "2 January, about 14:15: first count of the hangover film (YouTube and TikTok by Claude, Facebook and Instagram read by Aik); year_theme's first day is due too.",
+  "3, 4 and 5 January: counts of amberd_road, earworm and snow_quiet.",
+  "leap_years is dated 5 January: white shirt, full render, cover, Aik's look.",
+  "White shirt before the full render of monty_hall, mama_words and fear_two_roads.",
+]
+files = ["03_shorts/hangover/beats.hy.json", "03_shorts/render/src/three/Hangover3D.tsx", "03_shorts/render/src/three/HangoverCover.tsx", "03_shorts/render/check_cues.py", "03_shorts/tools/publish.py", "03_shorts/PUBLISHING.md", "DECISIONS.md", "CONVENTIONS.md"]
+commits = ["29292da", "4d4bc88", "ae045f8", "c7747f0"]
+notes = "Paid: three re-recorded voice parts, under $0.01; Colab free. Links: https://www.youtube.com/watch?v=plJc4vwE0nM , https://www.tiktok.com/@ugheghamprop/video/7725781698528562454 , https://www.facebook.com/reel/1741593480965953/"
