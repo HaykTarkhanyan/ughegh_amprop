@@ -1,0 +1,19 @@
+{
+ "approved": "NOT YET (1 January 2027): script and text by Claude, film and text wait for Aik",
+ "video": "render/out/final/QrCode_final.mp4",
+ "title": "Ինչպե՞ս է հեռախոսը կարդում կիսատ քյուար կոդը",
+ "caption": "Քյուար կոդից մի կտոր կերան, բայց հեռախոսն այն կարդաց։ Որովհետև կոդի մեծ մասը բուն գրվածը չէ, այլ պահեստ։ Ուղարկի՛ր նրան, ում հետ սրճարան ես գնում, ու միասին փորձեք։",
+ "hashtags": ["#Shorts", "#ուղեղամպրոպ", "#քյուարկոդ", "#տեխնոլոգիա", "#շոկոլադ"],
+ "ai_voice": true,
+ "made_for_kids": false,
+ "youtube_category": 27,
+ "notes": [
+  "Ֆիլմի կոդն իսկական է (տարբերակ 1, ուղղման ամենաուժեղ՝ H մակարդակ). 26 խմբից մինչև 8-ը կարող է կորցնել։"
+ ],
+ "links": [
+  ["DENSO WAVE՝ կոդի պատմությունը", "https://www.qrcode.com/en/history/"],
+  ["DENSO WAVE՝ սխալների ուղղումը", "https://www.qrcode.com/en/about/error_correction.html"],
+  ["Ճապոնիայի ակադեմիա՝ Մասահիրո Հարայի մասին", "https://www.japan-acad.go.jp/pdf/youshi/113en/hara_masahiro.pdf"]
+ ],
+ "thumbnail": "covers/qr_code.jpg"
+}

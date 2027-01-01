@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 106. No QR code that can be scanned in any film
+
+- **Date / status:** 2027-01-01, active
+- **Decision:** Films show no code that a phone can read, in no frame. In `qr_code` the code is a bar of chocolate whose three corner squares are eyes that look about; `tools/non_essential/qr_test.py <film.mp4>` reads every fifth frame with two readers before a draft goes to Aik, and nothing may be found.
+- **Why:** TikTok takes a video off the For You feed with the notice "Unoriginal, low-quality, and QR code content" (quoted by [Crown Media, November 2026](https://crownmediacreative.com/tiktok-says-content-low-quality/); the guidelines themselves do not name QR codes). For Instagram nothing was found either way. TikTok is where our films travel furthest (Amberd, 14,000 views).
+- **Alternatives rejected:** a real code with a hidden joke to scan, which was the first idea (a good reason to show the film to somebody, but at the price of the feed); a scannable version only for Instagram and YouTube (two films to keep in step). Instead the viewer is asked to try it on a real menu.
+- **What would change this:** TikTok saying that codes are fine, or a test with a film that does not matter.
+
 ## 105. Every video page carries video data for Google
 
 - **Date / status:** 2027-01-01, active

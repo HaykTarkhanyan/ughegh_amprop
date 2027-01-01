@@ -1,0 +1,59 @@
+[
+ {
+  "key": "hook",
+  "text": "Ուղեղը մենյուի քյուար կոդից մի կտոր կերավ։ Բայց հեռախոսն այն կարդաց։ Ինչպե՞ս կարելի է կարդալ այն, ինչ արդեն չկա։",
+  "screen": "Կարդում է այն,|ինչ չկա",
+  "visual": "the brain bites at once, in the first second: crunch; then a phone over the bar: a tick, the menu opens"
+ },
+ {
+  "key": "signs",
+  "text": "Քյուար կոդը տեքստ է՝ գրված սև ու սպիտակ քառակուսիներով։ Այս կոդում դրանք 26 խումբ են՝ ութական քառակուսի։ Բուն գրվածը տեղավորվում է 9 խմբի մեջ։ Մնացած 17-ը պահեստ է՝ հենց այսպիսի դեպքերի համար։",
+  "screen_small": "ISO/IEC 18004, 1-H",
+  "visual": "the bar comes apart into 26 groups of 8 squares; 9 lie on gold: the text; 17 on teal: the reserve; the brain sneaks up to the reserve"
+ },
+ {
+  "key": "line",
+  "text": "Բայց պահեստը կրկնօրինակ չէ։ Պատկերացրու՝ պիտի երկու թիվ պահես։ Դրանք դարձրու երկու կետ, միջով ուղիղ գիծ քաշիր ու նույն գծի վրա ևս երկու կետ դիր։",
+  "visual": "two sweets at two heights on a grid, a straw through them, two more sweets on the same straw"
+ },
+ {
+  "key": "eat",
+  "text": "Հիմա ցանկացած երկուսը կեր։ Մնացած երկու կետով նույն գիծը նորից կքաշես, ու կորած թվերն իրենց տեղում կլինեն։",
+  "visual": "the brain eats any two; the straw falls, lies again on the two that are left; two outlines light up at the old places"
+ },
+ {
+  "key": "same",
+  "text": "Քյուար կոդի հաշվարկն ավելի բարդ է, բայց սկզբունքը նույնն է։ Այս կոդը կարող է կորցնել մինչև 8 խումբ։ Ուղեղը հենց 8-ն էր կերել։",
+  "screen_small": "ISO/IEC 18004, 1-H",
+  "visual": "the hole in the bar fills up with teal outlines, group by group, 1 to 8"
+ },
+ {
+  "key": "logo",
+  "text": "Ահա թե ոնց են կոդի մեջտեղում լոգո դնում։ Այնտեղ ազատ տեղ չկա։ Լոգոն ուղղակի փակում է կոդի մի մասը, իսկ կոդը ներում է։",
+  "screen_small": "DENSO WAVE",
+  "visual": "a hand puts a big round sticker with the channel's storm cloud on the middle of the bar; the three eyes look at it, at each other, and sigh; the phone: a tick"
+ },
+ {
+  "key": "eyes",
+  "text": "Բայց մի բան ուտել չի կարելի՝ աչքերը։ Այս երեք մեծ քառակուսիներով հեռախոսը գտնում է կոդն ու հասկանում, թե որ կողմն է վերևը։",
+  "screen_small": "ISO/IEC 18004",
+  "visual": "the three eyes open wide; the bar turns round, the phone's frame turns with it and always finds the corner without an eye"
+ },
+ {
+  "key": "hara",
+  "text": "Աչքերի նախշն էլ պատահական չէ։ Ստեղծողներն օրերով թռուցիկներ, ամսագրեր ու տուփեր էին ուսումնասիրում, որ գտնեն սև ու սպիտակի ամենահազվադեպ համամասնությունը։ Գտան՝ մեկ, մեկ, երեք, մեկ, մեկ։ Ու կենտրոնով ինչ անկյան տակ էլ կտրես, նույնն է։",
+  "screen_small": "Մասահիրո Հարա, DENSO, 1994",
+  "visual": "a man among piles of magazines and boxes with a magnifying glass; then one eye alone: a line turns through its middle, the strips below keep 1 1 3 1 1, a drum beats the rhythm"
+ },
+ {
+  "key": "fail",
+  "text": "Ուղեղն, իհարկե, աչքն էլ կերավ։ Ու այս անգամ հեռախոսը կոդը չի գտնում։",
+  "visual": "the brain looks left, right, bites off one eye; the phone's frame wanders, finds nothing; the two other eyes stare"
+ },
+ {
+  "key": "closing",
+  "text": "Հաջորդ անգամ մենյուի կոդի մի կտորը մատով փակիր ու տե՛ս՝ հեռախոսը կկարդա՞։ Միայն թե աչքերը մի՛ փակիր։",
+  "screen": "Աչքերը|մի՛ փակիր",
+  "visual": "a hand covers a piece of a fresh bar, the phone: a tick; the three eyes wink one after another; the brain comes closer with its mouth open: the first picture"
+ }
+]
