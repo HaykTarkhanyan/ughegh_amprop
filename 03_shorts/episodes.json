@@ -96,8 +96,8 @@
   "layout": "portrait_v2",
   "beats": 13,
   "planned_s": 94,
-  "script_sha": "e1b8a06dba16",
-  "approved_sha": "e1b8a06dba16",
+  "script_sha": "676dce6e7b93",
+  "approved_sha": "676dce6e7b93",
   "narration": {
    "narrator": "gemini-tts",
    "matches_script": true
