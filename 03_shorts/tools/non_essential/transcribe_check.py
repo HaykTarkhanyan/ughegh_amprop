@@ -12,11 +12,11 @@ import csv
 import json
 import sys
 import time
-from datetime import datetime
 from pathlib import Path
 
 SHORTS = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SHORTS / "tools"))
+import ledger  # noqa: E402
 from runlog import setup  # noqa: E402
 from tts_gemini import api_key, request  # noqa: E402
 
@@ -50,9 +50,9 @@ def main() -> None:
         u = resp.get("usageMetadata", {})
         usd = u.get("promptTokenCount", 0) / 1e6 * P_IN + u.get("candidatesTokenCount", 0) / 1e6 * P_OUT
         total += usd
-        with open(SHORTS / "gemini_ledger.csv", "a", newline="", encoding="utf-8") as fh:
-            csv.writer(fh).writerow([datetime.now().isoformat(timespec="seconds"), MODEL, f"tts_check_{wav.name}",
-                                     u.get("promptTokenCount", 0), u.get("candidatesTokenCount", 0), round(usd, 4)])
+        ledger.add(ledger.GEMINI, ledger.GEMINI_FIELDS, {
+            "datetime": ledger.now(), "model": MODEL, "video": f"tts_check_{wav.name}", "tokens_in": u.get("promptTokenCount", 0), "tokens_out": u.get("candidatesTokenCount", 0),
+            "usd_est": round(usd, 4), "film": ledger.film_of(wav), "what": "check of the voice", "key": "GEMINI_API_KEY", "session": ledger.session()})
         out[key] = {"script": text, "heard": heard}
         log.info(f"{i}/{len(beats)} {key}\nSCRIPT: {text}\nHEARD:  {heard}")
     dest = args.out or args.clips / "transcripts.json"

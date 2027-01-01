@@ -20,6 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import finals  # noqa: E402
 import nbox  # noqa: E402
+import ledger  # noqa: E402
 from runlog import setup  # noqa: E402
 
 log = setup("t4")
@@ -145,6 +146,8 @@ def main() -> None:
                 log.info("%d of %d frames, %d of %d pieces here%s", fr, n, len(list(d.glob("part_*.mp4"))), k, f", ~{(n - fr) * (time.time() - t1) / fr / 60:.0f} min left" if fr else "")
         finally:
             log.info(colab(f"stop -s {SESSION}").splitlines()[-1])
+            here = len(list(d.glob("part_*.mp4")))
+            ledger.colab(short, "test" if a.frames else f"{'final' if a.scale == 1 else 'draft'}, {k - len(have)} of {k} pieces", (time.time() - t0) / 60, "ok" if here == k else f"stopped with {here} of {k} pieces")
     if a.frames:
         return log.info("test: %s, %d frames, %.0f s in all", got[0], sum(map(finals.frames_of, got)), time.time() - t0)
     if snd.wait():

@@ -27,17 +27,15 @@ qysu prompt, kept as a preset to pass with --style.
 
 The API key is read from the environment variable named by --key-name (default GEMINI_API_KEY_VOICE) or, if
 unset, from the line KEY=... in ~/OneDrive/Desktop/00_notes/.secrets/api_keys.env. The key is never printed.
-Every synthesis call appends one row to 03_shorts/tts_ledger.csv (date, model, voice, characters, tokens, audio
-seconds, estimated USD), so the spend is answerable from data.
+Every synthesis call appends one row to 03_shorts/tts_ledger.csv (tools/ledger.py: film, beat, which take and why,
+tokens, estimated USD); `python tools/non_essential/spend.py` adds it up per film.
 
 Runtime: about 5-20 s per clip of 20-40 s audio (network bound). Prices used for the estimate are the ones on
 Google's price page from 2027-01-01 (read that day): Flash TTS $1 per 1M input tokens and $18 per 1M audio tokens,
-Flash-Lite TTS $12 per 1M audio tokens. Until 2026-12-31 they were half of that, and the ledger's rows of 1 January
-2027 up to 22:40 still carry the old price: count those twice.
+Flash-Lite TTS $12 per 1M audio tokens. Until 2026-12-31 they were half of that.
 """
 import argparse
 import base64
-import csv
 import io
 import json
 import logging
@@ -71,6 +69,7 @@ AUDIO_TOKENS_PER_S = 25  # ledger: 312 audio tokens for 12.5 s
 CHARS_PER_S = 14.0       # ledger 25 Nov - 12 Dec: 123,214 characters, 146.4 min of speech
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ledger  # noqa: E402
 from runlog import setup as setup_logging  # noqa: E402
 from validate_episode import audible, check_script_file  # noqa: E402
 log = logging.getLogger("tts_gemini")
@@ -143,14 +142,13 @@ def wav_seconds(path):
         return w.getnframes() / w.getframerate()
 
 
-def write_ledger(model, voice, chars, tin, tout, seconds, usd, out_name):
-    new = not LEDGER.exists()
-    with LEDGER.open("a", newline="", encoding="utf-8") as fh:
-        wr = csv.writer(fh)
-        if new:
-            wr.writerow(["datetime", "model", "voice", "chars", "tokens_in", "tokens_audio", "audio_s", "usd_est", "out"])
-        wr.writerow([datetime.now().isoformat(timespec="seconds"), model, voice, chars, tin, tout,
-                     f"{seconds:.1f}", f"{usd:.5f}", out_name])
+def write_ledger(model, voice, text, tin, tout, seconds, usd, out, key, price):
+    rows, film, beat = ledger.read(LEDGER), ledger.film_of(out), Path(out).stem
+    n, why = ledger.take(rows, film, beat, text)
+    ledger.add(LEDGER, ledger.TTS_FIELDS, {
+        "datetime": ledger.now(), "model": model, "voice": voice, "chars": len(text), "tokens_in": tin, "tokens_audio": tout, "audio_s": f"{seconds:.1f}",
+        "usd_est": f"{usd:.5f}", "out": Path(out).name, "film": film, "beat": beat, "take": n, "why": why, "text_id": ledger.text_id(text),
+        "usd_per_m_audio": price, "key": key, "session": ledger.session()})
 
 
 def say(args):
@@ -170,7 +168,7 @@ def say(args):
     usd = tin * p_in / 1e6 + tout * p_out / 1e6
     log.info("%s | voice %s | %d chars | tokens in %d, audio %d | %.1f s audio | ~$%.4f | %.1f s wall | %s",
              args.model, args.voice, len(text), tin, tout, seconds, usd, time.time() - t0, out)
-    write_ledger(args.model, args.voice, len(text), tin, tout, seconds, usd, out.name)
+    write_ledger(args.model, args.voice, text, tin, tout, seconds, usd, out, args.key_name, p_out)
 
 
 def write_json_atomic(path: Path, data) -> None:
@@ -362,7 +360,7 @@ def batch_fetch(args):
         tin, tout = usage.get("promptTokenCount", 0), usage.get("candidatesTokenCount", 0)
         usd = tin * p_in / 1e6 + tout * p_out / 1e6
         total_usd += usd
-        write_ledger(f"{pend['model']} (batch)", pend["voice"], len(text), tin, tout, seconds, usd, wav.name)
+        write_ledger(f"{pend['model']} (batch)", pend["voice"], text, tin, tout, seconds, usd, wav, args.key_name, p_out)
         save_manifest(man_path, want, entries, pend["order"])  # after every clip, like `beats`
         got.add(k)
         log.info("%s: %.1f s, tokens in %d, audio %d, ~$%.4f", k, seconds, tin, tout, usd)

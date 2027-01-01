@@ -14,21 +14,19 @@ Runtime: about 20-60 s (upload + model). Cost: about $0.02-0.04 for a 70 s video
 """
 import argparse
 import base64
-import csv
 import json
 import logging
 import sys
 import time
-from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ledger  # noqa: E402
 from tts_gemini import API, api_key, request  # noqa: E402  (same key handling and retries as the TTS script)
 
 ROOT = Path(__file__).resolve().parents[2]
 from runlog import setup as setup_logging  # noqa: E402
 log = logging.getLogger("gemini_review")
-LEDGER = Path(__file__).resolve().parents[1] / "gemini_ledger.csv"
 # USD per 1M tokens (input, output incl. thinking). Search on 2026-11-25: $0.75 / $3.75 through 2026-12-31, then
 # double. Audio input may be billed higher than text, so treat the estimate as a lower bound.
 PRICES = {"gemini-3.8-flash": (0.75, 3.75)}
@@ -84,12 +82,9 @@ def main():
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps({"model": args.model, "video": str(args.video), "usage": usage, "usd_est": round(usd, 4),
                                     "review": review}, ensure_ascii=False, indent=2), encoding="utf-8")
-    new = not LEDGER.exists()
-    with LEDGER.open("a", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
-        if new:
-            w.writerow(["datetime", "model", "video", "tokens_in", "tokens_out", "usd_est"])
-        w.writerow([datetime.now().isoformat(timespec="seconds"), args.model, args.video.name, tin, tout, f"{usd:.4f}"])
+    ledger.add(ledger.GEMINI, ledger.GEMINI_FIELDS, {
+        "datetime": ledger.now(), "model": args.model, "video": args.video.name, "tokens_in": tin, "tokens_out": tout, "usd_est": f"{usd:.4f}",
+        "film": args.beats.resolve().parent.name, "what": "review of a draft", "key": args.key_name, "session": ledger.session()})
     log.info("%s: tokens in %d, out %d, ~$%.4f, %.1f s -> %s", args.model, tin, tout, usd, time.time() - t0, args.out)
 
 

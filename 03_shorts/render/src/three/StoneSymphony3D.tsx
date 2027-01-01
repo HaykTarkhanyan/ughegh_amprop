@@ -167,7 +167,7 @@ const CrackOver: React.FC<{ t: number; T: T }> = ({ t, T }) => {
   const v = bandView(t, T), f = front(t, T), P = (z: P2) => onPage(v, z, 0.5), on = during(t, T.net - 0.1, T.more - 0.1, 0.25), quad = (x: number, y: number) => path([along(FACE[0], x), along(FACE[1], x), along(FACE[1], y), along(FACE[0], y)].map(P)), n = Math.max(2, Math.round(40 * f));
   return (
     <>
-      <SVG>{Array.from({ length: 8 }, (_, i) => { const w = (i * Math.PI) / 4 + 0.2, r = (k: number): P2 => [CX + k * Math.cos(w) * 1.05, 720 + k * Math.sin(w)]; return <g key={i} opacity={pull}><A from={r(430)} to={r(300 - 40 * q)} k={1} /></g>; })}</SVG>
+      <SVG>{Array.from({ length: pull > 0.001 ? 8 : 0 }, (_, i) => { const w = (i * Math.PI) / 4 + 0.2, r = (k: number): P2 => [CX + k * Math.cos(w) * 1.05, 720 + k * Math.sin(w)]; return <g key={i} opacity={pull}><A from={r(430)} to={r(300 - 40 * q)} k={1} /></g>; })}</SVG>
       <Chip x={540} y={268} on={pull} size={60}>փոքրանում է</Chip>
       {m > 0.001 ? <><div style={{ position: "absolute", inset: 0, clipPath: `polygon(${edge + 46}px 0, 1080px 0, 1080px 1920px, ${edge - 46}px 1920px)` }}><Img src={staticFile("stone_symphony/mud.jpg")} style={{ position: "absolute", left: -260, top: -60, width: 2070, height: 1380, objectFit: "cover", filter: "brightness(0.78) contrast(1.12)" }} /><div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(5,6,9,0.94) 70%)" }} /></div><SVG><path d={`M${edge + 46} 0L${edge - 46} 1920`} stroke="#FFFFFF" strokeWidth={8} /></SVG></> : null}
       <Chip x={285} y={268} on={m > 0.9 ? 1 : 0} size={54}>լավա</Chip><Chip x={800} y={268} on={m > 0.9 ? 1 : 0} size={54}>ցեխ</Chip>
@@ -176,7 +176,7 @@ const CrackOver: React.FC<{ t: number; T: T }> = ({ t, T }) => {
         <SVG>{f > 0.005 ? [0, 1].map((i) => <Draw key={i} close={false} k={1} a={0.85} color={ICE} w={7} p={Array.from({ length: n }, (_, j) => P(along(FACE[i], (f * j) / (n - 1))))} />) : null}{stepsAt(T).map((x, i) => <Draw key={`s${i}`} close={false} p={[P(along(FACE[0], (i + 1) / NS)), P(along(FACE[1], (i + 1) / NS))]} k={go(t, x + 0.05, 0.15)} color={ICE} w={6} a={0.28 + 0.72 * Math.exp(-Math.max(0, t - x) * 1.8)} />)}</SVG>
       </div> : null}
       <Chip x={540} y={268} on={during(t, T.net + 0.1, T.more - 0.15, 0.2)} size={60}>քայլ առ քայլ</Chip>
-      <SVG><g opacity={d}><path d="M118 430V1080" stroke="rgba(255,255,255,0.4)" strokeWidth={12} strokeLinecap="round" /><path d={`M118 430V${lerp(430, 1080, dep)}`} stroke={ICE} strokeWidth={12} strokeLinecap="round" /><circle cx={118} cy={lerp(430, 1080, dep)} r={21} fill="#FFFFFF" /></g></SVG>
+      {d > 0.001 ? <SVG><g opacity={d}><path d="M118 430V1080" stroke="rgba(255,255,255,0.4)" strokeWidth={12} strokeLinecap="round" /><path d={`M118 430V${lerp(430, 1080, dep)}`} stroke={ICE} strokeWidth={12} strokeLinecap="round" /><circle cx={118} cy={lerp(430, 1080, dep)} r={21} fill="#FFFFFF" /></g></SVG> : null}
       <Chip x={540} y={268} on={d} size={60} bg="#BFE0FF">ավելի խորը</Chip>
     </>
   );
@@ -217,7 +217,7 @@ const RiverOver: React.FC<{ t: number; T: T }> = ({ t, T }) => {
   return (
     <>
       <Chip x={540} y={268} on={during(t, T.hid - 0.1, T.azat - 0.15, 0.25)} size={58}>քարի մեջ</Chip>
-      <SVG><g opacity={on}><path d={`M150 ${y0}V${y1}`} stroke="rgba(255,255,255,0.35)" strokeWidth={12} strokeLinecap="round" /><path d={`M150 ${y0}V${y}`} stroke="#57C2FF" strokeWidth={12} strokeLinecap="round" />{[0, 1, 2, 3].map((i) => <path key={i} d={`M130 ${lerp(y0, y1, i / 3)}h40`} stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" />)}</g></SVG>
+      {on > 0.001 ? <SVG><g opacity={on}><path d={`M150 ${y0}V${y1}`} stroke="rgba(255,255,255,0.35)" strokeWidth={12} strokeLinecap="round" /><path d={`M150 ${y0}V${y}`} stroke="#57C2FF" strokeWidth={12} strokeLinecap="round" />{[0, 1, 2, 3].map((i) => <path key={i} d={`M130 ${lerp(y0, y1, i / 3)}h40`} stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" />)}</g></SVG> : null}
       <Chip x={285} y={y} on={on} size={64} bg="#57C2FF">{Math.round(60 * cut)} մ</Chip>
       <Chip x={540} y={268} on={during(t, T.mm - 0.25, T.tem - 0.2, 0.25)} size={58}>միջինը՝ 0,5 մմ տարեկան</Chip>
     </>
@@ -248,7 +248,7 @@ const SawOver: React.FC<{ t: number; T: T }> = ({ t, T }) => {
         {stopK > 0 ? Array.from({ length: 34 }, (_, i) => { const k = go(t, T.press - 0.1 + 0.05 * i, 0.3), x = 40 + random(`lx${i}`) * 1000, y = 1235 - random(`ly${i}`) * 150 * (0.4 + 0.6 * random(`lz${i}`)) - 14 * Math.abs(Math.sin(t * 4 + i)) * go(t, T.alarm - 0.2, 0.4); return k > 0 ? <g key={i} opacity={k}><circle cx={x} cy={y} r={30} fill="#FFE2A0" opacity={0.22} /><circle cx={x} cy={y} r={9} fill="#FFF6DC" /></g> : null; }) : null}
       </SVG>
       <Chip x={540} y={262} on={during(t, T.yrs - 0.1, T.price - 0.25, 0.2)} size={60}>2000-ականներ</Chip><Chip x={540} y={262} on={during(t, T.price - 0.15, T.press - 0.1, 0.2)} size={64} bg={HOT} ink="#FFFFFF">1 քարը՝ 250-300 դրամ</Chip>
-      {([["2008՝ պաշտպանվող հուշարձան", T.y08 - 0.1, 236], ["2010՝ քրեական գործ", T.mon - 0.15, 340], ["2012՝ նոր ահազանգ", T.mon + 0.4, 444]] as const).map(([x, w, y]) => <Chip key={y} x={540} y={y} on={pop(t, w) * (1 - go(t, T.clo - 0.2, 0.2))} size={50} bg={y > 400 ? HOT : WARM} ink={y > 400 ? "#FFFFFF" : INK}>{x}</Chip>)}
+      {([["2008՝ պաշտպանվող հուշարձան", T.y08 - 0.1, 236], ["2010՝ քրեական գործ", T.y08 + 0.5, 340], ["2012՝ նոր ահազանգ", T.y08 + 1.1, 444]] as const).map(([x, w, y]) => <Chip key={y} x={540} y={y} on={pop(t, w) * (1 - go(t, T.clo - 0.2, 0.2))} size={50} bg={y > 400 ? HOT : WARM} ink={y > 400 ? "#FFFFFF" : INK}>{x}</Chip>)}
     </>
   );
 };
@@ -293,7 +293,7 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.geg - 0.3, name: "whoosh", gain: 0.16 }, { t: T.fill - 0.3, name: "whoosh", gain: 0.14 }, { t: T.cracks - 0.1, name: "crunch", gain: 0.34 }, { t: T.mud - 0.1, name: "swish" }, { t: T.cols - 0.1, name: st(5) },
     ...Array.from({ length: 7 }, (_, i): Cue => ({ t: T.ans - 0.2 + 0.11 * i, name: st(1 + i), gain: 0.2 })), { t: T.pic, name: st(4) }, { t: T.five, name: st(5) }, { t: T.sev, name: st(7) },
     ...stepsAt(T).map((x, i): Cue => ({ t: x, name: st(1 + (i % 8)), gain: 0.15 })), { t: T.azat, name: "whoosh", gain: 0.14 }, { t: T.tem + 0.1, name: st(6) },
-    { t: T.saw + 0.1, name: "stones", gain: 0.34 }, ...goneAt(T).flatMap((x): Cue[] => [{ t: x - 0.62, name: "saw" }, { t: x + 0.05, name: "thud", gain: 0.26 }]), { t: T.y08, name: st(8) }, { t: T.mon + 0.4, name: "saw", gain: 0.09 }, { t: T.joke - 0.1, name: "saw", gain: 0.12 }, { t: T.seven - 0.05, name: st(8) }, { t: T.end - 0.1, name: "stone_end" }];
+    { t: T.saw + 0.1, name: "stones", gain: 0.34 }, ...goneAt(T).flatMap((x): Cue[] => [{ t: x - 0.62, name: "saw" }, { t: x + 0.05, name: "thud", gain: 0.26 }]), { t: T.y08, name: st(8) }, { t: T.y08 + 1.1, name: "saw", gain: 0.09 }, { t: T.joke - 0.1, name: "saw", gain: 0.12 }, { t: T.seven - 0.05, name: st(8) }, { t: T.end - 0.1, name: "stone_end" }];
 };
 export const STONE_SYMPHONY: StudioDef = { id: "StoneSymphony3D", short: "stone_symphony", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"], card: "over" };
 export { Draw, ENDS, SEVEN, SVG, near }; // for StoneCover.tsx

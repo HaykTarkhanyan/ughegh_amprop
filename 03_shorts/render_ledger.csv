@@ -1,0 +1,64 @@
+start,where,machine,name,minutes,usd_est,films,what,result
+2026-12-04T12:37:47,google cloud,c2d-highcpu-16,zk-render-1204,1.3,0.014,zero_knowledge,test of the way,ok
+2026-12-04T12:39:37,google cloud,c2d-highcpu-16,zk-render-1204b,5.5,0.061,zero_knowledge,test of the way,ok
+2026-12-04T12:50:00,google cloud,c2d-highcpu-16,zk-render-1204c,5.6,0.062,zero_knowledge,test of the way,ok
+2026-12-07T01:45:17,google cloud,c2d-highcpu-16,ughegh-survfb-1206,4.6,0.051,pilot_survivorship,final,ok
+2026-12-07T19:49:53,google cloud,c2d-highcpu-16,rbox-1207,76.5,0.842,motion_sickness dessert_room sleep_paralysis hypnic_jerk fear_two_roads mem_face_name mem_crash_word mem_doorway mem_fair_share shazam qwerty monty_hall london_bombs blind_spot gps_einstein microwave,drafts,ok
+2026-12-07T21:40:39,google cloud,c2d-highcpu-16,rbox-1207,48.0,0.528,motion_sickness dessert_room sleep_paralysis hypnic_jerk fear_two_roads mem_face_name mem_crash_word mem_doorway mem_fair_share shazam qwerty monty_hall london_bombs blind_spot gps_einstein microwave,drafts,ok
+2026-12-09T14:49:48,google cloud,c2d-highcpu-16,rbox-1209,9.0,0.099,kids_tv,final,ok
+2026-12-09T15:00:39,google cloud,c2d-highcpu-16,kidsfinal-1209,10.1,0.111,kids_tv,final,ok
+2026-12-10T15:17:35,google cloud,c2d-highcpu-16,rbox-1210,5.1,0.056,noise_cancelling,final,ok
+2026-12-10T15:23:38,google cloud,c2d-highcpu-16,ncfinal-1210,8.7,0.096,noise_cancelling,final,ok
+2026-12-11T04:05:47,google cloud,c2d-highcpu-16,rbox-1211,6.2,0.068,glasses_lenses,final,ok
+2026-12-11T04:16:05,google cloud,c2d-highcpu-16,glfinal-1211,9.1,0.100,glasses_lenses,final,ok
+2026-12-11T04:35:46,google cloud,c2d-highcpu-16,rbox-spicy-1211,6.0,0.066,spicy_food,final,ok
+2026-12-11T04:43:17,google cloud,c2d-highcpu-16,spicyfinal-1211,9.8,0.108,spicy_food,final,ok
+2026-12-12T03:05:08,google cloud,c2d-highcpu-16,rbox-bc-1212,4.0,0.044,bulls_cows,final,ok
+2026-12-12T03:11:03,google cloud,c2d-highcpu-16,bcfinal-1212,8.2,0.090,bulls_cows,final,ok
+2026-12-12T04:08:04,google cloud,c2d-highcpu-16,rbox-am-1212,5.1,0.056,bulls_cows,final,ok
+2026-12-12T04:47:26,google cloud,c2d-highcpu-16,rbox-decoy-1212,7.2,0.079,decoy_popcorn,final,ok
+2026-12-12T05:36:21,google cloud,c2d-highcpu-16,rbox-ovyw-1212,5.9,0.065,own_voice yawning,final,ok
+2026-12-22T02:21:59,google cloud,c2d-highcpu-8,rbox-1222,10.5,0.058,bayes_test blind_spot,drafts,ok
+2026-12-22T12:47:11,google cloud,c2d-highcpu-8,rbox-1222b,21.0,0.116,hangover leap_years seasons_tilt,drafts,ok
+2026-12-22T17:24:04,google cloud,c2d-highcpu-8,nbox-12221723,154.4,0.849,mint_cold brain_freeze luggage_wheels stopped_escalator stain_spotlight,drafts,ok
+2026-12-22T19:59:52,google cloud,c2d-highcpu-8,nbox-12221959,118.2,0.650,mint_cold brain_freeze luggage_wheels stopped_escalator stain_spotlight,drafts,ok
+2026-12-22T22:58:49,google cloud,c2d-highcpu-8,nbox-12222257,67.4,0.371,wrinkled_fingers hand_dryer snow_quiet train_eyes,drafts,ok
+2026-12-24T03:37:10,google cloud,c2d-highcpu-8,nbox-12240336,97.3,0.535,,looks and drafts of fourteen films,ok
+2026-12-25T04:13:13,google cloud,c2d-highcpu-16,nbox-12250413,359.1,3.950,qwerty waiting earworm spotify_shuffle sound_direction,"finals, five films",ok
+2026-12-26T19:00:09,google cloud,c2d-highcpu-16,nbox-12261900,413.3,4.546,amberd_road monty_hall bayes_test sleep_paralysis hypnic_jerk blind_spot,"finals, six films",ok
+2026-12-28T01:03:30,google cloud,c2d-highcpu-16,nbox-12280103,78.5,0.864,earworm,final again after changes,ok
+2026-12-29T14:38:03,colab,colab-t4,,12,0.000,snow_quiet,draft,ok
+2026-12-29T15:34:20,colab,colab-t4,,15,0.000,snow_quiet,draft,ok
+2026-12-29T16:18:22,colab,colab-t4,,18,0.000,snow_quiet,final,ok
+2026-12-29T17:13:05,colab,colab-t4,,8,0.000,armenia_internet,draft,ok
+2026-12-29T17:21:25,colab,colab-t4,,10,0.000,rice_cooker,draft,ok
+2026-12-29T17:31:37,colab,colab-t4,,11,0.000,rolling_coin,draft,ok
+2026-12-29T17:42:56,colab,colab-t4,,7,0.000,closest_planet,draft,ok
+2026-12-29T17:49:45,colab,colab-t4,,13,0.000,life_expectancy,draft,ok
+2026-12-29T19:06:41,colab,colab-t4,,13,0.000,snowman_coat,draft,ok
+2026-12-29T19:20:05,colab,colab-t4,,10,0.000,twinkling_lights,draft,ok
+2026-12-29T19:30:11,colab,colab-t4,,7,0.000,bank_card,draft,ok
+2026-12-29T19:37:38,colab,colab-t4,,10,0.000,mirror_flip,draft,ok
+2026-12-29T19:47:29,colab,colab-t4,,11,0.000,paper_fold,draft,ok
+2026-12-29T19:58:59,colab,colab-t4,,12,0.000,small_places,draft,ok
+2026-12-29T20:18:44,colab,colab-t4,,12,0.000,paper_fold,draft,ok
+2026-12-29T22:32:14,google cloud,c2d-highcpu-16,nbox-12292232,50.4,0.554,more_pain collatz headphone_knots coffee_seat tattoo_ink first_second brown_light sewing_machine hand_warmer gas_smell first_person_photo celsius_flip road_sign coldest_day ararat_view,"fifteen silent drafts, switched itself off",ok
+2026-12-30T00:31:18,google cloud,c2d-highcpu-16,nbox-12300031,356.5,3.922,more_pain collatz headphone_knots coffee_seat tattoo_ink first_second brown_light sewing_machine hand_warmer gas_smell first_person_photo celsius_flip road_sign coldest_day ararat_view,fifteen silent drafts,ok
+2026-12-30T23:46:13,google cloud,c2d-highcpu-16,nbox-12302346,36.1,0.397,year_theme,draft,ok
+2026-12-31T00:32:42,google cloud,c2d-highcpu-16,nbox-12310032,19.5,0.215,stone_symphony,draft,ok
+2026-12-31T00:59:18,google cloud,c2d-highcpu-16,nbox-12310059,19.8,0.218,hand_warmer_en,draft,ok
+2026-12-31T02:19:27,google cloud,c2d-highcpu-16,nbox-12310218,33.2,0.365,hand_warmer_en,draft,ok
+2026-12-31T15:52:04,google cloud,c2d-highcpu-16,nbox-12311551,87.9,0.967,hangover,final,ok
+2026-12-31T22:43:28,colab,colab-t4,,14,0.000,in_rainbows,draft,ok
+2027-01-01T12:55:00,colab,colab-t4,,15,0.000,batman_metro,draft,ok
+2027-01-01T13:08:04,colab,colab-t4,,31,0.000,hangover,final,ok
+2027-01-01T18:04:54,colab,colab-t4,,6,0.000,in_rainbows,draft,ok
+2027-01-01T18:10:27,colab,colab-t4,,8,0.000,batman_metro,draft,ok
+2027-01-01T18:47:11,colab,colab-t4,,13,0.000,qr_code,draft,ok
+2027-01-01T19:04:59,colab,colab-t4,,12,0.000,qr_code,draft,ok
+2027-01-01T19:41:50,colab,colab-t4,,15,0.000,in_rainbows,draft,ok
+2027-01-01T20:21:28,colab,colab-t4,,14,0.000,batman_metro,draft,ok
+2027-01-01T21:05:32,colab,colab-t4,,22,0.000,in_rainbows,final,ok
+2027-01-01T21:19:04,colab,colab-t4,,24,0.000,batman_metro,final,ok
+2027-01-01T22:03:38,colab,colab-t4,,15,0.000,stone_symphony,draft,ok
+2027-01-01T22:46:21,colab,colab-t4,,15,0.000,stone_symphony,draft,ok

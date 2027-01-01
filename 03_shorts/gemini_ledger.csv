@@ -1,316 +1,316 @@
-datetime,model,video,tokens_in,tokens_out,usd_est
-2026-11-25T10:38:52,gemini-3.8-flash,pilot_remotion.mp4,7489,2804,0.0161
-2026-11-25T10:47:33,gemini-3.8-flash,pilot_remotion.mp4,7489,2887,0.0164
-2026-11-25T11:02:41,gemini-3.8-flash,pilot_remotion.mp4,7489,2699,0.0157
-2026-11-25T15:18:46,gemini-3.8-flash,tts_check_t1_letters.wav,547,120,0.0009
-2026-11-25T15:18:55,gemini-3.8-flash,tts_check_t2_classical.wav,415,100,0.0007
-2026-11-25T15:19:25,gemini-3.8-flash,tts_check_t3_english.wav,542,108,0.0008
-2026-11-25T15:19:39,gemini-3.8-flash,tts_check_t4_digits.wav,959,315,0.0019
-2026-11-25T15:19:50,gemini-3.8-flash,tts_check_t5_names.wav,736,179,0.0012
-2026-12-09T11:50:42,gemini-3.8-flash,tts_check_hook.wav,256,76,0.0005
-2026-12-09T11:50:45,gemini-3.8-flash,tts_check_reflex.wav,473,135,0.0009
-2026-12-09T11:50:50,gemini-3.8-flash,tts_check_features.wav,378,105,0.0007
-2026-12-09T11:50:57,gemini-3.8-flash,tts_check_control.wav,429,130,0.0008
-2026-12-09T11:51:04,gemini-3.8-flash,tts_check_repetition.wav,379,96,0.0006
-2026-12-09T11:51:07,gemini-3.8-flash,tts_check_not_hypnosis.wav,387,114,0.0007
-2026-12-09T11:51:13,gemini-3.8-flash,tts_check_combo.wav,305,86,0.0006
-2026-12-09T11:51:20,gemini-3.8-flash,tts_check_study.wav,489,150,0.0009
-2026-12-09T11:51:26,gemini-3.8-flash,tts_check_caveat.wav,434,128,0.0008
-2026-12-09T11:51:32,gemini-3.8-flash,tts_check_guidelines.wav,556,163,0.001
-2026-12-09T11:51:40,gemini-3.8-flash,tts_check_tips.wav,571,156,0.001
-2026-12-09T11:51:45,gemini-3.8-flash,tts_check_takeaway.wav,262,70,0.0005
-2026-12-09T19:21:38,gemini-3.8-flash,NoiseCancelling_v1_draft.mp4,13999,2903,0.0214
-2026-12-09T19:22:09,gemini-3.8-flash,tts_check_hook.wav,390,115,0.0007
-2026-12-09T19:22:15,gemini-3.8-flash,tts_check_wave.wav,378,111,0.0007
-2026-12-09T19:22:23,gemini-3.8-flash,tts_check_opposite.wav,464,144,0.0009
-2026-12-09T19:22:29,gemini-3.8-flash,tts_check_chain.wav,519,169,0.001
-2026-12-09T19:22:37,gemini-3.8-flash,tts_check_precision.wav,619,177,0.0011
-2026-12-09T19:22:46,gemini-3.8-flash,tts_check_minibus.wav,627,195,0.0012
-2026-12-09T19:22:52,gemini-3.8-flash,tts_check_real.wav,436,121,0.0008
-2026-12-09T19:22:58,gemini-3.8-flash,tts_check_takeaway.wav,252,60,0.0004
-2026-12-09T19:23:36,gemini-3.8-flash,tts_check_real.wav,415,120,0.0008
-2026-12-09T19:49:40,gemini-3.8-flash,tts_check_hook.wav,390,115,0.0007
-2026-12-09T19:49:46,gemini-3.8-flash,tts_check_wave.wav,396,114,0.0007
-2026-12-09T19:49:50,gemini-3.8-flash,tts_check_opposite.wav,464,143,0.0009
-2026-12-09T19:49:58,gemini-3.8-flash,tts_check_chain.wav,519,169,0.001
-2026-12-09T19:50:09,gemini-3.8-flash,tts_check_precision.wav,727,205,0.0013
-2026-12-09T19:50:27,gemini-3.8-flash,tts_check_minibus.wav,638,203,0.0012
-2026-12-09T19:50:34,gemini-3.8-flash,tts_check_real.wav,432,125,0.0008
-2026-12-09T19:50:40,gemini-3.8-flash,tts_check_takeaway.wav,252,60,0.0004
-2026-12-10T13:04:36,gemini-3.8-flash,tts_check_hook.wav,351,90,0.0006
-2026-12-10T13:04:42,gemini-3.8-flash,tts_check_receptor.wav,621,191,0.0012
-2026-12-10T13:04:46,gemini-3.8-flash,tts_check_weapon.wav,577,162,0.001
-2026-12-10T13:04:53,gemini-3.8-flash,tts_check_humans.wav,596,180,0.0011
-2026-12-10T13:05:00,gemini-3.8-flash,tts_check_masochism.wav,538,163,0.001
-2026-12-10T13:05:07,gemini-3.8-flash,tts_check_evidence.wav,493,139,0.0009
-2026-12-10T13:05:13,gemini-3.8-flash,tts_check_doubt.wav,664,173,0.0011
-2026-12-10T13:05:19,gemini-3.8-flash,tts_check_closing.wav,285,78,0.0005
-2026-12-10T13:06:19,gemini-3.8-flash,tts_check_hook.wav,351,91,0.0006
-2026-12-10T13:06:28,gemini-3.8-flash,tts_check_receptor.wav,667,194,0.0012
-2026-12-10T13:06:35,gemini-3.8-flash,tts_check_weapon.wav,577,163,0.001
-2026-12-10T13:06:43,gemini-3.8-flash,tts_check_humans.wav,596,179,0.0011
-2026-12-10T13:06:49,gemini-3.8-flash,tts_check_masochism.wav,538,168,0.001
-2026-12-10T13:06:56,gemini-3.8-flash,tts_check_evidence.wav,493,139,0.0009
-2026-12-10T13:07:00,gemini-3.8-flash,tts_check_doubt.wav,662,184,0.0012
-2026-12-10T13:07:05,gemini-3.8-flash,tts_check_closing.wav,280,79,0.0005
-2026-12-10T13:49:18,gemini-3.8-flash,SpicyFood_v1_draft.mp4,15842,2066,0.0196
-2026-12-10T14:36:39,gemini-3.8-flash,tts_check_hook.wav,283,72,0.0005
-2026-12-10T14:36:48,gemini-3.8-flash,tts_check_receptor.wav,667,194,0.0012
-2026-12-10T14:36:56,gemini-3.8-flash,tts_check_weapon.wav,577,162,0.001
-2026-12-10T14:37:04,gemini-3.8-flash,tts_check_humans.wav,596,179,0.0011
-2026-12-10T14:37:12,gemini-3.8-flash,tts_check_masochism.wav,554,173,0.0011
-2026-12-10T14:37:17,gemini-3.8-flash,tts_check_evidence.wav,452,121,0.0008
-2026-12-10T14:37:25,gemini-3.8-flash,tts_check_doubt.wav,974,286,0.0018
-2026-12-10T14:37:30,gemini-3.8-flash,tts_check_closing.wav,271,79,0.0005
-2026-12-10T14:38:13,gemini-3.8-flash,tts_check_hook.wav,283,72,0.0005
-2026-12-10T14:38:20,gemini-3.8-flash,tts_check_receptor.wav,667,194,0.0012
-2026-12-10T14:38:28,gemini-3.8-flash,tts_check_weapon.wav,577,163,0.001
-2026-12-10T14:39:09,gemini-3.8-flash,tts_check_humans.wav,596,181,0.0011
-2026-12-10T14:39:21,gemini-3.8-flash,tts_check_masochism.wav,554,168,0.001
-2026-12-10T14:39:27,gemini-3.8-flash,tts_check_evidence.wav,454,120,0.0008
-2026-12-10T14:39:35,gemini-3.8-flash,tts_check_doubt.wav,974,284,0.0018
-2026-12-10T14:39:40,gemini-3.8-flash,tts_check_closing.wav,271,76,0.0005
-2026-12-10T14:58:25,gemini-3.8-flash,tts_check_hook.wav,403,105,0.0007
-2026-12-10T14:58:36,gemini-3.8-flash,tts_check_receptor.wav,747,226,0.0014
-2026-12-10T14:58:55,gemini-3.8-flash,tts_check_weapon.wav,586,149,0.001
-2026-12-10T14:59:13,gemini-3.8-flash,tts_check_humans.wav,577,160,0.001
-2026-12-10T14:59:22,gemini-3.8-flash,tts_check_masochism.wav,538,172,0.001
-2026-12-10T14:59:28,gemini-3.8-flash,tts_check_evidence.wav,454,120,0.0008
-2026-12-10T14:59:43,gemini-3.8-flash,tts_check_doubt.wav,971,277,0.0018
-2026-12-10T15:00:05,gemini-3.8-flash,tts_check_closing.wav,267,73,0.0005
-2026-12-10T15:24:43,gemini-3.8-flash,SpicyFood_v2_draft.mp4,17287,2958,0.0241
-2026-12-10T23:42:30,gemini-3.8-flash,tts_check_hook.wav,407,120,0.0008
-2026-12-10T23:42:36,gemini-3.8-flash,tts_check_lens.wav,410,121,0.0008
-2026-12-10T23:42:46,gemini-3.8-flash,tts_check_errors.wav,602,186,0.0011
-2026-12-10T23:42:54,gemini-3.8-flash,tts_check_zoom.wav,460,140,0.0009
-2026-12-10T23:43:01,gemini-3.8-flash,tts_check_myth.wav,415,138,0.0008
-2026-12-10T23:43:07,gemini-3.8-flash,tts_check_glasses.wav,318,94,0.0006
-2026-12-10T23:43:14,gemini-3.8-flash,tts_check_contact.wav,517,146,0.0009
-2026-12-10T23:43:26,gemini-3.8-flash,tts_check_tricks.wav,742,238,0.0014
-2026-12-10T23:43:31,gemini-3.8-flash,tts_check_survey.wav,241,73,0.0005
-2026-12-10T23:43:40,gemini-3.8-flash,tts_check_closing.wav,332,95,0.0006
-2026-12-11T00:39:59,gemini-3.8-flash,tts_check_hook.wav,395,116,0.0007
-2026-12-11T00:40:06,gemini-3.8-flash,tts_check_lens.wav,410,121,0.0008
-2026-12-11T00:40:15,gemini-3.8-flash,tts_check_errors.wav,586,178,0.0011
-2026-12-11T00:40:23,gemini-3.8-flash,tts_check_zoom.wav,460,140,0.0009
-2026-12-11T00:40:31,gemini-3.8-flash,tts_check_myth.wav,454,126,0.0008
-2026-12-11T00:40:39,gemini-3.8-flash,tts_check_glasses.wav,387,109,0.0007
-2026-12-11T00:40:46,gemini-3.8-flash,tts_check_contact.wav,424,134,0.0008
-2026-12-11T00:40:54,gemini-3.8-flash,tts_check_tricks.wav,724,232,0.0014
-2026-12-11T00:40:59,gemini-3.8-flash,tts_check_survey.wav,259,71,0.0005
-2026-12-11T00:41:05,gemini-3.8-flash,tts_check_closing.wav,338,88,0.0006
-2026-12-11T22:15:59,gemini-3.8-flash,tts_check_hook.wav,261,88,0.0005
-2026-12-11T22:16:07,gemini-3.8-flash,tts_check_secret.wav,218,45,0.0003
-2026-12-11T22:16:16,gemini-3.8-flash,tts_check_score.wav,378,102,0.0007
-2026-12-11T22:16:23,gemini-3.8-flash,tts_check_win.wav,269,74,0.0005
-2026-12-11T22:16:34,gemini-3.8-flash,tts_check_first.wav,457,118,0.0008
-2026-12-11T22:16:41,gemini-3.8-flash,tts_check_second.wav,261,53,0.0004
-2026-12-11T22:16:50,gemini-3.8-flash,tts_check_nothing.wav,423,115,0.0007
-2026-12-11T22:17:00,gemini-3.8-flash,tts_check_narrow.wav,596,159,0.001
-2026-12-11T22:17:06,gemini-3.8-flash,tts_check_fact.wav,317,85,0.0006
-2026-12-11T22:17:22,gemini-3.8-flash,tts_check_family.wav,378,104,0.0007
-2026-12-11T22:17:33,gemini-3.8-flash,tts_check_close.wav,246,65,0.0004
-2026-12-20T21:02:16,gemini-3.8-flash,tts_check_hook.wav,280,76,0.0005
-2026-12-20T21:02:22,gemini-3.8-flash,tts_check_angle.wav,304,83,0.0005
-2026-12-20T21:02:28,gemini-3.8-flash,tts_check_brain.wav,394,111,0.0007
-2026-12-20T21:02:31,gemini-3.8-flash,tts_check_stereo.wav,354,94,0.0006
-2026-12-20T21:02:37,gemini-3.8-flash,tts_check_far.wav,350,94,0.0006
-2026-12-20T21:02:44,gemini-3.8-flash,tts_check_one_eye.wav,443,123,0.0008
-2026-12-20T21:02:48,gemini-3.8-flash,tts_check_pens.wav,273,73,0.0005
-2026-12-20T21:02:53,gemini-3.8-flash,tts_check_takeaway.wav,202,51,0.0003
-2026-12-20T21:05:02,gemini-3.8-flash,tts_check_hook.wav,210,59,0.0004
-2026-12-20T21:05:10,gemini-3.8-flash,tts_check_pocket.wav,426,119,0.0008
-2026-12-20T21:05:16,gemini-3.8-flash,tts_check_cabin.wav,408,126,0.0008
-2026-12-20T21:05:22,gemini-3.8-flash,tts_check_climb.wav,451,144,0.0009
-2026-12-20T21:05:28,gemini-3.8-flash,tts_check_descent.wav,580,166,0.0011
-2026-12-20T21:05:33,gemini-3.8-flash,tts_check_early.wav,368,97,0.0006
-2026-12-20T21:05:40,gemini-3.8-flash,tts_check_fix.wav,457,128,0.0008
-2026-12-20T21:05:47,gemini-3.8-flash,tts_check_takeaway.wav,331,111,0.0007
-2026-12-20T21:13:53,gemini-3.8-flash,tts_check_hook.wav,278,78,0.0005
-2026-12-20T21:16:41,gemini-3.8-flash,tts_check_descent.wav,537,170,0.001
-2026-12-20T21:16:48,gemini-3.8-flash,tts_check_fix.wav,485,139,0.0009
-2026-12-20T21:28:15,gemini-3.8-flash,tts_check_hook.wav,272,65,0.0004
-2026-12-20T21:28:21,gemini-3.8-flash,tts_check_code.wav,380,106,0.0007
-2026-12-20T21:28:25,gemini-3.8-flash,tts_check_hook.wav,266,74,0.0005
-2026-12-20T21:28:28,gemini-3.8-flash,tts_check_origin.wav,495,160,0.001
-2026-12-20T21:28:28,gemini-3.8-flash,tts_check_hook.wav,260,55,0.0004
-2026-12-20T21:28:31,gemini-3.8-flash,tts_check_ottawa.wav,331,93,0.0006
-2026-12-20T21:28:33,gemini-3.8-flash,tts_check_complaint.wav,372,97,0.0006
-2026-12-20T21:28:34,gemini-3.8-flash,tts_check_jackson.wav,370,106,0.0007
-2026-12-20T21:28:37,gemini-3.8-flash,tts_check_cigar.wav,275,78,0.0005
-2026-12-20T21:28:37,gemini-3.8-flash,tts_check_quiz.wav,276,70,0.0005
-2026-12-20T21:28:39,gemini-3.8-flash,tts_check_peter.wav,276,81,0.0005
-2026-12-20T21:28:41,gemini-3.8-flash,tts_check_click.wav,159,38,0.0003
-2026-12-20T21:28:44,gemini-3.8-flash,tts_check_answer.wav,360,95,0.0006
-2026-12-20T21:28:45,gemini-3.8-flash,tts_check_count.wav,458,127,0.0008
-2026-12-20T21:28:47,gemini-3.8-flash,tts_check_lion.wav,412,122,0.0008
-2026-12-20T21:28:50,gemini-3.8-flash,tts_check_why.wav,505,138,0.0009
-2026-12-20T21:28:52,gemini-3.8-flash,tts_check_who.wav,315,94,0.0006
-2026-12-20T21:28:53,gemini-3.8-flash,tts_check_why.wav,566,153,0.001
-2026-12-20T21:28:56,gemini-3.8-flash,tts_check_brain.wav,522,149,0.001
-2026-12-20T21:28:57,gemini-3.8-flash,tts_check_canada.wav,294,87,0.0005
-2026-12-20T21:28:59,gemini-3.8-flash,tts_check_dither.wav,340,97,0.0006
-2026-12-20T21:29:00,gemini-3.8-flash,tts_check_vardan.wav,526,145,0.0009
-2026-12-20T21:29:02,gemini-3.8-flash,tts_check_famous.wav,258,78,0.0005
-2026-12-20T21:29:05,gemini-3.8-flash,tts_check_vardan_check.wav,291,68,0.0005
-2026-12-20T21:29:08,gemini-3.8-flash,tts_check_che.wav,288,90,0.0006
-2026-12-20T21:29:11,gemini-3.8-flash,tts_check_david.wav,321,95,0.0006
-2026-12-20T21:29:14,gemini-3.8-flash,tts_check_cuba.wav,278,95,0.0006
-2026-12-20T21:29:16,gemini-3.8-flash,tts_check_david_epic.wav,303,78,0.0005
-2026-12-20T21:29:19,gemini-3.8-flash,tts_check_takeaway.wav,179,45,0.0003
-2026-12-20T21:29:19,gemini-3.8-flash,tts_check_close.wav,235,55,0.0004
-2026-12-20T21:36:38,gemini-3.8-flash,tts_check_takeaway.wav,126,19,0.0002
-2026-12-20T21:36:39,gemini-3.8-flash,tts_check_jobs.wav,267,74,0.0005
-2026-12-20T21:36:42,gemini-3.8-flash,tts_check_today.wav,525,158,0.001
-2026-12-21T00:16:03,gemini-3.8-flash,tts_check_hook.wav,277,78,0.0005
-2026-12-21T00:16:10,gemini-3.8-flash,tts_check_rules.wav,418,110,0.0007
-2026-12-21T00:16:15,gemini-3.8-flash,tts_check_doubles.wav,295,74,0.0005
-2026-12-21T00:16:20,gemini-3.8-flash,tts_check_zero.wav,368,102,0.0007
-2026-12-21T00:16:27,gemini-3.8-flash,tts_check_stuck.wav,449,117,0.0008
-2026-12-21T00:16:33,gemini-3.8-flash,tts_check_trick.wav,291,72,0.0005
-2026-12-21T00:16:40,gemini-3.8-flash,tts_check_months.wav,528,147,0.0009
-2026-12-21T00:16:44,gemini-3.8-flash,tts_check_close.wav,334,91,0.0006
-2026-12-21T00:31:46,gemini-3.8-flash,TwoCubes_v1_draft.mp4,11337,564,0.0106
-2026-12-21T00:53:48,gemini-3.8-flash,tts_check_hook.wav,328,92,0.0006
-2026-12-21T00:53:59,gemini-3.8-flash,tts_check_problem.wav,574,171,0.0011
-2026-12-21T00:54:04,gemini-3.8-flash,tts_check_insight.wav,344,80,0.0006
-2026-12-21T00:54:12,gemini-3.8-flash,tts_check_doubles.wav,323,96,0.0006
-2026-12-21T15:00:59,gemini-3.8-flash,tts_check_hook.wav,287,80,0.0005
-2026-12-21T15:01:03,gemini-3.8-flash,tts_check_mouth.wav,252,64,0.0004
-2026-12-21T15:01:10,gemini-3.8-flash,tts_check_sounds.wav,378,87,0.0006
-2026-12-21T15:01:15,gemini-3.8-flash,tts_check_babble.wav,361,93,0.0006
-2026-12-21T15:01:19,gemini-3.8-flash,tts_check_parents.wav,305,81,0.0005
-2026-12-21T15:01:26,gemini-3.8-flash,tts_check_nasal.wav,416,123,0.0008
-2026-12-21T15:01:34,gemini-3.8-flash,tts_check_count.wav,543,165,0.001
-2026-12-21T15:01:40,gemini-3.8-flash,tts_check_georgia.wav,397,111,0.0007
-2026-12-21T15:01:45,gemini-3.8-flash,tts_check_armenian.wav,391,99,0.0007
-2026-12-21T15:01:50,gemini-3.8-flash,tts_check_close.wav,301,72,0.0005
-2026-12-21T15:01:56,gemini-3.8-flash,tts_check_hook.wav,219,55,0.0004
-2026-12-21T15:02:02,gemini-3.8-flash,tts_check_name.wav,423,116,0.0008
-2026-12-21T15:02:09,gemini-3.8-flash,tts_check_gap.wav,499,137,0.0009
-2026-12-21T15:02:13,gemini-3.8-flash,tts_check_chorus.wav,431,118,0.0008
-2026-12-21T15:02:18,gemini-3.8-flash,tts_check_trigger.wav,342,88,0.0006
-2026-12-21T15:02:25,gemini-3.8-flash,tts_check_sticky.wav,484,140,0.0009
-2026-12-21T15:02:29,gemini-3.8-flash,tts_check_gum.wav,446,133,0.0008
-2026-12-21T15:02:34,gemini-3.8-flash,tts_check_task.wav,260,72,0.0005
-2026-12-21T15:02:38,gemini-3.8-flash,tts_check_takeaway.wav,166,41,0.0003
-2026-12-21T15:02:43,gemini-3.8-flash,tts_check_hook.wav,279,93,0.0006
-2026-12-21T15:02:50,gemini-3.8-flash,tts_check_predict.wav,456,136,0.0009
-2026-12-21T15:02:56,gemini-3.8-flash,tts_check_friend.wav,483,137,0.0009
-2026-12-21T15:03:01,gemini-3.8-flash,tts_check_robot.wav,466,128,0.0008
-2026-12-21T15:03:09,gemini-3.8-flash,tts_check_delay.wav,574,185,0.0011
-2026-12-21T15:03:16,gemini-3.8-flash,tts_check_rotate.wav,540,146,0.001
-2026-12-21T15:03:23,gemini-3.8-flash,tts_check_fights.wav,711,223,0.0014
-2026-12-21T15:03:28,gemini-3.8-flash,tts_check_takeaway.wav,179,41,0.0003
-2026-12-21T15:03:34,gemini-3.8-flash,tts_check_hook.wav,344,97,0.0006
-2026-12-21T15:03:37,gemini-3.8-flash,tts_check_time.wav,417,113,0.0007
-2026-12-21T15:03:46,gemini-3.8-flash,tts_check_level.wav,404,122,0.0008
-2026-12-21T15:03:52,gemini-3.8-flash,tts_check_cone.wav,355,101,0.0006
-2026-12-21T15:03:56,gemini-3.8-flash,tts_check_pinna.wav,495,134,0.0009
-2026-12-21T15:04:02,gemini-3.8-flash,tts_check_molds.wav,468,124,0.0008
-2026-12-21T15:04:10,gemini-3.8-flash,tts_check_dogs.wav,719,213,0.0013
-2026-12-21T15:04:15,gemini-3.8-flash,tts_check_takeaway.wav,168,37,0.0003
-2026-12-22T12:57:33,gemini-3.8-flash,tts_check_hook.wav,400,101,0.0007
-2026-12-22T12:57:33,gemini-3.8-flash,tts_check_hook.wav,381,111,0.0007
-2026-12-22T12:57:37,gemini-3.8-flash,tts_check_zero.wav,443,129,0.0008
-2026-12-22T12:57:39,gemini-3.8-flash,tts_check_drift.wav,447,135,0.0008
-2026-12-22T12:57:41,gemini-3.8-flash,tts_check_water.wav,621,199,0.0012
-2026-12-22T12:57:44,gemini-3.8-flash,tts_check_beer.wav,257,72,0.0005
-2026-12-22T12:57:45,gemini-3.8-flash,tts_check_jump.wav,507,160,0.001
-2026-12-22T12:57:49,gemini-3.8-flash,tts_check_pills.wav,473,145,0.0009
-2026-12-22T12:57:52,gemini-3.8-flash,tts_check_rule.wav,497,143,0.0009
-2026-12-22T12:57:55,gemini-3.8-flash,tts_check_khash.wav,441,122,0.0008
-2026-12-22T12:57:57,gemini-3.8-flash,tts_check_thirteen.wav,238,60,0.0004
-2026-12-22T12:58:04,gemini-3.8-flash,tts_check_jerusalem.wav,406,120,0.0008
-2026-12-22T12:58:05,gemini-3.8-flash,tts_check_time.wav,424,135,0.0008
-2026-12-22T12:58:09,gemini-3.8-flash,tts_check_future.wav,416,129,0.0008
-2026-12-22T12:58:10,gemini-3.8-flash,tts_check_closing.wav,263,58,0.0004
-2026-12-22T12:58:13,gemini-3.8-flash,tts_check_closing.wav,212,52,0.0004
-2026-12-22T18:21:45,gemini-3.8-flash,tts_check_hook.wav,250,67,0.0004
-2026-12-22T18:21:47,gemini-3.8-flash,tts_check_hook.wav,251,60,0.0004
-2026-12-22T18:21:47,gemini-3.8-flash,tts_check_hook.wav,198,51,0.0003
-2026-12-22T18:21:47,gemini-3.8-flash,tts_check_hook.wav,235,70,0.0004
-2026-12-22T18:21:50,gemini-3.8-flash,tts_check_shirt.wav,263,71,0.0005
-2026-12-22T18:21:51,gemini-3.8-flash,tts_check_zero.wav,306,90,0.0006
-2026-12-22T18:21:52,gemini-3.8-flash,tts_check_gate.wav,266,77,0.0005
-2026-12-22T18:21:52,gemini-3.8-flash,tts_check_trigger.wav,380,108,0.0007
-2026-12-22T18:21:52,gemini-3.8-flash,tts_check_name.wav,236,57,0.0004
-2026-12-22T18:21:55,gemini-3.8-flash,tts_check_sled.wav,270,74,0.0005
-2026-12-22T18:21:56,gemini-3.8-flash,tts_check_body.wav,323,87,0.0006
-2026-12-22T18:21:56,gemini-3.8-flash,tts_check_guess.wav,249,70,0.0004
-2026-12-22T18:21:57,gemini-3.8-flash,tts_check_menthol.wav,237,69,0.0004
-2026-12-22T18:22:00,gemini-3.8-flash,tts_check_wires.wav,396,135,0.0008
-2026-12-22T18:22:01,gemini-3.8-flash,tts_check_bungee.wav,269,70,0.0005
-2026-12-22T18:22:01,gemini-3.8-flash,tts_check_actual.wav,147,30,0.0002
-2026-12-22T18:22:02,gemini-3.8-flash,tts_check_sway.wav,351,94,0.0006
-2026-12-22T18:22:02,gemini-3.8-flash,tts_check_chili.wav,375,112,0.0007
-2026-12-22T18:22:04,gemini-3.8-flash,tts_check_heart.wav,182,43,0.0003
-2026-12-22T18:22:04,gemini-3.8-flash,tts_check_why.wav,304,86,0.0006
-2026-12-22T18:22:06,gemini-3.8-flash,tts_check_spot.wav,276,68,0.0005
-2026-12-22T18:22:06,gemini-3.8-flash,tts_check_wheels.wav,361,108,0.0007
-2026-12-22T18:22:07,gemini-3.8-flash,tts_check_nose.wav,290,79,0.0005
-2026-12-22T18:22:08,gemini-3.8-flash,tts_check_suppress.wav,187,48,0.0003
-2026-12-22T18:22:09,gemini-3.8-flash,tts_check_doubt.wav,278,72,0.0005
-2026-12-22T18:22:10,gemini-3.8-flash,tts_check_floor.wav,309,78,0.0005
-2026-12-22T18:22:12,gemini-3.8-flash,tts_check_wait.wav,350,102,0.0006
-2026-12-22T18:22:12,gemini-3.8-flash,tts_check_place.wav,247,61,0.0004
-2026-12-22T18:22:15,gemini-3.8-flash,tts_check_pupil.wav,472,145,0.0009
-2026-12-22T18:22:16,gemini-3.8-flash,tts_check_speech.wav,255,76,0.0005
-2026-12-22T18:22:18,gemini-3.8-flash,tts_check_closing.wav,205,52,0.0003
-2026-12-22T18:22:18,gemini-3.8-flash,tts_check_you.wav,289,77,0.0005
-2026-12-22T18:22:20,gemini-3.8-flash,tts_check_closing.wav,252,61,0.0004
-2026-12-22T18:22:22,gemini-3.8-flash,tts_check_closing.wav,267,59,0.0004
-2026-12-22T18:22:22,gemini-3.8-flash,tts_check_closing.wav,181,46,0.0003
-2026-12-22T18:22:24,gemini-3.8-flash,tts_check_water.wav,240,63,0.0004
-2026-12-22T18:22:35,gemini-3.8-flash,tts_check_sport.wav,391,108,0.0007
-2026-12-22T18:22:40,gemini-3.8-flash,tts_check_closing.wav,164,42,0.0003
-2026-12-22T22:53:00,gemini-3.8-flash,tts_check_hook.wav,252,75,0.0005
-2026-12-22T22:53:05,gemini-3.8-flash,tts_check_air.wav,356,99,0.0006
-2026-12-22T22:53:10,gemini-3.8-flash,tts_check_water.wav,310,92,0.0006
-2026-12-22T22:53:16,gemini-3.8-flash,tts_check_nine.wav,411,105,0.0007
-2026-12-22T22:53:20,gemini-3.8-flash,tts_check_dry.wav,278,74,0.0005
-2026-12-22T22:53:25,gemini-3.8-flash,tts_check_mecca.wav,225,62,0.0004
-2026-12-22T22:53:37,gemini-3.8-flash,tts_check_home.wav,247,75,0.0005
-2026-12-22T22:53:42,gemini-3.8-flash,tts_check_closing.wav,223,54,0.0004
-2026-12-22T23:03:25,gemini-3.8-flash,tts_check_hook.wav,230,59,0.0004
-2026-12-22T23:03:31,gemini-3.8-flash,tts_check_cars.wav,365,106,0.0007
-2026-12-22T23:03:37,gemini-3.8-flash,tts_check_brain.wav,296,73,0.0005
-2026-12-22T23:03:43,gemini-3.8-flash,tts_check_sponge.wav,362,105,0.0007
-2026-12-22T23:03:48,gemini-3.8-flash,tts_check_guns.wav,277,62,0.0004
-2026-12-22T23:03:53,gemini-3.8-flash,tts_check_street.wav,403,113,0.0007
-2026-12-22T23:03:57,gemini-3.8-flash,tts_check_ice.wav,230,57,0.0004
-2026-12-22T23:04:01,gemini-3.8-flash,tts_check_closing.wav,210,44,0.0003
-2026-12-22T23:04:55,gemini-3.8-flash,tts_check_hook.wav,280,78,0.0005
-2026-12-22T23:05:00,gemini-3.8-flash,tts_check_follow.wav,281,70,0.0005
-2026-12-22T23:05:03,gemini-3.8-flash,tts_check_dot.wav,313,79,0.0005
-2026-12-22T23:05:08,gemini-3.8-flash,tts_check_mirror.wav,343,91,0.0006
-2026-12-22T23:05:15,gemini-3.8-flash,tts_check_dim.wav,316,93,0.0006
-2026-12-22T23:05:20,gemini-3.8-flash,tts_check_friend.wav,236,71,0.0004
-2026-12-22T23:05:26,gemini-3.8-flash,tts_check_babies.wav,324,96,0.0006
-2026-12-22T23:05:33,gemini-3.8-flash,tts_check_closing.wav,176,52,0.0003
-2026-12-22T23:06:18,gemini-3.8-flash,tts_check_hook.wav,289,73,0.0005
-2026-12-22T23:06:22,gemini-3.8-flash,tts_check_mother.wav,302,78,0.0005
-2026-12-22T23:06:26,gemini-3.8-flash,tts_check_nerve.wav,239,59,0.0004
-2026-12-22T23:06:32,gemini-3.8-flash,tts_check_vessels.wav,378,104,0.0007
-2026-12-22T23:06:39,gemini-3.8-flash,tts_check_tread.wav,379,106,0.0007
-2026-12-22T23:06:44,gemini-3.8-flash,tts_check_twist.wav,368,111,0.0007
-2026-12-22T23:06:49,gemini-3.8-flash,tts_check_race.wav,280,76,0.0005
-2026-12-22T23:06:53,gemini-3.8-flash,tts_check_closing.wav,186,42,0.0003
-2026-12-24T13:37:18,gemini-3.8-flash,tts_check_hook.wav,208,54,0.0004
-2026-12-24T13:37:23,gemini-3.8-flash,tts_check_magnet.wav,309,83,0.0005
-2026-12-24T13:37:30,gemini-3.8-flash,tts_check_map.wav,420,123,0.0008
-2026-12-24T13:37:33,gemini-3.8-flash,tts_check_turn.wav,137,29,0.0002
-2026-12-24T13:37:39,gemini-3.8-flash,tts_check_lab.wav,520,134,0.0009
-2026-12-24T13:37:45,gemini-3.8-flash,tts_check_tape.wav,260,56,0.0004
-2026-12-24T13:37:50,gemini-3.8-flash,tts_check_why.wav,350,100,0.0006
-2026-12-24T13:37:55,gemini-3.8-flash,tts_check_tilt.wav,179,56,0.0003
-2026-12-24T13:38:00,gemini-3.8-flash,tts_check_others.wav,225,53,0.0004
-2026-12-24T13:38:05,gemini-3.8-flash,tts_check_closing.wav,194,57,0.0004
-2026-12-24T14:06:23,gemini-3.8-flash,tts_check_hook.wav,253,60,0.0004
-2026-12-28T01:03:57,gemini-3.8-flash,earworm_v5.mp4,13680,4241,0.0262
-2027-01-01T20:02:21,gemini-3.8-flash,metro_listen_yG3Hndbts9s,5131,970,0.0117
-2027-01-01T20:02:21,gemini-3.8-flash,metro_listen_AbWqi4baqn8,468,39,0.006
-2027-01-01T20:02:24,gemini-3.8-flash,metro_listen_UyBwQX2wxsY,202,54,0.0076
-2027-01-01T20:02:24,gemini-3.8-flash,metro_listen_rEJkurduqYs,962,260,0.0044
-2027-01-01T20:18:36,gemini-3.8-flash,metro_listen_begin,196,30,0.0026
-2027-01-01T20:18:37,gemini-3.8-flash,metro_listen_finish,243,103,0.0037
+datetime,model,video,tokens_in,tokens_out,usd_est,film,what,key,session
+2026-11-25T10:38:52,gemini-3.8-flash,pilot_remotion.mp4,7489,2804,0.0161,pilot_survivorship,review of a draft,,
+2026-11-25T10:47:33,gemini-3.8-flash,pilot_remotion.mp4,7489,2887,0.0164,pilot_survivorship,review of a draft,,
+2026-11-25T11:02:41,gemini-3.8-flash,pilot_remotion.mp4,7489,2699,0.0157,pilot_survivorship,review of a draft,,
+2026-11-25T15:18:46,gemini-3.8-flash,tts_check_t1_letters.wav,547,120,0.0009,(test),check of the voice,,
+2026-11-25T15:18:55,gemini-3.8-flash,tts_check_t2_classical.wav,415,100,0.0007,(test),check of the voice,,
+2026-11-25T15:19:25,gemini-3.8-flash,tts_check_t3_english.wav,542,108,0.0008,(test),check of the voice,,
+2026-11-25T15:19:39,gemini-3.8-flash,tts_check_t4_digits.wav,959,315,0.0019,(test),check of the voice,,
+2026-11-25T15:19:50,gemini-3.8-flash,tts_check_t5_names.wav,736,179,0.0012,(test),check of the voice,,
+2026-12-09T11:50:42,gemini-3.8-flash,tts_check_hook.wav,256,76,0.0005,kids_tv,check of the voice,,
+2026-12-09T11:50:45,gemini-3.8-flash,tts_check_reflex.wav,473,135,0.0009,kids_tv,check of the voice,,
+2026-12-09T11:50:50,gemini-3.8-flash,tts_check_features.wav,378,105,0.0007,kids_tv,check of the voice,,
+2026-12-09T11:50:57,gemini-3.8-flash,tts_check_control.wav,429,130,0.0008,kids_tv,check of the voice,,
+2026-12-09T11:51:04,gemini-3.8-flash,tts_check_repetition.wav,379,96,0.0006,kids_tv,check of the voice,,
+2026-12-09T11:51:07,gemini-3.8-flash,tts_check_not_hypnosis.wav,387,114,0.0007,kids_tv,check of the voice,,
+2026-12-09T11:51:13,gemini-3.8-flash,tts_check_combo.wav,305,86,0.0006,kids_tv,check of the voice,,
+2026-12-09T11:51:20,gemini-3.8-flash,tts_check_study.wav,489,150,0.0009,kids_tv,check of the voice,,
+2026-12-09T11:51:26,gemini-3.8-flash,tts_check_caveat.wav,434,128,0.0008,kids_tv,check of the voice,,
+2026-12-09T11:51:32,gemini-3.8-flash,tts_check_guidelines.wav,556,163,0.001,kids_tv,check of the voice,,
+2026-12-09T11:51:40,gemini-3.8-flash,tts_check_tips.wav,571,156,0.001,kids_tv,check of the voice,,
+2026-12-09T11:51:45,gemini-3.8-flash,tts_check_takeaway.wav,262,70,0.0005,kids_tv,check of the voice,,
+2026-12-09T19:21:38,gemini-3.8-flash,NoiseCancelling_v1_draft.mp4,13999,2903,0.0214,noise_cancelling,review of a draft,,
+2026-12-09T19:22:09,gemini-3.8-flash,tts_check_hook.wav,390,115,0.0007,noise_cancelling,check of the voice,,
+2026-12-09T19:22:15,gemini-3.8-flash,tts_check_wave.wav,378,111,0.0007,noise_cancelling,check of the voice,,
+2026-12-09T19:22:23,gemini-3.8-flash,tts_check_opposite.wav,464,144,0.0009,noise_cancelling,check of the voice,,
+2026-12-09T19:22:29,gemini-3.8-flash,tts_check_chain.wav,519,169,0.001,noise_cancelling,check of the voice,,
+2026-12-09T19:22:37,gemini-3.8-flash,tts_check_precision.wav,619,177,0.0011,noise_cancelling,check of the voice,,
+2026-12-09T19:22:46,gemini-3.8-flash,tts_check_minibus.wav,627,195,0.0012,noise_cancelling,check of the voice,,
+2026-12-09T19:22:52,gemini-3.8-flash,tts_check_real.wav,436,121,0.0008,noise_cancelling,check of the voice,,
+2026-12-09T19:22:58,gemini-3.8-flash,tts_check_takeaway.wav,252,60,0.0004,noise_cancelling,check of the voice,,
+2026-12-09T19:23:36,gemini-3.8-flash,tts_check_real.wav,415,120,0.0008,noise_cancelling,check of the voice,,
+2026-12-09T19:49:40,gemini-3.8-flash,tts_check_hook.wav,390,115,0.0007,noise_cancelling,check of the voice,,
+2026-12-09T19:49:46,gemini-3.8-flash,tts_check_wave.wav,396,114,0.0007,noise_cancelling,check of the voice,,
+2026-12-09T19:49:50,gemini-3.8-flash,tts_check_opposite.wav,464,143,0.0009,noise_cancelling,check of the voice,,
+2026-12-09T19:49:58,gemini-3.8-flash,tts_check_chain.wav,519,169,0.001,noise_cancelling,check of the voice,,
+2026-12-09T19:50:09,gemini-3.8-flash,tts_check_precision.wav,727,205,0.0013,noise_cancelling,check of the voice,,
+2026-12-09T19:50:27,gemini-3.8-flash,tts_check_minibus.wav,638,203,0.0012,noise_cancelling,check of the voice,,
+2026-12-09T19:50:34,gemini-3.8-flash,tts_check_real.wav,432,125,0.0008,noise_cancelling,check of the voice,,
+2026-12-09T19:50:40,gemini-3.8-flash,tts_check_takeaway.wav,252,60,0.0004,noise_cancelling,check of the voice,,
+2026-12-10T13:04:36,gemini-3.8-flash,tts_check_hook.wav,351,90,0.0006,spicy_food,check of the voice,,
+2026-12-10T13:04:42,gemini-3.8-flash,tts_check_receptor.wav,621,191,0.0012,spicy_food,check of the voice,,
+2026-12-10T13:04:46,gemini-3.8-flash,tts_check_weapon.wav,577,162,0.001,spicy_food,check of the voice,,
+2026-12-10T13:04:53,gemini-3.8-flash,tts_check_humans.wav,596,180,0.0011,spicy_food,check of the voice,,
+2026-12-10T13:05:00,gemini-3.8-flash,tts_check_masochism.wav,538,163,0.001,spicy_food,check of the voice,,
+2026-12-10T13:05:07,gemini-3.8-flash,tts_check_evidence.wav,493,139,0.0009,spicy_food,check of the voice,,
+2026-12-10T13:05:13,gemini-3.8-flash,tts_check_doubt.wav,664,173,0.0011,spicy_food,check of the voice,,
+2026-12-10T13:05:19,gemini-3.8-flash,tts_check_closing.wav,285,78,0.0005,spicy_food,check of the voice,,
+2026-12-10T13:06:19,gemini-3.8-flash,tts_check_hook.wav,351,91,0.0006,spicy_food,check of the voice,,
+2026-12-10T13:06:28,gemini-3.8-flash,tts_check_receptor.wav,667,194,0.0012,spicy_food,check of the voice,,
+2026-12-10T13:06:35,gemini-3.8-flash,tts_check_weapon.wav,577,163,0.001,spicy_food,check of the voice,,
+2026-12-10T13:06:43,gemini-3.8-flash,tts_check_humans.wav,596,179,0.0011,spicy_food,check of the voice,,
+2026-12-10T13:06:49,gemini-3.8-flash,tts_check_masochism.wav,538,168,0.001,spicy_food,check of the voice,,
+2026-12-10T13:06:56,gemini-3.8-flash,tts_check_evidence.wav,493,139,0.0009,spicy_food,check of the voice,,
+2026-12-10T13:07:00,gemini-3.8-flash,tts_check_doubt.wav,662,184,0.0012,spicy_food,check of the voice,,
+2026-12-10T13:07:05,gemini-3.8-flash,tts_check_closing.wav,280,79,0.0005,spicy_food,check of the voice,,
+2026-12-10T13:49:18,gemini-3.8-flash,SpicyFood_v1_draft.mp4,15842,2066,0.0196,spicy_food,review of a draft,,
+2026-12-10T14:36:39,gemini-3.8-flash,tts_check_hook.wav,283,72,0.0005,spicy_food,check of the voice,,
+2026-12-10T14:36:48,gemini-3.8-flash,tts_check_receptor.wav,667,194,0.0012,spicy_food,check of the voice,,
+2026-12-10T14:36:56,gemini-3.8-flash,tts_check_weapon.wav,577,162,0.001,spicy_food,check of the voice,,
+2026-12-10T14:37:04,gemini-3.8-flash,tts_check_humans.wav,596,179,0.0011,spicy_food,check of the voice,,
+2026-12-10T14:37:12,gemini-3.8-flash,tts_check_masochism.wav,554,173,0.0011,spicy_food,check of the voice,,
+2026-12-10T14:37:17,gemini-3.8-flash,tts_check_evidence.wav,452,121,0.0008,spicy_food,check of the voice,,
+2026-12-10T14:37:25,gemini-3.8-flash,tts_check_doubt.wav,974,286,0.0018,spicy_food,check of the voice,,
+2026-12-10T14:37:30,gemini-3.8-flash,tts_check_closing.wav,271,79,0.0005,spicy_food,check of the voice,,
+2026-12-10T14:38:13,gemini-3.8-flash,tts_check_hook.wav,283,72,0.0005,spicy_food,check of the voice,,
+2026-12-10T14:38:20,gemini-3.8-flash,tts_check_receptor.wav,667,194,0.0012,spicy_food,check of the voice,,
+2026-12-10T14:38:28,gemini-3.8-flash,tts_check_weapon.wav,577,163,0.001,spicy_food,check of the voice,,
+2026-12-10T14:39:09,gemini-3.8-flash,tts_check_humans.wav,596,181,0.0011,spicy_food,check of the voice,,
+2026-12-10T14:39:21,gemini-3.8-flash,tts_check_masochism.wav,554,168,0.001,spicy_food,check of the voice,,
+2026-12-10T14:39:27,gemini-3.8-flash,tts_check_evidence.wav,454,120,0.0008,spicy_food,check of the voice,,
+2026-12-10T14:39:35,gemini-3.8-flash,tts_check_doubt.wav,974,284,0.0018,spicy_food,check of the voice,,
+2026-12-10T14:39:40,gemini-3.8-flash,tts_check_closing.wav,271,76,0.0005,spicy_food,check of the voice,,
+2026-12-10T14:58:25,gemini-3.8-flash,tts_check_hook.wav,403,105,0.0007,spicy_food,check of the voice,,
+2026-12-10T14:58:36,gemini-3.8-flash,tts_check_receptor.wav,747,226,0.0014,spicy_food,check of the voice,,
+2026-12-10T14:58:55,gemini-3.8-flash,tts_check_weapon.wav,586,149,0.001,spicy_food,check of the voice,,
+2026-12-10T14:59:13,gemini-3.8-flash,tts_check_humans.wav,577,160,0.001,spicy_food,check of the voice,,
+2026-12-10T14:59:22,gemini-3.8-flash,tts_check_masochism.wav,538,172,0.001,spicy_food,check of the voice,,
+2026-12-10T14:59:28,gemini-3.8-flash,tts_check_evidence.wav,454,120,0.0008,spicy_food,check of the voice,,
+2026-12-10T14:59:43,gemini-3.8-flash,tts_check_doubt.wav,971,277,0.0018,spicy_food,check of the voice,,
+2026-12-10T15:00:05,gemini-3.8-flash,tts_check_closing.wav,267,73,0.0005,spicy_food,check of the voice,,
+2026-12-10T15:24:43,gemini-3.8-flash,SpicyFood_v2_draft.mp4,17287,2958,0.0241,spicy_food,review of a draft,,
+2026-12-10T23:42:30,gemini-3.8-flash,tts_check_hook.wav,407,120,0.0008,glasses_lenses,check of the voice,,
+2026-12-10T23:42:36,gemini-3.8-flash,tts_check_lens.wav,410,121,0.0008,glasses_lenses,check of the voice,,
+2026-12-10T23:42:46,gemini-3.8-flash,tts_check_errors.wav,602,186,0.0011,glasses_lenses,check of the voice,,
+2026-12-10T23:42:54,gemini-3.8-flash,tts_check_zoom.wav,460,140,0.0009,glasses_lenses,check of the voice,,
+2026-12-10T23:43:01,gemini-3.8-flash,tts_check_myth.wav,415,138,0.0008,glasses_lenses,check of the voice,,
+2026-12-10T23:43:07,gemini-3.8-flash,tts_check_glasses.wav,318,94,0.0006,glasses_lenses,check of the voice,,
+2026-12-10T23:43:14,gemini-3.8-flash,tts_check_contact.wav,517,146,0.0009,glasses_lenses,check of the voice,,
+2026-12-10T23:43:26,gemini-3.8-flash,tts_check_tricks.wav,742,238,0.0014,glasses_lenses,check of the voice,,
+2026-12-10T23:43:31,gemini-3.8-flash,tts_check_survey.wav,241,73,0.0005,glasses_lenses,check of the voice,,
+2026-12-10T23:43:40,gemini-3.8-flash,tts_check_closing.wav,332,95,0.0006,glasses_lenses,check of the voice,,
+2026-12-11T00:39:59,gemini-3.8-flash,tts_check_hook.wav,395,116,0.0007,glasses_lenses,check of the voice,,
+2026-12-11T00:40:06,gemini-3.8-flash,tts_check_lens.wav,410,121,0.0008,glasses_lenses,check of the voice,,
+2026-12-11T00:40:15,gemini-3.8-flash,tts_check_errors.wav,586,178,0.0011,glasses_lenses,check of the voice,,
+2026-12-11T00:40:23,gemini-3.8-flash,tts_check_zoom.wav,460,140,0.0009,glasses_lenses,check of the voice,,
+2026-12-11T00:40:31,gemini-3.8-flash,tts_check_myth.wav,454,126,0.0008,glasses_lenses,check of the voice,,
+2026-12-11T00:40:39,gemini-3.8-flash,tts_check_glasses.wav,387,109,0.0007,glasses_lenses,check of the voice,,
+2026-12-11T00:40:46,gemini-3.8-flash,tts_check_contact.wav,424,134,0.0008,glasses_lenses,check of the voice,,
+2026-12-11T00:40:54,gemini-3.8-flash,tts_check_tricks.wav,724,232,0.0014,glasses_lenses,check of the voice,,
+2026-12-11T00:40:59,gemini-3.8-flash,tts_check_survey.wav,259,71,0.0005,glasses_lenses,check of the voice,,
+2026-12-11T00:41:05,gemini-3.8-flash,tts_check_closing.wav,338,88,0.0006,glasses_lenses,check of the voice,,
+2026-12-11T22:15:59,gemini-3.8-flash,tts_check_hook.wav,261,88,0.0005,bulls_cows,check of the voice,,
+2026-12-11T22:16:07,gemini-3.8-flash,tts_check_secret.wav,218,45,0.0003,bulls_cows,check of the voice,,
+2026-12-11T22:16:16,gemini-3.8-flash,tts_check_score.wav,378,102,0.0007,bulls_cows,check of the voice,,
+2026-12-11T22:16:23,gemini-3.8-flash,tts_check_win.wav,269,74,0.0005,bulls_cows,check of the voice,,
+2026-12-11T22:16:34,gemini-3.8-flash,tts_check_first.wav,457,118,0.0008,bulls_cows,check of the voice,,
+2026-12-11T22:16:41,gemini-3.8-flash,tts_check_second.wav,261,53,0.0004,bulls_cows,check of the voice,,
+2026-12-11T22:16:50,gemini-3.8-flash,tts_check_nothing.wav,423,115,0.0007,bulls_cows,check of the voice,,
+2026-12-11T22:17:00,gemini-3.8-flash,tts_check_narrow.wav,596,159,0.001,bulls_cows,check of the voice,,
+2026-12-11T22:17:06,gemini-3.8-flash,tts_check_fact.wav,317,85,0.0006,bulls_cows,check of the voice,,
+2026-12-11T22:17:22,gemini-3.8-flash,tts_check_family.wav,378,104,0.0007,bulls_cows,check of the voice,,
+2026-12-11T22:17:33,gemini-3.8-flash,tts_check_close.wav,246,65,0.0004,bulls_cows,check of the voice,,
+2026-12-20T21:02:16,gemini-3.8-flash,tts_check_hook.wav,280,76,0.0005,depth_two_eyes,check of the voice,,
+2026-12-20T21:02:22,gemini-3.8-flash,tts_check_angle.wav,304,83,0.0005,depth_two_eyes,check of the voice,,
+2026-12-20T21:02:28,gemini-3.8-flash,tts_check_brain.wav,394,111,0.0007,depth_two_eyes,check of the voice,,
+2026-12-20T21:02:31,gemini-3.8-flash,tts_check_stereo.wav,354,94,0.0006,depth_two_eyes,check of the voice,,
+2026-12-20T21:02:37,gemini-3.8-flash,tts_check_far.wav,350,94,0.0006,depth_two_eyes,check of the voice,,
+2026-12-20T21:02:44,gemini-3.8-flash,tts_check_one_eye.wav,443,123,0.0008,depth_two_eyes,check of the voice,,
+2026-12-20T21:02:48,gemini-3.8-flash,tts_check_pens.wav,273,73,0.0005,depth_two_eyes,check of the voice,,
+2026-12-20T21:02:53,gemini-3.8-flash,tts_check_takeaway.wav,202,51,0.0003,depth_two_eyes,check of the voice,,
+2026-12-20T21:05:02,gemini-3.8-flash,tts_check_hook.wav,210,59,0.0004,plane_ears,check of the voice,,
+2026-12-20T21:05:10,gemini-3.8-flash,tts_check_pocket.wav,426,119,0.0008,plane_ears,check of the voice,,
+2026-12-20T21:05:16,gemini-3.8-flash,tts_check_cabin.wav,408,126,0.0008,plane_ears,check of the voice,,
+2026-12-20T21:05:22,gemini-3.8-flash,tts_check_climb.wav,451,144,0.0009,plane_ears,check of the voice,,
+2026-12-20T21:05:28,gemini-3.8-flash,tts_check_descent.wav,580,166,0.0011,plane_ears,check of the voice,,
+2026-12-20T21:05:33,gemini-3.8-flash,tts_check_early.wav,368,97,0.0006,plane_ears,check of the voice,,
+2026-12-20T21:05:40,gemini-3.8-flash,tts_check_fix.wav,457,128,0.0008,plane_ears,check of the voice,,
+2026-12-20T21:05:47,gemini-3.8-flash,tts_check_takeaway.wav,331,111,0.0007,plane_ears,check of the voice,,
+2026-12-20T21:13:53,gemini-3.8-flash,tts_check_hook.wav,278,78,0.0005,depth_two_eyes,check of the voice,,
+2026-12-20T21:16:41,gemini-3.8-flash,tts_check_descent.wav,537,170,0.001,plane_ears,check of the voice,,
+2026-12-20T21:16:48,gemini-3.8-flash,tts_check_fix.wav,485,139,0.0009,plane_ears,check of the voice,,
+2026-12-20T21:28:15,gemini-3.8-flash,tts_check_hook.wav,272,65,0.0004,horse_statue_legs,check of the voice,,
+2026-12-20T21:28:21,gemini-3.8-flash,tts_check_code.wav,380,106,0.0007,horse_statue_legs,check of the voice,,
+2026-12-20T21:28:25,gemini-3.8-flash,tts_check_hook.wav,266,74,0.0005,spotify_shuffle,check of the voice,,
+2026-12-20T21:28:28,gemini-3.8-flash,tts_check_origin.wav,495,160,0.001,horse_statue_legs,check of the voice,,
+2026-12-20T21:28:28,gemini-3.8-flash,tts_check_hook.wav,260,55,0.0004,spotify_shuffle,check of the voice,,
+2026-12-20T21:28:31,gemini-3.8-flash,tts_check_ottawa.wav,331,93,0.0006,karsh_portrait,check of the voice,,
+2026-12-20T21:28:33,gemini-3.8-flash,tts_check_complaint.wav,372,97,0.0006,spotify_shuffle,check of the voice,,
+2026-12-20T21:28:34,gemini-3.8-flash,tts_check_jackson.wav,370,106,0.0007,horse_statue_legs,check of the voice,,
+2026-12-20T21:28:37,gemini-3.8-flash,tts_check_cigar.wav,275,78,0.0005,karsh_portrait,check of the voice,,
+2026-12-20T21:28:37,gemini-3.8-flash,tts_check_quiz.wav,276,70,0.0005,spotify_shuffle,check of the voice,,
+2026-12-20T21:28:39,gemini-3.8-flash,tts_check_peter.wav,276,81,0.0005,horse_statue_legs,check of the voice,,
+2026-12-20T21:28:41,gemini-3.8-flash,tts_check_click.wav,159,38,0.0003,karsh_portrait,check of the voice,,
+2026-12-20T21:28:44,gemini-3.8-flash,tts_check_answer.wav,360,95,0.0006,spotify_shuffle,check of the voice,,
+2026-12-20T21:28:45,gemini-3.8-flash,tts_check_count.wav,458,127,0.0008,horse_statue_legs,check of the voice,,
+2026-12-20T21:28:47,gemini-3.8-flash,tts_check_lion.wav,412,122,0.0008,karsh_portrait,check of the voice,,
+2026-12-20T21:28:50,gemini-3.8-flash,tts_check_why.wav,505,138,0.0009,spotify_shuffle,check of the voice,,
+2026-12-20T21:28:52,gemini-3.8-flash,tts_check_who.wav,315,94,0.0006,karsh_portrait,check of the voice,,
+2026-12-20T21:28:53,gemini-3.8-flash,tts_check_why.wav,566,153,0.001,spotify_shuffle,check of the voice,,
+2026-12-20T21:28:56,gemini-3.8-flash,tts_check_brain.wav,522,149,0.001,spotify_shuffle,check of the voice,,
+2026-12-20T21:28:57,gemini-3.8-flash,tts_check_canada.wav,294,87,0.0005,karsh_portrait,check of the voice,,
+2026-12-20T21:28:59,gemini-3.8-flash,tts_check_dither.wav,340,97,0.0006,spotify_shuffle,check of the voice,,
+2026-12-20T21:29:00,gemini-3.8-flash,tts_check_vardan.wav,526,145,0.0009,horse_statue_legs,check of the voice,,
+2026-12-20T21:29:02,gemini-3.8-flash,tts_check_famous.wav,258,78,0.0005,karsh_portrait,check of the voice,,
+2026-12-20T21:29:05,gemini-3.8-flash,tts_check_vardan_check.wav,291,68,0.0005,horse_statue_legs,check of the voice,,
+2026-12-20T21:29:08,gemini-3.8-flash,tts_check_che.wav,288,90,0.0006,karsh_portrait,check of the voice,,
+2026-12-20T21:29:11,gemini-3.8-flash,tts_check_david.wav,321,95,0.0006,horse_statue_legs,check of the voice,,
+2026-12-20T21:29:14,gemini-3.8-flash,tts_check_cuba.wav,278,95,0.0006,karsh_portrait,check of the voice,,
+2026-12-20T21:29:16,gemini-3.8-flash,tts_check_david_epic.wav,303,78,0.0005,horse_statue_legs,check of the voice,,
+2026-12-20T21:29:19,gemini-3.8-flash,tts_check_takeaway.wav,179,45,0.0003,spotify_shuffle,check of the voice,,
+2026-12-20T21:29:19,gemini-3.8-flash,tts_check_close.wav,235,55,0.0004,karsh_portrait,check of the voice,,
+2026-12-20T21:36:38,gemini-3.8-flash,tts_check_takeaway.wav,126,19,0.0002,spotify_shuffle,check of the voice,,
+2026-12-20T21:36:39,gemini-3.8-flash,tts_check_jobs.wav,267,74,0.0005,spotify_shuffle,check of the voice,,
+2026-12-20T21:36:42,gemini-3.8-flash,tts_check_today.wav,525,158,0.001,spotify_shuffle,check of the voice,,
+2026-12-21T00:16:03,gemini-3.8-flash,tts_check_hook.wav,277,78,0.0005,two_cubes,check of the voice,,
+2026-12-21T00:16:10,gemini-3.8-flash,tts_check_rules.wav,418,110,0.0007,two_cubes,check of the voice,,
+2026-12-21T00:16:15,gemini-3.8-flash,tts_check_doubles.wav,295,74,0.0005,two_cubes,check of the voice,,
+2026-12-21T00:16:20,gemini-3.8-flash,tts_check_zero.wav,368,102,0.0007,two_cubes,check of the voice,,
+2026-12-21T00:16:27,gemini-3.8-flash,tts_check_stuck.wav,449,117,0.0008,two_cubes,check of the voice,,
+2026-12-21T00:16:33,gemini-3.8-flash,tts_check_trick.wav,291,72,0.0005,two_cubes,check of the voice,,
+2026-12-21T00:16:40,gemini-3.8-flash,tts_check_months.wav,528,147,0.0009,two_cubes,check of the voice,,
+2026-12-21T00:16:44,gemini-3.8-flash,tts_check_close.wav,334,91,0.0006,two_cubes,check of the voice,,
+2026-12-21T00:31:46,gemini-3.8-flash,TwoCubes_v1_draft.mp4,11337,564,0.0106,two_cubes,review of a draft,,
+2026-12-21T00:53:48,gemini-3.8-flash,tts_check_hook.wav,328,92,0.0006,two_cubes,check of the voice,,
+2026-12-21T00:53:59,gemini-3.8-flash,tts_check_problem.wav,574,171,0.0011,two_cubes,check of the voice,,
+2026-12-21T00:54:04,gemini-3.8-flash,tts_check_insight.wav,344,80,0.0006,two_cubes,check of the voice,,
+2026-12-21T00:54:12,gemini-3.8-flash,tts_check_doubles.wav,323,96,0.0006,two_cubes,check of the voice,,
+2026-12-21T15:00:59,gemini-3.8-flash,tts_check_hook.wav,287,80,0.0005,sound_direction,check of the voice,,
+2026-12-21T15:01:03,gemini-3.8-flash,tts_check_mouth.wav,252,64,0.0004,mama_words,check of the voice,,
+2026-12-21T15:01:10,gemini-3.8-flash,tts_check_sounds.wav,378,87,0.0006,mama_words,check of the voice,,
+2026-12-21T15:01:15,gemini-3.8-flash,tts_check_babble.wav,361,93,0.0006,mama_words,check of the voice,,
+2026-12-21T15:01:19,gemini-3.8-flash,tts_check_parents.wav,305,81,0.0005,mama_words,check of the voice,,
+2026-12-21T15:01:26,gemini-3.8-flash,tts_check_nasal.wav,416,123,0.0008,mama_words,check of the voice,,
+2026-12-21T15:01:34,gemini-3.8-flash,tts_check_count.wav,543,165,0.001,mama_words,check of the voice,,
+2026-12-21T15:01:40,gemini-3.8-flash,tts_check_georgia.wav,397,111,0.0007,mama_words,check of the voice,,
+2026-12-21T15:01:45,gemini-3.8-flash,tts_check_armenian.wav,391,99,0.0007,mama_words,check of the voice,,
+2026-12-21T15:01:50,gemini-3.8-flash,tts_check_close.wav,301,72,0.0005,mama_words,check of the voice,,
+2026-12-21T15:01:56,gemini-3.8-flash,tts_check_hook.wav,219,55,0.0004,sound_direction,check of the voice,,
+2026-12-21T15:02:02,gemini-3.8-flash,tts_check_name.wav,423,116,0.0008,earworm,check of the voice,,
+2026-12-21T15:02:09,gemini-3.8-flash,tts_check_gap.wav,499,137,0.0009,earworm,check of the voice,,
+2026-12-21T15:02:13,gemini-3.8-flash,tts_check_chorus.wav,431,118,0.0008,earworm,check of the voice,,
+2026-12-21T15:02:18,gemini-3.8-flash,tts_check_trigger.wav,342,88,0.0006,earworm,check of the voice,,
+2026-12-21T15:02:25,gemini-3.8-flash,tts_check_sticky.wav,484,140,0.0009,earworm,check of the voice,,
+2026-12-21T15:02:29,gemini-3.8-flash,tts_check_gum.wav,446,133,0.0008,earworm,check of the voice,,
+2026-12-21T15:02:34,gemini-3.8-flash,tts_check_task.wav,260,72,0.0005,earworm,check of the voice,,
+2026-12-21T15:02:38,gemini-3.8-flash,tts_check_takeaway.wav,166,41,0.0003,sound_direction,check of the voice,,
+2026-12-21T15:02:43,gemini-3.8-flash,tts_check_hook.wav,279,93,0.0006,sound_direction,check of the voice,,
+2026-12-21T15:02:50,gemini-3.8-flash,tts_check_predict.wav,456,136,0.0009,tickle_self,check of the voice,,
+2026-12-21T15:02:56,gemini-3.8-flash,tts_check_friend.wav,483,137,0.0009,tickle_self,check of the voice,,
+2026-12-21T15:03:01,gemini-3.8-flash,tts_check_robot.wav,466,128,0.0008,tickle_self,check of the voice,,
+2026-12-21T15:03:09,gemini-3.8-flash,tts_check_delay.wav,574,185,0.0011,tickle_self,check of the voice,,
+2026-12-21T15:03:16,gemini-3.8-flash,tts_check_rotate.wav,540,146,0.001,tickle_self,check of the voice,,
+2026-12-21T15:03:23,gemini-3.8-flash,tts_check_fights.wav,711,223,0.0014,tickle_self,check of the voice,,
+2026-12-21T15:03:28,gemini-3.8-flash,tts_check_takeaway.wav,179,41,0.0003,sound_direction,check of the voice,,
+2026-12-21T15:03:34,gemini-3.8-flash,tts_check_hook.wav,344,97,0.0006,sound_direction,check of the voice,,
+2026-12-21T15:03:37,gemini-3.8-flash,tts_check_time.wav,417,113,0.0007,sound_direction,check of the voice,,
+2026-12-21T15:03:46,gemini-3.8-flash,tts_check_level.wav,404,122,0.0008,sound_direction,check of the voice,,
+2026-12-21T15:03:52,gemini-3.8-flash,tts_check_cone.wav,355,101,0.0006,sound_direction,check of the voice,,
+2026-12-21T15:03:56,gemini-3.8-flash,tts_check_pinna.wav,495,134,0.0009,sound_direction,check of the voice,,
+2026-12-21T15:04:02,gemini-3.8-flash,tts_check_molds.wav,468,124,0.0008,sound_direction,check of the voice,,
+2026-12-21T15:04:10,gemini-3.8-flash,tts_check_dogs.wav,719,213,0.0013,sound_direction,check of the voice,,
+2026-12-21T15:04:15,gemini-3.8-flash,tts_check_takeaway.wav,168,37,0.0003,sound_direction,check of the voice,,
+2026-12-22T12:57:33,gemini-3.8-flash,tts_check_hook.wav,400,101,0.0007,leap_years,check of the voice,,
+2026-12-22T12:57:33,gemini-3.8-flash,tts_check_hook.wav,381,111,0.0007,leap_years,check of the voice,,
+2026-12-22T12:57:37,gemini-3.8-flash,tts_check_zero.wav,443,129,0.0008,hangover,check of the voice,,
+2026-12-22T12:57:39,gemini-3.8-flash,tts_check_drift.wav,447,135,0.0008,leap_years,check of the voice,,
+2026-12-22T12:57:41,gemini-3.8-flash,tts_check_water.wav,621,199,0.0012,hangover,check of the voice,,
+2026-12-22T12:57:44,gemini-3.8-flash,tts_check_beer.wav,257,72,0.0005,hangover,check of the voice,,
+2026-12-22T12:57:45,gemini-3.8-flash,tts_check_jump.wav,507,160,0.001,leap_years,check of the voice,,
+2026-12-22T12:57:49,gemini-3.8-flash,tts_check_pills.wav,473,145,0.0009,hangover,check of the voice,,
+2026-12-22T12:57:52,gemini-3.8-flash,tts_check_rule.wav,497,143,0.0009,leap_years,check of the voice,,
+2026-12-22T12:57:55,gemini-3.8-flash,tts_check_khash.wav,441,122,0.0008,hangover,check of the voice,,
+2026-12-22T12:57:57,gemini-3.8-flash,tts_check_thirteen.wav,238,60,0.0004,leap_years,check of the voice,,
+2026-12-22T12:58:04,gemini-3.8-flash,tts_check_jerusalem.wav,406,120,0.0008,leap_years,check of the voice,,
+2026-12-22T12:58:05,gemini-3.8-flash,tts_check_time.wav,424,135,0.0008,hangover,check of the voice,,
+2026-12-22T12:58:09,gemini-3.8-flash,tts_check_future.wav,416,129,0.0008,leap_years,check of the voice,,
+2026-12-22T12:58:10,gemini-3.8-flash,tts_check_closing.wav,263,58,0.0004,leap_years,check of the voice,,
+2026-12-22T12:58:13,gemini-3.8-flash,tts_check_closing.wav,212,52,0.0004,leap_years,check of the voice,,
+2026-12-22T18:21:45,gemini-3.8-flash,tts_check_hook.wav,250,67,0.0004,stain_spotlight,check of the voice,,
+2026-12-22T18:21:47,gemini-3.8-flash,tts_check_hook.wav,251,60,0.0004,stain_spotlight,check of the voice,,
+2026-12-22T18:21:47,gemini-3.8-flash,tts_check_hook.wav,198,51,0.0003,stain_spotlight,check of the voice,,
+2026-12-22T18:21:47,gemini-3.8-flash,tts_check_hook.wav,235,70,0.0004,stain_spotlight,check of the voice,,
+2026-12-22T18:21:50,gemini-3.8-flash,tts_check_shirt.wav,263,71,0.0005,stain_spotlight,check of the voice,,
+2026-12-22T18:21:51,gemini-3.8-flash,tts_check_zero.wav,306,90,0.0006,luggage_wheels,check of the voice,,
+2026-12-22T18:21:52,gemini-3.8-flash,tts_check_gate.wav,266,77,0.0005,mint_cold,check of the voice,,
+2026-12-22T18:21:52,gemini-3.8-flash,tts_check_trigger.wav,380,108,0.0007,brain_freeze,check of the voice,,
+2026-12-22T18:21:52,gemini-3.8-flash,tts_check_name.wav,236,57,0.0004,stopped_escalator,check of the voice,,
+2026-12-22T18:21:55,gemini-3.8-flash,tts_check_sled.wav,270,74,0.0005,stopped_escalator,check of the voice,,
+2026-12-22T18:21:56,gemini-3.8-flash,tts_check_body.wav,323,87,0.0006,luggage_wheels,check of the voice,,
+2026-12-22T18:21:56,gemini-3.8-flash,tts_check_guess.wav,249,70,0.0004,stain_spotlight,check of the voice,,
+2026-12-22T18:21:57,gemini-3.8-flash,tts_check_menthol.wav,237,69,0.0004,mint_cold,check of the voice,,
+2026-12-22T18:22:00,gemini-3.8-flash,tts_check_wires.wav,396,135,0.0008,brain_freeze,check of the voice,,
+2026-12-22T18:22:01,gemini-3.8-flash,tts_check_bungee.wav,269,70,0.0005,luggage_wheels,check of the voice,,
+2026-12-22T18:22:01,gemini-3.8-flash,tts_check_actual.wav,147,30,0.0002,stain_spotlight,check of the voice,,
+2026-12-22T18:22:02,gemini-3.8-flash,tts_check_sway.wav,351,94,0.0006,stopped_escalator,check of the voice,,
+2026-12-22T18:22:02,gemini-3.8-flash,tts_check_chili.wav,375,112,0.0007,mint_cold,check of the voice,,
+2026-12-22T18:22:04,gemini-3.8-flash,tts_check_heart.wav,182,43,0.0003,brain_freeze,check of the voice,,
+2026-12-22T18:22:04,gemini-3.8-flash,tts_check_why.wav,304,86,0.0006,stopped_escalator,check of the voice,,
+2026-12-22T18:22:06,gemini-3.8-flash,tts_check_spot.wav,276,68,0.0005,stain_spotlight,check of the voice,,
+2026-12-22T18:22:06,gemini-3.8-flash,tts_check_wheels.wav,361,108,0.0007,luggage_wheels,check of the voice,,
+2026-12-22T18:22:07,gemini-3.8-flash,tts_check_nose.wav,290,79,0.0005,mint_cold,check of the voice,,
+2026-12-22T18:22:08,gemini-3.8-flash,tts_check_suppress.wav,187,48,0.0003,stopped_escalator,check of the voice,,
+2026-12-22T18:22:09,gemini-3.8-flash,tts_check_doubt.wav,278,72,0.0005,brain_freeze,check of the voice,,
+2026-12-22T18:22:10,gemini-3.8-flash,tts_check_floor.wav,309,78,0.0005,luggage_wheels,check of the voice,,
+2026-12-22T18:22:12,gemini-3.8-flash,tts_check_wait.wav,350,102,0.0006,stain_spotlight,check of the voice,,
+2026-12-22T18:22:12,gemini-3.8-flash,tts_check_place.wav,247,61,0.0004,stopped_escalator,check of the voice,,
+2026-12-22T18:22:15,gemini-3.8-flash,tts_check_pupil.wav,472,145,0.0009,brain_freeze,check of the voice,,
+2026-12-22T18:22:16,gemini-3.8-flash,tts_check_speech.wav,255,76,0.0005,stain_spotlight,check of the voice,,
+2026-12-22T18:22:18,gemini-3.8-flash,tts_check_closing.wav,205,52,0.0003,stain_spotlight,check of the voice,,
+2026-12-22T18:22:18,gemini-3.8-flash,tts_check_you.wav,289,77,0.0005,luggage_wheels,check of the voice,,
+2026-12-22T18:22:20,gemini-3.8-flash,tts_check_closing.wav,252,61,0.0004,stain_spotlight,check of the voice,,
+2026-12-22T18:22:22,gemini-3.8-flash,tts_check_closing.wav,267,59,0.0004,stain_spotlight,check of the voice,,
+2026-12-22T18:22:22,gemini-3.8-flash,tts_check_closing.wav,181,46,0.0003,stain_spotlight,check of the voice,,
+2026-12-22T18:22:24,gemini-3.8-flash,tts_check_water.wav,240,63,0.0004,mint_cold,check of the voice,,
+2026-12-22T18:22:35,gemini-3.8-flash,tts_check_sport.wav,391,108,0.0007,mint_cold,check of the voice,,
+2026-12-22T18:22:40,gemini-3.8-flash,tts_check_closing.wav,164,42,0.0003,stain_spotlight,check of the voice,,
+2026-12-22T22:53:00,gemini-3.8-flash,tts_check_hook.wav,252,75,0.0005,wrinkled_fingers,check of the voice,,
+2026-12-22T22:53:05,gemini-3.8-flash,tts_check_air.wav,356,99,0.0006,hand_dryer,check of the voice,,
+2026-12-22T22:53:10,gemini-3.8-flash,tts_check_water.wav,310,92,0.0006,hand_dryer,check of the voice,,
+2026-12-22T22:53:16,gemini-3.8-flash,tts_check_nine.wav,411,105,0.0007,hand_dryer,check of the voice,,
+2026-12-22T22:53:20,gemini-3.8-flash,tts_check_dry.wav,278,74,0.0005,hand_dryer,check of the voice,,
+2026-12-22T22:53:25,gemini-3.8-flash,tts_check_mecca.wav,225,62,0.0004,hand_dryer,check of the voice,,
+2026-12-22T22:53:37,gemini-3.8-flash,tts_check_home.wav,247,75,0.0005,hand_dryer,check of the voice,,
+2026-12-22T22:53:42,gemini-3.8-flash,tts_check_closing.wav,223,54,0.0004,wrinkled_fingers,check of the voice,,
+2026-12-22T23:03:25,gemini-3.8-flash,tts_check_hook.wav,230,59,0.0004,train_eyes,check of the voice,,
+2026-12-22T23:03:31,gemini-3.8-flash,tts_check_cars.wav,365,106,0.0007,snow_quiet,check of the voice,,
+2026-12-22T23:03:37,gemini-3.8-flash,tts_check_brain.wav,296,73,0.0005,snow_quiet,check of the voice,,
+2026-12-22T23:03:43,gemini-3.8-flash,tts_check_sponge.wav,362,105,0.0007,snow_quiet,check of the voice,,
+2026-12-22T23:03:48,gemini-3.8-flash,tts_check_guns.wav,277,62,0.0004,snow_quiet,check of the voice,,
+2026-12-22T23:03:53,gemini-3.8-flash,tts_check_street.wav,403,113,0.0007,snow_quiet,check of the voice,,
+2026-12-22T23:03:57,gemini-3.8-flash,tts_check_ice.wav,230,57,0.0004,snow_quiet,check of the voice,,
+2026-12-22T23:04:01,gemini-3.8-flash,tts_check_closing.wav,210,44,0.0003,train_eyes,check of the voice,,
+2026-12-22T23:04:55,gemini-3.8-flash,tts_check_hook.wav,280,78,0.0005,train_eyes,check of the voice,,
+2026-12-22T23:05:00,gemini-3.8-flash,tts_check_follow.wav,281,70,0.0005,train_eyes,check of the voice,,
+2026-12-22T23:05:03,gemini-3.8-flash,tts_check_dot.wav,313,79,0.0005,train_eyes,check of the voice,,
+2026-12-22T23:05:08,gemini-3.8-flash,tts_check_mirror.wav,343,91,0.0006,train_eyes,check of the voice,,
+2026-12-22T23:05:15,gemini-3.8-flash,tts_check_dim.wav,316,93,0.0006,train_eyes,check of the voice,,
+2026-12-22T23:05:20,gemini-3.8-flash,tts_check_friend.wav,236,71,0.0004,train_eyes,check of the voice,,
+2026-12-22T23:05:26,gemini-3.8-flash,tts_check_babies.wav,324,96,0.0006,train_eyes,check of the voice,,
+2026-12-22T23:05:33,gemini-3.8-flash,tts_check_closing.wav,176,52,0.0003,train_eyes,check of the voice,,
+2026-12-22T23:06:18,gemini-3.8-flash,tts_check_hook.wav,289,73,0.0005,train_eyes,check of the voice,,
+2026-12-22T23:06:22,gemini-3.8-flash,tts_check_mother.wav,302,78,0.0005,wrinkled_fingers,check of the voice,,
+2026-12-22T23:06:26,gemini-3.8-flash,tts_check_nerve.wav,239,59,0.0004,wrinkled_fingers,check of the voice,,
+2026-12-22T23:06:32,gemini-3.8-flash,tts_check_vessels.wav,378,104,0.0007,wrinkled_fingers,check of the voice,,
+2026-12-22T23:06:39,gemini-3.8-flash,tts_check_tread.wav,379,106,0.0007,wrinkled_fingers,check of the voice,,
+2026-12-22T23:06:44,gemini-3.8-flash,tts_check_twist.wav,368,111,0.0007,wrinkled_fingers,check of the voice,,
+2026-12-22T23:06:49,gemini-3.8-flash,tts_check_race.wav,280,76,0.0005,wrinkled_fingers,check of the voice,,
+2026-12-22T23:06:53,gemini-3.8-flash,tts_check_closing.wav,186,42,0.0003,train_eyes,check of the voice,,
+2026-12-24T13:37:18,gemini-3.8-flash,tts_check_hook.wav,208,54,0.0004,amberd_road,check of the voice,,
+2026-12-24T13:37:23,gemini-3.8-flash,tts_check_magnet.wav,309,83,0.0005,amberd_road,check of the voice,,
+2026-12-24T13:37:30,gemini-3.8-flash,tts_check_map.wav,420,123,0.0008,amberd_road,check of the voice,,
+2026-12-24T13:37:33,gemini-3.8-flash,tts_check_turn.wav,137,29,0.0002,amberd_road,check of the voice,,
+2026-12-24T13:37:39,gemini-3.8-flash,tts_check_lab.wav,520,134,0.0009,amberd_road,check of the voice,,
+2026-12-24T13:37:45,gemini-3.8-flash,tts_check_tape.wav,260,56,0.0004,amberd_road,check of the voice,,
+2026-12-24T13:37:50,gemini-3.8-flash,tts_check_why.wav,350,100,0.0006,amberd_road,check of the voice,,
+2026-12-24T13:37:55,gemini-3.8-flash,tts_check_tilt.wav,179,56,0.0003,amberd_road,check of the voice,,
+2026-12-24T13:38:00,gemini-3.8-flash,tts_check_others.wav,225,53,0.0004,amberd_road,check of the voice,,
+2026-12-24T13:38:05,gemini-3.8-flash,tts_check_closing.wav,194,57,0.0004,amberd_road,check of the voice,,
+2026-12-24T14:06:23,gemini-3.8-flash,tts_check_hook.wav,253,60,0.0004,amberd_road,check of the voice,,
+2026-12-28T01:03:57,gemini-3.8-flash,earworm_v5.mp4,13680,4241,0.0262,earworm,review of a draft,,
+2027-01-01T20:02:21,gemini-3.8-flash,metro_listen_yG3Hndbts9s,5131,970,0.0117,batman_metro,listening to recordings,,
+2027-01-01T20:02:21,gemini-3.8-flash,metro_listen_AbWqi4baqn8,468,39,0.006,batman_metro,listening to recordings,,
+2027-01-01T20:02:24,gemini-3.8-flash,metro_listen_UyBwQX2wxsY,202,54,0.0076,batman_metro,listening to recordings,,
+2027-01-01T20:02:24,gemini-3.8-flash,metro_listen_rEJkurduqYs,962,260,0.0044,batman_metro,listening to recordings,,
+2027-01-01T20:18:36,gemini-3.8-flash,metro_listen_begin,196,30,0.0026,batman_metro,listening to recordings,,
+2027-01-01T20:18:37,gemini-3.8-flash,metro_listen_finish,243,103,0.0037,batman_metro,listening to recordings,,

@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 110. Every paid call names its film; cloud machines have a ledger of their own
+
+- **Date / status:** 2027-01-01, active
+- **Decision:** `tools/ledger.py` is the only code that writes `tts_ledger.csv`, `gemini_ledger.csv` and the new `render_ledger.csv`. A voice row now says which film and beat it was for, which take of that beat, why it was made again (new text, same text again), the price used, the key's name and the session. A render row says where, how long, which films and how it ended. `tools/non_essential/spend.py` adds it all up per film (`analytics/spend.html`); `--sync` takes the running time of machines that switched themselves off from Google's audit log.
+- **Why:** Aik: "can you please do a check on how much each video costed us? ... how much remakes costed", then "modify the ledger to include more information". The old rows said only `hook.wav`. The films of the 1,070 old clips were found again from every version of every script in git (1,030 by beat name and text length, the rest by their neighbours in time or the session logs), the 35 machines from Google's audit log. Result: $3.44 of money for 85 voiced films (the middle one 2.9 cents), $0.95 of it for clips that were replaced; $21.17 of trial credit at list price.
+- **Alternatives rejected:** a database (three small files do, and git shows every change); a price per film for the Claude and ChatGPT plans (flat fees; the tokens of a session are not split by film).
+- **What would change this:** money beyond cents a film (another voice, moving pictures from a model): then a limit per film in the tools.
+
 ## 109. A film about a place or a monument people know is told as its story, not as an explanation
 
 - **Date / status:** 2027-01-01, active

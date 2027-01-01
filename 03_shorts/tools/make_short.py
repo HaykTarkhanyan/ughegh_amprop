@@ -37,7 +37,7 @@ import lang  # noqa: E402
 from runlog import setup  # noqa: E402
 from validate_episode import check_audio, check_script, check_timeline, sha256  # noqa: E402
 
-USD_PER_CHAR = 2.01 / 123_214  # the whole TTS ledger, 25 Nov - 12 Dec 2026 (DECISIONS #66)
+USD_PER_CHAR = 2 * 2.01 / 123_214  # the whole TTS ledger, 25 Nov - 12 Dec 2026 (DECISIONS #66), times two: the price doubled on 1 January 2027
 SHARED = ("paper", "backgrounds", "brain_kit", "characters", "props", "overlay", "layout", "shirt_logo", "live")
 
 

@@ -26,6 +26,7 @@ from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE.parent / "tools"))
+import ledger  # noqa: E402
 from runlog import setup  # noqa: E402
 
 GCLOUD = r"C:\Users\hayk_\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd"
@@ -107,6 +108,7 @@ def up(machine: str, idle: int = 25, jobs: int = 3, hours: int = 5) -> None:
       "--boot-disk-size", "30GB", "--scopes", "storage-rw,logging-write", "--metadata", f"bucket={BUCKET},jobs={jobs},idle={idle}",
       "--metadata-from-file", f"startup-script={HERE / 'cloud' / 'nbox_startup.sh'}", "--max-run-duration", f"{hours}h", "--instance-termination-action", "DELETE")
     STATE.write_text(json.dumps({"vm": name, "t": time.time()}), encoding="utf-8")
+    ledger.render_start(name, machine)
     log.info("%s is starting (%s)", name, machine)
 
 
@@ -114,6 +116,7 @@ def down() -> None:
     s = json.loads(STATE.read_text(encoding="utf-8"))
     g("compute", "instances", "delete", s["vm"], "--zone", ZONE, "--quiet")
     STATE.unlink()
+    ledger.render_end(s["vm"], (time.time() - s["t"]) / 60)
     log.info("%s deleted after %.0f min", s["vm"], (time.time() - s["t"]) / 60)
 
 
@@ -167,6 +170,7 @@ def send(short: str, cmd: list[str]) -> str:
         pack(short, tar, fetch + " ".join(f"'{c}'" for c in cmd) + "\n")
         size = tar.stat().st_size / 1e6
         put(f"nbox/jobs/{job}.tar.gz", tar)
+    ledger.render_film(json.loads(STATE.read_text(encoding="utf-8"))["vm"], short)
     log.info("%s sent (%.1f MB, %.0f s)", job, size, time.time() - t0)
     return job
 
