@@ -75,8 +75,8 @@ It was local and also 3D, so one video cannot say which of the two did it.
 - **Online courses, 862 videos, 6.9 million sessions:** shorter was much more engaging, and drawing by hand and an
   informal voice helped ([Guo 2014](https://doi.org/10.1145/2556325.2566239)) [checked: sessions and direction]. Best
   length up to 3 minutes, and faster speech did better [once]. Low to medium for us: students, not people scrolling.
-- **The opposite:** in 4,422 short videos of science journals the longer ones got more reactions,
-  and subtitles and clear covers went with more too
+- **The middle won:** in 4,422 short videos of 18 science journals on Douyin those of 30 to 60 s had the highest engagement index (corrected on
+  2027-01-01: this note had said "the longer ones"), and subtitles and clear covers went with more too
   ([PLOS ONE 2026](https://doi.org/10.1371/journal.pone.0341716)) [checked]. Low: a different audience, and reactions
   instead of watching time.
 
@@ -113,7 +113,7 @@ It was local and also 3D, so one video cannot say which of the two did it.
 - **Learning from video, 29 reviews of 1,189 studies:** showing where to look, putting words next to the thing they name,
   cutting what does not belong and characters with human traits all help learning
   ([Noetel 2021](https://doi.org/10.3102/00346543211052329)) [checked]. High for understanding, unknown for views.
-- **Music in 660 Indonesian TikToks:** no effect found ([2023](https://doi.org/10.1007/978-3-031-25752-0_15)) [once]. Low.
+- **Borrowed sound in 660 TikToks of Indonesian travel guides:** no effect on views or shares against original sound (not a test of music against none) ([2023](https://doi.org/10.1007/978-3-031-25752-0_15)) [once]. Low.
 - **AI voice, 554,252 TikToks from 4,691 creators:** after taking up the AI voice, creators made 26% more videos, but
   those videos got lower engagement. The drop was smaller where the creator's own voice was close to the AI voice
   ([preprint, revised October 2026](https://doi.org/10.2139/ssrn.4676705)) [checked: abstract]. Low to medium: TikTok's own

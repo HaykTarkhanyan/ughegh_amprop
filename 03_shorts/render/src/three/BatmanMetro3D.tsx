@@ -38,7 +38,7 @@ const times = (S: Timeline) => ({
   bas: S.beat("base").start, slow: S.at("base", "շտապիր"), some: S.at("base", "մասն"), saw: S.at("base", "38"),
   bat: S.beat("batman").start, door2: S.at("batman", "դռնից"), him: S.at("batman", "Բեթմենի"), apart: S.at("batman", "Կնոջ"), now: S.at("batman", "Այնտեղ"), p67: S.at("batman", "67"),
   ask: S.beat("ask").start, whyQ: S.at("ask", "ինչո"), ans: S.at("ask", "Հիմնականում"), preg: S.at("ask", "կինը"), right: S.at("ask", "այդպես"), name: S.at("ask", "Բեթմենի"),
-  uns: S.beat("unseen").start, seen: S.at("unseen", "Բեթմենին"), p44: S.at("unseen", "44"), no: S.at("unseen", "ոչ"),
+  uns: S.beat("unseen").start, seen: S.at("unseen", "նրան"), p44: S.at("unseen", "32"), no: S.at("unseen", "ոչ"),
   why: S.beat("why").start, hyp: S.at("why", "Հետազոտողների"), auto: S.at("why", "մեխանիկորեն"),
   wav: S.beat("wave").start, one: S.at("wave", "մեկին"), next: S.at("wave", "կողքինը"), maybe: S.at("wave", "գուցե"), last1: S.at("wave", "նրանք"),
   dou: S.beat("doubt").start, remind: S.at("doubt", "հիշեցնում"), hen: S.at("doubt", "Հավի"),
@@ -323,7 +323,7 @@ const Ask: Sh = ({ t, T }) => {
       <Tag x={540} y={300} on={un ? during(t, T.seen - 0.05, T.p44 - 0.1, 0.18) : 0} size={58} bg="#FFFFFF">Բեթմենին տեսա՞ք</Tag>
       <Tag x={430} y={330} on={during(t, T.preg - 0.05, T.right - 0.12, 0.18)} size={60} bg={WARM}>կինը հղի է</Tag>
       <Tag x={430} y={330} on={during(t, T.right, T.name - 0.1, 0.18)} size={60} bg={WARM}>այդպես է ճիշտ</Tag>
-      <Tag x={540} y={262} on={un ? pop(t, T.p44 - 0.1) : 0} size={120} bg="#FFFFFF">44%</Tag>
+      <Tag x={540} y={262} on={un ? pop(t, T.p44 - 0.1) : 0} size={104} bg="#FFFFFF">32-ից 14-ը</Tag>
       <Tag x={300} y={470} on={un ? pop(t, T.no - 0.05) : 0} size={76} bg={WARM}>ոչ</Tag>
     </>
   );

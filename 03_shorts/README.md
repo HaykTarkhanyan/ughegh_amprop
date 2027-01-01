@@ -24,10 +24,10 @@ Changed since: the look (paper #38, one layout #73, 3D clay #77 and #87) and the
 
 - **Hook:** the claim or the puzzle in the first 3 seconds, first sentence short; no date, label, term or hedge first.
 - **Holding people (DECISIONS #104; why: `../_knowledge/short_videos/what_holds_viewers_2027-01-01.md`):**
-  1. Open inside a situation the viewer knows, with the main thing already moving. No definition ("X is a game in which ...").
-  2. By the second sentence the viewer knows what they will get at the end.
-  3. One real piece of the answer (a number, a result, a strange fact) before 20% of the film; history, contracts and definitions come after it.
-  4. Every beat changes the situation: it can be joined to the one before with "but" or "so", not with "and then".
+  1. Open with a situation, a claim or a puzzle that needs no special knowledge, with the main thing already moving. No definition ("X is a game in which ...").
+  2. The opening makes clear, in words or in the picture, what the viewer will find out.
+  3. One real piece of the answer (a number, a result, a strange fact) as early as the viewer can understand it, aim for before 20% of the film; before it only the setup it needs, the rest of the history after it.
+  4. Every beat changes the situation or prepares the next turn: joined to the one before with "but" or "so", not with "and then". Otherwise cut it.
   5. Name in PLAN.md the person somebody would send this film to, and why. No such person: think again about the topic or the angle.
 - **One idea and one extension.** A fact that does not serve the video's one turn goes to the description or its
   own short. The beat count follows the content, not a mold (FABLE_REVIEW_2 F224).
