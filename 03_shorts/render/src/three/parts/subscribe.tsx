@@ -13,9 +13,10 @@ import { clamp01 } from "../kit3";
 
 // before: the card starts this long before the end of the last word; after: the film ends this long after it. A scene's way back to its first frame needs about 1.7 s.
 export const OVER = { before: 1.45, after: 1.95 };
-export const overTiming = (beats: { words: { end: number }[] }[]) => {
+// hold: the last picture stands this much longer before the card and the way back (something to read at the end: the songs of in_rainbows); the scene adds the same to its stop(S)
+export const overTiming = (beats: { words: { end: number }[] }[], hold = 0) => {
   const end = beats[beats.length - 1].words.slice(-1)[0].end;
-  return { from: Math.max(0, end - OVER.before), captionsEnd: end + 0.45, total: end + OVER.after, texts: end + 0.6 };
+  return { from: Math.max(0, end + hold - OVER.before), captionsEnd: end + 0.45, total: end + hold + OVER.after, texts: end + hold + 0.6 };
 };
 
 const INK = "#17141A", RIM = "#FFF7EE", lin = (x: number) => x, soft = (x: number) => x * x * (3 - 2 * x);

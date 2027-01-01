@@ -28,11 +28,12 @@ const R = (k: string, a: number, b: number) => a + (b - a) * random(`ir-${k}`);
 const pop = (t: number, at: number, d = 0.45) => { const q = clamp01((t - at) / d); return q <= 0 ? 0 : q >= 1 ? 1 : 1 - Math.pow(1 - q, 3) * Math.cos(q * 7.5); };
 const inout = (t: number, a: number, b: number, d = 0.3) => ramp(t, a, d) * (1 - ramp(t, b - d, d));
 
+const HOLD = 1.5; // the list of songs can be read: the same number as `hold` in the StudioDef
 const times = (S: Timeline) => ({
   q: S.at("hook", "հարցական"), empty: S.at("hook", "գինը"), c1: S.at("hook", "Սեղմում"), a1: S.at("hook", "որոշիր", 0) - 0.35, c2: S.at("hook", "սեղմում"), a2: S.at("hook", "լուրջ") - 0.3,
   who: S.beat("who").start, band: S.at("who", "Ռադիոհեդ"), album: S.at("who", "Ին"), zero0: S.at("who", "զրո"),
-  leak: S.beat("leak").start, earlier: S.at("leak", "Իսկ") + 0.35, soon: S.at("leak", "ժամանակից"), leaks: S.at("leak", "արտահոսել"), band2: S.at("leak", "Որոշեցին"), tap: S.at("leak", "ծորակն"), open: S.at("leak", "կբացեն"),
-  you: S.beat("you").start, youEnd: S.beat("zero").start,
+  lib: S.beat("free").start, contract: S.at("free", "Ձայնագրող"), over: S.at("free", "ավարտվել"), freed: S.at("free", "ազատ"), say: S.at("free", "Յորքն"), no: S.at("free", "պայմանագիր", 1), studio: S.at("free", "ստուդիա"), server: S.at("free", "սերվեր"), shrug: S.at("free", "էլ"),
+  leak: S.beat("leak").start, earlier: S.at("leak", "վերջին") - 0.35, soon: S.at("leak", "ժամանակից"), leaks: S.at("leak", "արտահոսել"), band2: S.at("leak", "Որոշեցին"), tap: S.at("leak", "ծորակն"), open: S.at("leak", "կբացեն"),
   zero: S.beat("zero").start, none: S.at("zero", "ոչ", 0), half: S.at("zero", "կեսը"), study: S.at("zero", "Մի"), payers: S.at("zero", "վճարողները"), six: S.at("zero", "6"),
   pir: S.beat("pirates").start, free: S.at("pirates", "ձրի"), count: S.at("pirates", "Բայց"), pirate: S.at("pirates", "տորենտներով"), habit: S.at("pirates", "սովորություն"), form: S.at("pirates", "տվյալներ"),
   tw: S.beat("twist").start, but: S.at("twist", "Բայց"), disc0: S.at("twist", "սկավառակը"), more: S.at("twist", "ավելի"), prev: S.at("twist", "նախորդ"),
@@ -40,8 +41,8 @@ const times = (S: Timeline) => ({
   dis: S.beat("disc").start, had: S.at("disc", "բայց"), shop: S.at("disc", "սկավառակը"), first: S.at("disc", "գլխավորեց"), uk: S.at("disc", "Բրիտանիայում"), us: S.at("disc", "Ամերիկայում"),
   boat: S.beat("boat").start, ship: S.at("boat", "Նավով"), photo: S.at("boat", "լուսանկար") - 0.35, usual: S.at("boat", "առաջարկեցին"), low: S.at("boat", "Ինչքան"), any: S.at("boat", "Ինչքան"), p55: S.at("boat", "քիչ") + 0.1, five: S.at("boat", "5", 0), avg: S.at("boat", "գնողներն") + 0.1,
   self: S.beat("self").start, eye: S.at("self", "աչքում"), stingy: S.at("self", "ժլատ"), one: S.at("self", "մեկն"), other: S.at("self", "մյուսն"),
-  lim: S.beat("limit").start, known: S.at("limit", "հայտնի"), next: S.at("limit", "Հաջորդ"),
-  clo: S.beat("closing").start, yours: S.at("closing", "քո"), how: S.at("closing", "ինչքա"), end: stop(S),
+  lim: S.beat("limit").start, next: S.at("limit", "հաջորդ"), yk: S.at("limit", "Յորքն"), once: S.at("limit", "մի"),
+  clo: S.beat("closing").start, yours: S.at("closing", "քո"), how: S.at("closing", "ինչքա"), lis: S.beat("listen").start, end: stop(S) + HOLD,
 });
 type T = ReturnType<typeof times>;
 
@@ -75,12 +76,13 @@ const LIS = Array.from({ length: 10 }, (_, i) => 81 + i * 102); // ten listeners
 const GATE = 236; // the open gate in the fence
 const RB = { x: 560, y: 1080, r: 252, gap: 33 }; // the rainbow behind the fence
 
+const SONGS = ["15 Step", "Bodysnatchers", "Nude", "Weird Fishes / Arpeggi", "All I Need", "Faust Arp", "Reckoner", "House of Cards", "Jigsaw Falling into Place", "Videotape"], SONG0 = 346, SONG = 65; // the album, a line for every song
+
 const plan = (T: T): Key[] => {
   const kick = (t: number) => 0.55 + 0.45 * Math.sin(t * 1.7) * 0.4 + (t > T.c1 ? 1.5 * Math.exp(-(t - T.c1) * 2.6) : 0) + (t > T.c2 ? 1.9 * Math.exp(-(t - T.c2) * 2.6) : 0);
   const hook: Shape = (i, u, t) => [lerp(-50, 1130, u), 790 + (i - 4.5) * 58 + wave(i, u, t, 46 * kick(t)) * (0.35 + 0.65 * Math.abs(Math.cos(Math.PI * u)))];
   const drip: Shape = (i, u, t) => { const b = [0, 0, 0, 1, 1, 2, 2, 2, 3, 3][i], k = i - [0, 3, 5, 8][b], n = [3, 2, 3, 2][b], at = T.leaks - 1.1 + 0.32 * b + 0.17 * k, len = 560 * clamp01(t < at ? 0 : 0.12 * smooth((t - at) / 0.5) + 0.88 * Math.pow(clamp01((t - at - 0.35) / 1.5), 1.7)) * (0.72 + 0.28 * R(`len${i}`, 0, 1)); return [DRIP[b] + (k - (n - 1) / 2) * 44 + 5 * Math.sin(u * 7 + i), 612 + u * Math.max(0.5, len)]; };
   const pour: Shape = (i, u, t) => { const fall = clamp01((t - T.open) / 0.55), e = u * fall; return [596 + (i - 4.5) * (8 + 58 * Math.pow(e, 1.6)) + wave(i, e, t * 1.6, 13 * e), 742 + 760 * e]; };
-  const calm: Shape = nested(540, 740, 500, 250, 25);
   const toTen: Shape = (i, u) => [lerp(540 + (i - 4.5) * 15, LIS[i], smooth(u)), lerp(320, 1062, u)];
   const bow: Shape = (i, u, t) => { const r = RB.r + (9 - i) * RB.gap, a = Math.PI * (1 + u); return [RB.x + r * Math.cos(a), RB.y + r * Math.sin(a) + 2 * Math.sin(t * 2 + i)]; };
   const pile: Shape = (i, u, t) => { const up = smooth((t - T.more + 0.55) / 1.1), x = 600 + i * 31, h = lerp(70 + 16 * Math.sin(i * 1.7), 660, up); return [lerp(x + 60 * Math.sin(u * 3 + i) * (1 - up), x, up), 1110 - u * h]; };
@@ -97,7 +99,9 @@ const plan = (T: T): Key[] => {
     { at: T.who - 0.35, dur: 0.9, lag: 0.03, f: rows(-40, 1120, 372, 84) },
     { at: T.earlier - 0.15, dur: 0.6, f: drip, s: (i, t) => ({ a: ramp(t, T.leaks - 1.1 + 0.05 * i, 0.3), w: 2.2 }) },
     { at: T.band2 - 0.1, dur: 0.55, f: (i, u, t) => (t < T.open ? [596 + (i - 4.5) * 8, 742 + u] : pour(i, u, t)), s: (_, t) => ({ a: t < T.open ? 1 - ramp(t, T.band2, 0.35) : 1, w: 1.5 }) },
-    { at: T.you - 0.2, dur: 0.9, lag: 0.03, f: calm },
+    { at: T.lib + 1.0, dur: 0.7, f: (i, u) => [lerp(-40, 1120, u), 1120 + i * 13], s: () => ({ a: 0.6 }) },
+    { at: T.freed - 0.2, dur: 0.75, lag: 0.03, f: (i, u, t) => [lerp(-50, 1130, u), 300 + i * 98 + wave(i, u, t * 1.5, 92)], s: () => ({ w: 1.9 }) },
+    { at: T.say - 0.1, dur: 0.8, lag: 0.02, f: (i, u, t) => [lerp(-50, 1130, u), 1030 + i * 23 + wave(i, u, t, 15)] },
     { at: T.zero - 0.2, dur: 0.9, lag: 0.02, f: toTen, s: () => ({ w: 1.25 }) },
     { at: T.pir - 0.25, dur: 1.0, lag: 0.03, f: bow, s: () => ({ w: 3.1 }) },
     { at: T.tw - 0.2, dur: 0.8, lag: 0.02, f: pile, s: () => ({ w: 2.4 }) },
@@ -108,8 +112,9 @@ const plan = (T: T): Key[] => {
     { at: T.boat - 0.2, dur: 1.0, lag: 0.03, f: sea, s: () => ({ w: 1.5 }) },
     { at: T.self - 0.2, dur: 0.9, lag: 0.02, f: mirror, },
     { at: T.one - 0.3, dur: 0.7, lag: 0.02, f: (i, u, t) => [lerp(-50, 1130, u), 1112 + i * 13 + 3 * Math.sin(u * 9 + t * 2 + i)], s: () => ({ a: 0.8, w: 0.9 }) },
-    { at: T.lim - 0.2, dur: 0.9, lag: 0.02, f: tubes, s: (i, t) => ({ w: 4.2, a: lerp(0.35 + 0.65 * rays(i, t), 0.3, ramp(t, T.next - 0.2, 0.4)) }) },
+    { at: T.lim - 0.2, dur: 0.9, lag: 0.02, f: tubes, s: (i, t) => ({ w: 4.2, a: lerp(0.3, 0.35 + 0.65 * rays(i, t), ramp(t, T.yk - 0.25, 0.4)) }) },
     { at: T.clo - 0.2, dur: 1.1, lag: 0.03, f: mark, s: () => ({ w: 1.7 }) },
+    { at: T.lis - 0.2, dur: 0.8, lag: 0.03, f: (i, u, t) => [lerp(70, 1010, u), SONG0 + i * SONG + 16 + 3 * Math.sin(u * 9 + t * 3 + i)], s: () => ({ w: 1.1 }) },
     { at: T.end - 0.15, dur: 0.8, lag: 0.02, f: (i, u, t) => hook(i, u, Math.max(0, t - T.end - 0.65)) },
   ];
   return keys.sort((a, b) => a.at - b.at); // in the order of the script, whatever the order above
@@ -234,9 +239,28 @@ const Tap: React.FC<Sc> = ({ t, T }) => {
     </G>
   );
 };
-const You: React.FC<Sc> = ({ t, T }) => (
-  <G x={540} y={740} k={pop(t, T.you - 0.1)}><Price x={0} y={0}>{Math.floor((t - T.you) * 2.1) % 2 === 0 ? <rect x={-60} y={-72} width={13} height={144} fill={W} /> : null}</Price></G>
-);
+// no contract any more: it tears, the lines are free; then Yorke's own words (Wired): "We're out of contract. We have our own studio. We have this new server. What the hell else would we do?"
+const Contract: React.FC<Sc> = ({ t, T }) => {
+  const on = pop(t, T.contract - 0.25), rip = smooth((t - T.over) / 0.45), away = smooth((t - T.freed + 0.3) / 0.5), half = (s: 1 | -1) => (
+    <G x={540 + s * (18 + 70 * rip + 330 * away) * (rip > 0 ? 1 : 0)} y={720 + 60 * rip + 900 * away * away} rot={s * (9 * rip + 40 * away)}>
+      <clipPath id={`rip${s}`}><path d={s < 0 ? "M-400 -400 H-20 L16 -250 L-22 -140 L20 -20 L-14 110 L22 230 L-10 400 H-400 Z" : "M400 -400 H-20 L16 -250 L-22 -140 L20 -20 L-14 110 L22 230 L-10 400 H400 Z"} /></clipPath>
+      <g clipPath={`url(#rip${s})`}><rect x={-260} y={-330} width={520} height={660} rx={18} fill={W} /><Tx x={0} y={-236} size={58} c={BLACK}>ՊԱՅՄԱՆԱԳԻՐ</Tx>{[0, 1, 2, 3, 4, 5].map((j) => <rect key={j} x={-196} y={-170 + j * 52} width={[392, 360, 392, 330, 392, 210][j]} height={14} rx={7} fill="#B9B5AE" />)}<path d="M-190 226 c30 -70 44 -50 40 -8 c20 -50 40 -50 44 -6 c14 -30 30 -26 40 0 M60 232 c10 -60 40 -80 46 -30 c16 -20 40 -20 60 10" stroke={BLACK} strokeWidth={7} fill="none" strokeLinecap="round" /><path d="M-200 250 H-20 M40 250 H200" stroke="#8d8a86" strokeWidth={4} /></g>
+    </G>
+  );
+  return <g transform={`translate(540,720) scale(${on}) translate(-540,-720)`}>{half(-1)}{half(1)}</g>;
+};
+const Free: React.FC<Sc> = ({ t, T }) => {
+  const sh = smooth((t - T.shrug + 0.1) / 0.3), row = (y: number, at: number, name: string, have: boolean) => { const k = pop(t, at - 0.12); return (
+    <G x={430} y={y} k={Math.min(1.06, k)}><circle r={37} fill={have ? W : "none"} stroke={W} strokeWidth={8} /><path d={have ? "M-16 1 L-5 13 L17 -12" : "M-15 -15 L15 15 M15 -15 L-15 15"} stroke={have ? BLACK : W} strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" fill="none" /><Tx x={66} y={22} size={64} anchor="start" o={have ? 1 : 0.62}>{name}</Tx></G>); };
+  return (
+    <>
+      <Man x={215} y={1060 + 4 * Math.sin(t * 3)} k={2.05 * pop(t, T.say - 0.1)} look={[lerp(0.8, 0, sh), lerp(-0.2, 0, sh)]} mouth={lerp(0.5, 0.15, sh)} brow={sh > 0.5 ? 1 : 0} arms={[lerp(-0.1, 0.75, sh), lerp(0.55, 0.75, sh)]} rot={3 * sh * Math.sin(t * 5)} />
+      <Tx x={215} y={1150} size={40} o={ramp(t, T.say, 0.25)} halo={18}>ԹՈՄ ՅՈՐՔ</Tx>
+      {row(560, T.no, "ՊԱՅՄԱՆԱԳԻՐ", false)}{row(690, T.studio, "ՍՏՈՒԴԻԱ", true)}{row(820, T.server, "ՍԵՐՎԵՐ", true)}
+      <G x={560} y={330} k={pop(t, T.shrug - 0.1)} rot={-2}><path d="M-170 60 L-232 132 L-112 64 Z" fill={W} /><rect x={-430} y={-82} width={860} height={152} rx={40} fill={W} /><Tx x={0} y={20} size={78} c={BLACK}>ԷԼ Ի՞ՆՉ ԱՆԵԻՆՔ</Tx></G>
+    </>
+  );
+};
 const Ten: React.FC<Sc> = ({ t, T }) => {
   const PAY = [1, 3, 4, 6, 8], fear = inout(t, T.none - 0.1, T.half - 0.3, 0.25), st = ramp(t, T.payers - 0.25, 0.25);
   return (
@@ -401,16 +425,17 @@ const Self: React.FC<Sc> = ({ t, T }) => {
   );
 };
 const Stage: React.FC<Sc> = ({ t, T }) => {
-  const o = 1 - ramp(t, T.next - 0.15, 0.3), up = ramp(t, T.known - 0.1, 0.35), next = ramp(t, T.next, 0.3);
+  const o = ramp(t, T.yk - 0.15, 0.3), up = ramp(t, T.once - 0.1, 0.35), next = ramp(t, T.lim, 0.3) * (1 - ramp(t, T.yk - 0.3, 0.25));
   return (
     <>
       <g opacity={o}>
         <rect x={150} y={930} width={780} height={34} rx={8} fill={W} /><path d="M190 964 L170 1010 H910 L890 964 Z" fill="#77747F" />
-        {[0, 1, 2, 3, 4].map((j) => <Man key={j} x={260 + j * 140} y={932 - 7 * Math.abs(Math.sin(t * 5 + j))} k={0.95 * pop(t, T.lim + 0.1 + 0.07 * j)} mouth={1} arms={j === 2 ? [1, 1] : [0.2, 0.2]} />)}
+        {[0, 1, 2, 3, 4].map((j) => <Man key={j} x={260 + j * 140} y={932 - 7 * Math.abs(Math.sin(t * 5 + j))} k={0.95 * pop(t, T.yk - 0.1 + 0.07 * j)} mouth={1} arms={j === 2 ? [1, 1] : [0.2, 0.2]} />)}
+        <G x={540} y={270} k={pop(t, T.once - 0.1)} rot={-2}><rect x={-235} y={-78} width={470} height={140} rx={40} fill={W} /><Tx x={0} y={18} size={80} c={BLACK}>1 ԱՆԳԱՄ</Tx></G>
         {Array.from({ length: 22 }, (_, j) => { const x = 14 + (j % 11) * 105 + (j > 10 ? 52 : 0), y = j > 10 ? 1300 : 1210; return <G key={j} x={x} y={y - 14 * up * Math.abs(Math.sin(t * 7 + j * 1.7))}><Man x={0} y={0} k={0.78} c={j > 10 ? "#8f8c97" : "#B7B4BE"} look={[0, -0.9]} arms={up > 0.3 ? [1, 1] : undefined} mouth={1} /></G>; })}
       </g>
       <g opacity={next}>
-        {([[300, "2011"], [780, "2016"]] as const).map(([x, y], j) => <G key={y} x={x} y={760} k={pop(t, T.next + 0.15 + 0.3 * j)}><rect x={-190} y={-190} width={380} height={380} rx={22} fill={BLACK} stroke={W} strokeWidth={8} /><circle r={150} fill="#0B0B0D" stroke={W} strokeWidth={5} /><circle r={46} fill={W} /><circle r={9} fill={BLACK} /><Tx x={0} y={-230} size={72}>{y}</Tx><G x={120} y={170} rot={8}><rect x={-112} y={-58} width={224} height={116} rx={20} fill={W} /><Tx x={0} y={24} size={66} c={BLACK}>ԳԻՆ</Tx></G></G>)}
+        {([[290, "2011", "THE KING", "OF LIMBS"], [790, "2016", "A MOON", "SHAPED POOL"]] as const).map(([x, y, n1, n2], j) => <G key={y} x={x} y={740} k={pop(t, T.next - 0.1 + 0.3 * j)}><Tx x={0} y={254} size={46} halo={16}>{n1}</Tx><Tx x={0} y={306} size={46} halo={16}>{n2}</Tx><rect x={-190} y={-190} width={380} height={380} rx={22} fill={BLACK} stroke={W} strokeWidth={8} /><circle r={150} fill="#0B0B0D" stroke={W} strokeWidth={5} /><circle r={46} fill={W} /><circle r={9} fill={BLACK} /><Tx x={0} y={-230} size={72}>{y}</Tx><G x={120} y={170} rot={8}><rect x={-112} y={-58} width={224} height={116} rx={20} fill={W} /><Tx x={0} y={24} size={66} c={BLACK}>ԳԻՆ</Tx></G></G>)}
       </g>
     </>
   );
@@ -427,6 +452,14 @@ const Closing: React.FC<Sc> = ({ t, T }) => {
   );
 };
 
+// Aik: "pls in the end add a note ... and show the list of songs in it"; they light up with the ten notes of ten.wav, one every 0.13 s
+const Songs: React.FC<Sc> = ({ t, T }) => (
+  <>
+    <Tx x={70} y={246} size={92} anchor="start" o={ramp(t, T.lis - 0.05, 0.25)} sp={-1}>IN RAINBOWS</Tx>
+    {SONGS.map((n, i) => { const k = pop(t, T.lis + 0.05 + 0.13 * i, 0.3); return k <= 0.02 ? null : <g key={n} opacity={clamp01(k)}><Tx x={70} y={SONG0 + i * SONG} size={33} c="#C9C6CF" anchor="start" halo={12}>{String(i + 1)}</Tx><Tx x={132 - 20 * (1 - clamp01(k))} y={SONG0 + i * SONG} size={48} c={C[i]} anchor="start" halo={12}>{n}</Tx></g>; })}
+  </>
+);
+
 const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
   const t = useT(), T = useMemo(() => times(S), [S]), keys = useMemo(() => plan(T), [T]), A = { t, T };
   const on = (a: number, b: number, d = 0.28) => inout(t, a - 0.1, b, d), again = t > T.end - 0.1;
@@ -438,10 +471,11 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
       <svg xmlns="http://www.w3.org/2000/svg" width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, display: "block" }}>
         {t < T.who ? <g opacity={1 - ramp(t, T.who - 0.35, 0.3)}><Hook {...A} /></g> : null}
         <Title o={again ? ramp(t, T.end + 0.35, 0.4) : 1 - ramp(t, T.who - 0.35, 0.3)} />
-        {part(T.who, T.you, Who_)}
-        {part(T.you, T.zero, You)}
-        {part(T.zero, T.leak, Ten)}
-        {part(T.leak, T.band2 + 0.35, Leaks, 0.12)}
+        {part(T.who, T.zero, Who_)}
+        {part(T.zero, T.lib + 1.2, Ten)}
+        {part(T.contract - 0.3, T.say, Contract, 0.12)}
+        {part(T.say, T.earlier - 0.1, Free)}
+        {part(T.earlier - 0.1, T.band2 + 0.35, Leaks, 0.12)}
         {part(T.band2, T.pir, Tap)}
         {part(T.pir, T.tw, Fence)}
         {part(T.tw, T.box, Twist)}
@@ -452,7 +486,8 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
         {part(T.boat, T.self, Boat)}
         {part(T.self, T.lim, Self)}
         {part(T.lim, T.clo, Stage)}
-        {part(T.clo, T.end + 0.4, Closing)}
+        {part(T.clo, T.lis, Closing)}
+        {part(T.lis, T.end + 0.25, Songs)}
         {again ? <g opacity={ramp(t, T.end + 0.3, 0.4)}><Hook t={Math.max(0, t - T.end - 0.65)} T={T} again /></g> : null}
       </svg>
     </div>
@@ -462,11 +497,11 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
 const cues = (S: Timeline): Cue[] => {
   const T = times(S);
   return [
-    { t: T.c1 + 0.2, name: "click" }, { t: T.a1, name: "pluck1" }, { t: T.c2 + 0.2, name: "click" }, { t: T.a2, name: "pluck3" }, { t: T.open, name: "whoosh" },
+    { t: T.c1 + 0.2, name: "click" }, { t: T.a1, name: "pluck1" }, { t: T.c2 + 0.2, name: "click" }, { t: T.a2, name: "pluck3" }, { t: T.over, name: "swish" }, { t: T.freed - 0.15, name: "strum", gain: 0.16 }, { t: T.no - 0.1, name: "tick" }, { t: T.studio - 0.1, name: "pluck2" }, { t: T.server - 0.1, name: "pluck3" }, { t: T.shrug - 0.1, name: "pop" }, { t: T.open, name: "whoosh" },
     { t: T.half - 0.15, name: "pluck2" }, { t: T.six - 0.25, name: "tick" }, { t: T.count, name: "swish" }, { t: T.more - 0.3, name: "whoosh" }, { t: T.noOne, name: "thud" }, { t: T.forty - 0.1, name: "pop" },
-    { t: T.uk - 0.1, name: "ding" }, { t: T.us - 0.1, name: "chime" }, { t: T.photo - 0.2, name: "click" }, { t: T.clo - 0.15, name: "strum" }, { t: T.yours - 0.1, name: "pluck4" },
+    { t: T.uk - 0.1, name: "ding" }, { t: T.us - 0.1, name: "chime" }, { t: T.photo - 0.2, name: "click" }, { t: T.clo - 0.15, name: "strum" }, { t: T.yours - 0.1, name: "pluck4" }, { t: T.lis + 0.05, name: "ten", gain: 0.15 },
   ];
 };
-export const IN_RAINBOWS: StudioDef = { id: "InRainbows", short: "in_rainbows", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"], card: "over" };
+export const IN_RAINBOWS: StudioDef = { id: "InRainbows", short: "in_rainbows", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"], card: "over", hold: 1.5 };
 export { Lines, Man, Tx, beside, along, C, W, BLACK, RB }; // for InRainbowsCovers.tsx
 export type { Key, P2 };

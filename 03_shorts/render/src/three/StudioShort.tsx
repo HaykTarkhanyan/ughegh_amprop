@@ -27,7 +27,7 @@ export const FPS = 30;
 export const SOURCE_Y = 1118; // top of the card whose middle is at y 1150
 export const CAP_TOP = 1270;
 const FULL_CAP_TOP = 1320, FULL_SOURCE_Y = 1244; // full height: the captions lower (Aik, 2026-12-25), the source card still right above them
-export type StudioDef = { id: string; short: string; raw: unknown; Scene: React.FC<{ S: Timeline }>; cues: (S: Timeline) => Cue[]; ownTitle?: string[]; bare?: (S: Timeline) => [number, number][]; classic?: boolean; page?: [string, string]; dimCaps?: (S: Timeline) => [number, number][]; capTop?: number; lang?: Lang; picture?: Picture; gloss?: Record<string, string>; card?: "over" }; // card: "over" = the subscribe card plays over the last words and the film ends 2 s after them (parts/subscribe.tsx, DECISIONS #104); lang, picture: src/lang.tsx; gloss: a second name under a word of the captions (CaptionsV2); capTop: top of the captions, only read by studioCompositionClear (default 1320)
+export type StudioDef = { id: string; short: string; raw: unknown; Scene: React.FC<{ S: Timeline }>; cues: (S: Timeline) => Cue[]; ownTitle?: string[]; bare?: (S: Timeline) => [number, number][]; classic?: boolean; page?: [string, string]; dimCaps?: (S: Timeline) => [number, number][]; capTop?: number; lang?: Lang; picture?: Picture; gloss?: Record<string, string>; card?: "over"; hold?: number }; // card: "over" = the subscribe card plays over the last words and the film ends 2 s after them (parts/subscribe.tsx, DECISIONS #104); lang, picture: src/lang.tsx; gloss: a second name under a word of the captions (CaptionsV2); capTop: top of the captions, only read by studioCompositionClear (default 1320)
 
 // Full height (DECISIONS #87; Aik, 2026-12-25: "full height animations and captions are on top of them"): no veil, the picture's centre at y `cy`, everything `zoom` times
 // larger, captions on the picture. The default; `classic: true` in a StudioDef keeps the cream area below (published before). Other numbers for a try: --props {"full":{"cy":840,"zoom":1.2,"cap":"pop"}}.
@@ -89,7 +89,7 @@ const Caps: React.FC<React.ComponentProps<typeof CaptionsV2> & { dim: [number, n
 
 const load = (d: StudioDef) => {
   const S = withCues(loadTimeline(d.raw, d.short, "portrait_v2"), d);
-  const EC = d.card === "over" ? overTiming(S.beats) : { ...endCardTiming(S.beats), texts: endCardTiming(S.beats).from };
+  const EC = d.card === "over" ? overTiming(S.beats, d.hold) : { ...endCardTiming(S.beats), texts: endCardTiming(S.beats).from };
   return { S, EC, frames: Math.ceil(EC.total * FPS), silent: (d.raw as { narrator?: string }).narrator === "planned" };
 };
 

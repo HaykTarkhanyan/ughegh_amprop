@@ -14,6 +14,7 @@ class FilmTailTest(unittest.TestCase):
     def test_real_films(self):
         self.assertAlmostEqual(film_tail.tail("hangover"), 4.4)       # out with the old card
         self.assertAlmostEqual(film_tail.tail("batman_metro"), 1.95)  # card: "over"
+        self.assertAlmostEqual(film_tail.tail("in_rainbows"), 3.45)   # the same with hold: 1.5, the list of songs
         self.assertAlmostEqual(film_tail.tail("decoy_popcorn"), 4.4)  # a Manim film has no StudioDef
 
     def test_moved_timing_is_an_error(self):

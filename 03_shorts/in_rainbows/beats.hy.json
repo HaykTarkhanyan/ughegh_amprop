@@ -13,20 +13,20 @@
   "visual": "the lines settle into ten rows: ten songs; IN RAINBOWS in the shop's colours; the box takes a 0"
  },
  {
-  "key": "you",
-  "text": "Իսկ դու ինչքա՞ն կգրեիր։",
-  "pause_after": 2.2,
-  "visual": "the price box alone, the cursor blinks"
- },
- {
   "key": "zero",
   "text": "Խմբի երգիչ Թոմ Յորքը պատմում էր՝ կարծում էինք, թե ոչ ոք չի վճարի, բայց վճարեց մոտ կեսը։ Մի անկախ հաշվարկով՝ վճարողները միջինը 6 դոլար են տվել։",
   "screen_small": "Blitz, 2008; comScore, 2007",
   "visual": "ten listeners, one line each, all the same; ten zeros; five turn into coins, then four; \"average $6\"; \"the band disagreed\""
  },
  {
+  "key": "free",
+  "text": "Իսկ ինչո՞ւ կարող էին այդպես վարվել։ Ձայնագրող ընկերության հետ պայմանագիրն ավարտվել էր, խումբն ազատ էր։ Յորքն ասում էր՝ պայմանագիր չունենք, ստուդիա ունենք, սերվեր ունենք. էլ ի՞նչ անեինք։",
+  "screen_small": "Թոմ Յորք, Wired, 2007",
+  "visual": "a contract tears in two; the ten lines break free and fill the page; Yorke counts on a list: no contract, a studio, a server, and shrugs"
+ },
+ {
   "key": "leak",
-  "text": "Իսկ ինչո՞ւ ինտերնետով։ Խմբի ու Յորքի վերջին չորս ալբոմները ժամանակից շուտ արտահոսել էին այնտեղ։ Որոշեցին՝ այս անգամ ծորակն իրենք կբացեն։",
+  "text": "Մանավանդ որ խմբի ու Յորքի վերջին չորս ալբոմները ժամանակից շուտ արտահոսել էին ինտերնետ։ Որոշեցին՝ այս անգամ ծորակն իրենք կբացեն։",
   "screen_small": "Թոմ Յորք, Wired, 2007",
   "visual": "four records drip, each before its day (the fourth is Yorke's own); then a tap opens and the ten lines pour"
  },
@@ -68,14 +68,19 @@
  },
  {
   "key": "limit",
-  "text": "Յորքն ինքն էր ասում՝ սա միայն մեզ մոտ է ստացվում, որովհետև արդեն հայտնի ենք։ Հաջորդ ալբոմներն այդպես չվաճառեցին։",
-  "screen_small": "Թոմ Յորք, Wired, 2007",
-  "visual": "one big bright stage, small dark ones around it"
+  "text": "Իսկ ինչո՞ւ հաջորդ ալբոմներն էլ այդպես չվաճառեցին։ Յորքն ասում էր՝ մի անգամվա բան էր, հիմա արդեն նույն նշանակությունը չէր ունենա։",
+  "screen_small": "Թոմ Յորք, The Hollywood Reporter, 2008",
+  "visual": "the two next albums with price tags and their names; then the band on stage under the ten lights: once"
  },
  {
   "key": "closing",
   "text": "Գուցե հարցականը երաժշտության մասին չէր, այլ քո։ Դե, ինչքա՞ն կգրեիր։",
   "screen": "Հարցականը|քո մասի՞ն էր",
   "visual": "the ten lines draw one big question mark; it shrinks into the price box: the first frame"
+ },
+ {
+  "key": "listen",
+  "text": "Ես ահավոր խորհուրդ կտամ ալբոմը լսել, ֆանտաստիկն ա։",
+  "visual": "the ten lines become ten rows, and on each of them stands a song of the album; ten notes"
  }
 ]

@@ -10,23 +10,25 @@ Aik, 31 December 2026: "Pls also create a new video on story of in rainbows albu
 
 Codex's points not taken: the question «Կարծես ձախողո՞ւմ է» stays (it is a question, and the turn needs it); the $15 stays on the screen only; the closing stays.
 
+**Version 3 (1 January 2027, Aik's two comments on draft 2):** "remove part saying how much would you pay and then pause": the beat `you` is gone, the question is asked once, at the very end. "there were some details about study finishing their obligation with the label and getting more freedom, right?": the new beat `free` after the result, in Yorke's own words. Then two more: "why they didnt do the next albums like that as well if that was such a success?" (`limit` now asks this and gives Yorke's answer; the sleeves carry their names) and the last beat `listen`, Aik's own sentence word for word, with the ten songs on the ten lines.
+
 **Who would one send it to?** A friend who loves Radiohead, or the one who never pays for anything.
 
 **Open questions:** RB1 is the story right in this order; RB2 the look; RB3 the cover: the question mark (made) or the fence; RB4 go for the full size.
 
 <!-- script:start -->
 
-13 beats, 1,708 characters (1,754 with numbers spelled out): ~119 s of speech, ~2:04 with pauses and the end tail, 2.2 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+13 beats, 1,861 characters (1,907 with numbers spelled out): ~130 s of speech, ~2:13 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Ուզում ես նոր ալբոմ գնել, իսկ գինը նշված չէ։ Կողքին հարցական է։ Սեղմում ես՝ «դո՛ւ որոշիր»։ Նորից ես սեղմում՝ «չէ, լուրջ, դո՛ւ որոշիր»։
 
 **2. who.** 2007 թվականին Ռադիոհեդ խումբն այսպես վաճառեց իր նոր ալբոմը՝ «Ին Ռեյնբոուսը»։ Կարող էիր նույնիսկ զրո գրել։
 
-**3. you.** Իսկ դու ինչքա՞ն կգրեիր։ *[pause 2.2 s]*
+**3. zero.** Խմբի երգիչ Թոմ Յորքը պատմում էր՝ կարծում էինք, թե ոչ ոք չի վճարի, բայց վճարեց մոտ կեսը։ Մի անկախ հաշվարկով՝ վճարողները միջինը 6 դոլար են տվել։
 
-**4. zero.** Խմբի երգիչ Թոմ Յորքը պատմում էր՝ կարծում էինք, թե ոչ ոք չի վճարի, բայց վճարեց մոտ կեսը։ Մի անկախ հաշվարկով՝ վճարողները միջինը 6 դոլար են տվել։
+**4. free.** Իսկ ինչո՞ւ կարող էին այդպես վարվել։ Ձայնագրող ընկերության հետ պայմանագիրն ավարտվել էր, խումբն ազատ էր։ Յորքն ասում էր՝ պայմանագիր չունենք, ստուդիա ունենք, սերվեր ունենք. էլ ի՞նչ անեինք։
 
-**5. leak.** Իսկ ինչո՞ւ ինտերնետով։ Խմբի ու Յորքի վերջին չորս ալբոմները ժամանակից շուտ արտահոսել էին այնտեղ։ Որոշեցին՝ այս անգամ ծորակն իրենք կբացեն։
+**5. leak.** Մանավանդ որ խմբի ու Յորքի վերջին չորս ալբոմները ժամանակից շուտ արտահոսել էին ինտերնետ։ Որոշեցին՝ այս անգամ ծորակն իրենք կբացեն։
 
 **6. pirates.** Ու մի զարմանալի բան. ալբոմը կարող էիր ձրի քաշել խմբի կայքից։ Բայց 25 օրում մոտ 2,3 միլիոն անգամ այն տորենտներով են քաշել։ Հետազոտողների վարկածը՝ սովորություն։ Գումարած՝ խմբի կայքում պետք էր տվյալներ լրացնել։
 
