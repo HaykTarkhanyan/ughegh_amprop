@@ -1,0 +1,31 @@
+title = "In Rainbows and Batman finished; Symphony of Stones twice anew (light on photographs, then the story of the monument); two new channels started by agents of their own"
+date = "2027-01-01"
+time = "20:20"
+session_id = "7b78b2e9-fff8-45c7-89dc-9d6c01770a49"
+areas = ["03_shorts/stone_symphony", "03_shorts/batman_metro", "03_shorts/in_rainbows", "03_shorts/render", "03_shorts/tools", "04_everyday_science", "05_book_lover"]
+done = [
+  "In Rainbows: full size, 3,993 frames, 133.1 s, -14.2 LUFS, looked through. Aik approved the film; text, cover, day and hour are open (RP1 to RP3).",
+  "Batman: the metro's melody plays to its last note and rings on under the narrator (ring_after), a cover of its own, full size, 2,964 frames, 98.8 s, -14.2 LUFS. Aik approved the film; BP1 to BP3 open.",
+  "Symphony of Stones, version 2: no drawn world, light on real photographs (parts/rocklight.tsx), stones that play notes, a map from measured heights. DECISIONS #108.",
+  "Symphony of Stones, version 3 after Aik's words: the story of a monument people know. New script and scenes, the saws of the 2000s with the price of a stone (Hetq, 2007), facts, plan, cover and posting text. DECISIONS #109, a rule in 03_shorts/README.md.",
+  "Noise in shaders drew dark squares on Colab's chip only: integer hash, learning 2027-01-01-2222.",
+  "Book channel (05_book_lover, its own agent): names, 12 books, three looks with moving samples, the checked script of the first film (habit_21). Log 2027-01-01-2148.",
+]
+pending = [
+  "Symphony of Stones, draft 3: SY1 look, SY2 story, SY3 playing stones, SY4 last line, SY5 full size.",
+  "Finals page: BP1 to BP3, RP1 to RP3 (day and hour, cover, texts).",
+  "Book channel: BL1 to BL6 on 05_book_lover/review.html.",
+  "Everyday Science (04_everyday_science, its own agent) was still at work when this was written.",
+  "QR code, draft 1: QR1 to QR4. IG1, Karsh (KR1, KR3, KR6, KR7), the shortlist of 31 December.",
+]
+next = [
+  "2 January, about 14:15: first count of the hangover film (YouTube and TikTok by Claude with TikTok's retention curves; Facebook and Instagram read by Aik).",
+  "3, 4 and 5 January: counts of amberd_road, earworm and snow_quiet.",
+  "leap_years is dated 5 January: white shirt, full render, cover, Aik's look; start by 3 January.",
+]
+files = ["03_shorts/render/src/three/StoneSymphony3D.tsx", "03_shorts/render/src/three/parts/rocklight.tsx", "03_shorts/stone_symphony/beats.hy.json", "03_shorts/stone_symphony/FACTS.md", "03_shorts/stone_symphony/PLAN.md", "03_shorts/tools/non_essential/stone_land.py", "DECISIONS.md"]
+commits = ["8534064", "4a9e2e3", "aa175ae", "3c73985", "70d6394", "874749f", "a83d7a5"]
+notes = [
+  "The findings on what holds viewers made the film shorter, but the wrong kind of film: a question about shapes. For a place people know the name of the place is the hook; Aik had to say it.",
+  "Reading the newspaper articles themselves, not their summary, gave the best line of the film: a stone for 250 to 300 drams.",
+]

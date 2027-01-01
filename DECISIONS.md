@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 109. A film about a place or a monument people know is told as its story, not as an explanation
+
+- **Date / status:** 2027-01-01, active
+- **Decision:** Such a film opens with the place by its name and where it lies, then the strange thing about it; the science is one chapter of its story, and what people did to it is another. Symphony of Stones was written again this way (version 3); the rule stands in `03_shorts/README.md`.
+- **Why:** Aik on version 2, which opened with a question about the shape of the stones: "this is kind of for Armenian audience in this case ... instead of just an explainer on how that happens, more like this is a monument that we know quite well and this is a story about it. Kind of like with the Aragat's Ambert story ... It did quite well on Instagram".
+- **Alternatives rejected:** version 2 with a new first sentence only (the rest stays a lesson); leaving the place out of the opening, as the second check by Codex proposed (the viewers know the place, its name is what stops them).
+- **What would change this:** the retention curves and skip rates of `amberd_road` and `stone_symphony` are worse in the first ten seconds than those of films that open on a question.
+
 ## 108. A film about a real place is made of light on photographs of that place
 
 - **Date / status:** 2027-01-01, active; first in `stone_symphony`, waits for Aik's word (SY1)
