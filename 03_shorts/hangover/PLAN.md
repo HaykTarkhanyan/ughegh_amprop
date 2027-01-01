@@ -30,27 +30,29 @@ From `_knowledge/short_videos/short_video_design_evidence_2026-12-29.md`; none o
 
 ## The script (Armenian)
 
+**Version 6 (Aik, 1 January 2027, on the finished film):** "remove the part about calling 103 and so on, youre being too llm-ishly cautions, it will just hurt the video; u didnt change the tshirt to be on white background; dont say after each alchohol drink one water just say that also drink some water; dont say magic powders, just say the drugs its enough; remove the ending part of eat xash because tasty". Then: "pls put more care into cover image as well, and say paxmel in bracketrs there as well". Out: the ambulance beat, the powder stall, the family at the khash, "better without gas", "or don't drink at all". Aik's own last line is back («մի բաժակ պակաս»). The cover is `HangoverCover.tsx`.
+
 <!-- script:start -->
 
-9 beats, 1,535 characters (1,548 with numbers spelled out): ~106 s of speech, ~1:48 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+9 beats, 1,505 characters (1,518 with numbers spelled out): ~104 s of speech, ~1:46 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Հունվարի 1-ի առավոտն է, ու գլուխդ պայթում է։ Ջուր կամ Ջերմո՞ւկ խմես, մի բաժակ էլ գարեջո՞ւր, թե՞ խաշ ուտես։ Խումհարի ապացուցված դեղ չկա։ Բայց մի հնարք կա, որ պիտի անես դեռ սեղանի մոտ, ու ցանկալի է՝ քեզ չբռնեն։
 
-**2. trick.** Հնարքը սա է. ամեն բաժակից հետո մի բաժակ ջուր կամ Ջերմուկ խմիր։ Եթե բռնեն, ոմանք կասեն՝ ժուլիկություն է։ Թող ասեն։
+**2. trick.** Հնարքը սա է. արանքում մի քիչ էլ ջուր կամ Ջերմուկ խմիր։ Եթե բռնեն, ոմանք կասեն՝ ժուլիկություն է։ Թող ասեն։
 
-**3. water.** Բայց ջուրը հակաթույն չէ։ Ճապոնիայում 13 տղամարդ երկու երեկո նույնքան սակե խմեցին՝ մի երեկո առանց ջրի, մյուսը՝ մոտ մեկ լիտր ջրի հետ։ Խումհարի տարբերություն չգտան։ Փորձը փոքր էր, բայց հուշում է. եթե նույնքան խմես, ջուրը քեզ չի փրկի։ Գաղտնիքն ուրիշ է. քանի դեռ Ջերմուկ ես խմում, օղի չես խմում։
+**3. water.** Բայց ջուրը հակաթույն չէ։ Ճապոնիայում 13 տղամարդ երկու երեկո նույնքան սակե խմեցին՝ մի երեկո՝ առանց արանքում ջուր խմելու, մյուսը՝ մոտ մեկ լիտր ջրի հետ։ Խումհարի մեջ տարբերություն չգտան։ Փորձը փոքր էր, բայց հուշում է. եթե նույնքան խմես, ջուրը քեզ չի փրկի։ Գաղտնիքն ուրիշ է. քանի դեռ Ջերմուկ ես խմում, օղի չես խմում։
 
 **4. food.** Մեկ էլ՝ սոված մի՛ սկսիր. կուշտ փորին նույն բաժակից արյանդ մեջ ավելի քիչ ալկոհոլ է հասնում։
 
-**5. beer.** Հիմա՝ գարեջուրը։ Տարօրինակ է, բայց խումհարն ամենաուժեղն է ոչ թե երբ հարբած ես, այլ երբ արյանդ մեջ ալկոհոլ համարյա չի մնացել։ Առավոտյան մի բաժակից կարող է մի քիչ թեթևանաս, բայց ոչ երկար. նոր ալկոհոլը կարող է խումհարը միայն ձգել։
+**5. beer.** Հիմա՝ գարեջուրը։ Տարօրինակ է, բայց խումհարն ամենաուժեղն է ոչ թե երբ հարբած ես, այլ երբ արյանդ մեջ ալկոհոլ համարյա չի մնացել։ Առավոտյան մի բաժակից կարող է մի քիչ թեթևանաս, բայց ոչ երկար. նոր ալկոհոլը կարող է խումհարը նաև ձգել։
 
-**6. pills.** Իսկ դեղե՞րը, հրաշք փոշինե՞րը։ Գիտնականները հավաքեցին 21 փորձ և բոլոր ապացույցների որակը գնահատեցին շատ ցածր։ Պարացետամոլից էլ զգույշ եղիր. ալկոհոլի հետ այն կարող է վնասել լյարդդ։
+**6. pills.** Իսկ դեղե՞րը։ Գիտնականները հավաքեցին 21 փորձ, ու արդյունավետության բոլոր ապացույցների որակը գնահատեցին շատ ցածր։ Պարացետամոլ էլ մի՛ խմիր. ալկոհոլի հետ այն կարող է վնասել լյարդդ։
 
 **7. khash.** Իսկ խա՞շը։ Փնտրեցինք, բայց ոչ մի գիտական փորձ չգտանք։ Այսինքն՝ ապացուցված չէ ո՛չ որ օգնում է, ո՛չ էլ որ չի օգնում։ Կամավորներ կա՞ն։
 
-**8. morning.** Իսկ եթե արդեն ո՞ւշ է։ Ծարավդ հագեցրու ջրով կամ Ջերմուկով, մի թեթև բան կեր ու քնիր։ Ղեկին մի՛ նստիր, ուշադրությունդ դեռ տեղը չէ։ Մնացածը ժամանակի գործն է. խումհարը սովորաբար մեկ օրում անցնում է։
+**8. morning.** Իսկ եթե արդեն ո՞ւշ է։ Ծարավդ հագեցրու ջրով կամ Ջերմուկով, մի թեթև բան կեր ու քնիր։ Ղեկին մի՛ նստիր. արյանդ մեջ դեռ կարող է ալկոհոլ լինել։ Մնացածը ժամանակի գործն է. խումհարը սովորաբար մեկ օրում անցնում է։
 
-**9. closing.** Խաշը կեր, որովհետև համեղ է, ոչ թե որովհետև դեղ է։ Իսկ միակ հուսալի դեղը երեկ երեկոյան էր՝ մի բաժակ պակաս։
+**9. closing.** Իսկ միակ հուսալի դեղը երեկ երեկոյան էր՝ մի բաժակ պակաս։
 
 <!-- script:end -->
 

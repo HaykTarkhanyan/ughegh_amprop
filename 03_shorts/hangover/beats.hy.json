@@ -8,9 +8,9 @@
  },
  {
   "key": "trick",
-  "text": "Հնարքը սա է. ամեն բաժակից հետո մի բաժակ ջուր կամ Ջերմուկ խմիր, ավելի լավ է՝ առանց գազի։ Եթե բռնեն, ոմանք կասեն՝ ժուլիկություն է։ Թող ասեն։",
-  "screen_small": "MedlinePlus (ԱՄՆ), HSE (Իռլանդիա)",
-  "visual": "The New Year table at night. A row of glasses fills in turns: vodka, water, vodka, water. On 'բռնեն' a torch beam and the friends' faces, the hero with a water glass; on 'Թող' a shrug and a sip."
+  "text": "Հնարքը սա է. արանքում մի քիչ էլ ջուր կամ Ջերմուկ խմիր։ Եթե բռնեն, ոմանք կասեն՝ ժուլիկություն է։ Թող ասեն։",
+  "screen_small": "MedlinePlus (ԱՄՆ)",
+  "visual": "The New Year table at night. Glasses fill one after another, and water and Jermuk turn up among them. On 'բռնեն' a torch beam and the friends' faces, the hero with a water glass; on 'Թող' a shrug and a sip."
  },
  {
   "key": "water",
@@ -32,9 +32,9 @@
  },
  {
   "key": "pills",
-  "text": "Իսկ դեղե՞րը, հրաշք փոշինե՞րը։ Գիտնականները հավաքեցին 21 փորձ, ու արդյունավետության բոլոր ապացույցների որակը գնահատեցին շատ ցածր։ Պարացետամոլ էլ մի՛ խմիր. ալկոհոլի հետ այն կարող է վնասել լյարդդ։",
+  "text": "Իսկ դեղե՞րը։ Գիտնականները հավաքեցին 21 փորձ, ու արդյունավետության բոլոր ապացույցների որակը գնահատեցին շատ ցածր։ Պարացետամոլ էլ մի՛ խմիր. ալկոհոլի հետ այն կարող է վնասել լյարդդ։",
   "screen_small": "Roberts et al., 2022; NIAAA (ԱՄՆ)",
-  "visual": "The powder stall, 21 jars, the shelf tilts; the liver as a boiler room, the pill and the glass, a warning."
+  "visual": "21 jars, the shelf tilts; the liver as a boiler room, the pill and the glass, a warning."
  },
  {
   "key": "khash",
@@ -48,16 +48,9 @@
   "visual": "The morning after: water and Jermuk by the bed, toast, a blanket; the car keys go into a drawer; the clock goes round, the creature packs and leaves."
  },
  {
-  "key": "danger",
-  "text": "Բայց եթե մեկին չես կարողանում արթնացնել, կամ նա դանդաղ է շնչում, դա խումհար չէ։ Իսկույն զանգիր 103 ու մենակ մի՛ թող։",
-  "screen": "դա խումհար չէ. 103",
-  "screen_small": "NIAAA (ԱՄՆ), HSE (Իռլանդիա)",
-  "visual": "The sofa at night: a friend who does not wake up, the hero next to him with a hand on his shoulder. The creature shakes its head: not me. A large 103."
- },
- {
   "key": "closing",
-  "text": "Խաշը կեր, որովհետև համեղ է, ոչ թե որովհետև դեղ է։ Իսկ միակ հուսալի դեղը երեկ երեկոյան էր՝ քիչ խմել կամ ընդհանրապես չխմել։",
-  "screen": "միակ հուսալի դեղը՝ քիչ խմել",
-  "visual": "The family at the khash. Then last night again: a hand covers the glass, the creature turns back into the snow. Screen line. Loop to frame 0."
+  "text": "Իսկ միակ հուսալի դեղը երեկ երեկոյան էր՝ մի բաժակ պակաս։",
+  "screen": "միակ հուսալի դեղը՝ մի բաժակ պակաս",
+  "visual": "Last night again: a hand covers the glass, the creature turns back into the snow. Screen line. Loop to frame 0."
  }
 ]

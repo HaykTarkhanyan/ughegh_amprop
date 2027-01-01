@@ -78,3 +78,5 @@ participants and "no remedy twice".
 - Darker spirits may be worse: 95 people felt worse after bourbon than after vodka (Rohsenow et al., 2010,
   doi 10.1111/j.1530-0277.2009.01116.x, abstract).
 - Khash in a medical book of 1184 (Mkhitar Heratsi): only from Wikipedia, not checked, so not used.
+
+**Version 6 (1 January 2027):** the claims about the ambulance (103), gas in the water and "not drinking at all" are no longer in the film; nothing new was added.

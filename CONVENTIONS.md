@@ -104,6 +104,13 @@ Recurring choices, written down once they have been made twice.
 - No Gemini review (`tools/gemini_review.py`) without asking Aik first, even though it costs only 2-3 cents (Aik, 2026-12-28: "pls dont do
   gemini reviews without asking me"). The Gemini voice (`tts_gemini.py`) is a different thing and stays as it is.
 
+## Tone (DECISIONS #103)
+
+- A film says the interesting thing and trusts the viewer. No emergency numbers, no "this is not medical advice", no "or better don't at all", no extra hedge on a joke, in the voice, on screen or in the
+  posting text, unless Aik asks for it. A fact check may correct a claim; it does not add a warning scene. What a check wants to add goes to Aik as a question.
+- The hero wears the white shirt with the logo (`tee: true`); `check_cues.py` reminds.
+- A cover is composed for itself (a `<Name>Cover.tsx` still, as `HangoverCover.tsx`, `InRainbowsCovers.tsx`), not a film frame in a box.
+
 ## English films (DECISIONS #100)
 
 - New tools never name `beats.hy.json`: they ask `tools/lang.py` (`beats_path`, `lang_of`, `folders`, `channel_of`).

@@ -1019,3 +1019,6 @@ datetime,model,voice,chars,tokens_in,tokens_audio,audio_s,usd_est,out
 2027-01-01T02:44:36,gemini-3.8-flash-tts,Sadaltager,147,85,267,10.7,0.00245,wave.wav
 2027-01-01T02:44:40,gemini-3.8-flash-tts,Sadaltager,104,61,167,6.7,0.00153,doubt.wav
 2027-01-01T02:44:43,gemini-3.8-flash-tts,Sadaltager,59,39,114,4.5,0.00105,closing.wav
+2027-01-01T13:02:18,gemini-3.8-flash-tts,Sadaltager,105,63,208,8.3,0.00190,trick.wav
+2027-01-01T13:02:26,gemini-3.8-flash-tts,Sadaltager,176,97,324,12.9,0.00296,pills.wav
+2027-01-01T13:02:30,gemini-3.8-flash-tts,Sadaltager,55,30,95,3.8,0.00087,closing.wav

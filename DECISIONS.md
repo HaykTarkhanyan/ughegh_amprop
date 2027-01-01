@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 103. No safety lectures in the films; the white shirt is the standard; covers are drawn for themselves
+
+- **Date / status:** 2027-01-01, active
+- **Decision:** (1) Films carry no emergency advice, disclaimers or "better not at all" lines. (2) Every film that is not out yet gets the white shirt (`tee: true`, #90) before its full-size render; `render/check_cues.py` prints a reminder. (3) A cover is its own composition.
+- **Why:** Aik on the hangover film: "remove the part about calling 103 and so on, youre being too llm-ishly cautions, it will just hurt the video; u didnt change the tshirt to be on white background", then "pls put more care into cover image as well, and say paxmel in bracketrs there as well". The ambulance scene, "better without gas" and "or don't drink at all" had been added by Claude after the fact checks; Aik's own version did not have them.
+- **Alternatives rejected:** keeping the warning in the posting text only (the same tone, read by fewer people).
+- **What would change this:** a film whose subject is the emergency itself (defibrillator).
+
 ## 102. In Rainbows has a look of its own: a black page and ten lines of light
 
 - **Date / status:** 2026-12-31, active for this one film; Aik has not seen it yet
@@ -105,7 +113,7 @@ The same day: the render lock now lets a render start down to 10 GB of free disk
 
 ## 90. The hero gets a white shirt with green sleeves; the logo on it is larger (first tried in the earworm Short)
 
-- **Date / status:** 2026-12-28, in `earworm` (approved by Aik); `waiting` keeps the green shirt, because the white beard, the joke of that film, gets lost on white (Aik)
+- **Date / status:** 2026-12-28, the standard since 2027-01-01 (#103); first in `earworm` (approved by Aik); `waiting` keeps the green shirt, because the white beard, the joke of that film, gets lost on white (Aik)
 - **Decision:** `tee: true` in a `ToyLook` (`render/src/three/studio.tsx`) draws the torso white, the sleeves in the colour of `top`, and the logo from `public/brand/shirt_tee.png` (565 px, cut out of `profile_logo.png`; the old print has 240 px). Without `tee` nothing changes.
 - **Why:** Aik: "the tshirt doesnt look nice maybe we put the logo on white bg", then "lets try c" of three sketches. The logo's green letters vanished on the green shirt, and the name was too small to read.
 - **Alternatives rejected:** a white patch with the logo on the green shirt (looks like a sticker); a round badge with only the brain (no name).
