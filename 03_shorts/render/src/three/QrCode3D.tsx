@@ -1,6 +1,7 @@
 // qr_code: how a phone reads a code with a piece bitten off (03_shorts/qr_code: PLAN.md, script, FACTS.md).
 // The code is a bar of dark and white chocolate, and the three big squares of every QR code are its three eyes: a dark ring, a white ring, a pupil of 3 x 3. It is a real code (version 1, level H,
-// the text MENU), and the bite is the biggest one that a reader survives (8 of 26 signs). It must never be readable in the film (TikTok does not recommend videos with a QR code), so the pupils look about.
+// the text MENU), and the bite is the biggest one that a reader survives (8 of 26 groups). It must never be readable in the film (TikTok does not recommend videos with a QR code): the pupils look about,
+// and because that alone was not enough (one reader of two found it in 26 of 606 frames), one square is changed in each group of SPOILT: 13 wrong groups, and the code can repair 8.
 // One colour, one meaning: gold = the message, teal = the reserve, green = the phone has read it.
 import React from "react";
 import * as THREE from "three";
@@ -35,7 +36,7 @@ const times = (S: Timeline) => ({
   sam: S.beat("same").start, idea: S.at("same", "սկզբունքը"), lose: S.at("same", "կորցնել"), ate8: S.at("same", "հենց"),
   log: S.beat("logo").start, stick: S.at("logo", "լոգո", 0), room: S.at("logo", "ազատ"), cover: S.at("logo", "փակում"), forgive: S.at("logo", "ներում"),
   eye: S.beat("eyes").start, but: S.at("eyes", "աչքերը"), three: S.at("eyes", "երեք"), know: S.at("eyes", "գտնում"), turn: S.at("eyes", "հասկանում"), up: S.at("eyes", "վերևը"),
-  har: S.beat("hara").start, hunt: S.at("hara", "թռուցիկներ"), got: S.at("hara", "Գտան"), m: [S.at("hara", "մեկ", 0), S.at("hara", "մեկ", 1), S.at("hara", "երեք"), S.at("hara", "մեկ", 2), S.at("hara", "մեկ", 3)], angle: S.at("hara", "անկյան"),
+  har: S.beat("hara").start, bw: S.at("hara", "գտնեն"), got: S.at("hara", "Գտան"), m: [S.at("hara", "մեկ", 0), S.at("hara", "մեկ", 1), S.at("hara", "երեք"), S.at("hara", "մեկ", 2), S.at("hara", "մեկ", 3)], angle: S.at("hara", "անկյան"),
   fai: S.beat("fail").start, bite2: S.at("fail", "կերավ") + 0.1, blind: S.at("fail", "հեռախոսը"), none: S.at("fail", "գտնում"),
   clo: S.beat("closing").start, finger: S.at("closing", "մատով"), ok: S.at("closing", "կկարդա"), last: S.at("closing", "Միայն"), shut: S.at("closing", "աչքերը"), dont: S.at("closing", "փակիր", 1), end: stop(S),
 });
@@ -46,6 +47,7 @@ type Sh = ShotOf<Tm>;
 const N = 21, U = 0.06;
 const BITS = ["111111101000101111111", "100000100000101000001", "101110100001001011101", "101110101110101011101", "101110100010101011101", "100000100110001000001", "111111101010101111111", "000000000101100000000", "001011101110110001001", "000111010100011000010", "010000111110110011111",
   "111101001000001000000", "000100111110000010110", "000000001000000100110", "111111100000101100011", "100000101100001110010", "101110101000110101111", "101110100001010100010", "101110101100001011101", "100000100000010101010", "111111100000010010111"];
+const SPOILT = [0, 2, 3, 5, 7, 8, 11, 13, 15, 18, 20, 22, 25];
 type Cell = { r: number; c: number; dark: boolean; w: number; j: number; eye: number; inner: boolean };
 const EYE: [number, number][] = [[3, 3], [3, 17], [17, 3]]; // the middles of the three eyes
 const eyeOf = (r: number, c: number) => (r < 7 && c < 7 ? 0 : r < 7 && c >= 14 ? 1 : r >= 14 && c < 7 ? 2 : -1);
@@ -55,7 +57,7 @@ const CELLS: Cell[] = (() => { // the signs in the order of the standard: two co
   let k = 0, up = true;
   for (let c = N - 1; c > 0; c -= 2) { if (c === 6) c--; for (let i = 0; i < N; i++) { const r = up ? N - 1 - i : i; for (const q of [c, c - 1]) if (!fixed(r, q)) w.set(r * N + q, k++); } up = !up; }
   if (k !== 208) throw new Error(`qr_code: ${k} squares instead of 208`);
-  return Array.from({ length: N * N }, (_, i) => { const r = Math.floor(i / N), c = i % N, e = eyeOf(r, c), n = w.get(i), [er, ec] = e < 0 ? [0, 0] : EYE[e]; return { r, c, dark: BITS[r][c] === "1", w: n === undefined ? -1 : Math.floor(n / 8), j: n === undefined ? 0 : n % 8, eye: e, inner: e >= 0 && Math.abs(r - er) < 3 && Math.abs(c - ec) < 3 }; });
+  return Array.from({ length: N * N }, (_, i) => { const r = Math.floor(i / N), c = i % N, e = eyeOf(r, c), n = w.get(i), [er, ec] = e < 0 ? [0, 0] : EYE[e]; const g = n === undefined ? -1 : Math.floor(n / 8), wrong = SPOILT.includes(g) && (n as number) % 8 === (g * 3) % 8; return { r, c, dark: (BITS[r][c] === "1") !== wrong, w: n === undefined ? -1 : Math.floor(n / 8), j: n === undefined ? 0 : n % 8, eye: e, inner: e >= 0 && Math.abs(r - er) < 3 && Math.abs(c - ec) < 3 }; });
 })();
 const home = (r: number, c: number): V3 => [(c - 10) * U, (10 - r) * U, 0];
 const bitten = (q: { r: number; c: number }) => Math.hypot(q.r - 20.5, q.c - 20.5) < 8.5; // the biggest bite a reader survives
@@ -248,19 +250,19 @@ const Board: React.FC = () => (
     {BX0.map((x) => <RBox key={x} at={[x, 0.78, -0.02]} size={[0.012, 1.2, 0.006]} r={0.002} mat={clay("#CDB891")} shadow={false} />)}
   </>
 );
-const Sweet: React.FC<{ i: number; k: number; ghost?: boolean; dy?: number }> = ({ i, k, ghost, dy = 0 }) => k <= 0.02 ? null : (
-  <group position={[BX0[i], yOf(VAL[i]) + dy, 0.06]} scale={k}>
+const Sweet: React.FC<{ i: number; k: number; ghost?: boolean; dy?: number; home?: number; t?: number }> = ({ i, k, ghost, dy = 0, home: q = 1, t = 0 }) => k <= 0.02 ? null : ( // home 0: big, in the middle of the board; 1: at its place
+  <group position={[lerp(i ? 0.27 : -0.27, BX0[i], q), lerp(0.8 + 0.02 * Math.sin(t * 4 + i * 2), yOf(VAL[i]), q) + dy + 0.16 * Math.sin(Math.PI * q), lerp(0.22, 0.06, q)]} scale={k * lerp(2.3, 1, q)}>
     <Ball at={[0, 0, 0]} r={[0.092, 0.092, 0.06]} mat={ghost ? fade(i < 2 ? GOLD : TEAL, 0.55, { emissive: i < 2 ? GOLD : TEAL, glow: 0.4 }) : gloss(i < 2 ? GOLD : TEAL)} shadow={!ghost} />
     <Words at={[0, -0.002, 0.066]} h={0.105} color={i < 2 ? "#3A1F15" : "#FFFFFF"}>{String(VAL[i])}</Words>
   </group>
 );
 const Line: Sh = ({ t, T }) => {
-  const eat = t > T.eat - 0.1, view = shotAt(t, [{ at: T.imag - 1, c: [0, 0.8, 0], h: 1.72, yaw: 0.14, pitch: 0.05 }, { at: T.imag, dur: 6, c: [0, 0.8, 0], h: 1.6, yaw: -0.04, pitch: 0.05 }, { at: T.eat - 0.2, dur: 1.0, c: [0.12, 0.78, 0], h: 1.72, yaw: 0.02, pitch: 0.05 }, { at: T.left, dur: 2.5, c: [0, 0.82, 0], h: 1.56, yaw: 0.06, pitch: 0.05 }]);
-  const e1 = T.gulp - 0.55, e2 = T.gulp + 0.12, gone1 = t > e1, gone2 = t > e2, kIn = (i: number) => pop(t, [T.dots - 0.1, T.dots + 0.15, T.more + 0.05, T.more + 0.35][i]) ;
+  const eat = t > T.eat - 0.1, view = shotAt(t, [{ at: T.imag - 1, c: [0, 0.8, 0], h: 1.72, yaw: 0.14, pitch: 0.05 }, { at: T.imag, dur: 6, c: [0, 0.8, 0], h: 1.6, yaw: -0.04, pitch: 0.05 }, { at: T.eat - 0.2, dur: 1.0, c: [0.12, 0.78, 0], h: 1.72, yaw: 0.02, pitch: 0.05 }, { at: T.left, dur: 2.5, c: [0.16, 0.8, 0], h: 1.72, yaw: 0.06, pitch: 0.05 }]);
+  const e1 = T.gulp - 0.55, e2 = T.gulp + 0.12, gone1 = t > e1, gone2 = t > e2, kIn = (i: number) => pop(t, [T.two - 0.1, T.two + 0.25, T.more + 0.05, T.more + 0.35][i]), put = (i: number) => (i < 2 ? smooth((t - T.dots - 0.1 - 0.18 * i) / 0.55) : 1);
   const d1 = smooth((t - T.draw + 0.15) / 0.6), fall = smooth((t - e2 - 0.1) / 0.45), d2 = smooth((t - T.again + 0.35) / 0.55), a: V3 = [-0.66, yOf(2) - 0.1125, 0.02], b: V3 = [0.66, yOf(5) + 0.1125, 0.02];
   const P = (k: number): V3 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), 0.02];
   // the brain: from the right, takes the 5, then the gold 3
-  const s1 = smooth((t - e1 + 0.6) / 0.5), s2 = smooth((t - e1 - 0.08) / 0.5), s3 = smooth((t - e2 - 0.25) / 0.6), bx = lerp(lerp(lerp(1.5, 0.74, s1), 0.2, s2), 1.3, s3), jump = 0.44 * Math.sin(Math.PI * clamp01((t - e1 + 0.5) / 0.95)) + 0.1 * bump(t, e2 - 0.3, 0.5);
+  const s1 = smooth((t - e1 + 0.6) / 0.5), s2 = smooth((t - e1 - 0.08) / 0.5), s3 = smooth((t - e2 - 0.25) / 0.6), bx = lerp(lerp(lerp(1.5, 0.74, s1), 0.2, s2), 1.0, s3), jump = 0.44 * Math.sin(Math.PI * clamp01((t - e1 + 0.5) / 0.95)) + 0.1 * bump(t, e2 - 0.3, 0.5);
   const biting = Math.max(bump(t, e1 - 0.45, 0.5), bump(t, e2 - 0.4, 0.45));
   return (
     <>
@@ -269,7 +271,7 @@ const Line: Sh = ({ t, T }) => {
         <Board />
         {d1 > 0.01 && fall < 1 ? <group position={[0, -0.9 * fall * fall, 0.25 * fall]} rotation={[0, 0, -0.5 * fall]}><Seg a={a} b={P(Math.max(0.02, d1))} r={0.019} mat={gloss(PINK)} /></group> : null}
         {d2 > 0.01 ? <Seg a={a} b={P(Math.max(0.02, d2))} r={0.019} mat={gloss(PINK)} /> : null}
-        {[0, 1, 2, 3].map((i) => <Sweet key={i} i={i} k={(i === 3 && gone1) || (i === 1 && gone2) ? 0 : Math.min(1.1, kIn(i))} dy={i < 2 ? 0 : 0.3 * (1 - clamp01(kIn(i)))} />)}
+        {[0, 1, 2, 3].map((i) => <Sweet key={i} i={i} t={t} home={put(i)} k={(i === 3 && gone1) || (i === 1 && gone2) ? 0 : Math.min(1.1, kIn(i))} dy={i < 2 ? 0 : 0.3 * (1 - clamp01(kIn(i)))} />)}
         <Sweet i={3} ghost k={pop(t, T.lost - 0.1)} /><Sweet i={1} ghost={t < T.found - 0.1} k={pop(t, T.lost + 0.15) * (1 + 0.25 * bump(t, T.found - 0.12, 0.5))} />
         {eat ? <Eater t={t} at={[bx, 0, 0.5]} yaw={lerp(-0.7, 0.15, s3)} open={0.25 + 0.9 * biting} chew={s3 > 0.1 ? 1 - ramp(t, T.again, 0.5) : 0} hop={jump} face={{ look: [-0.5, 0.5], brow: 0.5 }} s={0.8} /> : null}
       </Studio>
@@ -284,14 +286,14 @@ const Line: Sh = ({ t, T }) => {
 const LOST8 = [...new Set(CELLS.filter((q) => bitten(q) && q.w >= 0).map((q) => q.w))].sort((x, y) => x - y);
 if (LOST8.length !== 8) throw new Error(`qr_code: the bite touches ${LOST8.length} groups, not 8`);
 const Same: Sh = ({ t, T }) => {
-  const view = shotAt(t, [{ at: T.sam, c: [0.1, 0.72, 0], h: 1.65, yaw: -0.14, pitch: 0.07 }, { at: T.sam + 0.05, dur: 5, c: [0.14, 0.66, 0], h: 1.34, yaw: 0.06, pitch: 0.06 }]);
+  const view = shotAt(t, [{ at: T.sam, c: [0.1, 0.72, 0], h: 1.65, yaw: -0.14, pitch: 0.07 }, { at: T.sam + 0.05, dur: 4, c: [0.14, 0.66, 0], h: 1.4, yaw: 0.06, pitch: 0.06 }, { at: T.ate8 - 0.8, dur: 0.8, c: [0.36, 0.66, 0], h: 1.66, yaw: 0.02, pitch: 0.07 }]);
   const at8 = (w: number) => T.lose - 0.1 + LOST8.indexOf(w) * 0.13, n = LOST8.filter((w) => t >= at8(w)).length, flash = bump(t, T.ate8 - 0.05, 0.6);
   return (
     <>
       <Studio view={view} {...SET}>
         <Cafe />
         <Bar t={t} gone={bitten} ghost={(q) => pop(t, at8(q.w)) * (1 - 0.35 * flash)} eyes={look3(0.85, -0.75, 0.3 * (1 - ramp(t, T.idea, 0.5)))} />
-        <Eater t={t} at={[1.16, 0, 0.2]} yaw={-0.5} open={0} face={{ look: t > T.ate8 ? [0.5, 0.9] : [-0.7, 0], brow: t > T.ate8 ? 1.2 : 0.6, worry: t > T.ate8 ? 0.8 : 0, smile: t > T.ate8 ? 0.25 : 0.7 }} />
+        <Eater t={t} at={[1.08, 0, 0.2]} yaw={t > T.ate8 ? -0.1 : -0.5} open={0} face={{ look: t > T.ate8 ? [0.5, 0.9] : [-0.7, 0], brow: t > T.ate8 ? 1.2 : 0.6, worry: t > T.ate8 ? 0.8 : 0, smile: t > T.ate8 ? 0.25 : 0.7 }} />
       </Studio>
       <Tag x={540} y={236} on={n ? pop(t, T.lose - 0.1) : 0} size={64} bg="#FFFFFF">{`${Math.max(1, n)} խումբ`}</Tag>
     </>
@@ -355,7 +357,7 @@ const Eyes: Sh = ({ t, T }) => {
 const HARA: ToyLook = { top: "#F4F6F9", legs: "#3F4A5E", hair: "#1E1A1F", style: "short", logo: false, sleeve: "#F4F6F9" };
 const PAPERS = ["#E4572E", "#F2C14E", "#7FB7BE", "#F2A0B5", "#FFFFFF", "#9AC1A1", "#C9ADDB"];
 const Hara: Sh = ({ t, T }) => {
-  const q = (t - T.har) / 0.42, n = Math.floor(Math.max(0, q)), u = Math.max(0, q) - n, day = 0.5 + 0.5 * Math.cos((t - T.har) * 4.2), view = shotAt(t, [{ at: T.har, c: [0, 1.12, 0], h: 1.75, yaw: 0.16, pitch: 0.1 }, { at: T.har + 0.05, dur: 6, c: [0, 1.1, 0], h: 1.5, yaw: -0.08, pitch: 0.1 }]);
+  const q = (t - T.har) / 0.42, n = Math.floor(Math.max(0, q)), u = Math.max(0, q) - n, day = 0.5 + 0.5 * Math.cos((t - T.har) * 4.2), view = shotAt(t, [{ at: T.har, c: [0, 1.12, 0], h: 1.75, yaw: 0.16, pitch: 0.1 }, { at: T.har + 0.05, dur: T.bw - T.har, c: [0, 1.1, 0], h: 1.5, yaw: -0.08, pitch: 0.1 }, { at: T.bw - 0.5, dur: 0.9, c: [0, 1.36, 0], h: 1.42, yaw: 0.03, pitch: 0.06 }]);
   const hx = 0.14 + 0.05 * Math.sin(t * 3), pile = (x: number, z: number, m: number, s: string) => Array.from({ length: m }, (_, i) => <RBox key={`${s}${i}`} at={[x + rnd(`${s}x${i}`, -0.02, 0.02), 0.755 + i * 0.03, z]} size={[0.3, 0.027, 0.22]} r={0.006} rot={[0, rnd(`${s}r${i}`, -0.15, 0.15), 0]} mat={clay(PAPERS[(i * 3 + s.length) % 7], { rough: 0.7 })} />);
   return (
     <Studio view={view} {...SET} at={[0, 0.9, 0]} bg="#C9B592">
@@ -367,10 +369,17 @@ const Hara: Sh = ({ t, T }) => {
       {pile(-0.72, 0.5, 9 + Math.min(9, n), "left")}{pile(0.74, 0.5, Math.max(2, 17 - n), "rig")}
       <RBox at={[lerp(0.74, -0.72, u), 0.78 + 0.03 * Math.max(0, 15 - n) * (1 - u) + 0.3 * Math.sin(Math.PI * u), 0.52]} size={[0.3, 0.02, 0.22]} r={0.005} rot={[0, 0, 1.5 * Math.sin(Math.PI * u)]} mat={clay(PAPERS[n % 7], { rough: 0.7 })} />
       {[[-1.12, 0.96, 0.2, 0.42], [-1.05, 1.33, 0.15, 0.3], [1.2, 0.92, 0.25, 0.36]].map(([x, y, z, s], i) => <group key={i}><RBox at={[x, y, z]} size={[s, s * 0.85, s]} r={0.012} rot={[0, 0.3 - 0.2 * i, 0]} mat={clay("#C79A63", { rough: 0.9 })} /><RBox at={[x, y, z]} size={[s * 0.18, s * 0.87, s * 1.01]} r={0.004} rot={[0, 0.3 - 0.2 * i, 0]} mat={clay("#E6CFA4", { rough: 0.8 })} /></group>)}
+      {t > T.bw - 0.15 ? (() => { const e = (t - T.bw + 0.15) / 0.56, j = Math.floor(e), f = e - j, W1 = TRIES[j % TRIES.length], sum = W1.reduce((a, b) => a + b, 0), k = Math.min(1, pop(f, 0, 14)), cross = f > 0.45 ? Math.min(1.1, pop(f, 0.45, 16)) : 0; let x = (-sum / 2) * 0.1; return (
+        <group position={[0, 1.96, 0.1]} scale={Math.max(0.01, k)}>
+          {W1.map((w, i) => { const q = x + (w * 0.1) / 2; x += w * 0.1; return <RBox key={i} at={[q, 0, 0]} size={[w * 0.1 - 0.008, 0.16, 0.07]} r={0.014} mat={gloss(i % 2 ? LIGHT : DARK)} />; })}
+          {cross > 0.02 ? [-1, 1].map((d) => <Seg key={d} a={[-0.15 * cross, -0.13 * d * cross, 0.09]} b={[0.15 * cross, 0.13 * d * cross, 0.09]} r={0.02} mat={gloss("#E5383B")} />) : null}
+        </group>); })() : null}
       <RBox at={[-0.02, 0.745, 0.58]} size={[0.34, 0.012, 0.25]} r={0.004} rot={[0, 0.08, 0]} mat={clay("#FFFFFF", { rough: 0.7 })} />
     </Studio>
   );
 };
+// proportions that are all over the magazines, one after another crossed out
+const TRIES = [[1, 2, 1, 1, 2], [2, 1, 1, 2, 1], [1, 1, 1, 1, 1], [1, 3, 1, 2, 1], [2, 1, 2, 1, 2], [1, 1, 2, 1, 1], [3, 1, 1, 1, 3]];
 // one eye alone: every cut through its middle is 1 1 3 1 1
 const Ratio: Sh = ({ t, T }) => {
   const a = 0.62 * Math.sin(Math.max(0, t - T.angle + 0.25) * 1.5), W1 = [1, 1, 3, 1, 1], S3 = 2.1, half = (3.5 * U * S3) / Math.cos(a), c: V3 = [0, 1.02, 0], view = shotAt(t, [{ at: T.got - 1, c: [0, 0.82, 0], h: 1.5, yaw: 0.1, pitch: 0.05 }, { at: T.got, dur: 6, c: [0, 0.82, 0], h: 1.36, yaw: -0.06, pitch: 0.05 }]);

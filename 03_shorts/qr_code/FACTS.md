@@ -1,6 +1,6 @@
 # QR code: facts and sources
 
-Checked on 1 January 2027. The code in the film is a real one: version 1, level H, the text "MENU" (mask 0). `render/public/qr_code/` needs nothing; the matrix is in the scene.
+Checked on 1 January 2027. The code behind the film is a real one: version 1, level H, the text "MENU" (mask 0); its squares are `BITS` in the scene, and all tests below were made with them. In the picture one square is changed in 13 of the 26 groups, so that nobody can scan the film (DECISIONS #106).
 
 | # | Beat | Fact | Source | How sure |
 |---|------|------|--------|----------|
