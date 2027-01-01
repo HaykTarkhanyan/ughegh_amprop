@@ -96,8 +96,10 @@ class PublishTextTest(unittest.TestCase):
         self.assertEqual((e["id"], e["privacy"], e["via"]), ("AbC-12_x", "unlisted", "hand upload"))
         publish.record_hand_upload("short", "instagram", "https://www.instagram.com/x/reel/IG/")
         data = json.loads((self.root / "short" / "published.json").read_text(encoding="utf-8"))
-        self.assertEqual(set(data), {"youtube", "instagram"})
-        self.assertNotIn("privacy", data["instagram"])
+        self.assertEqual(set(data), {"youtube"})  # the Instagram link goes into a file that git ignores
+        links = json.loads((self.root / "analytics" / "instagram_links.json").read_text(encoding="utf-8"))
+        self.assertEqual(links["short"]["url"], "https://www.instagram.com/x/reel/IG/")
+        self.assertNotIn("privacy", links["short"])
         for bad in (("myspace", "https://x.org"), ("facebook", "http://x.org")):
             with self.assertRaises(SystemExit):
                 publish.record_hand_upload("short", *bad)

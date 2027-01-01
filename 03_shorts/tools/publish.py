@@ -588,6 +588,14 @@ def record_hand_upload(short, platform, url, privacy=None):
         entry["id"] = youtube_id(url)
     if privacy:
         entry["privacy"] = privacy
+    if platform == "instagram":  # a git-ignored file: this public repo describes how the old account was disabled (DECISIONS #86), so the new one's links stay on this PC
+        f = SHORTS / "analytics" / "instagram_links.json"
+        links = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+        links[short] = entry
+        f.parent.mkdir(exist_ok=True)
+        f.write_text(json.dumps(links, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        log.info(f"recorded instagram in {f} (git-ignored)")
+        return entry
     record(short, platform, entry)
     return entry
 

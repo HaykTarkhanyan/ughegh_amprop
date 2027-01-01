@@ -12,7 +12,7 @@ The rest of this file is a history in order of writing; where it differs from th
 |---|---|---|---|
 | YouTube | Claude | `publish.py post <short> --schedule ... --yes`, then `publish.py check` | #36 |
 | TikTok | Claude | TikTok Studio in Playwright, AI label off | #68, #69 |
-| Facebook, Instagram | Aik, by hand | Claude prepares files and texts, opens the pages in Aik's own browser (Facebook always in Business Suite: https://business.facebook.com/latest/reels_composer/?asset_id=1558681767321520 , never `facebook.com/reels/create`, #101), then `publish.py record` for Facebook (Instagram links stay out of this public repo). Instagram's official API: a test with one Short from mid or late January | #86, #95 |
+| Facebook, Instagram | Aik, by hand | Claude prepares files and texts, opens the pages in Aik's own browser (Facebook always in Business Suite: https://business.facebook.com/latest/reels_composer/?asset_id=1558681767321520 , never `facebook.com/reels/create`, #101), then `publish.py record` for Facebook and Instagram (the Instagram link goes into `analytics/instagram_links.json`, which git ignores). Instagram's official API: a test with one Short from mid or late January | #86, #95 |
 | LinkedIn | nobody for now | paused by Aik: no texts, no pages to open | #97 |
 
 Aik picks the day and the hour. No post without a cover (#85).
