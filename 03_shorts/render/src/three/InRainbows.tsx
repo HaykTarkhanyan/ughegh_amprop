@@ -95,7 +95,7 @@ const plan = (T: T): Key[] => {
   const tubes: Shape = (i, u) => [540 + (i - 4.5) * 74, lerp(400, 860, u)];
   const rays = (i: number, t: number) => 0.55 + 0.45 * Math.sin(t * 3.4 + i * 1.9);
   const mark = beside(QM, 13.5);
-  return [
+  const keys: Key[] = [
     { at: -9, dur: 0.1, f: hook },
     { at: T.who - 0.35, dur: 0.9, lag: 0.03, f: rows(-40, 1120, 372, 84) },
     { at: T.earlier - 0.15, dur: 0.6, f: drip, s: (i, t) => ({ a: ramp(t, T.leaks - 1.1 + 0.05 * i, 0.3), w: 2.2 }) },
@@ -116,7 +116,8 @@ const plan = (T: T): Key[] => {
     { at: T.lim - 0.2, dur: 0.9, lag: 0.02, f: tubes, s: (i, t) => ({ w: 4.2, a: lerp(0.35 + 0.65 * rays(i, t), 0.3, ramp(t, T.next - 0.2, 0.4)) }) },
     { at: T.clo - 0.2, dur: 1.1, lag: 0.03, f: mark, s: () => ({ w: 1.7 }) },
     { at: T.end - 0.15, dur: 0.8, lag: 0.02, f: (i, u, t) => hook(i, u, Math.max(0, t - T.end - 0.65)) },
-  ].sort((a, b) => a.at - b.at); // in the order of the script, whatever the order above
+  ];
+  return keys.sort((a, b) => a.at - b.at); // in the order of the script, whatever the order above
 };
 const mixS = (a: Sty, b: Sty, e: number): Sty => ({ a: lerp(a.a, b.a, e), from: lerp(a.from, b.from, e), to: lerp(a.to, b.to, e), w: lerp(a.w, b.w, e) });
 const styleOf = (k: Key, i: number, t: number): Sty => ({ a: 1, from: 0, to: 1, w: 1, ...(k.s ? k.s(i, t) : {}) });

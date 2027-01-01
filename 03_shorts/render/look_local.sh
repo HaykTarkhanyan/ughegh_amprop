@@ -8,3 +8,4 @@ open('src/one_$s.tsx','w',encoding='utf-8').write(nbox.one_entry('$s')); json.du
 # the type check needs no graphics chip, so it runs before the queue (one at a time, for the RAM); three pictures at once (stills3.mjs --tabs)
 LOCK_NAME=types python ../manim/lock.py $s-types -- npx tsc --noEmit -p tsconfig.one_$s.json 2>&1 | grep -v "^\[lock\]" | head -20 > $o/log.txt
 python ../manim/lock.py $s-look -- bash -c "set -o pipefail; node stills3.mjs --gl angle --scale 0.5 --cols 7 --out $o --entry src/one_$s.tsx $id $* 2>&1 | grep -v -e Clock -e swiftshader -e three.core >> $o/log.txt" > ../../logs/nb_$s.txt 2>&1; echo "rc $?" >> ../../logs/nb_$s.txt
+if grep -q "error TS" $o/log.txt; then echo "TYPE ERRORS in $s:"; grep "error TS" $o/log.txt | head -5; exit 1; fi  # the pictures come anyway, so say it here
