@@ -105,7 +105,7 @@ def name():
     return f'<span class="name" aria-hidden="true">{out}</span><span class="sr">Ուղեղ Ամպրոպ</span>'
 
 
-def page(path, title, body, desc=ABOUT, share="img/share.jpg", here=""):
+def page(path, title, body, desc=ABOUT, share="img/share.jpg", here="", facts=None):
     root = "../" * path.count("/") or "./"
     if path == "404.html":
         root = "/ughegh_amprop/"
@@ -115,11 +115,12 @@ def page(path, title, body, desc=ABOUT, share="img/share.jpg", here=""):
     full = title if title == "Ուղեղ Ամպրոպ" else f"{title} | Ուղեղ Ամպրոպ"
     p = OUT / path
     p.parent.mkdir(parents=True, exist_ok=True)
+    data = f'<script type="application/ld+json">{json.dumps(facts, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>' if facts else ""
     p.write_text(f"""<!doctype html>
 <html lang="hy"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(full)}</title>
 <meta name="description" content="{e(desc)}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#FFF8F5"><link rel="canonical" href="{url}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:type" content="website"><meta property="og:locale" content="hy_AM"><meta property="og:image" content="{BASE}{share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{e(title)}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{root}img/icon.png"><link rel="preload" href="{root}noto.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{root}site.css?{STAMP}"><script src="{root}site.js?{STAMP}" defer></script></head>
+<link rel="icon" href="{root}img/icon.png"><link rel="preload" href="{root}noto.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="{root}site.css?{STAMP}"><script src="{root}site.js?{STAMP}" defer></script>{data}</head>
 <body><a class="skip" href="#main">Անցնել բովանդակությանը</a><header><a class="home" href="{root}">{name()}</a><nav aria-label="Գլխավոր ցանկ">{menu}</nav></header><main id="main">{body.replace("@/", root)}</main>
 <footer><nav aria-label="Մեր էջերը">{foot}</nav><p><a href="{SITE["form"]}">Առաջարկել թեմա կամ նշել սխալ</a></p><p><a href="{root}privacy.html">Privacy</a></p></footer></body></html>
 """, encoding="utf-8", newline="\n")
@@ -165,6 +166,13 @@ def fold(title, body):
     return f"<details><summary>{title}</summary>{body}</details>" if body else ""
 
 
+def video_facts(v):
+    """The video in the words of schema.org, so that Google knows the page is there to watch it (DECISIONS #105). It asks for the moment with its time zone."""
+    return {"@context": "https://schema.org", "@type": "VideoObject", "name": v["title"], "description": short_text(v["text"]), "thumbnailUrl": [f'{BASE}img/{v["slug"]}-share.jpg'],
+            "uploadDate": v["at"].isoformat(timespec="seconds"), "embedUrl": f'https://www.youtube.com/embed/{v["yt"]}', "url": f'{BASE}v/{v["slug"]}/', "inLanguage": "hy",
+            "creator": {"@type": "Organization", "name": "Ուղեղ Ամպրոպ", "url": BASE}}
+
+
 def video_page(v, g, groups, all_live):
     mates = [x for x in order(g["v"]) if live(x) and x is not v]
     rest = [x for x in all_live if x is not v and x not in mates]
@@ -182,7 +190,7 @@ def video_page(v, g, groups, all_live):
             f'<div class="btns"><button class="btn" data-share hidden>Ուղարկել ընկերոջը</button>{more}<a class="lnk" href="https://youtu.be/{v["yt"]}">Դիտել YouTube-ում</a><span role="status" class="small"></span></div></div>'
             f'<section class="n"><h2 class="plain">Դիտիր նաև</h2><div class="g">{"".join(card(x) for x in nxt)}</div></section>'
             f'<div class="d"><p>{e(v["text"])}</p>{fold("Ճշգրտումներ", notes)}{fold("Աղբյուրներ", links)}{fold("Ամբողջական տեքստը", "".join(f"<p>{e(t)}</p>" for t in v["beats"]))}</div></article>')
-    page(f'v/{v["slug"]}/index.html', v["title"], body, desc=short_text(v["text"]), share=f'img/{v["slug"]}-share.jpg')
+    page(f'v/{v["slug"]}/index.html', v["title"], body, desc=short_text(v["text"]), share=f'img/{v["slug"]}-share.jpg', facts=video_facts(v))
 
 
 def main():

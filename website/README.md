@@ -10,6 +10,8 @@ https://hayktarkhanyan.github.io/ughegh_amprop/ (GitHub Pages, branch `main`, fo
 
 **A planned video gets its `publish.json`:** move its folder from `todo` to `videos` in `site.json`. The build stops and names it until that is done, and also when an episode is in no group.
 
+Every video page tells Google that it is there to watch a video (`video_facts` in `build.py`, DECISIONS #105); nothing to do by hand.
+
 What shows as what:
 - on YouTube and public: cover, own page, player. The newest one is on top of the home page
 - scheduled (`publish_at` in the future): greyed out with "Շուտով"; `site.js` opens it by itself at that moment, without a new build

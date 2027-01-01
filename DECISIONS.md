@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 105. Every video page carries video data for Google
+
+- **Date / status:** 2027-01-01, active
+- **Decision:** `website/build.py` writes a schema.org `VideoObject` into every page of a video: title, description, picture, the moment it went public, the address of the player, the channel.
+- **Why:** Aik asked to do for this site what was done for the others. Titles, descriptions, previews and the sitemap were already there. Google lists a page among videos only when it knows that there is one.
+- **Alternatives rejected:** the YouTube player in the page from the start, which Google finds more surely: it would load YouTube before anybody taps (#89 chose the tap). The length of the film: not in the files every video has.
+- **What would change this:** Search Console, report "Videos", says "no video found" for these pages: then the player has to stand in the page, and #89 is to be weighed again.
+
 ## 104. Five rules for holding people; the subscribe card plays over the last words
 
 - **Date / status:** 2027-01-01, active
