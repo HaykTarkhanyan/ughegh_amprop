@@ -1,0 +1,32 @@
+title = "What holds viewers: research, five rules, and three films worked on with them (In Rainbows, Batman, QR code)"
+date = "2027-01-01"
+time = "15:20"
+session_id = "7b78b2e9-fff8-45c7-89dc-9d6c01770a49"
+areas = ["_knowledge/short_videos", "03_shorts/in_rainbows", "03_shorts/batman_metro", "03_shorts/qr_code", "03_shorts/render", "03_shorts/tools", "03_shorts/tests"]
+done = [
+  "Research on what makes Reels, TikToks and Shorts hold viewers (_knowledge/short_videos/what_holds_viewers_2027-01-01.md), Codex's own blind research and critical review worked in.",
+  "Five rules \"Holding people\" in 03_shorts/README.md and a livelier subscribe card over the last words (DECISIONS #104).",
+  "In Rainbows: draft 2 after those rules, then draft 3 with Aik's notes (no price question in the middle, the finished label contract, why the next albums were not sold this way, Aik's own sentence and the ten songs at the end). 2:13, 3,993 frames, -14.1 LUFS, no black or frozen parts; review page opened at 19:59.",
+  "QR code: a new film from script to draft 1 (1:41). No reader can scan any of its frames (DECISIONS #106).",
+  "Batman: draft 2, then Aik's six comments of 19:46 to 19:51: the Yerevan metro's announcer at both ends, a street interview instead of a swapped person, one train is one real ride (29 of 77, 41 of 61), two lines in Aik's wording. DECISIONS #107.",
+  "The painting for the walls drawn anew after Aik's picture (render/non_essential/ogre_painting.py).",
+  "A film's length after its last word comes from the render code alone (tools/film_tail.py); t4.py goes on with the pieces of an interrupted run.",
+]
+pending = [
+  "In Rainbows, draft 3: RB1 story, RB2 is the song list long enough on screen, RB3 too long or careful, RB4 full size, SC1 the new subscribe card.",
+  "Batman, draft 3: BM1 story, BM2 too long, BM3 full size, BM4 the metro's voice at both ends, BM5 the painting.",
+  "QR code, draft 1: QR1 story, QR2 the chocolate look, QR3 cover, QR4 full size.",
+  "IG1, Karsh (KR1, KR3, KR6, KR7), the shortlist of 31 December.",
+]
+next = [
+  "2 January, about 14:15: first count of the hangover film (YouTube and TikTok by Claude with TikTok's retention curves; Facebook and Instagram read by Aik).",
+  "3, 4 and 5 January: counts of amberd_road, earworm and snow_quiet.",
+  "leap_years is dated 5 January: white shirt, full render, cover, Aik's look; start by 3 January.",
+]
+files = ["_knowledge/short_videos/what_holds_viewers_2027-01-01.md", "03_shorts/render/src/three/InRainbows.tsx", "03_shorts/render/src/three/BatmanMetro3D.tsx", "03_shorts/render/src/three/QrCode3D.tsx", "03_shorts/render/src/three/parts/subscribe.tsx", "03_shorts/render/non_essential/ogre_painting.py", "03_shorts/tools/film_tail.py", "03_shorts/tools/tts_gemini.py", "DECISIONS.md"]
+commits = ["f85f400", "fefdb26", "4b6f5af", "f71cf6a", "5bcbd5f", "5d1508e", "e54b7aa", "0e0b592", "f7e8429", "2f778f6", "b6700f0"]
+notes = [
+  "A question on a review page in the wrong place (\"you swap the wrong person\") was a cut without a reason: the same spot, another person. Two people side by side solved it.",
+  "To redraw a picture after a given one: straighten it, put a grid on it, copy the proportions, then compare side by side. The flat version took three rounds; the 3D one never got close.",
+  "Batman's six comments cost about $0.04 (listening to metro recordings with Gemini, two lines of voice).",
+]
