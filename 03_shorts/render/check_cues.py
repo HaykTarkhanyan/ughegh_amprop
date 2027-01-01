@@ -70,6 +70,8 @@ for f in sorted((HERE / "src" / "three").glob("*.tsx")):
     # the hero wears the white shirt with the logo (DECISIONS #103); only a reminder, films that are out keep the old one
     if only and re.search(r"const HERO\w*: ToyLook = \{ top: INKY\.teal(?![^}]*tee)", src) and not (HERE.parent / short / "published.json").exists():
         print(f"{f.name}: REMINDER the hero has the old green shirt: add `tee: true` to HERO before the full-size render")
+    if only and "StudioDef = {" in src and 'card: "over"' not in src and not (HERE.parent / short / "published.json").exists():
+        print(f"{f.name}: REMINDER the old subscribe card: add `card: \"over\"` to the StudioDef (DECISIONS #104) and look at the last 3.5 s")
 if only and not bad and not any((HERE / f"src/data/{s}.json").exists() or (HERE / f"src/data/{s}.picture.json").exists() for s in only):
     raise SystemExit(f"no scene for {', '.join(only)}")
 sys.exit(1 if bad else 0)

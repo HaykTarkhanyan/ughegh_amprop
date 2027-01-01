@@ -109,6 +109,7 @@ Recurring choices, written down once they have been made twice.
 - A film says the interesting thing and trusts the viewer. No emergency numbers, no "this is not medical advice", no "or better don't at all", no extra hedge on a joke, in the voice, on screen or in the
   posting text, unless Aik asks for it. A fact check may correct a claim; it does not add a warning scene. What a check wants to add goes to Aik as a question.
 - The hero wears the white shirt with the logo (`tee: true`); `check_cues.py` reminds.
+- The subscribe card plays over the last words (`card: "over"` in the StudioDef, DECISIONS #104); `check_cues.py` reminds. Look at the last 3.5 s: the card stands at the left above the captions and must not cover the closing picture.
 - A cover is composed for itself (a `<Name>Cover.tsx` still, as `HangoverCover.tsx`, `InRainbowsCovers.tsx`), not a film frame in a box.
 
 ## English films (DECISIONS #100)

@@ -970,4 +970,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.rule.start + 0.52, name: "thud" }, { t: T.fourth, name: "pluck3" }, { t: T.not - 0.1, name: "swish" }, { t: T.t13, name: "chime" }, { t: T.y1923, name: "swish" }, { t: T.n19, name: "ding" }, { t: T.n20, name: "pluck4" }, { t: T.moves + 0.1, name: "thud" },
   ];
 };
-export const LEAP_YEARS: StudioDef = { id: "LeapYears3D", short: "leap_years", raw: RAW, Scene: withFont(Scene), cues, ownTitle: ["hook", "drift", "jump", "rule", "thirteen", "jerusalem", "future", "closing"] };
+export const LEAP_YEARS: StudioDef = { id: "LeapYears3D", short: "leap_years", raw: RAW, Scene: withFont(Scene), cues, ownTitle: ["hook", "drift", "jump", "rule", "thirteen", "jerusalem", "future", "closing"], card: "over" };

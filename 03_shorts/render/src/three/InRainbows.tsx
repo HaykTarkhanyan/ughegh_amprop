@@ -1,5 +1,5 @@
 // in_rainbows: how Radiohead sold an album for whatever people wanted to pay (03_shorts/in_rainbows: PLAN.md, script, FACTS.md).
-// No 3D and no cuts: the page is black, the album has ten songs, so ten lines of light draw the whole film. They are sound waves, drops, ten days, a rainbow, ten shelves,
+// No 3D and no cuts: the page is black, the album has ten songs, so ten lines of light draw the whole film. They are sound waves, drops, a rainbow, ten shelves,
 // the grooves of a disc, the sea and at the end the question mark, and they flow from one picture into the next (`plan`, `linesAt`).
 // One meaning per colour: only the music has colour. People, things and money are white. The lettering follows the album's own cover and the shop of October 2007:
 // heavy capitals, stacked, a colour per line (Montserrat Armenian Black, OFL, public/in_rainbows/).
@@ -31,16 +31,15 @@ const inout = (t: number, a: number, b: number, d = 0.3) => ramp(t, a, d) * (1 -
 const times = (S: Timeline) => ({
   q: S.at("hook", "հարցական"), empty: S.at("hook", "գինը"), c1: S.at("hook", "Սեղմում"), a1: S.at("hook", "որոշիր", 0) - 0.35, c2: S.at("hook", "սեղմում"), a2: S.at("hook", "լուրջ") - 0.3,
   who: S.beat("who").start, band: S.at("who", "Ռադիոհեդ"), album: S.at("who", "Ին"), zero0: S.at("who", "զրո"),
-  leak: S.beat("leak").start, contract: S.at("leak", "Ձայնագրող"), over: S.at("leak", "ավարտվել"), earlier: S.at("leak", "Իսկ"), leaks: S.at("leak", "արտահոսել"), band2: S.at("leak", "Որոշեցին"), tap: S.at("leak", "ծորակն"), open: S.at("leak", "կբացեն"),
+  leak: S.beat("leak").start, earlier: S.at("leak", "Իսկ") + 0.35, soon: S.at("leak", "ժամանակից"), leaks: S.at("leak", "արտահոսել"), band2: S.at("leak", "Որոշեցին"), tap: S.at("leak", "ծորակն"), open: S.at("leak", "կբացեն"),
   idea: S.beat("idea").start, boss: S.at("idea", "մենեջերի"), rest: S.at("idea", "Մյուսները"), mad: S.at("idea", "խելքը"), site: S.at("idea", "Կայքն"), sure: S.at("idea", "վստա"),
-  days: S.beat("days").start, post: S.at("days", "տող"), ready: S.at("days", "պատրաստ"), ten: S.at("days", "դուրս"),
   you: S.beat("you").start, youEnd: S.beat("zero").start,
   zero: S.beat("zero").start, none: S.at("zero", "ոչ", 0), half: S.at("zero", "կեսը"), study: S.at("zero", "Մի"), four: S.at("zero", "4"), six: S.at("zero", "6"),
   pir: S.beat("pirates").start, free: S.at("pirates", "ձրի"), count: S.at("pirates", "Բայց"), pirate: S.at("pirates", "տորենտներով"), habit: S.at("pirates", "սովորություն"), form: S.at("pirates", "տվյալներ"),
   tw: S.beat("twist").start, but: S.at("twist", "Բայց"), disc0: S.at("twist", "սկավառակը"), more: S.at("twist", "ավելի"), prev: S.at("twist", "նախորդ"),
   box: S.beat("box").start, noOne: S.at("box", "չկար"), own: S.at("box", "վաճառում"), fan: S.at("box", "Իսկ"), forty: S.at("box", "40"), hundred: S.at("box", "100"),
   dis: S.beat("disc").start, had: S.at("disc", "բայց"), shop: S.at("disc", "սկավառակը"), first: S.at("disc", "գլխավորեց"), uk: S.at("disc", "Բրիտանիայում"), us: S.at("disc", "Ամերիկայում"),
-  boat: S.beat("boat").start, ship: S.at("boat", "նավով"), photo: S.at("boat", "լուսանկարն"), usual: S.at("boat", "15"), five: S.at("boat", "5", 0), p64: S.at("boat", "64"), any: S.at("boat", "ինչքան"), p55: S.at("boat", "55"), avg: S.at("boat", "միջինը"),
+  boat: S.beat("boat").start, ship: S.at("boat", "Նավով"), photo: S.at("boat", "լուսանկար") - 0.35, usual: S.at("boat", "առաջարկեցին"), low: S.at("boat", "Ինչքան"), any: S.at("boat", "Ինչքան"), p55: S.at("boat", "քիչ") + 0.1, five: S.at("boat", "5", 0), avg: S.at("boat", "գնողներն") + 0.1,
   self: S.beat("self").start, eye: S.at("self", "աչքում"), stingy: S.at("self", "ժլատ"), one: S.at("self", "մեկն"), other: S.at("self", "մյուսն"),
   lim: S.beat("limit").start, known: S.at("limit", "հայտնի"), next: S.at("limit", "Հաջորդ"),
   clo: S.beat("closing").start, yours: S.at("closing", "քո"), how: S.at("closing", "ինչքա"), end: stop(S),
@@ -82,8 +81,6 @@ const plan = (T: T): Key[] => {
   const hook: Shape = (i, u, t) => [lerp(-50, 1130, u), 790 + (i - 4.5) * 58 + wave(i, u, t, 46 * kick(t)) * (0.35 + 0.65 * Math.abs(Math.cos(Math.PI * u)))];
   const drip: Shape = (i, u, t) => { const b = [0, 0, 0, 1, 1, 2, 2, 2, 3, 3][i], k = i - [0, 3, 5, 8][b], n = [3, 2, 3, 2][b], at = T.leaks - 1.1 + 0.32 * b + 0.17 * k, len = 560 * clamp01(t < at ? 0 : 0.12 * smooth((t - at) / 0.5) + 0.88 * Math.pow(clamp01((t - at - 0.35) / 1.5), 1.7)) * (0.72 + 0.28 * R(`len${i}`, 0, 1)); return [DRIP[b] + (k - (n - 1) / 2) * 44 + 5 * Math.sin(u * 7 + i), 612 + u * Math.max(0.5, len)]; };
   const pour: Shape = (i, u, t) => { const fall = clamp01((t - T.open) / 0.55), e = u * fall; return [596 + (i - 4.5) * (8 + 58 * Math.pow(e, 1.6)) + wave(i, e, t * 1.6, 13 * e), 742 + 760 * e]; };
-  const dayX = (i: number) => 540 + (i - 4.5) * 90;
-  const dayOn = (i: number) => T.ten - 0.1 + i * 0.13;
   const calm: Shape = nested(540, 740, 500, 250, 25);
   const toTen: Shape = (i, u) => [lerp(540 + (i - 4.5) * 15, LIS[i], smooth(u)), lerp(320, 1062, u)];
   // the idea over the manager's head: a tangle, ten loops that never settle
@@ -101,12 +98,10 @@ const plan = (T: T): Key[] => {
   return [
     { at: -9, dur: 0.1, f: hook },
     { at: T.who - 0.35, dur: 0.9, lag: 0.03, f: rows(-40, 1120, 372, 84) },
-    { at: T.contract - 0.6, dur: 0.7, f: (i, u) => [lerp(-40, 1120, u), 1150 + i * 12], s: () => ({ a: 0.55 }) },
     { at: T.earlier - 0.15, dur: 0.6, f: drip, s: (i, t) => ({ a: ramp(t, T.leaks - 1.1 + 0.05 * i, 0.3), w: 2.2 }) },
     { at: T.band2 - 0.1, dur: 0.55, f: (i, u, t) => (t < T.open ? [596 + (i - 4.5) * 8, 742 + u] : pour(i, u, t)), s: (_, t) => ({ a: t < T.open ? 1 - ramp(t, T.band2, 0.35) : 1, w: 1.5 }) },
     { at: T.idea - 0.25, dur: 0.9, lag: 0.03, f: tangle, s: () => ({ w: 0.95, a: 0.85 }) },
     { at: T.site - 0.3, dur: 0.9, lag: 0.03, f: nested(540, 740, 560, 330, 15) },
-    { at: T.days - 0.25, dur: 0.8, lag: 0.03, f: (i, u) => [dayX(i), lerp(1130, 850, u)], s: (i, t) => ({ a: 0.16 + 0.84 * ramp(t, dayOn(i), 0.16), w: 2.4 + 2.6 * Math.exp(-Math.max(0, t - dayOn(i)) * 5) * (t > dayOn(i) ? 1 : 0) }) },
     { at: T.you - 0.2, dur: 0.9, lag: 0.03, f: calm },
     { at: T.zero - 0.2, dur: 0.9, lag: 0.02, f: toTen, s: () => ({ w: 1.25 }) },
     { at: T.pir - 0.25, dur: 1.0, lag: 0.03, f: bow, s: () => ({ w: 3.1 }) },
@@ -121,7 +116,7 @@ const plan = (T: T): Key[] => {
     { at: T.lim - 0.2, dur: 0.9, lag: 0.02, f: tubes, s: (i, t) => ({ w: 4.2, a: lerp(0.35 + 0.65 * rays(i, t), 0.3, ramp(t, T.next - 0.2, 0.4)) }) },
     { at: T.clo - 0.2, dur: 1.1, lag: 0.03, f: mark, s: () => ({ w: 1.7 }) },
     { at: T.end - 0.15, dur: 0.8, lag: 0.02, f: (i, u, t) => hook(i, u, Math.max(0, t - T.end - 0.65)) },
-  ];
+  ].sort((a, b) => a.at - b.at); // in the order of the script, whatever the order above
 };
 const mixS = (a: Sty, b: Sty, e: number): Sty => ({ a: lerp(a.a, b.a, e), from: lerp(a.from, b.from, e), to: lerp(a.to, b.to, e), w: lerp(a.w, b.w, e) });
 const styleOf = (k: Key, i: number, t: number): Sty => ({ a: 1, from: 0, to: 1, w: 1, ...(k.s ? k.s(i, t) : {}) });
@@ -219,15 +214,6 @@ const Who_: React.FC<Sc> = ({ t, T }) => {
     </>
   );
 };
-const Contract: React.FC<Sc> = ({ t, T }) => {
-  const on = pop(t, T.contract - 0.25), rip = smooth((t - T.over) / 0.5), away = smooth((t - T.earlier + 0.25) / 0.4), half = (s: 1 | -1) => (
-    <G x={540 + s * (18 + 70 * rip) * (rip > 0 ? 1 : 0)} y={720 + 60 * rip + 900 * away * away} rot={s * 9 * rip}>
-      <clipPath id={`rip${s}`}><path d={s < 0 ? "M-400 -400 H-20 L16 -250 L-22 -140 L20 -20 L-14 110 L22 230 L-10 400 H-400 Z" : "M400 -400 H-20 L16 -250 L-22 -140 L20 -20 L-14 110 L22 230 L-10 400 H400 Z"} /></clipPath>
-      <g clipPath={`url(#rip${s})`}><rect x={-260} y={-330} width={520} height={660} rx={18} fill={W} /><Tx x={0} y={-236} size={58} c={BLACK}>ՊԱՅՄԱՆԱԳԻՐ</Tx>{[0, 1, 2, 3, 4, 5].map((j) => <rect key={j} x={-196} y={-170 + j * 52} width={[392, 360, 392, 330, 392, 210][j]} height={14} rx={7} fill="#B9B5AE" />)}<path d="M-190 226 c30 -70 44 -50 40 -8 c20 -50 40 -50 44 -6 c14 -30 30 -26 40 0 M60 232 c10 -60 40 -80 46 -30 c16 -20 40 -20 60 10" stroke={BLACK} strokeWidth={7} fill="none" strokeLinecap="round" /><path d="M-200 250 H-20 M40 250 H200" stroke="#8d8a86" strokeWidth={4} /></g>
-    </G>
-  );
-  return <g transform={`translate(540,720) scale(${on}) translate(-540,-720)`}>{half(-1)}{half(1)}</g>;
-};
 const Leaks: React.FC<Sc> = ({ t, T }) => {
   const o = 1 - ramp(t, T.band2 - 0.05, 0.3);
   return (
@@ -237,7 +223,7 @@ const Leaks: React.FC<Sc> = ({ t, T }) => {
           <rect x={-94} y={-94} width={188} height={188} rx={14} fill={W} /><circle r={70} fill={BLACK} /><circle r={24} fill={W} /><circle r={7} fill={BLACK} />{[38, 48, 58].map((r) => <circle key={r} r={r} fill="none" stroke="#3b3a40" strokeWidth={2.5} />)}
         </G>
       ))}
-      <Tx x={540} y={316} size={62} o={ramp(t, T.earlier + 0.3, 0.3)}>ԺԱՄԱՆԱԿԻՑ ՇՈՒՏ</Tx>
+      <Tx x={540} y={316} size={62} o={ramp(t, T.soon - 0.1, 0.3)}>ԺԱՄԱՆԱԿԻՑ ՇՈՒՏ</Tx>
       <Note x={910} y={396} o={ramp(t, T.earlier + 0.6, 0.3)} size={27}>Յորքի սոլոն</Note>
     </g>
   );
@@ -250,22 +236,6 @@ const Tap: React.FC<Sc> = ({ t, T }) => {
       <path d="M-90 -52 H20 a78 78 0 0 1 78 78 V130 H-58 V72 a20 20 0 0 0 -20 -20 H-90 Z" fill={W} /><rect x={-76} y={122} width={192} height={44} rx={12} fill={W} />
       <rect x={-14} y={-118} width={34} height={74} fill={W} /><g transform={`translate(3,-128) scale(${Math.cos(turn * Math.PI * 2).toFixed(3)},1)`}><rect x={-112} y={-24} width={224} height={44} rx={22} fill={W} /><circle cx={-92} cy={-2} r={30} fill={W} /><circle cx={92} cy={-2} r={30} fill={W} /></g>
     </G>
-  );
-};
-const POST = ["Well, the new album is finished,", "and it's coming out in 10 days;", "We've called it In Rainbows.", "Love from us all.", "Jonny"];
-const Days: React.FC<Sc> = ({ t, T }) => {
-  const k = pop(t, T.days + 0.25), typed = Math.floor(clamp01((t - T.post) / 2.4) * POST.join("").length), shops = ramp(t, T.ten + 2.1, 0.3), left = 10 - Math.min(10, Math.max(0, Math.floor((t - T.ten + 0.1) / 0.13) + 1));
-  let n = typed;
-  return (
-    <>
-      <G x={540} y={430} k={k}>
-        <rect x={-440} y={-236} width={880} height={400} rx={26} fill={BLACK} stroke={W} strokeWidth={7} /><path d="M-440 -160 H440" stroke={W} strokeWidth={7} /><circle cx={-398} cy={-198} r={11} fill={W} /><circle cx={-362} cy={-198} r={11} fill={W} /><circle cx={-326} cy={-198} r={11} fill={W} />
-        <Tx x={0} y={-186} size={30} font={FONT} weight={700}>radiohead.com</Tx>
-        {POST.map((l, j) => { const s = l.slice(0, Math.max(0, n)); n -= l.length; return <Tx key={j} x={-396} y={-98 + j * 57} size={42} anchor="start" font={FONT} weight={700}>{s}</Tx>; })}
-      </G>
-      <Tx x={540} y={748} size={66} c={left ? W : C[5]} o={inout(t, T.ten - 0.1, T.ten + 60, 0.25)}>{left ? `${left} ՕՐ` : "10 ՀՈԿՏԵՄԲԵՐԻ"}</Tx>
-      <Note x={540} y={798} o={shops} size={31}>միայն խմբի կայքում</Note>
-    </>
   );
 };
 const You: React.FC<Sc> = ({ t, T }) => (
@@ -404,7 +374,7 @@ const Sheen: React.FC<Sc> = ({ t, T }) => {
   return <div style={{ position: "absolute", left: 540 - 428, top: 760 - 428, width: 856, height: 856, borderRadius: "50%", opacity: 0.62 * o, mixBlendMode: "screen", background: `conic-gradient(from ${a}deg, ${fan(0)}, ${fan(180)}, transparent 360deg)`, WebkitMaskImage: "radial-gradient(circle, transparent 96px, #000 130px)", maskImage: "radial-gradient(circle, transparent 96px, #000 130px)" }} />;
 };
 const Boat: React.FC<Sc> = ({ t, T }) => {
-  const bob = 9 * Math.sin(t * 1.5), low = smooth((t - T.five + 0.5) / 0.7), x = lerp(-360, 540, smooth((t - T.ship + 1.0) / 1.5)), y = lerp(1000, 1088, low), k = lerp(1.15, 0.62, low);
+  const bob = 9 * Math.sin(t * 1.5), low = smooth((t - T.low + 0.5) / 0.7), x = lerp(-360, 540, smooth((t - T.ship + 1.0) / 1.5)), y = lerp(1000, 1088, low), k = lerp(1.15, 0.62, low);
   const flash = Math.max(0, 1 - Math.abs(t - T.photo + 0.2) / 0.16), grid = (cx: number, at: number, n: number, head: string, cat: number, price: string, pat: number) => {
     const g = pop(t, at - 0.15), q = smooth((t - cat + 0.35) / 0.9), full = Math.floor(n * q + 0.001);
     return (
@@ -419,13 +389,14 @@ const Boat: React.FC<Sc> = ({ t, T }) => {
   return (
     <>
       <G x={x} y={y + bob} rot={2.2 * Math.sin(t * 1.5 + 0.8)} k={k}>
-        {[-150, -50, 50].map((d, j) => <Man key={d} x={d} y={-62} k={0.9} mouth={1} look={[0.4, -0.2]} arms={t > T.photo - 1 && t < T.five ? [1, 1] : undefined} blink={j === 1 && flash > 0.4} />)}
+        {[-150, -50, 50].map((d, j) => <Man key={d} x={d} y={-62} k={0.9} mouth={1} look={[0.4, -0.2]} arms={t > T.photo - 1 && t < T.low - 0.3 ? [1, 1] : undefined} blink={j === 1 && flash > 0.4} />)}
         <path d="M-270 -78 H270 L206 44 a26 26 0 0 1 -24 16 H-182 a26 26 0 0 1 -24 -16 Z" fill={W} stroke={BLACK} strokeWidth={6} /><path d="M-240 -36 H240" stroke={BLACK} strokeWidth={6} />
         <path d="M168 -78 V-250" stroke={W} strokeWidth={12} /><path d="M174 -250 L256 -220 L174 -190 Z" fill={W} />
       </G>
-      <G x={540} y={600} k={pop(t, T.photo - 0.1) * (1 - ramp(t, T.five - 0.45, 0.25))} rot={-5}><rect x={-190} y={-170} width={380} height={330} rx={12} fill={W} /><G x={196} y={150} rot={12} k={pop(t, T.usual - 0.1)}><rect x={-104} y={-56} width={208} height={112} rx={22} fill={BLACK} stroke={W} strokeWidth={8} /><Tx x={0} y={28} size={78}>$15</Tx></G><rect x={-164} y={-146} width={328} height={226} fill="#1B1A20" />{[-90, 0, 90].map((d) => <Man key={d} x={d} y={76} k={0.88} mouth={1} c="#E9E5DC" />)}</G>
-      {grid(290, T.five, 64, "5 ԴՈԼԱՐ", T.p64, "5", T.five + 0.1)}
-      {grid(790, T.any, 55, "ԻՆՉՔԱՆ ՈՒԶԵՍ", T.p55, "6,43", T.avg)}
+      <G x={540} y={600} k={pop(t, T.photo - 0.1) * (1 - ramp(t, T.low - 0.45, 0.25))} rot={-5}><rect x={-190} y={-170} width={380} height={330} rx={12} fill={W} /><G x={196} y={150} rot={12} k={pop(t, T.usual - 0.1)}><rect x={-104} y={-56} width={208} height={112} rx={22} fill={BLACK} stroke={W} strokeWidth={8} /><Tx x={0} y={28} size={78}>$15</Tx></G><rect x={-164} y={-146} width={328} height={226} fill="#1B1A20" />{[-90, 0, 90].map((d) => <Man key={d} x={d} y={76} k={0.88} mouth={1} c="#E9E5DC" />)}</G>
+      <Note x={540} y={250} o={ramp(t, T.low + 0.2, 0.3)} size={32}>սովորական գինը՝ 15 դոլար</Note>
+      {grid(290, T.five, 64, "5 ԴՈԼԱՐ", T.five + 0.4, "5", T.avg)}
+      {grid(790, T.any, 55, "ԻՆՉՔԱՆ ՈՒԶԵՍ", T.p55, "6,43", T.avg + 0.25)}
       <rect width={1080} height={1920} fill="#FFFFFF" opacity={0.75 * flash} />
     </>
   );
@@ -489,14 +460,12 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
       <svg xmlns="http://www.w3.org/2000/svg" width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0, display: "block" }}>
         {t < T.who ? <g opacity={1 - ramp(t, T.who - 0.35, 0.3)}><Hook {...A} /></g> : null}
         <Title o={again ? ramp(t, T.end + 0.35, 0.4) : 1 - ramp(t, T.who - 0.35, 0.3)} />
-        {part(T.who, T.contract - 0.3, Who_)}
-        {part(T.contract - 0.3, T.earlier + 0.3, Contract, 0.12)}
-        {part(T.earlier, T.band2 + 0.35, Leaks, 0.12)}
-        {part(T.band2, T.idea, Tap)}
-        {part(T.idea, T.days, Idea)}
-        {part(T.days, T.you, Days)}
+        {part(T.who, T.you, Who_)}
         {part(T.you, T.zero, You)}
-        {part(T.zero, T.pir, Ten)}
+        {part(T.zero, T.idea, Ten)}
+        {part(T.idea, T.leak, Idea)}
+        {part(T.leak, T.band2 + 0.35, Leaks, 0.12)}
+        {part(T.band2, T.pir, Tap)}
         {part(T.pir, T.tw, Fence)}
         {part(T.tw, T.box, Twist)}
         {part(T.box, T.fan + 0.2, Across, 0.15)}
@@ -516,11 +485,11 @@ const Scene: React.FC<{ S: Timeline }> = ({ S }) => {
 const cues = (S: Timeline): Cue[] => {
   const T = times(S);
   return [
-    { t: T.c1 + 0.2, name: "click" }, { t: T.a1, name: "pluck1" }, { t: T.c2 + 0.2, name: "click" }, { t: T.a2, name: "pluck3" }, { t: T.over, name: "swish" }, { t: T.open, name: "whoosh" }, { t: T.ten - 0.1, name: "ten" },
+    { t: T.c1 + 0.2, name: "click" }, { t: T.a1, name: "pluck1" }, { t: T.c2 + 0.2, name: "click" }, { t: T.a2, name: "pluck3" }, { t: T.open, name: "whoosh" },
     { t: T.mad - 0.1, name: "pop" }, { t: T.sure - 0.55, name: "pop" }, { t: T.sure - 0.1, name: "pop" }, { t: T.half - 0.15, name: "pluck2" }, { t: T.four - 0.1, name: "tick" }, { t: T.count, name: "swish" }, { t: T.more - 0.3, name: "whoosh" }, { t: T.noOne, name: "thud" }, { t: T.forty - 0.1, name: "pop" },
     { t: T.uk - 0.1, name: "ding" }, { t: T.us - 0.1, name: "chime" }, { t: T.photo - 0.2, name: "click" }, { t: T.clo - 0.15, name: "strum" }, { t: T.yours - 0.1, name: "pluck4" },
   ];
 };
-export const IN_RAINBOWS: StudioDef = { id: "InRainbows", short: "in_rainbows", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };
+export const IN_RAINBOWS: StudioDef = { id: "InRainbows", short: "in_rainbows", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"], card: "over" };
 export { Lines, Man, Tx, beside, along, C, W, BLACK, RB }; // for InRainbowsCovers.tsx
 export type { Key, P2 };

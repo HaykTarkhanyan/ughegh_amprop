@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 104. Five rules for holding people; the subscribe card plays over the last words
+
+- **Date / status:** 2027-01-01, active
+- **Decision:** (1) The script rules in `03_shorts/README.md` get a block "Holding people": a known situation first, the promise by the second sentence, a real piece of the answer before 20% of the film, "but / so" between beats, and the person one would send it to. (2) In Rainbows is the first film rebuilt by them: the first result comes at 21 s instead of 46 s, the contract and the blog post are cut, the boat study is one comparison. (3) Films that are not out yet get `card: "over"` in their StudioDef: a new, livelier card (`render/src/three/parts/subscribe.tsx`) starts 1.45 s before the last word ends, and the film stops 1.95 s after it instead of 4.4 s. Switched on for in_rainbows, batman_metro and leap_years; `check_cues.py` reminds for the others.
+- **Why:** Aik, "do all" to SH1, SH2, SH3 of the research note of the same day, and "maybe we make the sucscribe card animation cuter". In a study of 2,597 Shorts a loss of viewers between 10% and 20% of the length went with fewer views (a correlation, YouTube only); Instagram lists skips and shares first among the rates that matter for reach (second-hand); people leave once the answer is out. `_knowledge/short_videos/what_holds_viewers_2027-01-01.md`.
+- **Alternatives rejected:** shorter films (Buffer's 2.7 million Reels: 90 to 179 s reached most); the card under the last sentence in the captions' place (they would cover each other); the new card for every film at once (each scene's way back to its first frame has its own timing and has to be looked at; films that are out stay as they are).
+- **What would change this:** our own retention curves (TikTok Studio, Instagram's skip rate) showing that people leave elsewhere; Aik not liking the card.
+
 ## 103. No safety lectures in the films; the white shirt is the standard; covers are drawn for themselves
 
 - **Date / status:** 2027-01-01, active

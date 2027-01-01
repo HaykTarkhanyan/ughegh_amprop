@@ -393,4 +393,4 @@ const cues = (S: Timeline): Cue[] => {
   return [{ t: 0.15, name: "whoosh" }, { t: T.enters, name: "thud" }, { t: T.woman - 0.2, name: "swish" }, { t: T.belly, name: "pop" }, { t: T.p38, name: "tick" }, { t: T.door2 - 0.9, name: "whoosh" }, { t: T.p67 + 0.2, name: "ding" }, { t: T.preg - 0.1, name: "pop" }, { t: T.right - 0.05, name: "pop" }, { t: T.p44, name: "thud" },
     { t: T.one, name: "pluck1" }, { t: T.next, name: "pluck2" }, { t: T.maybe + 0.3, name: "pluck3" }, { t: T.last1, name: "chime" }, { t: T.hen - 0.35, name: "whoosh" }, { t: T.head, name: "swish" }];
 };
-export const BATMAN_METRO: StudioDef = { id: "BatmanMetro3D", short: "batman_metro", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"] };
+export const BATMAN_METRO: StudioDef = { id: "BatmanMetro3D", short: "batman_metro", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"], card: "over" };

@@ -11,6 +11,7 @@ import { Sfx } from "../series/sfx";
 import { FONT, lerp, pop, ramp } from "../theme";
 import { clamp01 } from "./kit3";
 import { SourceCard } from "./SourceCard";
+import { SubscribeOver, overTiming } from "./parts/subscribe";
 import { setCover, setFull } from "./studio";
 import { FPS, Title } from "./StudioShort";
 import type { StudioDef } from "./StudioShort";
@@ -42,8 +43,8 @@ export const SubscribeEndClear: React.FC = () => {
 const FULL = { cy: 800, zoom: 1.15 }; // as FULL in StudioShort.tsx
 const CAP = { style: "pop", ink: "#FFFFFF", hi: "#FFD43B", hiInk: "#FFD43B", shadow: "0 5px 14px rgba(46,41,51,0.45)", stroke: "#2E2933", strokeW: 13, grow: 0.03 } as const;
 export const studioCompositionClear = (d: StudioDef) => {
-  const S = withCues(loadTimeline(d.raw, d.short, "portrait_v2"), d), EC = endCardTiming(S.beats), silent = (d.raw as { narrator?: string }).narrator === "planned", L = lookOf("paper"), cues = d.cues(S), own = d.ownTitle ?? [], [a, b] = d.page ?? ["#FFF7EE", "#F1D8BC"];
-  const Texts: React.FC = () => { const t = useT(); return <>{S.beats.map((x) => { const end = Math.min(S.slotEnd(x.key, 0), EC.from), on = Math.min(x.start === 0 ? 1 : ramp(t, x.start + 0.1, 0.4), 1 - ramp(t, end - 0.25, 0.25)); return on <= 0 ? null : <React.Fragment key={x.key}>{x.screen && !own.includes(x.key) ? <Title text={x.screen} on={on} /> : null}{x.screen_small ? <SourceCard text={x.screen_small} on={on} y={1244} /> : null}</React.Fragment>; })}</>; };
+  const S = withCues(loadTimeline(d.raw, d.short, "portrait_v2"), d), EC = d.card === "over" ? overTiming(S.beats) : { ...endCardTiming(S.beats), texts: endCardTiming(S.beats).from }, silent = (d.raw as { narrator?: string }).narrator === "planned", L = lookOf("paper"), cues = d.cues(S), own = d.ownTitle ?? [], [a, b] = d.page ?? ["#FFF7EE", "#F1D8BC"];
+  const Texts: React.FC = () => { const t = useT(); return <>{S.beats.map((x) => { const end = Math.min(S.slotEnd(x.key, 0), EC.texts), on = Math.min(x.start === 0 ? 1 : ramp(t, x.start + 0.1, 0.4), 1 - ramp(t, end - 0.25, 0.25)); return on <= 0 ? null : <React.Fragment key={x.key}>{x.screen && !own.includes(x.key) ? <Title text={x.screen} on={on} /> : null}{x.screen_small ? <SourceCard text={x.screen_small} on={on} y={1244} /> : null}</React.Fragment>; })}</>; };
   const Short: React.FC<{ audioOnly?: boolean; cover?: { cy: number } | null }> = ({ audioOnly, cover }) => {
     setLang(d);
     setFull(FULL.cy, FULL.zoom);
@@ -54,7 +55,7 @@ export const studioCompositionClear = (d: StudioDef) => {
           {audioOnly ? null : <d.Scene S={S} />}
           <Texts />
           <CaptionsV2 pages={S.pages} end={EC.captionsEnd} look={{ ...L, cap: CAP }} top={d.capTop ?? 1320} />
-          <Sequence from={Math.round(EC.from * FPS)} name="end card"><SubscribeEndClear /></Sequence>
+          <Sequence from={Math.round(EC.from * FPS)} name="end card">{d.card === "over" ? <SubscribeOver /> : <SubscribeEndClear />}</Sequence>
           {silent ? null : <Audio src={staticFile(`${d.short}/${S.audio}`)} />}
           <Sfx cues={cues} />
         </AbsoluteFill></Guard>

@@ -1022,3 +1022,6 @@ datetime,model,voice,chars,tokens_in,tokens_audio,audio_s,usd_est,out
 2027-01-01T13:02:18,gemini-3.8-flash-tts,Sadaltager,105,63,208,8.3,0.00190,trick.wav
 2027-01-01T13:02:26,gemini-3.8-flash-tts,Sadaltager,176,97,324,12.9,0.00296,pills.wav
 2027-01-01T13:02:30,gemini-3.8-flash-tts,Sadaltager,55,30,95,3.8,0.00087,closing.wav
+2027-01-01T15:42:28,gemini-3.8-flash-tts,Sadaltager,122,73,204,8.2,0.00187,leak.wav
+2027-01-01T15:42:35,gemini-3.8-flash-tts,Sadaltager,213,117,381,15.2,0.00349,boat.wav
+2027-01-01T17:31:04,gemini-3.8-flash-tts,Sadaltager,178,98,278,11.1,0.00255,boat.wav
