@@ -18,7 +18,7 @@ Codex's points not taken: the question «Կարծես ձախողո՞ւմ է» st
 
 <!-- script:start -->
 
-13 beats, 1,861 characters (1,907 with numbers spelled out): ~130 s of speech, ~2:13 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+14 beats, 1,927 characters (1,973 with numbers spelled out): ~134 s of speech, ~2:17 with pauses and the end tail (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
 **1. hook.** Ուզում ես նոր ալբոմ գնել, իսկ գինը նշված չէ։ Կողքին հարցական է։ Սեղմում ես՝ «դո՛ւ որոշիր»։ Նորից ես սեղմում՝ «չէ, լուրջ, դո՛ւ որոշիր»։
 
@@ -42,8 +42,10 @@ Codex's points not taken: the question «Կարծես ձախողո՞ւմ է» st
 
 **11. self.** Հետազոտողների կարծիքով՝ մարդը չի ուզում ինքն իր աչքում ժլատ երևալ։ Դրա համար մեկն ավելի շատ է տալիս, մյուսն ընդհանրապես չի գնում։
 
-**12. limit.** Յորքն ինքն էր ասում՝ սա միայն մեզ մոտ է ստացվում, որովհետև արդեն հայտնի ենք։ Հաջորդ ալբոմներն այդպես չվաճառեցին։
+**12. limit.** Իսկ ինչո՞ւ հաջորդ ալբոմներն էլ այդպես չվաճառեցին։ Յորքն ասում էր՝ մի անգամվա բան էր, հիմա արդեն նույն նշանակությունը չէր ունենա։
 
 **13. closing.** Գուցե հարցականը երաժշտության մասին չէր, այլ քո։ Դե, ինչքա՞ն կգրեիր։
+
+**14. listen.** Ես ահավոր խորհուրդ կտամ ալբոմը լսել, ֆանտաստիկն ա։
 
 <!-- script:end -->
