@@ -1,5 +1,8 @@
 # What studies say about short video design (2026-12-29)
 
+Continued on 2027-01-01 in `what_holds_viewers_2027-01-01.md` (Reels and TikTok, the hook, the stretch after it, length); it takes
+back change 2 below (shorter versions).
+
 Aik asked (2026-12-29) for scientific data on the methods that make short videos do better. This note changes no rule:
 "What to change here" is for Aik to pick from.
 
