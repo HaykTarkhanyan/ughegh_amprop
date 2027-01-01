@@ -9,17 +9,17 @@ import React from "react";
 import { Audio } from "@remotion/media";
 import { Sequence, staticFile, useVideoConfig } from "remotion";
 
-export type SfxName = "pop" | "pluck" | "pluck1" | "pluck2" | "pluck3" | "pluck4" | "tick" | "click" | "ding" | "chime" | "swish" | "thud" | "whoosh" | "moo" | "ten" | "strum" | "crunch" | "stone1" | "stone2" | "stone3" | "stone4" | "stone5" | "stone6" | "stone7" | "stone8" | "stones" | "stone_end" | "saw";
+export type SfxName = "pop" | "pluck" | "pluck1" | "pluck2" | "pluck3" | "pluck4" | "tick" | "click" | "ding" | "chime" | "swish" | "thud" | "whoosh" | "moo" | "ten" | "strum" | "crunch" | "stone1" | "stone2" | "stone3" | "stone4" | "stone5" | "stone6" | "stone7" | "stone8" | "stones" | "stone_end" | "saw" | "clatter";
 export type Cue = { t: number; name: SfxName; gain?: number };
 
 const GAIN: Record<SfxName, number> = {
   pop: 0.18, pluck: 0.2, pluck1: 0.2, pluck2: 0.2, pluck3: 0.2, pluck4: 0.22, tick: 0.15, click: 0.2, ding: 0.3, chime: 0.3,
   swish: 0.12, thud: 0.2, whoosh: 0.1, moo: 0.9, ten: 0.22, strum: 0.2, crunch: 0.5,
-  stone1: 0.26, stone2: 0.26, stone3: 0.26, stone4: 0.26, stone5: 0.26, stone6: 0.26, stone7: 0.26, stone8: 0.26, stones: 0.5, stone_end: 0.34, saw: 0.16,
+  stone1: 0.26, stone2: 0.26, stone3: 0.26, stone4: 0.26, stone5: 0.26, stone6: 0.26, stone7: 0.26, stone8: 0.26, stones: 0.5, stone_end: 0.34, saw: 0.16, clatter: 0.3,
 };
 
 // how long a cue may play: 1.5 s unless the file is longer (the moo was cut to its first 1.5 s until 2026-12-12)
-const DUR: Partial<Record<SfxName, number>> = { moo: 3.2, ten: 3, strum: 2.4, stones: 2.2, stone_end: 3 };
+const DUR: Partial<Record<SfxName, number>> = { moo: 3.2, ten: 3, strum: 2.4, stones: 2.2, stone_end: 3, clatter: 1.8 };
 
 export const Sfx: React.FC<{ cues: Cue[] }> = ({ cues }) => {
   const { fps } = useVideoConfig();

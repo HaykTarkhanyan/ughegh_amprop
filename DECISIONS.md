@@ -2,6 +2,14 @@
 
 Newest at the top.
 
+## 112. Every Gemini call goes through the Batch API; full price only with Aik's word
+
+- **Date / status:** 2027-01-02, active; makes the choice of #67 the rule
+- **Decision:** `tts_gemini.py beats` sends all missing clips as one batch and waits for it; `transcribe_check.py` and `gemini_review.py` do the same through `tools/gemini_batch.py`. The old way, at once and at full price, needs `--now`, and that only when Aik asks for it. A test holds it: `beats` without `--now` never calls at full price.
+- **Why:** Aik: "u always se batch mode for requests, right? if not make sure thats the case ALWAYS, esepecially now that the prices have doubled". It was not the case: 87 of 1,080 clips were batched, because it was a second command that one had to think of. The batch costs half ($9 instead of $18 per million audio tokens), the same voice, a few minutes of waiting.
+- **Alternatives rejected:** a line in the guide only (that is what there was); Gemini's free tier (one call per film and day).
+- **What would change this:** Google ending the discount; batches that regularly take over half an hour while somebody waits.
+
 ## 111. Posting goes through official ways: Buffer for TikTok, Meta's own API for Facebook and Instagram
 
 - **Date / status:** 2027-01-01, active; supersedes #69 (TikTok through the scripted browser), #86 for Facebook, and the waiting time of #95 for Instagram. A scripted browser on Instagram, Facebook and TikTok stays forbidden.

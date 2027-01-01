@@ -48,7 +48,7 @@ class TtsCache(unittest.TestCase):
         args = argparse.Namespace(beats_file=str(folder / "beats.hy.json"), out_dir=str(folder / "audio"),
                                   voice="Sadaltager", model="m", style="", key_name="X")
         with mock.patch.object(tts_gemini, "say", fake_say):
-            tts_gemini.beats(args)
+            tts_gemini.beats_now(args)
         return made
 
     def test_interrupted_run_keeps_unvisited_entries(self):
@@ -80,7 +80,7 @@ class TtsCache(unittest.TestCase):
                                       voice="v", model="m", style="", key_name="X")
             with mock.patch.object(tts_gemini, "say", side_effect=AssertionError("paid call made")):
                 with self.assertRaises(SystemExit):
-                    tts_gemini.beats(args)
+                    tts_gemini.beats_now(args)
 
     def test_a_recorded_clip_is_never_voiced_again(self):
         """batman_metro: the metro's own announcer is a beat; another voice setting must not replace the recording."""
@@ -138,7 +138,7 @@ class TtsBatch(unittest.TestCase):
     def voice_with_beats(self, texts):
         self.write_beats(texts)
         with mock.patch.object(tts_gemini, "say", lambda a: tone(Path(a.out))):
-            tts_gemini.beats(self.args())
+            tts_gemini.beats_now(self.args())
 
     def submit(self, texts):
         self.write_beats(texts)
@@ -183,6 +183,16 @@ class TtsBatch(unittest.TestCase):
             tts_gemini.batch_submit(argparse.Namespace(**{**vars(self.args()), "force": ["a"]}))
         pend = json.loads((self.d / "audio" / "batch.json").read_text(encoding="utf-8"))
         self.assertEqual(list(pend["beats"]), ["a"])
+
+    def test_the_normal_way_is_the_batch(self):
+        """Aik, 2 January 2027: always batch. `beats` without --now must never make a call at full price."""
+        args = argparse.Namespace(beats_file="b.json", out_dir=str(self.d / "audio"), now=False)
+        with mock.patch.object(tts_gemini, "batch_submit") as sub, mock.patch.object(tts_gemini, "batch_fetch") as fetch, mock.patch.object(tts_gemini, "beats_now") as full:
+            sub.side_effect = lambda a: ((self.d / "audio").mkdir(exist_ok=True), (self.d / "audio" / "batch.json").write_text("{}", encoding="utf-8"))
+            tts_gemini.beats(args)
+            self.assertEqual((sub.call_count, fetch.call_count, full.call_count), (1, 1, 0))
+        with self.assertRaises(SystemExit):
+            tts_gemini.say(argparse.Namespace(now=False))
 
     def test_open_batch_blocks_a_second_submit(self):
         self.submit({"a": "one"})

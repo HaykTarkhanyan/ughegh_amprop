@@ -152,6 +152,8 @@ def write_ledger(model, voice, text, tin, tout, seconds, usd, out, key, price):
 
 
 def say(args):
+    if not getattr(args, "now", True):
+        raise SystemExit("a single sentence at once costs twice the batch price: put it into a beats file, or add --now if Aik wants it at once (DECISIONS #112)")
     key = api_key(args.key_name)
     text = Path(args.text_file).read_text(encoding="utf-8").strip()
     t0 = time.time()
@@ -231,6 +233,22 @@ def save_manifest(man_path: Path, want, entries, keys) -> dict:
 
 
 def beats(args):
+    """The normal way: every missing clip in one batch at half price (DECISIONS #112), and wait for it. A batch that is still open from an interrupted run is fetched first.
+    `--now` is the old way, at once and at full price."""
+    if args.now:
+        log.warning("--now: full price, twice the batch")
+        return beats_now(args)
+    args.wait = True
+    if (Path(args.out_dir) / "batch.json").exists():
+        batch_fetch(args)
+    batch_submit(args)
+    if (Path(args.out_dir) / "batch.json").exists():
+        batch_fetch(args)
+    else:
+        beats_now(args)   # nothing was missing: only writes the manifest for the script as it is now, no call
+
+
+def beats_now(args):
     """One clip per beat of a beats JSON into OUT_DIR, with OUT_DIR/manifest.json (cache rules: module docstring)."""
     spec = checked_spec(args.beats_file)
     out_dir = Path(args.out_dir)
@@ -310,7 +328,7 @@ def find_inlined(obj):
 
 
 def batch_fetch(args):
-    """Check the open batch of OUT_DIR once, or every 30 s with --wait; when it has succeeded, write the clips and
+    """Check the open batch of OUT_DIR once, or every 12 s with --wait; when it has succeeded, write the clips and
     the manifest and add one ledger row per clip at batch prices."""
     out_dir = Path(args.out_dir)
     pend_path = out_dir / "batch.json"
@@ -330,7 +348,7 @@ def batch_fetch(args):
             break
         if not args.wait:
             return
-        time.sleep(30)
+        time.sleep(12)
     items = find_inlined(st)
     if items is None:
         (out_dir / "batch_status.json").write_text(json.dumps(st, indent=2)[:200000], encoding="utf-8")
@@ -405,12 +423,14 @@ def main():
         p.add_argument("--voice", default=DEFAULT_VOICE)
         p.add_argument("--model", default=DEFAULT_MODEL)
         p.add_argument("--style", default=DEFAULT_STYLE)
-        if name == "batch-submit":
+        if name != "batch-submit":
+            p.add_argument("--now", action="store_true", help="at once and at FULL price; only when Aik asks for it (DECISIONS #112)")
+        if name != "say":
             p.add_argument("--force", nargs="*", default=[],
                            help="beats to voice again even if their text is unchanged (a glitch in the old take)")
     f = sub.add_parser("batch-fetch")
     f.add_argument("out_dir")
-    f.add_argument("--wait", action="store_true", help="poll every 30 s until the batch ends (run in the background)")
+    f.add_argument("--wait", action="store_true", help="poll every 12 s until the batch ends (run in the background)")
     v = sub.add_parser("voices")
     v.add_argument("--lang", default="")
     args = ap.parse_args()

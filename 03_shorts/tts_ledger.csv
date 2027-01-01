@@ -1069,3 +1069,20 @@ datetime,model,voice,chars,tokens_in,tokens_audio,audio_s,usd_est,out,film,beat,
 2027-01-01T22:37:19,gemini-3.8-flash-tts,Sadaltager,228,132,401,16.0,0.00734,saw.wav,stone_symphony,saw,1,first,,18,,
 2027-01-01T22:37:23,gemini-3.8-flash-tts,Sadaltager,101,59,173,6.9,0.00318,closing.wav,stone_symphony,closing,2,new text,,18,,
 2027-01-01T22:37:47,gemini-3.8-flash-tts,Sadaltager,236,142,448,17.9,0.00820,saw.wav,stone_symphony,saw,2,new text,,18,,
+2027-01-02T00:26:01,gemini-3.8-flash-tts,Sadaltager,139,80,262,10.5,0.00480,hook.wav,storks,hook,1,first,953db346,18.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:26:07,gemini-3.8-flash-tts,Sadaltager,180,109,366,14.6,0.00670,malena.wav,storks,malena,1,first,cdf02940,18.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:26:11,gemini-3.8-flash-tts,Sadaltager,167,93,286,11.4,0.00524,africa.wav,storks,africa,1,first,617f35cd,18.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:26:15,gemini-3.8-flash-tts,Sadaltager,153,92,312,12.5,0.00571,klep.wav,storks,klep,1,first,d3437b35,18.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:26:20,gemini-3.8-flash-tts,Sadaltager,164,103,365,14.6,0.00667,back.wav,storks,back,1,first,0016b655,18.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:26:26,gemini-3.8-flash-tts,Sadaltager,237,131,445,17.8,0.00814,letter.wav,storks,letter,1,first,34261e25,18.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:26:31,gemini-3.8-flash-tts,Sadaltager,142,85,333,13.3,0.00608,lost.wav,storks,lost,1,first,57abaf5b,18.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:26:35,gemini-3.8-flash-tts,Sadaltager,122,79,282,11.3,0.00515,death.wav,storks,death,1,first,94ea379f,18.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:26:40,gemini-3.8-flash-tts,Sadaltager,173,106,316,12.6,0.00579,apple.wav,storks,apple,1,first,014b1e9f,18.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:26:43,gemini-3.8-flash-tts,Sadaltager,98,70,207,8.3,0.00380,closing.wav,storks,closing,1,first,023b0554,18.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:39:30,gemini-3.8-flash-tts (batch),Sadaltager,171,104,317,12.7,0.00291,malena.wav,storks,malena,2,new text,a66275d1,9.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:39:30,gemini-3.8-flash-tts (batch),Sadaltager,121,77,299,12.0,0.00273,back.wav,storks,back,2,new text,7f7b4e52,9.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:42:24,gemini-3.8-flash-tts (batch),Sadaltager,20,16,44,1.8,0.00040,ask.wav,storks,ask,1,first,d767f2a9,9.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:42:24,gemini-3.8-flash-tts (batch),Sadaltager,107,66,246,9.8,0.00225,back.wav,storks,back,3,new text,a75f4dc1,9.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:42:27,gemini-3.8-flash-tts (batch),Sadaltager,170,94,344,13.7,0.00314,crack.wav,stone_symphony,crack,2,new text,89cfaa62,9.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:42:27,gemini-3.8-flash-tts (batch),Sadaltager,279,165,547,21.9,0.00501,saw.wav,stone_symphony,saw,3,new text,6b3e012e,9.0,GEMINI_API_KEY,7b78b2e9
+2027-01-02T00:42:27,gemini-3.8-flash-tts (batch),Sadaltager,90,48,133,5.3,0.00122,closing.wav,stone_symphony,closing,3,new text,bc4e91c2,9.0,GEMINI_API_KEY,7b78b2e9

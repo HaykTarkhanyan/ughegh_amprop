@@ -22,6 +22,10 @@ node_modules/
 # Karsh's, Korda's and Life's photographs: this repo is public (sources in karsh_portrait/IMAGES.md)
 03_shorts/karsh_portrait/assets/
 03_shorts/render/public/karsh_portrait/
+# press photographs of the stork film (AFP, Pixsell, the Lebanese presidency): sources in storks/FACTS.md
+03_shorts/render/public/storks/president.jpg
+03_shorts/render/public/storks/walk.jpg
+03_shorts/render/public/storks/roof.jpg
 03_shorts/bakeoff/hyperframes/.hyperframes/
 03_shorts/bakeoff/hyperframes/renders/
 
@@ -58,3 +62,7 @@ node_modules/
 03_shorts/render/tsconfig.one_*.json
 # depth maps and outlines of the photographs, 12 MB, made on Colab by 03_shorts/tools/non_essential/stone_maps_colab.py
 03_shorts/stone_symphony/maps/
+
+# receipts of finished Gemini batches (tools/tts_gemini.py)
+03_shorts/*/audio/batch_done_*.json
+03_shorts/*/audio/batch.json

@@ -21,6 +21,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import gemini_batch  # noqa: E402
 import ledger  # noqa: E402
 from tts_gemini import API, api_key, request  # noqa: E402  (same key handling and retries as the TTS script)
 
@@ -61,6 +62,7 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--model", default="gemini-3.8-flash")
     ap.add_argument("--key-name", default="GEMINI_API_KEY")
+    ap.add_argument("--now", action="store_true", help="at once and at full price; only when Aik asks for it (DECISIONS #112)")
     args = ap.parse_args()
     t0 = time.time()
     data = args.video.read_bytes()
@@ -72,18 +74,19 @@ def main():
                 {"inlineData": {"mimeType": "video/mp4", "data": base64.b64encode(data).decode()}},
                 {"text": PROMPT.format(script=script)}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}
-    resp = request("POST", f"{API}/models/{args.model}:generateContent", api_key(args.key_name), body)
+    half = 1.0 if args.now else 0.5
+    resp = request("POST", f"{API}/models/{args.model}:generateContent", api_key(args.key_name), body) if args.now else gemini_batch.ask(args.model, {"review": body}, args.key_name, "review")["review"]
     text = "".join(p.get("text", "") for p in resp["candidates"][0]["content"]["parts"])
     review = json.loads(text)
     usage = resp.get("usageMetadata", {})
     tin, tout = usage.get("promptTokenCount", 0), usage.get("candidatesTokenCount", 0) + usage.get("thoughtsTokenCount", 0)
     p_in, p_out = PRICES.get(args.model, (0.0, 0.0))
-    usd = tin * p_in / 1e6 + tout * p_out / 1e6
+    usd = half * (tin * p_in / 1e6 + tout * p_out / 1e6)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps({"model": args.model, "video": str(args.video), "usage": usage, "usd_est": round(usd, 4),
                                     "review": review}, ensure_ascii=False, indent=2), encoding="utf-8")
     ledger.add(ledger.GEMINI, ledger.GEMINI_FIELDS, {
-        "datetime": ledger.now(), "model": args.model, "video": args.video.name, "tokens_in": tin, "tokens_out": tout, "usd_est": f"{usd:.4f}",
+        "datetime": ledger.now(), "model": args.model + ("" if args.now else " (batch)"), "video": args.video.name, "tokens_in": tin, "tokens_out": tout, "usd_est": f"{usd:.4f}",
         "film": args.beats.resolve().parent.name, "what": "review of a draft", "key": args.key_name, "session": ledger.session()})
     log.info("%s: tokens in %d, out %d, ~$%.4f, %.1f s -> %s", args.model, tin, tout, usd, time.time() - t0, args.out)
 

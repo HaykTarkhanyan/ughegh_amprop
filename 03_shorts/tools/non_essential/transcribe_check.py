@@ -16,6 +16,7 @@ from pathlib import Path
 
 SHORTS = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(SHORTS / "tools"))
+import gemini_batch  # noqa: E402
 import ledger  # noqa: E402
 from runlog import setup  # noqa: E402
 from tts_gemini import api_key, request  # noqa: E402
@@ -33,25 +34,28 @@ def main() -> None:
     ap.add_argument("beats", type=Path)
     ap.add_argument("clips", type=Path)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--now", action="store_true", help="at once and at full price; only when Aik asks for it (DECISIONS #112)")
     args = ap.parse_args()
     log = setup("transcribe_check")
     beats = {b["key"]: b["text"] for b in json.loads(args.beats.read_text(encoding="utf-8"))}
     manifest = args.clips / "manifest.json"
     files = ({k: m["file"] for k, m in json.loads(manifest.read_text(encoding="utf-8"))["beats"].items()}
              if manifest.exists() else {k: f"{k}.wav" for k in beats})
-    out, total, t0 = {}, 0.0, time.time()
-    for i, (key, text) in enumerate(beats.items(), 1):
+    out, total, t0, bodies = {}, 0.0, time.time(), {}
+    for key in beats:
         wav = args.clips / files[key]
-        body = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/wav",
+        bodies[key] = {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/wav",
                                                          "data": base64.b64encode(wav.read_bytes()).decode()}},
                                         {"text": PROMPT}]}], "generationConfig": {"temperature": 0}}
-        resp = request("POST", f"{API}/models/{MODEL}:generateContent", api_key("GEMINI_API_KEY"), body)
+    answers = {k: request("POST", f"{API}/models/{MODEL}:generateContent", api_key("GEMINI_API_KEY"), b) for k, b in bodies.items()} if args.now else gemini_batch.ask(MODEL, bodies, "GEMINI_API_KEY", "listen")
+    for i, (key, text) in enumerate(beats.items(), 1):
+        wav, resp = args.clips / files[key], answers[key]
         heard = "".join(p.get("text", "") for p in resp["candidates"][0]["content"]["parts"]).strip()
         u = resp.get("usageMetadata", {})
-        usd = u.get("promptTokenCount", 0) / 1e6 * P_IN + u.get("candidatesTokenCount", 0) / 1e6 * P_OUT
+        usd = (1 if args.now else 0.5) * (u.get("promptTokenCount", 0) / 1e6 * P_IN + u.get("candidatesTokenCount", 0) / 1e6 * P_OUT)
         total += usd
         ledger.add(ledger.GEMINI, ledger.GEMINI_FIELDS, {
-            "datetime": ledger.now(), "model": MODEL, "video": f"tts_check_{wav.name}", "tokens_in": u.get("promptTokenCount", 0), "tokens_out": u.get("candidatesTokenCount", 0),
+            "datetime": ledger.now(), "model": MODEL + ("" if args.now else " (batch)"), "video": f"tts_check_{wav.name}", "tokens_in": u.get("promptTokenCount", 0), "tokens_out": u.get("candidatesTokenCount", 0),
             "usd_est": round(usd, 4), "film": ledger.film_of(wav), "what": "check of the voice", "key": "GEMINI_API_KEY", "session": ledger.session()})
         out[key] = {"script": text, "heard": heard}
         log.info(f"{i}/{len(beats)} {key}\nSCRIPT: {text}\nHEARD:  {heard}")
