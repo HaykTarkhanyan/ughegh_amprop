@@ -257,6 +257,6 @@
  "year_theme": {"title": "Տարվան|անուն տուր", "ready": "year/element-4.png"},
  "hangover": {"title": "Խումհար (պախմել)|ի՞նչն է օգնում", "ready": "ideas/hangover_1.png"},
  "in_rainbows": {"title": "Վճարիր՝|ինչքան ուզես", "ready": "ideas/in_rainbows_1.png"},
- "batman_metro": {"title": "Բեթմենը|մետրոյում", "raw": "batman_metro_20.jpg", "zoom": 1.0, "centre": [0.5, 0.5]},
+ "batman_metro": {"title": "Բեթմենը|մետրոյում", "ready": "ideas/batman_metro_1.png"},
  "qr_code": {"title": "Կիսատ կոդ,|բայց աշխատում է", "ready": "ideas/qr_code_1.png"}
 }

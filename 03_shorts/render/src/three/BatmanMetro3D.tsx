@@ -35,7 +35,7 @@ const bump = (t: number, a: number, d: number) => (t > a && t < a + d ? Math.sin
 const r2 = (x: number, n = 20) => Math.round(x * n) / n;
 
 const times = (S: Timeline) => ({
-  doors: S.at("hook", "դռները"), enters: S.at("hook", "մտնում"), milan: S.at("hook", "Միլանում"), kind: S.at("hook", "Մարդիկ"), hookEnd: S.beat("setup").start,
+  doors: S.at("hook", "դռները"), enters: S.at("hook", "մտնում"), first: S.beat("hook").start, milan: S.at("hook", "Միլանում"), kind: S.at("hook", "Մարդիկ"), hookEnd: S.beat("setup").start,
   set: S.beat("setup").start, woman: S.at("setup", "Ներս"), real: S.at("setup", "Իրականում"), belly: S.at("setup", "փորը"), stopT: S.at("setup", "Մինչև"), seat: S.at("setup", "տեղ"),
   wo: S.beat("without").start, p38: S.at("without", "38"),
   bas: S.beat("base").start, slow: S.at("base", "շտապիր"), some: S.at("base", "մասն"), saw: S.at("base", "38"),
@@ -241,7 +241,7 @@ const glow = (at: V3, k: number): Puffy[] => (k <= 0.02 ? [] : [{ p: at, r: 0.34
 
 // ---------------------------------------------------------------- hook: the far door, and who comes in
 const Hook: Sh = ({ t, T }) => {
-  const op = lerp(0.62, 1, smooth((t - 0.1) / 1.1)), go = smooth((t - T.enters + 0.5) / 1.7), x = lerp(-2.05, -1.3, go), wk = go > 0.01 && go < 0.99 ? go * 1.15 : 0, up = t > T.kind ? smooth((t - T.kind) / 0.5) : 0, flip = clamp01((t - T.milan + 0.1) / 0.5), town: Town = flip > 0.5 ? "milan" : "yerevan", jump = bump(t, T.milan + 0.1, 0.35);
+  const op = lerp(0.5, 1, smooth((t - 0.1) / Math.max(1, T.first - 0.5))), go = smooth((t - T.enters + 0.5) / 1.7), x = lerp(-2.05, -1.3, go), wk = go > 0.01 && go < 0.99 ? go * 1.15 : 0, up = t > T.kind ? smooth((t - T.kind) / 0.5) : 0, flip = clamp01((t - T.milan + 0.1) / 0.5), town: Town = flip > 0.5 ? "milan" : "yerevan", jump = bump(t, T.milan + 0.1, 0.35);
   const look: V3 = flip > 0 && t < T.milan + 1.1 ? [-1.1, 2.3, FAR] : [1.6, 1.45, FAR + 0.3];
   return (
     <Metro t={t} keys={[{ at: 0, ...DOOR, c: [-1.42, 1.56, FAR], pitch: 0 }, { at: 0, dur: 9, ...DOOR, c: [-1.42, 1.56, FAR], h: 2.1, pitch: 0 }]} car={{ run: 0, open: [0, op], out: town, town, name: <Name a="ԲԱՐԵԿԱՄՈՒԹՅՈՒՆ" b="MILANO" flip={flip} />, ...across }} at={[-1.2, 0.8, FAR]} area={2.8} keyDir={[4, 5, 2.4]}>
@@ -367,8 +367,8 @@ const Ask: Sh = ({ t, T }) => {
         <Case x={0} /><Reporter at={[lerp(-0.06, 0.06, swing) + 1.25 * off, lerp(CASE, 0, clamp01(off * 3)) + 0.16 * Math.sin(Math.PI * clamp01(off * 2.4)), 0.12 + 0.1 * off]} tip={[tip[0] + 1.25 * off, tip[1], tip[2] + 0.1 * off]} t={t} yaw={q * 0.5 * (1 - off) + 1.1 * off} look={[q * 1.4, 0.9]} ask={during(t, T.asked, T.ans - 0.1, 0.2)} face={fall > 0.4 ? { smile: -0.15, brow: 0.9, look: [0.1, 1] } : undefined} />
       </Metro>
       <Tag x={540} y={232} on={during(t, T.whyQ - 0.1, T.ans + 0.3, 0.2)} size={66} bg="#FFFFFF">ինչո՞ւ</Tag>
-      <Tag x={318} y={262} on={t > T.preg - 0.05 ? pop(t, T.preg - 0.05) * clamp01((T.none - 0.1 - t) / 0.2) : 0} size={52} bg={WARM}>կինը հղի է</Tag>
-      <Tag x={742} y={262} on={t > T.right ? pop(t, T.right) * clamp01((T.none - 0.1 - t) / 0.2) : 0} size={52} bg={WARM}>այդպես է ճիշտ</Tag>
+      <Tag x={290} y={262} on={t > T.preg - 0.05 ? pop(t, T.preg - 0.05) * clamp01((T.none - 0.1 - t) / 0.2) : 0} size={50} bg={WARM}>կինը հղի է</Tag>
+      <Tag x={752} y={262} on={t > T.right ? pop(t, T.right) * clamp01((T.none - 0.1 - t) / 0.2) : 0} size={50} bg={WARM}>այդպես է ճիշտ</Tag>
       <Tag x={540} y={250} on={during(t, T.none + 0.1, T.uns - 0.1, 0.2)} size={58} bg="#FFFFFF">Բեթմենի պատճառով՝ 0 հոգի</Tag>
     </>
   );
@@ -461,3 +461,4 @@ const cues = (S: Timeline): Cue[] => {
     { t: T.one, name: "pluck1" }, { t: T.next, name: "pluck2" }, { t: T.maybe + 0.3, name: "pluck3" }, { t: T.last1, name: "chime" }, { t: T.hen - 0.35, name: "whoosh" }, { t: T.head, name: "swish" }];
 };
 export const BATMAN_METRO: StudioDef = { id: "BatmanMetro3D", short: "batman_metro", raw: RAW, Scene, cues, ownTitle: ["hook", "closing"], card: "over" };
+export { Batman as BatmanFor, Carriage, FAR, HP, LEFT, Mum, RIGHT, Rider, across }; // for BatmanMetroCover.tsx

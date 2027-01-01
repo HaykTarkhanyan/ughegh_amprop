@@ -90,6 +90,21 @@
   "status": "script waiting for review"
  },
  {
+  "folder": "batman_metro",
+  "title": "Batman in the metro",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 13,
+  "planned_s": 94,
+  "script_sha": "e1b8a06dba16",
+  "approved_sha": "e1b8a06dba16",
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "approved"
+ },
+ {
   "folder": "bayes_test",
   "title": "\"The test is 99% accurate\" (Bayes)",
   "strand": "thinking error",
@@ -635,9 +650,9 @@
   "title": "Do hangover cures work? (water, beer, khash)",
   "strand": "why is it so",
   "layout": "portrait_v2",
-  "beats": 10,
-  "planned_s": 108,
-  "script_sha": "e9300757e93e",
+  "beats": 9,
+  "planned_s": 106,
+  "script_sha": "247617be2290",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",
@@ -719,6 +734,21 @@
    "matches_script": true
   },
   "status": "script waiting for review"
+ },
+ {
+  "folder": "in_rainbows",
+  "title": "In Rainbows: pay what you want",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 14,
+  "planned_s": 137,
+  "script_sha": "7a3c89c2172f",
+  "approved_sha": "7a3c89c2172f",
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "approved"
  },
  {
   "folder": "karsh_portrait",
@@ -1208,6 +1238,21 @@
   "beats": 8,
   "planned_s": 116,
   "script_sha": "d7464f041ddd",
+  "approved_sha": null,
+  "narration": {
+   "narrator": "gemini-tts",
+   "matches_script": true
+  },
+  "status": "script waiting for review"
+ },
+ {
+  "folder": "qr_code",
+  "title": "How a QR code works: the code that forgives",
+  "strand": "why is it so",
+  "layout": "portrait_v2",
+  "beats": 10,
+  "planned_s": 94,
+  "script_sha": "39f57505ea11",
   "approved_sha": null,
   "narration": {
    "narrator": "gemini-tts",

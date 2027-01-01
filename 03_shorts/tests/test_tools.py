@@ -95,6 +95,13 @@ class TtsCache(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 tts_gemini.is_current(entry, "one", want, d / "gone.wav")
 
+    def test_a_clip_may_ring_on_under_the_next_one(self):
+        joined = array("h", [100, 100, 32000, 100])
+        build_timeline.ring_on(joined, array("h", [5, 1000]), 1)
+        self.assertEqual(list(joined), [100, 105, 32767, 100])
+        with self.assertRaises(SystemExit):
+            build_timeline.ring_on(joined, array("h", [1, 1]), 3)
+
     def test_default_style_is_empty(self):
         self.assertEqual(tts_gemini.DEFAULT_STYLE, "")  # X7
 

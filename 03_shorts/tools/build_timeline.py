@@ -5,7 +5,8 @@ Reads <short>/beats.<language>.json (tools/lang.py; key, text, optional screen /
 Everything is checked first (tools/validate_episode.py, stage "audio"), so nothing is built from a changed script.
 Each clip's leading and trailing silence is cut down to LEAD_S / TAIL_S, its loudness is brought to TARGET_LUFS (gain
 plus a look-ahead limiter, after the pause scan, so timing is untouched), the clips are joined with GAP_S (plus the
-beat's pause_after) between them, and every word gets a start and end time spread over its beat in proportion to its
+beat's pause_after) between them (`ring_after`: the beat is over after that many seconds of its clip, and what is
+left of the clip rings on under the next beat: the metro's melody in batman_metro), and every word gets a start and end time spread over its beat in proportion to its
 spoken length, with extra weight after punctuation (method B in _knowledge/short_videos/lit_review.md, section 5.1).
 Then the pauses the voice really makes (-35 dB for 80 ms or more) are snapped onto the nearest word boundaries and
 the words between them re-spread. Finally tools/align_words.py replaces these estimates with the times the MMS forced aligner
@@ -382,6 +383,14 @@ def pages(words, tail_hold=HOLD_S, key="?"):
     return result, short
 
 
+def ring_on(joined, tail, at):
+    """Add the rest of a clip to what is already joined, from sample `at` on (the beat's `ring_after`)."""
+    if at + len(tail) > len(joined):
+        raise SystemExit(f"a clip would ring {(at + len(tail) - len(joined))} samples past the end of the narration")
+    for i, v in enumerate(tail):
+        joined[at + i] = max(-32768, min(32767, joined[at + i] + v))
+
+
 def main():
     setup_logging("build_timeline")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -409,6 +418,7 @@ def main():
     out_dir.mkdir(exist_ok=True)
 
     joined, sr_all, t, snapped, short_pages, gains = array("h"), None, 0.0, 0, [], {}
+    rings = []  # (sample, the rest of a clip): see ring_after
     timeline = {"fps": FPS, "width": P["width"], "height": P["height"], "layout": layout,
                 "narrator": manifest.get("narrator", "gemini-tts"), "voice": manifest.get("voice"),
                 "model": manifest.get("model"), "audio": "narration.wav", "beats": []}
@@ -423,7 +433,14 @@ def main():
         start = t
         measured = loudness_lufs(args.short / "audio" / m["file"])  # the gate ignores silence, so trimming does not matter
         gains[b["key"]] = round(TARGET_LUFS - measured, 2)
-        joined.extend(level(clip, sr, TARGET_LUFS - measured, b["key"]))
+        loud = level(clip, sr, TARGET_LUFS - measured, b["key"])
+        if "ring_after" in b:
+            cut = int(b["ring_after"] * sr)
+            if not s0 * sr < cut < len(loud):
+                raise SystemExit(f"{b['key']}: ring_after {b['ring_after']} s is outside its clip ({s0:.2f} to {len(loud) / sr:.2f} s)")
+            rings.append((len(joined) + cut, loud[cut:]))
+            clip, loud, s1 = clip[:cut], loud[:cut], min(s1, b["ring_after"])
+        joined.extend(loud)
         t += len(clip) / sr
         words = word_times(b["text"], start + s0, start + s1)
         if not args.no_snap:
@@ -440,6 +457,8 @@ def main():
         gap = int(gap_s * sr)
         joined.extend(array("h", [0]) * gap)
         t += gap / sr
+    for at, tail in rings:
+        ring_on(joined, tail, at)
     timeline["duration"] = round(t, 3)
     timeline["warnings"] = {"short_pages": short_pages}
 

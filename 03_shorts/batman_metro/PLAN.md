@@ -17,6 +17,8 @@ Aik, 1 January 2027: "there was a small stidy where people would give up thier m
 - His wording in `ask` and `closing`.
 - The painting on the wall is drawn anew after his picture (`render/non_essential/ogre_painting.py`).
 
+**Approved 1 January 2027, 20:40** ("otherwise all good u can do high qualty"), with one change: the metro's melody goes on after «Բարեկամություն» to its last, highest note. That note is heard alone for about 0.65 s and rings on under the narrator's first words, who begins at about 2.4 s (`ring_after` in the script; waiting for it to fade out would have cost another 0.7 s at the very start).
+
 <!-- script:start -->
 
 13 beats, 1,300 characters (1,340 with numbers spelled out): ~91 s of speech, ~1:34 with pauses and the end tail, 0.7 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
