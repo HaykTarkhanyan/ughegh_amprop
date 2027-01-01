@@ -97,5 +97,19 @@
     "files": [
       "mud.jpg"
     ]
+  },
+  {
+    "title": "File:Garni Temple 0111 02.jpg",
+    "page_url": "https://commons.wikimedia.org/wiki/File:Garni_Temple_0111_02.jpg",
+    "author": "Dav Sargsyan",
+    "credit": "Own work",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "description": "This is a photo of a monument in Armenia identified by the ID",
+    "date": "2024-02-19 10:16:29",
+    "changes": "cropped, darkened and relit",
+    "files": [
+      "garni_temple.jpg"
+    ]
   }
 ]

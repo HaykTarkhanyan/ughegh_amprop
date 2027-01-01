@@ -15,10 +15,14 @@ import numpy as np
 HERE = Path(__file__).resolve().parents[2]
 SRC, OUT = HERE / "stone_symphony" / "assets", HERE / "render" / "public" / "stone_symphony"
 # name: (photo, x0, y0, x1, y1 of the cut in the photo's pixels, width of the result)
-CUTS = {"ends": ("garni_ends", 0, 0, 2640, 2560, 2640), "bands": ("garni_bands", 1180, 0, 3260, 2560, 2080), "valley": ("garni_terrace", 0, 0, 1920, 2880, 1920), "road": ("garni_road", 0, 0, 1920, 3413, 1920), "up": ("garni_up", 0, 0, 1920, 2880, 1920)}
+CUTS = {"ends": ("garni_ends", 0, 0, 2640, 2560, 2640), "bands": ("garni_bands", 1180, 0, 3260, 2560, 2080), "valley": ("garni_terrace", 0, 0, 1920, 2880, 1920), "road": ("garni_road", 0, 0, 1920, 3413, 1920), "up": ("garni_up", 0, 0, 1920, 2880, 1920), "temple": ("garni_temple", 700, 0, 2560, 2160, 1860)}
 
 
 def depth(maps: Path, photo: str, full: tuple[int, int], box: tuple[int, int, int, int], w: int, h: int) -> np.ndarray:
+    if photo == "garni_temple":  # no map was made of this one: the hills far away, the rock below the edge of the cape coming nearer
+        y = np.arange(h, dtype=np.float32)[:, None].repeat(w, 1)
+        edge = cape(w)
+        return np.where(y < edge, 0.15, 0.45 + 0.55 * np.clip((y - edge) / (h - edge), 0, 1)).astype(np.float32)
     d = cv2.imread(str(maps / f"{photo}_depth.png"), cv2.IMREAD_UNCHANGED)
     if d is None:
         raise SystemExit(f"no depth map of {photo} in {maps}")
@@ -26,6 +30,11 @@ def depth(maps: Path, photo: str, full: tuple[int, int], box: tuple[int, int, in
     d = cv2.resize(d, (w, h), interpolation=cv2.INTER_AREA)
     lo, hi = np.percentile(d, (1, 99))
     return np.clip((d - lo) / (hi - lo), 0, 1)
+
+
+def cape(w: int) -> np.ndarray:
+    """The upper edge of the rock the temple stands on, in the cut of garni_temple.jpg."""
+    return np.interp(np.arange(w, dtype=np.float32) + 700, (0, 213, 427, 640, 1025, 1409, 1857, 2562, 3840), (2007, 1793, 1537, 1473, 1418, 1392, 1392, 1392, 1324))[None, :]
 
 
 def facing(d: np.ndarray, grey: np.ndarray) -> np.ndarray:
@@ -90,6 +99,10 @@ def main() -> None:
         cv2.imwrite(str(OUT / f"{name}_z.jpg"), cv2.resize(z, None, fx=0.7, fy=0.7, interpolation=cv2.INTER_AREA), [cv2.IMWRITE_JPEG_QUALITY, 92, cv2.IMWRITE_JPEG_SAMPLING_FACTOR, cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
         if name == "valley":
             cv2.imwrite(str(OUT / f"{name}_elev.png"), (height(w, h, grey) * 255).round().astype(np.uint8))
+        if name == "temple":
+            y = np.arange(h, dtype=np.float32)[:, None].repeat(w, 1)
+            e = np.where(y < cape(w), 1, 0.95 - 0.9 * np.clip((y - cape(w)) / (h - cape(w)), 0, 1) + 0.25 * (cv2.GaussianBlur(grey, (0, 0), 2) - cv2.GaussianBlur(grey, (0, 0), 20)))
+            cv2.imwrite(str(OUT / f"{name}_elev.png"), (np.clip(np.where(y < cape(w), 1, np.minimum(e, 0.97)), 0, 1) * 255).round().astype(np.uint8))
         if name == "ends":
             ends(maps, photo, (x0, y0), w, h, w / (x1 - x0), d, grey)
         print(name, w, h, flush=True)
@@ -111,7 +124,9 @@ def ends(maps, photo, off, w, h, k, d, grey) -> None:
         p = ((np.array(m["pts"], np.float32) - off) * k).astype(np.float32)
         a = cv2.contourArea(p)
         hull = cv2.convexHull(p)
-        if not 9000 < a < 150000 or a / max(1, cv2.contourArea(hull)) < 0.9 or cv2.arcLength(p, True) > 1.13 * cv2.arcLength(hull, True):  # the second: a ragged edge
+        if not 9000 < a < 150000 or a / max(1, cv2.contourArea(hull)) < 0.9 or cv2.arcLength(p, True) > 1.06 * cv2.arcLength(hull, True):  # the second: a ragged edge
+            continue
+        if cv2.pointPolygonTest(p.reshape(-1, 1, 2), (1641.0, 1472.0), False) > 0:  # half of this one is behind a bush, its outline is the bush's
             continue
         x, y, bw, bh = cv2.boundingRect(p)
         if x < 2 or y < 2 or x + bw > w - 2 or y + bh > h - 2 or not 0.5 < bw / bh < 2.0:

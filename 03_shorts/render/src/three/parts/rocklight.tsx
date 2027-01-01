@@ -15,7 +15,8 @@ export const onPage = (v: RockView, q: P2, d = v.piv ?? 0.5): P2 => { const p = 
 
 const COMMON = `
 precision highp float; varying vec2 vUv; uniform float uT; uniform float uA;
-float h21(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+// whole numbers only: the usual fract(p*123.34) is rounded differently from chip to chip, and on Colab's T4 single tiles of the noise jumped (1 January 2027)
+float h21(vec2 p){ uvec2 q=uvec2(ivec2(floor(p+.5)))*uvec2(1597334673u,3812015801u); uint n=(q.x^q.y)*1597334673u; n^=n>>15; return float(n&0xffffffu)/16777215.; }
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1.,0.)),f.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),f.x),f.y); }
 float fbm(vec2 p){ float a=.5,s=0.; for(int i=0;i<5;i++){ s+=a*vn(p); p=mat2(1.6,1.2,-1.2,1.6)*p+3.1; a*=.5; } return s; }
 vec3 lava(vec2 p,float t){ vec2 q=vec2(fbm(p+.10*t),fbm(p+5.2-.08*t)); float f=fbm(p*1.3+2.2*q+vec2(.0,.06*t));
@@ -25,7 +26,7 @@ vec3 toPage(vec3 c){ c=c*(1.+c*.12)/(1.+c*.55); return pow(clamp(c*1.28,0.,1.),v
 const VERT = "varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }";
 
 const ROCK = COMMON + `
-uniform sampler2D uPhoto,uDepth,uId,uLine,uElev,uLit; uniform vec2 uSize,uC,uPar; uniform float uZ,uPiv,uRel,uNight,uAmb,uSat,uHot,uLineK,uWarm,uLevel,uCool,uWater,uFloor;
+uniform sampler2D uPhoto,uDepth,uId,uLine,uElev,uLit; uniform vec2 uSize,uC,uPar; uniform float uZ,uPiv,uRel,uNight,uAmb,uSat,uHot,uLineK,uWarm,uLevel,uCool,uWater,uFloor,uFlat;
 uniform vec4 uSpot,uWave; uniform vec3 uSpotCol;
 vec2 at(vec2 q){ return vec2(q.x/uSize.x,1.-q.y/uSize.y); }
 float dep(vec2 q){ return texture2D(uDepth,at(q)).r; }
@@ -45,16 +46,18 @@ void main(){
   if(uHot>.001) base=mix(base,lava(q/210.,uT)*(.5+1.6*sqrt(L)),uHot);
   // a valley that fills: everything lower than uLevel lies under the lava (uCool: its skin), or under what is left of it while the river cuts (uWater)
   if(uLevel>.001){
-    float el=texture2D(uElev,uv).r, far=max(q.y-430.,30.), nz=fbm(vec2(q.x/90.,q.y/60.))-.5, lv=uLevel+nz*.05*(1.-step(.985,uLevel));
-    vec2 f=vec2((q.x-960.)/far*3.2,2600./far); float cov=smoothstep(.012,-.012,el-lv)*step(el,.995);
+    float el=texture2D(uElev,uv).r, far=max(q.y-430.,30.), nz=(fbm(vec2(q.x/90.,q.y/60.))-.5)*(1.-uFlat*.6), lv=uLevel+nz*.05*(1.-step(.985,uLevel));
+    vec2 f=mix(vec2((q.x-960.)/far*3.2,2600./far),q/26.,uFlat); // seen from the other rim, or on a map straight from above
+    float cov=smoothstep(.012,-.012,el-lv)*step(el,.995);
     vec3 molten=lava(f*1.15+vec2(0.,-.10*uT),uT)*1.25, skin=mix(vec3(.018,.02,.026),vec3(.075,.078,.086),fbm(f*5.))*(.8+.5*fbm(f*1.3));
     float veins=smoothstep(.06,.0,abs(fbm(f*2.3+7.)-.5))*(1.-uCool); vec3 top=mix(molten,skin,smoothstep(0.,1.,uCool*1.25-.25*fbm(f*2.)))+vec3(1.,.22,.02)*veins*.5;
     float rip=fbm(vec2(f.x*9.,f.y*13.+uT*2.4)), bed=abs(f.x-(1.15+.85*sin(f.y*1.9+.4)+.25*sin(f.y*4.7))); vec3 wat=mix(vec3(.02,.12,.22),vec3(.45,.85,1.1),pow(rip,2.2)*1.6); top=mix(top*1.25,wat,uWater*smoothstep(.62,.48,bed)); top+=vec3(.05,.16,.24)*uWater*exp(-max(0.,bed-.48)*4.)*.6;
-    float hot=(1.-uCool)*(1.-uWater); base+=vec3(1.,.27,.05)*(.10+2.6*L)*exp(-max(0.,el-lv)*6.5)*(1.-cov)*step(el,.995)*hot*1.3;
+    float hot=(1.-uCool)*(1.-uWater); base+=vec3(1.,.27,.05)*(.10+2.6*L)*exp(-max(0.,el-lv)*6.5)*(1.-cov)*step(el,.995)*hot*1.3*(1.-uFlat);
     base=mix(base,top,cov);
+    if(uFlat>.5&&hot>.01){ float g=0.; for(int i=0;i<12;i++){ float a=float(i)*.5236; for(int j=1;j<=3;j++){ float e2=texture2D(uElev,at(q+vec2(cos(a),sin(a))*float(j)*11.)).r; g+=step(e2,lv)*step(e2,.99)/float(j); } } base+=vec3(1.,.26,.04)*g*.030*(1.-cov)*hot; } // its glow on the land
   }
   base*=mix(1.,smoothstep(1500.,1180.,sp.y)*.94+.06,uFloor); // dark under the captions
-  base*=smoothstep(uSize.y-4.,uSize.y-260.,q.y)*smoothstep(-2.,10.,q.x)*smoothstep(uSize.x+2.,uSize.x-10.,q.x); // and where the photo ends
+  base*=smoothstep(uSize.y-4.,uSize.y-260.,q.y)*smoothstep(-4.,90.,q.y)*smoothstep(-2.,10.,q.x)*smoothstep(uSize.x+2.,uSize.x-10.,q.x); // and where the photo ends
   gl_FragColor=vec4(toPage(base),uA);
 }`;
 
@@ -112,7 +115,7 @@ const Quad: React.FC<{ frag: string; u: Record<string, unknown>; order: number }
   return <mesh frustumCulled={false} renderOrder={order} material={m}><planeGeometry args={[2, 2]} /></mesh>;
 };
 export type Photo = { dir: string; name: string; size: P2; id?: boolean; line?: boolean; elev?: boolean };
-export type RockP = { photo: Photo; view: RockView; t: number; a?: number; night?: number; amb?: number; sat?: number; rel?: number; spot?: { at: P2; r: number; k: number; col?: string }; lit?: (readonly [id: number, color: string, k: number])[]; line?: number; warm?: number; wave?: { at: P2; r: number; soft?: number }; hot?: number; level?: number; cool?: number; water?: number; floor?: number };
+export type RockP = { photo: Photo; view: RockView; t: number; a?: number; night?: number; amb?: number; sat?: number; rel?: number; spot?: { at: P2; r: number; k: number; col?: string }; lit?: (readonly [id: number, color: string, k: number])[]; line?: number; warm?: number; wave?: { at: P2; r: number; soft?: number }; hot?: number; level?: number; cool?: number; water?: number; floor?: number; flat?: boolean };
 const LIT = new Map<number, THREE.DataTexture>();
 const litTex = (slot: number, lit: RockP["lit"]) => {
   let t = LIT.get(slot); if (!t) { t = new THREE.DataTexture(new Uint8Array(256 * 4), 256, 1); t.magFilter = t.minFilter = THREE.NearestFilter; LIT.set(slot, t); }
@@ -121,10 +124,10 @@ const litTex = (slot: number, lit: RockP["lit"]) => {
   t.needsUpdate = true; return t;
 };
 const file = (p: Photo, k: string, on = true) => (on ? files.get(`${p.dir}/${p.name}${k}`) ?? black : black);
-export const Rock: React.FC<RockP & { order?: number }> = ({ photo: P, view: v, t, a = 1, night = 1, amb = 0.16, sat = 0.8, rel = 1.6, spot, lit, line = 0, warm = 0, wave, hot = 0, level = 0, cool = 0, water = 0, floor = 1, order = 0 }) => {
+export const Rock: React.FC<RockP & { order?: number }> = ({ photo: P, view: v, t, a = 1, night = 1, amb = 0.16, sat = 0.8, rel = 1.6, spot, lit, line = 0, warm = 0, wave, hot = 0, level = 0, cool = 0, water = 0, floor = 1, flat, order = 0 }) => {
   const col = new THREE.Color(spot?.col ?? "#FFD9A0");
   return <Quad frag={ROCK} order={order} u={{ uT: t, uA: a, uPhoto: file(P, ".jpg"), uDepth: file(P, "_z.jpg"), uId: file(P, "_id.png", P.id), uLine: file(P, "_line.png", P.line), uElev: file(P, "_elev.png", P.elev), uLit: litTex(order, lit), uSize: new THREE.Vector2(...P.size), uC: new THREE.Vector2(...v.c), uPar: new THREE.Vector2(...(v.par ?? [0, 0])), uZ: v.z, uPiv: v.piv ?? 0.5, uRel: rel,
-    uNight: night, uAmb: amb, uSat: sat, uHot: hot, uLineK: line, uWarm: warm, uLevel: level, uCool: cool, uWater: water, uFloor: floor, uSpot: new THREE.Vector4(...(spot?.at ?? [0, 0]), spot?.r ?? 1, spot?.k ?? 0), uSpotCol: new THREE.Vector3(col.r, col.g, col.b), uWave: new THREE.Vector4(...(wave?.at ?? [0, 0]), wave?.r ?? 1e6, wave?.soft ?? 200) }} />;
+    uNight: night, uAmb: amb, uSat: sat, uHot: hot, uLineK: line, uWarm: warm, uLevel: level, uCool: cool, uWater: water, uFloor: floor, uFlat: flat ? 1 : 0, uSpot: new THREE.Vector4(...(spot?.at ?? [0, 0]), spot?.r ?? 1, spot?.k ?? 0), uSpotCol: new THREE.Vector3(col.r, col.g, col.b), uWave: new THREE.Vector4(...(wave?.at ?? [0, 0]), wave?.r ?? 1e6, wave?.soft ?? 200) }} />;
 };
 export type CrustP = { view: CrustView; t: number; a?: number; mess: number; grow: number; open?: number; heat?: number; skin?: number; glow?: number; from?: P2; floor?: number };
 export const Crust: React.FC<CrustP & { order?: number }> = ({ view: v, t, a = 1, mess, grow, open = 0.05, heat = 0, skin = 1, glow = 0, from = [0, 0], floor = 1, order = 0 }) =>
