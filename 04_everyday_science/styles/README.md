@@ -2,12 +2,12 @@
 
 The same opening of the first film (`03_shorts/one_centimetre/`), the same voice, the same walk and the same sounds, so that only the look differs. Made by code (Remotion, three.js, SVG), no image or video models. Films: `samples/*.mp4` (not in git, made again by `render.sh`); frames of all four: `looks.jpg`.
 
-| | Look | Composition | In one sentence | Good for | Weak for | Work per film (my guess) |
+| | Look | Composition | In one sentence | Good for | Weak for | Work for each new film |
 |---|---|---|---|---|---|---|
-| **A** | **Սեղան**, the kitchen table | `EsTable` | Everyday things play the parts at their real size: a match walks along a ruler with a matchbox on shirt buttons, and effort sets its head on fire | anything that fits on a table; size, force, energy, heat | faces, feelings, the inside of things | one day; the set is there |
-| **B** | **Ռենտգեն**, the airport scanner | `EsScan` | One sees through everything: orange is living or plastic, green is glass, blue is metal; the red line is the way of the load | what is inside: kettles, locks, bodies, machines | things without an inside: paper, milk, light | two days, every object needs its inside |
-| **C** | **Կտրոն**, paper cuttings | `EsCollage` | Real photographs cut out and moved by hand; the man wears E.-J. Marey's motion-capture suit of 1883; words are things that fall and fly | wit, people, places, history of things | exact pictures, close-ups, anything we have no photograph of | two days, half of it finding and cutting photographs |
-| **D** | **Տպագիր**, two inks | `EsPrint` | A science magazine of the seventies: two inks, dots, plain shapes; when it gets heavy the whole page changes its ink | clear steps, big type, sound off | depth, material, surprise; the look one has seen most often | one day |
+| **A** | **Սեղան**, the kitchen table | `EsTable` | Everyday things play the parts at their real size: a match walks along a ruler with a matchbox on shirt buttons, and effort sets its head on fire | anything that fits on a table; size, force, energy, heat | faces, feelings, the inside of things | little: the set is there, new things are small shapes |
+| **B** | **Ռենտգեն**, the airport scanner | `EsScan` | One sees through everything: orange is living or plastic, green is glass, blue is metal; the red line is the way of the load | what is inside: kettles, locks, bodies, machines | things without an inside: paper, milk, light | the most: every object needs its inside |
+| **C** | **Կտրոն**, paper cuttings | `EsCollage` | Real photographs cut out and moved by hand; the man wears E.-J. Marey's motion-capture suit of 1883; words are things that fall and fly | wit, people, places, history of things | exact pictures, close-ups, anything we have no photograph of | much: photographs have to be found and cut by hand |
+| **D** | **Տպագիր**, two inks | `EsPrint` | A science magazine of the seventies: two inks, dots, plain shapes; when it gets heavy the whole page changes its ink | clear steps, big type, sound off | depth, material, surprise; the look one has seen most often | little |
 
 How each would show three other topics of the brief:
 
