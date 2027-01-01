@@ -63,6 +63,7 @@ import plotly.graph_objects as go
 SHORTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SHORTS / "tools"))
 import lang  # noqa: E402
+from film_tail import tail  # noqa: E402
 from runlog import setup  # noqa: E402
 
 log = setup("analytics_report")
@@ -549,11 +550,11 @@ def views_at(points, posted, hours, tolerance):
 
 
 def video_seconds(key):
-    """The Short's length from its timeline: the last word plus the end card (0.6 + 3.8 s). None without a local build."""
+    """The Short's length from its timeline: the last word plus the end card (film_tail.py). None without a local build."""
     f = SHORTS / key / "build" / "timeline.json"
     if not f.exists():
         return None
-    return json.loads(f.read_text(encoding="utf-8"))["beats"][-1]["words"][-1]["end"] + 4.4
+    return json.loads(f.read_text(encoding="utf-8"))["beats"][-1]["words"][-1]["end"] + tail(key)
 
 
 def slot_of(posted):

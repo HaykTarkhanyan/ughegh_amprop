@@ -26,6 +26,7 @@ import nbox  # noqa: E402
 
 HERE = nbox.HERE
 sys.path.insert(0, str(HERE.parent / "tools"))
+from film_tail import tail  # noqa: E402
 from runlog import setup  # noqa: E402
 
 log = setup("finals_cloud")
@@ -108,10 +109,9 @@ def command(cid: str, name: str, a: int, z: int, scale: float = 1) -> list[str]:
 
 
 def frames_planned(short: str) -> int:
-    """The film's length as StudioShort.tsx computes it: the last word, 0.6 s, the end card (END_CARD_S in series/kit.tsx)."""
-    end = float(re.search(r"END_CARD_S = ([\d.]+)", (HERE / "src/series/kit.tsx").read_text(encoding="utf-8"))[1])
+    """The film's length as StudioShort.tsx computes it: the last word and what comes after it (tools/film_tail.py)."""
     last = json.loads((HERE / f"src/data/{short}.json").read_text(encoding="utf-8"))["beats"][-1]["words"][-1]["end"]
-    return math.ceil((last + 0.6 + end) * FPS - 1e-9)
+    return math.ceil((last + tail(short)) * FPS - 1e-9)
 
 
 SOUND = ("echo \"{\\\"audioOnly\\\":true}\" > s.json; npx remotion render src/one.tsx %s res/sound.wav --props=s.json --codec=wav --config=remotion.audio.config.ts --concurrency=2 "

@@ -2,6 +2,7 @@
 
     python -u cloud/t4.py <short>:<Id>:<Name>                 -> out/final/<Name>_final.mp4      e.g. waiting:Waiting3D:Waiting
     python -u cloud/t4.py --scale 0.6 <short>:<Id>:<Name>     a draft                            -> out/drafts/<short>/<Name>.mp4
+    python -u cloud/t4.py --parts <folder> <the same>         goes on with the pieces that an interrupted run left in out/final/parts/<Name>_t4_<time> (only if the scene has not changed since)
     python -u cloud/t4.py --frames 90 <short>:<Id>:<Name>     a test of the way itself: the first 90 frames, no joining
 
 This PC must stay on: it fetches the pieces as they get done, makes the sound and joins. The Colab CLI lives in WSL (skill colab-gpu); it forgets a session after 60 min, so a film over about 8,000 frames is refused.
@@ -74,6 +75,7 @@ def main() -> None:
     a.add_argument("film", help="<short>:<Id>:<Name>")
     a.add_argument("--scale", type=float, default=1)
     a.add_argument("--frames", type=int, help="only the first N frames, to test the way itself")
+    a.add_argument("--parts", type=Path, help="a folder of an interrupted run: only the missing pieces are rendered")
     a.add_argument("--notebook", default="", help="take over a machine whose answer was lost: the id after nbh= in the Colab CLI's log (cloud/colab_new.py)")
     a = a.parse_args()
     short, cid, name = a.film.split(":")
@@ -81,12 +83,24 @@ def main() -> None:
     if n > 8000:
         raise SystemExit(f"{n} frames take over 45 min, and the Colab CLI forgets a session after 60: split the film or use cloud/finals.py")
     out = HERE / (f"out/final/{name}_final.mp4" if a.scale == 1 else f"out/drafts/{short}/{name}.mp4")
-    d = HERE / "out/final/parts" / f"{name}_t4_{time.strftime('%m%d%H%M')}"
-    d.mkdir(parents=True)
     k = -(-n // PIECE)
+    have: set[int] = set()
+    if a.parts:
+        d = a.parts.resolve()
+        for f in sorted(d.glob("part_*.mp4")):
+            i = int(f.stem[5:])
+            if i >= k or finals.frames_of(f) != min((i + 1) * PIECE, n) - i * PIECE:
+                raise SystemExit(f"{f} has {finals.frames_of(f)} frames, piece {i} of {k} should have {min((i + 1) * PIECE, n) - i * PIECE}: not from this film's length")
+            have.add(i)
+        if not have:
+            raise SystemExit(f"no pieces in {d}")
+        log.info("%s: %d of %d pieces are there already", short, len(have), k)
+    else:
+        d = HERE / "out/final/parts" / f"{name}_t4_{time.strftime('%m%d%H%M')}"
+        d.mkdir(parents=True)
     cmd = "export LD_LIBRARY_PATH=/usr/lib64-nvidia:$LD_LIBRARY_PATH\n" + "".join(
         f"npx remotion render src/one.tsx {cid} /content/out/tmp_{i}.mp4 --frames={i * PIECE}-{min((i + 1) * PIECE, n) - 1} --muted --image-format=jpeg --jpeg-quality=95 --crf=16 --concurrency=2 --gl=angle-egl "
-        f"--timeout=120000 --bundle-cache=false --scale={a.scale} > /content/out/log_{i:03d}.txt 2>&1 && mv /content/out/tmp_{i}.mp4 /content/out/part_{i:03d}.mp4; echo \"{i} rc $?\" >> /content/out/done.txt\n" for i in range(k))
+        f"--timeout=120000 --bundle-cache=false --scale={a.scale} > /content/out/log_{i:03d}.txt 2>&1 && mv /content/out/tmp_{i}.mp4 /content/out/part_{i:03d}.mp4; echo \"{i} rc $?\" >> /content/out/done.txt\n" for i in range(k) if i not in have)
     t0 = time.time()
     with tempfile.TemporaryDirectory() as tmp:
         x = Path(tmp)
