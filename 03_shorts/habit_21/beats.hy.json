@@ -1,0 +1,52 @@
+[
+ {
+  "key": "hook",
+  "text": "21 օր դիմացիր, ու սովորություն կդառնա։ Լսած կլինես։ Իսկ գիտե՞ս, որտեղից է այդ 21-ը։ Քթերից։",
+  "screen": "21 օրը որտեղի՞ց է",
+  "visual": "21 stands huge and moves from the first frame, 21 days are ticked off under it. At «Քթերից» a face stands there and its nose grows."
+ },
+ {
+  "key": "surgeon",
+  "text": "Հետքերը տանում են մի գրքի՝ «Պսիխոկիբեռնետիկա», 1960 թվական։ Հեղինակը՝ Մաքսվել Մալցը, պլաստիկ վիրաբույժ էր, քթեր էր ուղղում։ Նա գրում է՝ վիրահատությունից հետո մարդն իր նոր դեմքին ընտելանում է մոտ 21 օրում։",
+  "screen_small": "Maxwell Maltz, Psycho-Cybernetics, 1960, նախաբան",
+  "visual": "The book lies there closed, with its title, and opens. The big nose of the first picture gets smaller, sheet by sheet; the patient looks in a mirror, startled at first, then less and less. No sudden change on day 21."
+ },
+ {
+  "key": "house",
+  "text": "Նոր տունն էլ, ասում է, հարազատ է դառնում մոտ երեք շաբաթից։ Ու դրանից կանոն է հանում. հին պատկերը գլխից հանելու համար առնվազն մոտ 21 օր է պետք։",
+  "screen": "առնվազն մոտ 21 օր",
+  "screen_small": "Maltz, 1960, նախաբան",
+  "visual": "The face turns into a house; its windows light up little by little. Then the sentence «առնվազն մոտ 21 օր» is cut into the page, and only the 21 comes up out of it; the other words stay in the book."
+ },
+ {
+  "key": "shoe",
+  "text": "Հետո նույն թիվը հասնում է կոշիկներին. 21 օր մյուս կոշիկդ առաջինը հագիր, որ նոր սովորություն ձևավորես։ Իսկ մի վաճառողի, որ եկել էր քթի վիրահատության, չգիտես ինչու 30 օր է տալիս։ Թե ինչպես է չափել, չի գրում։",
+  "screen_small": "Maltz, 1960, գլուխ 7",
+  "visual": "The 21 climbs into a pair of shoes: the other one goes first. Beside it the salesman with the big nose gets 30. Both numbers stand side by side; the place where a measurement should be is an empty page."
+ },
+ {
+  "key": "london",
+  "text": "Իսկ կես դար անց Լոնդոնում չափեցին։ 96 հոգու խնդրեցին 12 շաբաթ ամեն օր մի նոր բան անել. մեկը ճաշի հետ միրգ էր ուտում, մյուսն ընթրիքից առաջ վազում էր։",
+  "screen_small": "Lally et al., 2010",
+  "visual": "96 small people. An apple with lunch, day after day; somebody runs before dinner. Under them a curve comes up out of the paper: fast at first, then slower, until the thing goes by itself."
+ },
+ {
+  "key": "result",
+  "text": "Ի՞նչ ստացվեց։ Ըստ հաշվարկի՝ մոտ կեսին 66 օրից ավելի էր պետք։ Ամենաարագին՝ 18, ամենադանդաղին՝ 254։",
+  "screen": "18-ից 254 օր",
+  "screen_small": "Lally et al., 2010 (39 մարդու տվյալներով)",
+  "visual": "A long strip of days to scale, cut into the page: markers at 18, 66 and 254, and a faint 21. From day 84 on, where the study ended, the strip is only dotted. No invented positions for single people: the paper gives the fastest, the slowest, the middle and the quarters (39 and 102)."
+ },
+ {
+  "key": "missed",
+  "text": "Բայց մի լավ լուր կա. մեկ օր բաց թողնելը գրեթե ոչինչ չէր փոխում։",
+  "screen_small": "Lally et al., 2010",
+  "visual": "One day falls out of the strip; the curve dips by a hair and goes on."
+ },
+ {
+  "key": "closing",
+  "text": "Եթե 22-րդ օրն էլ է դժվար, դա նորմալ է։ Դու սովորություն ես ձևավորում, նոր քթին չես ընտելանում։",
+  "screen": "սովորությունը|քիթ չէ",
+  "visual": "Day 22: the other shoe first, and one still has to think about it. The face of the beginning looks at its own nose, the sheets close, and 21 stands there again (loop)."
+ }
+]

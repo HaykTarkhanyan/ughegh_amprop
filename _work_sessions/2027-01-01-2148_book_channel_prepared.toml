@@ -1,0 +1,19 @@
+title = "A new channel about books, prepared: brief, names, 12 books, three looks with moving samples, the first script"
+date = "2027-01-01"
+time = "21:48"
+session_id = "7b78b2e9-fff8-45c7-89dc-9d6c01770a49 (an agent of it)"
+areas = ["05_book_lover", "03_shorts/habit_21", "03_shorts/render/src/books"]
+done = [
+  "05_book_lover/: brief, five names, 12 books with ideas and what was checked, three looks, decisions, the review page (review_page.py).",
+  "First film, script stage: 03_shorts/habit_21 (where the 21 days to a habit come from). Two checks: my own against the book and the study, and Codex blind (15 points).",
+  "Three samples of 9 s of the same opening in Remotion: carved book, letters that act, bird letters. Three to four rounds each.",
+]
+pending = ["BL1 name, BL2 look, BL3 first film, BL4 script, BL5 next films, BL6 language: 05_book_lover/review.html"]
+next = ["After Aik's answers: voice of the whole script, timeline, scene in the chosen look, draft on Colab."]
+files = ["05_book_lover/README.md", "05_book_lover/STYLES.md", "03_shorts/habit_21/beats.hy.json", "03_shorts/habit_21/FACTS.md", "03_shorts/render/src/books/Carved.tsx"]
+notes = [
+  "Cost: about $0.004 for two tries of the opening's voice; Codex 3% of its 5-hour window. The two lines in 03_shorts/tts_ledger.csv are not committed, because another session has open lines in the same file.",
+  "A height field and two shader passes draw 276 frames at 648 x 1152 in about 35 s on the laptop, faster than the SVG looks with their filters.",
+  "fonter.am now sends its download links back to the font's page without an account; Noto Serif Armenian came from Google Fonts instead.",
+  "The full text of the habit study was behind bot checks in the university archives; Codex found an open copy.",
+]
