@@ -1,4 +1,4 @@
-"""The stones of stone_symphony play: stone1.wav .. stone8.wav (one struck stone each, going up), stones.wav (the quick run of the opening) and stone_end.wav (the last chord).
+"""The stones of stone_symphony play: stone1.wav .. stone8.wav (one struck stone each, going up), stones.wav (the quick run of the opening) stone_end.wav (the last chord) and saw.wav (an electric saw in stone).
 Own synthesis of a stone bar (a lithophone): a short knock, a tone and the overtones of a free bar (2.76 and 5.40 times the tone), which die quickly, in a small echo of a gorge.
 Usage (from 03_shorts/): python tools/non_essential/stone_notes.py      (~2 s) -> render/public/sfx/
 """
@@ -43,4 +43,10 @@ if __name__ == "__main__":
     for i, m in enumerate(NOTES, 1):
         write(f"stone{i}.wav", seq(1.4, [(0, m, 1)]))
     write("stones.wav", seq(2.2, [(0.0, 62, 0.8), (0.14, 65, 0.8), (0.28, 69, 0.85), (0.42, 67, 0.85), (0.56, 72, 0.95), (0.70, 74, 1.0)]))
+    t = np.arange(int(SR * 0.72)) / SR  # an electric saw through stone: the motor's hum and the teeth, a rise and a fall
+    f = 190 + 60 * np.minimum(1, t / 0.12) - 40 * np.exp(-((t - 0.4) / 0.16) ** 2)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    grit = np.convolve(rng.normal(size=len(t)), np.ones(5) / 5, "same")
+    saw = (0.5 * np.sign(np.sin(ph)) + 0.35 * np.sin(3.02 * ph) + grit * (0.9 + 0.5 * np.sin(ph * 2))) * np.minimum(1, t / 0.05) * np.minimum(1, (0.72 - t) / 0.09)
+    write("saw.wav", saw, 0.6)
     write("stone_end.wav", seq(3.0, [(0.0, 50, 0.9), (0.0, 62, 0.7), (0.09, 69, 0.7), (0.18, 74, 0.8), (0.27, 77, 0.7)]))

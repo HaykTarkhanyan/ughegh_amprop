@@ -23,21 +23,25 @@ how these particular columns cooled, how tall they are, or how many sides they h
 | made "under high pressure" | onewaytour.com | not the mechanism; not used |
 | length of the flow | 13 km (NAV25), 30 km (UNESCO) | they disagree; not used |
 
-## Claims (script of version 2, 1 January 2027)
+## Claims (script of version 3, 1 January 2027: the story of the monument)
 
 | # | Beat | Claim | Source |
 |---|---|---|---|
-| 1 | hook | Nobody cut them: lava cooled, turned to stone and cracked | NPS; NAV25 calls it columnar jointing |
-| 2 | shrink | Lava filled the valley that was here | NAV25, UNESCO. Today's gorge was cut later, so «այստեղի ձորը» and not «այս ձորը» |
-| 3 | shrink | Cooling rock shrinks; the surface is stuck to the still hot rock inside, cannot shrink freely and cracks | NPS ("Cooling causes contraction which in turn causes fracturing"); the constraint: GM08 section 7.1, G13 |
-| 4 | shrink | Like drying mud | G13: "there is a deep physical symmetry between these two mechanisms". It explains the cracking, not the six sides |
-| 5 | six | At the surface the cracks are irregular; going deeper they straighten, and three meet at almost equal angles; such angles joined give six sides | GM08: surface cracks "display mostly T junctions"; "the evolution of T junctions into Y junctions" within a metre or two. NPS for 120 degrees. **Not** "because the pull is even": an even pull gives right angles first (G13), our first wording said it the wrong way |
-| 6 | count, answer | This one has 7 sides; of 20 on this photo 13 have 6 (4 have 5, 3 have 7) | our own count, see below |
-| 7 | steps | The crack goes deeper in steps: it cools a little, cracks a little, stops; fine lines like these are their traces | GM08: "individual, abrupt steps that are recorded by chisel-like markings called striae". Nobody has written about them at Garni (NAV25's full text does not mention them), so the voice says «այսպիսի գծերը» (lines like these) |
-| 8 | river | The Azat has opened it: about 60 m in 128 thousand years, about half a millimetre a year on average | UNESCO: about 60 m in about 127,000 years; 60 m / 127,700 = 0.47 mm. «միջինը» on screen |
-| 9 | people | People lived in Armenia before these stones existed | Nor Geghi 1 in the Hrazdan gorge, 335 to 325 thousand years: Adler et al., Science, 2014, https://doi.org/10.1126/science.1256484 ; SUERC Glasgow (a co-author's laboratory), https://www.gla.ac.uk/research/az/suerc/news/headline_360251_en.html . About 27 km from the columns. Older sites in Lori: https://doi.org/10.17746/1563-0102.2023.51.3.017-024 . Who made the tools is not known (not necessarily our species); a co-author says "people", so do we |
+| 1 | hook | In the Garni gorge, a little below the temple | the columns 40.1147 N, 44.7408 E and the temple 40.1124 N, 44.7303 E (NAV25): about 0.9 km apart, the gorge lies below the cape |
+| 2 | hook | Nobody cut them | columnar jointing: NAV25, NPS |
+| 3 | lava | About 128 thousand years ago lava from the Geghama mountains filled the old gorge here | NAV25: 127.7 +- 2.6 thousand years, the Geghama volcanic upland, "in the canyon filled by lava flow". No single volcano is known (younger flows from Azhdahak and Tar lie on top), 13 km (NAV25) or 30 km (UNESCO) long: both stay out. On the map the path follows the valley, laid by hand (`tools/non_essential/stone_land.py`) |
+| 4 | lava | People were living in Armenia by then | Nor Geghi 1, 335 to 325 thousand years (Adler et al., Science, 2014, https://doi.org/10.1126/science.1256484), about 27 km away; later Middle Palaeolithic sites too. Nobody says that they saw this lava: the fire in the picture stands for "people were here" |
+| 5 | crack | It cooled and set; the rock went on cooling and shrinking until it cracked, like drying mud | GM08, NPS; mud: G13 ("a deep physical symmetry") |
+| 6 | crack | The cracks went into the depth, the deeper the more regular | GM08 section 2: from T to Y junctions within a metre or two, in steps that leave bands on the sides |
+| 7 | count, answer | This one has 7 sides; many have six, but there are also 5 and 7 | our own count of 20 on one photo: 13, 4, 3 (`count_sides.json`) |
+| 8 | river | The Azat cut slowly through the lava, about 60 m, half a millimetre a year on average, and the columns came to light | UNESCO tentative list 6808: about 60 m in about 127,000 years |
+| 9 | temple | The temple of Garni stands on a rock of such columns too | Sir Robert Ker Porter, Travels in Georgia, Persia, Armenia ..., vol. II, 1822, who was there: "The enormous cliff projections on which its towers have stood, are for the most part composed of basaltic columns" (https://archive.org/details/travelsingeorgia02port). That it is the very same lava flow is likely but written nowhere |
+| 10 | saw | In the 2000s people cut these columns with electric saws and sold them, 250 to 300 drams a stone | Hetq, 15 October 2007, https://hetq.am/en/article/25468 ("each stone is being sold for 250-300 drams", drills); ArmeniaNow, 2010, https://web.archive.org/web/2011/http://armenianow.com/node/25294 (eyewitnesses: «էլեկտրական սղոցներով և հատիչներով»). The press wrote about it from 2005 on. **No names of accused people in the film, the description or the comments** |
+| 11 | saw | Journalists and environmental activists raised the alarm for years, and in 2008 it became a protected monument | ArmeniaNow 2010 says so in these words; the decree: no. 37, «Բազալտե երգեհոն» սյունաձև բազալտներ, 14 August 2008, https://www.arlis.am/DocumentView.aspx?DocID=61505 |
+| 12 | saw (screen) | 2010 a criminal case, 2012 a new alarm | https://www.ecolur.org/hy/news/biodiversity/1512/ ; Hetq, November 2012, https://hetq.am/en/article/21037 . It did not simply stop in 2008 |
 
-- **G13**: Goehring L. "Evolving fracture patterns: columnar joints, mud cracks and polygonal terrain." Phil. Trans. R. Soc. A 371, 2013, https://arxiv.org/pdf/1211.6762
+Looked for and not found: who called it «Քարերի սիմֆոնիա» first, a legend about the columns, a concert there. Officially it is the "Basalt Organ".
+
 - **NAV25**: Navasardyan et al., Geoheritage, 2025, doi 10.1007/s12371-025-01170-w. Read at https://eprints.whiterose.ac.uk/id/eprint/235698/
 - **NPS**: US National Park Service, Columnar Jointing, https://www.nps.gov/subjects/volcanoes/columnar-jointing.htm
 - **GM08**: Goehring L, Morris SW. "Scaling of columnar joints in basalt." J. Geophys. Res. 113, B10203, 2008.
@@ -76,6 +80,20 @@ The uneven angles shown before the three equal ones (98, 116, 147 degrees) are o
 | steps: these very lines (both) | «այսպիսի» |
 | the count cannot be checked from the files (Codex had no `count_sides.json`); drop the people; «Ուղարկի՛ր ընկերոջդ» as the last line | not taken |
 
+**1 January, version 3, a second blind review by Codex.**
+
+| Finding | What was done |
+|---|---|
+| crack: "it set and began to cool" has the order wrong, it sets because it cools | «Լավան սառեց ու պնդացավ։ Բայց քարը շարունակեց սառել» |
+| crack: cracks do not straighten, the net gets more regular as it advances | «որքան խորը, այնքան կանոնավոր» |
+| saw: one scene and a happy end made out of many episodes (2005 to 2012) | «2000-ականներին», «տարիներով», 2010 and 2012 on screen |
+| saw: electric saws not proven | kept: ArmeniaNow 2010 has the eyewitnesses, read by me |
+| river: the average sounds like a yearly pace | «միջինը» in the voice |
+| temple: could mean the temple's own columns | «նույնպիսի սյուներից կազմված ժայռի վրա» |
+| two exercises in a row (count, lines) hold up the story | the lines are no beat of their own any more |
+| the end forgets the sawing | «Մենակ սղոց մի՛ տար հետդ» |
+| leave the place out of the opening | not taken, Aik wants it there; but without kilometres |
+
 ## Not to say
 
 - A temperature for Garni, a height of the columns, a length of the flow.
@@ -89,10 +107,11 @@ All from Wikimedia Commons, details in `assets/credits.json`. Cropped, darkened 
 
 | File | Beat | Author | Licence |
 |---|---|---|---|
-| `garni_ends.jpg` (the same photo as `garni_columns.jpg`, larger) | hook, count, answer, closing | ogannes from Tver, Russia | CC BY-SA 2.0 |
-| `garni_terrace.jpg` | shrink, river | Marcin Konsek | CC BY-SA 4.0 |
-| `mud.jpg` | shrink | Friedrich Haag | CC BY-SA 4.0 |
-| `garni_bands.jpg` | steps | Vladimir Pankratov | CC BY-SA 4.0 |
-| `garni_road.jpg` | river | RG72 | CC BY-SA 4.0 |
-| `garni_up.jpg` | people, closing | Diego Delso | CC BY-SA 4.0 |
+| `garni_ends.jpg` (the same photo as `garni_columns.jpg`, larger) | hook, count, answer, saw, closing | ogannes from Tver, Russia | CC BY-SA 2.0 |
+| `garni_terrace.jpg` | lava, river | Marcin Konsek | CC BY-SA 4.0 |
+| `mud.jpg` | crack | Friedrich Haag | CC BY-SA 4.0 |
+| `garni_bands.jpg` | crack | Vladimir Pankratov | CC BY-SA 4.0 |
+| `garni_road.jpg` | hook | RG72 | CC BY-SA 4.0 |
+| `garni_up.jpg` | closing | Diego Delso | CC BY-SA 4.0 |
+| `garni_temple.jpg` | temple | Dav Sargsyan | CC BY-SA 4.0 |
 | `garni_wall.jpg` | version 1 only | Dav Sargsyan | CC BY-SA 4.0 |

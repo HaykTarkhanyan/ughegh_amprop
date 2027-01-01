@@ -29,6 +29,7 @@ Changed since: the look (paper #38, one layout #73, 3D clay #77 and #87) and the
   3. One real piece of the answer (a number, a result, a strange fact) as early as the viewer can understand it, aim for before 20% of the film; before it only the setup it needs, the rest of the history after it.
   4. Every beat changes the situation or prepares the next turn: joined to the one before with "but" or "so", not with "and then". Otherwise cut it.
   5. Name in PLAN.md the person somebody would send this film to, and why. No such person: think again about the topic or the angle.
+- **A film about a place or a monument people know is its story, not a lesson** (Aik, 1 January 2027; models: `amberd_road`, `stone_symphony`): first the place by its name and where it lies, in the words people there use ("a little below the temple"), then the strange thing about it ("how on earth did that happen"); the science is one chapter; then what people did to it; at the end something to do there.
 - **One idea and one extension.** A fact that does not serve the video's one turn goes to the description or its
   own short. The beat count follows the content, not a mold (FABLE_REVIEW_2 F224).
 - **Years and researchers' names on the source line** (`screen_small`), in the voice only when the date is the point.

@@ -18,8 +18,8 @@ const Cover: React.FC<{ v: number }> = ({ v }) => {
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(4,5,8,0.9) 0, rgba(4,5,8,0.72) 480px, rgba(4,5,8,0) 820px)" }} />
       <SVG><Draw p={SEVEN.pts.map((q) => onPage(view, q))} k={1} color="#FFD43B" w={15} /></SVG>
       <div style={{ position: "absolute", left: 0, right: 0, top: 268, textAlign: "center", fontFamily: FONT, fontWeight: 900, lineHeight: 1.14 }}>
-        <div style={{ fontSize: 138, letterSpacing: -2, color: "#FFFFFF" }}>Ո՞վ է տաշել</div>
-        <div style={{ marginTop: 34 }}><span style={{ fontSize: 124, letterSpacing: -2, color: "#17161C", background: "#FFD43B", borderRadius: 28, padding: "0px 34px 12px" }}>այս քարերը</span></div>
+        <div style={{ fontSize: 132, letterSpacing: -2, color: "#FFFFFF" }}>Ո՞վ է տաշել</div>
+        <div style={{ marginTop: 34 }}><span style={{ fontSize: 88, letterSpacing: -1, color: "#17161C", background: "#FFD43B", borderRadius: 28, padding: "0px 34px 12px" }}>Քարերի սիմֆոնիան</span></div>
       </div>
     </div>
   );

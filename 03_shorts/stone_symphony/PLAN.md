@@ -3,41 +3,39 @@
 Started 29 Dec 2026 (Aik: "The amberd video did great, let's do now one on քարերի սիմֆոնիա u can also pit an image of the place in the hook"). Real photos and 3D studio, scene `render/src/three/StoneSymphony3D.tsx`,
 composition `StoneSymphony3D`. The draft is silent: the voice is the usual Gemini one and is made on the laptop.
 
-## Version 2 (1 January 2027)
+## Version 3 (1 January 2027): the story of a monument
 
-Aik: "pls iterate on the stone symphony video but take into account the short video science staff". What the findings (`_knowledge/short_videos/what_holds_viewers_2027-01-01.md`, README "Holding people") changed:
+Aik on version 2: "this is kind of for Armenian audience in this case, and for a good hook you need to open it with like, here is the Stone Symphony, which is located at here. How the hell does this happen, and so on. So not like that, instead of just an explainer on how that happens, more like this is a monument that we know quite well and this is a story about it. Kind of like with the Aragat's Ambert story."
 
-- **The stretch after the hook.** Version 1 put the thickness of the lava, a house of 20 floors and the websites with the wrong age between second 6 and 20, where people leave; a first viewer said so too. Now the cause of the cracks stands there.
-- **One thing at a time, joined by "but" and "so".** Nobody cut them -> why does stone crack -> why six sides -> but not all have six, count -> how did the crack get so deep -> how come we see the inside -> people were here before. 9 beats and 1:28 instead of 12 and 1:55. Out: the starch at home (a recipe of a week), the websites, the net of other lavas.
-- **Something for the viewer to do** stays: the count, and a seven-sided one to find on the spot.
-- **A strange fact near the end:** people in Armenia are older than these stones.
-- **The first second:** the stones light up one after another and play, before the voice (`lead` 0.8 s). It is called a symphony.
-- **The look:** no drawn world. Light on real photographs at night: a lamp, single columns that shine, lava that fills the real valley, cracks as white lines. Orange = hot, white = a crack, yellow = what we look at.
-- **Whom would one send it to:** the person one goes to Garni with next, and everybody who was told that somebody had cut them.
+- **The model is `amberd_road`:** this place, you know it; this strange thing is there; what is behind it; when you go there, do this. In order of time: people were here, lava came down from the Geghama mountains, it cracked, the river uncovered the columns, the temple stands on the same kind of rock, in the 2000s people sawed them off for 250 to 300 drams a stone, others raised the alarm.
+- **The turn:** "nobody cut them" comes back as "but sawn off they were".
+- **The first picture** is the place as everybody has walked through it, by day; then a flight over the real land (measured heights) to two pins, the temple and the stones; then the stones from below, which light up and play.
+- **Kept from version 2:** light on real photographs, the count, no drawn world. Out: the fine lines as a beat of their own, the angles, the bars.
+- **Whom would one send it to:** the person one goes to Garni with next, and everybody who has been there and never heard about the saws.
 
 ## The script (Armenian)
 
 <!-- script:start -->
 
-9 beats, 1,122 characters (1,153 with numbers spelled out): ~78 s of speech, ~1:23 with pauses and the end tail, 2.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
+9 beats, 1,113 characters (1,183 with numbers spelled out): ~79 s of speech, ~1:24 with pauses and the end tail, 2.5 s of them marked silent pauses (a planning estimate for the TTS voice: whole voiced scripts came within 5%, single beats up to 26% off; a human reading can differ more; the timeline gives the real length).
 
-**1. hook.** Գառնիի «Քարերի սիմֆոնիան» ասես քանոնով են տաշել։ Բայց ոչ ոք չի տաշել. լավան սառել, քար է դարձել ու ճաքել։ Իսկ ճաքն ինչպե՞ս է վեցանկյուն գծում։
+**1. hook.** Սա «Քարերի սիմֆոնիան» է՝ Գառնիի ձորում, տաճարից մի քիչ ներքև։ Սյուները կախված են գլխիդ վերևում, ասես մեկը քանոնով տաշել է։ Բայց ոչ ոք չի տաշել։ Բա ո՞նց է եղել։
 
-**2. shrink.** Մի օր լավան լցրել է այստեղի ձորն ու պնդացել։ Բայց սառչող քարը փոքրանում է, իսկ մակերեսը կպած է ներսի դեռ տաք քարին։ Ազատ փոքրանալ չի կարող, դրա համար էլ ճաքում է՝ ինչպես չորացող ցեխը։
+**2. lava.** Մոտ 128 հազար տարի առաջ, երբ Հայաստանում արդեն մարդիկ էին ապրում, Գեղամա լեռներից լավա իջավ ու լցրեց այստեղի հին ձորը։
 
-**3. six.** Իսկ ինչո՞ւ վեցանկյուն։ Մակերեսին ճաքերն անկանոն են։ Բայց խորանալիս կամաց-կամաց շտկվում են, ու երեք ճաք հանդիպում են գրեթե հավասար անկյուններով։ Միացրու այդպիսի անկյունները, ու վեցանկյուն է ստացվում։
+**3. crack.** Լավան սառեց ու պնդացավ։ Բայց քարը շարունակեց սառել ու փոքրանալ, մինչև ճաքեց՝ ինչպես չորացող ցեխը։ Ճաքերը գնացին քարի խորքը, ու որքան խորը, այնքան կանոնավոր։ Այդպես էլ ստացվեցին այս սյուները։
 
-**4. count.** Բայց քարը քանոն չունի։ Հաշվի՛ր այս մեկի կողմերը։ *[pause 2.5 s]*
+**4. count.** Ասում են՝ վեցանկյուն են։ Բայց հաշվի՛ր այս մեկի կողմերը։ *[pause 2.5 s]*
 
-**5. answer.** 7 կողմ ունի։ Այս լուսանկարում 20 սյուն հաշվեցինք. 6 կողմ ունի միայն 13-ը։
+**5. answer.** 7 կողմ ունի։ Վեցանկյունը շատ է, բայց կան նաև 5 ու 7 կողմանիներ։
 
-**6. steps.** Իսկ ինչպե՞ս է ճաքն այսքան խորը հասել։ Քայլերով. քարը մի քիչ սառել է, ճաքը մի քիչ առաջ է գնացել ու կանգնել։ Սյուների վրայի այսպիսի մանր գծերն այդ քայլերի հետքերն են։
+**6. river.** Բայց այդ ամենը թաքնված էր քարի մեջ։ Ազատ գետը կամաց-կամաց կտրեց լավան՝ մոտ 60 մետր, տարեկան միջինը կես միլիմետր, ու սյուները բացվեցին։
 
-**7. river.** Բայց այս ամենը քարի ներսում էր։ Ազատ գետն է բացել. 128 հազար տարում մոտ 60 մետր է փորել՝ տարեկան մոտ կես միլիմետր։ Ձորում կանգնած՝ լավայի ներսն ես տեսնում։
+**7. temple.** Գառնիի տաճարն էլ նույնպիսի սյուներից կազմված ժայռի վրա է։
 
-**8. people.** Ու պատկերացրո՛ւ. Հայաստանում մարդիկ ավելի վաղ են ապրել, քան այս քարերն են առաջացել։
+**8. saw.** Ասացի՝ ոչ ոք չի տաշել։ Բայց սղոցել՝ սղոցել են։ 2000-ականներին այս սյուներն էլեկտրական սղոցով կտրում ու վաճառում էին՝ մի քարը 250-300 դրամով։ Լրագրողներն ու բնապահպանները տարիներով ահազանգեցին, ու 2008-ին այն պաշտպանվող հուշարձան դարձավ։
 
-**9. closing.** Հաջորդ անգամ Գառնիում վեր նայիր, գտիր 7 կողմանի մեկն ու ցույց տուր կողքինիդ։
+**9. closing.** Հաջորդ անգամ Գառնիում վեր նայիր, գտիր 7 կողմանի մեկն ու ցույց տուր կողքինիդ։ Մենակ սղոց մի՛ տար հետդ։
 
 <!-- script:end -->
 
@@ -45,20 +43,21 @@ Aik: "pls iterate on the stone symphony video but take into account the short vi
 
 | Beat | Picture | Real or made |
 |---|---|---|
-| hook | column ends from below, they light up and play; a ruler falls off; hot, cold, cracks | photo; light, ruler and lines ours |
-| shrink | lava fills the valley up to the old top and gets a skin; its skin from above, cracks; dried mud beside it | photo with lava over it (the heights painted by eye); the skin is computed; photo of mud |
-| six | the net straightens with depth, angles in numbers | computed, the angles are measured in the drawn net |
-| count, answer | the seven-sided one; 20 columns in the colour of their number | photo, our count (`count_sides.json`) |
-| steps | light goes down a real column step by step | photo; nine steps drawn, the real lines are many more |
-| river | water goes down through the layer, the valley is left; the overhang with a rider | photos; the cut drawn |
-| people | a fire under the columns, two bars | photo and drawing; lengths to scale (330 and 128 thousand) |
-| closing | up the wall, then the seven-sided one | photos |
+| hook | the road under the overhang; the land from Yerevan to the gorge, two pins; column ends light up and play, a ruler falls off, white cracks | photos; relief from measured heights; light ours |
+| lava | people at a fire, a glow behind the hills; lava runs down the Azat valley on the relief; the real valley fills up | fire drawn; path by hand along the valley; photo with lava over it, heights painted by eye |
+| crack | the skin from above, arrows, cracks; mud beside it; down a real column step by step; the net gets more regular; the real stones in their outlines | computed; photos |
+| count, answer | the seven-sided one; 20 columns in the colour of their number | photo, our count |
+| river | the lights go out, the skin closes; water goes down through the layer; the real valley by day | photo; the cut drawn |
+| temple | the temple, then the rock under it | photo |
+| saw | the stones play again; a saw cuts five out, black holes stay; many small lights; 2008, 2010, 2012 | photo; saw and holes drawn |
+| closing | up the wall, the seven-sided one; the saw comes back and leaves again | photos |
 
 Maps for the light: `tools/non_essential/stone_assets.py` (depth and outlines once from Colab's GPU). The program: `render/src/three/parts/rocklight.tsx`. The notes: `tools/non_essential/stone_notes.py`. Version 1 is in git (4d51488).
 
-## Questions for Aik (draft 2)
+## Questions for Aik (draft 3)
 
-- **SY1:** the look, light on real photos instead of drawn blocks: yes?
-- **SY2:** the story; anything unclear or too long?
-- **SY3:** the stones that play at the beginning: more, less, or fine?
-- **SY4:** go for the full size?
+- **SY1:** the look, light on real photos: yes?
+- **SY2:** the story now; anything unclear or too long?
+- **SY3:** the stones that play: more, less, or fine?
+- **SY4:** the last line with the saw: funny or not?
+- **SY5:** go for the full size?

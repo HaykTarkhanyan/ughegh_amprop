@@ -2,7 +2,7 @@
  "approved": "NOT YET (1 January 2027): script, film and text by Claude wait for Aik",
  "video": "render/out/final/StoneSymphony_final.mp4",
  "title": "Ո՞վ է տաշել Գառնիի «Քարերի սիմֆոնիան»",
- "caption": "Ոչ ոք։ Լավան սառել է, քար է դարձել ու ճաքել։ Բայց ինչո՞ւ են սյուները գրեթե վեցանկյուն, ու ինչպե՞ս ենք քարի ներսը տեսնում։ Հաջորդ անգամ Գառնիում գտիր 7 կողմանի մեկը։",
+ "caption": "Ոչ ոք չի տաշել։ Բայց սղոցել են՝ մի քարը 250-300 դրամով։ Գառնիի «Քարերի սիմֆոնիայի» պատմությունը՝ լավայից մինչև էլեկտրական սղոց։ Իսկ դու եղե՞լ ես այնտեղ։",
  "hashtags": [
   "#Shorts",
   "#ուղեղամպրոպ",
@@ -14,9 +14,10 @@
  "made_for_kids": false,
  "youtube_category": 27,
  "notes": [
-  "Լուսանկարները Wikimedia Commons-ից են. ogannes (CC BY-SA 2.0), Marcin Konsek, Vladimir Pankratov, RG72, Diego Delso, Friedrich Haag (CC BY-SA 4.0)։ Դրանք մթնեցրել ենք ու վրան լույս, լավա և գծեր ավելացրել։",
+  "Լուսանկարները Wikimedia Commons-ից են. ogannes (CC BY-SA 2.0), Marcin Konsek, Vladimir Pankratov, RG72, Diego Delso, Dav Sargsyan, Friedrich Haag (CC BY-SA 4.0)։ Դրանք մթնեցրել ենք ու վրան լույս, լավա և գծեր ավելացրել։",
   "20 սյուներն ինքներս ենք հաշվել մեկ լուսանկարի վրա. 13-ը 6 կողմ ունի, 4-ը՝ 5, 3-ը՝ 7։",
-  "Հայաստանում մարդկանց ամենահին թվագրված հետքերից են Նոր Գեղիի քարե գործիքները՝ 335-325 հազար տարեկան։"
+  "Պաշտոնապես այն «Բազալտե երգեհոն» է ու 2008 թվականից պաշտպանվող հուշարձան է։ 2010-ին քրեական գործ հարուցվեց, 2012-ին քարեր կտրելու նոր ահազանգ եղավ։",
+  "Որ լավայից առաջ էլ Հայաստանում մարդիկ էին ապրում, գիտենք Նոր Գեղիի քարե գործիքներից. դրանք 335-325 հազար տարեկան են։"
  ],
  "links": [
   [
@@ -32,16 +33,28 @@
    "https://arxiv.org/abs/1211.6762"
   ],
   [
-   "Բազալտե սյուներ (US National Park Service)",
-   "https://www.nps.gov/subjects/volcanoes/columnar-jointing.htm"
-  ],
-  [
    "Գառնիի կիրճը ՅՈՒՆԵՍԿՕ-ի նախնական ցանկում",
    "https://whc.unesco.org/en/tentativelists/6808/"
   ],
   [
    "Նոր Գեղիի գործիքները (Adler et al., Science, 2014)",
    "https://doi.org/10.1126/science.1256484"
+  ],
+  [
+   "Քարերը 250-300 դրամով (Hetq, 2007)",
+   "https://hetq.am/en/article/25468"
+  ],
+  [
+   "Քրեական գործը (ArmeniaNow, 2010)",
+   "https://web.archive.org/web/2011/http://armenianow.com/node/25294"
+  ],
+  [
+   "Նոր ահազանգը (Hetq, 2012)",
+   "https://hetq.am/en/article/21037"
+  ],
+  [
+   "Գառնիի ժայռը 1822 թվականի գրքում (Ker Porter)",
+   "https://archive.org/details/travelsingeorgia02port"
   ]
  ],
  "thumbnail": "covers/stone_symphony.jpg"
