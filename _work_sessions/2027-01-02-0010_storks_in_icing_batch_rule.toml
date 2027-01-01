@@ -1,0 +1,27 @@
+title = "The storks of Croatia in icing (script to draft 1 in one night), Symphony of Stones draft 4, every Gemini call in batch mode"
+date = "2027-01-02"
+time = "00:10"
+session_id = "7b78b2e9-fff8-45c7-89dc-9d6c01770a49"
+areas = ["03_shorts/storks", "03_shorts/stone_symphony", "03_shorts/render", "03_shorts/tools"]
+done = [
+  "Storks (N24): Croatian newspapers read, script after Codex's blind review and a source check, voice, 2D scenes in icing on a licitar heart (parts/icing.tsx), cover, draft 1 (2:09, 3,864 frames, -14.1 LUFS) on its page.",
+  "Symphony of Stones, draft 4: Aik's three comments (no counting, Codex's fact check, the end asks for the next place); 1:18.",
+  "Batch mode is the only normal way for every Gemini call, held by a test (DECISIONS #112); tools/gemini_batch.py.",
+  "Topics N24 to N26 in plan_board.json.",
+]
+pending = [
+  "Storks: ST1 to ST6. Stones, draft 4: SY5, SY6.",
+  "Q8: Instagram through Buffer too, and when; Aik signs up at Buffer (PUBLISHING.md).",
+  "Finals of In Rainbows and Batman: day and hour, covers, texts. Facebook draft of Batman waits for a look.",
+]
+next = [
+  "2 January, about 14:15: first count of the hangover film (YouTube by Claude; the others read by Aik).",
+  "leap_years is dated 5 January: white shirt, full render, cover; start by 3 January.",
+]
+files = ["03_shorts/render/src/three/Storks.tsx", "03_shorts/render/src/three/parts/icing.tsx", "03_shorts/storks/beats.hy.json", "03_shorts/storks/FACTS.md", "03_shorts/tools/gemini_batch.py"]
+commits = ["530b48f", "6c40bde", "dc88cdb", "8a77b84"]
+notes = [
+  "The surprise of a story belongs into the first sentence; my first hook had it after nine seconds, and the blind review saw it at once.",
+  "Reading the local newspapers in their own language gave the film: the fourth son, the Africa in the store room, 'I go, and he follows me', 'what matters is that he has come'. The English articles have none of it.",
+  "A rule that lives in a guide is not kept (87 of 1,080 clips were batched); a default in the tool is.",
+]
