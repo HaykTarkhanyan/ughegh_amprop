@@ -1,0 +1,21 @@
+{
+  "facebook": {
+    "id": "1876454173385818",
+    "route": "videos",
+    "url": "https://www.facebook.com/1558681767321520/videos/1876454173385818",
+    "scheduled": null,
+    "at": "2027-01-02T12:33:05.349195+04:00"
+  },
+  "youtube": {
+    "id": "SHIUZCwCuX8",
+    "url": "https://www.youtube.com/watch?v=SHIUZCwCuX8",
+    "privacy": "public",
+    "publish_at": null,
+    "at": "2027-01-02T12:33:38.542642+04:00"
+  },
+  "tiktok": {
+    "url": "https://www.tiktok.com/@ugheghamprop/video/7726126620196572455",
+    "via": "hand upload",
+    "at": "2027-01-02T12:40:53.000270+04:00"
+  }
+}

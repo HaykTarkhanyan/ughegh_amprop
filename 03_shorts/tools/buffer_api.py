@@ -3,6 +3,7 @@
     python tools/buffer_api.py who                 which accounts are connected (reads only)
     python tools/buffer_api.py posts               what is planned and what went wrong (reads only)
     python tools/buffer_api.py stats               views and average watch time of every post that is out, saved in analytics/buffer/ (reads only; Instagram's links are left out of that public file)
+    python tools/buffer_api.py release <id> --at 2027-01-05T19:00+04:00 --yes   a draft gets its hour and goes out as Aik saw it
 Posting itself: `python tools/publish.py post <short> --platforms tiktok,instagram --schedule 2027-01-05T19:00+04:00 [--draft] --yes`.
 
 Key: BUFFER_API_KEY in 00_notes/.secrets/api_keys.env, made by Aik at https://publish.buffer.com/settings/api with the scopes for posts, account and assets. It is never printed.
@@ -118,6 +119,23 @@ def create(**k) -> dict:
     return d["post"]
 
 
+RELEASE = """mutation R($i: EditPostInput!) { editPost(input: $i) {
+  ... on PostActionSuccess { post { id status dueAt channelService } }
+  ... on MutationError { message } } }"""
+
+
+def release(draft: str, due: int) -> dict:
+    """Give a draft its hour: what Aik looked at goes out, without a second upload. Text, film, cover and kind of post stay as they are."""
+    d = ask("query P($i: PostId!) { post(input: {id: $i}) { status } }", i=draft)["post"]
+    if d["status"] != "draft":
+        raise SystemExit(f"{draft} is no draft any more: {d['status']}")
+    at = datetime.fromtimestamp(due, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    r = ask(RELEASE, i={"id": draft, "mode": "customScheduled", "schedulingType": "automatic", "dueAt": at, "saveToDraft": False})["editPost"]
+    if "post" not in r:
+        raise SystemExit(f"Buffer did not take the change: {r.get('message')}")
+    return r["post"]
+
+
 def posts() -> list[dict]:
     q = """query L($o: OrganizationId!) { posts(first: 30, input: {organizationId: $o}) { edges { node { id status dueAt channelService externalLink error { message } text } } } }"""
     return [e["node"] for o in {c["organization"] for c in channels()} for e in ask(q, o=o)["posts"]["edges"]]
@@ -138,9 +156,17 @@ def stats() -> Path:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["who", "posts", "stats"])
+    ap.add_argument("command", choices=["who", "posts", "stats", "release"])
+    ap.add_argument("draft", nargs="?", help="release: the draft's id, from `posts`")
+    ap.add_argument("--at", help="release: the hour with a zone, e.g. 2027-01-05T19:00+04:00")
+    ap.add_argument("--yes", action="store_true", help="release: really, with Aik's word")
     a = ap.parse_args()
     setup("buffer")
+    if a.command == "release":
+        at = datetime.fromisoformat(a.at or "1970-01-01T00:00+00:00")
+        if not (a.draft and a.yes and at.tzinfo and at.timestamp() > datetime.now().timestamp() + 60):
+            raise SystemExit("release: give the draft's id, --at with a zone and at least a minute ahead, and --yes")
+        return log.info("released: %s", release(a.draft, int(at.timestamp())))
     if a.command == "stats":
         return log.info("saved: %s", stats())
     for x in channels() if a.command == "who" else posts():

@@ -8,7 +8,7 @@ https://hayktarkhanyan.github.io/ughegh_amprop/ (GitHub Pages, branch `main`, fo
 
 **After every post or schedule** (a new `published.json` entry): `python website/build.py` (~5 s), commit `docs/`, push. Live after about a minute.
 
-**A planned video gets its `publish.json`:** move its folder from `todo` to `videos` in `site.json`. The build stops and names it until that is done, and also when an episode is in no group.
+**A planned video gets its `publish.json`:** move its folder from `todo` to `videos` in `site.json`. While its `approved` line says "NOT YET" it stays in `todo`: no cover on the site before Aik has seen it. The build stops and names it until that is done, and also when an episode is in no group.
 
 Every video page tells Google that it is there to watch a video (`video_facts` in `build.py`, DECISIONS #105); nothing to do by hand.
 

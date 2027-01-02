@@ -203,7 +203,7 @@ def main():
     known = {s for g in groups for s in [*g["videos"], *g["todo"]]} | set(SITE["same_page"])
     english = {p.parent.name for p in S.glob("*/beats.en.json")}  # English films have their own channel, this site is the Armenian one's
     lost = {x["folder"] for x in load(S / "episodes.json")} - known - english
-    ready = {s for g in groups for s in g["todo"] if (S / s / "publish.json").exists()}
+    ready = {s for g in groups for s in g["todo"] if (S / s / "publish.json").exists() and "NOT YET" not in (load(S / s / "publish.json").get("approved") or "")}  # no cover on the site before Aik has seen it
     if lost or ready:
         raise SystemExit(f"site.json: not in any group: {sorted(lost)}; has a publish.json, move it from todo to videos: {sorted(ready)}")
     (OUT / "img").mkdir(parents=True, exist_ok=True)

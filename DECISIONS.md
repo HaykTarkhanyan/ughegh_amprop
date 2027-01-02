@@ -5,7 +5,7 @@ Newest at the top.
 ## 113. Instagram goes through Buffer too, from now on
 
 - **Date / status:** 2027-01-02, active; changes #111 for Instagram (no Meta app of our own) and ends the waiting time of #95
-- **Decision:** `publish.py post <short> --platforms tiktok,instagram --schedule ... --yes` sends both through Buffer: a Reel, shown in the feed, our cover as the film's last three pictures and chosen as the cover. Each film first lies there as a draft until Aik has looked. Facebook stays with our own tool.
+- **Decision:** `publish.py post <short> --platforms tiktok,instagram --schedule ... --yes` sends both through Buffer: a Reel, shown in the feed, our cover as the film's last three pictures and chosen as the cover. Each film first lies there as a draft until Aik has looked; `buffer_api.py release` then gives that draft its hour. Facebook stays with our own tool and is not connected to Buffer.
 - **Why:** Aik: "we connect insta as well, right?", and connected it. Buffer posts at an hour we set with this PC off, which Meta's API cannot do alone; no app, no key of 60 days, no public address for the film. The two reasons against it in #111 fell: Buffer does give watch time (measured: average seconds for the Reels already out), and our cover works as the last picture.
 - **Alternatives rejected:** waiting until mid-January because the account is days old (Claude's advice, told twice; Aik chose now); Meta's own API (`tools/non_essential/instagram_api.py`, written and tested without a key, kept in reserve).
 - **Known risk:** the same as in #111: the new account can be taken away because the old one was disabled, however we post.

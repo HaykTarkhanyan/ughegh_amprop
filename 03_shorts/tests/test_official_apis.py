@@ -39,6 +39,14 @@ class Buffer(unittest.TestCase):
         self.assertNotIn("instagram.example", text)
         self.assertIn("https://tiktok.example/SECRET", text)
 
+    def test_only_a_draft_is_released_and_it_gets_an_hour(self):
+        with mock.patch.object(buffer_api, "ask", side_effect=[{"post": {"status": "draft"}}, {"editPost": {"post": {"id": "d"}}}]) as q:
+            self.assertEqual(buffer_api.release("d", 1799161200), {"id": "d"})
+        self.assertEqual(q.call_args.kwargs["i"], {"id": "d", "mode": "customScheduled", "schedulingType": "automatic", "dueAt": "2027-01-05T15:00:00.000Z", "saveToDraft": False})
+        with mock.patch.object(buffer_api, "ask", return_value={"post": {"status": "sent"}}) as q, self.assertRaises(SystemExit):
+            buffer_api.release("d", 1799161200)
+        self.assertEqual(q.call_count, 1)
+
     def test_upload_in_parts(self):
         with tempfile.TemporaryDirectory() as t:
             f = Path(t) / "f.mp4"
