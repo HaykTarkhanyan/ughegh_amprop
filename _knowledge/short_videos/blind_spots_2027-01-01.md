@@ -37,6 +37,7 @@ Aik: "overall check about what blind spots we may have to which we'll stumble on
 
 - How long people watch was collected only on the old Instagram account, through Meta's official API: 19 to 28 seconds on average for eight of ten films, whatever their length (`03_shorts/analytics/notes/2026-12-22-0150.md`). Since that account was disabled on 24 December nothing collects it anywhere, and the five rules for holding viewers can't be tested.
 - YouTube would give it for one more permission (`yt-analytics.readonly`), Instagram through the official API again, TikTok only in TikTok Studio. Facebook and Instagram numbers are typed by hand now.
+- **Better since 2 January:** TikTok's average watch time comes officially through Buffer (`tools/buffer_api.py stats`), for all films that are out.
 - **What to do:** the same four numbers for every film after one day and after seven: views, average watch time, share of people who swipe away, new followers.
 
 ## 7. Prices and models change under us

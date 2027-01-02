@@ -14,7 +14,7 @@ Aik: "please also work on making the stuff work with the official APIs. I don't 
 - Free plan: 3 channels, 10 planned posts per channel at a time, the API included (1,000 requests a month per channel). It posts to TikTok, Instagram and Facebook Pages through their official ways, at an hour we set, also with this PC off.
 - Videos go up straight from the disk, up to 1 GB.
 - **No cover of our own through the API**, only a moment of the video. Way around it, not tried: our cover as the film's very last picture, and that moment chosen. TikTok's AI label can be set (`isAiGenerated`); ours is off (DECISIONS #68).
-- It doesn't give watch time in a reliable way ("experimental").
+- **Corrected on 2 January, after connecting:** it does give watch time. `buffer_api.py stats` returned views, reactions, shares and the average seconds watched for all 17 TikToks that were already out, posted long before Buffer.
 - Instagram has to be a professional account (ours is a Creator account).
 
 Sources: Instagram: https://developers.facebook.com/documentation/instagram-platform/content-publishing , https://developers.facebook.com/documentation/instagram-platform/app-review ; TikTok: https://developers.tiktok.com/doc/content-sharing-guidelines ; Buffer: https://buffer.com/pricing , https://support.buffer.com/articles/what-is-buffers-api-GtIYIQilz5 , https://developers.buffer.com/guides/hosting-media.md , https://developers.buffer.com/guides/posts-and-scheduling.md

@@ -2,6 +2,7 @@
 
     python tools/buffer_api.py who                 which accounts are connected (reads only)
     python tools/buffer_api.py posts               what is planned and what went wrong (reads only)
+    python tools/buffer_api.py stats               views and average watch time of every post that is out, saved in analytics/buffer/ (reads only)
 Posting itself: `python tools/publish.py post <short> --platforms tiktok --schedule 2027-01-05T19:00+04:00 [--draft] --yes`.
 
 Key: BUFFER_API_KEY in 00_notes/.secrets/api_keys.env, made by Aik at https://publish.buffer.com/settings/api with the scopes for posts, account and assets. It is never printed.
@@ -26,6 +27,7 @@ from runlog import setup  # noqa: E402
 log = logging.getLogger("buffer")
 API, UPLOADS, PART = "https://api.buffer.com", "https://uploads.buffer.com/uploads", 48 * 1024 * 1024
 TAIL, FPS = 3, 30
+BUFFER_TEXT_MAX = 2200   # TikTok's text through Buffer (its help page, 2 January 2027)
 
 
 def key() -> str:
@@ -120,11 +122,26 @@ def posts() -> list[dict]:
     return [e["node"] for o in {c["organization"] for c in channels()} for e in ask(q, o=o)["posts"]["edges"]]
 
 
+def stats() -> Path:
+    """Numbers of every post that is out, also of those that were posted before Buffer: views, reactions, comments, shares, average seconds watched. Buffer fetches them once a day."""
+    q = """query L($o: OrganizationId!) { posts(first: 50, input: {organizationId: $o}) { edges { node { status sentAt channelService externalLink metricsUpdatedAt metrics { type value } text } } } }"""
+    rows = [{"service": n["channelService"], "sent": n["sentAt"], "url": (n["externalLink"] or "").split("?")[0], "updated": n["metricsUpdatedAt"], "text": (n["text"] or "")[:60], **{m["type"]: m["value"] for m in n["metrics"] or []}}
+            for o in {c["organization"] for c in channels()} for n in (e["node"] for e in ask(q, o=o)["posts"]["edges"]) if n["status"] == "sent"]
+    out = Path(__file__).resolve().parents[1] / "analytics" / "buffer" / f"{datetime.now():%Y-%m-%d-%H%M}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(sorted(rows, key=lambda r: r["sent"]), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    for r in sorted(rows, key=lambda r: -r.get("views", 0)):
+        log.info("%s %s  %6.0f views  %5.1f s watched on average  %4.0f reactions  %3.0f shares  %s", r["service"], r["sent"][:10], r.get("views", 0), r.get("averageTimeWatched", 0), r.get("reactions", 0), r.get("shares", 0), r["text"][:34].replace("\n", " "))
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["who", "posts"])
+    ap.add_argument("command", choices=["who", "posts", "stats"])
     a = ap.parse_args()
     setup("buffer")
+    if a.command == "stats":
+        return log.info("saved: %s", stats())
     for x in channels() if a.command == "who" else posts():
         log.info(json.dumps(x, ensure_ascii=False)[:300])
 

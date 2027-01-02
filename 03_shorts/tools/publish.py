@@ -509,6 +509,8 @@ def tiktok_post(short, m, sched, draft=False):
         raise SystemExit("TikTok: no cover")
     out = SHORTS / "render" / "out" / "handoff" / short / "tiktok_with_cover.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
+    if len(text_for(m, "tiktok")) > buffer_api.BUFFER_TEXT_MAX:
+        raise SystemExit(f"TikTok through Buffer takes {buffer_api.BUFFER_TEXT_MAX} characters, the text has {len(text_for(m, 'tiktok'))}")
     ch = buffer_api.channel("tiktok")
     buffer_api.with_cover(m["video_path"], m["thumbnail_path"], out)
     ms = int((probe(out)[0] - 0.5 / buffer_api.FPS) * 1000) - 30
