@@ -1,4 +1,4 @@
-"""TikTok through Buffer and Instagram through Meta's API (DECISIONS #111). No network, no keys."""
+"""TikTok and Instagram through Buffer (DECISIONS #111, #113), and Meta's own API for Instagram, kept in reserve. No network, no keys."""
 import sys
 import tempfile
 import unittest
@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+sys.path.insert(1, str(Path(__file__).resolve().parents[1] / "tools" / "non_essential"))
 import buffer_api  # noqa: E402
 import instagram_api  # noqa: E402
 
@@ -16,7 +17,7 @@ def answer(status, body=None, headers=None):
 
 class Buffer(unittest.TestCase):
     def test_nothing_goes_out_at_once(self):
-        k = dict(channel_id="c", text="t", asset="a", cover_ms=98880, ai=False)
+        k = dict(service="tiktok", channel_id="c", text="t", asset="a", cover_ms=98880, ai=False)
         with self.assertRaises(SystemExit):
             buffer_api.post_input(**k, due=None, draft=False)
         d = buffer_api.post_input(**k, due=1799161200, draft=False)
@@ -24,6 +25,19 @@ class Buffer(unittest.TestCase):
         self.assertEqual(d["assets"][0]["video"], {"id": "a", "metadata": {"thumbnailOffset": 98880}})
         self.assertNotIn("metadata", d)
         self.assertTrue(buffer_api.post_input(**k, due=None, draft=True)["saveToDraft"])
+
+    def test_instagram_is_a_reel_in_the_feed(self):
+        k = dict(service="instagram", channel_id="c", text="t", asset="a", cover_ms=1, due=1799161200, draft=False)
+        self.assertEqual(buffer_api.post_input(**k, ai=False)["metadata"], {"instagram": {"type": "reel", "shouldShareToFeed": True}})
+        self.assertTrue(buffer_api.post_input(**k, ai=True)["metadata"]["instagram"]["isAiGenerated"])
+
+    def test_instagram_links_stay_out_of_the_public_numbers(self):
+        node = lambda s: {"node": {"status": "sent", "sentAt": "2027-01-01T10:00:00Z", "channelService": s, "externalLink": f"https://{s}.example/SECRET?x=1", "metricsUpdatedAt": None, "metrics": [{"type": "views", "value": 5}], "text": "t"}}
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(buffer_api, "channels", return_value=[{"organization": "o"}]), mock.patch.object(buffer_api, "__file__", str(Path(t) / "tools" / "buffer_api.py")), \
+             mock.patch.object(buffer_api, "ask", return_value={"posts": {"edges": [node("instagram"), node("tiktok")]}}):
+            text = buffer_api.stats().read_text(encoding="utf-8")
+        self.assertNotIn("instagram.example", text)
+        self.assertIn("https://tiktok.example/SECRET", text)
 
     def test_upload_in_parts(self):
         with tempfile.TemporaryDirectory() as t:

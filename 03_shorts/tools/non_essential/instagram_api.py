@@ -1,8 +1,10 @@
-"""Instagram through Meta's own API, "Instagram API with Instagram Login" (DECISIONS #111). Only our own films go out: no likes, comments, follows, no reading of other accounts.
+"""IN RESERVE, never used: Instagram goes through Buffer (DECISIONS #113).
 
-    python tools/instagram_api.py who              which account the key belongs to (reads only)
-    python tools/instagram_api.py watch <media id> views, reach and average watch time of one reel (reads only)
-    python tools/instagram_api.py renew            60 more days for the key. Run it through PowerShell, not Bash: Bash writes changed files into the session's transcript
+Instagram through Meta's own API, "Instagram API with Instagram Login" (DECISIONS #111). Only our own films go out: no likes, comments, follows, no reading of other accounts.
+
+    python tools/non_essential/instagram_api.py who              which account the key belongs to (reads only)
+    python tools/non_essential/instagram_api.py watch <media id> views, reach and average watch time of one reel (reads only)
+    python tools/non_essential/instagram_api.py renew            60 more days for the key. Run it through PowerShell, not Bash: Bash writes changed files into the session's transcript
 
 Key: INSTAGRAM_TOKEN in 00_notes/.secrets/api_keys.env, made by Aik in the app's dashboard (Instagram > API setup with Instagram login > Generate token): 60 days, renewable when older than a day.
 The film and the cover have to lie at public addresses; Instagram fetches them. A prepared post ("container") shows nowhere and dies after 24 hours; only `publish` makes it public. The API has no planned hour.
@@ -17,7 +19,7 @@ from pathlib import Path
 
 import requests
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from runlog import setup  # noqa: E402
 
 log = logging.getLogger("instagram")

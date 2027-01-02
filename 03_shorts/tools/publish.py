@@ -14,7 +14,7 @@ Usage (from 03_shorts/):
     python tools/publish.py check                               # YouTube: is the token alive, has every published Short its upright cover? Sends nothing to Meta
     python tools/publish.py check facebook                      # also asks Meta whether the Page's key works
     python tools/publish.py post <short> --platforms facebook --draft --yes       # a draft on the Page, seen by its own people only (DECISIONS #111)
-    python tools/publish.py post <short> --platforms tiktok --schedule ... [--draft] --yes   # through Buffer (tools/buffer_api.py, DECISIONS #111)
+    python tools/publish.py post <short> --platforms tiktok,instagram --schedule ... [--draft] --yes   # through Buffer (tools/buffer_api.py, DECISIONS #111, #113)
     python tools/publish.py tiktok <short>                      # hand-off folder for the upload in TikTok Studio
     python tools/publish.py texts <short>                       # paste-ready texts + checklist for hand uploads
     python tools/publish.py record <short> <platform> <url> [--privacy unlisted]   # log a hand upload
@@ -75,7 +75,6 @@ GRAPH = "https://graph.facebook.com/v27.0"
 GRAPH_VIDEO = "https://graph-video.facebook.com/v27.0"
 REELS_MAX_S = 90          # Facebook video_reels accepts 3-90 s; longer videos go to /{page}/videos (no AI flag)
 REELS_SCHEDULE_MAX_DAYS = 29   # Reels: 10 min to 29 days ahead; /videos: 10 min to 6 months (docs, 2026-12-05)
-IG_POLLS, IG_POLL_S = 5, 60    # Meta: check a container "once per minute, for no more than 5 minutes"
 IG_HASHTAGS_MAX = 5       # Instagram is rolling out a 5-hashtag cap
 IG_CAPTION_MAX = 2200
 TIKTOK_CAPTION_MAX = 4000
@@ -477,45 +476,21 @@ def fb_post(short, m, sched, draft=False):
     return vid
 
 
-def ig_post(short, m):
-    ig, token = secret("META_IG_USER_ID"), secret("META_PAGE_TOKEN")
-    size = m["video_path"].stat().st_size
-    cont = graph("POST", f"{GRAPH}/{ig}/media", data={
-        "media_type": "REELS", "upload_type": "resumable", "caption": text_for(m, "instagram"), "share_to_feed": "true",
-        **ai_flag(m), "access_token": token})
-    cid, uri = cont["id"], cont["uri"]
-    with open(m["video_path"], "rb") as f:
-        graph("POST", uri, headers={"Authorization": f"OAuth {token}", "offset": "0", "file_size": str(size)}, data=f)
-    for _ in range(IG_POLLS):
-        time.sleep(IG_POLL_S)
-        st = graph("GET", f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": token})
-        log.info(f"Instagram container {cid}: {st.get('status_code')}")
-        if st.get("status_code") == "FINISHED":
-            break
-        if st.get("status_code") in ("ERROR", "EXPIRED"):
-            raise SystemExit(f"Instagram container {cid} {st.get('status_code')}: {st.get('status')}")
-    else:
-        raise SystemExit(f"Instagram container {cid} not FINISHED after {IG_POLLS} checks; it stays publishable for 24 h: "
-                         f"POST /{ig}/media_publish with creation_id={cid} once it is FINISHED")
-    mid = graph("POST", f"{GRAPH}/{ig}/media_publish", data={"creation_id": cid, "access_token": token})["id"]
-    link = graph("GET", f"{GRAPH}/{mid}", params={"fields": "permalink", "access_token": token}).get("permalink")
-    record(short, "instagram", {"id": mid, "url": link, "at": datetime.now().astimezone().isoformat()})
-
-
-def tiktok_post(short, m, sched, draft=False):
-    """Through Buffer, with our cover as the film's last picture (DECISIONS #111). The link is recorded after it is out: `buffer_api.py posts` shows it."""
+def buffer_post(short, m, service, sched, draft=False):
+    """TikTok or Instagram through Buffer, with our cover as the film's last picture (DECISIONS #111, #113). The link is recorded after it is out: `buffer_api.py posts` shows it."""
     import buffer_api
     if not m.get("thumbnail_path"):
-        raise SystemExit("TikTok: no cover")
-    out = SHORTS / "render" / "out" / "handoff" / short / "tiktok_with_cover.mp4"
+        raise SystemExit(f"{service}: no cover")
+    out = SHORTS / "render" / "out" / "handoff" / short / "with_cover.mp4"
     out.parent.mkdir(parents=True, exist_ok=True)
-    if len(text_for(m, "tiktok")) > buffer_api.BUFFER_TEXT_MAX:
-        raise SystemExit(f"TikTok through Buffer takes {buffer_api.BUFFER_TEXT_MAX} characters, the text has {len(text_for(m, 'tiktok'))}")
-    ch = buffer_api.channel("tiktok")
+    text = text_for(m, service)
+    if len(text) > buffer_api.BUFFER_TEXT_MAX:
+        raise SystemExit(f"{service} through Buffer takes {buffer_api.BUFFER_TEXT_MAX} characters, the text has {len(text)}")
+    ch = buffer_api.channel(service)
     buffer_api.with_cover(m["video_path"], m["thumbnail_path"], out)
     ms = int((probe(out)[0] - 0.5 / buffer_api.FPS) * 1000) - 30
-    post = buffer_api.create(channel_id=ch["id"], text=text_for(m, "tiktok"), asset=buffer_api.upload(out, ch["organization"]), cover_ms=ms, due=sched, draft=draft, ai=m["ai_label"])
-    log.info(f"TikTok: {post['status']} at Buffer for @{ch['name']}, {post.get('dueAt')}, id {post['id']}. When it is out: buffer_api.py posts, then publish.py record {short} tiktok <link>")
+    post = buffer_api.create(service=service, channel_id=ch["id"], text=text, asset=buffer_api.upload(out, ch["organization"]), cover_ms=ms, due=sched, draft=draft, ai=m["ai_label"])
+    log.info(f"{service}: {post['status']} at Buffer for @{ch['name']}, {post.get('dueAt')}, id {post['id']}. When it is out: buffer_api.py posts, then publish.py record {short} {service} <link>")
     return post
 
 
@@ -667,14 +642,8 @@ def plan(short, platforms, privacy, sched, draft=False):
             log.info(f"route: {fb_route(dur, w, h)} ({'Reel' if fb_route(dur, w, h) == 'reels' else 'ordinary video: the Reels route ends at 90 s'})"
                      f", {'a DRAFT, seen by the people of the Page only' if draft else 'scheduled ' + str(sched) if sched else 'published at once'}")
             log.info(f"description:\n{text_for(m, 'facebook')}")
-        elif p == "tiktok":
-            log.info(f"through Buffer, {'a DRAFT there' if draft else 'scheduled ' + str(sched)}; our cover as the last picture; text:\n{text_for(m, 'tiktok')}")
-        elif p == "instagram":
-            if sched:
-                raise SystemExit("Instagram's publishing API cannot schedule: post it without --schedule at the time")
-            if m.get("thumbnail_path"):
-                log.warning("Instagram's API route cannot send our cover (it wants a public link): Aik posts it by hand (DECISIONS #85, #86)")
-            log.info(f"Reel, share to feed, AI label {m['ai_label']}; caption:\n{text_for(m, 'instagram')}")
+        elif p in ("tiktok", "instagram"):
+            log.info(f"through Buffer, {'a DRAFT there' if draft else 'scheduled ' + str(sched)}; our cover as the last picture; AI label {m['ai_label']}; text:\n{text_for(m, p)}")
     return m
 
 
@@ -709,11 +678,11 @@ def main():
     ap.add_argument("command", choices=["plan", "post", "cover", "auth", "check", "tiktok", "texts", "record"])
     ap.add_argument("target", nargs="?", help="the episode folder (plan, post, texts, record) or 'youtube' (auth)")
     ap.add_argument("extra", nargs="*", help="record: <platform> <url>")
-    ap.add_argument("--platforms", default="youtube", help="default youtube: Facebook and Instagram go up by hand (DECISIONS #86)")
+    ap.add_argument("--platforms", default="youtube", help="default youtube; also facebook, tiktok, instagram (DECISIONS #111, #113)")
     ap.add_argument("--privacy", choices=["private", "unlisted", "public"], default="private")
     ap.add_argument("--schedule", help="publish time with a zone, e.g. 2026-12-10T19:00+04:00")
     ap.add_argument("--lang", choices=list(lang.LANGUAGES), default="hy", help="auth: which channel this login is for")
-    ap.add_argument("--draft", action="store_true", help="Facebook: a draft that only the Page's own people see")
+    ap.add_argument("--draft", action="store_true", help="facebook, tiktok, instagram: a draft that only our own people see")
     ap.add_argument("--yes", action="store_true", help="really post (without it, post only prints the plan)")
     a = ap.parse_args()
     setup("publish")
@@ -754,24 +723,21 @@ def main():
         if lang.channel_of(SHORTS / a.target) != "hy" and platforms != ["youtube"]:
             raise SystemExit("the English films go to YouTube only for now (DECISIONS #100); Meta and TikTok hold the Armenian channel's accounts")
         sched = schedule_ts(a.schedule)
-        if a.draft and not set(platforms) <= {"facebook", "tiktok"}:
-            raise SystemExit("--draft is for facebook and tiktok")
-        if "tiktok" in platforms and not sched and not a.draft:
-            raise SystemExit("TikTok: give --schedule or --draft")
+        if a.draft and not set(platforms) <= {"facebook", "tiktok", "instagram"}:
+            raise SystemExit("--draft is for facebook, tiktok and instagram")
+        if {"tiktok", "instagram"} & set(platforms) and not sched and not a.draft:
+            raise SystemExit("TikTok and Instagram: give --schedule or --draft")
         m = plan(a.target, platforms, a.privacy, sched, a.draft)
         if a.command == "post":
             if not a.yes:
                 log.info("dry run: add --yes to post")
-            elif "instagram" in platforms and m.get("thumbnail_path"):
-                raise SystemExit("nothing posted: Instagram's API route would lose the cover, and Instagram takes none afterwards. "
-                                 "Use --platforms youtube; Aik posts on Facebook and Instagram by hand (DECISIONS #85, #86)")
             else:
                 for p in platforms:
                     log.info(f"posting to {p}")
                     {"youtube": lambda: yt_post(a.target, m, a.privacy, sched),
                      "facebook": lambda: fb_post(a.target, m, sched, a.draft),
-                     "instagram": lambda: ig_post(a.target, m),
-                     "tiktok": lambda: tiktok_post(a.target, m, sched, a.draft)}[p]()
+                     "instagram": lambda: buffer_post(a.target, m, "instagram", sched, a.draft),
+                     "tiktok": lambda: buffer_post(a.target, m, "tiktok", sched, a.draft)}[p]()
     log.info(f"done in {time.time() - t0:.1f} s")
 
 

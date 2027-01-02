@@ -1,9 +1,9 @@
-"""TikTok through Buffer, a service that TikTok has approved (DECISIONS #111). TikTok allows no uploader of our own, and a scripted browser is against its terms.
+"""TikTok and Instagram through Buffer, a service that both have approved (DECISIONS #111, #113). A scripted browser is against their terms.
 
     python tools/buffer_api.py who                 which accounts are connected (reads only)
     python tools/buffer_api.py posts               what is planned and what went wrong (reads only)
-    python tools/buffer_api.py stats               views and average watch time of every post that is out, saved in analytics/buffer/ (reads only)
-Posting itself: `python tools/publish.py post <short> --platforms tiktok --schedule 2027-01-05T19:00+04:00 [--draft] --yes`.
+    python tools/buffer_api.py stats               views and average watch time of every post that is out, saved in analytics/buffer/ (reads only; Instagram's links are left out of that public file)
+Posting itself: `python tools/publish.py post <short> --platforms tiktok,instagram --schedule 2027-01-05T19:00+04:00 [--draft] --yes`.
 
 Key: BUFFER_API_KEY in 00_notes/.secrets/api_keys.env, made by Aik at https://publish.buffer.com/settings/api with the scopes for posts, account and assets. It is never printed.
 Buffer takes no cover picture of ours, only a moment of the film. So our cover becomes the film's very last picture (TAIL frames), and that moment is chosen.
@@ -27,7 +27,7 @@ from runlog import setup  # noqa: E402
 log = logging.getLogger("buffer")
 API, UPLOADS, PART = "https://api.buffer.com", "https://uploads.buffer.com/uploads", 48 * 1024 * 1024
 TAIL, FPS = 3, 30
-BUFFER_TEXT_MAX = 2200   # TikTok's text through Buffer (its help page, 2 January 2027)
+BUFFER_TEXT_MAX = 2200   # TikTok's text through Buffer (its help page, 2 January 2027); Instagram's own limit is the same
 
 
 def key() -> str:
@@ -97,16 +97,17 @@ CREATE = """mutation P($i: CreatePostInput!) { createPost(input: $i) {
   ... on MutationError { message } } }"""
 
 
-def post_input(channel_id: str, text: str, asset: str, cover_ms: int, due: int | None, draft: bool, ai: bool) -> dict:
+def post_input(service: str, channel_id: str, text: str, asset: str, cover_ms: int, due: int | None, draft: bool, ai: bool) -> dict:
     """What is sent to Buffer. Without an hour it has to be a draft: nothing goes out at once by mistake."""
     if not due and not draft:
-        raise SystemExit("TikTok: give --schedule (or --draft); posting at once is not built in on purpose")
+        raise SystemExit(f"{service}: give --schedule (or --draft); posting at once is not built in on purpose")
     d = {"channelId": channel_id, "text": text, "schedulingType": "automatic", "mode": "customScheduled" if due else "addToQueue", "saveToDraft": draft,
          "assets": [{"video": {"id": asset, "metadata": {"thumbnailOffset": cover_ms}}}]}
     if due:
         d["dueAt"] = datetime.fromtimestamp(due, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
-    if ai:
-        d["metadata"] = {"tiktok": {"isAiGenerated": True}}
+    meta = {**({"type": "reel", "shouldShareToFeed": True} if service == "instagram" else {}), **({"isAiGenerated": True} if ai else {})}
+    if meta:
+        d["metadata"] = {service: meta}
     return d
 
 
@@ -125,7 +126,7 @@ def posts() -> list[dict]:
 def stats() -> Path:
     """Numbers of every post that is out, also of those that were posted before Buffer: views, reactions, comments, shares, average seconds watched. Buffer fetches them once a day."""
     q = """query L($o: OrganizationId!) { posts(first: 50, input: {organizationId: $o}) { edges { node { status sentAt channelService externalLink metricsUpdatedAt metrics { type value } text } } } }"""
-    rows = [{"service": n["channelService"], "sent": n["sentAt"], "url": (n["externalLink"] or "").split("?")[0], "updated": n["metricsUpdatedAt"], "text": (n["text"] or "")[:60], **{m["type"]: m["value"] for m in n["metrics"] or []}}
+    rows = [{"service": n["channelService"], "sent": n["sentAt"], "url": "" if n["channelService"] == "instagram" else (n["externalLink"] or "").split("?")[0], "updated": n["metricsUpdatedAt"], "text": (n["text"] or "")[:60], **{m["type"]: m["value"] for m in n["metrics"] or []}}
             for o in {c["organization"] for c in channels()} for n in (e["node"] for e in ask(q, o=o)["posts"]["edges"]) if n["status"] == "sent"]
     out = Path(__file__).resolve().parents[1] / "analytics" / "buffer" / f"{datetime.now():%Y-%m-%d-%H%M}.json"
     out.parent.mkdir(parents=True, exist_ok=True)

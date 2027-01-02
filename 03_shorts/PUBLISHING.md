@@ -11,27 +11,20 @@ The rest of this file is a history in order of writing; where it differs from th
 | Platform | Who | How | Decision |
 |---|---|---|---|
 | YouTube | Claude | `publish.py post <short> --schedule ... --yes`, then `publish.py check` | #36 |
-| TikTok | Claude, after one test film | `publish.py post <short> --platforms tiktok --schedule ... --yes`: through Buffer, our cover as the film's last picture, AI label off. Waits for `BUFFER_API_KEY`; until then Aik plans by hand in TikTok Studio (`publish.py tiktok <short>` makes the folder). No scripted browser any more | #68, #111 |
+| TikTok | Claude | `publish.py post <short> --platforms tiktok --schedule ... --yes`: through Buffer (connected 2 January 2027), our cover as the film's last picture, AI label off; `--draft` first, Aik looks at https://publish.buffer.com/all-channels?tab=drafts . After it is out: `buffer_api.py posts` shows the link, then `publish.py record`. No scripted browser any more | #68, #111 |
 | Facebook | Claude, after Aik has looked at the draft of 1 January | `publish.py post <short> --platforms facebook --schedule ... --yes`; `--draft` shows it to the Page's people only. Until Aik's yes by hand: Claude prepares files and texts, opens the pages in Aik's own browser (Facebook always in Business Suite: https://business.facebook.com/latest/reels_composer/?asset_id=1558681767321520 , never `facebook.com/reels/create`, #101) | #101, #111 |
-| Instagram | Aik, by hand, until the key is there | then Meta's own API (`tools/instagram_api.py`); what runs at the planned hour and where the film lies for Instagram to fetch is open (Q7). Links go into `analytics/instagram_links.json`, which git ignores | #95, #111 |
+| Instagram | Claude | the same with `--platforms instagram` (or `tiktok,instagram`): a Reel, shown in the feed. Links go into `analytics/instagram_links.json`, which git ignores (`publish.py record <short> instagram <url>` does it) | #113 |
 | LinkedIn | nobody for now | paused by Aik: no texts, no pages to open | #97 |
 
 Aik picks the day and the hour. No post without a cover (#85).
 
-## Two keys that only Aik can make (1 January 2027, DECISIONS #111)
+## The key to Buffer (DECISIONS #111, #113)
 
 Aik does this in the browser of every day. When a key is copied, Aik says so, and Claude stores it at once: `python tools/non_essential/store_key.py <NAME>` **through PowerShell**, never Bash; it prints only the length.
 
-**Buffer, for TikTok (done on 2 January 2027 except the last step):** account with the channel's Gmail, free plan, no card; login and password in `key_info.toml` (`logins.buffer_login`, `logins.buffer_password`). API key "shorts posting tool" with six permissions only (account:read, posts:read, posts:write, assets:read, assets:write, insights:read; no comments), **valid until 2 January 2028**, stored as `BUFFER_API_KEY`. Made in Playwright; the "are you human" puzzle was solved by Aik. The key's field shows dots: only the page's own "Copy key" button gives the key.
-- Last step, by Aik in Aik's own browser, never in Playwright (the permission page is TikTok's): https://publish.buffer.com/channels/connect > TikTok > allow as @ugheghamprop. Then `python tools/buffer_api.py who` has to show it.
-
-**Meta app, for Instagram (about 15 minutes):**
-1. https://developers.facebook.com/apps with Aik's own Facebook profile: Create app, use case "Manage messaging & content on Instagram", no business portfolio (the old account hung on ours).
-2. In the app: Instagram > API setup with Instagram login. Permissions: `instagram_business_basic`, `instagram_business_content_publish`, `instagram_business_manage_insights`.
-3. There "Generate access tokens": add the account, sign in to Instagram as the new account, allow. If it asks for a tester: accept the invitation on Instagram under Settings > Website permissions > Apps and websites > Tester invites.
-4. Generate token, copy it (it is shown once, good for 60 days) and tell Claude ("Instagram token copied") -> `INSTAGRAM_TOKEN`, then `python tools/instagram_api.py who`.
-5. Before the first real post the app has to be switched to Live with the privacy page https://hayktarkhanyan.github.io/ughegh_amprop/privacy.html : posts of an app in development are seen only by its own people.
-The names in Meta's menus come from its documentation of today; if a menu looks different, a screenshot helps.
+**Done on 2 January 2027:** account with the channel's Gmail, free plan, no card; login and password in `key_info.toml` (`logins.buffer_login`, `logins.buffer_password`). API key "shorts posting tool" with six permissions only (account:read, posts:read, posts:write, assets:read, assets:write, insights:read; no comments), **valid until 2 January 2028**, stored as `BUFFER_API_KEY`. Made in Playwright; the "are you human" puzzle was solved by Aik. The key's field shows dots: only the page's own "Copy key" button gives the key.
+- Accounts are connected by Aik in Aik's own browser, never in Playwright (the permission pages are TikTok's and Instagram's): https://publish.buffer.com/channels/connect . Done on 2 January 2027: TikTok, and Instagram as a professional account with Instagram's own login, not through Facebook. `python tools/buffer_api.py who` shows both. If Buffer loses a connection, Aik does the same again.
+- In reserve: Meta's own API for Instagram, `tools/non_essential/instagram_api.py` (the steps for its app are in this file's version of 1 January 2027, commit b4a89a6).
 
 ## How videos get posted
 

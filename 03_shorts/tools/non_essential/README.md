@@ -34,6 +34,7 @@ Maintained and reusable, but not needed to make an episode. Run everything from 
 | `storks_ground.py` | The red gingerbread ground of storks (`render/public/storks/ground.jpg`), own drawing, ~2 s; for another colour or another film in icing (2 January 2027) |
 | `ten_notes.py` | Synthesizes `render/public/sfx/ten.wav` and `strum.wav`, ten soft notes slow and fast, for in_rainbows (31 December 2026); rerun to change the scale or the speed |
 | `move_parts.mjs` | Moves components with all their helpers from 3D scenes into the shared library `render/src/three/parts/`, word for word, from a JSON plan (2026-12-23, DECISIONS #80). Rerun when several parts of a finished scene should become shared; a single small part is quicker by hand |
+| `instagram_api.py` | Instagram through Meta's own API: written and tested without a key on 1 January 2027, moved here on 2 January when Instagram went to Buffer (DECISIONS #113). Only if Buffer fails us; it needs an app of ours and `INSTAGRAM_TOKEN`. |
 
 ## History
 
