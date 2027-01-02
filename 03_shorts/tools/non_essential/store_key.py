@@ -19,8 +19,8 @@ def main() -> None:
     if not re.fullmatch(r"[A-Z][A-Z0-9_]+", name):
         raise SystemExit("the name has to look like BUFFER_API_KEY")
     value = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-Clipboard -Raw"], capture_output=True, text=True, check=True).stdout.strip()
-    if len(value) < 20 or re.search(r"\s", value):
-        raise SystemExit(f"the clipboard holds no key ({len(value)} characters)")
+    if len(value) < 20 or not re.fullmatch(r"[!-~]+", value):
+        raise SystemExit(f"the clipboard holds no key ({len(value)} characters, {sum(not (32 < ord(c) < 127) for c in value)} of them dots, spaces or other letters: a masked field? Use the page's own copy button)")
     lines = [l for l in publish.ENV_FILE.read_text(encoding="utf-8").splitlines() if not l.startswith(f"{name}=")]
     publish.ENV_FILE.write_text("\n".join([*lines, f"{name}={value}"]) + "\n", encoding="utf-8")
     subprocess.run(["powershell", "-NoProfile", "-Command", "Set-Clipboard -Value 'cleared'"], check=True)

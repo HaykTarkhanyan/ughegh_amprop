@@ -22,11 +22,8 @@ Aik picks the day and the hour. No post without a cover (#85).
 
 Aik does this in the browser of every day. When a key is copied, Aik says so, and Claude stores it at once: `python tools/non_essential/store_key.py <NAME>` **through PowerShell**, never Bash; it prints only the length.
 
-**Buffer, for TikTok (about 5 minutes):**
-1. https://buffer.com , sign up with the channel's Gmail, free plan, no card.
-2. Connect a channel: TikTok, signed in as @ugheghamprop. Nothing else for now.
-3. https://publish.buffer.com/settings/api , new API key, with the permissions for posts, account and assets (read and write).
-4. Copy the key and tell Claude ("Buffer key copied") -> `BUFFER_API_KEY`, then `python tools/buffer_api.py who`.
+**Buffer, for TikTok (done on 2 January 2027 except the last step):** account with the channel's Gmail, free plan, no card; login and password in `key_info.toml` (`logins.buffer_login`, `logins.buffer_password`). API key "shorts posting tool" with six permissions only (account:read, posts:read, posts:write, assets:read, assets:write, insights:read; no comments), **valid until 2 January 2028**, stored as `BUFFER_API_KEY`. Made in Playwright; the "are you human" puzzle was solved by Aik. The key's field shows dots: only the page's own "Copy key" button gives the key.
+- Last step, by Aik in Aik's own browser, never in Playwright (the permission page is TikTok's): https://publish.buffer.com/channels/connect > TikTok > allow as @ugheghamprop. Then `python tools/buffer_api.py who` has to show it.
 
 **Meta app, for Instagram (about 15 minutes):**
 1. https://developers.facebook.com/apps with Aik's own Facebook profile: Create app, use case "Manage messaging & content on Instagram", no business portfolio (the old account hung on ours).
